@@ -81,6 +81,14 @@ impl Host for PyHost {
     fn unescape(&self, s: &str, attr: bool) -> Result<String, String> {
         self.call(|o| o.call_method1(if attr { "unescape_attr" } else { "unescape" }, (s,)))
     }
+    fn content_body(
+        &self,
+        text: &str,
+        path: &str,
+        root: &str,
+    ) -> Result<(String, Vec<(String, String)>), String> {
+        self.call(|o| o.call_method1("content_body", (text, path, root)))
+    }
 }
 
 /// Compact `written`'s links in Rust before converting to Python strings:
@@ -922,6 +930,388 @@ impl PyCataloguePages {
                 .into_iter()
                 .map(|w| Ok((w.path, w.scan.map(|s| pack_ids(py, scan_to_py(py, s)?)).transpose()?)))
                 .collect(),
+            Err(RenderError::Host(m)) => Err(pyo3::exceptions::PyRuntimeError::new_err(m)),
+            Err(RenderError::Site(m)) => Err(PyErr::from_value(site_error.call1((m,))?)),
+        }
+    }
+}
+
+/// Native parallel renderer for all theorem pages (`tbe_site::theorem::TheoremSite`).
+#[pyclass(name = "TheoremPages", module = "topology_by_example._query")]
+pub struct PyTheoremPages {
+    site: Mutex<Option<tbe_site::theorem::TheoremSite>>,
+}
+
+#[pymethods]
+impl PyTheoremPages {
+    #[new]
+    #[allow(clippy::too_many_arguments)]
+    fn new(
+        py: Python<'_>,
+        head: &str,
+        theorems: &Bound<'_, PyAny>,
+        content_root: &str,
+        listed_ops: &Bound<'_, pyo3::types::PySet>,
+        see_lean_hrefs: &Bound<'_, PyDict>,
+        title_overrides: &Bound<'_, PyDict>,
+        statement_overrides: &Bound<'_, PyDict>,
+        consequences_by_id: &Bound<'_, PyDict>,
+        impossible_by_id: &Bound<'_, PyDict>,
+        cited_by_id: &Bound<'_, PyDict>,
+        references_by_id: &Bound<'_, PyDict>,
+        cell_table: Option<PyRef<'_, crate::site_cells::PyCellTable>>,
+        example_table: Option<PyRef<'_, crate::site_cells::PyExampleTable>>,
+    ) -> PyResult<Self> {
+        use pyo3::exceptions::PyValueError;
+        use pyo3::intern;
+        use rustc_hash::{FxHashMap, FxHashSet};
+        use tbe_site::theorem::{
+            TheoremSite, ThmCitedGroup, ThmHead, ThmImpossible, ThmKind, ThmRecord,
+        };
+
+        let parsed_head: ThmHead = serde_json::from_str(head)
+            .map_err(|e| PyValueError::new_err(format!("invalid TheoremPages head JSON: {e}")))?;
+
+        let site_title = parsed_head
+            .site
+            .get("config")
+            .and_then(|c| c.get("title"))
+            .and_then(|t| t.as_str())
+            .unwrap_or("")
+            .to_string();
+        let drafts = parsed_head
+            .site
+            .get("drafts")
+            .and_then(|v| v.as_bool())
+            .unwrap_or(false);
+
+        let mut prop_index: FxHashMap<String, u32> = FxHashMap::default();
+        let mut prop_links: FxHashMap<String, String> = FxHashMap::default();
+        let mut prop_words_linked = Vec::with_capacity(parsed_head.properties.len());
+        let mut prop_words_plain = Vec::with_capacity(parsed_head.properties.len());
+        for (i, p) in parsed_head.properties.into_iter().enumerate() {
+            prop_index.insert(p.id.clone(), i as u32);
+            prop_links.insert(p.id, p.link_html);
+            prop_words_linked.push(p.words_linked.into());
+            prop_words_plain.push(p.words_plain.into());
+        }
+
+        let mut cond_index: FxHashMap<String, u32> = FxHashMap::default();
+        let mut cond_words = Vec::with_capacity(parsed_head.conditions.len());
+        for (i, c) in parsed_head.conditions.into_iter().enumerate() {
+            cond_index.insert(c.id, i as u32);
+            cond_words.push(c.words.into());
+        }
+
+        let (ct_arc, ct_root) = match &cell_table {
+            Some(ct) => {
+                let root_num = ct.warm_derived_root(py, "../")?;
+                (Some(ct.table()), root_num)
+            }
+            None => (None, 0),
+        };
+        let (et_arc, et_studies, et_root) = match &example_table {
+            Some(et) => {
+                let root_num = et.warm_root(py, "../")?;
+                (Some(et.table()), et.studies(), root_num)
+            }
+            None => (None, Vec::new(), 0),
+        };
+
+        let parse_role = |r: Option<&str>| -> PyResult<u8> {
+            match r {
+                None | Some("result") => Ok(0),
+                Some(s) if s.starts_with("arg") => s[3..]
+                    .parse::<u8>()
+                    .map_err(|e| PyValueError::new_err(format!("bad role {s}: {e}"))),
+                Some(s) => Err(PyValueError::new_err(format!("bad role {s}"))),
+            }
+        };
+
+        let root_prefix = format!("{}/", content_root.trim_end_matches('/'));
+        let mut records: Vec<ThmRecord> = Vec::with_capacity(theorems.len().unwrap_or(0));
+        let mut content_url = parsed_head.content_url;
+
+        for item in theorems.try_iter()? {
+            let t = item?;
+            let id: String = t.getattr(intern!(py, "id"))?.extract()?;
+            let kind_str: String = t.getattr(intern!(py, "kind"))?.extract()?;
+            let kind = match kind_str.as_str() {
+                "implication" => ThmKind::Implication,
+                "transfer" => ThmKind::Transfer,
+                "characterisation" => ThmKind::Characterisation,
+                _ => ThmKind::General,
+            };
+            let page_path = format!("theorems/{id}.html");
+            content_url.insert(format!("theorems/{id}.md"), Some(page_path.clone()));
+
+            let path_obj = t.getattr(intern!(py, "path"))?;
+            let path: String = path_obj.str()?.extract()?;
+            let base_rel = if let Some(rest) = path.strip_prefix(&root_prefix) {
+                match rest.rfind('/') {
+                    Some(k) => rest[..k].to_string(),
+                    None => String::new(),
+                }
+            } else {
+                "theorems".to_string()
+            };
+
+            let name_raw: String = t.getattr(intern!(py, "name"))?.extract()?;
+            let body: String = t.getattr(intern!(py, "body"))?.extract()?;
+            let status: String = t.getattr(intern!(py, "status"))?.extract()?;
+            let axioms: Vec<String> = t.getattr(intern!(py, "axioms"))?.extract()?;
+            let operator: Option<String> = t.getattr(intern!(py, "operator"))?.extract()?;
+
+            let mut concerns_props = Vec::new();
+            let mut concerns_ops = Vec::new();
+            let mut has_concerns_ops_raw = false;
+            if kind == ThmKind::General {
+                let concerns_obj = t.getattr(intern!(py, "concerns"))?;
+                if let Ok(d) = concerns_obj.cast::<PyDict>() {
+                    if let Some(ps) = d.get_item(intern!(py, "properties"))? {
+                        concerns_props = ps.extract()?;
+                    }
+                    if let Some(ops) = d.get_item(intern!(py, "operators"))? {
+                        let raw_ops: Vec<String> = ops.extract()?;
+                        has_concerns_ops_raw = !raw_ops.is_empty();
+                        for o in raw_ops {
+                            if listed_ops.contains(&o)? {
+                                concerns_ops.push(o);
+                            }
+                        }
+                    }
+                }
+            }
+
+            let see_lean_href: Option<String> = see_lean_hrefs
+                .get_item(&id)?
+                .map(|v| v.extract())
+                .transpose()?;
+            let title_text_override: Option<String> = title_overrides
+                .get_item(&id)?
+                .map(|v| v.extract())
+                .transpose()?;
+            let mut statement_override: Option<String> = statement_overrides
+                .get_item(&id)?
+                .map(|v| v.extract())
+                .transpose()?;
+            let consequences_html: Option<String> = consequences_by_id
+                .get_item(&id)?
+                .map(|v| v.extract())
+                .transpose()?;
+
+            let mut hypotheses = Vec::new();
+            let mut conditions = Vec::new();
+            let mut conclusion = None;
+            let mut rule: Option<String> = None;
+            let mut rule_property: Option<u32> = None;
+            let mut clauses = Vec::new();
+
+            if statement_override.is_none() {
+                match kind {
+                    ThmKind::Implication => {
+                        let raw_conds: Vec<(Option<String>, String)> =
+                            t.getattr(intern!(py, "conditions"))?.extract()?;
+                        for (r, cid) in raw_conds {
+                            let role = parse_role(r.as_deref())?;
+                            let &cidx = cond_index.get(&cid).ok_or_else(|| {
+                                PyValueError::new_err(format!("unknown condition {cid}"))
+                            })?;
+                            conditions.push((role, cidx));
+                        }
+                        let raw_hyps: Vec<(String, bool)> =
+                            t.getattr(intern!(py, "hypotheses"))?.extract()?;
+                        for (pid, val) in raw_hyps {
+                            let &pidx = prop_index.get(&pid).ok_or_else(|| {
+                                PyValueError::new_err(format!("unknown property {pid}"))
+                            })?;
+                            hypotheses.push((pidx, val));
+                        }
+                        let raw_concl: Option<(String, bool)> =
+                            t.getattr(intern!(py, "conclusion"))?.extract()?;
+                        if let Some((pid, val)) = raw_concl {
+                            let &pidx = prop_index.get(&pid).ok_or_else(|| {
+                                PyValueError::new_err(format!("unknown property {pid}"))
+                            })?;
+                            conclusion = Some((pidx, val));
+                        }
+                    }
+                    ThmKind::Transfer => {
+                        let raw_conds: Vec<(Option<String>, String)> =
+                            t.getattr(intern!(py, "conditions"))?.extract()?;
+                        for (r, cid) in raw_conds {
+                            let role = parse_role(r.as_deref())?;
+                            let &cidx = cond_index.get(&cid).ok_or_else(|| {
+                                PyValueError::new_err(format!("unknown condition {cid}"))
+                            })?;
+                            conditions.push((role, cidx));
+                        }
+                        rule = t.getattr(intern!(py, "rule"))?.extract()?;
+                        if rule.is_some() {
+                            let rp: String =
+                                t.getattr(intern!(py, "rule_property"))?.extract()?;
+                            let &pidx = prop_index.get(&rp).ok_or_else(|| {
+                                PyValueError::new_err(format!("unknown property {rp}"))
+                            })?;
+                            rule_property = Some(pidx);
+                        } else {
+                            let raw_clauses: Vec<Vec<(Option<String>, String, bool)>> =
+                                t.getattr(intern!(py, "clauses"))?.extract()?;
+                            for cl in raw_clauses {
+                                let mut out_cl = Vec::with_capacity(cl.len());
+                                for (r, pid, val) in cl {
+                                    let role = parse_role(r.as_deref())?;
+                                    let &pidx = prop_index.get(&pid).ok_or_else(|| {
+                                        PyValueError::new_err(format!("unknown property {pid}"))
+                                    })?;
+                                    out_cl.push((role, pidx, val));
+                                }
+                                clauses.push(out_cl);
+                            }
+                        }
+                    }
+                    ThmKind::Characterisation => {
+                        statement_override = statement_override.take();
+                    }
+                    ThmKind::General => {}
+                }
+            }
+
+            let impossible: Vec<ThmImpossible> = match impossible_by_id.get_item(&id)? {
+                Some(v) => {
+                    let raw: Vec<(String, Vec<String>)> = v.extract()?;
+                    raw.into_iter()
+                        .map(|(slice_link, entries)| ThmImpossible { slice_link, entries })
+                        .collect()
+                }
+                None => Vec::new(),
+            };
+            let cited: Vec<ThmCitedGroup> = match cited_by_id.get_item(&id)? {
+                Some(v) => {
+                    let raw: Vec<(String, Vec<(String, String)>)> = v.extract()?;
+                    raw.into_iter()
+                        .map(|(heading, places)| ThmCitedGroup { heading, places })
+                        .collect()
+                }
+                None => Vec::new(),
+            };
+            let references: Vec<String> = match references_by_id.get_item(&id)? {
+                Some(v) => v.extract()?,
+                None => Vec::new(),
+            };
+
+            let derived_thm_idx = cell_table.as_ref().and_then(|ct| ct.derived_theorem_idx(&id));
+            let example_thm_idx = example_table.as_ref().and_then(|et| et.theorem_idx(&id));
+
+            records.push(ThmRecord {
+                id,
+                page_path,
+                kind,
+                path,
+                base_rel,
+                name_raw,
+                title_text_override,
+                name_html_override: None,
+                body,
+                status,
+                axioms,
+                operator,
+                concerns_props,
+                concerns_ops,
+                has_concerns_ops_raw,
+                see_lean_href,
+                hypotheses,
+                conditions,
+                conclusion,
+                rule,
+                rule_property,
+                clauses,
+                statement_override,
+                consequences_html,
+                impossible,
+                cited,
+                references,
+                derived_thm_idx,
+                example_thm_idx,
+            });
+        }
+
+        let valid_tex: FxHashSet<String> = parsed_head.valid_tex.into_iter().collect();
+        let site = TheoremSite {
+            site_title,
+            drafts,
+            site_json: parsed_head.site,
+            mathjax: tbe_site::engine::MathJax {
+                config_script: parsed_head.mathjax.config_script,
+                src: parsed_head.mathjax.src,
+                vendored: parsed_head.mathjax.vendored,
+                sri: parsed_head.mathjax.sri,
+            },
+            axioms: parsed_head.axioms,
+            operators: parsed_head.operators,
+            prop_links,
+            prop_words_linked,
+            prop_words_plain,
+            cond_words,
+            slices: parsed_head.slices,
+            draft_html: parsed_head.draft_html,
+            content_url,
+            valid_tex,
+            theorems: records,
+            cell_table: ct_arc,
+            cell_root: ct_root,
+            example_table: et_arc,
+            example_studies: et_studies,
+            example_root: et_root,
+        };
+
+        Ok(PyTheoremPages {
+            site: Mutex::new(Some(site)),
+        })
+    }
+
+    #[pyo3(signature = (templates, out, resources, host, site_error, check_scan=false, compact_links=0))]
+    #[allow(clippy::too_many_arguments)]
+    fn render(
+        &self,
+        py: Python<'_>,
+        templates: PathBuf,
+        out: PathBuf,
+        resources: bool,
+        host: Py<PyAny>,
+        site_error: Bound<'_, PyAny>,
+        check_scan: bool,
+        compact_links: u8,
+    ) -> PyResult<(Vec<(String, Option<PackedScan>)>, Vec<(String, String)>)> {
+        let site = self.site.lock().unwrap().take().ok_or_else(|| {
+            pyo3::exceptions::PyRuntimeError::new_err("the theorem pages were rendered already")
+        })?;
+        let host = PyHost {
+            obj: host,
+            lock: Mutex::new(()),
+            error: Mutex::new(None),
+        };
+        let result = py.detach(|| {
+            let mut res = site.render(&templates, &out, resources, &host, check_scan, compact_links);
+            if compact_links > 0 {
+                if let Ok((ref mut written, _)) = res {
+                    let mut seen = rustc_hash::FxHashMap::default();
+                    compact_written_links(written, compact_links, &mut seen);
+                }
+            }
+            res
+        });
+        if let Some(e) = host.error.lock().unwrap().take() {
+            return Err(e);
+        }
+        match result {
+            Ok((written, excluded)) => {
+                let pages = written
+                    .into_iter()
+                    .map(|w| Ok((w.path, w.scan.map(|s| pack_ids(py, scan_to_py(py, s)?)).transpose()?)))
+                    .collect::<PyResult<Vec<_>>>()?;
+                Ok((pages, excluded))
+            }
             Err(RenderError::Host(m)) => Err(pyo3::exceptions::PyRuntimeError::new_err(m)),
             Err(RenderError::Site(m)) => Err(PyErr::from_value(site_error.call1((m,))?)),
         }

@@ -64,7 +64,6 @@ def _atomic(path, value):
             temporary = Path(handle.name)
             handle.write(text)
             handle.flush()
-            os.fsync(handle.fileno())
         temporary.replace(path)
     finally:
         if temporary is not None:
@@ -417,7 +416,8 @@ def update(spec_path, output_dir, *, inventory_path=None, recipes_file=None,
                                  scope="recorded transfer calculus, not all topological spaces")
             for node in search.active_nodes():
                 request(node.text, "construction-search:" + search.digest)
-            checkpoint_search()
+            if steps_completed:
+                checkpoint_search()
             timings["search"] = time.monotonic() - moment
 
             moment = phase("materializing")

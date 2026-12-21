@@ -260,6 +260,38 @@ impl PyCellTable {
             value: Value::from_object(cells::Markup { table: self.table.clone(), spec, root: root_number }),
         })
     }
+
+    pub(crate) fn table(&self) -> Arc<Table> {
+        self.table.clone()
+    }
+
+    pub(crate) fn derived_theorem_idx(&self, theorem: &str) -> Option<u32> {
+        match self.theorem_index.get(theorem) {
+            Some(&t) if !self.table.derived[t as usize].is_empty() => Some(t),
+            _ => None,
+        }
+    }
+
+    pub(crate) fn warm_derived_root(&self, py: Python<'_>, root: &str) -> PyResult<u8> {
+        let root_number = self.root(root)?;
+        let mut missing = Vec::new();
+        let mut seen = rustc_hash::FxHashSet::default();
+        for t in 0..self.table.derived.len() {
+            if !self.table.derived[t].is_empty() {
+                for m in self.table.missing(&Spec::Derived { theorem: t as u32 }, root_number) {
+                    if let Missing::Slot(slot) = m {
+                        if seen.insert(slot) {
+                            missing.push(Missing::Slot(slot));
+                        }
+                    } else {
+                        missing.push(m);
+                    }
+                }
+            }
+        }
+        self.supply_missing(py, missing, root)?;
+        Ok(root_number)
+    }
 }
 
 #[pymethods]
@@ -716,6 +748,41 @@ impl PyExampleTable {
         Ok(PyCellMarkup {
             value: Value::from_object(examples::Markup { table: self.table.clone(), study, root: root_number, list }),
         })
+    }
+
+    pub(crate) fn table(&self) -> Arc<examples::Table> {
+        self.table.clone()
+    }
+
+    pub(crate) fn studies(&self) -> Vec<String> {
+        self.studies.clone()
+    }
+
+    pub(crate) fn theorem_idx(&self, theorem: &str) -> Option<u32> {
+        self.theorem_index.get(theorem).copied()
+    }
+
+    pub(crate) fn warm_root(&self, py: Python<'_>, root: &str) -> PyResult<u8> {
+        let root_number = self.root(root)?;
+        let host = self.host.bind(py);
+        for study in 0..self.table.studies.len() {
+            let len = self.table.studies[study].len;
+            if len == 0 {
+                continue;
+            }
+            let list = examples::List::Own((0..len as u32).collect());
+            let missing = self.table.missing(study as u32, root_number, &list);
+            if !missing.is_empty() {
+                let items: Vec<String> = host
+                    .call_method1(intern!(py, "example_items"), (&self.studies[study], root, missing.clone()))?
+                    .extract()?;
+                if items.len() != missing.len() {
+                    return Err(PyValueError::new_err("one item for each example"));
+                }
+                self.table.supply(study as u32, root_number, missing.into_iter().zip(items));
+            }
+        }
+        Ok(root_number)
     }
 }
 

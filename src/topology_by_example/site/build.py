@@ -203,6 +203,8 @@ NATIVE_LEAN_PAGES = True
 NATIVE_VIEW_PAGES = hasattr(_query, "PageRenderer")
 #: render open-problem catalogue pages natively in Rust (`tbe_site::catalogue`)
 NATIVE_CATALOGUE_PAGES = NATIVE_VIEW_PAGES and hasattr(_query, "CataloguePages")
+#: render theorem pages natively in Rust (`tbe_site::theorem`)
+NATIVE_THEOREM_PAGES = NATIVE_VIEW_PAGES and hasattr(_query, "TheoremPages")
 #: whether the Rust renderer also renders the templates that read the builder itself, asking it
 #: what Jinja would ask (``native.live_html``): then Jinja renders no page of a build (but those
 #: of ``native.JINJA_TEMPLATES``, where the Lean module pages are not the native renderer's)
@@ -7272,8 +7274,21 @@ class Site:
             and bool(self.catalogue.problems)
         )
 
+    def _use_native_theorems(self) -> bool:
+        return (
+            NATIVE_VIEW_PAGES
+            and NATIVE_THEOREM_PAGES
+            and views.NATIVE_CELLS
+            and views.NATIVE_EXAMPLES
+            and len(self.c.theorems) >= 64
+        )
+
     def _has_native_pages(self) -> bool:
-        return self.__dict__.get("_native_lean_proofs") is not None or self._use_native_catalogue()
+        return (
+            self.__dict__.get("_native_lean_proofs") is not None
+            or self._use_native_catalogue()
+            or self._use_native_theorems()
+        )
 
     def python_page_specs(self) -> list[tuple[str, str, Any]]:
         """The pages Jinja renders here: :meth:`page_specs` but those of :meth:`build_native_pages`."""
@@ -7283,6 +7298,8 @@ class Site:
             skip.add("lean_module.html")
         if self._use_native_catalogue():
             skip.add("catalogue_problem.html")
+        if self._use_native_theorems():
+            skip.add("theorem.html")
         if skip:
             specs = [s for s in specs if s[1] not in skip]
         return specs
@@ -7308,7 +7325,8 @@ class Site:
         assert self._staging is not None, "prepare_output() comes before rendering"
         include_lean = self.__dict__.get("_native_lean_proofs") is not None
         include_catalogue = self._use_native_catalogue()
-        if not include_lean and not include_catalogue:
+        include_theorems = self._use_native_theorems()
+        if not include_lean and not include_catalogue and not include_theorems:
             return lambda: None
         rendered = native.start_native_pages(
             self,
@@ -7316,15 +7334,20 @@ class Site:
             self._scan_resources,
             include_lean=include_lean,
             include_catalogue=include_catalogue,
+            include_theorems=include_theorems,
         )
 
         def finish() -> None:
-            for path, scan in rendered().items():
+            scans, excluded_links = rendered()
+            for path, scan in scans.items():
                 if path in self.scans:
                     raise SiteError(f"two pages at {path}")
                 if scan is None:
                     scan = scan_text((self._staging / path).read_text(encoding="utf-8"), self._scan_resources)
                 self.scans[path] = scan
+            for item in excluded_links:
+                if item not in self.exclusions.links:
+                    self.exclusions.links.append(item)
 
         return finish
 

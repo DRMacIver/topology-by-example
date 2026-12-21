@@ -467,7 +467,6 @@ class ConstructionSearch:
                 json.dump(data, handle, indent=2)
                 handle.write('\n')
                 handle.flush()
-                os.fsync(handle.fileno())
             temporary.replace(path)
         finally:
             if temporary is not None:
