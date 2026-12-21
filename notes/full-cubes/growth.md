@@ -1,12 +1,12 @@
 # Bottom-up growth of full cubes
 
-The [dyadic chain construction](orbit-euler33.json) gives a full **33-cube**.
-There are [twenty choices of coordinates](#joining-the-two-32-cubes)
+The [H-space construction](orbit-h34.json) gives a full **34-cube**.
+There are [twenty choices of coordinates](#the-h-space-extension-to-34)
 at this dimension, the maximum for the indexed constructions.
-The global interval over the 312 properties is **33 through 42**.
-The [marked sums on 101 properties](#counting-the-marked-sums-on-101-properties)
-give at least **160,571,510,400** distinct profiles on a fixed projection.
-Allowing the projection to vary gives at least **223,085,595,216**.
+The global interval over the 312 properties is **34 through 42**.
+The [marked sums on 102 properties](#counting-separately-by-the-h-space-property)
+give at least **259,834,485,112** distinct profiles on a fixed projection.
+Allowing the projection to vary gives at least **366,665,039,140**.
 
 The [long ray with two wings](ray31.json) gives an earlier full 31-cube.
 The [window cone](window30.json), [two joined cones](twin30.json) and
@@ -49,7 +49,8 @@ for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26 ordinal27 fo
             graph-well-filtered9 graph-quasi-sober9 closed-ray25 interval-tip26 \
             prefix-graph10 presentation8 extent29 star29 window30 tight29 triple29 twin30 marked15 bing15 incidence9 \
             doubled30 ray31 wings32 orbit-euler23 orbit-euler26 orbit-generation23 \
-            orbit-euler30 orbit-euler31 orbit-euler32 orbit-generation27 orbit-euler33; do
+            orbit-euler30 orbit-euler31 orbit-euler32 orbit-generation27 orbit-euler33 \
+            orbit-h34 aspherical32 labelled27 labelled28; do
     uv run python tools/full_cubes.py --replay notes/full-cubes/$name.json
 done
 ```
@@ -2083,6 +2084,55 @@ They validate 9,269 of 9,444 asphericity quadruples, with all smaller
 faces constructed. Of the remaining 175, 161 involve torsion-freeness
 of the fundamental group and 12 involve Euler characteristic zero.
 The counts for the torsion homeomorphism group are unchanged.
+
+### Torsion in locally compact aspherical spaces
+
+The next missing assignment after the signed corrections asks for
+asphericity, torsion in the fundamental group, weak local compactness
+and weak local simple connectedness. A nonempty finite prescription
+of labels has a least extension if we allow the prescription itself.
+It then defines a compact contractible open set.
+
+* [Partial permutation labels](../../content/spaces/partial-permutation-labels/index.md)
+  allow every nonempty support. Copying each label one position to
+  the right before erasing it gives a contraction upstairs. The
+  quotient is acyclic and sober. The one-coordinate cover witnesses
+  failure of countable metacompactness.
+* [Partial signs](../../content/spaces/partial-signs/index.md) use
+  the two-element group. The quotient is coherent because the
+  projection is proper. The fundamental group is finite.
+* [Finite permutation labellings](../../content/spaces/finite-permutation-labels/index.md)
+  keep only finite nonempty supports. The contraction still works and
+  the one-coordinate cover becomes point finite. Each point has
+  finite closure. Grouping points by the size of that closure gives
+  countably many discrete subspaces.
+* [Restriction neighbourhoods](../../content/spaces/dual-permutation-labels/index.md)
+  reverse the order on the same finite prescriptions. Now the basic
+  neighbourhood is the finite set of nonempty restrictions. Closed
+  time intervals for each contribution give continuity of the shift
+  in this topology. The quotient is locally finite and coherent.
+
+For the [27-cube](labelled27.json), multiply the first example by
+an indiscrete pair. This lets torsion-freeness of the fundamental group
+vary alongside asphericity, pseudoradiality, countable tightness and
+semilocal contractibility. Either of the last two diagonal properties
+and either extent choice work, giving four versions.
+
+For the [28-cube](labelled28.json), take the private extension of
+the finite-support example before multiplying by an indiscrete pair.
+Countable dimension, countable metacompactness and semiregularity
+now vary together. All five diagonal and both extent choices work.
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k aspherical_cubes_with_torsion
+~~~
+
+At 4ad7a2a27, before adding the private products to the search
+inputs, the growth run above finds 78,791 ordinary signatures and
+34,310 on the zero-Euler face. The twenty maxima still have 34
+coordinates. The asphericity extension has 9,405 of 9,444 quadruples
+constructed, up from 9,269. Of the 39 gaps, 30 involve torsion-freeness
+of the fundamental group and 22 involve finite covering dimension.
 
 ### Counting the marked sums on 101 properties
 

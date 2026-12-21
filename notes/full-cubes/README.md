@@ -1,13 +1,18 @@
 # Constructing full cubes from small ones
 
 A set of properties is **full** if every assignment on it has a ZFC witness.
-There are [twenty choices of 33 coordinates](growth.md#joining-the-two-32-cubes).
-Each gives **8,589,934,592** distinct assignments. The
-[marked sums](growth.md#counting-the-marked-sums-on-101-properties)
-give **160,571,510,400** profiles on a fixed set of 101 properties and
-at least **223,085,595,216** when different branches may use different
+There are [twenty choices of 34 coordinates](growth.md#the-h-space-extension-to-34).
+Each gives **17,179,869,184** distinct assignments. The
+[marked sums split by the H-space property](growth.md#counting-separately-by-the-h-space-property)
+give **259,834,485,112** profiles on a fixed set of 102 properties and
+at least **366,665,039,140** when different branches may use different
 subsets. The global maximum over the 312 properties lies
-between **33 and 42**. Dimension 33 is optimal for the indexed constructions.
+between **34 and 42**. Dimension 34 is optimal for the indexed constructions.
+
+The [34-cube](orbit-h34.json) adds the H-space property. A separate
+[32-cube](aspherical32.json) varies asphericity, and a
+[28-cube](labelled28.json) varies asphericity and torsion-freeness of
+the fundamental group together.
 
 The [33-cube](orbit-euler33.json) extends the [finite-orbit construction](orbit-euler32.json)
 by adding finite generation of homology. The

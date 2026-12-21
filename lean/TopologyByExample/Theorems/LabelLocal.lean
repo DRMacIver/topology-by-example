@@ -27,23 +27,29 @@ namespace TopologyByExample.LabelCover
 
 variable {G : Type*} [Group G]
 
-/-- The countable set of coordinates suffices for first countability,
-regardless of the cardinality of the group. -/
-theorem firstCountable : FirstCountableTopology (Space G) := by
+/-- A coordinate contributes at most one subbasic neighbourhood of any
+chosen lift, even when there are uncountably many labels. -/
+theorem firstCountable_of_labels {X Y : Type*} [t : TopologicalSpace X]
+    [TopologicalSpace Y] [MulAction G X] {p : X → Y} (hp : IsQuotientCoveringMap p G)
+    (v : X → ℕ → Option G) (ht : t = generateFrom {U | ∃ n a, U = {x | v x n = some a}}) :
+    FirstCountableTopology Y := by
   constructor
   intro y
-  obtain ⟨x, rfl⟩ := quotient_covering.surjective y
+  obtain ⟨x, rfl⟩ := hp.surjective y
   have : IsCountablyGenerated (𝓝 x) := by
-    change IsCountablyGenerated
-      (@nhds (Total G) (generateFrom {U | ∃ n a, U = slice n a}) x)
-    rw [nhds_generateFrom]
+    rw [ht, nhds_generateFrom]
     apply isCountablyGenerated_biInf_principal
-    apply (countable_range fun n ↦ slice n ((x.val n).getD 1)).mono
+    apply (countable_range fun n ↦ {z | v z n = some ((v x n).getD 1)}).mono
     rintro _ ⟨hx, n, a, rfl⟩
-    change x.val n = some a at hx
+    change v x n = some a at hx
     exact ⟨n, by simp [hx]⟩
-  rw [← quotient_covering.isLocalHomeomorph.map_nhds_eq x]
+  rw [← hp.isLocalHomeomorph.map_nhds_eq x]
   infer_instance
+
+/-- The countable set of coordinates suffices for first countability,
+regardless of the cardinality of the group. -/
+theorem firstCountable : FirstCountableTopology (Space G) :=
+  firstCountable_of_labels quotient_covering Total.val rfl
 
 /-- Restricting a chart of the covering to a basic open set gives an open
 contractible neighbourhood inside any prescribed neighbourhood. -/
