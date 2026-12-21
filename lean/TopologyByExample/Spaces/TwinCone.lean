@@ -9,6 +9,7 @@ public import TopologyByExample.Spaces.TwinCone.ArmDimension
 public import TopologyByExample.Spaces.TwinCone.Countable
 public import TopologyByExample.Spaces.TwinCone.Finite
 public import TopologyByExample.Spaces.TwinCone.Obstruction
+public import TopologyByExample.Spaces.TwinCone.Orbits
 public import TopologyByExample.Spaces.TwinCone.Topology
 public import TopologyByExample.Spaces.TwinCone.Weak
 
