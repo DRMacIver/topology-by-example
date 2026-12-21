@@ -9,9 +9,9 @@ from pathlib import Path
 from topology_by_example.content import load_content
 from topology_by_example.cube_recipes import (
     COMPACT_OPEN, additional_suppliers, correction_laws, group_laws, matrix, replay, replay_cover,
-    suppliers,
+    replay_euler_matrix, suppliers,
 )
-from topology_by_example.finite_sums import HFPP, sum_laws
+from topology_by_example.finite_sums import HFPP, count_matrices, sum_laws
 from topology_by_example.full_cubes import Frontier, Pool, contexts
 from topology_by_example.profile_clauses import irredundant_prefix
 from topology_by_example.profile_dag import OperatorEngine, extract_theory_cnf
@@ -19,10 +19,13 @@ from topology_by_example.profile_dag import OperatorEngine, extract_theory_cnf
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--replay", type=Path, help="verify a certificate without search")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--replay", type=Path, help="verify a certificate without search")
+    action.add_argument("--count-euler", type=Path, help="count a family of marked Euler sums")
     parser.add_argument("--cover", nargs="+", metavar="RECIPE",
                         help="use extra summands to cover faces on preserved axes")
-    parser.add_argument("--save", type=Path, help="save a verified construction certificate")
+    parser.add_argument("--save", type=Path,
+                        help="save a construction certificate, or the matrix with --count-euler")
     parser.add_argument("--expanded", action="store_true", help="include short compositions")
     parser.add_argument("--supplier", action="append", default=[], help="also replay this summand")
     parser.add_argument("--marked", action="store_true", help="also switch HFPP")
@@ -49,8 +52,11 @@ def main():
     args = parser.parse_args()
     if args.euler and not args.marked:
         parser.error("--euler needs --marked")
-    if args.replay and (args.require or args.preserve or args.marked or args.expanded or args.supplier
-                        or args.repeat or args.within or args.group_base or args.grow):
+    if args.count_euler and (args.frontier or args.cover):
+        parser.error("--count-euler counts a family without selecting a particular cube")
+    if (args.replay or args.count_euler) and (
+            args.require or args.preserve or args.marked or args.expanded or args.supplier
+            or args.repeat or args.within or args.group_base or args.grow):
         parser.error("replay takes its coordinates and recipes from the certificate")
     if args.group_base and (args.repeat or args.preserve or args.marked):
         parser.error("group markers use connected suppliers and their own neutral signs")
@@ -64,6 +70,16 @@ def main():
     report = {}
     pool = None
     with OperatorEngine(c, theory) as engine:
+        if args.count_euler:
+            terms, inputs = replay_euler_matrix(engine, json.loads(args.count_euler.read_text()))
+            width = len(next(iter(terms)))
+            if args.save:
+                args.save.write_text(f"{width} {len(terms)} 0\n" + "".join(
+                    row + "\n" for row in sorted(terms)))
+            count, = count_matrices([(terms, 0)], adaptive=True)
+            print(json.dumps({"sum_coordinates": width, "inputs": inputs, "terms": len(terms),
+                              "profiles": 4 * count}, indent=2))
+            return
         if args.replay:
             certificate = json.loads(args.replay.read_text())
         else:

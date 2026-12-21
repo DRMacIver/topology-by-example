@@ -10,7 +10,7 @@ import pytest
 from topology_by_example.cube_growth import Sums
 from topology_by_example.cube_recipes import (
     COMPACT_OPEN, _face_counts, _upward_count, additional_suppliers, correction_laws, group_laws,
-    matrix, replay, replay_cover, replay_many,
+    matrix, replay, replay_cover, replay_euler_matrix, replay_many,
 )
 from topology_by_example.finite_sums import EULER, FG, GROUP_SIZES, HFPP, count_cnf, sum_laws
 from topology_by_example.full_cubes import Frontier, Pool, contexts
@@ -377,6 +377,49 @@ def test_orbit_triples_over_all_ten_wings(real_content):
         assert len(signs) == 23 and {orbit, EULER, HFPP, COMPACT_OPEN} <= signs.keys()
         assert joint["changes"]["weakly-locally-simply-connected"] == "pinched-circle"
         assert signs["semilocally-contractible"] and signs["coherent"]
+
+
+@pytest.mark.integration
+def test_nested_extension_witnesses(real_content):
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        star = "point-star(acyclic-higman-order)"
+        plane = "point-star(antipodal-sign-triples)"
+        leaves = "private-extension(right-order-integers)"
+        product_name = "product(complex-projective-plane,cofinite-naturals)"
+        names = [star, f"private-extension({star})", plane, leaves, product_name]
+        rows = {n: r for n, r, _ in additional_suppliers(engine, names)}
+        for name in names[:-1]:
+            assert rows[name]["finitely-many-orbits"]
+        assert rows[star][COMPACT_OPEN] and rows[star]["coherent"] and rows[star]["baire"]
+        for name in names[:2]:
+            assert rows[name]["acyclic"] and not rows[name]["finitely-generated-fundamental-group"]
+        assert rows[names[1]]["semiregular"]
+        assert rows[plane]["pseudocompact"] and not rows[plane][FG]
+        assert rows[plane]["semilocally-contractible"] and rows[plane]["weakly-locally-simply-connected"]
+        assert rows[leaves][COMPACT_OPEN] and not rows[leaves]["countably-metacompact"]
+        assert rows[leaves]["semiregular"] and rows[leaves]["finite-dimensional"]
+        assert rows[product_name]["trivial-first-homology"]
+        assert not rows[product_name]["h-space"] and not rows[product_name]["coherent"]
+
+
+@pytest.mark.integration
+def test_marked_euler_count(real_content):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    proof = json.loads((directory / "orbit-euler23.json").read_text())
+    sample = {"marker": proof["marker"], "axes": list(proof["changes"]),
+              "suppliers": list(proof["changes"].values())}
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        terms, inputs = replay_euler_matrix(engine, sample)
+        assert inputs == 22 and 4 * count_cnf(terms, 0) == 2**23
+        with pytest.raises(ValueError, match="marker"):
+            replay_euler_matrix(engine, dict(sample, marker="circle"))
+        with pytest.raises(ValueError, match="distinct"):
+            replay_euler_matrix(engine, dict(sample, axes=[HFPP]))
+        with pytest.raises(ValueError, match="correction"):
+            replay_euler_matrix(engine, dict(sample, axes=["aspherical"]))
+        full = json.loads((directory / "covers/orbit101.json").read_text())
+        terms, inputs = replay_euler_matrix(engine, full)
+        assert inputs == 545 and len(terms) == 544 and "0" * 99 in terms
 
 
 @pytest.mark.integration
