@@ -85,6 +85,34 @@ def test_witnessed_extension_checks_switches_independently_of_single_changes():
         assert not g.gaps
 
 
+def test_extension_face_layers_find_independent_gaps_and_share_projections(tmp_path):
+    # Neither parent can add p. Checking only the first missing deletion
+    # would hide the gaps on acp or adp behind the shared one on abp.
+    with frontier("abcdp") as f:
+        rows = [r for r in assignments("abcdp") if not (
+            r["p"] and r["a"] and (r["b"] or r["c"] or r["d"]))]
+        w = Witnesses("abcdp", enumerate(rows), seeds={"one": "abc", "two": "abd"})
+        g = Growth(w, f)
+        parents = [g.mask(s) for s in ("abc", "abd")]
+        with pytest.raises(ValueError, match="positive"):
+            g.extend(parents, through=0)
+        with pytest.raises(ValueError, match="axes"):
+            g.extend(parents, through=3, additions=["other"])
+        report = g.extend(parents, through=4, additions=["p"])
+        assert list(report["faces"]) == ["p"]
+        layers = report["faces"]["p"]
+        assert [(r["size"], r["faces"], r["validated"], r["waiting"]) for r in layers] == [
+            (1, 1, 1, 0), (2, 4, 4, 0), (3, 5, 2, 0), (4, 2, 0, 2)]
+        assert [("".join(r["axes"]), r["children"]) for r in layers[2]["gaps"]] == [
+            ("abp", 2), ("acp", 1), ("adp", 1)]
+        assert not g.learned and g.stack == [[0, g.universe]]
+        path = tmp_path / "faces"
+        g.save(path)
+        resumed = Growth(w, f)
+        assert resumed.resume(path)
+        assert resumed.extend(parents, through=4, additions=iter(["p", "p"])) == report
+
+
 def test_extension_screen_learns_only_obstructions_and_accepts_mixed_rows():
     # abc forces a hidden variable and d forbids it in one certified regime.
     with frontier("abcdefg", guards=[(("ch",), [(-1, -2, -3, 7), (-4, -7)])]) as f:
@@ -129,6 +157,42 @@ def test_witnessed_layer_keeps_every_old_change_and_uses_other_recipes(tmp_path)
         g.save(path)
         h = Growth(w, f)
         assert h.resume(path) and h.euler_layer(sums, 3) == report
+
+
+def test_layer_joins_use_joint_suppliers_and_wait_for_both_siblings():
+    props = (*"abc", EULER, HFPP)
+    laws = dict.fromkeys("abc", False)
+
+    def run(suppliers, rows, f):
+        pool = Pool("abc", ["0001", *suppliers], marked=True)
+        sums = Sums(pool, tuple(range(1 + len(suppliers))), laws, euler=True)
+        g = Growth(Witnesses(props, enumerate(rows), sums=[sums]), f)
+        result = g.euler_layer(sums, 3, pairs=True)
+        assert result["parents"] == 1 and result["children"] == 2
+        return g, result["joins"]
+
+    with frontier(props) as f:
+        # Both siblings have old suppliers but no supplier for a can
+        # preserve b and c simultaneously.
+        g, pairs = run(["10?0", "1?00"], assignments(props), f)
+        assert pairs["considered"] == 0 and g.universe not in g.valid
+        g, pairs = run(["1000"], assignments(props)[:-1], f)
+        assert pairs["pending"] == [{"axes": list(props), "additions": [["b", "c"]]}]
+        assert g.universe in g.gaps and not g.learned
+        g, pairs = run(["1000"], assignments("ab"), f)
+        assert len(pairs["pending"]) == 1
+        assert g.universe not in g.waiting and g.universe not in g.gaps
+        g, pairs = run(["1000"], assignments(props), f)
+        assert pairs["validated"] == [list(props)]
+        assert len(g.valid[g.universe]["rows"]) == 32
+
+    # A conflict provable only by combining two clauses can prune both
+    # additions together even when neither child has a construction.
+    with frontier((*props, "hidden"), [(1, -2, -4, 6), (-3, 5, -6)]) as f:
+        g, pairs = run(["1000"], [], f)
+        assert pairs["excluded"] == 1 and not pairs["pending"]
+        assert g.learned[g.universe]["forbidden"] == {
+            "a": False, "b": True, "c": True, EULER: True, HFPP: False}
 
 
 def test_mixing_recipes_and_sums():

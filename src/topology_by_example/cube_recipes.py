@@ -37,8 +37,12 @@ def _finite_rational(row):
 
 
 def _correction_row(engine):
+    # The corrections in MarkedEuler are iterated suspensions of finite sets.
+    # Finiteness of the orbit set follows at every suspension, independently
+    # of the other CW hypotheses (ProjectionNegative).
     hypotheses = {"compact": True, "cw-complex": True, "simply-connected": True,
-                  "torsion-free-homology": True, "subsingleton": False}
+                  "torsion-free-homology": True, "subsingleton": False,
+                  "finitely-many-orbits": True}
     return next(forced_rows(engine.theory, [hypotheses]))
 
 
@@ -423,6 +427,37 @@ def additional_suppliers(engine, recipes):
             if row.get(EMPTY) is not False:
                 raise ValueError(f"unconfirmed nonempty supplier: {name}")
             yield name, row, moves
+
+
+def replay_euler_matrix(engine, certificate):
+    """Recover a ternary matrix of marked sums with both independent switches.
+
+    The same marker works at every leaf, including the all-neutral one.
+    Each necessary summand supplies at least one change on a retained
+    invariant, so the usual marker avoidance argument applies even when
+    different leaves observe different coordinates.
+    """
+    from .finite_sums import _compact
+
+    if set(certificate) != {"marker", "axes", "suppliers"}:
+        raise ValueError("expected a marker, axes and suppliers")
+    _operator(engine, "sum")
+    axes = certificate["axes"]
+    if (not axes or len(set(axes)) != len(axes) or {EULER, HFPP}.intersection(axes)
+            or not {EULER, HFPP} <= engine.theory.var.keys()
+            or any(p not in engine.theory.var or not engine.content.properties[p].lean_invariant
+                   for p in axes)):
+        raise ValueError("expected distinct invariant axes separate from both switches")
+    laws = sum_laws(engine, axes)
+    laws.update(dict.fromkeys(set(axes).intersection(CLOPEN_AXES) - laws.keys(), True))
+    if correction_laws(engine, laws).keys() != set(axes):
+        raise ValueError("need sum laws with neutral Euler corrections")
+    names = [certificate["marker"], *certificate["suppliers"]]
+    rows, labels = matrix(engine, {p: laws[p] for p in axes}, marked=True, expanded=True,
+                          euler=True, sources=additional_suppliers(engine, names))
+    if not rows or labels[0] != names[0] or rows[0] != "0" * len(axes) + "1":
+        raise ValueError("expected a neutral rationally acyclic marker")
+    return _compact({r[:-1] for r in rows}), len(rows)
 
 
 def suppliers(engine, expanded, *, exact=False, extra=()):

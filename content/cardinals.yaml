@@ -1,3 +1,4 @@
+- [acyclic-higman-order, size, '=', '84', TopologyByExample.FinitePoset.Pi1Cert.Examples.acyclic84_size]
 - [antipodal-sign-triples, size, '=', '13', TopologyByExample.Cardinals.Unfloored.SignRanks.antipodal_size]
 - [disc-face-space, size, '=', '84', TopologyByExample.FaceDisc.size]
 - [finite-presentation-22851dff, size, '=', '93', TopologyByExample.Cardinals.Sizes.finitePresentation]

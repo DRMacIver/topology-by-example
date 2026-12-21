@@ -233,6 +233,12 @@ instance : Countable (Opens Space) := by
   exact Function.Injective.countable (f := d) fun U V he ↦
     SetLike.coe_injective (compl_injective ((hd U).symm.trans ((congrArg decode he).trans (hd V))))
 
+/-- All the opens together give a countable basis. -/
+theorem secondCountable : SecondCountableTopology Space := by
+  apply isTopologicalBasis_opens.secondCountableTopology
+  apply Set.Countable.mono _ (Set.countable_range (fun U : Opens Space ↦ (U : Set Space)))
+  exact fun U hu ↦ ⟨⟨U, hu⟩, rfl⟩
+
 end ThreeColourGraph
 
 end TopologyByExample
