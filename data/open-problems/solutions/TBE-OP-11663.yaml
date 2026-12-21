@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11663
+resolution: proved
+points: 30
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.NormalDenseGraph.op11663"
+notes: >-
+  Take the dense graph on the Franklin–Rajagopalan space. To see that the graph
+  is normal, first separate the vertex traces. Inside each edge enlarge the closed
+  traces by disjoint closed tails before separating them. These tails ensure
+  that the resulting neighbourhoods are open at vertices. The vertices form
+  a closed subspace witnessing failure of perfect normality and Lindelöfness.
