@@ -448,7 +448,10 @@ def test_private_leaves_and_weak_local_compactness(real_content):
     alternate["cozero-complemented"] = alternate.pop("semilocally-contractible")
     assert twin["changes"] == edge["changes"] | {
         "semilocally-contractible": "twin-cones", "cozero-complemented": "wedge-cylinder"}
-    recipes = [proof, edge, dict(edge, changes=alternate), twin]
+    limit = twin["changes"].copy()
+    limit["limit-point-compact"] = limit.pop("countable-extent")
+    limit["pseudocompact"] = "double-pointed-reals"
+    recipes = [proof, edge, dict(edge, changes=alternate), twin, dict(twin, changes=limit)]
     all_variants = [v for r in recipes for v in variants(r)]
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
         samples = [parent, generation, larger, both, wings, *all_variants]
@@ -458,16 +461,18 @@ def test_private_leaves_and_weak_local_compactness(real_content):
                                          "semilocally-contractible": True}
         assert ties[0] == a | {"countable-extent": True, "finite-dimensional": True,
                               "semiregular": True, weak: True}
-        assert len({frozenset(row) for row in ties}) == 40
-        for base, extended, swapped, joint in zip(
-                ties[:10], ties[10:20], ties[20:30], ties[30:], strict=True):
+        assert len({frozenset(row) for row in ties}) == 50
+        for base, extended, swapped, joint, compact in zip(
+                ties[:10], ties[10:20], ties[20:30], ties[30:40], ties[40:], strict=True):
             assert len(base) == 30
             assert extended == base | {"trivial-first-homology": True}
             assert len(swapped) == 31 and len(joint) == 32
             assert joint == swapped | {"semilocally-contractible": True}
             assert joint == extended | {"cozero-complemented": True}
+            assert len(compact) == 32
+            assert compact | {"countable-extent": True} == joint | {"limit-point-compact": True}
         assert any(row | {FG: True} == original | {"finitely-many-orbits": True}
-                   for row in ties[30:])
+                   for row in ties[30:40])
 
 
 @pytest.mark.integration
@@ -511,6 +516,11 @@ def test_marked_euler_count(real_content):
         full = json.loads((directory / "covers/orbit101.json").read_text())
         terms, inputs = replay_euler_matrix(engine, full)
         assert inputs == 545 and len(terms) == 535 and "0" * 99 in terms
+        joint = json.loads((directory / "covers/orbit33.json").read_text())
+        parent = json.loads((directory / "orbit-euler32.json").read_text())
+        assert set(joint["axes"]) == set(parent["changes"]) | {FG}
+        terms, inputs = replay_euler_matrix(engine, joint)
+        assert inputs == 36 and 4 * count_cnf(terms, 0) == 6_708_789_280
 
 
 @pytest.mark.integration

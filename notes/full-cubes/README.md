@@ -1,18 +1,21 @@
 # Constructing full cubes from small ones
 
 A set of properties is **full** if every assignment on it has a ZFC witness.
-There are [ten choices of 32 coordinates](growth.md#growing-the-31-dimensional-layer).
+There are [thirty choices of 32 coordinates](growth.md#two-ways-to-reach-32).
 Each gives **4,294,967,296** distinct assignments. The
 [marked sums](growth.md#counting-the-marked-sums-on-101-properties)
-give **157,924,500,136** profiles on a fixed set of 101 properties and
-at least **218,579,697,904** when different branches may use different
+give **159,366,555,944** profiles on a fixed set of 101 properties and
+at least **220,787,991,988** when different branches may use different
 subsets. The global maximum over the 312 properties lies
 between **32 and 42**. Dimension 32 is optimal for the indexed constructions.
 
-The [finite-orbit search](growth.md#private-leaves-and-a-branched-spine)
-gives a [30-cube](orbit-euler30.json) with both local homotopy conditions.
-Adding the orbit property to subsets of the ten 32-cubes gives constructions
-for all 7,405 quadruples and 60,089 of the 60,175 five-property candidates.
+The [finite-orbit search](growth.md#two-ways-to-reach-32)
+gives a [32-cube](orbit-euler32.json) with both local homotopy conditions.
+It exchanges finite generation of homology for finitely many orbits.
+The [combined projection](covers/orbit33.json) has witnesses for
+**6,708,789,280** of the **8,589,934,592** assignments on 33 properties.
+Both properties vary independently in a [27-cube](orbit-generation27.json)
+which also varies finite generation of the fundamental group.
 
 Deleting pseudocompactness from the [32-cube](wings32.json) gives
 the coordinates of the [31-cube](ray31.json) with both weak
