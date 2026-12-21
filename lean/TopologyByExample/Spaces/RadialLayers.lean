@@ -261,8 +261,13 @@ private theorem isolate {C U : Set (Point X)} (hc : IsClosed C) (hu : Good U)
       filter_upwards [hu.2.2 _ _ _ I e lt huF] with a ha
       exact Or.inl fun hh ↦ hmin _ ⟨_, _, _, ⟨hh, ha⟩, rfl⟩ (lt a)
 
-/-- A closed irreducible set either has an isolated point or meets the original space densely. -/
-theorem quasiSober [QuasiSober X] : QuasiSober (Point X) := by
+/-- Quasi-sobriety passes to an extension if every closed set with a relatively
+open nonempty part off the given subspace has a relatively isolated point. -/
+theorem quasiSober_of_isolate [QuasiSober X] {Y : Type*} [TopologicalSpace Y]
+    {base : X → Y} (embedding : IsEmbedding base)
+    (isolate : ∀ {C U : Set Y}, IsClosed C → IsOpen U → (C ∩ U).Nonempty →
+      (¬∃ x, base x ∈ C ∩ U) → ∃ p ∈ C, IsOpen (Cᶜ ∪ {p})) :
+    QuasiSober Y := by
   constructor
   intro C hir hc
   by_cases dense : ∀ U, IsOpen U → (C ∩ U).Nonempty → ∃ x, base x ∈ C ∩ U
@@ -290,6 +295,10 @@ theorem quasiSober [QuasiSober X] : QuasiSober (Point X) := by
   obtain ⟨z, hzC, hzU, hnz⟩ := hir.2 _ _ ho hz.isOpen_compl
     ⟨p, hp, Or.inr rfl⟩ ⟨y, hy, h⟩
   exact hnz ((mem_singleton_iff.mp (hzU.resolve_left (not_not.mpr hzC))).symm ▸ hzp)
+
+/-- A closed irreducible set either has an isolated point or meets the original space densely. -/
+theorem quasiSober [QuasiSober X] : QuasiSober (Point X) :=
+  quasiSober_of_isolate embedding isolate
 
 /-- The extension of the ultrafilters on the naturals. -/
 abbrev Space := Point (Ultrafilter ℕ)

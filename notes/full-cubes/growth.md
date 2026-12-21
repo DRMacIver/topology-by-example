@@ -15,7 +15,7 @@ mkdir -p work
 uv run python tools/grow_cubes.py --state work/growth.json --steps 10000 --catalogue-bound
 uv run python tools/grow_cubes.py --state work/growth.json --steps 1000
 uv run python tools/grow_cubes.py --sum-bounds
-for name in grown28 layers19 layers23; do
+for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26 ordinal27; do
     uv run python tools/full_cubes.py --replay notes/full-cubes/$name.json
 done
 ```
@@ -94,7 +94,7 @@ uses a model to choose a large set of coordinates.
   all selected positive group signs on each connected supplier. The relaxed
   optimum is 26.
 * `--catalogue-bound` also considers the extra products, sums and nested
-  extension in `tools/grow_cubes.py`. It works with the actual indexed signs.
+  extensions in `tools/grow_cubes.py`. It works with the actual indexed signs.
   A proof by projection has size bounded by the largest seed. For a cube
   outside the sum coordinates and the marker, every assignment needs a direct
   recipe, so $2^k$ cannot exceed the number of direct inputs. Otherwise
@@ -107,22 +107,66 @@ uses a model to choose a large set of coordinates.
 Both bounds are specific to their inputs and rules. Adding a theorem,
 a supplier or a new way of combining spaces can change them.
 
-## First run over 312 properties
+## Checkpoints over 312 properties
 
 Of 48,516 pairs, 39,862 have witnesses, 8,526 are excluded and 128
 are unresolved. After 10,000 child attempts there are 25 untried prefixes.
 The coarse bound from the remaining branches is 81 with or without
-deferrals. The mixed catalogue bound uses 225 columns and 33,065 distinct
-signatures in its relaxation. The direct-input count alone gives at most
+deferrals. The mixed catalogue bound used 225 columns and 33,065 distinct
+signatures before adding ordinal intervals, then 33,105 signatures with
+the additional spaces, including the tagged chain, and nested extension.
+The direct-input count gives at most
 15 dimensions outside the sum and marker coordinates.
 
-The most frequent obstruction to progress at that checkpoint was a missing
+The most frequent obstruction to progress at the first checkpoint was a missing
 construction, with 308 branches waiting for a compactly generated space
 that is simultaneously countable-dimensional, pseudoradial and contains
 a copy of $\beta\mathbb N$. The next was a non-Lindelöf subparacompact
 weakly locally compact space with finitely generated integral homology
 (178 branches). These counts depend on the branch order and the stock
 of constructions.
+
+The [extension by ordinal intervals](../../content/spaces/ordinal-layers/index.md)
+fills the first gap. The four deletions already had witnesses. Of the
+16 assignments only the all-positive row was missing. On repeating the
+search with this example, 160 branches needed the same signs together
+with quasi-sobriety. Again just the all-positive assignment was missing,
+this time out of 32. The least cardinality of a label and then the
+least index within its interval give a way to find a generic point.
+This completes the five-property cube and leads to a
+[24-cube](ordinal24.json).
+
+Another 148 branches needed the original triple with no isolated point.
+Putting the ordinal layers [below a Scott chain](../../content/spaces/ordinal-layer-chain/index.md)
+removes all isolated points. The resulting [25-cube](ordinal25.json)
+includes all five properties above and the isolated-point coordinate.
+After replay and another 10,000 steps the most frequent gap was the
+original triple together with the compact-open homeomorphism group
+property (308 branches). The global lower bound remained 28.
+
+The cardinality coordinate offered another face with 15 of 16 assignments
+covered. Instead of keeping every interval, start with the neighbourhood
+families of the ultrafilters. At each further depth retain just the
+intervals for labels reached at the preceding depth. The retained part
+is open and contains every original point. Each test is an open set of
+the original compactum, so there are at most $2^{\mathfrak c}$ tests.
+Counting intervals one depth at a time gives the same bound on the
+resulting space. Applying the Scott chain construction to this restriction
+adds the cardinality coordinate to the 25-cube with every previous
+supplier unchanged. The [26-cube](ordinal26.json) covers 67,108,864 profiles.
+
+For the compact-open group property, add [two layers of tags](../../content/spaces/tagged-ordinal-chain/index.md)
+before putting the chain on top. Their specializations encode a well-order
+of the retained part. Thus every homeomorphism fixes the lower space
+pointwise. This fills the missing all-positive assignment on the original
+triple together with the group property. The [27-cube](ordinal27.json)
+keeps the five coordinates of the 24-cube identified above, the isolated
+point and cardinality coordinates, and adds the group coordinate. It
+covers 134,217,728 assignments. Other coordinates change, since requiring
+every coordinate of the 26-cube together with the group coordinate
+leaves missing suppliers. After another 10,000 steps from the root the
+most frequent gap is the original triple together with coherence, with
+308 branches waiting for the all-positive assignment.
 
 ## Following the missing faces
 
@@ -144,6 +188,18 @@ uv run python tools/full_cubes.py --grow --expanded --marked \
 uv run python tools/full_cubes.py --grow --expanded --marked \
     --require contains-beta-nat pseudoradial countable-dimensional \
     --supplier 'open-extension(closed-extension(radial-layers))'
+uv run python tools/full_cubes.py --grow --expanded --marked \
+    --require contains-beta-nat pseudoradial countable-dimensional k2-space quasi-sober \
+    --supplier 'open-extension(closed-extension(ordinal-layers))'
+uv run python tools/full_cubes.py --grow --expanded --marked \
+    --require contains-beta-nat pseudoradial countable-dimensional k2-space quasi-sober has-isolated-point
+uv run python tools/full_cubes.py --grow --expanded --marked \
+    --require contains-beta-nat countable-dimensional pseudoradial quasi-sober k2-space \
+              has-isolated-point cardinality-at-most-2-to-c
+uv run python tools/full_cubes.py --grow --expanded --marked \
+    --require contains-beta-nat countable-dimensional pseudoradial quasi-sober k2-space \
+              has-isolated-point cardinality-at-most-2-to-c compact-open-homeo-group \
+    --repeat 'product(discrete-naturals,real-line)'
 uv run python tools/full_cubes.py --grow --expanded --marked --restarts 8 --swaps 60 \
     --require compact-open-homeo-group --repeat 'product(discrete-naturals,real-line)'
 ```

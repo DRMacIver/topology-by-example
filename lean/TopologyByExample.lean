@@ -1785,9 +1785,11 @@ public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Spaces.OpenProblemLiteratureSpaces
 public import TopologyByExample.Spaces.OrbitPairs
 public import TopologyByExample.Spaces.OrderedRigidity
+public import TopologyByExample.Spaces.OrderedTags
 public import TopologyByExample.Spaces.OrderedTree
 public import TopologyByExample.Spaces.OrdinalBernsteinGraph
 public import TopologyByExample.Spaces.OrdinalFan
+public import TopologyByExample.Spaces.OrdinalLayers
 public import TopologyByExample.Spaces.OrdinalThreshold
 public import TopologyByExample.Spaces.Origins
 public import TopologyByExample.Spaces.OscillatingSupports
@@ -2639,6 +2641,8 @@ public import TopologyByExample.Spaces.UniformSpikesOrbits
 public import TopologyByExample.Spaces.UniformSpikesPoles
 public import TopologyByExample.Spaces.UniformSpikesRigid
 public import TopologyByExample.Spaces.UniformSpikesSquare
+public import TopologyByExample.Spaces.UpperChain.OrdinalLayers
+public import TopologyByExample.Spaces.UpperChain.Tagged
 public import TopologyByExample.Spaces.SaturatedRationalGrid
 public import TopologyByExample.Theorems.LocalActionsConnectedFibre
 public import TopologyByExample.Theorems.InseparablePoint

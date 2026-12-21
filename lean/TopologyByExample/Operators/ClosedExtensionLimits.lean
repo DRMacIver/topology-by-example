@@ -6,10 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.SparseTwin001
+public import TopologyByExample.Spaces.UpperChain.Transfer
 public import TopologyByExample.Theorems.DowkerTransfers
 
 /-!
-# Pseudoradiality and quasi-sobriety of the closed extension
+# Compact generation, pseudoradiality and quasi-sobriety of the closed extension
 
 A radially closed set containing the new point is the whole space, as is
 any closed set containing it. All other cases reduce to the original space.
@@ -25,6 +26,17 @@ open Set Topology Filter
 namespace TopologyByExample.ClosedExtension
 
 variable {X : Type*} [TopologicalSpace X]
+
+/-- A compact test detects both the trace on the old space and the generic point. -/
+theorem generated (h : CompactlyGeneratedSpace X) :
+    CompactlyGeneratedSpace (ClosedExtension X) := by
+  apply compactlyGeneratedSpace_of_isOpen
+  intro U hu
+  refine isOpen_iff.mpr ⟨CompactlyGeneratedSpace.isOpen' ?_, ?_⟩
+  · intro K _ _ _ g hg
+    exact hu _ _ (continuous_some.comp hg)
+  · rintro ⟨z, hz⟩
+    exact generalization_of_compact_tests hu (point_specializes z) hz
 
 /-- Pseudoradiality is preserved and reflected by the closed extension. -/
 theorem pseudo_iff : RadialMore.Pseudo (ClosedExtension X) ↔ RadialMore.Pseudo X := by
