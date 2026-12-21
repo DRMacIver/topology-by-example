@@ -12,4 +12,4 @@ Every [KC](../properties/kc-space.md) space with a [$G_\delta$-diagonal](../prop
 
 ## Proof
 
-Let $A \subseteq X$ be countably compact. The diagonal of the subspace $A$ is the preimage of the diagonal of $X$ under the product inclusion $A \times A \to X \times X$, so $A$ has a $G_\delta$-diagonal. By Chaber's theorem, every countably compact space with a $G_\delta$-diagonal is compact, without any separation assumption. Thus $A$ is compact in $X$, and since $X$ is KC, $A$ is closed in $X$. $\blacksquare$
+Let $A \subseteq X$ be countably compact. The diagonal of the subspace $A$ is the preimage of the diagonal of $X$ under the product inclusion $A \times A \to X \times X$, so $A$ has a $G_\delta$-diagonal. By [Chaber's theorem](countably-compact-gdelta-diagonal-implies-compact.md), every countably compact space with a $G_\delta$-diagonal is compact, without any separation assumption. Thus $A$ is compact in $X$, and since $X$ is KC, $A$ is closed in $X$. $\blacksquare$
