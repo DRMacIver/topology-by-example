@@ -1,7 +1,7 @@
 # Bottom-up growth of full cubes
 
 The largest replayed cubes have dimension **29**. The current global
-interval over the 312 properties is **29 through 44**. Three examples
+interval over the 312 properties is **29 through 42**. Three examples
 are [Euler](euler29.json), [Euler with the forest](euler-forest29.json)
 and [Euler with the cylinder](euler-grown29.json). All three have the
 homeomorphism fixed point and compact-open group coordinates.
@@ -25,12 +25,15 @@ uv run python tools/grow_cubes.py --state work/growth.json --steps 10000 --catal
 uv run python tools/grow_cubes.py --state work/growth.json --steps 1000
 uv run python tools/grow_cubes.py --state work/triples.json --steps 10000 --triple-bound 250000
 uv run python tools/grow_cubes.py --state work/rows.json --steps 10000 \
-    --triple-bound 900000 --bound-rows 16
+    --triple-bound 900000 --bound-rows 32 --defer notes/full-cubes/deferred/alpha.json
+uv run python tools/grow_cubes.py --state work/rows.json --steps 10000 \
+    --triple-bound 900000 --bound-rows 96 --defer notes/full-cubes/deferred/alpha.json
 uv run python tools/grow_cubes.py --state work/alpha.json --steps 10000 --triple-bound 250000 \
     --defer notes/full-cubes/deferred/alpha.json
 uv run python tools/grow_cubes.py --sum-bounds
 for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26 ordinal27 forest27 forest28 \
-            euler28 euler-forest28 euler29 euler-forest29 euler-grown29; do
+            euler28 euler-forest28 euler29 euler-forest29 euler-grown29 \
+            graph-well-filtered9 graph-quasi-sober9 closed-ray25; do
     uv run python tools/full_cubes.py --replay notes/full-cubes/$name.json
 done
 ```
@@ -136,12 +139,16 @@ the strength of this test alone. A satisfying decision supplies no
 witness and never adds a cube to the search.
 
 With the two constant patterns and 14 reproducible random ones,
-45 occupied classes were impossible. This gives the upper bound **44**
-without deferring any assignments. A separate check with CaDiCaL used
-the two constant patterns and 30 random ones. It rechecked each learned
-row and each of the 556,032 triples against the original clauses,
-verified the pair conflicts in the partition and ruled out 45 as well.
-The numerical bound comes from these external solver decisions.
+45 occupied classes were impossible. Increasing to 32 patterns ruled
+out 44. With 96 patterns we could rule out 43, giving the upper bound
+**42**. The last two decisions used the theory at commit
+`367fcbcf3`. The optional deferrals affect the order in which the
+construction search encounters gaps. None enter the upper bound.
+
+A separate check with CaDiCaL rechecked the learned rows and all
+556,032 triples against the original clauses, verified the pair
+conflicts in the partition and ruled out 44 with 32 patterns.
+The numerical bounds come from external solver decisions.
 
 ## What the finite bounds mean
 
@@ -168,7 +175,7 @@ uses a model to choose a large set of coordinates.
   27. A homeomorphism fixed point marker adds at most one. For the separate
   group-marker method allow a free switch on each group property and require
   all selected positive group signs on each connected supplier. The relaxed
-  optimum is 27 on the 9,849 inputs including the telescope.
+  optimum is 27 on the 9,858 inputs including the graph.
 * `--catalogue-bound` also considers the extra products, sums and nested
   extensions in `tools/grow_cubes.py`. It works with the actual indexed signs.
   A proof by projection has size bounded by the largest seed. For a cube
@@ -180,7 +187,7 @@ uses a model to choose a large set of coordinates.
   at most one for the marker. With Euler, restrict to the Euler-zero face.
   Only direct rows with that sign and corrected sums can contribute on this
   face. Outside the corrected sum laws and the marker the whole face must
-  use direct rows. Otherwise the singleton test on 8,021 signatures and 170
+  use direct rows. Otherwise the singleton test on 8,035 signatures and 173
   columns gives 27, to which we add at most two for the switches.
   This argument applies even with unlimited enumeration.
   The maximum across these cases is 29. Each of the three examples
@@ -191,8 +198,8 @@ a supplier or a new way of combining spaces can change them.
 
 ## Checkpoints over 312 properties
 
-Of 48,516 pairs, 39,862 have witnesses, 8,526 are excluded and 128
-are unresolved. After 10,000 child attempts there are 27 untried prefixes.
+Of 48,516 pairs, 39,865 have witnesses, 8,526 are excluded and 125
+are unresolved after adding the product and sum rules below.
 The coarse bound from the remaining branches is 81 with or without
 deferrals. The mixed catalogue bound used 225 columns and 33,065 distinct
 signatures before adding ordinal intervals, then 33,105 signatures with
@@ -200,7 +207,9 @@ the additional spaces, including the tagged chain, and nested extension,
 and 33,117 with the two forest examples. The pseudocompact extension below
 brings this to 33,133, and indexing the restricted sets of signs for
 Euler corrections gives 41,121 signatures. Including the dyadic telescope
-raises the total to 41,155.
+raises the total to 41,155. The graph and transfer rules below give
+41,181 signatures on 228 columns. With the homology of the closed long ray
+the total is 41,190.
 The direct-input count gives at most
 15 dimensions outside the sum and marker coordinates.
 
@@ -284,7 +293,7 @@ A witness for this row would also settle
 by [the implication from $\alpha_3$ to $\alpha_4$](../../content/theorems/alpha-3-implies-alpha-4.md).
 The [optional deferrals](deferred/alpha.json) set aside those two signed
 questions in the working search. The rigorous search retains them as
-unresolved. Both upper bounds remain 47. With the deferrals, the most
+unresolved. Both upper bounds at that stage were 47. With the deferrals, the most
 frequent gap after 10,000 steps was a pseudocompact space with finitely
 generated homology and a fundamental group that is not finitely
 generated (208 branches). Only this assignment was missing on that triple.
@@ -393,6 +402,52 @@ forces the positive sign. The same argument applies under
 or [local relative compactness](../../content/theorems/isolated-cozero-locally-relatively-compact-h-space.md)
 in place of the two covering assumptions. These are signed obstructions
 in the theory, independent of the witness catalogue.
+
+### Semiregularity and compact generation
+
+At 20,000 attempts, 462 branches each were waiting on two five-property
+cubes. Each had all 31 other assignments and all its four-property
+projections covered. The missing space had to be locally connected,
+pseudoradial and semiregular, fail compact generation and be well-filtered
+in one case or quasi-sober in the other.
+
+The [complete directed graph on the Fortissimo space](../../content/spaces/fortissimo-graph/index.md)
+does both jobs. A neighbourhood of a vertex contains all incident edges.
+The loops keep the open stars regular open. Every two vertices in an
+open star are joined through an edge. The closed vertex subspace still
+prevents compact generation. Starting with the two completed faces
+gives [one nine-cube](graph-well-filtered9.json) and
+[another](graph-quasi-sober9.json).
+
+~~~sh
+for p in well-filtered quasi-sober; do
+    uv run python tools/grow_cubes.py --steps 100 --within k2-space locally-connected \
+        pseudoradial semiregular "$p"
+    uv run python tools/full_cubes.py --grow --expanded --marked --restarts 10 --swaps 60 \
+        --require k2-space locally-connected pseudoradial semiregular "$p"
+done
+~~~
+
+In the next search 204 branches lacked a semilocally contractible space
+that was neither pseudoradial nor an H-space. The
+[product rule](../../content/theorems/product-semilocally-contractible.md)
+supplies this sign on the product of a continuum power of the reals and
+the two-sphere. The three signs vary independently by sums. The sum rules
+for $\alpha_{1.5}$, $\alpha_2$ and $\alpha_4$ also give three more full pairs.
+
+Then 235 branches lacked the failure of semilocal contractibility with
+cozero complementation, finitely generated homology, local connectedness
+and $T_D$. The [closed long ray](../../content/spaces/closed-long-ray/index.md)
+has two path components, one of which is the nonisolated last point.
+Recording its [homology](../../content/spaces/closed-long-ray/finitely-generated-homology.md)
+completes all 32 assignments. The resulting five-cube extends to a
+[25-cube](closed-ray25.json).
+
+~~~sh
+uv run python tools/full_cubes.py --grow --expanded --marked --restarts 10 --swaps 60 \
+    --require cozero-complemented finitely-generated-homology locally-connected \
+    semilocally-contractible t-d
+~~~
 
 ## Following the missing faces
 
