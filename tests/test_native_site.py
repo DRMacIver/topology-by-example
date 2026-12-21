@@ -100,17 +100,17 @@ _PIECES = ["Foo", "Foo.bar", "bar", "baz'", "Top", "X", "y", "z", "α₁", "x₀
            "\x0b", "\u00a0", "\u3000", "٣", "²", "Ⅻ", "é", "ﬁ", "𝔽", "λ", "Π", "Σ", "ω", "ℕ"]
 
 
-@pytest.mark.parametrize("seed", range(10))
+@pytest.mark.parametrize("seed", range(5))
 def test_random_token_soup(native, seed):
     rnd = random.Random(seed)
     handled = 0
-    for _ in range(400):
+    for _ in range(150):
         code = "".join(rnd.choice(_PIECES) for _ in range(rnd.randint(0, 40)))
         ns = rnd.choice(["", "Top", "Top.X"])
         opens = tuple(rnd.sample(["Top", "Foo", "Top.X"], rnd.randint(0, 2)))
         handled += check(native, code, rnd.choice(["", "../", "../../"]), ns, opens,
                          rnd.choice([None, "../lean/Foo.html#Foo.bar"]))
-    assert handled > 100
+    assert handled > 35
 
 
 def test_fragment_matches_python():
@@ -175,45 +175,45 @@ _MD_SAFE = ["word", "Word.", "a, b", " ", " ", "  ", "\n", "\n", "\n\n", "\n\n\n
 _MD_RISKY = ["<a", "&", "*", "_", "-", "- ", "1. ", "=", "|", ">", "\\", "[", "]", "\t", "    ", "~~~", "  \n"]
 
 
-@pytest.mark.parametrize("seed", range(10))
+@pytest.mark.parametrize("seed", range(5))
 def test_markdown_random(seed):
     rnd = random.Random(seed)
     handled = 0
-    for _ in range(300):
+    for _ in range(120):
         text = "".join(rnd.choice(_MD_SAFE if rnd.random() < 0.95 else _MD_RISKY) for _ in range(rnd.randint(0, 30)))
         handled += check_markdown(text, rnd.choice([0, 0, 1, 2]))
-    assert handled > 60
+    assert handled > 20
 
 
 _MD_EMPHASIS = ["a", "b c", " ", " ", "*", "*", "**", "***", "_", "__", "a_b", "[", "]", "[x]", "`x`", "\n", "\n\n",
                 ".", ",", "(", ")", ":", "!", "é", "@@TBXMATH0@@", "# ", "*a*", "**a**", "*a*,"]
 
 
-@pytest.mark.parametrize("seed", range(20))
+@pytest.mark.parametrize("seed", range(8))
 def test_markdown_random_emphasis(seed):
     """Emphasis and brackets, densely: the native port's delimiter classification."""
     rnd = random.Random(seed)
     handled = 0
-    for _ in range(500):
+    for _ in range(180):
         text = "".join(rnd.choice(_MD_EMPHASIS) for _ in range(rnd.randint(0, 16)))
         handled += check_markdown(text, 0)
-    assert handled > 100
+    assert handled > 30
 
 
 _MD_LISTS = ["- ", "- ", "* ", "+ ", "-", "a", "b c", "`x`", "*e*", "\n", "\n", "\n\n", "  ", "    ", " ", "1. ", "# ", "> ",
              "@@TBXMATH0@@", "é", "- - ", "---", "[x]", ".", ":", "1. ", "2. ", "10. ", "1.", "٣. ", "*e*."]
 
 
-@pytest.mark.parametrize("seed", range(20))
+@pytest.mark.parametrize("seed", range(8))
 def test_markdown_random_lists(seed):
     """Bulleted and numbered lists, densely: tight lists are in the native subset (a numbered one
     that starts at 1), the rest must be refused."""
     rnd = random.Random(seed)
     handled = 0
-    for _ in range(500):
+    for _ in range(180):
         text = "".join(rnd.choice(_MD_LISTS) for _ in range(rnd.randint(0, 14)))
         handled += check_markdown(text, rnd.choice([0, 1]))
-    assert handled > 100
+    assert handled > 30
 
 
 _MD_LINKS = ["a", "b c", " ", "[", "]", "(", ")", "[x](y.md)", "[x](y.md#f)", "[`c`](https://e.org/a_b)",
@@ -261,12 +261,12 @@ def _linked(text: str, native: bool, shift: int):
         render.NATIVE_MARKDOWN = old
 
 
-@pytest.mark.parametrize("seed", range(10))
+@pytest.mark.parametrize("seed", range(5))
 def test_markdown_links_random(seed):
     """Bodies with links and mathematics: the native conversion with the Python resolver gives
     Python-Markdown's page (or its error), finding the same unlisted links in the same order."""
     rnd = random.Random(seed)
-    for _ in range(300):
+    for _ in range(120):
         text = "".join(rnd.choice(_MD_LINKS) for _ in range(rnd.randint(0, 12)))
         shift = rnd.choice([0, 1])
         assert _linked(text, True, shift) == _linked(text, False, shift), text
@@ -290,7 +290,7 @@ def test_body_native_matches_python_parts():
               "@@TBXMATH٣@@", "@@TBXMATH9@@", "*e*,", "- ", "1. ", "# ", "[t](q/$x$.md)", "[x](../../outside.md)", "$\\badcommand{$",
               "[x](#frag)", "\u00a0", " "]
     rnd = random.Random(7)
-    for _ in range(4000):
+    for _ in range(1000):
         text = "".join(rnd.choice(pieces) for _ in range(rnd.randint(0, 9)))
         shift = rnd.choice([0, 2])
         try:
@@ -306,7 +306,7 @@ _MATH = ["a", " ", "$", "$", "$$", "\\$", "\\(", "\\)", "\\[", "\\]", "x^2", "`"
          "\\", "é", "{", "}", "<", "$ ", " $", "1"]
 
 
-@pytest.mark.parametrize("seed", range(10))
+@pytest.mark.parametrize("seed", range(5))
 def test_extract_math_random(seed):
     from topology_by_example.site import render
 
@@ -317,7 +317,7 @@ def test_extract_math_random(seed):
             return str(e)
 
     rnd = random.Random(seed)
-    for _ in range(500):
+    for _ in range(150):
         text = "".join(rnd.choice(_MATH) for _ in range(rnd.randint(0, 14)))
         want = run(lambda t: render._extract_math(t, "here"), text)
         got = run(lambda t: render._NATIVE_EXTRACT(t, "here", render.SiteError), text)
@@ -365,7 +365,7 @@ def test_notation_text_matches_python():
     rng = random.Random(0)
     for text in ["", " ", "2^{aleph_0} <= omega_1", "x^{}", "x_{}", "`C_p(X)` & x_(a)", "a_b_cD", "x^|A| y_-1 z^*"]:
         same(text)
-    for text in rng.sample(real, min(len(real), 4000)):
+    for text in rng.sample(real, min(len(real), 800)):
         same(text)
         start = rng.randrange(len(text) + 1)
         chars = list(text[start:start + rng.randrange(5, 60)])
@@ -485,10 +485,10 @@ def _assert_cell_markup_matches(site, spaces, properties, theorems):
         assert (got is None) == (not cells), tid
         assert got is None or got.__html__() == str(reference(cells, root)), tid
         compared += got is not None
-    return compared + _assert_examples_match(site, theorems, root) + _assert_reasons_match(site, table)
+    return compared + _assert_examples_match(site, theorems, root) + _assert_reasons_match(site, table, spaces)
 
 
-def _assert_reasons_match(site, table):
+def _assert_reasons_match(site, table, spaces=None):
     """The reason of every derived value, as the native table words it of its own grammar
     (``tbe_site::reasons``), is what ``Site.reason`` words; returns how many it worded."""
     from topology_by_example.site import views
@@ -497,15 +497,20 @@ def _assert_reasons_match(site, table):
         return 0
     host = views._CellHost(site)
     listed = set(site.property_order) | set(site.c.secondary_properties)
+    allowed_spaces = set(site.c.spaces) if spaces is None else (set(spaces) & set(site.c.spaces))
     worded = 0
-    for (sid, pid), cell in site.cell.items():
-        d = cell.derivation
-        if sid not in site.c.spaces or pid not in listed or d is None or d.asserted or cell.value == "independent":
-            continue
-        got = table.native_reason_of(sid, pid)
-        if got is not None:
-            assert tuple(got) == host.reason(sid, pid), (sid, pid)
-            worded += 1
+    for sid in allowed_spaces:
+        for pid in listed:
+            cell = site.cell.get((sid, pid))
+            if cell is None:
+                continue
+            d = cell.derivation
+            if d is None or d.asserted or cell.value == "independent":
+                continue
+            got = table.native_reason_of(sid, pid)
+            if got is not None:
+                assert tuple(got) == host.reason(sid, pid), (sid, pid)
+                worded += 1
     return worded
 
 

@@ -98,6 +98,61 @@ pub struct CardConflict {
     pub summary: String,
 }
 
+/// Standard cardinal function names indexed 0..16 for O(1) per-space lookup.
+pub const CARD_FUNCS: [&str; 16] = [
+    "size",
+    "card",
+    "weight",
+    "density",
+    "cellularity",
+    "lindelofDegree",
+    "character",
+    "piWeight",
+    "networkWeight",
+    "piCharacter",
+    "pseudocharacter",
+    "tightness",
+    "spread",
+    "extent",
+    "hereditaryDensity",
+    "hereditaryLindelof",
+];
+
+/// Map a cardinal function name to its 0..16 index, if standard.
+#[inline]
+pub fn card_func_id(sym: &str) -> Option<u8> {
+    match sym {
+        "size" => Some(0),
+        "card" => Some(1),
+        "weight" => Some(2),
+        "density" => Some(3),
+        "cellularity" => Some(4),
+        "lindelofDegree" => Some(5),
+        "character" => Some(6),
+        "piWeight" => Some(7),
+        "networkWeight" => Some(8),
+        "piCharacter" => Some(9),
+        "pseudocharacter" => Some(10),
+        "tightness" => Some(11),
+        "spread" => Some(12),
+        "extent" => Some(13),
+        "hereditaryDensity" => Some(14),
+        "hereditaryLindelof" => Some(15),
+        _ => None,
+    }
+}
+
+/// Pre-compiled symbol reference for cardinal bridges and rules.
+#[derive(Debug, Clone)]
+pub enum CardSym {
+    /// Standard space function (index into `CARD_FUNCS`).
+    Func(u8),
+    /// Pre-interned constant node ID in `KbIndex::zfc_cardinal_graph`.
+    Const(usize),
+    /// Non-standard symbol (rare synthetic KB fallback).
+    Other(String),
+}
+
 /// Incremental multi-space cardinal order graph.
 ///
 /// Transitive reachability is tracked in a dense `u8` matrix (`0 = none`, `1 = ≤`, `2 = <`)
@@ -112,12 +167,40 @@ pub struct CardinalGraph {
     before: Vec<Vec<usize>>,
     after: Vec<Vec<usize>>,
     unequals: Vec<(usize, usize, CardReason)>,
+    /// Fast O(1) lookup of standard `CardKey::Func(sid, CARD_FUNCS[fi])` node IDs (`usize::MAX` if absent).
+    space_funcs: Vec<[usize; 16]>,
+    /// Node IDs of `CardKey::Max` / `CardKey::Min` nodes so `close_powers_and_unequals` skips scanning all nodes.
+    max_min_nodes: Vec<usize>,
+    /// Pre-interned standard constant node IDs (populated by `seed_constants`).
+    id_zero: usize,
+    id_aleph0: usize,
+    id_aleph1: usize,
+    id_aleph2: usize,
+    id_c: usize,
+    id_succ_c: usize,
+    id_power_one: usize,
+    id_power: usize,
+    id_double_power_one: usize,
+    id_double_power: usize,
 }
 
 const STANDARD_NS: &str = "TopologyByExample.Cardinals.Standard.";
 const CHAR_NS: &str = "TopologyByExample.CardinalCharacteristics.";
 
 impl CardinalGraph {
+    pub fn new_zfc() -> Self {
+        let empty = HashSet::new();
+        Self::new(&empty)
+    }
+
+    pub fn from_zfc_template(template: &Self, axioms: &HashSet<String>) -> Self {
+        let mut g = template.clone();
+        if !axioms.is_empty() {
+            let _ = g.apply_axiom_edges(axioms);
+        }
+        g
+    }
+
     pub fn new(axioms: &HashSet<String>) -> Self {
         let mut g = Self {
             nodes: Vec::new(),
@@ -127,9 +210,65 @@ impl CardinalGraph {
             before: Vec::new(),
             after: Vec::new(),
             unequals: Vec::new(),
+            space_funcs: Vec::new(),
+            max_min_nodes: Vec::new(),
+            id_zero: 0,
+            id_aleph0: 0,
+            id_aleph1: 0,
+            id_aleph2: 0,
+            id_c: 0,
+            id_succ_c: 0,
+            id_power_one: 0,
+            id_power: 0,
+            id_double_power_one: 0,
+            id_double_power: 0,
         };
         g.seed_constants(axioms);
         g
+    }
+
+    /// Look up an already-interned constant node ID by name (for compiling `CardSym`).
+    pub fn lookup_const(&self, sym: &str) -> Option<usize> {
+        let key = if sym == "zero" {
+            CardKey::Nat(0)
+        } else if sym == "one" {
+            CardKey::Nat(1)
+        } else if let Ok(n) = sym.parse::<u64>() {
+            CardKey::Nat(n)
+        } else {
+            CardKey::Const(sym.to_string())
+        };
+        self.index.get(&key).copied()
+    }
+
+    #[inline]
+    pub fn resolve_sym(&mut self, sid: usize, sym: &CardSym) -> usize {
+        match sym {
+            CardSym::Const(id) => *id,
+            CardSym::Func(fi) => {
+                if let Some(row) = self.space_funcs.get(sid) {
+                    let id = row[*fi as usize];
+                    if id != usize::MAX {
+                        return id;
+                    }
+                }
+                self.intern(CardKey::Func(sid, CARD_FUNCS[*fi as usize].to_string()))
+            }
+            CardSym::Other(s) => self.intern_space_symbol(sid, s),
+        }
+    }
+
+    #[inline]
+    pub fn lookup_sym(&self, sid: usize, sym: &CardSym) -> Option<usize> {
+        match sym {
+            CardSym::Const(id) => Some(*id),
+            CardSym::Func(fi) => self
+                .space_funcs
+                .get(sid)
+                .map(|row| row[*fi as usize])
+                .filter(|&id| id != usize::MAX),
+            CardSym::Other(s) => self.lookup_const(s),
+        }
     }
 
     pub fn intern(&mut self, key: CardKey) -> usize {
@@ -150,6 +289,16 @@ impl CardinalGraph {
             return id;
         }
         let id = self.nodes.len();
+        if let CardKey::Func(sid, ref fname) = key {
+            if let Some(fi) = card_func_id(fname) {
+                if sid >= self.space_funcs.len() {
+                    self.space_funcs.resize(sid + 1, [usize::MAX; 16]);
+                }
+                self.space_funcs[sid][fi as usize] = id;
+            }
+        } else if matches!(key, CardKey::Max(_, _) | CardKey::Min(_, _)) {
+            self.max_min_nodes.push(id);
+        }
         self.nodes.push(key.clone());
         self.index.insert(key.clone(), id);
         for row in &mut self.reach {
@@ -470,6 +619,18 @@ impl CardinalGraph {
                 },
             );
         }
+
+        // Cache pre-interned constant node IDs for O(1) access in closure & registration.
+        self.id_zero = self.intern(CardKey::Nat(0));
+        self.id_aleph0 = self.intern(CardKey::Const("aleph0".to_string()));
+        self.id_aleph1 = self.intern(CardKey::Const("aleph1".to_string()));
+        self.id_aleph2 = self.intern(CardKey::Const("aleph2".to_string()));
+        self.id_c = self.intern(CardKey::Const("c".to_string()));
+        self.id_succ_c = self.intern(CardKey::Const("succC".to_string()));
+        self.id_power_one = self.intern(CardKey::Const("powerOne".to_string()));
+        self.id_power = self.intern(CardKey::Const("power".to_string()));
+        self.id_double_power_one = self.intern(CardKey::Const("doublePowerOne".to_string()));
+        self.id_double_power = self.intern(CardKey::Const("doublePower".to_string()));
 
         // Axiom-induced cardinal relations.
         let _ = self.apply_axiom_edges(axioms);
@@ -841,67 +1002,73 @@ impl CardinalGraph {
     pub fn close_powers_and_unequals(&mut self) -> Result<bool, CardConflict> {
         let mut any_changed = false;
         let power_pairs = [
-            ("aleph0", "c"),
-            ("aleph1", "powerOne"),
-            ("c", "power"),
-            ("powerOne", "doublePowerOne"),
-            ("power", "doublePower"),
+            (self.id_aleph0, self.id_c, "aleph0"),
+            (self.id_aleph1, self.id_power_one, "aleph1"),
+            (self.id_c, self.id_power, "c"),
+            (self.id_power_one, self.id_double_power_one, "powerOne"),
+            (self.id_power, self.id_double_power, "power"),
         ];
+        let succs = [
+            (self.id_aleph0, self.id_aleph1, "aleph0", "aleph1"),
+            (self.id_aleph1, self.id_aleph2, "aleph1", "aleph2"),
+            (self.id_c, self.id_succ_c, "c", "succC"),
+        ];
+        let one = self.id_aleph1;
+        let zero = self.id_aleph0;
+        let mut scratch: Vec<usize> = Vec::new();
         loop {
             let mut changed = false;
-            let unequals = self.unequals.clone();
-            for (a, b, reason) in unequals {
-                if self.is_equal(a, b) {
-                    let mut steps = self.path_steps(a, b).unwrap_or_default();
-                    steps.extend(self.path_steps(b, a).unwrap_or_default());
-                    steps.push(reason);
-                    return Err(CardConflict {
-                        summary: format!(
-                            "{} = {} contradicts {} != {}",
-                            self.display_node(a),
-                            self.display_node(b),
-                            self.display_node(a),
-                            self.display_node(b)
-                        ),
-                        steps,
-                    });
-                }
-                if self.is_le(a, b) && !self.is_lt(a, b) {
-                    if self.add_edge(
-                        a,
-                        b,
-                        true,
-                        CardReason::NeqUpgrade {
-                            desc: format!("{} ≤ {} and ≠ gives <", self.display_node(a), self.display_node(b)),
-                        },
-                    )? {
-                        changed = true;
+            if !self.unequals.is_empty() {
+                let unequals = self.unequals.clone();
+                for (a, b, reason) in unequals {
+                    if self.is_equal(a, b) {
+                        let mut steps = self.path_steps(a, b).unwrap_or_default();
+                        steps.extend(self.path_steps(b, a).unwrap_or_default());
+                        steps.push(reason);
+                        return Err(CardConflict {
+                            summary: format!(
+                                "{} = {} contradicts {} != {}",
+                                self.display_node(a),
+                                self.display_node(b),
+                                self.display_node(a),
+                                self.display_node(b)
+                            ),
+                            steps,
+                        });
                     }
-                } else if self.is_le(b, a) && !self.is_lt(b, a) {
-                    if self.add_edge(
-                        b,
-                        a,
-                        true,
-                        CardReason::NeqUpgrade {
-                            desc: format!("{} ≤ {} and ≠ gives <", self.display_node(b), self.display_node(a)),
-                        },
-                    )? {
-                        changed = true;
+                    if self.is_le(a, b) && !self.is_lt(a, b) {
+                        if self.add_edge(
+                            a,
+                            b,
+                            true,
+                            CardReason::NeqUpgrade {
+                                desc: format!("{} ≤ {} and ≠ gives <", self.display_node(a), self.display_node(b)),
+                            },
+                        )? {
+                            changed = true;
+                        }
+                    } else if self.is_le(b, a) && !self.is_lt(b, a) {
+                        if self.add_edge(
+                            b,
+                            a,
+                            true,
+                            CardReason::NeqUpgrade {
+                                desc: format!("{} ≤ {} and ≠ gives <", self.display_node(b), self.display_node(a)),
+                            },
+                        )? {
+                            changed = true;
+                        }
                     }
                 }
             }
 
             // Monotonicity of 2^x over known power pairs
-            for (a1, p1) in power_pairs {
-                for (a2, p2) in power_pairs {
-                    if a1 == a2 {
+            for &(u1, v1, a1) in &power_pairs {
+                for &(u2, v2, a2) in &power_pairs {
+                    if u1 == u2 {
                         continue;
                     }
-                    let u1 = self.intern(CardKey::Const(a1.to_string()));
-                    let u2 = self.intern(CardKey::Const(a2.to_string()));
-                    if self.is_le(u1, u2) {
-                        let v1 = self.intern(CardKey::Const(p1.to_string()));
-                        let v2 = self.intern(CardKey::Const(p2.to_string()));
+                    if self.is_le(u1, u2) && !self.is_le(v1, v2) {
                         if self.add_edge(
                             v1,
                             v2,
@@ -919,53 +1086,57 @@ impl CardinalGraph {
 
             // A strict upper bound by the first uncountable cardinal gives
             // the countable bound used by the weight and density bridges.
-            let one = self.intern(CardKey::Const("aleph1".to_string()));
-            let zero = self.intern(CardKey::Const("aleph0".to_string()));
-            for x in self.before[one].clone() {
+            scratch.clear();
+            for &x in &self.before[one] {
                 if self.is_lt(x, one) && !self.is_le(x, zero) {
-                    changed |= self.add_edge(x, zero, false, CardReason::Arithmetic {
-                        desc: format!("{} < ℵ₁ implies {} ≤ ℵ₀", self.display_node(x), self.display_node(x)),
-                        lean: "Cardinal.lt_aleph_one_iff".to_string(),
-                    })?;
+                    scratch.push(x);
                 }
+            }
+            for &x in &scratch {
+                changed |= self.add_edge(x, zero, false, CardReason::Arithmetic {
+                    desc: format!("{} < ℵ₁ implies {} ≤ ℵ₀", self.display_node(x), self.display_node(x)),
+                    lean: "Cardinal.lt_aleph_one_iff".to_string(),
+                })?;
             }
 
             // Successor law: if x < y then x⁺ ≤ y (for fixed successors)
-            let succs = [
-                ("aleph0", "aleph1"),
-                ("aleph1", "aleph2"),
-                ("c", "succC"),
-            ];
-            for (a, s) in succs {
-                let na = self.intern(CardKey::Const(a.to_string()));
-                let ns = self.intern(CardKey::Const(s.to_string()));
-                let after_a: Vec<usize> = self.after[na].clone();
-                for y in after_a {
+            for &(na, ns, a, s) in &succs {
+                scratch.clear();
+                for &y in &self.after[na] {
                     if y != ns && self.is_lt(na, y) && !self.is_le(ns, y) {
-                        if self.add_edge(
-                            ns,
-                            y,
-                            false,
-                            CardReason::Arithmetic {
-                                desc: format!("{a} < {} ⇒ {s} ≤ {}", self.display_node(y), self.display_node(y)),
-                                lean: "Order.succ_le_of_lt".to_string(),
-                            },
-                        )? {
-                            changed = true;
-                        }
+                        scratch.push(y);
+                    }
+                }
+                for &y in &scratch {
+                    if self.add_edge(
+                        ns,
+                        y,
+                        false,
+                        CardReason::Arithmetic {
+                            desc: format!("{a} < {} ⇒ {s} ≤ {}", self.display_node(y), self.display_node(y)),
+                            lean: "Order.succ_le_of_lt".to_string(),
+                        },
+                    )? {
+                        changed = true;
                     }
                 }
             }
 
             // Universal properties of `max` and `min`:
             // `a ≤ c ∧ b ≤ c ⇒ max(a, b) ≤ c` and `c ≤ a ∧ c ≤ b ⇒ c ≤ min(a, b)`.
-            let n_nodes = self.nodes.len();
-            for m in 0..n_nodes {
-                match self.nodes[m] {
-                    CardKey::Max(a, b) => {
-                        let after_a: Vec<usize> = self.after[a].clone();
-                        for c in after_a {
-                            if c != m && self.is_le(b, c) && !self.is_le(m, c) {
+            if !self.max_min_nodes.is_empty() {
+                let mm_len = self.max_min_nodes.len();
+                for idx in 0..mm_len {
+                    let m = self.max_min_nodes[idx];
+                    match self.nodes[m] {
+                        CardKey::Max(a, b) => {
+                            scratch.clear();
+                            for &c in &self.after[a] {
+                                if c != m && self.is_le(b, c) && !self.is_le(m, c) {
+                                    scratch.push(c);
+                                }
+                            }
+                            for &c in &scratch {
                                 if self.add_edge(
                                     m,
                                     c,
@@ -983,11 +1154,14 @@ impl CardinalGraph {
                                 }
                             }
                         }
-                    }
-                    CardKey::Min(a, b) => {
-                        let before_a: Vec<usize> = self.before[a].clone();
-                        for c in before_a {
-                            if c != m && self.is_le(c, b) && !self.is_le(c, m) {
+                        CardKey::Min(a, b) => {
+                            scratch.clear();
+                            for &c in &self.before[a] {
+                                if c != m && self.is_le(c, b) && !self.is_le(c, m) {
+                                    scratch.push(c);
+                                }
+                            }
+                            for &c in &scratch {
                                 if self.add_edge(
                                     c,
                                     m,
@@ -1005,8 +1179,8 @@ impl CardinalGraph {
                                 }
                             }
                         }
+                        _ => {}
                     }
-                    _ => {}
                 }
             }
 
@@ -1213,6 +1387,122 @@ impl CardinalGraph {
         } else {
             self.intern(CardKey::Const(sym.to_string()))
         }
+    }
+
+    /// Apply all KB cardinal rules (`RULES`) whose property guards and weak-inequality `needs` hold on `sid`,
+    /// plus `aleph0 < card => card = size`, using bitset property membership and pre-compiled symbols.
+    pub fn propagate_space_rules_bits(
+        &mut self,
+        sid: usize,
+        kb: &KbIndex,
+        known_true_bits: &[u64],
+    ) -> Result<bool, CardConflict> {
+        #[inline]
+        fn has_bit(bits: &[u64], pi: usize) -> bool {
+            (bits[pi / 64] >> (pi % 64)) & 1 != 0
+        }
+        let mut any = false;
+        let is_t1 = kb.prop_t1.is_some_and(|pi| has_bit(known_true_bits, pi));
+        let a0 = self.id_aleph0;
+        let card = self.resolve_sym(sid, &CardSym::Func(1));
+        let size = self.resolve_sym(sid, &CardSym::Func(0));
+        loop {
+            let mut changed = false;
+            for (ri, cr) in kb.compiled_cardinal_rules.iter().enumerate() {
+                if !cr.valid || (cr.needs_t1 && !is_t1) {
+                    continue;
+                }
+                if !cr.guard_pis.iter().all(|&pi| has_bit(known_true_bits, pi)) {
+                    continue;
+                }
+                let nl = self.resolve_sym(sid, &cr.left);
+                let nr = self.resolve_sym(sid, &cr.right);
+                if self.is_le(nl, nr) {
+                    continue;
+                }
+                let needs_ok = cr.needs.iter().all(|(a, b)| {
+                    let Some(na) = self.lookup_sym(sid, a) else {
+                        return false;
+                    };
+                    let Some(nb) = self.lookup_sym(sid, b) else {
+                        return false;
+                    };
+                    self.is_le(na, nb)
+                });
+                if !needs_ok {
+                    continue;
+                }
+                let rule = &kb.kb.cardinal_rules[ri];
+                if self.add_edge(
+                    nl,
+                    nr,
+                    false,
+                    CardReason::GeneralRule {
+                        space_id: sid,
+                        lean: rule.lean.clone(),
+                        guards: rule.guards.clone(),
+                        desc: format!("{} ≤ {}", rule.left, rule.right),
+                    },
+                )? {
+                    changed = true;
+                }
+            }
+            // If ℵ₀ < card(sid), then card(sid) ≤ size(sid).
+            if self.is_lt(a0, card) && !self.is_le(card, size) {
+                if self.add_edge(
+                    card,
+                    size,
+                    false,
+                    CardReason::UncountableCardEqSize { space_id: sid },
+                )? {
+                    changed = true;
+                }
+            }
+            if self.close_powers_and_unequals()? {
+                changed = true;
+            }
+            if !changed {
+                break;
+            }
+            any = true;
+        }
+        Ok(any)
+    }
+
+    /// Infer binary properties on `sid` implied by the current cardinal graph via `BRIDGES`
+    /// using bitset property membership and pre-compiled symbols.
+    /// Returns `(bridge_idx, prop_idx, val)`.
+    pub fn implied_bridges_bits(
+        &self,
+        sid: usize,
+        kb: &KbIndex,
+        known_true_bits: &[u64],
+    ) -> Vec<(usize, usize, bool)> {
+        #[inline]
+        fn has_bit(bits: &[u64], pi: usize) -> bool {
+            (bits[pi / 64] >> (pi % 64)) & 1 != 0
+        }
+        let mut out = Vec::new();
+        for (bi, cb) in kb.compiled_cardinal_bridges.iter().enumerate() {
+            let Some(prop_pi) = cb.prop_pi else { continue };
+            if let Some(dom_pi) = cb.domain_pi {
+                if !has_bit(known_true_bits, dom_pi) {
+                    continue;
+                }
+            } else if cb.has_unknown_domain {
+                continue;
+            }
+            let (Some(nl), Some(nr)) = (
+                self.lookup_sym(sid, &cb.left),
+                self.lookup_sym(sid, &cb.right),
+            ) else {
+                continue;
+            };
+            if let Some(val) = self.check_cmp(nl, cb.op, nr) {
+                out.push((bi, prop_pi, val));
+            }
+        }
+        out
     }
 
     /// Apply all KB cardinal rules (`RULES`) whose property guards and weak-inequality `needs` hold on `sid`,

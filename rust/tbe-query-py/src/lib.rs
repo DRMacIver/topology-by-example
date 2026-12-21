@@ -301,16 +301,26 @@ impl PyEngine {
     }
 }
 
+/// Compute the irredundant prefix of `clauses` (sorted by `(len, clause)`), omitting any
+/// clause already implied by earlier retained clauses (`profile_clauses.irredundant_prefix`).
+#[pyfunction]
+fn irredundant_prefix(py: Python<'_>, clauses: Vec<Vec<i32>>) -> Vec<Vec<i32>> {
+    py.detach(|| tbe_query_core::sat::SatSolver::irredundant_prefix(clauses))
+}
+
 #[pymodule]
 fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<PyEngine>()?;
+    m.add_function(wrap_pyfunction!(irredundant_prefix, m)?)?;
     m.add_class::<kernels::PyClauseSet>()?;
     m.add_class::<theory::PyTheoryTable>()?;
     m.add_class::<theory::PyGrounding>()?;
     m.add_class::<theory::PyPresent>()?;
     m.add_class::<theory::PyRowResult>()?;
+    m.add_class::<theory::PyQuietClauses>()?;
     m.add_function(wrap_pyfunction!(grid::row_cells, m)?)?;
     m.add_function(wrap_pyfunction!(grid::fact_closure, m)?)?;
+    m.add_function(wrap_pyfunction!(grid::compute_facts, m)?)?;
     m.add_function(wrap_pyfunction!(theory::derive_rows, m)?)?;
     m.add_class::<cardinals::PyCardinalCalculus>()?;
     m.add_class::<cardinals::PyCardinalClosure>()?;
@@ -324,12 +334,59 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<kernels::PyLeanHighlighter>()?;
     m.add_class::<kernels::PyNotation>()?;
     m.add_function(wrap_pyfunction!(kernels::yaml_subset, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::read_yaml_dir, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::load_solutions_dir, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::parse_catalogue_json_bytes, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::parse_lean_def_bodies, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::extract_catalogue_bodies, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::copy_tree, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::copy_files, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::shift_clauses, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::front_matter_tree, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::front_matter_tree_with_dirs, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::python_space, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::python_spaces_all, m)?)?;
     m.add_class::<kernels::PyProjector>()?;
+    m.add_class::<kernels::PyModelCounter>()?;
+    m.add_function(wrap_pyfunction!(kernels::count_models, m)?)?;
     m.add_class::<kernels::PyUnitPropagator>()?;
     m.add_class::<kernels::PyRewriteTrie>()?;
+    m.add_function(wrap_pyfunction!(kernels::kb_complete, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::todd_coxeter, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::transitive_reps, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::poset_dismantle, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::poset_propagate, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::poset_aut_group, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::poset_find_first_aut, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::poset_euler, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::boundary_rank_and_torsion, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::simplices_reduced_homology, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::poset_reduced_homology, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::poset_reduced_homology_adj, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::unions_candidates, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::unions_pair_gains_closed, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::lazy_cover_round, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::poset_is_rigid, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::poset_decoration_flags, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::poset_refinement, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::poset_upper_sets, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::random_transitive_reps, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::simplify_presentation, m)?)?;
+    m.add_class::<kernels::PyDistinctSumIndex>()?;
+    m.add_function(wrap_pyfunction!(kernels::count_finite_sums, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::lp_feasible, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::scan_lean_dir_imports, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::sieve_cube, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::compact_closure, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::scan_reference_index_files, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::check_reference_index_jsonl, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::compile_frontier_closure, m)?)?;
+    m.add_class::<kernels::PyFrontierProgram>()?;
+    m.add_class::<kernels::PySatSolver>()?;
+    m.add_function(wrap_pyfunction!(kernels::check_conditional_exclusions, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::match_row_bitsets, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::lean_decl_hrefs, m)?)?;
+    m.add_class::<kernels::PyBitsetFrontier>()?;
     m.add_function(wrap_pyfunction!(kernels::mathematical_json, m)?)?;
     m.add_class::<kernels::PySink>()?;
     m.add_function(wrap_pyfunction!(kernels::near_rows, m)?)?;
@@ -338,21 +395,44 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kernels::stat_fingerprint, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::tree_digests, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::reader_page_findings, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::check_pages_contain_terms, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::site_facts_listed, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::site_references_inspect, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::site_family_facts_listed, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::site_family_references_inspect, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::index_lean_modules, m)?)?;
+    m.add_class::<kernels::PyLeanLibrary>()?;
+    m.add_function(wrap_pyfunction!(kernels::parse_lean_module, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::parse_lean_files, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::parse_lean_library, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::load_lean_library, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::scan_lean_headers, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::plan_ci_waves, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::sim_ci_4cpu, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::pack_ci_wave, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::topo_order_ci, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::wave_records_ci, m)?)?;
     m.add_class::<kbdata::PyLeanIndex>()?;
     m.add_function(wrap_pyfunction!(kbdata::grid_rows, m)?)?;
     m.add_function(wrap_pyfunction!(kbdata::kb_row_props, m)?)?;
     m.add_function(wrap_pyfunction!(kbdata::json_dumps, m)?)?;
+    m.add_function(wrap_pyfunction!(kbdata::json_sha256, m)?)?;
+    m.add_function(wrap_pyfunction!(kbdata::json_dumps_fingerprinted, m)?)?;
     m.add_class::<site::PyLeanPages>()?;
+    m.add_class::<site::PyCataloguePages>()?;
+    m.add_class::<site::PyTheoremPages>()?;
+    m.add_class::<site::PySpacePages>()?;
     m.add_class::<site::PyPageRenderer>()?;
     m.add_class::<site_cells::PyCellTable>()?;
     m.add_class::<site_cells::PyCellMarkup>()?;
     m.add_class::<site_cells::PyExampleTable>()?;
     m.add_function(wrap_pyfunction!(site::extract_math, m)?)?;
     m.add_function(wrap_pyfunction!(links::content_links, m)?)?;
+    m.add_function(wrap_pyfunction!(links::content_citation_keys, m)?)?;
     m.add_function(wrap_pyfunction!(site::body_html, m)?)?;
     m.add_class::<site::PyNotationText>()?;
     m.add_function(wrap_pyfunction!(site_check::check_links_threads, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::blake3_hex, m)?)?;
     m.add("KB_VERSION", tbe_query_core::KB_VERSION)?;
     Ok(())
 }

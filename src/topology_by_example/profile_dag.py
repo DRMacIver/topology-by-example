@@ -58,8 +58,22 @@ from .modelcount import count_models as _fallback_count_models
 
 try:  # the Rust unit propagation of ``OperatorEngine.evaluate_edge_literals``
     from ._query import UnitPropagator as _NATIVE_UNIT
+    from ._query import shift_clauses as _NATIVE_SHIFT_CLAUSES
 except ImportError:  # no extension, or one built before the kernel
     _NATIVE_UNIT = None
+    _NATIVE_SHIFT_CLAUSES = None
+
+try:
+    from ._query import ModelCounter as _NATIVE_MODEL_COUNTER
+except ImportError:
+    _NATIVE_MODEL_COUNTER = None
+
+try:
+    from ._query import SatSolver as _NATIVE_SAT
+    from ._query import check_conditional_exclusions as _NATIVE_COND_EXCL
+except ImportError:
+    _NATIVE_SAT = None
+    _NATIVE_COND_EXCL = None
 
 try:
     import pyganak as _pyganak
@@ -149,21 +163,44 @@ def profile_family_counts(c: Content, target_props: Sequence[str]) -> dict[str, 
     return results
 
 
+_FAMILY_WITNESS_CACHE: dict[int, tuple[ProfileFamily, dict[str, tuple[int, bool]], dict[str | None, list[tuple[str, int]]]]] = {}
+
+
 def family_witness(family: ProfileFamily, requested: Mapping[str, bool],
                    assume: str | None = None) -> tuple[str, ...] | None:
     """Return the proved inputs for an exact or partial request, or None if unavailable."""
-    if not requested.keys() <= dict(family.initial).keys():
-        return None
-    keep, change = set(), set()
-    for i, (pid, initial) in enumerate(family.initial, 1):
-        if pid in requested:
-            (keep if requested[pid] == initial else change).add(i)
+    fid = id(family)
+    cached = _FAMILY_WITNESS_CACHE.get(fid)
+    if cached is None or cached[0] is not family:
+        if len(_FAMILY_WITNESS_CACHE) >= 256:
+            _FAMILY_WITNESS_CACHE.clear()
+        prop_info = {pid: (1 << i, initial) for i, (pid, initial) in enumerate(family.initial, 1)}
+        cached = _FAMILY_WITNESS_CACHE[fid] = (family, prop_info, {})
+    _, prop_info, active_cache = cached
+    keep = 0
+    change = 0
+    for pid, val in requested.items():
+        info = prop_info.get(pid)
+        if info is None:
+            return None
+        bit, initial = info
+        if val == initial:
+            keep |= bit
+        else:
+            change |= bit
     # The largest permitted union covers the request iff any union does.
+    active = active_cache.get(assume)
+    if active is None:
+        active = active_cache[assume] = [
+            (g.lean, sum(1 << b for b in g.changes)) for g in family.active(assume)
+        ]
     selected = []
-    for g in family.active(assume):
-        if keep.isdisjoint(g.changes) and not change.isdisjoint(g.changes):
-            selected.append(g.lean)
-            change.difference_update(g.changes)
+    for lean, gmask in active:
+        if not (keep & gmask) and (change & gmask):
+            selected.append(lean)
+            change &= ~gmask
+            if not change:
+                break
     return None if change else tuple(selected)
 
 
@@ -181,6 +218,26 @@ class TheoryCNF:
     zfc_clauses: tuple[Clause, ...]
     #: Mapping from each conditional axiom tuple (e.g. ``('ch',)``) to its extra clauses.
     conditional_clauses: Mapping[tuple[str, ...], tuple[Clause, ...]]
+    _native_zfc_counter: Any = field(default=None, init=False, repr=False, compare=False)
+    _native_zfc_sat: Any = field(default=None, init=False, repr=False, compare=False)
+
+    def _get_native_zfc_counter(self):
+        if _NATIVE_MODEL_COUNTER is None:
+            return None
+        cnt = self._native_zfc_counter
+        if cnt is None:
+            cnt = _NATIVE_MODEL_COUNTER(self.nvars, [list(c) for c in self.zfc_clauses])
+            object.__setattr__(self, "_native_zfc_counter", cnt)
+        return cnt
+
+    def _get_native_zfc_sat(self):
+        if _NATIVE_SAT is None:
+            return None
+        sat = self._native_zfc_sat
+        if sat is None:
+            sat = _NATIVE_SAT([list(c) for c in self.zfc_clauses])
+            object.__setattr__(self, "_native_zfc_sat", sat)
+        return sat
 
     @property
     def nvars(self) -> int:
@@ -205,8 +262,14 @@ class TheoryCNF:
         ambient: Iterable[str] = (),
         extra_clauses: Sequence[Clause] = (),
     ) -> tuple[int, str]:
-        clauses = list(self.zfc_clauses) + self.ambient_units(ambient) + list(extra_clauses)
         proj = None if target_props is None else [self.var[p] for p in target_props]
+        if _pyganak is None:
+            cnt = self._get_native_zfc_counter()
+            if cnt is not None:
+                extra = [list(c) for c in self.ambient_units(ambient)] + [list(c) for c in extra_clauses]
+                n, _, _, _ = cnt.count(extra, proj, self.nvars)
+                return int(n), "modelcount"
+        clauses = list(self.zfc_clauses) + self.ambient_units(ambient) + list(extra_clauses)
         return exact_model_count(self.nvars, clauses, proj)
 
     def count_all_conditional_union(
@@ -264,21 +327,31 @@ class TheoryCNF:
                 excluded: set[ProfileBits] = set()
                 if rows and allowed_map:
                     amb_units = self.ambient_units(ambient)
-                    base_with_extra = list(self.zfc_clauses) + amb_units + list(extra_clauses)
-                    for extra_cls in allowed_map.values():
-                        with Solver(
-                            name="g4",
-                            bootstrap_with=[list(cl) for cl in (*base_with_extra, *extra_cls)],
-                        ) as solver:
-                            for bits in rows:
-                                if bits in excluded:
-                                    continue
-                                assumps = [
-                                    proj[i] if ((bits >> i) & 1) else -proj[i]
-                                    for i in range(len(proj))
-                                ]
-                                if not solver.solve(assumptions=assumps):
-                                    excluded.add(bits)
+                    base_extra = [*amb_units, *extra_clauses]
+                    if _NATIVE_COND_EXCL is not None:
+                        nb = max(1, (len(proj) + 7) // 8)
+                        row_bytes = [bits.to_bytes(nb, "little") for bits in rows]
+                        ctx_list = [list(extra_cls) for extra_cls in allowed_map.values()]
+                        bad_indices = _NATIVE_COND_EXCL(
+                            list(self.zfc_clauses), base_extra, ctx_list, proj, row_bytes
+                        )
+                        excluded = {rows[i] for i in bad_indices}
+                    else:
+                        base_with_extra = list(self.zfc_clauses) + base_extra
+                        for extra_cls in allowed_map.values():
+                            with Solver(
+                                name="g4",
+                                bootstrap_with=[list(cl) for cl in (*base_with_extra, *extra_cls)],
+                            ) as solver:
+                                for bits in rows:
+                                    if bits in excluded:
+                                        continue
+                                    assumps = [
+                                        proj[i] if ((bits >> i) & 1) else -proj[i]
+                                        for i in range(len(proj))
+                                    ]
+                                    if not solver.solve(assumptions=assumps):
+                                        excluded.add(bits)
                 return len(rows) - len(excluded), "exact-enum"
 
         # A pure auxiliary can be set to satisfy all its occurrences. Recompute
@@ -353,6 +426,13 @@ class TheoryCNF:
         ``target_props[i]``.
         """
         t_vars = [self.var[p] for p in target_props]
+        base_sat = self._get_native_zfc_sat()
+        if base_sat is not None and len(t_vars) <= 64 and hasattr(base_sat, "enumerate_projected_u64"):
+            s = base_sat.clone_solver()
+            extra = [list(c) for c in self.ambient_units(ambient)] + [list(c) for c in extra_clauses]
+            if extra:
+                s.add_clauses(extra)
+            return s.enumerate_projected_u64(t_vars, limit)
         clauses = list(self.zfc_clauses) + self.ambient_units(ambient) + list(extra_clauses)
         profiles: list[ProfileBits] = []
         truncated = False
@@ -381,6 +461,12 @@ class TheoryCNF:
 def extract_theory_cnf(c: Content, *, include_induced: bool = True,
                        include_reuse: bool = True) -> TheoryCNF:
     """Build :class:`TheoryCNF` from all Lean-verified implications in ``c``."""
+    cacheable = isinstance(c, Content)
+    cache_key = ("_theory_cnf", include_induced, include_reuse, len(c.properties), len(c.theorems))
+    if cacheable:
+        cached = c.__dict__.get(cache_key)
+        if cached is not None:
+            return cached
     all_props = tuple(sorted(c.properties.keys()))
     var = {p: i + 1 for i, p in enumerate(all_props)}
 
@@ -423,10 +509,24 @@ def extract_theory_cnf(c: Content, *, include_induced: bool = True,
             if cp not in var:
                 continue
             lits.append(lit(cp, cval))
-        s = set(lits)
-        if not s or any(-x in s for x in s):
+        nl = len(lits)
+        if nl == 2:
+            a, b = lits
+            if a == -b:
+                continue
+            if a == b:
+                cl: Clause = (a,)
+            else:
+                cl = (a, b) if abs(a) < abs(b) else (b, a)
+        elif nl == 1:
+            cl = (lits[0],)
+        elif nl == 0:
             continue
-        cl = tuple(sorted(s, key=abs))
+        else:
+            s = set(lits)
+            if any(-x in s for x in s):
+                continue
+            cl = tuple(sorted(s, key=abs))
         if t.axioms:
             ctx = tuple(sorted(t.axioms))
             cond_sets[ctx].add(cl)
@@ -440,11 +540,15 @@ def extract_theory_cnf(c: Content, *, include_induced: bool = True,
         conditional_clauses={ctx: tuple(sorted(cls)) for ctx, cls in sorted(cond_sets.items())},
     )
     if not include_reuse:
+        if cacheable:
+            c.__dict__[cache_key] = theory
         return theory
     from .content import CONTENT_DIR
     from .profile_clauses import by_cases, checked_clauses, operator_exclusions
 
     if c.root.resolve() != CONTENT_DIR.resolve():
+        if cacheable:
+            c.__dict__[cache_key] = theory
         return theory
     # Both input and output satisfy the independently checked clauses. Keep
     # the operator queries themselves out of the theory used to verify them.
@@ -452,7 +556,10 @@ def extract_theory_cnf(c: Content, *, include_induced: bool = True,
     premises = replace(theory, zfc_clauses=tuple(sorted(zfc_set)))
     extra = set(operator_exclusions(c, premises))
     extra.update(by_cases(c, theory, "ch"))
-    return replace(theory, zfc_clauses=tuple(sorted(zfc_set | extra)))
+    out = replace(theory, zfc_clauses=tuple(sorted(zfc_set | extra)))
+    if cacheable:
+        c.__dict__[cache_key] = out
+    return out
 
 
 def decode_profile(bits: ProfileBits, props: Sequence[str]) -> dict[str, bool]:
@@ -482,7 +589,7 @@ class CompiledOperator:
     arity: int
     n_props: int
     #: Base CNF combining ZFC theory on arg(s) and result plus all ZFC transfer clauses.
-    clauses: tuple[Clause, ...]
+    _clauses: tuple[Clause, ...] | None = None
     arg1_offset: int = 0
     arg2_offset: int | None = None
     result_offset: int = 0
@@ -490,6 +597,13 @@ class CompiledOperator:
     #: the clauses among them that the theory about the arguments and the result does not hold
     #: (the transfer clauses), in order
     own_clauses: tuple[Clause, ...] = ()
+    _theory_clauses: list[Clause] = field(default_factory=list, repr=False)
+
+    @property
+    def clauses(self) -> tuple[Clause, ...]:
+        if self._clauses is None:
+            self._clauses = tuple(self._theory_clauses) + self.own_clauses
+        return self._clauses
 
     def var_for(self, target: str, prop_var: int) -> int:
         if target == "arg1":
@@ -504,6 +618,9 @@ class CompiledOperator:
     def lit_for(self, target: str, prop_var: int, value: bool) -> int:
         v = self.var_for(target, prop_var)
         return v if value else -v
+
+
+_THEORY_COPIES_CACHE: dict[tuple[int, int, int], tuple[tuple[Clause, ...], frozenset[Clause], list[Clause]]] = {}
 
 
 class OperatorEngine:
@@ -522,6 +639,7 @@ class OperatorEngine:
         #: the solvers of :func:`verify_symbolic_reduction` and their clauses, by its canonical
         #: operator, ambient and properties (the solvers themselves under ``"solvers"``)
         self._reduction_solvers: dict[tuple, dict[str, Any]] = {}
+        self._shift_cache: dict[tuple[int, int], list[Clause]] = {}
         self._compile_all(only)
 
     def close(self) -> None:
@@ -531,8 +649,10 @@ class OperatorEngine:
         self._propagators.clear()
         for held in self._reduction_solvers.values():
             for s in held["solvers"].values():
-                s.delete()
+                if hasattr(s, "delete"):
+                    s.delete()
         self._reduction_solvers.clear()
+        self._shift_cache.clear()
 
     def __enter__(self) -> OperatorEngine:
         return self
@@ -554,12 +674,46 @@ class OperatorEngine:
         def theory_at(arity: int) -> tuple[frozenset[Clause], list[Clause]]:
             held = theory_copies.get(arity)
             if held is None:
-                copies = {
-                    tuple((l + offset if l > 0 else l - offset) for l in cl)
-                    for offset in ((0, n, 2 * n) if arity == 2 else (0, n))
-                    for cl in self.theory.zfc_clauses
-                }
-                held = theory_copies[arity] = (frozenset(copies), sorted(copies))
+                zfc = self.theory.zfc_clauses
+                ckey = (id(zfc), n, arity)
+                cached = _THEORY_COPIES_CACHE.get(ckey)
+                if cached is not None and cached[0] is zfc:
+                    held = theory_copies[arity] = (cached[1], cached[2])
+                else:
+                    # `zfc` is already deduplicated, and the variable blocks [1..n], [n+1..2n],
+                    # [2n+1..3n] are pairwise disjoint, so shifted copies never collide and
+                    # need no 75k-element set/sort.
+                    zfc_set = frozenset(zfc)
+                    if _NATIVE_SHIFT_CLAUSES is not None:
+                        s_list = _NATIVE_SHIFT_CLAUSES(zfc, n, 2 if arity == 2 else 1)
+                    else:
+                        s_list = list(zfc)
+                        s_extend = s_list.extend
+                        offsets = (n, 2 * n) if arity == 2 else (n,)
+                        for offset in offsets:
+                            shifted: list[Clause] = []
+                            s_add = shifted.append
+                            for cl in zfc:
+                                k = len(cl)
+                                if k == 2:
+                                    a, b = cl
+                                    s_add((a + offset if a > 0 else a - offset,
+                                           b + offset if b > 0 else b - offset))
+                                elif k == 3:
+                                    a, b, c_ = cl
+                                    s_add((a + offset if a > 0 else a - offset,
+                                           b + offset if b > 0 else b - offset,
+                                           c_ + offset if c_ > 0 else c_ - offset))
+                                elif k == 1:
+                                    a = cl[0]
+                                    s_add((a + offset if a > 0 else a - offset,))
+                                else:
+                                    s_add(tuple(l + offset if l > 0 else l - offset for l in cl))
+                            s_extend(shifted)
+                    if len(_THEORY_COPIES_CACHE) > 8:
+                        _THEORY_COPIES_CACHE.clear()
+                    _THEORY_COPIES_CACHE[ckey] = (zfc, zfc_set, s_list)
+                    held = theory_copies[arity] = (zfc_set, s_list)
             return held
 
         for op_id, op in sorted(self.content.operators.items()):
@@ -650,7 +804,19 @@ class OperatorEngine:
                         s = set(rc)
                         if s and not any(-x in s for x in s):
                             cl = tuple(sorted(s, key=abs))
-                            if cl not in theory_set:
+                            # Check whether `cl` lies wholly in one variable block and is already in `zfc`.
+                            block = (abs(cl[0]) - 1) // n
+                            if block == 0:
+                                in_theory = all(abs(x) <= n for x in cl) and cl in theory_set
+                            else:
+                                lo = block * n
+                                hi = lo + n
+                                if all(lo < abs(x) <= hi for x in cl):
+                                    unshifted = tuple(x - lo if x > 0 else x + lo for x in cl)
+                                    in_theory = unshifted in theory_set
+                                else:
+                                    in_theory = False
+                            if not in_theory:
                                 clauses.add(cl)
 
             if used:
@@ -658,20 +824,32 @@ class OperatorEngine:
                     operator_id=op_id,
                     arity=arity,
                     n_props=n,
-                    # (two sorted runs: the sort merges them)
-                    clauses=tuple(sorted(theory_sorted + sorted(clauses))),
+                    _clauses=None,
                     own_clauses=tuple(sorted(clauses)),
+                    _theory_clauses=theory_sorted,
                     arg1_offset=arg1_off,
                     arg2_offset=arg2_off,
                     result_offset=res_off,
                     theorem_count=used,
                 )
 
-    def _solver(self, op_id: str) -> Solver:
+    def _theory_solver(self, arity: int) -> Any:
+        solvers = self.__dict__.setdefault("_theory_solvers", {})
+        s = solvers.get(arity)
+        if s is None:
+            s = solvers[arity] = _NATIVE_SAT([list(cl) for cl in self._theory_copies[arity]])
+        return s
+
+    def _solver(self, op_id: str) -> Any:
         s = self._solvers.get(op_id)
         if s is None:
             op = self.operators[op_id]
-            s = Solver(name="g4", bootstrap_with=op.clauses)
+            if _NATIVE_SAT is not None:
+                s = self._theory_solver(op.arity).clone_solver()
+                if op.own_clauses:
+                    s.add_clauses([list(cl) for cl in op.own_clauses])
+            else:
+                s = Solver(name="g4", bootstrap_with=op.clauses)
             self._solvers[op_id] = s
         return s
 
@@ -715,8 +893,8 @@ class OperatorEngine:
             return None
         if _NATIVE_UNIT is not None and op_id not in self._solvers:
             op = self.operators[op_id]
-            propagator, selector = self._propagator(op.arity)
-            return propagator.edge_bits((selector[op_id],), assumps, op.result_offset, *plan)
+            propagator, op_given = self._propagator(op.arity)
+            return propagator.edge_bits(op_given[op_id], assumps, op.result_offset, *plan)
         return self._edge_literals_reference(op_id, assumps, plan)
 
     def evaluate_edge_literals_each(
@@ -733,25 +911,91 @@ class OperatorEngine:
             return [None] * len(each)
         if _NATIVE_UNIT is not None and op_id not in self._solvers:
             op = self.operators[op_id]
-            propagator, selector = self._propagator(op.arity)
+            propagator, op_given = self._propagator(op.arity)
             return propagator.edge_bits_each(
-                (selector[op_id],), shared, each, op.result_offset, *plan
+                op_given[op_id], shared, each, op.result_offset, *plan
             )
         return [self._edge_literals_reference(op_id, shared + lits, plan) for lits in each]
 
-    def _propagator(self, arity: int) -> tuple[Any, dict[str, int]]:
-        """The Rust unit propagator (``_query.UnitPropagator``) for the operators of ``arity``,
-        and the variable selecting each of them.
+    def evaluate_edge_literals_matrix_unique(
+        self,
+        op_id: str,
+        shared_list: Sequence[list[int]],
+        each: Sequence[list[int]],
+        plan: tuple[tuple[int, ...], tuple[int, ...]] | None,
+    ) -> list[ProfileBits]:
+        """Parallel matrix evaluation over ``shared_list x each``, returning unique hits."""
+        if plan is None or not shared_list or not each:
+            return []
+        if _NATIVE_UNIT is not None and op_id not in self._solvers:
+            op = self.operators[op_id]
+            propagator, op_given = self._propagator(op.arity)
+            return propagator.edge_bits_matrix_unique(
+                op_given[op_id], shared_list, each, op.result_offset, *plan
+            )
+        found: set[ProfileBits] = set()
+        for shared in shared_list:
+            for img in self.evaluate_edge_literals_each(op_id, shared, each, plan):
+                if img is not None:
+                    found.add(img)
+        return sorted(found)
 
-        The clauses of an operator are the theory about its arguments and its result, the same
-        forty thousand or so for every operator of an arity, and a few hundred transfer clauses
-        of its own. One clause set holds the theory once and every operator's own clauses, each
-        with one more literal: the negation of a variable of its operator, beyond the variables
-        of the properties. With that variable *given*, the propagation is that of the operator's
-        clauses alone (the other operators' own clauses can only set their variables false), and
-        the propagator leaves out what it gives, as a solver leaves out what its clauses give on
-        their own. So the memory read is the same from one operator to the next, where a solver
-        for each made every propagation start cold."""
+    def evaluate_edge_literals_ops_unique(
+        self,
+        op_ids: Sequence[str],
+        each: Sequence[list[int]],
+        plan: tuple[tuple[int, ...], tuple[int, ...]] | None,
+    ) -> list[ProfileBits]:
+        """Parallel evaluation across multiple same-arity operators × ``each``, returning unique hits."""
+        if plan is None or not op_ids or not each:
+            return []
+        if _NATIVE_UNIT is not None:
+            native_ops = [op_id for op_id in op_ids if op_id not in self._solvers]
+            fallback_ops = [op_id for op_id in op_ids if op_id in self._solvers]
+            if native_ops:
+                arity = self.operators[native_ops[0]].arity
+                offset = self.operators[native_ops[0]].result_offset
+                propagator, op_given = self._propagator(arity)
+                if hasattr(propagator, "edge_bits_multi_given_unique"):
+                    givens = [op_given[op_id] for op_id in native_ops]
+                    found_list = propagator.edge_bits_multi_given_unique(givens, each, offset, *plan)
+                    if not fallback_ops:
+                        return found_list
+                    found = set(found_list)
+                    for op_id in fallback_ops:
+                        for img in self.evaluate_edge_literals_each(op_id, [], each, plan):
+                            if img is not None:
+                                found.add(img)
+                    return sorted(found)
+        found = set()
+        for op_id in op_ids:
+            for img in self.evaluate_edge_literals_each(op_id, [], each, plan):
+                if img is not None:
+                    found.add(img)
+        return sorted(found)
+
+    def evaluate_edge_literals_matrix_indexed(
+        self,
+        op_id: str,
+        shared_list: Sequence[list[int]],
+        each: Sequence[list[int]],
+        plan: tuple[tuple[int, ...], tuple[int, ...]] | None,
+    ) -> list[list[ProfileBits | None]]:
+        """Parallel matrix evaluation over ``shared_list x each``, returning indexed rows."""
+        if plan is None or not shared_list or not each:
+            return [[None] * len(each) for _ in shared_list]
+        if _NATIVE_UNIT is not None and op_id not in self._solvers:
+            op = self.operators[op_id]
+            propagator, op_given = self._propagator(op.arity)
+            fn = getattr(propagator, "edge_bits_matrix_indexed", None)
+            if fn is not None:
+                return fn(op_given[op_id], shared_list, each, op.result_offset, *plan)
+        return [self.evaluate_edge_literals_each(op_id, shared, each, plan) for shared in shared_list]
+
+    def _propagator(self, arity: int) -> tuple[Any, dict[str, tuple[int, ...]]]:
+        """The Rust unit propagator (``_query.UnitPropagator``) for the operators of ``arity``,
+        and the assumption tuple selecting each of them (turning all other operators' selectors
+        off so their guarded clauses are satisfied at level 1)."""
         held = self._propagators.get(arity)
         if held is None:
             top = (3 if arity == 2 else 2) * self.theory.nvars
@@ -762,7 +1006,11 @@ class OperatorEngine:
                     top += 1
                     selector[op_id] = top
                     clauses.extend((*cl, -top) for cl in op.own_clauses)
-            held = self._propagators[arity] = (_NATIVE_UNIT(clauses), selector)
+            op_given = {
+                op_id: (sel, *(-v for k, v in selector.items() if k != op_id))
+                for op_id, sel in selector.items()
+            }
+            held = self._propagators[arity] = (_NATIVE_UNIT(clauses), op_given)
         return held
 
     def _edge_literals_reference(
@@ -812,17 +1060,62 @@ class OperatorEngine:
         propagation (and optionally exact SAT backbone checks).
         """
         op = self.operators[op_id]
-        solver = self._solver(op_id)
         assumps = self.arg_literals(arg1_vals, op.arg1_offset)
         if arg2_vals is not None:
             assert op.arg2_offset is not None
             assumps += self.arg_literals(arg2_vals, op.arg2_offset)
 
+        if not full_sat_backbone and _NATIVE_UNIT is not None and op_id not in self._solvers:
+            prop, op_given = self._propagator(op.arity)
+            # Base unit clauses of zfc_clauses (if any) are omitted from UnitPropagator.propagate;
+            # compute them lazily once per theory.
+            base_units = self.theory.__dict__.get("_zfc_unit_lits")
+            if base_units is None:
+                base_units = tuple(cl[0] for cl in self.theory.zfc_clauses if len(cl) == 1)
+                self.theory.__dict__["_zfc_unit_lits"] = base_units
+            ok, prop_lits = prop.propagate([*op_given[op_id], *assumps])
+            if not ok:
+                return None
+            res_off = op.result_offset
+            n = op.n_props
+            forced: dict[str, bool] = {}
+            all_props = self.theory.all_props
+            top = res_off + n
+            for l in base_units:
+                if l > 0:
+                    forced[all_props[l - 1]] = True
+                else:
+                    forced[all_props[-l - 1]] = False
+            for l in prop_lits:
+                if l > res_off:
+                    if l <= top:
+                        forced[all_props[l - res_off - 1]] = True
+                elif l < -res_off and l >= -top:
+                    forced[all_props[-l - res_off - 1]] = False
+            if check_props is not None:
+                allowed = set(check_props)
+                return {p: v for p, v in forced.items() if p in allowed}
+            return forced
+
+        solver = self._solver(op_id)
+        res_off = op.result_offset
+        if full_sat_backbone and hasattr(solver, "forced_literals"):
+            var = self.theory.var
+            all_props = self.theory.all_props
+            targets = all_props if check_props is None else check_props
+            probe_vars = [res_off + var[p] for p in targets]
+            res = solver.forced_literals(assumps, probe_vars)
+            if res is None:
+                return None
+            return {
+                all_props[(l if l > 0 else -l) - res_off - 1]: (l > 0)
+                for l in res
+            }
+
         ok, prop_lits = solver.propagate(assumptions=assumps)
         if not ok:
             return None
 
-        res_off = op.result_offset
         n = op.n_props
         forced: dict[str, bool] = {}
         all_props = self.theory.all_props
@@ -839,18 +1132,31 @@ class OperatorEngine:
             # First ensure satisfiability under assumptions
             if not solver.solve(assumptions=assumps):
                 return None
+            model = solver.get_model()
+            var = self.theory.var
+            mlen = len(model)
+            # Every unforced target property already has one satisfiable sign in `model`,
+            # so only its negation needs testing and each SAT counter-model eliminates ~half
+            # of the remaining candidates (reducing ~600 SAT calls to ~15).
+            rest_lits: set[int] = set()
+            lit_to_prop: dict[int, str] = {}
             for p in targets:
                 if p in forced:
                     continue
-                rv = op.var_for("result", self.theory.var[p])
-                can_true = solver.solve(assumptions=assumps + [rv])
-                can_false = solver.solve(assumptions=assumps + [-rv])
-                if not can_true and not can_false:
-                    return None
-                if can_true and not can_false:
-                    forced[p] = True
-                elif can_false and not can_true:
-                    forced[p] = False
+                rv = res_off + var[p]
+                if rv > mlen:
+                    continue
+                mlit = model[rv - 1]
+                rest_lits.add(mlit)
+                lit_to_prop[mlit] = p
+            known = list(assumps)
+            while rest_lits:
+                lit = rest_lits.pop()
+                if solver.solve(assumptions=known + [-lit]):
+                    rest_lits.intersection_update(solver.get_model())
+                else:
+                    known.append(lit)
+                    forced[lit_to_prop[lit]] = lit > 0
 
         if check_props is not None:
             return {p: forced[p] for p in check_props if p in forced}
@@ -1199,7 +1505,17 @@ class SymbolicReduction:
 
 
 def _shift_clauses(clauses: Sequence[Clause], offset: int) -> list[Clause]:
-    return [tuple((l + offset if l > 0 else l - offset) for l in cl) for cl in clauses]
+    return [tuple([l + offset if l > 0 else l - offset for l in cl]) for cl in clauses]
+
+
+def _shift_clauses_cached(engine: OperatorEngine, clauses: Sequence[Clause], offset: int) -> list[Clause]:
+    key = (id(clauses), offset)
+    hit = engine._shift_cache.get(key)
+    if hit is not None:
+        return hit
+    out = _shift_clauses(clauses, offset)
+    engine._shift_cache[key] = out
+    return out
 
 
 def _unary_transfer_clauses(
@@ -1207,25 +1523,30 @@ def _unary_transfer_clauses(
     op_id: str,
     arg_offset: int,
     res_offset: int,
+    *,
+    own_only: bool = False,
 ) -> list[Clause]:
-    """Extract only the transfer clauses of unary ``op_id`` mapped to ``(arg_offset, res_offset)``."""
+    """Extract the clauses of unary ``op_id`` mapped to ``(arg_offset, res_offset)``.
+
+    When ``own_only`` is true, only the operator's non-theory transfer clauses
+    (``op.own_clauses``) are shifted — skipping the two full ZFC theory copies
+    that callers already include once in their shared solver base.
+    """
     op = engine.operators[op_id]
     if op.arity != 1:
         raise ValueError(f"Expected unary operator, got {op_id} (arity={op.arity})")
+    src = op.own_clauses if own_only else op.clauses
     n = op.n_props
     if res_offset - arg_offset == n:  # the same shift of the argument and of the result
-        return list(op.clauses) if arg_offset == 0 else _shift_clauses(op.clauses, arg_offset)
+        return list(src) if arg_offset == 0 else _shift_clauses_cached(engine, src, arg_offset)
     out: list[Clause] = []
-    for cl in op.clauses:
-        mapped: list[int] = []
-        for l in cl:
-            av = abs(l)
-            sgn = 1 if l > 0 else -1
-            if av <= n:
-                mapped.append(sgn * (arg_offset + av))
-            else:
-                mapped.append(sgn * (res_offset + (av - n)))
-        out.append(tuple(mapped))
+    for cl in src:
+        out.append(tuple([
+            (arg_offset + l if l > 0 else -(arg_offset - l))
+            if -n <= l <= n
+            else (res_offset + (l - n) if l > 0 else -(res_offset + (-l - n)))
+            for l in cl
+        ]))
     return out
 
 
@@ -1260,24 +1581,52 @@ def verify_symbolic_reduction(
     # clauses are held once, the clauses peculiar to an inverse operator carry the negation of
     # a selector variable of that operator, and each call assumes its own operator's selector
     # (and the negations of the others, so that their clauses are satisfied at once).
+    #
+    # Variable layout (k = len(target_props)):
+    #   1..6n          : 6 copies of the theory (X1, Q1, Y1, X2, Q2, Y2)
+    #   6n+1, 6n+2     : tie_q, tie_f (6-copy agreement selectors)
+    #   6n+3           : any_rt  (s3 gate: ⋁ d_rt[i], where d_rt[i] -> (vx_i != vy_i))
+    #   6n+4           : any_inv (s6 gate: ⋁ d_inv[i], where d_inv[i] -> (y1_i != y2_i))
+    #   6n+5           : any_fwd (s6 gate: ⋁ d_fwd[i], where d_fwd[i] -> (q1_i != q2_i))
+    #   6n+6 .. +3k-1  : d_rt[0..k-1], d_inv[0..k-1], d_fwd[0..k-1]
+    #   6n+6+3k ..     : per-inverse-operator selectors
+    # One-directional indicators `d -> (a != b)` (only the 2 clauses `(-a, -b, -d)` and `(a, b, -d)`)
+    # let us assume `-d` for already-found mismatches without constraining `a == b`!
+    k = len(target_props)
+    tie_q, tie_f = 6 * n + 1, 6 * n + 2
+    any_rt, any_inv, any_fwd = 6 * n + 3, 6 * n + 4, 6 * n + 5
+    d_rt_base = 6 * n + 6
+    d_inv_base = d_rt_base + k
+    d_fwd_base = d_inv_base + k
+    sel_base = d_fwd_base + k
+
     key = (canonical_op, tuple(ambient), tuple(target_props))
     state = engine._reduction_solvers.get(key)
     if state is None:
-        # 3-copy CNF: copy 0 = X (0), copy 1 = Q = F(X) (n), copy 2 = Y = G(Q) (2n)
-        # (each operator's clauses hold the theory of its argument and of its result, so the
-        # copies of the theory about X and about Q come more than once: kept once)
-        common = list(dict.fromkeys([
-            *th.zfc_clauses, *amb_units,
-            *_unary_transfer_clauses(engine, canonical_op, 0, n),
-            *_shift_clauses(th.zfc_clauses, 2 * n),
-        ]))
+        # 3-copy CNF: copy 0 = X (0), copy 1 = Q = F(X) (n), copy 2 = Y = G(Q) (2n).
+        # The three shifted copies of `th.zfc_clauses` use pairwise-disjoint variable blocks,
+        # and `canonical_op.own_clauses` contains only clauses not already in copies 0/1.
+        canon_own = _unary_transfer_clauses(engine, canonical_op, 0, n, own_only=True)
+        zfc_01 = engine._theory_copies.get(1)
+        if zfc_01 is None:
+            zfc_01 = [*th.zfc_clauses, *_shift_clauses_cached(engine, th.zfc_clauses, n)]
+        common: list[Clause] = [
+            *zfc_01,
+            *_shift_clauses_cached(engine, th.zfc_clauses, 2 * n),
+            *amb_units,
+            *canon_own,
+        ]
+        t_vars = tuple(th.var[p] for p in target_props)
         state = engine._reduction_solvers[key] = {
-            "common": common, "common_set": frozenset(common), "selectors": {}, "extra": {}, "solvers": {},
+            "common": common,
+            "t_vars": t_vars,
+            "selectors": {},
+            "extra": {},
+            "solvers": {},
         }
     solvers: dict[str, Solver] = state["solvers"]
     selectors: dict[str, int] = state["selectors"]
-    # the selector variables of the two ways of tying the copies of a 6-copy solver together
-    tie_q, tie_f = 6 * n + 1, 6 * n + 2
+    t_vars: tuple[int, ...] = state["t_vars"]
 
     def guarded(op: str, doubled: bool) -> list[Clause]:
         """The clauses of the inverse operator ``op`` that the common part does not hold,
@@ -1286,16 +1635,16 @@ def verify_symbolic_reduction(
         guard_lit = -selectors[op]
         out = [(*cl, guard_lit) for cl in extra]
         if doubled:
-            out.extend((*cl, guard_lit) for cl in _shift_clauses(extra, 3 * n))
+            out.extend((*cl, guard_lit) for cl in _shift_clauses_cached(engine, extra, 3 * n))
         return out
 
     if inverse_op not in selectors:
-        common_set = state["common_set"]
-        state["extra"][inverse_op] = [
-            cl for cl in dict.fromkeys(_unary_transfer_clauses(engine, inverse_op, n, 2 * n))
-            if cl not in common_set
-        ]
-        selectors[inverse_op] = 6 * n + 3 + len(selectors)
+        # `common` already holds all ZFC clauses on copies 1 (n) and 2 (2n), so only
+        # `inverse_op.own_clauses` shifted to (n, 2n) are new.
+        state["extra"][inverse_op] = _unary_transfer_clauses(
+            engine, inverse_op, n, 2 * n, own_only=True
+        )
+        selectors[inverse_op] = sel_base + len(selectors)
         for name, held in solvers.items():
             held.append_formula(guarded(inverse_op, name == "s6"))
     select = [selectors[inverse_op], *(-v for op, v in selectors.items() if op != inverse_op)]
@@ -1307,16 +1656,45 @@ def verify_symbolic_reduction(
         s = solvers.get(name)
         if s is None:
             clauses: list[Clause] = list(state["common"])
-            if name == "s6":
-                clauses.extend(_shift_clauses(state["common"], 3 * n))
+            if name == "s3":
+                if k:
+                    disj = [-any_rt]
+                    for i, vx in enumerate(t_vars):
+                        vy = vx + 2 * n
+                        d = d_rt_base + i
+                        clauses.append((-vx, -vy, -d))
+                        clauses.append((vx, vy, -d))
+                        disj.append(d)
+                    clauses.append(tuple(disj))
+            else:
+                clauses.extend(_shift_clauses_cached(engine, state["common"], 3 * n))
                 for tie, tied in ((tie_q, n), (tie_f, 0)):
-                    for p in target_props:
-                        a, b = th.var[p] + tied, th.var[p] + tied + 3 * n
+                    for v in t_vars:
+                        a, b = v + tied, v + tied + 3 * n
                         clauses.append((-a, b, -tie))
                         clauses.append((-b, a, -tie))
+                if k:
+                    disj_inv = [-any_inv]
+                    disj_fwd = [-any_fwd]
+                    for i, v in enumerate(t_vars):
+                        y1, y2 = v + 2 * n, v + 5 * n
+                        di = d_inv_base + i
+                        clauses.append((-y1, -y2, -di))
+                        clauses.append((y1, y2, -di))
+                        disj_inv.append(di)
+                        q1, q2 = v + n, v + 4 * n
+                        df = d_fwd_base + i
+                        clauses.append((-q1, -q2, -df))
+                        clauses.append((q1, q2, -df))
+                        disj_fwd.append(df)
+                    clauses.append(tuple(disj_inv))
+                    clauses.append(tuple(disj_fwd))
             for op in selectors:
                 clauses.extend(guarded(op, name == "s6"))
-            s = solvers[name] = Solver(name="g4", bootstrap_with=clauses)
+            if _NATIVE_SAT is not None:
+                s = solvers[name] = _NATIVE_SAT([list(cl) for cl in clauses])
+            else:
+                s = solvers[name] = Solver(name="g4", bootstrap_with=clauses)
         return s
 
     guard_3 = [*select, *guard_3]
@@ -1325,46 +1703,52 @@ def verify_symbolic_reduction(
     s3 = solver("s3")
     # Must be non-vacuously satisfiable (otherwise guard is empty, still trivially sound but useless)
     # Check 1a: guard(X) implies ¬canonical_lit(X)
-    if s3.solve(assumptions=[*guard_3, canon_l]):
+    if s3.solve(assumptions=[*guard_3, -any_rt, canon_l]):
         return False, ["<guard_overlaps_canonical>"], False
     # Check 1b: guard(X) implies canonical_lit(Q)
     q_canon_l = (abs(canon_l) + n) * (1 if canon_l > 0 else -1)
-    if s3.solve(assumptions=[*guard_3, -q_canon_l]):
+    if s3.solve(assumptions=[*guard_3, -any_rt, -q_canon_l]):
         return False, ["<canonical_op_misses_canonical_lit>"], False
     # Check 1c: ambient(Y) must also hold on Y = G(Q)
     for (al,) in amb_units:
         y_al = (abs(al) + 2 * n) * (1 if al > 0 else -1)
-        if s3.solve(assumptions=[*guard_3, -y_al]):
+        if s3.solve(assumptions=[*guard_3, -any_rt, -y_al]):
             return False, ["<ambient_not_preserved>"], False
 
-    # Check 2: exact round-trip identity on ALL target_props
-    mismatches: list[str] = []
-    for p in target_props:
-        vx = th.var[p]
-        vy = vx + 2 * n
-        if s3.solve(assumptions=[*guard_3, vx, -vy]) or s3.solve(assumptions=[*guard_3, -vx, vy]):
-            mismatches.append(p)
-    if mismatches:
-        return False, mismatches, False
+    # Check 2: exact round-trip identity on ALL target_props.
+    # Harvest all mismatching target_props from each SAT model while disabling their
+    # one-directional indicator `-d_rt[i]` (which leaves `vx_i, vy_i` unconstrained).
+    if k:
+        found_idx: set[int] = set()
+        assumps_rt = [*guard_3, any_rt]
+        while s3.solve(assumptions=assumps_rt):
+            model = s3.get_model()
+            assert model is not None
+            added = False
+            for i, vx in enumerate(t_vars):
+                if i not in found_idx and (model[vx - 1] > 0) != (model[vx + 2 * n - 1] > 0):
+                    found_idx.add(i)
+                    assumps_rt.append(-(d_rt_base + i))
+                    added = True
+            if not added:
+                break
+        if found_idx:
+            return False, [target_props[i] for i in sorted(found_idx)], False
 
     # Check 3: inverse-determinism on target_props over Q = F(X)
     # Two copies (X1, Q1, Y1) at offsets (0, n, 2n) and (X2, Q2, Y2) at offsets (3n, 4n, 5n)
     # constrained so Q1 and Q2 agree on all target_props -> Y1 and Y2 must agree on all target_props!
     s6 = solver("s6")
-    for p in target_props:
-        y1 = th.var[p] + 2 * n
-        y2 = th.var[p] + 5 * n
-        if s6.solve(assumptions=[*guard_6q, y1, -y2]) or s6.solve(assumptions=[*guard_6q, -y1, y2]):
-            return False, [f"<inv_nondet:{p}>"], False
+    if k and s6.solve(assumptions=[*guard_6q, any_inv, -any_fwd]):
+        model = s6.get_model()
+        assert model is not None
+        for i, v in enumerate(t_vars):
+            if (model[v + 2 * n - 1] > 0) != (model[v + 5 * n - 1] > 0):
+                return False, [f"<inv_nondet:{target_props[i]}>"], False
+        return False, [f"<inv_nondet:{target_props[0]}>"], False
 
     # Optional bonus check: is forward map F also deterministic on target_props (literal 1-to-1 SCC)?
-    det_fwd = True
-    for p in target_props:
-        q1 = th.var[p] + n
-        q2 = th.var[p] + 4 * n
-        if s6.solve(assumptions=[*guard_6f, q1, -q2]) or s6.solve(assumptions=[*guard_6f, -q1, q2]):
-            det_fwd = False
-            break
+    det_fwd = not (k and s6.solve(assumptions=[*guard_6f, -any_inv, any_fwd]))
 
     return True, [], det_fwd
 
@@ -1493,10 +1877,18 @@ def discover_symbolic_reductions(
                     held = engine._reduction_solvers.setdefault(("<guard>", tuple(ambient)), {"solvers": {}})
                     sg = held["solvers"].get("sg")
                     if sg is None:
-                        sg = held["solvers"]["sg"] = Solver(
-                            name="g4",
-                            bootstrap_with=[*th.zfc_clauses, *th.ambient_units(ambient)],
-                        )
+                        base_sat = th._get_native_zfc_sat()
+                        if base_sat is not None:
+                            sg = base_sat.clone_solver()
+                            amb_u = [list(cl) for cl in th.ambient_units(ambient)]
+                            if amb_u:
+                                sg.add_clauses(amb_u)
+                            held["solvers"]["sg"] = sg
+                        else:
+                            sg = held["solvers"]["sg"] = Solver(
+                                name="g4",
+                                bootstrap_with=[*th.zfc_clauses, *th.ambient_units(ambient)],
+                            )
                     if not sg.solve(assumptions=[th.lit(p, v) for p, v in g_tuple]):
                         return None
                 return SymbolicReduction(
@@ -2427,8 +2819,10 @@ SpaceRowCache = list[tuple[str, bool, dict[str, bool]]]
 
 def precompute_space_rows(c: Content) -> SpaceRowCache:
     """Compute ``(space_id, is_zfc, values_dict)`` once for every space in ``c``."""
+    from .content import prefetch_space_rows
     from .profile_seeds import named_rows
 
+    prefetch_space_rows(c, c.spaces)
     return list(named_rows(c))
 
 
@@ -2501,12 +2895,8 @@ def _close_witnesses_on_slice(
     # (each row's assumption literals are made once and shared by every operator applied to it)
     plan = engine.slice_plan(target_props, ambient)
     n = engine.theory.nvars
-    for _sid, vals in dedup_full:
-        lits = engine.arg_literals(vals)
-        for op_id in unary_ops:
-            img = engine.evaluate_edge_literals(op_id, lits, plan)
-            if img is not None:
-                witnessed.add(img)
+    dedup_lits = [engine.arg_literals(vals) for _sid, vals in dedup_full]
+    witnessed.update(engine.evaluate_edge_literals_ops_unique(unary_ops, dedup_lits, plan))
 
     # Now iteratively close within the ambient slice
     frontier = set(witnessed)
@@ -2518,11 +2908,9 @@ def _close_witnesses_on_slice(
             engine.arg_literals({**amb_vals, **decode_profile(bits, target_props)})
             for bits in frontier_list
         ]
-        for l1 in frontier_lits:
-            for op_id in unary_ops:
-                img = engine.evaluate_edge_literals(op_id, l1, plan)
-                if img is not None and img not in witnessed:
-                    new_found.add(img)
+        for img in engine.evaluate_edge_literals_ops_unique(unary_ops, frontier_lits, plan):
+            if img not in witnessed:
+                new_found.add(img)
         # Binary operators: frontier x (capped witnessed pool merged with anchor seeds)
         bin_rows: list[dict[str, bool]] = [
             {**amb_vals, **decode_profile(b2, target_props)}
@@ -2534,10 +2922,9 @@ def _close_witnesses_on_slice(
         # (each second argument with every frontier row: its propagation, often of a full
         # row, is then done once for them all)
         for op_id in binary_ops:
-            for l2 in bin_lits:
-                for img in engine.evaluate_edge_literals_each(op_id, l2, frontier_lits, plan):
-                    if img is not None and img not in witnessed:
-                        new_found.add(img)
+            for img in engine.evaluate_edge_literals_matrix_unique(op_id, bin_lits, frontier_lits, plan):
+                if img not in witnessed:
+                    new_found.add(img)
         if not new_found:
             break
         witnessed |= new_found
@@ -2559,6 +2946,13 @@ def _check_conditional_exclusions(
     t_vars = [theory.var[p] for p in target_props]
     amb_units = theory.ambient_units(ambient)
 
+    if _NATIVE_COND_EXCL is not None:
+        nb = max(1, (len(t_vars) + 7) // 8)
+        row_bytes = [bits.to_bytes(nb, "little") for bits in rows]
+        ctx_list = [list(extra_cls) for extra_cls in theory.conditional_clauses.values()]
+        bad_indices = _NATIVE_COND_EXCL(list(theory.zfc_clauses), amb_units, ctx_list, t_vars, row_bytes)
+        return {rows[i] for i in bad_indices}
+
     for _ctx, extra_cls in theory.conditional_clauses.items():
         clauses = list(theory.zfc_clauses) + amb_units + list(extra_cls)
         with Solver(name="g4", bootstrap_with=[list(c) for c in clauses]) as solver:
@@ -2578,11 +2972,14 @@ def _collect_study_witness_bits(
 ) -> tuple[set[ProfileBits], set[ProfileBits]]:
     """Return independently replayed unconditional and guarded witness sets."""
     from . import compact_profiles
-    from .content import CONTENT_DIR
+    from .content import CONTENT_DIR, prefetch_space_rows
+    from .catalogue_recipes import solution_ids, substitute
     from .sparse_studies import (
-        check_witness, conditional_witnesses, load_witnesses_config, solution_catalogue, word,
+        check_witness, conditional_witnesses, load_witnesses_config,
+        prefetch_recipes, solution_catalogue, word,
     )
 
+    prefetch_space_rows(c, c.spaces)
     unconditional, conditional = set(), set()
     for sl in c.slices.values():
         if tuple(sl.properties) != tuple(target_props) or set(sl.ambient) != set(ambient):
@@ -2591,14 +2988,19 @@ def _collect_study_witness_bits(
             continue
         config = sl.sparse.manifest or load_witnesses_config(sl.sparse.path, sl.properties)
         catalogue = solution_catalogue(c, config["witnesses"])
+        checked = prefetch_recipes(
+            c,
+            [(w["recipe"], ()) for w in config["witnesses"] if not solution_ids(w["recipe"])]
+            + [(e.recipe, e.axioms) for e in sl.sparse.conditional_recipes],
+        )
         for witness in config["witnesses"]:
-            check_witness(c, sl, witness, catalogue=catalogue)
+            check_witness(c, sl, witness, checked=checked, catalogue=catalogue)
             unconditional.add(word(witness["pattern"]))
         if (sl.id == compact_profiles.STUDY and sl.sparse.manifest
                 and c.root.resolve() == CONTENT_DIR.resolve()):
             unconditional.update(compact_profiles.construction_words(
                 sl.sparse.candidates, set(sl.sparse.witnesses)))
-        conditional.update(conditional_witnesses(c, sl))
+        conditional.update(conditional_witnesses(c, sl, checked=checked))
     return unconditional, conditional - unconditional
 
 
@@ -2706,31 +3108,61 @@ def build_profile_dag(
         edges: dict[tuple[int, int], EdgeProvenance] = {}
         edge_by_op: Counter[str] = Counter()
 
-        for i, bits in enumerate(unresolved_rows):
-            row_vals = {**amb_vals, **decode_profile(bits, t_props)}
-            # 1. Unary operators
+        if not full_sat_backbone:
+            plan = eng.slice_plan(t_props, amb)
+            nvars = eng.theory.nvars
+            unresolved_lits = [
+                eng.arg_literals({**amb_vals, **decode_profile(bits, t_props)})
+                for bits in unresolved_rows
+            ]
+            # 1. Unary operators (batched across all unresolved rows)
             for op_id in unary_ops:
-                img = eng.evaluate_edge_on_slice(
-                    op_id, row_vals, t_props, amb, full_sat_backbone=full_sat_backbone
-                )
-                if img is not None and img in idx_of:
-                    j = idx_of[img]
-                    if j != i and j not in adj[i]:
-                        adj[i].add(j)
-                        edges[(i, j)] = EdgeProvenance(operator=op_id)
-                        edge_by_op[op_id] += 1
-            # 2. Binary operator sections G(-, S)
+                for i, img in enumerate(eng.evaluate_edge_literals_each(op_id, [], unresolved_lits, plan)):
+                    if img is not None and img in idx_of:
+                        j = idx_of[img]
+                        if j != i and j not in adj[i]:
+                            adj[i].add(j)
+                            edges[(i, j)] = EdgeProvenance(operator=op_id)
+                            edge_by_op[op_id] += 1
+            # 2. Binary operator sections G(-, S) (batched across all fixed anchors S)
+            section_lits = [(sid, eng.arg_literals(svals, nvars)) for sid, svals in section_spaces]
+            s_lits_only = [s_lits for _, s_lits in section_lits]
             for op_id in binary_ops:
-                for sid, svals in section_spaces:
+                matrix = eng.evaluate_edge_literals_matrix_indexed(op_id, s_lits_only, unresolved_lits, plan)
+                for (sid, _), imgs in zip(section_lits, matrix):
+                    for i, img in enumerate(imgs):
+                        if img is not None and img in idx_of:
+                            j = idx_of[img]
+                            if j != i and j not in adj[i]:
+                                adj[i].add(j)
+                                edges[(i, j)] = EdgeProvenance(operator=op_id, fixed_space=sid)
+                                edge_by_op[f"{op_id}(-, S)"] += 1
+        else:
+            for i, bits in enumerate(unresolved_rows):
+                row_vals = {**amb_vals, **decode_profile(bits, t_props)}
+                # 1. Unary operators
+                for op_id in unary_ops:
                     img = eng.evaluate_edge_on_slice(
-                        op_id, row_vals, t_props, amb, arg2_vals=svals, full_sat_backbone=full_sat_backbone
+                        op_id, row_vals, t_props, amb, full_sat_backbone=full_sat_backbone
                     )
                     if img is not None and img in idx_of:
                         j = idx_of[img]
                         if j != i and j not in adj[i]:
                             adj[i].add(j)
-                            edges[(i, j)] = EdgeProvenance(operator=op_id, fixed_space=sid)
-                            edge_by_op[f"{op_id}(-, S)"] += 1
+                            edges[(i, j)] = EdgeProvenance(operator=op_id)
+                            edge_by_op[op_id] += 1
+                # 2. Binary operator sections G(-, S)
+                for op_id in binary_ops:
+                    for sid, svals in section_spaces:
+                        img = eng.evaluate_edge_on_slice(
+                            op_id, row_vals, t_props, amb, arg2_vals=svals, full_sat_backbone=full_sat_backbone
+                        )
+                        if img is not None and img in idx_of:
+                            j = idx_of[img]
+                            if j != i and j not in adj[i]:
+                                adj[i].add(j)
+                                edges[(i, j)] = EdgeProvenance(operator=op_id, fixed_space=sid)
+                                edge_by_op[f"{op_id}(-, S)"] += 1
 
         nodes = list(range(len(unresolved_rows)))
         sccs, _node_to_scc, dag_out, dag_in = condense_dag(nodes, adj)

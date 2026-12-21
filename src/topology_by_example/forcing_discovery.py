@@ -979,13 +979,109 @@ _COMPILED_AXIOM_RES: dict[str, tuple[re.Pattern[str], ...]] = {
     for a in FORCING_AXIOMS
 }
 
-_COMPILED_MISSING_MODEL_RES: tuple[tuple[str, str, tuple[re.Pattern[str], ...]], ...] = tuple(
-    (
-        mid,
-        desc,
-        tuple(re.compile(p) for p in pats),
-    )
-    for mid, desc, pats in MISSING_MODEL_PATTERNS
+
+def _combine_patterns(patterns: Sequence[str], *, case_sensitive_keys: bool = True) -> re.Pattern[str]:
+    parts: list[str] = []
+    for pat in patterns:
+        if case_sensitive_keys and ("CH" in pat or "MA" in pat or "PFA" in pat or "OCA" in pat or "SH" in pat or "NSV" in pat):
+            parts.append(f"(?-i:{pat})")
+        else:
+            parts.append(f"(?i:{pat})")
+    return re.compile("|".join(parts))
+
+
+# Case-sensitive anchors checked against raw text (avoids false positives like "which"/"compact"/"locally")
+# paired with case-insensitive anchors checked against text.lower().
+_AXIOM_CS_ANCHORS: dict[str, tuple[str, ...]] = {
+    "ch": ("CH", "ℵ"),
+    "martins-axiom-sigma-centred": ("MA",),
+    "martins-axiom-aleph-one": ("MA",),
+    "oca": ("OCA",),
+    "pfa": ("PFA",),
+    "binary-souslin-tree": ("SH",),
+    "nsv-tower": ("NSV",),
+    "sigma-centred-nsv-tower": ("NSV",),
+}
+
+_SMALL_CARD_AXIOMS: frozenset[str] = frozenset({
+    "bounding-number-aleph-one",
+    "tower-number-aleph-one",
+    "tower-number-continuum",
+    "splitting-number-aleph-one",
+    "pseudo-intersection-number-continuum",
+    "dominating-number-aleph-one",
+})
+
+_SMALL_CARD_GATE = re.compile(
+    r"(?:\b[btspd]\s*[=<>≤≥]|[𝔟𝔱𝔰𝔭𝔡]|\\mathfrak\{[btspd]\}|bounding|tower|splitting|pseudo|dominating)",
+    re.IGNORECASE,
+)
+
+_V_EQ_L_GATE = re.compile(r"\bV\s*=\s*L\b", re.IGNORECASE)
+_CICHON_GATE = re.compile(r"\b(?:add|cov|non|cof)\s*\(", re.IGNORECASE)
+_ULTRA_CARD_GATE = re.compile(r"\b[uira]\s*<", re.IGNORECASE)
+
+_AXIOM_ANCHORS: dict[str, tuple[str, ...]] = {
+    "ch": ("continuum hypothesis", "aleph_1"),
+    "continuum-aleph-two": ("aleph_2", "ℵ", "aleph 2", "omega_2"),
+    "continuum-above-aleph-two": ("aleph_2", "ℵ", "aleph_3"),
+    "continuum-at-least-aleph-omega": ("aleph_omega", "ℵ_ω"),
+    "power-continuum-at-least-aleph-omega": ("aleph_omega", "ℵ_ω"),
+    "continuum-power-aleph-one": ("2^",),
+    "bounding-number-aleph-one": ("=", "<", ">", "≤", "≥", "bounding", "mathfrak{b}"),
+    "tower-number-aleph-one": ("=", "<", ">", "≤", "≥", "tower", "mathfrak{t}"),
+    "tower-number-continuum": ("=", "<", ">", "≤", "≥", "towernumber"),
+    "splitting-number-aleph-one": ("=", "<", ">", "≤", "≥", "splitting", "mathfrak{s}"),
+    "pseudo-intersection-number-continuum": ("=", "<", ">", "≤", "≥", "pseudo", "mathfrak{p}"),
+    "dominating-number-aleph-one": ("=", "<", ">", "≤", "≥", "dominating", "mathfrak{d}"),
+    "martins-axiom-sigma-centred": ("martin",),
+    "martins-axiom-aleph-one": ("martin",),
+    "oca": ("open coloring axiom", "open colouring axiom"),
+    "pfa": ("proper forcing axiom",),
+    "diamond": ("diamond", "◊", "◇"),
+    "diamond-for-stationary-systems": ("diamond", "◊(s)"),
+    "binary-souslin-tree": ("souslin", "suslin"),
+    "club-guessing-star": ("club", "♣", "ostaszewski"),
+    "nsv-tower": ("nyikos",),
+    "sigma-centred-nsv-tower": (),
+    "cohen-two-columns": ("compacthausdorff.cohen.hypothesis", "two-column principle"),
+    "borel-conjecture": ("borel",),
+    "miller-principles": ("miller",),
+}
+
+_MISSING_CS_ANCHORS: dict[str, tuple[str, ...]] = {
+    "suslin-free-ch": ("CH", "SH"),
+    "determinacy-ad": ("AD",),
+}
+
+_MISSING_ANCHORS: dict[str, tuple[str, ...]] = {
+    "sacks-model": ("sacks",),
+    "no-q-points": ("no q",),
+    "mathias-model": ("mathias",),
+    "hechler-model": ("hechler",),
+    "shelah-no-ppoints": ("no p", "ncf", "near coherence"),
+    "mm-bpfa": ("mm", "martin", "bpfa", "bmm"),
+    "cichon-measure-category": ("cicho",),
+    "suslin-free-ch": (),
+    "large-cardinal-weakly-strongly-compact": (
+        "weakly compact",
+        "strongly compact",
+        "supercompact",
+        "measurable cardinal",
+        "woodin cardinal",
+    ),
+    "ultrafilter-cardinals-u-i-a-r": ("mathfrak{",),
+    "determinacy-ad": ("determinacy",),
+}
+
+_AXIOM_SCAN: tuple[tuple[str, tuple[str, ...], tuple[str, ...], re.Pattern[str]], ...] = tuple(
+    (a.id, _AXIOM_CS_ANCHORS.get(a.id, ()), _AXIOM_ANCHORS.get(a.id, ()), _combine_patterns(a.patterns))
+    for a in FORCING_AXIOMS
+)
+
+_MISSING_SCAN: tuple[tuple[str, tuple[str, ...], tuple[str, ...], re.Pattern[str]], ...] = tuple(
+    (mid, _MISSING_CS_ANCHORS.get(mid, ()), _MISSING_ANCHORS.get(mid, ()), re.compile("|".join(f"(?:{p})" for p in pats)))
+    for mid, _desc, pats in MISSING_MODEL_PATTERNS
 )
 
 _POS_CLUE_RE = re.compile(
@@ -1019,27 +1115,82 @@ class ProblemForcingProfile:
     rationale: str
 
 
+_SMALL_CARD_WORDS = ("bounding", "tower", "splitting", "pseudo", "dominating", "mathfrak{")
+_SMALL_CARD_CHARS = "=<>≤≥𝔟𝔱𝔰𝔭𝔡"
+_CICHON_WORDS = ("add", "cov", "non", "cof")
+_POS_CLUE_WORDS = ("consistent", "under", "assuming")
+_NEG_CLUE_WORDS = ("refuted", "fail", "under", "ruled", "consistent")
+
+
 @functools.lru_cache(maxsize=16384)
 def detect_axioms_in_text(text: str) -> tuple[str, ...]:
     """Return sorted axiom IDs mentioned in ``text``.
 
     (Some hundred patterns are searched for in each text, and a process that runs the discovery
     more than once sees the same texts again: the answers for the latest texts are kept.)"""
-    matched: list[str] = []
-    for a in FORCING_AXIOMS:
-        if any(rx.search(text) for rx in _COMPILED_AXIOM_RES[a.id]):
-            matched.append(a.id)
-    return tuple(matched)
+    low = text.lower()
+    out: list[str] = []
+    small_checked: bool | None = None
+    for aid, cs_anchors, ci_anchors, rx in _AXIOM_SCAN:
+        if aid in _SMALL_CARD_AXIOMS:
+            if small_checked is None:
+                has_hint = any(ch in text for ch in _SMALL_CARD_CHARS) or any(w in low for w in _SMALL_CARD_WORDS)
+                small_checked = has_hint and (_SMALL_CARD_GATE.search(text) is not None)
+            if not small_checked:
+                continue
+        elif aid == "diamond-for-stationary-systems":
+            if "diamond" not in low and "◊(s)" not in low and ("=" not in text or "v" not in low or "l" not in low or _V_EQ_L_GATE.search(text) is None):
+                continue
+        elif cs_anchors or ci_anchors:
+            hit = False
+            for tok in cs_anchors:
+                if tok in text:
+                    hit = True
+                    break
+            if not hit:
+                for tok in ci_anchors:
+                    if tok in low:
+                        hit = True
+                        break
+            if not hit:
+                continue
+        if rx.search(text) is not None:
+            out.append(aid)
+    return tuple(out)
 
 
 @functools.lru_cache(maxsize=16384)
 def detect_missing_models_in_text(text: str) -> tuple[str, ...]:
     """Return missing-model IDs referenced in ``text`` (the latest answers are kept, as above)."""
-    return tuple(
-        mid
-        for mid, _desc, rxs in _COMPILED_MISSING_MODEL_RES
-        if any(rx.search(text) for rx in rxs)
-    )
+    low = text.lower()
+    out: list[str] = []
+    for mid, cs_anchors, ci_anchors, rx in _MISSING_SCAN:
+        if mid == "cichon-measure-category":
+            if "cicho" not in low and (
+                "(" not in text
+                or not any(w in low for w in _CICHON_WORDS)
+                or _CICHON_GATE.search(text) is None
+            ):
+                continue
+        elif mid == "ultrafilter-cardinals-u-i-a-r":
+            if "mathfrak{" not in low and ("<" not in text or _ULTRA_CARD_GATE.search(text) is None):
+                continue
+        elif cs_anchors or ci_anchors:
+            hit = False
+            for tok in cs_anchors:
+                if tok in text:
+                    hit = True
+                    break
+            if not hit:
+                for tok in ci_anchors:
+                    if tok in low:
+                        hit = True
+                        break
+            if not hit:
+                continue
+        if rx.search(text) is not None:
+            out.append(mid)
+    return tuple(out)
 
 
 def analyze_problem(
@@ -1063,8 +1214,15 @@ def analyze_problem(
     missing = detect_missing_models_in_text(corpus)
 
     notes_corpus = f"{entry.axioms_or_forcing_note} {entry.status_notes}"
-    has_pos = bool(_POS_CLUE_RE.search(notes_corpus))
-    has_neg = bool(_NEG_CLUE_RE.search(notes_corpus))
+    notes_low = notes_corpus.lower()
+    has_pos = (
+        ("consistent" in notes_low or "under" in notes_low or "assuming" in notes_low)
+        and bool(_POS_CLUE_RE.search(notes_corpus))
+    )
+    has_neg = (
+        ("refuted" in notes_low or "fail" in notes_low or "under" in notes_low or "ruled" in notes_low or "consistent" in notes_low)
+        and bool(_NEG_CLUE_RE.search(notes_corpus))
+    )
     certs = tuple(lean_certs.get(entry.id, ()))
 
     tier_w = TIER_WEIGHTS.get(entry.tier, 1.0)

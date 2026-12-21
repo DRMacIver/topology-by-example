@@ -386,8 +386,37 @@ pub fn propagate_single_space_bits(
         return false;
     }
     let np = pos.len();
-    let mut key: Vec<u64> = Vec::with_capacity(3 + np + neg.len());
-    key.push(kb.closure_memo.axiom_slot(axioms));
+    let (axiom_key, active_mask) = if kb.imp_axiom_names.len() <= 64 {
+        let mut m = 0u64;
+        if !axioms.is_empty() {
+            for (bit, name) in kb.imp_axiom_names.iter().enumerate() {
+                if axioms.contains(name) {
+                    m |= 1u64 << bit;
+                }
+            }
+        }
+        (m, Some(m))
+    } else {
+        (kb.closure_memo.axiom_slot(axioms), None)
+    };
+    let key_len = 3 + np + neg.len();
+    if key_len <= 32 {
+        let mut stack_key = [0u64; 32];
+        stack_key[0] = axiom_key;
+        stack_key[1] = np as u64;
+        stack_key[2] = *conds;
+        stack_key[3..3 + np].copy_from_slice(pos);
+        stack_key[3 + np..key_len].copy_from_slice(neg);
+        let key = &stack_key[..key_len];
+        if let Some(ok) = kb.closure_memo.get(key, pos, neg, conds) {
+            return ok;
+        }
+        let ok = propagate_single_space_bits_uncached(kb, pos, neg, conds, axioms, active_mask);
+        kb.closure_memo.insert(key, ok, pos, neg, *conds);
+        return ok;
+    }
+    let mut key: Vec<u64> = Vec::with_capacity(key_len);
+    key.push(axiom_key);
     key.push(np as u64);
     key.push(*conds);
     key.extend_from_slice(pos);
@@ -395,8 +424,8 @@ pub fn propagate_single_space_bits(
     if let Some(ok) = kb.closure_memo.get(&key, pos, neg, conds) {
         return ok;
     }
-    let ok = propagate_single_space_bits_uncached(kb, pos, neg, conds, axioms);
-    kb.closure_memo.insert(key, ok, pos, neg, *conds);
+    let ok = propagate_single_space_bits_uncached(kb, pos, neg, conds, axioms, active_mask);
+    kb.closure_memo.insert(&key, ok, pos, neg, *conds);
     ok
 }
 
@@ -406,7 +435,11 @@ fn propagate_single_space_bits_uncached(
     neg: &mut [u64],
     conds: &mut u64,
     axioms: &HashSet<String>,
+    active_mask: Option<u64>,
 ) -> bool {
+    if has_contradiction(pos, neg) {
+        return false;
+    }
     let num_props = kb.kb.properties.len();
     let mut work_lits: Vec<usize> = Vec::with_capacity(64);
     let mut work_conds: Vec<usize> = Vec::new();
@@ -451,8 +484,14 @@ fn propagate_single_space_bits_uncached(
                      work_lits: &mut Vec<usize>|
      -> bool {
         let ci_imp = &kb.compiled_implications[cidx];
-        if !ci_imp.axioms.is_empty() && !ci_imp.axioms.iter().all(|a| axioms.contains(a)) {
-            return true;
+        if !ci_imp.axioms.is_empty() {
+            let active = match active_mask {
+                Some(m) => (m & ci_imp.axiom_mask) == ci_imp.axiom_mask,
+                None => ci_imp.axioms.iter().all(|a| axioms.contains(a)),
+            };
+            if !active {
+                return true;
+            }
         }
         if !ci_imp.has_conditions {
             let mut false_count = 0usize;
@@ -464,6 +503,8 @@ fn propagate_single_space_bits_uncached(
                     return true;
                 } else if holds {
                     false_count += 1;
+                } else if unknown_lit.is_some() {
+                    return true;
                 } else {
                     unknown_lit = Some((pi, !ppos));
                 }
@@ -476,6 +517,8 @@ fn propagate_single_space_bits_uncached(
                     return true;
                 } else if falsified {
                     false_count += 1;
+                } else if unknown_lit.is_some() {
+                    return true;
                 } else {
                     unknown_lit = Some((cpi, cpos));
                 }
@@ -519,6 +562,8 @@ fn propagate_single_space_bits_uncached(
                         return true;
                     } else if falsified {
                         false_count += 1;
+                    } else if unknown_lit.is_some() {
+                        return true;
                     } else {
                         unknown_lit = Some((off, lpos));
                     }
@@ -553,20 +598,274 @@ fn propagate_single_space_bits_uncached(
         }
     }
 
+    thread_local! {
+        static PROP_FALSE_COUNTS: std::cell::RefCell<(Vec<u16>, Vec<usize>)> =
+            const { std::cell::RefCell::new((Vec::new(), Vec::new())) };
+    }
+
+    PROP_FALSE_COUNTS.with(|cell| {
+        struct Reset<'a> {
+            counts: &'a mut Vec<u16>,
+            dirty: &'a mut Vec<usize>,
+        }
+        impl Drop for Reset<'_> {
+            fn drop(&mut self) {
+                for &idx in self.dirty.iter() {
+                    self.counts[idx] = 0;
+                }
+                self.dirty.clear();
+            }
+        }
+        let mut scratch = cell.borrow_mut();
+        let (counts, dirty) = &mut *scratch;
+        let num_imps = kb.compiled_implications.len();
+        if counts.len() < num_imps {
+            counts.resize(num_imps, 0);
+        }
+        let guard = Reset { counts, dirty };
+        let lens = &kb.compiled_imp_distinct_len;
+
+        let mut head_l = 0usize;
+        let mut head_c = 0usize;
+        while head_l < work_lits.len() || head_c < work_conds.len() {
+            while head_l < work_lits.len() {
+                let lit = work_lits[head_l];
+                head_l += 1;
+                // Implied conditions
+                for &ci in &kb.cond_by_lit[lit] {
+                    if ci < 64 && (*conds & (1u64 << ci)) == 0 {
+                        *conds |= 1u64 << ci;
+                        work_conds.push(ci);
+                    }
+                }
+                for &forced in &kb.binary_zfc_edges[lit] {
+                    let fpi = forced >> 1;
+                    if (forced & 1) != 0 {
+                        if has_bit(neg, fpi) {
+                            return false;
+                        }
+                        if set_bit(pos, fpi) {
+                            work_lits.push(forced);
+                        }
+                    } else {
+                        if has_bit(pos, fpi) {
+                            return false;
+                        }
+                        if set_bit(neg, fpi) {
+                            work_lits.push(forced);
+                        }
+                    }
+                }
+                for &cidx in &kb.non_binary_imp_by_falsified_lit[lit] {
+                    let fc = guard.counts[cidx];
+                    if fc == 0 {
+                        guard.dirty.push(cidx);
+                    }
+                    let nfc = fc + 1;
+                    guard.counts[cidx] = nfc;
+                    if nfc + 1 >= lens[cidx]
+                        && !check_imp(cidx, pos, neg, conds, &mut work_lits)
+                    {
+                        return false;
+                    }
+                }
+            }
+            while head_c < work_conds.len() {
+                let ci = work_conds[head_c];
+                head_c += 1;
+                if let Some(imps) = kb.imp_by_cond.get(ci) {
+                    for &cidx in imps {
+                        let fc = guard.counts[cidx];
+                        if fc == 0 {
+                            guard.dirty.push(cidx);
+                        }
+                        let nfc = fc + 1;
+                        guard.counts[cidx] = nfc;
+                        if nfc + 1 >= lens[cidx]
+                            && !check_imp(cidx, pos, neg, conds, &mut work_lits)
+                        {
+                            return false;
+                        }
+                    }
+                }
+            }
+        }
+        !has_contradiction(pos, neg)
+    })
+}
+
+/// Incrementally propagate starting from already-seeded `work_lits` (plus any newly implied
+/// conditions), without re-seeding already-closed ZFC bits.
+fn propagate_single_space_delta(
+    kb: &KbIndex,
+    pos: &mut [u64],
+    neg: &mut [u64],
+    conds: &mut u64,
+    axioms: &HashSet<String>,
+    mut work_lits: Vec<usize>,
+) -> bool {
+    let num_props = kb.kb.properties.len();
+    let active_mask = if kb.imp_axiom_names.len() <= 64 {
+        let mut m = 0u64;
+        if !axioms.is_empty() {
+            for (bit, name) in kb.imp_axiom_names.iter().enumerate() {
+                if axioms.contains(name) {
+                    m |= 1u64 << bit;
+                }
+            }
+        }
+        Some(m)
+    } else {
+        None
+    };
+    let mut work_conds: Vec<usize> = Vec::new();
+    let check_imp = |cidx: usize,
+                     pos: &mut [u64],
+                     neg: &mut [u64],
+                     conds: &u64,
+                     work_lits: &mut Vec<usize>|
+     -> bool {
+        let ci_imp = &kb.compiled_implications[cidx];
+        if !ci_imp.axioms.is_empty() {
+            let active = match active_mask {
+                Some(m) => (m & ci_imp.axiom_mask) == ci_imp.axiom_mask,
+                None => ci_imp.axioms.iter().all(|a| axioms.contains(a)),
+            };
+            if !active {
+                return true;
+            }
+        }
+        if !ci_imp.has_conditions {
+            let mut false_count = 0usize;
+            let mut unknown_lit: Option<(usize, bool)> = None;
+            for &(pi, ppos) in &ci_imp.hyps {
+                let holds = if ppos { has_bit(pos, pi) } else { has_bit(neg, pi) };
+                let falsified = if ppos { has_bit(neg, pi) } else { has_bit(pos, pi) };
+                if falsified {
+                    return true;
+                } else if holds {
+                    false_count += 1;
+                } else if unknown_lit.is_some() {
+                    return true;
+                } else {
+                    unknown_lit = Some((pi, !ppos));
+                }
+            }
+            let total = ci_imp.hyps.len() + usize::from(ci_imp.concl.is_some());
+            if let Some((cpi, cpos)) = ci_imp.concl {
+                let holds = if cpos { has_bit(pos, cpi) } else { has_bit(neg, cpi) };
+                let falsified = if cpos { has_bit(neg, cpi) } else { has_bit(pos, cpi) };
+                if holds {
+                    return true;
+                } else if falsified {
+                    false_count += 1;
+                } else if unknown_lit.is_some() {
+                    return true;
+                } else {
+                    unknown_lit = Some((cpi, cpos));
+                }
+            }
+            if false_count == total {
+                return false;
+            }
+            if false_count + 1 == total {
+                if let Some((upi, upos)) = unknown_lit {
+                    let opp = if upos { has_bit(neg, upi) } else { has_bit(pos, upi) };
+                    if opp {
+                        return false;
+                    }
+                    let added = if upos { set_bit(pos, upi) } else { set_bit(neg, upi) };
+                    if added {
+                        work_lits.push(upi * 2 + usize::from(upos));
+                    }
+                }
+            }
+            true
+        } else {
+            let mut false_count = 0usize;
+            let mut unknown_lit: Option<(usize, bool)> = None;
+            let total = ci_imp.clause.len();
+            for &(off, lpos) in &ci_imp.clause {
+                if off >= num_props {
+                    let ci = off - num_props;
+                    if ci < 64 && (*conds & (1u64 << ci)) != 0 {
+                        false_count += 1;
+                    } else {
+                        return true;
+                    }
+                } else {
+                    let holds = if lpos { has_bit(pos, off) } else { has_bit(neg, off) };
+                    let falsified = if lpos { has_bit(neg, off) } else { has_bit(pos, off) };
+                    if holds {
+                        return true;
+                    } else if falsified {
+                        false_count += 1;
+                    } else if unknown_lit.is_some() {
+                        return true;
+                    } else {
+                        unknown_lit = Some((off, lpos));
+                    }
+                }
+            }
+            if false_count == total {
+                return false;
+            }
+            if false_count + 1 == total {
+                if let Some((upi, upos)) = unknown_lit {
+                    let opp = if upos { has_bit(neg, upi) } else { has_bit(pos, upi) };
+                    if opp {
+                        return false;
+                    }
+                    let added = if upos { set_bit(pos, upi) } else { set_bit(neg, upi) };
+                    if added {
+                        work_lits.push(upi * 2 + usize::from(upos));
+                    }
+                }
+            }
+            true
+        }
+    };
+
+    for &cidx in &kb.compiled_axiom_implications {
+        if !check_imp(cidx, pos, neg, conds, &mut work_lits) {
+            return false;
+        }
+    }
+    if work_lits.is_empty() {
+        return !has_contradiction(pos, neg);
+    }
+
     let mut head_l = 0usize;
     let mut head_c = 0usize;
     while head_l < work_lits.len() || head_c < work_conds.len() {
         while head_l < work_lits.len() {
             let lit = work_lits[head_l];
             head_l += 1;
-            // Implied conditions
             for &ci in &kb.cond_by_lit[lit] {
                 if ci < 64 && (*conds & (1u64 << ci)) == 0 {
                     *conds |= 1u64 << ci;
                     work_conds.push(ci);
                 }
             }
-            for &cidx in &kb.imp_by_falsified_lit[lit] {
+            for &forced in &kb.binary_zfc_edges[lit] {
+                let fpi = forced >> 1;
+                if (forced & 1) != 0 {
+                    if has_bit(neg, fpi) {
+                        return false;
+                    }
+                    if set_bit(pos, fpi) {
+                        work_lits.push(forced);
+                    }
+                } else {
+                    if has_bit(pos, fpi) {
+                        return false;
+                    }
+                    if set_bit(neg, fpi) {
+                        work_lits.push(forced);
+                    }
+                }
+            }
+            for &cidx in &kb.non_binary_imp_by_falsified_lit[lit] {
                 if !check_imp(cidx, pos, neg, conds, &mut work_lits) {
                     return false;
                 }
@@ -589,6 +888,45 @@ fn propagate_single_space_bits_uncached(
 
 /// Get a named space's `(pos_bits, neg_bits, cond_bits)` under `axioms` (overlaying any active
 /// `independent_cases` and propagating axiom-gated implications when needed).
+/// True iff a compiled clause can unit-propagate or trigger a contradiction on `(pos, neg, conds)`:
+/// no literal is already satisfied, and at most one literal is still unknown.
+#[inline]
+fn clause_can_fire_on(
+    clause: &[(usize, bool)],
+    num_props: usize,
+    pos: &[u64],
+    neg: &[u64],
+    conds: u64,
+) -> bool {
+    let mut unknown = 0usize;
+    for &(off, want_pos) in clause {
+        let is_true = if off < num_props {
+            if want_pos { has_bit(pos, off) } else { has_bit(neg, off) }
+        } else {
+            let ci = off - num_props;
+            let has_c = ci < 64 && (conds & (1u64 << ci)) != 0;
+            want_pos && has_c
+        };
+        if is_true {
+            return false;
+        }
+        let is_false = if off < num_props {
+            if want_pos { has_bit(neg, off) } else { has_bit(pos, off) }
+        } else {
+            let ci = off - num_props;
+            let has_c = ci < 64 && (conds & (1u64 << ci)) != 0;
+            !want_pos && has_c
+        };
+        if !is_false {
+            unknown += 1;
+            if unknown > 1 {
+                return false;
+            }
+        }
+    }
+    true
+}
+
 pub fn space_bits_under_axioms(
     kb: &KbIndex,
     si: usize,
@@ -598,25 +936,30 @@ pub fn space_bits_under_axioms(
     let mut neg = kb.space_neg_bits[si].clone();
     let mut conds = kb.space_cond_bits[si];
     if !axioms.is_empty() {
-        let mut changed = false;
+        let mut work_lits: Vec<usize> = Vec::new();
         for ic in &kb.kb.spaces[si].independent_cases {
             if !ic.axioms.is_empty() && ic.axioms.iter().all(|a| axioms.contains(a)) {
                 if let Some(&pi) = kb.prop_idx.get(&ic.property) {
-                    if ic.value {
-                        changed |= set_bit(&mut pos, pi);
+                    let added = if ic.value {
+                        set_bit(&mut pos, pi)
                     } else {
-                        changed |= set_bit(&mut neg, pi);
+                        set_bit(&mut neg, pi)
+                    };
+                    if added {
+                        work_lits.push(pi * 2 + usize::from(ic.value));
                     }
                 }
             }
         }
-        // Also propagate if any axiom-gated implication exists
-        let has_ax_imp = kb
-            .compiled_implications
-            .iter()
-            .any(|imp| !imp.axioms.is_empty() && imp.axioms.iter().all(|a| axioms.contains(a)));
-        if changed || has_ax_imp {
-            let _ = propagate_single_space_bits(kb, &mut pos, &mut neg, &mut conds, axioms);
+        let num_props = kb.kb.properties.len();
+        let can_fire_ax_imp = work_lits.is_empty()
+            && kb.compiled_axiom_implications.iter().any(|&cidx| {
+                let imp = &kb.compiled_implications[cidx];
+                imp.axioms.iter().all(|a| axioms.contains(a))
+                    && clause_can_fire_on(&imp.clause, num_props, &pos, &neg, conds)
+            });
+        if !work_lits.is_empty() || can_fire_ax_imp {
+            let _ = propagate_single_space_delta(kb, &mut pos, &mut neg, &mut conds, axioms, work_lits);
         }
     }
     (pos, neg, conds)
@@ -746,6 +1089,23 @@ fn propagate_operator_clauses(
     !has_contradiction(res_pos, res_neg)
 }
 
+#[cfg(not(target_arch = "wasm32"))]
+std::thread_local! {
+    static IN_PARALLEL_SWEEP: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// Run `f` marked as inside a parallel axiom sweep so nested depth-2 construction search does
+/// not spawn an extra layer of competing OS threads.
+#[cfg(not(target_arch = "wasm32"))]
+pub fn with_parallel_sweep_guard<R>(f: impl FnOnce() -> R) -> R {
+    IN_PARALLEL_SWEEP.with(|flag| {
+        let prev = flag.replace(true);
+        let res = f();
+        flag.set(prev);
+        res
+    })
+}
+
 /// Fast (~15–30 µs) bitset forward evaluator for `op_id(arg_bits...)`.
 /// Runs verified clauses first to fixed point (`verified_pos`, `verified_neg`), then any
 /// hypothetical clauses on top so verified vs hypothetical coverage stay strictly separated.
@@ -794,14 +1154,14 @@ pub fn eval_operator_bits(
         false,
         &mut dummy_hyp,
     );
-    let verified_pos = pos.clone();
-    let verified_neg = neg.clone();
 
     // Phase 2: temporary hypothetical transfer laws (if any exist for this operator)
     let has_hyp = clauses.iter().any(|c| c.hypothetical);
     let mut hyp_laws_used = Vec::new();
-    let consistent = if ver_ok && has_hyp {
-        propagate_operator_clauses(
+    let (verified_pos, verified_neg, consistent) = if ver_ok && has_hyp {
+        let vp = pos.clone();
+        let vn = neg.clone();
+        let ok = propagate_operator_clauses(
             kb,
             clauses,
             arg_bits,
@@ -811,9 +1171,10 @@ pub fn eval_operator_bits(
             axioms,
             true,
             &mut hyp_laws_used,
-        )
+        );
+        (vp, vn, ok)
     } else {
-        ver_ok
+        (pos.clone(), neg.clone(), ver_ok)
     };
 
     let uses_hypothetical = !hyp_laws_used.is_empty();
@@ -827,6 +1188,75 @@ pub fn eval_operator_bits(
         uses_hypothetical,
         hyp_laws_used,
     }
+}
+
+/// Allocation-free check whether `op_id(arg_bits...)` is consistent and entails `(req_pos, req_neg)`,
+/// reusing caller-provided scratch buffers `pos` and `neg`.
+fn eval_operator_bits_entails(
+    kb: &KbIndex,
+    op_id: &str,
+    arg_bits: &[(&[u64], &[u64], u64)],
+    axioms: &HashSet<String>,
+    req_pos: &[u64],
+    req_neg: &[u64],
+    pos: &mut [u64],
+    neg: &mut [u64],
+) -> bool {
+    pos.fill(0);
+    neg.fill(0);
+    let mut conds = 0u64;
+    if let Some(&ne_ci) = kb.cond_idx.get("nonempty") {
+        if ne_ci < 64 {
+            let bit = 1u64 << ne_ci;
+            if op_id == "product" && arg_bits.len() == 2 {
+                if (arg_bits[0].2 & bit) != 0 && (arg_bits[1].2 & bit) != 0 {
+                    conds |= bit;
+                }
+            } else if op_id == "sum" && arg_bits.len() == 2 {
+                if (arg_bits[0].2 & bit) != 0 || (arg_bits[1].2 & bit) != 0 {
+                    conds |= bit;
+                }
+            }
+        }
+    }
+    let clauses = kb
+        .transfers_by_op
+        .get(op_id)
+        .map(Vec::as_slice)
+        .unwrap_or(&[]);
+    let mut dummy_hyp = Vec::new();
+    let ver_ok = propagate_operator_clauses(
+        kb,
+        clauses,
+        arg_bits,
+        pos,
+        neg,
+        &mut conds,
+        axioms,
+        false,
+        &mut dummy_hyp,
+    );
+    if !ver_ok {
+        return false;
+    }
+    let has_hyp = clauses.iter().any(|c| c.hypothetical);
+    if has_hyp {
+        let ok = propagate_operator_clauses(
+            kb,
+            clauses,
+            arg_bits,
+            pos,
+            neg,
+            &mut conds,
+            axioms,
+            true,
+            &mut dummy_hyp,
+        );
+        if !ok {
+            return false;
+        }
+    }
+    bits_entail(pos, neg, req_pos, req_neg)
 }
 
 /// Recursively evaluate an arbitrary structured `Recipe` using fast bitset propagation.
@@ -1805,10 +2235,18 @@ pub fn backward_search_constructions(
             })
             .collect()
     } else {
-        let has_ax_imp = kb
-            .compiled_implications
+        let num_props = kb.kb.properties.len();
+        let active_ax_imps: Vec<usize> = kb
+            .compiled_axiom_implications
             .iter()
-            .any(|imp| !imp.axioms.is_empty() && imp.axioms.iter().all(|a| axioms.contains(a)));
+            .copied()
+            .filter(|&cidx| {
+                kb.compiled_implications[cidx]
+                    .axioms
+                    .iter()
+                    .all(|a| axioms.contains(a))
+            })
+            .collect();
         let mut list: Vec<(usize, Cow<'_, [u64]>, Cow<'_, [u64]>, u64)> = kb
             .kb
             .spaces
@@ -1816,21 +2254,28 @@ pub fn backward_search_constructions(
             .enumerate()
             .filter(|(_, sp)| sp.requires.iter().all(|r| axioms.contains(r)) && sp.lean_type.is_some())
             .map(|(si, sp)| {
-                let needs_ax = has_ax_imp
-                    || sp
-                        .independent_cases
-                        .iter()
-                        .any(|ic| !ic.axioms.is_empty() && ic.axioms.iter().all(|a| axioms.contains(a)));
+                let pos = kb.space_pos_bits[si].as_slice();
+                let neg = kb.space_neg_bits[si].as_slice();
+                let conds = kb.space_cond_bits[si];
+                let has_ind = sp
+                    .independent_cases
+                    .iter()
+                    .any(|ic| !ic.axioms.is_empty() && ic.axioms.iter().all(|a| axioms.contains(a)));
+                let needs_ax = has_ind
+                    || active_ax_imps.iter().any(|&cidx| {
+                        clause_can_fire_on(
+                            &kb.compiled_implications[cidx].clause,
+                            num_props,
+                            pos,
+                            neg,
+                            conds,
+                        )
+                    });
                 if needs_ax {
                     let (p, n, c) = space_bits_under_axioms(kb, si, axioms);
                     (si, Cow::Owned(p), Cow::Owned(n), c)
                 } else {
-                    (
-                        si,
-                        Cow::Borrowed(kb.space_pos_bits[si].as_slice()),
-                        Cow::Borrowed(kb.space_neg_bits[si].as_slice()),
-                        kb.space_cond_bits[si],
-                    )
+                    (si, Cow::Borrowed(pos), Cow::Borrowed(neg), conds)
                 }
             })
             .collect();
@@ -1907,6 +2352,8 @@ fn backward_search_with_avail(
 
     let mut results: Vec<SpaceExpr> = Vec::new();
     let mut seen: HashSet<SpaceExpr> = HashSet::new();
+    let mut ev_pos = vec![0u64; kb.prop_words];
+    let mut ev_neg = vec![0u64; kb.prop_words];
     fn push_res(
         results: &mut Vec<SpaceExpr>,
         seen: &mut HashSet<SpaceExpr>,
@@ -1959,8 +2406,16 @@ fn backward_search_with_avail(
             let (ap, an, ac) = &suff.args[0];
             for &(si, ref sp, ref sn, sc) in avail {
                 if (sc & ac) == *ac && bits_entail(sp, sn, ap, an) && tested_si.insert(si) {
-                    let ev = eval_operator_bits(kb, op_id, &[(sp.as_ref(), sn.as_ref(), sc)], axioms);
-                    if ev.consistent && bits_entail(&ev.pos, &ev.neg, req_pos, req_neg) {
+                    if eval_operator_bits_entails(
+                        kb,
+                        op_id,
+                        &[(sp.as_ref(), sn.as_ref(), sc)],
+                        axioms,
+                        req_pos,
+                        req_neg,
+                        &mut ev_pos,
+                        &mut ev_neg,
+                    ) {
                         let cand = SpaceExpr::Op {
                             op: op_id.to_string(),
                             args: vec![SpaceExpr::Named {
@@ -2039,8 +2494,16 @@ fn backward_search_with_avail(
                 if screened % 16 == 0 {
                     deadline.check()?;
                 }
-                let ev = eval_operator_bits(kb, op_id, &[(sp.as_ref(), sn.as_ref(), sc)], axioms);
-                if ev.consistent && bits_entail(&ev.pos, &ev.neg, req_pos, req_neg) {
+                if eval_operator_bits_entails(
+                    kb,
+                    op_id,
+                    &[(sp.as_ref(), sn.as_ref(), sc)],
+                    axioms,
+                    req_pos,
+                    req_neg,
+                    &mut ev_pos,
+                    &mut ev_neg,
+                ) {
                     let cand = SpaceExpr::Op {
                         op: (*op_id).to_string(),
                         args: vec![SpaceExpr::Named {
@@ -2114,13 +2577,16 @@ fn backward_search_with_avail(
                     if op_id == "sum" && si1 == si2 {
                         continue;
                     }
-                    let ev = eval_operator_bits(
+                    if eval_operator_bits_entails(
                         kb,
                         op_id,
                         &[(p1.as_ref(), n1.as_ref(), c1), (p2.as_ref(), n2.as_ref(), c2)],
                         axioms,
-                    );
-                    if ev.consistent && bits_entail(&ev.pos, &ev.neg, req_pos, req_neg) {
+                        req_pos,
+                        req_neg,
+                        &mut ev_pos,
+                        &mut ev_neg,
+                    ) {
                         let cand = SpaceExpr::Op {
                             op: op_id.to_string(),
                             args: vec![
@@ -2193,13 +2659,16 @@ fn backward_search_with_avail(
                 deadline.check()?;
                 let (si1, ref p1, ref n1, c1) = avail[i1];
                 let (si2, ref p2, ref n2, c2) = avail[i2];
-                let ev = eval_operator_bits(
+                if eval_operator_bits_entails(
                     kb,
                     op_id,
                     &[(p1.as_ref(), n1.as_ref(), c1), (p2.as_ref(), n2.as_ref(), c2)],
                     axioms,
-                );
-                if ev.consistent && bits_entail(&ev.pos, &ev.neg, req_pos, req_neg) {
+                    req_pos,
+                    req_neg,
+                    &mut ev_pos,
+                    &mut ev_neg,
+                ) {
                     let cand = SpaceExpr::Op {
                         op: op_id.to_string(),
                         args: vec![
@@ -2224,43 +2693,113 @@ fn backward_search_with_avail(
     //    sub-target `(ap, an)` that ALREADY entails `(req_pos, req_neg)` cannot have a depth-1 witness
     //    either — only recurse when `op_id` genuinely introduces/flips at least one target requirement!
     if results.is_empty() && budget.max_construction_depth >= 2 {
-        let mut sub_cache: HashMap<(Vec<u64>, Vec<u64>), Vec<SpaceExpr>> = HashMap::new();
-        let mut subsearches_run = 0usize;
         const MAX_DEPTH2_SUBSEARCHES: usize = 12;
-        'depth2: for (op_id, suff_sets) in saved_unary_suffs {
+        let mut unique_targets: Vec<(Vec<u64>, Vec<u64>)> = Vec::new();
+        let mut target_idx: HashMap<(Vec<u64>, Vec<u64>), usize> = HashMap::new();
+        let mut op_target_pairs: Vec<(&str, usize)> = Vec::new();
+        'collect_d2: for (op_id, suff_sets) in saved_unary_suffs {
             deadline.check()?;
             for suff in suff_sets.into_iter().take(4) {
-                let (ap, an, _) = &suff.args[0];
+                let (ap, an, ac) = &suff.args[0];
                 if bits_entail(ap, an, req_pos, req_neg) {
                     continue;
                 }
-                let key = (ap.clone(), an.clone());
-                let inner_cands = if let Some(cached) = sub_cache.get(&key) {
-                    cached.clone()
+                let mut cp = ap.clone();
+                let mut cn = an.clone();
+                let mut cc = *ac;
+                if !propagate_single_space_bits(kb, &mut cp, &mut cn, &mut cc, axioms) {
+                    continue;
+                }
+                if bits_entail(&cp, &cn, req_pos, req_neg) {
+                    continue;
+                }
+                let key = (cp, cn);
+                let tidx = if let Some(&existing) = target_idx.get(&key) {
+                    existing
                 } else {
-                    if subsearches_run >= MAX_DEPTH2_SUBSEARCHES {
-                        break 'depth2;
+                    if unique_targets.len() >= MAX_DEPTH2_SUBSEARCHES {
+                        break 'collect_d2;
                     }
-                    subsearches_run += 1;
-                    let sub_budget = SearchBudget {
-                        max_construction_depth: 1,
-                        max_construction_nodes: budget.max_construction_nodes / 2,
-                        ..budget
-                    };
-                    let found = backward_search_with_avail(
-                        kb, ap, an, axioms, sub_budget, deadline, avail, true,
-                    )?;
-                    sub_cache.insert(key, found.clone());
-                    found
+                    let id = unique_targets.len();
+                    target_idx.insert(key.clone(), id);
+                    unique_targets.push(key);
+                    id
                 };
-                for inner in inner_cands.into_iter().take(4) {
-                    let cand = SpaceExpr::Op {
-                        op: op_id.to_string(),
-                        args: vec![inner],
-                    };
-                    if push_res(&mut results, &mut seen, cand) {
-                        return Ok(results);
+                op_target_pairs.push((op_id, tidx));
+            }
+        }
+        let sub_budget = SearchBudget {
+            max_construction_depth: 1,
+            max_construction_nodes: budget.max_construction_nodes / 2,
+            ..budget
+        };
+        #[cfg(not(target_arch = "wasm32"))]
+        let sub_results: Vec<Result<Vec<SpaceExpr>, String>> = {
+            let n = unique_targets.len();
+            let in_sweep = IN_PARALLEL_SWEEP.with(|f| f.get());
+            let threads = if n >= 2 && !in_sweep {
+                std::thread::available_parallelism()
+                    .map_or(1, |c| c.get())
+                    .min(n)
+                    .min(8)
+            } else {
+                1
+            };
+            if threads <= 1 {
+                unique_targets
+                    .iter()
+                    .map(|(ap, an)| {
+                        backward_search_with_avail(kb, ap, an, axioms, sub_budget, deadline, avail, true)
+                    })
+                    .collect()
+            } else {
+                use std::sync::atomic::{AtomicUsize, Ordering};
+                let next_idx = AtomicUsize::new(0);
+                let mut slots: Vec<Option<Result<Vec<SpaceExpr>, String>>> =
+                    (0..n).map(|_| None).collect();
+                let slot_ptrs: Vec<std::sync::Mutex<Option<Result<Vec<SpaceExpr>, String>>>> =
+                    slots.drain(..).map(std::sync::Mutex::new).collect();
+                std::thread::scope(|s| {
+                    for _ in 0..threads {
+                        s.spawn(|| loop {
+                            let i = next_idx.fetch_add(1, Ordering::Relaxed);
+                            if i >= n {
+                                break;
+                            }
+                            let (ref ap, ref an) = unique_targets[i];
+                            let r = backward_search_with_avail(
+                                kb, ap, an, axioms, sub_budget, deadline, avail, true,
+                            );
+                            *slot_ptrs[i].lock().unwrap() = Some(r);
+                        });
                     }
+                });
+                slot_ptrs
+                    .into_iter()
+                    .map(|m| m.into_inner().unwrap().unwrap())
+                    .collect()
+            }
+        };
+        #[cfg(target_arch = "wasm32")]
+        let sub_results: Vec<Result<Vec<SpaceExpr>, String>> = unique_targets
+            .iter()
+            .map(|(ap, an)| {
+                backward_search_with_avail(kb, ap, an, axioms, sub_budget, deadline, avail, true)
+            })
+            .collect();
+
+        let mut inner_by_target: Vec<Vec<SpaceExpr>> = Vec::with_capacity(sub_results.len());
+        for r in sub_results {
+            inner_by_target.push(r?);
+        }
+        for (op_id, tidx) in op_target_pairs {
+            for inner in inner_by_target[tidx].iter().take(4) {
+                let cand = SpaceExpr::Op {
+                    op: op_id.to_string(),
+                    args: vec![inner.clone()],
+                };
+                if push_res(&mut results, &mut seen, cand) {
+                    return Ok(results);
                 }
             }
         }

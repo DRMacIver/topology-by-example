@@ -8,6 +8,7 @@ calculus. The public cardinality is always "size".
 """
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -603,13 +604,16 @@ class Trail:
 
     def __add__(self, other: Trail) -> Trail:
         # most sums have an empty side (the path from a symbol to itself)
-        if not (other.facts or other.results or other.axioms):
+        of, or_, oa = other.facts, other.results, other.axioms
+        if not (of or or_ or oa):
             return self
-        if not (self.facts or self.results or self.axioms):
+        sf, sr, sa = self.facts, self.results, self.axioms
+        if not (sf or sr or sa):
             return other
-        return Trail(tuple(dict.fromkeys(self.facts + other.facts)),
-                     tuple(dict.fromkeys(self.results + other.results)),
-                     tuple(dict.fromkeys(self.axioms + other.axioms)))
+        f = of if not sf else (sf if not of or sf == of else tuple(dict.fromkeys(sf + of)))
+        r = or_ if not sr else (sr if not or_ or sr == or_ else tuple(dict.fromkeys(sr + or_)))
+        a = oa if not sa else (sa if not oa or sa == oa else tuple(dict.fromkeys(sa + oa)))
+        return Trail(f, r, a)
 
 
 @compact
@@ -674,71 +678,176 @@ def read_computations(c) -> dict[str, tuple[tuple[str, str, str, str], ...]]:
     return {sid: tuple(items) for sid, items in by_space.items()}
 
 
+_TRAIL_CARD = Trail(results=(NS + "card",))
+_TRAIL_POWER_MONO = Trail(results=("Cardinal.power_le_power_left",))
+_TRAIL_SUCC_LE = Trail(results=("Order.succ_le_iff",))
+_TRAIL_LT_SUCC = Trail(results=("Order.lt_succ_iff",))
+
+
+_SYM_BIT = {k: 1 << i for i, k in enumerate(SYMBOLS)}
+
+
 class Order:
     """Incremental transitive closure. A strict path beats any weak path."""
     def __init__(self):
         self.paths = {(k, k): (False, Trail()) for k in SYMBOLS}
         self.before = {k: [k] for k in SYMBOLS}
         self.after = {k: [k] for k in SYMBOLS}
+        self._reach = {k: 1 << i for i, k in enumerate(SYMBOLS)}
+        self._strict = {k: 0 for k in SYMBOLS}
+        self._strict_count = 0
 
     def copy(self) -> Order:
         new = Order.__new__(Order)
         new.paths = dict(self.paths)
         new.before = {k: list(v) for k, v in self.before.items()}
         new.after = {k: list(v) for k, v in self.after.items()}
+        new._reach = dict(self._reach)
+        new._strict = dict(self._strict)
+        new._strict_count = self._strict_count
         return new
 
-    def add(self, a: str, b: str, proof: Trail, strict: bool = False) -> None:
-        old = self.paths.get((a, b))
-        if old and old[0] >= strict:
-            return
-        if (b, a) in self.paths and (strict or self.paths[b, a][0]):
-            raise ValueError(f"inconsistent cardinal bounds: {a}, {b}, {proof}, {self.paths[b, a]}")
-        # (the hot loop of the cardinal tables: the lists are read as they grow)
-        paths, before = self.paths, self.before
-        get, after_b = paths.get, self.after[b]
-        for x in tuple(before[a]):
-            sx, px = paths[x, a]
-            after_x = self.after[x]
-            base = strict or sx
-            for y in after_b:
-                sy, py = paths[b, y]
-                stronger = base or sy
-                old = get((x, y))
-                if old is None:
-                    before[y].append(x)
-                    after_x.append(y)
-                elif old[0] >= stronger:
-                    continue
-                paths[x, y] = stronger, px + proof + py
+    def _init_bits(self) -> None:
+        bit = _SYM_BIT
+        reach = {k: 0 for k in SYMBOLS}
+        strict_m = {k: 0 for k in SYMBOLS}
+        for (a, b), (s, _) in self.paths.items():
+            bm = bit[b]
+            reach[a] |= bm
+            if s:
+                strict_m[a] |= bm
+        self._reach = reach
+        self._strict = strict_m
 
-    def compare(self, a: str, b: str) -> str:
-        if (a, b) in self.paths:
-            if (b, a) in self.paths:
+    def add(self, a: str, b: str, proof: Trail, strict: bool = False) -> None:
+        reach = self._reach
+        if reach is None:
+            self._init_bits()
+            reach = self._reach
+        strict_m = self._strict
+        bit = _SYM_BIT
+        b_bit = bit[b]
+        if (strict_m[a] if strict else reach[a]) & b_bit:
+            return
+        a_bit = bit[a]
+        if reach[b] & a_bit:
+            if strict or (strict_m[b] & a_bit):
+                rev = self.paths[b, a]
+                raise ValueError(f"inconsistent cardinal bounds: {a}, {b}, {proof}, {rev}")
+        paths = self.paths
+        before = self.before
+        after = self.after
+        after_b_mask = reach[b]
+        after_b_strict = strict_m[b]
+        after_b_items = [(y, bit[y], *paths[b, y]) for y in after[b]]
+        added_strict = 0
+        for x in tuple(before[a]):
+            rx = reach[x]
+            stx = strict_m[x]
+            base = strict or bool(stx & a_bit)
+            if base:
+                need = after_b_mask & ~stx
+                if not need:
+                    continue
+                px_proof = paths[x, a][1] + proof
+                after_x = after[x]
+                for y, y_bit, _sy, py in after_b_items:
+                    if not (need & y_bit):
+                        continue
+                    if not (rx & y_bit):
+                        before[y].append(x)
+                        after_x.append(y)
+                        rx |= y_bit
+                    stx |= y_bit
+                    added_strict += 1
+                    paths[x, y] = (True, px_proof + py)
+                reach[x] = rx
+                strict_m[x] = stx
+            else:
+                need = (after_b_mask & ~rx) | (after_b_strict & ~stx)
+                if not need:
+                    continue
+                px_proof = paths[x, a][1] + proof
+                after_x = after[x]
+                for y, y_bit, sy, py in after_b_items:
+                    if not (need & y_bit):
+                        continue
+                    if not (rx & y_bit):
+                        before[y].append(x)
+                        after_x.append(y)
+                        rx |= y_bit
+                    if sy:
+                        stx |= y_bit
+                        added_strict += 1
+                    paths[x, y] = (sy, px_proof + py)
+                reach[x] = rx
+                strict_m[x] = stx
+        if added_strict:
+            self._strict_count += added_strict
+
+    def compare(self, a: str, b: str, _bit=_SYM_BIT) -> str:
+        reach = self._reach
+        if reach is None:
+            paths = self.paths
+            ab = paths.get((a, b))
+            ba = paths.get((b, a))
+            if ab is not None:
+                if ba is not None:
+                    return "="
+                return "<" if ab[0] else "≤"
+            if ba is not None:
+                return ">" if ba[0] else "≥"
+            return "?"
+        bm = _bit.get(b)
+        if bm is None:
+            return "?"
+        ra = reach.get(a)
+        if ra is None:
+            return "?"
+        am = _bit[a]
+        if ra & bm:
+            if reach[b] & am:
                 return "="
-            return "<" if self.paths[a, b][0] else "≤"
-        if (b, a) in self.paths:
-            return ">" if self.paths[b, a][0] else "≥"
+            return "<" if (self._strict[a] & bm) else "≤"
+        if reach[b] & am:
+            return ">" if (self._strict[b] & am) else "≥"
         return "?"
 
     def value(self, key: str) -> Value:
+        paths = self.paths
+        get = paths.get
         # Under CH, for instance, either name may denote the same value.
         for k in CONSTANTS:
-            if self.compare(key, k) == "=":
-                return Value(Bound(k, *self.paths[k, key]), Bound(k, *self.paths[key, k]))
+            if (k, key) in paths and (key, k) in paths:
+                return Value(Bound(k, *paths[k, key]), Bound(k, *paths[key, k]))
+
         def best(lower: bool) -> Bound | None:
             # Keep the tightest comparable bound. If several are incomparable
             # the first in display order wins. All remain searchable.
-            def path(k):
-                return (k, key) if lower else (key, k)
-
-            available = [k for k in CONSTANTS if path(k) in self.paths]
-            for k in available:
-                if any(self.compare(k, j) in ({"<", "≤"} if lower else {">", "≥"})
-                       and (not self.paths[path(k)][0] or self.paths[path(j)][0] or
-                            self.compare(k, j) in {"<", ">"}) for j in available):
-                    continue
-                return Bound(k, *self.paths[path(k)])
+            if lower:
+                avail = [(k, paths[k, key]) for k in CONSTANTS if (k, key) in paths]
+                for k, (sk, pk) in avail:
+                    dominated = False
+                    for j, (sj, _) in avail:
+                        kj = get((k, j))
+                        if kj is not None and (j, k) not in paths:
+                            if not sk or sj or kj[0]:
+                                dominated = True
+                                break
+                    if not dominated:
+                        return Bound(k, sk, pk)
+            else:
+                avail = [(k, paths[key, k]) for k in CONSTANTS if (key, k) in paths]
+                for k, (sk, pk) in avail:
+                    dominated = False
+                    for j, (sj, _) in avail:
+                        jk = get((j, k))
+                        if jk is not None and (k, j) not in paths:
+                            if not sk or sj or jk[0]:
+                                dominated = True
+                                break
+                    if not dominated:
+                        return Bound(k, sk, pk)
             return None
 
         lo, hi = best(True), best(False)
@@ -801,38 +910,35 @@ def _premise_edges(facts: frozenset[str], direct: tuple[tuple[str, str, str, str
     # The selected axioms already include construction requirements and
     # their verified consequences. Keep them separate from binary facts.
     if "@ch" in facts:
-        add("c", "aleph1", Trail(axioms=("ch",)), False)
+        add("c", "aleph1", _TRAIL_CH, False)
     if "~@ch" in facts:
-        add("aleph1", "c", Trail(axioms=("~ch",)), True)
-    add("zero", "size", Trail(), False)
+        add("aleph1", "c", _TRAIL_NCH, True)
+    add("zero", "size", _TRAIL_EMPTY, False)
     unequal = []
-    for pid, bridge in BRIDGES.items():
-        a, op, b = bridge.left, bridge.op, bridge.right
-        if bridge.domain and bridge.domain not in facts:
+    for pid, npid, domain, a, b, is_eq, yes_strict, no_strict, yes_trail, no_trail in _BRIDGE_TABLE:
+        if domain and domain not in facts:
             continue
-        yes = pid in facts
-        if not yes and "~" + pid not in facts:
-            continue
-        link = () if bridge.proof == "Iff.rfl" else (bridge.proof,)
-        proof = Trail(((pid if yes else "~" + pid),) + ((bridge.domain,) if bridge.domain else ()), link)
-        if yes:
-            add(a, b, proof, op == "<")
-            if op == "=":
-                add(b, a, proof, False)
-        elif op == "=":
-            unequal.append((a, b, proof))
-        else:
-            add(b, a, proof, op == "≤")
+        if pid in facts:
+            add(a, b, yes_trail, yes_strict)
+            if is_eq:
+                add(b, a, yes_trail, False)
+        elif npid in facts:
+            if is_eq:
+                unequal.append((a, b, no_trail))
+            else:
+                add(b, a, no_trail, no_strict)
     for a, op, b, name in direct:
         if "pseudocharacter" in (a, b) and "t1" not in facts:
             raise ValueError("a pseudocharacter computation requires verified T₁")
-        add(a, b, Trail(results=(name,)), op == "<")
+        tr = Trail(results=(name,))
+        add(a, b, tr, op == "<")
         if op == "=":
-            add(b, a, Trail(results=(name,)), False)
+            add(b, a, tr, False)
     todo = []
     t1 = "t1" in facts
+    issuperset = facts.issuperset
     for rule, guards, pseudocharacter, proof in _RULE_TABLE:
-        if guards and not facts.issuperset(guards):
+        if guards and not issuperset(guards):
             continue
         if pseudocharacter and not t1:
             continue
@@ -843,6 +949,25 @@ def _premise_edges(facts: frozenset[str], direct: tuple[tuple[str, str, str, str
     return unequal, todo
 
 
+_TRAIL_EMPTY = Trail()
+_TRAIL_CH = Trail(axioms=("ch",))
+_TRAIL_NCH = Trail(axioms=("~ch",))
+_BRIDGE_TABLE = tuple(
+    (
+        pid,
+        "~" + pid,
+        bridge.domain,
+        bridge.left,
+        bridge.right,
+        bridge.op == "=",
+        bridge.op == "<",
+        bridge.op == "≤",
+        Trail((pid,) + ((bridge.domain,) if bridge.domain else ()), () if bridge.proof == "Iff.rfl" else (bridge.proof,)),
+        Trail(("~" + pid,) + ((bridge.domain,) if bridge.domain else ()), () if bridge.proof == "Iff.rfl" else (bridge.proof,)),
+    )
+    for pid, bridge in BRIDGES.items()
+)
+
 #: Each rule with its guards, whether it mentions the pseudocharacter, and its own trail.
 _RULE_TABLE = tuple((rule, rule.guards, "pseudocharacter" in (rule.left, rule.right),
                      Trail(rule.guards, (NS + rule.theorem,))) for rule in RULES)
@@ -851,41 +976,52 @@ _RULE_TABLE = tuple((rule, rule.guards, "pseudocharacter" in (rule.left, rule.ri
 def _close(g: Order, unequal: list, todo: list) -> None:
     """Close ``g`` under the rules of the calculus (the reference for the Rust kernel's
     ``Calculus::close``, which applies the same steps in the same order)."""
+    paths = g.paths
+    pget = paths.get
+    add = g.add
+    symbols = tuple(SYMBOLS)
     while True:
-        state = (len(g.paths), sum(s for s, _ in g.paths.values()))
+        prev_len = len(paths)
+        prev_strict = g._strict_count
         for a, b, proof in unequal:
-            if (a, b) in g.paths:
-                g.add(a, b, proof + g.paths[a, b][1], True)
-            elif (b, a) in g.paths:
-                g.add(b, a, proof + g.paths[b, a][1], True)
-        if g.paths["aleph0", "card"][0]:
-            g.add("card", "size", g.paths["aleph0", "card"][1] + Trail(results=(NS + "card",)))
+            if (a, b) in paths:
+                add(a, b, proof + paths[a, b][1], True)
+            elif (b, a) in paths:
+                add(b, a, proof + paths[b, a][1], True)
+        if paths["aleph0", "card"][0]:
+            add("card", "size", paths["aleph0", "card"][1] + _TRAIL_CARD)
         for a, p in POWERS:
             for b, q in POWERS:
-                if (a, b) in g.paths and (p, q) not in g.paths:
-                    g.add(p, q, g.paths[a, b][1] + Trail(results=("Cardinal.power_le_power_left",)))
-        for k in SYMBOLS:
-            if (("c", k) in g.paths and ("uniformCharacter", k) in g.paths
-                    and ("uniformWeight", k) not in g.paths):
-                g.add("uniformWeight", k, g.paths["c", k][1] + g.paths["uniformCharacter", k][1])
-            if ("aleph0", k) in g.paths and ("size", k) in g.paths and ("card", k) not in g.paths:
-                g.add("card", k, g.paths["aleph0", k][1] + g.paths["size", k][1] + Trail(results=(NS + "card",)))
+                if (a, b) in paths and (p, q) not in paths:
+                    add(p, q, paths[a, b][1] + _TRAIL_POWER_MONO)
+        for k in symbols:
+            if (("c", k) in paths and ("uniformCharacter", k) in paths
+                    and ("uniformWeight", k) not in paths):
+                add("uniformWeight", k, paths["c", k][1] + paths["uniformCharacter", k][1])
+            if ("aleph0", k) in paths and ("size", k) in paths and ("card", k) not in paths:
+                add("card", k, paths["aleph0", k][1] + paths["size", k][1] + _TRAIL_CARD)
             for a, b in SUCCESSORS:
-                if (b, k) not in g.paths and g.paths.get((a, k), (False,))[0]:
-                    g.add(b, k, g.paths[a, k][1] + Trail(results=("Order.succ_le_iff",)))
-                if (k, a) not in g.paths and g.paths.get((k, b), (False,))[0]:
-                    g.add(k, a, g.paths[k, b][1] + Trail(results=("Order.lt_succ_iff",)))
+                if (b, k) not in paths:
+                    ak = pget((a, k))
+                    if ak is not None and ak[0]:
+                        add(b, k, ak[1] + _TRAIL_SUCC_LE)
+                if (k, a) not in paths:
+                    kb = pget((k, b))
+                    if kb is not None and kb[0]:
+                        add(k, a, kb[1] + _TRAIL_LT_SUCC)
         for a, b in _SMALL_STEPS:
-            if g.paths.get((a, "size"), (False,))[0]:
-                g.add(b, "size", g.paths[a, "size"][1])
-            if g.paths.get(("size", b), (False,))[0]:
-                g.add("size", a, g.paths["size", b][1])
+            as_ = pget((a, "size"))
+            if as_ is not None and as_[0]:
+                add(b, "size", as_[1])
+            sb = pget(("size", b))
+            if sb is not None and sb[0]:
+                add("size", a, sb[1])
         for rule, proof in todo:
-            if (rule.left, rule.right) not in g.paths and all(p in g.paths for p in rule.needs):
+            if (rule.left, rule.right) not in paths and all(p in paths for p in rule.needs):
                 for p in rule.needs:
-                    proof += g.paths[p][1]
-                g.add(rule.left, rule.right, proof)
-        if state == (len(g.paths), sum(s for s, _ in g.paths.values())):
+                    proof += paths[p][1]
+                add(rule.left, rule.right, proof)
+        if prev_len == len(paths) and prev_strict == g._strict_count:
             break
 
 
@@ -941,6 +1077,9 @@ def _calculus():
     )
 
 
+_ROW_OFFSET = {k: i * _N for i, k in enumerate(_NAMES)}
+
+
 class NativeOrder(Order):
     """An order closed by the Rust kernel. Comparisons read a table of relations; the paths
     (``paths``, ``before``, ``after``, as :class:`Order` has them) are made when first read."""
@@ -948,29 +1087,44 @@ class NativeOrder(Order):
     def __init__(self, closure):
         self._closure = closure
         self._codes = closure.codes()
+        self._live = False
+        self._dirty = False
 
     def __getattr__(self, name: str):
         if name not in ("paths", "before", "after"):
             raise AttributeError(name)
         closure = self._closure
-        names, pairs, n = _NAMES, _PAIRS, _N
-        trails = [Trail(*closure.trail(t)) for t in range(closure.n_trails)]
-        self.paths = {pairs[a * n + b]: (strict, trails[t]) for a, b, strict, t in closure.paths()}
-        self.before = {names[k]: [names[x] for x in row] for k, row in enumerate(closure.before())}
-        self.after = {names[k]: [names[x] for x in row] for k, row in enumerate(closure.after())}
+        if hasattr(closure, "materialize"):
+            self.paths, self.before, self.after = closure.materialize(Trail, _NAMES, _PAIRS)
+        else:
+            names, pairs, n = _NAMES, _PAIRS, _N
+            trails = [Trail(*closure.trail(t)) for t in range(closure.n_trails)]
+            self.paths = {pairs[a * n + b]: (strict, trails[t]) for a, b, strict, t in closure.paths()}
+            self.before = {names[k]: [names[x] for x in row] for k, row in enumerate(closure.before())}
+            self.after = {names[k]: [names[x] for x in row] for k, row in enumerate(closure.after())}
+        self._reach = None
+        self._strict = None
+        self._live = True
         return self.__dict__[name]
 
-    def compare(self, a: str, b: str) -> str:
-        # (once the paths are made they may be added to, so they are what is read)
-        if "paths" in self.__dict__:
+    def add(self, a: str, b: str, proof: Trail, strict: bool = False) -> None:
+        if not self._live:
+            _ = self.paths
+        self._dirty = True
+        Order.add(self, a, b, proof, strict)
+
+    def compare(self, a: str, b: str, _off=_ROW_OFFSET, _idx=_INDEX, _rel=_RELATIONS) -> str:
+        # Once mutated via add(), read the live Python closure; read-only materialisation keeps
+        # the fast flat-table lookup intact.
+        if self._dirty:
             return Order.compare(self, a, b)
         try:
-            return _RELATIONS[self._codes[_INDEX[a] * _N + _INDEX[b]]]
+            return _rel[self._codes[_off[a] + _idx[b]]]
         except KeyError:
             return "?"
 
     def __reduce__(self):
-        if "paths" in self.__dict__:
+        if self._dirty:
             return _plain_order, (self.paths, self.before, self.after)
         return NativeOrder, (self._closure,)
 
@@ -978,37 +1132,124 @@ class NativeOrder(Order):
 def _plain_order(paths: dict, before: dict, after: dict) -> Order:
     new = Order.__new__(Order)
     new.paths, new.before, new.after = paths, before, after
+    new._reach = None
+    new._strict = None
     return new
+
+
+_NATIVE_CH_EDGE = (_INDEX["c"], _INDEX["aleph1"], _packed(_TRAIL_CH), False)
+_NATIVE_NCH_EDGE = (_INDEX["aleph1"], _INDEX["c"], _packed(_TRAIL_NCH), True)
+_NATIVE_ZERO_SIZE_EDGE = (_INDEX["zero"], _INDEX["size"], _packed(_TRAIL_EMPTY), False)
+_NATIVE_BRIDGE_TABLE = tuple(
+    (
+        pid,
+        npid,
+        domain,
+        (_INDEX[a], _INDEX[b], _packed(yes_trail), yes_strict),
+        (_INDEX[b], _INDEX[a], _packed(yes_trail), False) if is_eq else None,
+        (_INDEX[a], _INDEX[b], _packed(no_trail)) if is_eq else None,
+        (_INDEX[b], _INDEX[a], _packed(no_trail), no_strict) if not is_eq else None,
+    )
+    for pid, npid, domain, a, b, is_eq, yes_strict, no_strict, yes_trail, no_trail in _BRIDGE_TABLE
+)
+_NATIVE_RULE_TABLE = tuple(
+    (
+        guards,
+        pseudocharacter,
+        None if rule.needs else (_INDEX[rule.left], _INDEX[rule.right], _packed(proof), False),
+        (_INDEX[rule.left], _INDEX[rule.right], _packed(proof), [(_INDEX[a], _INDEX[b]) for a, b in rule.needs])
+        if rule.needs else None,
+    )
+    for rule, guards, pseudocharacter, proof in _RULE_TABLE
+)
+
+
+def _prepare_native_job(
+    facts: frozenset[str], direct: tuple[tuple[str, str, str, str], ...]
+) -> tuple[list, list, list] | None:
+    edges: list = []
+    e_add = edges.append
+    if "@ch" in facts:
+        e_add(_NATIVE_CH_EDGE)
+    if "~@ch" in facts:
+        e_add(_NATIVE_NCH_EDGE)
+    e_add(_NATIVE_ZERO_SIZE_EDGE)
+    unequal: list = []
+    u_add = unequal.append
+    for pid, npid, domain, yes_edge, yes_rev, no_uneq, no_edge in _NATIVE_BRIDGE_TABLE:
+        if domain and domain not in facts:
+            continue
+        if pid in facts:
+            e_add(yes_edge)
+            if yes_rev is not None:
+                e_add(yes_rev)
+        elif npid in facts:
+            if no_uneq is not None:
+                u_add(no_uneq)
+            else:
+                e_add(no_edge)
+    if direct:
+        index = _INDEX
+        t1 = "t1" in facts
+        for a, op, b, name in direct:
+            if (a == "pseudocharacter" or b == "pseudocharacter") and not t1:
+                return None
+            ia, ib = index[a], index[b]
+            packed = ((), (name,), ())
+            e_add((ia, ib, packed, op == "<"))
+            if op == "=":
+                e_add((ib, ia, packed, False))
+    todo: list = []
+    t_add = todo.append
+    t1 = "t1" in facts
+    issuperset = facts.issuperset
+    for guards, pseudocharacter, edge, todo_item in _NATIVE_RULE_TABLE:
+        if guards and not issuperset(guards):
+            continue
+        if pseudocharacter and not t1:
+            continue
+        if todo_item is not None:
+            t_add(todo_item)
+        else:
+            e_add(edge)
+    return edges, unequal, todo
+
+
+def _profile_from_closure(facts: frozenset[str], closure) -> Profile:
+    names = _NAMES
+    trails_cache: dict[int, Trail] = {}
+    get_trail = closure.trail
+    values = {}
+    for key, (lo, hi) in zip(FUNCTIONS, closure.values()):
+        if lo:
+            tid = lo[2]
+            tr = trails_cache.get(tid)
+            if tr is None:
+                tr = trails_cache[tid] = Trail(*get_trail(tid))
+            blo = Bound(names[lo[0]], lo[1], tr)
+        else:
+            blo = None
+        if hi:
+            tid = hi[2]
+            tr = trails_cache.get(tid)
+            if tr is None:
+                tr = trails_cache[tid] = Trail(*get_trail(tid))
+            bhi = Bound(names[hi[0]], hi[1], tr)
+        else:
+            bhi = None
+        values[key] = Value(blo, bhi)
+    return Profile(NativeOrder(closure), _domain_values(facts, values))
 
 
 def _deduce_native(facts: frozenset[str], direct: tuple[tuple[str, str, str, str], ...]) -> Profile | None:
     """:func:`deduce` by the Rust kernel, or None where the reference raises."""
-    index = _INDEX
-    edges: list = []
-
-    def add(a: str, b: str, proof: Trail, strict: bool) -> None:
-        edges.append((index[a], index[b], (proof.facts, proof.results, proof.axioms), strict))
-
-    try:
-        unequal, todo = _premise_edges(facts, direct, add)
-    except ValueError:
+    job = _prepare_native_job(facts, direct)
+    if job is None:
         return None
-    closure = _calculus().close(
-        edges,
-        [(index[a], index[b], _packed(proof)) for a, b, proof in unequal],
-        [(index[rule.left], index[rule.right], _packed(proof), [(index[a], index[b]) for a, b in rule.needs])
-         for rule, proof in todo],
-        _FUNCTION_KEYS,
-    )
+    closure = _calculus().close(job[0], job[1], job[2], _FUNCTION_KEYS)
     if closure is None:
         return None
-    names = _NAMES
-    values = {}
-    for key, (lo, hi) in zip(FUNCTIONS, closure.values()):
-        values[key] = Value(
-            Bound(names[lo[0]], lo[1], Trail(*closure.trail(lo[2]))) if lo else None,
-            Bound(names[hi[0]], hi[1], Trail(*closure.trail(hi[2]))) if hi else None)
-    return Profile(NativeOrder(closure), _domain_values(facts, values))
+    return _profile_from_closure(facts, closure)
 
 
 def deduce(facts: frozenset[str], direct: tuple[tuple[str, str, str, str], ...] = ()) -> Profile:
@@ -1023,10 +1264,56 @@ def deduce(facts: frozenset[str], direct: tuple[tuple[str, str, str, str], ...] 
     return deduce_reference(facts, direct)
 
 
-@lru_cache(maxsize=512)
+_PROFILE_CACHE: dict[tuple[frozenset[str], tuple[tuple[str, str, str, str], ...]], Profile] = {}
+
+
 def profile(facts: frozenset[str], direct: tuple[tuple[str, str, str, str], ...] = ()) -> Profile:
     """Spaces with identical verified premises share a deduction."""
-    return deduce(facts, direct)
+    key = (facts, direct)
+    hit = _PROFILE_CACHE.get(key)
+    if hit is not None:
+        return hit
+    res = deduce(facts, direct)
+    if len(_PROFILE_CACHE) >= 4096:
+        _PROFILE_CACHE.clear()
+    _PROFILE_CACHE[key] = res
+    return res
+
+
+profile.cache_clear = _PROFILE_CACHE.clear  # type: ignore[attr-defined]
+
+
+def prefetch_profiles(
+    contexts: Iterable[tuple[frozenset[str], tuple[tuple[str, str, str, str], ...]]]
+) -> None:
+    """Compute missing cardinal profiles in parallel in Rust and populate :func:`profile`'s cache."""
+    if not NATIVE_CARDINALS or not hasattr(_calculus(), "close_many"):
+        return
+    todo_keys: list[tuple[frozenset[str], tuple[tuple[str, str, str, str], ...]]] = []
+    seen: set[tuple[frozenset[str], tuple[tuple[str, str, str, str], ...]]] = set()
+    jobs: list[tuple[list, list, list]] = []
+    for key in contexts:
+        if key in _PROFILE_CACHE or key in seen:
+            continue
+        seen.add(key)
+        facts, direct = key
+        if any("~" + pid in facts for pid in facts):
+            continue
+        job = _prepare_native_job(facts, direct)
+        if job is not None:
+            todo_keys.append(key)
+            jobs.append(job)
+    if len(jobs) < 4:
+        return
+    closures = _calculus().close_many(jobs, _FUNCTION_KEYS)
+    if len(_PROFILE_CACHE) + len(todo_keys) >= 4096:
+        _PROFILE_CACHE.clear()
+    for (facts, direct), closure in zip(todo_keys, closures):
+        if closure is not None:
+            _PROFILE_CACHE[(facts, direct)] = _profile_from_closure(facts, closure)
+
+
+_INPUTS_TUPLE = tuple(sorted(INPUTS))
 
 
 def premises(c, sid: str, axioms: tuple[str, ...] = ()) -> frozenset[str]:
@@ -1034,8 +1321,9 @@ def premises(c, sid: str, axioms: tuple[str, ...] = ()) -> frozenset[str]:
 
     row = space_row(c, sid, axioms)
     context = axiom_closure(c, (*axioms, *space_requirements(c, sid)))
-    facts = {pid if d.value else "~" + pid for pid, d in row.derivations.items()
-             if pid in INPUTS and d.status == "lean"}
+    known = row.known_each(_INPUTS_TUPLE)
+    facts = {pid if k[0] else "~" + pid for pid, k in zip(_INPUTS_TUPLE, known)
+             if k is not None and k[1] == "lean"}
     if "ch" in context:
         facts.add("@ch")
     if "~ch" in context:
@@ -1171,10 +1459,21 @@ def finite_profiles(c) -> dict[str, FiniteProfile]:
     path = c.root / "finite-cardinals.yaml"
     if not path.exists():
         return {}
+    cache_key = (str(path), len(c.spaces), len(c.theorems))
+    cached = c.__dict__.get("_finite_profiles_cache")
+    if cached is not None and cached[0] == cache_key:
+        return dict(cached[1])
     records = safe_load_yaml(path.read_text(encoding="utf8"))
     if not isinstance(records, list):
         raise ValueError(f"{path}: expected a list")
     direct = read_computations(c)
+    from .content import prefetch_space_rows
+    sids_to_prefetch = [
+        row[0] for row in records
+        if isinstance(row, list) and len(row) == 7 and isinstance(row[0], str) and row[0] in c.spaces
+    ]
+    if sids_to_prefetch:
+        prefetch_space_rows(c, sids_to_prefetch)
     out = {}
     for row in records:
         if (not isinstance(row, list) or len(row) != 7 or not isinstance(row[0], str)
@@ -1200,4 +1499,5 @@ def finite_profiles(c) -> dict[str, FiniteProfile]:
             "hereditaryDensity": spread, "hereditaryLindelof": spread,
             "pseudocharacter": int(n > 1) if "t1" in facts else None,
         })
-    return out
+    c.__dict__["_finite_profiles_cache"] = (cache_key, out)
+    return dict(out)

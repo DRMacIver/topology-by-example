@@ -57,9 +57,32 @@ def match_rows(rows: Mapping[str, Sequence[Literal]], states: Mapping[str, str],
     row and its row under assumed axioms, with larger ``requires``): only the first match of a name
     for a problem is kept, so give the weaker requirements first."""
     # Every candidate is tried against every row, so the rows' literals and each candidate's values
-    # are compared as bitsets over the rows' properties: `ambient_survey.has_all`, a row at a time.
+    # are compared as bitsets over the rows' properties, bucketed by each row's rarest literal.
+    try:
+        from . import _query
+        _native_match = getattr(_query, "match_row_bitsets", None)
+    except Exception:
+        _native_match = None
+    if _native_match is not None:
+        pids = list(rows.keys())
+        row_lits = [list(rows[pid]) for pid in pids]
+        hits = _native_match(row_lits, candidates)
+        lit_strs: dict[str, tuple[str, ...]] = {}
+        out_list = []
+        for ri, name, requires in hits:
+            pid = pids[ri]
+            ls = lit_strs.get(pid)
+            if ls is None:
+                ls = lit_strs[pid] = tuple(literal_str(x) for x in rows[pid])
+            out_list.append(Witness(pid, states.get(pid, "open"), name, tuple(sorted(requires)), ls))
+        return sorted(out_list, key=lambda w: (w.problem, not w.zfc, w.witness))
     bit: dict[str, int] = {}
-    masks: list[tuple[str, int, int]] = []
+    lit_freq: dict[tuple[str, bool], int] = {}
+    for lits in rows.values():
+        for lit in lits:
+            lit_freq[lit] = lit_freq.get(lit, 0) + 1
+    always_masks: list[tuple[str, int, int]] = []
+    buckets: dict[tuple[str, bool], list[tuple[str, int, int]]] = {}
     for pid, lits in rows.items():
         true = false = 0
         for p, v in lits:
@@ -68,29 +91,64 @@ def match_rows(rows: Mapping[str, Sequence[Literal]], states: Mapping[str, str],
                 true |= b
             else:
                 false |= b
-        masks.append((pid, true, false))
+        entry = (pid, true, false)
+        if not lits:
+            always_masks.append(entry)
+        else:
+            key = min(lits, key=lit_freq.__getitem__)
+            buckets.setdefault(key, []).append(entry)
+    bit_items = list(bit.items())
+    n_bit = len(bit_items)
     out: dict[tuple[str, str], Witness] = {}
     for name, values, requires in candidates:
         true = false = 0
-        for p, v in values.items():
-            b = bit.get(p)
-            if b is not None:
-                if v == 1:  # (as `has_all` compares: equal to True, or to False)
+        active_buckets: list[list[tuple[str, int, int]]] = []
+        if len(values) > n_bit:
+            vget = values.get
+            for p, b in bit_items:
+                v = vget(p)
+                if v is None:
+                    continue
+                if v == 1:
                     true |= b
+                    bkt = buckets.get((p, True))
+                    if bkt is not None:
+                        active_buckets.append(bkt)
                 elif v == 0:
                     false |= b
-        for pid, need_true, need_false in masks:
-            if need_true & true == need_true and need_false & false == need_false and (pid, name) not in out:
-                out[pid, name] = Witness(pid, states.get(pid, "open"), name, tuple(sorted(requires)),
-                                         tuple(literal_str(x) for x in rows[pid]))
+                    bkt = buckets.get((p, False))
+                    if bkt is not None:
+                        active_buckets.append(bkt)
+        else:
+            for p, v in values.items():
+                b = bit.get(p)
+                if b is not None:
+                    if v == 1:  # (as `has_all` compares: equal to True, or to False)
+                        true |= b
+                        bkt = buckets.get((p, True))
+                        if bkt is not None:
+                            active_buckets.append(bkt)
+                    elif v == 0:
+                        false |= b
+                        bkt = buckets.get((p, False))
+                        if bkt is not None:
+                            active_buckets.append(bkt)
+        if always_masks:
+            active_buckets.append(always_masks)
+        for bkt in active_buckets:
+            for pid, need_true, need_false in bkt:
+                if need_true & true == need_true and need_false & false == need_false and (pid, name) not in out:
+                    out[pid, name] = Witness(pid, states.get(pid, "open"), name, tuple(sorted(requires)),
+                                             tuple(literal_str(x) for x in rows[pid]))
     return sorted(out.values(), key=lambda w: (w.problem, not w.zfc, w.witness))
 
 
 def candidate_rows(c, operators: Sequence[str] = (), assume: Sequence[str] = (), min_status: str = "lean"):
     """``(name, values, requires)`` for every content space (and ``OP(space)``): first its row in
     ZFC (requires: the construction's axioms), then, with ``assume``, its row under them."""
-    from .content import axiom_closure, space_requirements
+    from .content import axiom_closure, prefetch_space_rows, space_requirements
 
+    prefetch_space_rows(c, c.spaces)
     for name, sid, values in content_rows(c, (), operators, min_status):
         yield name, values, space_requirements(c, sid)
     if assume:
@@ -102,10 +160,11 @@ def candidate_rows(c, operators: Sequence[str] = (), assume: Sequence[str] = (),
 def search(c, operators: Sequence[str] = (), assume: Sequence[str] = (),
            min_status: str = "lean") -> tuple[dict[str, list[Literal]], list[Witness]]:
     """The open and half-solved generated rows, and their witnesses among the content's spaces."""
-    from .open_problems import load_open_problems_catalogue
+    from .open_problems import load_open_problems_catalogue, read_catalogue_json_digest
     from .reconstruction import DEFAULT_CATALOGUE_PATH, generated_targets
 
-    problems = json.loads(DEFAULT_CATALOGUE_PATH.read_text(encoding="utf-8"))["problems"]
+    data, _ = read_catalogue_json_digest(DEFAULT_CATALOGUE_PATH)
+    problems = data["problems"]
     rows, _, _ = generated_targets(c, problems)
     states = {p.id: p.state for p in load_open_problems_catalogue().problems}
     rows = open_rows(rows, states)

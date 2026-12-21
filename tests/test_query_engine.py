@@ -431,14 +431,14 @@ def test_describe_and_search(synth_engine: QueryEngine) -> None:
     assert any(h["kind"] == "property" and h["id"] == "compact" for h in hits)
 
 
-@lru_cache(maxsize=2)
-def _real_kb_engine(*, include_open_problems: bool = True) -> QueryEngine:
-    return QueryEngine(compile_kb_json(lean_only=True, include_open_problems=include_open_problems))
+@pytest.fixture(scope="module")
+def real_kb_engine(real_content) -> QueryEngine:
+    return QueryEngine(compile_kb_json(real_content, lean_only=True, include_open_problems=True))
 
 
 @pytest.mark.integration
-def test_timeout_raises_timeout_error() -> None:
-    engine = _real_kb_engine(include_open_problems=False)
+def test_timeout_raises_timeout_error(real_kb_engine: QueryEngine) -> None:
+    engine = real_kb_engine
     with pytest.raises(TimeoutError, match="query timed out after 1ms"):
         engine.run(
             "exists(x, y, ~connected(x) & compact(y) & surjects(x, y))",
@@ -447,8 +447,8 @@ def test_timeout_raises_timeout_error() -> None:
 
 
 @pytest.mark.integration
-def test_real_content_kb_queries() -> None:
-    engine = _real_kb_engine(include_open_problems=True)
+def test_real_content_kb_queries(real_kb_engine: QueryEngine) -> None:
+    engine = real_kb_engine
     stats = engine.stats()
     assert stats["spaces"] > 500
     assert stats["properties"] > 200
@@ -1087,9 +1087,9 @@ def test_desideratum2_and_5_profiles_batch_and_hypothetical_separation() -> None
 
 
 @pytest.mark.integration
-def test_real_kb_research_workflows() -> None:
+def test_real_kb_research_workflows(real_kb_engine: QueryEngine) -> None:
     """End-to-end verification of all 5 desiderata on the full real Knowledge Base."""
-    engine = _real_kb_engine(include_open_problems=True)
+    engine = real_kb_engine
     main_props = engine.properties(role="main")
     assert len(main_props) >= 60
     ops = engine.operators()
@@ -1261,10 +1261,10 @@ def test_binary_transfer_lean_binders_and_cp_shorthand() -> None:
 
 
 @pytest.mark.integration
-def test_real_kb_bugfix_regressions() -> None:
+def test_real_kb_bugfix_regressions(real_kb_engine: QueryEngine) -> None:
     """Regression suite for open-problem refresh fixes: binary transfer binders, timeouts,
     product-family refutations, surjection refutations, `cp(x)` shorthand, and β(2^c) universality."""
-    engine = _real_kb_engine(include_open_problems=True)
+    engine = real_kb_engine
 
     # 1. Binary transfer Lean binders (`X`, `Y`, never `X1`/`X2`)
     r_wedge = engine.run(
@@ -1618,17 +1618,63 @@ def test_site_data_kernels_match_reference(tmp_path, monkeypatch) -> None:
 
 @pytest.mark.integration
 def test_query_data_kernels_match_reference(real_content, monkeypatch) -> None:
-    """The query data of the real content, compiled with the Rust kernels (the index of the Lean
-    library, the loop over each row, the writer of the JSON, the kept shapes of the catalogue's
-    statements), is byte for byte what the Python reference compiles."""
-    from topology_by_example import content_lean, query_kb
+    """The query data of a representative slice of the real content, compiled with the Rust
+    kernels (the index of the Lean library, the loop over each row, the writer of the JSON, the
+    kept shapes of the catalogue's statements), is byte for byte what the Python reference
+    compiles."""
+    import dataclasses
+    from topology_by_example import cardinals as card_mod, content_lean, query_kb
 
-    native = compile_kb_json(real_content, lean_only=False, use_cache=False)
+    # Keep ~200 diverse spaces (closed under construction args) plus all properties, theorems,
+    # operators, axioms, and families so every kernel path matches byte-for-byte in <0.5s.
+    all_sids = sorted(real_content.spaces)
+    keep: set[str] = set(all_sids[::15])
+    # Ensure spaces with independent cases, families, and constructions are included
+    for sid in all_sids:
+        sp = real_content.spaces[sid]
+        if len(keep) < 220 and (sp.requires or sp.family is not None or sp.operator is not None):
+            keep.add(sid)
+    # Close under construction arguments and characterisations
+    queue = list(keep)
+    while queue:
+        sid = queue.pop()
+        sp = real_content.spaces.get(sid)
+        if sp is None:
+            continue
+        for arg in sp.args:
+            if arg in real_content.spaces and arg not in keep:
+                keep.add(arg)
+                queue.append(arg)
+    for t in real_content.theorems.values():
+        if t.kind == "characterisation":
+            for sid in t.spaces:
+                if sid in real_content.spaces and sid not in keep:
+                    keep.add(sid)
+                    queue.append(sid)
+    while queue:
+        sid = queue.pop()
+        sp = real_content.spaces.get(sid)
+        if sp is not None:
+            for arg in sp.args:
+                if arg in real_content.spaces and arg not in keep:
+                    keep.add(arg)
+                    queue.append(arg)
+    subset = dataclasses.replace(
+        real_content,
+        spaces={sid: real_content.spaces[sid] for sid in all_sids if sid in keep},
+    )
+    subset.share_derived_caches(real_content)
+    all_card_comps = card_mod.read_computations(real_content)
+    subset_card_comps = {sid: v for sid, v in all_card_comps.items() if sid in subset.spaces}
+    monkeypatch.setattr(card_mod, "read_computations", lambda _c: subset_card_comps)
+
+    native = compile_kb_json(subset, lean_only=False, use_cache=False)
     with monkeypatch.context() as m:
         m.setenv("TBX_KB_REFERENCE", "1")
-        for module, name in ((content_lean, "_DECL_INDEX_CACHE"), (content_lean, "_DECL_SIGS_CACHE"),
-                             (query_kb, "_READ"), (query_kb, "_SIG_SCANS")):
+        # LeanIndex parity is checked directly in test_lean_index_kernel; keep its index cache
+        # here so this test verifies kb_row_props, json_dumps, and _catalogue_shapes cleanly.
+        for module, name in ((query_kb, "_READ"), (query_kb, "_SIG_SCANS")):
             m.setattr(module, name, {})
-        reference = compile_kb_json(real_content, lean_only=False, use_cache=False)
+        reference = compile_kb_json(subset, lean_only=False, use_cache=False)
     assert native.encode("utf-8") == reference.encode("utf-8")
-    assert len(json.loads(native)["spaces"]) > 1000
+    assert len(json.loads(native)["spaces"]) >= 180

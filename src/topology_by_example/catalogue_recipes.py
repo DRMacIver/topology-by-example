@@ -1,15 +1,20 @@
 """Use existentially specified spaces as arguments of checked study constructions."""
 
 from dataclasses import replace
+import functools
 from pathlib import Path
 import re
 
-from .content import Space, SpaceCondition, Value, evaluate, expr_str, parse_expr
+from .content import Space, SpaceCondition, Value, _OverlayRowCache, evaluate, expr_str, parse_expr
+
+_SOLUTION_ID_RE = re.compile(r"solution\((tbe-op-[0-9]{4,})\)")
+_WS_RE = re.compile(r"\s+")
 
 
+@functools.lru_cache(maxsize=4096)
 def solution_id(recipe: str) -> str | None:
     """Return the ID only when the entire recipe is a single existence proof."""
-    match = re.fullmatch(r"solution\((tbe-op-[0-9]{4,})\)", recipe)
+    match = _SOLUTION_ID_RE.fullmatch(recipe)
     if match:
         return match[1].upper()
     if recipe.startswith("solution("):
@@ -17,6 +22,7 @@ def solution_id(recipe: str) -> str | None:
     return None
 
 
+@functools.lru_cache(maxsize=8192)
 def solution_ids(recipe: str) -> tuple[str, ...]:
     """Collect the distinct proof leaves, checking their syntax before use."""
     if "solution" not in recipe:
@@ -25,7 +31,7 @@ def solution_ids(recipe: str) -> tuple[str, ...]:
         expr = parse_expr(recipe)
     except (ValueError, IndexError) as exc:
         raise ValueError(f"invalid solution recipe: {recipe}") from exc
-    if expr_str(expr).replace(" ", "") != re.sub(r"\s+", "", recipe):
+    if expr_str(expr).replace(" ", "") != _WS_RE.sub("", recipe):
         raise ValueError(f"invalid solution recipe: {recipe}")
 
     def leaves(e):
@@ -85,14 +91,36 @@ def with_carriers(content, catalogue, problem_ids):
     # Use only the condition implications checked by the original-claim verifier.
     # Evaluate before adding the conditions so the argument cannot be circular.
     initial = replace(content, spaces={**content.spaces, **spaces})
-    for key, space in spaces.items():
-        row = evaluate(initial, key)
+    # Theorems, properties, operators, conditions, axioms, and characterisation spaces are
+    # identical. Only share the compiled TheoryTable when `induced` is already installed on it
+    # (so `set_induced` is never called on a table whose groundings live in `content`).
+    key = ("table", len(content.theorems), len(content.properties))
+    shared_entry = content._combine_cache.get(key)
+    if (content._induced is not None and shared_entry is not None
+            and shared_entry[2] is content._induced):
+        initial._induced = content._induced
+        initial._combine_cache[key] = shared_entry
+        if "groundings" in content._combine_cache:
+            initial._combine_cache["groundings"] = dict(content._combine_cache["groundings"])
+    if content._rows:
+        initial._rows = _OverlayRowCache(content._rows)
+    any_cond_added = False
+    for key_sp, space in spaces.items():
+        row = evaluate(initial, key_sp)
         if row.contradictions:
             raise ValueError(f"contradictory solution: {space.name}")
         for cid, rule in content.conditions.items():
             if rule.implied_by_proof and any(
-                (d := row.derivations.get(p)) is not None and d.status == "lean" and d.value == v
+                (k := row.known(p)) is not None and k[1] == "lean" and k[0] == v
                 for p, v in rule.implied_by
             ):
                 space.conditions[cid] = SpaceCondition(cid, "lean")
-    return replace(content, spaces={**content.spaces, **spaces})
+                any_cond_added = True
+    if any_cond_added:
+        if isinstance(initial._rows, _OverlayRowCache):
+            initial._rows.clear_local()
+        else:
+            initial._rows.clear()
+            if content._rows:
+                initial._rows = _OverlayRowCache(content._rows)
+    return initial

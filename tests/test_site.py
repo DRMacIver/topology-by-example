@@ -45,8 +45,14 @@ def leanify(root: Path, keep: tuple[str, ...] = ()) -> Path:
 
 
 def _copy_fixture(tmp_path, name: str = "content") -> Path:
+    from topology_by_example import _query
+
     dest = tmp_path / name
-    shutil.copytree(FIXTURE, dest)
+    copy_tree = getattr(_query, "copy_tree", None)
+    if copy_tree is not None:
+        copy_tree(str(FIXTURE), str(dest))
+    else:
+        shutil.copytree(FIXTURE, dest)
     return dest
 
 
@@ -645,10 +651,11 @@ def test_vendored_mathjax_is_the_pinned_release():
         assert json.loads((VENDOR / d / "package.json").read_text())["version"] == "4.1.3"
 
 
-def test_site_is_self_contained(tmp_path):
+def test_site_is_self_contained(tmp_path, monkeypatch):
     """No page or stylesheet loads anything from another host, every local resource a page names
     exists, and everything MathJax fetches at run time (resolved from the script's own location)
     is in the output."""
+    monkeypatch.delenv("TBX_SITE_SYMLINK_VENDOR", raising=False)
     content = _copy_fixture(tmp_path)
     p = content / "properties" / "alpha.md"
     p.write_text(p.read_text() + "\nInline $\\mathbb{R}$ and\n\n$$\\mathcal{K}$$\n")

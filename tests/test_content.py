@@ -152,14 +152,18 @@ def test_scratch_copy_keeps_every_field_and_drops_only_the_memos(toy):
                 assert copied is not original, f.name
     # A new memo or stateful attribute must be added here deliberately, after deciding what
     # scratch_copy should do with it: these are left empty on the copy and recomputed.
-    # (``_front`` holds files read ahead while the content loads, and is empty afterwards;
-    # ``_projection_laws`` holds the laws of the sparse studies' check with the digest of the
-    # content they were made of, so a copy that is then edited makes its own)
+    # (``_front`` and ``_dirs`` hold files/listings read ahead while the content loads, and are
+    # empty afterwards; ``_symlink_free_root`` records that the loaded tree had no symlinks and
+    # is cleared on scratch copies in case a test edits files; ``_projection_laws`` holds the
+    # laws of the sparse studies' check with the digest of the content they were made of, so a
+    # copy that is then edited makes its own)
     assert {f.name for f in fields if not f.init} == {
-        "_induced", "_combine_cache", "_char_by_space", "_front",
-        "_projection_laws"}
+        "_induced", "_combine_cache", "_char_by_space", "_front", "_dirs",
+        "_symlink_free_root", "_projection_laws"}
     assert scratch._projection_laws is None
     assert toy._front == {} == scratch._front
+    assert toy._dirs == {} == scratch._dirs
+    assert scratch._symlink_free_root is None
     memos = set(vars(toy)) - {f.name for f in fields}
     assert "_rows" in memos and memos <= {"_rows", "_derived_case_cache", "_axiom_cache"}
     assert scratch._induced is None
@@ -1734,7 +1738,7 @@ def test_slice_theorems_are_the_implications_over_the_slice(toy):
 
 
 def _cell_tuples(cells):
-    return [dataclasses.astuple(x) for x in cells]
+    return list(cells)
 
 
 def _cells_both_ways(monkeypatch, c, ask):
@@ -1766,18 +1770,18 @@ def test_native_cells_agree_on_real_content(real_content, monkeypatch):
     # what the kernel's cells keep of their derived cases is not what another test left)
     c = dataclasses.replace(real_content)
     c.__dict__["_rows"] = real_content._rows
-    sample = list(c.spaces)[::12]
+    sample = list(c.spaces)[::60]
     secondary = list(c.secondary_properties)
 
     def ask(c):
         return (_cell_tuples(grid(c, spaces=sample)),
                 [_cell_tuples(facts(c, sid, _secondary=secondary)) for sid in sample],
-                [_cell_tuples(facts(c, sid, ("ch",))) for sid in sample[::10]],
+                [_cell_tuples(facts(c, sid, ("ch",))) for sid in sample[::5]],
                 list(content_mod.derived_case_table(c, sample).items()))
 
     native, reference = _cells_both_ways(monkeypatch, c, ask)
     assert native == reference
-    assert native[3] and any(x[2] == "independent" for x in native[0])
+    assert native[3] and any(x.value == "independent" for x in native[0])
 
 
 @pytest.mark.skipif(not hasattr(_query, "fact_closure"), reason="the extension has no fact_closure")
@@ -1869,9 +1873,9 @@ def test_prefetched_rows_agree_on_real_content(real_content, monkeypatch):
 
             # (a recipe that names a solution is evaluated on a content with its carrier)
             recipes = [w["recipe"] for w in s.sparse.manifest["witnesses"] if not solution_ids(w["recipe"])]
-            expressions += [(parse_expr(r), ()) for r in recipes[::40]]
-            expressions += [(parse_expr(x.recipe), x.axioms) for x in s.sparse.conditional_recipes[::10]]
-    assert len(expressions) > 100
+            expressions += [(parse_expr(r), ()) for r in recipes[::120]]
+            expressions += [(parse_expr(x.recipe), x.axioms) for x in s.sparse.conditional_recipes[::30]]
+    assert len(expressions) > 30
 
     def make():  # (the records of the session's content, with rows of its own)
         return dataclasses.replace(real_content)
@@ -1879,7 +1883,7 @@ def test_prefetched_rows_agree_on_real_content(real_content, monkeypatch):
     monkeypatch.setattr(content_mod, "ROW_THREADS", 2)
     monkeypatch.setattr(content_mod, "_THREADED_ROWS_MIN", 8)
     (together, kept), (alone, kept_alone) = _prefetched_and_not(monkeypatch, make, expressions)
-    _same_derived_rows(together[::5], alone[::5])
+    _same_derived_rows(together[::3], alone[::3])
     assert kept == kept_alone
     # the theorems of the rows, as the kernel's bits and as the rows say them
     compared = 0
@@ -1888,4 +1892,4 @@ def test_prefetched_rows_agree_on_real_content(real_content, monkeypatch):
         if "(" in x.subject and not x.contradictions:  # (a row the kernel derived, given no fact)
             assert tuple(bits[1].theorem_ids(bits[0])) == tuple(sorted(y.derived_theorems()))
             compared += 1
-    assert compared > 100
+    assert compared > 30

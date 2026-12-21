@@ -52,7 +52,16 @@ def _row_bool_map(
 ) -> dict[str, bool]:
     """Extract verified boolean values from a ``space_row`` / ``evaluate`` :class:`Row`."""
     rank = STATUS_RANK[min_status]
-    out: dict[str, bool] = {}
+    state = getattr(row, "__dict__", None)
+    if state is not None and "derivations" not in state and "_native" in state:
+        given, result, prop_index, _ = state["_native"]
+        out: dict[str, bool] = result.min_status_values(rank)
+        if given:
+            for pid, dv in given.items():
+                if pid not in prop_index and dv.value in (True, False) and dv.status in STATUS_RANK and STATUS_RANK[dv.status] >= rank:
+                    out[pid] = bool(dv.value)
+        return out
+    out = {}
     for pid, dv in row.derivations.items():
         if dv.value in (True, False) and dv.status in STATUS_RANK and STATUS_RANK[dv.status] >= rank:
             out[pid] = bool(dv.value)
@@ -66,12 +75,14 @@ def all_space_profiles(
     assume: Sequence[str] = (),
 ) -> dict[str, dict[str, bool]]:
     """Compute verified property boolean maps for all canonical spaces."""
+    from .content import prefetch_space_rows
+
     assume_fs = frozenset(assume)
+    sids = [sid for sid in sorted(content.spaces) if set(content.spaces[sid].requires) <= assume_fs]
+    if not assume_fs:
+        prefetch_space_rows(content, sids)
     profiles: dict[str, dict[str, bool]] = {}
-    for sid in sorted(content.spaces):
-        sp = content.spaces[sid]
-        if not set(sp.requires) <= assume_fs:
-            continue
+    for sid in sids:
         row = space_row(content, sid, axioms=assume_fs)
         profiles[sid] = _row_bool_map(row, min_status=min_status)
     return profiles

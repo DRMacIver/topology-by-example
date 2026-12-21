@@ -4,13 +4,14 @@ from __future__ import annotations
 
 from functools import cache, cached_property
 
-from .content import parse_expr
+from .content import parse_expr, space_requirements, space_row
 from .finite_sums import (
     EMPTY, EULER, FG, GROUP_SIZES, GROUPS, HFPP, _finite_clopens, _moves_clopens, forced_rows,
     sum_laws,
 )
-from .profile_seeds import named_rows
+from .profile_seeds import formal_carriers, named_rows, supplement, verified_values
 from .recipe_validation import validate_unconditional_recipe
+from .reuse_evidence import named_facts
 
 COMPACT_OPEN = "compact-open-homeo-group"
 # ProjectionGroups and ProjectionGroupSizes give conjunction on finite-clopen
@@ -52,11 +53,16 @@ def _usable(row, moves):
 
 
 def _named(engine):
-    return {n: r for n, zfc, r in named_rows(engine.content) if zfc}
+    cached = getattr(engine, "_cube_named_rows", None)
+    if cached is None:
+        cached = {n: r for n, zfc, r in named_rows(engine.content) if zfc}
+        engine._cube_named_rows = cached
+    return cached
 
 
 def _inputs(engine, recipes):
-    """Close all leaves in one solver, preserving names with identical rows."""
+    """Close only the referenced leaves in one solver, preserving names with identical rows
+    and caching closed leaf rows across replays on the same engine."""
     def leaves(expr):
         if isinstance(expr, str):
             yield expr
@@ -64,18 +70,53 @@ def _inputs(engine, recipes):
             for arg in expr[1]:
                 yield from leaves(arg)
 
-    named = _named(engine)
-    keys = {}
+    carriers = getattr(engine, "_cube_formal_carriers", None)
+    if carriers is None:
+        carriers = formal_carriers(engine.content)
+        engine._cube_formal_carriers = carriers
+    facts_by_space = getattr(engine, "_cube_named_facts", None)
+    if facts_by_space is None:
+        facts_by_space = {}
+        for sid, prop, truth in named_facts(engine.content):
+            facts_by_space.setdefault(sid, []).append((prop, truth))
+        engine._cube_named_facts = facts_by_space
+    leaf_cache = getattr(engine, "_cube_leaf_forced", None)
+    if leaf_cache is None:
+        leaf_cache = {}
+        engine._cube_leaf_forced = leaf_cache
+
+    wanted: list[str] = []
+    seen_wanted: set[str] = set()
     for recipe in recipes:
         expr = parse_expr(recipe)
         validate_unconditional_recipe(engine.content, expr)
         for name in leaves(expr):
-            if name not in named:
-                raise ValueError(f"no unconditional formal carrier for {name}")
-            keys[name] = frozenset(named[name].items())
-    unique = dict.fromkeys(keys.values())
-    closed = dict(zip(unique, forced_rows(engine.theory, map(dict, unique)), strict=True))
-    return {name: closed[key] for name, key in keys.items()}
+            if name not in seen_wanted:
+                if name not in carriers or space_requirements(engine.content, name):
+                    raise ValueError(f"no unconditional formal carrier for {name}")
+                seen_wanted.add(name)
+                wanted.append(name)
+
+    missing = [n for n in wanted if n not in leaf_cache]
+    if missing:
+        row_to_names: dict[frozenset[tuple[str, bool]], list[str]] = {}
+        unique_rows: list[dict[str, bool]] = []
+        unique_keys: list[frozenset[tuple[str, bool]]] = []
+        for n in missing:
+            r = verified_values(space_row(engine.content, n))
+            for prop, truth in facts_by_space.get(n, ()):
+                supplement(r, prop, truth, n)
+            rk = frozenset(r.items())
+            if rk not in row_to_names:
+                row_to_names[rk] = [n]
+                unique_rows.append(r)
+                unique_keys.append(rk)
+            else:
+                row_to_names[rk].append(n)
+        for rk, closed in zip(unique_keys, forced_rows(engine.theory, unique_rows), strict=True):
+            for n in row_to_names[rk]:
+                leaf_cache[n] = closed
+    return {name: leaf_cache[name] for name in wanted}
 
 
 def _operator(engine, name):
@@ -87,6 +128,13 @@ def _operator(engine, name):
 def _evaluate(engine, named, expr):
     if isinstance(expr, str):
         return named[expr], False, False
+    eval_cache = getattr(engine, "_cube_eval_cache", None)
+    if eval_cache is None:
+        eval_cache = {}
+        engine._cube_eval_cache = eval_cache
+    hit = eval_cache.get(expr)
+    if hit is not None:
+        return hit
     op, args = expr
     _operator(engine, op)
     operands = [_evaluate(engine, named, a)[0] for a in args]
@@ -96,7 +144,9 @@ def _evaluate(engine, named, expr):
     moves = op == "product" and any(_moves_clopens(x) for x in operands)
     absorbs_double = (op == "product" and operands[0].get("discrete") is True
                       and operands[0].get("finite") is False)
-    return row, moves, absorbs_double
+    res = (row, moves, absorbs_double)
+    eval_cache[expr] = res
+    return res
 
 
 def _group_markers(engine, axes, markers):

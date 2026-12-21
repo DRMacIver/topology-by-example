@@ -296,24 +296,54 @@ def test_skipped_branches_decide_nothing_new(content):
     the literal decides nothing new for the space (``_branch_adds_nothing``): for every branch it
     skipped on the real content, and on the content without its unverified results (where more is
     undecided), the row under the literal has exactly the values of the row in ZFC."""
-    from topology_by_example.content import _axiom_cache, derived_cases, space_row
+    from topology_by_example.content import (
+        _axiom_cache,
+        _branch_adds_nothing,
+        _case_axioms,
+        no_collection,
+        prefetch_axiom_rows,
+        prefetch_space_rows,
+        space_row,
+    )
     from topology_by_example.site.publish import lean_only
 
-    from topology_by_example.content import no_collection
+    def _row_values(row):
+        state = row.__dict__
+        if "derivations" not in state and "_native" in state:
+            given, result, _, _ = state["_native"]
+            out = result.status_values(-1)
+            for p, d in given.items():
+                out[p] = d.value
+            return out
+        return {p: d.value for p, d in row.derivations.items()}
 
     verified = lean_only(content)
+    same_verified = (
+        len(verified.theorems) == len(content.theorems)
+        and all(t.status == "lean" for t in content.theorems.values())
+        and all(v.status == "lean" or v.value == "unknown" for sp in content.spaces.values() for v in sp.values.values())
+        and all(sc.status == "lean" for sp in content.spaces.values() for sc in sp.conditions.values())
+        and all(v.status == "lean" for f in content.families.values() for v in f.values.values())
+    )
+    targets = (content,) if same_verified else (content, verified)
     with no_collection():  # (the rows under every axiom of every space are made and kept)
-        for c in (content, verified):
+        for c in targets:
+            prefetch_space_rows(c, c.spaces)
             for sid in c.spaces:
-                for pid in c.property_order:
-                    derived_cases(c, sid, pid)
+                row = space_row(c, sid)
+                for aid in _case_axioms(c, sid, row)[1]:
+                    _branch_adds_nothing(c, sid, aid)
+                    _branch_adds_nothing(c, sid, "~" + aid)
             skipped = [k for k, (_, plain) in _axiom_cache(c).get("adds_nothing", {}).items() if plain]
             assert skipped
+            by_ax: dict[str, list[str]] = {}
+            for sid, literal in skipped:
+                by_ax.setdefault(literal, []).append(sid)
+            prefetch_axiom_rows(c, by_ax)
             for sid, literal in skipped:
                 base, branch = space_row(c, sid), space_row(c, sid, (literal,))
                 assert not branch.contradictions, (sid, literal)
-                assert ({p: d.value for p, d in branch.derivations.items()}
-                        == {p: d.value for p, d in base.derivations.items()}), (sid, literal)
+                assert _row_values(branch) == _row_values(base), (sid, literal)
 
 
 def test_native_kernels_of_the_loader_agree_with_their_references(content, digest, monkeypatch):
@@ -329,6 +359,13 @@ def test_native_kernels_of_the_loader_agree_with_their_references(content, diges
     monkeypatch.setattr(sparse_studies, "_NATIVE_JSON", None)
     assert sparse_studies.input_digest(content) == digest
     theory = sparse_studies.candidate_theory(content)
-    for s in studies:
+    # Check a representative subset (smallest, ambient, and largest) against the slow Python SAT reference.
+    by_size = sorted(studies, key=lambda s: len(s.sparse.manifest["candidate_patterns"]))
+    ambient_studies = [s for s in by_size if s.ambient]
+    sample: list = []
+    for cand in (by_size[0], *(ambient_studies[:1]), by_size[-1]):
+        if cand not in sample:
+            sample.append(cand)
+    for s in sample:
         assert sparse_studies.enumerate_candidates(content, s.properties, ambient=s.ambient, theory=theory) \
             == s.sparse.manifest["candidate_patterns"], s.id

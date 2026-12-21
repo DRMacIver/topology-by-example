@@ -132,6 +132,9 @@ def read_lists(path: Path) -> dict[str, frozenset[str]]:
     return out
 
 
+_LEDGER_CACHE: dict[tuple[str, int, int], Ledger] = {}
+
+
 class Ledger:
     symbols = SYMBOLS
     quantities = QUANTITIES
@@ -139,7 +142,24 @@ class Ledger:
     exclusions = EXCLUSIONS
     namespace = NS
 
-    def __init__(self, root: Path):
+    def __new__(cls, root: Path):
+        export = root / EXPORT
+        try:
+            st = export.stat()
+            key = (str(export.resolve()), st.st_mtime_ns, st.st_size)
+        except OSError:
+            key = None
+        if key is not None:
+            cached = _LEDGER_CACHE.get(key)
+            if cached is not None:
+                return cached
+        obj = super().__new__(cls)
+        obj._init_ledger(root)
+        if key is not None:
+            _LEDGER_CACHE[key] = obj
+        return obj
+
+    def _init_ledger(self, root: Path):
         lists = read_lists(root / EXPORT)
         candidates = lists["zfcCandidates"]
         ch, gch = lists["chCandidates"], lists["gchCandidates"]

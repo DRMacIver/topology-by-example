@@ -36,7 +36,10 @@ pub const ONE: &[&str] = &[
 ];
 
 /// Commands with two braced arguments.
-pub const TWO: &[&str] = &["frac", "tfrac"];
+pub const TWO: &[&str] = &["binom", "frac", "tfrac"];
+
+/// Sizing delimiter commands (followed by `(`, `)`, `[`, `]`, `|`, `\{`, `\}`).
+pub const BIG_DELIMS: &[&str] = &["Big", "Bigl", "Bigr", "big", "bigg", "biggl", "biggr", "bigl", "bigr"];
 
 /// The punctuation that is an atom.
 pub const MARKS: &[u8] = b"()[],;:+-*/=<>|!.";
@@ -124,6 +127,23 @@ impl<'a> Parser<'a> {
         if TWO.binary_search(&name).is_ok() {
             return self.argument(depth, true) && self.argument(depth, true);
         }
+        if BIG_DELIMS.binary_search(&name).is_ok() {
+            self.skip_space();
+            return match self.b.get(self.i) {
+                Some(b'(' | b')' | b'[' | b']' | b'|') => {
+                    self.i += 1;
+                    true
+                }
+                Some(b'\\') => match self.b.get(self.i + 1) {
+                    Some(b'{' | b'}' | b'|') => {
+                        self.i += 2;
+                        true
+                    }
+                    _ => false,
+                },
+                _ => false,
+            };
+        }
         if name == "operatorname" || name == "text" {
             if self.i >= self.b.len() || self.b[self.i] != b'{' {
                 return false;
@@ -195,6 +215,13 @@ impl<'a> Parser<'a> {
             if c == b'}' {
                 return depth > 0 && atoms > 0;
             }
+            if c == b'\'' {
+                if !atom || sup {
+                    return false;
+                }
+                self.i += 1;
+                continue;
+            }
             if c == b'_' || c == b'^' {
                 let used = if c == b'_' { &mut sub } else { &mut sup };
                 if !atom || *used {
@@ -242,7 +269,7 @@ mod tests {
 
     #[test]
     fn tables_are_sorted() {
-        for table in [SYMBOLS, ONE, TWO] {
+        for table in [SYMBOLS, ONE, TWO, BIG_DELIMS] {
             assert!(table.windows(2).all(|w| w[0] < w[1]));
         }
     }
@@ -253,11 +280,12 @@ mod tests {
             "X", "x_1^2", "x^2_1", "\\omega_1", "2^{\\mathfrak{c}}", "\\{x \\in X : f(x) = 0\\}",
             "\\overline{A} \\subseteq \\bigcup_{n \\in \\omega} U_n", "\\frac{1}{n+1}", "\\operatorname{cl}(A)",
             "A \\text{ is open}", "\\mathbb{R}^n", "f \\colon X \\to Y", "a\\,b", "x_{i_j}", "\\mathbb N^2", "\\tfrac12", "\\overline S", "\\frac1{n}",
+            "x'", "x''", "\\tau'", "x'_0", "x_0'", "x'^2", "\\bigl(x\\bigr)", "\\binom{n}{k}", "\\binom rn",
         ] {
             assert!(plain_tex(yes), "{yes}");
         }
         for no in [
-            "", "x_1_2", "x^1^2", "^2", "x_", "{", "}", "{}", "\\left( x \\right)", "x'", "\\frac{1}", "\\sqrt[3]{x}",
+            "", "x_1_2", "x^1^2", "^2", "x_", "{", "}", "{}", "\\left( x \\right)", "x^2'", "\\frac{1}", "\\sqrt[3]{x}",
             "\\unknown", "\\begin{cases} a \\end{cases}", "a & b", "x^\\mathbb{R}", "\\mathbb 2", "\\not\\in", "é",
             "\\text{a_b}", "\\operatorname{a b}", "x_{}", "a % b", "\\",
         ] {

@@ -2,17 +2,23 @@
 //! template calls (`lean_doc`, `lean_code`, `decl_heading`, ...) ported from Python.
 
 use std::collections::{BTreeMap, HashMap};
+use std::fmt::Write as _;
 use std::path::Path;
 use std::sync::Arc;
 
 use minijinja::value::{Enumerator, Object, ObjectRepr, Value};
-use minijinja::{context, Environment, Error, ErrorKind, State};
-use rayon::prelude::*;
+use minijinja::Environment;
 use rustc_hash::{FxHashMap, FxHashSet};
 use serde::Deserialize;
+use tbe_kernels::htmlscan::Region;
 use tbe_kernels::leanhl::{self, CharTable, Highlighter, Resolver, Target};
 
-use crate::engine::{escape, escape_into, recycle, render_page, write_and_scan_with, Code, MathJax, Written};
+use crate::direct::write_base_footer;
+use crate::engine::{
+    can_dedup_dir, ensure_parent_dirs_fds, escape, escape_into, has_math, page_dir, recycle,
+    with_active_dedup, with_active_dedup_dir, with_dir_dedup, write_and_scan_in_dir_fd, MathJax,
+    NavCache, VouchedNav, Written,
+};
 use crate::mathtext::{extract_math, py_space, py_strip, restore_math, TexLint};
 use crate::{Host, RenderError};
 
@@ -131,36 +137,6 @@ pub struct LeanSite {
     pub modules: Vec<ModuleData>,
 }
 
-// ----- template objects
-
-/// A declaration as the template reads it: each text a value made once (reading one copies
-/// nothing).
-#[derive(Debug)]
-struct Decl {
-    kind: Value,
-    name: Value,
-    anchor: Value,
-    line: i64,
-    namespace: Value,
-    opens: Value,
-    doc: Value,
-    statement: Value,
-    proof: Value,
-    label: Value,
-    heading: Option<String>,
-}
-
-fn text(s: String) -> Value {
-    Value::from(s)
-}
-
-fn opt(s: Option<String>) -> Value {
-    match s {
-        Some(s) => Value::from(s),
-        None => Value::from(()),
-    }
-}
-
 fn opt_ref(s: &Option<String>) -> Value {
     match s {
         Some(s) => Value::from(s.as_str()),
@@ -168,203 +144,10 @@ fn opt_ref(s: &Option<String>) -> Value {
     }
 }
 
-fn strs(v: &[String]) -> Value {
-    Value::from(
-        v.iter()
-            .map(|s| Value::from(s.as_str()))
-            .collect::<Vec<_>>(),
-    )
-}
-
-/// The opens of a declaration or an item: a list of names to the template, and to the helpers
-/// that are given it back the names themselves.
-#[derive(Debug)]
-struct Opens(Vec<String>);
-
-impl Object for Opens {
-    fn repr(self: &Arc<Self>) -> ObjectRepr {
-        ObjectRepr::Seq
-    }
-
-    fn get_value(self: &Arc<Self>, key: &Value) -> Option<Value> {
-        self.0.get(key.as_usize()?).map(|s| Value::from(s.as_str()))
-    }
-
-    fn enumerate(self: &Arc<Self>) -> Enumerator {
-        Enumerator::Seq(self.0.len())
-    }
-}
-
-impl Decl {
-    fn str<'a>(v: &'a Value) -> &'a str {
-        v.as_str().unwrap_or("")
-    }
-}
-
-impl Object for Decl {
-    fn get_value_by_str(self: &Arc<Self>, key: &str) -> Option<Value> {
-        Some(match key {
-            "kind" => self.kind.clone(),
-            "name" => self.name.clone(),
-            "anchor" => self.anchor.clone(),
-            "line" => Value::from(self.line),
-            "namespace" => self.namespace.clone(),
-            "opens" => self.opens.clone(),
-            "doc" => self.doc.clone(),
-            "statement" => self.statement.clone(),
-            "proof" => self.proof.clone(),
-            "label" => self.label.clone(),
-            _ => return None,
-        })
-    }
-}
-
-#[derive(Debug)]
-struct Item {
-    kind: Value,
-    text: Value,
-    namespace: Value,
-    opens: Value,
-    decl: Option<Value>,
-}
-
-impl Object for Item {
-    fn get_value_by_str(self: &Arc<Self>, key: &str) -> Option<Value> {
-        Some(match key {
-            "kind" => self.kind.clone(),
-            "text" => self.text.clone(),
-            "namespace" => self.namespace.clone(),
-            "opens" => self.opens.clone(),
-            "decl" => self.decl.clone().unwrap_or(Value::from(())),
-            _ => return None,
-        })
-    }
-}
-
-#[derive(Debug)]
-struct Module {
-    name: String,
-    path: String,
-    page: String,
-    raw_page: Option<String>,
-    title: String,
-    compact: bool,
-    certificate_mode: bool,
-    endpoint_names: FxHashSet<String>,
-    endpoint_anchors: FxHashSet<String>,
-    imports: Vec<String>,
-    items: Value,
-    decls: Value,
-    endpoints: Value,
-}
-
-impl Module {
-    fn is_endpoint(&self, d: &Decl) -> bool {
-        d.name
-            .as_str()
-            .is_some_and(|n| self.endpoint_names.contains(n))
-            || self.endpoint_anchors.contains(Decl::str(&d.anchor))
-    }
-}
-
-impl Object for Module {
-    fn get_value_by_str(self: &Arc<Self>, key: &str) -> Option<Value> {
-        Some(match key {
-            "name" => Value::from(self.name.as_str()),
-            "path" => Value::from(self.path.as_str()),
-            "page" => Value::from(self.page.as_str()),
-            "raw_page" => opt_ref(&self.raw_page),
-            "title" => Value::from(self.title.as_str()),
-            "compact" => Value::from(self.compact),
-            "certificate_mode" => Value::from(self.certificate_mode),
-            "imports" => strs(&self.imports),
-            "items" => self.items.clone(),
-            "decls" => self.decls.clone(),
-            "endpoints" => self.endpoints.clone(),
-            _ => return None,
-        })
-    }
-
-    fn call_method(
-        self: &Arc<Self>,
-        _state: &mut State<'_, '_>,
-        method: &str,
-        args: &[Value],
-    ) -> Result<Value, Error> {
-        match method {
-            "is_endpoint" => {
-                let d = decl_arg(args.first())?;
-                Ok(Value::from(self.is_endpoint(d)))
-            }
-            _ => Err(Error::from(ErrorKind::UnknownMethod)),
-        }
-    }
-}
-
-fn decl_arg(v: Option<&Value>) -> Result<&Decl, Error> {
-    v.and_then(|v| v.downcast_object_ref::<Decl>())
-        .ok_or_else(|| Error::new(ErrorKind::InvalidOperation, "expected a declaration"))
-}
-
-fn str_arg<'a>(args: &'a [Value], i: usize, what: &str) -> Result<&'a str, Error> {
-    args.get(i)
-        .and_then(|v| v.as_str())
-        .ok_or_else(|| Error::new(ErrorKind::InvalidOperation, format!("expected {what}")))
-}
-
-fn strs_arg(v: Option<&Value>) -> Result<std::borrow::Cow<'_, [String]>, Error> {
-    use std::borrow::Cow;
-    match v {
-        None => Ok(Cow::Borrowed(&[])),
-        Some(v) => match v.downcast_object_ref::<Opens>() {
-            Some(opens) => Ok(Cow::Borrowed(&opens.0)),
-            None => v
-                .try_iter()?
-                .map(|x| {
-                    x.as_str()
-                        .map(str::to_string)
-                        .ok_or_else(|| Error::new(ErrorKind::InvalidOperation, "expected strings"))
-                })
-                .collect::<Result<Vec<_>, _>>()
-                .map(Cow::Owned),
-        },
-    }
-}
-
-/// `site.decl_uses`: only its `get`.
-#[derive(Debug)]
-struct DeclUses(FxHashMap<(String, String), Value>);
-
-impl Object for DeclUses {
-    fn call_method(
-        self: &Arc<Self>,
-        _state: &mut State<'_, '_>,
-        method: &str,
-        args: &[Value],
-    ) -> Result<Value, Error> {
-        if method != "get" || args.len() != 2 {
-            return Err(Error::from(ErrorKind::UnknownMethod));
-        }
-        let key = strs_arg(args.first())?;
-        if key.len() != 2 {
-            return Err(Error::new(
-                ErrorKind::InvalidOperation,
-                "decl_uses key is (page, anchor)",
-            ));
-        }
-        Ok(self
-            .0
-            .get(&(key[0].clone(), key[1].clone()))
-            .cloned()
-            .unwrap_or_else(|| args[1].clone()))
-    }
-}
-
 /// The parts of `Site` the Lean pages use.
 pub struct Ctx {
     title: String,
     source_base_url: Option<String>,
-    source_rel: HashMap<String, String>,
     drafts: bool,
     nav_groups: Value,
     kind_word: HashMap<String, String>,
@@ -372,13 +155,10 @@ pub struct Ctx {
     mathlib_commit: Option<String>,
     module_pages: HashMap<String, String>,
     title_plain: HashMap<String, String>,
-    decl_uses: Value,
     highlighter: Highlighter,
     pub chars: CharTable,
     lint: TexLint,
     host: Arc<dyn Host>,
-    /// the first failure of a helper (the template engine sees only that one failed)
-    failure: std::sync::Mutex<Option<RenderError>>,
 }
 
 impl std::fmt::Debug for Ctx {
@@ -388,12 +168,6 @@ impl std::fmt::Debug for Ctx {
 }
 
 impl Ctx {
-    fn fail(&self, e: RenderError) -> Error {
-        let msg = e.to_string();
-        self.failure.lock().unwrap().get_or_insert(e);
-        Error::new(ErrorKind::InvalidOperation, msg)
-    }
-
     fn href(&self, root: &str, t: Target<'_>) -> String {
         match t {
             Target::Local(p) => format!("{root}{p}"),
@@ -401,32 +175,654 @@ impl Ctx {
         }
     }
 
-    /// `Site.lean_code`.
-    fn lean_code(
+    /// Write highlighted code directly into `out`; returns `Some(links)` (offsets relative to the
+    /// start of the code block) when native highlighting succeeded and `links.plain` is true.
+    fn write_lean_code_links(
         &self,
+        out: &mut String,
         code: &str,
         root: &str,
         ns: &str,
         opens: &[String],
         self_href: Option<&str>,
-    ) -> Result<Code, RenderError> {
+    ) -> Result<Option<Vec<(String, u32)>>, RenderError> {
         thread_local! {
             static SESSION: std::cell::RefCell<leanhl::Session> = Default::default();
         }
-        let got = SESSION.with_borrow_mut(|session| {
-            self.highlighter
-                .highlight_links(Code::buffer(), session, code, root, ns, opens, self_href, &self.chars)
+        let start = out.len();
+        let mut links = leanhl::Links {
+            at: Vec::new(),
+            plain: true,
+        };
+        let ok = SESSION.with_borrow_mut(|session| {
+            with_active_dedup_dir(|d| session.set_dedup_dir(d));
+            self.highlighter.highlight_into(
+                out,
+                session,
+                code,
+                root,
+                ns,
+                opens,
+                self_href,
+                &self.chars,
+                Some(&mut links),
+            )
         });
-        match got {
-            Ok((html, links)) => Ok(Code::new(html, links.plain.then_some(links.at))),
-            Err(buffer) => {
-                drop(Code::new(buffer, None)); // (kept for the next)
-                self.host
-                    .highlight(code, root, ns, opens, self_href)
-                    .map(|html| Code::new(html, None))
-                    .map_err(RenderError::Host)
+        if ok {
+            let end = out.len();
+            if end > start && links.plain {
+                return Ok(Some(links.at));
+            }
+            return Ok(None);
+        }
+        let html = self
+            .host
+            .highlight(code, root, ns, opens, self_href)
+            .map_err(RenderError::Host)?;
+        out.push_str(&html);
+        Ok(None)
+    }
+
+    /// Write highlighted code directly into `out` and record its vouched `Region` (when plain).
+    fn write_lean_code(
+        &self,
+        out: &mut String,
+        regions: &mut Vec<Region>,
+        code: &str,
+        root: &str,
+        ns: &str,
+        opens: &[String],
+        self_href: Option<&str>,
+    ) -> Result<(), RenderError> {
+        let start = out.len();
+        if let Some(links) = self.write_lean_code_links(out, code, root, ns, opens, self_href)? {
+            let end = out.len();
+            regions.push(Region {
+                start,
+                end,
+                links,
+                ids: Vec::new(),
+                landmarks: Vec::new(),
+                whole: false,
+            });
+        }
+        Ok(())
+    }
+
+    fn decl_heading_data(&self, out: &mut String, d: &DeclData, root: &str) {
+        if let Some(h) = &d.heading {
+            if h.contains(ROOT_SENTINEL) {
+                out.push_str(&h.replace(ROOT_SENTINEL, root));
+            } else {
+                out.push_str(h);
+            }
+            return;
+        }
+        let kind = d.kind.as_str();
+        let word = self.kind_word.get(kind).map_or(kind, |w| w.as_str());
+        out.push_str("<span class=\"decl-kind\">");
+        escape_into(out, word);
+        out.push_str("</span>");
+        if let Some(name) = d.name.as_deref() {
+            let short = if d.namespace.is_empty() {
+                name
+            } else {
+                name.rsplit('.').next().unwrap()
+            };
+            out.push_str(" <code>");
+            escape_into(out, short);
+            out.push_str("</code>");
+        } else if let Some(label) = d.label.as_deref().filter(|l| !l.is_empty()) {
+            out.push_str(" <span class=\"muted\">");
+            let rest: String = label.chars().skip(3).collect();
+            escape_into(out, &rest);
+            out.push_str("</span>");
+        }
+    }
+
+    fn render_module_direct(
+        &self,
+        m: &ModuleData,
+        root: &str,
+        nav: &crate::engine::VouchedNav,
+        mathjax: &MathJax,
+        uses_map: &FxHashMap<String, FxHashMap<String, Vec<(Text, String)>>>,
+    ) -> Result<(String, usize, Vec<Region>), RenderError> {
+        let title_plain = self.title_plain.get(&m.title).ok_or_else(|| {
+            RenderError::Site(format!("{}: lean_doc_plain of an unknown title", m.page))
+        })?;
+        let title_is_plain = !m.title.is_empty()
+            && !m.title.starts_with(py_space)
+            && !m.title.ends_with(py_space)
+            && !m.title.bytes().any(|b| {
+                matches!(
+                    b,
+                    b'$' | b'\\' | b'[' | b']' | b'`' | b'*' | b'_' | b'&' | b'<' | b'>' | b'#'
+                        | b'\n' | b'\r' | b'~' | b'^' | b'"' | b'\'' | b'!' | b'@'
+                )
+            });
+        let title_inline_owned;
+        let title_inline: &str = if title_is_plain {
+            m.title.as_str()
+        } else {
+            title_inline_owned = self.lean_doc(&m.title, root, "", &[], false)?;
+            let h_stripped = py_strip(&title_inline_owned);
+            if h_stripped.len() >= 7
+                && h_stripped.starts_with("<p>")
+                && h_stripped.ends_with("</p>")
+            {
+                &h_stripped[3..h_stripped.len() - 4]
+            } else {
+                h_stripped
+            }
+        };
+        let mut page_has_math = nav.has_math || has_math(title_plain) || has_math(title_inline);
+
+        let ep_names: FxHashSet<&str> = m.endpoint_names.iter().map(String::as_str).collect();
+        let ep_anchors: FxHashSet<&str> = m.endpoint_anchors.iter().map(String::as_str).collect();
+        let is_endpoint = |d: &DeclData| -> bool {
+            d.name.as_deref().is_some_and(|n| ep_names.contains(n))
+                || ep_anchors.contains(d.anchor.as_str())
+        };
+        let has_endpoints = m.compact && m.decls.iter().any(&is_endpoint);
+
+        let body_start = nav.html.len() + self.title.len() * 2 + 2048;
+        let mut out = crate::engine::take_buffer(body_start + 8192 + m.decls.len() * 512);
+        // Reserve leading ASCII spaces for zero-copy prefix prepending.
+        // Safety: 0x20 is valid single-byte UTF-8.
+        unsafe {
+            out.as_mut_vec().resize(body_start, b' ');
+        }
+        let mut body_regions: Vec<Region> = Vec::new();
+        let page_uses = uses_map.get(&m.page);
+
+        // lean_module.html main block
+        out.push_str("<p class=\"kind\"><a href=\"");
+        out.push_str(root);
+        out.push_str("lean/index.html\">Lean library</a> · module <span class=\"lean-modname\">");
+        escape_into(&mut out, &m.name);
+        out.push_str("</span></p>\n<h1>");
+        out.push_str(title_inline);
+        out.push_str("</h1>\n");
+        if let Some(base) = self.source_base_url.as_deref().filter(|s| !s.is_empty()) {
+            out.push_str("<p class=\"decl-uses\"><a href=\"");
+            escape_into(&mut out, base.trim_end_matches('/'));
+            out.push('/');
+            escape_into(&mut out, &m.path);
+            out.push_str("\">Source file</a></p>");
+        }
+        if m.compact {
+            let raw_page = m.raw_page.as_deref().unwrap_or("");
+            let _ = write!(out, "<p class=\"lean-certificate-note\">This generated module has {} declarations", m.decls.len());
+            if has_endpoints {
+                out.push_str(";\nthe statements this site refers to are shown below");
+            }
+            out.push_str(". Every declaration is listed in the\nindex");
+            if has_endpoints {
+                out.push_str(" after them");
+            }
+            out.push_str("; the complete statements and proofs are in the\n<a href=\"");
+            out.push_str(root);
+            escape_into(&mut out, raw_page);
+            out.push_str("\">Lean source file</a>\n(<a href=\"");
+            out.push_str(root);
+            escape_into(&mut out, raw_page);
+            out.push_str("\" download>download exact source</a>).</p>\n");
+        } else if m.certificate_mode {
+            let raw_page = m.raw_page.as_deref().unwrap_or("");
+            let _ = write!(
+                out,
+                "<p class=\"lean-certificate-note\">This generated certificate has {} declarations.\n\
+                 The endpoint statements are shown below; the complete definitions and proofs are in the\n\
+                 <a href=\"{}",
+                m.decls.len(),
+                root
+            );
+            escape_into(&mut out, raw_page);
+            out.push_str("\">Lean source file</a>\n(<a href=\"");
+            out.push_str(root);
+            escape_into(&mut out, raw_page);
+            out.push_str("\" download>download exact source</a>).</p>\n");
+        }
+
+        let mut first_done = false;
+        let mut first_endpoint = false;
+        let mut self_href_buf = String::with_capacity(128);
+        let mut combined_buf = String::new();
+        let write_uses = |out: &mut String, uses: &[(Text, String)], page_has_math: &mut bool| {
+            let start = out.len();
+            out.push_str("<p class=\"decl-uses\">On this site: ");
+            for (idx, (label, href)) in uses.iter().enumerate() {
+                out.push_str("<a href=\"");
+                out.push_str(root);
+                escape_into(out, href);
+                out.push_str("\">");
+                match label {
+                    Text::Plain(s) => escape_into(out, s),
+                    Text::Html(h) => out.push_str(h),
+                }
+                out.push_str("</a>");
+                if idx + 1 < uses.len() {
+                    out.push_str("; ");
+                }
+            }
+            out.push_str("</p>");
+            if !*page_has_math && has_math(&out[start..]) {
+                *page_has_math = true;
+            }
+        };
+
+        for item in &m.items {
+            if item.kind == "doc" && !first_done {
+                first_done = true;
+                out.push_str("<div class=\"prose lean-doc\">");
+                let doc_html = self.lean_doc(&item.text, root, "", &[], true)?;
+                if !page_has_math && has_math(&doc_html) {
+                    page_has_math = true;
+                }
+                out.push_str(&doc_html);
+                out.push_str("</div>\n");
+                if !m.imports.is_empty() {
+                    out.push_str("<details class=\"lean-imports\"><summary>Imports</summary>\n<ul>");
+                    for imp in &m.imports {
+                        out.push_str("<li>");
+                        out.push_str(&self.module_import(imp, root));
+                        out.push_str("</li>");
+                    }
+                    out.push_str("</ul>\n</details>\n");
+                }
+            } else if item.kind == "doc" {
+                out.push_str("<div class=\"prose lean-doc lean-section\">");
+                let doc_html = self.lean_doc(&item.text, root, &item.namespace, &item.opens, false)?;
+                if !page_has_math && has_math(&doc_html) {
+                    page_has_math = true;
+                }
+                out.push_str(&doc_html);
+                out.push_str("</div>\n");
+            } else if item.kind == "context" && !m.certificate_mode {
+                out.push_str("<pre class=\"lean lean-context\"><code>");
+                self.write_lean_code(&mut out, &mut body_regions, &item.text, root, &item.namespace, &item.opens, None)?;
+                out.push_str("</code></pre>\n");
+            } else if item.kind == "decl" {
+                let Some(di) = item.decl else { continue };
+                let d = &m.decls[di];
+                if m.certificate_mode && !is_endpoint(d) {
+                    continue;
+                }
+                if m.certificate_mode && !first_endpoint {
+                    out.push_str("<h2 id=\"certificate-endpoints\">");
+                    out.push_str(if m.compact {
+                        "Statements referred to on this site"
+                    } else {
+                        "Endpoint statements"
+                    });
+                    out.push_str("</h2>");
+                    first_endpoint = true;
+                }
+                self_href_buf.clear();
+                self_href_buf.push_str(root);
+                self_href_buf.push_str(&m.page);
+                self_href_buf.push('#');
+                self_href_buf.push_str(&leanhl::fragment(&d.anchor));
+
+                let full = !m.certificate_mode || m.compact;
+                let uses_opt = page_uses.and_then(|u| u.get(&d.anchor)).filter(|u| !u.is_empty());
+                let is_clean_attr = |s: &str| {
+                    !s.is_empty()
+                        && !s.bytes().any(|b| {
+                            matches!(b, b'&' | b'<' | b'>' | b'"' | b'\'' | b'\r' | b'\n' | b'{' | b'%')
+                        })
+                };
+                let is_clean_text = |s: &str| {
+                    !s.bytes().any(|b| matches!(b, b'{' | b'%' | b'\r'))
+                };
+                let mut can_vouch_decl = d.heading.is_none()
+                    && d.doc.is_none()
+                    && full
+                    && uses_opt.is_none()
+                    && is_clean_attr(&d.anchor);
+                let sec_start = out.len();
+                out.push_str("<section class=\"lean-decl\" id=\"");
+                escape_into(&mut out, &d.anchor);
+                out.push_str("\" aria-labelledby=\"");
+                escape_into(&mut out, &d.anchor);
+                out.push_str("-h\">\n  ");
+                let h3_off = (out.len() - sec_start) as u32;
+                out.push_str("<h3 id=\"");
+                escape_into(&mut out, &d.anchor);
+                out.push_str("-h\" class=\"decl-head\">");
+                let h_start = out.len();
+                self.decl_heading_data(&mut out, d, root);
+                if can_vouch_decl && !is_clean_text(&out[h_start..]) {
+                    can_vouch_decl = false;
+                }
+                if !page_has_math && d.heading.is_some() && has_math(&out[h_start..]) {
+                    page_has_math = true;
+                }
+                out.push_str("</h3>\n");
+                if let Some(name) = d.name.as_deref().filter(|n| !n.is_empty()) {
+                    if !d.namespace.is_empty() {
+                        out.push_str("<p class=\"decl-fullname\">");
+                        let fn_start = out.len();
+                        escape_into(&mut out, name);
+                        if can_vouch_decl && !is_clean_text(&out[fn_start..]) {
+                            can_vouch_decl = false;
+                        }
+                        out.push_str("</p>");
+                    }
+                }
+                if let Some(doc) = d.doc.as_deref().filter(|s| !s.is_empty()) {
+                    out.push_str("<div class=\"prose decl-doc\">");
+                    let doc_html = self.lean_doc(doc, root, &d.namespace, &d.opens, false)?;
+                    if !page_has_math && has_math(&doc_html) {
+                        page_has_math = true;
+                    }
+                    out.push_str(&doc_html);
+                    out.push_str("</div>");
+                }
+                let has_proof = d.proof.as_deref().is_some_and(|p| !p.is_empty());
+                let inline = full
+                    && has_proof
+                    && matches!(d.kind.as_str(), "def" | "abbrev" | "opaque")
+                    && memchr::memchr_iter(b'\n', d.proof.as_deref().unwrap_or("").as_bytes()).count() <= 3;
+
+                out.push_str("  <pre class=\"lean lean-statement\"><code>");
+                let stmt_start = out.len();
+                let stmt_links = if inline {
+                    combined_buf.clear();
+                    combined_buf.push_str(&d.statement);
+                    combined_buf.push_str(d.proof.as_deref().unwrap_or(""));
+                    self.write_lean_code_links(
+                        &mut out,
+                        &combined_buf,
+                        root,
+                        &d.namespace,
+                        &d.opens,
+                        Some(&self_href_buf),
+                    )?
+                } else {
+                    self.write_lean_code_links(
+                        &mut out,
+                        &d.statement,
+                        root,
+                        &d.namespace,
+                        &d.opens,
+                        Some(&self_href_buf),
+                    )?
+                };
+                let stmt_end = out.len();
+                out.push_str("</code></pre>\n");
+                let mut proof_span: Option<(usize, usize, Option<Vec<(String, u32)>>)> = None;
+                if !full {
+                    let raw_page = m.raw_page.as_deref().unwrap_or("");
+                    let _ = write!(out, "  <p class=\"decl-uses\">Source line {} · <a href=\"{}", d.line, root);
+                    escape_into(&mut out, raw_page);
+                    out.push_str("\">Full definition and proof</a></p>\n");
+                } else if has_proof && !inline {
+                    let proof = d.proof.as_deref().unwrap_or("");
+                    out.push_str("  <details class=\"lean-proof\"><summary>");
+                    out.push_str(if matches!(d.kind.as_str(), "def" | "abbrev" | "opaque") {
+                        "Definition"
+                    } else {
+                        "Proof"
+                    });
+                    out.push_str("</summary>\n  <pre class=\"lean\"><code>");
+                    let p_start = out.len();
+                    let p_links = self.write_lean_code_links(
+                        &mut out,
+                        proof,
+                        root,
+                        &d.namespace,
+                        &d.opens,
+                        Some(&self_href_buf),
+                    )?;
+                    let p_end = out.len();
+                    proof_span = Some((p_start, p_end, p_links));
+                    out.push_str("</code></pre>\n  </details>\n");
+                }
+                if let Some(uses) = uses_opt {
+                    write_uses(&mut out, uses, &mut page_has_math);
+                }
+                out.push_str("</section>");
+                let sec_end = out.len();
+                out.push('\n');
+
+                let proof_plain = proof_span.as_ref().map_or(true, |(_, _, pl)| pl.is_some());
+                if can_vouch_decl && stmt_links.is_some() && proof_plain {
+                    let mut decl_links = stmt_links.unwrap();
+                    let stmt_delta = (stmt_start - sec_start) as u32;
+                    for (_, off) in &mut decl_links {
+                        *off += stmt_delta;
+                    }
+                    if let Some((p_start, _, Some(mut pl))) = proof_span {
+                        let p_delta = (p_start - sec_start) as u32;
+                        decl_links.reserve(pl.len());
+                        for (h, off) in pl.drain(..) {
+                            decl_links.push((h, off + p_delta));
+                        }
+                    }
+                    let mut h3_id = String::with_capacity(d.anchor.len() + 2);
+                    h3_id.push_str(&d.anchor);
+                    h3_id.push_str("-h");
+                    body_regions.push(Region {
+                        start: sec_start,
+                        end: sec_end,
+                        links: decl_links,
+                        ids: vec![(d.anchor.clone(), 0), (h3_id, h3_off)],
+                        landmarks: Vec::new(),
+                        whole: true,
+                    });
+                } else {
+                    if let Some(sl) = stmt_links {
+                        body_regions.push(Region {
+                            start: stmt_start,
+                            end: stmt_end,
+                            links: sl,
+                            ids: Vec::new(),
+                            landmarks: Vec::new(),
+                            whole: false,
+                        });
+                    }
+                    if let Some((p_start, p_end, Some(pl))) = proof_span {
+                        body_regions.push(Region {
+                            start: p_start,
+                            end: p_end,
+                            links: pl,
+                            ids: Vec::new(),
+                            landmarks: Vec::new(),
+                            whole: false,
+                        });
+                    }
+                }
             }
         }
+
+        if m.certificate_mode {
+            let raw_page = m.raw_page.as_deref().unwrap_or("");
+            out.push_str("<h2 id=\"declaration-index\">All declarations</h2>\n<p>Names and line numbers refer to the <a href=\"");
+            out.push_str(root);
+            escape_into(&mut out, raw_page);
+            out.push_str("\">complete source file</a>.</p>\n<div class=\"table-scroll\" role=\"region\" aria-label=\"Declaration index\" tabindex=\"0\">\n<table class=\"lean lean-declaration-index\">\n<thead><tr><th scope=\"col\">Declaration</th><th scope=\"col\">Kind</th><th scope=\"col\">Source line</th></tr></thead>\n<tbody>\n");
+            let tbody_start = out.len();
+            let mut tbl_links: Vec<(String, u32)> = Vec::new();
+            let mut tbl_ids: Vec<(String, u32)> = Vec::new();
+            let mut tbl_clean = true;
+            let is_clean = |s: &str| {
+                !s.bytes()
+                    .any(|b| matches!(b, b'&' | b'<' | b'>' | b'"' | b'\r' | b'\n' | b'{' | b'%'))
+            };
+            for d in &m.decls {
+                let shown = is_endpoint(d);
+                let tr_off = (out.len() - tbody_start) as u32;
+                out.push_str("<tr");
+                if !shown {
+                    out.push_str(" id=\"");
+                    escape_into(&mut out, &d.anchor);
+                    out.push('"');
+                    if tbl_clean {
+                        if is_clean(&d.anchor) {
+                            tbl_ids.push((d.anchor.clone(), tr_off));
+                        } else {
+                            tbl_clean = false;
+                        }
+                    }
+                }
+                out.push_str("><th scope=\"row\">");
+                if shown {
+                    let a_off = (out.len() - tbody_start) as u32;
+                    let frag = leanhl::fragment(&d.anchor);
+                    out.push_str("<a href=\"#");
+                    escape_into(&mut out, &frag);
+                    out.push_str("\">");
+                    if tbl_clean {
+                        if is_clean(&frag) {
+                            let mut h = String::with_capacity(frag.len() + 1);
+                            h.push('#');
+                            h.push_str(&frag);
+                            tbl_links.push((h, a_off));
+                        } else {
+                            tbl_clean = false;
+                        }
+                    }
+                }
+                out.push_str("<code>");
+                let disp = d
+                    .name
+                    .as_deref()
+                    .filter(|s| !s.is_empty())
+                    .or_else(|| d.label.as_deref().filter(|s| !s.is_empty()))
+                    .unwrap_or(&d.anchor);
+                escape_into(&mut out, disp);
+                if tbl_clean && !is_clean(disp) {
+                    tbl_clean = false;
+                }
+                out.push_str("</code>");
+                if shown {
+                    out.push_str("</a>");
+                }
+                out.push_str("</th><td>");
+                escape_into(&mut out, &d.kind);
+                if tbl_clean && !is_clean(&d.kind) {
+                    tbl_clean = false;
+                }
+                let _ = write!(out, "</td><td>{}</td></tr>\n", d.line);
+            }
+            let tbody_end = out.len().saturating_sub(1); // ends at `>` before trailing `\n`
+            if tbl_clean && tbody_end > tbody_start {
+                body_regions.push(Region {
+                    start: tbody_start,
+                    end: tbody_end,
+                    links: tbl_links,
+                    ids: tbl_ids,
+                    landmarks: Vec::new(),
+                    whole: true,
+                });
+            }
+            out.push_str("</tbody>\n</table>\n</div>\n");
+        }
+        if let Some(uses) = page_uses.and_then(|u| u.get("")).filter(|u| !u.is_empty()) {
+            write_uses(&mut out, uses, &mut page_has_math);
+        }
+
+        // base.html footer (vouched)
+        write_base_footer(&mut out, &mut body_regions, root);
+
+        // Prepend <head>, header, and nav into the reserved leading bytes of `out` (zero-copy!).
+        let (mj_head, mj_note) = mathjax.head_and_note(root, page_has_math);
+        let root_clean = !root
+            .bytes()
+            .any(|b| matches!(b, b'&' | b'<' | b'>' | b'"' | b'\r' | b'\n' | b'{' | b'%'));
+        thread_local! {
+            static LEAN_PREFIX_BUF: std::cell::RefCell<String> =
+                std::cell::RefCell::new(String::with_capacity(4096));
+        }
+        let (buf, start, regions) = LEAN_PREFIX_BUF.with_borrow_mut(|prefix| {
+            prefix.clear();
+            let mut regions = Vec::with_capacity(body_regions.len() + 3);
+            prefix.push_str("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n");
+            prefix.push_str("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n");
+            prefix.push_str("<meta name=\"color-scheme\" content=\"light dark\">\n<title>");
+            escape_into(prefix, title_plain);
+            prefix.push_str(" (Lean) · ");
+            escape_into(prefix, &self.title);
+            prefix.push_str("</title>\n<script>document.documentElement.classList.add(\"js\");</script>\n");
+            prefix.push_str("<link rel=\"stylesheet\" href=\"");
+            prefix.push_str(root);
+            prefix.push_str("static/style.css\">\n<script src=\"");
+            prefix.push_str(root);
+            prefix.push_str("static/site.js\" defer></script>\n");
+            prefix.push_str(&mj_head);
+            prefix.push_str("\n</head>\n<body class=\"tex-ignore\">\n<a class=\"skip\" href=\"#main\">Skip to content</a>\n");
+            let hdr_start = prefix.len();
+            prefix.push_str("<header class=\"site-header\">\n  ");
+            let brand_off = (prefix.len() - hdr_start) as u32;
+            prefix.push_str("<a class=\"brand\" href=\"");
+            prefix.push_str(root);
+            prefix.push_str("index.html\">");
+            let title_start = prefix.len();
+            escape_into(prefix, &self.title);
+            let title_clean = !prefix[title_start..].bytes().any(|b| matches!(b, b'{' | b'%' | b'\r'));
+            prefix.push_str("</a>\n  <button type=\"button\" class=\"menu-button js-only\" aria-expanded=\"false\" aria-controls=\"site-nav\"><span class=\"menu-icon\" aria-hidden=\"true\"></span>Menu</button>\n  ");
+            let menu_off = (prefix.len() - hdr_start) as u32;
+            prefix.push_str("<a class=\"menu-link no-js-only\" href=\"#site-nav\"><span class=\"menu-icon\" aria-hidden=\"true\"></span>Menu</a>\n</header>");
+            let hdr_end = prefix.len();
+            if title_clean && root_clean {
+                let mut links = Vec::with_capacity(2);
+                let mut brand_href = String::with_capacity(root.len() + 10);
+                brand_href.push_str(root);
+                brand_href.push_str("index.html");
+                if crate::engine::dedup_want_href(&brand_href) {
+                    links.push((brand_href, brand_off));
+                }
+                links.push(("#site-nav".to_string(), menu_off));
+                regions.push(Region {
+                    start: hdr_start,
+                    end: hdr_end,
+                    links,
+                    ids: Vec::new(),
+                    landmarks: Vec::new(),
+                    whole: true,
+                });
+            }
+            prefix.push('\n');
+            if self.drafts {
+                prefix.push_str("<div class=\"drafts-banner\" role=\"alert\"><strong>Draft build.</strong> This build contains results not yet verified in Lean, labelled “not yet formalised”. It is for review only and must not be published.</div>\n");
+            }
+            prefix.push_str("<div class=\"layout\">\n");
+            with_active_dedup(|dedup| nav.write_into_dedup(prefix, &mut regions, dedup));
+            prefix.push_str("<div class=\"page\">\n<main id=\"main\" tabindex=\"-1\">\n");
+            prefix.push_str(mj_note);
+            prefix.push('\n');
+
+            let prefix_len = prefix.len();
+            if prefix_len <= body_start {
+                let start = body_start - prefix_len;
+                // Safety: `prefix` is valid UTF-8 and `[0..body_start]` consists of ASCII spaces.
+                unsafe {
+                    out.as_mut_vec()[start..body_start].copy_from_slice(prefix.as_bytes());
+                }
+                for r in &mut body_regions {
+                    r.start -= start;
+                    r.end -= start;
+                }
+                regions.extend(body_regions);
+                (out, start, regions)
+            } else {
+                let body_len = out.len() - body_start;
+                let mut full = crate::engine::take_buffer(prefix_len + body_len);
+                full.push_str(prefix);
+                full.push_str(&out[body_start..]);
+                for r in &mut body_regions {
+                    r.start = r.start - body_start + prefix_len;
+                    r.end = r.end - body_start + prefix_len;
+                }
+                regions.extend(body_regions);
+                recycle(out);
+                (full, 0, regions)
+            }
+        });
+
+        Ok((buf, start, regions))
     }
 
     /// `Site.lean_doc`; `None` where the native port leaves the docstring to Python.
@@ -539,32 +935,6 @@ impl Ctx {
                 .lean_doc(text, root, ns, opens, top)
                 .map_err(RenderError::Host),
         }
-    }
-
-    fn decl_heading(&self, d: &Decl, root: &str) -> String {
-        if let Some(h) = &d.heading {
-            return h.replace(ROOT_SENTINEL, root);
-        }
-        let kind = Decl::str(&d.kind);
-        let word = self.kind_word.get(kind).map_or(kind, |w| w.as_str());
-        let mut out = String::from("<span class=\"decl-kind\">");
-        escape_into(&mut out, word);
-        out.push_str("</span>");
-        if let Some(name) = d.name.as_str() {
-            let short = if Decl::str(&d.namespace).is_empty() {
-                name
-            } else {
-                name.rsplit('.').next().unwrap()
-            };
-            out.push_str(" <code>");
-            escape_into(&mut out, short);
-            out.push_str("</code>");
-        } else if let Some(label) = d.label.as_str().filter(|l| !l.is_empty()) {
-            out.push_str(" <span class=\"muted\">");
-            escape_into(&mut out, &label.chars().skip(3).collect::<String>());
-            out.push_str("</span>");
-        }
-        out
     }
 
     fn module_import(&self, name: &str, root: &str) -> String {
@@ -693,7 +1063,6 @@ impl Object for SiteObj {
             }
             "drafts" => Value::from(c.drafts),
             "nav_groups" => c.nav_groups.clone(),
-            "decl_uses" => c.decl_uses.clone(),
             _ => return None,
         })
     }
@@ -705,187 +1074,6 @@ impl Object for SiteObj {
     fn repr(self: &Arc<Self>) -> ObjectRepr {
         ObjectRepr::Plain
     }
-
-    fn call_method(
-        self: &Arc<Self>,
-        _state: &mut State<'_, '_>,
-        method: &str,
-        args: &[Value],
-    ) -> Result<Value, Error> {
-        let c = &self.0;
-        let (pos, kwargs): (Vec<&Value>, Option<&Value>) = match args.last() {
-            Some(l) if l.is_kwargs() => (args[..args.len() - 1].iter().collect(), Some(l)),
-            _ => (args.iter().collect(), None),
-        };
-        let pos: Vec<Value> = pos.into_iter().cloned().collect();
-        match method {
-            "lean_doc_plain" => {
-                let t = str_arg(&pos, 0, "a title")?;
-                c.title_plain
-                    .get(t)
-                    .map(|s| Value::from(s.as_str()))
-                    .ok_or_else(|| {
-                        Error::new(
-                            ErrorKind::InvalidOperation,
-                            "lean_doc_plain of an unknown title",
-                        )
-                    })
-            }
-            "lean_doc_inline" => {
-                let t = str_arg(&pos, 0, "a title")?;
-                let root = str_arg(&pos, 1, "the root")?;
-                let html = c.lean_doc(t, root, "", &[], false).map_err(|e| c.fail(e))?;
-                let h = py_strip(&html);
-                let inner = if h.len() >= 7 && h.starts_with("<p>") && h.ends_with("</p>") {
-                    &h[3..h.len() - 4]
-                } else {
-                    h
-                };
-                Ok(Value::from_safe_string(inner.to_string()))
-            }
-            "source_url" => {
-                let path = str_arg(&pos, 0, "a path")?;
-                if pos.len() > 2 && !pos[2].is_none() && pos[2].is_true() {
-                    return Err(Error::new(
-                        ErrorKind::InvalidOperation,
-                        "source_url with a line is not native",
-                    ));
-                }
-                match &c.source_base_url {
-                    Some(base) if !base.is_empty() => Ok(Value::from(format!(
-                        "{}/{path}",
-                        base.trim_end_matches('/')
-                    ))),
-                    _ => {
-                        let root = str_arg(&pos, 1, "the root")?;
-                        let rel = c.source_rel.get(path).ok_or_else(|| {
-                            Error::new(
-                                ErrorKind::InvalidOperation,
-                                format!("source_url of an unknown path {path}"),
-                            )
-                        })?;
-                        Ok(Value::from(format!("{root}{rel}")))
-                    }
-                }
-            }
-            "lean_doc" => {
-                let text = str_arg(&pos, 0, "a docstring")?;
-                let root = str_arg(&pos, 1, "the root")?;
-                let ns = if pos.len() > 2 {
-                    str_arg(&pos, 2, "a namespace")?
-                } else {
-                    ""
-                };
-                let opens = strs_arg(pos.get(3))?;
-                let top = match kwargs {
-                    Some(k) => k.get_attr("top").map(|v| v.is_true()).unwrap_or(false),
-                    None => false,
-                };
-                let html = c
-                    .lean_doc(text, root, ns, &opens, top)
-                    .map_err(|e| c.fail(e))?;
-                Ok(Value::from_safe_string(html))
-            }
-            "lean_code" => {
-                let code = str_arg(&pos, 0, "code")?;
-                let root = str_arg(&pos, 1, "the root")?;
-                let ns = str_arg(&pos, 2, "a namespace")?;
-                let opens = strs_arg(pos.get(3))?;
-                let self_href = pos.get(4).and_then(|v| v.as_str());
-                let html = c
-                    .lean_code(code, root, ns, &opens, self_href)
-                    .map_err(|e| c.fail(e))?;
-                Ok(Value::from_object(html))
-            }
-            "fragment" => Ok(Value::from(leanhl::fragment(str_arg(
-                &pos,
-                0,
-                "an anchor",
-            )?))),
-            "decl_heading" => {
-                let d = decl_arg(pos.get(1))?;
-                let root = str_arg(&pos, 2, "the root")?;
-                Ok(Value::from_safe_string(c.decl_heading(d, root)))
-            }
-            "show_body_inline" => {
-                let d = decl_arg(pos.first())?;
-                let short = matches!(Decl::str(&d.kind), "def" | "abbrev" | "opaque")
-                    && memchr::memchr_iter(b'\n', Decl::str(&d.proof).as_bytes()).count() <= 3;
-                Ok(Value::from(short))
-            }
-            "module_import" => {
-                let name = str_arg(&pos, 0, "a module")?;
-                let root = str_arg(&pos, 1, "the root")?;
-                Ok(Value::from_safe_string(c.module_import(name, root)))
-            }
-            _ => Err(Error::new(
-                ErrorKind::UnknownMethod,
-                format!("site.{method} is not native"),
-            )),
-        }
-    }
-}
-
-fn module_value(m: ModuleData) -> Value {
-    let decls: Vec<Arc<Decl>> = m
-        .decls
-        .into_iter()
-        .map(|d| {
-            Arc::new(Decl {
-                kind: text(d.kind),
-                name: opt(d.name),
-                anchor: text(d.anchor),
-                line: d.line,
-                namespace: text(d.namespace),
-                opens: Value::from_object(Opens(d.opens)),
-                doc: opt(d.doc),
-                statement: text(d.statement),
-                proof: opt(d.proof),
-                label: opt(d.label),
-                heading: d.heading,
-            })
-        })
-        .collect();
-    let decl_values: Vec<Value> = decls
-        .iter()
-        .map(|d| Value::from_dyn_object(d.clone()))
-        .collect();
-    let items: Vec<Value> = m
-        .items
-        .into_iter()
-        .map(|i| {
-            Value::from_object(Item {
-                kind: text(i.kind),
-                text: text(i.text),
-                namespace: text(i.namespace),
-                opens: Value::from_object(Opens(i.opens)),
-                decl: i.decl.map(|k| decl_values[k].clone()),
-            })
-        })
-        .collect();
-    let mut module = Module {
-        name: m.name,
-        path: m.path,
-        page: m.page,
-        raw_page: m.raw_page,
-        title: m.title,
-        compact: m.compact,
-        certificate_mode: m.certificate_mode,
-        endpoint_names: m.endpoint_names.into_iter().collect(),
-        endpoint_anchors: m.endpoint_anchors.into_iter().collect(),
-        imports: m.imports,
-        items: Value::from(items),
-        decls: Value::from(decl_values.clone()),
-        endpoints: Value::from(()),
-    };
-    let endpoints: Vec<Value> = decls
-        .iter()
-        .zip(&decl_values)
-        .filter(|(d, _)| module.is_endpoint(d))
-        .map(|(_, v)| v.clone())
-        .collect();
-    module.endpoints = Value::from(endpoints);
-    Value::from_object(module)
 }
 
 /// Every character outside ASCII in the code and docstrings of the modules (for the host to
@@ -920,11 +1108,46 @@ pub fn render(
     host: Arc<dyn Host>,
     check_scan: bool,
 ) -> Result<Vec<Written>, RenderError> {
+    render_with_compact(site, templates, out, resources, chars, host, check_scan, 0)
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn render_with_compact(
+    site: LeanSite,
+    templates: &Path,
+    out: &Path,
+    resources: bool,
+    chars: CharTable,
+    host: Arc<dyn Host>,
+    check_scan: bool,
+    compact_links: u8,
+) -> Result<Vec<Written>, RenderError> {
+    render_with_opts(site, templates, out, resources, chars, host, check_scan, compact_links, 0)
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn render_with_opts(
+    site: LeanSite,
+    templates: &Path,
+    out: &Path,
+    resources: bool,
+    chars: CharTable,
+    host: Arc<dyn Host>,
+    check_scan: bool,
+    compact_links: u8,
+    max_threads: usize,
+) -> Result<Vec<Written>, RenderError> {
     let resolver = Resolver {
         decls: site.decls.into_iter().collect(),
         mathlib: site.mathlib_decls.into_iter().collect(),
     };
     let highlighter = Highlighter::new(site.word_kws, site.err_kws, site.ops, resolver);
+    let nav_cache = NavCache::from_items(site.nav_groups.iter().flat_map(|(_, items)| {
+        items.iter().map(|x| {
+            let children: Vec<&str> = x.children.iter().map(|(h, _)| h.as_str()).collect();
+            (x.path.as_str(), x.section.as_str(), !children.is_empty(), children)
+        })
+    }));
     let nav_groups = Value::from(
         site.nav_groups
             .iter()
@@ -958,18 +1181,10 @@ pub fn render(
             })
             .collect::<Vec<_>>(),
     );
-    let uses: FxHashMap<(String, String), Value> = site
-        .uses
-        .into_iter()
-        .map(|(k, v)| {
-            let v = Value::from(
-                v.into_iter()
-                    .map(|(label, href)| Value::from(vec![label.value(), Value::from(href)]))
-                    .collect::<Vec<_>>(),
-            );
-            (k, v)
-        })
-        .collect();
+    let mut uses_map: FxHashMap<String, FxHashMap<String, Vec<(Text, String)>>> = FxHashMap::default();
+    for ((page, anchor), list) in site.uses {
+        uses_map.entry(page).or_default().insert(anchor, list);
+    }
     let mathjax = MathJax {
         config_script: site.mathjax.config_script,
         src: site.mathjax.src,
@@ -979,7 +1194,6 @@ pub fn render(
     let ctx = Arc::new(Ctx {
         title: site.title,
         source_base_url: site.source_base_url,
-        source_rel: site.source_rel,
         drafts: site.drafts,
         nav_groups,
         kind_word: site.kind_word,
@@ -987,39 +1201,63 @@ pub fn render(
         mathlib_commit: site.mathlib_commit,
         module_pages: site.module_pages,
         title_plain: site.title_plain,
-        decl_uses: Value::from_object(DeclUses(uses)),
         highlighter,
         chars,
         lint: TexLint::default(),
         host,
-        failure: std::sync::Mutex::new(None),
     });
     let env: Environment<'static> = crate::engine::environment(templates.to_path_buf());
-    let tmpl = env
-        .get_template("lean_module.html")
-        .map_err(|e| RenderError::Site(format!("lean_module.html: {e:#}")))?;
     let site_value = Value::from_object(SiteObj(ctx.clone()));
-    let result: Result<Vec<Written>, RenderError> = site
-        .modules
-        .into_par_iter()
-        .map(|m| {
-            // (the module's values are made, and dropped, by the thread that renders its page)
-            let page = &m.page.clone();
-            let module = &module_value(m);
-            let root = "../".repeat(page.matches('/').count());
-            let (html, mut regions) = render_page(&tmpl, context! { site => site_value.clone(), root => root.as_str(), page_path => page.as_str(), module => module.clone() })
-                .map_err(|e| {
-                    ctx.failure
-                        .lock()
-                        .unwrap()
-                        .take()
-                        .unwrap_or_else(|| RenderError::Site(format!("{page}: template lean_module.html: {e:#}")))
-                })?;
-            let html = mathjax.apply_to(html, &root, false, &mut regions)?;
-            let written = write_and_scan_with(out, page, &html, resources, &*ctx.host, &mut regions, check_scan);
+    let dir_fds = ensure_parent_dirs_fds(out, site.modules.iter().map(|m| m.page.as_str()))?;
+    // Pre-render the shared Lean nav for every `lean/...` depth seen so threads do zero NavCache locking.
+    let mut lean_nav_by_depth: [Option<(String, Arc<VouchedNav>)>; 8] = Default::default();
+    for m in &site.modules {
+        if m.page.starts_with("lean/") {
+            let depth = m.page.bytes().filter(|&b| b == b'/').count();
+            if depth < lean_nav_by_depth.len() && lean_nav_by_depth[depth].is_none() {
+                let root = "../".repeat(depth);
+                let (nav, _) = nav_cache.get_or_render_arc(&env, &site_value, &root, &m.page)?;
+                lean_nav_by_depth[depth] = Some((root, nav));
+            }
+        }
+    }
+    let lean_nav_ref = &lean_nav_by_depth;
+    let max_t = if max_threads == 0 { 8 } else { max_threads };
+    tbe_kernels::par::try_map_owned(site.modules, 0, max_t, |m| {
+        let page = &m.page;
+        let dedup_dir = can_dedup_dir(page, compact_links, check_scan).then(|| page_dir(page));
+        with_dir_dedup(dedup_dir, || {
+            let depth = page.bytes().filter(|&b| b == b'/').count();
+            let (root_owned, nav_owned);
+            let (root, nav): (&str, &VouchedNav) = if page.starts_with("lean/")
+                && depth < lean_nav_ref.len()
+            {
+                if let Some((ref r, ref n)) = lean_nav_ref[depth] {
+                    (r.as_str(), n.as_ref())
+                } else {
+                    root_owned = "../".repeat(depth);
+                    nav_owned = nav_cache.get_or_render_arc(&env, &site_value, &root_owned, page)?.0;
+                    (root_owned.as_str(), nav_owned.as_ref())
+                }
+            } else {
+                root_owned = "../".repeat(depth);
+                nav_owned = nav_cache.get_or_render_arc(&env, &site_value, &root_owned, page)?.0;
+                (root_owned.as_str(), nav_owned.as_ref())
+            };
+            let (html, start, mut regions) =
+                ctx.render_module_direct(&m, root, nav, &mathjax, &uses_map)?;
+            let written = write_and_scan_in_dir_fd(
+                &dir_fds,
+                out,
+                page,
+                &html[start..],
+                resources,
+                &*ctx.host,
+                &mut regions,
+                check_scan,
+            );
             recycle(html);
             written
         })
-        .collect();
-    result
+    })
 }

@@ -109,29 +109,73 @@ def sum_laws(engine: OperatorEngine, target: Sequence[str]) -> dict[str, bool]:
 def forced_rows(theory: TheoryCNF, rows: Iterable[Mapping[str, bool]]):
     """Deduplicate and add literals true in every completion of each partial row."""
     seen = set()
-    prop = {i: p for p, i in theory.var.items()}
-    with Solver(name="g4", bootstrap_with=irredundant_prefix(theory.zfc_clauses)) as solver:
-        solver.add_clause([theory.nvars, -theory.nvars])
-        for row in rows:
-            key = frozenset(theory.lit(p, v) for p, v in row.items())
-            if key in seen:
-                continue
-            seen.add(key)
-            known = sorted(key)
-            if not solver.solve(assumptions=known):
-                raise ValueError(f"inconsistent sum input: {row}")
-            model = solver.get_model()
-            rest = {model[i-1] for p, i in theory.var.items() if p not in row}
-            result = dict(row)
-            while rest:
-                lit = rest.pop()
-                if solver.solve(assumptions=known + [-lit]):
-                    # Disagreements between two models cannot be forced.
-                    rest.intersection_update(solver.get_model())
-                else:
-                    known.append(lit)
-                    result[prop[abs(lit)]] = lit > 0
-            yield result
+    all_props = theory.all_props
+    var = theory.var
+    nvars = theory.nvars
+    cache: dict[frozenset[int], dict[str, bool]] = theory.__dict__.setdefault("_forced_rows_cache", {})
+    ordered_keys: list[frozenset[int]] = []
+    pending: list[tuple[frozenset[int], Mapping[str, bool]]] = []
+    for row in rows:
+        key = frozenset(theory.lit(p, v) for p, v in row.items())
+        if key in seen:
+            continue
+        seen.add(key)
+        ordered_keys.append(key)
+        if key not in cache:
+            pending.append((key, row))
+    if pending:
+        base_sat = theory._get_native_zfc_sat() if hasattr(theory, "_get_native_zfc_sat") else None
+        if base_sat is not None and hasattr(base_sat, "forced_literals"):
+            probe_vars = list(range(1, nvars + 1))
+            for key, row in pending:
+                known = sorted(key)
+                res = base_sat.forced_literals(known, probe_vars)
+                if res is None:
+                    raise ValueError(f"inconsistent sum input: {row}")
+                result = dict(row)
+                for l in res:
+                    idx = l if l > 0 else -l
+                    p = all_props[idx - 1]
+                    if p not in result:
+                        result[p] = l > 0
+                cache[key] = result
+        else:
+            import weakref
+
+            solver = theory.__dict__.get("_forced_rows_solver")
+            if solver is None:
+                solver = Solver(name="g4", bootstrap_with=irredundant_prefix(theory.zfc_clauses))
+                solver.add_clause([nvars, -nvars])
+                theory.__dict__["_forced_rows_solver"] = solver
+                weakref.finalize(theory, solver.delete)
+            for key, row in pending:
+                known = sorted(key)
+                ok, prop_lits = solver.propagate(assumptions=known)
+                if not ok:
+                    raise ValueError(f"inconsistent sum input: {row}")
+                result = dict(row)
+                for l in prop_lits:
+                    idx = l if l > 0 else -l
+                    if idx <= nvars:
+                        p = all_props[idx - 1]
+                        if p not in result:
+                            result[p] = l > 0
+                            known.append(l)
+                if not solver.solve(assumptions=known):
+                    raise ValueError(f"inconsistent sum input: {row}")
+                model = solver.get_model()
+                rest = {model[i - 1] for p, i in var.items() if p not in result}
+                while rest:
+                    lit = rest.pop()
+                    if solver.solve(assumptions=known + [-lit]):
+                        # Disagreements between two models cannot be forced.
+                        rest.intersection_update(solver.get_model())
+                    else:
+                        known.append(lit)
+                        result[all_props[abs(lit) - 1]] = lit > 0
+                cache[key] = result
+    for key in ordered_keys:
+        yield dict(cache[key])
 
 
 def matrices(rows, laws, keep, split, *, avoids_marker=frozenset()):
@@ -261,10 +305,21 @@ def count_matrices(cases, *, native=None, adaptive=False):
     """
     cases = list(cases)
     width = max((len(next(iter(rows))) for rows, _ in cases if rows), default=0)
+    try:
+        from ._query import count_finite_sums as _rust_count_finite_sums
+    except ImportError:
+        _rust_count_finite_sums = None
     if native is None:
-        native = 24 < width <= 256 and shutil.which("g++") is not None
+        native = 24 < width <= 256 and (_rust_count_finite_sums is not None or shutil.which("g++") is not None)
     if not native:
         return [count_cnf(rows, marker) for rows, marker in cases]
+    if _rust_count_finite_sums is not None:
+        prepared = [(sorted(rows), int(marker)) for rows, marker in cases]
+        raw = _rust_count_finite_sums(prepared, bool(adaptive))
+        return [
+            count_cnf(rows, marker) if val is None else val
+            for val, (rows, marker) in zip(raw, cases, strict=True)
+        ]
     with TemporaryDirectory(prefix="tbe-sums-") as tmp:
         exe = Path(tmp) / "count"
         subprocess.run(["g++", "-O3", "-std=c++20", "-march=native",

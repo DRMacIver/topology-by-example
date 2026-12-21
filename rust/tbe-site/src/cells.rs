@@ -16,6 +16,9 @@ use std::fmt::Write;
 use std::sync::RwLock;
 
 use rustc_hash::{FxHashMap, FxHashSet};
+use tbe_kernels::htmlscan::{vouch_inline, Region};
+
+use crate::engine::{has_math, DirDedup};
 
 /// The values of a cell.
 pub const TRUE: u8 = 0;
@@ -136,17 +139,81 @@ pub struct Fixed {
     pub witness_only: String,
 }
 
+type VouchedLinks = Option<Box<[(Box<str>, u32)]>>;
+
+fn is_plain_attr(s: &str) -> bool {
+    !s.bytes().any(|b| matches!(b, b'&' | b'<' | b'>' | b'"' | b'\r' | b'\n' | b'{' | b'%'))
+}
+
+fn vouch_links(s: &str) -> VouchedLinks {
+    vouch_inline(s).map(|ls| ls.into_iter().map(|(h, o)| (h.into_boxed_str(), o)).collect())
+}
+
+fn vouch_slot(slot: Slot, s: &str) -> VouchedLinks {
+    match slot.kind() {
+        SPACE_PROOFS | SPACE_FILTER => {
+            if is_plain_attr(s) {
+                Some(Box::new([]))
+            } else {
+                None
+            }
+        }
+        STEP_HEAD => {
+            // STEP_HEAD opens `<ul class="premises">\n`, closed by `</ul>` in `proofs`.
+            let mut closed = String::with_capacity(s.len() + 5);
+            closed.push_str(s);
+            closed.push_str("</ul>");
+            vouch_links(&closed)
+        }
+        _ => vouch_links(s),
+    }
+}
+
+struct SlotEntry {
+    html: Box<str>,
+    links: VouchedLinks,
+    has_math: bool,
+    all_dedup: bool,
+}
+
+struct HowEntry {
+    html: [Box<str>; 2],
+    links: [VouchedLinks; 2],
+    has_math: [bool; 2],
+}
+
 /// What the builder has supplied so far.
 #[derive(Default)]
 pub struct Supplied {
-    slots: FxHashMap<Slot, Box<str>>,
+    slots: FxHashMap<Slot, u32>,
+    slot_entries: Vec<SlotEntry>,
+    /// Flat O(1) lookup tables (1-based index into `slot_entries`, 0 = absent) for high-frequency
+    /// slots at root 0 (and root-independent slots), avoiding millions of FxHashMap lookups.
+    flat_prop_name: Vec<u32>,
+    flat_pred_this: Vec<u32>,
+    flat_pred_bare: Vec<u32>,
+    flat_pred_it: Vec<u32>,
+    flat_space_name: Vec<u32>,
+    flat_space_filter: Vec<u32>,
+    flat_prop_link_r0: Vec<u32>,
+    flat_pred_it_linked_r0: Vec<u32>,
+    flat_pred_initial_r0: Vec<u32>,
+    flat_space_link_r0: Vec<u32>,
+    flat_space_proofs_r0: Vec<u32>,
+    flat_arg_link_r0: Vec<u32>,
+    prop_plain_attr: Vec<bool>,
     /// how values are known: the text inside a sentence, and with a capital
-    hows: Vec<[Box<str>; 2]>,
+    hows: Vec<HowEntry>,
     /// for each cell, the number of how it is known, plus one (0: not asked yet)
     cell_how: Vec<u32>,
     /// the reasons that are the same for every space with the same step: by theorem and premises
     reasons: FxHashMap<Box<[u32]>, u32>,
     how_numbers: FxHashMap<Box<str>, u32>,
+    fixed_values_links: [VouchedLinks; 4],
+    fixed_draft_links: VouchedLinks,
+    fixed_witness_links: VouchedLinks,
+    fixed_has_math: bool,
+    any_math: bool,
 }
 
 impl Supplied {
@@ -154,6 +221,74 @@ impl Supplied {
     pub fn counts(&self) -> (usize, usize) {
         (self.hows.len(), self.slots.len())
     }
+
+    #[inline]
+    fn flat_index(&self, slot: Slot) -> Option<u32> {
+        let kind = slot.kind();
+        let a = slot.a() as usize;
+        let idx = match kind {
+            PROP_NAME => self.flat_prop_name.get(a).copied(),
+            PRED_THIS => self.flat_pred_this.get((a << 1) | (slot.b() as usize & 1)).copied(),
+            PRED_BARE => self.flat_pred_bare.get((a << 1) | (slot.b() as usize & 1)).copied(),
+            PRED_IT => self.flat_pred_it.get((a << 1) | (slot.b() as usize & 1)).copied(),
+            SPACE_NAME => self.flat_space_name.get(a).copied(),
+            SPACE_FILTER => self.flat_space_filter.get(a).copied(),
+            PROP_LINK if slot.root() == 0 => self.flat_prop_link_r0.get(a).copied(),
+            PRED_IT_LINKED if slot.root() == 0 => self.flat_pred_it_linked_r0.get(a).copied(),
+            PRED_INITIAL if slot.root() == 0 => self.flat_pred_initial_r0.get((a << 1) | (slot.b() as usize & 1)).copied(),
+            SPACE_LINK if slot.root() == 0 => self.flat_space_link_r0.get(a).copied(),
+            SPACE_PROOFS if slot.root() == 0 => self.flat_space_proofs_r0.get(a).copied(),
+            ARG_LINK if slot.root() == 0 => self.flat_arg_link_r0.get(a).copied(),
+            _ => None,
+        };
+        idx
+    }
+
+    #[inline]
+    fn get_slot(&self, slot: Slot) -> Option<&SlotEntry> {
+        if let Some(i) = self.flat_index(slot) {
+            return if i > 0 { Some(&self.slot_entries[i as usize - 1]) } else { None };
+        }
+        self.slots.get(&slot).map(|&i| &self.slot_entries[i as usize - 1])
+    }
+
+    #[inline]
+    fn has_slot(&self, slot: Slot) -> bool {
+        if let Some(i) = self.flat_index(slot) {
+            return i > 0;
+        }
+        self.slots.contains_key(&slot)
+    }
+
+    fn set_flat(&mut self, slot: Slot, id1: u32) {
+        let kind = slot.kind();
+        let a = slot.a() as usize;
+        let slot_mut = match kind {
+            PROP_NAME => self.flat_prop_name.get_mut(a),
+            PRED_THIS => self.flat_pred_this.get_mut((a << 1) | (slot.b() as usize & 1)),
+            PRED_BARE => self.flat_pred_bare.get_mut((a << 1) | (slot.b() as usize & 1)),
+            PRED_IT => self.flat_pred_it.get_mut((a << 1) | (slot.b() as usize & 1)),
+            SPACE_NAME => self.flat_space_name.get_mut(a),
+            SPACE_FILTER => self.flat_space_filter.get_mut(a),
+            PROP_LINK if slot.root() == 0 => self.flat_prop_link_r0.get_mut(a),
+            PRED_IT_LINKED if slot.root() == 0 => self.flat_pred_it_linked_r0.get_mut(a),
+            PRED_INITIAL if slot.root() == 0 => self.flat_pred_initial_r0.get_mut((a << 1) | (slot.b() as usize & 1)),
+            SPACE_LINK if slot.root() == 0 => self.flat_space_link_r0.get_mut(a),
+            SPACE_PROOFS if slot.root() == 0 => self.flat_space_proofs_r0.get_mut(a),
+            ARG_LINK if slot.root() == 0 => self.flat_arg_link_r0.get_mut(a),
+            _ => None,
+        };
+        if let Some(cell) = slot_mut {
+            *cell = id1;
+        }
+    }
+}
+
+/// What the builder supplies for a missing cell reason in [`Table::supply_with_aliases`].
+pub enum ReasonSupply {
+    Known(u32),
+    Alias(usize),
+    New([String; 2], Option<Box<[u32]>>),
 }
 
 /// What a page needs that the builder has not supplied.
@@ -185,6 +320,9 @@ pub struct Table {
     pub theorem_conditions: Vec<bool>,
     /// the cells each theorem gives, in the order of the lists
     pub derived: Vec<Vec<u32>>,
+    /// for each value (false = 0, true = 1) and each property, the spaces whose Facts section
+    /// lists that property with that value, in `space_order`
+    pub fact_spaces: [Vec<Vec<u32>>; 2],
     pub fixed: Fixed,
     pub drafts: bool,
     pub supplied: RwLock<Supplied>,
@@ -220,6 +358,7 @@ struct Writer<'a, W: Write> {
     supplied: &'a Supplied,
     out: &'a mut W,
     result: std::fmt::Result,
+    wrote_math: bool,
 }
 
 impl<W: Write> Sink for Writer<'_, W> {
@@ -229,14 +368,17 @@ impl<W: Write> Sink for Writer<'_, W> {
         }
     }
     fn slot(&mut self, slot: Slot) {
-        if let Some(s) = self.supplied.slots.get(&slot) {
-            self.text(s);
+        if let Some(entry) = self.supplied.get_slot(slot) {
+            self.wrote_math |= entry.has_math;
+            self.text(&entry.html);
         }
     }
     fn how(&mut self, cell: u32, capital: bool) {
         let n = self.supplied.cell_how.get(cell as usize).copied().unwrap_or(0);
         if n > 0 {
-            self.text(&self.supplied.hows[n as usize - 1][capital as usize]);
+            let entry = &self.supplied.hows[n as usize - 1];
+            self.wrote_math |= entry.has_math[capital as usize];
+            self.text(&entry.html[capital as usize]);
         }
     }
 }
@@ -250,7 +392,7 @@ struct Needs<'a> {
 impl Sink for Needs<'_> {
     fn text(&mut self, _: &str) {}
     fn slot(&mut self, slot: Slot) {
-        if !self.supplied.slots.contains_key(&slot) && self.seen.insert(Missing::Slot(slot)) {
+        if !self.supplied.has_slot(slot) && self.seen.insert(Missing::Slot(slot)) {
             self.missing.push(Missing::Slot(slot));
         }
     }
@@ -286,8 +428,52 @@ impl Table {
     /// when a page shows it).
     pub fn start(&self, hows: Vec<[String; 2]>, cell_how: Vec<u32>) {
         let mut supplied = self.supplied.write().unwrap();
-        supplied.hows = hows.into_iter().map(|[a, b]| [a.into(), b.into()]).collect();
+        let fixed_math = self.fixed.values.iter().any(|s| has_math(s))
+            || has_math(&self.fixed.draft)
+            || has_math(&self.fixed.witness_only);
+        supplied.fixed_has_math = fixed_math;
+        let mut any_math = fixed_math;
+        supplied.hows = hows
+            .into_iter()
+            .map(|[a, b]| {
+                let ma = has_math(&a);
+                let mb = has_math(&b);
+                any_math |= ma || mb;
+                let la = vouch_links(&a);
+                let lb = vouch_links(&b);
+                HowEntry {
+                    html: [a.into(), b.into()],
+                    links: [la, lb],
+                    has_math: [ma, mb],
+                }
+            })
+            .collect();
+        supplied.any_math = any_math;
         supplied.cell_how = cell_how.into_iter().map(|n| if n == NONE { 0 } else { n + 1 }).collect();
+        let np = self.properties.len();
+        let ns = self.spaces.len();
+        supplied.flat_prop_name = vec![0; np];
+        supplied.flat_pred_this = vec![0; np * 2];
+        supplied.flat_pred_bare = vec![0; np * 2];
+        supplied.flat_pred_it = vec![0; np * 2];
+        supplied.flat_space_name = vec![0; ns];
+        supplied.flat_space_filter = vec![0; ns];
+        supplied.flat_prop_link_r0 = vec![0; np];
+        supplied.flat_pred_it_linked_r0 = vec![0; np];
+        supplied.flat_pred_initial_r0 = vec![0; np * 2];
+        supplied.flat_space_link_r0 = vec![0; ns];
+        supplied.flat_space_proofs_r0 = vec![0; ns];
+        supplied.flat_arg_link_r0 = vec![0; ns];
+        supplied.prop_plain_attr = self.properties.iter().map(|p| is_plain_attr(p)).collect();
+        supplied.fixed_values_links = std::array::from_fn(|i| vouch_links(&self.fixed.values[i]));
+        supplied.fixed_draft_links = vouch_links(&self.fixed.draft);
+        supplied.fixed_witness_links = vouch_links(&self.fixed.witness_only);
+    }
+
+    /// Whether any fixed string, supplied slot, or supplied reason contains a MathJax class marker.
+    #[inline]
+    pub fn has_math(&self) -> bool {
+        self.supplied.read().unwrap().any_math
     }
 
     pub fn cell_index(&self, space: u32, property: u32) -> u32 {
@@ -337,32 +523,86 @@ impl Table {
         self.supplied.read().unwrap().reasons.get(key).copied()
     }
 
-    /// Record what the builder supplied: slots; reasons of cells, each a known one (its number)
-    /// or its text (inside a sentence, and with a capital) and what names it for other spaces.
+    /// Record what the builder supplied: slots; reasons of cells, each a known one (its number),
+    /// a reference to an earlier entry in this same `reasons` slice (`Ok(Err(idx))`), or its text
+    /// (inside a sentence, and with a capital) and what names it for other spaces.
     pub fn supply(
         &self,
         slots: Vec<(Slot, String)>,
         reasons: Vec<(u32, Result<u32, ([String; 2], Option<Box<[u32]>>)>)>,
     ) {
+        self.supply_with_aliases(
+            slots,
+            reasons
+                .into_iter()
+                .map(|(c, r)| {
+                    (
+                        c,
+                        match r {
+                            Ok(n) => ReasonSupply::Known(n),
+                            Err((words, key)) => ReasonSupply::New(words, key),
+                        },
+                    )
+                })
+                .collect(),
+        );
+    }
+
+    pub fn supply_with_aliases(&self, slots: Vec<(Slot, String)>, reasons: Vec<(u32, ReasonSupply)>) {
         if slots.is_empty() && reasons.is_empty() {
             return;
         }
         let mut supplied = self.supplied.write().unwrap();
         let supplied = &mut *supplied;
         for (slot, s) in slots {
-            supplied.slots.insert(slot, s.into());
+            let sm = has_math(&s);
+            if sm && !supplied.any_math {
+                supplied.any_math = true;
+            }
+            let v = vouch_slot(slot, &s);
+            let all_dedup = v.as_ref().is_some_and(|ls| {
+                ls.iter()
+                    .all(|(h, _)| !h.is_empty() && !h.starts_with('#') && !h.starts_with('?'))
+            });
+            let entry = SlotEntry {
+                html: s.into(),
+                links: v,
+                has_math: sm,
+                all_dedup,
+            };
+            if let Some(&existing) = supplied.slots.get(&slot) {
+                supplied.slot_entries[existing as usize - 1] = entry;
+            } else {
+                let id1 = (supplied.slot_entries.len() + 1) as u32;
+                supplied.slot_entries.push(entry);
+                supplied.slots.insert(slot, id1);
+                supplied.set_flat(slot, id1);
+            }
         }
+        let mut assigned: Vec<u32> = Vec::with_capacity(reasons.len());
         for (cell, reason) in reasons {
             let n = match reason {
-                Ok(n) => n,
-                Err(([plain, capital], key)) => {
+                ReasonSupply::Known(n) => n,
+                ReasonSupply::Alias(idx) => assigned[idx],
+                ReasonSupply::New([plain, capital], key) => {
                     // (one text for every cell with these words)
                     let joined: Box<str> = format!("{plain}\u{0}{capital}").into();
                     let n = match supplied.how_numbers.get(&joined) {
                         Some(&n) => n,
                         None => {
+                            let mp = has_math(&plain);
+                            let mc = has_math(&capital);
+                            if (mp || mc) && !supplied.any_math {
+                                supplied.any_math = true;
+                            }
                             let n = supplied.hows.len() as u32;
-                            supplied.hows.push([plain.into(), capital.into()]);
+                            let lp = vouch_links(&plain);
+                            let lc = vouch_links(&capital);
+                            supplied.hows.push(HowEntry {
+                                html: [plain.into(), capital.into()],
+                                links: [lp, lc],
+                                has_math: [mp, mc],
+                            });
                             supplied.how_numbers.insert(joined, n);
                             n
                         }
@@ -373,6 +613,7 @@ impl Table {
                     n
                 }
             };
+            assigned.push(n);
             supplied.cell_how[cell as usize] = n + 1;
         }
     }
@@ -386,12 +627,98 @@ impl Table {
         needs.missing
     }
 
+    /// What every spec in `specs` needs, on a page with this root, deduplicated in one pass
+    /// under a single read lock.
+    pub fn missing_batch(&self, specs: &[Spec], root: u8) -> Vec<Missing> {
+        let supplied = self.supplied.read().unwrap();
+        let mut needs = Needs { supplied: &supplied, seen: Default::default(), missing: Vec::new() };
+        for spec in specs {
+            self.emit(spec, root, &mut needs);
+        }
+        needs.missing
+    }
+
     /// The markup of `spec` on a page with this root (everything it needs supplied).
     pub fn write<W: Write>(&self, spec: &Spec, root: u8, out: &mut W) -> std::fmt::Result {
+        self.write_returning_math(spec, root, out).map(|_| ())
+    }
+
+    /// Like [`Table::write`], returning whether any emitted fixed string, slot, reason, or
+    /// custom proof snippet contained a MathJax marker.
+    pub fn write_returning_math<W: Write>(&self, spec: &Spec, root: u8, out: &mut W) -> Result<bool, std::fmt::Error> {
         let supplied = self.supplied.read().unwrap();
-        let mut writer = Writer { supplied: &supplied, out, result: Ok(()) };
+        let mut wrote_math = supplied.fixed_has_math;
+        if let Spec::Proofs { own, .. } = spec {
+            for (_, how, body) in own {
+                if how.as_deref().is_some_and(has_math) || body.as_deref().is_some_and(has_math) {
+                    wrote_math = true;
+                    break;
+                }
+            }
+        }
+        let mut writer = Writer { supplied: &supplied, out, result: Ok(()), wrote_math };
         self.emit(spec, root, &mut writer);
-        writer.result
+        writer.result.map(|()| writer.wrote_math)
+    }
+
+    /// [`Table::write`] into `out` (which is empty), noting in `regions` each vouched stretch
+    /// (starting at `<`, ending right after `>`) whose scan may be spared by `htmlscan::scan_with`.
+    pub fn write_noting(
+        &self,
+        spec: &Spec,
+        root: u8,
+        out: &mut String,
+        regions: &mut Vec<Region>,
+    ) -> Result<bool, std::fmt::Error> {
+        self.write_noting_dedup(spec, root, out, regions, None)
+    }
+
+    /// Like [`Table::write_noting`], skipping already-seen links per directory when `dedup` is `Some`.
+    /// Returns whether any emitted fixed string, slot, or reason contained a MathJax marker.
+    pub fn write_noting_dedup(
+        &self,
+        spec: &Spec,
+        root: u8,
+        out: &mut String,
+        regions: &mut Vec<Region>,
+        dedup: Option<&mut DirDedup>,
+    ) -> Result<bool, std::fmt::Error> {
+        let supplied = self.supplied.read().unwrap();
+        let mut wrote_math = supplied.fixed_has_math;
+        if let Spec::Proofs { own, .. } = spec {
+            if !wrote_math {
+                for (_, how, body) in own {
+                    if how.as_deref().is_some_and(has_math) || body.as_deref().is_some_and(has_math) {
+                        wrote_math = true;
+                        break;
+                    }
+                }
+            }
+        }
+        let mut n = Noter {
+            table: self,
+            table_ptr: self as *const Self as usize,
+            supplied: &supplied,
+            out,
+            regions,
+            dedup,
+            open: false,
+            item_start: 0,
+            item_ok: true,
+            item_links: Vec::new(),
+            item_ids: Vec::new(),
+            at_buf: String::with_capacity(64),
+            wrote_math,
+        };
+        match spec {
+            Spec::Rows { space } => n.rows(*space),
+            Spec::Facts { space } => n.facts(*space, root),
+            Spec::Proofs { space, own } => n.proofs(*space, own, root),
+            Spec::Column { property } => n.column(*property, root),
+            Spec::FactSpaces { property, value } => n.fact_spaces(*property, *value, root),
+            Spec::Derived { theorem } => n.derived_items(*theorem, root),
+        }
+        Ok(n.wrote_math)
     }
 
     fn draft<S: Sink>(&self, cell: &Cell, sink: &mut S) {
@@ -618,10 +945,38 @@ impl Table {
     /// The spaces whose Facts section lists `property` with `value`, in the order of the lists
     /// (`Site.spaces_with_fact`).
     pub fn spaces_with_fact(&self, property: u32, value: bool) -> impl Iterator<Item = u32> + '_ {
+        self.fact_spaces[value as usize]
+            .get(property as usize)
+            .map(Vec::as_slice)
+            .unwrap_or(&[])
+            .iter()
+            .copied()
+    }
+
+    /// Up to `limit` listed spaces with `value` of `property` (those proved directly first),
+    /// and the total number of listed spaces with that value (`Site.property_examples`).
+    pub fn property_examples(&self, property: u32, value: bool, limit: usize) -> (Vec<u32>, usize) {
         let wanted = if value { TRUE } else { FALSE };
-        self.space_order.iter().copied().filter(move |&s| {
-            self.listed[s as usize].contains(&property) && self.cell(s, property).value == wanted
-        })
+        let mut direct = Vec::with_capacity(limit);
+        let mut rest = Vec::with_capacity(limit);
+        let mut total = 0usize;
+        for &s in &self.space_order {
+            let cell = self.cell(s, property);
+            if cell.value != wanted {
+                continue;
+            }
+            total += 1;
+            if cell.has(DERIVATION) && cell.has(ASSERTED) {
+                if direct.len() < limit {
+                    direct.push(s);
+                }
+            } else if direct.len() + rest.len() < limit {
+                rest.push(s);
+            }
+        }
+        let need = limit.saturating_sub(direct.len());
+        direct.extend(rest.into_iter().take(need));
+        (direct, total)
     }
 
     /// `views._fact_spaces`.
@@ -687,6 +1042,668 @@ impl Table {
             cells.sort_by_key(|&index| (rank[(index / n) as usize], index % n));
         }
         self.derived = derived;
+        let n_props = self.properties.len();
+        let mut fs_false: Vec<Vec<u32>> = vec![Vec::new(); n_props];
+        let mut fs_true: Vec<Vec<u32>> = vec![Vec::new(); n_props];
+        for &s in &self.space_order {
+            for &p in &self.listed[s as usize] {
+                match self.cell(s, p).value {
+                    TRUE => fs_true[p as usize].push(s),
+                    FALSE => fs_false[p as usize].push(s),
+                    _ => {}
+                }
+            }
+        }
+        self.fact_spaces = [fs_false, fs_true];
+    }
+
+    /// Compute similar spaces (`Site.similar_spaces`) for all requested spaces in `self.space_order`
+    /// using packed 2-bit-per-property rows (XOR + popcount, bucketed by distance in `space_order`,
+    /// zero sorting). `space_families` is parallel to `self.spaces` (`0` = standalone, `>0` = family id).
+    pub fn similar_spaces_all(
+        &self,
+        max_diff: usize,
+        max_results: usize,
+        space_families: &[u32],
+    ) -> Vec<Vec<(u32, Vec<(u32, u8)>)>> {
+        let n_spaces = self.spaces.len();
+        let mut out: Vec<Vec<(u32, Vec<(u32, u8)>)>> = vec![Vec::new(); n_spaces];
+        if max_results == 0 || self.main == 0 || self.space_order.is_empty() {
+            return out;
+        }
+        let main = self.main;
+        let words = main.div_ceil(32); // 32 properties per u64 (2 bits each)
+        // Collect complete spaces in `space_order` order.
+        let mut valid_spaces: Vec<u32> = Vec::with_capacity(self.space_order.len());
+        let mut valid_fams: Vec<u32> = Vec::with_capacity(self.space_order.len());
+        let mut packed: Vec<u64> = Vec::new();
+        for &s in &self.space_order {
+            let base = (s as usize) * self.properties.len();
+            let row = &self.cells[base..base + main];
+            if row.iter().any(|c| c.value == UNKNOWN) {
+                continue;
+            }
+            valid_spaces.push(s);
+            valid_fams.push(space_families.get(s as usize).copied().unwrap_or(0));
+            let start = packed.len();
+            packed.resize(start + words, 0u64);
+            for (p, cell) in row.iter().enumerate() {
+                packed[start + (p >> 5)] |= ((cell.value as u64) & 3) << ((p & 31) * 2);
+            }
+        }
+        let m = valid_spaces.len();
+        if m <= 1 {
+            return out;
+        }
+        const MASK: u64 = 0x5555_5555_5555_5555;
+        let compute_one = |i: usize| -> (u32, Vec<(u32, Vec<(u32, u8)>)>) {
+            let si = valid_spaces[i];
+            let fi = valid_fams[i];
+            let ri = &packed[i * words..(i + 1) * words];
+            let mut buckets: Vec<Vec<usize>> = (0..=max_diff).map(|_| Vec::new()).collect();
+            for j in 0..m {
+                if j == i {
+                    continue;
+                }
+                let fj = valid_fams[j];
+                if fi != 0 && fj == fi {
+                    continue;
+                }
+                let rj = &packed[j * words..(j + 1) * words];
+                let mut d = 0usize;
+                for w in 0..words {
+                    let x = ri[w] ^ rj[w];
+                    d += ((x | (x >> 1)) & MASK).count_ones() as usize;
+                    if d > max_diff {
+                        break;
+                    }
+                }
+                if d <= max_diff {
+                    buckets[d].push(j);
+                }
+            }
+            let mut picked: Vec<(u32, Vec<(u32, u8)>)> = Vec::with_capacity(max_results);
+            let mut seen_fams: Vec<u32> = Vec::with_capacity(max_results);
+            let base_i = (si as usize) * self.properties.len();
+            let row_i = &self.cells[base_i..base_i + main];
+            'outer: for bucket in &buckets {
+                for &j in bucket {
+                    let fj = valid_fams[j];
+                    if fj != 0 {
+                        if seen_fams.contains(&fj) {
+                            continue;
+                        }
+                        seen_fams.push(fj);
+                    }
+                    let sj = valid_spaces[j];
+                    let base_j = (sj as usize) * self.properties.len();
+                    let row_j = &self.cells[base_j..base_j + main];
+                    let mut diffs = Vec::with_capacity(max_diff);
+                    for p in 0..main {
+                        let vj = row_j[p].value;
+                        if vj != row_i[p].value {
+                            diffs.push((p as u32, vj));
+                        }
+                    }
+                    picked.push((sj, diffs));
+                    if picked.len() >= max_results {
+                        break 'outer;
+                    }
+                }
+            }
+            (si, picked)
+        };
+        let indices: Vec<usize> = (0..m).collect();
+        let results = tbe_kernels::par::map_indexed(&indices, 4, 64, |&i| compute_one(i));
+        for (si, picked) in results {
+            out[si as usize] = picked;
+        }
+        out
+    }
+}
+
+/// Vouched emitter for [`Table::write_noting`]. Emits byte-for-byte identical HTML to
+/// [`Table::write`] while building merged [`Region`]s for `htmlscan::scan_with`.
+struct Noter<'a> {
+    table: &'a Table,
+    table_ptr: usize,
+    supplied: &'a Supplied,
+    out: &'a mut String,
+    regions: &'a mut Vec<Region>,
+    dedup: Option<&'a mut DirDedup>,
+    open: bool,
+    item_start: usize,
+    item_ok: bool,
+    item_links: Vec<(String, u32)>,
+    item_ids: Vec<(String, u32)>,
+    at_buf: String,
+    wrote_math: bool,
+}
+
+impl<'a> Noter<'a> {
+    fn begin_item(&mut self) {
+        self.item_start = self.out.len();
+        self.item_ok = true;
+        self.item_links.clear();
+        self.item_ids.clear();
+    }
+
+    fn end_item(&mut self) {
+        if self.item_ok && self.out.len() > self.item_start {
+            if self.open {
+                let reg = self.regions.last_mut().unwrap();
+                let within = (self.item_start - reg.start) as u32;
+                reg.links
+                    .extend(self.item_links.drain(..).map(|(h, o)| (h, within + o)));
+                reg.ids
+                    .extend(self.item_ids.drain(..).map(|(id, o)| (id, within + o)));
+                reg.end = self.out.len();
+            } else {
+                self.regions.push(Region {
+                    start: self.item_start,
+                    end: self.out.len(),
+                    links: std::mem::take(&mut self.item_links),
+                    ids: std::mem::take(&mut self.item_ids),
+                    landmarks: Vec::new(),
+                    whole: true,
+                });
+                self.open = true;
+            }
+        } else {
+            self.open = false;
+            self.item_links.clear();
+            self.item_ids.clear();
+        }
+    }
+
+    #[inline]
+    fn off(&self) -> u32 {
+        (self.out.len() - self.item_start) as u32
+    }
+
+    #[inline]
+    fn note_vouched(&mut self, base: u32, v: &VouchedLinks) {
+        match v {
+            Some(links) => {
+                if let Some(d) = self.dedup.as_deref_mut() {
+                    for (h, o) in links.iter() {
+                        if d.want_href(h) {
+                            self.item_links.push((String::from(&**h), base + *o));
+                        }
+                    }
+                } else {
+                    for (h, o) in links.iter() {
+                        self.item_links.push((String::from(&**h), base + *o));
+                    }
+                }
+            }
+            None => self.item_ok = false,
+        }
+    }
+
+    fn slot(&mut self, slot: Slot) {
+        let base = self.off();
+        if let Some(entry) = self.supplied.get_slot(slot) {
+            self.wrote_math |= entry.has_math;
+            self.out.push_str(&entry.html);
+            if let Some(d) = self.dedup.as_deref_mut() {
+                if let Some(links) = &entry.links {
+                    if links.is_empty() {
+                        return;
+                    }
+                    if d.slots.contains(&(self.table_ptr, slot.0)) {
+                        return;
+                    }
+                    if entry.all_dedup {
+                        d.slots.insert((self.table_ptr, slot.0));
+                    }
+                    for (h, o) in links.iter() {
+                        if d.want_href(h) {
+                            self.item_links.push((String::from(&**h), base + *o));
+                        }
+                    }
+                } else {
+                    self.item_ok = false;
+                }
+            } else {
+                self.note_vouched(base, &entry.links);
+            }
+        }
+    }
+
+    fn attr_slot(&mut self, slot: Slot) -> Option<&'a str> {
+        if let Some(entry) = self.supplied.get_slot(slot) {
+            self.wrote_math |= entry.has_math;
+            self.out.push_str(&entry.html);
+            if entry.links.is_none() {
+                self.item_ok = false;
+                return None;
+            }
+            Some(&entry.html)
+        } else {
+            Some("")
+        }
+    }
+
+    fn how(&mut self, cell: u32, capital: bool) {
+        let n = self.supplied.cell_how.get(cell as usize).copied().unwrap_or(0);
+        if n > 0 {
+            let base = self.off();
+            let entry = &self.supplied.hows[n as usize - 1];
+            self.wrote_math |= entry.has_math[capital as usize];
+            self.out.push_str(&entry.html[capital as usize]);
+            self.note_vouched(base, &entry.links[capital as usize]);
+        }
+    }
+
+    fn fixed_value(&mut self, val: u8) {
+        let base = self.off();
+        self.out.push_str(&self.table.fixed.values[val as usize]);
+        self.note_vouched(base, &self.supplied.fixed_values_links[val as usize]);
+    }
+
+    fn draft(&mut self, cell: &Cell) {
+        if self.table.drafts && !cell.has(LEAN) {
+            let base = self.off();
+            self.out.push_str(&self.table.fixed.draft);
+            self.note_vouched(base, &self.supplied.fixed_draft_links);
+        }
+    }
+
+    fn witness_only(&mut self, cell: &Cell) {
+        if cell.has(WITNESS_ONLY) {
+            let base = self.off();
+            self.out.push_str(&self.table.fixed.witness_only);
+            self.note_vouched(base, &self.supplied.fixed_witness_links);
+        }
+    }
+
+    fn fill_at(&mut self, space: u32, property: u32) {
+        self.at_buf.clear();
+        let sp = &self.table.spaces[space as usize];
+        let pid = &self.table.properties[property as usize];
+        if !is_plain_attr(&sp.id) || !is_plain_attr(pid) {
+            self.item_ok = false;
+        }
+        if sp.member {
+            self.at_buf.push_str("m-");
+            self.at_buf.push_str(&sp.id);
+            self.at_buf.push('-');
+        }
+        self.at_buf.push_str("p-");
+        self.at_buf.push_str(pid);
+    }
+
+    fn rows(&mut self, space: u32) {
+        self.out.reserve(self.table.main * 180);
+        for p in 0..self.table.main as u32 {
+            let index = self.table.cell_index(space, p);
+            let cell = &self.table.cells[index as usize];
+            self.out.push_str("      ");
+            self.begin_item();
+            self.fill_at(space, p);
+            self.out.push_str("<tr><th scope=\"row\">");
+            let a1 = self.off();
+            self.out.push_str("<a href=\"#");
+            self.out.push_str(&self.at_buf);
+            self.out.push_str("\">");
+            let mut href = String::with_capacity(self.at_buf.len() + 1);
+            href.push('#');
+            href.push_str(&self.at_buf);
+            self.item_links.push((href, a1));
+            self.slot(Slot::new(PROP_NAME, 0, p, 0));
+            self.out.push_str("</a></th>\n      <td>");
+            self.fixed_value(cell.value);
+            self.out.push_str("</td>\n      <td>");
+            if !cell.has(DERIVATION) && cell.value != INDEPENDENT && !cell.has(EXPLAINED) {
+                self.how(index, true);
+            } else {
+                let a2 = self.off();
+                self.out.push_str("<a href=\"#");
+                self.out.push_str(&self.at_buf);
+                self.out.push_str("\">");
+                if self.dedup.is_none() {
+                    let mut href2 = String::with_capacity(self.at_buf.len() + 1);
+                    href2.push('#');
+                    href2.push_str(&self.at_buf);
+                    self.item_links.push((href2, a2));
+                }
+                self.how(index, true);
+                self.out.push_str("</a>");
+                if !cell.has(EXPLAINED) {
+                    self.draft(cell);
+                }
+            }
+            self.out.push('\n');
+            self.witness_only(cell);
+            self.out.push_str("</td></tr>");
+            self.end_item();
+            self.out.push('\n');
+        }
+    }
+
+    fn facts(&mut self, space: u32, root: u8) {
+        let listed = &self.table.listed[space as usize];
+        self.out.reserve(listed.len() * 140);
+        for &p in listed {
+            let index = self.table.cell_index(space, p);
+            let cell = &self.table.cells[index as usize];
+            self.out.push_str("    ");
+            self.begin_item();
+            self.fill_at(space, p);
+            self.out.push_str("<li>");
+            if cell.value == UNKNOWN {
+                self.out.push_str("Whether ");
+                self.slot(Slot::new(PRED_IT_LINKED, root, p, 0));
+            } else {
+                self.slot(Slot::new(PRED_INITIAL, root, p, (cell.value != FALSE) as u32));
+            }
+            if cell.value == INDEPENDENT {
+                self.out.push_str(" (independent of ZFC)");
+            }
+            self.out.push_str(" — ");
+            let a1 = self.off();
+            self.out.push_str("<a href=\"#");
+            self.out.push_str(&self.at_buf);
+            self.out.push_str("\">");
+            let mut href = String::with_capacity(self.at_buf.len() + 1);
+            href.push('#');
+            href.push_str(&self.at_buf);
+            self.item_links.push((href, a1));
+            self.how(index, false);
+            self.out.push_str("</a>");
+            self.draft(cell);
+            self.witness_only(cell);
+            self.out.push_str("</li>");
+            self.end_item();
+            self.out.push('\n');
+        }
+    }
+
+    fn proofs(&mut self, space: u32, own: &[(u32, Option<String>, Option<String>)], root: u8) {
+        let h = if self.table.spaces[space as usize].member { "h4" } else { "h3" };
+        let mut own = own.iter().peekable();
+        for (place, p) in self.table.sections(space).enumerate() {
+            let index = self.table.cell_index(space, p);
+            let cell = &self.table.cells[index as usize];
+            let known = cell.value != UNKNOWN;
+            let (how, body) = match own.peek() {
+                Some((at, how, body)) if *at as usize == place => {
+                    own.next();
+                    (how.as_deref(), body.as_deref())
+                }
+                _ => (None, None),
+            };
+            self.out.push_str("  ");
+            self.begin_item();
+            self.fill_at(space, p);
+            if how.is_some() || body.is_some() {
+                self.item_ok = false;
+            }
+            let sec_off = self.off();
+            self.out.push_str("<section class=\"cell-detail\" id=\"");
+            self.out.push_str(&self.at_buf);
+            self.out.push_str("\" aria-labelledby=\"");
+            self.out.push_str(&self.at_buf);
+            self.out.push_str("-h\">\n");
+            self.item_ids.push((self.at_buf.clone(), sec_off));
+            if known {
+                self.out.push_str("<details class=\"derivation\"><summary>");
+            }
+            self.out.push_str("    ");
+            let h_off = self.off();
+            self.out.push('<');
+            self.out.push_str(h);
+            self.out.push_str(" id=\"");
+            self.out.push_str(&self.at_buf);
+            self.out.push_str("-h\">");
+            let mut h_id = String::with_capacity(self.at_buf.len() + 2);
+            h_id.push_str(&self.at_buf);
+            h_id.push_str("-h");
+            self.item_ids.push((h_id, h_off));
+            self.slot(Slot::new(PROP_LINK, root, p, 0));
+            self.out.push_str(": ");
+            self.fixed_value(cell.value);
+            self.out.push(' ');
+            self.draft(cell);
+            self.witness_only(cell);
+            self.out.push_str("</");
+            self.out.push_str(h);
+            self.out.push_str(">\n");
+            if known {
+                self.out.push_str("</summary>");
+            }
+            if let Some(how) = how {
+                self.out.push_str(how);
+            } else if !cell.has(DERIVATION) {
+                if cell.has(EXPLAINED) {
+                    self.slot(Slot::new(ASKED, root, space, p));
+                } else {
+                    self.out.push_str("      <p class=\"how\">Currently unknown here. No verified value is recorded.</p>\n");
+                }
+            } else if !cell.has(ASSERTED) {
+                self.step(space, index, cell, root);
+                self.out.push_str("      </ul>\n");
+            }
+            if let Some(body) = body {
+                self.out.push_str(body);
+            }
+            self.out.push_str(if known { "</details>  </section>" } else { "  </section>" });
+            self.end_item();
+            self.out.push('\n');
+        }
+    }
+
+    fn step(&mut self, space: u32, index: u32, cell: &Cell, root: u8) {
+        self.slot(Slot::new(STEP_HEAD, root, cell.theorem, 0));
+        if self.table.theorem_conditions[cell.theorem as usize] {
+            let (s, p) = self.table.cell_of(index);
+            self.slot(Slot::new(CONDITIONS, root, s, p));
+        }
+        let premises = self.table.premises_of(cell);
+        for (k, x) in premises.iter().enumerate() {
+            if premises[..k].contains(x) {
+                continue;
+            }
+            let pc_index = self.table.cell_index(x.space, x.property);
+            let pc = &self.table.cells[pc_index as usize];
+            if x.space == space {
+                self.fill_at(space, x.property);
+                self.out.push_str("        <li>");
+                let a = self.off();
+                self.out.push_str("<a href=\"#");
+                self.out.push_str(&self.at_buf);
+                self.out.push_str("\">");
+                let mut href = String::with_capacity(self.at_buf.len() + 1);
+                href.push('#');
+                href.push_str(&self.at_buf);
+                self.item_links.push((href, a));
+                self.slot(Slot::new(PRED_THIS, 0, x.property, x.value as u32));
+            } else {
+                let pid = &self.table.properties[x.property as usize];
+                if !is_plain_attr(pid) {
+                    self.item_ok = false;
+                }
+                self.out.push_str("        <li>");
+                self.slot(Slot::new(ARG_LINK, root, x.space, 0));
+                self.out.push(' ');
+                let a = self.off();
+                self.out.push_str("<a href=\"");
+                let pref = self.attr_slot(Slot::new(SPACE_PROOFS, root, x.space, 0));
+                self.out.push_str(pid);
+                self.out.push_str("\">");
+                if let Some(pref) = pref {
+                    let mut href = String::with_capacity(pref.len() + pid.len());
+                    href.push_str(pref);
+                    href.push_str(pid);
+                    if self.dedup.as_deref_mut().is_none_or(|d| d.want_href(&href)) {
+                        self.item_links.push((href, a));
+                    }
+                }
+                self.slot(Slot::new(PRED_BARE, 0, x.property, x.value as u32));
+            }
+            self.out.push_str("</a> ");
+            self.draft(pc);
+            self.out.push_str(" <span class=\"muted\">(");
+            self.how(pc_index, false);
+            self.out.push_str(")</span></li>\n");
+        }
+    }
+
+    fn column(&mut self, property: u32, root: u8) {
+        let id = &self.table.properties[property as usize];
+        let id_plain = is_plain_attr(id);
+        self.out.reserve(self.table.space_order.len() * 220);
+        for &space in &self.table.space_order {
+            let index = self.table.cell_index(space, property);
+            let cell = &self.table.cells[index as usize];
+            self.out.push_str("      ");
+            self.begin_item();
+            if !id_plain {
+                self.item_ok = false;
+            }
+            self.out.push_str("<tr data-filter=\"");
+            let _ = self.attr_slot(Slot::new(SPACE_FILTER, 0, space, 0));
+            self.out.push_str("\"><th scope=\"row\">");
+            let a1 = self.off();
+            self.out.push_str("<a href=\"");
+            let pref1 = self.attr_slot(Slot::new(SPACE_PROOFS, root, space, 0));
+            self.out.push_str(id);
+            self.out.push_str("\">");
+            if let Some(pref) = pref1 {
+                let mut href = String::with_capacity(pref.len() + id.len());
+                href.push_str(pref);
+                href.push_str(id);
+                self.item_links.push((href, a1));
+            }
+            self.slot(Slot::new(SPACE_NAME, 0, space, 0));
+            self.out.push_str("</a></th>\n      <td>");
+            self.fixed_value(cell.value);
+            if !cell.has(DERIVATION) && cell.value != INDEPENDENT && !cell.has(EXPLAINED) {
+                self.out.push_str("</td>\n      <td>");
+                self.how(index, true);
+            } else {
+                self.out.push_str("</td>\n      <td>");
+                let a2 = self.off();
+                self.out.push_str("<a href=\"");
+                let pref2 = self.attr_slot(Slot::new(SPACE_PROOFS, root, space, 0));
+                self.out.push_str(id);
+                self.out.push_str("\">");
+                if let Some(pref) = pref2 {
+                    let mut href = String::with_capacity(pref.len() + id.len());
+                    href.push_str(pref);
+                    href.push_str(id);
+                    self.item_links.push((href, a2));
+                }
+                self.how(index, true);
+                self.out.push_str("</a>");
+                if !cell.has(EXPLAINED) {
+                    self.draft(cell);
+                }
+            }
+            self.out.push_str("\n</td>\n      </tr>");
+            self.end_item();
+            self.out.push('\n');
+        }
+    }
+
+    fn fact_spaces(&mut self, property: u32, value: bool, root: u8) {
+        let id = &self.table.properties[property as usize];
+        let id_plain = is_plain_attr(id);
+        for space in self.table.spaces_with_fact(property, value) {
+            let index = self.table.cell_index(space, property);
+            let cell = &self.table.cells[index as usize];
+            self.begin_item();
+            if !id_plain {
+                self.item_ok = false;
+            }
+            self.out.push_str("<li>");
+            let a = self.off();
+            self.out.push_str("<a href=\"");
+            let pref = self.attr_slot(Slot::new(SPACE_PROOFS, root, space, 0));
+            self.out.push_str(id);
+            self.out.push_str("\">");
+            if let Some(pref) = pref {
+                let mut href = String::with_capacity(pref.len() + id.len());
+                href.push_str(pref);
+                href.push_str(id);
+                self.item_links.push((href, a));
+            }
+            self.slot(Slot::new(SPACE_NAME, 0, space, 0));
+            self.out.push_str("</a>");
+            if value {
+                self.out.push_str(" <span class=\"muted\">(");
+                self.how(index, false);
+                self.out.push_str(")</span>");
+            }
+            self.draft(cell);
+            self.out.push_str("</li>");
+            self.end_item();
+        }
+    }
+
+    fn derived_items(&mut self, theorem: u32, root: u8) {
+        let items = &self.table.derived[theorem as usize];
+        self.out.reserve(items.len() * 140);
+        let prop_plain = &self.supplied.prop_plain_attr;
+        let n_cells_words = self.table.cells.len().div_ceil(64);
+        let table_ptr = self.table_ptr;
+        if let Some(d) = self.dedup.as_deref_mut() {
+            d.derived_cells
+                .entry((table_ptr, root))
+                .or_insert_with(|| vec![0u64; n_cells_words]);
+        }
+        for &index in items {
+            let (space, p) = self.table.cell_of(index);
+            let cell = &self.table.cells[index as usize];
+            let pid = &self.table.properties[p as usize];
+            self.out.push_str("    ");
+            self.begin_item();
+            if !prop_plain.get(p as usize).copied().unwrap_or_else(|| is_plain_attr(pid)) {
+                self.item_ok = false;
+            }
+            self.out.push_str("<li>");
+            self.slot(Slot::new(SPACE_LINK, root, space, 0));
+            self.out.push_str(": ");
+            let a = self.off();
+            self.out.push_str("<a href=\"");
+            let pref = self.attr_slot(Slot::new(SPACE_PROOFS, root, space, 0));
+            self.out.push_str(pid);
+            self.out.push_str("\">");
+            if let Some(pref) = pref {
+                let mut skip = false;
+                if let Some(d) = self.dedup.as_deref_mut() {
+                    if !pref.is_empty() && !pref.starts_with('#') && !pref.starts_with('?') {
+                        let bits = d.derived_cells.get_mut(&(table_ptr, root)).unwrap();
+                        let word = (index as usize) >> 6;
+                        let mask = 1u64 << (index & 63);
+                        if bits[word] & mask != 0 {
+                            skip = true;
+                        } else {
+                            bits[word] |= mask;
+                        }
+                    }
+                }
+                if !skip {
+                    let mut href = String::with_capacity(pref.len() + pid.len());
+                    href.push_str(pref);
+                    href.push_str(pid);
+                    let emit = match self.dedup.as_deref_mut() {
+                        Some(d) => d.want_href(&href),
+                        None => true,
+                    };
+                    if emit {
+                        self.item_links.push((href, a));
+                    }
+                }
+            }
+            self.slot(Slot::new(PRED_IT, 0, p, (cell.value == TRUE) as u32));
+            self.out.push_str("</a> ");
+            self.draft(cell);
+            self.out.push_str("</li>");
+            self.end_item();
+            self.out.push('\n');
+        }
     }
 }
 
@@ -735,6 +1752,7 @@ mod tests {
             theorem_own: vec![true],
             theorem_conditions: vec![false],
             derived: Vec::new(),
+            fact_spaces: [Vec::new(), Vec::new()],
             fixed: Fixed {
                 values: ["T".into(), "F".into(), "I".into(), "U".into()],
                 draft: "<draft>".into(),

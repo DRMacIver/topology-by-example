@@ -56,6 +56,21 @@ from markupsafe import Markup, escape as escape_markup
 from pygments.lexers import get_lexer_by_name
 from pygments.token import Comment, Keyword, Literal, Name, Number, Operator, String
 
+try:
+    from .._query import blake3_hex as _native_blake3_hex
+    from .._query import load_lean_library as _native_load_lean_library
+    from .._query import parse_lean_files as _native_parse_lean_files
+    from .._query import parse_lean_library as _native_parse_lean_library
+    from .._query import parse_lean_module as _native_parse_lean_module
+except ImportError:
+    _native_blake3_hex = None
+    _native_load_lean_library = None
+    _native_parse_lean_files = None
+    _native_parse_lean_library = None
+    _native_parse_lean_module = None
+
+NATIVE_LEAN_PARSE = _native_parse_lean_files is not None
+
 LIBRARY = "TopologyByExample"
 CONTENT_CHECK = f"{LIBRARY}.Generated.ContentCheck"
 
@@ -136,11 +151,6 @@ class Decl:
     #: ("theorem"|"property"|"space"|"operator", id) or ("value", "space/property")
     subject: tuple[str, str] | None = None
 
-    def __post_init__(self) -> None:
-        # one string per kind and per namespace, not one per declaration
-        self.kind = sys.intern(self.kind)
-        self.namespace = sys.intern(self.namespace)
-
     @property
     def short(self) -> str | None:
         return self.name.rsplit(".", 1)[-1] if self.name else None
@@ -154,9 +164,6 @@ class Item:
     line: int = 0
     namespace: str = ""
     opens: tuple[str, ...] = ()
-
-    def __post_init__(self) -> None:
-        self.namespace = sys.intern(self.namespace)
 
 
 @dataclass
@@ -188,7 +195,12 @@ class Module:
         if self.source_file is None:
             raise ValueError(f"module has no source: {self.name}")
         data = self.source_file.read_bytes()
-        if hashlib.sha256(data).hexdigest() != self.source_sha256:
+        expected = self.source_sha256
+        if expected is not None and expected.startswith("b3:") and _native_blake3_hex is not None:
+            actual = "b3:" + _native_blake3_hex(data)
+        else:
+            actual = hashlib.sha256(data).hexdigest()
+        if actual != expected:
             raise ValueError(f"{self.path} changed while the site was being built")
         return data
 
@@ -199,9 +211,15 @@ class Module:
         few proofs, keep theirs."""
         if self.source_file is None or self.certificate_mode or self.proofs_released:
             return
-        for d in self.decls:
-            if d.proof is not None and d.kind not in DEFINITION_KINDS:
-                d.proof = RELEASED
+        d = self.__dict__
+        if "_lazy" in d and "items" not in d:
+            lib, idx, _ = d["_lazy"]
+            d["_lazy"] = (lib, idx, True)
+            self.proofs_released = True
+            return
+        for decl in self.decls:
+            if decl.proof is not None and decl.kind not in DEFINITION_KINDS:
+                decl.proof = RELEASED
         self.proofs_released = True
 
     @contextlib.contextmanager
@@ -224,6 +242,26 @@ class Module:
             for d, _ in released:
                 d.proof = RELEASED
 
+    def __getattr__(self, attr: str):
+        if attr == "items":
+            lazy = self.__dict__.pop("_lazy", None)
+            if lazy is not None:
+                lib, idx, released = lazy
+                items = _items_from_native(lib.module_items(idx, released), released)
+                self.__dict__["items"] = items
+                return items
+        raise AttributeError(f"{type(self).__name__!r} object has no attribute {attr!r}")
+
+    def __getstate__(self) -> dict:
+        if "_lazy" in self.__dict__ and "items" not in self.__dict__:
+            _ = self.items
+        state = self.__dict__.copy()
+        state.pop("_native_lib", None)
+        state.pop("_lazy", None)
+        state.pop("_first_doc", None)
+        state.pop("_decls_cache", None)
+        return state
+
     def is_endpoint(self, d: Decl) -> bool:
         """Is the declaration's statement shown on a certificate-mode page?"""
         return d.name in self.endpoint_names or d.anchor in self.endpoint_anchors
@@ -241,7 +279,11 @@ class Module:
     @property
     def page(self) -> str:
         """The page's path relative to the site root."""
-        return "lean/" + "/".join(self.name.split(".")[1:]) + ".html"
+        d = self.__dict__
+        p = d.get("_page")
+        if p is None:
+            p = d["_page"] = "lean/" + "/".join(self.name.split(".")[1:]) + ".html"
+        return p
 
     @property
     def raw_page(self) -> str | None:
@@ -255,6 +297,14 @@ class Module:
 
     @property
     def title(self) -> str:
+        d = self.__dict__
+        if "_lazy" in d and "items" not in d:
+            doc = d.get("_first_doc")
+            if doc is not None:
+                m = re.match(r"\s*#\s+(.+)", doc)
+                if m:
+                    return m.group(1).strip()
+            return self.name
         for i in self.items:
             if i.kind == "doc":
                 m = re.match(r"\s*#\s+(.+)", i.text)
@@ -266,6 +316,14 @@ class Module:
     @property
     def summary(self) -> str | None:
         """The first paragraph of the module docstring after its title."""
+        d = self.__dict__
+        if "_lazy" in d and "items" not in d:
+            doc = d.get("_first_doc")
+            if doc is None:
+                return None
+            text = re.sub(r"^\s*#\s+.+\n", "", doc, count=1).strip()
+            para = text.split("\n\n", 1)[0].strip()
+            return para if para and not para.startswith("#") else None
         for i in self.items:
             if i.kind == "doc":
                 text = re.sub(r"^\s*#\s+.+\n", "", i.text, count=1).strip()
@@ -691,6 +749,67 @@ def _parse_large_certificate(text: str, name: str, path: str, endpoint_names: fr
                   text.encode("utf-8"))
 
 
+def _decl_from_native(entry: tuple, released: bool) -> Decl:
+    proof = entry[9]
+    if released and type(proof) is bool:
+        proof = RELEASED if proof else None
+    return Decl(
+        entry[1], entry[2], entry[3], entry[4], entry[5], entry[6],
+        entry[7], entry[8], proof, entry[10], entry[11],
+    )
+
+
+def _items_from_native(raw_items: list, released: bool) -> list[Item]:
+    items: list[Item] = []
+    append = items.append
+    for entry in raw_items:
+        tag = entry[0]
+        if tag == 0:
+            append(Item("doc", entry[1], line=entry[2]))
+        elif tag == 1:
+            append(Item("context", entry[1], line=entry[2], namespace=entry[3], opens=entry[4]))
+        else:
+            d = _decl_from_native(entry, released)
+            append(Item("decl", decl=d, line=entry[4], namespace=entry[5], opens=entry[6]))
+    return items
+
+
+def _module_from_native(
+    raw: tuple,
+    raw_source: bytes | None = None,
+    source_file: Path | None = None,
+    *,
+    release_nondef_proofs: bool = False,
+    native_lib: tuple | None = None,
+) -> Module:
+    name, path, imports, raw_items, role, cert_mode, endpoints, sha = raw
+    released = release_nondef_proofs and not cert_mode
+    items = _items_from_native(raw_items, released)
+    m = Module(name, path, imports, items, role, cert_mode, frozenset(endpoints), raw_source, source_file, sha or None,
+               proofs_released=released)
+    if native_lib is not None:
+        m.__dict__["_native_lib"] = native_lib
+    return m
+
+
+def _module_from_native_lazy(
+    meta: tuple,
+    source_file: Path,
+    *,
+    release_nondef_proofs: bool,
+    native_lib: tuple,
+) -> Module:
+    name, path, imports, role, cert_mode, endpoints, sha, first_doc = meta
+    released = release_nondef_proofs and not cert_mode
+    m = Module(name, path, imports, [], role, cert_mode, frozenset(endpoints), None, source_file, sha or None,
+               proofs_released=released)
+    del m.__dict__["items"]
+    m.__dict__["_native_lib"] = native_lib
+    m.__dict__["_lazy"] = (native_lib[0], native_lib[1], released)
+    m.__dict__["_first_doc"] = first_doc
+    return m
+
+
 def parse_module(text: str, name: str, path: str, *,
                  certificate_endpoints: Collection[str] | None = None) -> Module:
     """Parse a module, optionally retaining only explicit certificate endpoints.
@@ -706,6 +825,16 @@ def parse_module(text: str, name: str, path: str, *,
     endpoint_names = frozenset(certificate_endpoints or ())
     if any(not isinstance(endpoint, str) or not endpoint for endpoint in endpoint_names):
         raise ValueError("certificate endpoint names must be nonempty strings")
+    if NATIVE_LEAN_PARSE and _native_parse_lean_module is not None:
+        raw = _native_parse_lean_module(
+            text, name, path, list(endpoint_names) if certificate_mode else None
+        )
+        return _module_from_native(raw, text.encode("utf-8") if certificate_mode else None)
+    return _parse_module_python(text, name, path, certificate_mode=certificate_mode, endpoint_names=endpoint_names)
+
+
+def _parse_module_python(text: str, name: str, path: str, *,
+                         certificate_mode: bool, endpoint_names: frozenset[str]) -> Module:
     if certificate_mode and len(text) >= _FAST_CERT_THRESHOLD:
         fast = _parse_large_certificate(text, name, path, endpoint_names)
         if fast is not None:
@@ -967,7 +1096,8 @@ def _load_modules_cached(jobs: list[tuple[Path, str, str, Collection[str] | None
 
 def load_library(lean_dir: Path, repo_root: Path, *,
                  certificates: Mapping[str, Collection[str]] | None = None,
-                 parse_cache: Path | None = None) -> list[Module]:
+                 parse_cache: Path | None = None,
+                 release_nondef_proofs: bool = False) -> list[Module]:
     """Every module of the library under ``lean_dir/TopologyByExample/``, sorted by name, except
     those in a holding directory (:data:`HOLDING_DIRS`).
 
@@ -994,6 +1124,25 @@ def load_library(lean_dir: Path, repo_root: Path, *,
         if certificates:
             raise ValueError("registered certificate modules have no Lean library")
         return out
+    if NATIVE_LEAN_PARSE and _native_load_lean_library is not None:
+        cert_lists: dict[str, list[str]] | None = None
+        if certificates:
+            cert_lists = {}
+            for key, endpoints in certificates.items():
+                if isinstance(endpoints, (str, bytes)):
+                    raise ValueError("certificate endpoints must be a collection of declaration names")
+                ep_list = list(endpoints)
+                if any(not isinstance(ep, str) or not ep for ep in ep_list):
+                    raise ValueError("certificate endpoint names must be nonempty strings")
+                cert_lists[key] = ep_list
+        lib, metas, file_paths, has_compact = _native_load_lean_library(
+            str(lean_dir), str(repo_root), cert_lists, release_nondef_proofs
+        )
+        do_release = release_nondef_proofs and not has_compact
+        return [
+            _module_from_native_lazy(meta, Path(fp), release_nondef_proofs=do_release, native_lib=(lib, idx))
+            for idx, (meta, fp) in enumerate(zip(metas, file_paths))
+        ]
     jobs: list[tuple[Path, str, str, Collection[str] | None]] = []
     repo_resolved = repo_root.resolve()
 
@@ -1003,19 +1152,33 @@ def load_library(lean_dir: Path, repo_root: Path, *,
         except ValueError:
             return path.as_posix()
 
-    # (thousands of files in a few directories: a file that is not a symbolic link is resolved
-    # by its directory, which is resolved once, and the paths are compared as their parts)
+    # Walk with os.scandir so we never stat() non-symlink .lean files or descend into
+    # holding / .lake / Generated/Recipes directories.
+    lean_files: list[tuple[str, Path, tuple[str, ...], bool]] = []
+
+    def _scan(dir_path: str, rel_parts: tuple[str, ...]) -> None:
+        with os.scandir(dir_path) as it:
+            entries = sorted(it, key=lambda e: e.name)
+        for entry in entries:
+            ename = entry.name
+            if ename == ".lake":
+                continue
+            if entry.is_dir(follow_symlinks=True):
+                if len(rel_parts) == 1 and ename in HOLDING_DIRS:
+                    continue
+                if rel_parts == (LIBRARY, "Generated") and ename == "Recipes":
+                    continue
+                _scan(entry.path, (*rel_parts, ename))
+            elif ename.endswith(".lean"):
+                parts = (*rel_parts, ename)
+                rel = "/".join(parts)
+                lean_files.append((rel, Path(entry.path), parts, entry.is_symlink()))
+
+    _scan(str(root), (LIBRARY,))
     directories: dict[Path, tuple[Path, str | None]] = {}
-    skip = len(lean_dir.parts)
-    for path in sorted(root.rglob("*.lean")):
-        parts = path.parts[skip:]
-        if parts[1:3] == ("Generated", "Recipes"):
-            continue  # Local build inputs generated only for full certificate replay.
-        if ".lake" in parts or (len(parts) > 2 and parts[1] in HOLDING_DIRS):
-            continue
-        rel = "/".join(parts)
-        name = ".".join((*parts[:-1], PurePosixPath(parts[-1]).stem))
-        if path.is_symlink():
+    for rel, path, parts, is_sym in lean_files:
+        name = ".".join((*parts[:-1], parts[-1][:-5]))
+        if is_sym:
             repo_rel = repo_relative(path, path.resolve())
         else:
             parent = path.parent
@@ -1035,7 +1198,39 @@ def load_library(lean_dir: Path, repo_root: Path, *,
         if registered:
             found.add(rel)
         jobs.append((path, name, repo_rel, certificates[rel] if registered else None))
-    if not isinstance(parse_cache, Path):
+    if NATIVE_LEAN_PARSE and _native_parse_lean_files is not None:
+        # Sort by module name before parsing so LeanLibrary's module indices match the
+        # sorted output order and first-wins declaration indexing matches `setdefault`.
+        jobs.sort(key=lambda j: j[1])
+        native_jobs = [
+            (
+                str(path),
+                name,
+                repo_rel,
+                None if endpoints is None else list(endpoints),
+            )
+            for path, name, repo_rel, endpoints in jobs
+        ]
+        # Validate endpoints match parse_module's rules before calling Rust.
+        for _, _, _, endpoints in jobs:
+            if endpoints is not None:
+                if isinstance(endpoints, (str, bytes)):
+                    raise ValueError("certificate endpoints must be a collection of declaration names")
+                if any(not isinstance(ep, str) or not ep for ep in endpoints):
+                    raise ValueError("certificate endpoint names must be nonempty strings")
+        if _native_parse_lean_library is not None:
+            do_release = release_nondef_proofs and not any(
+                name.startswith(COMPACT_PREFIX) for _, name, _, _ in jobs
+            )
+            lib, metas = _native_parse_lean_library(native_jobs, do_release)
+            out = [
+                _module_from_native_lazy(meta, job[0], release_nondef_proofs=do_release, native_lib=(lib, idx))
+                for idx, (meta, job) in enumerate(zip(metas, jobs))
+            ]
+        else:
+            parsed = _native_parse_lean_files(native_jobs)
+            out = [_module_from_native(raw, None, job[0]) for raw, job in zip(parsed, jobs)]
+    elif not isinstance(parse_cache, Path):
         out = [_load_module(job) for job in jobs]
     else:
         out = _load_modules_cached(jobs, parse_cache)

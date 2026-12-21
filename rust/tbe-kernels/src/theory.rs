@@ -75,6 +75,8 @@ pub struct Theory {
     pub implications: Vec<Implication>,
     pub induced: Vec<Implication>,
     pub transfers: Vec<Transfer>,
+    /// optional index from operator id to indices into `transfers`
+    pub transfers_by_op: FxHashMap<String, Vec<usize>>,
     /// changed whenever the theorems are (a [`Grounding`] indexes them)
     pub generation: u64,
 }
@@ -255,10 +257,7 @@ impl Theory {
             push(t.tid, t.status, Some(t.lits.iter().map(|&(p, v)| (0, p, v)).collect()), source);
         }
         if let Some(op) = req.operator {
-            for (i, t) in self.transfers.iter().enumerate() {
-                if t.operator != op {
-                    continue;
-                }
+            let mut push_transfer = |i: usize, t: &Transfer| {
                 for cl in &t.clauses {
                     let source = (cl.needs_conditions || !t.axioms.is_empty())
                         .then_some(Source::Transfer(i as u32, cl.needs_conditions));
@@ -273,6 +272,19 @@ impl Theory {
                         .collect();
                     if lits.is_some() || cl.needs_conditions {
                         push(t.tid, t.status, lits, source);
+                    }
+                }
+            };
+            if !self.transfers_by_op.is_empty() {
+                if let Some(idxs) = self.transfers_by_op.get(op) {
+                    for &i in idxs {
+                        push_transfer(i, &self.transfers[i]);
+                    }
+                }
+            } else {
+                for (i, t) in self.transfers.iter().enumerate() {
+                    if t.operator == op {
+                        push_transfer(i, t);
                     }
                 }
             }
@@ -317,12 +329,13 @@ impl Theory {
         let mut out = Vec::new();
         // (the clauses of a transfer theorem are together: its side conditions are read once)
         let mut transfer: Option<(u32, Option<i8>)> = None;
+        let no_axioms = req.axioms.is_empty();
         for &(j, source) in &g.conditional {
             match source {
                 Source::Implication(i) | Source::Induced(i) => {
                     let is_induced = matches!(source, Source::Induced(_));
                     let t = if is_induced { &self.induced[i as usize] } else { &self.implications[i as usize] };
-                    if !subset(&t.axioms, req.axioms) {
+                    if (no_axioms && !t.axioms.is_empty()) || (!no_axioms && !subset(&t.axioms, req.axioms)) {
                         continue;
                     }
                     if is_induced {
@@ -338,7 +351,7 @@ impl Theory {
                 }
                 Source::Transfer(i, needs_conditions) => {
                     let t = &self.transfers[i as usize];
-                    if !subset(&t.axioms, req.axioms) {
+                    if (no_axioms && !t.axioms.is_empty()) || (!no_axioms && !subset(&t.axioms, req.axioms)) {
                         continue;
                     }
                     if !needs_conditions {
@@ -456,6 +469,7 @@ mod tests {
                 spaces: vec!["s".into()],
             }],
             generation: 0,
+            transfers_by_op: FxHashMap::default(),
             transfers: vec![Transfer {
                 tid: 2,
                 operator: "product".into(),

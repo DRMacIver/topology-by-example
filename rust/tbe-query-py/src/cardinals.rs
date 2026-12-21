@@ -70,6 +70,24 @@ impl PyCardinalCalculus {
             .map(|inner| PyCardinalClosure { inner })
     }
 
+    /// Parallel batch version of ``close`` over a list of ``(edges, unequal, todo)`` jobs.
+    fn close_many(
+        &self,
+        py: Python<'_>,
+        jobs: Vec<(Vec<EdgeIn>, Vec<(u16, u16, TrailIn)>, Vec<TodoIn>)>,
+        keys: Vec<u16>,
+    ) -> Vec<Option<PyCardinalClosure>> {
+        let results = py.detach(|| {
+            tbe_kernels::par::map_indexed(&jobs, 0, 8, |(edges, unequal, todo)| {
+                self.inner.close(edges, unequal, todo, &keys).ok()
+            })
+        });
+        results
+            .into_iter()
+            .map(|r| r.map(|inner| PyCardinalClosure { inner }))
+            .collect()
+    }
+
     #[getter]
     fn n_symbols(&self) -> usize {
         self.inner.n_symbols()
@@ -109,6 +127,32 @@ impl PyCardinalClosure {
         PyBytes::new(py, &self.inner.codes())
     }
 
+    /// Row-major ``Order.compare`` string over the given symbol indices (``< 0`` yields ``'?'``).
+    fn comparison_matrix(&self, indices: Vec<i32>) -> String {
+        const REL: [char; 6] = ['?', '<', '\u{2264}', '>', '\u{2265}', '='];
+        let codes = self.inner.codes();
+        let n = self.inner.n;
+        let k = indices.len();
+        let mut out = String::with_capacity(k * k * 2);
+        for &ia in &indices {
+            if ia < 0 || (ia as usize) >= n {
+                for _ in 0..k {
+                    out.push('?');
+                }
+            } else {
+                let row = &codes[(ia as usize) * n..(ia as usize) * n + n];
+                for &ib in &indices {
+                    if ib < 0 || (ib as usize) >= n {
+                        out.push('?');
+                    } else {
+                        out.push(REL[row[ib as usize] as usize]);
+                    }
+                }
+            }
+        }
+        out
+    }
+
     /// Per requested key, the lower and upper bounds as ``(constant, strict, trail)``.
     fn values(&self) -> Values {
         self.inner.values.clone()
@@ -144,6 +188,124 @@ impl PyCardinalClosure {
         let parts = [0, 1, 2].map(|p| PyTuple::new(py, self.inner.part(t, p)));
         let [facts, results, axioms] = parts;
         PyTuple::new(py, [facts?, results?, axioms?])
+    }
+
+    /// Materialize ``(paths, before, after)`` in one boundary call for ``NativeOrder.__getattr__``.
+    fn materialize<'py>(
+        &self,
+        py: Python<'py>,
+        trail_cls: &Bound<'py, PyAny>,
+        names: &Bound<'py, PyTuple>,
+        pairs: &Bound<'py, PyTuple>,
+    ) -> PyResult<(
+        Bound<'py, pyo3::types::PyDict>,
+        Bound<'py, pyo3::types::PyDict>,
+        Bound<'py, pyo3::types::PyDict>,
+    )> {
+        use pyo3::types::{PyBool, PyDict, PyString};
+        let c = &self.inner;
+        let n = c.n;
+        // Pre-convert all interned strings once.
+        let py_strings: Vec<Bound<'py, PyString>> = c
+            .strings
+            .iter()
+            .map(|s| PyString::new(py, s))
+            .collect();
+        let empty_tuple = PyTuple::empty(py);
+        let n_trails = self.n_trails();
+        let mut trails: Vec<Bound<'py, PyAny>> = Vec::with_capacity(n_trails);
+        for t in 0..n_trails {
+            let base = t * 3;
+            let mut part_objs: [Bound<'py, PyTuple>; 3] = [
+                empty_tuple.clone(),
+                empty_tuple.clone(),
+                empty_tuple.clone(),
+            ];
+            for p in 0..3 {
+                let s = c.trail_start[base + p] as usize;
+                let e = if base + p + 1 < c.trail_start.len() {
+                    c.trail_start[base + p + 1] as usize
+                } else {
+                    c.items.len()
+                };
+                if e > s {
+                    unsafe {
+                        let tp = pyo3::ffi::PyTuple_New((e - s) as pyo3::ffi::Py_ssize_t);
+                        if tp.is_null() {
+                            return Err(PyErr::fetch(py));
+                        }
+                        for (idx, &si) in c.items[s..e].iter().enumerate() {
+                            let obj = py_strings[si as usize].as_ptr();
+                            pyo3::ffi::Py_INCREF(obj);
+                            pyo3::ffi::PyTuple_SET_ITEM(tp, idx as pyo3::ffi::Py_ssize_t, obj);
+                        }
+                        part_objs[p] = Bound::from_owned_ptr(py, tp).cast_into_unchecked();
+                    }
+                }
+            }
+            let tr = trail_cls.call1((&part_objs[0], &part_objs[1], &part_objs[2]))?;
+            trails.push(tr);
+        }
+
+        let paths = PyDict::new(py);
+        let paths_ptr = paths.as_ptr();
+        let pairs_ptr = pairs.as_ptr();
+        let py_true = PyBool::new(py, true).as_ptr();
+        let py_false = PyBool::new(py, false).as_ptr();
+        for &(a, b) in &c.order {
+            if let Some((strict, t)) = c.get(a, b) {
+                unsafe {
+                    let key_ptr = pyo3::ffi::PyTuple_GET_ITEM(
+                        pairs_ptr,
+                        (a as usize * n + b as usize) as pyo3::ffi::Py_ssize_t,
+                    );
+                    let val_ptr = pyo3::ffi::PyTuple_New(2);
+                    if val_ptr.is_null() {
+                        return Err(PyErr::fetch(py));
+                    }
+                    let bptr = if strict { py_true } else { py_false };
+                    pyo3::ffi::Py_INCREF(bptr);
+                    pyo3::ffi::PyTuple_SET_ITEM(val_ptr, 0, bptr);
+                    let tptr = trails[t as usize].as_ptr();
+                    pyo3::ffi::Py_INCREF(tptr);
+                    pyo3::ffi::PyTuple_SET_ITEM(val_ptr, 1, tptr);
+                    let rc = pyo3::ffi::PyDict_SetItem(paths_ptr, key_ptr, val_ptr);
+                    pyo3::ffi::Py_DECREF(val_ptr);
+                    if rc < 0 {
+                        return Err(PyErr::fetch(py));
+                    }
+                }
+            }
+        }
+
+        let names_ptr = names.as_ptr();
+        let make_adj = |rows: &[Vec<u16>]| -> PyResult<Bound<'py, PyDict>> {
+            let d = PyDict::new(py);
+            let dptr = d.as_ptr();
+            for (k, row) in rows.iter().enumerate() {
+                unsafe {
+                    let kptr = pyo3::ffi::PyTuple_GET_ITEM(names_ptr, k as pyo3::ffi::Py_ssize_t);
+                    let lptr = pyo3::ffi::PyList_New(row.len() as pyo3::ffi::Py_ssize_t);
+                    if lptr.is_null() {
+                        return Err(PyErr::fetch(py));
+                    }
+                    for (i, &x) in row.iter().enumerate() {
+                        let xptr = pyo3::ffi::PyTuple_GET_ITEM(names_ptr, x as pyo3::ffi::Py_ssize_t);
+                        pyo3::ffi::Py_INCREF(xptr);
+                        pyo3::ffi::PyList_SET_ITEM(lptr, i as pyo3::ffi::Py_ssize_t, xptr);
+                    }
+                    let rc = pyo3::ffi::PyDict_SetItem(dptr, kptr, lptr);
+                    pyo3::ffi::Py_DECREF(lptr);
+                    if rc < 0 {
+                        return Err(PyErr::fetch(py));
+                    }
+                }
+            }
+            Ok(d)
+        };
+        let before = make_adj(&c.before)?;
+        let after = make_adj(&c.after)?;
+        Ok((paths, before, after))
     }
 
     fn __reduce__<'py>(slf: &Bound<'py, Self>) -> PyResult<(Bound<'py, PyAny>, Bound<'py, PyTuple>)> {

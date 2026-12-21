@@ -27,32 +27,7 @@
 <div class="drafts-banner" role="alert"><strong>Draft build.</strong> This build contains results not yet verified in Lean, labelled “not yet formalised”. It is for review only and must not be published.</div>
 {% endif %}
 <div class="layout">
-<nav id="site-nav" class="site-nav" aria-label="Site">
-  <div class="quick-find js-only" role="search" data-root="{{ root }}" data-index="{{ root }}static/search-index.js">
-    <label for="quick-find-input">Find a page</label>
-    <input id="quick-find-input" type="search" autocomplete="off" spellcheck="false" placeholder="A space, property, theorem…" aria-describedby="quick-find-status">
-    <p id="quick-find-status" class="sr-only" aria-live="polite"></p>
-    <ul class="quick-find-results" hidden></ul>
-  </div>
-  <ul class="nav-home"><li><a href="{{ root }}index.html"{% if page_path == "index.html" %} aria-current="page"{% endif %}>Home</a></li></ul>
-  {% for heading, items in site.nav_groups %}
-  <p class="nav-heading" id="nav-{{ heading|lower }}">{{ heading }}</p>
-  <ul aria-labelledby="nav-{{ heading|lower }}">
-  {% for x in items %}
-    {% set here = (page_path == x.path) if x.path in ("problems/bounds.html", "problems/leaderboard.html", "problems/faq.html")
-      else page_path.startswith("problems/resolved/") if x.path == "problems/resolved/index.html"
-      else (page_path.startswith("problems/") and page_path not in ("problems/bounds.html", "problems/leaderboard.html", "problems/faq.html") and not page_path.startswith("problems/resolved/")) if x.path == "problems/index.html"
-      else (page_path.split("/")[0] == x.section) %}
-    <li{% if here %} class="here"{% endif %}><a href="{{ root }}{{ x.path }}"{% if here %} aria-current="{{ 'page' if page_path == x.path else 'true' }}"{% endif %}>{{ x.label }}{% if x.count is not none %} <span class="nav-count">{{ x.count }}</span>{% endif %}</a>
-    {% if here and x.children %}
-      <ul class="nav-sub">{% for href, name in x.children %}<li><a href="{{ root }}{{ href }}"{% if page_path == href %} aria-current="page"{% elif href.endswith('/index.html') and page_path.startswith(href[:-10]) %} aria-current="true"{% endif %}>{{ name }}</a></li>{% endfor %}</ul>
-    {% endif %}
-    </li>
-  {% endfor %}
-  </ul>
-  {% endfor %}
-  <p class="no-js-only nav-close"><a href="#main">Close the menu</a></p>
-</nav>
+{% if _nav_html is defined %}{{ _nav_html }}{% else %}{% include "_nav.html" %}{% endif %}
 <div class="page">
 <main id="main" tabindex="-1">
 <!--MATHJAX-NOSCRIPT-->

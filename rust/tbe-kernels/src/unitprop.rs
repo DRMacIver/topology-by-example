@@ -26,12 +26,15 @@
 /// A clause set ready for propagations.
 #[derive(Debug, Clone)]
 pub struct UnitPropagator {
-    /// the literals of the clauses of two literals or more, the two watched ones first
+    /// the literals of the clauses of three literals or more, the two watched ones first
     lits: Vec<u32>,
     /// clause `i` is `lits[starts[i]..starts[i + 1]]`
     starts: Vec<u32>,
-    /// for each literal, the clauses watching it, each with another of its literals (when that
-    /// one is true the clause is not read)
+    /// immutable binary clause adjacency: when `lit` is falsified, every literal in
+    /// `bin_watches[lit]` is forced true (shared across parallel clones via `Arc`)
+    bin_watches: std::sync::Arc<Vec<Vec<u32>>>,
+    /// for each literal, the long clauses watching it, each with another of its literals (when
+    /// that one is true the clause is not read)
     watches: Vec<Vec<(u32, u32)>>,
     /// for each variable: 0 without a value, 1 true, -1 false
     assign: Vec<i8>,
@@ -70,9 +73,11 @@ impl UnitPropagator {
                 n_vars = n_vars.max(l.unsigned_abs() as usize);
             }
         }
+        let mut bin_watches = vec![Vec::new(); 2 * n_vars];
         let mut this = UnitPropagator {
             lits: Vec::new(),
             starts: vec![0],
+            bin_watches: std::sync::Arc::new(Vec::new()),
             watches: vec![Vec::new(); 2 * n_vars],
             assign: vec![0; n_vars],
             trail: Vec::new(),
@@ -94,7 +99,14 @@ impl UnitPropagator {
             match buf.len() {
                 0 => this.ok = false,
                 1 => units.push(buf[0]),
+                2 => {
+                    bin_watches[buf[0] as usize].push(buf[1]);
+                    bin_watches[buf[1] as usize].push(buf[0]);
+                }
                 _ => {
+                    // Put the highest-numbered literal first so operator selector literals
+                    // (which sit above property variables) are watched first and act as blockers.
+                    buf.reverse();
                     let index = (this.starts.len() - 1) as u32;
                     this.watches[buf[0] as usize].push((index, buf[1]));
                     this.watches[buf[1] as usize].push((index, buf[0]));
@@ -103,6 +115,7 @@ impl UnitPropagator {
                 }
             }
         }
+        this.bin_watches = std::sync::Arc::new(bin_watches);
         if this.ok {
             let mut head = 0;
             for unit in units {
@@ -151,6 +164,18 @@ impl UnitPropagator {
         while *head < self.trail.len() {
             let falsified = self.trail[*head] ^ 1;
             *head += 1;
+            if let Some(bw) = self.bin_watches.get(falsified as usize) {
+                for &other in bw {
+                    let a = self.assign[(other >> 1) as usize];
+                    let v = if other & 1 == 1 { -a } else { a };
+                    if v == -1 {
+                        return false;
+                    } else if v == 0 {
+                        self.assign[(other >> 1) as usize] = if other & 1 == 1 { -1 } else { 1 };
+                        self.trail.push(other);
+                    }
+                }
+            }
             let mut list = std::mem::take(&mut self.watches[falsified as usize]);
             let (mut i, mut j) = (0, 0);
             let mut conflict = false;
@@ -324,6 +349,84 @@ impl UnitPropagator {
         Ok(out)
     }
 
+    /// Build a compacted copy fixed at the current trail (`self.trail.len()`): drop clauses
+    /// already satisfied at this assignment, drop permanently-false literals (promoting 2-literal
+    /// remainders to immutable `bin_watches`), and prune satisfied binary watches.
+    /// The returned propagator has the same `assign` and `trail`, so existing trail indices
+    /// (`mark`, `kept`) remain valid for `undo_to` and `read_edge`.
+    fn compact_at_mark(&self) -> Self {
+        let n_vars = self.assign.len();
+        let n_lits = 2 * n_vars;
+        let mut bin_watches: Vec<Vec<u32>> = vec![Vec::new(); n_lits];
+        for (lit, bw) in self.bin_watches.iter().enumerate() {
+            if lit < n_lits && self.value(lit as u32) == 0 {
+                let dst = &mut bin_watches[lit];
+                for &other in bw {
+                    if self.value(other) != 1 {
+                        dst.push(other);
+                    }
+                }
+            }
+        }
+        let mut lits = Vec::new();
+        let mut starts = vec![0u32];
+        let mut watches: Vec<Vec<(u32, u32)>> = vec![Vec::new(); n_lits];
+        let mut rem: Vec<u32> = Vec::with_capacity(8);
+        let n_clauses = self.starts.len().saturating_sub(1);
+        let mut ok = self.ok;
+        for c in 0..n_clauses {
+            let s = self.starts[c] as usize;
+            let e = self.starts[c + 1] as usize;
+            let mut satisfied = false;
+            rem.clear();
+            for &l in &self.lits[s..e] {
+                match self.value(l) {
+                    1 => {
+                        satisfied = true;
+                        break;
+                    }
+                    0 => rem.push(l),
+                    _ => {}
+                }
+            }
+            if satisfied {
+                continue;
+            }
+            match rem.len() {
+                0 => {
+                    ok = false;
+                }
+                1 => {
+                    // Should not happen after fixpoint propagation, keep safe.
+                    let u = rem[0];
+                    bin_watches[u as usize].push(u);
+                }
+                2 => {
+                    bin_watches[rem[0] as usize].push(rem[1]);
+                    bin_watches[rem[1] as usize].push(rem[0]);
+                }
+                _ => {
+                    let index = (starts.len() - 1) as u32;
+                    watches[rem[0] as usize].push((index, rem[1]));
+                    watches[rem[1] as usize].push((index, rem[0]));
+                    lits.extend_from_slice(&rem);
+                    starts.push(lits.len() as u32);
+                }
+            }
+        }
+        UnitPropagator {
+            lits,
+            starts,
+            bin_watches: std::sync::Arc::new(bin_watches),
+            watches,
+            assign: self.assign.clone(),
+            trail: self.trail.clone(),
+            root: self.trail.len(),
+            ok,
+            above: Vec::new(),
+        }
+    }
+
     /// [`Self::edge_bits`] for the assumptions `shared` followed by each of `each` in turn: the
     /// same answers (propagation does not depend on the order of the assumptions), with the
     /// propagation of `shared` done once.
@@ -344,13 +447,578 @@ impl UnitPropagator {
             let mark = self.trail.len();
             if self.assume(shared) {
                 let kept = self.trail.len();
-                for (slot, assumptions) in out.iter_mut().zip(each) {
-                    if self.assume(assumptions) {
-                        *slot = self.read_edge(mark, offset, ambient, targets);
+                let nthreads = if each.len() >= 512 {
+                    crate::par::thread_count(each.len(), 0, 128)
+                } else {
+                    1
+                };
+                if each.len() >= 1000 {
+                    let mut compact = self.compact_at_mark();
+                    if nthreads <= 1 {
+                        for (slot, assumptions) in out.iter_mut().zip(each) {
+                            if compact.assume(assumptions) {
+                                *slot = compact.read_edge(mark, offset, ambient, targets);
+                            }
+                            compact.undo_to(kept);
+                        }
+                    } else {
+                        let base = &compact;
+                        let chunk_size = each.len().div_ceil(nthreads);
+                        std::thread::scope(|scope| {
+                            for (out_chunk, in_chunk) in out.chunks_mut(chunk_size).zip(each.chunks(chunk_size)) {
+                                scope.spawn(move || {
+                                    let mut local = base.clone();
+                                    for (slot, assumptions) in out_chunk.iter_mut().zip(in_chunk) {
+                                        if local.assume(assumptions) {
+                                            *slot = local.read_edge(mark, offset, ambient, targets);
+                                        }
+                                        local.undo_to(kept);
+                                    }
+                                });
+                            }
+                        });
                     }
-                    self.undo_to(kept);
+                } else {
+                    for (slot, assumptions) in out.iter_mut().zip(each) {
+                        if self.assume(assumptions) {
+                            *slot = self.read_edge(mark, offset, ambient, targets);
+                        }
+                        self.undo_to(kept);
+                    }
                 }
             }
+        }
+        self.undo();
+        Ok(out)
+    }
+
+    /// Prepare direct `assign` checks for `read_edge_fast` when all `ambient` and `targets`
+    /// variables are unassigned at the current trail `mark` (so any non-zero `assign[v]` after
+    /// further propagation is guaranteed to be above `mark`, eliminating `above` tracking and
+    /// trail scans). Returns `None` if any required variable is out of bounds or already set
+    /// at or below `mark` (in which case `read_edge` would always return `None`).
+    fn prepare_edge_checks(
+        &self,
+        offset: i64,
+        ambient: &[i64],
+        targets: &[i64],
+    ) -> Option<(Vec<(usize, i8)>, Vec<usize>)> {
+        let n = self.assign.len() as u64;
+        let mut amb_checks = Vec::with_capacity(ambient.len());
+        for &l in ambient {
+            let shifted = if l > 0 { l + offset } else { l - offset };
+            let v = shifted.unsigned_abs();
+            if v == 0 || v > n {
+                return None;
+            }
+            let idx = (v - 1) as usize;
+            if self.assign[idx] != 0 {
+                return None;
+            }
+            amb_checks.push((idx, if shifted < 0 { -1 } else { 1 }));
+        }
+        let mut tgt_vars = Vec::with_capacity(targets.len());
+        for &t in targets {
+            let shifted = t + offset;
+            let v = shifted.unsigned_abs();
+            if v == 0 || v > n {
+                return None;
+            }
+            let idx = (v - 1) as usize;
+            if self.assign[idx] != 0 {
+                return None;
+            }
+            tgt_vars.push(idx);
+        }
+        Some((amb_checks, tgt_vars))
+    }
+
+    #[inline]
+    fn read_edge_u64(&self, amb_checks: &[(usize, i8)], tgt_vars: &[usize]) -> Option<u64> {
+        for &(v, want) in amb_checks {
+            if self.assign[v] != want {
+                return None;
+            }
+        }
+        let mut bits = 0u64;
+        for (i, &v) in tgt_vars.iter().enumerate() {
+            let a = self.assign[v];
+            if a == 0 {
+                return None;
+            }
+            if a == 1 {
+                bits |= 1u64 << i;
+            }
+        }
+        Some(bits)
+    }
+
+    #[inline]
+    fn read_edge_buf(
+        &self,
+        amb_checks: &[(usize, i8)],
+        tgt_vars: &[usize],
+        buf: &mut [u8],
+    ) -> bool {
+        for &(v, want) in amb_checks {
+            if self.assign[v] != want {
+                return false;
+            }
+        }
+        buf.fill(0);
+        for (i, &v) in tgt_vars.iter().enumerate() {
+            let a = self.assign[v];
+            if a == 0 {
+                return false;
+            }
+            if a == 1 {
+                buf[i >> 3] |= 1u8 << (i & 7);
+            }
+        }
+        true
+    }
+
+    /// Parallel matrix evaluation: evaluate `given + shared + assump` for every
+    /// `(shared, assump)` in `shared_list × each`, returning all distinct non-None results
+    /// (sorted lexicographically). Clones the propagator at most once per worker thread.
+    pub fn edge_bits_matrix_unique(
+        &mut self,
+        given: &[i32],
+        shared_list: &[Vec<i32>],
+        each: &[Vec<i32>],
+        offset: i64,
+        ambient: &[i64],
+        targets: &[i64],
+    ) -> Result<Vec<Vec<u8>>, ()> {
+        if !self.grow(given)
+            || shared_list.iter().any(|s| !self.grow(s))
+            || each.iter().any(|a| !self.grow(a))
+        {
+            return Err(());
+        }
+        if shared_list.is_empty() || each.is_empty() {
+            return Ok(Vec::new());
+        }
+        if !self.assume(given) {
+            self.undo();
+            return Ok(Vec::new());
+        }
+        let Some((amb_checks, tgt_vars)) = self.prepare_edge_checks(offset, ambient, targets) else {
+            self.undo();
+            return Ok(Vec::new());
+        };
+        let mark = self.trail.len();
+        let n_bytes = targets.len().div_ceil(8).max(1);
+        let use_u64 = targets.len() <= 64;
+        let total_work = shared_list.len() * each.len();
+        let nthreads = if total_work >= 512 && shared_list.len() >= 2 {
+            crate::par::thread_count(shared_list.len(), 0, 2)
+        } else {
+            1
+        };
+        let mut compact = if total_work >= 1000 {
+            Some(self.compact_at_mark())
+        } else {
+            None
+        };
+        let work_prop: &mut UnitPropagator = compact.as_mut().unwrap_or(self);
+        let mut out: Vec<Vec<u8>> = if use_u64 {
+            let mut found: rustc_hash::FxHashSet<u64> = rustc_hash::FxHashSet::default();
+            if nthreads <= 1 {
+                for shared in shared_list {
+                    if work_prop.assume(shared) {
+                        let kept = work_prop.trail.len();
+                        for assumptions in each {
+                            if work_prop.assume(assumptions) {
+                                if let Some(bits) = work_prop.read_edge_u64(&amb_checks, &tgt_vars) {
+                                    found.insert(bits);
+                                }
+                            }
+                            work_prop.undo_to(kept);
+                        }
+                    }
+                    work_prop.undo_to(mark);
+                }
+            } else {
+                let base = &*work_prop;
+                let amb_ref = &amb_checks;
+                let tgt_ref = &tgt_vars;
+                let chunk_size = shared_list.len().div_ceil(nthreads);
+                let parts: Vec<rustc_hash::FxHashSet<u64>> = std::thread::scope(|scope| {
+                    let handles: Vec<_> = shared_list
+                        .chunks(chunk_size)
+                        .map(|chunk| {
+                            scope.spawn(move || {
+                                let mut local = base.clone();
+                                let mut local_found: rustc_hash::FxHashSet<u64> =
+                                    rustc_hash::FxHashSet::default();
+                                for shared in chunk {
+                                    if local.assume(shared) {
+                                        let kept = local.trail.len();
+                                        for assumptions in each {
+                                            if local.assume(assumptions) {
+                                                if let Some(bits) =
+                                                    local.read_edge_u64(amb_ref, tgt_ref)
+                                                {
+                                                    local_found.insert(bits);
+                                                }
+                                            }
+                                            local.undo_to(kept);
+                                        }
+                                    }
+                                    local.undo_to(mark);
+                                }
+                                local_found
+                            })
+                        })
+                        .collect();
+                    handles
+                        .into_iter()
+                        .map(|h| h.join().expect("unitprop matrix worker panicked"))
+                        .collect()
+                });
+                for part in parts {
+                    found.extend(part);
+                }
+            }
+            found
+                .into_iter()
+                .map(|b| b.to_le_bytes()[..n_bytes].to_vec())
+                .collect()
+        } else {
+            let mut found: rustc_hash::FxHashSet<Vec<u8>> = rustc_hash::FxHashSet::default();
+            if nthreads <= 1 {
+                let mut buf = vec![0u8; n_bytes];
+                for shared in shared_list {
+                    if work_prop.assume(shared) {
+                        let kept = work_prop.trail.len();
+                        for assumptions in each {
+                            if work_prop.assume(assumptions)
+                                && work_prop.read_edge_buf(&amb_checks, &tgt_vars, &mut buf)
+                                && !found.contains(buf.as_slice())
+                            {
+                                found.insert(buf.clone());
+                            }
+                            work_prop.undo_to(kept);
+                        }
+                    }
+                    work_prop.undo_to(mark);
+                }
+            } else {
+                let base = &*work_prop;
+                let amb_ref = &amb_checks;
+                let tgt_ref = &tgt_vars;
+                let chunk_size = shared_list.len().div_ceil(nthreads);
+                let parts: Vec<rustc_hash::FxHashSet<Vec<u8>>> = std::thread::scope(|scope| {
+                    let handles: Vec<_> = shared_list
+                        .chunks(chunk_size)
+                        .map(|chunk| {
+                            scope.spawn(move || {
+                                let mut local = base.clone();
+                                let mut local_found: rustc_hash::FxHashSet<Vec<u8>> =
+                                    rustc_hash::FxHashSet::default();
+                                let mut buf = vec![0u8; n_bytes];
+                                for shared in chunk {
+                                    if local.assume(shared) {
+                                        let kept = local.trail.len();
+                                        for assumptions in each {
+                                            if local.assume(assumptions)
+                                                && local.read_edge_buf(amb_ref, tgt_ref, &mut buf)
+                                                && !local_found.contains(buf.as_slice())
+                                            {
+                                                local_found.insert(buf.clone());
+                                            }
+                                            local.undo_to(kept);
+                                        }
+                                    }
+                                    local.undo_to(mark);
+                                }
+                                local_found
+                            })
+                        })
+                        .collect();
+                    handles
+                        .into_iter()
+                        .map(|h| h.join().expect("unitprop matrix worker panicked"))
+                        .collect()
+                });
+                for part in parts {
+                    found.extend(part);
+                }
+            }
+            found.into_iter().collect()
+        };
+        self.undo();
+        out.sort();
+        Ok(out)
+    }
+
+    /// Parallel multi-operator evaluation: for each `given` in `givens` and each `assump` in
+    /// `each`, evaluate `edge_bits(given, assump, ...)` (setting `mark` after `given`), returning
+    /// all distinct non-None results sorted lexicographically.
+    pub fn edge_bits_multi_given_unique(
+        &mut self,
+        givens: &[Vec<i32>],
+        each: &[Vec<i32>],
+        offset: i64,
+        ambient: &[i64],
+        targets: &[i64],
+    ) -> Result<Vec<Vec<u8>>, ()> {
+        if givens.iter().any(|g| !self.grow(g)) || each.iter().any(|a| !self.grow(a)) {
+            return Err(());
+        }
+        if givens.is_empty() || each.is_empty() {
+            return Ok(Vec::new());
+        }
+        let n_bytes = targets.len().div_ceil(8).max(1);
+        let use_u64 = targets.len() <= 64;
+        let total_work = givens.len() * each.len();
+        let nthreads = if total_work >= 512 && givens.len() >= 2 {
+            crate::par::thread_count(givens.len(), 0, 2)
+        } else {
+            1
+        };
+        let mut out: Vec<Vec<u8>> = if use_u64 {
+            let mut found: rustc_hash::FxHashSet<u64> = rustc_hash::FxHashSet::default();
+            if nthreads <= 1 {
+                for given in givens {
+                    if self.assume(given) {
+                        if let Some((amb_checks, tgt_vars)) =
+                            self.prepare_edge_checks(offset, ambient, targets)
+                        {
+                            let mark = self.trail.len();
+                            let mut sub = if each.len() >= 1000 {
+                                Some(self.compact_at_mark())
+                            } else {
+                                None
+                            };
+                            let w = sub.as_mut().unwrap_or(self);
+                            for assumptions in each {
+                                if w.assume(assumptions) {
+                                    if let Some(bits) = w.read_edge_u64(&amb_checks, &tgt_vars) {
+                                        found.insert(bits);
+                                    }
+                                }
+                                w.undo_to(mark);
+                            }
+                        }
+                    }
+                    self.undo();
+                }
+            } else {
+                let base = &*self;
+                let chunk_size = givens.len().div_ceil(nthreads);
+                let parts: Vec<rustc_hash::FxHashSet<u64>> = std::thread::scope(|scope| {
+                    let handles: Vec<_> = givens
+                        .chunks(chunk_size)
+                        .map(|chunk| {
+                            scope.spawn(move || {
+                                let mut local = base.clone();
+                                let mut local_found: rustc_hash::FxHashSet<u64> =
+                                    rustc_hash::FxHashSet::default();
+                                for given in chunk {
+                                    if local.assume(given) {
+                                        if let Some((amb_checks, tgt_vars)) =
+                                            local.prepare_edge_checks(offset, ambient, targets)
+                                        {
+                                            let mark = local.trail.len();
+                                            let mut sub = if each.len() >= 1000 {
+                                                Some(local.compact_at_mark())
+                                            } else {
+                                                None
+                                            };
+                                            let w = sub.as_mut().unwrap_or(&mut local);
+                                            for assumptions in each {
+                                                if w.assume(assumptions) {
+                                                    if let Some(bits) =
+                                                        w.read_edge_u64(&amb_checks, &tgt_vars)
+                                                    {
+                                                        local_found.insert(bits);
+                                                    }
+                                                }
+                                                w.undo_to(mark);
+                                            }
+                                        }
+                                    }
+                                    local.undo();
+                                }
+                                local_found
+                            })
+                        })
+                        .collect();
+                    handles
+                        .into_iter()
+                        .map(|h| h.join().expect("unitprop multi_given worker panicked"))
+                        .collect()
+                });
+                for part in parts {
+                    found.extend(part);
+                }
+            }
+            found
+                .into_iter()
+                .map(|b| b.to_le_bytes()[..n_bytes].to_vec())
+                .collect()
+        } else {
+            let mut found: rustc_hash::FxHashSet<Vec<u8>> = rustc_hash::FxHashSet::default();
+            if nthreads <= 1 {
+                let mut buf = vec![0u8; n_bytes];
+                for given in givens {
+                    if self.assume(given) {
+                        if let Some((amb_checks, tgt_vars)) =
+                            self.prepare_edge_checks(offset, ambient, targets)
+                        {
+                            let mark = self.trail.len();
+                            for assumptions in each {
+                                if self.assume(assumptions)
+                                    && self.read_edge_buf(&amb_checks, &tgt_vars, &mut buf)
+                                    && !found.contains(buf.as_slice())
+                                {
+                                    found.insert(buf.clone());
+                                }
+                                self.undo_to(mark);
+                            }
+                        }
+                    }
+                    self.undo();
+                }
+            } else {
+                let base = &*self;
+                let chunk_size = givens.len().div_ceil(nthreads);
+                let parts: Vec<rustc_hash::FxHashSet<Vec<u8>>> = std::thread::scope(|scope| {
+                    let handles: Vec<_> = givens
+                        .chunks(chunk_size)
+                        .map(|chunk| {
+                            scope.spawn(move || {
+                                let mut local = base.clone();
+                                let mut local_found: rustc_hash::FxHashSet<Vec<u8>> =
+                                    rustc_hash::FxHashSet::default();
+                                let mut buf = vec![0u8; n_bytes];
+                                for given in chunk {
+                                    if local.assume(given) {
+                                        if let Some((amb_checks, tgt_vars)) =
+                                            local.prepare_edge_checks(offset, ambient, targets)
+                                        {
+                                            let mark = local.trail.len();
+                                            let mut sub = if each.len() >= 1000 {
+                                                Some(local.compact_at_mark())
+                                            } else {
+                                                None
+                                            };
+                                            let w = sub.as_mut().unwrap_or(&mut local);
+                                            for assumptions in each {
+                                                if w.assume(assumptions)
+                                                    && w.read_edge_buf(
+                                                        &amb_checks,
+                                                        &tgt_vars,
+                                                        &mut buf,
+                                                    )
+                                                    && !local_found.contains(buf.as_slice())
+                                                {
+                                                    local_found.insert(buf.clone());
+                                                }
+                                                w.undo_to(mark);
+                                            }
+                                        }
+                                    }
+                                    local.undo();
+                                }
+                                local_found
+                            })
+                        })
+                        .collect();
+                    handles
+                        .into_iter()
+                        .map(|h| h.join().expect("unitprop multi_given worker panicked"))
+                        .collect()
+                });
+                for part in parts {
+                    found.extend(part);
+                }
+            }
+            found.into_iter().collect()
+        };
+        out.sort();
+        Ok(out)
+    }
+
+    /// Parallel matrix evaluation returning indexed `(shared_idx, each_idx) -> Option<Vec<u8>>`
+    /// results: evaluates `given + shared + assump` for every `shared` in `shared_list` and
+    /// every `assump` in `each`, cloning the propagator at most once per worker thread.
+    pub fn edge_bits_matrix_indexed(
+        &mut self,
+        given: &[i32],
+        shared_list: &[Vec<i32>],
+        each: &[Vec<i32>],
+        offset: i64,
+        ambient: &[i64],
+        targets: &[i64],
+    ) -> Result<Vec<Vec<Option<Vec<u8>>>>, ()> {
+        if !self.grow(given)
+            || shared_list.iter().any(|s| !self.grow(s))
+            || each.iter().any(|a| !self.grow(a))
+        {
+            return Err(());
+        }
+        let mut out: Vec<Vec<Option<Vec<u8>>>> =
+            vec![vec![None; each.len()]; shared_list.len()];
+        if shared_list.is_empty() || each.is_empty() {
+            return Ok(out);
+        }
+        if !self.assume(given) {
+            self.undo();
+            return Ok(out);
+        }
+        let mark = self.trail.len();
+        let total_work = shared_list.len() * each.len();
+        let nthreads = if total_work >= 512 && shared_list.len() >= 2 {
+            crate::par::thread_count(shared_list.len(), 0, 2)
+        } else {
+            1
+        };
+        let mut compact = if total_work >= 1000 {
+            Some(self.compact_at_mark())
+        } else {
+            None
+        };
+        let work_prop: &mut UnitPropagator = compact.as_mut().unwrap_or(self);
+        if nthreads <= 1 {
+            for (row_out, shared) in out.iter_mut().zip(shared_list) {
+                if work_prop.assume(shared) {
+                    let kept = work_prop.trail.len();
+                    for (slot, assumptions) in row_out.iter_mut().zip(each) {
+                        if work_prop.assume(assumptions) {
+                            *slot = work_prop.read_edge(mark, offset, ambient, targets);
+                        }
+                        work_prop.undo_to(kept);
+                    }
+                }
+                work_prop.undo_to(mark);
+            }
+        } else {
+            let base = &*work_prop;
+            let chunk_size = shared_list.len().div_ceil(nthreads);
+            std::thread::scope(|scope| {
+                for (out_chunk, sh_chunk) in
+                    out.chunks_mut(chunk_size).zip(shared_list.chunks(chunk_size))
+                {
+                    scope.spawn(move || {
+                        let mut local = base.clone();
+                        for (row_out, shared) in out_chunk.iter_mut().zip(sh_chunk) {
+                            if local.assume(shared) {
+                                let kept = local.trail.len();
+                                for (slot, assumptions) in row_out.iter_mut().zip(each) {
+                                    if local.assume(assumptions) {
+                                        *slot = local.read_edge(mark, offset, ambient, targets);
+                                    }
+                                    local.undo_to(kept);
+                                }
+                            }
+                            local.undo_to(mark);
+                        }
+                    });
+                }
+            });
         }
         self.undo();
         Ok(out)
@@ -360,8 +1028,9 @@ impl UnitPropagator {
     /// the trail from `mark` on.
     fn read_edge(&mut self, mark: usize, offset: i64, ambient: &[i64], targets: &[i64]) -> Option<Vec<u8>> {
         let mut above = std::mem::take(&mut self.above);
-        above.clear();
-        above.resize(self.assign.len(), false);
+        if above.len() < self.assign.len() {
+            above.resize(self.assign.len(), false);
+        }
         for &lit in &self.trail[mark..] {
             above[(lit >> 1) as usize] = true;
         }
@@ -384,9 +1053,371 @@ impl UnitPropagator {
                 out = None;
             }
         }
+        for &lit in &self.trail[mark..] {
+            above[(lit >> 1) as usize] = false;
+        }
         self.above = above;
         out
     }
+}
+
+/// Result of compiling binary-implication closure + long-clause sat/wake masks for `frontier.py`.
+pub struct FrontierClosure {
+    pub lit_bytes: usize,
+    pub clause_bytes: usize,
+    pub unit_closed: Vec<u8>,
+    pub unit_sat: Vec<u8>,
+    pub unit_wake: Vec<u8>,
+    pub bin_closure: Vec<u8>,
+    pub sat_closure: Vec<u8>,
+    pub wake_closure: Vec<u8>,
+}
+
+fn words_to_le_bytes(words: &[u64]) -> Vec<u8> {
+    let mut out = Vec::with_capacity(words.len() * 8);
+    for &w in words {
+        out.extend_from_slice(&w.to_le_bytes());
+    }
+    out
+}
+
+/// Compiled bitset propagation program for `frontier._CandidateEvaluator`.
+///
+/// Holds all binary-implication closures, long-clause wake/sat masks, and long-clause bitsets
+/// natively as `u64` words so both `apply()` and `export_closure_data()` avoid unpacking
+/// tens of thousands of Python bigints.
+pub struct FrontierProgram {
+    pub n_lits: usize,
+    pub n_long: usize,
+    pub lw: usize,
+    pub cw: usize,
+    pub unit_closed: Vec<u64>,
+    pub unit_sat: Vec<u64>,
+    pub unit_wake: Vec<u64>,
+    pub bin_closure: Vec<u64>,
+    pub sat_closure: Vec<u64>,
+    pub wake_closure: Vec<u64>,
+    /// Flat `n_long * lw` bitsets for the long clauses (length >= 3).
+    pub long_clauses: Vec<u64>,
+}
+
+impl FrontierProgram {
+    pub fn compile(
+        n_lits: usize,
+        unit_lits: &[u32],
+        bin_edges: &[(u32, u32)],
+        long_starts: &[u32],
+        long_lits: &[u32],
+    ) -> Self {
+        let n_long = long_starts.len().saturating_sub(1);
+        let lw = n_lits.div_ceil(64);
+        let cw = n_long.div_ceil(64);
+
+        let mut bin_adj = vec![0u64; n_lits * lw];
+        let mut has_adj = vec![false; n_lits];
+        for &(u, v) in bin_edges {
+            let u = u as usize;
+            let v = v as usize;
+            if u < n_lits && v < n_lits {
+                bin_adj[u * lw + (v >> 6)] |= 1u64 << (v & 63);
+                has_adj[u] = true;
+            }
+        }
+
+        let mut lit_clauses = vec![0u64; n_lits * cw];
+        let mut long_clauses = vec![0u64; n_long * lw];
+        for j in 0..n_long {
+            let s = long_starts[j] as usize;
+            let e = long_starts[j + 1] as usize;
+            let w_idx = j >> 6;
+            let bit = 1u64 << (j & 63);
+            let lc_base = j * lw;
+            for &l in &long_lits[s..e] {
+                let l = l as usize;
+                if l < n_lits {
+                    if cw > 0 {
+                        lit_clauses[l * cw + w_idx] |= bit;
+                    }
+                    if lw > 0 {
+                        long_clauses[lc_base + (l >> 6)] |= 1u64 << (l & 63);
+                    }
+                }
+            }
+        }
+
+        let mut bin_closure = vec![0u64; n_lits * lw];
+        let mut sat_closure = vec![0u64; n_lits * cw];
+        let mut wake_closure = vec![0u64; n_lits * cw];
+
+        let mut todo = vec![0u64; lw];
+        let mut closed = vec![0u64; lw];
+        let mut s_mask = vec![0u64; cw];
+        let mut w_mask = vec![0u64; cw];
+
+        for lit in 0..n_lits {
+            let opp = lit ^ 1;
+            if cw > 0 {
+                s_mask.copy_from_slice(&lit_clauses[lit * cw..(lit + 1) * cw]);
+                if opp < n_lits {
+                    w_mask.copy_from_slice(&lit_clauses[opp * cw..(opp + 1) * cw]);
+                } else {
+                    w_mask.fill(0);
+                }
+            }
+            if has_adj[lit] {
+                let adj_slice = &bin_adj[lit * lw..(lit + 1) * lw];
+                closed.copy_from_slice(adj_slice);
+                closed[lit >> 6] |= 1u64 << (lit & 63);
+                todo.copy_from_slice(adj_slice);
+                let mut word_cursor = 0usize;
+                while word_cursor < lw {
+                    let wval = todo[word_cursor];
+                    if wval == 0 {
+                        word_cursor += 1;
+                        continue;
+                    }
+                    let tz = wval.trailing_zeros() as usize;
+                    let idx = (word_cursor << 6) + tz;
+                    if idx < lit {
+                        let done_base = idx * lw;
+                        for k in 0..lw {
+                            let d = bin_closure[done_base + k];
+                            closed[k] |= d;
+                            todo[k] &= !d;
+                        }
+                        if cw > 0 {
+                            let cbase = idx * cw;
+                            for k in 0..cw {
+                                s_mask[k] |= sat_closure[cbase + k];
+                                w_mask[k] |= wake_closure[cbase + k];
+                            }
+                        }
+                        continue;
+                    }
+                    todo[word_cursor] ^= 1u64 << tz;
+                    if cw > 0 {
+                        let lc = &lit_clauses[idx * cw..(idx + 1) * cw];
+                        for k in 0..cw {
+                            s_mask[k] |= lc[k];
+                        }
+                        let idx_opp = idx ^ 1;
+                        if idx_opp < n_lits {
+                            let lco = &lit_clauses[idx_opp * cw..(idx_opp + 1) * cw];
+                            for k in 0..cw {
+                                w_mask[k] |= lco[k];
+                            }
+                        }
+                    }
+                    if has_adj[idx] {
+                        let nxt_base = idx * lw;
+                        for k in 0..lw {
+                            let nxt = bin_adj[nxt_base + k] & !closed[k];
+                            if nxt != 0 {
+                                closed[k] |= nxt;
+                                todo[k] |= nxt;
+                                if k < word_cursor {
+                                    word_cursor = k;
+                                }
+                            }
+                        }
+                    }
+                }
+                bin_closure[lit * lw..(lit + 1) * lw].copy_from_slice(&closed);
+            } else if lw > 0 {
+                bin_closure[lit * lw + (lit >> 6)] = 1u64 << (lit & 63);
+            }
+            if cw > 0 {
+                sat_closure[lit * cw..(lit + 1) * cw].copy_from_slice(&s_mask);
+                wake_closure[lit * cw..(lit + 1) * cw].copy_from_slice(&w_mask);
+            }
+        }
+
+        let mut unit_closed = vec![0u64; lw];
+        let mut unit_sat = vec![0u64; cw];
+        let mut unit_wake = vec![0u64; cw];
+        for &u in unit_lits {
+            let idx = u as usize;
+            if idx < n_lits {
+                for k in 0..lw {
+                    unit_closed[k] |= bin_closure[idx * lw + k];
+                }
+                for k in 0..cw {
+                    unit_sat[k] |= sat_closure[idx * cw + k];
+                    unit_wake[k] |= wake_closure[idx * cw + k];
+                }
+            }
+        }
+
+        FrontierProgram {
+            n_lits,
+            n_long,
+            lw,
+            cw,
+            unit_closed,
+            unit_sat,
+            unit_wake,
+            bin_closure,
+            sat_closure,
+            wake_closure,
+            long_clauses,
+        }
+    }
+
+    pub fn to_closure(&self) -> FrontierClosure {
+        FrontierClosure {
+            lit_bytes: self.lw * 8,
+            clause_bytes: self.cw * 8,
+            unit_closed: words_to_le_bytes(&self.unit_closed),
+            unit_sat: words_to_le_bytes(&self.unit_sat),
+            unit_wake: words_to_le_bytes(&self.unit_wake),
+            bin_closure: words_to_le_bytes(&self.bin_closure),
+            sat_closure: words_to_le_bytes(&self.sat_closure),
+            wake_closure: words_to_le_bytes(&self.wake_closure),
+        }
+    }
+
+    /// Execute the compiled unit-propagation program on argument bitmasks `args` (each a
+    /// little-endian byte slice of width `width` bits, placed at literal offset `(i + 1) * width`).
+    /// Returns the result's `width`-bit mask as little-endian bytes, or `None` on contradiction.
+    pub fn apply(&self, width: usize, args: &[&[u8]]) -> Option<Vec<u8>> {
+        const EVEN: u64 = 0x5555_5555_5555_5555;
+        const ODD: u64 = 0xAAAA_AAAA_AAAA_AAAA;
+        let lw = self.lw;
+        let cw = self.cw;
+        let mut known = self.unit_closed.clone();
+        let mut satisfied = self.unit_sat.clone();
+        let mut pending = self.unit_wake.clone();
+
+        for (arg_idx, bytes) in args.iter().enumerate() {
+            let base_bit = (arg_idx + 1) * width;
+            for (byte_i, &b) in bytes.iter().enumerate() {
+                let mut v = b;
+                while v != 0 {
+                    let tz = v.trailing_zeros() as usize;
+                    v &= v - 1;
+                    let rel = byte_i * 8 + tz;
+                    if rel >= width {
+                        break;
+                    }
+                    let idx = base_bit + rel;
+                    if idx < self.n_lits {
+                        let bbase = idx * lw;
+                        for k in 0..lw {
+                            known[k] |= self.bin_closure[bbase + k];
+                        }
+                        if cw > 0 {
+                            let cbase = idx * cw;
+                            for k in 0..cw {
+                                satisfied[k] |= self.sat_closure[cbase + k];
+                                pending[k] |= self.wake_closure[cbase + k];
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        let mut falsified = vec![0u64; lw];
+        for k in 0..lw {
+            let w = known[k];
+            let f = ((w & EVEN) << 1) | ((w & ODD) >> 1);
+            if (w & f) != 0 {
+                return None;
+            }
+            falsified[k] = f;
+        }
+        if cw > 0 {
+            for k in 0..cw {
+                pending[k] &= !satisfied[k];
+            }
+            let mut p_cursor = 0usize;
+            while p_cursor < cw {
+                let pw = pending[p_cursor];
+                if pw == 0 {
+                    p_cursor += 1;
+                    continue;
+                }
+                let tz = pw.trailing_zeros() as usize;
+                pending[p_cursor] ^= 1u64 << tz;
+                let cj = (p_cursor << 6) + tz;
+                let lc_base = cj * lw;
+                let mut found_lit: Option<usize> = None;
+                let mut count = 0u32;
+                for k in 0..lw {
+                    let m = self.long_clauses[lc_base + k] & !falsified[k];
+                    if m != 0 {
+                        let c = m.count_ones();
+                        count += c;
+                        if count > 1 {
+                            break;
+                        }
+                        found_lit = Some((k << 6) + m.trailing_zeros() as usize);
+                    }
+                }
+                if count == 0 {
+                    return None;
+                }
+                if count > 1 {
+                    continue;
+                }
+                let idx = found_lit.unwrap();
+                let bbase = idx * lw;
+                let mut any_new = false;
+                for k in 0..lw {
+                    let nb = self.bin_closure[bbase + k] & !known[k];
+                    if nb != 0 {
+                        any_new = true;
+                        let w = known[k] | nb;
+                        let f = falsified[k] | ((nb & EVEN) << 1) | ((nb & ODD) >> 1);
+                        if (w & f) != 0 {
+                            return None;
+                        }
+                        known[k] = w;
+                        falsified[k] = f;
+                    }
+                }
+                if !any_new {
+                    continue;
+                }
+                let cbase = idx * cw;
+                for k in 0..cw {
+                    satisfied[k] |= self.sat_closure[cbase + k];
+                    let np = (pending[k] | self.wake_closure[cbase + k]) & !satisfied[k];
+                    if np != 0 && k < p_cursor {
+                        p_cursor = k;
+                    }
+                    pending[k] = np;
+                }
+            }
+        }
+
+        let out_bytes = width.div_ceil(8).max(1);
+        let mut out = vec![0u8; out_bytes];
+        for byte_i in 0..out_bytes {
+            let word_i = byte_i >> 3;
+            let shift = (byte_i & 7) * 8;
+            if word_i < lw {
+                out[byte_i] = ((known[word_i] >> shift) & 0xFF) as u8;
+            }
+        }
+        let rem = width & 7;
+        if rem != 0 {
+            out[out_bytes - 1] &= (1u8 << rem) - 1;
+        }
+        Some(out)
+    }
+}
+
+/// Compute `bin_closure`, `sat_closure`, `wake_closure`, `unit_closed`, `unit_sat`, and `unit_wake`
+/// matching `frontier._CandidateEvaluator._compile` bit-for-bit using native `u64` bitsets.
+pub fn compile_frontier_closure(
+    n_lits: usize,
+    unit_lits: &[u32],
+    bin_edges: &[(u32, u32)],
+    long_starts: &[u32],
+    long_lits: &[u32],
+) -> FrontierClosure {
+    FrontierProgram::compile(n_lits, unit_lits, bin_edges, long_starts, long_lits).to_closure()
 }
 
 #[cfg(test)]
@@ -435,5 +1466,19 @@ mod tests {
         assert_eq!(p.propagate(&[], &[]).unwrap(), None);
         let mut q = UnitPropagator::new(&[vec![]]).unwrap();
         assert_eq!(q.propagate(&[], &[3]).unwrap(), None);
+    }
+
+    #[test]
+    fn frontier_closure_transitive_and_long() {
+        // 4 literals (2 vars): 0 -> 2, 2 -> 3 (unit 0 forces 0,2,3); long clause 0 = {1, 2, 3}
+        let fc = compile_frontier_closure(4, &[0], &[(0, 2), (2, 3)], &[0, 3], &[1, 2, 3]);
+        assert_eq!(fc.lit_bytes, 8);
+        assert_eq!(fc.clause_bytes, 8);
+        let uc = u64::from_le_bytes(fc.unit_closed[..8].try_into().unwrap());
+        let us = u64::from_le_bytes(fc.unit_sat[..8].try_into().unwrap());
+        let uw = u64::from_le_bytes(fc.unit_wake[..8].try_into().unwrap());
+        assert_eq!(uc, (1 << 0) | (1 << 2) | (1 << 3));
+        assert_eq!(us, 1); // lit 2 & 3 satisfy clause 0
+        assert_eq!(uw, 1); // lit 0 falsifies lit 1, waking clause 0
     }
 }

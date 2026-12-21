@@ -49,13 +49,33 @@ def load_bibliography(path: Path = SOURCES_DIR / "index.yaml") -> dict[str, dict
     return {e["id"]: e for e in entries if isinstance(e, dict) and "id" in e}
 
 
+_REF_CTX_CACHE: dict[tuple[str, str], tuple[tuple[int, int, int, int], ReferenceContext]] = {}
+
+
 def load_reference_context() -> ReferenceContext:
     """The real bibliography and the second edition's property index."""
-    from .sources import load_source
+    import os
+    from .sources import PROPERTIES_FILE, Source, _load_entries, _parse_property
 
-    book = load_source(SOURCES_DIR / BOOK_2E)
-    pages = {p.id: p.defined.page for p in book.properties if p.defined is not None}
-    return ReferenceContext(load_bibliography(), pages)
+    bib_path = SOURCES_DIR / "index.yaml"
+    props_path = SOURCES_DIR / BOOK_2E / PROPERTIES_FILE
+    cache_key = (str(bib_path), str(props_path))
+    try:
+        st_b = os.stat(bib_path)
+        st_p = os.stat(props_path)
+        stamp = (st_b.st_mtime_ns, st_b.st_size, st_p.st_mtime_ns, st_p.st_size)
+        hit = _REF_CTX_CACHE.get(cache_key)
+        if hit is not None and hit[0] == stamp:
+            return hit[1]
+    except OSError:
+        stamp = None
+    dummy = Source(id=BOOK_2E, path=SOURCES_DIR / BOOK_2E)
+    props = _load_entries(props_path, _parse_property, dummy)
+    pages = {p.id: p.defined.page for p in props if p.defined is not None}
+    ctx = ReferenceContext(load_bibliography(bib_path), pages)
+    if stamp is not None:
+        _REF_CTX_CACHE[cache_key] = (stamp, ctx)
+    return ctx
 
 
 @dataclass(frozen=True)
@@ -161,11 +181,15 @@ def _key(r: Reference) -> tuple[str, str]:
 def record_references(record: Any, ctx: ReferenceContext | None = None) -> list[RenderedReference]:
     """A record's References section: explicit ``references``, then cross-id references, then
     ``sources``; de-duplicated by (source, locator), joining their distinct notes."""
+    rec_refs = getattr(record, "references", ())
+    rec_sources = getattr(record, "sources", ())
+    if not rec_refs and not rec_sources and not getattr(record, "cross_ids", None):
+        return []
     ctx = ctx or ReferenceContext()
-    entries: list[tuple[Reference, str]] = [(r, "references") for r in getattr(record, "references", ())]
+    entries: list[tuple[Reference, str]] = [(r, "references") for r in rec_refs]
     entries += [(r, "cross-id") for r in implied_references(record, ctx)]
     entries += [(Reference(s["source"], s.get("locator") or "", None), "sources")
-                for s in getattr(record, "sources", ())]
+                for s in rec_sources]
     merged: dict[tuple[str, str], tuple[Reference, str]] = {}
     for r, origin in entries:
         if not isinstance(r.locator, str) or not r.locator.strip():

@@ -132,7 +132,12 @@ impl PyCellTable {
 
     /// The reason of the derived value of `cell`, inside a sentence and with a capital, made
     /// here of the builder's words (`tbe_site::reasons`); `None` where the builder words it.
-    fn native_reason(&self, host: &Bound<'_, PyAny>, cell: u32) -> PyResult<Option<(String, String)>> {
+    fn native_reason_locked(
+        &self,
+        host: &Bound<'_, PyAny>,
+        cell: u32,
+        lexicon: &mut Lexicon,
+    ) -> PyResult<Option<(String, String)>> {
         let Some(held) = self.reasons.get() else {
             return Ok(None);
         };
@@ -142,7 +147,6 @@ impl PyCellTable {
         let py = host.py();
         let (space, _) = self.table.cell_of(cell);
         let theorem = self.table.cells[cell as usize].theorem;
-        let mut lexicon = self.lexicon.lock().unwrap();
         if !lexicon.theorems.contains_key(&theorem) {
             let name = host.call_method1(intern!(py, "theorem_name"), (&self.theorems[theorem as usize],))?;
             lexicon.theorems.insert(theorem, text(&name)?.to_owned());
@@ -181,77 +185,172 @@ impl PyCellTable {
         Ok(Some((plain, capital)))
     }
 
+    fn native_reason(&self, host: &Bound<'_, PyAny>, cell: u32) -> PyResult<Option<(String, String)>> {
+        let mut lexicon = self.lexicon.lock().unwrap();
+        self.native_reason_locked(host, cell, &mut lexicon)
+    }
+
+    /// Supply all items in `missing` for `root` by querying `self.host`.
+    fn supply_missing(&self, py: Python<'_>, missing: Vec<Missing>, root: &str) -> PyResult<()> {
+        if missing.is_empty() {
+            return Ok(());
+        }
+        let host = self.host.bind(py);
+        let supply_attr = intern!(py, "supply");
+        let reason_attr = intern!(py, "reason");
+        let mut slot_reqs: Vec<cells::Slot> = Vec::new();
+        let mut reason_cells: Vec<u32> = Vec::new();
+        for m in missing {
+            match m {
+                Missing::Slot(slot) => slot_reqs.push(slot),
+                Missing::Reason(cell) => reason_cells.push(cell),
+            }
+        }
+
+        let mut slots = Vec::with_capacity(slot_reqs.len());
+        if slot_reqs.len() >= 16 && host.hasattr(intern!(py, "supply_batch"))? {
+            let args: Vec<(u8, &str, &str, bool)> = slot_reqs
+                .iter()
+                .map(|slot| {
+                    let (a, b) = (slot.a() as usize, slot.b());
+                    let (first, second, flag): (&str, &str, bool) = match slot.kind() {
+                        cells::SPACE_NAME | cells::SPACE_FILTER | cells::SPACE_LINK | cells::SPACE_PROOFS
+                        | cells::ARG_LINK => (&self.spaces[a], "", false),
+                        cells::ASKED | cells::CONDITIONS => (&self.spaces[a], &self.properties[b as usize], false),
+                        cells::STEP_HEAD => (&self.theorems[a], "", false),
+                        _ => (&self.properties[a], "", b != 0),
+                    };
+                    (slot.kind(), first, second, flag)
+                })
+                .collect();
+            let batch_out: Vec<String> = host
+                .call_method1(intern!(py, "supply_batch"), (args, root))?
+                .extract()?;
+            for (slot, s) in slot_reqs.into_iter().zip(batch_out) {
+                slots.push((slot, s));
+            }
+        } else {
+            for slot in slot_reqs {
+                let (a, b) = (slot.a() as usize, slot.b());
+                let (first, second, flag): (&str, &str, bool) = match slot.kind() {
+                    cells::SPACE_NAME | cells::SPACE_FILTER | cells::SPACE_LINK | cells::SPACE_PROOFS
+                    | cells::ARG_LINK => (&self.spaces[a], "", false),
+                    cells::ASKED | cells::CONDITIONS => (&self.spaces[a], &self.properties[b as usize], false),
+                    cells::STEP_HEAD => (&self.theorems[a], "", false),
+                    _ => (&self.properties[a], "", b != 0),
+                };
+                let s = host.call_method1(supply_attr, (slot.kind(), first, second, flag, root))?;
+                slots.push((slot, text(&s)?.to_owned()));
+            }
+        }
+
+        let mut reasons: Vec<(u32, cells::ReasonSupply)> = Vec::with_capacity(reason_cells.len());
+        // (the reasons this call has asked for, by what names them for other spaces)
+        let mut asked: FxHashMap<Box<[u32]>, usize> = FxHashMap::default();
+        let mut lexicon = self.lexicon.lock().unwrap();
+        for cell in reason_cells {
+            let (s, p) = self.table.cell_of(cell);
+            let c = self.table.cells[cell as usize];
+            if c.flags & cells::PRESENT == 0 || c.theorem == cells::NONE {
+                return Err(PyKeyError::new_err(format!(
+                    "no derived value of {} for {}",
+                    self.properties[p as usize], self.spaces[s as usize]
+                )));
+            }
+            let key = self.table.reason_key(cell);
+            if let Some(key) = &key {
+                if let Some(&k) = asked.get(key) {
+                    reasons.push((cell, cells::ReasonSupply::Alias(k)));
+                    continue;
+                }
+                if let Some(n) = self.table.known_reason(key) {
+                    reasons.push((cell, cells::ReasonSupply::Known(n)));
+                    continue;
+                }
+                asked.insert(key.clone(), reasons.len());
+            }
+            let (plain, capital): (String, String) = match self.native_reason_locked(host, cell, &mut lexicon)? {
+                Some(words) => words,
+                None => host
+                    .call_method1(
+                        reason_attr,
+                        (&self.spaces[s as usize], &self.properties[p as usize]),
+                    )?
+                    .extract()?,
+            };
+            reasons.push((cell, cells::ReasonSupply::New([plain, capital], key)));
+        }
+        drop(lexicon);
+        self.table.supply_with_aliases(slots, reasons);
+        Ok(())
+    }
+
     /// Ask the builder for what `spec` needs and has not been supplied, and give its markup.
     fn markup(&self, py: Python<'_>, spec: Spec, root: &str) -> PyResult<PyCellMarkup> {
         let root_number = self.root(root)?;
         let missing = self.table.missing(&spec, root_number);
-        if !missing.is_empty() {
-            let host = self.host.bind(py);
-            let mut slots = Vec::new();
-            let mut reasons = Vec::new();
-            // (the reasons this call has asked for, by what names them for other spaces)
-            let mut asked: FxHashMap<Box<[u32]>, usize> = FxHashMap::default();
-            for m in missing {
-                match m {
-                    Missing::Slot(slot) => {
-                        let (a, b) = (slot.a() as usize, slot.b());
-                        let (first, second, flag): (&str, &str, bool) = match slot.kind() {
-                            cells::SPACE_NAME | cells::SPACE_FILTER | cells::SPACE_LINK | cells::SPACE_PROOFS
-                            | cells::ARG_LINK => (&self.spaces[a], "", false),
-                            cells::ASKED | cells::CONDITIONS => (&self.spaces[a], &self.properties[b as usize], false),
-                            cells::STEP_HEAD => (&self.theorems[a], "", false),
-                            _ => (&self.properties[a], "", b != 0),
-                        };
-                        let s = host.call_method1(
-                            intern!(py, "supply"),
-                            (slot.kind(), first, second, flag, root),
-                        )?;
-                        slots.push((slot, text(&s)?.to_owned()));
-                    }
-                    Missing::Reason(cell) => {
-                        let (s, p) = self.table.cell_of(cell);
-                        let c = self.table.cells[cell as usize];
-                        if c.flags & cells::PRESENT == 0 || c.theorem == cells::NONE {
-                            return Err(PyKeyError::new_err(format!(
-                                "no derived value of {} for {}",
-                                self.properties[p as usize], self.spaces[s as usize]
-                            )));
-                        }
-                        let key = self.table.reason_key(cell);
-                        if let Some(key) = &key {
-                            if let Some(n) = self.table.known_reason(key) {
-                                reasons.push((cell, Ok(n)));
-                                continue;
-                            }
-                            if let Some(&k) = asked.get(key) {
-                                let (_, first): &(u32, Result<u32, ([String; 2], Option<Box<[u32]>>)>) = &reasons[k];
-                                let words = match first {
-                                    Err((words, _)) => words.clone(),
-                                    Ok(_) => unreachable!("a reason asked for in this call"),
-                                };
-                                reasons.push((cell, Err((words, None))));
-                                continue;
-                            }
-                            asked.insert(key.clone(), reasons.len());
-                        }
-                        let (plain, capital): (String, String) = match self.native_reason(host, cell)? {
-                            Some(words) => words,
-                            None => host
-                                .call_method1(
-                                    intern!(py, "reason"),
-                                    (&self.spaces[s as usize], &self.properties[p as usize]),
-                                )?
-                                .extract()?,
-                        };
-                        reasons.push((cell, Err(([plain, capital], key))));
-                    }
-                }
-            }
-            self.table.supply(slots, reasons);
-        }
+        self.supply_missing(py, missing, root)?;
         Ok(PyCellMarkup {
             value: Value::from_object(cells::Markup { table: self.table.clone(), spec, root: root_number }),
         })
+    }
+
+    pub(crate) fn table(&self) -> Arc<Table> {
+        self.table.clone()
+    }
+
+    pub(crate) fn space_idx(&self, space: &str) -> Option<u32> {
+        self.space_index.get(space).copied()
+    }
+
+    pub(crate) fn property_name(&self, p: u32) -> &str {
+        &self.properties[p as usize]
+    }
+
+    pub(crate) fn property_idx(&self, prop: &str) -> Option<u32> {
+        self.property_index.get(prop).copied()
+    }
+
+    pub(crate) fn warm_spaces_root(
+        &self,
+        py: Python<'_>,
+        root: &str,
+        space_specs: &[(u32, Vec<u32>)],
+    ) -> PyResult<u8> {
+        let root_number = self.root(root)?;
+        let mut specs = Vec::with_capacity(space_specs.len() * 3);
+        for (s, how_places) in space_specs {
+            specs.push(Spec::Rows { space: *s });
+            if !self.table.listed[*s as usize].is_empty() {
+                specs.push(Spec::Facts { space: *s });
+            }
+            let own: Vec<(u32, Option<String>, Option<String>)> = how_places
+                .iter()
+                .map(|&pl| (pl, Some(String::new()), None))
+                .collect();
+            specs.push(Spec::Proofs { space: *s, own });
+        }
+        let missing = self.table.missing_batch(&specs, root_number);
+        self.supply_missing(py, missing, root)?;
+        Ok(root_number)
+    }
+
+    pub(crate) fn derived_theorem_idx(&self, theorem: &str) -> Option<u32> {
+        match self.theorem_index.get(theorem) {
+            Some(&t) if !self.table.derived[t as usize].is_empty() => Some(t),
+            _ => None,
+        }
+    }
+
+    pub(crate) fn warm_derived_root(&self, py: Python<'_>, root: &str) -> PyResult<u8> {
+        let root_number = self.root(root)?;
+        let specs: Vec<Spec> = (0..self.table.derived.len())
+            .filter(|&t| !self.table.derived[t].is_empty())
+            .map(|t| Spec::Derived { theorem: t as u32 })
+            .collect();
+        let missing = self.table.missing_batch(&specs, root_number);
+        self.supply_missing(py, missing, root)?;
+        Ok(root_number)
     }
 }
 
@@ -329,83 +428,282 @@ impl PyCellTable {
         let mut table_cells = vec![Cell { theorem: cells::NONE, ..Default::default() }; spaces.len() * n];
         let mut cell_how = vec![cells::NONE; spaces.len() * n];
         let mut premises: Vec<Premise> = Vec::new();
-        for x in cells.values() {
-            let space = x.getattr(intern!(py, "space"))?;
-            let property = x.getattr(intern!(py, "property"))?;
-            let (Some(&s), Some(&p)) = (space_index.get(text(&space)?), property_index.get(text(&property)?)) else {
+        let value_attr = intern!(py, "value");
+        let status_attr = intern!(py, "status");
+        let rec_unk_attr = intern!(py, "recorded_unknown");
+        let problem_attr = intern!(py, "problem");
+        let witness_only_attr = intern!(py, "witness_only");
+        let cases_attr = intern!(py, "cases");
+        let derivation_attr = intern!(py, "derivation");
+        let theorem_attr = intern!(py, "theorem");
+        let family_attr = intern!(py, "family");
+        let premises_attr = intern!(py, "premises");
+        let s_true_ptr = intern!(py, "true").as_ptr();
+        let s_false_ptr = intern!(py, "false").as_ptr();
+        let s_ind_ptr = intern!(py, "independent").as_ptr();
+        let s_unk_ptr = intern!(py, "unknown").as_ptr();
+        let s_lean_ptr = intern!(py, "lean").as_ptr();
+        let py_none = unsafe { pyo3::ffi::Py_None() };
+        let py_true = unsafe { pyo3::ffi::Py_True() };
+        let py_false = unsafe { pyo3::ffi::Py_False() };
+        let value_ptr = value_attr.as_ptr();
+        let status_ptr = status_attr.as_ptr();
+        let rec_unk_ptr = rec_unk_attr.as_ptr();
+        let problem_ptr = problem_attr.as_ptr();
+        let witness_only_ptr = witness_only_attr.as_ptr();
+        let cases_ptr = cases_attr.as_ptr();
+        let derivation_ptr = derivation_attr.as_ptr();
+        let theorem_ptr = theorem_attr.as_ptr();
+        let family_ptr = family_attr.as_ptr();
+        let premises_ptr = premises_attr.as_ptr();
+
+        #[inline]
+        unsafe fn fast_str<'a>(py: Python<'a>, ptr: *mut pyo3::ffi::PyObject) -> PyResult<&'a str> {
+            let mut len: pyo3::ffi::Py_ssize_t = 0;
+            let data = unsafe { pyo3::ffi::PyUnicode_AsUTF8AndSize(ptr, &mut len) };
+            if data.is_null() {
+                return Err(PyErr::fetch(py));
+            }
+            Ok(unsafe { std::str::from_utf8_unchecked(std::slice::from_raw_parts(data as *const u8, len as usize)) })
+        }
+
+        #[inline]
+        unsafe fn fast_truthy(py: Python<'_>, ptr: *mut pyo3::ffi::PyObject, py_true: *mut pyo3::ffi::PyObject, py_false: *mut pyo3::ffi::PyObject, py_none: *mut pyo3::ffi::PyObject) -> PyResult<bool> {
+            if ptr == py_true {
+                return Ok(true);
+            }
+            if ptr == py_false || ptr == py_none {
+                return Ok(false);
+            }
+            let r = unsafe { pyo3::ffi::PyObject_IsTrue(ptr) };
+            if r < 0 {
+                Err(PyErr::fetch(py))
+            } else {
+                Ok(r != 0)
+            }
+        }
+
+        #[inline]
+        unsafe fn fast_getattr(py: Python<'_>, obj: *mut pyo3::ffi::PyObject, attr: *mut pyo3::ffi::PyObject) -> PyResult<*mut pyo3::ffi::PyObject> {
+            let p = unsafe { pyo3::ffi::PyObject_GetAttr(obj, attr) };
+            if p.is_null() {
+                Err(PyErr::fetch(py))
+            } else {
+                Ok(p)
+            }
+        }
+
+        let cells_ptr = cells.as_ptr();
+        let mut pos: pyo3::ffi::Py_ssize_t = 0;
+        let mut k_ptr: *mut pyo3::ffi::PyObject = std::ptr::null_mut();
+        let mut x_ptr: *mut pyo3::ffi::PyObject = std::ptr::null_mut();
+        while unsafe { pyo3::ffi::PyDict_Next(cells_ptr, &mut pos, &mut k_ptr, &mut x_ptr) } != 0 {
+            if unsafe { pyo3::ffi::PyTuple_Check(k_ptr) } == 0 || unsafe { pyo3::ffi::PyTuple_GET_SIZE(k_ptr) } < 2 {
+                return Err(PyValueError::new_err("cell key must be a 2-tuple"));
+            }
+            let s_str = unsafe { fast_str(py, pyo3::ffi::PyTuple_GET_ITEM(k_ptr, 0))? };
+            let p_str = unsafe { fast_str(py, pyo3::ffi::PyTuple_GET_ITEM(k_ptr, 1))? };
+            let (Some(&s), Some(&p)) = (space_index.get(s_str), property_index.get(p_str)) else {
                 continue; // (no page shows it)
             };
             let index = s as usize * n + p as usize;
-            let value = x.getattr(intern!(py, "value"))?;
-            let value = match text(&value)? {
-                "true" => cells::TRUE,
-                "false" => cells::FALSE,
-                "independent" => cells::INDEPENDENT,
-                "unknown" => cells::UNKNOWN,
-                other => return Err(PyValueError::new_err(format!("a cell's value {other:?}"))),
-            };
-            let mut flags = cells::PRESENT;
-            let status = x.getattr(intern!(py, "status"))?;
-            if !status.is_none() && text(&status)? == "lean" {
-                flags |= cells::LEAN;
+            if !sectioned[index] {
+                continue; // (unsectioned secondary cell: never shown in rows, facts, proofs, or derived)
             }
-            let explained = value == cells::UNKNOWN
-                && x.getattr(intern!(py, "recorded_unknown"))?.is_truthy()?
-                && !x.getattr(intern!(py, "problem"))?.is_none();
+            let value_obj = unsafe { fast_getattr(py, x_ptr, value_ptr)? };
+            let value = if value_obj == s_true_ptr {
+                cells::TRUE
+            } else if value_obj == s_false_ptr {
+                cells::FALSE
+            } else if value_obj == s_unk_ptr {
+                cells::UNKNOWN
+            } else if value_obj == s_ind_ptr {
+                cells::INDEPENDENT
+            } else {
+                let res = unsafe { fast_str(py, value_obj) };
+                let parsed = match res {
+                    Ok("true") => Ok(cells::TRUE),
+                    Ok("false") => Ok(cells::FALSE),
+                    Ok("independent") => Ok(cells::INDEPENDENT),
+                    Ok("unknown") => Ok(cells::UNKNOWN),
+                    Ok(other) => Err(PyValueError::new_err(format!("a cell's value {other:?}"))),
+                    Err(e) => Err(e),
+                };
+                unsafe { pyo3::ffi::Py_DECREF(value_obj) };
+                parsed?
+            };
+            if value_obj == s_true_ptr || value_obj == s_false_ptr || value_obj == s_unk_ptr || value_obj == s_ind_ptr {
+                unsafe { pyo3::ffi::Py_DECREF(value_obj) };
+            }
+            let mut flags = cells::PRESENT;
+            let status_obj = unsafe { fast_getattr(py, x_ptr, status_ptr)? };
+            if status_obj == s_lean_ptr {
+                flags |= cells::LEAN;
+                unsafe { pyo3::ffi::Py_DECREF(status_obj) };
+            } else if status_obj != py_none {
+                let is_lean = unsafe { fast_str(py, status_obj) }.map(|s| s == "lean");
+                unsafe { pyo3::ffi::Py_DECREF(status_obj) };
+                if is_lean? {
+                    flags |= cells::LEAN;
+                }
+            } else {
+                unsafe { pyo3::ffi::Py_DECREF(status_obj) };
+            }
+            let explained = if value == cells::UNKNOWN {
+                let ru = unsafe { fast_getattr(py, x_ptr, rec_unk_ptr)? };
+                let ru_t = unsafe { fast_truthy(py, ru, py_true, py_false, py_none) };
+                unsafe { pyo3::ffi::Py_DECREF(ru) };
+                if ru_t? {
+                    let pr = unsafe { fast_getattr(py, x_ptr, problem_ptr)? };
+                    let has_pr = pr != py_none;
+                    unsafe { pyo3::ffi::Py_DECREF(pr) };
+                    has_pr
+                } else {
+                    false
+                }
+            } else {
+                false
+            };
             if explained {
                 flags |= cells::EXPLAINED;
             }
-            if x.getattr(intern!(py, "witness_only"))?.is_truthy()? {
+            let wo = unsafe { fast_getattr(py, x_ptr, witness_only_ptr)? };
+            let wo_t = unsafe { fast_truthy(py, wo, py_true, py_false, py_none) };
+            unsafe { pyo3::ffi::Py_DECREF(wo) };
+            if wo_t? {
                 flags |= cells::WITNESS_ONLY;
             }
-            if x.getattr(intern!(py, "cases"))?.is_truthy()? {
+            let ca = unsafe { fast_getattr(py, x_ptr, cases_ptr)? };
+            let ca_t = unsafe { fast_truthy(py, ca, py_true, py_false, py_none) };
+            unsafe { pyo3::ffi::Py_DECREF(ca) };
+            if ca_t? {
                 flags |= cells::CASES;
             }
             let mut theorem = cells::NONE;
             let mut range = (0u32, 0u32);
             let mut how = if explained { cells::HOW_OPEN } else { cells::HOW_UNKNOWN };
-            let d = x.getattr(intern!(py, "derivation"))?;
-            if !d.is_none() {
+            let d_obj = unsafe { fast_getattr(py, x_ptr, derivation_ptr)? };
+            if d_obj != py_none {
                 flags |= cells::DERIVATION;
-                let t = d.getattr(intern!(py, "theorem"))?;
-                if t.is_none() {
+                let t_obj = unsafe { fast_getattr(py, d_obj, theorem_ptr) };
+                let t_obj = match t_obj {
+                    Ok(v) => v,
+                    Err(e) => {
+                        unsafe { pyo3::ffi::Py_DECREF(d_obj) };
+                        return Err(e);
+                    }
+                };
+                if t_obj == py_none {
+                    unsafe { pyo3::ffi::Py_DECREF(t_obj) };
                     flags |= cells::ASSERTED;
-                    how = if d.getattr(intern!(py, "family"))?.is_none() { cells::HOW_DIRECT } else { cells::HOW_FAMILY };
+                    let f_obj = unsafe { fast_getattr(py, d_obj, family_ptr) };
+                    unsafe { pyo3::ffi::Py_DECREF(d_obj) };
+                    let f_obj = f_obj?;
+                    how = if f_obj == py_none { cells::HOW_DIRECT } else { cells::HOW_FAMILY };
+                    unsafe { pyo3::ffi::Py_DECREF(f_obj) };
                 } else {
-                    let t = text(&t)?;
-                    theorem = *theorem_index
-                        .get(t)
-                        .ok_or_else(|| PyKeyError::new_err(format!("theorem {t}")))?;
+                    let t_res = unsafe { fast_str(py, t_obj) }.and_then(|ts| {
+                        theorem_index
+                            .get(ts)
+                            .copied()
+                            .ok_or_else(|| PyKeyError::new_err(format!("theorem {ts}")))
+                    });
+                    unsafe { pyo3::ffi::Py_DECREF(t_obj) };
+                    theorem = match t_res {
+                        Ok(tid) => tid,
+                        Err(e) => {
+                            unsafe { pyo3::ffi::Py_DECREF(d_obj) };
+                            return Err(e);
+                        }
+                    };
                     how = cells::NONE;
                     let start = premises.len();
-                    let ps = d.getattr(intern!(py, "premises"))?;
+                    let ps_obj = unsafe { fast_getattr(py, d_obj, premises_ptr) };
+                    unsafe { pyo3::ffi::Py_DECREF(d_obj) };
+                    let ps_obj = ps_obj?;
                     let mut whole = true;
-                    for premise in ps.try_iter()? {
-                        let premise = premise?;
-                        let premise = premise.cast::<PyTuple>()?;
-                        let (ps, pp) = (premise.get_item(0)?, premise.get_item(1)?);
-                        match (space_index.get(text(&ps)?), property_index.get(text(&pp)?)) {
-                            (Some(&ps), Some(&pp)) => premises.push(Premise {
-                                space: ps,
-                                property: pp,
-                                value: premise.get_item(2)?.is_truthy()?,
-                            }),
-                            _ => whole = false,
+                    if unsafe { pyo3::ffi::PyTuple_Check(ps_obj) } != 0 {
+                        let pn = unsafe { pyo3::ffi::PyTuple_GET_SIZE(ps_obj) };
+                        for i in 0..pn {
+                            let pr = unsafe { pyo3::ffi::PyTuple_GET_ITEM(ps_obj, i) };
+                            let pr_res: PyResult<bool> = (|| {
+                                if unsafe { pyo3::ffi::PyTuple_Check(pr) } == 0 || unsafe { pyo3::ffi::PyTuple_GET_SIZE(pr) } < 3 {
+                                    return Err(PyValueError::new_err("premise must be a 3-tuple"));
+                                }
+                                let ps_s = unsafe { fast_str(py, pyo3::ffi::PyTuple_GET_ITEM(pr, 0))? };
+                                let pp_s = unsafe { fast_str(py, pyo3::ffi::PyTuple_GET_ITEM(pr, 1))? };
+                                let pv = unsafe { fast_truthy(py, pyo3::ffi::PyTuple_GET_ITEM(pr, 2), py_true, py_false, py_none)? };
+                                match (space_index.get(ps_s), property_index.get(pp_s)) {
+                                    (Some(&ps_i), Some(&pp_i)) => {
+                                        premises.push(Premise { space: ps_i, property: pp_i, value: pv });
+                                        Ok(true)
+                                    }
+                                    _ => Ok(false),
+                                }
+                            })();
+                            match pr_res {
+                                Ok(ok) => whole &= ok,
+                                Err(e) => {
+                                    unsafe { pyo3::ffi::Py_DECREF(ps_obj) };
+                                    return Err(e);
+                                }
+                            }
+                        }
+                        unsafe { pyo3::ffi::Py_DECREF(ps_obj) };
+                    } else if unsafe { pyo3::ffi::PyList_Check(ps_obj) } != 0 {
+                        let pn = unsafe { pyo3::ffi::PyList_GET_SIZE(ps_obj) };
+                        for i in 0..pn {
+                            let pr = unsafe { pyo3::ffi::PyList_GET_ITEM(ps_obj, i) };
+                            let pr_res: PyResult<bool> = (|| {
+                                if unsafe { pyo3::ffi::PyTuple_Check(pr) } == 0 || unsafe { pyo3::ffi::PyTuple_GET_SIZE(pr) } < 3 {
+                                    return Err(PyValueError::new_err("premise must be a 3-tuple"));
+                                }
+                                let ps_s = unsafe { fast_str(py, pyo3::ffi::PyTuple_GET_ITEM(pr, 0))? };
+                                let pp_s = unsafe { fast_str(py, pyo3::ffi::PyTuple_GET_ITEM(pr, 1))? };
+                                let pv = unsafe { fast_truthy(py, pyo3::ffi::PyTuple_GET_ITEM(pr, 2), py_true, py_false, py_none)? };
+                                match (space_index.get(ps_s), property_index.get(pp_s)) {
+                                    (Some(&ps_i), Some(&pp_i)) => {
+                                        premises.push(Premise { space: ps_i, property: pp_i, value: pv });
+                                        Ok(true)
+                                    }
+                                    _ => Ok(false),
+                                }
+                            })();
+                            match pr_res {
+                                Ok(ok) => whole &= ok,
+                                Err(e) => {
+                                    unsafe { pyo3::ffi::Py_DECREF(ps_obj) };
+                                    return Err(e);
+                                }
+                            }
+                        }
+                        unsafe { pyo3::ffi::Py_DECREF(ps_obj) };
+                    } else {
+                        let ps_bound = unsafe { Bound::from_owned_ptr(py, ps_obj) };
+                        for premise in ps_bound.try_iter()? {
+                            let premise = premise?;
+                            let premise = premise.cast::<PyTuple>()?;
+                            let (ps_b, pp_b) = (premise.get_item(0)?, premise.get_item(1)?);
+                            match (space_index.get(text(&ps_b)?), property_index.get(text(&pp_b)?)) {
+                                (Some(&ps_i), Some(&pp_i)) => premises.push(Premise {
+                                    space: ps_i,
+                                    property: pp_i,
+                                    value: premise.get_item(2)?.is_truthy()?,
+                                }),
+                                _ => whole = false,
+                            }
                         }
                     }
                     if !whole {
-                        flags |= cells::PARTIAL;
-                        if sectioned[index] {
-                            return Err(PyKeyError::new_err(format!(
-                                "a premise of {} for {} is no value of a listed space",
-                                properties[p as usize], spaces[s as usize].0
-                            )));
-                        }
-                        // (no page shows its step, nor its reason)
-                        premises.truncate(start);
+                        return Err(PyKeyError::new_err(format!(
+                            "a premise of {} for {} is no value of a listed space",
+                            properties[p as usize], spaces[s as usize].0
+                        )));
                     }
                     range = (start as u32, (premises.len() - start) as u32);
                 }
+            } else {
+                unsafe { pyo3::ffi::Py_DECREF(d_obj) };
             }
             if value == cells::INDEPENDENT {
                 how = cells::HOW_CASES;
@@ -425,6 +723,7 @@ impl PyCellTable {
             theorem_own,
             theorem_conditions,
             derived: Vec::new(),
+            fact_spaces: [Vec::new(), Vec::new()],
             fixed: cells::Fixed { values, draft, witness_only },
             drafts,
             supplied: Default::default(),
@@ -585,6 +884,14 @@ impl PyCellTable {
         self.markup(py, Spec::Column { property: self.property(property)? }, root)
     }
 
+    /// Up to `limit` listed spaces with `value` of `property` (directly proved first), and
+    /// the total count (`Site.property_examples`).
+    fn property_examples(&self, property: &str, value: bool, limit: usize) -> PyResult<(Vec<String>, usize)> {
+        let p = self.property(property)?;
+        let (spaces, total) = self.table.property_examples(p, value, limit);
+        Ok((spaces.into_iter().map(|s| self.spaces[s as usize].clone()).collect(), total))
+    }
+
     /// The spaces whose facts give a secondary property the value (`views._fact_spaces`), or
     /// None where there is none.
     fn fact_spaces(&self, py: Python<'_>, property: &str, value: bool, root: &str) -> PyResult<Option<PyCellMarkup>> {
@@ -620,6 +927,79 @@ impl PyCellTable {
                 (self.spaces[s as usize].as_str(), self.properties[p as usize].as_str())
             })
             .collect()
+    }
+
+    /// Return `(space_id, property_id)` for every sectioned cell of `spaces` that has cases or
+    /// is independent (where `SpacePages` needs Python's `_how` HTML).
+    fn special_how_cells(&self, spaces: Vec<String>) -> Vec<(String, String)> {
+        let mut out = Vec::new();
+        for sid in spaces {
+            let Some(&s) = self.space_index.get(&sid) else {
+                continue;
+            };
+            for p in self.table.sections(s) {
+                let c = self.table.cell(s, p);
+                if c.flags & cells::CASES != 0 || c.value == cells::INDEPENDENT {
+                    out.push((sid.clone(), self.properties[p as usize].clone()));
+                }
+            }
+        }
+        out
+    }
+
+    /// Compute `Site.similar_spaces` for all requested `space_ids` in parallel Rust.
+    fn similar_spaces_batch(
+        &self,
+        py: Python<'_>,
+        space_families: Vec<(String, Option<String>)>,
+        max_diff: usize,
+        max_results: usize,
+    ) -> PyResult<Py<PyDict>> {
+        let mut fam_ids: FxHashMap<String, u32> = FxHashMap::default();
+        let mut fams = vec![0u32; self.spaces.len()];
+        for (sid, fam) in space_families {
+            if let (Some(&sidx), Some(f)) = (self.space_index.get(&sid), fam) {
+                let next = fam_ids.len() as u32 + 1;
+                let fid = *fam_ids.entry(f).or_insert(next);
+                fams[sidx as usize] = fid;
+            }
+        }
+        let all = py.detach(|| self.table.similar_spaces_all(max_diff, max_results, &fams));
+        let val_strs = [
+            PyString::intern(py, "true"),
+            PyString::intern(py, "false"),
+            PyString::intern(py, "independent"),
+            PyString::intern(py, "unknown"),
+        ];
+        let py_spaces: Vec<Bound<'_, PyString>> = self
+            .spaces
+            .iter()
+            .map(|s| PyString::new(py, s))
+            .collect();
+        let py_props: Vec<Bound<'_, PyString>> = self
+            .properties
+            .iter()
+            .map(|p| PyString::new(py, p))
+            .collect();
+        let dict = PyDict::new(py);
+        for (si, picked) in all.into_iter().enumerate() {
+            let items: Vec<Bound<'_, PyTuple>> = picked
+                .into_iter()
+                .map(|(sj, diffs)| {
+                    let py_diffs: Vec<Bound<'_, PyTuple>> = diffs
+                        .into_iter()
+                        .map(|(p, v)| {
+                            PyTuple::new(py, [py_props[p as usize].as_any(), val_strs[v as usize].as_any()])
+                        })
+                        .collect::<PyResult<_>>()?;
+                    let py_diffs_list = pyo3::types::PyList::new(py, py_diffs)?;
+                    PyTuple::new(py, [py_spaces[sj as usize].as_any(), py_diffs_list.as_any()])
+                })
+                .collect::<PyResult<_>>()?;
+            let py_list = pyo3::types::PyList::new(py, items)?;
+            dict.set_item(&py_spaces[si], py_list)?;
+        }
+        Ok(dict.unbind())
     }
 
     /// How many reasons the builder has been asked for, and how many slots (for measuring).
@@ -675,6 +1055,45 @@ impl PyExampleTable {
         Ok(PyCellMarkup {
             value: Value::from_object(examples::Markup { table: self.table.clone(), study, root: root_number, list }),
         })
+    }
+
+    pub(crate) fn table(&self) -> Arc<examples::Table> {
+        self.table.clone()
+    }
+
+    pub(crate) fn studies(&self) -> Vec<String> {
+        self.studies.clone()
+    }
+
+    pub(crate) fn theorem_idx(&self, theorem: &str) -> Option<u32> {
+        self.theorem_index.get(theorem).copied()
+    }
+
+    pub(crate) fn study_idx(&self, study: &str) -> Option<u32> {
+        self.study_index.get(study).copied()
+    }
+
+    pub(crate) fn warm_root(&self, py: Python<'_>, root: &str) -> PyResult<u8> {
+        let root_number = self.root(root)?;
+        let host = self.host.bind(py);
+        for study in 0..self.table.studies.len() {
+            let len = self.table.studies[study].len;
+            if len == 0 {
+                continue;
+            }
+            let list = examples::List::Own((0..len as u32).collect());
+            let missing = self.table.missing(study as u32, root_number, &list);
+            if !missing.is_empty() {
+                let items: Vec<String> = host
+                    .call_method1(intern!(py, "example_items"), (&self.studies[study], root, missing.clone()))?
+                    .extract()?;
+                if items.len() != missing.len() {
+                    return Err(PyValueError::new_err("one item for each example"));
+                }
+                self.table.supply(study as u32, root_number, missing.into_iter().zip(items));
+            }
+        }
+        Ok(root_number)
     }
 }
 

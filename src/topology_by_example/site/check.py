@@ -390,30 +390,58 @@ def check_output(out: Path, scans: dict[str, PageScan], resources: bool = False)
     out = out.resolve()
     # by strings: ``pathlib`` takes seconds over the pages of the real site
     root = str(out)
-    names = sorted((os.path.join(d, f) for d, _, files in os.walk(root) for f in files if f.endswith(".html")),
-                   key=lambda name: name.split(os.sep))  # the order of the paths
-    parsed = []
-    for name in names:
-        scan = scans.get(name[len(root) + 1:].replace(os.sep, "/"))
-        p = Path(name)
-        parsed.append((p, scan if scan is not None else scan_page(p, resources)))
-    # (the output is resolved and the walk follows no link: only a linked file is elsewhere)
-    pages = {(p.resolve() if os.path.islink(p) else p): page for p, page in parsed}
-    problems = _check_site(out, pages)
+    html_entries: list[tuple[str, bool]] = []
+    css_names: list[str] = []
+
+    def _walk_out(dirpath: str) -> None:
+        with os.scandir(dirpath) as it:
+            entries = sorted(it, key=lambda e: e.name)
+        subdirs: list[str] = []
+        for entry in entries:
+            ename = entry.name
+            if entry.is_dir(follow_symlinks=False):
+                subdirs.append(entry.path)
+            elif ename.endswith(".html"):
+                html_entries.append((entry.path, entry.is_symlink()))
+            elif resources and ename.endswith(".css"):
+                css_names.append(entry.path)
+        for sub in subdirs:
+            _walk_out(sub)
+
+    _walk_out(root)
+    prefix_len = len(root) + 1
+    parsed: list[tuple[str, PageScan]] = []
+    pages_by_str: dict[str, PageScan] = {}
+    sep_is_slash = os.sep == "/"
+    for name, is_link in html_entries:
+        rel_key = name[prefix_len:] if sep_is_slash else name[prefix_len:].replace(os.sep, "/")
+        scan = scans.get(rel_key)
+        page = scan if scan is not None else scan_page(Path(name), resources)
+        parsed.append((name, page))
+        key_str = os.path.realpath(name) if is_link else name
+        pages_by_str[key_str] = page
+    problems = _check_site_str(out, pages_by_str)
     if not resources:
-        return CheckResult(problems, None, len(pages))
+        return CheckResult(problems, None, len(pages_by_str))
     found: list[str] = []
-    for path, page in parsed:
-        found += _resource_problems(out, path, page)
-    return CheckResult(problems, found + _css_problems(out), len(pages))
+    res_cache: dict[tuple[str, str], bool] = {}
+    for name, page in parsed:
+        if page.found or page.local:
+            slash = name.rfind(os.sep)
+            here = name[:slash] if slash > 0 else os.sep
+            found += _resource_problems(out, None, page, _cache=res_cache, _dir=here, _rel=name[prefix_len:])
+    return CheckResult(problems, found + _css_problems_paths(out, css_names), len(pages_by_str))
 
 
 def _check_site(out: Path, pages: dict[Path, PageScan]) -> list[str]:
+    return _check_site_str(out, {str(p): page for p, page in pages.items()})
+
+
+def _check_site_str(out: Path, by_str: dict[str, PageScan]) -> list[str]:
     problems: list[str] = []
     # Paths are handled as strings (normalised lexically: the output has no symbolic links of its
     # own) and each link target is looked up on disk once: a 230-space site has some 700,000
     # links to a few thousand files.
-    by_str = {str(p): page for p, page in pages.items()}
     kinds: dict[str, str | None] = {}
 
     def kind(target: str) -> str | None:
@@ -472,30 +500,29 @@ def _check_site(out: Path, pages: dict[Path, PageScan]) -> list[str]:
     if NATIVE_CHECK:
         # the Rust loop finds the links that are wrong (asking this ``verdict`` about the few
         # kinds it does not judge itself); ``verdict`` then says what is wrong with each
-        order = list(pages.items())
+        order = list(by_str.items())
         wrong: dict[int, list[tuple[int, str]]] = {}
         for at, line, href in _CHECK_LINKS(
-                [(str(path), page.ids.packed if _PACKED_IDS and isinstance(page.ids, Ids) else page.ids,
+                [(spath, page.ids.packed if _PACKED_IDS and isinstance(page.ids, Ids) else page.ids,
                   page.links.packed if isinstance(page.links, Links) else page.links)
-                 for path, page in order],
+                 for spath, page in order],
                 lambda spath, here, href: verdict(spath, here, href) is not None):
             wrong.setdefault(at, []).append((line, href))
         prefix = str(out) + os.sep
-        for at, (path, page) in enumerate(order):
+        for at, (spath, page) in enumerate(order):
             if not page.problems and at not in wrong:
                 continue
-            spath = str(path)
-            rel = spath[len(prefix):] if spath.startswith(prefix) else path.relative_to(out)
+            rel = spath[len(prefix):] if spath.startswith(prefix) else Path(spath).relative_to(out)
             problems += [f"{rel}: {x}" for x in page.problems]
             for line, href in wrong.get(at, ()):
                 problems.append(f"{rel}:{line}: {verdict(spath, os.path.dirname(spath), href)}")
         return problems
     by_dir: dict[str, dict[str, str | None]] = {}
     missing = ""  # no verdict is the empty string
-    for path, page in pages.items():
-        rel = path.relative_to(out)
+    prefix = str(out) + os.sep
+    for spath, page in by_str.items():
+        rel = spath[len(prefix):] if spath.startswith(prefix) else Path(spath).relative_to(out)
         problems += [f"{rel}: {x}" for x in page.problems]
-        spath = str(path)
         here = os.path.dirname(spath)
         with_path = by_dir.get(here)
         if with_path is None:
@@ -590,21 +617,47 @@ def external_resources(out: Path) -> list[str]:
     local resource a page names that is missing. Empty for a self-contained site."""
     out = out.resolve()
     problems: list[str] = []
+    cache: dict[tuple[str, str], bool] = {}
     for path in sorted(out.rglob("*.html")):
-        p = _Resources()
-        p.feed(path.read_text(encoding="utf-8"))
-        p.close()
-        problems += _resource_problems(out, path, p)
+        text = path.read_text(encoding="utf-8")
+        scan = scan_text(text, resources=True)
+        problems += _resource_problems(out, path, scan, _cache=cache)
     return problems + _css_problems(out)
 
 
-def _resource_problems(out: Path, path: Path, p: _Resources | PageScan) -> list[str]:
-    rel = path.relative_to(out)
+def _resource_problems(out: Path, path: Path | None, p: _Resources | PageScan, *,
+                       _cache: dict[tuple[str, str], bool] | None = None,
+                       _dir: str | None = None, _rel: str | None = None) -> list[str]:
+    rel = _rel if _rel is not None else path.relative_to(out)  # type: ignore[union-attr]
     problems = [f"{rel}:{line}: external {what}" for line, what in p.found]
+    if not p.local:
+        return problems
+    here = _dir if _dir is not None else str(path.parent)
     for u in p.local:
-        target = (path.parent / unquote(urlsplit(u).path)).resolve()
-        if not target.is_file():
+        if _cache is not None:
+            key = (here, u)
+            ok = _cache.get(key)
+            if ok is None:
+                target = os.path.realpath(os.path.join(here, unquote(urlsplit(u).path)))
+                ok = _cache[key] = os.path.isfile(target)
+        else:
+            target = (path.parent / unquote(urlsplit(u).path)).resolve()
+            ok = target.is_file()
+        if not ok:
             problems.append(f"{rel}: missing resource {u!r}")
+    return problems
+
+
+def _css_problems_paths(out: Path, css_names: list[str]) -> list[str]:
+    problems = []
+    prefix_len = len(str(out)) + 1
+    for name in css_names:
+        with open(name, encoding="utf-8") as f:
+            text = f.read()
+        for m in _CSS_URL.finditer(text):
+            u = m.group(1) or m.group(2)
+            if _is_external(u):
+                problems.append(f"{name[prefix_len:]}: external url {u!r}")
     return problems
 
 
