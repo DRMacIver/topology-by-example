@@ -9,6 +9,7 @@
 - [one-point-open-extension, size, '=', '2', TopologyByExample.Cardinals.Sizes.onePointOpenExtension]
 - [opc-sierpinski-space, size, '=', '3', TopologyByExample.Cardinals.Sizes.onePointSierpinski]
 - [particular-point-four, size, '=', '4', TopologyByExample.Cardinals.Unfloored.Examples.particularPointFour_size]
+- [projective-plane-face-order, size, '=', '31', TopologyByExample.FinitePoset.HomologyCert.Examples.projectivePlane_size]
 - [pseudocircle, size, '=', '4', TopologyByExample.Cardinals.Sizes.pseudocircle]
 - [rigid-six-point-order, size, '=', '6', TopologyByExample.RigidSixPointOrder.size]
 - [sierpinski-cube, size, '=', '8', TopologyByExample.Cardinals.Sizes.sierpinskiCube]
