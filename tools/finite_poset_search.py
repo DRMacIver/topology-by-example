@@ -18,6 +18,13 @@ from math import gcd
 from pathlib import Path
 from typing import NamedTuple
 
+try:
+    from topology_by_example._query import poset_refinement as _NATIVE_REFINEMENT
+    from topology_by_example._query import poset_upper_sets as _NATIVE_UPPER_SETS
+except ImportError:
+    _NATIVE_REFINEMENT = None
+    _NATIVE_UPPER_SETS = None
+
 # Row i is the bit set of points <= i, including i itself. Search states use
 # a linear extension as their labelling.
 Order = tuple[int, ...]
@@ -57,6 +64,8 @@ def bits(mask: int) -> Iterator[int]:
 
 
 def upper_sets(order: Order) -> Order:
+    if _NATIVE_UPPER_SETS is not None and len(order) <= 64:
+        return tuple(_NATIVE_UPPER_SETS(list(order)))
     rows = [0] * len(order)
     for point, lower in enumerate(order):
         for below in bits(lower):
@@ -80,6 +89,8 @@ def ideal_extensions(order: Order) -> Iterator[Order]:
 
 def refinement(order: Order, upper: Order) -> tuple[tuple[int, ...], ...]:
     """Group points by a deterministic isomorphism-invariant color."""
+    if _NATIVE_REFINEMENT is not None and len(order) <= 64:
+        return tuple(tuple(g) for g in _NATIVE_REFINEMENT(list(order), list(upper)))
     colors = (0,) * len(order)
     while True:
         signatures = [

@@ -132,6 +132,15 @@ impl PyTheoryTable {
         }
     }
 
+    /// Clone this table including any installed `induced` clauses, sharing the interned `Names`.
+    fn clone_full(&self) -> Self {
+        Self {
+            inner: self.inner.clone(),
+            tid_index: self.tid_index.clone(),
+            names: self.names.clone(),
+        }
+    }
+
     /// Set the implications the characterisations induce: ``(id, axioms, status rank,
     /// conditions, literals, listed spaces)``, each id that of a characterisation.
     fn set_induced(&mut self, py: Python<'_>, induced: Vec<InducedArgs>) -> PyResult<()> {

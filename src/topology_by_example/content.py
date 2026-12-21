@@ -4052,6 +4052,50 @@ _GROUNDINGS_KEPT = 512
 #: len(properties), id(property_order), len(property_order))` so `dataclasses.replace(content)`
 #: clones the compiled Rust base table in ~0.3ms instead of rebuilding from 10k theorems.
 _THEORY_TABLE_BASE_CACHE: dict[tuple, tuple] = {}
+#: Process-wide induced-table cache (when theorems, properties, property_order, and every
+#: characterisation space + its transitive construction arguments are unchanged by identity).
+_THEORY_TABLE_INDUCED_CACHE: dict[tuple, tuple] = {}
+
+
+def _char_dep_space_ids(c: Content) -> tuple[str, ...]:
+    """Space ids whose definitions affect `induced_clauses(c)` (characterisation spaces and
+    their transitive construction argument spaces)."""
+    seen: dict[str, None] = {}
+    stack = [
+        s
+        for t in c.theorems.values()
+        if t.kind == "characterisation" and t.status in STATUS_RANK and t.spaces
+        for s in t.spaces
+    ]
+    while stack:
+        sid = stack.pop()
+        if sid in seen:
+            continue
+        seen[sid] = None
+        sp = c.spaces.get(sid)
+        if sp is not None and sp.args:
+            for a in sp.args:
+                if a not in seen:
+                    stack.append(a)
+    return tuple(seen)
+
+
+def _char_dep_snapshot(c: Content, dep_ids: tuple[str, ...]) -> tuple[tuple[str, Any, int], ...]:
+    return tuple(
+        (sid, sp, len(sp.values) if sp is not None else -1)
+        for sid in dep_ids
+        for sp in (c.spaces.get(sid),)
+    )
+
+
+def _char_dep_matches(c: Content, snap: tuple[tuple[str, Any, int], ...]) -> bool:
+    for sid, sp, n_vals in snap:
+        cur = c.spaces.get(sid)
+        if cur is not sp:
+            return False
+        if cur is not None and len(cur.values) != n_vals:
+            return False
+    return True
 
 
 def _theory_table(c: Content, induced: bool) -> tuple[Any, dict[str, int]]:
@@ -4062,12 +4106,24 @@ def _theory_table(c: Content, induced: bool) -> tuple[Any, dict[str, int]]:
         raise AssertionError("the propagation kernel assumes three statuses")
     key = ("table", len(c.theorems), len(c.properties))
     entry = c._combine_cache.get(key)
+    base_key = (
+        id(c.theorems), len(c.theorems),
+        id(c.properties), len(c.properties),
+        id(c.property_order), len(c.property_order),
+    )
+    if entry is None and induced:
+        ihit = _THEORY_TABLE_INDUCED_CACHE.get(base_key)
+        if (ihit is not None and ihit[0] is c.theorems and ihit[1] is c.properties
+                and ihit[2] is c.property_order and _char_dep_matches(c, ihit[3])):
+            _, _, _, _, ind_clauses, ind_table, prop_index, shared_groundings = ihit
+            if c._induced is None:
+                c._induced = ind_clauses
+            if c._induced is ind_clauses:
+                c._combine_cache[key] = [ind_table, prop_index, ind_clauses]
+                if shared_groundings is not None and "groundings" not in c._combine_cache:
+                    c._combine_cache["groundings"] = dict(shared_groundings)
+                return ind_table, prop_index
     if entry is None:
-        base_key = (
-            id(c.theorems), len(c.theorems),
-            id(c.properties), len(c.properties),
-            id(c.property_order), len(c.property_order),
-        )
         hit = _THEORY_TABLE_BASE_CACHE.get(base_key)
         if (hit is not None and hit[0] is c.theorems and hit[1] is c.properties
                 and hit[2] is c.property_order and hasattr(hit[3], "clone_base")):
@@ -4111,6 +4167,16 @@ def _theory_table(c: Content, induced: bool) -> tuple[Any, dict[str, int]]:
     if induced:
         clauses = induced_clauses(c)  # (derives rows without the induced implications)
         if has_induced is not clauses:
+            ihit = _THEORY_TABLE_INDUCED_CACHE.get(base_key)
+            if (ihit is not None and ihit[0] is c.theorems and ihit[1] is c.properties
+                    and ihit[2] is c.property_order and ihit[4] is clauses
+                    and _char_dep_matches(c, ihit[3])):
+                table = ihit[5]
+                entry[0] = table
+                entry[2] = clauses
+                if ihit[7] is not None:
+                    c._combine_cache["groundings"] = dict(ihit[7])
+                return table, prop_index
             index = prop_index.get
             table.set_induced([
                 (x.theorem.id, list(x.theorem.axioms), STATUS_RANK.get(x.theorem.status, -1),
@@ -4121,6 +4187,15 @@ def _theory_table(c: Content, induced: bool) -> tuple[Any, dict[str, int]]:
             entry[2] = clauses
             if (groundings := c._combine_cache.get("groundings")) is not None:
                 groundings.clear()  # (they are of the table as it was)
+            if len(c.theorems) >= 100:
+                dep_ids = _char_dep_space_ids(c)
+                snap = _char_dep_snapshot(c, dep_ids)
+                if len(_THEORY_TABLE_INDUCED_CACHE) >= 8:
+                    _THEORY_TABLE_INDUCED_CACHE.clear()
+                g_dict = c._combine_cache.setdefault("groundings", {})
+                _THEORY_TABLE_INDUCED_CACHE[base_key] = (
+                    c.theorems, c.properties, c.property_order, snap, clauses, table, prop_index, g_dict
+                )
     return table, prop_index
 
 
@@ -4381,6 +4456,17 @@ def induced_clauses(c: Content) -> list[InducedClause]:
     property (derived without characterisations), the clause "hypotheses ⇒ that value"."""
     if c._induced is not None:
         return c._induced
+    if len(c.theorems) >= 100:
+        base_key = (
+            id(c.theorems), len(c.theorems),
+            id(c.properties), len(c.properties),
+            id(c.property_order), len(c.property_order),
+        )
+        ihit = _THEORY_TABLE_INDUCED_CACHE.get(base_key)
+        if (ihit is not None and ihit[0] is c.theorems and ihit[1] is c.properties
+                and ihit[2] is c.property_order and _char_dep_matches(c, ihit[3])):
+            c._induced = ihit[4]
+            return c._induced
     chars = [
         t for t in c.theorems.values()
         if t.kind == "characterisation" and t.status in STATUS_RANK and t.spaces

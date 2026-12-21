@@ -1772,6 +1772,78 @@ pub fn poset_decoration_flags(
     ]
 }
 
+/// Upper-set bitmasks from lower-set bitmasks (`n <= 64`, exact port of
+/// `tools/finite_poset_search.upper_sets`).
+pub fn poset_upper_sets(downs: &[u64]) -> Vec<u64> {
+    let n = downs.len();
+    let mut rows = vec![0u64; n];
+    for (point, &lower) in downs.iter().enumerate() {
+        let mut mask = lower;
+        let bit = 1u64 << point;
+        while mask != 0 {
+            let below = mask.trailing_zeros() as usize;
+            rows[below] |= bit;
+            mask &= mask - 1;
+        }
+    }
+    rows
+}
+
+/// Deterministic isomorphism-invariant color refinement (`n <= 64`, exact port of
+/// `tools/finite_poset_search.refinement`).
+pub fn poset_refinement(downs: &[u64], ups: &[u64]) -> Vec<Vec<usize>> {
+    let n = downs.len();
+    if n == 0 {
+        return Vec::new();
+    }
+    let mut colors = vec![0u32; n];
+    let mut sigs: Vec<(u32, Vec<u32>, Vec<u32>)> = Vec::with_capacity(n);
+    let mut order_idx: Vec<usize> = (0..n).collect();
+    let mut refined = vec![0u32; n];
+    let mut num_groups;
+    loop {
+        sigs.clear();
+        for p in 0..n {
+            let mut lo = Vec::new();
+            let mut m = downs[p];
+            while m != 0 {
+                let i = m.trailing_zeros() as usize;
+                lo.push(colors[i]);
+                m &= m - 1;
+            }
+            lo.sort_unstable();
+            let mut hi = Vec::new();
+            let mut u = ups[p];
+            while u != 0 {
+                let i = u.trailing_zeros() as usize;
+                hi.push(colors[i]);
+                u &= u - 1;
+            }
+            hi.sort_unstable();
+            sigs.push((colors[p], lo, hi));
+        }
+        order_idx.clear();
+        order_idx.extend(0..n);
+        order_idx.sort_by(|&a, &b| sigs[a].cmp(&sigs[b]));
+        num_groups = 0u32;
+        for (pos, &p) in order_idx.iter().enumerate() {
+            if pos > 0 && sigs[p] != sigs[order_idx[pos - 1]] {
+                num_groups += 1;
+            }
+            refined[p] = num_groups;
+        }
+        if refined == colors {
+            break;
+        }
+        std::mem::swap(&mut colors, &mut refined);
+    }
+    let mut groups: Vec<Vec<usize>> = vec![Vec::new(); (num_groups + 1) as usize];
+    for (i, &c) in colors.iter().enumerate() {
+        groups[c as usize].push(i);
+    }
+    groups
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

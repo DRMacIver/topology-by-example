@@ -3023,6 +3023,12 @@ fn dimacs_to_lit(l: i32) -> tbe_query_core::sat::Lit {
 }
 
 #[inline]
+fn lit_to_dimacs(lit: tbe_query_core::sat::Lit) -> i32 {
+    let v = (lit.var() + 1) as i32;
+    if lit.is_neg() { -v } else { v }
+}
+
+#[inline]
 fn shift_dimacs(l: i32, offset: i32) -> i32 {
     if l > 0 {
         l + offset
@@ -3036,6 +3042,8 @@ fn shift_dimacs(l: i32, offset: i32) -> i32 {
 #[pyclass(name = "SatSolver", module = "topology_by_example._query")]
 pub struct PySatSolver {
     inner: tbe_query_core::sat::SatSolver,
+    last_core: Option<Vec<i32>>,
+    last_sat: bool,
 }
 
 #[pymethods]
@@ -3063,7 +3071,16 @@ impl PySatSolver {
                 }
             });
         }
-        Self { inner }
+        Self { inner, last_core: None, last_sat: false }
+    }
+
+    /// Clone this solver's clauses and learned state.
+    fn clone_solver(&self) -> Self {
+        Self {
+            inner: self.inner.clone(),
+            last_core: None,
+            last_sat: false,
+        }
     }
 
     #[pyo3(signature = (clauses, shift=0, guard_lit=0))]
@@ -3089,12 +3106,69 @@ impl PySatSolver {
         self.inner.add_clause(v);
     }
 
+    /// PySAT-compatible alias for `add_clauses(clauses, 0, 0)`.
+    fn append_formula(&mut self, py: Python<'_>, clauses: Vec<Vec<i32>>) {
+        self.add_clauses(py, clauses, 0, 0);
+    }
+
+    /// PySAT-compatible unit propagation under DIMACS assumptions: returns `(ok, lits)`.
+    #[pyo3(signature = (assumptions=vec![]))]
+    fn propagate(&mut self, py: Python<'_>, assumptions: Vec<i32>) -> (bool, Vec<i32>) {
+        let lits: Vec<_> = assumptions.into_iter().map(dimacs_to_lit).collect();
+        let inner = &mut self.inner;
+        py.detach(|| match inner.unit_propagate_under(&lits) {
+            Ok(trail) => (
+                true,
+                trail
+                    .into_iter()
+                    .map(|(v, pos)| {
+                        let d = (v + 1) as i32;
+                        if pos { d } else { -d }
+                    })
+                    .collect(),
+            ),
+            Err(()) => (false, Vec::new()),
+        })
+    }
+
     /// Solve under DIMACS assumption literals; returns True if SAT, False if UNSAT.
     #[pyo3(signature = (assumptions=vec![]))]
     fn solve(&mut self, py: Python<'_>, assumptions: Vec<i32>) -> bool {
         let lits: Vec<_> = assumptions.into_iter().map(dimacs_to_lit).collect();
         let inner = &mut self.inner;
-        py.detach(|| matches!(inner.solve(&lits), tbe_query_core::sat::SolveResult::Sat))
+        let res = py.detach(|| inner.solve(&lits));
+        match res {
+            tbe_query_core::sat::SolveResult::Sat => {
+                self.last_sat = true;
+                self.last_core = None;
+                true
+            }
+            tbe_query_core::sat::SolveResult::Unsat(core) => {
+                self.last_sat = false;
+                self.last_core = Some(core.into_iter().map(lit_to_dimacs).collect());
+                false
+            }
+        }
+    }
+
+    /// Return the UNSAT assumption core from the last UNSAT `solve()` call (DIMACS literals).
+    fn get_core(&self) -> Option<Vec<i32>> {
+        self.last_core.clone()
+    }
+
+    /// Return the satisfying model from the last SAT `solve()` call as DIMACS literals `[1, -2, ...]`.
+    fn get_model(&self) -> Option<Vec<i32>> {
+        if !self.last_sat {
+            return None;
+        }
+        let n = self.inner.num_vars();
+        let mut out = Vec::with_capacity(n);
+        for v in 0..n {
+            let dimacs = (v + 1) as i32;
+            let val = self.inner.model_value(v).unwrap_or(false);
+            out.push(if val { dimacs } else { -dimacs });
+        }
+        Some(out)
     }
 
     /// Solve a batch of assumption lists sequentially on the same incremental solver.
@@ -3110,6 +3184,34 @@ impl PySatSolver {
                 .collect()
         })
     }
+
+    fn delete(&mut self) {}
+
+    fn __enter__(slf: PyRef<'_, Self>) -> PyRef<'_, Self> {
+        slf
+    }
+
+    #[pyo3(signature = (_exc_type=None, _exc_val=None, _exc_tb=None))]
+    fn __exit__(
+        &mut self,
+        _exc_type: Option<Bound<'_, PyAny>>,
+        _exc_val: Option<Bound<'_, PyAny>>,
+        _exc_tb: Option<Bound<'_, PyAny>>,
+    ) -> bool {
+        false
+    }
+}
+
+/// Color-refinement partition for a finite poset (`tools/finite_poset_search.py::refinement`).
+#[pyfunction]
+pub fn poset_refinement(order: Vec<u64>, upper: Vec<u64>) -> Vec<Vec<usize>> {
+    tbe_kernels::poset::poset_refinement(&order, &upper)
+}
+
+/// Upper-set bitmasks from lower-set bitmasks (`tools/finite_poset_search.py::upper_sets`).
+#[pyfunction]
+pub fn poset_upper_sets(order: Vec<u64>) -> Vec<u64> {
+    tbe_kernels::poset::poset_upper_sets(&order)
 }
 
 /// Parallel conditional exclusion checker for `profile_dag._check_conditional_exclusions`.
