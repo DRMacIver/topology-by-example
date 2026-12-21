@@ -1,0 +1,18 @@
+id: 2026-12-21-drmaciver-pair-extensions
+date: "2026-12-21"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+scope: all
+base_snapshot: 2026-12-21-2142-e8da93808
+head_snapshot: 2026-12-21-2219-185f0e2fd
+delta_bits_mature: 0.01696361709565508
+points: 50
+commit: 185f0e2fd
+notes: >-
+  David R. MacIver directed the seven finite-orbit aspherical witnesses
+  in #1504, the compact three-point and countable-anchor pair extensions
+  in #1506 and #1507, and the semilocally contractible cone completing
+  all five-property faces adding asphericity in #1509. These landed in
+  #1505, #1508 and #1510 and supplied all changes to the global counting
+  inputs between these measurements.
