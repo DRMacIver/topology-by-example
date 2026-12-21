@@ -41,7 +41,7 @@ uv run python tools/grow_cubes.py --sum-bounds
 for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26 ordinal27 forest27 forest28 \
             euler28 euler-forest28 euler29 euler-forest29 euler-grown29 \
             graph-well-filtered9 graph-quasi-sober9 closed-ray25 interval-tip26 \
-            prefix-graph10 presentation8 extent29 star29 window30 marked15 bing15; do
+            prefix-graph10 presentation8 extent29 star29 window30 marked15 bing15 incidence9; do
     uv run python tools/full_cubes.py --replay notes/full-cubes/$name.json
 done
 ```
@@ -181,10 +181,10 @@ uses a model to choose a large set of coordinates.
   with full sign closure plus the repeatable product of the discrete naturals
   and the real line. Give a neutral base for free, ignore clopen restrictions
   and include the compact-open coordinate. The optimum of this relaxation is
-  28 on 12,732 inputs. A homeomorphism fixed point marker adds at most one. For the separate
+  28 on 12,736 inputs. A homeomorphism fixed point marker adds at most one. For the separate
   group-marker method allow a free switch on each group property and require
   all selected positive group signs on each connected supplier. The relaxed
-  optimum is 28 on 9,888 inputs.
+  optimum is 28 on 9,892 inputs.
 * `--catalogue-bound` also considers the extra products, sums and nested
   extensions in `tools/grow_cubes.py`. It works with the actual indexed signs.
   A proof by projection has size bounded by the largest seed. For a cube
@@ -196,7 +196,7 @@ uses a model to choose a large set of coordinates.
   at most one for the marker. With Euler, restrict to the Euler-zero face.
   Only direct rows with that sign and corrected sums can contribute on this
   face. Outside the corrected sum laws and the marker the whole face must
-  use direct rows. Otherwise the singleton test on 8,096 signatures and 173
+  use direct rows. Otherwise the singleton test on 8,092 signatures and 173
   columns gives 28, to which we add at most two for the switches.
   This argument applies even with unlimited enumeration.
   The maximum across these cases is 30. The window cone attains it
@@ -221,7 +221,8 @@ raises the total to 41,155. The graph and transfer rules below give
 the total is 41,190. The product with the binary tree and the presentation
 extension bring it to 41,212. The incidence star and its interval product
 bring it to 41,291. With the window cone there are 41,337 and the two
-D-space faces below bring the count to 41,338.
+D-space faces below bring the count to 41,338. The product rule for
+$\aleph$-spaces and the scatteredness of the incidence chain give 41,339.
 The direct-input count gives at most
 15 dimensions outside the sum and marker coordinates.
 
@@ -642,7 +643,8 @@ its original order. Start with a fresh state file.
 
 ~~~sh
 uv run python tools/grow_cubes.py --state work/empty.json --no-seeds --greedy 16 --steps 0
-uv run python tools/grow_cubes.py --state work/empty.json --no-seeds --steps 10000 --catalogue-bound
+uv run python tools/grow_cubes.py --state work/empty.json --no-seeds --steps 10000 \
+    --catalogue-bound --euler-maxima
 ~~~
 
 After the singleton and pair passes, each greedy walk starts with the
@@ -655,6 +657,60 @@ $\alpha_2$ and containing a copy of $\beta\mathbb N$. The second
 continues the general search with the improved lower bound. The step
 budget counts only trials from that search. Failure to extend a walk
 in any one pool eliminates no branch from it.
+
+### Counting all maximum coordinate sets in the catalogue
+
+Without seeds, reaching 30 requires both switches and 28 columns of
+the Euler-zero relaxation. Otherwise the bounds above give at most 29.
+To enumerate every tie, retain branches whose upper bound equals the
+incumbent. Each branch still grows one column at a time with witnesses
+for the neutral row and every single change in this relaxation. Keep all
+ties at the current best dimension and discard them whenever it increases.
+
+This gives exactly 44 sets of 28 columns. The search checks each against
+the original sum pools with the two switches restored. All 44 work, and
+the exchange test independently replays them. Thus the list is exhaustive
+even if the indexed row methods may be mixed freely. It counts sets of
+coordinates, not choices of spaces witnessing them.
+
+### What one more input can do
+
+Keep the columns, transfer rules and old signatures fixed. Suppose we
+add at most one ternary row to each of the two relaxed matrices. One
+new row cannot supply two distinct singleton changes on the same
+projection. Deleting the coordinate it changes therefore leaves all
+the other singleton witnesses in the old matrix. The relaxation gives
+the neutral row for free. In particular, each relaxed dimension can
+grow by at most one. The ordinary case, even with the marker, can then
+reach at most 30. The small direct-only bounds also stay below 31.
+
+For 31 we therefore need the two switches and 29 Euler-zero columns.
+Deleting the change supplied by the new row leaves one of the 44 maxima
+just enumerated. For each of its original 28 changes we need some old
+supplier that is also neutral on the added column. The search retains
+all the old witnesses for each change when applying this test.
+
+Exactly 228 pairs of a maximum and an added column pass. For the new
+singleton change, require the other 28 signs to be neutral, the Euler
+characteristic to vanish and each of the two fixed point signs to be
+possible. Five obstructions each exclude 44 pairs.
+
+| Added column | Existing column in the obstruction |
+| --- | --- |
+| Connected quasicomponents | Vanishing Euler characteristic |
+| Open components | Vanishing Euler characteristic |
+| Open path components | Semilocal contractibility |
+| Semilocal simple connectivity | Semilocal contractibility |
+| $k_1$ | $k_2$ |
+
+The remaining eight all add a copy of $\beta\mathbb N$. Their old
+coordinates include pseudoradiality and either $\alpha_3$ or $\alpha_4$,
+with all four choices for the two other exchanges. Thus success by
+adding a single signature would solve TBE-OP-11337. In the search
+report, the Euler-zero face records each signed obstruction and the
+eight remaining requests under `one_signature`. This argument does not
+bound the gain from a new operator or even from one space that supplies
+several distinct signatures through existing operators.
 
 ### Two D-space faces
 
@@ -682,6 +738,32 @@ uv run python tools/full_cubes.py --grow --expanded --require van-douwen-d-space
     meta-lindelof weakly-infinite-dimensional countably-metacompact
 uv run python tools/full_cubes.py --grow --expanded --require van-douwen-d-space \
     meta-lindelof finite-dimensional
+~~~
+
+### Eight choices of a covering or separation property
+
+After 10,000 steps starting without seeds at commit 6c43b231e, 1,110
+branches were waiting on eight triples. Each involved the $\aleph$-space
+and homeomorphism fixed point properties. The third coordinate ranged
+over shrinking, realcompactness, metacompactness, pseudonormality,
+normality, normal Hausdorffness and both conventions for perfect normality.
+
+The [incidence chain](../../content/spaces/incidence-chain/scattered.md)
+is scattered and $T_1$, hence totally disconnected. This allows it to
+change the third coordinate while leaving a nontrivial connected marker
+distinguished. The next eight gaps required an $\aleph$-space without
+isolated points failing the same respective properties. Use the
+[product theorem](../../content/theorems/product-aleph-space.md) with
+the real line. Translation in the real coordinate acts without fixed
+points on every nonempty clopen part of this product.
+
+In the resulting [9-cube](incidence9.json), the double arrow changes
+the $\aleph$-space coordinate, Appert's space supplies isolated points,
+and the bucket handle is the marker. The same recipes work for all eight
+choices. The test below replays both sizes for each choice.
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k incidence_faces
 ~~~
 
 ## Following the missing faces

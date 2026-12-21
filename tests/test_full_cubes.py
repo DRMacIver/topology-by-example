@@ -66,6 +66,8 @@ def test_search_and_bound_agree_with_all_sums():
         cube, _, done = pool.grow(restarts=1, swaps=0)
         assert done and len(cube.properties) == best
         assert brute(rows, cube.properties)
+        ties, _ = pool.maxima(restarts=1, swaps=0)
+        assert ties == [s for s in subsets(props) if len(s) == best and brute(rows, s)]
 
 
 def test_branch_visits_only_constructible_prefixes():
@@ -82,6 +84,7 @@ def test_branch_visits_only_constructible_prefixes():
     assert not pool.grow(nodes=0, restarts=1, swaps=0)[2]
     cube, visited, complete = pool.grow(restarts=1, swaps=0)
     assert visited and complete and len(cube.properties) == 3
+    assert pool.maxima()[0] == list(combinations("abcd", 3))
 
 
 def test_growth_respects_required_axes_and_a_common_marker():
@@ -99,6 +102,8 @@ def test_growth_respects_required_axes_and_a_common_marker():
         cube, _, done = pool.grow(required=required, restarts=1, swaps=0)
         assert done and len(cube.properties) == best
         assert set(required) <= set(cube.properties) and all(cube.witnesses)
+        ties, _ = pool.maxima(required=required, restarts=1, swaps=0)
+        assert ties == [s for s in feasible if len(s) == best and set(required) <= set(s)]
 
 
 def test_swaps_markers_and_required_properties():
@@ -251,6 +256,28 @@ def test_only_the_last_corner_of_a_triple_is_missing():
         assert result["pending"]["c"] == {
             "missing": [{"a": True, "b": True, "c": True}], "minimal": ("a", "b", "c")}
         assert not result["excluded"]
+
+
+@pytest.mark.integration
+def test_incidence_faces(real_content):
+    path = Path(__file__).parents[1] / "notes/full-cubes/incidence9.json"
+    proof = json.loads(path.read_text())
+    core = proof["changes"].copy()
+    supplier = core.pop("perfectly-normal-t1")
+    assert supplier == "product(incidence-chain,real-line)"
+    certificates = []
+    props = ("shrinking", "normal", "realcompact", "metacompact", "normal-hausdorff",
+             "pseudonormal", "perfectly-normal", "perfectly-normal-t1")
+    for p in props:
+        certificates.append({"marker": proof["marker"], "changes": {
+            "aleph-space": core["aleph-space"], p: "incidence-chain"}})
+        certificates.append({"marker": proof["marker"], "changes": core | {p: supplier}})
+    with OperatorEngine(real_content, extract_theory_cnf(real_content), only={"sum", "product"}) as e:
+        axes = iter(replay_many(e, certificates))
+        for p in props:
+            assert next(axes) == {"aleph-space": True, p: True, HFPP: True}
+            large = next(axes)
+            assert len(large) == 9 and {k for k, v in large.items() if not v} == {"has-isolated-point"}
 
 
 @pytest.mark.integration

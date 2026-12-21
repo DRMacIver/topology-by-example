@@ -130,7 +130,7 @@ class Witnesses:
                 return witness
         return None
 
-    def catalogue_bound(self):
+    def catalogue_bound(self, *, extensions=None):
         """Bound all mixtures of these row algorithms, ignoring the enumeration limit.
 
         Outside the sum laws and independent switches, only direct rows or
@@ -139,13 +139,15 @@ class Witnesses:
         Drop all restrictions on the base, markers and mixing between pools.
         For a cube containing Euler, restrict to the Euler-zero face. Only
         direct witnesses with that sign and corrected sums can supply it.
+        Pass a frontier to enumerate ties on this face and screen the
+        extensions possible with one more signature.
         """
         bound = max((len(set(self.props).intersection(s)) for s in self.seeds.values()), default=0)
         direct = max(0, len(self.names).bit_length() - 1)
         ordinary = self._singleton_bound(False)
         upper = max(bound, direct, ordinary["relaxed_dimension"] + int(HFPP in self.props))
         if EULER in self.props and any(s.euler for s in self.sums):
-            corrected = self._singleton_bound(True)
+            corrected = self._singleton_bound(True, extensions=extensions)
             ordinary["euler_zero_face"] = corrected
             # Outside the corrected laws the entire positive face needs
             # distinct direct inputs, even if the opposite face uses sums.
@@ -155,7 +157,7 @@ class Witnesses:
                         corrected["relaxed_dimension"] + 1 + int(HFPP in self.props))
         return {**ordinary, "direct_upper": direct, "seed_upper": bound, "upper_dimension": upper}
 
-    def _singleton_bound(self, euler):
+    def _singleton_bound(self, euler, *, extensions=None):
         pools = [s for s in self.sums if not euler or s.euler]
         laws = {}
         for s in pools:
@@ -183,10 +185,48 @@ class Witnesses:
                 {p: self.masks[p, not v] & allowed for p, v in laws.items()})
         for s in pools:
             include(len(s.labels), s.pool.neutral, s.pool.changed)
-        cube, nodes, complete = Pool(tuple(laws), sorted(rows)).grow(restarts=8, swaps=60)
+        pool = Pool(tuple(laws), sorted(rows))
+        report = {"columns": len(laws), "inputs": len(rows)}
+        if extensions is not None:
+            axes, nodes = pool.maxima(restarts=8, swaps=60)
+            # Ties in the relaxation need not have any actual witnesses.
+            # Recheck all switches and marker restrictions in the original pools.
+            switches = [p for p in (HFPP, EULER) if p in self.props]
+            verified = sum(self.compressed((*ps, *switches)) is not None for ps in axes)
+            return {**report, "nodes": nodes, "relaxed_dimension": len(axes[0]),
+                    "relaxed_maxima": axes, "verified_with_switches": verified,
+                    "one_signature": self._extensions(pool, laws, axes, extensions)}
+        cube, nodes, complete = pool.grow(restarts=8, swaps=60)
         assert complete
-        return {"columns": len(laws), "inputs": len(rows), "nodes": nodes,
-                "relaxed_dimension": len(cube.properties)}
+        return {**report, "nodes": nodes, "relaxed_dimension": len(cube.properties)}
+
+    def _extensions(self, pool, laws, maxima, frontier):
+        """Necessary conditions for adding one column with one new Euler-zero input.
+
+        An input cannot supply two different singleton changes on the same
+        projection. Delete the change it supplies. All other singletons must
+        already exist and must be neutral in the deleted column. The neutral
+        row itself is free in the relaxation.
+        """
+        excluded, pending = [], []
+        for index, props in enumerate(maxima):
+            cube = pool.build(props)
+            for p in pool.properties:
+                if p in props or not all(m & pool.neutral[p] for m in cube.witnesses[1:]):
+                    continue
+                row = {q: laws[q] for q in props}
+                row.update({p: not laws[p], EULER: True})
+                if HFPP in self.props:
+                    obstruction = (frontier.obstruction({**row, HFPP: True}) or
+                                   frontier.obstruction({**row, HFPP: False}))
+                else:
+                    obstruction = frontier.obstruction(row)
+                entry = {"maximum_index": index, "change": p}
+                if obstruction:
+                    excluded.append({**entry, **obstruction})
+                else:
+                    pending.append({**entry, "required": row})
+        return {"excluded": excluded, "pending": pending}
 
     def fingerprint(self):
         h = sha256()

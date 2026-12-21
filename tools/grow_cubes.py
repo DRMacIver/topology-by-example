@@ -76,6 +76,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sum-bounds", action="store_true", help="only bound the supplier pools")
     parser.add_argument("--catalogue-bound", action="store_true", help="also bound mixed row witnesses")
+    parser.add_argument("--euler-maxima", action="store_true",
+                        help="list all ties in the Euler-zero catalogue bound and check their witnesses")
     parser.add_argument("--triple-bound", type=int, metavar="CONFLICTS",
                         help="propagate witnessed pairs and cap decisions at this many conflicts each")
     parser.add_argument("--bound-rows", type=int, default=0, metavar="N",
@@ -96,6 +98,8 @@ def main():
     args = parser.parse_args()
     if args.no_seeds and (args.seed or args.sum_bounds):
         parser.error("--no-seeds cannot be combined with --seed or --sum-bounds")
+    if args.euler_maxima and (not args.catalogue_bound or args.sum_bounds):
+        parser.error("--euler-maxima requires --catalogue-bound and a growth search")
     if args.greedy < 0 or (args.greedy and args.sum_bounds):
         parser.error("--greedy needs a positive budget and a growth search")
     if args.bound_rows < 0 or (args.bound_rows and args.triple_bound is None):
@@ -143,7 +147,7 @@ def main():
             search.save(args.state)
         report = {"resumed": resumed, **search.report()}
         if args.catalogue_bound:
-            report["catalogue"] = w.catalogue_bound()
+            report["catalogue"] = w.catalogue_bound(extensions=sat if args.euler_maxima else None)
         print(json.dumps(report, indent=2))
 
 
