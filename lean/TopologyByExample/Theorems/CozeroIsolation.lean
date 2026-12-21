@@ -145,20 +145,17 @@ theorem of_ccc [PreconnectedSpace X]
   rw [he]
   exact isClosed_closure
 
-/-- On any path starting at the isolated point, every cozero set
-missing the point misses the whole path. -/
-theorem of_paths [PathPreconnectedSpace X] : BasicallyDisconnectedSpace X := by
-  obtain ⟨x, ho⟩ := HasIsolatedPoint.exists_isOpen_singleton (X := X)
+omit [HasIsolatedPoint X] in
+private theorem not_apart_of_joined (ho : IsOpen ({x} : Set X)) {y : X} (h : Joined x y) :
+    y ∉ apart x := by
   have hc : IsSeqClosed (apart x) := by
     intro u y hu hy
     apply closure_countable ho (countable_range u) _ y (mem_closure_of_tendsto hy
       (Eventually.of_forall fun n ↦ mem_range_self n))
     rintro _ ⟨n, rfl⟩
     exact hu n
-  apply of_empty (x := x)
-  apply eq_empty_iff_forall_notMem.mpr
-  intro y hy
-  obtain ⟨p⟩ := PathPreconnectedSpace.joined x y
+  intro hy
+  obtain ⟨p⟩ := h
   have hcl : IsClopen (p ⁻¹' apart x) :=
     ⟨isSeqClosed_iff_isClosed.mp (hc.preimage p.continuous.seqContinuous),
       (isOpen_apart x).preimage p.continuous⟩
@@ -166,5 +163,20 @@ theorem of_paths [PathPreconnectedSpace X] : BasicallyDisconnectedSpace X := by
   have hm : p 0 ∈ apart x := show 0 ∈ p ⁻¹' apart x from he.symm ▸ mem_univ _
   rw [p.source] at hm
   exact misses x hm
+
+omit [HasIsolatedPoint X] in
+/-- Continuous real functions are constant along paths from an isolated point. -/
+theorem eq_of_joined (ho : IsOpen ({x} : Set X)) {y : X} (h : Joined x y)
+    (f : C(X, ℝ)) : f y = f x := by
+  by_contra hn
+  exact not_apart_of_joined ho h
+    ⟨_, cozero_ne (f - ContinuousMap.const X (f x)), by simp, sub_ne_zero.mpr hn⟩
+
+/-- On any path starting at the isolated point, every cozero set
+missing the point misses the whole path. -/
+theorem of_paths [PathPreconnectedSpace X] : BasicallyDisconnectedSpace X := by
+  obtain ⟨x, ho⟩ := HasIsolatedPoint.exists_isOpen_singleton (X := X)
+  exact of_empty (x := x) (eq_empty_iff_forall_notMem.mpr fun y ↦
+    not_apart_of_joined ho (PathPreconnectedSpace.joined x y))
 
 end TopologyByExample.CozeroIsolation
