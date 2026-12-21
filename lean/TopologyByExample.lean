@@ -1790,6 +1790,9 @@ public import TopologyByExample.Spaces.OrderedTree
 public import TopologyByExample.Spaces.OrdinalBernsteinGraph
 public import TopologyByExample.Spaces.OrdinalFan
 public import TopologyByExample.Spaces.OrdinalLayers
+public import TopologyByExample.Spaces.OrdinalTree.Base
+public import TopologyByExample.Spaces.OrdinalTree.Coherence
+public import TopologyByExample.Spaces.OrdinalTree.Extension
 public import TopologyByExample.Spaces.OrdinalThreshold
 public import TopologyByExample.Spaces.Origins
 public import TopologyByExample.Spaces.OscillatingSupports
@@ -2641,6 +2644,7 @@ public import TopologyByExample.Spaces.UniformSpikesOrbits
 public import TopologyByExample.Spaces.UniformSpikesPoles
 public import TopologyByExample.Spaces.UniformSpikesRigid
 public import TopologyByExample.Spaces.UniformSpikesSquare
+public import TopologyByExample.Spaces.UpperChain.Forest
 public import TopologyByExample.Spaces.UpperChain.OrdinalLayers
 public import TopologyByExample.Spaces.UpperChain.Tagged
 public import TopologyByExample.Spaces.SaturatedRationalGrid

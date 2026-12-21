@@ -32,13 +32,15 @@ section Orders
 
 variable {J : Type} [LinearOrder J] [WellFoundedLT J] [TopologicalSpace J] [OrderTopology J]
 
-private theorem compact_order [OrderTop J] : CompactSpace J := by
+/-- A well-order with a last point is compact in the order topology. -/
+theorem compact_order [OrderTop J] : CompactSpace J := by
   let := WellFoundedLT.toOrderBot J
   let := WellFoundedLT.conditionallyCompleteLinearOrderBot J
   let : BoundedOrder J := { ‹OrderBot J›, ‹OrderTop J› with }
   exact ⟨by rw [← Icc_bot_top]; exact isCompact_Icc⟩
 
-private theorem radial_order : RadialMore.Pseudo J := by
+/-- Well-ordered nets detect closure on a well-order. -/
+theorem radial_order : RadialMore.Pseudo J := by
   constructor
   intro A ha
   apply isClosed_of_closure_subset
@@ -57,7 +59,8 @@ private theorem radial_order : RadialMore.Pseudo J := by
   filter_upwards [eventually_ge_atTop (⟨z, hza, hzx⟩ : S)] with j hj
   exact hs ⟨lt_of_lt_of_le hz hj, j.property.2⟩
 
-private theorem zero_order : ZeroDimensionalSpace J := by
+/-- The order topology of a well-order has a clopen base. -/
+theorem zero_order : ZeroDimensionalSpace J := by
   rw [zeroDimensionalSpace_iff_isTopologicalBasis_isClopen]
   apply isTopologicalBasis_of_isOpen_of_nhds (fun _ h ↦ IsClopen.isOpen h)
   intro x U hx ho
@@ -97,7 +100,8 @@ private theorem small {F : Set (Set X)} (h : F.Infinite) (j : Test F) :
   rw [← mk_congr (equiv F)]
   exact mk_Iic_lt j (exists_ord_eq_type_lt (Test F)).choose_spec.choose_spec (aleph0_le_mk _)
 
-private theorem noLast {F : Set (Set X)} (h : F.Infinite) : NoMaxOrder (Test F) := by
+/-- An infinite family in its initial ordinal has no last test. -/
+theorem noLast {F : Set (Set X)} (h : F.Infinite) : NoMaxOrder (Test F) := by
   constructor
   intro j
   by_contra! hn
@@ -113,14 +117,16 @@ abbrev Layer (X : Type) := Σ F : Set (Set X), WithTop (Test F)
 def label (p : Layer X) : Set (Set X) :=
   {U | ∃ t : Test p.1, ↑t < p.2 ∧ t.test.val = U}
 
-private theorem label_top (F : Set (Set X)) : label ⟨F, ⊤⟩ = F := by
+/-- The endpoint carries the whole family. -/
+theorem label_top (F : Set (Set X)) : label ⟨F, ⊤⟩ = F := by
   ext U
   constructor
   · rintro ⟨t, _, rfl⟩
     exact t.test.property
   · exact fun h ↦ ⟨⟨⟨U, h⟩⟩, WithTop.coe_lt_top _, rfl⟩
 
-private theorem label_small {F : Set (Set X)} (h : F.Infinite) (j : Test F) :
+/-- A proper initial segment of an infinite family has smaller cardinality. -/
+theorem label_small {F : Set (Set X)} (h : F.Infinite) (j : Test F) :
     #(label ⟨F, ↑j⟩) < #F := by
   have sub : label ⟨F, ↑j⟩ ⊆ (fun t : Test F ↦ t.test.val) '' Iic j := by
     rintro _ ⟨t, ht, rfl⟩
@@ -227,7 +233,8 @@ theorem generated : CompactlyGeneratedSpace (Point X) := by
     fun i d p h ↦ test (continuous_def.mpr fun _ hv ↦ (show Good _ from hv).2.2.1 i d p h),
     fun _ _ _ hp h _ hx ↦ generalization_of_compact_tests hu (leaf h hx) hp⟩
 
-private theorem proper {J : Type} [LinearOrder J] [NoMaxOrder J] [Nonempty J]
+/-- Every neighbourhood of the added endpoint contains a point below it. -/
+theorem proper {J : Type} [LinearOrder J] [NoMaxOrder J] [Nonempty J]
     [TopologicalSpace J] [OrderTopology J] {S : Set (WithTop J)}
     (ho : IsOpen S) (h : ⊤ ∈ S) : ∃ j : J, ↑j ∈ S := by
   obtain ⟨a⟩ := ‹Nonempty J›
@@ -257,7 +264,8 @@ private theorem finite_tests {U : Set (Point X)} (hu : Good U) (i d : ℕ) (p : 
     exact t.test.property
 
 omit [TopologicalSpace X] in
-private theorem label_open (W : Set X) : IsOpen {p : Layer X | W ∈ label p} := by
+/-- A test belongs to the label on an open subset of each interval. -/
+theorem label_open (W : Set X) : IsOpen {p : Layer X | W ∈ label p} := by
   refine isOpen_sigma_iff.mpr fun F ↦ isOpen_iff_forall_mem_open.mpr ?_
   rintro j ⟨t, ht, rfl⟩
   exact ⟨Ioi (↑t : WithTop (Test F)), fun k hk ↦ ⟨t, hk, rfl⟩, isOpen_Ioi, ht⟩
@@ -303,7 +311,8 @@ theorem embedding : IsEmbedding (base : X → Point X) := by
     exact mem_of_superset ((hgf.isOpen_sInter fun _ h ↦ (hg h).1).mem_nhds
       (mem_sInter.mpr fun _ h ↦ (hg h).2)) hgu
 
-private theorem single_exception {J : Type} [TopologicalSpace J] [T1Space J]
+/-- Any subset omitting at most one point of a T₁ space is open. -/
+theorem single_exception {J : Type} [TopologicalSpace J] [T1Space J]
     {S : Set J} (j : J) (h : ∀ k, k ≠ j → k ∈ S) : IsOpen S := by
   by_cases hj : j ∈ S
   · rw [eq_univ_of_forall (s := S) fun k ↦ (eq_or_ne k j).elim (fun he ↦ he.symm ▸ hj) (h k)]
@@ -430,7 +439,8 @@ theorem kolmogorov [T0Space X] : T0Space (Point X) := by
     | base y => exact congrArg base (embedding.isInducing.inseparable_iff.mp h).eq
     | node i d p => exact (inseparable_iff_forall_isClosed.mp h _ (closed_node i d p)).mpr rfl
 
-private theorem root_open (n : ℕ) : IsOpen ({↑n} : Set (WithTop ℕ)) := by
+/-- Finite terms of a convergent sequence are open in the domain. -/
+theorem root_open (n : ℕ) : IsOpen ({↑n} : Set (WithTop ℕ)) := by
   have h : IsOpen (Iic (↑n : WithTop ℕ)) := (IsLowerSet.Iic _).isOpen
   cases n with
   | zero =>

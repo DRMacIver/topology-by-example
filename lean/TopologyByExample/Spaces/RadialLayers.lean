@@ -261,11 +261,10 @@ private theorem isolate {C U : Set (Point X)} (hc : IsClosed C) (hu : Good U)
       filter_upwards [hu.2.2 _ _ _ I e lt huF] with a ha
       exact Or.inl fun hh ↦ hmin _ ⟨_, _, _, ⟨hh, ha⟩, rfl⟩ (lt a)
 
-/-- Quasi-sobriety passes to an extension if every closed set with a relatively
-open nonempty part off the given subspace has a relatively isolated point. -/
-theorem quasiSober_of_isolate [QuasiSober X] {Y : Type*} [TopologicalSpace Y]
+/-- For the isolated point criterion it suffices to consider irreducible closed sets. -/
+theorem quasiSober_of_irreducible [QuasiSober X] {Y : Type*} [TopologicalSpace Y]
     {base : X → Y} (embedding : IsEmbedding base)
-    (isolate : ∀ {C U : Set Y}, IsClosed C → IsOpen U → (C ∩ U).Nonempty →
+    (isolate : ∀ {C U : Set Y}, IsIrreducible C → IsClosed C → IsOpen U → (C ∩ U).Nonempty →
       (¬∃ x, base x ∈ C ∩ U) → ∃ p ∈ C, IsOpen (Cᶜ ∪ {p})) :
     QuasiSober Y := by
   constructor
@@ -288,13 +287,22 @@ theorem quasiSober_of_isolate [QuasiSober X] {Y : Type*} [TopologicalSpace Y]
     exact hna ((hx.mem_closed_set_iff (hz.preimage embedding.continuous)).mp hzx ha)
   push Not at dense
   obtain ⟨U, hu, hmeets, hmiss⟩ := dense
-  obtain ⟨p, hp, ho⟩ := isolate hc hu hmeets (by simpa using hmiss)
+  obtain ⟨p, hp, ho⟩ := isolate hir hc hu hmeets (by simpa using hmiss)
   refine ⟨p, (isGenericPoint_iff_forall_closed hc hp).mpr ?_⟩
   intro Z hz hzp y hy
   by_contra h
   obtain ⟨z, hzC, hzU, hnz⟩ := hir.2 _ _ ho hz.isOpen_compl
     ⟨p, hp, Or.inr rfl⟩ ⟨y, hy, h⟩
   exact hnz ((mem_singleton_iff.mp (hzU.resolve_left (not_not.mpr hzC))).symm ▸ hzp)
+
+/-- Quasi-sobriety passes to an extension if every closed set with a relatively
+open nonempty part off the given subspace has a relatively isolated point. -/
+theorem quasiSober_of_isolate [QuasiSober X] {Y : Type*} [TopologicalSpace Y]
+    {base : X → Y} (embedding : IsEmbedding base)
+    (isolate : ∀ {C U : Set Y}, IsClosed C → IsOpen U → (C ∩ U).Nonempty →
+      (¬∃ x, base x ∈ C ∩ U) → ∃ p ∈ C, IsOpen (Cᶜ ∪ {p})) :
+    QuasiSober Y :=
+  quasiSober_of_irreducible embedding (fun _ ↦ isolate)
 
 /-- A closed irreducible set either has an isolated point or meets the original space densely. -/
 theorem quasiSober [QuasiSober X] : QuasiSober (Point X) :=

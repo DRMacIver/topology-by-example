@@ -1013,6 +1013,8 @@ and have a non-Menger square.
     `UpperChain/OrdinalLayers.lean` removes isolated points by placing a Scott chain above them.
     `OrderedTags.lean` makes a space rigid with two discrete layers.
     `UpperChain/Tagged.lean` uses this construction below the chain for the compact-open group.
+    `OrdinalTree/` separates the intervals by parent and uses clopen tests to obtain coherence.
+    `UpperChain/Forest.lean` puts this extension below a Scott chain.
   - `RealExtensions.lean`: extensions of the real line (indiscrete, pointed and discrete, by the
     rationals or the irrationals) and the rational extension of the plane.
     `CountableComplementExtension.lean`, `DeletedSequenceOfIntervals.lean`,
