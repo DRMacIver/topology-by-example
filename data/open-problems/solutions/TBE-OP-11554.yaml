@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11554
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RigidPathComponents.op11554
+points: 10
+notes: >-
+  In the product of the pseudo-arc with the rigid continuum cube, the path
+  components are copies of the rigid factor. Homeomorphisms preserve the
+  second coordinate and the pseudo-arc supplies both an invariant fibre
+  and infinitely many symmetries.
