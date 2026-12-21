@@ -495,34 +495,41 @@ def test_aspherical_cubes_with_torsion(real_content, dimension, diagonal):
 
 
 @pytest.mark.integration
-def test_aspherical_triples_over_the_twenty_h_space_cubes(real_content):
+@pytest.mark.parametrize("size, filename, total", [(3, "triples", 768), (4, "quadruples", 9444)])
+def test_aspherical_faces_over_the_twenty_h_space_cubes(real_content, size, filename, total):
     directory = Path(__file__).parents[1] / "notes/full-cubes"
-    names = json.loads((directory / "rows/aspherical-triples.json").read_text())
+    names = json.loads((directory / f"rows/aspherical-{filename}.json").read_text())
     sample = json.loads((directory / "orbit-h34.json").read_text())
     common = (set(sample["changes"]) - {"alpha-1", "quasi-sober", "countable-extent"}) | {EULER, HFPP}
     faces = {("aspherical", *face)
              for alpha in ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4")
              for order in ("well-filtered", "quasi-sober")
              for extent in ("countable-extent", "limit-point-compact")
-             for face in combinations(sorted(common | {alpha, order, extent}), 2)}
-    assert len(faces) == 768
+             for face in combinations(sorted(common | {alpha, order, extent}), size - 1)}
+    assert len(faces) == total
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
         sources = list(additional_suppliers(engine, names))
         props = set().union(*faces)
         laws = sum_laws(engine, sorted(props - {EULER, HFPP})) | {
             COMPACT_OPEN: True, "finitely-many-orbits": True}
-        # The Euler corrections are allowed only on the negative asphericity face.
+        # Suspension corrections require negative asphericity. The signed pair
+        # also works on the positive face.
         one_sided = frozenset(laws.keys() - correction_laws(engine, laws).keys())
         assert one_sided == {"aspherical"}
         pools = []
-        for marked, euler in ((False, False), (True, False), (True, True)):
+        variants = [(False, False, False), (True, False, False), (True, True, False)]
+        if size == 4:
+            variants.append((True, True, True))
+        for marked, euler, signed in variants:
             rows, labels = matrix(engine, laws, marked=marked, expanded=True, euler=euler,
-                                  sources=sources)
+                                  signed=signed, sources=sources)
+            required = (laws.keys() - correction_laws(engine, laws, signed=signed).keys()
+                        if euler else set())
             pools.append(Sums(Pool(tuple(laws), rows, marked=marked), labels, laws, euler,
-                              one_sided if euler else frozenset()))
+                              frozenset(required), signed))
         witnesses = Witnesses(sorted(props), [(n, r) for n, r, _ in sources], sums=pools)
         for axes in sorted(faces):
-            for signs in product((False, True), repeat=3):
+            for signs in product((False, True), repeat=size):
                 assignment = dict(zip(axes, signs, strict=True))
                 assert witnesses.row(assignment) is not None, assignment
 

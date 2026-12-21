@@ -12,7 +12,9 @@ between **34 and 42**. Dimension 34 is optimal for the indexed constructions.
 The [34-cube](orbit-h34.json) adds the H-space property. A separate
 [32-cube](aspherical32.json) varies asphericity, and a
 [28-cube](labelled28.json) varies asphericity and torsion-freeness of
-the fundamental group together.
+the fundamental group together. Every
+[four-property face adding asphericity](growth.md#all-quadruples-for-the-asphericity-extension)
+to three coordinates of any of the twenty 34-cubes has been constructed.
 
 The [33-cube](orbit-euler33.json) extends the [finite-orbit construction](orbit-euler32.json)
 by adding finite generation of homology. The
