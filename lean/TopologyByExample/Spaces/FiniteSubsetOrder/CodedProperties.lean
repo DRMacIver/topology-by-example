@@ -189,7 +189,7 @@ theorem density_lt {κ : Cardinal} (h : κ < #I) : ¬Cardinals.density (Coded I)
     isolated.inj (congrArg Subtype.val h)
 
 /-- Clopen isolated points accumulate at the ordered part. -/
-theorem not_locallyConnected [Uncountable I] : ¬LocallyConnectedSpace (Coded I) := by
+theorem not_locallyConnected : ¬LocallyConnectedSpace (Coded I) := by
   intro h
   obtain ⟨V, -, hVo, hV, hVc⟩ :=
     locallyConnectedSpace_iff_subsets_isOpen_isConnected.mp h (ordered ⟨∅, 2⟩) univ univ_mem

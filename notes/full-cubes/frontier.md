@@ -72,9 +72,12 @@ For example, the first entry asks for finitely many homeomorphism
 orbits on a space of size greater than $2^{\mathfrak c}$, with every
 homeomorphism of finite order.
 
+The twelve entries with `+finitely-many-orbits`, including that example, are now
+[filled by two spaces](finite-subset-orders.md) and have been removed from the table.
+The counts in this note were taken before they were added.
+
 | First sign | Partners, one per assignment | Count |
 | --- | --- | ---: |
-| `+finitely-many-orbits` | `-cardinality-at-most-2-to-c`, `-compact-open-homeo-group`, `-countable-pi-character`, `-cozero-complemented`, `-density-at-most-c`, `-finitely-generated-fundamental-group`, `-k2-space`, `-locally-connected`, `-meta-lindelof`, `-radial`, `-weakly-lindelof`, `-countable-extent` | 12 |
 | `-h-space` | `-cardinality-at-most-2-to-c`, `-compact-open-homeo-group`, `-countably-metacompact`, `-density-at-most-c`, `-meta-lindelof`, `-weakly-lindelof`, `-countable-extent`, `-quasi-sober`, `-well-filtered` | 9 |
 | `+euler-characteristic-zero` | `-finitely-generated-fundamental-group`, `-finitely-generated-homology`, `-semilocally-contractible`, `-torsion-free-fundamental-group`, `-weakly-lindelof`, `-weakly-locally-simply-connected` | 6 |
 | `-finitely-generated-fundamental-group` | `+countably-metacompact`, `+cozero-complemented`, `+finitely-generated-homology`, `+pseudocompact`, `+trivial-first-homology` | 5 |
@@ -186,16 +189,10 @@ the counts above.
    [incidence construction](../../content/families/incidence-spaces/index.md).
    The countable construction uses finite multiplicities to
    distinguish differences up to inversion. There are too few such
-   multiplicities for an uncountable group. One possible replacement
-   uses the product of two copies of the group of finite
-   subsets of a well-ordered set under symmetric difference. Use
-   distinct relations for changing one coordinate in either copy,
-   for simultaneous changes at the same index, and for simultaneous
-   changes at increasing indices. The aim is to recover the index
-   order from incidence and leave only translations. This needs
-   a proof that the relations are recoverable from the topology
-   using finitely many orbits. Also check the individual covering
-   and cardinal properties before using such an example.
+   multiplicities for an uncountable group. An
+   [order on finite subsets of a well-ordered set](finite-subset-orders.md)
+   replaces them and fills the twelve triples. The larger faces containing
+   these triples are the next ones to test.
 
 After each change, replay the smallest affected faces first. If a
 missing sign is impossible, prove the implication and feed it back
