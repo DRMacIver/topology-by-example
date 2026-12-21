@@ -1028,6 +1028,7 @@ public import TopologyByExample.Spaces.ForkPower
 public import TopologyByExample.Spaces.ForkTips
 public import TopologyByExample.Spaces.ForkTools
 public import TopologyByExample.Spaces.FortPlank
+public import TopologyByExample.Spaces.FortissimoGraph
 public import TopologyByExample.Spaces.FortissimoProduct
 public import TopologyByExample.Spaces.FortissimoSierpinski
 public import TopologyByExample.Spaces.FortissimoSquare
