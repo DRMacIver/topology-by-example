@@ -1694,6 +1694,56 @@ Euler calculation. Its ten 32-cubes still have 60 surviving single
 extensions across six properties. The five-property calculation tests
 only the finite-orbit addition. The global interval remains 32 through 42.
 
+### Private leaves and a branched spine
+
+Keeping the orbit coordinate, we can now grow the 27-cube to
+[dimension 30](orbit-euler30.json) in three steps.
+
+1. Add semiregularity. Use the [Scott space with private leaves](../../content/spaces/scott-leaves/index.md)
+   for the failure of countable metacompactness and the private extension
+   of the aspherical Higman chain for the failure of finite generation of
+   the fundamental group. In both cases take the product with an
+   indiscrete pair to remove the isolated points.
+2. Add finite dimension. Start with a convergent sequence, take its
+   closed extension, add private leaves and again multiply by the
+   indiscrete pair. This is countable-dimensional but fails finite
+   dimensionality. The [compact-open group](../../content/theorems/private-extension-compact-open.md)
+   and [coherence](../../content/theorems/private-extension-coherent-first-countable.md)
+   transfers keep two other coordinates available.
+3. Add weak local compactness. The [branched integer spine](../../content/spaces/branched-integer-spine/index.md)
+   has no compact neighbourhood at its positive end. Every tail contains
+   an infinite closed discrete set of pendant vertices at a single level.
+   Translations and permutations of the branches give finitely many
+   orbits. Use the same private extension and indiscrete factor.
+
+At `89fb42de8` the [restricted search](#rebuilding-with-finitely-many-orbits)
+replays 80 choices in dimension 30, including ten with both local
+homotopy properties. Requiring both generation properties instead
+gives 40 choices in dimension 25. The integration test checks all ten
+local homotopy choices and one of the generation choices.
+
+Repeat the [five-property calculation](#completing-the-finite-orbit-quadruples)
+with a fresh state. Of the 60,175 candidates, **60,089** now have witnesses
+for every assignment. There are 87 missing assignments among the remaining
+86 candidates. Of these, 52 require homology that fails finite generation,
+29 require failure of weak local simple connectedness and six require
+failure of semilocal contractibility. None of these gaps is a proved
+obstruction.
+
+The wider search gives 66,423 ordinary signatures and 11,132 Euler
+signatures. It recovers 453 parents of size 31 and the same ten
+32-cubes. Of their 2,775 single extensions, 60 remain undecided.
+The global interval is still 32 through 42.
+
+The [indiscrete factor transfer](../../content/theorems/product-indiscrete-compact-open.md)
+also supplies the compact-open sign for the product of the left ray
+topology on the countable ordinals with an indiscrete pair. In the
+[147-input calculation](covers/doubled45.json) this brings the number
+of 30-cubes to 260. Repeating the two counts with overlap in
+`test_doubled_star_refinements_and_maxima` gives 11,960,672,256 profiles
+after adding the two rays and 18,377,156,352 after the half-plane and
+four wings.
+
 ### Counting the marked sums on 101 properties
 
 The [input list](covers/orbit101.json) specifies the closed square and
@@ -1742,6 +1792,11 @@ the fixed projection (38,083,308,852 before switches). Adaptive
 counting gives **196,271,091,732** with Rust and **211,806,777,184**
 with C++ (52,951,694,296 before switches in C++). The counts above
 describe the earlier inputs at `bf3005a1d`.
+
+At `89fb42de8` there are still 536 terms. The fixed projection gives
+39,481,125,034 assignments before the switches, or **157,924,500,136**
+afterwards. Adaptive counting gives **204,524,698,212** with Rust and
+**218,579,697,904** with C++ (54,644,924,476 before switches in C++).
 
 ### A consistent obstruction found by growing another family
 

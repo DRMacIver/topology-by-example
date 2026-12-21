@@ -507,7 +507,7 @@ def test_doubled_star_refinements_and_maxima(real_content):
         maxima, _ = pool.maxima(restarts=2, swaps=4)
         proofs = [dict(pool.build(ps).certificate(labels, marked=True), euler=True) for ps in maxima]
         verified = {frozenset(ps) for ps in replay_many(engine, proofs)}
-        assert len(verified) == len(maxima) == 256
+        assert len(verified) == len(maxima) == 260
         assert all(len(ps) == 30 for ps in verified)
         assert sum("semiregular" in ps for ps in verified) == 120
         new = [ps for ps in verified if ps.intersection({"metacompact", "submetacompact"})]
@@ -551,8 +551,8 @@ def test_doubled_star_refinements_and_maxima(real_content):
         coarse_count = 4 * count_cnf(coarse, 0)
         fine_count = 4 * count_cnf(fine, 0)
         overlap = 4 * count_cnf(fine, 0, project=keep)
-        assert (coarse_count, fine_count, overlap) == (10_845_351_936, 10_996_137_984, 9_896_988_672)
-        assert coarse_count + fine_count - overlap == 11_944_501_248
+        assert (coarse_count, fine_count, overlap) == (10_858_852_352, 11_012_308_992, 9_910_489_088)
+        assert coarse_count + fine_count - overlap == 11_960_672_256
 
         parents = verified
         wings = ["window-wings", "sheet-wings", "telescope-wings", "higman-wings"]
@@ -584,8 +584,8 @@ def test_doubled_star_refinements_and_maxima(real_content):
         fine_count = 4 * count_cnf(fine, 0)
         coarse_count = 4 * count_cnf(coarse, 0)
         overlap = 4 * count_cnf(fine, 0, project=keep)
-        assert (coarse_count, fine_count, overlap) == (15_945_627_648, 18_326_251_264, 15_912_140_800)
-        assert coarse_count + fine_count - overlap == 18_359_738_112
+        assert (coarse_count, fine_count, overlap) == (15_960_160_256, 18_343_669_504, 15_926_673_408)
+        assert coarse_count + fine_count - overlap == 18_377_156_352
 
 
 @pytest.mark.integration
