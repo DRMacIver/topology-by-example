@@ -74,13 +74,20 @@ theorem stage_fills (T : Stages G) (n i : ℕ) :
   · exact fun m hm ↦ (hf m (f m) hm).conjugate a de
 
 include dd de h0 hp in
+/-- Every positive cycle modulo the union of the stages bounds modulo their union. -/
+theorem Stages.fills (T : Stages G) (L : Subgroup G)
+    (exhaust : ∀ x, x ∈ L ↔ ∃ i, x ∈ T.H i) (n : ℕ) :
+    Fills A d L n := by
+  intro z hz
+  obtain ⟨i, hi⟩ := T.relation_stage L exhaust hz
+  obtain ⟨j, -, h⟩ := stage_fills A d dd de h0 hp T n i
+  obtain ⟨w, hw⟩ := h z hi
+  exact ⟨w, rels_mono (show T.H j ≤ L from fun x hx ↦ (exhaust x).mpr ⟨j, hx⟩) hw⟩
+
+include dd de h0 hp in
 /-- Every positive cycle modulo the kernel bounds modulo the kernel. -/
 theorem kernel_fills (T : ShiftExtension G) (n : ℕ) :
-    Fills A d T.p.ker n := by
-  intro z hz
-  obtain ⟨i, hi⟩ := T.relation_stage hz
-  obtain ⟨j, -, h⟩ := stage_fills A d dd de h0 hp T.toStages n i
-  obtain ⟨w, hw⟩ := h z hi
-  exact ⟨w, rels_mono (show T.H j ≤ T.p.ker from fun x hx ↦ (T.exhaust x).mpr ⟨j, hx⟩) hw⟩
+    Fills A d T.p.ker n :=
+  T.toStages.fills A d dd de h0 hp _ T.exhaust n
 
 end TopologyByExample.Copies

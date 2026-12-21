@@ -33,7 +33,8 @@ def conjugateStage (a : G) (H : Subgroup G) : Subgroup G :=
 theorem mem_conjugateStage {a x : G} {H : Subgroup G} :
     x ∈ conjugateStage a H ↔ ∃ h ∈ H, a * h * a⁻¹ = x := Iff.rfl
 
-private theorem transport {S : Type*} [MulAction G S] {a : G} {H K : Subgroup G}
+/-- Translation carries subgroup relations to relations for the conjugated action. -/
+theorem transport {S : Type*} [MulAction G S] {a : G} {H K : Subgroup G}
     (h : ∀ x ∈ H, a * x * a⁻¹ ∈ K) {z : S →₀ ℤ} (hz : z ∈ rels H S) :
     translate a z ∈ rels K S := by
   refine map_relations H K ((MulAut.conj a).toMonoidHom.comp H.subtype)
@@ -66,14 +67,15 @@ theorem FillsTo.conjugate {A : ℕ → Type*} [∀ n, MulAction G (A n)]
     (fun x hx ↦ mem_conjugateStage.mpr ⟨x, hx, rfl⟩) hw
   rwa [map_sub, ← translate_mul, mul_inv_cancel, translate_one, ← de] at hm
 
-/-- Any single relation modulo the kernel uses just one stage. -/
-theorem ShiftExtension.relation_stage (T : ShiftExtension G) {S : Type*} [MulAction G S]
-    {z : S →₀ ℤ} (hz : z ∈ rels T.p.ker S) : ∃ i, z ∈ rels (T.H i) S := by
+/-- Any single relation modulo the union uses just one stage. -/
+theorem Stages.relation_stage (T : Stages G) (L : Subgroup G)
+    (exhaust : ∀ x, x ∈ L ↔ ∃ i, x ∈ T.H i) {S : Type*} [MulAction G S]
+    {z : S →₀ ℤ} (hz : z ∈ rels L S) : ∃ i, z ∈ rels (T.H i) S := by
   unfold rels at hz
   induction hz using Submodule.span_induction with
   | mem y hy =>
     obtain ⟨x, hx, z, rfl⟩ := hy
-    obtain ⟨i, hi⟩ := (T.exhaust x).mp hx
+    obtain ⟨i, hi⟩ := (exhaust x).mp hx
     exact ⟨i, diff_mem_rels hi z⟩
   | zero => exact ⟨0, zero_mem _⟩
   | add a b _ _ ha hb =>
