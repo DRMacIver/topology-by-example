@@ -138,7 +138,7 @@ uses a model to choose a large set of coordinates.
   27. A homeomorphism fixed point marker adds at most one. For the separate
   group-marker method allow a free switch on each group property and require
   all selected positive group signs on each connected supplier. The relaxed
-  optimum is 26.
+  optimum is 27 on the 9,849 inputs including the telescope.
 * `--catalogue-bound` also considers the extra products, sums and nested
   extensions in `tools/grow_cubes.py`. It works with the actual indexed signs.
   A proof by projection has size bounded by the largest seed. For a cube
