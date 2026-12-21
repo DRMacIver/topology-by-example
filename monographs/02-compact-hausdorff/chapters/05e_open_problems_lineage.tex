@@ -2,9 +2,9 @@
 \label{ch:open-problems-lineage}
 
 \begin{summarybox}[Chapter Roadmap]
-Using only the models certified in Lean, of the $598$ candidates, $189$ have unconditional witnesses and $214$ have
-both a conditional witness and a conditional exclusion. The other $195$
-divide into $59$ with a witness only and $136$ with an exclusion only.
+Using only the models certified in Lean, of the $598$ candidates, $192$ have unconditional witnesses and $217$ have
+both a conditional witness and a conditional exclusion. The other $189$
+divide into $53$ with a witness only and $136$ with an exclusion only.
 The latter count uses Model~12 relative to a supercompact cardinal.
 Published models supply exclusions for another $32$ witnesses
 (\cref{prop:dow-radial,prop:dow-tall,thm:t5-radial}).
@@ -17,7 +17,7 @@ seven sections:
     versus large-cardinal boundary, and the exclusion anatomy of all $136$
     unresolved rows (\cref{tab:anatomy-160}).
   \item \textbf{\Cref{sec:onesided-yes-frontier}:} the one-sided YES frontier
-    ($59$ conditional witnesses without formal exclusions).
+    ($53$ conditional witnesses without formal exclusions).
   \item \textbf{\Cref{sec:lineage-efimov}:} Efimov's problem~(1969) and its
     structured subfrontiers (Triples~1, 2, 4, and~5).
   \item \textbf{\Cref{sec:lineage-moore-mrowka}:} the Moore--Mr\'owka
@@ -63,16 +63,16 @@ proofs, as explained in \cref{ch:exclusions-frontier}.
 \toprule
 Tier & Evidence & Profiles & Share \\
 \midrule
-I. Unconditional & Witness in $\ZFC$ & $189$ & $31.6\%$ \\
-II. Two-sided & Conditional witness and exclusion & $214$ & $35.8\%$ \\
-III. One-sided YES & Conditional witness only & $59$ & $9.9\%$ \\
+I. Unconditional & Witness in $\ZFC$ & $192$ & $32.1\%$ \\
+II. Two-sided & Conditional witness and exclusion & $217$ & $36.3\%$ \\
+III. One-sided YES & Conditional witness only & $53$ & $8.9\%$ \\
 IV. One-sided NO & Conditional exclusion only & $136$ & $22.7\%$ \\
 V. Doubly open & Neither direction covered & $0$ & $0.0\%$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The first two tiers account for $403/598$ profiles, or $67.4\%$.
+The first two tiers account for $409/598$ profiles, or $68.4\%$.
 For a profile in Tier~III the missing step is either an unconditional
 construction or a consistent obstruction. For one in Tier~IV it is either
 a consistent construction or an unconditional obstruction.
@@ -115,6 +115,7 @@ $\mathrm{hSep} \implies \Tsix$ (\cref{thm:ma-szentmiklossy-s}) & $\mathsf{MA}(\a
 $\mathrm{Sep} \land \mathrm{Sc} \land \Tfive \implies \mathrm{hSep}$ (\cref{thm:jones-scattered-hsep}) & $2^{\aleph_1}>\cont$ / $\CH$ (Jones, Models~1, 5a) & $2$ & Both remaining non-Corson scattered candidates \\
 $\Tfive \implies \mathrm{SeqC}$ (\cref{thm:sequence-closure}) & Model~12 & $66$ ($6$ new) & Includes all six non-$\mathrm{ccc}$ completely normal Efimov profiles \\
 $\mathrm{Sep}\land |X|>\cont \implies \beta\N$ (\cref{prop:dow-cohen}) & Two-column principle (Model~2) & $12$ & Large separable compacta omitting $\beta\N$, including three countably tight Efimov profiles \\
+$\mathrm{ccc}\land\mathrm{Rad}\implies\mathrm{Sep}$ (\cref{thm:ma-radial-sep}) & $\mathsf{MA}(\aleph_1)$ (Model~4) & $7$ & Six Corson profiles and one connected $\Tfive$ profile of uncountable tightness \\
 \midrule
 \textbf{Pure-$\mathrm{Con}(\ZFC)$ Lean refutations} & \textbf{Models~1, 2, 4, 5a, 7a, 8} & \textbf{$130$} ($95.6\%$) & \textbf{One-sided NO from pure $\mathrm{Con}(\ZFC)$} \\
 \textbf{All exclusions} & \textbf{Including Model~12} & \textbf{$136$} ($100\%$) & \textbf{One-sided NO} \\
@@ -127,7 +128,7 @@ $\mathrm{Sep}\land |X|>\cont \implies \beta\N$ (\cref{prop:dow-cohen}) & Two-col
 \label{sec:onesided-yes-frontier}
 % ============================================================================
 
-Of the $59$ witnesses in Tier~III, $32$ have opposing exclusions using
+Of the $53$ witnesses in Tier~III, $32$ have opposing exclusions using
 published models. The Lean modules \texttt{CompactModelReductions} and
 \texttt{CompactRadiality} verify the topological deductions from explicit
 hypotheses. These three model constructions
@@ -145,9 +146,8 @@ A sequence witnessing adherence has countable range.
 Dow~\cite{dow-1997-radial} constructed such a model. This supplies the
 negative direction for the four separable radial profiles of uncountable
 tightness realised under $\CH$ by the Nyikos--Bella example, its sums with
-the Cantor set and the circle, and its connected variant. The hypothesis
-requires separability. The corresponding three non-separable
-$\mathrm{ccc}$ profiles are outside its scope.
+the Cantor set and the circle, and its connected variant. For the nonseparable $\mathrm{ccc}$ examples $61$, $71$ and $175$,
+\cref{thm:ma-radial-sep} supplies the exclusion in Model~4.
 
 \begin{proposition}[The Dow--Tall model]
 \label{prop:dow-tall}
@@ -325,12 +325,37 @@ contain no nontrivial convergent sequence, three contain one but fail
 sequential compactness, and three are sequentially compact.
 
 Adding the three externally supplied models to the certified
-models gives $246$ profiles with two-sided evidence and $27$
-conditional witnesses still lacking an exclusion. These $27$ consist of
+models gives $249$ profiles with two-sided evidence and $21$
+conditional witnesses still lacking an exclusion. These $21$ consist of
 nine large Efimov profiles, nine other large profiles failing sequential
-compactness, and nine sequentially compact profiles of uncountable
+compactness, and three sequentially compact profiles of uncountable
 tightness. The disjoint index in \cref{app:conditional} identifies the
 constructions in each exclusion group.
+
+\paragraph{Which models would settle several cases at once?}
+For the three groups with published exclusions, the relevant catalogue
+questions are TBE-OP-4841 (four separable radial examples),
+TBE-OP-4913 (seventeen countably tight $\Tfive$ examples) and TBE-OP-1341
+(eleven nonradial $\Tfive$ examples). Each asks for a space. A certified
+model excluding such a space would supply the missing direction throughout
+the corresponding group.
+
+For the remaining $21$, consider the following three sufficient conditions.
+The models for the three conditions may be different.
+\begin{itemize}
+\item If every Efimov compactum has countable tightness (the negative
+side of TBE-OP-4523), this excludes constructions $107$--$112$, $153$,
+$154$ and $231$.
+\item If every $\mathrm{ccc}$ compactum of cardinality greater than
+$\cont$ contains $\beta\N$ (the negative side of TBE-OP-5003), this excludes $29$--$34$,
+as well as $153$, $154$ and $231$.
+\item If every compactum omitting $\beta\N$ is sequentially compact
+(the negative side of TBE-OP-1339), this excludes $259$, $260$, $262$, $264$, $268$ and $269$,
+as well as all nine Efimov examples and $29$--$31$.
+\end{itemize}
+Each condition would give a simultaneous exclusion. An unconditional
+example answering one of these broader questions need not have any of
+the specified complete profiles.
 
 \subsection{Small compacta from a binary tree}
 \label{sec:small-tight}
@@ -387,7 +412,7 @@ All entries of \cref{tab:small-tight} have size at most $\cont$, countable
 tightness and a nontrivial convergent sequence. All fail sequential
 compactness and complete normality. To obtain the first two rows, take
 sums of $X$ with the unconditional witnesses of indices $5,34$ and $6,35$
-respectively (zero-based in the Lean witness list). These partners supply
+respectively (zero-based in the study witness list). These partners supply
 a convergent sequence and failures of complete normality and hereditary
 separability. Add the Suslin double arrow to the separable sums for the
 third row. In each row take the uniform cone on the mixed sum for the
@@ -402,10 +427,10 @@ These operations fix all the flags needed to distinguish the twelve
 profiles without assuming complete normality or its failure for $X$.
 
 The forcing argument and Dow's construction are external.
-In \texttt{SmallTightProfiles}, \texttt{branch\_reduction} and
-\texttt{exclude} prove the implications for TBE-OP-4522 and TBE-OP-4836.
-The theorems \texttt{nine} and \texttt{three} verify the full profiles
-from the stated inputs.
+The module \texttt{SmallTightProfiles} gives the reductions for
+TBE-OP-4522 and TBE-OP-4836 in \texttt{branch\_reduction} and
+\texttt{exclude}. The theorems \texttt{nine} and \texttt{three}
+verify the full profiles from the stated inputs.
 
 \paragraph{Two profiles without convergent sequences.}
 To remove the convergent sequences while retaining failure of complete
@@ -443,9 +468,16 @@ absence of nontrivial convergent sequences. The theorem
 \texttt{SmallEfimov.branch} verifies both profiles from the same
 branch hypotheses.
 
+TBE-OP-11589 asks for the joint consistency of the binary Suslin tree,
+$2^{\aleph_1}=\cont$ and the small hereditarily separable compactum
+with the branch bound used above. These are precisely the inputs needed
+for the fourteen constructions. For the other $122$ profiles without
+witnesses, the catalogue gives individual existence questions in the
+range TBE-OP-5795--5942, with equivalent questions linked.
+
 Adding all fourteen witnesses to the preceding count gives
-$260$ two-sided profiles, $27$ with only a witness and $122$ with only an
-exclusion, alongside the $189$ unconditional examples.
+$263$ two-sided profiles, $21$ with only a witness and $122$ with only an
+exclusion, alongside the $192$ unconditional examples.
 
 % ============================================================================
 \section{Efimov's Problem (1969) and Its Structured Subfrontiers}

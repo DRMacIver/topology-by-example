@@ -1,11 +1,11 @@
 % Appendix F: Provenance, Literature Map, and Relation to Prior Work
 % Pure ASCII LaTeX.
 
-A classification spanning $82$ unconditional exclusion theorems (plus $41$
-locally compact paracompactness structure theorems and $18$ conditional
+A classification spanning $96$ unconditional exclusion theorems (plus $41$
+locally compact paracompactness structure theorems and the conditional
 exclusion theorems across Chapters~\ref{ch:cardinals-ma-forcing}
-and~\ref{ch:exclusions-frontier}), $6$ compact-preserving or compactifying operators, $50$
-$\ZFC$ base spaces, and $60$ conditional base and partner spaces ($110$ base
+and~\ref{ch:exclusions-frontier}), $6$ compact-preserving or compactifying operators, $51$
+$\ZFC$ base spaces, and $60$ conditional base and partner spaces ($111$ base
 spaces in total) draws on more than a century of compact topology alongside
 targeted constructions engineered to separate residual combinations in the
 $2^{28}$ Boolean cube. Following the convention of Volume~1, this appendix
@@ -43,7 +43,7 @@ different terminology.
 \label{sec:prov-ch-theorems}
 % ============================================================================
 
-The vast majority of the $82$ direct unconditional exclusion theorems in
+The vast majority of the $96$ direct unconditional exclusion theorems in
 \cref{app:theorems}, together with the structural theorems of
 Part~\ref{part:theorems} and the conditional exclusions of
 \cref{ch:exclusions-frontier}, belong directly to \textbf{Tier~L}:
@@ -126,12 +126,12 @@ $\mathrm{Cone}_{F_{\Diam}^{\mathrm{conn}}}(X)$ (\cref{con:fedorchuk-cones})---ar
 $\neg\mathrm{Conv}$, respectively, while forcing connectedness.
 
 % ============================================================================
-\section{Provenance of the 110 Base Spaces}
+\section{Provenance of the 111 Base Spaces}
 \label{sec:prov-ch-spaces}
 % ============================================================================
 
 \Cref{tab:prov-ch-spaces} summarises the provenance distribution across all
-$50$ $\ZFC$ base spaces (Part~\ref{part:zfc-atlas}) and $60$ conditional base
+$51$ $\ZFC$ base spaces (Part~\ref{part:zfc-atlas}) and $60$ conditional base
 and partner spaces (Part~\ref{part:beyond-zfc}; complete Lean~4 declaration
 index in \cref{app:spaces}).
 
@@ -149,6 +149,7 @@ Finite, countable, metrizable compacta, continua ($D_\omega$, bucket-handle, Haw
 $[0, \omega_1]$, Double Arrow $D$, $\I^2_{\mathrm{lex}}$, $\I^\N_{\mathrm{lex}}$, closed long ray $L^*$, long circle $M^*$ & L & Alexandroff--Urysohn~\cite{alexandroff-urysohn-1929}, Steen--Seebach~\cite{steen-seebach-2e}, Engelking~\cite{engelking}. \\
 $[0, \cont^+]$, $L^*_{\cont^+}$, $\I \times_{\mathrm{lex}} \Cset$, $K_\kappa$, $\widetilde{K}_\kappa$ & V & Systematic cardinal-lifted and jump-quotient compact LOTS decoupling $w \le \cont$ from $|X| \le \cont$ and $\mathrm{ZD}$ from $\mathrm{C}$. \\
 Cantor/Tychonoff cubes ($\{0, 1\}^{\cont}$, $\I^{\cont}$, $\{0, 1\}^{2^{\cont}}$, $\I^{2^{\cont}}$, $\{0, 1\}^{\omega_1}$, $\I^{\omega_1}$) & L & Tychonoff~\cite{tychonoff-1930}, Marczewski~\cite{marczewski-1947}, Booth~\cite{booth-1970}. \\
+Slalom compactum & V & Membership coordinates and inclusion tests on a chain of small slaloms (\cref{sec:extra-zfc}). \\
 Fort spaces, compact stars, connected Eberlein comb $K_{\mathrm{comb}}$ & L / V & Fort~\cite{fort-1955}, Amir--Lindenstrauss~\cite{amir-lindenstrauss-1968}; $K_{\mathrm{comb}}$ is a direct first-countable connected $c_0(\I)$ comb (Tier~V/P). \\
 Franklin's compactum, $\Opc{\R_{\mathrm{rs}}}$, $\Opc{\mathrm{FR}}$, Helly space $H$, $\mathrm{AD}(\Cset)$, $\mathrm{AD}(S^1)$, $A_{\mathrm{sq}}$ & L & Mr\'owka~\cite{mrowka-1954}, Franklin~\cite{franklin-1965}, Franklin--Rajagopalan~\cite{franklin-rajagopalan-1971}, Steen--Seebach~\cite{steen-seebach-2e}; double-arrow quotient $H/F$ (Tier~V/P). \\
 $\beta\N$, $\N^*$, $\beta D(\cont)$, $\beta D(\omega_1)$, $S(\mathcal{M})$, $S(\mathcal{M}_{2^{\cont}})$, $R$, $R_{\mathrm{hi}}$, $\beta\N/\{p,q\}$, $R/\{p,q\}$ & L / V & Stone~\cite{stone-1937,stone-1949}, \v{C}ech~\cite{cech-1937}, Gillman--Jerison~\cite{gillman-jerison}; identified-pair quotients and high-weight measure-algebra Stone space (Tier~V). \\

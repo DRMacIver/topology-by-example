@@ -538,4 +538,13 @@ def CompactHausdorffRowMUA4x014CountableChainConditionAndFirstCountableAndNotH85
       T2Space X ∧
       ZeroDimensionalSpace X
 
+/-- TBE-OP-11589 asks for a single model providing the inputs to the fourteen
+small countably tight constructions in Volume 2. The injection records the
+branch bound in Dow's construction. -/
+def SmallEfimovWithSouslinTree : Prop :=
+  SuslinLine.ExistsBinarySouslinTree ∧ 2 ^ (ℵ₁ : Cardinal.{0}) = 𝔠 ∧
+  ∃ (X : Type) (_ : TopologicalSpace X), CompactSpace X ∧ T2Space X ∧ Infinite X ∧
+    Nonempty (X ↪ (OmegaOne → Bool)) ∧ ZeroDimensionalSpace X ∧ SeparableSpace X ∧
+    CountablyTightSpace X ∧ ¬ HasNontrivialConvergentSequence X ∧ HereditarilySeparableSpace X
+
 end TopologyByExample.OpenProblems.FrontierMined

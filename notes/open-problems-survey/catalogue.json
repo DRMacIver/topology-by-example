@@ -3,18 +3,18 @@
   "generated": "2026-12-20",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11528,
+  "total_problems": 11529,
   "total_modules": 72,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
-      "A": 943,
+      "A": 944,
       "B": 5492,
       "C": 4997
     },
     "by_logical_type": {
-      "Type C (Consistency)": 881,
+      "Type C (Consistency)": 882,
       "Type A (ZFC)": 10533,
       "Type B (Conditional)": 114
     },
@@ -22,10 +22,10 @@
       "literature": 4837,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
-      "classification": 321
+      "classification": 322
     },
     "by_wave": {
-      "Core": 7327,
+      "Core": 7328,
       "Wave 4 (Recent Progress/EGT/HSTT)": 631,
       "Wave 1 (OPIT I & II)": 1163,
       "Wave 3 (Monographs)": 1025,
@@ -66,7 +66,7 @@
       },
       "compacta-homogeneity": {
         "label": "Compacta, Homogeneity & Efimov/Corson Spaces",
-        "count": 2825
+        "count": 2826
       },
       "frontier-mined": {
         "label": "Project Frontier & Dataset-Mined Conjectures",
@@ -242,7 +242,7 @@
       "CompactHausdorff": {
         "wave": "Core",
         "lean_module": "TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff",
-        "count": 42
+        "count": 43
       },
       "OtherProperties": {
         "wave": "Core",
@@ -40667,9 +40667,10 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Compact Hausdorff Study v0.3.0 minimal size-2 ZFC boundary #1",
       "axioms_or_forcing_note": "ZFC open; witnessed conditionally in Compact Hausdorff study under continuum-power-aleph-one+splitting-number-aleph-one, diamond, splitting-number-aleph-one+~ch+~continuum-power-aleph-one (covers 210 ZFC-open rows)",
-      "status_notes": "Realised conditionally under continuum-power-aleph-one+splitting-number-aleph-one, diamond, splitting-number-aleph-one+~ch+~continuum-power-aleph-one; unconditional ZFC existence (or independence) open.",
+      "status_notes": "Six non-ccc constructions in Volume 2 (259, 260, 262, 264, 268 and 269) would be excluded in any model in which every nonsequentially compact compactum contains a copy of βℕ. This would also exclude the nine large Efimov examples and constructions 29–31.",
       "rank": 1339,
-      "id": "TBE-OP-1339"
+      "id": "TBE-OP-1339",
+      "bounty": 360
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ChZfcBoundary02NotSequentialAndCountTight",
@@ -40721,9 +40722,10 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Compact Hausdorff Study v0.3.0 minimal size-2 ZFC boundary #3",
       "axioms_or_forcing_note": "ZFC open; witnessed conditionally in Compact Hausdorff study under diamond (covers 157 ZFC-open rows)",
-      "status_notes": "Realised conditionally under diamond; unconditional ZFC existence (or independence) open.",
+      "status_notes": "A model in which every completely normal compactum is radial would exclude eleven further conditional witnesses in Volume 2. See the reduction in CompactRadiality and the discussion of the Dow–Tall model.",
       "rank": 1341,
-      "id": "TBE-OP-1341"
+      "id": "TBE-OP-1341",
+      "bounty": 360
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ChZfcBoundary04CountTightAndNotSeqCompact",
@@ -40775,7 +40777,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Compact Hausdorff Study v0.3.0 minimal size-2 ZFC boundary #5",
       "axioms_or_forcing_note": "ZFC open; witnessed conditionally in Compact Hausdorff study under diamond (covers 102 ZFC-open rows)",
-      "status_notes": "Realised conditionally under diamond; unconditional ZFC existence (or independence) open. Literature check 2026-12-09: reported independent of ZFC relative to a supercompact cardinal: Fedorchuk's diamond compact S-space is a non-sequentially-compact T5 compactum, while PFA(S)[S] implies that T5 compacta are sequentially compact (F. D. Tall, arXiv:1104.3471, Corollary 7.2) (reported in issue #47; Tall's corollary read); not yet formalised here. Issue #47 also notes that this is a frontier-mined question rather than one from the cited source.",
+      "status_notes": "The diamond construction and the sequence-closure theorem in Model 12 give opposing answers, the latter relative to a supercompact cardinal. Literature check 2026-12-09: reported independent of ZFC relative to a supercompact cardinal: Fedorchuk's diamond compact S-space is a non-sequentially-compact T5 compactum, while PFA(S)[S] implies that T5 compacta are sequentially compact (F. D. Tall, arXiv:1104.3471, Corollary 7.2) (reported in issue #47; Tall's corollary read); the Model 12 proof uses different hypotheses. Issue #47 also notes that this is a frontier-mined question rather than one from the cited source.",
       "rank": 1343,
       "id": "TBE-OP-1343"
     },
@@ -129604,9 +129606,10 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Compact Hausdorff Study v0.3.0 minimal unresolved size-3 triple #3",
       "axioms_or_forcing_note": "Unresolved in ZFC and in current Axiom Poset (covers 48 unresolved study candidates)",
-      "status_notes": "Completely unresolved at Compact Hausdorff v0.3.0 (covers 48 candidate profiles); may admit either a ZFC/conditional construction or a ZFC/axiom exclusion.",
+      "status_notes": "Ruling out Efimov compacta of uncountable tightness in one model would give the missing direction for nine large compacta in Volume 2. The restriction to uncountable tightness allows Efimov compacta of countable tightness in the same model.",
       "rank": 4517,
-      "id": "TBE-OP-4523"
+      "id": "TBE-OP-4523",
+      "bounty": 360
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ChFrontier12CardLeCAndNotSeqCompactAndT5",
@@ -137506,9 +137509,10 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Compact Hausdorff Study v0.3.0 minimal unresolved size-3 triple #40",
       "axioms_or_forcing_note": "Witnessed under CH by the Nyikos–Bella compactum (covers 8 study candidates).",
-      "status_notes": "TBE-OP-4841–4843 are equivalent. On radial spaces countable tightness, sequentiality and the Fréchet–Urysohn property coincide. The equivalences and the CH example are verified in TopologyByExample.OpenProblems.Solutions.RadialQuestions. Literature check 2026-12-09: reported independent of ZFC by A. Dow, 'On compact separable radial spaces', Canad. Math. Bull. 40(4) (1997) 422-432, DOI 10.4153/CMB-1997-050-0. Prop. 1 (p. 423), Cor. 1 (p. 424), Thm 1 (pp. 424-425), Thm 3 (pp. 431-432); full text audited; not yet formalised here.",
+      "status_notes": "TBE-OP-4841–4843 are equivalent. On radial spaces countable tightness, sequentiality and the Fréchet–Urysohn property coincide. The equivalences and the CH example are verified in TopologyByExample.OpenProblems.Solutions.RadialQuestions. Literature check 2026-12-09: reported independent of ZFC by A. Dow, 'On compact separable radial spaces', Canad. Math. Bull. 40(4) (1997) 422-432, DOI 10.4153/CMB-1997-050-0. Prop. 1 (p. 423), Cor. 1 (p. 424), Thm 1 (pp. 424-425), Thm 3 (pp. 431-432); full text audited; not yet formalised here. The missing direction would exclude four separable radial examples of uncountable tightness in Volume 2. See Dow’s radial model discussed there. The MA(ℵ₁) separability theorem deals separately with nonseparable ccc examples.",
       "rank": 4800,
-      "id": "TBE-OP-4841"
+      "id": "TBE-OP-4841",
+      "bounty": 360
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.ChFrontier41SeparableAndNotSequentialAndRadial",
@@ -139295,9 +139299,10 @@
       "source_id": "hart-van-mill-2025",
       "locator": "Compact Hausdorff spaces minimal ZFC-unresolved size-3 combination (countable-tightness, completely-normal, ~hereditarily-paracompact)",
       "axioms_or_forcing_note": "",
-      "status_notes": "",
+      "status_notes": "A model excluding such a space would give the missing direction for seventeen compacta in Volume 2. CompactModelReductions gives the topological deduction from the Dow–Tall hypothesis.",
       "rank": 4866,
-      "id": "TBE-OP-4913"
+      "id": "TBE-OP-4913",
+      "bounty": 360
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.SharpnessCountableSoberLocallyCompactSecondCountableNoCoherent",
@@ -141596,7 +141601,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Compact Hausdorff spaces minimal unrealised assignment (size 2, 11 open rows)",
       "axioms_or_forcing_note": "Witnessed conditionally under: bounding-number-aleph-one, ch, diamond; ZFC status open.",
-      "status_notes": "TBE-OP-4634 and TBE-OP-4997 are equivalent by TopologyByExample.OpenProblems.Solutions.CompactCharacter.op4997_iff_4634. Collapsing a closed non-Gδ set produces a point of uncountable character. Both hold under diamond and fail under MA(ℵ₁). The internal independence proof remains outstanding.",
+      "status_notes": "TBE-OP-4634 and TBE-OP-4997 are equivalent by TopologyByExample.OpenProblems.Solutions.CompactCharacter.op4997_iff_4634. Collapsing a closed non-Gδ set produces a point of uncountable character. Both hold under diamond and fail under MA(ℵ₁). The two implications have separate certificates for their hypotheses.",
       "rank": 4950,
       "id": "TBE-OP-4997"
     },
@@ -141758,9 +141763,10 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Compact Hausdorff spaces minimal unrealised assignment (size 3, 6 open rows)",
       "axioms_or_forcing_note": "Witnessed conditionally under: diamond, splitting-number-aleph-one ∧ ~ch ∧ ~continuum-power-aleph-one, ~splitting-number-aleph-one ∧ ~ch ∧ ~continuum-power-aleph-one, binary-souslin-tree ∧ splitting-number-aleph-one ∧ ~ch ∧ ~continuum-power-aleph-one, binary-souslin-tree ∧ ~splitting-number-aleph-one ∧ ~ch ∧ ~continuum-power-aleph-one; ZFC status open.",
-      "status_notes": "Minimal unrealised assignment (size 3) covering 6 uncovered open row(s) of the Compact Hausdorff spaces monograph.",
+      "status_notes": "A model in which every ccc compactum of size greater than the continuum contains a copy of βℕ would exclude constructions 29–34, 153, 154 and 231 in Volume 2. The existing Cohen model argument requires separability.",
       "rank": 4956,
-      "id": "TBE-OP-5003"
+      "id": "TBE-OP-5003",
+      "bounty": 360
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.FrontierMined.CompactHausdorffRowMUA3x009NotFirstCountableAndSequentiallyCompactAndDyadic",
@@ -330314,6 +330320,38 @@
       "follow_up_to": "TBE-OP-4595",
       "bounty": 20,
       "literature_search": "We checked the abstract of V. V. Fedorchuk and E. V. Osipov, Certain classes of weakly infinite-dimensional spaces and topological games (2008), doi:10.1016/j.topol.2007.11.007. It reports equality of the weak transfinite dimensions. We have not checked the detailed conventions against this formulation."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff.SmallEfimovWithSouslinTree",
+      "lean_module": "TopologyByExample.OpenProblems.FrontierMined.CompactHausdorff",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FrontierMined/CompactHausdorff.lean",
+      "lean_line": 544,
+      "wave": "Core",
+      "title": "A small hereditarily separable Efimov compactum together with a binary Suslin tree",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "classification",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 87,
+      "tier": "A",
+      "statement_prose": "Is there a model with a binary Suslin tree and $2^{\\aleph_1}=\\mathfrak c$ in which some infinite zero-dimensional, hereditarily separable, countably tight compact Hausdorff space embeds as a set into $2^{\\omega_1}$ and has no nontrivial convergent sequence?",
+      "standing_assumptions": [
+        "The injection need not be continuous. All three requirements must hold in the same model."
+      ],
+      "origin_authors": [
+        "Topology by Example"
+      ],
+      "source_id": "Topology by Example 2",
+      "locator": "Volume 2, small countably tight compacta and the fourteen constructions from Dow’s model.",
+      "axioms_or_forcing_note": "The requested direction is joint consistency. CH rules out the small compactum.",
+      "status_notes": "The space and cardinal arithmetic give SmallTightProfiles.BranchModel true. Apply branch_reduction and nine with the tree, then three and SmallEfimov.branch. These give fourteen complete profiles, including witnesses for TBE-OP-4522 and TBE-OP-4836.",
+      "rank": 11542,
+      "id": "TBE-OP-11589",
+      "difficulty": "D4",
+      "difficulty_reason": "One needs to certify the construction of the compactum together with the preservation of the tree and the cardinal arithmetic.",
+      "model_question": "consistent",
+      "literature_search": "I checked the account of Dow’s Theorem 4.4 and the Cohen and random forcing argument in Volume 2 against the hypotheses of the profile reductions. I did not independently check the original paper.",
+      "bounty": 360
     }
   ],
   "legacy_points": {
