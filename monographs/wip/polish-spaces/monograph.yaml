@@ -3,8 +3,8 @@ series: Topology by Example
 status: wip
 title: Polish Spaces
 subtitle: A Work-in-Progress Partial Classification of Thirty-One Properties of Polish Spaces
-version: "0.23.0"
-date: "2026-12-20"
+version: "0.24.0"
+date: "2026-12-21"
 slice: polish-spaces
 summary: >-
   An unnumbered work-in-progress monograph classifying thirty-one connectedness,
@@ -26,15 +26,16 @@ summary: >-
   that are contractible or have the fixed point property, and the contraction and fixed-point
   criteria for dendrites---restrict all Polish spaces to
   2,333 candidate profiles (completely closing the discrete, scattered, zero-dimensional,
-  linearly orderable and real-embeddable strata), while 1,123 verified ZFC witnesses---including
+  linearly orderable and real-embeddable strata), while 1,152 verified ZFC witnesses---including
   Milnor's hairy-ball proof on S^2 and RP^2, Keller's homogeneity of the
   Hilbert cube, Bing's homogeneity of the pseudo-arc, Rubin--Schori--Walsh
   strongly infinite-dimensional totally separated spaces, Pol's weakly
   infinite-dimensional non-countable-dimensional compactum, its arcless
   resolution and its Peano extension, uniform-height
   cones, an arcless frame with a fixed-point-free rotation, the complete rationally branching tree, repeated dense attachments,
+  the plane with rational pairs removed, the sum of Euclidean spaces,
   marked railway trees with and without their dispersion points,
   doubles joined away from their dispersion points, dispersion cycles, and rigid trees of pseudo-arcs and frames, including pruned trees---populate
-  all six dimension strata and leave 1,210 unresolved
+  all six dimension strata and leave 1,181 unresolved
   candidates organised by descriptive-set-theoretic complexity and classical
   research frontiers.
