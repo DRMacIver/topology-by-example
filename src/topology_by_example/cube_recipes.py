@@ -5,11 +5,17 @@ from __future__ import annotations
 from functools import cache, cached_property
 
 from .content import parse_expr
-from .finite_sums import EMPTY, EULER, FG, HFPP, _finite_clopens, _moves_clopens, forced_rows, sum_laws
+from .finite_sums import (
+    EMPTY, EULER, FG, GROUP_SIZES, GROUPS, HFPP, _finite_clopens, _moves_clopens, forced_rows,
+    sum_laws,
+)
 from .profile_seeds import named_rows
 from .recipe_validation import validate_unconditional_recipe
 
 COMPACT_OPEN = "compact-open-homeo-group"
+# ProjectionGroups and ProjectionGroupSizes give conjunction on finite-clopen
+# summands. Only the compact-open law admits the extra repeated summand.
+CLOPEN_AXES = GROUPS + GROUP_SIZES
 GROUP_AXES = {
     "finite-homeomorphism-group": "finite",
     "countable-homeomorphism-group": "countable",
@@ -156,7 +162,8 @@ def replay(engine, certificate):
     of the marker. For a connected supplier the changed sign separates
     the two spaces. For a product we can also use a factor moving clopens.
 
-    The compact-open group property is conjunctive on sums of spaces
+    The orbit and group size laws require finitely many clopens on every
+    input. The compact-open group property is conjunctive on sums of spaces
     with finitely many clopens and copies of a single space D satisfying
     D + D ≅ D. See SumGroupAdmissible. An infinite discrete first factor
     certifies this condition on a product.
@@ -182,7 +189,7 @@ class _Evidence:
         missing = set(props) - self.laws.keys()
         if missing:
             self.laws.update(sum_laws(self.engine, sorted(missing)))
-        # Some certificates enable the restricted compact-open law locally.
+        # Restricted group laws are local to each certificate.
         return {p: self.laws[p] for p in props if p in self.laws}
 
     def prepare(self, recipes):
@@ -227,10 +234,10 @@ def _replay_sum(engine, certificate, extras, evidence=None):
     if evidence is None:
         evidence = _Evidence(engine)
     laws = evidence.sum_laws(props)
-    restricted = COMPACT_OPEN in props and COMPACT_OPEN not in laws
+    restricted = set(props).intersection(CLOPEN_AXES) - laws.keys()
     if restricted:
         _operator(engine, "sum")
-        laws[COMPACT_OPEN] = True
+        laws.update(dict.fromkeys(restricted, True))
     if set(props) != laws.keys():
         raise ValueError("missing disjoint sum law")
     if euler and (EULER in props or any(evidence.correction.get(p) != v for p, v in laws.items())):
@@ -250,6 +257,8 @@ def _replay_sum(engine, certificate, extras, evidence=None):
         if row.get(EMPTY) is not False:
             raise ValueError(f"unconfirmed nonempty input: {recipe}")
         if restricted and not _finite_clopens(row):
+            if restricted != {COMPACT_OPEN}:
+                raise ValueError(f"missing finite clopen evidence: {recipe}")
             if not absorbs_double or (repeated is not None and expr != repeated):
                 raise ValueError(f"missing compact-open sum evidence: {recipe}")
             repeated = expr
@@ -456,10 +465,11 @@ def matrix(engine, laws, *, marked, expanded, preserve=None, repeat=None, groups
         raise ValueError("Euler correction needs the fixed point marker construction")
 
     def eligible():
-        restricted = COMPACT_OPEN in laws or COMPACT_OPEN in (preserve or {})
+        restricted = set(CLOPEN_AXES).intersection(laws.keys() | (preserve or {}).keys())
         if repeat:
-            if not restricted:
-                raise ValueError("a repeated summand needs the compact-open coordinate")
+            if restricted != {COMPACT_OPEN}:
+                raise ValueError("a repeated summand needs the compact-open coordinate alone "
+                                 "among restricted group laws")
             expr = parse_expr(repeat)
             row, moves, absorbs_double = _evaluate(engine, _inputs(engine, [repeat]), expr)
             if not absorbs_double:

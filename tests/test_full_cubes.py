@@ -8,9 +8,10 @@ from random import Random
 import pytest
 
 from topology_by_example.cube_recipes import (
-    COMPACT_OPEN, _face_counts, _upward_count, group_laws, matrix, replay, replay_cover, replay_many,
+    COMPACT_OPEN, _face_counts, _upward_count, additional_suppliers, correction_laws, group_laws,
+    matrix, replay, replay_cover, replay_many,
 )
-from topology_by_example.finite_sums import EULER, FG, HFPP
+from topology_by_example.finite_sums import EULER, FG, GROUP_SIZES, HFPP, count_cnf, sum_laws
 from topology_by_example.full_cubes import Frontier, Pool, contexts
 from topology_by_example.profile_dag import OperatorEngine, TheoryCNF, extract_theory_cnf
 
@@ -146,6 +147,11 @@ def test_compact_open_search_needs_a_common_admissible_class(monkeypatch):
         ("0", "1"), ("connected", "finite"))
     with pytest.raises(ValueError, match="compact-open coordinate"):
         matrix(None, {"a": True}, marked=False, expanded=False, repeat="unused")
+    for axis in ("finitely-many-orbits", *GROUP_SIZES):
+        assert matrix(None, {axis: True}, marked=False, expanded=False) == (("?",), ("connected",))
+        with pytest.raises(ValueError, match="among restricted group laws"):
+            matrix(None, {COMPACT_OPEN: True}, marked=False, expanded=False,
+                   repeat="unused", preserve={axis: True})
 
 
 def test_group_search_requires_connected_suppliers_preserving_all_axes(monkeypatch):
@@ -506,6 +512,27 @@ def test_catalogue_cube_replays(real_content):
 
 
 @pytest.mark.integration
+def test_finite_clopen_orbit_cubes(real_content):
+    path = Path(__file__).parents[1] / "notes/full-cubes/orbits12.json"
+    template = json.loads(path.read_text())
+    standard = template["changes"].copy()
+    star = standard.pop("alpha-1")
+    with OperatorEngine(real_content, extract_theory_cnf(real_content),
+                        only={"sum", "product"}) as engine:
+        for alpha in ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4"):
+            axes = replay(engine, dict(template, changes=standard | {alpha: star}))
+            assert len(axes) == 12
+            assert all(axes[p] for p in (alpha, "aleph-space", "finitely-many-orbits", HFPP))
+        for axis in GROUP_SIZES:
+            proof = {"base": "antipodal-sign-triples", "changes": {axis: "circle"}}
+            assert replay(engine, proof) == {axis: True}
+            with pytest.raises(ValueError, match="finite clopen"):
+                replay(engine, dict(proof, base="product(discrete-naturals,real-line)"))
+        with pytest.raises(ValueError, match="missing disjoint sum law"):
+            replay(engine, {"base": "point", "changes": {"abelian-homeomorphism-group": "circle"}})
+
+
+@pytest.mark.integration
 def test_window_exchanges(real_content):
     path = Path(__file__).parents[1] / "notes/full-cubes/window30.json"
     window = json.loads(path.read_text())
@@ -538,6 +565,21 @@ def test_window_exchanges(real_content):
         verified = list(replay_many(engine, proofs + extensions))
         seen = {frozenset(axes) for axes in verified[:len(proofs)]}
         assert len(seen) == 44 and all(len(axes) == 30 for axes in seen)
+        joint = json.loads((path.parent / "covers/window37.json").read_text())
+        axes = joint["axes"]
+        assert len(axes) == 35
+        assert set(axes) | {HFPP, EULER} == set.union(set(), *seen)
+        laws = correction_laws(engine, sum_laws(engine, axes) | {COMPACT_OPEN: True})
+        assert set(axes) == laws.keys()
+        assert all(real_content.properties[p].lean_invariant for p in axes)
+        names = [joint["marker"], *joint["suppliers"]]
+        sources = additional_suppliers(engine, names)
+        rows, labels = matrix(engine, laws, marked=True, expanded=True, sources=sources, euler=True)
+        # Use the same neutral marker for every output. Count each set of
+        # changes once, then use both independent switches on each set.
+        assert list(labels) == names
+        assert rows[0] == "0" * len(axes) + "1"
+        assert 4 * count_cnf({row[:-1] for row in rows}, 0) == 2_940_272_640
         sides = {frozenset(axes) for axes in verified[len(proofs):]}
         assert len(sides) == 88 and all(len(axes) == 29 for axes in sides)
         assert len({s - {"weakly-lindelof", "meta-lindelof"} for s in sides}) == 44

@@ -8,8 +8,8 @@ from pathlib import Path
 from topology_by_example.content import load_content
 from topology_by_example.cube_growth import Growth, Sums, Witnesses
 from topology_by_example.cube_recipes import (
-    COMPACT_OPEN, _inputs, additional_suppliers, correction_laws, matrix, relaxed_matrices, replay_many,
-    suppliers,
+    CLOPEN_AXES, COMPACT_OPEN, _inputs, additional_suppliers, correction_laws, matrix,
+    relaxed_matrices, replay_many, suppliers,
 )
 from topology_by_example.finite_sums import EULER, HFPP, sum_laws
 from topology_by_example.full_cubes import Frontier, Pool, contexts
@@ -47,23 +47,31 @@ def catalogue(engine, props, seeds, recipes):
     sources = list(suppliers(engine, expanded=True, extra=EXTRA))
     sources.extend(additional_suppliers(engine, [*ADDITIONAL, *recipes]))
     pools = []
-    for restricted in (False, True):
-        if restricted and COMPACT_OPEN not in props:
-            continue
+    # Keep the repeated product available when using only the compact-open
+    # law. The other group laws require finite clopens on every summand.
+    variants = [((), None)]
+    if COMPACT_OPEN in props:
+        variants.append(((COMPACT_OPEN,), REPEAT))
+    groups = tuple(p for p in CLOPEN_AXES if p in props)
+    if set(groups) - {COMPACT_OPEN}:
+        variants.append((groups, None))
+    for axes, repeat in variants:
         for marked, euler in ((False, False), (True, False), (True, True)):
             if marked and not euler and HFPP not in props:
                 continue
-            if euler and EULER not in props:
+            # The Euler corrections guarantee only the compact-open law
+            # among the restricted group coordinates.
+            if euler and (EULER not in props or set(axes) - {COMPACT_OPEN}):
                 continue
             usable = {p: b for p, b in laws.items()
                       if not marked or engine.content.properties[p].lean_invariant}
-            if restricted:
-                usable[COMPACT_OPEN] = True
+            usable.update({p: True for p in axes
+                           if not marked or engine.content.properties[p].lean_invariant})
             if euler:
                 usable = correction_laws(engine, usable)
             if usable:
                 rows, labels = matrix(engine, usable, marked=marked, expanded=True,
-                                      repeat=REPEAT if restricted else None, sources=sources,
+                                      repeat=repeat, sources=sources,
                                       euler=euler)
                 pools.append(Sums(Pool(tuple(usable), rows, marked=marked), labels, usable, euler))
     direct = [(name, r) for name, r, _ in sources]
