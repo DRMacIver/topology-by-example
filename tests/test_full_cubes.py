@@ -302,14 +302,32 @@ def test_private_extension_faces(real_content):
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
         name = "private-extension(nat-upper-alexandrov)"
         _, row, _ = next(additional_suppliers(engine, [name]))
-        assert row["baire"] and row["semiregular"]
+        assert row["baire"] and row["semiregular"] and row[COMPACT_OPEN]
         assert not row["d-space"] and not row["well-filtered"] and not row["quasi-sober"]
-        proof = json.loads((directory / "leaves27.json").read_text())
-        changes = proof["changes"].copy()
-        leaves = changes.pop("quasi-sober")
-        for p in ("well-filtered", "quasi-sober"):
-            axes = replay(engine, dict(proof, changes=changes | {p: leaves}))
-            assert len(axes) == 27 and axes[p] and axes["semiregular"] and axes["baire"]
+        for size, coord in ((27, "baire"), (24, COMPACT_OPEN)):
+            proof = json.loads((directory / f"leaves{size}.json").read_text())
+            changes = proof["changes"].copy()
+            leaves = changes.pop("quasi-sober")
+            for p in ("well-filtered", "quasi-sober"):
+                axes = replay(engine, dict(proof, changes=changes | {p: leaves}))
+                assert len(axes) == size and axes[p] and axes["semiregular"] and axes[coord]
+
+
+@pytest.mark.integration
+def test_eighteen_direct_group_triples(real_content):
+    path = Path(__file__).parents[1] / "notes/full-cubes/rows/extension-triples.json"
+    alpha = ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4")
+    size = "cardinality-at-most-2-to-c"
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        rows = list(additional_suppliers(engine, json.loads(path.read_text())))
+        for p, q, others in (
+            ("abelian-homeomorphism-group", size, (*alpha, "countable-dimensional")),
+            ("countable-homeomorphism-group", EULER, (*alpha, size)),
+            ("finitely-many-orbits", EULER, (*alpha, size)),
+        ):
+            for r in others:
+                observed = {(v[p], v[q], v[r]) for _, v, _ in rows if {p, q, r} <= v.keys()}
+                assert observed == set(product((False, True), repeat=3)), (p, q, r)
 
 
 @pytest.mark.integration
@@ -342,12 +360,12 @@ def test_tagged_fan_and_telescope(real_content):
             proof = json.loads((directory / f"rigid{size}.json").read_text())
             axes = replay(engine, proof)
             assert len(axes) == size and axes[group] and axes["alpha-4"]
-        telescope = json.loads((directory / "telescope12.json").read_text())
-        axes = replay(engine, telescope)
-        assert len(axes) == 12 and all(axes[p] for p in (
-            EULER, "pseudocompact", "finitely-generated-homology", "torsion-free-homology",
-            "weakly-locally-simply-connected",
-        ))
+        for filename, coord in (("telescope12.json", "countable-extent"), ("telescope-t0-12.json", "t0")):
+            axes = replay(engine, json.loads((directory / filename).read_text()))
+            assert len(axes) == 12 and all(axes[p] for p in (
+                EULER, "pseudocompact", "finitely-generated-homology", "torsion-free-homology",
+                "weakly-locally-simply-connected", "trivial-first-homology", coord,
+            ))
 
 
 @pytest.mark.integration

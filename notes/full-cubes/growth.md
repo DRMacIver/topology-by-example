@@ -197,8 +197,11 @@ uses a model to choose a large set of coordinates.
   row must pass the singleton test in this larger pool. Without Euler, add
   at most one for the marker. With Euler, restrict to the Euler-zero face.
   Only direct rows with that sign and corrected sums can contribute on this
-  face. Outside the corrected sum laws and the marker the whole face must
-  use direct rows. Otherwise the singleton test on 8,172 signatures and 173
+  face. Outside the sum laws and the marker the whole face must
+  use direct rows. A law usable on just the changed side still requires
+  direct rows on its neutral half. Count the direct inputs with both
+  signs fixed and allow two extra dimensions in this case.
+  Otherwise the singleton test on 8,191 signatures and 173
   columns gives 28, to which we add at most two for the switches.
   This argument applies even with unlimited enumeration.
   The maximum across these cases is 30. The window cone attains it
@@ -996,6 +999,53 @@ generation. The Euler sign is free on this particular face.
 ~~~sh
 uv run pytest -n 0 tests/test_full_cubes.py -k 'tagged_fan or private_extension or sequential_retraction'
 ~~~
+
+### Correcting individual rows and extending rigid spaces
+
+The Euler correction in
+[the marked sum theorem](../../lean/TopologyByExample/Theorems/MarkedEuler.lean)
+only needs to be neutral outside the set of requested changes.
+If a correction summand might have infinitely many orbits, for example,
+we can still use it in a row that asks for infinitely many orbits.
+The search keeps a separate pool for such rows. A supplier must still
+witness each change, the marker must be neutral on all the selected sum
+coordinates, and the restrictions on clopens still apply. The extra
+coordinates cannot be used as free switches. This worked for six
+triples involving finitely many orbits and vanishing Euler characteristic
+before the following direct witnesses became available.
+
+The [extension by an asymmetric suspension](../../content/operators/circle-extension.md)
+embeds any nonempty rigid space in a rigid space of Euler characteristic
+zero. Apply it to the tagged rational fan and to the large rigid ordered
+tree. This gives the required failures of the diagonal properties and
+of the cardinal bound while the homeomorphism group is countable and
+there are infinitely many orbits. For the abelian group triples, take
+the sum of the rigid cardinal tree with a dense point and either the
+tagged rational fan or the rigid Hilbert cube.
+
+The [direct recipes](rows/extension-triples.json) now cover all eight
+rows of each of the following 18 triples. Each line allows any of the
+five diagonal properties or the indicated alternative.
+
+| Group condition | Second property | Alternative to a diagonal property | Children waiting |
+| --- | --- | --- | ---: |
+| Abelian | Cardinality at most $2^{\mathfrak c}$ | Countable-dimensional | 132 |
+| Countable | Vanishing Euler characteristic | Cardinality at most $2^{\mathfrak c}$ | 112 |
+| Finitely many orbits | Vanishing Euler characteristic | Cardinality at most $2^{\mathfrak c}$ | 116 |
+
+The private extension of the upper-set naturals has a
+[compact-open topological group](../../content/theorems/private-extension-rigid-compact-open.md).
+This gives a [24-cube](leaves24.json) with semiregularity and either
+quasi-sobriety or well-filteredness, clearing two triples for 68
+children. The $T_0$ proof for the pseudocompact telescope gives a
+[12-cube](telescope-t0-12.json) containing the five properties needed
+by the 136 pseudocompact children.
+
+Repeating the all-additions pass clears the first gap for 564 children.
+All 1,142 pending children still need work, now on 92 distinct faces.
+The most frequent missing row asks for a pseudocompact semilocally
+contractible space with trivial first homology and infinitely generated
+integral homology. The restricted catalogue maximum is still 30.
 
 ### A consistent obstruction found by growing another family
 

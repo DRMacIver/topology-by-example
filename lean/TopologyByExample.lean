@@ -512,6 +512,8 @@ public import TopologyByExample.Operators.ApexWedgeCover
 public import TopologyByExample.Operators.AssignmentExtensions
 public import TopologyByExample.Operators.BernsteinBouquet
 public import TopologyByExample.Operators.ChoquetTransfers
+public import TopologyByExample.Operators.CircleEuler
+public import TopologyByExample.Operators.CircleExtension
 public import TopologyByExample.Operators.ClosedPointBounds
 public import TopologyByExample.Operators.CocountableCoarsening
 public import TopologyByExample.Operators.CocountableRefinement
@@ -2829,6 +2831,7 @@ public import TopologyByExample.Theorems.PolishSpacesPlaneValues
 public import TopologyByExample.Theorems.PolishSpacesPseudoArcValues
 public import TopologyByExample.Theorems.PreconnectedCover
 public import TopologyByExample.Theorems.PrivateBaire
+public import TopologyByExample.Theorems.PrivateGroup
 public import TopologyByExample.Theorems.PrivateRay
 public import TopologyByExample.Theorems.ProductNonGroup
 public import TopologyByExample.Theorems.PseudoArcExtensionPower

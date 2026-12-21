@@ -9,7 +9,7 @@ public import TopologyByExample.Spaces.SeparableExtension.Algebra
 import all TopologyByExample.Spaces.SeparableExtension.Algebra
 
 /-!
-# Simple connectivity and compact neighbourhoods in the extension
+# Separation, simple connectivity and compact neighbourhoods in the extension
 
 Loops in the strongly connected extension lift to the finer topology.
 For compact neighbourhoods, the added points can all be covered by a
@@ -28,6 +28,28 @@ namespace TopologyByExample.SeparableExtension
 open Point
 
 variable {X : Type} [TopologicalSpace X] (o : X)
+
+/-- Adjoining all extra points extends each original open set. -/
+theorem t0 [T0Space X] (fine : Bool) : T0Space (Point o fine) := by
+  refine (t0Space_iff_inseparable _).mpr fun x y h ↦ ?_
+  have eq (s : Set (Point o fine)) (ho : IsOpen s) :=
+    inseparable_iff_forall_isOpen.mp h s ho
+  cases x with
+  | extra t => exact (show y = extra t from (eq _ (open_extra t)).mp rfl).symm
+  | old x =>
+    cases y with
+    | extra t => exact (eq _ (open_extra t)).mpr rfl
+    | old y =>
+      apply congrArg old
+      apply (t0Space_iff_inseparable X).mp inferInstance
+      refine inseparable_iff_forall_isOpen.mpr fun U hu ↦ ?_
+      let V : Set (Point o fine) := {p | match p with
+        | old a => a ∈ U
+        | extra _ => True}
+      have hv : IsOpen V := by
+        refine ⟨hu, fun _ _ ↦ trivial, fun _ _ _ ↦ ?_⟩
+        exact countable_empty.mono fun _ h ↦ h trivial
+      exact eq V hv
 
 /-- Simple connectivity passes to the strongly connected extension. -/
 theorem simplyConnected (h : SimplyConnectedSpace X) : SimplyConnectedSpace (Point o false) := by

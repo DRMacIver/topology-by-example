@@ -124,6 +124,33 @@ def test_catalogue_bound_counts_markers_seeds_and_direct_only_coordinates():
         Witnesses("ab", [], sums=[s, partial]).catalogue_bound()
 
 
+def test_one_sided_euler_rows_and_direct_face_bound():
+    props = ("a", "b", HFPP, EULER)
+    partial = Sums(Pool("ab", ["001", "100", "010"], marked=True),
+                   ("m", "x", "y"), {"a": True, "b": False}, euler=True,
+                   must_change=frozenset("b"))
+    assert partial.row({"a": False, "b": True, EULER: True}) == {
+        "summands": ["m", "x", "y"], "marked": True, "double": False, "euler_zero": True}
+    assert partial.row({"b": False, EULER: True}) is None
+    assert partial.cube(("a", "b", EULER)) is None
+    # Even if corrections are allowed to change b, an actual supplier
+    # is required. The correction might leave it unchanged.
+    missing = Sums(Pool("ab", ["001", "100"], marked=True),
+                   ("m", "x"), partial.laws, True, partial.must_change)
+    assert missing.row({"b": True, EULER: True}) is None
+    assert Witnesses(props, [], sums=[partial]).catalogue_bound()["upper_dimension"] == 3
+    # Exactly half of the Euler-zero face needs direct witnesses.
+    rows = [{"b": False, **r} for r in assignments(("a", HFPP, EULER))]
+    w = Witnesses(props, enumerate(rows), sums=[partial])
+    assert w.catalogue_bound()["upper_dimension"] == 4
+    assert not w.compressed(props)
+    with frontier(props) as sat:
+        g = Growth(w, sat)
+        assert g.require(g.mask(props)) is None
+    with pytest.raises(ValueError, match="one-sided"):
+        Sums(partial.pool, partial.labels, partial.laws, must_change=frozenset("b"))
+
+
 def test_euler_and_marker_switches_require_correction_suppliers():
     props = ("a", "b", HFPP, EULER)
     corrected = Sums(Pool("a", ["01", "10"], marked=True), ("m", "x"), {"a": True}, euler=True)
