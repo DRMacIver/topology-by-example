@@ -1,0 +1,10 @@
+[
+  {
+    "row": {"alpha-4": true, "contains-beta-nat": true, "pseudoradial": true},
+    "reason": "TBE-OP-11337 asks for this assignment in ZFC. Its catalogue note gives only an informal candidate under CH."
+  },
+  {
+    "row": {"alpha-3": true, "contains-beta-nat": true, "pseudoradial": true},
+    "reason": "A witness would resolve TBE-OP-11337 by Alpha.three_four. The ordinal forest proofs give no diagonalization of convergent sets at infinite labels."
+  }
+]

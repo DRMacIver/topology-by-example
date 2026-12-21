@@ -295,6 +295,19 @@ def test_catalogue_cube_replays(real_content):
         assert axes[COMPACT_OPEN] and axes["cardinality-at-most-2-to-c"] and axes[HFPP]
         assert not axes["has-isolated-point"] and not axes["contains-beta-nat"]
         assert tagged["changes"]["contains-beta-nat"] == "open-extension(tagged-ordinal-chain)"
+        forest = json.loads((directory / "forest27.json").read_text())
+        axes = replay(engine, forest)
+        assert len(axes) == 27 and core <= axes.keys()
+        assert axes["coherent"] and axes["cardinality-at-most-2-to-c"] and axes[HFPP]
+        assert not axes["has-isolated-point"] and not axes["contains-beta-nat"]
+        assert forest["changes"]["contains-beta-nat"] == "open-extension(ordinal-forest-chain)"
+        rigid = json.loads((directory / "forest28.json").read_text())
+        axes = replay(engine, rigid)
+        assert len(axes) == 28 and core <= axes.keys()
+        assert all(axes[p] for p in ("coherent", COMPACT_OPEN, "semilocally-contractible",
+                                     "cardinality-at-most-2-to-c", HFPP))
+        assert not axes["has-isolated-point"] and not axes["contains-beta-nat"]
+        assert rigid["changes"]["contains-beta-nat"] == "open-extension(tagged-ordinal-forest)"
         semilocal = json.loads((directory / "cube28.json").read_text())
         assert replay(engine, semilocal) == neutral | {
             COMPACT_OPEN: True, "semilocally-contractible": True,
@@ -314,6 +327,15 @@ def test_catalogue_cube_replays(real_content):
                 cylinder: ["pseudoradial"], power: ["alpha-3", "countable-dimensional"],
             },
             "covered": 13 * 2**25, "uncovered": 3 * 2**25,
+        }
+        # The forest has no alpha-3 sign. The bouquet forces its failure
+        # independently, and all the remaining neutral signs are checked.
+        tree = rigid["changes"]["contains-beta-nat"]
+        _, more = replay_cover(engine, radial, [cylinder, tree])
+        assert more == {
+            "axis": "contains-beta-nat",
+            "required_changes": {cylinder: ["pseudoradial"], tree: ["alpha-3"]},
+            "covered": 14 * 2**25, "uncovered": 2 * 2**25,
         }
         with pytest.raises(ValueError, match="does not change contains-beta-nat"):
             replay_cover(engine, radial, ["closed-square"])

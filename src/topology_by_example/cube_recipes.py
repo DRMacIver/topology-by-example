@@ -198,12 +198,12 @@ def _replay_sum(engine, certificate, extras):
     costs = {}
     for recipe in extras:
         row = checked_row(recipe)
-        if not laws.keys() <= row.keys():
-            raise ValueError(f"incomplete signs for {recipe}")
         axis = preserve[0]
-        if row[axis] == laws[axis]:
+        if row.get(axis) != (not laws[axis]):
             raise ValueError(f"{recipe} does not change {axis}")
-        costs[recipe] = frozenset(p for p in certificate["changes"] if row[p] != laws[p])
+        # An unknown sign is safe only on the changed side. Include the
+        # ordinary supplier as well, so it forces that sign on the sum.
+        costs[recipe] = frozenset(p for p in certificate["changes"] if row.get(p) != laws[p])
     result = {p: laws[p] for p in certificate["changes"]}
     if marked:
         result[HFPP] = True
@@ -228,10 +228,10 @@ def _upward_count(dimension, costs):
 def replay_cover(engine, certificate, extras):
     """Check the part of the opposite face reached by extra summands.
 
-    Each extra changes the preserved sign. Its other changes are compulsory,
-    and the original singleton suppliers add any further changes. Taking
-    multiple extras cannot reach anything beyond this union. HFPP, when
-    present, remains free by the same marker argument on both faces.
+    Each extra changes the preserved sign. On any axis where it lacks
+    evidence of neutrality, include the ordinary singleton supplier for
+    that change. This counts a certified union even with partial profiles.
+    HFPP remains free by the same marker argument on both faces.
     """
     if not extras or "group_axes" in certificate:
         raise ValueError("expected extra suppliers for a sum certificate")

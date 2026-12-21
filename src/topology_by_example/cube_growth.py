@@ -15,6 +15,9 @@ from itertools import combinations
 import json
 from random import Random
 
+from pysat.card import CardEnc
+from pysat.solvers import Solver
+
 from .finite_sums import HFPP
 from .full_cubes import Pool
 
@@ -216,6 +219,10 @@ class Growth:
         self.waiting = {}
         self.stack = [[0, self.universe]]
         self.suspended = []
+        self.thirds = {}
+        self.implications = []
+        self.cap = len(self.props)
+        self.bound_budget = 0
         self.steps = 0
         self.best = 0
         for name, axes in witnesses.seeds.items():
@@ -298,6 +305,10 @@ class Growth:
         for b in _bits(mask):
             if conflict := self.edges[b] & mask:
                 return b | (conflict & -conflict)
+        if self.thirds:
+            for a, b in combinations(_bits(mask), 2):
+                if conflict := self.thirds.get(a | b, 0) & mask:
+                    return a | b | (conflict & -conflict)
         for cut in (self.other, self.parked, self.gaps):
             if block := next((c for c in cut if mask & c == c), None):
                 return block
@@ -341,9 +352,105 @@ class Growth:
                 choices &= conflicts[bit]
             yield group
 
+    def _triples(self):
+        """Propagate the four rows of each constructed pair in the unconditional theory.
+
+        A forced sign forbids the opposite sign. Store the signed premises and two
+        bit sets of forbidden conclusions. Every triple has three witnessed pairs
+        and is indexed from all three sides, though only one proof is needed.
+        """
+        var = self.sat.theory.var
+        bits = {var[p]: b for p, b in self.bit.items()}
+        adjacent = dict.fromkeys(bits.values(), 0)
+        for m in self.valid:
+            if m.bit_count() == 2:
+                a, b = _bits(m)
+                adjacent[a] |= b
+                adjacent[b] |= a
+        with Solver(name="g4", bootstrap_with=self.sat.theory.zfc_clauses) as sat:
+            for i, j in combinations(sorted(bits), 2):
+                a, b = bits[i], bits[j]
+                if not adjacent[a] & b:
+                    continue
+                left = adjacent[a] & adjacent[b] & ~self.thirds.get(a | b, 0)
+                for x, y in ((i, j), (i, -j), (-i, j), (-i, -j)):
+                    if not left:
+                        break
+                    ok, forced = sat.propagate(assumptions=[x, y])
+                    if not ok:
+                        raise ValueError("a constructed pair contradicts the theory")
+                    yes = no = 0
+                    for z in forced:
+                        c = bits.get(abs(z), 0)
+                        if not left & c:
+                            continue
+                        left ^= c
+                        if z > 0:
+                            no |= c
+                        else:
+                            yes |= c
+                        self.thirds[a | c] = self.thirds.get(a | c, 0) | b
+                        self.thirds[b | c] = self.thirds.get(b | c, 0) | a
+                    if yes or no:
+                        self.thirds[a | b] = self.thirds.get(a | b, 0) | yes | no
+                        self.implications.append([x, y, yes, no])
+
+    def strengthen(self, conflicts):
+        """Tighten the root bound using only negative decisions on occupied classes.
+
+        No model is read. A satisfiable or interrupted call leaves the last
+        proved bound in force. A deferral or missing witness never yields a clause.
+        """
+        if conflicts <= 0:
+            raise ValueError("expected a positive conflict budget")
+        if conflicts <= self.bound_budget:
+            return
+        if not self.bound_budget:
+            self._triples()
+            for mask in self.valid:
+                if mask.bit_count() >= 3 and self._forbidden_thirds(mask) & mask:
+                    raise ValueError("a triple contradicts a construction")
+        ids = {b: self.sat.theory.var[p] for p, b in self.bit.items()}
+        groups = list(self._partition())
+        start = self.sat.theory.nvars + 1
+        flags = list(range(start, start + len(groups)))
+        with Solver(name="g4") as sat:
+            for flag, group in zip(flags, groups, strict=True):
+                sat.add_clause([-flag, *(ids[b] for b in _bits(group))])
+            for cut in self.cuts:
+                sat.add_clause([-ids[b] for b in _bits(cut)])
+            for x, y, yes, no in self.implications:
+                for b in _bits(yes | no):
+                    sat.add_clause([-abs(x), -abs(y), -ids[b]])
+            self.cap = min(self.cap, len(flags))
+            top = start + len(flags)
+            while self.cap > self.best.bit_count():
+                # An extension of this size must occupy at least this many
+                # disjoint classes. Activate just the current threshold.
+                enc = CardEnc.atleast(flags, self.cap, top_id=top)
+                top = enc.nv + 1
+                for clause in enc.clauses:
+                    sat.add_clause([*clause, -top])
+                sat.conf_budget(conflicts)
+                if sat.solve_limited(assumptions=[top]) is not False:
+                    break
+                self.cap -= 1
+        self.bound_budget = conflicts
+
+    def _forbidden_thirds(self, mask):
+        excluded = 0
+        if self.thirds:
+            for a, b in combinations(_bits(mask), 2):
+                excluded |= self.thirds.get(a | b, 0)
+        return excluded
+
     def candidates(self, mask, remaining, *, working=False):
         """Recompute E(C) against the current theory, including learned cores."""
         remaining &= self.universe ^ mask
+        excluded = self._forbidden_thirds(mask)
+        if excluded & mask:
+            return None
+        remaining &= ~excluded
         for b in _bits(mask):
             if self.edges[b] & mask:
                 return None
@@ -358,7 +465,7 @@ class Growth:
         return remaining
 
     def _bound(self, mask, tail, groups):
-        return mask.bit_count() + sum(bool(g & tail) for g in groups)
+        return min(self.cap, mask.bit_count() + sum(bool(g & tail) for g in groups))
 
     def advance(self, steps):
         """Visit up to 'steps' improving children, retaining untried siblings.
@@ -383,7 +490,7 @@ class Growth:
             block = self.require(child)
             if block is None:
                 self.stack.append([child, tail ^ bit])
-            elif block not in self.cuts:
+            elif block in self.gaps or block in self.parked:
                 self.suspended.append([child, tail ^ bit, block])
 
     def report(self):
@@ -426,6 +533,7 @@ class Growth:
             "properties": len(self.props), "steps": self.steps, "lower": lower,
             "axes": self.names(self.best), "certificate": self.valid[self.best],
             "rigorous_upper": rigorous, "working_upper": working,
+            "propagated_triples": sum((yes | no).bit_count() for _, _, yes, no in self.implications),
             "untried_prefixes": len(self.stack), "learned": len(self.learned),
             "pairs": dict(pairs),
             "gaps": [{"axes": self.names(mask), "branches": count, **self.gaps[mask]}
@@ -433,13 +541,14 @@ class Growth:
         }
 
     def _key(self):
-        return sha256(repr((2, self.w.fingerprint(), self.sat.regimes, self.parked,
+        return sha256(repr((3, self.w.fingerprint(), self.sat.regimes, self.parked,
                             self.limit, self.samples)).encode()).hexdigest()
 
     def save(self, path):
         """Atomic local checkpoint. The evidence and queues have the same input key."""
         data = {k: getattr(self, k) for k in ("steps", "best", "stack", "suspended", "learned",
-                                             "valid", "gaps", "waiting")}
+                                             "valid", "gaps", "waiting", "cap", "bound_budget",
+                                             "thirds", "implications")}
         tmp = path.with_suffix(path.suffix + ".tmp")
         tmp.write_text(json.dumps({"inputs": self._key(), "order": self.props, **data}) + "\n")
         tmp.replace(path)
@@ -449,9 +558,9 @@ class Growth:
         state = json.loads(path.read_text())
         if state["inputs"] != self._key():
             return False
-        for k in ("steps", "best", "stack", "suspended"):
+        for k in ("steps", "best", "stack", "suspended", "cap", "bound_budget", "implications"):
             setattr(self, k, state[k])
-        for k in ("learned", "valid", "gaps", "waiting"):
+        for k in ("learned", "valid", "gaps", "waiting", "thirds"):
             setattr(self, k, {int(i): v for i, v in state[k].items()})
         self.cuts.update(self.learned)
         for cut in self.learned:

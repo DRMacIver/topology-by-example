@@ -69,6 +69,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sum-bounds", action="store_true", help="only bound the supplier pools")
     parser.add_argument("--catalogue-bound", action="store_true", help="also bound mixed row witnesses")
+    parser.add_argument("--triple-bound", type=int, metavar="CONFLICTS",
+                        help="propagate witnessed pairs and cap decisions at this many conflicts each")
     parser.add_argument("--within", nargs="+", help="restrict the property universe")
     parser.add_argument("--first", nargs="+", default=[], help="order branches without requiring axes")
     parser.add_argument("--seed", type=Path, action="append", default=[], help="extra cube to replay")
@@ -87,7 +89,7 @@ def main():
     with OperatorEngine(c, theory) as engine:
         if args.sum_bounds:
             if (args.within or args.first or args.seed or args.supplier or args.defer or args.state
-                    or args.catalogue_bound):
+                    or args.catalogue_bound or args.triple_bound is not None):
                 parser.error("the supplier bound is always over all coordinates")
             print(json.dumps({"sum_bounds": sum_bounds(engine)}, indent=2))
             return
@@ -110,6 +112,8 @@ def main():
         resumed = bool(args.state and args.state.exists() and search.resume(args.state))
         if not resumed:
             search.pairs()
+        if args.triple_bound is not None:
+            search.strengthen(args.triple_bound)
         search.advance(args.steps)
         if args.state:
             search.save(args.state)
