@@ -1,0 +1,11 @@
+problem_id: TBE-OP-11687
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ConvexSigmaExtension.op11687
+points: 20
+notes: >-
+  Take the product of the long ray with the convex space of interval-valued functions on ω₁ that take their minimum outside a countable set. The latter is a continuous image of the product of the interval with the Σ-product. The full product contains a closed copy of ω₁ × (ω₁ + 1), which obstructs normality.

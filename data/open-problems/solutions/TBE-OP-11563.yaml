@@ -1,0 +1,11 @@
+problem_id: TBE-OP-11563
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SolenoidCompactOpen.op11563
+points: 10
+notes: >-
+  Use the product of the dyadic solenoid with the real line. Connected compact strips control the inverse images of compact sets under nearby homeomorphisms, giving continuity of inversion. Paths are nonconstant but do not join every pair, ruling out double transitivity. Reflections supply nontrivial stabilizers and translations have infinite order.

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11619
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+points: 120
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FinitePseudoArcPowers.op11619
+notes: >-
+  The square of the pseudo-arc has dimension greater than one and satisfies the weak infinite-dimensionality condition.
+  Retraction onto the first two coordinates transfers the fixed-point property
+  from the countable power.

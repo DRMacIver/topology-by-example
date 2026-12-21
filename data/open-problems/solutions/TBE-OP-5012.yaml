@@ -1,12 +1,25 @@
 problem_id: TBE-OP-5012
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsSouslin.tbe_op_5012"
-forcing_declaration: "TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under binary-souslin-tree (witnessed by `compact-suslin-interval`)."
-points: 30
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsSouslin.tbe_op_5012"
+    forcing_declaration: "TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under binary-souslin-tree (witnessed by `compact-suslin-interval`)."
+    points: 30
+  - resolution: equivalent
+    equivalent_to: TBE-OP-0399
+    negated: true
+    date: "2026-12-21"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.PerfectNormalityReductions.op5012
+    points: 30
+    notes: >-
+      A perfectly normal T₀ space is Hausdorff, so the witnesses are precisely the counterexamples to the universal metrizability assertion. The prior consistency awards agree under negation. The ZFC question remains open.

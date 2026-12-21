@@ -1,7 +1,8 @@
 /-
 Copyright (c) 2026 David R. MacIver, Evgenii Pavlov, Lucas Wiman. All rights reserved.
+Copyright (c) 2026 Deklan Webster. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver, Evgenii Pavlov, Lucas Wiman
+Authors: David R. MacIver, Evgenii Pavlov, Lucas Wiman, Deklan Webster
 -/
 module
 
@@ -1317,6 +1318,12 @@ theorem solution :
     PolishSpacesRowMUA3x033ContractibleAndNotFixedPointPropertyAndCompact :=
   ⟨KinSpace, inferInstance, kinSpace_compact, kinSpace_completelyMetrizable,
     kinSpace_contractible, kinSpace_not_fixedPointProperty, kinSpace_separable⟩
+
+/- Codex (OpenAI's AI model) added the following theorem under the direction of Deklan Webster. -/
+/-- Kinoshita's witness can be taken inside Euclidean three-space. -/
+theorem exists_subspace :
+    ∃ S : Set (ℝ × ℝ × ℝ), CompactSpace S ∧ ContractibleSpace S ∧ ¬FixedPointProperty S :=
+  ⟨kinSet, kinSpace_compact, kinSpace_contractible, kinSpace_not_fixedPointProperty⟩
 
 end
 

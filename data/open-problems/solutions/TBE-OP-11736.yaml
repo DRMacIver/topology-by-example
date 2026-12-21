@@ -1,0 +1,11 @@
+problem_id: TBE-OP-11736
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+points: 10
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OrdinalTailExamples.op11736
+notes: >-
+  Attach a countable power of the left-ray ordinal space to the product of the comb with the real line. The tail obstructs weak local compactness, and the core obstructs local connectedness.

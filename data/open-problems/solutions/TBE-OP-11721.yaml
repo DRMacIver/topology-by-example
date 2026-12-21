@@ -1,0 +1,11 @@
+problem_id: TBE-OP-11721
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+points: 20
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OrdinalTailExamples.op11721
+notes: >-
+  Attach a countable power of the left-ray ordinal space to the lexicographic square. The tail obstructs weak local compactness, and the square obstructs path connectedness.

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11717
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CofiniteOrdinalLayer.neighbourhoods"
+points: 30
+notes: >-
+  Extend the first uncountable ordinal by a real cofinite layer. This preserves
+  countable compactness and weak local compactness. The ordinal is closed, so sigma
+  compactness still fails. The layer supplies separability and local path
+  connectedness.

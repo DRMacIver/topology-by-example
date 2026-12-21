@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11628
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+points: 120
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BairePseudoArc.proved
+notes: >-
+  Take the product of Baire space and the pseudo-arc. Disjoint open refinements
+  on the base preserve the dimension bound of the compact fibre. Any translation
+  taking a point to a different point of its fibre would give a fixed-point-free
+  self-map of the pseudo-arc, so there is no compatible group structure.

@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11695
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+points: 20
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LongRayPowerLexicographicSquare.op11695
+notes: >-
+  The normal example from TBE-OP-5216 is also regular. The countable power
+  of the long ray prevents weak local compactness, and the lexicographic
+  square prevents path connectedness.

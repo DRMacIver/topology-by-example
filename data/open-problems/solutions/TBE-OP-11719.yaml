@@ -1,0 +1,11 @@
+problem_id: TBE-OP-11719
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ConvexSigmaExtension.op11719
+points: 20
+notes: >-
+  Interval-valued functions on ω₁ taking their minimum outside a countable set form a convex continuous image of the product of the interval with the Σ-product. A closed copy of ω₁ + 1 rules out first countability. A compact neighbourhood of zero would contain the indicator of the complement of a nonempty finite set, which lies outside the space.

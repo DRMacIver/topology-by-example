@@ -1,0 +1,13 @@
+problem_id: TBE-OP-8801
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RefinedDenseSets.op8801
+points: 10
+notes: >-
+  The refined real line is hereditarily separable and countable dense
+  homogeneous. Its failure of sequentiality excludes the Fréchet–Urysohn
+  property.
