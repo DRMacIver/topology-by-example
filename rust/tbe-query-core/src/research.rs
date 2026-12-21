@@ -437,6 +437,9 @@ fn propagate_single_space_bits_uncached(
     axioms: &HashSet<String>,
     active_mask: Option<u64>,
 ) -> bool {
+    if has_contradiction(pos, neg) {
+        return false;
+    }
     let num_props = kb.kb.properties.len();
     let mut work_lits: Vec<usize> = Vec::with_capacity(64);
     let mut work_conds: Vec<usize> = Vec::new();
@@ -595,56 +598,100 @@ fn propagate_single_space_bits_uncached(
         }
     }
 
-    let mut head_l = 0usize;
-    let mut head_c = 0usize;
-    while head_l < work_lits.len() || head_c < work_conds.len() {
-        while head_l < work_lits.len() {
-            let lit = work_lits[head_l];
-            head_l += 1;
-            // Implied conditions
-            for &ci in &kb.cond_by_lit[lit] {
-                if ci < 64 && (*conds & (1u64 << ci)) == 0 {
-                    *conds |= 1u64 << ci;
-                    work_conds.push(ci);
-                }
-            }
-            for &forced in &kb.binary_zfc_edges[lit] {
-                let fpi = forced >> 1;
-                if (forced & 1) != 0 {
-                    if has_bit(neg, fpi) {
-                        return false;
-                    }
-                    if set_bit(pos, fpi) {
-                        work_lits.push(forced);
-                    }
-                } else {
-                    if has_bit(pos, fpi) {
-                        return false;
-                    }
-                    if set_bit(neg, fpi) {
-                        work_lits.push(forced);
-                    }
-                }
-            }
-            for &cidx in &kb.non_binary_imp_by_falsified_lit[lit] {
-                if !check_imp(cidx, pos, neg, conds, &mut work_lits) {
-                    return false;
-                }
-            }
-        }
-        while head_c < work_conds.len() {
-            let ci = work_conds[head_c];
-            head_c += 1;
-            if let Some(imps) = kb.imp_by_cond.get(ci) {
-                for &cidx in imps {
-                    if !check_imp(cidx, pos, neg, conds, &mut work_lits) {
-                        return false;
-                    }
-                }
-            }
-        }
+    thread_local! {
+        static PROP_FALSE_COUNTS: std::cell::RefCell<(Vec<u16>, Vec<usize>)> =
+            const { std::cell::RefCell::new((Vec::new(), Vec::new())) };
     }
-    !has_contradiction(pos, neg)
+
+    PROP_FALSE_COUNTS.with(|cell| {
+        struct Reset<'a> {
+            counts: &'a mut Vec<u16>,
+            dirty: &'a mut Vec<usize>,
+        }
+        impl Drop for Reset<'_> {
+            fn drop(&mut self) {
+                for &idx in self.dirty.iter() {
+                    self.counts[idx] = 0;
+                }
+                self.dirty.clear();
+            }
+        }
+        let mut scratch = cell.borrow_mut();
+        let (counts, dirty) = &mut *scratch;
+        let num_imps = kb.compiled_implications.len();
+        if counts.len() < num_imps {
+            counts.resize(num_imps, 0);
+        }
+        let guard = Reset { counts, dirty };
+        let lens = &kb.compiled_imp_distinct_len;
+
+        let mut head_l = 0usize;
+        let mut head_c = 0usize;
+        while head_l < work_lits.len() || head_c < work_conds.len() {
+            while head_l < work_lits.len() {
+                let lit = work_lits[head_l];
+                head_l += 1;
+                // Implied conditions
+                for &ci in &kb.cond_by_lit[lit] {
+                    if ci < 64 && (*conds & (1u64 << ci)) == 0 {
+                        *conds |= 1u64 << ci;
+                        work_conds.push(ci);
+                    }
+                }
+                for &forced in &kb.binary_zfc_edges[lit] {
+                    let fpi = forced >> 1;
+                    if (forced & 1) != 0 {
+                        if has_bit(neg, fpi) {
+                            return false;
+                        }
+                        if set_bit(pos, fpi) {
+                            work_lits.push(forced);
+                        }
+                    } else {
+                        if has_bit(pos, fpi) {
+                            return false;
+                        }
+                        if set_bit(neg, fpi) {
+                            work_lits.push(forced);
+                        }
+                    }
+                }
+                for &cidx in &kb.non_binary_imp_by_falsified_lit[lit] {
+                    let fc = guard.counts[cidx];
+                    if fc == 0 {
+                        guard.dirty.push(cidx);
+                    }
+                    let nfc = fc + 1;
+                    guard.counts[cidx] = nfc;
+                    if nfc + 1 >= lens[cidx]
+                        && !check_imp(cidx, pos, neg, conds, &mut work_lits)
+                    {
+                        return false;
+                    }
+                }
+            }
+            while head_c < work_conds.len() {
+                let ci = work_conds[head_c];
+                head_c += 1;
+                if let Some(imps) = kb.imp_by_cond.get(ci) {
+                    for &cidx in imps {
+                        let fc = guard.counts[cidx];
+                        if fc == 0 {
+                            guard.dirty.push(cidx);
+                        }
+                        let nfc = fc + 1;
+                        guard.counts[cidx] = nfc;
+                        if nfc + 1 >= lens[cidx]
+                            && !check_imp(cidx, pos, neg, conds, &mut work_lits)
+                        {
+                            return false;
+                        }
+                    }
+                }
+            }
+        }
+        !has_contradiction(pos, neg)
+    })
 }
 
 /// Incrementally propagate starting from already-seeded `work_lits` (plus any newly implied

@@ -1,15 +1,20 @@
 """Use existentially specified spaces as arguments of checked study constructions."""
 
 from dataclasses import replace
+import functools
 from pathlib import Path
 import re
 
 from .content import Space, SpaceCondition, Value, _OverlayRowCache, evaluate, expr_str, parse_expr
 
+_SOLUTION_ID_RE = re.compile(r"solution\((tbe-op-[0-9]{4,})\)")
+_WS_RE = re.compile(r"\s+")
 
+
+@functools.lru_cache(maxsize=4096)
 def solution_id(recipe: str) -> str | None:
     """Return the ID only when the entire recipe is a single existence proof."""
-    match = re.fullmatch(r"solution\((tbe-op-[0-9]{4,})\)", recipe)
+    match = _SOLUTION_ID_RE.fullmatch(recipe)
     if match:
         return match[1].upper()
     if recipe.startswith("solution("):
@@ -17,6 +22,7 @@ def solution_id(recipe: str) -> str | None:
     return None
 
 
+@functools.lru_cache(maxsize=8192)
 def solution_ids(recipe: str) -> tuple[str, ...]:
     """Collect the distinct proof leaves, checking their syntax before use."""
     if "solution" not in recipe:
@@ -25,7 +31,7 @@ def solution_ids(recipe: str) -> tuple[str, ...]:
         expr = parse_expr(recipe)
     except (ValueError, IndexError) as exc:
         raise ValueError(f"invalid solution recipe: {recipe}") from exc
-    if expr_str(expr).replace(" ", "") != re.sub(r"\s+", "", recipe):
+    if expr_str(expr).replace(" ", "") != _WS_RE.sub("", recipe):
         raise ValueError(f"invalid solution recipe: {recipe}")
 
     def leaves(e):

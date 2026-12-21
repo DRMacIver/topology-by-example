@@ -15,8 +15,6 @@ use tbe_kernels::htmlscan::{vouch_block, Region, VouchedBlock};
 
 use crate::{Host, RenderError};
 
-type TemplateSig = Vec<(String, u64, u128)>;
-
 fn scan_templates(root: &Path, cur: &Path, out: &mut Vec<(String, PathBuf, u64, u128)>) {
     let Ok(rd) = std::fs::read_dir(cur) else { return };
     for entry in rd.flatten() {
@@ -183,26 +181,56 @@ pub fn escape(s: &str) -> String {
 /// The environment for the templates in `dir` (reusing the pre-parsed template cache when
 /// `dir`'s files have not changed).
 pub fn environment(dir: PathBuf) -> Environment<'static> {
-    static CACHE: OnceLock<Mutex<FxHashMap<PathBuf, (TemplateSig, Environment<'static>)>>> =
-        OnceLock::new();
-    let mut files = Vec::new();
-    scan_templates(&dir, &dir, &mut files);
-    files.sort_by(|a, b| a.0.cmp(&b.0));
-    let sig: TemplateSig = files.iter().map(|(n, _, sz, mt)| (n.clone(), *sz, *mt)).collect();
+    struct CachedEnv {
+        dir_mtime: u128,
+        files: Vec<(PathBuf, u64, u128)>,
+        env: Environment<'static>,
+    }
+    static CACHE: OnceLock<Mutex<FxHashMap<PathBuf, CachedEnv>>> = OnceLock::new();
+    let dir_mtime = std::fs::metadata(&dir)
+        .ok()
+        .and_then(|m| m.modified().ok())
+        .and_then(|t| t.duration_since(UNIX_EPOCH).ok())
+        .map_or(0, |d| d.as_nanos());
     let cache = CACHE.get_or_init(|| Mutex::new(FxHashMap::default()));
     if let Ok(guard) = cache.lock() {
-        if let Some((cached_sig, cached_env)) = guard.get(&dir) {
-            if *cached_sig == sig {
-                return cached_env.clone();
+        if let Some(entry) = guard.get(&dir) {
+            if entry.dir_mtime == dir_mtime
+                && entry.files.iter().all(|(p, sz, mt)| {
+                    std::fs::metadata(p).ok().is_some_and(|m| {
+                        m.len() == *sz
+                            && m.modified()
+                                .ok()
+                                .and_then(|t| t.duration_since(UNIX_EPOCH).ok())
+                                .map_or(0, |d| d.as_nanos())
+                                == *mt
+                    })
+                })
+            {
+                return entry.env.clone();
             }
         }
     }
+    let mut files = Vec::new();
+    scan_templates(&dir, &dir, &mut files);
+    files.sort_by(|a, b| a.0.cmp(&b.0));
     let env = build_base_environment(dir.clone(), &files);
+    let cached_files: Vec<(PathBuf, u64, u128)> = files
+        .into_iter()
+        .map(|(_, p, sz, mt)| (p, sz, mt))
+        .collect();
     if let Ok(mut guard) = cache.lock() {
         if guard.len() > 16 {
             guard.clear();
         }
-        guard.insert(dir, (sig, env.clone()));
+        guard.insert(
+            dir,
+            CachedEnv {
+                dir_mtime,
+                files: cached_files,
+                env: env.clone(),
+            },
+        );
     }
     env
 }

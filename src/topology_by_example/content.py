@@ -3747,26 +3747,6 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
             axioms = memo["axioms", given] = tuple(sorted(axiom_closure(c, given)))
     else:
         axioms = ()
-    role_of = {subject: "_r"}
-    subj_of = {"_r": subject}
-    arg_roles: list[str] = []
-    for i, a in enumerate(args):
-        tag = role_of.get(a.subject)
-        if tag is None:
-            tag = f"_a{i}"
-            role_of[a.subject] = tag
-            subj_of[tag] = a.subject
-        arg_roles.append(tag)
-    facts: dict[tuple[str, str], Derivation] = {
-        (role_of.get(s, s), p): d for (s, p), d in own.items()
-    }
-    # the arguments' rows are facts too, where the space's own facts do not say otherwise: the
-    # Rust kernel reads them from the rows (unless an argument is the subject itself)
-    rows_apart = NATIVE_PROPAGATION and "_r" not in arg_roles
-    if not rows_apart:
-        for a, tag in zip(args, arg_roles):
-            for p, d in a.derivations.items():
-                facts.setdefault((tag, p), d)
     if c._char_by_space is None:
         cbs: dict[str, list[str]] = {}
         for t in c.theorems.values():
@@ -3776,69 +3756,130 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
         c._char_by_space = {sid: tuple(tids) for sid, tids in cbs.items()}
     excluded = c._char_by_space.get(subject, ()) if induced else ()
     est_r, est_r_key = _established(c, subject, memo)
-    if operator is not None:
-        est_by_role: dict[str, dict[str, str]] = {"_r": est_r}
-        est_keys = {"_r": est_r_key}
-        for a, tag in zip(args, arg_roles):
-            if tag not in est_by_role:
-                est_by_role[tag], est_keys[tag] = _established(c, a.subject, memo)
-        est_args_key = tuple([est_keys[tag] for tag in arg_roles])
-    else:
-        est_by_role = {"_r": est_r}
-        est_args_key = ()
-    cache_key = (
-        len(c.theorems), len(c.properties), axioms, operator, tuple(arg_roles),
-        est_r_key, est_args_key, induced, excluded,
-    )
-    if NATIVE_PROPAGATION:
-        groundings = c._combine_cache.get("groundings")
-        if groundings is None:
-            groundings = c._combine_cache["groundings"] = {}
-        # one grounding serves every subject of a kind (operator, roles of the arguments); what
-        # the axioms, the side conditions and the subject change is which of its conditional
-        # clauses are there (``present``)
-        kind = cache_key[:2] + (operator, cache_key[4], induced)
-        entry = groundings.pop(kind, None)
-        if entry is None:
-            if len(groundings) >= _GROUNDINGS_KEPT:
-                del groundings[next(iter(groundings))]  # the least recently used
-            table, prop_index = _theory_table(c, induced)
-            roles = ("_r", *dict.fromkeys(r for r in arg_roles if r != "_r"))
-            role_index = {r: i for i, r in enumerate(roles)}
-            grounding = table.ground(operator, [role_index[r] for r in arg_roles], len(roles), induced)
-            entry = (grounding, roles, role_index, prop_index, table, {})
-        groundings[kind] = entry
-        grounding, roles, role_index, prop_index, table, presents = entry
-        present_key = (axioms, est_r_key, est_args_key, excluded)
-        present = presents.get(present_key)
-        if present is None:
-            established = [
-                None if (est := est_by_role.get(r)) is None else {cid: STATUS_RANK[st] for cid, st in est.items()}
-                for r in roles
-            ]
-            present = presents[present_key] = table.present(grounding, list(axioms), established,
-                                                            _COPY_SUFFIX_RE.sub("", subject))
-        arg_rows = None
-        if rows_apart and args:
-            # (a row the kernel derived from this table is read from the kernel's result)
-            arg_rows = list({
-                tag: (role_index[tag],
-                      native[1] if (native := a.__dict__.get("_native")) is not None and native[3] is table
-                      else a.derivations)
-                for a, tag in zip(args, arg_roles)}.values())
-            if defer and not facts and LAZY_ROWS and not any(type(x[1]) is dict for x in arg_rows):
-                return (subject, grounding, [subj_of[r] for r in roles], arg_rows, present, None, prop_index,
-                        table, {})
-            if defer and LAZY_ROWS and ROW_FACTS and not any(type(x[1]) is dict for x in arg_rows):
+    if not args:
+        arg_roles_t: tuple[str, ...] = ()
+        est_args_key: tuple = ()
+        if NATIVE_PROPAGATION:
+            groundings = c._combine_cache.get("groundings")
+            if groundings is None:
+                groundings = c._combine_cache["groundings"] = {}
+            kind = (len(c.theorems), len(c.properties), operator, (), induced)
+            entry = groundings.get(kind)
+            if entry is None:
+                if len(groundings) >= _GROUNDINGS_KEPT:
+                    del groundings[next(iter(groundings))]
+                table, prop_index = _theory_table(c, induced)
+                roles = ("_r",)
+                role_index = {"_r": 0}
+                grounding = table.ground(operator, [], 1, induced)
+                entry = (grounding, roles, role_index, prop_index, table, {})
+                groundings[kind] = entry
+            grounding, roles, role_index, prop_index, table, presents = entry
+            present_key = (axioms, est_r_key, (), excluded)
+            present = presents.get(present_key)
+            if present is None:
+                established = [{cid: STATUS_RANK[st] for cid, st in est_r.items()}]
+                present = presents[present_key] = table.present(grounding, list(axioms), established,
+                                                                _COPY_SUFFIX_RE.sub("", subject))
+            facts = {("_r" if s == subject else s, p): d for (s, p), d in own.items()} if own else {}
+            if defer and LAZY_ROWS and ROW_FACTS:
                 lists, derivations = _fact_lists(facts, role_index, prop_index)
-                return (subject, grounding, [subj_of[r] for r in roles], arg_rows, present, lists, prop_index,
-                        table, derivations)
-        elif defer and not args and LAZY_ROWS and ROW_FACTS:
-            lists, derivations = _fact_lists(facts, role_index, prop_index)
-            return (subject, grounding, [subj_of[r] for r in roles], [], present, lists, prop_index, table,
-                    derivations)
-        return _combine_native(subject, facts, subj_of, grounding, roles, role_index, prop_index, present,
-                               arg_rows=arg_rows, table=table)
+                return (subject, grounding, [subject], [], present, lists, prop_index, table, derivations)
+            return _combine_native(subject, facts, {"_r": subject}, grounding, roles, role_index, prop_index, present,
+                                   arg_rows=None, table=table)
+        role_of = {subject: "_r"}
+        subj_of = {"_r": subject}
+        arg_roles: list[str] = []
+        facts = {("_r" if s == subject else s, p): d for (s, p), d in own.items()} if own else {}
+        est_by_role = {"_r": est_r}
+        cache_key = (
+            len(c.theorems), len(c.properties), axioms, operator, (),
+            est_r_key, (), induced, excluded,
+        )
+    else:
+        role_of = {subject: "_r"}
+        subj_of = {"_r": subject}
+        arg_roles = []
+        for i, a in enumerate(args):
+            asubj = a.subject
+            tag = role_of.get(asubj)
+            if tag is None:
+                tag = f"_a{i}"
+                role_of[asubj] = tag
+                subj_of[tag] = asubj
+            arg_roles.append(tag)
+        arg_roles_t = tuple(arg_roles)
+        rows_apart = NATIVE_PROPAGATION and "_r" not in arg_roles_t
+        if own:
+            facts = {(role_of.get(s, s), p): d for (s, p), d in own.items()}
+        else:
+            facts = {}
+        if not rows_apart:
+            for a, tag in zip(args, arg_roles):
+                for p, d in a.derivations.items():
+                    facts.setdefault((tag, p), d)
+        if operator is not None:
+            est_by_role = {"_r": est_r}
+            est_keys = {"_r": est_r_key}
+            for a, tag in zip(args, arg_roles):
+                if tag not in est_by_role:
+                    est_by_role[tag], est_keys[tag] = _established(c, a.subject, memo)
+            est_args_key = tuple([est_keys[tag] for tag in arg_roles])
+        else:
+            est_by_role = {"_r": est_r}
+            est_args_key = ()
+        if NATIVE_PROPAGATION:
+            groundings = c._combine_cache.get("groundings")
+            if groundings is None:
+                groundings = c._combine_cache["groundings"] = {}
+            kind = (len(c.theorems), len(c.properties), operator, arg_roles_t, induced)
+            entry = groundings.get(kind)
+            if entry is None:
+                if len(groundings) >= _GROUNDINGS_KEPT:
+                    del groundings[next(iter(groundings))]
+                table, prop_index = _theory_table(c, induced)
+                roles = ("_r", *dict.fromkeys(r for r in arg_roles if r != "_r"))
+                role_index = {r: i for i, r in enumerate(roles)}
+                grounding = table.ground(operator, [role_index[r] for r in arg_roles], len(roles), induced)
+                entry = (grounding, roles, role_index, prop_index, table, {})
+                groundings[kind] = entry
+            grounding, roles, role_index, prop_index, table, presents = entry
+            present_key = (axioms, est_r_key, est_args_key, excluded)
+            present = presents.get(present_key)
+            if present is None:
+                established = [
+                    None if (est := est_by_role.get(r)) is None else {cid: STATUS_RANK[st] for cid, st in est.items()}
+                    for r in roles
+                ]
+                present = presents[present_key] = table.present(grounding, list(axioms), established,
+                                                                _COPY_SUFFIX_RE.sub("", subject))
+            arg_rows = None
+            if rows_apart:
+                seen_tags: dict[str, tuple[int, Any]] = {}
+                all_native = True
+                for a, tag in zip(args, arg_roles):
+                    if tag not in seen_tags:
+                        native = a.__dict__.get("_native")
+                        if native is not None and native[3] is table:
+                            seen_tags[tag] = (role_index[tag], native[1])
+                        else:
+                            all_native = False
+                            seen_tags[tag] = (role_index[tag], a.derivations)
+                arg_rows = list(seen_tags.values())
+                if defer and LAZY_ROWS and all_native:
+                    if not facts:
+                        return (subject, grounding, [subj_of[r] for r in roles], arg_rows, present, None, prop_index,
+                                table, {})
+                    if ROW_FACTS:
+                        lists, derivations = _fact_lists(facts, role_index, prop_index)
+                        return (subject, grounding, [subj_of[r] for r in roles], arg_rows, present, lists, prop_index,
+                                table, derivations)
+            return _combine_native(subject, facts, subj_of, grounding, roles, role_index, prop_index, present,
+                                   arg_rows=arg_rows, table=table)
+        cache_key = (
+            len(c.theorems), len(c.properties), axioms, operator, arg_roles_t,
+            est_r_key, est_args_key, induced, excluded,
+        )
     cache_key += ("python",)
     entry = c._combine_cache.get(cache_key)
     if entry is None:

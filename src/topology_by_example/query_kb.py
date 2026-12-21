@@ -1003,10 +1003,12 @@ def _make_mod_resolver():
     def resolve(text: str, extra: tuple[str, ...] = ()) -> list[str]:
         if not text and not extra:
             return []
-        if (not extra or not any(extra)) and fast_plain:
-            hit = fast_plain[0].get(text)
-            if hit is not None:
-                return hit
+        if fast_plain:
+            if not extra or not any(extra):
+                hit = fast_plain[0].get(text)
+                if hit is not None:
+                    return hit
+            return state[0][0](text, extra)
         return _init()[0](text, extra)
 
     return resolve, _LazyDeclModules(_init)

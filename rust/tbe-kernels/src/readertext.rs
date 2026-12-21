@@ -222,19 +222,37 @@ fn is_ascii_word_non_dot(b: u8) -> bool {
 }
 
 #[inline]
-fn seg_has_any_trigger_or_non_ascii(tb: &[u8]) -> bool {
+fn seg_has_any_trigger_or_non_ascii(tb: &[u8], has_non_ascii_names: bool) -> bool {
     let len = tb.len();
     let mut prev = 0u8;
     let mut i = 0;
     while i < len {
         let b = tb[i];
-        if b >= 0x80
-            || (prev.is_ascii_lowercase() && b.is_ascii_uppercase())
+        if b >= 0x80 {
+            if has_non_ascii_names
+                || (b == 0xC3
+                    && i + 5 <= len
+                    && tb[i + 1] == 0x97
+                    && tb[i + 2] == 0xE2
+                    && tb[i + 3] == 0x82
+                    && tb[i + 4] == 0x97)
+            {
+                return true;
+            }
+            prev = 0;
+            i += 1;
+            continue;
+        }
+        if (prev.is_ascii_lowercase() && b.is_ascii_uppercase())
             || (prev.is_ascii_uppercase() && b.is_ascii_digit())
             || (b == b'.'
                 && is_ascii_word_non_dot(prev)
                 && i + 1 < len
-                && (tb[i + 1] >= 0x80 || is_ascii_word_non_dot(tb[i + 1])))
+                && (if has_non_ascii_names {
+                    tb[i + 1] >= 0x80 || is_ascii_word_non_dot(tb[i + 1])
+                } else {
+                    is_ascii_word_non_dot(tb[i + 1])
+                }))
         {
             return true;
         }
@@ -269,7 +287,7 @@ fn scan_segment(
         }
         return;
     }
-    if all_triggered && !seg_has_any_trigger_or_non_ascii(tb) {
+    if all_triggered && !seg_has_any_trigger_or_non_ascii(tb, has_non_ascii_names) {
         return;
     }
     let mut i = 0;

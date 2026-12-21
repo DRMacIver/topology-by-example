@@ -2572,7 +2572,13 @@ pub fn load_solutions_dir<'py>(
     let mut out = Vec::with_capacity(processed.len());
     let mut interned: rustc_hash::FxHashMap<String, Py<PyString>> = rustc_hash::FxHashMap::default();
     let mut keys = rustc_hash::FxHashMap::default();
+    let empty_str = PyString::intern(py, "").unbind();
+    let py_true = pyo3::types::PyBool::new(py, true).to_owned().into_any().unbind();
+    let py_false = pyo3::types::PyBool::new(py, false).to_owned().into_any().unbind();
     let intern = |py: Python<'py>, map: &mut rustc_hash::FxHashMap<String, Py<PyString>>, s: &str| -> Py<PyString> {
+        if s.is_empty() {
+            return empty_str.clone_ref(py);
+        }
         if let Some(existing) = map.get(s) {
             return existing.clone_ref(py);
         }
@@ -2581,6 +2587,13 @@ pub fn load_solutions_dir<'py>(
             map.insert(s.to_string(), pystr.clone_ref(py));
         }
         pystr
+    };
+    let str_or_empty = |py: Python<'py>, s: &str| -> Py<PyAny> {
+        if s.is_empty() {
+            empty_str.clone_ref(py).into_any()
+        } else {
+            PyString::new(py, s).into_any().unbind()
+        }
     };
 
     for (e, parsed) in &processed {
@@ -2595,18 +2608,18 @@ pub fn load_solutions_dir<'py>(
                     intern(py, &mut interned, &r.resolution).into_any(),
                     intern(py, &mut interned, &r.date).into_any(),
                     intern(py, &mut interned, &r.contributor).into_any(),
-                    PyString::new(py, &r.lean_declaration).into_any().unbind(),
+                    str_or_empty(py, &r.lean_declaration),
                     intern(py, &mut interned, &r.github).into_any(),
                     intern(py, &mut interned, &r.agent).into_any(),
                     intern(py, &mut interned, &r.model).into_any(),
-                    PyString::new(py, &r.forcing_declaration).into_any().unbind(),
-                    PyString::new(py, &r.pr_url).into_any().unbind(),
-                    PyString::new(py, &r.notes).into_any().unbind(),
-                    r.points_waived.into_pyobject(py)?.to_owned().into_any().unbind(),
+                    str_or_empty(py, &r.forcing_declaration),
+                    str_or_empty(py, &r.pr_url),
+                    str_or_empty(py, &r.notes),
+                    if r.points_waived { py_true.clone_ref(py) } else { py_false.clone_ref(py) },
                     r.points.into_pyobject(py)?.into_any().unbind(),
                     intern(py, &mut interned, &r.side).into_any(),
-                    PyString::new(py, &r.equivalent_to).into_any().unbind(),
-                    r.negated.into_pyobject(py)?.to_owned().into_any().unbind(),
+                    str_or_empty(py, &r.equivalent_to),
+                    if r.negated { py_true.clone_ref(py) } else { py_false.clone_ref(py) },
                 ];
                 list.push(PyTuple::new(py, elems)?.into_any().unbind());
             }

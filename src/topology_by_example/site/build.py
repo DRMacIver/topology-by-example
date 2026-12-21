@@ -579,7 +579,7 @@ def load_sources() -> Sources:
 CITATION_GROUPS = ("space", "theorem", "other")
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class Citation:
     """A place on the site whose prose links to a record: ``href`` (from the site root, with the
     anchor of the proof or result where there is one) and the reader-facing ``label``."""
@@ -2246,6 +2246,7 @@ class Site:
                     text_i, path_i = bodies[idx]
                     keys_by_obj[(id(text_i), id(path_i))] = val
                 fallback_links = self.renderer.content_links
+                citations = self._citations
                 for make, text, path, own in self._citing_places(only=keys_by_obj):
                     keys = keys_by_obj[(id(text), id(path))]
                     if keys is not None:
@@ -2255,10 +2256,13 @@ class Site:
                                 continue
                             if place is None:
                                 place = make()
-                            seen = listed.setdefault(key, set())
-                            if place not in seen:
+                            seen = listed.get(key)
+                            if seen is None:
+                                listed[key] = {place}
+                                citations[key] = [place]
+                            elif place not in seen:
                                 seen.add(place)
-                                self._citations.setdefault(key, []).append(place)
+                                citations[key].append(place)
                         continue
                     place = None
                     for rel in fallback_links(text, path):
@@ -2273,10 +2277,13 @@ class Site:
                             continue
                         if place is None:
                             place = make()
-                        seen = listed.setdefault(key, set())
-                        if place not in seen:
+                        seen = listed.get(key)
+                        if seen is None:
+                            listed[key] = {place}
+                            citations[key] = [place]
+                        elif place not in seen:
                             seen.add(place)
-                            self._citations.setdefault(key, []).append(place)
+                            citations[key].append(place)
                 return
         content_links = self._body_links()
         for make, text, path, own in self._citing_places():
@@ -3978,24 +3985,29 @@ class Site:
 
         seen_uses: dict[tuple[str, str], set[tuple[Markup, str]]] = {}
 
+        lazy_decl = self.lean_decl if isinstance(self.lean_decl, _LazyDeclMap) else None
+        pred_phrase = self._predicate_phrase
+        lean_target = self._lean_target
+        decl_uses = self.decl_uses
+        lean_links = self.lean_links
+
         def add(key, target, label: Markup, href: str) -> None:
             if target is None:
                 return
-            self.lean_links[key] = target
+            lean_links[key] = target
             pair = (label, href)
             seen = seen_uses.get(target)
             if seen is None:
-                seen = seen_uses[target] = {pair}
-                self.decl_uses[target] = [pair]
+                seen_uses[target] = {pair}
+                decl_uses[target] = [pair]
             elif pair not in seen:
                 seen.add(pair)
-                self.decl_uses[target].append(pair)
+                decl_uses[target].append(pair)
 
-        lazy_decl = self.lean_decl if isinstance(self.lean_decl, _LazyDeclMap) else None
         for tid, t in c.theorems.items():
             if t.status == "lean":
-                add(("theorem", tid), self._lean_target(t.lean, ("theorem", tid), f"theorem {tid}"),
-                    Markup(f"Theorem: {self.name('theorem', tid)}"), self.href("theorem", tid))
+                add(("theorem", tid), lean_target(t.lean, ("theorem", tid), f"theorem {tid}"),
+                    Markup(f"Theorem: {self.name('theorem', tid)}"), f"theorems/{tid}.html")
         for sid, sp in c.spaces.items():
             if sp.lean:
                 typ, mod = sp.lean.get("type"), sp.lean.get("module")
@@ -4006,32 +4018,33 @@ class Site:
                 elif mod in self.lean_module:
                     target = (self.lean_module[mod].page, "")
                 else:
-                    target = self._lean_target(None, ("space", sid), f"space {sid}")
+                    target = lean_target(None, ("space", sid), f"space {sid}")
                 add(("space", sid), target, Markup(f"Space: {self.name('space', sid)}"), self.href("space", sid))
-            sp_subj = None
+            sp_subj_esc = None
             sp_prop_prefix = None
             for pid, v in sp.values.items():
                 if v.value == "independent":
                     for k, cs in enumerate(v.cases, start=1):
                         if cs.status == "lean":
-                            if sp_subj is None:
-                                sp_subj = self.space_subject(sid, initial=True)
+                            if sp_subj_esc is None:
+                                sp_subj_esc = escape(self.space_subject(sid, initial=True))
                                 sp_prop_prefix = (f"{self.href('space', sid)}-p-" if sp.family is not None
                                                   else f"{self.href('space', sid)}#p-")
                             key = f"{sid}/{pid}/{k}"
-                            pred = self.predicate(pid, cs.value, subject=sp_subj)
+                            pred = f"{sp_subj_esc} {pred_phrase(pid, cs.value, None, 'singular', True)}"
                             axs = ", ".join(str(self.axiom_literal_markup(a)) for a in cs.axioms)
-                            add(("case", key), self._lean_target(cs.lean, ("case", key), f"spaces/{sid}/{pid} case {k}"),
-                                Markup(f"{escape(pred)} (assuming {axs})"),
+                            add(("case", key), lean_target(cs.lean, ("case", key), f"spaces/{sid}/{pid} case {k}"),
+                                Markup(f"{pred} (assuming {axs})"),
                                 f"{sp_prop_prefix}{pid}")
                 elif v.status == "lean":
-                    if sp_subj is None:
-                        sp_subj = self.space_subject(sid, initial=True)
+                    if sp_subj_esc is None:
+                        sp_subj_esc = escape(self.space_subject(sid, initial=True))
                         sp_prop_prefix = (f"{self.href('space', sid)}-p-" if sp.family is not None
                                           else f"{self.href('space', sid)}#p-")
+                    phrase = pred_phrase(pid, v.bool_value is not False, None, "singular", True)
                     add(("value", f"{sid}/{pid}"),
-                        self._lean_target(v.lean, ("value", f"{sid}/{pid}"), f"spaces/{sid}/{pid}"),
-                        self.predicate(pid, v.bool_value is not False, subject=sp_subj),
+                        lean_target(v.lean, ("value", f"{sid}/{pid}"), f"spaces/{sid}/{pid}"),
+                        Markup(f"{sp_subj_esc} {phrase}"),
                         f"{sp_prop_prefix}{pid}")
             for r in sp.results.values():
                 if r.status == "lean":
@@ -5530,12 +5543,22 @@ class Site:
         """How a space like another differs from it, from :meth:`similar_spaces`."""
         if not diff:
             return Markup("the same value of every property in the table")
+        cache = self.__dict__.get("_diff_html_cache")
+        if cache is None:
+            cache = self.__dict__["_diff_html_cache"] = {}
+        key = (tuple(diff), root)
+        hit = cache.get(key)
+        if hit is not None:
+            return hit
         if all(v in ("true", "false") for _, v in diff):
-            return Markup("the same except that it {}").format(
+            res = Markup("the same except that it {}").format(
                 self.predicates([self._item("property", p, v == "true") for p, v in diff], root=root))
-        return Markup("the same except in {}").format(
-            _and_list([self.link("property", p, root, text=self.renderer.inline(self.prop_phrase(p), f"property {p}"))
-                       for p, _ in diff]))
+        else:
+            res = Markup("the same except in {}").format(
+                _and_list([self.link("property", p, root, text=self.renderer.inline(self.prop_phrase(p), f"property {p}"))
+                           for p, _ in diff]))
+        cache[key] = res
+        return res
 
     def property_examples(self, pid: str, value: bool) -> tuple[list[Cell], int]:
         """A few listed spaces with this value of a main property, those whose page proves it

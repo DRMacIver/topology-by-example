@@ -348,6 +348,94 @@ fn simulate_consequences(
             .iter()
             .map(|&(pi, pos)| Lit::from_signed(pi, !pos))
             .collect();
+        // Lazily populate a 128-model ZFC bank once per `KbIndex` so pure-ZFC exclusion queries
+        // skip >99% of open problems in O(1) bitwise ANDs without calling SAT!
+        let bank_opt = if axioms.is_empty() && kb.unresolved_profile_problems.len() >= 32 {
+            let bank = kb.zfc_impact_models.get_or_init(|| {
+                let mut zfc_sat = kb.zfc_implication_sat.clone();
+                let mut mpos = vec![[0u64; 2]; num_props];
+                let mut mneg = vec![[0u64; 2]; num_props];
+                let mut filled = [0u64; 2];
+                let mut slot = 0usize;
+                for &(_, _, ref p_lits) in &kb.unresolved_profile_problems {
+                    if slot >= 128 {
+                        break;
+                    }
+                    let mut a0 = filled[0];
+                    let mut a1 = filled[1];
+                    for &lit in p_lits {
+                        let v = lit.var();
+                        if lit.is_pos() {
+                            a0 &= mpos[v][0];
+                            a1 &= mpos[v][1];
+                        } else {
+                            a0 &= mneg[v][0];
+                            a1 &= mneg[v][1];
+                        }
+                        if (a0 | a1) == 0 {
+                            break;
+                        }
+                    }
+                    if (a0 | a1) != 0 {
+                        continue;
+                    }
+                    if matches!(zfc_sat.solve(p_lits), SolveResult::Sat) {
+                        let w = slot / 64;
+                        let bit = 1u64 << (slot % 64);
+                        slot += 1;
+                        filled[w] |= bit;
+                        for v in 0..num_props {
+                            match zfc_sat.model_value(v) {
+                                Some(true) => mpos[v][w] |= bit,
+                                Some(false) => mneg[v][w] |= bit,
+                                None => {}
+                            }
+                        }
+                    }
+                }
+                let mut problem_sat_mask = Vec::with_capacity(kb.unresolved_profile_problems.len());
+                for &(_, _, ref p_lits) in &kb.unresolved_profile_problems {
+                    let mut a0 = filled[0];
+                    let mut a1 = filled[1];
+                    for &lit in p_lits {
+                        let v = lit.var();
+                        if lit.is_pos() {
+                            a0 &= mpos[v][0];
+                            a1 &= mpos[v][1];
+                        } else {
+                            a0 &= mneg[v][0];
+                            a1 &= mneg[v][1];
+                        }
+                        if (a0 | a1) == 0 {
+                            break;
+                        }
+                    }
+                    problem_sat_mask.push([a0, a1]);
+                }
+                crate::kb::ZfcImpactModels {
+                    model_pos: mpos,
+                    model_neg: mneg,
+                    problem_sat_mask,
+                }
+            });
+            let mut e0 = 0u64;
+            let mut e1 = 0u64;
+            for &lit in &excl {
+                let v = lit.var();
+                if v < num_props {
+                    if lit.is_pos() {
+                        e0 |= bank.model_pos[v][0];
+                        e1 |= bank.model_pos[v][1];
+                    } else {
+                        e0 |= bank.model_neg[v][0];
+                        e1 |= bank.model_neg[v][1];
+                    }
+                }
+            }
+            Some((bank, e0, e1))
+        } else {
+            None
+        };
         sat.add_clause(excl);
         // Remember up to 64 recent SAT models in transposed u64 bitsets: checking whether ANY
         // of the 64 models satisfies an open problem's literals is a ~3ns bitwise AND loop.
@@ -358,6 +446,12 @@ fn simulate_consequences(
         for (k, &(p_idx, _, ref p_lits)) in kb.unresolved_profile_problems.iter().enumerate() {
             if k % 64 == 0 && deadline.is_expired() {
                 break;
+            }
+            if let Some((bank, e0, e1)) = bank_opt {
+                let pm = bank.problem_sat_mask[k];
+                if ((e0 & pm[0]) | (e1 & pm[1])) != 0 {
+                    continue;
+                }
             }
             if all_models_mask != 0 {
                 let mut alive = all_models_mask;

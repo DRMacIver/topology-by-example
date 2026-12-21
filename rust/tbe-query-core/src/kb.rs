@@ -753,6 +753,14 @@ pub struct CompiledConstrCardLaw {
     pub guards: Vec<(Option<usize>, usize, bool)>,
 }
 
+/// Lazily computed bank of up to 128 diverse ZFC SAT models used by `impact::simulate_consequences`
+/// to filter out open problems that remain satisfiable under an added exclusion clause in O(1) bit ops.
+pub struct ZfcImpactModels {
+    pub model_pos: Vec<[u64; 2]>,
+    pub model_neg: Vec<[u64; 2]>,
+    pub problem_sat_mask: Vec<[u64; 2]>,
+}
+
 /// Fast indexed view over a `KnowledgeBase`.
 #[derive(Clone)]
 pub struct KbIndex {
@@ -794,6 +802,8 @@ pub struct KbIndex {
     pub binary_zfc_edges: Vec<Vec<usize>>,
     /// Subset of `imp_by_falsified_lit` excluding clauses already handled by `binary_zfc_edges`.
     pub non_binary_imp_by_falsified_lit: Vec<Vec<usize>>,
+    /// Distinct literal count for each clause in `compiled_implications` (used by false-count unit propagation).
+    pub compiled_imp_distinct_len: Vec<u16>,
     /// Trigger index: `imp_by_cond[ci]` lists indices into `compiled_implications` guarded by condition `ci`.
     pub imp_by_cond: Vec<Vec<usize>>,
     /// Indices into `compiled_implications` with `clause.len() <= 1`.
@@ -847,6 +857,8 @@ pub struct KbIndex {
     /// Pre-closed candidate extensions `(extra_lits, closed_axioms, large_cardinal)` for single axioms
     /// and consistency regimes, sorted in canonical sweep priority order.
     pub precomputed_extensions: Vec<(Vec<String>, std::collections::HashSet<String>, bool)>,
+    /// Lazily populated bank of diverse ZFC models for fast `impact::simulate_consequences`.
+    pub zfc_impact_models: std::sync::Arc<std::sync::OnceLock<ZfcImpactModels>>,
 }
 
 pub fn parse_transfer_role(role: &str) -> Option<u8> {
@@ -1186,12 +1198,20 @@ impl KbIndex {
         let mut imp_by_falsified_lit = vec![Vec::new(); num_props * 2];
         let mut binary_zfc_edges = vec![Vec::new(); num_props * 2];
         let mut non_binary_imp_by_falsified_lit = vec![Vec::new(); num_props * 2];
+        let mut compiled_imp_distinct_len = vec![0u16; compiled_implications.len()];
         let mut imp_by_cond = vec![Vec::new(); kb.conditions.len()];
         let mut unit_implications = Vec::new();
         for (cidx, cimp) in compiled_implications.iter().enumerate() {
             if cimp.clause.len() <= 1 {
                 unit_implications.push(cidx);
             }
+            let mut distinct = 0u16;
+            for (i, &lit) in cimp.clause.iter().enumerate() {
+                if !cimp.clause[..i].contains(&lit) {
+                    distinct = distinct.saturating_add(1);
+                }
+            }
+            compiled_imp_distinct_len[cidx] = distinct;
             let is_binary_zfc = cimp.axioms.is_empty()
                 && !cimp.has_conditions
                 && cimp.clause.len() == 2
@@ -1227,6 +1247,18 @@ impl KbIndex {
             if edges.len() > 1 {
                 edges.sort_unstable();
                 edges.dedup();
+            }
+        }
+        for list in &mut non_binary_imp_by_falsified_lit {
+            if list.len() > 1 {
+                list.sort_unstable();
+                list.dedup();
+            }
+        }
+        for list in &mut imp_by_cond {
+            if list.len() > 1 {
+                list.sort_unstable();
+                list.dedup();
             }
         }
 
@@ -1847,6 +1879,7 @@ impl KbIndex {
             imp_by_falsified_lit,
             binary_zfc_edges,
             non_binary_imp_by_falsified_lit,
+            compiled_imp_distinct_len,
             imp_by_cond,
             unit_implications,
             cond_by_lit,
@@ -1878,6 +1911,7 @@ impl KbIndex {
             compiled_rel_card_laws,
             compiled_constr_card_laws,
             precomputed_extensions: Vec::new(),
+            zfc_impact_models: std::sync::Arc::new(std::sync::OnceLock::new()),
         };
         // Precompute closed axiom sets for all single certified-consistent axiom literals and
         // recorded joint-consistency regimes once so `candidate_extensions` never repeats `close_axioms`.

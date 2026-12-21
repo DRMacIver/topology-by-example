@@ -270,7 +270,11 @@ class Module:
     @property
     def page(self) -> str:
         """The page's path relative to the site root."""
-        return "lean/" + "/".join(self.name.split(".")[1:]) + ".html"
+        d = self.__dict__
+        p = d.get("_page")
+        if p is None:
+            p = d["_page"] = "lean/" + "/".join(self.name.split(".")[1:]) + ".html"
+        return p
 
     @property
     def raw_page(self) -> str | None:

@@ -167,6 +167,51 @@ pub struct CatalogueSite {
     pub highlighter: Option<SharedHighlighter>,
 }
 
+#[inline]
+fn contains_ascii_ci(haystack: &str, needle_lower: &str) -> bool {
+    let h = haystack.as_bytes();
+    let n = needle_lower.as_bytes();
+    if n.is_empty() {
+        return true;
+    }
+    if n.len() > h.len() {
+        return false;
+    }
+    let first = n[0];
+    let limit = h.len() - n.len();
+    let mut i = 0;
+    while i <= limit {
+        if h[i].to_ascii_lowercase() == first {
+            let mut k = 1;
+            while k < n.len() && h[i + k].to_ascii_lowercase() == n[k] {
+                k += 1;
+            }
+            if k == n.len() {
+                return true;
+            }
+        }
+        i += 1;
+    }
+    false
+}
+
+#[inline]
+fn write_escaped_ascii_lower(out: &mut String, s: &str) {
+    if s.is_ascii() {
+        let mut buf = [0u8; 32];
+        if s.len() <= buf.len() {
+            for (i, &b) in s.as_bytes().iter().enumerate() {
+                buf[i] = b.to_ascii_lowercase();
+            }
+            // SAFETY: input is ASCII, lowercase ASCII is valid UTF-8
+            let low = unsafe { std::str::from_utf8_unchecked(&buf[..s.len()]) };
+            write_escaped(out, low);
+            return;
+        }
+    }
+    write_escaped(out, &s.to_lowercase());
+}
+
 fn format_commas(out: &mut String, n: i64) {
     if n < 0 {
         out.push('-');
@@ -288,11 +333,9 @@ impl CatalogueSite {
                 Cow::Borrowed(p.literature_search.as_str()),
             ),
             "frontier-mined" => {
-                let loc_low = loc.to_lowercase();
-                let title_low = p.title.to_lowercase();
-                let method: Cow<'a, str> = if loc_low.contains("compact hausdorff") || title_low.contains("compact hausdorff") {
+                let method: Cow<'a, str> = if contains_ascii_ci(loc, "compact hausdorff") || contains_ascii_ci(&p.title, "compact hausdorff") {
                     Cow::Borrowed("Generated automatically by Topology by Example\u{2019}s sparse-study frontier analyzer on the Compact Hausdorff monograph: this property combination is a minimal unresolved witness candidate under the standing precondition of compact Hausdorff spaces.")
-                } else if loc_low.contains("study") || loc_low.contains("boundary") || loc_low.contains("tuple") || loc_low.contains("frontier") {
+                } else if contains_ascii_ci(loc, "study") || contains_ascii_ci(loc, "boundary") || contains_ascii_ci(loc, "tuple") || contains_ascii_ci(loc, "frontier") {
                     if p.standing_assumptions.is_empty() {
                         Cow::Borrowed("Generated automatically by Topology by Example\u{2019}s systematic frontier enumeration: this statement captures a minimal unresolved property combination that is neither realized by any verified example in our library nor ruled out by any verified implication theorem.")
                     } else {
@@ -301,9 +344,9 @@ impl CatalogueSite {
                             p.standing_assumptions.join("; ")
                         ))
                     }
-                } else if loc_low.contains("sharpness") || loc_low.contains("redundant") || title_low.contains("sharp") {
+                } else if contains_ascii_ci(loc, "sharpness") || contains_ascii_ci(loc, "redundant") || contains_ascii_ci(&p.title, "sharp") {
                     Cow::Borrowed("Generated automatically by Topology by Example\u{2019}s theorem-sharpness miner (tools/sharpness.py), which drops individual hypotheses from Lean-verified implication theorems and searches for minimal counterexamples or missing theorems.")
-                } else if loc_low.contains("transfer") || loc_low.contains("operator") || loc_low.contains("conjecture") {
+                } else if contains_ascii_ci(loc, "transfer") || contains_ascii_ci(loc, "operator") || contains_ascii_ci(loc, "conjecture") {
                     Cow::Borrowed("Generated automatically by Topology by Example\u{2019}s conjecture miner (tools/mine_conjectures.py), which tests candidate operator-transfer and implication statements against all verified spaces in the repository.")
                 } else {
                     Cow::Borrowed("Generated automatically by Topology by Example\u{2019}s dataset frontier pipeline from minimal unresolved property combinations and conjecture mining over the Lean-verified space × property matrix.")
@@ -498,7 +541,7 @@ impl CatalogueSite {
     ) -> Result<(String, usize, Vec<Region>), RenderError> {
         clear_skip_math();
         let p = &self.problems[idx];
-        let (mut out, body_start) = take_body_buffer(8192, nav, &self.site_title);
+        let (mut out, body_start) = take_body_buffer(18432, nav, &self.site_title);
         let mut regions = Vec::with_capacity(10);
 
         let is_solved = p.state == "solved" || p.state == "merged";
@@ -573,7 +616,7 @@ impl CatalogueSite {
         out.push_str("\">");
         write_escaped(&mut out, status_label);
         out.push_str("</span>\n    <span class=\"op-pill op-pill-tier op-tier-");
-        write_escaped(&mut out, &p.tier.to_lowercase());
+        write_escaped_ascii_lower(&mut out, &p.tier);
         out.push_str("\">Importance ");
         write_escaped(&mut out, &p.tier);
         out.push_str("</span>\n    <span class=\"op-pill\">Difficulty ");
