@@ -246,6 +246,42 @@ def test_catalogue_cube_replays(real_content):
     directory = Path(__file__).parents[1] / "notes/full-cubes"
     operators = {"sum", "product", "open-extension", "closed-extension", "countable-power"}
     with OperatorEngine(real_content, extract_theory_cnf(real_content), only=operators) as engine:
+        for separation in ("well-filtered", "quasi-sober"):
+            proof = json.loads((directory / f"graph-{separation}9.json").read_text())
+            axes = replay(engine, proof)
+            assert len(axes) == 9 and proof["changes"]["k2-space"] == "fortissimo-graph"
+            assert all(axes[p] for p in ("k2-space", "locally-connected", "pseudoradial",
+                                         "semiregular", separation))
+        triple = {"base": "antipodal-sign-triples", "changes": {
+            "pseudoradial": "reals-continuum-power-times-sphere",
+            "semilocally-contractible": "countable-power-figure-eight",
+            "h-space": "alexandroff-duplicate-odd-even",
+        }}
+        assert replay(engine, triple) == {
+            "pseudoradial": True, "semilocally-contractible": True, "h-space": False,
+        }
+        ray = json.loads((directory / "closed-ray25.json").read_text())
+        axes = replay(engine, ray)
+        assert len(axes) == 25 and ray["changes"]["semilocally-contractible"] == "closed-long-ray"
+        assert all(axes[p] for p in ("cozero-complemented", FG, "locally-connected",
+                                     "semilocally-contractible", "t-d"))
+        interval = json.loads((directory / "interval-tip26.json").read_text())
+        extension = replay(engine, interval)
+        assert len(extension) == 26 and extension["countable-pi-character"]
+        assert interval["changes"]["semilocally-contractible"] == "long-ray-interval-tip"
+        assert all(extension[p] for p in ("cozero-complemented", FG, "locally-connected",
+                                          "semilocally-contractible", "t-d"))
+        graph = json.loads((directory / "prefix-graph10.json").read_text())
+        signs = replay(engine, graph)
+        assert len(signs) == 10 and not signs["has-isolated-point"]
+        assert all(signs[p] for p in ("k2-space", "locally-connected", "pseudoradial",
+                                      "semiregular", "t0", "density-at-most-c"))
+        assert graph["changes"]["k2-space"] == "product(fortissimo-graph,binary-prefix)"
+        presentation = json.loads((directory / "presentation8.json").read_text())
+        signs = replay(engine, presentation)
+        torsion = "torsion-free-fundamental-group"
+        assert len(signs) == 8 and presentation["changes"][torsion] == "pseudocompact-presentation"
+        assert all(signs[p] for p in (torsion, "trivial-first-homology", "strongly-zero-dimensional"))
         for name in ("cube24", "ray24"):
             certificate = json.loads((directory / f"{name}.json").read_text())
             neutral = replay(engine, certificate)

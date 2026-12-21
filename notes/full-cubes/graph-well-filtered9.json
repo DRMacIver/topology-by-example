@@ -1,0 +1,13 @@
+{
+  "marker": "circle-cross-real-projective-plane-oscillating-wedge",
+  "changes": {
+    "alpha-1": "countable-bouquet-of-circles",
+    "k2-space": "fortissimo-graph",
+    "locally-connected": "alexandroff-square",
+    "open-path-components": "bernstein-connected-set",
+    "pseudoradial": "open-extension(chain-gated-continuum)",
+    "semiregular": "antipodal-sign-triples",
+    "t0": "countable-power-indiscrete-pair",
+    "well-filtered": "binary-prefix"
+  }
+}

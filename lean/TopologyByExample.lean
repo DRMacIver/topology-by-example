@@ -1028,6 +1028,7 @@ public import TopologyByExample.Spaces.ForkPower
 public import TopologyByExample.Spaces.ForkTips
 public import TopologyByExample.Spaces.ForkTools
 public import TopologyByExample.Spaces.FortPlank
+public import TopologyByExample.Spaces.FortissimoGraph
 public import TopologyByExample.Spaces.FortissimoProduct
 public import TopologyByExample.Spaces.FortissimoSierpinski
 public import TopologyByExample.Spaces.FortissimoSquare
@@ -1292,6 +1293,7 @@ public import TopologyByExample.Theorems.CompactRemainders
 public import TopologyByExample.Theorems.PseudoradialKC
 public import TopologyByExample.Theorems.CompactlyGeneratedAlephOne
 public import TopologyByExample.Theorems.SemiHausdorffOrbits
+public import TopologyByExample.Theorems.SemilocalProducts
 public import TopologyByExample.Theorems.CountableBoxes
 public import TopologyByExample.Theorems.OrbitCcc
 public import TopologyByExample.Theorems.CozeroProducts
@@ -3099,6 +3101,7 @@ public import TopologyByExample.Theorems.InseparableStabilizers
 public import TopologyByExample.Theorems.IrregularLatticeLayers
 public import TopologyByExample.Theorems.IsolatedComponent
 public import TopologyByExample.Theorems.IsolatedHSpace
+public import TopologyByExample.Theorems.IsolatedUnit
 public import TopologyByExample.Theorems.IsolatedInjectivePaths
 public import TopologyByExample.Theorems.K2Patch
 public import TopologyByExample.Theorems.K2Products
