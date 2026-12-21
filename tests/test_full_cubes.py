@@ -460,7 +460,10 @@ def test_dyadic_signed_faces(real_content):
             "has-isolated-point", "k2-space", "meta-lindelof", "radial", "weakly-lindelof",
             "countable-extent", "quasi-sober", "well-filtered", "alpha-1", "alpha-1-5",
             "alpha-2", "alpha-3", "alpha-4"),
-        "step-dyadic-tip": ("countably-metacompact", "finite-dimensional", "finitely-many-orbits"),
+        "step-dyadic-tip": ("countably-metacompact", "finite-dimensional", "finitely-many-orbits",
+                             "locally-connected"),
+        "step-dyadic-blocks": ("countably-metacompact", "finite-dimensional", "locally-connected",
+                                "k2-space", "radial", "countable-dimensional"),
         "eventual-dyadic-labels": ("pseudocompact", "semilocally-contractible",
                                    "weakly-locally-simply-connected", "limit-point-compact"),
         "numbered-dyadic-labels": ("baire", COMPACT_OPEN, "finite-dimensional",
@@ -722,8 +725,23 @@ def test_step_function_torsion_faces(real_content):
         assert row[FG] and row["torsion-free-homology"] and row["trivial-first-homology"]
     assert step["coherent"] and step["quasi-sober"] and step["well-filtered"]
     assert step["metrizable"] and step["homogeneous"] and step["locally-contractible"]
-    assert tip["connected"] and tip["finite-dimensional"]
+    assert tip["connected"] and tip["finite-dimensional"] and tip["locally-connected"]
     assert marked[COMPACT_OPEN] and marked["finite-dimensional"]
+
+
+@pytest.mark.integration
+def test_path_block_extensions(real_content):
+    names = ("step-induced-blocks", "step-dyadic-blocks")
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        induced, dyadic = (r for _, r, _ in additional_suppliers(engine, names))
+    for row in (induced, dyadic):
+        assert row["aspherical"] and row["locally-connected"] and row["connected"]
+        assert row["frechet-urysohn"] and row["radial"] and row["k2-space"]
+        assert row["finite-dimensional"] and row["countably-metacompact"]
+        assert row["finitely-generated-fundamental-group"]
+        assert row["torsion-free-homology"] and row["trivial-first-homology"]
+    assert not induced["torsion-free-fundamental-group"] and induced[FG]
+    assert dyadic["torsion-free-fundamental-group"] and not dyadic[FG]
 
 
 @pytest.mark.integration
