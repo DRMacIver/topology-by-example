@@ -765,7 +765,7 @@ def test_marked_euler_count(real_content):
         assert inputs == 37 and 4 * count_cnf(terms, 0) == 2**33
         joint["suppliers"].remove("product(private-extension(dyadic-circle-chain),indiscrete-pair)")
         terms, inputs = replay_euler_matrix(engine, joint)
-        assert inputs == 36 and 4 * count_cnf(terms, 0) == 6_708_789_312
+        assert inputs == 36 and 4 * count_cnf(terms, 0) == 6_708_920_320
 
 
 @pytest.mark.integration

@@ -1809,7 +1809,8 @@ we can sometimes use a chain of projective plane orders or a product
 using the circle tower. The count at that point was **6,708,789,280**
 assignments on the fixed projection. With the additional weak local
 simple connectivity signs, replaying the same family without the
-dyadic chain gives **6,708,789,312**. This counts each assignment once,
+dyadic chain gave **6,708,789,312**. Adding the local properties of
+the tower raises this to **6,708,920,320**. This counts each assignment once,
 even if several constructions work.
 
 ~~~sh
