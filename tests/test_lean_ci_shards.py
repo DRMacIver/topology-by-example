@@ -159,13 +159,19 @@ def test_live_rebalance_deterministic_and_balances_heterogeneous_vms(tmp_path: P
     assert p1["rebalanced"] is True
     assert p1["waves"][0] == init_plan["waves"][0]
 
-    # A fast VM is assigned the barrier-free HS silo after Wave 0 (smart-rank picks the slowest
-    # VM that still finishes safely before waves end, keeping the absolute fastest VM(s) in waves).
+    # Smart-rank assigns the barrier-free HS silo after Wave 0 to the slowest available VM that
+    # still finishes safely before the remaining waves end, keeping the fastest VM(s) in waves.
     assert p1["silo"] is not None
     silo_w = p1["silo"]["worker"]
+    silo_workers = {s["worker"] for s in p1["silos"]}
     assert p1["silo"]["shard_id"] == f"silo-{silo_w}"
     assert p1["silo"]["modules"] >= 80
-    assert p1["worker_speeds"][silo_w] <= 1.10
+    rem_wave_wall = sum(
+        max(p1["shards"][sid]["est_wall_s"] for sid in wave) for wave in p1["waves"][1:]
+    )
+    assert p1["silo"]["est_wall_s"] <= rem_wave_wall
+    assert p1["worker_speeds"][silo_w] > min(speeds)
+    assert p1["worker_speeds"][silo_w] < max(speeds)
     assert all(
         p1["shards"][sid]["worker"] != silo_w
         for wi in range(1, min(6, p1["num_waves"]))
@@ -173,18 +179,21 @@ def test_live_rebalance_deterministic_and_balances_heterogeneous_vms(tmp_path: P
     )
 
     # Across Waves 1..W-1, the fastest remaining wave VM should do significantly more
-    # total CPU than the slowest VM (12, 1.44x), while keeping wave wall times tightly balanced.
-    fastest_wave_w = min(
-        (w for w in p1["workers"] if w != silo_w), key=lambda w: p1["worker_speeds"][w]
-    )
+    # total CPU than the slowest remaining wave VM, while keeping wave wall times tightly balanced.
+    wave_workers = [w for w in p1["workers"] if w not in silo_workers]
+    fastest_wave_w = min(wave_workers, key=lambda w: p1["worker_speeds"][w])
+    slowest_wave_w = max(wave_workers, key=lambda w: p1["worker_speeds"][w])
     fast_tot = sum(
         s["est_cpu_s"]
         for s in p1["shards"].values()
         if s["wave_index"] >= 1 and s["worker"] == fastest_wave_w
     )
     slow_tot = sum(
-        s["est_cpu_s"] for s in p1["shards"].values() if s["wave_index"] >= 1 and s["worker"] == "12"
+        s["est_cpu_s"]
+        for s in p1["shards"].values()
+        if s["wave_index"] >= 1 and s["worker"] == slowest_wave_w
     )
+    assert slow_tot > 0
     assert fast_tot > slow_tot * 1.25
     w1_walls = [p1["shards"][sid]["est_wall_s"] for sid in p1["waves"][1]]
     assert max(w1_walls) - min(w1_walls) < 25.0
