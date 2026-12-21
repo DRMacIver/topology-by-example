@@ -2697,6 +2697,27 @@ uv run python tools/grow_cubes.py --no-seeds --steps 10000 --greedy 16 \
     --euler-layer 33 --layer-joins --extension-faces 4 --addition torsion-homeomorphism-group
 ~~~
 
+### Private leaves and rigid extensions
+
+The first missing triple in the remaining direct extension required
+a Baire space with a torsion homeomorphism group and failure of
+cozero complementation. Use the private extension of the
+[rigid square](../../content/spaces/rigid-square/index.md).
+The leaves are isolated and dense, and any homeomorphism fixes the
+original square pointwise and can only swap leaves over each point.
+Every dense union of cozero sets contains every leaf and hence its
+original point. Thus cozero complementation would force
+[every cozero set of the square to be closed](../../content/theorems/private-extension-cozero-criterion.md).
+
+The rigid extensions of the
+[countable bouquet](../../content/spaces/rigid-countable-bouquet/index.md)
+and [integer-punctured plane](../../content/spaces/rigid-punctured-plane/index.md)
+also have dense isolated points, and their fundamental groups are
+infinitely generated. With the additional properties of these
+extensions, the preceding replay validates **707 of 768** triples
+and **6,739 of 9,444** quadruples. The remaining 61 triples lack 63
+assignments. Of these, 27 require Euler characteristic zero.
+
 ### Counting the marked sums on 101 properties
 
 The [input list](covers/orbit101.json) specifies the closed square and
