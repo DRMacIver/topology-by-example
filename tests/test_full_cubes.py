@@ -418,6 +418,35 @@ def test_finite_orbits_and_independent_generation(real_content):
 
 
 @pytest.mark.integration
+def test_private_leaves_and_weak_local_compactness(real_content):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    parent = json.loads((directory / "orbit-euler26.json").read_text())
+    proof = json.loads((directory / "orbit-euler30.json").read_text())
+    generation = json.loads((directory / "orbit-generation23.json").read_text())
+    weak = "weakly-locally-compact"
+    larger = dict(generation, changes=generation["changes"] | {
+        "countably-metacompact": "scott-leaves",
+        "countable-extent": "paired-fan-wings",
+        weak: "branched-integer-spine",
+    })
+    # The ten choices keep both local homotopy conditions. The summands can change
+    # between dimensions, but the axes and their neutral signs must extend the parent.
+    changes = proof["changes"].copy()
+    diagonal = changes.pop("alpha-1")
+    order = changes.pop("quasi-sober")
+    variants = [dict(proof, changes=changes | {p: diagonal, q: order})
+                for p in ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4")
+                for q in ("quasi-sober", "well-filtered")]
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        a, b, c, *ties = replay_many(engine, [parent, generation, larger, *variants])
+        assert len(c) == 25 and c == b | {"countable-extent": True, weak: True}
+        assert ties[0] == a | {"countable-extent": True, "finite-dimensional": True,
+                              "semiregular": True, weak: True}
+        assert len({frozenset(row) for row in ties}) == 10
+        assert all(len(row) == 30 for row in ties)
+
+
+@pytest.mark.integration
 def test_nested_extension_witnesses(real_content):
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
         star = "point-star(acyclic-higman-order)"
@@ -478,7 +507,7 @@ def test_doubled_star_refinements_and_maxima(real_content):
         maxima, _ = pool.maxima(restarts=2, swaps=4)
         proofs = [dict(pool.build(ps).certificate(labels, marked=True), euler=True) for ps in maxima]
         verified = {frozenset(ps) for ps in replay_many(engine, proofs)}
-        assert len(verified) == len(maxima) == 256
+        assert len(verified) == len(maxima) == 260
         assert all(len(ps) == 30 for ps in verified)
         assert sum("semiregular" in ps for ps in verified) == 120
         new = [ps for ps in verified if ps.intersection({"metacompact", "submetacompact"})]
@@ -522,8 +551,8 @@ def test_doubled_star_refinements_and_maxima(real_content):
         coarse_count = 4 * count_cnf(coarse, 0)
         fine_count = 4 * count_cnf(fine, 0)
         overlap = 4 * count_cnf(fine, 0, project=keep)
-        assert (coarse_count, fine_count, overlap) == (10_845_351_936, 10_996_137_984, 9_896_988_672)
-        assert coarse_count + fine_count - overlap == 11_944_501_248
+        assert (coarse_count, fine_count, overlap) == (10_858_852_352, 11_012_308_992, 9_910_489_088)
+        assert coarse_count + fine_count - overlap == 11_960_672_256
 
         parents = verified
         wings = ["window-wings", "sheet-wings", "telescope-wings", "higman-wings"]
@@ -555,8 +584,8 @@ def test_doubled_star_refinements_and_maxima(real_content):
         fine_count = 4 * count_cnf(fine, 0)
         coarse_count = 4 * count_cnf(coarse, 0)
         overlap = 4 * count_cnf(fine, 0, project=keep)
-        assert (coarse_count, fine_count, overlap) == (15_945_627_648, 18_326_251_264, 15_912_140_800)
-        assert coarse_count + fine_count - overlap == 18_359_738_112
+        assert (coarse_count, fine_count, overlap) == (15_960_160_256, 18_343_669_504, 15_926_673_408)
+        assert coarse_count + fine_count - overlap == 18_377_156_352
 
 
 @pytest.mark.integration

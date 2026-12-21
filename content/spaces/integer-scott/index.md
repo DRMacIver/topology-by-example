@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.IntegerScott
-  module: TopologyByExample.Spaces.IntegerScott
+  module: TopologyByExample.Spaces.ScottBasis
 forms:
   subject: the integers with a greatest point in the Scott topology
 ---
