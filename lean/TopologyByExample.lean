@@ -1842,6 +1842,7 @@ public import TopologyByExample.Spaces.PlaneApex
 public import TopologyByExample.Spaces.PointAttachment
 public import TopologyByExample.Spaces.PointStar
 public import TopologyByExample.Spaces.PointedCofiniteLeftRayOmegaOne
+public import TopologyByExample.Spaces.PointedTelescope
 public import TopologyByExample.Spaces.PolLocalMetric
 public import TopologyByExample.Spaces.PolSpace
 public import TopologyByExample.Spaces.PolishInterlace
@@ -1916,6 +1917,8 @@ public import TopologyByExample.Spaces.ReverseNatExtensionOmegaOne
 public import TopologyByExample.Spaces.RightOrderOmegaOneTailSpaces
 public import TopologyByExample.Spaces.RigidBaireMillerSet
 public import TopologyByExample.Spaces.RigidBouquetPlane
+public import TopologyByExample.Spaces.RigidCountableBouquet
+public import TopologyByExample.Spaces.RigidLocal
 public import TopologyByExample.Spaces.RigidBranch
 public import TopologyByExample.Spaces.RigidBranchLine
 public import TopologyByExample.Spaces.RigidBranches
@@ -2015,6 +2018,7 @@ public import TopologyByExample.Spaces.SeparableExtension.Algebra
 public import TopologyByExample.Spaces.SeparableExtension.Base
 public import TopologyByExample.Spaces.SeparableExtension.Homology
 public import TopologyByExample.Spaces.SeparableExtension.Local
+public import TopologyByExample.Spaces.SeparableExtension.Semi
 public import TopologyByExample.Spaces.SeparableLevelsConnected
 public import TopologyByExample.Spaces.SeparableRigidCW
 public import TopologyByExample.Spaces.SeqBridge

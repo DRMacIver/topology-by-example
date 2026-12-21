@@ -201,7 +201,7 @@ uses a model to choose a large set of coordinates.
   use direct rows. A law usable on just the changed side still requires
   direct rows on its neutral half. Count the direct inputs with both
   signs fixed and allow two extra dimensions in this case.
-  Otherwise the singleton test on 8,191 signatures and 173
+  Otherwise the singleton test on 8,195 signatures and 173
   columns gives 28, to which we add at most two for the switches.
   This argument applies even with unlimited enumeration.
   The maximum across these cases is 30. The window cone attains it
@@ -1046,6 +1046,45 @@ All 1,142 pending children still need work, now on 92 distinct faces.
 The most frequent missing row asks for a pseudocompact semilocally
 contractible space with trivial first homology and infinitely generated
 integral homology. The restricted catalogue maximum is still 30.
+
+### Local contractions and rigid retractions
+
+The [pointed contraction](../../content/spaces/pseudocompact-dyadic-telescope/semilocally-contractible.md)
+at the foot of the telescope supplies the missing row for the
+pseudocompact branch. The initial half-cylinder has local coordinates
+in which the contraction fixes the south pole. At other points we
+can omit the pole entirely. This lets us hold the added points fixed
+during the homotopy. The completed four-property cube extends to a
+[13-cube](telescope13.json).
+
+Another 60 children needed a semiregular finite-dimensional space
+with no isolated points, semilocally contractible but not cozero
+complemented. The [wedge of the interval and Sierpiński space](../../content/spaces/unit-interval-sierpinski-wedge/semiregular.md)
+is semiregular because the attachment point is nonisolated in the
+interval. Multiplication by an interval removes the isolated point.
+This fills the five-property face and yields a [28-cube](wedge28.json).
+The all-additions pass now has 97 distinct missing faces among the
+same 1,142 children. The pseudocompact branch has split into two
+questions involving quasi-sobriety and well-filteredness respectively.
+
+The unrestricted search also grew from the bottom. At 10,000 steps
+its most frequent gap was the triple of asphericity, local connectedness
+and nontrivial point stabilizers, holding up 52 branches. On attaching
+distinct finite chains to a dense sequence, connected open sets lift
+to connected open sets, and collapsing the chains is a homotopy
+equivalence. The [rigid extension of the figure-eight and projective plane](../../content/spaces/rigid-bouquet-plane/locally-connected.md)
+is locally connected and nonaspherical. Taking its sum with the rigid
+cardinal tree with a dense point supplies the other missing sign.
+The [rigid extension of the countable bouquet](../../content/spaces/rigid-countable-bouquet/index.md)
+instead fails both finite generation of homology and $\alpha_4$.
+The [direct recipes](rows/retractions.json) cover all assignments on
+these three- and four-property faces, and on the triples of vanishing
+Euler characteristic, injective path connectedness and either
+$\alpha_1$ or $\alpha_{1.5}$.
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k rigid_retractions
+~~~
 
 ### A consistent obstruction found by growing another family
 

@@ -24,6 +24,9 @@ ADDITIONAL = ("open-extension(closed-extension(radial-layers))",
               "circle-extension(tagged-rational-fan)", "circle-extension(rigid-ordered-tree)",
               "sum(tagged-rational-fan,rigid-cardinal-tree-dense-point-extension)",
               "sum(rigid-hilbert-cube,rigid-cardinal-tree-dense-point-extension)",
+              "sum(rigid-bouquet-plane,rigid-cardinal-tree-dense-point-extension)",
+              "sum(rigid-compact-comb-attachment,open-extension(tagged-rational-fan))",
+              "sum(circle-extension(tagged-rational-fan),rigid-six-point-order)",
               "product(fortissimo-graph,binary-prefix)")
 # Partners selected from missing rows of the first two layers.
 EXTRA = (("product", "circle"), ("product", "figure-eight"),
