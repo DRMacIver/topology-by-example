@@ -28,13 +28,19 @@ GROUP_AXES = {
 }
 
 
-def _marker(row, *, euler=False):
-    return bool(row.get("connected") and row.get("subsingleton") is False and row.get(HFPP)
-                and (not euler or _finite_rational(row)))
+def _marker(row):
+    return bool(row.get("connected") and row.get("subsingleton") is False and row.get(HFPP))
 
 
-def _finite_rational(row):
-    return row.get(FG) or row.get(EULER) or row.get("rationally-acyclic")
+def _rational_certificate(engine, name):
+    space = engine.content.spaces.get(name)
+    proof = space and space.conditions.get("finite-rational-homology")
+    return proof is not None and proof.status == "lean"
+
+
+def _finite_rational(engine, name, row):
+    return (row.get(FG) or row.get(EULER) or row.get("rationally-acyclic")
+            or _rational_certificate(engine, name))
 
 
 def _correction_row(engine, *, signed=False):
@@ -377,11 +383,11 @@ def _replay_sum(engine, certificate, extras, evidence=None):
             if not absorbs_double or (repeated is not None and expr != repeated):
                 raise ValueError(f"missing compact-open sum evidence: {recipe}")
             repeated = expr
-        if euler and not _finite_rational(row):
+        if euler and not _finite_rational(engine, recipe, row):
             raise ValueError(f"missing finite rational homology: {recipe}")
         if marker and signed and not row.get(EULER):
             raise ValueError("signed corrections require an Euler-zero marker")
-        if marked and not (_marker(row, euler=euler) if marker else _usable(row, moves)):
+        if marked and not (_marker(row) if marker else _usable(row, moves)):
             raise ValueError(f"missing marker evidence: {recipe}")
         return row
 
@@ -563,7 +569,9 @@ def replay_euler_split(engine, family, cube, factors=()):
 def suppliers(engine, expanded, *, exact=False, extra=()):
     """Short labelled recipes. Optionally compute the full backbone at every step."""
     original = _named(engine)
-    named = _close(engine.theory, original.items())
+    # When identical property rows collapse, retain the stronger Euler evidence.
+    named = _close(engine.theory, sorted(original.items(),
+                   key=lambda item: not _rational_certificate(engine, item[0])))
     for name, row in named.items():
         yield name, row, False
     if not expanded:
@@ -672,7 +680,7 @@ def matrix(engine, laws, *, marked, expanded, preserve=None, repeat=None, groups
     for name, row, moves in eligible():
         if row.get(EMPTY) is not False or marked and not _usable(row, moves):
             continue
-        if euler and not _finite_rational(row):
+        if euler and not _finite_rational(engine, name, row):
             continue
         if groups and (not row.get("connected") or not all(row.get(p) for p in groups)):
             continue
@@ -681,7 +689,7 @@ def matrix(engine, laws, *, marked, expanded, preserve=None, repeat=None, groups
         bits = "".join("?" if p not in row else "0" if row[p] == v else "1"
                        for p, v in laws.items())
         if marked:
-            eligible_marker = _marker(row, euler=euler) and (not signed or row.get(EULER))
+            eligible_marker = _marker(row) and (not signed or row.get(EULER))
             bits += "1" if eligible_marker else "0"
         labels.setdefault(bits, name)
     return tuple(labels), tuple(labels.values())
