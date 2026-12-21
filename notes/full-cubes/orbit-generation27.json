@@ -1,0 +1,31 @@
+{
+  "marker": "closed-square",
+  "changes": {
+    "alpha-1": "open-extension(countable-bouquet-of-circles)",
+    "baire": "open-extension-cofinite-naturals",
+    "cardinality-at-most-2-to-c": "indiscrete-supercontinuum",
+    "compact-open-homeo-group": "open-extension(closed-extension-sorgenfrey-line)",
+    "countable-dimensional": "open-extension(closed-extension-of-two-copies-of-van-mill-boolean-group)",
+    "countable-extent": "paired-fan-wings",
+    "countable-pi-character": "open-extension(closed-long-ray)",
+    "countably-metacompact": "scott-leaves",
+    "cozero-complemented": "wedge-cylinder",
+    "density-at-most-c": "open-extension(circle-plus-discrete-power-set-reals)",
+    "finite-dimensional": "closed-extension(alexandroff-duplicate-cantor)",
+    "finitely-generated-fundamental-group": "aspherical-higman-chain",
+    "finitely-generated-homology": "two-pole-extension(plane-chain)",
+    "finitely-many-orbits": "complex-projective-plane-oscillating-wedge",
+    "k2-space": "open-extension(shared-fortissimo-interval)",
+    "locally-connected": "closed-infinite-broom",
+    "meta-lindelof": "double-ray",
+    "pseudocompact": "closed-half-plane",
+    "radial": "open-extension(product(long-circle,unit-interval))",
+    "semilocally-contractible": "twin-cones",
+    "torsion-free-fundamental-group": "icosahedral-complex-cross-complex-projective-plane-stick",
+    "trivial-first-homology": "circle",
+    "weakly-lindelof": "doubled-star",
+    "weakly-locally-compact": "branched-integer-spine",
+    "weakly-locally-simply-connected": "earring-torus"
+  },
+  "euler": true
+}
