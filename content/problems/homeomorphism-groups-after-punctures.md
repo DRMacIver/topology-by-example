@@ -12,14 +12,12 @@ combinations:
   - [torsion-homeomorphism-group, strongly-locally-homogeneous, ~t2]
   - [~countable-homeomorphism-group, torsion-homeomorphism-group, homogeneous, ~strongly-2-homogeneous, homeomorphism-fixed-point-property]
   - [torsion-homeomorphism-group, ~compact-open-homeo-group, ~strongly-2-homogeneous, admits-topological-group-structure]
-  - [torsion-homeomorphism-group, ~strongly-locally-homogeneous, countable-dense-homogeneous, admits-topological-group-structure]
   - [~torsion-homeomorphism-group, homogeneous, homeomorphism-fixed-point-property, ~countable-dense-homogeneous, ~connected]
   - [~finite-homeomorphism-group, countable-homeomorphism-group, strongly-2-homogeneous, t2]
   - [torsion-homeomorphism-group, homogeneous, ~strongly-2-homogeneous, strongly-locally-homogeneous]
   - [~torsion-homeomorphism-group, strongly-2-homogeneous, homeomorphism-fixed-point-property, ~strongly-locally-homogeneous]
-  - [torsion-homeomorphism-group, ~compact-open-homeo-group, ~strongly-locally-homogeneous, admits-topological-group-structure]
-  - [compact-open-homeo-group, ~homeomorphism-fixed-point-property, strongly-locally-homogeneous, ~countable-dense-homogeneous, ~t1]
-  - [compact-open-homeo-group, homeomorphism-fixed-point-property, strongly-locally-homogeneous, ~countable-dense-homogeneous, ~t1]
+  - [torsion-homeomorphism-group, ~strongly-2-homogeneous, countable-dense-homogeneous, admits-topological-group-structure]
+  - [homogeneous, homeomorphism-fixed-point-property, ~countable-dense-homogeneous, ~t1]
 notes: [notes/homeomorphism-groups-study/obstructions.md]
 ---
 ## Statement
@@ -45,12 +43,11 @@ conditions hold, considered separately?
 Suppose $X$ [admits a topological group structure](../properties/admits-topological-group-structure.md)
 and every homeomorphism is periodic. Can the full homeomorphism group
 fail to be a topological group in the compact-open topology when $X$
-is not strongly $2$-homogeneous? Can it fail when $X$ is not strongly
-locally homogeneous?
+is not strongly $2$-homogeneous?
 
-Still assuming a compatible group law and periodicity, can $X$ be
+Under the same hypotheses of a compatible group law and periodicity, can $X$ be
 [countable dense homogeneous](../properties/countable-dense-homogeneous.md)
-without being strongly locally homogeneous?
+and fail strong $2$-homogeneity?
 
 ### Fixed points
 
@@ -76,14 +73,12 @@ and countable dense homogeneity?
 Can a Hausdorff strongly $2$-homogeneous space have a countably infinite
 homeomorphism group?
 
-### Local motions and fixed points
+### Transitivity without separation
 
-Suppose that $X$ is [strongly locally homogeneous](../properties/strongly-locally-homogeneous.md),
-fails [$T_1$](../properties/t1.md) and fails
-[countable dense homogeneity](../properties/countable-dense-homogeneous.md).
-Assume also that its homeomorphism group is a
-[topological group in the compact-open topology](../properties/compact-open-homeo-group.md).
+Can a [homogeneous](../properties/homogeneous.md) space that fails
+[$T_1$](../properties/t1.md) have the homeomorphism fixed-point property
+and fail countable dense homogeneity?
 
-Can such a space admit a fixed-point-free homeomorphism? Can such a space
-instead have the [homeomorphism fixed-point property](../properties/homeomorphism-fixed-point-property.md),
-so that every homeomorphism fixes at least one point?
+The [finite-history ray](../spaces/finite-history-ray/index.md) fails both
+$T_1$ and countable dense homogeneity. It has local motions, but translating
+the heights gives a homeomorphism without a fixed point.

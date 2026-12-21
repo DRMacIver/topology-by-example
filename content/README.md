@@ -1137,6 +1137,12 @@ open problems in the literature. It does not relax candidate coverage, source
 freshness, signed witness profiles, proof-interface or axiom-consistency checks.
 Draft `in_progress` and researched-open outcomes remain separate.
 
+A sparse study may list conditional implication `chains` at the top level.
+As in a dense study, their resolvents must use only study properties and
+the joint assumptions must have recorded consistency evidence. These chains
+allow conditional exclusions through intermediate properties. Unconditional
+implications already participate in the SAT projection.
+
 Conditional recipes record their assumptions explicitly and are re-evaluated;
 their signs are not stored. Conditional examples, ZFC examples and independence
 remain distinct. Additional coverage counts use unions of patterns, so overlapping

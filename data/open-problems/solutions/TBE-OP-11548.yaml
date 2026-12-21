@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11548
+resolution: proved
+date: "2026-12-21"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.ProjectiveBlockObstruction.op11548"
+points: 10
+notes: >-
+  Apply Deklan Webster's projective block example for TBE-OP-6381.
+  Interchanging two points gives transitivity. The fixed points and
+  discontinuity of the compact-open group operations are already part
+  of the example.

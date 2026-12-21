@@ -28,6 +28,18 @@ properties:
 - sequentially-compact
 - weakly-locally-compact
 order: 8
+chains:
+  - [ma-aleph-one-sigma-compact-perfectly-normal-implies-hereditarily-separable, hereditarily-separable-implies-separable]
+  - - ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable
+    - regular-weakly-locally-compact-implies-locally-compact
+    - countable-fan-tightness-implies-countable-tightness
+    - countable-strong-fan-tightness-implies-countable-fan-tightness
+    - first-countable-implies-countable-strong-fan-tightness
+    - countable-spread-implies-countable-chain-condition
+    - countable-extent-t1-gdelta-space-implies-countable-spread
+    - perfectly-normal-implies-gdelta-space
+    - limit-point-compact-implies-countable-extent
+    - countably-compact-implies-limit-point-compact
 sparse:
   witnesses: certificates/other-properties/witnesses.json
   allow_unresolved: true
@@ -185,6 +197,390 @@ sparse:
   - recipe: wedge(suslin-line, arcless-hereditarily-decomposable-continuum)
     axioms:
     - binary-souslin-tree
+  - recipe: alexandroff-duplicate(diamond-scattered-interval-double-quotient)
+    axioms: [diamond]
+  - recipe: alexandroff-duplicate(diamond-scattered-interval-quotient)
+    axioms: [diamond]
+  - recipe: alexandroff-duplicate(punctured-fedorchuk)
+    axioms: [diamond]
+  - recipe: alexandroff-duplicate(small-fedorchuk)
+    axioms: [diamond]
+  - recipe: alexandroff-duplicate(sum(torus, punctured-fedorchuk))
+    axioms: [diamond]
+  - recipe: baire-lipham-cone(scattered-plane-line-quotient)
+    axioms: [vidnyanszky-coanalytic-induction, ch]
+  - recipe: cone-kunen-line
+    axioms: [ch]
+  - recipe: diamond-scattered-interval-double-quotient
+    axioms: [diamond]
+  - recipe: diamond-scattered-interval-quotient
+    axioms: [diamond]
+  - recipe: fedorchuk-compactum
+    axioms: [diamond]
+  - recipe: fedorchuk-duplicate
+    axioms: [diamond]
+  - recipe: filippov-disk
+    axioms: [ch]
+  - recipe: gruenhage-nyikos-zd
+    axioms: [martins-axiom-sigma-centred, ~ch]
+  - recipe: indiscrete-double(baire-lipham-cone(scattered-plane-line-quotient))
+    axioms: [vidnyanszky-coanalytic-induction, ch]
+  - recipe: indiscrete-double(cone-kunen-line)
+    axioms: [ch]
+  - recipe: indiscrete-double(diamond-scattered-interval-quotient)
+    axioms: [diamond]
+  - recipe: indiscrete-double(fedorchuk-compactum)
+    axioms: [diamond]
+  - recipe: indiscrete-double(fedorchuk-duplicate)
+    axioms: [diamond]
+  - recipe: indiscrete-double(filippov-disk)
+    axioms: [ch]
+  - recipe: indiscrete-double(gruenhage-nyikos-zd)
+    axioms: [martins-axiom-sigma-centred, ~ch]
+  - recipe: indiscrete-double(luzin-comb-compact)
+    axioms: [ch]
+  - recipe: indiscrete-double(miller-diamond-compact-attachment)
+    axioms: [diamond]
+  - recipe: indiscrete-double(miller-diamond-sum-attachment)
+    axioms: [diamond]
+  - recipe: indiscrete-double(miller-nyikos-blowup)
+    axioms: [diamond]
+  - recipe: indiscrete-double(miller-todorcevic-strong-s-attachment)
+    axioms: [ch]
+  - recipe: indiscrete-double(mrowka-qset-compact)
+    axioms: [martins-axiom-sigma-centred, ~ch]
+  - recipe: indiscrete-double(punctured-fedorchuk)
+    axioms: [diamond]
+  - recipe: indiscrete-double(scattered-plane-line-quotient)
+    axioms: [ch]
+  - recipe: indiscrete-double(sheet-lipham-port-product(sum(suslin-double-arrow, one-point-space)))
+    axioms: [binary-souslin-tree, vidnyanszky-coanalytic-induction]
+  - recipe: indiscrete-double(small-fedorchuk)
+    axioms: [diamond]
+  - recipe: indiscrete-double(sum(appert-space, fedorchuk-compactum))
+    axioms: [diamond]
+  - recipe: indiscrete-double(sum(cone-kunen-line, baire-space))
+    axioms: [ch]
+  - recipe: indiscrete-double(sum(cone-kunen-line, metric-fan))
+    axioms: [ch]
+  - recipe: indiscrete-double(sum(diamond-scattered-interval-quotient, open-extension(appert-space)))
+    axioms: [diamond]
+  - recipe: indiscrete-double(sum(fedorchuk-compactum, baire-space))
+    axioms: [diamond]
+  - recipe: indiscrete-double(sum(fedorchuk-compactum, either-or))
+    axioms: [diamond]
+  - recipe: indiscrete-double(sum(filippov-disk, unit-interval))
+    axioms: [ch]
+  - recipe: indiscrete-double(sum(gruenhage-nyikos-zd, baire-space))
+    axioms: [martins-axiom-sigma-centred, ~ch]
+  - recipe: indiscrete-double(sum(gruenhage-nyikos-zd, metric-fan))
+    axioms: [martins-axiom-sigma-centred, ~ch]
+  - recipe: indiscrete-double(sum(luzin-comb-compact, baire-space))
+    axioms: [ch]
+  - recipe: indiscrete-double(sum(luzin-comb-compact, metric-fan))
+    axioms: [ch]
+  - recipe: indiscrete-double(sum(luzin-compact-s-space, unit-interval))
+    axioms: [ch]
+  - recipe: indiscrete-double(sum(plane, fedorchuk-compactum))
+    axioms: [diamond]
+  - recipe: indiscrete-double(sum(punctured-fedorchuk, either-or))
+    axioms: [diamond]
+  - recipe: indiscrete-double(sum(small-fedorchuk, either-or))
+    axioms: [diamond]
+  - recipe: indiscrete-double(sum(small-fedorchuk, long-line))
+    axioms: [diamond]
+  - recipe: indiscrete-double(sum(suslin-double-arrow, appert-space))
+    axioms: [binary-souslin-tree]
+  - recipe: indiscrete-double(sum(suslin-double-arrow, baire-space))
+    axioms: [binary-souslin-tree]
+  - recipe: indiscrete-double(sum(suslin-double-arrow, metric-fan))
+    axioms: [binary-souslin-tree]
+  - recipe: indiscrete-double(sum(suslin-line, appert-space))
+    axioms: [binary-souslin-tree]
+  - recipe: indiscrete-double(sum(suslin-line, baire-space))
+    axioms: [binary-souslin-tree]
+  - recipe: indiscrete-double(sum(suslin-line, metric-fan))
+    axioms: [binary-souslin-tree]
+  - recipe: indiscrete-double(sum(suslin-line, network-comb))
+    axioms: [binary-souslin-tree]
+  - recipe: indiscrete-double(sum(todorcevic-strong-s-space, appert-space))
+    axioms: [bounding-number-aleph-one]
+  - recipe: indiscrete-double(sum(todorcevic-strong-s-space, metric-fan))
+    axioms: [bounding-number-aleph-one]
+  - recipe: indiscrete-double(suslin-double-arrow)
+    axioms: [binary-souslin-tree]
+  - recipe: indiscrete-double(uniform-cone(diamond-scattered-interval-quotient))
+    axioms: [diamond]
+  - recipe: indiscrete-double(uniform-cone(scattered-plane-line-quotient))
+    axioms: [ch]
+  - recipe: indiscrete-double(wedge(uniform-cone(kunen-ch-corson-compactum), connected-eberlein-comb))
+    axioms: [ch]
+  - recipe: indiscrete-double(wedge(uniform-cone(suslin-parovicenko-zero-dim), connected-fedorchuk-compactum))
+    axioms: [diamond]
+  - recipe: indiscrete-loop-blowup(fedorchuk-compactum)
+    axioms: [diamond]
+  - recipe: indiscrete-loop-blowup(fedorchuk-duplicate)
+    axioms: [diamond]
+  - recipe: indiscrete-loop-blowup(mrowka-qset-compact)
+    axioms: [martins-axiom-sigma-centred, ~ch]
+  - recipe: indiscrete-loop-blowup(punctured-fedorchuk)
+    axioms: [diamond]
+  - recipe: indiscrete-loop-blowup(small-fedorchuk)
+    axioms: [diamond]
+  - recipe: luzin-comb-compact
+    axioms: [ch]
+  - recipe: miller-diamond-compact-attachment
+    axioms: [diamond]
+  - recipe: miller-diamond-sum-attachment
+    axioms: [diamond]
+  - recipe: miller-nyikos-blowup
+    axioms: [diamond]
+  - recipe: miller-todorcevic-strong-s-attachment
+    axioms: [ch]
+  - recipe: mrowka-qset-compact
+    axioms: [martins-axiom-sigma-centred, ~ch]
+  - recipe: punctured-fedorchuk
+    axioms: [diamond]
+  - recipe: scattered-plane-line-quotient
+    axioms: [ch]
+  - recipe: scattered-plane-two-line-quotient
+    axioms: [ch]
+  - recipe: sheet-lipham-port-product(sum(suslin-double-arrow, one-point-space))
+    axioms: [binary-souslin-tree, vidnyanszky-coanalytic-induction]
+  - recipe: small-fedorchuk
+    axioms: [diamond]
+  - recipe: sum(appert-space, fedorchuk-compactum)
+    axioms: [diamond]
+  - recipe: sum(cone-kunen-line, baire-space)
+    axioms: [ch]
+  - recipe: sum(cone-kunen-line, metric-fan)
+    axioms: [ch]
+  - recipe: sum(diamond-scattered-interval-double-quotient, deleted-ordinal-square)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-double-quotient, double-arrow-square)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-double-quotient, fort-uncountable)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-double-quotient, franklin-rajagopalan-plank)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-double-quotient, franklin-rajagopalan-point)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-double-quotient, novak-space)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-double-quotient, omega-one-power)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-double-quotient, rational-sequence-compactification)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-double-quotient, stone-cech-naturals)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-double-quotient, stone-cech-remainder)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-double-quotient, sum(franklin-rajagopalan-point, novak-space))
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-double-quotient, tychonoff-plank)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-double-quotient, vaughan-space)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-quotient, circle)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-quotient, deleted-ordinal-square)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-quotient, double-arrow-square)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-quotient, fort-uncountable)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-quotient, franklin-rajagopalan-plank)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-quotient, indiscrete-pair-open-extension)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-quotient, metric-fan)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-quotient, novak-space)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-quotient, omega-one-power)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-quotient, open-extension(appert-space))
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-quotient, rational-sequence-compactification)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-quotient, sierpinski-space)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-quotient, stone-cech-naturals)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-quotient, stone-cech-remainder)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-quotient, tychonoff-plank)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-quotient, vaughan-space)
+    axioms: [diamond]
+  - recipe: sum(fedorchuk-compactum, baire-space)
+    axioms: [diamond]
+  - recipe: sum(fedorchuk-compactum, closed-long-ray)
+    axioms: [diamond]
+  - recipe: sum(fedorchuk-compactum, compact-clopen-transversal)
+    axioms: [diamond]
+  - recipe: sum(fedorchuk-compactum, complete-erdos-space)
+    axioms: [diamond]
+  - recipe: sum(fedorchuk-compactum, deleted-integer)
+    axioms: [diamond]
+  - recipe: sum(fedorchuk-compactum, discrete-naturals)
+    axioms: [diamond]
+  - recipe: sum(fedorchuk-compactum, either-or)
+    axioms: [diamond]
+  - recipe: sum(fedorchuk-compactum, indiscrete-pair-open-extension)
+    axioms: [diamond]
+  - recipe: sum(fedorchuk-compactum, sierpinski-space)
+    axioms: [diamond]
+  - recipe: sum(filippov-disk, deleted-integer)
+    axioms: [ch]
+  - recipe: sum(filippov-disk, discrete-ordinal-limit-successors)
+    axioms: [ch]
+  - recipe: sum(filippov-disk, real-line)
+    axioms: [ch]
+  - recipe: sum(filippov-disk, unit-interval)
+    axioms: [ch]
+  - recipe: sum(gruenhage-nyikos-zd, baire-space)
+    axioms: [martins-axiom-sigma-centred, ~ch]
+  - recipe: sum(gruenhage-nyikos-zd, compact-clopen-transversal)
+    axioms: [martins-axiom-sigma-centred, ~ch]
+  - recipe: sum(gruenhage-nyikos-zd, complete-erdos-space)
+    axioms: [martins-axiom-sigma-centred, ~ch]
+  - recipe: sum(gruenhage-nyikos-zd, deleted-integer)
+    axioms: [martins-axiom-sigma-centred, ~ch]
+  - recipe: sum(gruenhage-nyikos-zd, discrete-naturals)
+    axioms: [martins-axiom-sigma-centred, ~ch]
+  - recipe: sum(gruenhage-nyikos-zd, metric-fan)
+    axioms: [martins-axiom-sigma-centred, ~ch]
+  - recipe: sum(indiscrete-double(fedorchuk-compactum), long-line)
+    axioms: [diamond]
+  - recipe: sum(indiscrete-double(fedorchuk-compactum), omega-one)
+    axioms: [diamond]
+  - recipe: sum(indiscrete-double(small-fedorchuk), omega-one)
+    axioms: [diamond]
+  - recipe: sum(luzin-comb-compact, baire-space)
+    axioms: [ch]
+  - recipe: sum(luzin-comb-compact, deleted-integer)
+    axioms: [ch]
+  - recipe: sum(luzin-comb-compact, metric-fan)
+    axioms: [ch]
+  - recipe: sum(luzin-comb-compact, real-line)
+    axioms: [ch]
+  - recipe: sum(luzin-compact-s-space, unit-interval)
+    axioms: [ch]
+  - recipe: sum(nsv-gamma-n-compact, unit-interval)
+    axioms: [martins-axiom-aleph-one, nsv-tower]
+  - recipe: sum(plane, fedorchuk-compactum)
+    axioms: [diamond]
+  - recipe: sum(punctured-fedorchuk, deleted-integer)
+    axioms: [diamond]
+  - recipe: sum(punctured-fedorchuk, discrete-naturals)
+    axioms: [diamond]
+  - recipe: sum(punctured-fedorchuk, double-pointed-reals)
+    axioms: [diamond]
+  - recipe: sum(punctured-fedorchuk, either-or)
+    axioms: [diamond]
+  - recipe: sum(punctured-fedorchuk, indiscrete-pair-open-extension)
+    axioms: [diamond]
+  - recipe: sum(punctured-fedorchuk, real-line)
+    axioms: [diamond]
+  - recipe: sum(punctured-fedorchuk, sierpinski-space)
+    axioms: [diamond]
+  - recipe: sum(scattered-plane-line-quotient, circle)
+    axioms: [ch]
+  - recipe: sum(small-fedorchuk, circle)
+    axioms: [diamond]
+  - recipe: sum(small-fedorchuk, compact-clopen-transversal)
+    axioms: [diamond]
+  - recipe: sum(small-fedorchuk, complete-erdos-space)
+    axioms: [diamond]
+  - recipe: sum(small-fedorchuk, deleted-integer)
+    axioms: [diamond]
+  - recipe: sum(small-fedorchuk, double-pointed-reals)
+    axioms: [diamond]
+  - recipe: sum(small-fedorchuk, either-or)
+    axioms: [diamond]
+  - recipe: sum(small-fedorchuk, indiscrete-pair-open-extension)
+    axioms: [diamond]
+  - recipe: sum(small-fedorchuk, long-line)
+    axioms: [diamond]
+  - recipe: sum(small-fedorchuk, metric-fan)
+    axioms: [diamond]
+  - recipe: sum(small-fedorchuk, real-line)
+    axioms: [diamond]
+  - recipe: sum(small-fedorchuk, sierpinski-space)
+    axioms: [diamond]
+  - recipe: sum(sum(diamond-scattered-interval-double-quotient, tychonoff-plank), novak-space)
+    axioms: [diamond]
+  - recipe: sum(sum(diamond-scattered-interval-quotient, tychonoff-plank), novak-space)
+    axioms: [diamond]
+  - recipe: sum(suslin-double-arrow, appert-space)
+    axioms: [binary-souslin-tree]
+  - recipe: sum(suslin-double-arrow, baire-space)
+    axioms: [binary-souslin-tree]
+  - recipe: sum(suslin-double-arrow, compact-clopen-transversal)
+    axioms: [binary-souslin-tree]
+  - recipe: sum(suslin-double-arrow, complete-erdos-space)
+    axioms: [binary-souslin-tree]
+  - recipe: sum(suslin-double-arrow, deleted-integer)
+    axioms: [binary-souslin-tree]
+  - recipe: sum(suslin-double-arrow, discrete-naturals)
+    axioms: [binary-souslin-tree]
+  - recipe: sum(suslin-double-arrow, metric-fan)
+    axioms: [binary-souslin-tree]
+  - recipe: sum(suslin-line, appert-space)
+    axioms: [binary-souslin-tree]
+  - recipe: sum(suslin-line, baire-space)
+    axioms: [binary-souslin-tree]
+  - recipe: sum(suslin-line, bernstein-connected-set)
+    axioms: [binary-souslin-tree]
+  - recipe: sum(suslin-line, countable-power(double-pointed-reals))
+    axioms: [binary-souslin-tree]
+  - recipe: sum(suslin-line, discrete-ordinal-limit-successors)
+    axioms: [binary-souslin-tree]
+  - recipe: sum(suslin-line, doubled-discrete-reals)
+    axioms: [binary-souslin-tree]
+  - recipe: sum(suslin-line, metric-fan)
+    axioms: [binary-souslin-tree]
+  - recipe: sum(suslin-line, network-comb)
+    axioms: [binary-souslin-tree]
+  - recipe: sum(todorcevic-strong-s-space, appert-space)
+    axioms: [bounding-number-aleph-one]
+  - recipe: sum(todorcevic-strong-s-space, compact-clopen-transversal)
+    axioms: [bounding-number-aleph-one]
+  - recipe: sum(todorcevic-strong-s-space, metric-fan)
+    axioms: [bounding-number-aleph-one]
+  - recipe: sum(torus, fedorchuk-compactum)
+    axioms: [diamond]
+  - recipe: sum(torus, punctured-fedorchuk)
+    axioms: [diamond]
+  - recipe: suslin-double-arrow
+    axioms: [binary-souslin-tree]
+  - recipe: uniform-cone(diamond-scattered-interval-quotient)
+    axioms: [diamond]
+  - recipe: uniform-cone(scattered-plane-line-quotient)
+    axioms: [ch]
+  - recipe: uniform-cone(sum(sum(suslin-line, indiscrete-pair), appert-space))
+    axioms: [binary-souslin-tree]
+  - recipe: uniform-cone(sum(suslin-double-arrow, deleted-integer))
+    axioms: [binary-souslin-tree]
+  - recipe: uniform-cone(sum(suslin-line, appert-space))
+    axioms: [binary-souslin-tree]
+  - recipe: uniform-cone(sum(suslin-line, baire-space))
+    axioms: [binary-souslin-tree]
+  - recipe: uniform-cone(sum(suslin-line, bernstein-connected-set))
+    axioms: [binary-souslin-tree]
+  - recipe: uniform-cone(sum(suslin-line, countable-power(deleted-integer)))
+    axioms: [binary-souslin-tree]
+  - recipe: uniform-cone(sum(suslin-line, countable-power(double-pointed-reals)))
+    axioms: [binary-souslin-tree]
+  - recipe: uniform-cone(sum(suslin-line, indiscrete-double(network-comb)))
+    axioms: [binary-souslin-tree]
+  - recipe: uniform-cone(sum(suslin-line, network-comb))
+    axioms: [binary-souslin-tree]
+  - recipe: wedge(uniform-cone(kunen-ch-corson-compactum), connected-eberlein-comb)
+    axioms: [ch]
+  - recipe: wedge(uniform-cone(suslin-parovicenko-zero-dim), connected-fedorchuk-compactum)
+    axioms: [diamond]
 ---
 This work-in-progress collection considers twenty-six properties together, organised into four groups:
 
@@ -227,16 +623,24 @@ built from individual spaces using [disjoint sums](../operators/sum.md),
 [Alexandroff duplicates](../operators/alexandroff-duplicate.md) and
 [countable powers](../operators/countable-power.md).
 
-Forty-nine further candidate combinations are realised under additional set-theoretic assumptions:
+A further 241 combinations have examples under additional assumptions.
+For instance, the [Fedorchuk compactum](../spaces/fedorchuk-compactum/index.md)
+under [diamond](../axioms/diamond.md) and the
+[Filippov disk](../spaces/filippov-disk/index.md) under
+[CH](../axioms/ch.md) supply compact examples. Disjoint sums let us vary
+connectedness while preserving the compactness properties common to the summands.
 
-- twenty-five under [the existence of a normal binary Souslin tree](../axioms/binary-souslin-tree.md);
-- ten under [the diamond principle](../axioms/diamond.md) $\diamondsuit$;
-- eight under [$\mathfrak{b} = \aleph_1$](../axioms/bounding-number-aleph-one.md);
-- six under [$\mathfrak{t} = \aleph_1$](../axioms/tower-number-aleph-one.md), including
-  examples bearing on [Nyikos's Problem 1](../problems/nyikos-problem-1.md).
-
-Each conditional example states the additional assumption it uses. Such examples do not establish
-existence in ZFC or independence from ZFC.
+[Martin’s axiom at $\aleph_1$](../axioms/martins-axiom-aleph-one.md)
+excludes 81 combinations. In 72 of them a perfectly normal
+$\sigma$-compact space would have to be nonseparable, contradicting
+[hereditary separability](../theorems/ma-aleph-one-sigma-compact-perfectly-normal-implies-hereditarily-separable.md).
+The other nine require nonseparable countably compact, perfectly normal,
+locally compact Hausdorff spaces. Countable extent and the $G_\delta$
+property give [countable spread](../theorems/countable-extent-t1-gdelta-space-implies-countable-spread.md).
+First countability gives countable tightness, so
+[separability follows](../theorems/ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable.md).
+For 44 of these 81 combinations there is also an example under another
+assumption.
 
 ## Status of the classification
 
@@ -246,7 +650,6 @@ of the [dense segment fan](../spaces/dense-segment-fan/index.md) and the
 connected and $\sigma$-compact. It fails local path connectedness and weak
 local compactness.
 
-Of the 5,226 candidate combinations, 1,674 still lack either an example
-or an exclusion here. Among these, 879 require countable compactness
-without compactness. A gap in this classification may have a known
-answer in the literature.
+Of the 5,226 candidate combinations, 1,482 have no example here, including
+817 that require countable compactness without compactness. A gap in this
+classification may have a known answer in the literature.
