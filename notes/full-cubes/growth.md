@@ -2515,6 +2515,42 @@ Both admit five choices of diagonal property and two of order property.
 uv run pytest -n 0 tests/test_full_cubes.py -k 'dyadic_signed_faces or dyadic_cubes'
 ~~~
 
+### Sequences without paths at an added point
+
+Three five-property faces asked for a finite-dimensional, countably
+metacompact, aspherical space with torsion in its fundamental group,
+and respectively local connectedness, compact generation and radiality.
+The [induced step quotient with one more point](../../content/spaces/step-induced-blocks/index.md)
+realises all three at once.
+
+In a second countable metrizable space consider every sequence of
+paths with distinct endpoints on each path. Choose one distinct
+point per sequence and index by transfinite recursion. Thin each
+sequence of chosen points to a convergent subsequence if possible.
+The retained ranges and the unused singletons give a partition into
+countable blocks whose closures each meet only finitely many blocks.
+
+Allow an open neighbourhood of the extra point to miss a closed
+subset of finitely many blocks. A sequence using distinct blocks then
+converges to this point. A path approaching it for the first time
+would give nonconstant subpaths on intervals tending to that time.
+One block meets infinitely many of these subpaths and its closure can
+be omitted, a contradiction. This keeps the two path components separate.
+The [dyadic version](../../content/spaces/step-dyadic-blocks/index.md)
+therefore still has infinitely generated second homology and Euler
+characteristic three.
+
+With these extensions the search validates **83,690 of 83,700**
+five-property faces adding asphericity. The remaining ten each lack
+one assignment. Adding finite generation of homology to the twenty
+aspherical 33-cubes leaves 200 seven-property faces with 201 missing
+assignments, down by six faces. The verified lower bound remains 34
+and the global upper bound remains 42.
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k 'path_block_extensions or dyadic_signed_faces'
+~~~
+
 ### Counting the marked sums on 101 properties
 
 The [input list](covers/orbit101.json) specifies the closed square and
