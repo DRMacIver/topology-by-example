@@ -350,6 +350,11 @@ EXTRA_RECIPES = {
 EXTRA_ZFC = {format(w, "028b")[::-1] for w in EXTRA_RECIPES}
 
 
+# Keep the original construction numbers in both appendices. These three
+# words have study recipes, unlike some of the ten construction theorems.
+SLALOM_ZFC = {row_str(w, 28) for w in (12364, 1060940, 134230092)}
+
+
 def terminal_recipes():
     """The words of LargeSequentialProfiles.twenty and .four, in study bit order."""
     rows = {}
@@ -384,7 +389,7 @@ def generate_summary_tables(c, m, cond_by_pat) -> str:
     cands = m["candidate_patterns"]
     zfc_set = {w["pattern"] for w in m["witnesses"]}
     zfc_set.update(EXTRA_ZFC)
-    cond_set = set(cond_by_pat) - EXTRA_ZFC
+    cond_set = set(cond_by_pat) - zfc_set
     all_w = zfc_set | cond_set
     n_cands = len(cands)
     n_zfc = len(zfc_set)
@@ -812,15 +817,17 @@ def summarize_profile(props: list[str], pat: str) -> str:
 def generate_zfc_appendix(c, m, space_names) -> str:
     props = m["properties"]
     rows = []
+    slalom = []
     for w in m["witnesses"]:
         rec = w["recipe"]
         pat = w["pattern"]
-        rows.append((rec, pat, summarize_profile(props, pat)))
+        target = slalom if pat in SLALOM_ZFC else rows
+        target.append((rec, pat, summarize_profile(props, pat)))
     rows.sort(key=lambda item: (0 if "(" not in item[0] else 1, item[0]))
 
     lines = [
         "% Auto-generated table of the ZFC Compact Hausdorff witnesses",
-        f"This table lists the {len(rows) + len(EXTRA_ZFC)} distinct profiles realised in $\\ZFC$ by Lean-verified compact Hausdorff spaces and operator constructions, with the final ten constructions explained in \\cref{{sec:extra-zfc}}.",
+        f"This table lists the {len(rows) + len(EXTRA_ZFC) + len(slalom)} distinct profiles realised in $\\ZFC$ by Lean-verified compact Hausdorff spaces and operator constructions, with the final thirteen constructions explained in \\cref{{sec:extra-zfc}}.",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{7.4cm} >{\raggedright\arraybackslash}p{6.2cm}@{}}",
@@ -835,11 +842,12 @@ def generate_zfc_appendix(c, m, space_names) -> str:
         r"\bottomrule",
         r"\endfoot",
     ]
-    for i, (rec, _, sig) in enumerate(rows, 1):
-        rec_s = format_expr_tex(parse_expr(rec), space_names)
-        lines.append(f"{i} & {rec_s} & {sig} \\\\")
-    for i, (word, recipe) in enumerate(EXTRA_RECIPES.items(), len(rows) + 1):
-        sig = summarize_profile(props, format(word, "028b")[::-1])
+    recipes = [(format_expr_tex(parse_expr(rec), space_names), sig) for rec, _, sig in rows]
+    recipes.extend((recipe, summarize_profile(props, row_str(word, 28)))
+                   for word, recipe in EXTRA_RECIPES.items())
+    recipes.extend((format_expr_tex(parse_expr(rec), space_names), sig)
+                   for rec, _, sig in sorted(slalom, key=lambda r: r[1]))
+    for i, (recipe, sig) in enumerate(recipes, 1):
         lines.append(f"{i} & {recipe} & {sig} \\\\")
     lines += [r"\end{longtable}", r"\endgroup", ""]
     return "\n".join(lines)
@@ -864,6 +872,7 @@ def exclusion_index(m, conditional):
         ("thm:sequence-closure", "completely-normal ~sequentially-compact"),
         ("thm:compact-sequentiality", "countable-tightness ~sequential"),
         ("prop:dow-cohen", "separable ~cardinality-at-most-c ~contains-beta-nat"),
+        ("thm:ma-radial-sep", "countable-chain-condition radial ~separable"),
         # Published models without forcing certificates must come last.
         ("prop:dow-radial", "separable radial ~countable-tightness"),
         ("prop:dow-tall", "completely-normal countable-tightness ~hereditarily-paracompact"),
@@ -877,8 +886,11 @@ def exclusion_index(m, conditional):
     ]
     zfc = {w["pattern"] for w in m["witnesses"]}
     candidates = set(m["candidate_patterns"])
-    if not EXTRA_ZFC <= set(conditional) <= candidates - zfc:
-        raise ValueError("Expected conditional-only candidate profiles")
+    if not SLALOM_ZFC <= zfc or not set(conditional) <= candidates:
+        raise ValueError("Check the slalom recipes and the conditional candidate profiles")
+    zfc |= EXTRA_ZFC
+    if zfc.intersection(conditional) != EXTRA_ZFC | SLALOM_ZFC:
+        raise ValueError("Review the overlap of the two witness appendices")
     groups = defaultdict(list)
     counts = Counter()
 
@@ -889,8 +901,8 @@ def exclusion_index(m, conditional):
 
     for pat in sorted(candidates):
         label = next(applicable_labels(pat), None)
-        if pat in zfc | EXTRA_ZFC:
-            if pat in EXTRA_ZFC:
+        if pat in zfc:
+            if pat in conditional:
                 groups["sec:extra-zfc"].append(conditional[pat])
             if label:
                 raise ValueError(f"{label} conflicts with ZFC witness {pat}")
@@ -909,15 +921,16 @@ def exclusion_index(m, conditional):
     cohen_only = {pat for pat in cohen if matched[pat] - supercompact - external == {"prop:dow-cohen"}}
     certified = sum(len(rows) for label, rows in groups.items()
                     if label and label != "sec:extra-zfc" and label not in external)
-    if (len(ordinary), len(cohen), len(cohen_only), certified) != (130, 12, 3, 214):
+    if (len(ordinary), len(cohen), len(cohen_only), certified) != (130, 12, 3, 217):
         raise ValueError("Review the ordinary-model and Cohen exclusions in the frontier chapters")
     # Check the figures quoted in the text, including the overlap with earlier exclusions.
     totals = (len(zfc), len(conditional), len(groups[None]), sum(counts.values()), counts[None],
               len(groups["cor:dyadic-ch"]), len(groups["thm:sequence-closure"]),
               counts["thm:sequence-closure"], len(groups["thm:compact-sequentiality"]),
               len(groups["prop:dow-radial"]), len(groups["prop:dow-tall"]),
-              len(groups["thm:t5-radial"]), len(groups["prop:dow-cohen"]))
-    if totals != (179, 283, 27, 136, 0, 9, 18, 6, 23, 4, 17, 11, 9):
+              len(groups["thm:t5-radial"]), len(groups["prop:dow-cohen"]),
+              len(groups["thm:ma-radial-sep"]))
+    if totals != (192, 283, 21, 136, 0, 9, 18, 6, 23, 4, 17, 11, 9, 3):
         raise ValueError(f"Review the exclusion counts in the frontier chapters: {totals}")
     order = ["sec:extra-zfc", *dict(tests), None]
     return {key: groups[key] for key in order if groups[key]}
@@ -935,7 +948,7 @@ def generate_conditional_appendix(c, m, cond_by_pat, space_names) -> str:
 
     lines = [
         "% Auto-generated table of all conditional Compact Hausdorff witnesses",
-        f"This appendix lists all {len(rows)} conditional constructions by axiom. The twenty-four using $H$ or $J$ are proved in \\cref{{sec:terminal}}. Ten profiles also have unconditional witnesses (\\cref{{sec:extra-zfc}}).",
+        f"This appendix lists all {len(rows)} conditional constructions by axiom. The twenty-four using $H$ or $J$ are proved in \\cref{{sec:terminal}}. Thirteen profiles also have unconditional witnesses (\\cref{{sec:extra-zfc}}).",
         "",
         r"\begingroup\scriptsize",
         r"\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{6.3cm} >{\raggedright\arraybackslash}p{4.6cm}@{}}",
@@ -1147,7 +1160,8 @@ def generate_bib(bib_entries: list[dict]) -> str:
     return "\n".join(out)
 
 
-def build_all() -> dict[str, str]:
+def inventory():
+    """Use the same candidate words and recipes for the book and the bounty audit."""
     c = load_content()
     sl = c.slices[STUDY_ID]
     m = sl.sparse.manifest
@@ -1156,7 +1170,6 @@ def build_all() -> dict[str, str]:
     m = dict(m, witnesses=[w for w in m["witnesses"] if w["pattern"] not in EXTRA_ZFC])
     props = m["properties"]
     ambient = tuple(m.get("ambient") or ())
-    space_names = {sid: sp.name for sid, sp in c.spaces.items()}
 
     cond_by_pat: dict[str, tuple[str, tuple[str, ...]]] = {}
     for cr in sl.sparse.conditional_recipes:
@@ -1169,6 +1182,12 @@ def build_all() -> dict[str, str]:
     if len(TERMINAL) != 24 or TERMINAL.keys() != sector or sector & catalogue_recipes.keys():
         raise ValueError("Review terminal-fibre witnesses")
     cond_by_pat.update(TERMINAL)
+    return c, m, catalogue_recipes, cond_by_pat
+
+
+def build_all() -> dict[str, str]:
+    c, m, catalogue_recipes, cond_by_pat = inventory()
+    space_names = {sid: sp.name for sid, sp in c.spaces.items()}
     outputs = {
         "meta.tex": generate_meta(),
         "summary_tables.tex": generate_summary_tables(c, m, cond_by_pat),

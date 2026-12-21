@@ -263,7 +263,7 @@ $2^{\aleph_1} > \cont$.
 compacta: across the $136$ unresolved candidates it refutes $39$ rows in total
 ($20$ separable plus all $13$ previously unrefuted non-separable $\mathrm{ccc}$
 $\Tfive \land \neg(t\le\omega)$ rows and $6$ overlapping small rows), and across
-the $273$ conditional-only profiles it hits all $5$ $\mathrm{ccc}$ $\Tfive$
+the $270$ conditional-only profiles it hits all $5$ $\mathrm{ccc}$ $\Tfive$
 uncountable-tightness witnesses---certifying the two Model~6b Suslin--NSV sums
 $S \oplus \Opc{\gamma\N_\sigma}$ and $D_S \oplus \Opc{\gamma\N_\sigma}$ as
 covered in both directions.
@@ -393,20 +393,75 @@ countable chain condition and countable tightness is separable:
 \]
 \end{theorem}
 
-\begin{proof}[Proof sketch]
-By \cref{lem:sapirovskii-pi}, every point $x \in X$ admits a countable local
-$\pi$-base $\mathcal{B}_x$. Suppose for contradiction that $X$ is not
-separable. By transfinite recursion on $\alpha < \omega_1$, pick points
-$x_\alpha \in X \setminus \cl{\{x_\beta : \beta < \alpha\}}$ together with
-regular open neighbourhoods $V_\alpha \ni x_\alpha$ disjoint from
-$\cl{\{x_\beta : \beta < \alpha\}}$. Because $X$ is $\mathrm{ccc}$, the
-finite-support forcing poset $P$ of finite subsets $p \subseteq \omega_1$ whose
-open witnesses admit a compatible $\pi$-base assignment is $\mathrm{ccc}$
-(verified via the $\Delta$-system lemma and the countable local $\pi$-bases
-$\mathcal{B}_{x_\alpha}$, using $\mathsf{MA}(\aleph_1)$ calibre $\aleph_1$).
-Applying $\mathsf{MA}(\aleph_1)$ produces an uncountable right-separated
-contradiction inside the compact countably tight space $X$.
+\begin{proof}
+Suppose $X$ is nonseparable. A maximal disjoint family of nonempty
+separable open sets is countable and its union cannot be dense.
+Thus some nonempty open $O$ contains no nonempty separable open set.
+
+For each $\alpha<\omega_1$ take a countable set $E_\alpha$ meeting
+every nonempty finite intersection in $O$ of the previously chosen
+open sets $U_{\beta n}$, $\beta<\alpha$, $n<\omega$. Include the empty
+intersection $O$. There are only countably many requirements, so we
+may choose $E_\alpha$ inside any prescribed dense subset of $O$.
+Write $D_\alpha=\bigcup_{\beta\le\alpha}E_\beta$. Its closure has
+empty interior in $O$, for an open subset of this closure has a
+countable dense subset. By regularity a maximal disjoint family of
+nonempty open sets with closures in $O\setminus\cl{D_\alpha}$ has
+dense union in $O$. It is countable, so we can enumerate its members
+as $U_{\alpha n}$, repeating members if necessary.
+
+Order finite sets of pairs $(\alpha,n)$ by extension, requiring the
+corresponding intersection $V$ in $O$ to be nonempty. Incompatible
+conditions give disjoint open sets, so the order is $\mathrm{ccc}$.
+The conditions mentioning a given $\alpha$ are dense since the
+$U_{\alpha n}$ have dense union. Apply $\mathsf{MA}(\aleph_1)$ to
+obtain a filter meeting all these dense sets.
+
+Let $D=\bigcup_\alpha E_\alpha$. Each $V$ meets $D$ by the choice of
+a later sample. By directedness the closures of $V\cap D$ for conditions
+in the filter have the finite intersection property. Compactness gives
+a common point $z$. Thus $z\in\cl D$, yet for each $\alpha$ it belongs
+to some $\cl{U_{\alpha n}}$ and hence misses $\cl{D_\alpha}$. Every
+countable subset of $D$ lies in some $D_\alpha$, contradicting
+countable tightness.
 \end{proof}
+
+\begin{theorem}\label{thm:ma-radial-sep}
+Under $\mathsf{MA}(\aleph_1)$ every radial $\mathrm{ccc}$ compact
+Hausdorff space is separable.
+\end{theorem}
+\begin{proof}
+Suppose again that $X$ is nonseparable and choose $O$ as above.
+There is a continuous map $f$ from $X$ into a countable product of
+real lines whose fibres have empty interior in $O$. Otherwise for
+each $\alpha<\omega_1$ we can find a nonempty open $W_\alpha\subseteq O$
+on which all the earlier functions are constant. Since $W_\alpha$
+has at least two points, choose a continuous real function $g_\alpha$
+on $X$ taking values $0$ and $1$ there. Let $L_\alpha,R_\alpha$ be the
+parts of $W_\alpha$ where $g_\alpha$ is below and above $1/2$ respectively.
+By the precalibre consequence of $\mathsf{MA}(\aleph_1)$, uncountably
+many $L_\alpha$ have the finite intersection property. Two corresponding
+$R_\alpha,R_\beta$ meet by the countable chain condition, say $\alpha<\beta$.
+Then $W_\beta$ meets both $L_\alpha$ and $R_\alpha$, contradicting the
+constancy of $g_\alpha$ on $W_\beta$.
+
+In the preceding proof choose $E_\alpha$ avoiding all fibres meeting
+earlier samples. These are countably many relatively closed nowhere
+dense sets in $O$, so their complement is dense by the Baire theorem.
+Each fibre meets $D$ in at most one countable sample. The point $z$
+obtained from the filter therefore lies in the closure of
+$D\setminus f^{-1}\{f(z)\}$. Radiality gives a well-ordered net in
+this difference converging to $z$. For each member of a countable
+neighbourhood base at $f(z)$ take an index from which the image stays
+in that neighbourhood. These indices have no common upper bound,
+since the image omits $f(z)$. This gives a countable subset of $D$
+with $z$ in its closure, a contradiction.
+\end{proof}
+
+This excludes the nonseparable radial $\mathrm{ccc}$ constructions
+$61$, $71$ and $175$ of \cref{app:conditional} in Model~4. Each has
+uncountable tightness, so \cref{thm:ma-sapirovskii-sep} alone would
+not apply.
 
 \begin{theorem}[Szentmikl\'ossy's 1980 $\mathsf{MA}(\aleph_1)$ Exclusion of Compact $L$-Spaces~\cite{szentmiklossy-1980,handbook-set-theoretic-topology,todorcevic-1989-partition}]
 \label{thm:ma-szentmiklossy}
@@ -857,7 +912,7 @@ $\omega_1$-free sequence in $X$, the desired contradiction.
 
 \Cref{thm:pfa-dow-juhasz}(2) excludes six profiles without certified
 witnesses, all completely normal Efimov profiles. The three nonseparable
-ones also have exclusions under $\mathsf{MA}(\aleph_1)$. Among the $273$
+ones also have exclusions under $\mathsf{MA}(\aleph_1)$. Among the $270$
 conditional witnesses the same bound excludes $66$, including the
 twenty-four of \cref{sec:terminal}.
 
@@ -1026,7 +1081,7 @@ each profile once. It records two-sided evidence without claiming formal
 syntactic independence proofs for the individual topological sentences.
 \begin{table}[htbp]
 \centering
-\caption{Conditional witnesses with opposing exclusions ($214$ of $273$).
+\caption{Conditional witnesses with opposing exclusions ($217$ of $270$).
 The groups overlap. See \cref{app:conditional} for the disjoint index.}
 \label{tab:strict-independence}
 \scriptsize
@@ -1049,6 +1104,7 @@ $\mathrm{Dy}\land\neg\mathrm{Met}\land\neg\beta\N$ & Cube, sum and cone (\cref{t
 $(t\le\omega\lor\Tfive)\land\neg\mathrm{SeqC}$ & Fedorchuk compacta and variants ($\Diam$) & \cref{thm:sequence-closure} (Model~12) \\
 $t\le\omega\land\neg\mathrm{Seq}$ & Ostaszewski compacta and variants ($\Diam$) & \cref{thm:compact-sequentiality} (Model~12) \\
 $\mathrm{Sep}\land |X|>\cont\land\neg\beta\N$ & Fedorchuk variants and constructions using the Cantor cube ($\Diam$ or cardinal hypotheses, \cref{app:conditional}) & \cref{prop:dow-cohen} (Model~2) \\
+$\mathrm{ccc} \land \mathrm{Rad} \land \neg\mathrm{Sep}$ & Nyikos--Bella sums and wedge ($\CH$ or $\Diam$) & \cref{thm:ma-radial-sep} ($\mathsf{MA}(\aleph_1)$) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1062,8 +1118,8 @@ Across the twenty-eight properties there are $28 \times 2 = 56$ single-property
 literals and $\binom{28}{2} \times 4 = 1{,}512$ signed pairs of literals, for a
 total of $1{,}568$ literal combinations of size $\le 2$. \textbf{All $1{,}568$
 combinations of size $\le 2$ are $100\%$ resolved ($0$ remaining)}: every one
-is either realised by one of our $462$ verified witnesses ($189$ in $\ZFC$ plus
-$273$ conditional) or excluded by the $\ZFC$ theorems of
+is either realised by one of our $462$ verified witnesses ($192$ in $\ZFC$ plus
+$270$ conditional) or excluded by the $\ZFC$ theorems of
 Part~\ref{part:theorems}.
 
 All $136$ candidates without certified witnesses have conditional exclusions.
