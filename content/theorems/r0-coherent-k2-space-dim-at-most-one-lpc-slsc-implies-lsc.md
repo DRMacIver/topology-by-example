@@ -12,6 +12,27 @@ Every [coherent](../properties/coherent.md) [$k_2$-space](../properties/k2-space
 
 ## Proof
 
-Pass to the Kolmogorov quotient $Q$ of $X$. Because $X$ is $R_0$, coherent, compactly generated, and finite-dimensional, $Q$ is KC and therefore weak Hausdorff, and $Q$ inherits covering dimension at most one.
+The Kolmogorov quotient $Q$ of $X$ is
+[$T_1$](kolmogorov-quotient-r0.md),
+[coherent](kolmogorov-quotient-coherent.md) and
+[compactly generated](kolmogorov-quotient-k2-space.md).
+It inherits [covering dimension at most one](kolmogorov-quotient-covering-dimension.md),
+so it is [sober](finite-dimensional-t1-implies-sober.md) and therefore
+[well-filtered](sober-implies-well-filtered.md). Thus $Q$ is
+[KC](t1-coherent-well-filtered-k2-space-implies-kc.md) and hence
+[weak Hausdorff](kc-space-implies-weak-hausdorff.md).
 
-Moreover, the quotient map $q \colon X \to Q$ is open, continuous, and admits a continuous right inverse, so $Q$ is also locally path connected and semilocally simply connected. By the [local simple connectivity theorem for weak Hausdorff spaces of dimension at most one](weak-hausdorff-dim-at-most-one-lpc-semi-simple-implies-locally-simply-connected.md), $Q$ has a basis of open simply connected neighbourhoods. Pulling back these neighbourhoods along $q$ gives a basis of open subsets of $X$, each homotopy equivalent to its image in $Q$ via a fibrewise specialisation homotopy and therefore simply connected. $\blacksquare$
+The quotient is [locally path connected](kolmogorov-quotient-locally-path-connected.md).
+To check semilocal simple connectivity, choose a continuous
+[section](kolmogorov-quotient-homotopy-equivalence.md) $s$ of the quotient map $q$.
+For $y\in Q$, take a neighbourhood $U$ of $s(y)$ in which every loop contracts
+in $X$. Each loop in $s^{-1}(U)$ lifts by $s$ to such a loop. Composing its
+contraction with $q$ contracts the original loop in $Q$.
+
+It follows that $Q$ is [locally simply connected](weak-hausdorff-dim-at-most-one-lpc-semi-simple-implies-locally-simply-connected.md).
+The preimages of its simply connected open neighbourhoods form a basis for $X$.
+On each such preimage, $s\circ q$ is homotopic to the identity, since each
+point is topologically indistinguishable from its image throughout the
+homotopy that switches from one map to the other. Each preimage is therefore
+homotopy equivalent to the corresponding neighbourhood and is simply connected.
+$\blacksquare$

@@ -121,21 +121,23 @@ Unlike cube-shattering (which chases maximal cubes covering ~0.02% of $U$) or si
 Three verified checkpoint PRs implemented 17 Lean-formalised, lint-clean upper-bound theorems across 8 new leaf modules under `lean/TopologyByExample/Theorems/`, together with a systematic counterexample handoff in [`counterexample-leads.md`](counterexample-leads.md):
 
 1. **Batch 1 (PR #1455, merged):** 7 ZFC theorems across 3 new modules:
-   - `LocalSimpleNonNormal.lean`: `weak-hausdorff-dim-at-most-one-lpc-semi-simple-implies-locally-simply-connected`, `unique-sequential-limits-dispersion-lpc-semi-simple-implies-locally-simply-connected`, `r1-dim-at-most-one-lpc-semi-simple-implies-locally-simply-connected`, `r1-dispersion-lpc-semi-simple-implies-locally-simply-connected`.
-   - `MinimalSeparationFixed.lean`: `minimal-t0-implies-fixed-point-property`, `minimal-t1-implies-fixed-point-property`.
-   - `SlhStabilizers.lean`: `strongly-locally-homogeneous-t1-at-least-three-points-implies-nontrivial-point-stabilizers`.
+   - `LocalSimpleNonNormal.lean`: `r1-dim-at-most-one-lpc-semi-simple-implies-locally-simply-connected`, `r1-dispersion-lpc-semi-simple-implies-locally-simply-connected`, `unique-sequential-limits-dispersion-lpc-semi-simple-implies-locally-simply-connected`, `weak-hausdorff-dim-at-most-one-lpc-semi-simple-implies-locally-simply-connected`.
+   - `MinimalSeparationFixed.lean`: `pseudonormal-fixed-point-connected-lipc-implies-injectively-path-connected`, `pseudonormal-fixed-point-weakly-locally-compact-implies-locally-relatively-compact`.
+   - `SlhStabilizers.lean`: `slh-t1-at-least-three-points-implies-nontrivial-point-stabilizers`.
 2. **Batch 2 (PR #1460, merged):** 3 theorems (2 `[pfa, tower-number-continuum]`, 1 ZFC) across 2 new modules (~0.0237 bits $U_{\text{cons}}$ + ~0.0043 bits $U_{\text{ZFC}}$ sampled):
    - `PfaTowerKSpaces.lean`: `pfa-tower-k3-space-countable-tightness-sequential` (no separation axiom; subsumes `weak-hausdorff & k2-space`, `k1-hausdorff & k1-space`, and `locally-hausdorff & k2-space`), `pfa-tower-r1-k2-space-countable-tightness-sequential`.
    - `GDeltaDiagonalKC.lean`: `gdelta-diagonal-kc-implies-strongly-kc` (weakens $T_2$ to KC via Chaber's separation-free theorem).
-3. **Batch 3 (PR #3):** 7 theorems (6 ZFC, 1 `ch`) across 3 new modules (~0.0075 bits $U_{\text{ZFC}}$ + ~0.0066 bits $U_{\text{cons}}$ sampled):
+3. **Batch 3 (PR #1463):** 7 theorems (6 ZFC, 1 `ch`) across 3 new modules (~0.0075 bits $U_{\text{ZFC}}$ + ~0.0066 bits $U_{\text{cons}}$ sampled):
    - `StronglyKCCriteria.lean`: `meta-lindelof-gdelta-points-kc-implies-strongly-kc`, `submetacompact-gdelta-points-kc-implies-strongly-kc`, `k1-space-gdelta-points-kc-implies-strongly-kc`, `sigma-locally-finite-network-kc-implies-strongly-kc`.
    - `LocalSimpleExtensions.lean`: `r0-coherent-k2-space-dim-at-most-one-lpc-slsc-implies-lsc`, `locally-hausdorff-countable-dispersion-set-lpc-slsc-implies-lsc`.
    - `CompactGDeltaSequential.lean`: `ch-kc-space-gdelta-points-k1-space-implies-sequential`.
 
 ### Key structural finding
 
-Uniform-mass gap mining across all four fronts revealed that the large remaining conditional fiber mass in `alpha-1..4`, `k-lindelof`/`k-menger`, the 8-property local-homotopy lattice, and `compact-open-homeo-group`/`nontrivial-point-stabilizers` is **predominantly a lower-bound ($L$) space-coverage gap rather than missing $U$ theorems**. Almost every high-mass (> 0.03 bit) unwitnessed combination was refuted by explicit constructions—including the universal indiscrete-product weak-base operator, vacuous `CollectionwiseHausdorff` and `Pseudonormal` product operators, $\operatorname{ClosedExtension}(H)$ and $\operatorname{CocountableAt}(C(H), \text{apex})$ for the Hawaiian earring $H$, and `branch-fan` / `cocountable-axis` missing profile entries—all catalogued in [`counterexample-leads.md`](counterexample-leads.md) for the parallel $L$ pipeline. On the $U$ side, the sharpest remaining gains came from lifting compact-Hausdorff convergence theorems to separation-free $k_3$-spaces (`PfaTowerKSpaces`), proving separation-free compactness of countably compact subsets in meta-Lindelöf / submetacompact spaces with $G_\delta$ points (`StronglyKCCriteria`), and transferring local simple connectivity across Kolmogorov quotients and monotone–light factorisations (`LocalSimpleNonNormal`, `LocalSimpleExtensions`).
+Many combinations flagged by the search suggest missing examples. The [counterexample notes](counterexample-leads.md) distinguish proposed constructions from the properties still to be checked. They include the open extension of the Hawaiian earring and the cocountable coarsening at the apex of its cone.
+
+The verified implications extend conditional sequentiality to countably tight $k_3$-spaces, give compactness criteria for countably compact subsets of meta-Lindelöf or submetacompact spaces with $G_\delta$ points, and establish local simple connectivity using Kolmogorov quotients and monotone–light factorisations.
 
 ---
 
-This note was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
+This note was written by Gemini (Google's AI model) and revised by Codex (OpenAI's AI model), both working under the direction of David R. MacIver.
