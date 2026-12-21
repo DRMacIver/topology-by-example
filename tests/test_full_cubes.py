@@ -8,7 +8,7 @@ from random import Random
 import pytest
 
 from topology_by_example.cube_recipes import (
-    COMPACT_OPEN, _upward_count, group_laws, matrix, replay, replay_cover,
+    COMPACT_OPEN, _face_counts, _upward_count, group_laws, matrix, replay, replay_cover,
 )
 from topology_by_example.finite_sums import EULER, FG, HFPP
 from topology_by_example.full_cubes import Frontier, Pool
@@ -26,6 +26,18 @@ def test_opposite_face_overlap():
     for family in subsets(supports):
         expected = sum(any(s <= row for s in family) for row in supports)
         assert _upward_count(5, family) == 4 * expected
+
+
+def test_joint_faces_match_direct_enumeration():
+    rng = Random(70)
+    supports = [frozenset(s) for s in subsets(range(4))]
+    for _ in range(100):
+        suppliers = {p: rng.sample(supports, rng.randrange(6)) for p in "abc"}
+        faces = _face_counts(4, suppliers)
+        for flips in subsets(suppliers):
+            expected = sum(all(any(c <= row for c in suppliers[p]) for p in flips)
+                           for row in supports)
+            assert faces.get(flips, 0) == expected
 
 
 def brute(rows, indices):
@@ -398,10 +410,28 @@ def test_catalogue_cube_replays(real_content):
             "required_changes": {cylinder: ["pseudoradial"], tree: ["alpha-3"]},
             "covered": 14 * 2**25, "uncovered": 2 * 2**25,
         }
-        with pytest.raises(ValueError, match="does not change contains-beta-nat"):
+        extent = json.loads((directory / "extent29.json").read_text())
+        star = "incidence-star-times-interval"
+        free, joint = replay_cover(engine, extent, [
+            cylinder, tree, star, "radial-interval", "radial-metric",
+        ])
+        assert len(free) == 29 and joint["axes"] == ["contains-beta-nat", "countable-extent"]
+        assert joint["required_changes"][star] == ["collectionwise-hausdorff"]
+        assert [f["covered"] for f in joint["faces"]] == [
+            536870912, 402653184, 318767104, 243269632,
+        ]
+        assert joint["covered"] == 1501560832
+        assert joint["uncovered"] == 2**31 - joint["covered"]
+        fifth = json.loads((directory / "star29.json").read_text())
+        assert replay(engine, fifth) == {
+            p: v for p, v in free.items() if p != "collectionwise-hausdorff"
+        } | {"countable-extent": True}
+        with pytest.raises(ValueError, match="must switch one"):
             replay_cover(engine, radial, ["closed-square"])
-        with pytest.raises(ValueError, match="exactly one preserved"):
+        with pytest.raises(ValueError, match="distinct preserved"):
             replay_cover(engine, semilocal, [power])
+        with pytest.raises(ValueError, match="distinct preserved"):
+            replay_cover(engine, dict(radial, preserve=radial["preserve"] * 2), [power])
         # The proof requires an infinite discrete *first* factor. The swapped
         # product has the same signs but lacks this particular evidence.
         extended["changes"]["finitely-generated-homology"] = "product(real-line,discrete-naturals)"
