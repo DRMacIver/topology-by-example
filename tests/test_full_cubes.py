@@ -7,7 +7,7 @@ from random import Random
 
 import pytest
 
-from topology_by_example.cube_growth import Sums
+from topology_by_example.cube_growth import Sums, Witnesses
 from topology_by_example.cube_recipes import (
     COMPACT_OPEN, _face_counts, _upward_count, additional_suppliers, correction_laws, group_laws,
     matrix, replay, replay_cover, replay_euler_matrix, replay_many,
@@ -344,20 +344,23 @@ def test_eighteen_direct_group_triples(real_content):
 
 
 @pytest.mark.integration
-def test_orbit_triples_over_all_ten_wings(real_content):
+@pytest.mark.parametrize("size, filename, total", [
+    (3, "orbit-triples", 655), (4, "orbit-quadruples", 7405),
+])
+def test_orbit_triples_and_quadruples_over_all_ten_wings(real_content, size, filename, total):
     directory = Path(__file__).parents[1] / "notes/full-cubes"
-    names = json.loads((directory / "rows/orbit-triples.json").read_text())
+    names = json.loads((directory / f"rows/{filename}.json").read_text())
     sample = json.loads((directory / "wings32.json").read_text())
     orbit = "finitely-many-orbits"
     common = (set(sample["changes"]) - {"alpha-4", "quasi-sober"}) | {EULER, HFPP}
-    triples = {tuple(sorted((orbit, p, q)))
-               for alpha in ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4")
-               for order in ("well-filtered", "quasi-sober")
-               for p, q in combinations(common | {alpha, order}, 2)}
-    assert len(triples) == 655
+    faces = {tuple(sorted((orbit, *face)))
+             for alpha in ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4")
+             for order in ("well-filtered", "quasi-sober")
+             for face in combinations(common | {alpha, order}, size - 1)}
+    assert len(faces) == total
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
         sources = list(additional_suppliers(engine, names))
-        props = set().union(*triples) - {EULER, HFPP}
+        props = set().union(*faces) - {EULER, HFPP}
         laws = sum_laws(engine, sorted(props)) | {COMPACT_OPEN: True, orbit: True}
         assert correction_laws(engine, laws) == laws
         pools = []
@@ -365,23 +368,27 @@ def test_orbit_triples_over_all_ten_wings(real_content):
             rows, labels = matrix(engine, laws, marked=marked, expanded=True, euler=euler,
                                   sources=sources)
             pools.append(Sums(Pool(tuple(laws), rows, marked=marked), labels, laws, euler))
-        proofs = []
-        for axes in sorted(triples):
+        witnesses = Witnesses(sorted(props | {EULER, HFPP}),
+                              [(n, row) for n, row, _ in sources], sums=pools)
+        proofs = {}
+        for axes in sorted(faces):
             proof = next((c for s in pools if (c := s.cube(axes))), None)
-            assert proof, axes
-            proofs.append(proof)
-        for axes, result in zip(sorted(triples), replay_many(engine, proofs), strict=True):
+            if proof:
+                proofs[axes] = proof
+            else:
+                # Different assignments on a face may need distinct constructions.
+                assert size == 4
+                for signs in product((False, True), repeat=size):
+                    row = dict(zip(axes, signs, strict=True))
+                    assert witnesses.row(row) is not None, row
+        for axes, result in zip(proofs, replay_many(engine, proofs.values()), strict=True):
             assert set(axes) <= result.keys()
-        joint = json.loads((directory / "orbit-euler23.json").read_text())
-        signs = replay(engine, joint)
-        assert len(signs) == 23 and {orbit, EULER, HFPP, COMPACT_OPEN} <= signs.keys()
-        assert joint["changes"]["weakly-locally-simply-connected"] == "pinched-circle"
-        assert signs["semilocally-contractible"] and signs["coherent"]
 
 
 @pytest.mark.integration
 def test_finite_orbits_and_independent_generation(real_content):
     directory = Path(__file__).parents[1] / "notes/full-cubes"
+    joint = json.loads((directory / "orbit-euler23.json").read_text())
     local = json.loads((directory / "orbit-euler26.json").read_text())
     generation = json.loads((directory / "orbit-generation23.json").read_text())
     pi = "finitely-generated-fundamental-group"
@@ -389,8 +396,15 @@ def test_finite_orbits_and_independent_generation(real_content):
     torsion = "torsion-free-fundamental-group"
     weak = "weakly-locally-simply-connected"
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
-        a, b = replay_many(engine, [local, generation])
+        extended = [dict(c, changes=c["changes"] | {"countable-extent": "paired-fan-wings"})
+                    for c in (local, generation)]
+        signs, a, b, larger_a, larger_b = replay_many(engine, [joint, local, generation, *extended])
+        assert len(signs) == 23 and {orbit, EULER, HFPP, COMPACT_OPEN} <= signs.keys()
+        assert joint["changes"][weak] == "pinched-circle"
+        assert signs["semilocally-contractible"] and signs["coherent"]
         assert (len(a), len(b)) == (26, 23)
+        assert larger_a == a | {"countable-extent": True}
+        assert larger_b == b | {"countable-extent": True}
         assert {orbit, pi, torsion, EULER, HFPP, COMPACT_OPEN, weak} <= a.keys() & b.keys()
         assert {"semilocally-contractible", "torsion-free-homology"} <= a.keys()
         assert local["changes"][pi] == "product(aspherical-higman-chain,indiscrete-pair)"

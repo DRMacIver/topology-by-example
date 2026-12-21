@@ -32,7 +32,7 @@ each subpath by a path taking
 its initial value on the first half, its final value on the second
 half and the value $c$ at the midpoint. This is continuous because
 every neighbourhood of $c$ contains both endpoints. The replacement
-is homotopic to the original arc relative to its endpoints since
+is homotopic to the original subpath relative to its endpoints since
 $\uparrow c$ is [contractible](../../theorems/alexandrov-implies-locally-contractible.md).
 
 Write $I=[0,1]$ and let $E$ be the
