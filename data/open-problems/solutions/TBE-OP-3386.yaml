@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3386
+resolution: equivalent
+equivalent_to: TBE-OP-2702
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WijsmanBaireTransfer.equivalent
+points: 60
+notes: >-
+  The Vietoris and Wijsman homeomorphisms used in the solution of the
+  converse implication identify the Baire properties of the two
+  presentations for each compatible metric. TBE-OP-2702 remains open.
