@@ -1,0 +1,17 @@
+id: 2026-12-21-drmaciver-fortissimo-and-extensions
+date: "2026-12-21"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+scope: all
+base_snapshot: 2026-12-21-0230-fffc5dffc
+head_snapshot: 2026-12-21-0325-447c2c715
+delta_bits_mature: 0.10081054160559688
+points: 302
+commit: 447c2c715
+notes: >-
+  David R. MacIver directed the Fortissimo graph, closed long ray homology
+  and transfer rules in #1402, followed by the additional graph and interval
+  facts, pseudocompact presentation and product theorem in #1404. These were
+  the only changes to counted inputs. The award in #1403 and the preceding
+  snapshot append recorded earlier work.
