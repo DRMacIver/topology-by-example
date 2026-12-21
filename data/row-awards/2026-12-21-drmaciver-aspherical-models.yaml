@@ -1,0 +1,17 @@
+id: 2026-12-21-drmaciver-aspherical-models
+date: "2026-12-21"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+scope: all
+base_snapshot: 2026-12-21-1857-89f7aac35
+head_snapshot: 2026-12-21-1957-c798c96ed
+delta_bits_mature: 0.225375335213144
+points: 676
+commit: c798c96ed
+notes: >-
+  David R. MacIver directed the aspherical constructions in #1483 and
+  #1485, #1487 and #1488, and #1490 and #1491, integrated in #1486,
+  #1489 and #1492. These supplied all changes to the global counting
+  inputs. The solutions and test fixture in #1484 earned no additional
+  global bounds credit.
