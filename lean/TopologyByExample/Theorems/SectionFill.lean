@@ -43,7 +43,8 @@ variable {G : Type u} [Group G]
   (bp : ∀ n z, b n z = 0 → z ∈ LinearMap.range (b (n + 1)))
 
 include dd de h0 be b0 bp in
-private theorem resolution_map (a : B 0) :
+/-- An augmentation-preserving equivariant chain map out of a free resolution. -/
+theorem resolution_map (a : B 0) :
     ∃ f : ∀ n, (A n →₀ ℤ) →ₗ[ℤ] (B n →₀ ℤ),
       (∀ z, augmentation (B 0) (f 0 z) = augmentation (A 0) z) ∧
       (∀ n (g : G) z, f n (translate g z) = translate g (f n z)) ∧

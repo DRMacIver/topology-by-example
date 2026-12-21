@@ -419,6 +419,37 @@ def test_finite_orbits_and_independent_generation(real_content):
 
 
 @pytest.mark.integration
+def test_dyadic_double_signed_corrections(real_content, monkeypatch):
+    # The double changes just finite generation on these six axes. It has
+    # Euler characteristic two, so neither zero Euler characteristic nor
+    # finite generation can supply the required rational finiteness proof.
+    laws = dict.fromkeys(("aspherical", "finitely-generated-fundamental-group", FG,
+                          "trivial-first-homology", "torsion-free-fundamental-group",
+                          "torsion-free-homology"), True)
+    names = ["perfect-prism-three-arc", "dyadic-double", "complex-projective-plane",
+             "aspherical-higman-chain", "eventual-induced-labels", "perfect-prism-three-degree-arc",
+             "circle-cross-tailed-figure-eight"]
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        inputs = list(additional_suppliers(engine, names))
+        assert inputs[1][1][EULER] is False
+
+        def grow():
+            rows, labels = matrix(engine, laws, marked=True, expanded=False, euler=True,
+                                  signed=True, sources=inputs)
+            sums = Sums(Pool(tuple(laws), rows, marked=True), labels, laws, euler=True, signed=True)
+            return sums.cube([*laws, EULER, HFPP])
+
+        cert = grow()
+        assert cert["changes"][FG] == "dyadic-double"
+        assert replay(engine, cert) == laws | {EULER: True, HFPP: True}
+        with monkeypatch.context() as patch:
+            patch.delitem(real_content.spaces["dyadic-double"].conditions, "finite-rational-homology")
+            assert grow() is None
+            with pytest.raises(ValueError, match="finite rational"):
+                replay(engine, cert)
+
+
+@pytest.mark.integration
 def test_aspherical_euler_corrections(real_content):
     directory = Path(__file__).parents[1] / "notes/full-cubes"
     sample = json.loads((directory / "aspherical32.json").read_text())

@@ -111,3 +111,11 @@
     plural: have the homotopy type of the nonzero sign triples
     plural_negation: do not have the homotopy type of the nonzero sign triples
   lean: Nonempty (ContinuousMap.HomotopyEquiv X TopologyByExample.SignTriples.Sheet)
+- id: finite-rational-homology
+  forms:
+    adjective: with finite-dimensional total rational homology
+    predicate: has finite-dimensional total rational homology
+    negation: has infinite-dimensional total rational homology
+    plural: have finite-dimensional total rational homology
+    plural_negation: have infinite-dimensional total rational homology
+  lean: TopologyByExample.IndependentProjection.FiniteRationalHomology X
