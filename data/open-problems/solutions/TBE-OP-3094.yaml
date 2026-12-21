@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3094
+resolution: equivalent
+equivalent_to: TBE-OP-2711
+date: "2026-12-20"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: "GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Japanese.equivalent
+points: 60
+notes: >-
+  A closure-preserving local base of open sets restricts to one on any
+  dense subspace. Closed heredity therefore gives heredity by applying
+  it first to the closure of the subspace. TBE-OP-2711 remains open.
