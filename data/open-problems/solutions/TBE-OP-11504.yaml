@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11504
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CyclicComponentInversion.op11504
+points: 180
+notes: >-
+  Add a limit point to connected metric Cayley networks of distinct finite cyclic
+  orders. Continuity in both directions forces every symmetry to act by rotations
+  on finitely many components and fix all others. The full group is countable
+  and abelian. Single forward rotations tend to the identity, but their inverses
+  send points of a convergent sequence outside a fixed neighbourhood.

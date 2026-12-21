@@ -1,0 +1,18 @@
+problem_id: TBE-OP-11527
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CocountableCantorInversion.op11527"
+notes: >-
+  Keep the empty set and the cocountable open subsets of Cantor space.
+  The resulting compact T₁ space retains clopen swaps of ordinary Cantor
+  neighbourhoods and hence strong local homogeneity. In any finite family of
+  compact-open tests at the identity, the compact sets are ordinarily closed.
+  A local motion can move a point into the dense intersection of the nonempty
+  target opens. A second motion inside that intersection can move it into a
+  prescribed ordinary clopen set missing the original point. This violates an
+  inverse test, proving discontinuity of inversion.
+points: 10

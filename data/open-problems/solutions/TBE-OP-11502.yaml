@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11502
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.VanMillPeriodicSquare.op11502
+points: 180
+notes: >-
+  Take the square of van Mill's Boolean group. A Cantor matching argument
+  reduces the small diagonal cover of the input, value and displacement
+  graph to a countable cover, giving the continuous self-map dichotomy
+  in ZFC. On the square only finitely many continuous maps occur modulo
+  translations, so a positive power of each homeomorphism is a translation.
+  Translations act transitively and the coordinate swap fixes the origin.

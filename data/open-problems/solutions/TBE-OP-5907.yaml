@@ -1,13 +1,28 @@
 problem_id: TBE-OP-5907
-resolution: consistent
-side: consistent_not
-date: "2026-12-15"
-contributor: "Evgenii Pavlov"
-github: "ep599"
-agent: "Antigravity"
-model: "Gemini 4 Neon"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.AgyProfilesCompact13.not_op5907"
-forcing_declaration: "TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC"
-points: 60
-notes: >-
-  Under MA(ℵ₁), every ccc Corson compactum is metrizable (Šapirovskiĭ's theorem), contradicting the failure of first-countability. Half-award for consistent nonexistence.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-15"
+    contributor: "Evgenii Pavlov"
+    github: "ep599"
+    agent: "Antigravity"
+    model: "Gemini 4 Neon"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.AgyProfilesCompact13.not_op5907"
+    forcing_declaration: "TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC"
+    points: 60
+    notes: >-
+      Under MA(ℵ₁), every ccc Corson compactum is metrizable (Šapirovskiĭ's theorem), contradicting the failure of first-countability. Half-award for consistent nonexistence.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-21"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.CorsonAnswers.op5907"
+    forcing_declaration: "TopologyByExample.Forcing.model7aConsistentWithZFC"
+    points: 60
+    notes: >-
+      Compactify the space built from the Cantor tree and images of the Suslin double arrow by
+      one point. The result is a zero-dimensional Corson compactum with the countable chain
+      condition and a nonparacompact open subspace. This proves existence in Model 7a.
