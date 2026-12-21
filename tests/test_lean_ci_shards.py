@@ -408,7 +408,8 @@ def test_github_api_json_uses_etag_and_handles_304(monkeypatch):
                 json.dumps({"total_count": 1, "artifacts": [{"name": "a", "id": 7}]}).encode(),
                 {"ETag": 'W/"abc123"', "X-RateLimit-Remaining": "950"},
             )
-        raise urllib.error.HTTPError(req.full_url, 304, "Not Modified", {}, io.BytesIO(b""))
+        headers = {"X-RateLimit-Remaining": "150"} if calls == 2 else {}
+        raise urllib.error.HTTPError(req.full_url, 304, "Not Modified", headers, io.BytesIO(b""))
 
     monkeypatch.setattr(shards._HTTP_OPENER, "open", fake_open)
     cache: dict[str, tuple[str, dict]] = {}
@@ -418,8 +419,36 @@ def test_github_api_json_uses_etag_and_handles_304(monkeypatch):
     assert rem1 == 950
     data2, rem2 = shards._github_api_json(url, "tok", etag_cache=cache)
     assert data2 == data1
-    assert rem2 is None
+    assert rem2 == 150
+    assert shards._github_api_json(url, "tok", etag_cache=cache) == (data1, None)
     assert seen_headers[1].get("If-none-match") == 'W/"abc123"'
+
+
+def test_artifact_poll_slows_on_stalls_and_remembers_low_quota(monkeypatch):
+    shards = _load_shards_module()
+    monkeypatch.setattr(shards.random, "uniform", lambda *_: 0.0)
+    poll = shards._ArtifactPoll(2.5)
+    assert [poll.next_delay(n, None) for n in (1, 1, 1, 1, 1, 2)] == [2.5, 5, 10, 12, 12, 2.5]
+    assert poll.next_delay(3, 150) == 12
+    assert poll.next_delay(4, None) == 12
+    assert poll.next_delay(5, 900) == 2.5
+
+
+def test_wave_artifact_listing_stops_only_after_all_current_outputs(monkeypatch):
+    shards = _load_shards_module()
+    monkeypatch.setenv("LEAN_ARTIFACT_PREFIX", "attempt-2-")
+    pages = [
+        [{"name": "attempt-1-b", "id": 1}] * 99 + [{"name": "attempt-2-a", "id": 2}],
+        [{"name": "attempt-2-b", "id": 3}] * 100,
+    ]
+
+    def page(url, *args, **kwargs):
+        i = int(url.rsplit("=", 1)[1])
+        return {"artifacts": pages[i - 1], "total_count": 300}, 500 - i
+
+    monkeypatch.setattr(shards, "_github_api_json", page)
+    assert shards._list_run_artifacts("o/r", "1", "tok", expected={"a", "b"}) == (
+        {"a": 2, "b": 3}, 498)
 
 
 def test_artifacts_are_scoped_to_the_shard_plan(monkeypatch):
