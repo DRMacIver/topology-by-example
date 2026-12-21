@@ -602,6 +602,24 @@ def test_aspherical_five_property_witnesses(real_content):
 
 
 @pytest.mark.integration
+def test_aspherical_torsion_with_local_conditions(real_content):
+    names = ("small-induced-labels", "small-alternating-labels",
+             "block-alternating-labels", "block-shift-labels")
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        induced, alternating, *blocks = (r for _, r, _ in additional_suppliers(engine, names))
+    for row in (induced, alternating, *blocks):
+        assert row["aspherical"] and not row["torsion-free-fundamental-group"]
+        assert row["countable-dimensional"] and row["weakly-locally-compact"]
+    for row in (induced, alternating):
+        assert row["finitely-many-orbits"] and row[COMPACT_OPEN] and row["trivial-first-homology"]
+    assert induced[FG] and induced["torsion-free-homology"]
+    assert alternating["coherent"]
+    for row in blocks:
+        assert row["finite-dimensional"] and row["semilocally-contractible"]
+        assert row["quasi-sober"] and row["coherent"]
+
+
+@pytest.mark.integration
 def test_aspherical_torsion_faces(real_content):
     names = ("eventual-signs", "eventual-permutation-labels", "upper-signs", "repeated-signs",
              "small-antipodal-extension", "antipodal-sequences-with-cocountable-point",

@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: TopologyByExample.BlockShiftLabels.nonempty}
 lean:
   type: TopologyByExample.BlockShiftLabels.Space
-  module: TopologyByExample.Spaces.BlockShiftLabels
+  module: TopologyByExample.Spaces.BlockSemilocal
 forms:
   subject: the space of blocks of shift labels with bounded ratios
 ---
