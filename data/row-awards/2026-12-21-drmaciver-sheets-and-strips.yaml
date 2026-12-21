@@ -1,0 +1,17 @@
+id: 2026-12-21-drmaciver-sheets-and-strips
+date: "2026-12-21"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+scope: all
+base_snapshot: 2026-12-21-0823-cbf83534d
+head_snapshot: 2026-12-21-0915-137ed2582
+delta_bits_mature: 0.00165538974445667
+points: 4
+commit: 137ed2582
+notes: >-
+  David R. MacIver directed the connected sheets and telescope results
+  in #1434 and the descending and shared Fortissimo intervals in #1436.
+  These were the only changes to the mathematical inputs in this interval.
+  The snapshot measured 137ed2582 before the Rust port and doubled star
+  landed.

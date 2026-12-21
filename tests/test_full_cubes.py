@@ -407,6 +407,39 @@ def test_doubled_star_refinements_and_maxima(real_content):
         assert (coarse_count, fine_count, overlap) == (10_845_351_936, 10_996_137_984, 9_896_988_672)
         assert coarse_count + fine_count - overlap == 11_944_501_248
 
+        parents = verified
+        wings = ["window-wings", "sheet-wings", "telescope-wings", "higman-wings"]
+        inputs = [*names, *additions, "closed-half-plane", *wings]
+        laws = correction_laws(engine, sum_laws(engine, [*axes, "pseudocompact"])
+                               | {COMPACT_OPEN: True})
+        rows, labels = matrix(engine, laws, marked=True, expanded=True, euler=True,
+                              sources=additional_suppliers(engine, inputs))
+        assert len(laws) == 44 and list(labels) == inputs
+        assert rows[0] == "0" * len(laws) + "1"
+        assert all(real_content.properties[p].lean_invariant for p in laws)
+        pool = Pool(tuple(laws), rows, marked=True)
+        maxima, _ = pool.maxima(restarts=2, swaps=4)
+        proofs = [dict(pool.build(ps).certificate(labels, marked=True), euler=True) for ps in maxima]
+        verified = {frozenset(ps) for ps in replay_many(engine, proofs)}
+        assert len(maxima) == 10
+        assert verified == {ps | {"pseudocompact"} for ps in parents}
+        sample = json.loads((directory / "wings32.json").read_text())
+        assert frozenset(replay(engine, sample)) in verified
+        assert set(wings) <= set(sample["changes"].values())
+
+        # Omitting the strict cardinal bound lets us use witnesses with
+        # unknown signs there. Project certified outputs only after counting
+        # these, to avoid double-counting the additional coarse witnesses.
+        mid = [i for i, p in enumerate(laws) if p != "cardinality-less-than-2-to-c"]
+        keep = [j for j, i in enumerate(mid) if tuple(laws)[i] != "cardinality-at-most-c"]
+        fine = {"".join(row[i] for i in mid) for row in rows}
+        coarse = {"".join(row[i] for i in keep) for row in fine}
+        fine_count = 4 * count_cnf(fine, 0)
+        coarse_count = 4 * count_cnf(coarse, 0)
+        overlap = 4 * count_cnf(fine, 0, project=keep)
+        assert (coarse_count, fine_count, overlap) == (15_945_627_648, 18_326_251_264, 15_912_140_800)
+        assert coarse_count + fine_count - overlap == 18_359_738_112
+
 
 @pytest.mark.integration
 def test_five_coordinate_covering_gaps(real_content):
