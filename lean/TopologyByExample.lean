@@ -1844,6 +1844,7 @@ public import TopologyByExample.Spaces.PrincipalUltrafilters
 public import TopologyByExample.Spaces.PseudoArc
 public import TopologyByExample.Spaces.PseudoArcNotPseudoContractible
 public import TopologyByExample.Spaces.PseudoArcSquares
+public import TopologyByExample.Spaces.PseudoRay
 public import TopologyByExample.Spaces.Pseudocircle
 public import TopologyByExample.Spaces.PseudocircleAspherical
 public import TopologyByExample.Spaces.PsiSpaceFrechetGroup
@@ -1994,6 +1995,8 @@ public import TopologyByExample.Spaces.ScottLadder
 public import TopologyByExample.Spaces.ScottReduction
 public import TopologyByExample.Spaces.ScottRows
 public import TopologyByExample.Spaces.SectionIdeal
+public import TopologyByExample.Spaces.SeparableExtension.Algebra
+public import TopologyByExample.Spaces.SeparableExtension.Base
 public import TopologyByExample.Spaces.SeparableLevelsConnected
 public import TopologyByExample.Spaces.SeparableRigidCW
 public import TopologyByExample.Spaces.SeqBridge

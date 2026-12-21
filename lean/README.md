@@ -1017,6 +1017,8 @@ and have a non-Menger square.
     `UpperChain/Forest.lean` puts this extension below a Scott chain.
     `IncidenceTags.lean` uses finite incidences to preserve coherence while making the space rigid.
     `UpperChain/TaggedForest.lean` combines this with the compact-open group construction.
+  - `SeparableExtension/` forces continuous real functions to be constant while preserving
+    singular homology and fundamental groups. `PseudoRay.lean` applies this to the Higman ray.
   - `RealExtensions.lean`: extensions of the real line (indiscrete, pointed and discrete, by the
     rationals or the irrationals) and the rational extension of the plane.
     `CountableComplementExtension.lean`, `DeletedSequenceOfIntervals.lean`,
