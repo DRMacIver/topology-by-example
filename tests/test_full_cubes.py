@@ -430,25 +430,27 @@ def test_aspherical_euler_corrections(real_content):
     assert set(zigzag["changes"]) == (set(sample["changes"]) - {
         "trivial-first-homology", "finitely-generated-fundamental-group",
     }) | {FG}
-    variants = {31: [], 32: []}
+    joint = json.loads((directory / "aspherical-h33.json").read_text())
+    assert set(joint["changes"]) == set(sample["changes"]) | {"h-space"}
+    variants = {31: [], 32: [], 33: []}
     for (size, base), alpha, order, extent in product(
-            ((31, zigzag), (32, sample)),
+            ((31, zigzag), (32, sample), (33, joint)),
             ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4"),
             ("well-filtered", "quasi-sober"), ("countable-extent", "limit-point-compact")):
         changes = base["changes"].copy()
         changes[alpha] = changes.pop("alpha-1")
         changes[order] = changes.pop("well-filtered")
         changes[extent] = changes.pop("countable-extent")
-        if extent == "limit-point-compact":
+        if extent == "limit-point-compact" and size < 33:
             changes["pseudocompact"] = "double-pointed-reals"
         variants[size].append(dict(base, changes=changes))
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
-        for size, axis in ((31, FG), (32, "trivial-first-homology")):
+        for size, axis in ((31, FG), (32, "trivial-first-homology"), (33, "h-space")):
             cubes = list(replay_many(engine, variants[size]))
             assert len({frozenset(c) for c in cubes}) == 20
             for cube in cubes:
-                assert len(cube) == size and all(cube[p] for p in (
-                    "aspherical", axis, "finitely-many-orbits", EULER, HFPP))
+                assert len(cube) == size and cube[axis] == (axis != "h-space")
+                assert all(cube[p] for p in ("aspherical", "finitely-many-orbits", EULER, HFPP))
         with pytest.raises(ValueError, match="neutral"):
             replay(engine, dict(sample, euler=True))
         with pytest.raises(ValueError, match="Euler-zero marker"):

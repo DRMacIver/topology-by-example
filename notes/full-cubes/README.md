@@ -9,8 +9,11 @@ at least **371,523,880,024** when different branches may use different
 subsets. The global maximum over the 312 properties lies
 between **34 and 42**. Dimension 34 is optimal for the indexed constructions.
 
-The [34-cube](orbit-h34.json) adds the H-space property. A separate
-[32-cube](aspherical32.json) varies asphericity, and a
+The [34-cube](orbit-h34.json) adds the H-space property. The
+[33-cube with asphericity](aspherical-h33.json) extends the
+[32-cube](aspherical32.json) by varying the H-space property as well.
+Its [twenty variants](growth.md#varying-asphericity-and-the-h-space-property-together)
+each realise all 8,589,934,592 assignments. A
 [28-cube](labelled28.json) varies asphericity and torsion-freeness of
 the fundamental group together. Every
 [four-property face adding asphericity](growth.md#all-quadruples-for-the-asphericity-extension)
