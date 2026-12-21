@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11614
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+points: 120
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CountableTorusProducts.op11614
+notes: >-
+  The countable torus times the real line is noncompact and σ-compact.
+  Strong local homogeneity and complete metrizability give countable dense homogeneity.
+  The torus contains a closed Hilbert cube.
