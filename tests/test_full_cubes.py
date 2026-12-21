@@ -419,6 +419,43 @@ def test_finite_orbits_and_independent_generation(real_content):
 
 
 @pytest.mark.integration
+def test_faces_beyond_the_h_space_cube(real_content):
+    # Every sign pattern uses a single checked input, without Euler corrections.
+    names = (
+        "antipodal-sequences", "antipodal-sequences-with-cocountable-point",
+        "antipodal-sign-triples", "cone-dihedral-space-plus-real-projective-plane",
+        "reals-continuum-power-times-sphere", "circle-cross-octonion-automorphism-group",
+        "alexandroff-duplicate-cofinite-naturals", "alexandroff-duplicate-cantor",
+        "opc-rationals", "asymmetric-suspension-of-cofinite-refinement-gap-grid",
+        "countable-star", "cayley-binary-sequences", "private-extension(incidence-fan)",
+        "closed-extension(incidence-fan)", "open-extension(incidence-fan)",
+        "product(countable-bouquet-of-circles,unit-interval)",
+        "aspherical-higman-chain-plus-figure-eight", "acyclic-higman-order",
+        "product(incidence-fan,marked-sign-triples)",
+        "closed-extension-of-two-copies-of-van-mill-boolean-group",
+        "rigid-countable-bouquet", "converging-sequence-non-hausdorff",
+        "asymmetric-suspension-of-boolean-incidence-sum", "omega-one-times-continuum-cube",
+        "cantor-cube-continuum", "closed-extension-stone-cech-naturals",
+        "finite-modifications-of-ultrafilter-labels",
+        "product(closed-extension(stone-cech-naturals),marked-sign-triples)",
+    )
+    group = "torsion-homeomorphism-group"
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        rows = {n: r for n, r, _ in additional_suppliers(engine, names)}
+        beta = rows[names[-1]]
+        assert beta["contains-beta-nat"] and not beta["pseudoradial"] and not beta["h-space"]
+        assert beta["locally-connected"] and beta["weakly-locally-compact"]
+        assert beta["weakly-locally-simply-connected"]
+        triples = [("aspherical", "finite-dimensional", "torsion-free-fundamental-group")]
+        for alpha in ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4"):
+            triples.extend(((group, "semiregular", alpha), (group, "h-space", alpha),
+                            ("contains-beta-nat", "finitely-many-orbits", alpha)))
+        for axes in triples:
+            observed = {tuple(r[p] for p in axes) for r in rows.values() if set(axes) <= r.keys()}
+            assert observed == set(product((False, True), repeat=3)), axes
+
+
+@pytest.mark.integration
 def test_private_leaves_and_weak_local_compactness(real_content):
     directory = Path(__file__).parents[1] / "notes/full-cubes"
     parent = json.loads((directory / "orbit-euler26.json").read_text())

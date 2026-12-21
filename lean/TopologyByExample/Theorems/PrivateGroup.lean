@@ -49,10 +49,8 @@ private theorem restrict_inverse (e : PrivateExtension X ≃ₜ PrivateExtension
   rw [maps_base, e.symm_apply_apply]
   rfl
 
-variable [RigidSpace X]
-
 /-- Every homeomorphism of the extension fixes each point of the rigid base. -/
-theorem fix_base (e : PrivateExtension X ≃ₜ PrivateExtension X) (x : X) :
+theorem fix_base [RigidSpace X] (e : PrivateExtension X ≃ₜ PrivateExtension X) (x : X) :
     e (base x) = base x := by
   let f : X ≃ₜ X := {
     toFun := fun y ↦ proj (e (base y))
@@ -65,23 +63,25 @@ theorem fix_base (e : PrivateExtension X ≃ₜ PrivateExtension X) (x : X) :
     (show f x = x by rw [RigidSpace.out f]; rfl))
 
 private theorem projection_specializes (e : PrivateExtension X ≃ₜ PrivateExtension X)
+    (fix : ∀ x, e (base x) = base x)
     (z : PrivateExtension X) : proj (e z) ⤳ proj z := by
   have hs : z ⤳ base (proj z) :=
     specializes_iff_forall_open.mpr fun _ ho hz ↦ expand_subset ho hz
   have h := hs.map e.continuous
-  rw [fix_base] at h
+  rw [fix] at h
   exact h.map continuous_proj
 
-private theorem other_leaf (e : PrivateExtension X ≃ₜ PrivateExtension X)
+private theorem other_leaf [T0Space X] (e : PrivateExtension X ≃ₜ PrivateExtension X)
+    (fix : ∀ x, e (base x) = base x)
     (x : X) (i : Bool) (h : e (leaf x i) ≠ leaf x i) : e (leaf x i) = leaf x (!i) := by
-  have : T0Space X := RigidT0.t0Space_of_rigidSpace
   have he : proj (e (leaf x i)) = x := by
-    have hr := projection_specializes e.symm (e (leaf x i))
+    have hr := projection_specializes e.symm
+      (fun y ↦ e.symm_apply_eq.mpr (fix y).symm) (e (leaf x i))
     rw [e.symm_apply_apply] at hr
-    exact inseparable_iff_eq.mp ((projection_specializes e (leaf x i)).antisymm hr)
+    exact inseparable_iff_eq.mp ((projection_specializes e fix (leaf x i)).antisymm hr)
   cases hm : e (leaf x i) with
   | base y =>
-    rw [← fix_base e y] at hm
+    rw [← fix y] at hm
     exact absurd (e.injective hm) (by simp)
   | leaf y j =>
     rw [hm] at he h
@@ -89,16 +89,25 @@ private theorem other_leaf (e : PrivateExtension X ≃ₜ PrivateExtension X)
     subst y
     cases i <;> cases j <;> simp_all
 
-/-- Over a rigid base, each autohomeomorphism is its own inverse. -/
-theorem symm_eq (e : PrivateExtension X ≃ₜ PrivateExtension X) : e.symm = e := by
+/-- A homeomorphism fixing a T₀ base pointwise acts by independent swaps of leaf pairs. -/
+theorem symm_eq_of_fix [T0Space X] (e : PrivateExtension X ≃ₜ PrivateExtension X)
+    (fix : ∀ x, e (base x) = base x) : e.symm = e := by
+  have back (x : X) : e.symm (base x) = base x := e.symm_apply_eq.mpr (fix x).symm
   ext z
   cases z with
-  | base x => rw [fix_base, fix_base]
+  | base x => rw [fix, back]
   | leaf x i =>
     by_cases h : e (leaf x i) = leaf x i
     · exact (e.symm_apply_eq.mpr h.symm).trans h.symm
     have hn : e.symm (leaf x i) ≠ leaf x i := fun he ↦ h (e.symm_apply_eq.mp he).symm
-    exact (other_leaf e.symm x i hn).trans (other_leaf e x i h).symm
+    exact (other_leaf e.symm back x i hn).trans (other_leaf e fix x i h).symm
+
+variable [RigidSpace X]
+
+/-- Over a rigid base, each autohomeomorphism is its own inverse. -/
+theorem symm_eq (e : PrivateExtension X ≃ₜ PrivateExtension X) : e.symm = e := by
+  have : T0Space X := RigidT0.t0Space_of_rigidSpace
+  exact symm_eq_of_fix e (fix_base e)
 
 /-- The private extension of a rigid locally compact space has a topological
 homeomorphism group in the compact-open topology. -/

@@ -88,4 +88,29 @@ theorem finitelyManyOrbits_iff :
     FinitelyManyOrbitsSpace (PrivateExtension X) ↔ FinitelyManyOrbitsSpace X :=
   ⟨fun _ ↦ finitelyManyOrbits_of_extension, fun _ ↦ finitelyManyOrbits⟩
 
+/-- A period on the T₀ base doubles to a period on its private extension. -/
+theorem torsion [T0Space X] [TorsionHomeomorphismGroup X] :
+    TorsionHomeomorphismGroup (PrivateExtension X) := by
+  refine ⟨fun e ↦ ?_⟩
+  let f := restrictHomeomorph e
+  obtain ⟨n, hn, he⟩ := TorsionHomeomorphismGroup.out f
+  have act (m : ℕ) (x : X) : e^[m] (base x) = base (f^[m] x) := by
+    induction m with
+    | zero => rfl
+    | succ m ih =>
+      rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ih]
+      exact (maps_base e _).symm
+  have iter (m : ℕ) : ⇑(e ^ m) = e^[m] := by
+    induction m with
+    | zero => rfl
+    | succ m ih =>
+      funext z
+      rw [pow_succ', Homeomorph.mul_apply, ih, Function.iterate_succ_apply']
+  have hs := symm_eq_of_fix (e ^ n) (fun x ↦ by rw [iter, act, he]; rfl)
+  refine ⟨n + n, by omega, ?_⟩
+  funext z
+  rw [Function.iterate_add_apply, ← iter]
+  exact (congrArg (fun g : PrivateExtension X ≃ₜ PrivateExtension X ↦ g ((e ^ n) z))
+    hs.symm).trans ((e ^ n).symm_apply_apply z)
+
 end TopologyByExample.PrivateExtension
