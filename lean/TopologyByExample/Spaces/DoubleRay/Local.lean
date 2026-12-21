@@ -29,16 +29,14 @@ namespace TopologyByExample.DoubleRay
 
 open Space
 
-variable {X : Type}
+variable {X W : Type} [TopologicalSpace X] [TopologicalSpace W] {q : Link W X}
 
-private theorem band_mono {U V : Set X} (h : U ⊆ V) : band U ⊆ band V :=
-  union_subset_union (image_mono h) (iUnion_mono fun _ ↦ image_mono h)
-
-variable [TopologicalSpace X]
+private theorem band_mono {U V : Set X} (h : U ⊆ V) : band q U ⊆ band q V :=
+  union_subset_union (image_mono h) (iUnion_mono fun _ ↦ image_mono (preimage_mono h))
 
 /-- A neighbourhood basis in the original space lifts to bands at a base point. -/
 theorem band_basis {x : X} {ι : Type*} {p : ι → Prop} {s : ι → Set X}
-    (h : (𝓝 x).HasBasis p s) : (𝓝 (base x)).HasBasis p (fun i ↦ band (s i)) := by
+    (h : (𝓝 x).HasBasis p s) : (𝓝 (base x)).HasBasis p (fun i ↦ band q (s i)) := by
   apply hasBasis_iff.mpr
   intro W
   constructor
@@ -51,14 +49,15 @@ theorem band_basis {x : X} {ι : Type*} {p : ι → Prop} {s : ι → Set X}
     exact mem_nhds_iff.mpr ⟨_, (band_mono hv).trans hs, band_open ho, base_mem_band.mpr hx⟩
 
 /-- A first countable base yields countable neighbourhood bases everywhere. -/
-theorem firstCountable [FirstCountableTopology X] : FirstCountableTopology (Space X) := by
+theorem firstCountable [FirstCountableTopology X] [FirstCountableTopology W] :
+    FirstCountableTopology (Space q) := by
   constructor
   rintro (x | ⟨b, x⟩ | ⟨b, i⟩)
   · obtain ⟨s, hs⟩ := (𝓝 x).exists_antitone_basis
     exact (band_basis hs.toHasBasis).isCountablyGenerated
   · rw [← (wing_emb b).map_nhds_eq]
     infer_instance
-  · have he : 𝓝 (pole (X := X) b i) = 𝓟 (cap b) := by
+  · have he : 𝓝 (pole (q := q) b i) = 𝓟 (cap b) := by
       refine le_antisymm (le_principal_iff.mpr ((cap_open b).mem_nhds (pole_mem_cap.mpr rfl))) ?_
       intro U hu
       obtain ⟨V, hv, ho, hp⟩ := mem_nhds_iff.mp hu
@@ -67,21 +66,21 @@ theorem firstCountable [FirstCountableTopology X] : FirstCountableTopology (Spac
     exact isCountablyGenerated_principal _
 
 /-- Every nonempty relatively closed part of a cap contains its poles. -/
-theorem cap_connected (b : Bool) : IsConnected (cap (X := X) b) := by
-  have hp : pole (X := X) b false ∈ cap b := pole_mem_cap.mpr rfl
+theorem cap_connected (b : Bool) : IsConnected (cap (q := q) b) := by
+  have hp : pole (q := q) b false ∈ cap b := pole_mem_cap.mpr rfl
   refine ⟨⟨_, hp⟩, isPreconnected_closed_iff.mpr ?_⟩
   rintro F G hf hg _ ⟨z, hz, hzf⟩ ⟨w, hw, hwg⟩
   exact ⟨_, hp, (spec_pole hz false).mem_closed hf hzf, (spec_pole hw false).mem_closed hg hwg⟩
 
 /-- Every wing point in a band specializes to a base point of the band.
 Thus a connected base subset gives a connected band. -/
-theorem band_connected {U : Set X} (hu : IsConnected U) : IsConnected (band U) := by
-  have h {F : Set (Space X)} (hf : IsClosed F) (hne : (band U ∩ F).Nonempty) :
+theorem band_connected {U : Set X} (hu : IsConnected U) : IsConnected (band q U) := by
+  have h {F : Set (Space q)} (hf : IsClosed F) (hne : (band q U ∩ F).Nonempty) :
       (U ∩ base ⁻¹' F).Nonempty := by
     obtain ⟨z, hz, hzf⟩ := hne
     cases z with
     | base x => exact ⟨x, base_mem_band.mp hz, hzf⟩
-    | wing b x => exact ⟨x, wing_mem_band.mp hz, (wing_base b x).mem_closed hf hzf⟩
+    | wing b x => exact ⟨q.map x, wing_mem_band.mp hz, (wing_base b x).mem_closed hf hzf⟩
     | pole b i => exact (pole_notMem_band hz).elim
   obtain ⟨⟨x, hx⟩, hc⟩ := hu
   refine ⟨⟨base x, base_mem_band.mpr hx⟩, isPreconnected_closed_iff.mpr ?_⟩
@@ -92,13 +91,14 @@ theorem band_connected {U : Set X} (hu : IsConnected U) : IsConnected (band U) :
   exact ⟨base y, base_mem_band.mpr hy, hyf, hyg⟩
 
 /-- Connected open neighbourhoods lift to bands and to open subsets of either wing. -/
-theorem locallyConnected [LocallyConnectedSpace X] : LocallyConnectedSpace (Space X) := by
+theorem locallyConnected [LocallyConnectedSpace X] [LocallyConnectedSpace W] :
+    LocallyConnectedSpace (Space q) := by
   refine locallyConnectedSpace_iff_subsets_isOpen_isConnected.mpr fun z W hw ↦ ?_
   cases z with
   | base x =>
     obtain ⟨U, ⟨ho, hx, hc⟩, hs⟩ :=
       (band_basis (LocallyConnectedSpace.open_connected_basis x)).mem_iff.mp hw
-    exact ⟨band U, hs, band_open ho, base_mem_band.mpr hx, band_connected hc⟩
+    exact ⟨band q U, hs, band_open ho, base_mem_band.mpr hx, band_connected hc⟩
   | wing b x =>
     obtain ⟨U, ⟨ho, hx, hc⟩, hs⟩ :=
       (LocallyConnectedSpace.open_connected_basis x).mem_iff.mp
@@ -111,15 +111,16 @@ theorem locallyConnected [LocallyConnectedSpace X] : LocallyConnectedSpace (Spac
 
 /-- Bands and wing subsets over compact neighbourhoods are compact,
 and the least neighbourhood of a pole is compact. -/
-theorem locallyCompact [LocallyCompactSpace X] : LocallyCompactSpace (Space X) := by
+theorem locallyCompact [LocallyCompactSpace X] [LocallyCompactSpace W] :
+    LocallyCompactSpace (Space q) := by
   constructor
   intro z W hw
   cases z with
   | base x =>
-    have hb := band_basis (compact_basis_nhds x)
+    have hb := band_basis (q := q) (compact_basis_nhds x)
     obtain ⟨K, ⟨hk, hc⟩, hs⟩ := hb.mem_iff.mp hw
-    exact ⟨band K, hb.mem_of_mem ⟨hk, hc⟩, hs, (hc.image base_cont).union
-      (isCompact_iUnion fun b ↦ hc.image (wing_cont b))⟩
+    exact ⟨band q K, hb.mem_of_mem ⟨hk, hc⟩, hs, (hc.image base_cont).union
+      (isCompact_iUnion fun b ↦ (q.proper.isCompact_preimage hc).image (wing_cont b))⟩
   | wing b x =>
     obtain ⟨K, hk, hs, hc⟩ :=
       local_compact_nhds ((wing_cont b).continuousAt.preimage_mem_nhds hw)

@@ -37,19 +37,21 @@ open Cardinal Topology
 namespace TopologyByExample.DoubleRay.Long
 
 /-- The two open copies and the poles preserve the size bound. -/
-theorem size : #(Space LongRay) ≤ 𝔠 :=
+theorem size : #(Space (Link.refl LongRay)) ≤ 𝔠 :=
   DoubleRay.size (show #LongRay = 𝔠 from LongSpaceCardinalities.longRay).le
+    (show #LongRay = 𝔠 from LongSpaceCardinalities.longRay).le
 
 private theorem ordered : GeneralizedOrderedSpace LongRay :=
   generalizedOrdered_of_orderable ⟨inferInstance, inferInstance⟩
 
 /-- Extend the zero-dimensional decomposition of the long ray to the three copies. -/
-theorem countableDimensional : CountableDimensionalSpace (Space LongRay) := by
+theorem countableDimensional : CountableDimensionalSpace (Space (Link.refl LongRay)) := by
   have := ordered
   exact DoubleRay.countableDimensional GeneralizedOrderedSpace.countableDimensional
+    GeneralizedOrderedSpace.countableDimensional
 
 /-- The dimension bound increases by at most one from the ordered base. -/
-theorem finiteDimensional : FiniteDimensionalSpace (Space LongRay) := by
+theorem finiteDimensional : FiniteDimensionalSpace (Space (Link.refl LongRay)) := by
   have := ordered
   exact DoubleRay.finiteDimensional ⟨1, (GeneralizedOrderedSpace.dimAtMostOne (X := LongRay)).out⟩
 
@@ -57,54 +59,59 @@ private theorem ray_connected : LocallyConnectedSpace LongRay :=
   locallyConnectedSpace_of_orderTopology
 
 /-- The compact-open group law on the long ray lifts to the new space. -/
-theorem compactOpen : CompactOpenHomeoGroup (Space LongRay) := by
+theorem compactOpen : CompactOpenHomeoGroup (Space (Link.refl LongRay)) := by
   have := ray_connected
   have : CompactOpenHomeoGroup LongRay :=
     HomeoGroups.locallyCompact_locallyConnected_t2_compactOpenHomeoGroup
   exact DoubleRay.compactOpen
 
 /-- Every point has a countable neighbourhood base. -/
-theorem firstCountable : FirstCountableTopology (Space LongRay) := DoubleRay.firstCountable
+theorem firstCountable : FirstCountableTopology (Space (Link.refl LongRay)) :=
+  DoubleRay.firstCountable
 
 /-- Compact neighbourhoods can be chosen inside any prescribed neighbourhood. -/
-theorem locallyCompact : LocallyCompactSpace (Space LongRay) := DoubleRay.locallyCompact
+theorem locallyCompact : LocallyCompactSpace (Space (Link.refl LongRay)) := DoubleRay.locallyCompact
 
 /-- Connected neighbourhoods form a base. -/
-theorem locallyConnected : LocallyConnectedSpace (Space LongRay) := by
+theorem locallyConnected : LocallyConnectedSpace (Space (Link.refl LongRay)) := by
   have := ray_connected
   exact DoubleRay.locallyConnected
 
 /-- Intersections of compact saturated sets are compact. -/
-theorem coherent : CoherentSpace (Space LongRay) := DoubleRay.coherent
+theorem coherent : CoherentSpace (Space (Link.refl LongRay)) := by
+  have : CoherentSpace LongRay := ⟨fun _ _ hk _ hl _ ↦ hk.inter hl⟩
+  exact DoubleRay.coherent
 
 /-- Irreducible closed sets have generic points. -/
-theorem quasiSober : QuasiSober (Space LongRay) := DoubleRay.quasiSober
+theorem quasiSober : QuasiSober (Space (Link.refl LongRay)) := DoubleRay.quasiSober
 
 /-- The long ray and the two caps are countably compact. -/
-theorem countablyCompact : CountablyCompactSpace (Space LongRay) := DoubleRay.countablyCompact
+theorem countablyCompact : CountablyCompactSpace (Space (Link.refl LongRay)) :=
+  DoubleRay.countablyCompact
 
 /-- Regular open sets form a base. -/
-theorem semiregular : SemiregularSpace (Space LongRay) := DoubleRay.semiregular _
+theorem semiregular : SemiregularSpace (Space (Link.refl LongRay)) := DoubleRay.semiregular _
 
 /-- Every real-valued continuous function is constant. -/
-theorem strong : StronglyConnectedSpace (Space LongRay) := DoubleRay.strong _
+theorem strong : StronglyConnectedSpace (Space (Link.refl LongRay)) := DoubleRay.strong _
 
 /-- No point is isolated. -/
-theorem noIsolated : ¬HasIsolatedPoint (Space LongRay) := DoubleRay.noIsolated _
+theorem noIsolated : ¬HasIsolatedPoint (Space (Link.refl LongRay)) := DoubleRay.noIsolated _
 
 /-- Pairwise disjoint bands separate every closed discrete set. -/
-theorem collectionwiseHausdorff : CollectionwiseHausdorffSpace (Space LongRay) :=
+theorem collectionwiseHausdorff : CollectionwiseHausdorffSpace (Space (Link.refl LongRay)) :=
   DoubleRay.collectionwiseHausdorff _
 
 /-- The two caps have dense union. -/
-theorem weaklyLindelof : WeaklyLindelofSpace (Space LongRay) := DoubleRay.weaklyLindelof
+theorem weaklyLindelof : WeaklyLindelofSpace (Space (Link.refl LongRay)) := DoubleRay.weaklyLindelof
 
 /-- Both wings are open Baire subspaces. -/
-theorem baire : BaireSpace (Space LongRay) := by
+theorem baire : BaireSpace (Space (Link.refl LongRay)) := by
   have : BaireSpace LongRay := baireSpace_of_regularSpace_of_weaklyLocallyCompactSpace
   exact DoubleRay.baire
 
 /-- The base is closed, countably compact and noncompact. -/
-theorem not_metaLindelof : ¬MetaLindelofSpace (Space LongRay) := DoubleRay.not_metaLindelof
+theorem not_metaLindelof : ¬MetaLindelofSpace (Space (Link.refl LongRay)) :=
+  DoubleRay.not_metaLindelof
 
 end TopologyByExample.DoubleRay.Long

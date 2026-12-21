@@ -4,7 +4,7 @@ construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
-  type: TopologyByExample.DoubleRay.Space TopologyByExample.LongRay
+  type: TopologyByExample.DoubleRay.Space (TopologyByExample.DoubleRay.Link.refl TopologyByExample.LongRay)
   module: TopologyByExample.Spaces.DoubleRay.Profile
 forms:
   subject: the long ray with two open copies and paired poles

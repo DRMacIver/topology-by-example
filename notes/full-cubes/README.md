@@ -1,12 +1,15 @@
 # Constructing full cubes from small ones
 
 A set of properties is **full** if every assignment on it has a ZFC witness.
-There are now [236 choices of 30 coordinates](growth.md#descending-and-fortissimo-intervals).
-Each gives **1,073,741,824** distinct assignments. On the 43 properties
-in their union the [joint count](growth.md#counting-two-cardinality-refinements)
-gives **at least 9,669,583,872** distinct profiles. The global maximum over the
-312 properties lies between **30 and 42**. Dimension 30 is optimal
-for the indexed constructions.
+There are [ten choices of 32 coordinates](growth.md#growing-the-31-dimensional-layer).
+Each gives **4,294,967,296** distinct assignments. Counting their
+constructions together with earlier ones gives **at least 18,359,738,112**
+distinct profiles. The global maximum over the 312 properties lies
+between **32 and 42**. Dimension 32 is optimal for the indexed constructions.
+
+Deleting pseudocompactness from the [32-cube](wings32.json) gives
+the coordinates of the [31-cube](ray31.json) with both weak
+Lindelöfness and meta-Lindelöfness.
 
 The [window cone](../../content/spaces/aronszajn-window-cone/index.md)
 gave the [first full 30-cube](window30.json).
