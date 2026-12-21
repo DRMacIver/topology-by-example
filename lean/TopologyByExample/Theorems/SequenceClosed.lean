@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.ClosedPointQuotient
 public import TopologyByExample.Theorems.DimensionSpecializations
+import TopologyByExample.Theorems.CompactClosuresQuotient
 import TopologyByExample.Theorems.RelativeClosedPoints
 
 /-!
@@ -73,15 +74,6 @@ theorem of_sequential_cwh [SequentialSpace X] [CollectionwiseHausdorffSpace X]
   obtain ⟨U, V, hu, hv, hp, hq, huv⟩ := separate_of_closedPoints pts hd
   exact ⟨Subtype.val ⁻¹' U, Subtype.val ⁻¹' V, hu.preimage continuous_subtypeVal,
     hv.preimage continuous_subtypeVal, hp rfl, hq rfl, huv.preimage _⟩
-
-/-- A compact set lies in a closed compact set, obtained by pulling
-back its image in the Hausdorff subspace of closed points. -/
-theorem compactClosure (r : ClosedPointRetraction X) {K : Set X} (hk : IsCompact K) :
-    IsCompact (closure K) := by
-  have := r.t2
-  have h := hk.image r.continuous
-  exact (r.isCompact_preimage h).of_isClosed_subset isClosed_closure
-    (closure_minimal (subset_preimage_image _ _) (h.isClosed.preimage r.continuous))
 
 /-- Weak local compactness gives compact neighbourhood closures when countable
 dimension supplies the closed points and sequentiality gives continuity. -/
