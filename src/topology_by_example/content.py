@@ -3123,6 +3123,49 @@ def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses:
         def consider(j: int) -> None:
             """Clause ``j`` has one literal without a value and is not blocked: record its step."""
             tid, status, lits = clauses[j]
+            n_lits = len(lits)
+            if n_lits == 2:
+                s0, p0, v0 = lits[0]
+                s1, p1, v1 = lits[1]
+                k0 = (s0, p0)
+                if k0 not in known:
+                    k = k0
+                    target_v = v0
+                    ps, pp, pv = s1, p1, not v1
+                    pk = (s1, p1)
+                else:
+                    k = (s1, p1)
+                    target_v = v1
+                    ps, pp, pv = s0, p0, not v0
+                    pk = k0
+                t = target.get(k)
+                if t is None or t.value != target_v:
+                    return
+                if k not in first or j < first[k]:
+                    first[k] = j
+                dp = 1 + depth[pk]
+                old = best.get(k)
+                is_def = tid in deferred
+                n_sec = 1 if pp in secondary else 0
+                if old is not None:
+                    old_key = old[0]
+                    if dp > old_key[0]:
+                        return
+                    if dp == old_key[0]:
+                        if is_def > old_key[1]:
+                            return
+                        if is_def == old_key[1]:
+                            if n_sec > old_key[2]:
+                                return
+                            if n_sec == old_key[2] and 1 > old_key[3]:
+                                return
+                premises = ((subj_of[ps], pp, pv),) if subj_of is not None else ((ps, pp, pv),)
+                key = (dp, is_def, n_sec, 1, (pos_get(pp, n_pos),), tid, premises)
+                if old is None or key < old[0] or (key == old[0] and j < old[1]):
+                    p_st = known[pk].status
+                    st = status if rank_get(status, -1) <= rank_get(p_st, -1) else p_st
+                    best[k] = (key, j, Derivation(target_v, st, tid, premises))
+                return
             target_s = ""
             target_p = ""
             target_v = False
@@ -3147,7 +3190,7 @@ def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses:
             dp = 1 + max_dp
             old = best.get(k)
             is_def = tid in deferred
-            n_prem = len(lits) - 1
+            n_prem = n_lits - 1
             if old is not None:
                 old_key = old[0]
                 if dp > old_key[0]:
@@ -3168,7 +3211,14 @@ def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses:
             key = (dp, is_def, n_sec, n_prem,
                    tuple(sorted(pos_get(b, n_pos) for _, b, _ in raw_premises)), tid, premises)
             if old is None or key < old[0] or (key == old[0] and j < old[1]):
-                st = weakest([status] + [known[(a, b)].status for a, b, _ in raw_premises])
+                st = status
+                st_r = rank_get(st, -1)
+                for a, b, _ in raw_premises:
+                    pst = known[(a, b)].status
+                    pr = rank_get(pst, -1)
+                    if pr < st_r:
+                        st = pst
+                        st_r = pr
                 best[k] = (key, j, Derivation(target_v, st, tid, premises))
 
         for j in init_ready:
@@ -3335,13 +3385,31 @@ def _unit_propagate(facts: Mapping[tuple[str, str], Derivation], clauses: Sequen
                     elif n_open == 1:
                         satisfied[j] = True
                         tid, status, lits = clauses[j]
-                        s, p = open_k
-                        raw_premises = tuple((a, b, not w) for a, b, w in lits if (a, b, w) != (s, p, open_v))
-                        premises = (
-                            tuple((subj_of[a], b, w) for a, b, w in raw_premises)
-                            if subj_of is not None else raw_premises
-                        )
-                        st = weakest([status] + [known[(a, b)].status for a, b, _ in raw_premises])
+                        if len(lits) == 2:
+                            s0, p0, v0 = lits[0]
+                            s1, p1, v1 = lits[1]
+                            if (s0, p0) == open_k and v0 == open_v:
+                                ps, pp, pv = s1, p1, not v1
+                            else:
+                                ps, pp, pv = s0, p0, not v0
+                            premises = ((subj_of[ps], pp, pv),) if subj_of is not None else ((ps, pp, pv),)
+                            p_st = known[(ps, pp)].status
+                            st = status if STATUS_RANK.get(status, -1) <= STATUS_RANK.get(p_st, -1) else p_st
+                        else:
+                            s, p = open_k
+                            raw_premises = tuple((a, b, not w) for a, b, w in lits if (a, b, w) != (s, p, open_v))
+                            premises = (
+                                tuple((subj_of[a], b, w) for a, b, w in raw_premises)
+                                if subj_of is not None else raw_premises
+                            )
+                            st = status
+                            st_r = STATUS_RANK.get(st, -1)
+                            for a, b, _ in raw_premises:
+                                pst = known[(a, b)].status
+                                pr = STATUS_RANK.get(pst, -1)
+                                if pr < st_r:
+                                    st = pst
+                                    st_r = pr
                         known[open_k] = Derivation(open_v, st, tid, premises)
                         if occ_pos_get is not None:
                             sat_list = occ_pos_get(open_k, ()) if open_v else occ_neg_get(open_k, ())

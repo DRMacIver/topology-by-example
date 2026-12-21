@@ -493,84 +493,146 @@ class _CandidateEvaluator:
             return None
         return base + extra if extra else base
 
-    def _clause_bits(self, theorems, conditions: tuple[frozenset[str], ...], roles) -> list[int] | None:
-        """The clauses of ``theorems`` that apply under ``conditions``, as bitsets of literals;
-        None where the ordinary evaluator is needed."""
-        clauses = []
+    def _clause_lits(self, theorems, conditions: tuple[frozenset[str], ...], roles) -> list[tuple[int, ...]] | None:
+        """The clauses of ``theorems`` that apply under ``conditions``, as tuples of distinct literal
+        indices; None where the ordinary evaluator is needed."""
+        clauses: list[tuple[int, ...]] = []
         prop_idx = self.bits.prop
+        prop_get = prop_idx.get
+        roles_get = roles.get
         width = self.width
-        min_status = self.min_status
+        min_rank = STATUS_RANK[self.min_status]
+        rank_get = STATUS_RANK.get
         for t in theorems:
-            applicable = (not t.conditions) or all(
-                role in roles and cid in conditions[roles[role]]
-                for role, cid in t.conditions
-            )
+            t_conds = t.conditions
+            if t_conds:
+                applicable = True
+                for role, cid in t_conds:
+                    r_idx = roles_get(role)
+                    if r_idx is None or cid not in conditions[r_idx]:
+                        applicable = False
+                        break
+            else:
+                applicable = True
             if t.kind == "implication":
                 if not applicable:
                     continue
-                if not _good(t.status, min_status):
+                if rank_get(t.status, -1) < min_rank:
                     return None
-                bits = 0
-                for p, v in t.implication_clause():
-                    idx = prop_idx.get(p)
-                    if idx is None:
+                raw = t.implication_clause()
+                n_raw = len(raw)
+                if n_raw == 2:
+                    p0, v0 = raw[0]
+                    p1, v1 = raw[1]
+                    i0 = prop_get(p0)
+                    i1 = prop_get(p1)
+                    if i0 is None or i1 is None:
                         return None
-                    bit = 1 << (2 * idx + (not v))
-                    if bits & bit:
+                    l0 = 2 * i0 + (not v0)
+                    l1 = 2 * i1 + (not v1)
+                    if l0 == l1:
                         return None
-                    bits |= bit
-                clauses.append(bits)
+                    clauses.append((l0, l1) if l0 < l1 else (l1, l0))
+                elif n_raw == 1:
+                    p0, v0 = raw[0]
+                    i0 = prop_get(p0)
+                    if i0 is None:
+                        return None
+                    clauses.append((2 * i0 + (not v0),))
+                else:
+                    lits: list[int] = []
+                    for p, v in raw:
+                        idx = prop_get(p)
+                        if idx is None:
+                            return None
+                        lit = 2 * idx + (not v)
+                        if lit in lits:
+                            return None
+                        lits.append(lit)
+                    lits.sort()
+                    clauses.append(tuple(lits))
                 continue
+            t_ok = rank_get(t.status, -1) >= min_rank
             for clause in t.clauses:
                 if t.clause_conditions(clause) and not applicable:
                     continue
-                if not _good(t.status, min_status):
+                if not t_ok:
                     return None
-                bits = 0
-                for role, p, v in clause:
-                    r_idx = roles.get(role)
-                    p_idx = prop_idx.get(p)
-                    if r_idx is None or p_idx is None:
+                n_cl = len(clause)
+                if n_cl == 2:
+                    r0, p0, v0 = clause[0]
+                    r1, p1, v1 = clause[1]
+                    ri0 = roles_get(r0)
+                    pi0 = prop_get(p0)
+                    ri1 = roles_get(r1)
+                    pi1 = prop_get(p1)
+                    if ri0 is None or pi0 is None or ri1 is None or pi1 is None:
                         return None
-                    bit = 1 << (r_idx * width + 2 * p_idx + (not v))
-                    if bits & bit:
+                    l0 = ri0 * width + 2 * pi0 + (not v0)
+                    l1 = ri1 * width + 2 * pi1 + (not v1)
+                    if l0 == l1:
                         return None
-                    bits |= bit
-                clauses.append(bits)
+                    clauses.append((l0, l1) if l0 < l1 else (l1, l0))
+                elif n_cl == 1:
+                    r0, p0, v0 = clause[0]
+                    ri0 = roles_get(r0)
+                    pi0 = prop_get(p0)
+                    if ri0 is None or pi0 is None:
+                        return None
+                    clauses.append((ri0 * width + 2 * pi0 + (not v0),))
+                else:
+                    lits = []
+                    for role, p, v in clause:
+                        r_idx = roles_get(role)
+                        p_idx = prop_get(p)
+                        if r_idx is None or p_idx is None:
+                            return None
+                        lit = r_idx * width + 2 * p_idx + (not v)
+                        if lit in lits:
+                            return None
+                        lits.append(lit)
+                    lits.sort()
+                    clauses.append(tuple(lits))
         return clauses
+
+    def _clause_bits(self, theorems, conditions: tuple[frozenset[str], ...], roles) -> list[tuple[int, ...]] | None:
+        return self._clause_lits(theorems, conditions, roles)
+
+    @staticmethod
+    def _lits_to_bits(lits: tuple[int, ...]) -> int:
+        bits = 0
+        for lit in lits:
+            bits |= 1 << lit
+        return bits
 
     @staticmethod
     def _extend_prefix(
-        clauses: list[int],
+        clauses: list[tuple[int, ...]],
         unit_known: int,
         bin_adj: dict[int, int],
-        long_clauses: dict[int, int],
+        long_clauses: dict[tuple[int, ...], int],
         unit_lits: list[int],
         bin_edges: list[tuple[int, int]],
         long_starts: list[int],
         long_lits: list[int],
     ) -> tuple | None:
         for clause in clauses:
-            if not clause:
+            n_cl = len(clause)
+            if n_cl == 0:
                 return None
-            rem = clause & (clause - 1)
-            if not rem:
-                unit_known |= clause
-                unit_lits.append(clause.bit_length() - 1)
-            elif not (rem & (rem - 1)):
-                a = (clause & -clause).bit_length() - 1
-                b = rem.bit_length() - 1
-                bin_adj[a ^ 1] = bin_adj.get(a ^ 1, 0) | 1 << b
-                bin_adj[b ^ 1] = bin_adj.get(b ^ 1, 0) | 1 << a
+            if n_cl == 1:
+                a = clause[0]
+                unit_known |= 1 << a
+                unit_lits.append(a)
+            elif n_cl == 2:
+                a, b = clause
+                bin_adj[a ^ 1] = bin_adj.get(a ^ 1, 0) | (1 << b)
+                bin_adj[b ^ 1] = bin_adj.get(b ^ 1, 0) | (1 << a)
                 bin_edges.append((a ^ 1, b))
                 bin_edges.append((b ^ 1, a))
             elif clause not in long_clauses:
                 long_clauses[clause] = len(long_clauses)
-                todo = clause
-                while todo:
-                    bit = todo & -todo
-                    long_lits.append(bit.bit_length() - 1)
-                    todo ^= bit
+                long_lits.extend(clause)
                 long_starts.append(len(long_lits))
         return (unit_known, bin_adj, long_clauses, unit_lits, bin_edges, long_starts, long_lits)
 
@@ -643,38 +705,34 @@ class _CandidateEvaluator:
         n_lits = len(conditions) * self.width
         unit_lits = list(p_unit_lits)
         bin_edges = list(p_bin_edges)
-        long_clauses_list: list[int] = list(prefix_long)
+        long_clauses_tuples: list[tuple[int, ...]] = list(prefix_long)
         long_starts = list(p_long_starts)
         long_lits = list(p_long_lits)
-        seen_long: set[int] = set()
+        seen_long: set[tuple[int, ...]] = set()
         for clause in more:
-            if not clause:
+            n_cl = len(clause)
+            if n_cl == 0:
                 self.program_raws[key] = None
                 return None
-            rem = clause & (clause - 1)
-            if not rem:
-                unit_lits.append(clause.bit_length() - 1)
-            elif not (rem & (rem - 1)):
-                a = (clause & -clause).bit_length() - 1
-                b = rem.bit_length() - 1
+            if n_cl == 1:
+                unit_lits.append(clause[0])
+            elif n_cl == 2:
+                a, b = clause
                 bin_edges.append((a ^ 1, b))
                 bin_edges.append((b ^ 1, a))
             elif clause not in prefix_long and clause not in seen_long:
                 seen_long.add(clause)
-                long_clauses_list.append(clause)
-                todo = clause
-                while todo:
-                    bit = todo & -todo
-                    long_lits.append(bit.bit_length() - 1)
-                    todo ^= bit
+                long_clauses_tuples.append(clause)
+                long_lits.extend(clause)
                 long_starts.append(len(long_lits))
         raw = _native_fc(n_lits, unit_lits, bin_edges, long_starts, long_lits)
-        res = (n_lits, tuple(long_clauses_list), raw)
+        to_bits = self._lits_to_bits
+        res = (n_lits, tuple(to_bits(c) for c in long_clauses_tuples), raw)
         self.program_raws[key] = res
         return res
 
-    def _compile(self, key: tuple, conditions: tuple[frozenset[str], ...], clauses: list[int],
-                 more: list[int], own: Any) -> tuple | None:
+    def _compile(self, key: tuple, conditions: tuple[frozenset[str], ...], clauses: list[tuple[int, ...]],
+                 more: list[tuple[int, ...]], own: Any) -> tuple | None:
         """Compile the implications' ``clauses`` (shared by every program with the same ``own``
         conditions, and compiled once for them) followed by the operator's own clauses ``more``."""
         prefix = self._implication_prefix(own, clauses)
@@ -685,33 +743,30 @@ class _CandidateEvaluator:
         n_lits = len(conditions) * self.width
         unit_lits = list(p_unit_lits)
         bin_edges = list(p_bin_edges)
-        long_clauses_list: list[int] = list(prefix_long)
+        long_clauses_tuples: list[tuple[int, ...]] = list(prefix_long)
         long_starts = list(p_long_starts)
         long_lits = list(p_long_lits)
-        seen_long: set[int] = set()
+        seen_long: set[tuple[int, ...]] = set()
         for clause in more:
-            if not clause:
+            n_cl = len(clause)
+            if n_cl == 0:
                 self.programs[key] = None
                 return None
-            rem = clause & (clause - 1)
-            if not rem:
-                unit_known |= clause
-                unit_lits.append(clause.bit_length() - 1)
-            elif not (rem & (rem - 1)):
-                a = (clause & -clause).bit_length() - 1
-                b = rem.bit_length() - 1
+            if n_cl == 1:
+                a = clause[0]
+                unit_known |= 1 << a
+                unit_lits.append(a)
+            elif n_cl == 2:
+                a, b = clause
                 bin_edges.append((a ^ 1, b))
                 bin_edges.append((b ^ 1, a))
             elif clause not in prefix_long and clause not in seen_long:
                 seen_long.add(clause)
-                long_clauses_list.append(clause)
-                todo = clause
-                while todo:
-                    bit = todo & -todo
-                    long_lits.append(bit.bit_length() - 1)
-                    todo ^= bit
+                long_clauses_tuples.append(clause)
+                long_lits.extend(clause)
                 long_starts.append(len(long_lits))
-        long_clauses = tuple(long_clauses_list)
+        to_bits = self._lits_to_bits
+        long_clauses = tuple(to_bits(c) for c in long_clauses_tuples)
         try:
             from . import _query as _q
             _native_prog = getattr(_q, "FrontierProgram", None)
