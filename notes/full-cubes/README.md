@@ -28,6 +28,10 @@ Every assignment on each of these faces has a witness.
 At size six, [two obstructions](growth.md#two-obstructions-at-size-six)
 exclude asphericity from all twenty extensions. Only a torsion
 homeomorphism group remains as a possible single addition.
+The [current search notes](frontier.md) give the 42 missing assignments
+on 40 triples, how to reproduce them, and construction ideas for resuming.
+The [finite Euler correction](growth.md#a-five-point-euler-correction)
+accounts for 21 of the latest completed triples.
 
 The [33-cube](orbit-euler33.json) extends the [finite-orbit construction](orbit-euler32.json)
 by adding finite generation of homology. The
