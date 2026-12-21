@@ -2034,7 +2034,7 @@ space containing that copy, failing pseudoradiality and the H-space
 property. Neither result settles TBE-OP-11337.
 
 ~~~sh
-uv run pytest -n 0 tests/test_full_cubes.py -k 'aspherical_triples or faces_beyond'
+uv run pytest -n 0 tests/test_full_cubes.py -k '(aspherical_faces_over and triples) or faces_beyond'
 uv run python tools/grow_cubes.py --no-seeds --steps 10000 --greedy 16 \
     --triple-bound 1 --catalogue-bound --euler-maxima --extend-maxima \
     --euler-layer 33 --layer-joins --extension-faces 4 \

@@ -1,0 +1,16 @@
+id: 2026-12-21-drmaciver-permutation-labels
+date: "2026-12-21"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+scope: all
+base_snapshot: 2026-12-21-1609-e9b8f7347
+head_snapshot: 2026-12-21-1716-2271e3b13
+delta_bits_mature: 0.0019169336039084328
+points: 5
+commit: 2271e3b13
+pr: 1475
+notes: >-
+  The permutation label space, antipodal sequences with a cocountable point,
+  ultrafilter labels and transfer results from #1475 landed in #1476.
+  The accompanying Lean worker retry changes did not affect the bounds.
