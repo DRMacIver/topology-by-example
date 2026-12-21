@@ -1,0 +1,27 @@
+{
+  "marker": "closed-square",
+  "changes": {
+    "alpha-1": "open-extension(countable-bouquet-of-circles)",
+    "baire": "open-extension-cofinite-naturals",
+    "cardinality-at-most-2-to-c": "indiscrete-supercontinuum",
+    "compact-open-homeo-group": "open-extension(closed-extension-sorgenfrey-line)",
+    "countable-dimensional": "open-extension(closed-extension-of-two-copies-of-van-mill-boolean-group)",
+    "countable-pi-character": "open-extension(closed-long-ray)",
+    "countably-metacompact": "private-extension(right-order-integers)",
+    "cozero-complemented": "long-circle",
+    "density-at-most-c": "open-extension(circle-plus-discrete-power-set-reals)",
+    "finite-dimensional": "closed-extension(alexandroff-duplicate-cantor)",
+    "finitely-generated-fundamental-group": "aspherical-higman-chain",
+    "finitely-generated-homology": "two-pole-extension(plane-chain)",
+    "finitely-many-orbits": "circle-cross-sphere-oscillating-wedge",
+    "k2-space": "open-extension(shared-fortissimo-interval)",
+    "locally-connected": "closed-infinite-broom",
+    "meta-lindelof": "double-ray",
+    "pseudocompact": "closed-half-plane",
+    "radial": "open-extension(product(long-circle,unit-interval))",
+    "torsion-free-fundamental-group": "antipodal-sign-triples",
+    "weakly-lindelof": "doubled-star",
+    "weakly-locally-simply-connected": "pinched-circle"
+  },
+  "euler": true
+}
