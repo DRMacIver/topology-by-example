@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11666
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CofiniteOrdinalLayer.sequential"
+points: 30
+notes: >-
+  The real cofinite layer supplies a countable dense set and paths in every open set.
+  Sequential compactness passes from the first uncountable ordinal, whose closed copy
+  rules out sigma compactness.
