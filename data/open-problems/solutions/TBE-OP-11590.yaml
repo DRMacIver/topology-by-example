@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11590
+resolution: proved
+points: 480
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.PolishDenseGraph.op11590"
+notes: >-
+  Form the dense graph on a countable dense subset of the RSW space. Its vertices
+  form a closed copy of the original space and force dimension above one. A countable
+  tube and interval basis gives metrizability. The vertices and the locally compact
+  union of open edges are completely metrizable, hence so is their union. The graph
+  has countable dispersion and is connected and locally connected, hence path connected.

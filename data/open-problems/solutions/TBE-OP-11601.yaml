@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11601
+resolution: proved
+points: 360
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.PolishDenseGraph.op11601"
+notes: >-
+  The graph on a countable dense subset of the RSW space is locally connected and
+  has countable dispersion. It is regular and has a countable basis of tubes and
+  edge intervals. Complete metrizability follows by taking the union of the Polish
+  vertex space and the locally compact edge interiors. The closed vertex space
+  forces dimension above one.
