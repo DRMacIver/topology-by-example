@@ -3309,6 +3309,7 @@ public import TopologyByExample.Theorems.MillerConsequences
 public import TopologyByExample.Theorems.MillerConsequencesBorel
 public import TopologyByExample.Theorems.MillerConsequencesFree
 public import TopologyByExample.Theorems.MillerConsequencesTau
+public import TopologyByExample.Theorems.MillerOmegaSelection
 public import TopologyByExample.Theorems.MillerProduct
 public import TopologyByExample.Theorems.MillerProductBound
 public import TopologyByExample.Theorems.MillerProductHeight
