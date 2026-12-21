@@ -380,6 +380,30 @@ def test_orbit_triples_over_all_ten_wings(real_content):
 
 
 @pytest.mark.integration
+def test_finite_orbits_and_independent_generation(real_content):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    local = json.loads((directory / "orbit-euler26.json").read_text())
+    generation = json.loads((directory / "orbit-generation23.json").read_text())
+    pi = "finitely-generated-fundamental-group"
+    orbit = "finitely-many-orbits"
+    torsion = "torsion-free-fundamental-group"
+    weak = "weakly-locally-simply-connected"
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        a, b = replay_many(engine, [local, generation])
+        assert (len(a), len(b)) == (26, 23)
+        assert {orbit, pi, torsion, EULER, HFPP, COMPACT_OPEN, weak} <= a.keys() & b.keys()
+        assert {"semilocally-contractible", "torsion-free-homology"} <= a.keys()
+        assert local["changes"][pi] == "product(aspherical-higman-chain,indiscrete-pair)"
+        assert generation["changes"][pi] == "aspherical-higman-chain"
+        assert generation["changes"][FG] == "two-pole-extension(plane-chain)"
+        names = ["aspherical-higman-chain-plus-figure-eight", "earring-torus-plus-figure-eight"]
+        rows = {n: r for n, r, _ in additional_suppliers(engine, names)}
+        chain, earring = map(rows.get, names)
+        assert chain[EULER] and chain[orbit] and chain[torsion] and not chain[pi]
+        assert earring[EULER] and not earring["h-space"] and not earring[weak]
+
+
+@pytest.mark.integration
 def test_nested_extension_witnesses(real_content):
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
         star = "point-star(acyclic-higman-order)"

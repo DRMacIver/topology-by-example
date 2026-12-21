@@ -5,8 +5,8 @@ There are [ten choices of coordinates](#growing-the-31-dimensional-layer)
 at this dimension, the maximum for the indexed constructions.
 The global interval over the 312 properties is **32 through 42**.
 The [marked sums on 101 properties](#counting-the-marked-sums-on-101-properties)
-give at least **141,791,672,068** distinct profiles on a fixed projection.
-Allowing the projection to vary gives at least **198,619,395,764**.
+give at least **152,333,235,408** distinct profiles on a fixed projection.
+Allowing the projection to vary gives at least **211,806,777,184**.
 
 The [long ray with two wings](ray31.json) gives an earlier full 31-cube.
 The [window cone](window30.json), [two joined cones](twin30.json) and
@@ -48,7 +48,7 @@ for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26 ordinal27 fo
             euler28 euler-forest28 euler29 euler-forest29 euler-grown29 \
             graph-well-filtered9 graph-quasi-sober9 closed-ray25 interval-tip26 \
             prefix-graph10 presentation8 extent29 star29 window30 tight29 triple29 twin30 marked15 bing15 incidence9 \
-            doubled30 ray31 wings32 orbit-euler23; do
+            doubled30 ray31 wings32 orbit-euler23 orbit-euler26 orbit-generation23; do
     uv run python tools/full_cubes.py --replay notes/full-cubes/$name.json
 done
 ```
@@ -1539,6 +1539,105 @@ condition used here implies $\alpha_4$. This would settle TBE-OP-11337.
 The [reviewed deferrals](deferred/alpha.json) can put those cases aside
 in the working search. They remain possible in the global bound.
 
+### Rebuilding with finitely many orbits
+
+At `13803acbc` the marked sums admit an
+[orbit 26-cube](orbit-euler26.json) including both local homotopy
+properties. They also admit a [23-cube](orbit-generation23.json)
+in which finite generation of the fundamental groups and of integral
+homology vary independently.
+
+The [chains of finite spaces](../../content/families/bead-chains/index.md)
+supply both kinds of failure. Integer translations leave only finitely
+many orbits. A finite list of loops or cycles misses some copy, and the
+retraction to that copy detects elements outside the subgroup they
+generate. With the opposite four-block order each finite interval
+of blocks is aspherical with torsion-free fundamental group. The same
+holds on the chain, since a sphere, or a loop together with a contraction
+of its power, has compact image. The chain is acyclic. Its product with
+an indiscrete pair also removes isolated points. In the other direction,
+use copies of the projective plane face space and take the two-pole
+extension. This kills the fundamental group but preserves the failure
+of finite generation of homology by shifting the positive degrees.
+
+Two smaller inputs are the [Scott space](../../content/spaces/integer-scott/index.md)
+for countable metacompactness and the [discrete wings](../../content/spaces/discrete-wings/index.md)
+for countable extent. For the H-space addition the last missing triple
+needed Euler characteristic zero and failure of weak local simple
+connectedness without an H-space structure. Take the
+[pinched earring and a figure-eight](../../content/spaces/earring-torus-plus-figure-eight/index.md).
+Neither summand admits an H-space structure, and their Euler
+characteristics cancel.
+
+Run the extension test for **all** surviving additions together. At each
+size count distinct faces containing the added coordinate over the ten
+32-cubes. At size four skip the test whenever any triple still lacks
+a witness. A gap in the last column therefore has four full triples.
+
+~~~sh
+uv run python tools/grow_cubes.py --no-seeds --steps 10000 --greedy 16 \
+    --triple-bound 1 --catalogue-bound --euler-maxima --extend-maxima \
+    --euler-layer 31 --layer-joins --extension-faces 4 \
+    --state work/wing-faces.state >work/wing-faces.json
+~~~
+
+| Addition | Full triples of 655 | Full quadruples | Waiting for triples | Four-property gaps |
+| --- | ---: | ---: | ---: | ---: |
+| Finitely many orbits | 655 | 7,403 | 0 | 2 |
+| H-space | 655 | 6,889 | 0 | 516 |
+| Aspherical | 642 | 6,687 | 377 | 341 |
+| Countable homeomorphism group | 586 | 4,812 | 1,809 | 784 |
+| Torsion homeomorphism group | 557 | 4,552 | 2,310 | 543 |
+| Abelian homeomorphism group | 399 | 942 | 4,808 | 1,655 |
+
+Each of the two outstanding orbit assignments occurs in all ten
+extensions. One requires torsion-free homology that fails finite
+generation, with Euler characteristic zero. The other requires
+semilocal contractibility and trivial first homology together with
+failure of weak local simple connectedness. Neither missing witness
+counts as an obstruction.
+
+To reproduce the restricted maximum, index the same recipes on the
+union of the parent coordinates with the new one. Grow from the
+required coordinates in the marked Euler pool with finite clopens.
+This permits replacing every old summand. Here is the calculation
+from the repository root with `uv run python`.
+
+~~~python
+import json
+import runpy
+from pathlib import Path
+from topology_by_example.content import load_content
+from topology_by_example.profile_dag import OperatorEngine, extract_theory_cnf
+from topology_by_example.profile_clauses import irredundant_prefix
+from topology_by_example.cube_recipes import replay_many
+from dataclasses import replace
+catalogue = runpy.run_path("tools/grow_cubes.py")["catalogue"]
+c = load_content(study_manifests=False)
+t = extract_theory_cnf(c)
+t = replace(t, zfc_clauses=irredundant_prefix(t.zfc_clauses))
+orbit = "finitely-many-orbits"
+parents = json.loads(Path("work/wing-faces.json").read_text())["layer"]["validated"]
+props = sorted({orbit}.union(*parents))
+with OperatorEngine(c, t) as engine:
+    w = catalogue(engine, props, {}, [])
+    s = next(s for s in w.sums if s.euler and orbit in s.laws and not s.must_change)
+    for extra in ([], ["semilocally-contractible", "weakly-locally-simply-connected"],
+                  ["finitely-generated-fundamental-group", "finitely-generated-homology"]):
+        ties, nodes = s.pool.maxima(required=[orbit, *extra], restarts=4, swaps=12)
+        proofs = [s.cube(axes) for axes in ties]
+        sizes = {len(ps) for ps in replay_many(engine, proofs)}
+        print(len(ties), sizes, nodes)
+~~~
+
+The three runs replay 160, 20 and 40 maximum projections respectively,
+of dimensions 26, 26 and 23. On the whole vocabulary, the two
+relaxations now have 65,620 and 10,883 inputs on 232 and 174
+coordinates. Both stop at 30 before switches. The same ten 32-cubes
+survive, with 2,715 of their 2,775 single extensions excluded.
+The 423 parents of size 31 again give 65 joint candidates under
+the retention test, of which the same ten remain undecided.
+
 ### Counting the marked sums on 101 properties
 
 The [input list](covers/orbit101.json) specifies the closed square and
@@ -1580,6 +1679,13 @@ projection. Without either native counter the portable calculation
 uses the fixed projection alone. These are alternative lower bounds
 on the same family. The overlap with the wider project count has
 not been computed.
+
+At `13803acbc` the same 545 recipes compress to 536 distinct terms.
+The additional proved signs give **152,333,235,408** profiles on
+the fixed projection (38,083,308,852 before switches). Adaptive
+counting gives **196,271,091,732** with Rust and **211,806,777,184**
+with C++ (52,951,694,296 before switches in C++). The counts above
+describe the earlier inputs at `bf3005a1d`.
 
 ### A consistent obstruction found by growing another family
 
