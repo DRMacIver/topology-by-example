@@ -740,6 +740,18 @@
     {
       "pattern": "0001011000000010000000000000",
       "recipe": "sum(gated-beta-fan, beta-nat-identified-pair)"
+    },
+    {
+      "pattern": "0011001000001100000000000000",
+      "recipe": "sum(product(slalom-compactum, compact-franklin-rajagopalan), unit-interval)"
+    },
+    {
+      "pattern": "0011001000001100000010000000",
+      "recipe": "product(slalom-compactum, compact-franklin-rajagopalan)"
+    },
+    {
+      "pattern": "0011001000001100000000000001",
+      "recipe": "uniform-cone(product(slalom-compactum, compact-franklin-rajagopalan))"
     }
   ]
 }

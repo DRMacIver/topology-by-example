@@ -72,7 +72,8 @@ def test_compact_construction_premises(sparse_content):
     assert construction_words(study.sparse.candidates, set(study.sparse.witnesses)) == words
     zfc, guarded = _collect_study_witness_bits(sparse_content, study.properties, study.ambient)
     assert zfc == words | set(study.sparse.witnesses)
-    assert len(zfc) >= 189 and zfc.isdisjoint(guarded)
+    assert {12364, 1060940, 134230092} <= set(study.sparse.witnesses)
+    assert len(zfc) >= 192 and zfc.isdisjoint(guarded)
 
 
 def test_homeomorphism_questions_are_minimal_and_cover_the_gap(sparse_content):
