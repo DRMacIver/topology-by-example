@@ -186,6 +186,8 @@ pub struct SpaceCardinalFact {
     pub op: String,
     pub right: String,
     pub lean: String,
+    #[serde(default)]
+    pub lean_modules: Vec<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

@@ -1332,6 +1332,13 @@ pub fn proof_from_contradiction(
                     lean,
                 } => {
                     cited_spaces.insert(space_id.clone());
+                    // A cardinal computation can live outside the space's defining module.
+                    if let Some(&si) = kb.space_idx.get(space_id) {
+                        let facts = &kb.kb.spaces[si].cardinals;
+                        if let Some(fact) = facts.iter().find(|f| &f.lean == lean) {
+                            imports.extend(fact.lean_modules.iter().cloned());
+                        }
+                    }
                     let k = step_counter;
                     step_counter += 1;
                     steps.push(ProofStep {

@@ -655,6 +655,7 @@ mod tests {
                         op: "=".to_string(),
                         right: "c".to_string(),
                         lean: "mk_Icc".to_string(),
+                        lean_modules: vec![],
                     }],
                 },
                 SpaceDef {
@@ -687,6 +688,7 @@ mod tests {
                         op: "=".to_string(),
                         right: "aleph1".to_string(),
                         lean: "mk_omega1".to_string(),
+                        lean_modules: vec![],
                     }],
                 },
                 SpaceDef {
