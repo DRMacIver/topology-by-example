@@ -75,3 +75,4 @@
 - [two-indiscrete-pairs, 2, 2, 2, 2, 0, TopologyByExample.Cardinals.Unfloored.Examples.twoIndiscretePairs]
 - [two-point-indiscrete, 1, 1, 1, 1, 0, TopologyByExample.Cardinals.Unfloored.Examples.twoPointIndiscrete]
 - [two-pole-antipodal-sign-triples, 15, 4, 2, 6, 2, TopologyByExample.Cardinals.Unfloored.SignRanks.twoPole]
+- [two-pole-three-point-discrete, 5, 3, 2, 3, 2, TopologyByExample.TwoPoleExtension.three_profile]
