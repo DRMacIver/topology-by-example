@@ -31,6 +31,9 @@ abbrev Space := SeparableExtension.Point base false
 
 instance : Nonempty Space := ⟨.old base⟩
 
+/-- Distinct points are distinguished by open sets. -/
+theorem t0 : T0Space Space := SeparableExtension.t0 base false
+
 /-- Each new point is isolated. -/
 theorem isolated : HasIsolatedPoint Space :=
   ⟨⟨.extra 0, SeparableExtension.open_extra 0⟩⟩
