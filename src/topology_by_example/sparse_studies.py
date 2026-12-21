@@ -199,14 +199,26 @@ class SparseStudy:
         return res
 
 
+_WITNESSES_CONFIG_CACHE: dict[tuple, dict] = {}
+
+
 def load_witnesses_config(path: Path, properties) -> dict:
     """Load and validate a tracked per-study witnesses.json configuration."""
+    n = len(properties)
+    stat_key = None
+    try:
+        st = path.stat()
+        stat_key = (str(path), st.st_mtime_ns, st.st_size, st.st_ino, n)
+        cached = _WITNESSES_CONFIG_CACHE.get(stat_key)
+        if cached is not None:
+            return {"format": cached["format"], "witnesses": list(cached["witnesses"])}
+    except OSError:
+        pass
     data = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict) or data.get("format") != WITNESSES_FORMAT:
         raise ValueError(f"unrecognised sparse witnesses format in {path}")
     if set(data) != {"format", "witnesses"}:
         raise ValueError(f"expected only format and witnesses in {path}")
-    n = len(properties)
     raw_witnesses = data.get("witnesses")
     if not isinstance(raw_witnesses, list):
         raise ValueError(f"witnesses must be a list in {path}")
@@ -221,6 +233,10 @@ def load_witnesses_config(path: Path, properties) -> dict:
         if w["pattern"] in seen:
             raise ValueError(f"duplicate witness pattern in {path}: {w['pattern']}")
         seen.add(w["pattern"])
+    if stat_key is not None:
+        if len(_WITNESSES_CONFIG_CACHE) >= 64:
+            _WITNESSES_CONFIG_CACHE.clear()
+        _WITNESSES_CONFIG_CACHE[stat_key] = {"format": data["format"], "witnesses": list(raw_witnesses)}
     return data
 
 
@@ -888,7 +904,7 @@ def decide_sparse(c, s, row, *, checked=False, candidates=None, witnesses=None,
 
 
 def check_sparse(c, s, *, lean_dir: Path | None = None, prechecked_problems: list[str] | None = None,
-                 digest: str | None = None, catalogue=None):
+                 digest: str | None = None, catalogue=None, prefetched: dict | None = None):
     """``digest``: :func:`input_digest` of ``c``, when the caller has it (checking several studies)."""
     from .slices import SliceReport, Unresolved, Refuted
     problems = (list(prechecked_problems) if prechecked_problems is not None
@@ -899,8 +915,11 @@ def check_sparse(c, s, *, lean_dir: Path | None = None, prechecked_problems: lis
         catalogue = solution_catalogue(c, witnesses.values())
     # the rows of the examples, thousands that do not depend on one another, are derived
     # together; each is then checked as it would be alone
-    checked = prefetch_recipes(c, [(w["recipe"], ()) for w in witnesses.values() if not solution_ids(w["recipe"])]
-                               + [(entry.recipe, entry.axioms) for entry in s.sparse.conditional_recipes])
+    if prefetched is not None:
+        checked = prefetched
+    else:
+        checked = prefetch_recipes(c, [(w["recipe"], ()) for w in witnesses.values() if not solution_ids(w["recipe"])]
+                                   + [(entry.recipe, entry.axioms) for entry in s.sparse.conditional_recipes])
     carrier_checked = None
     if isinstance(catalogue, _SolutionBatch) and catalogue.carriers is not None:
         carrier_checked = prefetch_recipes(

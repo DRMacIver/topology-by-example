@@ -1163,6 +1163,27 @@ class Site:
         all_digest = all_laws = None  # input_digest(self.all) and its laws, for every sparse study
         pub_recon_cat = full_recon_cat = None
         target_ids = sorted(full.slices) if slice_ids is None else slice_ids
+        sparse_slices = [full.slices[sid] for sid in target_ids if full.slices[sid].sparse is not None]
+        shared_sparse_checked: dict | None = None
+        if len(sparse_slices) >= 2:
+            from ..sparse_studies import (input_digest, laws_of, prefetch_projections,
+                                          prefetch_recipes, solution_ids)
+            if not self._validated:
+                all_digest = input_digest(self.all)
+                try:
+                    all_laws = laws_of(self.all, all_digest)
+                except (ValueError, IndexError, KeyError, TypeError):
+                    all_laws = None
+                if all_laws is not None:
+                    prefetch_projections(self.all, sparse_slices, all_laws)
+            batch_recipes = []
+            for s in sparse_slices:
+                for w in s.sparse.witnesses.values():
+                    if not solution_ids(w["recipe"]):
+                        batch_recipes.append((w["recipe"], ()))
+                for entry in s.sparse.conditional_recipes:
+                    batch_recipes.append((entry.recipe, entry.axioms))
+            shared_sparse_checked = prefetch_recipes(full, batch_recipes)
         for sid in target_ids:
             s = full.slices[sid]
             sparse_refutations = None
@@ -1199,6 +1220,7 @@ class Site:
                     lean_dir=self.lean_dir,
                     prechecked_problems=bad,
                     catalogue=full_solutions,
+                    prefetched=shared_sparse_checked,
                 )
                 if s.lean is None and not s.sparse.manifest.get("external_sat"):
                     ex.rows_expected.append((sid, "coverage", "refuted", "sparse coverage and classification"))
@@ -1433,7 +1455,7 @@ class Site:
             if _links_root is not None:
                 _bodies = list(self._bodies(c))
                 _texts = [text for text, _ in _bodies]
-                _paths = [str(path) if ("](" in text or "]:" in text) else "" for text, path in _bodies]
+                _paths = [str(path) for _, path in _bodies]
                 _sf = getattr(c, "_symlink_free_root", None)
                 _symlink_free = _sf is not None and str(_sf) == _links_root
                 _links_box: list[Any] = []
@@ -2148,18 +2170,22 @@ class Site:
         """Every body :meth:`_citing_places` may show that might contain a Markdown link, with its file."""
         for holders in (c.spaces, c.families):
             for holder in holders.values():
-                if "](" in holder.body or "]:" in holder.body:
-                    yield holder.body, holder.path
+                b = holder.body
+                if "]" in b and ("](" in b or "]:" in b):
+                    yield b, holder.path
                 for r in holder.results.values():
-                    if "](" in r.body or "]:" in r.body:
-                        yield r.body, r.path
+                    b = r.body
+                    if "]" in b and ("](" in b or "]:" in b):
+                        yield b, r.path
                 for v in holder.values.values():
-                    if "](" in v.body or "]:" in v.body:
-                        yield v.body, v.path
+                    b = v.body
+                    if "]" in b and ("](" in b or "]:" in b):
+                        yield b, v.path
         for records in (c.theorems, c.slices, c.open_problems, c.operators, c.axioms, c.properties, c.glossary):
             for rec in records.values():
-                if "](" in rec.body or "]:" in rec.body:
-                    yield rec.body, rec.path
+                b = rec.body
+                if "]" in b and ("](" in b or "]:" in b):
+                    yield b, rec.path
 
     def _native_links_root(self) -> str | None:
         """The content root as the native reader of links takes it (:data:`_CONTENT_LINKS`); None
@@ -2236,7 +2262,7 @@ class Site:
                 mode = "keys"
                 found = _CONTENT_CITATION_KEYS(
                     [text for text, _ in bodies],
-                    [str(path) if ("](" in text or "]:" in text) else "" for text, path in bodies],
+                    [str(path) for _, path in bodies],
                     root, min(LINK_THREADS, os.process_cpu_count() or 1), symlink_free,
                 )
             if mode == "keys":

@@ -57,11 +57,13 @@ from pygments.lexers import get_lexer_by_name
 from pygments.token import Comment, Keyword, Literal, Name, Number, Operator, String
 
 try:
+    from .._query import blake3_hex as _native_blake3_hex
     from .._query import load_lean_library as _native_load_lean_library
     from .._query import parse_lean_files as _native_parse_lean_files
     from .._query import parse_lean_library as _native_parse_lean_library
     from .._query import parse_lean_module as _native_parse_lean_module
 except ImportError:
+    _native_blake3_hex = None
     _native_load_lean_library = None
     _native_parse_lean_files = None
     _native_parse_lean_library = None
@@ -193,7 +195,12 @@ class Module:
         if self.source_file is None:
             raise ValueError(f"module has no source: {self.name}")
         data = self.source_file.read_bytes()
-        if hashlib.sha256(data).hexdigest() != self.source_sha256:
+        expected = self.source_sha256
+        if expected is not None and expected.startswith("b3:") and _native_blake3_hex is not None:
+            actual = "b3:" + _native_blake3_hex(data)
+        else:
+            actual = hashlib.sha256(data).hexdigest()
+        if actual != expected:
             raise ValueError(f"{self.path} changed while the site was being built")
         return data
 

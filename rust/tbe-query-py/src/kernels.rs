@@ -4882,3 +4882,9 @@ pub fn extract_catalogue_bodies(
     }
     Ok(flat)
 }
+
+/// Fast SIMD BLAKE3 hex digest of raw bytes (used by `site.lean_pages.Module.raw_bytes`).
+#[pyfunction]
+pub fn blake3_hex(data: &[u8]) -> String {
+    tbe_kernels::leanparse::blake3_hex(data)
+}

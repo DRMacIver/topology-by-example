@@ -1077,6 +1077,9 @@ def _calculus():
     )
 
 
+_ROW_OFFSET = {k: i * _N for i, k in enumerate(_NAMES)}
+
+
 class NativeOrder(Order):
     """An order closed by the Rust kernel. Comparisons read a table of relations; the paths
     (``paths``, ``before``, ``after``, as :class:`Order` has them) are made when first read."""
@@ -1085,6 +1088,7 @@ class NativeOrder(Order):
         self._closure = closure
         self._codes = closure.codes()
         self._live = False
+        self._dirty = False
 
     def __getattr__(self, name: str):
         if name not in ("paths", "before", "after"):
@@ -1103,17 +1107,24 @@ class NativeOrder(Order):
         self._live = True
         return self.__dict__[name]
 
-    def compare(self, a: str, b: str, _idx=_INDEX, _n=_N, _rel=_RELATIONS) -> str:
-        # (once the paths are made they may be added to, so they are what is read)
-        if self._live:
+    def add(self, a: str, b: str, proof: Trail, strict: bool = False) -> None:
+        if not self._live:
+            _ = self.paths
+        self._dirty = True
+        Order.add(self, a, b, proof, strict)
+
+    def compare(self, a: str, b: str, _off=_ROW_OFFSET, _idx=_INDEX, _rel=_RELATIONS) -> str:
+        # Once mutated via add(), read the live Python closure; read-only materialisation keeps
+        # the fast flat-table lookup intact.
+        if self._dirty:
             return Order.compare(self, a, b)
         try:
-            return _rel[self._codes[_idx[a] * _n + _idx[b]]]
+            return _rel[self._codes[_off[a] + _idx[b]]]
         except KeyError:
             return "?"
 
     def __reduce__(self):
-        if self._live:
+        if self._dirty:
             return _plain_order, (self.paths, self.before, self.after)
         return NativeOrder, (self._closure,)
 

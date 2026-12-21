@@ -1410,12 +1410,26 @@ pub fn discover_library_jobs(
     Ok(jobs)
 }
 
-/// Read, SHA-256 hash, and parse all Lean files in parallel (fork-safe scoped threads).
+/// Fast SIMD BLAKE3 hex digest of raw bytes.
+pub fn blake3_hex(data: &[u8]) -> String {
+    blake3::hash(data).to_hex().to_string()
+}
+
+/// Fast SIMD BLAKE3 digest prefixed with `"b3:"` for tamper detection when reading `.lean` files.
+pub fn blake3_tagged_hex(data: &[u8]) -> String {
+    let hex = blake3::hash(data).to_hex();
+    let mut out = String::with_capacity(3 + 64);
+    out.push_str("b3:");
+    out.push_str(hex.as_str());
+    out
+}
+
+/// Read, BLAKE3-hash, and parse all Lean files in parallel (fork-safe scoped threads).
 pub fn parse_files_parallel(jobs: &[FileJob]) -> Result<Vec<ParsedModule>, String> {
     crate::par::try_map_indexed(jobs, 0, 16, |job| {
         let data = fs::read(&job.file_path)
             .map_err(|e| format!("{}: {e}", job.file_path))?;
-        let sha = sha256_hex(&data);
+        let sha = blake3_tagged_hex(&data);
         let text = String::from_utf8(data)
             .map_err(|e| format!("{}: invalid UTF-8: {e}", job.file_path))?;
         parse_module(
@@ -1441,6 +1455,14 @@ mod tests {
         assert_eq!(
             sha256_hex(b"abc"),
             "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        );
+    }
+
+    #[test]
+    fn blake3_tagged_known_vector() {
+        assert_eq!(
+            blake3_tagged_hex(b""),
+            "b3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262"
         );
     }
 

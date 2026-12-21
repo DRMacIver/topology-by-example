@@ -152,6 +152,9 @@ pub fn content_citation_keys(
             return Err(PyErr::fetch(py));
         }
         let tb = unsafe { std::slice::from_raw_parts(t_cstr as *const u8, t_len as usize) };
+        if !tb.contains(&b']') {
+            continue;
+        }
         let text_s_ref = unsafe { std::str::from_utf8_unchecked(tb) };
         if !text_s_ref.contains("](") && !text_s_ref.contains("]:") {
             continue;
@@ -168,23 +171,8 @@ pub fn content_citation_keys(
         selected.push((idx, text_s, path_s));
     }
     Ok(py.detach(|| {
-        let mut held: HashMap<String, Option<String>> = HashMap::new();
-        let jobs: Vec<(usize, &str, &str, Option<String>)> = selected
-            .iter()
-            .map(|(idx, text, path)| {
-                let base = if symlink_free {
-                    Path::new(path.as_str())
-                        .parent()
-                        .and_then(|p| p.to_str())
-                        .map(str::to_string)
-                } else {
-                    resolved_parent(path.as_str(), &mut held)
-                };
-                (*idx, text.as_str(), path.as_str(), base)
-            })
-            .collect();
-        let process = |&(idx, text, path, ref base): &(usize, &str, &str, Option<String>)| -> Option<(usize, Option<Vec<(&'static str, String)>>)> {
-            match extract_one(text, path, base.as_deref(), root) {
+        let extract_keys = |idx: usize, text: &str, path: &str, base: Option<&str>| -> Option<(usize, Option<Vec<(&'static str, String)>>)> {
+            match extract_one(text, path, base, root) {
                 None => Some((idx, None)),
                 Some(rels) => {
                     if rels.is_empty() {
@@ -205,6 +193,38 @@ pub fn content_citation_keys(
                     }
                 }
             }
+        };
+        if symlink_free {
+            let process_fast = |(idx, text, path): &(usize, String, String)| {
+                let base = Path::new(path.as_str()).parent().and_then(|p| p.to_str());
+                extract_keys(*idx, text.as_str(), path.as_str(), base)
+            };
+            let threads = threads.clamp(1, selected.len().max(1));
+            if threads == 1 || selected.len() < 64 {
+                return selected.iter().filter_map(process_fast).collect();
+            }
+            let size = selected.len().div_ceil(threads);
+            return std::thread::scope(|scope| {
+                let handles: Vec<_> = selected
+                    .chunks(size)
+                    .map(|part| scope.spawn(|| part.iter().filter_map(process_fast).collect::<Vec<_>>()))
+                    .collect();
+                handles
+                    .into_iter()
+                    .flat_map(|h| h.join().expect("reading body citations panicked"))
+                    .collect()
+            });
+        }
+        let mut held: HashMap<String, Option<String>> = HashMap::new();
+        let jobs: Vec<(usize, &str, &str, Option<String>)> = selected
+            .iter()
+            .map(|(idx, text, path)| {
+                let base = resolved_parent(path.as_str(), &mut held);
+                (*idx, text.as_str(), path.as_str(), base)
+            })
+            .collect();
+        let process = |&(idx, text, path, ref base): &(usize, &str, &str, Option<String>)| {
+            extract_keys(idx, text, path, base.as_deref())
         };
         let threads = threads.clamp(1, jobs.len().max(1));
         if threads == 1 || jobs.len() < 64 {

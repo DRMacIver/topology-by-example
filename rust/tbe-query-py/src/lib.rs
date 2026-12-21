@@ -432,6 +432,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(site::body_html, m)?)?;
     m.add_class::<site::PyNotationText>()?;
     m.add_function(wrap_pyfunction!(site_check::check_links_threads, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::blake3_hex, m)?)?;
     m.add("KB_VERSION", tbe_query_core::KB_VERSION)?;
     Ok(())
 }

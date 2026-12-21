@@ -44,6 +44,8 @@ os.environ.setdefault("TBX_SITE_SYMLINK_VENDOR", "1")
 # that is discarded when the job ends.
 if os.environ.get("CI"):
     os.environ.setdefault("TBX_SITE_CACHE", "0")
+    # TEMP CI DIAG (remove before marking PR ready): print build_site phase timings on CI.
+    os.environ.setdefault("TBX_SITE_TIMING", "1")
 
 # In a single-process serial run (such as CI), reference counting frees acyclic garbage
 # immediately while disabling cyclic GC avoids multi-second stop-the-world pauses over the
@@ -55,6 +57,17 @@ else:
     gc.disable()
 
 
+_LAST_TEARDOWN_TS = [0.0]
+
+
+@pytest.hookimpl(trylast=True)
+def pytest_runtest_teardown(item, nextitem):
+    if os.environ.get("CI") and nextitem is None:
+        import time as _t
+        _LAST_TEARDOWN_TS[0] = _t.perf_counter()
+
+
+@pytest.hookimpl(hookwrapper=True, tryfirst=True)
 def pytest_sessionfinish(session, exitstatus):
     """After a run that passed with ``TBX_SITE_CACHE=0``: remove the real sites it built in its
     temporary directory, in a process that is not waited for.
@@ -63,21 +76,27 @@ def pytest_sessionfinish(session, exitstatus):
     them as a run finishes. A real site is 25000 files and 2 GB, which pytest took 10 s to
     remove (measured 2026-12-20, against 2.6 s for ``rm -rf``): every such run ended by
     waiting for the sites of the run three before it. (A run that failed keeps its sites.)"""
-    if hasattr(session.config, "workerinput") or exitstatus != 0 or os.environ.get("TBX_SITE_CACHE", "1") != "0":
-        return
-    base = getattr(getattr(session.config, "_tmp_path_factory", None), "_basetemp", None)
-    if base is None or not Path(base).is_dir():
-        return
-    sites = [str(d) for pattern in ("site-*", "popen-*/site-*") for d in Path(base).glob(pattern) if d.is_dir()]
-    if not sites:
-        return
-    remove = (["rm", "-rf", "--"] if shutil.which("rm")
-              else [sys.executable, "-c", "import shutil, sys\nfor d in sys.argv[1:]: shutil.rmtree(d, True)"])
-    try:
-        subprocess.Popen(remove + sites, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                         stderr=subprocess.DEVNULL, start_new_session=True)
-    except OSError:
-        pass  # (pytest removes them with the directory, three runs later)
+    import time as _t
+    t_enter = _t.perf_counter()
+    if os.environ.get("CI") and _LAST_TEARDOWN_TS[0]:
+        print(f"\n[CI-DIAG] last_teardown->sessionfinish: {t_enter - _LAST_TEARDOWN_TS[0]:.3f}s", file=sys.stderr, flush=True)
+    if not (hasattr(session.config, "workerinput") or exitstatus != 0 or os.environ.get("TBX_SITE_CACHE", "1") != "0"):
+        base = getattr(getattr(session.config, "_tmp_path_factory", None), "_basetemp", None)
+        if base is not None and Path(base).is_dir():
+            sites = [str(d) for pattern in ("site-*", "popen-*/site-*") for d in Path(base).glob(pattern) if d.is_dir()]
+            if sites:
+                remove = (["rm", "-rf", "--"] if shutil.which("rm")
+                          else [sys.executable, "-c", "import shutil, sys\nfor d in sys.argv[1:]: shutil.rmtree(d, True)"])
+                try:
+                    subprocess.Popen(remove + sites, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                                     stderr=subprocess.DEVNULL, start_new_session=True)
+                except OSError:
+                    pass  # (pytest removes them with the directory, three runs later)
+    t_after_rm = _t.perf_counter()
+    yield
+    t_exit = _t.perf_counter()
+    if os.environ.get("CI"):
+        print(f"[CI-DIAG] sessionfinish: rm_spawn={t_after_rm - t_enter:.3f}s, other_hooks={t_exit - t_after_rm:.3f}s", file=sys.stderr, flush=True)
 
 
 @pytest.fixture(scope="session")
