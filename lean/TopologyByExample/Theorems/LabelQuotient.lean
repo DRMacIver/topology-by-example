@@ -28,6 +28,29 @@ namespace TopologyByExample.LabelCover
 
 variable {G : Type*} [Group G]
 
+section Covers
+
+universe u
+
+variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] [MulAction G X]
+  {p : X → Y} (hp : IsQuotientCoveringMap p G) (hc : ContractibleSpace X)
+
+include hp hc
+
+/-- Higher homotopy groups agree with those of the contractible covering space. -/
+theorem aspherical_of_cover : AsphericalSpace Y := by
+  have : AsphericalSpace X := CWComplexes.contractible_aspherical
+  exact CWComplexes.isCoveringMap_aspherical_of_aspherical hp.isCoveringMap hp.surjective
+
+/-- The action on lifts identifies the acting group with the opposite of the
+fundamental group. Inversion removes the opposite. -/
+theorem group_of_cover (x : Y) : Nonempty (G ≃* FundamentalGroup Y x) := by
+  have : SimplyConnectedSpace X := CWComplexes.contractible_simplyConnected
+  obtain ⟨v, hv⟩ := hp.surjective x
+  exact ⟨(MulEquiv.inv' G).trans (hp.fundamentalGroupEquiv (x := x) ⟨v, hv⟩).symm⟩
+
+end Covers
+
 /-- The sequence labelled by the identity at each even index gives an orbit. -/
 theorem nonempty : Nonempty (Space G) := ⟨project (first G)⟩
 
@@ -40,21 +63,14 @@ theorem pathConnected : PathConnectedSpace (Space G) := by
 theorem path_connected : PathPreconnectedSpace (Space G) := ⟨pathConnected.joined⟩
 
 /-- Higher homotopy groups vanish since they agree with those of the cover. -/
-theorem aspherical : AsphericalSpace (Space G) := by
-  have : ContractibleSpace (Total G) := contractible
-  have : AsphericalSpace (Total G) := CWComplexes.contractible_aspherical
-  exact CWComplexes.isCoveringMap_aspherical_of_aspherical
-    quotient_covering.isCoveringMap quotient_covering.surjective
+theorem aspherical : AsphericalSpace (Space G) :=
+  aspherical_of_cover quotient_covering contractible
 
 /-- Inversion identifies the label group with the opposite group arising
 from the action on lifts of loops. -/
 theorem fundamentalGroup (x : Space G) :
-    Nonempty (G ≃* FundamentalGroup (Space G) x) := by
-  have : ContractibleSpace (Total G) := contractible
-  have : SimplyConnectedSpace (Total G) := CWComplexes.contractible_simplyConnected
-  obtain ⟨v, hv⟩ := quotient_covering.surjective x
-  exact ⟨(MulEquiv.inv' G).trans
-    (quotient_covering.fundamentalGroupEquiv (x := x) ⟨v, hv⟩).symm⟩
+    Nonempty (G ≃* FundamentalGroup (Space G) x) :=
+  group_of_cover quotient_covering contractible x
 
 /-- A nonidentity involution gives an element of order two in the fundamental group. -/
 theorem not_torsionFreeFundamentalGroup {g : G} (hg : g ≠ 1) (hs : g ^ 2 = 1) :
