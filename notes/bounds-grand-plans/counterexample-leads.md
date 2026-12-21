@@ -1,0 +1,80 @@
+# Counterexample leads discovered during U-Grand Plan 1 triage
+
+During uniform-mass gap mining and theorem triage for U-Grand Plan 1, many
+unwitnessed high-mass property combinations were refuted mathematically rather
+than proved as upper-bound theorems. This note records those constructions so
+the parallel lower-bound ($L$) pipeline can harvest them cleanly.
+
+## 1. Universal indiscrete-product operator for non-$T_0$ weak first countability (~0.25+ bits combined)
+
+**Operator.** For any sequential space $Y$, let $\Lambda$ be the set of all
+convergent sequences in $Y$ equipped with the indiscrete topology, and form
+$X = Y \times \Lambda_{\text{indiscrete}}$. Define a weak base on $X$ by
+$$
+B((y, s), n) =
+\begin{cases}
+(\{y\} \cup \{s(m) : m \ge n\}) \times \Lambda & \text{if } s \to y,\\
+\{y\} \times \Lambda & \text{otherwise.}
+\end{cases}
+$$
+Every open set $V \times \Lambda$ contains a tail of every sequence converging
+to $y \in V$; conversely any set $W$ containing some $B((y, s), n)$ around each
+point is saturated ($W = V \times \Lambda$) and has $V$ sequentially open, hence
+open because $Y$ is sequential. Thus $X$ is **weakly first countable** while
+having Kolmogorov quotient $Y$ (preserving all properties invariant under
+indiscrete products: $R_0$, $R_1$, normal, paracompact, compact, $\dim$,
+$\alpha_1$–$\alpha_4$, countable (strong) fan tightness, Fréchet–Urysohn,
+$W$-space, first countability).
+
+- **$Y = \texttt{almost-disjoint-noetherian-nat}$ (ZFC):** `weakly-first-countable & alpha-4 & ~alpha-1` (~0.085b ZFC).
+- **$Y = \Psi(\mathcal{A})^*$ (Franklin compact space from a MAD family of partial selectors of $\mathbb{N}\times\mathbb{N}$, ZFC):** `weakly-first-countable & compact & r1 & normal & countable-strong-fan-tightness & ~frechet-urysohn & ~w-space & ~alpha-4 & ~alpha-1` (~0.082b + 0.066b + 0.048b + 0.009b ZFC).
+- **$Y = S_\omega$ (sequential fan, countable $\Lambda = \mathbb{N}$, ZFC):** `weakly-first-countable & countable & r1 & normal & zero-dimensional & frechet-urysohn & ~alpha-4 & ~alpha-1 & ~first-countable`.
+
+## 2. Non-$T_0$ torsion finite-orbit doubling (~0.012 bits)
+
+**Operator.** For any space $Y$ with torsion homeomorphism group and finitely
+many orbits, $X = Y \times \{0, 1\}_{\text{indiscrete}}$ satisfies
+$\operatorname{Homeo}(X) \cong (\mathbb{Z}/2)^Y \rtimes \operatorname{Homeo}(Y)$,
+which is again torsion (if $g^n = 1$ then $(f, g)^{2n} = 1$), has the same
+finite number of orbits, and is automatically limit-point compact and of
+countable extent (every point has an indistinguishable partner).
+
+- Taking any non-countably-compact $Y$ with `torsion-homeomorphism-group & finitely-many-orbits` refutes `torsion-homeomorphism-group & finitely-many-orbits & limit-point-compact -> countably-compact` (~0.011b).
+
+## 3. Local homotopy, H-spaces, and dimension one (~1.0+ bits combined)
+
+- **Cone over Hawaiian earring $C(H)$ (ZFC, compact metrizable):** contractible, `semilocally-contractible`, `weakly-locally-contractible`, `locally-path-connected`, `~lc-one`, `~lc` (~0.44b + 0.25b + 0.16b).
+- **Cone over shrinking wedge of 2-spheres $C(\bigvee_{n=1}^\infty S^2_n)$ (ZFC, compact metrizable):** contractible, `locally-simply-connected` hence `lc-one`, `~lc` (~0.26b + 0.10b).
+- **Free abelian topological group $A(\text{Comb})$ (ZFC):** contractible topological group (`homogeneous`, `open-orbits`, `weakly-locally-contractible`), not locally path connected (`~lc`, `~locally-contractible`).
+- **Comb space with shrinking circles $C_n$ attached at $(1/n, 1)$ (ZFC, compact metrizable):** `dim-at-most-one`, `path-connected` (`open-path-components`), `semilocally-simply-connected`, `~weakly-locally-simply-connected`.
+- **Upper-ray $H$-space extension $X_{\text{conn}}(S^1 \vee S^1, p)$ (ZFC):** replace the discrete tail $T = \omega_1$ in `UnitTips` by the upper-ray topology on $\omega_1$. Still an $H$-space with strict unit $e$, now hyperconnected (hence `connected`, `locally-connected`), `semilocally-simply-connected`, and $\pi_1(X, p) \cong F_2$ (`~abelian-fundamental-group`) (~0.019b + 0.017b).
+- **Cocountable coarsening of $D^2$ (ZFC):** `t1`, `unique-sequential-limits`, `dim-at-most-one`, `locally-path-connected`, `semilocally-simply-connected`, `~locally-simply-connected` (~0.018b + 0.008b).
+- **Cocountable coarsening of $\Sigma^3 \# \Sigma^3$ (connected sum of two Poincaré homology spheres, ZFC):** `t1`, `r0`, `dim-at-most-one`, `trivial-first-homology`, `~finite-fundamental-group` ($\pi_1 \cong \mathrm{SL}(2,5) * \mathrm{SL}(2,5)$) (~0.012b).
+- **$K(A, 1)$ for a Baumslag–Dyer–Heller acyclic group $A$ with torsion (ZFC):** `aspherical`, `finitely-generated-homology`, `torsion-free-homology`, `~torsion-free-fundamental-group` (~0.105b + 0.099b).
+- **Infinite torus $(S^1)^\mathbb{N}$ (ZFC):** `h-space`, `path-connected`, `~rationally-acyclic`, `~euler-characteristic-zero` (~0.041b).
+- **Non-Hausdorff suspension $\Sigma_{\text{nh}} Y$ (ZFC):** always `dim-at-most-one` with $\Sigma_{\text{nh}} Y \simeq_w \Sigma Y$ (~0.068b).
+
+## 4. Homeomorphism groups and stabilizers (~1.2+ bits combined)
+
+- **$R \sqcup \{a, b\}$ ($R$ rigid connected with $\ge 3$ points, ZFC):** `~nontrivial-point-stabilizers`, `~rigid`, `~homogeneous`, `homeomorphism-fixed-point-property` (~0.61b + 0.39b).
+- **Wedge at a cut point $R \vee R \vee S \vee S$ ($R \not\cong S$ rigid connected, ZFC):** `nontrivial-point-stabilizers`, $\operatorname{Homeo} \cong \mathbb{Z}/2 \times \mathbb{Z}/2$ (`torsion`, `abelian`, `countable`, `finite`), `has-cut-point` (~0.15b + 0.14b + 0.12b).
+- **$\{a, b\}_{\text{indiscrete}} \sqcup (\mathbb{Z}, \text{left-ray})$ (ZFC):** `~t0`, `~finite`, `countable-homeomorphism-group` (~0.076b).
+- **$\{0, 1\}_{\text{indiscrete}} \sqcup \{2\}$ (ZFC):** `strongly-locally-homogeneous`, `at-least-three-points`, `~t1`, `~nontrivial-point-stabilizers`.
+- **$(\mathbb{Z}, \text{upper-set})$ (ZFC):** `alexandrov`, `~compact-open-homeo-group`.
+- **Rigid countable dense $Z \cup$ rigid metric $Y$ of size $2^{\mathfrak{c}}$, and well-order $(2^{\mathfrak{c}})^+$ with initial-segment-plus-finite closed sets (ZFC):** refute `torsion/abelian/countable-homeomorphism-group` cardinality bounds without $R_1$ (~0.057b + 0.028b).
+
+## 5. Convergence, $k$-spaces, and selection games (~0.6+ bits combined)
+
+- **$\operatorname{OnePoint}(\mathbb{N} \cup \{\mathcal{U}\})$ for any free ultrafilter $\mathcal{U}$ on $\mathbb{N}$ (ZFC):** `compact` (hence `k1-space`), `countable` (hence `countable-tightness`), `unique-sequential-limits`, `~pytkeev` (~0.054b + 0.124b). Under $\mathsf{CH}$ with a Ramsey / non-Ramsey P-point ultrafilter, also witnesses `countable-fan-tightness & t1 & ~reznichenko`, `countable-strong-fan-tightness & t1 & ~pytkeev`, `countable-fan-tightness & unique-sequential-limits & ~kc-space`, and `k1-space & coherent & well-filtered & k2-hausdorff & unique-sequential-limits & countable-fan-tightness & ~countable-strong-fan-tightness`.
+- **Nogura (1985) countable Fréchet–Urysohn $\alpha_4$ non-$\alpha_3$ space (ZFC):** refutes `alpha-4 & {frechet-urysohn, countable-strong-fan-tightness, radial, sequential} -> alpha-3` (~0.166b).
+- **$C_p([0,1])$ (already in repo as `cp-unit-interval`, ZFC):** has a countable $k$-network (Michael 1966), `countable-fan-tightness`, `~countable-strong-fan-tightness`. Its cofinite-point extension $C_p([0,1]) \cup_{\text{cof}} \{\infty\}$ is `k1-space & countable-fan-tightness & ~countable-strong-fan-tightness` (~0.063b).
+- **$\Psi(\mathcal{A})^*$ for a MAD family of partial selectors of $\mathbb{N} \times \mathbb{N}$ (ZFC):** compact $T_2$, `sequential`, `countable-strong-fan-tightness`, `~alpha-4` (~0.034b + 0.014b).
+- **$B \cup \{\infty\}$ for a Bernstein set $B \subseteq \mathbb{R}$ with closed-countable complements at $\infty$ (ZFC):** `pseudoradial & countable-tightness & ~k1-space` (~0.064b); under $\mathsf{CH}$ also `2-markov-menger & countable-tightness & ~markov-menger` (~0.076b).
+- **$\mathbb{N}^\mathbb{N} \cup \{\infty\}$ with closed-countable complements at $\infty$ (ZFC):** `closed-retracts & nowhere-locally-compact & ~r1` (~0.132b).
+- **$Y \times (\mathbb{R}, \text{lower-ray})$ for hereditarily Lindelöf non-normal $T_2$ $Y$ (ZFC):** `t0 & pseudonormal & lindelof & ~normal` (~0.061b + 0.043b).
+- **$\mathbb{Q} \cup \{g\}$ (generic point over $\mathbb{Q}$, ZFC):** `well-filtered & sigma-compact & second-category & nowhere-locally-compact` (~0.013b).
+- **$\operatorname{OpenExtension}(M)$ for Fremlin–Miller's ZFC Menger non-$\sigma$-compact $M \subseteq 2^\mathbb{N}$ (ZFC):** `strongly-choquet & menger & ~strategically-menger` (~0.057b); and $\operatorname{OpenExtension}(Y)$ for non-$\Omega^{\text{gp}}$ second-countable $Y$ gives `strongly-choquet & omega-lindelof & ~omega-choose-groupable` (~0.049b).
+
+---
+
+*This note was written by Gemini (Google's AI model) working under the direction of David R. MacIver.*
