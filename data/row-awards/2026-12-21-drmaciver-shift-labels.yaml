@@ -1,0 +1,16 @@
+id: 2026-12-21-drmaciver-shift-labels
+date: "2026-12-21"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+scope: all
+base_snapshot: 2026-12-21-1801-d8d0e3ea8
+head_snapshot: 2026-12-21-1857-89f7aac35
+delta_bits_mature: 0.0018755715136293816
+points: 5
+commit: 89f7aac35
+pr: 1481
+notes: >-
+  The shift label space from #1481 landed in #1482 and was the only change
+  to the counting inputs. The intervening snapshot commit 89f7aac35
+  updated the bounds history alone.
