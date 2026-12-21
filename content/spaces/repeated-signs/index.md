@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: TopologyByExample.RepeatedSigns.nonempty}
 lean:
   type: TopologyByExample.RepeatedSigns.Space
-  module: TopologyByExample.Spaces.RepeatedSigns
+  module: TopologyByExample.Spaces.RepeatedLocal
 forms:
   subject: the space of eventually constant signs with repeated points
 ---
