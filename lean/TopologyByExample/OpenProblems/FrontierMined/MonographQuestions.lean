@@ -26,7 +26,7 @@ open scoped Cardinal
 namespace TopologyByExample.OpenProblems.FrontierMined
 
 /-- Countable dispersion and dimension above one in a path connected Polish space. -/
-def PolishQuestion11590 : Prop :=
+def PolishObstructionRowMUA11590 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -35,7 +35,7 @@ def PolishQuestion11590 : Prop :=
     ¬(TopologyByExample.DimAtMostOneSpace X)
 
 /-- A homogeneous infinite-dimensional Polish space of weak infinite dimension. -/
-def PolishQuestion11591 : Prop :=
+def PolishObstructionRowMUA11591 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -45,7 +45,7 @@ def PolishQuestion11591 : Prop :=
 
 /-- Countable dispersion beyond countable dimension in a weakly infinite-dimensional Polish space.
 -/
-def PolishQuestion11592 : Prop :=
+def PolishObstructionRowMUA11592 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -54,7 +54,7 @@ def PolishQuestion11592 : Prop :=
     TopologyByExample.WeaklyInfiniteDimensionalSpace X
 
 /-- A rigid nowhere locally compact Polish space with fixed points and a nontrivial continuum. -/
-def PolishQuestion11593 : Prop :=
+def PolishObstructionRowMUA11593 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -64,7 +64,7 @@ def PolishQuestion11593 : Prop :=
     TopologyByExample.RigidSpace X
 
 /-- A connected punctiform Polish space without countable dispersion or dense set matching. -/
-def PolishQuestion11594 : Prop :=
+def PolishObstructionRowMUA11594 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -74,7 +74,7 @@ def PolishQuestion11594 : Prop :=
     ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
 
 /-- Fixed points in a noncompact locally compact path connected Polish space. -/
-def PolishQuestion11595 : Prop :=
+def PolishObstructionRowMUA11595 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -84,7 +84,7 @@ def PolishQuestion11595 : Prop :=
     LocallyCompactSpace X
 
 /-- Unbounded dimension in a totally path disconnected σ-compact Polish space. -/
-def PolishQuestion11596 : Prop :=
+def PolishObstructionRowMUA11596 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -94,7 +94,7 @@ def PolishQuestion11596 : Prop :=
     TopologyByExample.CountableDimensionalSpace X
 
 /-- Dense set matching without paths or total separation in a Polish space. -/
-def PolishQuestion11597 : Prop :=
+def PolishObstructionRowMUA11597 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -103,7 +103,7 @@ def PolishQuestion11597 : Prop :=
     TopologyByExample.CountableDenseHomogeneousSpace X
 
 /-- A compact contractible locally connected Polish space with a fixed-point-free map. -/
-def PolishQuestion11598 : Prop :=
+def PolishObstructionRowMUA11598 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -113,7 +113,7 @@ def PolishQuestion11598 : Prop :=
     LocallyConnectedSpace X
 
 /-- Fixed points on a noncompact totally path disconnected σ-compact Polish space. -/
-def PolishQuestion11599 : Prop :=
+def PolishObstructionRowMUA11599 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -123,7 +123,7 @@ def PolishQuestion11599 : Prop :=
     SigmaCompactSpace X
 
 /-- A locally connected homogeneous Polish space without countable dense homogeneity. -/
-def PolishQuestion11600 : Prop :=
+def PolishObstructionRowMUA11600 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -132,7 +132,7 @@ def PolishQuestion11600 : Prop :=
     ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
 
 /-- Countable dispersion and dimension above one in a locally connected Polish space. -/
-def PolishQuestion11601 : Prop :=
+def PolishObstructionRowMUA11601 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -141,7 +141,7 @@ def PolishQuestion11601 : Prop :=
     ¬(TopologyByExample.DimAtMostOneSpace X)
 
 /-- A compact countable dense homogeneous space of unbounded countable dimension. -/
-def PolishQuestion11602 : Prop :=
+def PolishObstructionRowMUA11602 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -151,7 +151,7 @@ def PolishQuestion11602 : Prop :=
     CompactSpace X
 
 /-- Fixed points and local connectedness beyond countable dimension in a Polish space. -/
-def PolishQuestion11603 : Prop :=
+def PolishObstructionRowMUA11603 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -162,7 +162,7 @@ def PolishQuestion11603 : Prop :=
 
 /-- Countable dispersion and fixed points on a space containing continua but no nonconstant paths.
 -/
-def PolishQuestion11604 : Prop :=
+def PolishObstructionRowMUA11604 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -173,7 +173,7 @@ def PolishQuestion11604 : Prop :=
 
 /-- A σ-compact Polish space of dimension one with dense set matching and no countable dispersion
 set. -/
-def PolishQuestion11605 : Prop :=
+def PolishObstructionRowMUA11605 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -183,7 +183,7 @@ def PolishQuestion11605 : Prop :=
     TopologyByExample.DimAtMostOneSpace X
 
 /-- A homogeneous connected Polish space without nonconstant paths or the fixed-point property. -/
-def PolishQuestion11606 : Prop :=
+def PolishObstructionRowMUA11606 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -194,7 +194,7 @@ def PolishQuestion11606 : Prop :=
     TopologyByExample.HomogeneousSpace X
 
 /-- A rigid punctiform Polish space without a countable dispersion set. -/
-def PolishQuestion11607 : Prop :=
+def PolishObstructionRowMUA11607 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -203,7 +203,7 @@ def PolishQuestion11607 : Prop :=
     TopologyByExample.RigidSpace X
 
 /-- A nowhere locally compact totally separated Polish space without dense set matching. -/
-def PolishQuestion11608 : Prop :=
+def PolishObstructionRowMUA11608 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -213,7 +213,7 @@ def PolishQuestion11608 : Prop :=
 
 /-- Fixed points without path connectedness beyond countable dimension in a σ-compact Polish
 space. -/
-def PolishQuestion11609 : Prop :=
+def PolishObstructionRowMUA11609 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -224,7 +224,7 @@ def PolishQuestion11609 : Prop :=
     TopologyByExample.WeaklyInfiniteDimensionalSpace X
 
 /-- Dense set matching in higher dimension without compact neighbourhoods. -/
-def PolishQuestion11610 : Prop :=
+def PolishObstructionRowMUA11610 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -235,7 +235,7 @@ def PolishQuestion11610 : Prop :=
 
 /-- A homogeneous Polish space of dimension one with paths but no group law or dense set matching.
 -/
-def PolishQuestion11611 : Prop :=
+def PolishObstructionRowMUA11611 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -246,7 +246,7 @@ def PolishQuestion11611 : Prop :=
     TopologyByExample.DimAtMostOneSpace X
 
 /-- Homogeneity without total separation in a punctiform Polish space. -/
-def PolishQuestion11612 : Prop :=
+def PolishObstructionRowMUA11612 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -255,7 +255,7 @@ def PolishQuestion11612 : Prop :=
     TopologyByExample.HomogeneousSpace X
 
 /-- A rigid totally separated Polish space of positive dimension. -/
-def PolishQuestion11613 : Prop :=
+def PolishObstructionRowMUA11613 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -264,7 +264,7 @@ def PolishQuestion11613 : Prop :=
     TopologyByExample.RigidSpace X
 
 /-- A noncompact σ-compact path connected homogeneous Polish space of infinite dimension. -/
-def PolishQuestion11614 : Prop :=
+def PolishObstructionRowMUA11614 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -275,7 +275,7 @@ def PolishQuestion11614 : Prop :=
     ¬(TopologyByExample.FiniteDimensionalSpace X)
 
 /-- A punctiform Polish space between countable dimension and strong infinite dimension. -/
-def PolishQuestion11615 : Prop :=
+def PolishObstructionRowMUA11615 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -284,7 +284,7 @@ def PolishQuestion11615 : Prop :=
     TopologyByExample.WeaklyInfiniteDimensionalSpace X
 
 /-- A Polish group without nonconstant paths or total separation. -/
-def PolishQuestion11616 : Prop :=
+def PolishObstructionRowMUA11616 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -293,7 +293,7 @@ def PolishQuestion11616 : Prop :=
     TopologyByExample.AdmitsTopologicalGroupStructure X
 
 /-- A one-dimensional punctiform Polish space without a countable dispersion set. -/
-def PolishQuestion11617 : Prop :=
+def PolishObstructionRowMUA11617 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -302,7 +302,7 @@ def PolishQuestion11617 : Prop :=
     TopologyByExample.DimAtMostOneSpace X
 
 /-- Fixed points without nonconstant paths beyond countable dimension. -/
-def PolishQuestion11618 : Prop :=
+def PolishObstructionRowMUA11618 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -312,7 +312,7 @@ def PolishQuestion11618 : Prop :=
     TopologyByExample.WeaklyInfiniteDimensionalSpace X
 
 /-- Fixed points without nonconstant paths in a higher-dimensional σ-compact Polish space. -/
-def PolishQuestion11619 : Prop :=
+def PolishObstructionRowMUA11619 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -323,7 +323,7 @@ def PolishQuestion11619 : Prop :=
     TopologyByExample.WeaklyInfiniteDimensionalSpace X
 
 /-- Homogeneity and fixed points with a nonconstant path but no dense set matching. -/
-def PolishQuestion11620 : Prop :=
+def PolishObstructionRowMUA11620 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -333,7 +333,7 @@ def PolishQuestion11620 : Prop :=
     ¬(TopologyByExample.CountableDenseHomogeneousSpace X)
 
 /-- A connected Polish group of weak infinite dimension that fails σ-compactness. -/
-def PolishQuestion11621 : Prop :=
+def PolishObstructionRowMUA11621 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -343,7 +343,7 @@ def PolishQuestion11621 : Prop :=
     TopologyByExample.WeaklyInfiniteDimensionalSpace X
 
 /-- A contractible compact metric space of dimension at most one with a fixed-point-free map. -/
-def PolishQuestion11622 : Prop :=
+def PolishObstructionRowMUA11622 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -354,7 +354,7 @@ def PolishQuestion11622 : Prop :=
 
 /-- A locally compact infinite-dimensional path connected homogeneous space without a group law.
 -/
-def PolishQuestion11623 : Prop :=
+def PolishObstructionRowMUA11623 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -366,7 +366,7 @@ def PolishQuestion11623 : Prop :=
     ¬(TopologyByExample.FiniteDimensionalSpace X)
 
 /-- A homogeneous noncompact contractible Polish space admitting no group law. -/
-def PolishQuestion11624 : Prop :=
+def PolishObstructionRowMUA11624 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -376,7 +376,7 @@ def PolishQuestion11624 : Prop :=
     ¬(TopologyByExample.AdmitsTopologicalGroupStructure X)
 
 /-- A locally connected Polish group of weak infinite dimension that fails σ-compactness. -/
-def PolishQuestion11625 : Prop :=
+def PolishObstructionRowMUA11625 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -387,7 +387,7 @@ def PolishQuestion11625 : Prop :=
 
 /-- Nontrivial symmetries without a group law in a nowhere locally compact totally separated
 space. -/
-def PolishQuestion11626 : Prop :=
+def PolishObstructionRowMUA11626 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -398,7 +398,7 @@ def PolishQuestion11626 : Prop :=
 
 /-- A connected homogeneous Polish space of dimension one without compactness or local
 connectedness. -/
-def PolishQuestion11627 : Prop :=
+def PolishObstructionRowMUA11627 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -410,7 +410,7 @@ def PolishQuestion11627 : Prop :=
 
 /-- A homogeneous Polish space of dimension one without local connectedness, σ-compactness or a
 group law. -/
-def PolishQuestion11628 : Prop :=
+def PolishObstructionRowMUA11628 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -422,7 +422,7 @@ def PolishQuestion11628 : Prop :=
 
 /-- Rigidity and countable dispersion without paths between all points or compact neighbourhoods.
 -/
-def PolishQuestion11629 : Prop :=
+def PolishObstructionRowMUA11629 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -433,7 +433,7 @@ def PolishQuestion11629 : Prop :=
     TopologyByExample.RigidSpace X
 
 /-- Local connectedness and dense set matching without homogeneity or compact neighbourhoods. -/
-def PolishQuestion11630 : Prop :=
+def PolishObstructionRowMUA11630 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -444,7 +444,7 @@ def PolishQuestion11630 : Prop :=
     TopologyByExample.WeaklyInfiniteDimensionalSpace X
 
 /-- Rigidity and punctiformity with nontrivial components in dimension one. -/
-def PolishQuestion11631 : Prop :=
+def PolishObstructionRowMUA11631 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -457,7 +457,7 @@ def PolishQuestion11631 : Prop :=
 
 /-- A locally connected compact metric space of dimension one with dense set matching but no
 transitivity. -/
-def PolishQuestion11632 : Prop :=
+def PolishObstructionRowMUA11632 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -470,7 +470,7 @@ def PolishQuestion11632 : Prop :=
 
 /-- Rigidity and countable dispersion in a disconnected locally connected compactum without
 isolated points. -/
-def PolishQuestion11633 : Prop :=
+def PolishObstructionRowMUA11633 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -483,7 +483,7 @@ def PolishQuestion11633 : Prop :=
 
 /-- A finite-dimensional Kinoshita example with explicit dimension bounds and failure of local
 connectedness. -/
-def PolishQuestion11634 : Prop :=
+def PolishObstructionRowMUA11634 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -496,7 +496,7 @@ def PolishQuestion11634 : Prop :=
 
 /-- An infinite-dimensional contractible compactum with a fixed-point-free map and failure of
 local connectedness. -/
-def PolishQuestion11635 : Prop :=
+def PolishObstructionRowMUA11635 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -508,7 +508,7 @@ def PolishQuestion11635 : Prop :=
 
 /-- A nowhere locally compact Polish space of unbounded countable dimension
 with dense set matching. -/
-def PolishQuestion11636 : Prop :=
+def PolishObstructionRowMUA11636 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -518,7 +518,7 @@ def PolishQuestion11636 : Prop :=
     TopologyByExample.NowhereLocallyCompactSpace X
 
 /-- Homogeneity, infinite fundamental group and fixed points for homeomorphisms. -/
-def CWQuestion11637 : Prop :=
+def CWObstructionRowMUA11637 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.CWComplexSpace X ∧
     PreconnectedSpace X ∧
@@ -528,7 +528,7 @@ def CWQuestion11637 : Prop :=
     TopologyByExample.HomeomorphismFixedPointProperty X
 
 /-- A nonsimply connected complex with fixed points and Euler characteristic zero. -/
-def CWQuestion11638 : Prop :=
+def CWObstructionRowMUA11638 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.CWComplexSpace X ∧
     PreconnectedSpace X ∧
@@ -538,7 +538,7 @@ def CWQuestion11638 : Prop :=
     TopologyByExample.FixedPointProperty X
 
 /-- Separating the two fixed-point properties on homogeneous complexes. -/
-def CWQuestion11639 : Prop :=
+def CWObstructionRowMUA11639 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.CWComplexSpace X ∧
     PreconnectedSpace X ∧
@@ -548,7 +548,7 @@ def CWQuestion11639 : Prop :=
     TopologyByExample.HomeomorphismFixedPointProperty X
 
 /-- Fixed points on an H-space with nontrivial reduced rational homology. -/
-def CWQuestion11640 : Prop :=
+def CWObstructionRowMUA11640 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.CWComplexSpace X ∧
     PreconnectedSpace X ∧
@@ -558,7 +558,7 @@ def CWQuestion11640 : Prop :=
     TopologyByExample.FixedPointProperty X
 
 /-- A nontrivial homogeneous aspherical complex with vanishing first homology. -/
-def CWQuestion11641 : Prop :=
+def CWObstructionRowMUA11641 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.CWComplexSpace X ∧
     PreconnectedSpace X ∧
@@ -569,7 +569,7 @@ def CWQuestion11641 : Prop :=
     TopologyByExample.HomogeneousSpace X
 
 /-- Homogeneous complexes with torsion in higher homology and fixed points for homeomorphisms. -/
-def CWQuestion11642 : Prop :=
+def CWObstructionRowMUA11642 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.CWComplexSpace X ∧
     PreconnectedSpace X ∧
@@ -581,7 +581,7 @@ def CWQuestion11642 : Prop :=
 
 /-- A homogeneous complex of Euler characteristic zero with fixed points for every homeomorphism.
 -/
-def CWQuestion11643 : Prop :=
+def CWObstructionRowMUA11643 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.CWComplexSpace X ∧
     PreconnectedSpace X ∧
@@ -592,7 +592,7 @@ def CWQuestion11643 : Prop :=
 
 /-- Fixed points for homeomorphisms on a homogeneous complex with nontrivial perfect fundamental
 group. -/
-def CWQuestion11644 : Prop :=
+def CWObstructionRowMUA11644 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.CWComplexSpace X ∧
     PreconnectedSpace X ∧
@@ -603,7 +603,7 @@ def CWQuestion11644 : Prop :=
     TopologyByExample.HomeomorphismFixedPointProperty X
 
 /-- A nontrivial rationally acyclic homogeneous aspherical complex. -/
-def CWQuestion11645 : Prop :=
+def CWObstructionRowMUA11645 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.CWComplexSpace X ∧
     PreconnectedSpace X ∧
@@ -614,7 +614,7 @@ def CWQuestion11645 : Prop :=
     TopologyByExample.HomogeneousSpace X
 
 /-- An infinite periodic homeomorphism group with continuous operations and local motions. -/
-def HomeomorphismQuestion11646 : Prop :=
+def HomeomorphismObstructionRowMUA11646 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T0Space X ∧
     ¬(TopologyByExample.FiniteHomeomorphismGroup X) ∧
@@ -623,7 +623,7 @@ def HomeomorphismQuestion11646 : Prop :=
     TopologyByExample.StronglyLocallyHomogeneousSpace X
 
 /-- Double transitivity without local motions or dense set matching for a nonperiodic group. -/
-def HomeomorphismQuestion11647 : Prop :=
+def HomeomorphismObstructionRowMUA11647 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T0Space X ∧
     ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
@@ -634,7 +634,7 @@ def HomeomorphismQuestion11647 : Prop :=
 
 /-- Transitivity and fixed points on a noncompact connected Hausdorff space without dense set
 matching. -/
-def HomeomorphismQuestion11648 : Prop :=
+def HomeomorphismObstructionRowMUA11648 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T0Space X ∧
     TopologyByExample.HomogeneousSpace X ∧
@@ -645,7 +645,7 @@ def HomeomorphismQuestion11648 : Prop :=
     PreconnectedSpace X
 
 /-- Local motions and periodicity without Hausdorff separation. -/
-def HomeomorphismQuestion11649 : Prop :=
+def HomeomorphismObstructionRowMUA11649 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T0Space X ∧
     TopologyByExample.TorsionHomeomorphismGroup X ∧
@@ -653,7 +653,7 @@ def HomeomorphismQuestion11649 : Prop :=
     ¬(T2Space X)
 
 /-- An uncountable periodic transitive group with fixed points but no double transitivity. -/
-def HomeomorphismQuestion11650 : Prop :=
+def HomeomorphismObstructionRowMUA11650 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T0Space X ∧
     ¬(TopologyByExample.CountableHomeomorphismGroup X) ∧
@@ -663,7 +663,7 @@ def HomeomorphismQuestion11650 : Prop :=
     TopologyByExample.HomeomorphismFixedPointProperty X
 
 /-- Discontinuous compact-open operations on a groupable space with periodic symmetries. -/
-def HomeomorphismQuestion11651 : Prop :=
+def HomeomorphismObstructionRowMUA11651 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T0Space X ∧
     TopologyByExample.TorsionHomeomorphismGroup X ∧
@@ -672,7 +672,7 @@ def HomeomorphismQuestion11651 : Prop :=
     TopologyByExample.AdmitsTopologicalGroupStructure X
 
 /-- Fixed points and a homeomorphism of infinite order on a disconnected homogeneous space. -/
-def HomeomorphismQuestion11652 : Prop :=
+def HomeomorphismObstructionRowMUA11652 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T0Space X ∧
     ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
@@ -682,7 +682,7 @@ def HomeomorphismQuestion11652 : Prop :=
     ¬(PreconnectedSpace X)
 
 /-- A Hausdorff space with a countably infinite doubly transitive homeomorphism group. -/
-def HomeomorphismQuestion11653 : Prop :=
+def HomeomorphismObstructionRowMUA11653 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T0Space X ∧
     ¬(TopologyByExample.FiniteHomeomorphismGroup X) ∧
@@ -691,7 +691,7 @@ def HomeomorphismQuestion11653 : Prop :=
     T2Space X
 
 /-- Local motions without double transitivity for a periodic transitive action. -/
-def HomeomorphismQuestion11654 : Prop :=
+def HomeomorphismObstructionRowMUA11654 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T0Space X ∧
     TopologyByExample.TorsionHomeomorphismGroup X ∧
@@ -700,7 +700,7 @@ def HomeomorphismQuestion11654 : Prop :=
     TopologyByExample.StronglyLocallyHomogeneousSpace X
 
 /-- Double transitivity and fixed points without local motions for a nonperiodic group. -/
-def HomeomorphismQuestion11655 : Prop :=
+def HomeomorphismObstructionRowMUA11655 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T0Space X ∧
     ¬(TopologyByExample.TorsionHomeomorphismGroup X) ∧
@@ -710,7 +710,7 @@ def HomeomorphismQuestion11655 : Prop :=
 
 /-- Dense set matching without double transitivity on a groupable space with periodic symmetries.
 -/
-def HomeomorphismQuestion11656 : Prop :=
+def HomeomorphismObstructionRowMUA11656 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T0Space X ∧
     TopologyByExample.TorsionHomeomorphismGroup X ∧
@@ -719,7 +719,7 @@ def HomeomorphismQuestion11656 : Prop :=
     TopologyByExample.AdmitsTopologicalGroupStructure X
 
 /-- Transitivity and fixed points without closed points or dense set matching. -/
-def HomeomorphismQuestion11657 : Prop :=
+def HomeomorphismObstructionRowMUA11657 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T0Space X ∧
     TopologyByExample.HomogeneousSpace X ∧
@@ -729,7 +729,7 @@ def HomeomorphismQuestion11657 : Prop :=
 
 /-- Local compactness, countable tightness and uniqueness of sequential limits versus the KC
 property. -/
-def WeakSeparationQuestion11658 : Prop :=
+def WeakSeparationObstructionRowMUA11658 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.UniqueSequentialLimitsSpace X ∧
     ¬(TopologyByExample.KCSpace X) ∧
@@ -738,7 +738,7 @@ def WeakSeparationQuestion11658 : Prop :=
 
 /-- Regular, locally connected, separable, countably compact spaces without first countability or
 σ-compactness. -/
-def GeneralQuestion11659 : Prop :=
+def GeneralObstructionRowMUA11659 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧
     LocallyConnectedSpace X ∧
@@ -749,7 +749,7 @@ def GeneralQuestion11659 : Prop :=
 
 /-- Completely normal, locally connected, countably compact spaces without weak local compactness.
 -/
-def GeneralQuestion11660 : Prop :=
+def GeneralObstructionRowMUA11660 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     CompletelyNormalSpace X ∧
     LocallyConnectedSpace X ∧
@@ -758,7 +758,7 @@ def GeneralQuestion11660 : Prop :=
 
 /-- Normal, connected, locally connected, weakly locally compact spaces without regularity, path
 connectedness, or compactness. -/
-def GeneralQuestion11661 : Prop :=
+def GeneralObstructionRowMUA11661 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     ¬(RegularSpace X) ∧
     NormalSpace X ∧
@@ -770,7 +770,7 @@ def GeneralQuestion11661 : Prop :=
 
 /-- Completely normal, countably compact spaces without σ-compactness or sequential compactness.
 -/
-def GeneralQuestion11662 : Prop :=
+def GeneralObstructionRowMUA11662 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     CompletelyNormalSpace X ∧
     ¬(SigmaCompactSpace X) ∧
@@ -779,7 +779,7 @@ def GeneralQuestion11662 : Prop :=
 
 /-- Regular, normal, locally connected, separable spaces without perfect normality or the Lindelöf
 property. -/
-def GeneralQuestion11663 : Prop :=
+def GeneralObstructionRowMUA11663 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧
     NormalSpace X ∧
@@ -789,7 +789,7 @@ def GeneralQuestion11663 : Prop :=
     ¬(LindelofSpace X)
 
 /-- Regular, connected, countably compact spaces without complete regularity. -/
-def GeneralQuestion11664 : Prop :=
+def GeneralObstructionRowMUA11664 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧
     ¬(CompletelyRegularSpace X) ∧
@@ -798,7 +798,7 @@ def GeneralQuestion11664 : Prop :=
 
 /-- Completely normal, connected, separable spaces without regularity, the Lindelöf property, or
 sequential compactness. -/
-def GeneralQuestion11665 : Prop :=
+def GeneralObstructionRowMUA11665 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     ¬(RegularSpace X) ∧
     CompletelyNormalSpace X ∧
@@ -808,7 +808,7 @@ def GeneralQuestion11665 : Prop :=
     ¬(SeqCompactSpace X)
 
 /-- T₁, locally connected, separable, sequentially compact spaces without σ-compactness. -/
-def GeneralQuestion11666 : Prop :=
+def GeneralObstructionRowMUA11666 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T1Space X ∧
     LocallyConnectedSpace X ∧
@@ -818,7 +818,7 @@ def GeneralQuestion11666 : Prop :=
 
 /-- Hausdorff, locally connected, countably compact spaces without complete regularity or
 separability. -/
-def GeneralQuestion11667 : Prop :=
+def GeneralObstructionRowMUA11667 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T2Space X ∧
     ¬(CompletelyRegularSpace X) ∧
@@ -828,7 +828,7 @@ def GeneralQuestion11667 : Prop :=
 
 /-- Normal, connected, locally connected, separable, σ-compact spaces without regularity or path
 connectedness. -/
-def GeneralQuestion11668 : Prop :=
+def GeneralObstructionRowMUA11668 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     ¬(RegularSpace X) ∧
     NormalSpace X ∧
@@ -840,7 +840,7 @@ def GeneralQuestion11668 : Prop :=
 
 /-- Completely normal, connected, countably compact spaces without perfect normality or weak local
 compactness. -/
-def GeneralQuestion11669 : Prop :=
+def GeneralObstructionRowMUA11669 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     CompletelyNormalSpace X ∧
     ¬(PerfectlyNormalSpace X) ∧
@@ -850,7 +850,7 @@ def GeneralQuestion11669 : Prop :=
 
 /-- Regular, path connected, separable, weakly locally compact spaces without perfect normality or
 σ-compactness. -/
-def GeneralQuestion11670 : Prop :=
+def GeneralObstructionRowMUA11670 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧
     ¬(PerfectlyNormalSpace X) ∧
@@ -861,7 +861,7 @@ def GeneralQuestion11670 : Prop :=
 
 /-- Regular, locally connected, first countable, sequentially compact spaces without normality or
 separability. -/
-def GeneralQuestion11671 : Prop :=
+def GeneralObstructionRowMUA11671 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧
     ¬(NormalSpace X) ∧
@@ -871,7 +871,7 @@ def GeneralQuestion11671 : Prop :=
     SeqCompactSpace X
 
 /-- Perfectly normal, first countable, Lindelöf spaces without separability. -/
-def GeneralQuestion11672 : Prop :=
+def GeneralObstructionRowMUA11672 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     PerfectlyNormalSpace X ∧
     FirstCountableTopology X ∧
@@ -879,7 +879,7 @@ def GeneralQuestion11672 : Prop :=
     LindelofSpace X
 
 /-- Urysohn, locally connected, σ-compact spaces without regularity or second countability. -/
-def GeneralQuestion11673 : Prop :=
+def GeneralObstructionRowMUA11673 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T25Space X ∧
     ¬(RegularSpace X) ∧
@@ -888,7 +888,7 @@ def GeneralQuestion11673 : Prop :=
     SigmaCompactSpace X
 
 /-- Normal, connected, weakly locally compact spaces without regularity or complete normality. -/
-def GeneralQuestion11674 : Prop :=
+def GeneralObstructionRowMUA11674 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     ¬(RegularSpace X) ∧
     NormalSpace X ∧
@@ -902,7 +902,7 @@ def GeneralQuestion11674 : Prop :=
 
 /-- Regular, path connected, locally connected, separable, σ-compact spaces without local path
 connectedness or second countability. -/
-def GeneralQuestion11675 : Prop :=
+def GeneralObstructionRowMUA11675 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧
     TopologyByExample.PathPreconnectedSpace X ∧
@@ -913,7 +913,7 @@ def GeneralQuestion11675 : Prop :=
     SigmaCompactSpace X
 
 /-- Perfectly normal, locally path connected, σ-compact spaces without separability. -/
-def GeneralQuestion11676 : Prop :=
+def GeneralObstructionRowMUA11676 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     PerfectlyNormalSpace X ∧
     LocallyPathConnectedSpace X ∧
@@ -922,7 +922,7 @@ def GeneralQuestion11676 : Prop :=
 
 /-- Regular, connected, first countable, weakly locally compact spaces without normality or local
 path connectedness. -/
-def GeneralQuestion11677 : Prop :=
+def GeneralObstructionRowMUA11677 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧
     ¬(NormalSpace X) ∧
@@ -933,7 +933,7 @@ def GeneralQuestion11677 : Prop :=
 
 /-- Normal, connected, locally connected, separable, weakly locally compact spaces without first
 countability or σ-compactness. -/
-def GeneralQuestion11678 : Prop :=
+def GeneralObstructionRowMUA11678 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     NormalSpace X ∧
     PreconnectedSpace X ∧
@@ -944,7 +944,7 @@ def GeneralQuestion11678 : Prop :=
     WeaklyLocallyCompactSpace X
 
 /-- Hausdorff, separable, countably compact spaces without Urysohn separation. -/
-def GeneralQuestion11679 : Prop :=
+def GeneralObstructionRowMUA11679 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T2Space X ∧
     ¬(T25Space X) ∧
@@ -953,7 +953,7 @@ def GeneralQuestion11679 : Prop :=
 
 /-- T₁, connected, separable, countably compact, weakly locally compact spaces without perfect
 normality or σ-compactness. -/
-def GeneralQuestion11680 : Prop :=
+def GeneralObstructionRowMUA11680 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T1Space X ∧
     ¬(PerfectlyNormalSpace X) ∧
@@ -965,7 +965,7 @@ def GeneralQuestion11680 : Prop :=
 
 /-- Regular, completely normal, path connected, first countable, Lindelöf spaces without perfect
 normality or local path connectedness. -/
-def GeneralQuestion11681 : Prop :=
+def GeneralObstructionRowMUA11681 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧
     CompletelyNormalSpace X ∧
@@ -977,7 +977,7 @@ def GeneralQuestion11681 : Prop :=
 
 /-- Completely normal, connected, weakly locally compact spaces without regularity or path
 connectedness. -/
-def GeneralQuestion11682 : Prop :=
+def GeneralObstructionRowMUA11682 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     ¬(RegularSpace X) ∧
     CompletelyNormalSpace X ∧
@@ -989,7 +989,7 @@ def GeneralQuestion11682 : Prop :=
 
 /-- T₁, path connected, locally path connected, first countable, Lindelöf spaces without complete
 normality or separability. -/
-def GeneralQuestion11683 : Prop :=
+def GeneralObstructionRowMUA11683 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T1Space X ∧
     ¬(CompletelyNormalSpace X) ∧
@@ -1001,7 +1001,7 @@ def GeneralQuestion11683 : Prop :=
 
 /-- Regular, locally connected, separable, weakly locally compact spaces without path
 connectedness or σ-compactness. -/
-def GeneralQuestion11684 : Prop :=
+def GeneralObstructionRowMUA11684 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧
     ¬(TopologyByExample.PathPreconnectedSpace X) ∧
@@ -1012,7 +1012,7 @@ def GeneralQuestion11684 : Prop :=
 
 /-- Normal, connected, locally connected, separable spaces without path connectedness or the
 Lindelöf property. -/
-def GeneralQuestion11685 : Prop :=
+def GeneralObstructionRowMUA11685 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     NormalSpace X ∧
     PreconnectedSpace X ∧
@@ -1022,7 +1022,7 @@ def GeneralQuestion11685 : Prop :=
     ¬(LindelofSpace X)
 
 /-- Normal, connected, locally connected spaces without regularity or path connectedness. -/
-def GeneralQuestion11686 : Prop :=
+def GeneralObstructionRowMUA11686 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     ¬(RegularSpace X) ∧
     NormalSpace X ∧
@@ -1035,7 +1035,7 @@ def GeneralQuestion11686 : Prop :=
 
 /-- Regular, locally path connected, sequentially compact spaces without normality or
 separability. -/
-def GeneralQuestion11687 : Prop :=
+def GeneralObstructionRowMUA11687 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧
     ¬(NormalSpace X) ∧
@@ -1044,7 +1044,7 @@ def GeneralQuestion11687 : Prop :=
     SeqCompactSpace X
 
 /-- Regular, separable, countably compact spaces without complete regularity. -/
-def GeneralQuestion11688 : Prop :=
+def GeneralObstructionRowMUA11688 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧
     ¬(CompletelyRegularSpace X) ∧
@@ -1052,7 +1052,7 @@ def GeneralQuestion11688 : Prop :=
     CountablyCompactSpace X
 
 /-- Perfectly normal, sequentially compact spaces without separability or σ-compactness. -/
-def GeneralQuestion11689 : Prop :=
+def GeneralObstructionRowMUA11689 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     PerfectlyNormalSpace X ∧
     ¬(TopologicalSpace.SeparableSpace X) ∧
@@ -1061,7 +1061,7 @@ def GeneralQuestion11689 : Prop :=
 
 /-- Perfectly normal, connected, σ-compact spaces without path connectedness, separability, or
 weak local compactness. -/
-def GeneralQuestion11690 : Prop :=
+def GeneralObstructionRowMUA11690 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     PerfectlyNormalSpace X ∧
     PreconnectedSpace X ∧
@@ -1071,7 +1071,7 @@ def GeneralQuestion11690 : Prop :=
     ¬(WeaklyLocallyCompactSpace X)
 
 /-- Normal, connected, countably compact spaces without regularity or complete normality. -/
-def GeneralQuestion11691 : Prop :=
+def GeneralObstructionRowMUA11691 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     ¬(RegularSpace X) ∧
     NormalSpace X ∧
@@ -1084,7 +1084,7 @@ def GeneralQuestion11691 : Prop :=
 
 /-- Urysohn, locally connected, second countable spaces without regularity or path connectedness.
 -/
-def GeneralQuestion11692 : Prop :=
+def GeneralObstructionRowMUA11692 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T25Space X ∧
     ¬(RegularSpace X) ∧
@@ -1094,7 +1094,7 @@ def GeneralQuestion11692 : Prop :=
 
 /-- Regular, normal, connected, separable, weakly locally compact spaces without perfect normality
 or σ-compactness. -/
-def GeneralQuestion11693 : Prop :=
+def GeneralObstructionRowMUA11693 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧
     NormalSpace X ∧
@@ -1106,7 +1106,7 @@ def GeneralQuestion11693 : Prop :=
 
 /-- Normal, connected, locally connected, first countable spaces without regularity, path
 connectedness, or the Lindelöf property. -/
-def GeneralQuestion11694 : Prop :=
+def GeneralObstructionRowMUA11694 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     ¬(RegularSpace X) ∧
     NormalSpace X ∧
@@ -1118,7 +1118,7 @@ def GeneralQuestion11694 : Prop :=
 
 /-- Regular, normal, connected, locally connected, countably compact spaces without path
 connectedness or weak local compactness. -/
-def GeneralQuestion11695 : Prop :=
+def GeneralObstructionRowMUA11695 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧
     NormalSpace X ∧
@@ -1130,7 +1130,7 @@ def GeneralQuestion11695 : Prop :=
 
 /-- Regular, completely normal, path connected spaces without local connectedness or first
 countability. -/
-def GeneralQuestion11696 : Prop :=
+def GeneralObstructionRowMUA11696 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧
     CompletelyNormalSpace X ∧
@@ -1142,7 +1142,7 @@ def GeneralQuestion11696 : Prop :=
 
 /-- Regular, completely normal, path connected spaces without separability or sequential
 compactness. -/
-def GeneralQuestion11697 : Prop :=
+def GeneralObstructionRowMUA11697 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧
     CompletelyNormalSpace X ∧
@@ -1154,7 +1154,7 @@ def GeneralQuestion11697 : Prop :=
     WeaklyLocallyCompactSpace X
 
 /-- Regular, normal, connected spaces without complete normality or first countability. -/
-def GeneralQuestion11698 : Prop :=
+def GeneralObstructionRowMUA11698 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧
     NormalSpace X ∧
@@ -1167,7 +1167,7 @@ def GeneralQuestion11698 : Prop :=
     WeaklyLocallyCompactSpace X
 
 /-- Urysohn, locally connected, countably compact spaces without complete regularity. -/
-def GeneralQuestion11699 : Prop :=
+def GeneralObstructionRowMUA11699 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T25Space X ∧
     ¬(CompletelyRegularSpace X) ∧
@@ -1175,7 +1175,7 @@ def GeneralQuestion11699 : Prop :=
     CountablyCompactSpace X
 
 /-- Completely normal, separable, countably compact spaces without weak local compactness. -/
-def GeneralQuestion11700 : Prop :=
+def GeneralObstructionRowMUA11700 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     CompletelyNormalSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
@@ -1183,7 +1183,7 @@ def GeneralQuestion11700 : Prop :=
     ¬(WeaklyLocallyCompactSpace X)
 
 /-- Regular, first countable, sequentially compact spaces without complete regularity. -/
-def GeneralQuestion11701 : Prop :=
+def GeneralObstructionRowMUA11701 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧
     ¬(CompletelyRegularSpace X) ∧
@@ -1191,7 +1191,7 @@ def GeneralQuestion11701 : Prop :=
     SeqCompactSpace X
 
 /-- Hausdorff, connected, countably compact spaces without Urysohn separation. -/
-def GeneralQuestion11702 : Prop :=
+def GeneralObstructionRowMUA11702 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T2Space X ∧
     ¬(T25Space X) ∧
@@ -1200,7 +1200,7 @@ def GeneralQuestion11702 : Prop :=
 
 /-- Regular, locally path connected, first countable, weakly locally compact spaces without
 normality. -/
-def GeneralQuestion11703 : Prop :=
+def GeneralObstructionRowMUA11703 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧
     ¬(NormalSpace X) ∧
@@ -1210,7 +1210,7 @@ def GeneralQuestion11703 : Prop :=
 
 /-- Perfectly normal, path connected, Lindelöf spaces without local path connectedness or
 separability. -/
-def GeneralQuestion11704 : Prop :=
+def GeneralObstructionRowMUA11704 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     PerfectlyNormalSpace X ∧
     TopologyByExample.PathPreconnectedSpace X ∧
@@ -1219,7 +1219,7 @@ def GeneralQuestion11704 : Prop :=
     LindelofSpace X
 
 /-- Urysohn, connected, locally connected, second countable spaces without regularity. -/
-def GeneralQuestion11705 : Prop :=
+def GeneralObstructionRowMUA11705 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T25Space X ∧
     ¬(RegularSpace X) ∧
@@ -1229,7 +1229,7 @@ def GeneralQuestion11705 : Prop :=
 
 /-- Regular, path connected, sequentially compact, weakly locally compact spaces without normality
 or local path connectedness. -/
-def GeneralQuestion11706 : Prop :=
+def GeneralObstructionRowMUA11706 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧
     ¬(NormalSpace X) ∧
@@ -1239,7 +1239,7 @@ def GeneralQuestion11706 : Prop :=
     WeaklyLocallyCompactSpace X
 
 /-- Normal, connected, weakly locally compact spaces without regularity or path connectedness. -/
-def GeneralQuestion11707 : Prop :=
+def GeneralObstructionRowMUA11707 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     ¬(RegularSpace X) ∧
     NormalSpace X ∧
@@ -1251,7 +1251,7 @@ def GeneralQuestion11707 : Prop :=
 
 /-- Regular, path connected, locally path connected, first countable, Lindelöf spaces without
 complete normality or separability. -/
-def GeneralQuestion11708 : Prop :=
+def GeneralObstructionRowMUA11708 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧
     ¬(CompletelyNormalSpace X) ∧
@@ -1263,7 +1263,7 @@ def GeneralQuestion11708 : Prop :=
 
 /-- Regular, path connected, first countable spaces without perfect normality or local
 connectedness. -/
-def GeneralQuestion11709 : Prop :=
+def GeneralObstructionRowMUA11709 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧
     ¬(PerfectlyNormalSpace X) ∧
@@ -1276,7 +1276,7 @@ def GeneralQuestion11709 : Prop :=
 
 /-- Completely normal, connected, locally connected spaces without perfect normality or local path
 connectedness. -/
-def GeneralQuestion11710 : Prop :=
+def GeneralObstructionRowMUA11710 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     CompletelyNormalSpace X ∧
     ¬(PerfectlyNormalSpace X) ∧
@@ -1290,7 +1290,7 @@ def GeneralQuestion11710 : Prop :=
 
 /-- Normal, connected, locally connected spaces without complete normality or path connectedness.
 -/
-def GeneralQuestion11711 : Prop :=
+def GeneralObstructionRowMUA11711 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     NormalSpace X ∧
     ¬(CompletelyNormalSpace X) ∧
@@ -1304,7 +1304,7 @@ def GeneralQuestion11711 : Prop :=
 
 /-- Regular, normal, path connected spaces without complete normality or local path connectedness.
 -/
-def GeneralQuestion11712 : Prop :=
+def GeneralObstructionRowMUA11712 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧
     NormalSpace X ∧
@@ -1318,7 +1318,7 @@ def GeneralQuestion11712 : Prop :=
     WeaklyLocallyCompactSpace X
 
 /-- Regular, locally connected, countably compact spaces without complete regularity. -/
-def GeneralQuestion11713 : Prop :=
+def GeneralObstructionRowMUA11713 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧
     ¬(CompletelyRegularSpace X) ∧
@@ -1326,7 +1326,7 @@ def GeneralQuestion11713 : Prop :=
     CountablyCompactSpace X
 
 /-- Regular, totally separated, countably compact spaces without complete regularity. -/
-def GeneralQuestion11714 : Prop :=
+def GeneralObstructionRowMUA11714 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧
     ¬(CompletelyRegularSpace X) ∧
@@ -1335,7 +1335,7 @@ def GeneralQuestion11714 : Prop :=
 
 /-- Hausdorff, totally disconnected, separable, countably compact spaces without total separation.
 -/
-def GeneralQuestion11715 : Prop :=
+def GeneralObstructionRowMUA11715 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T2Space X ∧
     TotallyDisconnectedSpace X ∧
@@ -1345,7 +1345,7 @@ def GeneralQuestion11715 : Prop :=
 
 /-- Completely normal, connected, separable, countably compact spaces without first countability
 or σ-compactness. -/
-def GeneralQuestion11716 : Prop :=
+def GeneralObstructionRowMUA11716 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     CompletelyNormalSpace X ∧
     PreconnectedSpace X ∧
@@ -1356,7 +1356,7 @@ def GeneralQuestion11716 : Prop :=
 
 /-- T₁, locally connected, separable, countably compact, weakly locally compact spaces without
 σ-compactness. -/
-def GeneralQuestion11717 : Prop :=
+def GeneralObstructionRowMUA11717 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T1Space X ∧
     LocallyConnectedSpace X ∧
@@ -1367,7 +1367,7 @@ def GeneralQuestion11717 : Prop :=
 
 /-- Regular, locally connected, first countable, weakly locally compact spaces without normality
 or path connectedness. -/
-def GeneralQuestion11718 : Prop :=
+def GeneralObstructionRowMUA11718 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧
     ¬(NormalSpace X) ∧
@@ -1378,7 +1378,7 @@ def GeneralQuestion11718 : Prop :=
 
 /-- Regular, path connected, locally path connected, sequentially compact spaces without first
 countability or weak local compactness. -/
-def GeneralQuestion11719 : Prop :=
+def GeneralObstructionRowMUA11719 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧
     TopologyByExample.PathPreconnectedSpace X ∧
@@ -1389,7 +1389,7 @@ def GeneralQuestion11719 : Prop :=
 
 /-- Regular, connected, separable spaces without local path connectedness or the Lindelöf
 property. -/
-def GeneralQuestion11720 : Prop :=
+def GeneralObstructionRowMUA11720 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧
     PreconnectedSpace X ∧
@@ -1401,7 +1401,7 @@ def GeneralQuestion11720 : Prop :=
 
 /-- T₀, normal, connected, locally connected, countably compact spaces without path connectedness
 or weak local compactness. -/
-def GeneralQuestion11721 : Prop :=
+def GeneralObstructionRowMUA11721 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T0Space X ∧
     NormalSpace X ∧
@@ -1413,7 +1413,7 @@ def GeneralQuestion11721 : Prop :=
 
 /-- Regular, completely normal, path connected, first countable, Lindelöf spaces without
 separability or σ-compactness. -/
-def GeneralQuestion11722 : Prop :=
+def GeneralObstructionRowMUA11722 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧
     CompletelyNormalSpace X ∧
@@ -1425,7 +1425,7 @@ def GeneralQuestion11722 : Prop :=
 
 /-- Regular, path connected, locally connected spaces without normality or local path
 connectedness. -/
-def GeneralQuestion11723 : Prop :=
+def GeneralObstructionRowMUA11723 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     RegularSpace X ∧
     ¬(NormalSpace X) ∧
@@ -1437,7 +1437,7 @@ def GeneralQuestion11723 : Prop :=
 
 /-- Hausdorff, path connected, locally path connected, Lindelöf spaces without Urysohn separation,
 first countability, or σ-compactness. -/
-def GeneralQuestion11724 : Prop :=
+def GeneralObstructionRowMUA11724 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T2Space X ∧
     ¬(T25Space X) ∧
@@ -1449,7 +1449,7 @@ def GeneralQuestion11724 : Prop :=
 
 /-- Completely normal, connected, separable spaces without perfect normality or path
 connectedness. -/
-def GeneralQuestion11725 : Prop :=
+def GeneralObstructionRowMUA11725 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     CompletelyNormalSpace X ∧
     ¬(PerfectlyNormalSpace X) ∧
@@ -1461,7 +1461,7 @@ def GeneralQuestion11725 : Prop :=
     WeaklyLocallyCompactSpace X
 
 /-- T₀, normal, connected spaces without local connectedness or σ-compactness. -/
-def GeneralQuestion11726 : Prop :=
+def GeneralObstructionRowMUA11726 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T0Space X ∧
     NormalSpace X ∧
@@ -1474,7 +1474,7 @@ def GeneralQuestion11726 : Prop :=
 
 /-- Normal, path connected, locally path connected spaces without complete normality or
 separability. -/
-def GeneralQuestion11727 : Prop :=
+def GeneralObstructionRowMUA11727 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     NormalSpace X ∧
     ¬(CompletelyNormalSpace X) ∧
@@ -1487,7 +1487,7 @@ def GeneralQuestion11727 : Prop :=
 
 /-- Normal, path connected, locally connected spaces without local path connectedness or second
 countability. -/
-def GeneralQuestion11728 : Prop :=
+def GeneralObstructionRowMUA11728 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     NormalSpace X ∧
     TopologyByExample.PathPreconnectedSpace X ∧
@@ -1502,7 +1502,7 @@ def GeneralQuestion11728 : Prop :=
 
 /-- T₁, path connected, locally connected, separable, countably compact spaces without local path
 connectedness or σ-compactness. -/
-def GeneralQuestion11729 : Prop :=
+def GeneralObstructionRowMUA11729 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T1Space X ∧
     TopologyByExample.PathPreconnectedSpace X ∧
@@ -1514,7 +1514,7 @@ def GeneralQuestion11729 : Prop :=
 
 /-- Normal, connected, locally connected, countably compact spaces without regularity, path
 connectedness, or sequential compactness. -/
-def GeneralQuestion11730 : Prop :=
+def GeneralObstructionRowMUA11730 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     ¬(RegularSpace X) ∧
     NormalSpace X ∧
@@ -1526,7 +1526,7 @@ def GeneralQuestion11730 : Prop :=
 
 /-- T₁, path connected, locally path connected, σ-compact spaces without Hausdorff separation,
 separability, or weak local compactness. -/
-def GeneralQuestion11731 : Prop :=
+def GeneralObstructionRowMUA11731 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T1Space X ∧
     ¬(T2Space X) ∧
@@ -1538,7 +1538,7 @@ def GeneralQuestion11731 : Prop :=
 
 /-- T₁, path connected, locally path connected, compact spaces without Urysohn separation,
 separability, or sequential compactness. -/
-def GeneralQuestion11732 : Prop :=
+def GeneralObstructionRowMUA11732 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T1Space X ∧
     ¬(T25Space X) ∧
@@ -1549,7 +1549,7 @@ def GeneralQuestion11732 : Prop :=
     ¬(SeqCompactSpace X)
 
 /-- Normal, connected, first countable spaces without local connectedness or σ-compactness. -/
-def GeneralQuestion11733 : Prop :=
+def GeneralObstructionRowMUA11733 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     NormalSpace X ∧
     PreconnectedSpace X ∧
@@ -1562,7 +1562,7 @@ def GeneralQuestion11733 : Prop :=
 
 /-- T₁, path connected, first countable spaces without perfect normality or local connectedness.
 -/
-def GeneralQuestion11734 : Prop :=
+def GeneralObstructionRowMUA11734 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T1Space X ∧
     ¬(PerfectlyNormalSpace X) ∧
@@ -1576,7 +1576,7 @@ def GeneralQuestion11734 : Prop :=
 
 /-- T₁, path connected, locally connected spaces without local path connectedness or second
 countability. -/
-def GeneralQuestion11735 : Prop :=
+def GeneralObstructionRowMUA11735 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T1Space X ∧
     TopologyByExample.PathPreconnectedSpace X ∧
@@ -1590,7 +1590,7 @@ def GeneralQuestion11735 : Prop :=
     WeaklyLocallyCompactSpace X
 
 /-- T₀, normal, path connected spaces without Urysohn separation or local connectedness. -/
-def GeneralQuestion11736 : Prop :=
+def GeneralObstructionRowMUA11736 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     T0Space X ∧
     ¬(T25Space X) ∧
