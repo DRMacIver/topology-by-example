@@ -2442,6 +2442,37 @@ group. The remaining assignments are construction questions.
 uv run pytest -n 0 tests/test_full_cubes.py -k aspherical_euler_corrections
 ~~~
 
+### Finite rational homology without finitely generated integral homology
+
+The [dyadic double](../../content/spaces/dyadic-double/index.md)
+supplies the four missing signs involving Euler characteristic zero
+and failure of finite generation of homology. Embed the fundamental
+group of the two-sided circle tower into Higman's group, using the
+successive square roots of one generator. Form the double of the
+Higman group along this subgroup. This is still a finitely generated
+torsion-free group. Its aspherical space has trivial first homology
+and the tower's first homology in degree two. In particular the integral
+homology is torsion free, and the Euler characteristic is two.
+
+The signed sum with the three-arc marker and two corrections of
+characteristic minus one realises all four assignments at once. To
+admit this summand, both growth and independent replay now accept
+a direct proof of finite total rational homology. Removing just this
+proof prevents the same construction in both checks.
+
+This leaves thirteen missing assignments among the 83,700 five-property
+faces obtained by adjoining asphericity to the twenty 34-cubes. For
+the other direction, adjoin finite generation of homology to the twenty
+33-cubes above. All 74,985 five-property faces containing the added
+coordinate now have witnesses. Growing one more layer validates
+495,217 of 495,291 six-property faces. The remaining 74 lack one
+assignment each. All require asphericity and failure of finite
+generation of homology, and 69 also require Euler characteristic zero.
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k dyadic_double_signed_corrections
+~~~
+
 ### Counting the marked sums on 101 properties
 
 The [input list](covers/orbit101.json) specifies the closed square and
