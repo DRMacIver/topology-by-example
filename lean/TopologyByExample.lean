@@ -1121,6 +1121,7 @@ public import TopologyByExample.Spaces.IncidenceActions
 public import TopologyByExample.Spaces.IncidenceChain
 public import TopologyByExample.Spaces.IncidenceEmbed
 public import TopologyByExample.Spaces.IncidenceExamples
+public import TopologyByExample.Spaces.IncidenceTags
 public import TopologyByExample.Spaces.IndecomposableExamples
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.InfiniteCage
@@ -2647,6 +2648,7 @@ public import TopologyByExample.Spaces.UniformSpikesSquare
 public import TopologyByExample.Spaces.UpperChain.Forest
 public import TopologyByExample.Spaces.UpperChain.OrdinalLayers
 public import TopologyByExample.Spaces.UpperChain.Tagged
+public import TopologyByExample.Spaces.UpperChain.TaggedForest
 public import TopologyByExample.Spaces.SaturatedRationalGrid
 public import TopologyByExample.Theorems.LocalActionsConnectedFibre
 public import TopologyByExample.Theorems.InseparablePoint
