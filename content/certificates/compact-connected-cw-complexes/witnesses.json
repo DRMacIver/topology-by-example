@@ -1272,6 +1272,14 @@
     {
       "pattern": "0111100001011000011",
       "recipe": "four-square-torsion-wedge"
+    },
+    {
+      "pattern": "0000000000011000011",
+      "recipe": "four-square-projective-wedge"
+    },
+    {
+      "pattern": "0000000000011000001",
+      "recipe": "four-square-projective-oscillating-wedge"
     }
   ]
 }
