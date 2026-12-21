@@ -43,6 +43,25 @@ def homotopyEquiv (X : Type*) [TopologicalSpace X] :
 
 variable {X : Type*} [TopologicalSpace X]
 
+/-- The private extension preserves and reflects contractibility. -/
+theorem contractible_iff : ContractibleSpace (PrivateExtension X) ↔ ContractibleSpace X :=
+  contractibleSpace_iff_of_homotopyEquiv (homotopyEquiv X)
+
+/-- The private extension preserves and reflects torsion-freeness of all fundamental groups. -/
+theorem torsionFreeFundamentalGroup_iff :
+    TorsionFreeFundamentalGroupSpace (PrivateExtension X) ↔ TorsionFreeFundamentalGroupSpace X :=
+  torsionFreeFundamentalGroupSpace_iff_of_homotopyEquiv (homotopyEquiv X)
+
+/-- The private extension preserves and reflects vanishing of first integral homology. -/
+theorem trivialFirstHomology_iff :
+    TrivialFirstHomologySpace (PrivateExtension X) ↔ TrivialFirstHomologySpace X :=
+  trivialFirstHomologySpace_iff_of_homotopyEquiv (homotopyEquiv X)
+
+/-- The private extension preserves and reflects torsion-freeness of integral homology. -/
+theorem torsionFreeHomology_iff :
+    TorsionFreeHomologySpace (PrivateExtension X) ↔ TorsionFreeHomologySpace X :=
+  torsionFreeHomologySpace_iff_of_homotopyEquiv (homotopyEquiv X)
+
 /-- The private extension preserves and reflects integral acyclicity. -/
 theorem acyclic_iff : AcyclicSpace (PrivateExtension X) ↔ AcyclicSpace X :=
   acyclicSpace_iff_of_homotopyEquiv (homotopyEquiv X)
