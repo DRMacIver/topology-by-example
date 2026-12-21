@@ -1117,6 +1117,38 @@ The 1,142 pending extensions now have 98 distinct first gaps.
 uv run pytest -n 0 tests/test_full_cubes.py -k shared_intervals
 ~~~
 
+### Open sheets and a compact cover of the telescope
+
+On four further faces the compact-open group property and
+semiregularity occur together. Each proper face already had a
+construction. The first three need failure of the Baire property in
+a countable-dimensional space, respectively with countable
+π-character, local connectedness, or radiality and density at most
+$\mathfrak c$. The fourth needs failure of weak local compactness
+with $\alpha_4$, finite dimension and semilocal contractibility.
+
+Give each member of a countable connected base a different finite
+number of [open sheets](../../content/families/connected-sheets/index.md).
+The number determines the open set and forces homeomorphisms to fix
+the original points. The [rational grid](../../content/spaces/sheet-grid/index.md)
+and the [metric hedgehog](../../content/spaces/sheet-hedgehog/index.md)
+give the two failures. Normality also gives the separation needed for
+the next face with collectionwise Hausdorffness. The
+[radial 28-cube](sheets-radial28.json) and the
+[locally connected 28-cube](sheets-local28.json) between them
+cover all four faces.
+
+The [compact cover](../../content/spaces/pseudocompact-dyadic-telescope/sigma-compact.md)
+of the pseudocompact telescope fills two further gaps, each with
+pseudocompactness, torsion-free homology, weak local simple connectivity
+and failure of finite generation of homology. The remaining coordinate
+is [meta-Lindelöfness in dimension 15](telescope-meta15.json)
+or [weak Lindelöfness in dimension 16](telescope-weak16.json).
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k connected_sheets
+~~~
+
 ### A consistent obstruction found by growing another family
 
 There is another way to get 44 starting sets of 28 coordinates.
