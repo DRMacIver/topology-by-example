@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.Wedge
+import TopologyByExample.Operators.RegularAttachments
+import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Theorems.CompactRetractLayers
 import TopologyByExample.Theorems.HomeomorphismGroupCore
 
@@ -25,6 +27,25 @@ open Set Topology TopologicalSpace
 namespace TopologyByExample
 
 open WedgeAt
+
+private theorem basepoint_eq_false (h : HasClosedPoint Prop) :
+    ClosedPointWedge.canonicalBasepoint h = False := by
+  have hc := ClosedPointWedge.isClosed_canonicalBasepoint h
+  apply eq_false
+  intro ht
+  have hs : True ⤳ False := by rw [Specializes, nhds_false]; exact le_top
+  rw [eq_true ht] at hc
+  exact (Eq.mp (hs.mem_closed hc (mem_singleton True)).symm True.intro)
+
+/-- No point of the interval is isolated, so the attached point has a
+regular open singleton neighbourhood. -/
+theorem interval_sierpinski_semiregular :
+    SemiregularSpace (ClosedPointWedge unitInterval Prop) := by
+  let : HasClosedPoint unitInterval := hasClosedPoint_of_t1Space
+  let h : HasClosedPoint Prop := hasClosedPoint_of_compactSpace_t0Space
+  apply (Homeomorph.semiregularSpace_iff ClosedPointWedge.equivWedgeAt).mpr
+  rw [basepoint_eq_false h]
+  exact WedgeAt.semiregular_sierpinski _ (not_isOpen_singleton _)
 
 private theorem pair {X Y : Type} [TopologicalSpace X] [T2Space X] [CompactSpace X]
     [TopologicalSpace Y] [T2Space Y] [CompactSpace Y] (a : X) (hf : IsClosed {False}) :
@@ -78,15 +99,9 @@ theorem wedge_sierpinski_prod_compactOpen (X Y : Type) [TopologicalSpace X]
   let : HasClosedPoint X := hasClosedPoint_of_t1Space
   let h : HasClosedPoint Prop := hasClosedPoint_of_compactSpace_t0Space
   have hc := ClosedPointWedge.isClosed_canonicalBasepoint h
-  have he : ClosedPointWedge.canonicalBasepoint h = False := by
-    apply eq_false
-    intro ht
-    have hs : True ⤳ False := by rw [Specializes, nhds_false]; exact le_top
-    rw [eq_true ht] at hc
-    exact (Eq.mp (hs.mem_closed hc (mem_singleton True)).symm True.intro)
   apply (Homeomorph.compactOpenHomeoGroup_iff
     (ClosedPointWedge.equivWedgeAt.prodCongr (Homeomorph.refl Y))).mpr
-  rw [he] at hc ⊢
+  rw [basepoint_eq_false h] at hc ⊢
   exact pair _ hc
 
 end TopologyByExample
