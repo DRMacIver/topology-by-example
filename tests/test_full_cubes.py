@@ -620,6 +620,31 @@ def test_aspherical_torsion_with_local_conditions(real_content):
 
 
 @pytest.mark.integration
+def test_finite_dimensional_aspherical_torsion_faces(real_content):
+    names = ("ranked-alternating-labels", "numbered-induced-labels")
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        ranked, numbered = (r for _, r, _ in additional_suppliers(engine, names))
+    for row in (ranked, numbered):
+        assert row["aspherical"] and not row["torsion-free-fundamental-group"]
+        assert row["finite-dimensional"] and row["trivial-first-homology"]
+        assert row["coherent"] and row["weakly-locally-compact"]
+        assert row["quasi-sober"] and row["well-filtered"]
+    assert ranked["locally-connected"] and ranked["weakly-locally-simply-connected"]
+    assert numbered[COMPACT_OPEN] and numbered[FG] and numbered["torsion-free-homology"]
+    assert not numbered["has-isolated-point"] and not numbered["h-space"]
+
+
+@pytest.mark.integration
+def test_rigid_bouquet_fundamental_group(real_content):
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        _, row, _ = next(additional_suppliers(engine, ["rigid-countable-bouquet"]))
+    assert row["torsion-homeomorphism-group"] and row["aspherical"] and row["connected"]
+    assert not row["finitely-generated-fundamental-group"]
+    assert not row["h-space"] and not row[EULER]
+    assert row["torsion-free-homology"] and row["torsion-free-fundamental-group"]
+
+
+@pytest.mark.integration
 def test_aspherical_torsion_faces(real_content):
     names = ("eventual-signs", "eventual-permutation-labels", "upper-signs", "repeated-signs",
              "small-antipodal-extension", "antipodal-sequences-with-cocountable-point",
