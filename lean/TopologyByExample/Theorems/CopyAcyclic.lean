@@ -39,11 +39,14 @@ private def negligible (L : Type u) [Group L] [∀ n, MulAction L (A n)] (n : �
   rels (⊤ : Subgroup L) (A (n + 1)) ⊔ LinearMap.range (d (n + 1))
 
 include dd de h0 hp in
-private theorem compare (H : Subgroup G) (t : H →* G) (f g : ChainMap A d)
+/-- Two lifts of the same twist agree on cycles up to boundaries and
+relations of any subgroup containing the image of the twist. -/
+public theorem compare_mod (H L : Subgroup G) (t : H →* G) (ht : ∀ h, t h ∈ L)
+    (f g : ChainMap A d)
     (hf : ∀ m (h : H) z, f.app m (translate (h : G) z) = translate (t h) (f.app m z))
     (hg : ∀ m (h : H) z, g.app m (translate (h : G) z) = translate (t h) (g.app m z))
     (n : ℕ) (z : A (n + 1) →₀ ℤ) (hz : d n z ∈ rels H (A n)) :
-    f.app (n + 1) z - g.app (n + 1) z ∈ negligible A d G n := by
+    f.app (n + 1) z - g.app (n + 1) z ∈ rels L (A (n + 1)) ⊔ LinearMap.range (d (n + 1)) := by
   have exact_bot (m : ℕ) : Fills A d (⊥ : Subgroup G) m := by
     intro y hy
     obtain ⟨v, rfl⟩ := hp m y (rels_bot hy)
@@ -51,7 +54,7 @@ private theorem compare (H : Subgroup G) (t : H →* G) (f g : ChainMap A d)
   obtain ⟨P, he, hP⟩ := homotopy A d dd de h0 H ⊥ t
     (by simp) f g (by intros; rw [hf, sub_self]; exact zero_mem _)
     (by intros; rw [hg, sub_self]; exact zero_mem _) n (fun m _ ↦ exact_bot m)
-  have hrel := map_relations H ⊤ t (fun _ ↦ trivial) P he hz
+  have hrel := map_relations H L t ht P he hz
   exact Submodule.mem_sup.mpr ⟨_, hrel, _, hp n _ (rels_bot (hP z)), add_sub_cancel _ _⟩
 
 private theorem invariant_zero {S T : Type*} [MulAction G S] (H : Subgroup G)
@@ -93,10 +96,11 @@ private theorem cancel (H : Subgroup G) (φ : G →* G) (u : G)
   have hy : d n y ∈ rels φ.range (A n) := hP z
   -- The error is detected by the projection onto the second factor.
   have h₁ : y - R.app (n + 1) y ∈ negligible A d G n :=
-    compare A d dd de h0 hp φ.range φ.range.subtype I R (fun _ _ _ ↦ rfl)
+    compare_mod A d dd de h0 hp φ.range ⊤ φ.range.subtype (fun _ ↦ trivial) I R (fun _ _ _ ↦ rfl)
       (fun m k ↦ hK m k k.property) n y hy
   have h₂ : R.app (n + 1) (B.app (n + 1) z) - F.app (n + 1) z ∈ negligible A d G n := by
-    apply compare A d dd de h0 hp H (φ.comp H.subtype) (R.comp B) F _ hF n z hz
+    apply compare_mod A d dd de h0 hp H ⊤ (φ.comp H.subtype) (fun _ ↦ trivial)
+      (R.comp B) F _ hF n z hz
     intro m h v
     simp only [ChainMap.comp, LinearMap.comp_apply, diag, hH m h h.property,
       hK m (φ h) ⟨h, rfl⟩, MonoidHom.comp_apply, Subgroup.subtype_apply]
