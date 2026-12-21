@@ -1331,9 +1331,11 @@ either quasi-sobriety or well-filteredness. Deleting either of the
 two Lindelöf coordinates always gives a member of the previous 256.
 
 The second run starts with 39,865 witnessed pairs, 8,526 exclusions
-and 125 unresolved pairs. Both the ordinary relaxation (62,456 inputs
-on 232 columns) and the Euler relaxation (8,334 inputs on 173 columns)
-stop at 29. Thus even with both switches the maximum here is 31.
+and 125 unresolved pairs. At `e766d65e6` the ordinary relaxation uses
+62,449 distinct signatures on 232 columns and the Euler relaxation
+uses 8,329 on 173 columns. The earlier run before integration gave
+62,456 and 8,334 respectively. Both runs give dimension 29 in each
+relaxation. Thus even with both switches the maximum here is 31.
 The Euler pass finds exactly the ten maxima above. In the
 [one additional signature test](#what-one-more-input-can-do) all
 60 possibilities are excluded. For each maximum these are connected
