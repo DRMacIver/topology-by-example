@@ -174,6 +174,7 @@ public import TopologyByExample.Forcing.Constructible.Axioms
 public import TopologyByExample.Forcing.Constructible.Condensation
 public import TopologyByExample.Forcing.Constructible.DiamondStat
 public import TopologyByExample.Forcing.Examples.BucketDGCH
+public import TopologyByExample.Forcing.Examples.CichonCohen
 public import TopologyByExample.Forcing.Examples.CichonInternal
 public import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
 public import TopologyByExample.Forcing.Examples.GchRegularBounds
