@@ -2040,6 +2040,12 @@ public import TopologyByExample.Spaces.SharedInterval
 public import TopologyByExample.Spaces.SharedSize
 public import TopologyByExample.Spaces.SharedUltrafilter
 public import TopologyByExample.Spaces.SharedUnbounded
+public import TopologyByExample.Spaces.Sheets.Action
+public import TopologyByExample.Spaces.Sheets.Base
+public import TopologyByExample.Spaces.Sheets.Covers
+public import TopologyByExample.Spaces.Sheets.Group
+public import TopologyByExample.Spaces.Sheets.Limits
+public import TopologyByExample.Spaces.Sheets.Separation
 public import TopologyByExample.Spaces.SheetQuotient
 public import TopologyByExample.Spaces.SheetWedge
 public import TopologyByExample.Spaces.ShrinkingBouquet

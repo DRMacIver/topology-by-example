@@ -1,0 +1,19 @@
+{
+  "marker": "closed-extension-descending-comb",
+  "changes": {
+    "closed-discrete-continuum": "incidence-star",
+    "cozero-complemented": "unit-interval-sierpinski-wedge",
+    "d-space": "countable-power-indiscrete-pair",
+    "finitely-generated-homology": "pseudocompact-dyadic-telescope",
+    "k1-space": "closed-extension-rigid-tree-layer",
+    "meta-lindelof": "finite-support-extension-discrete-reals",
+    "pseudocompact": "chain-hedgehog",
+    "semilocally-contractible": "pinched-long-strip",
+    "torsion-free-fundamental-group": "five-sheet-presentation",
+    "torsion-free-homology": "higman-cross-suspended-projective-plane-cross-complex-projective-plane-oscillating-wedge",
+    "trivial-first-homology": "circle",
+    "weakly-locally-simply-connected": "earring-torus",
+    "well-filtered": "chen-dcpo"
+  },
+  "euler": true
+}

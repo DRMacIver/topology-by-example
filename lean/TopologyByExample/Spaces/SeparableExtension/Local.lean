@@ -108,6 +108,21 @@ private theorem compact_extras :
   · exact hi
   · exact (show Good _ from hu i).2.1 hi t
 
+/-- A single compact set supplements a countable compact cover of the old points. -/
+theorem sigmaCompact [SigmaCompactSpace X] : SigmaCompactSpace (Point o false) := by
+  have hc : Continuous (old : X → Point o false) :=
+    continuous_def.mpr fun _ hu ↦ (show Good _ from hu).1
+  have he : old '' (univ : Set X) ∪ (insert (old o) (range extra) : Set (Point o false)) =
+      univ := by
+    refine eq_univ_of_forall ?_
+    rintro (x | t)
+    · exact Or.inl (mem_image_of_mem _ trivial)
+    · exact Or.inr (Or.inr (mem_range_self t))
+  obtain ⟨s, hs, h⟩ := isSigmaCompact_univ.image hc
+  refine ⟨fun n ↦ s n ∪ insert (old o) (range extra),
+    fun n ↦ (hs n).union (compact_extras o), ?_⟩
+  rw [← iUnion_union, h, he]
+
 /-- A compact neighbourhood in the original space can be enlarged by the
 chosen point and all added points. -/
 theorem weaklyLocallyCompact (h : WeaklyLocallyCompactSpace X) :
