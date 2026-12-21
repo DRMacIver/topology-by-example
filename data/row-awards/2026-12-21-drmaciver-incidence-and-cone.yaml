@@ -1,0 +1,18 @@
+id: 2026-12-21-drmaciver-incidence-and-cone
+date: "2026-12-21"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+scope: all
+base_snapshot: 2026-12-21-0325-447c2c715
+head_snapshot: 2026-12-21-0448-3db51e18e
+delta_bits_mature: 0.0884299029679596
+points: 265
+commit: 3db51e18e
+notes: >-
+  David R. MacIver directed the incidence star and interval product in
+  #1405, the Aronszajn window cone in #1409, the Bing and marked Balogh
+  results in #1411, the incidence chain and product rule in #1413 and
+  the conditional separation theorem in #1414. The 49 solution records
+  in #1407 entered neither the named evidence nor the witness recipes
+  for this measurement. They earned separate problem awards in #1408.

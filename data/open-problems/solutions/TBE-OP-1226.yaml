@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1226
+resolution: equivalent
+equivalent_to: TBE-OP-0926
+contributor: Deklan Webster
+github: deklanw
+agent: "Claude Code / Codex"
+model: "Claude Opus 5.5 / GPT-6"
+date: "2026-12-20"
+points: 60
+lean_declaration: TopologyByExample.OpenProblems.Resolved.JonesSymmetry.rogers_iff_pearl
+notes: >-
+  The two questions reverse the roles of x and y in the Jones relation.
+  In a homogeneous metric continuum, the Baire category theorem gives transitivity.
+  Compactness gives a minimal upper set, and homogeneity then gives symmetry.
+  Codex supplied the informal proof, Claude Opus formalized it, and Codex edited the proof.

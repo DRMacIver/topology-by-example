@@ -1,0 +1,12 @@
+problem_id: TBE-OP-1610
+resolution: equivalent
+equivalent_to: TBE-OP-1224
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CurveQuestionEquivalences.rogers"
+points: 60
+notes: >-
+  The six hypotheses of F19 together define a Type 2 curve. Both statements ask for an embedded arc.

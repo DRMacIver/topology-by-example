@@ -1,12 +1,27 @@
 problem_id: TBE-OP-4912
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsBounding.tbe_op_4912"
-forcing_declaration: "TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under bounding-number-aleph-one (witnessed by `one-point-todorcevic-strong-s`)."
-points: 30
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsBounding.tbe_op_4912"
+    forcing_declaration: "TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under bounding-number-aleph-one (witnessed by `one-point-todorcevic-strong-s`)."
+    points: 30
+  - resolution: equivalent
+    equivalent_to: TBE-OP-4911
+    date: "2026-12-20"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactCccPerfectNormality.op4912_iff_op4911"
+    points: 30
+    notes: >-
+      For a compact Hausdorff ccc space, perfect normality and hereditary paracompactness coincide:
+      a compact perfectly normal space is hereditarily Lindelöf, so every subspace is regular
+      Lindelöf and hence paracompact; conversely a hereditarily paracompact normal ccc space is
+      perfectly normal. So the same spaces witness both existence statements.

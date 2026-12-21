@@ -1,0 +1,17 @@
+problem_id: TBE-OP-6553
+resolution: equivalent
+equivalent_to: TBE-OP-6548
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.PolishTree.op6553"
+points: 120
+notes: >-
+  Wedge the rigid marked tree extension with a rigid thinned oscillating
+  fan. After puncturing at the common dispersion point, the tree side has
+  a dense open subset with finite quasicomponents and the fan side has
+  dense points with infinite quasicomponents. This makes both sides
+  invariant and preserves rigidity. The fan is a retract. The converse
+  uses the same dimension extraction followed by the nonrigid construction.
