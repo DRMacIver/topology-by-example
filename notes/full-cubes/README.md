@@ -1,6 +1,13 @@
 # Constructing full cubes from small ones
 
 A set of properties is **full** if every assignment on it has a ZFC witness.
+The [cone with open windows](../../content/spaces/aronszajn-window-cone/index.md)
+gives a [full 30-cube](window30.json), with **1,073,741,824** distinct
+assignments. The [bottom-up search](growth.md#the-30-cube) gives 44 choices
+of 30 coordinates. It also covers **1,879,048,192** assignments on a fixed
+set of 31 coordinates. The global maximum over the 312 properties lies
+between **30 and 42**. Dimension 30 is optimal for the indexed constructions.
+
 The [dyadic telescope](../../content/spaces/dyadic-telescope/index.md)
 gives three full 29-cubes, each with **536,870,912** assignments.
 The [first](euler29.json) includes pseudoradiality and $\alpha_3$,
@@ -12,8 +19,7 @@ A [fourth](extent29.json) keeps countable extent true, and a
 of the last two together with containing a copy of $\beta\mathbb N$,
 the [joint count](growth.md#counting-on-31-coordinates) gives
 **1,501,560,832** distinct assignments.
-Dimension 29 is optimal for the indexed constructions. The global upper
-bound is 42. See [bottom-up growth](growth.md) for both calculations.
+This earlier union is contained in the one obtained using the new cone.
 
 The earlier cubes use different coordinates.
 The [27-cube](cube27.json) extends the [26-cube](cube26.json) by the

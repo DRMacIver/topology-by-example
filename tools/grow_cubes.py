@@ -8,7 +8,7 @@ from pathlib import Path
 from topology_by_example.content import load_content
 from topology_by_example.cube_growth import Growth, Sums, Witnesses
 from topology_by_example.cube_recipes import (
-    COMPACT_OPEN, _inputs, additional_suppliers, correction_laws, matrix, relaxed_matrices, replay,
+    COMPACT_OPEN, _inputs, additional_suppliers, correction_laws, matrix, relaxed_matrices, replay_many,
     suppliers,
 )
 from topology_by_example.finite_sums import EULER, HFPP, sum_laws
@@ -83,6 +83,8 @@ def main():
     parser.add_argument("--within", nargs="+", help="restrict the property universe")
     parser.add_argument("--first", nargs="+", default=[], help="order branches without requiring axes")
     parser.add_argument("--seed", type=Path, action="append", default=[], help="extra cube to replay")
+    parser.add_argument("--no-seeds", action="store_true",
+                        help="start from the empty cube without replaying existing certificates")
     parser.add_argument("--supplier", action="append", default=[], help="extra nonempty recipe")
     parser.add_argument("--defer", type=Path, help="JSON list of signed rows with reasons")
     parser.add_argument("--state", type=Path, help="resume and save a local checkpoint")
@@ -90,6 +92,8 @@ def main():
     parser.add_argument("--limit", type=int, default=10, help="enumerate rows through this dimension")
     parser.add_argument("--samples", type=int, default=16)
     args = parser.parse_args()
+    if args.no_seeds and (args.seed or args.sum_bounds):
+        parser.error("--no-seeds cannot be combined with --seed or --sum-bounds")
     if args.bound_rows < 0 or (args.bound_rows and args.triple_bound is None):
         parser.error("--bound-rows requires --triple-bound and a nonnegative count")
     c = load_content(study_manifests=False)
@@ -104,14 +108,17 @@ def main():
                 parser.error("the supplier bound is always over all coordinates")
             print(json.dumps({"sum_bounds": sum_bounds(engine)}, indent=2))
             return
-        seeds = {}
-        for path in [*sorted(DIRECTORY.glob("*.json")), *args.seed]:
+        certificates = {}
+        paths = [] if args.no_seeds else [*sorted(DIRECTORY.glob("*.json")), *args.seed]
+        for path in paths:
             label = str(path.relative_to(DIRECTORY)) if path.is_relative_to(DIRECTORY) else str(path)
-            seeds[label] = sorted(replay(engine, json.loads(path.read_text())))
+            certificates[label] = json.loads(path.read_text())
+        verified = replay_many(engine, certificates.values())
+        seeds = {label: sorted(axes) for label, axes in zip(certificates, verified, strict=True)}
     universe = args.within or theory.all_props
     if not set(args.first) <= set(universe) <= theory.var.keys():
         parser.error("unknown or out-of-scope axis")
-    start = max(seeds.values(), key=lambda axes: len(set(axes).intersection(universe)))
+    start = max(seeds.values(), key=lambda axes: len(set(axes).intersection(universe)), default=())
     props = tuple(dict.fromkeys(p for p in [*args.first, *start, *universe] if p in universe))
     # Keep learned clauses from replay out of the partial propagation used
     # in the supplier index. They can depend on the order of assumptions.
