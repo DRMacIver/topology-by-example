@@ -96,12 +96,14 @@ deployment to the site (`monographs/README.md`):
   Hausdorff classification of 28 cardinal, convergence, hereditary, Banach-space (Corson,
   Eberlein, Rosenthal, Valdivia), Stone-duality ($F$-space, extremally disconnected), and
   structural properties. Unconditional ZFC implications leave 598 candidates: **462 (77.3%)
-  formally resolved** (189 ZFC + 273 conditional), closing all 1,568 size-$\le 2$ combinations
+  formally resolved** (192 ZFC + 270 conditional), closing all 1,568 size-$\le 2$ combinations
   and 10 complete structural layers. All 136 candidates without certified witnesses have conditional
   exclusions. Ordinary models cover 130 of them, including three more via the
   [two-column principle in the Cohen model](content/theorems/cohen-two-columns-extension.md).
   The remaining six use a model constructed from a supercompact cardinal.
-  Of the 273 conditional witnesses, 214 have opposing exclusions in certified models.
+  Of the 270 conditional witnesses, 217 have opposing exclusions in certified models.
+  The [profile index](notes/compact-hausdorff-study/obstructions.md) links the remaining 53
+  conditional witnesses and 136 missing witnesses to bountied open problems.
 - **Volume 3 — [*Finite T0 Spaces*](monographs/03-finite-t0-spaces/)** studies order,
   homotopy and the classification of 32 properties.
 - **Volume 4 — [*Cardinal Functions of Topological Spaces*](monographs/04-cardinal-functions/)**

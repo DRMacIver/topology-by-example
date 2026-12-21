@@ -4,25 +4,25 @@ status: series
 volume: 2
 title: Compact Hausdorff Spaces
 subtitle: A Classification of Twenty-Eight Properties of Compacta
-version: "0.22.0"
-date: "2026-12-19"
+version: "0.23.0"
+date: "2026-12-21"
 slice: compact-hausdorff
 summary: >-
   Volume 2 of the Topology by Example series, classifying twenty-eight cardinal,
   convergence, hereditary, functional-analytic, Stone-duality, and structural
   properties under the ambient compact Hausdorff hypothesis. Unconditional
   implication theorems verified in Lean 4 reduce the universe to 598 candidate
-  profiles, of which 462 (77.3%) are formally resolved (189 in ZFC and 273
+  profiles, of which 462 (77.3%) are formally resolved (192 in ZFC and 270
   conditionally under explicit set-theoretic axioms), closing all 1,568
   combinations of size at most 2, ten complete structural layers, and every
   first-countable or Frechet-Urysohn profile outside the Corson and Eberlein
   sector. Conditional exclusions cover all 136 candidates without certified witnesses.
   Of these, 130 use the ordinary forcing models and 6 use the model obtained
-  from a supercompact cardinal. Of the 273 conditional witnesses, 214 also
-  have exclusions in certified models, including nine provided by the two-column
-  principle in the Cohen model. Published models cover another 32,
-  leaving 27 without an exclusion. Published witnesses for fourteen of the 136
-  give 260 profiles with two-sided evidence and leave 122 without witnesses.
+  from a supercompact cardinal. Of the 270 conditional witnesses, 217 also
+  have exclusions in certified models, including three nonseparable radial ccc
+  profiles excluded by Martin’s axiom and nine exclusions in the Cohen model. Published models cover another 32,
+  leaving 21 without an exclusion. Published witnesses for fourteen of the 136
+  give 263 profiles with two-sided evidence and leave 122 without witnesses.
   Twenty-four profiles use large hereditarily separable sequentially compact
   spaces constructed under diamond. The sequence-closure
   argument applies the Dow–Juhász bound to separable subspaces and resolves

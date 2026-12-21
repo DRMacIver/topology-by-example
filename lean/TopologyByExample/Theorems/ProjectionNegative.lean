@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Theorems.ProjectionEuler
 public import TopologyByExample.Theorems.SparseTwin029
 public import TopologyByExample.Theorems.SparseTwin034
+public import TopologyByExample.Theorems.SuspensionOrbits
 import TopologyByExample.Theorems.BinaryCW
 
 /-!
@@ -18,7 +19,7 @@ is homotopy equivalent to the original space. Thus suspension takes an
 Euler characteristic of `z` to `2 - z`. Starting with a nonempty finite
 discrete space and suspending twice gives positive Euler characteristics.
 A third suspension gives the negative ones. All these spaces have
-torsion-free integral homology.
+torsion-free integral homology and finitely many homeomorphism orbits.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -105,7 +106,7 @@ theorem suspension_cw {X : Type} [TopologicalSpace X] [h : CWComplexSpace X]
 /-- Suspending a finite discrete space gives a graph with two vertices
 and one edge per point. -/
 theorem bouquet_data (r : ℕ) : ∃ (X : Type) (_ : TopologicalSpace X),
-    CWComplexSpace X ∧ CompactSpace X ∧ PathConnectedSpace X ∧
+    FinitelyManyOrbitsSpace X ∧ CWComplexSpace X ∧ CompactSpace X ∧ PathConnectedSpace X ∧
       TorsionFreeHomologySpace X ∧ HasEuler X (1 - (r : ℤ)) := by
   let X := Fin (r + 1)
   have ht : TorsionFreeHomologySpace X := by
@@ -115,7 +116,9 @@ theorem bouquet_data (r : ℕ) : ∃ (X : Type) (_ : TopologicalSpace X),
     | succ n =>
       have := totallyDisconnected_singularHomology_subsingleton ℤ (X := X) (Nat.succ_pos n)
       exact Subsingleton.elim _ _
-  refine ⟨CWSuspension X, inferInstance, ?_, inferInstance, ?_, torsionFree_suspension ht, ?_⟩
+  have : FinitelyManyOrbitsSpace X := ⟨inferInstance⟩
+  refine ⟨CWSuspension X, inferInstance, suspension_finitelyManyOrbits, ?_, inferInstance,
+    ?_, torsionFree_suspension ht, ?_⟩
   · obtain ⟨c⟩ := (discrete_cwComplexSpace (X := X)).cw
     let := c
     exact CWSuspension.cw
@@ -131,20 +134,36 @@ theorem bouquet_data (r : ℕ) : ∃ (X : Type) (_ : TopologicalSpace X),
 
 /-- A second suspension gives simply connected examples of every Euler
 characteristic at least two. -/
-theorem positive_cw (n : ℕ) : ∃ (X : Type) (_ : TopologicalSpace X),
-    CWComplexSpace X ∧ CompactSpace X ∧ SimplyConnectedSpace X ∧
+theorem positive_cw_orbits (n : ℕ) : ∃ (X : Type) (_ : TopologicalSpace X),
+    FinitelyManyOrbitsSpace X ∧ CWComplexSpace X ∧ CompactSpace X ∧ SimplyConnectedSpace X ∧
       TorsionFreeHomologySpace X ∧ HasEuler X ((n : ℤ) + 2) := by
-  obtain ⟨X, tx, cwX, hX, hp, ht, he⟩ := bouquet_data (n + 1)
+  obtain ⟨X, tx, ho, cwX, hX, hp, ht, he⟩ := bouquet_data (n + 1)
+  have := cwX.t2
   rw [show (n : ℤ) + 2 = 2 - (1 - (↑(n + 1 : ℕ) : ℤ)) by omega]
-  exact ⟨CWSuspension X, inferInstance, suspension_cw ht he⟩
+  exact ⟨CWSuspension X, inferInstance, suspension_finitelyManyOrbits, suspension_cw ht he⟩
 
 /-- A third suspension gives simply connected examples of every negative
 Euler characteristic. -/
+theorem negative_cw_orbits (n : ℕ) : ∃ (X : Type) (_ : TopologicalSpace X),
+    FinitelyManyOrbitsSpace X ∧ CWComplexSpace X ∧ CompactSpace X ∧ SimplyConnectedSpace X ∧
+      TorsionFreeHomologySpace X ∧ HasEuler X (-(n : ℤ) - 1) := by
+  obtain ⟨X, tx, ho, cwX, hX, hp, ht, he⟩ := positive_cw_orbits (n + 1)
+  have := cwX.t2
+  rw [show -(n : ℤ) - 1 = 2 - ((↑(n + 1 : ℕ) : ℤ) + 2) by omega]
+  exact ⟨CWSuspension X, inferInstance, suspension_finitelyManyOrbits, suspension_cw ht he⟩
+
+/-- Simply connected corrections for any Euler characteristic at least two. -/
+theorem positive_cw (n : ℕ) : ∃ (X : Type) (_ : TopologicalSpace X),
+    CWComplexSpace X ∧ CompactSpace X ∧ SimplyConnectedSpace X ∧
+      TorsionFreeHomologySpace X ∧ HasEuler X ((n : ℤ) + 2) := by
+  obtain ⟨X, tx, _, h⟩ := positive_cw_orbits n
+  exact ⟨X, tx, h⟩
+
+/-- Simply connected corrections for any negative Euler characteristic. -/
 theorem negative_cw (n : ℕ) : ∃ (X : Type) (_ : TopologicalSpace X),
     CWComplexSpace X ∧ CompactSpace X ∧ SimplyConnectedSpace X ∧
       TorsionFreeHomologySpace X ∧ HasEuler X (-(n : ℤ) - 1) := by
-  obtain ⟨X, tx, cwX, hX, hp, ht, he⟩ := positive_cw (n + 1)
-  rw [show -(n : ℤ) - 1 = 2 - ((↑(n + 1 : ℕ) : ℤ) + 2) by omega]
-  exact ⟨CWSuspension X, inferInstance, suspension_cw ht he⟩
+  obtain ⟨X, tx, _, h⟩ := negative_cw_orbits n
+  exact ⟨X, tx, h⟩
 
 end TopologyByExample.IndependentProjection

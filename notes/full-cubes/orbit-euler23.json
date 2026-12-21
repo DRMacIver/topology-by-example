@@ -1,0 +1,27 @@
+{
+  "marker": "closed-square",
+  "changes": {
+    "alpha-1": "open-extension(countable-bouquet-of-circles)",
+    "baire": "open-extension(saturated-rational-grid)",
+    "cardinality-at-most-2-to-c": "indiscrete-supercontinuum",
+    "coherent": "product(rooted-fork,unit-interval)",
+    "collectionwise-hausdorff": "product(nonzero-sign-triples,unit-interval)",
+    "compact-open-homeo-group": "open-extension(countable-metric-hedgehog)",
+    "countable-pi-character": "open-extension(closed-long-ray)",
+    "density-at-most-c": "open-extension(product(circle-plus-discrete-power-set-reals,unit-interval))",
+    "finite-dimensional": "hilbert-cube",
+    "finitely-many-orbits": "circle-cross-sphere-oscillating-wedge",
+    "has-isolated-point": "discrete-reals-open-extension",
+    "locally-connected": "closed-infinite-broom",
+    "meta-lindelof": "long-line",
+    "pseudocompact": "closed-half-plane",
+    "quasi-sober": "product(private-extension(open-extension(right-order-integers)),unit-interval)",
+    "radial": "open-extension(product(long-circle,unit-interval))",
+    "semilocally-contractible": "long-circle",
+    "semiregular": "five-point-diamond-with-leaf-times-indiscrete-pair",
+    "torsion-free-fundamental-group": "circle-wedge-icosahedral-complex-cross-three-sphere-cylinder",
+    "torsion-free-homology": "circle-cross-octonion-automorphism-group",
+    "weakly-locally-simply-connected": "pinched-circle"
+  },
+  "euler": true
+}
