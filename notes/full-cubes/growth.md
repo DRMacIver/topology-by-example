@@ -2551,6 +2551,41 @@ and the global upper bound remains 42.
 uv run pytest -n 0 tests/test_full_cubes.py -k 'path_block_extensions or dyadic_signed_faces'
 ~~~
 
+### Asphericity with finitely many orbits and fundamental group torsion
+
+The ten remaining five-property assignments all require asphericity
+and torsion in a fundamental group. Seven have witnesses from three
+constructions.
+
+* In the [private extension of eventual signs](../../content/spaces/eventual-signs-private/index.md)
+  finitely many fixed points suffice to preserve a sign prescription.
+  Fixing the corresponding isolated leaves is an open condition.
+  This gives compact-open group operations with finitely many orbits
+  and finite dimension.
+* In the [incidence space](../../content/spaces/antipodal-incidence/index.md)
+  a pair of markers detects membership in any prescribed open set
+  of the original subspace. Every compact set has only finitely many
+  other points. The [private extension](../../content/spaces/antipodal-incidence-private/index.md)
+  therefore has compact-open group operations and finitely many orbits,
+  now together with countable metacompactness, quasi-sobriety and
+  well-filteredness.
+* The [unordered configuration space](../../content/spaces/hilbert-cube-pairs/index.md)
+  of two distinct points of the Hilbert cube is homogeneous, locally
+  compact and metrizable. The ordered pairs contract by shifting the
+  coordinates, giving a contractible double cover. This provides weak
+  local compactness with the same three additional properties.
+
+The three replays with these examples in succession give 83,691, 83,694
+and **83,697 of 83,700** five-property faces. The three outstanding
+assignments also require finite dimension. One asks for weak local
+compactness and finitely many orbits. Two ask for countable
+metacompactness, with either semilocal contractibility or weak local
+simple connectedness. None gives a proven exclusion.
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k 'private_aspherical_homeomorphism_faces or unordered_pairs_locally_compact_faces'
+~~~
+
 ### Counting the marked sums on 101 properties
 
 The [input list](covers/orbit101.json) specifies the closed square and

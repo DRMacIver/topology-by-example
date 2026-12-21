@@ -730,6 +730,28 @@ def test_step_function_torsion_faces(real_content):
 
 
 @pytest.mark.integration
+def test_unordered_pairs_locally_compact_faces(real_content):
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        _, row, _ = next(additional_suppliers(engine, ["hilbert-cube-pairs"]))
+    assert row["aspherical"] and not row["torsion-free-fundamental-group"]
+    assert row["weakly-locally-compact"] and row["finitely-many-orbits"]
+    assert row["quasi-sober"] and row["well-filtered"] and row["countably-metacompact"]
+
+
+@pytest.mark.integration
+def test_private_aspherical_homeomorphism_faces(real_content):
+    names = ("eventual-signs-private", "antipodal-incidence-private")
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        signs, incidence = (r for _, r, _ in additional_suppliers(engine, names))
+    for row in (signs, incidence):
+        assert row["aspherical"] and not row["torsion-free-fundamental-group"]
+        assert row[COMPACT_OPEN] and row["finitely-many-orbits"]
+    assert signs["finite-dimensional"]
+    assert incidence["countably-metacompact"]
+    assert incidence["quasi-sober"] and incidence["well-filtered"]
+
+
+@pytest.mark.integration
 def test_path_block_extensions(real_content):
     names = ("step-induced-blocks", "step-dyadic-blocks")
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
