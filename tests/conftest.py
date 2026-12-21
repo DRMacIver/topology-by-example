@@ -45,7 +45,7 @@ os.environ.setdefault("TBX_SITE_SYMLINK_VENDOR", "1")
 if os.environ.get("CI"):
     os.environ.setdefault("TBX_SITE_CACHE", "0")
 
-gc.set_threshold(100_000, 20, 100)
+gc.set_threshold(2_000_000, 200, 100)
 
 
 def pytest_sessionfinish(session, exitstatus):

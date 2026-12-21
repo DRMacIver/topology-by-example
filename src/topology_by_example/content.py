@@ -4067,14 +4067,32 @@ def _python_shared(c: Content, axioms: tuple[str, ...], operator: str | None, ar
             own = len(theorems)
             if induced:
                 theorems += induced_implications(c, axioms)
+            ranks = STATUS_RANK
+            gk, ck = _ROLE_GROUND_KEYS["_r"]
             for i, t in enumerate(theorems):
-                ground = _implication_ground_with_est((t,), "_r", everything)
-                if t.conditions:
+                conds = t.conditions
+                if not conds:
+                    td = t.__dict__
+                    g = td.get(gk)
+                    if g is None:
+                        st = t.status
+                        status = st if st in ranks else weakest([st, weakest([])])
+                        lits = td.get(ck)
+                        if lits is None:
+                            lits = td[ck] = tuple([("_r", p, v) for p, v in t.implication_clause()])
+                        g = td[gk] = (t.id, status, lits)
+                    if i >= own:
+                        cl_idx = len(clauses)
+                        for sid in t.spaces:
+                            of_space.setdefault(sid, []).append(cl_idx)
+                    clauses.append(g)
+                else:
+                    ground = _implication_ground_with_est((t,), "_r", everything)
                     varying.append((t, False, len(clauses), len(ground)))
-                if i >= own:
-                    for sid in t.spaces:
-                        of_space.setdefault(sid, []).extend(range(len(clauses), len(clauses) + len(ground)))
-                clauses += ground
+                    if i >= own:
+                        for sid in t.spaces:
+                            of_space.setdefault(sid, []).extend(range(len(clauses), len(clauses) + len(ground)))
+                    clauses += ground
             cache[of_all] = (clauses, varying, of_space, *_python_structures(c, clauses, deferred))
         shared = cache[of_all]
         if operator is not None and shared is not None:
@@ -4657,14 +4675,14 @@ def induced_clauses(c: Content) -> list[InducedClause]:
     if c._induced is not None:
         return c._induced
     if len(c.theorems) >= 100:
-        base_key = (
-            id(c.theorems), len(c.theorems),
-            id(c.properties), len(c.properties),
-            id(c.property_order), len(c.property_order),
-        )
-        ihit = _THEORY_TABLE_INDUCED_CACHE.get(base_key)
-        if (ihit is not None and ihit[0] is c.theorems and ihit[1] is c.properties
-                and ihit[2] is c.property_order and _char_dep_matches(c, ihit[3])):
+        size_key = (len(c.theorems), len(c.properties), len(c.property_order))
+        ihit = _THEORY_TABLE_INDUCED_CACHE.get(size_key)
+        if (ihit is not None and _dict_same_entries(c.theorems, ihit[0])
+                and _dict_same_entries(c.properties, ihit[1])
+                and c.property_order == ihit[2]
+                and _dict_same_entries(c.axioms, ihit[8])
+                and _dict_same_entries(c.operators, ihit[9])
+                and _char_dep_matches(c, ihit[3])):
             c._induced = ihit[4]
             return c._induced
     chars = [

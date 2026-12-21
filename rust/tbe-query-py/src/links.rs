@@ -134,29 +134,53 @@ pub fn content_links(
 #[allow(clippy::type_complexity)]
 pub fn content_citation_keys(
     py: Python<'_>,
-    texts: Vec<PyBackedStr>,
-    paths: Vec<PyBackedStr>,
+    texts: &Bound<'_, pyo3::types::PyList>,
+    paths: &Bound<'_, pyo3::types::PyList>,
     root: &str,
     threads: usize,
     symlink_free: bool,
-) -> Vec<(usize, Option<Vec<(&'static str, String)>>)> {
-    py.detach(|| {
+) -> PyResult<Vec<(usize, Option<Vec<(&'static str, String)>>)>> {
+    let n = texts.len().min(paths.len());
+    let texts_ptr = texts.as_ptr();
+    let paths_ptr = paths.as_ptr();
+    let mut selected: Vec<(usize, String, String)> = Vec::new();
+    for idx in 0..n {
+        let t_ptr = unsafe { pyo3::ffi::PyList_GET_ITEM(texts_ptr, idx as pyo3::ffi::Py_ssize_t) };
+        let mut t_len: pyo3::ffi::Py_ssize_t = 0;
+        let t_cstr = unsafe { pyo3::ffi::PyUnicode_AsUTF8AndSize(t_ptr, &mut t_len) };
+        if t_cstr.is_null() {
+            return Err(PyErr::fetch(py));
+        }
+        let tb = unsafe { std::slice::from_raw_parts(t_cstr as *const u8, t_len as usize) };
+        let text_s_ref = unsafe { std::str::from_utf8_unchecked(tb) };
+        if !text_s_ref.contains("](") && !text_s_ref.contains("]:") {
+            continue;
+        }
+        let text_s = text_s_ref.to_owned();
+        let p_ptr = unsafe { pyo3::ffi::PyList_GET_ITEM(paths_ptr, idx as pyo3::ffi::Py_ssize_t) };
+        let mut p_len: pyo3::ffi::Py_ssize_t = 0;
+        let p_cstr = unsafe { pyo3::ffi::PyUnicode_AsUTF8AndSize(p_ptr, &mut p_len) };
+        if p_cstr.is_null() {
+            return Err(PyErr::fetch(py));
+        }
+        let pb = unsafe { std::slice::from_raw_parts(p_cstr as *const u8, p_len as usize) };
+        let path_s = unsafe { std::str::from_utf8_unchecked(pb) }.to_owned();
+        selected.push((idx, text_s, path_s));
+    }
+    Ok(py.detach(|| {
         let mut held: HashMap<String, Option<String>> = HashMap::new();
-        let jobs: Vec<(usize, &str, &str, Option<String>)> = texts
+        let jobs: Vec<(usize, &str, &str, Option<String>)> = selected
             .iter()
-            .zip(&paths)
-            .enumerate()
-            .filter_map(|(idx, (text, path))| {
-                let (text, path): (&str, &str) = (text, path);
-                if !text.contains("](") && !text.contains("]:") {
-                    return None;
-                }
+            .map(|(idx, text, path)| {
                 let base = if symlink_free {
-                    Path::new(path).parent().and_then(|p| p.to_str()).map(str::to_string)
+                    Path::new(path.as_str())
+                        .parent()
+                        .and_then(|p| p.to_str())
+                        .map(str::to_string)
                 } else {
-                    resolved_parent(path, &mut held)
+                    resolved_parent(path.as_str(), &mut held)
                 };
-                Some((idx, text, path, base))
+                (*idx, text.as_str(), path.as_str(), base)
             })
             .collect();
         let process = |&(idx, text, path, ref base): &(usize, &str, &str, Option<String>)| -> Option<(usize, Option<Vec<(&'static str, String)>>)> {
@@ -197,5 +221,5 @@ pub fn content_citation_keys(
                 .flat_map(|h| h.join().expect("reading body citations panicked"))
                 .collect()
         })
-    })
+    }))
 }

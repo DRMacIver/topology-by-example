@@ -1433,7 +1433,7 @@ class Site:
             if _links_root is not None:
                 _bodies = list(self._bodies(c))
                 _texts = [text for text, _ in _bodies]
-                _paths = [str(path) for _, path in _bodies]
+                _paths = [str(path) if ("](" in text or "]:" in text) else "" for text, path in _bodies]
                 _sf = getattr(c, "_symlink_free_root", None)
                 _symlink_free = _sf is not None and str(_sf) == _links_root
                 _links_box: list[Any] = []
@@ -2235,8 +2235,9 @@ class Site:
                 symlink_free = _sf is not None and str(_sf) == root
                 mode = "keys"
                 found = _CONTENT_CITATION_KEYS(
-                    [text for text, _ in bodies], [str(path) for _, path in bodies], root,
-                    min(LINK_THREADS, os.process_cpu_count() or 1), symlink_free,
+                    [text for text, _ in bodies],
+                    [str(path) if ("](" in text or "]:" in text) else "" for text, path in bodies],
+                    root, min(LINK_THREADS, os.process_cpu_count() or 1), symlink_free,
                 )
             if mode == "keys":
                 # Only bodies with non-empty citation keys or fallback (None) are present in found;

@@ -747,6 +747,34 @@ class _CandidateEvaluator:
         long_starts = list(p_long_starts)
         long_lits = list(p_long_lits)
         seen_long: set[tuple[int, ...]] = set()
+        try:
+            from . import _query as _q
+            _native_prog = getattr(_q, "FrontierProgram", None)
+            _native_fc = getattr(_q, "compile_frontier_closure", None)
+        except Exception:
+            _native_prog = None
+            _native_fc = None
+        if _native_prog is not None:
+            for clause in more:
+                n_cl = len(clause)
+                if n_cl == 0:
+                    self.programs[key] = None
+                    return None
+                if n_cl == 1:
+                    unit_lits.append(clause[0])
+                elif n_cl == 2:
+                    a, b = clause
+                    bin_edges.append((a ^ 1, b))
+                    bin_edges.append((b ^ 1, a))
+                elif clause not in prefix_long and clause not in seen_long:
+                    seen_long.add(clause)
+                    long_lits.extend(clause)
+                    long_starts.append(len(long_lits))
+            native = _native_prog(n_lits, unit_lits, bin_edges, long_starts, long_lits)
+            cond_mask = sum(1 << self.bits.cond[cid] for cid in conditions[0] if cid in self.bits.cond)
+            prog = ("native", native, cond_mask, None, n_lits)
+            self.programs[key] = prog
+            return prog
         for clause in more:
             n_cl = len(clause)
             if n_cl == 0:
@@ -767,19 +795,6 @@ class _CandidateEvaluator:
                 long_starts.append(len(long_lits))
         to_bits = self._lits_to_bits
         long_clauses = tuple(to_bits(c) for c in long_clauses_tuples)
-        try:
-            from . import _query as _q
-            _native_prog = getattr(_q, "FrontierProgram", None)
-            _native_fc = getattr(_q, "compile_frontier_closure", None)
-        except Exception:
-            _native_prog = None
-            _native_fc = None
-        if _native_prog is not None:
-            native = _native_prog(n_lits, unit_lits, bin_edges, long_starts, long_lits)
-            cond_mask = sum(1 << self.bits.cond[cid] for cid in conditions[0] if cid in self.bits.cond)
-            prog = ("native", native, cond_mask, long_clauses, n_lits)
-            self.programs[key] = prog
-            return prog
         if _native_fc is not None:
             lit_b, cl_b, uc_b, us_b, uw_b, bc_b, sc_b, wc_b = _native_fc(
                 n_lits, unit_lits, bin_edges, long_starts, long_lits

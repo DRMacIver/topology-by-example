@@ -10,9 +10,11 @@ import re
 from . import REPO_ROOT
 try:
     from ._query import UnitPropagator as _NATIVE_UNIT_PROP
+    from ._query import parse_lean_def_bodies as _NATIVE_PARSE_DEF_BODIES
     from ._query import stat_fingerprint as _NATIVE_STAT_FP
 except ImportError:
     _NATIVE_UNIT_PROP = None
+    _NATIVE_PARSE_DEF_BODIES = None
     _NATIVE_STAT_FP = None
 from .content import Content, Literal
 from .expand_open_problems import (
@@ -240,16 +242,33 @@ def generated_targets(content, problems, directory=REPO_ROOT / "lean/TopologyByE
         by_mod.setdefault(p["lean_module"], []).append(p)
     paths = sorted((directory / "FrontierMined").glob("*.lean"))
     paths.extend(directory / f"{name}.lean" for name in MINED_SUPPLEMENTS)
-    tokens = None
+    needed: list[tuple[Path, list]] = []
     for path in paths:
         module = ".".join(path.relative_to(directory).with_suffix("").parts)
         subset = by_mod.get(f"TopologyByExample.OpenProblems.{module}")
         if subset:
-            tokens = tokens or _literal_tokens(content)
-            found, named, rest = targets(content, subset, "", tokens, _bodies=_read_bodies_cached(path))
-            rows.update(found)
-            cells.update(named)
-            skipped.extend(rest)
+            needed.append((path, subset))
+    if not needed:
+        return rows, cells, skipped
+    if _NATIVE_PARSE_DEF_BODIES is not None:
+        to_read: list[tuple[str, tuple[str, int, int]]] = []
+        for path, _ in needed:
+            st = os.stat(path)
+            key = (str(path), st.st_mtime_ns, st.st_size)
+            if key not in _PARSED_BODIES_CACHE:
+                to_read.append((str(path), key))
+        if to_read:
+            parsed_all = _NATIVE_PARSE_DEF_BODIES([p for p, _ in to_read])
+            if len(_PARSED_BODIES_CACHE) + len(to_read) >= 256:
+                _PARSED_BODIES_CACHE.clear()
+            for (_, key), pairs in zip(to_read, parsed_all):
+                _PARSED_BODIES_CACHE[key] = dict(pairs)
+    tokens = _literal_tokens(content)
+    for path, subset in needed:
+        found, named, rest = targets(content, subset, "", tokens, _bodies=_read_bodies_cached(path))
+        rows.update(found)
+        cells.update(named)
+        skipped.extend(rest)
     return rows, cells, skipped
 
 

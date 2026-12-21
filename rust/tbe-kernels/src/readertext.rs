@@ -423,12 +423,180 @@ fn findings_bytes_with_buf(
         return Ok(None);
     };
     let after_bytes = &raw[main_pos + MAIN.len()..];
-    let after = std::str::from_utf8(after_bytes).map_err(|e| format!("{path}: {e}"))?;
-    let main = match finders.end_main_rev.rfind(after_bytes) {
-        Some(end) => &after[..end],
-        None => after,
+    let main_bytes = match finders.end_main_rev.rfind(after_bytes) {
+        Some(end) => &after_bytes[..end],
+        None => after_bytes,
     };
-    Ok(Some(findings_in_main(main, after, names, all_triggered, has_non_ascii_names, min_len, finders, text)))
+    Ok(Some(findings_in_main_bytes(
+        main_bytes,
+        after_bytes,
+        path,
+        names,
+        all_triggered,
+        has_non_ascii_names,
+        min_len,
+        finders,
+        text,
+    )?))
+}
+
+#[allow(clippy::too_many_arguments)]
+fn scan_segment_bytes(
+    seg: &[u8],
+    path: &str,
+    names: &FxHashSet<String>,
+    all_triggered: bool,
+    has_non_ascii_names: bool,
+    min_len: usize,
+    finders: &Finders,
+    text: &mut String,
+    found: &mut Vec<String>,
+    rule_hit: &mut bool,
+) -> Result<(), String> {
+    if names.is_empty() {
+        if !*rule_hit
+            && seg.len() >= 5
+            && (finders.tbe.find(seg).is_some()
+                || finders.ce.find(seg).is_some()
+                || finders.lex.find(seg).is_some())
+        {
+            *rule_hit = true;
+        }
+        return Ok(());
+    }
+    if memchr::memchr(b'&', seg).is_none() {
+        if all_triggered && !seg_has_any_trigger_or_non_ascii(seg, has_non_ascii_names, min_len.min(16)) {
+            return Ok(());
+        }
+        let s = std::str::from_utf8(seg).map_err(|e| format!("{path}: {e}"))?;
+        scan_segment(s, names, all_triggered, has_non_ascii_names, min_len, finders, found, rule_hit);
+    } else {
+        let s = std::str::from_utf8(seg).map_err(|e| format!("{path}: {e}"))?;
+        decode_entities_into(s, text);
+        scan_segment(text, names, all_triggered, has_non_ascii_names, min_len, finders, found, rule_hit);
+    }
+    Ok(())
+}
+
+#[allow(clippy::too_many_arguments)]
+fn findings_in_main_bytes(
+    main: &[u8],
+    after: &[u8],
+    path: &str,
+    names: &FxHashSet<String>,
+    all_triggered: bool,
+    has_non_ascii_names: bool,
+    min_len: usize,
+    finders: &Finders,
+    text: &mut String,
+) -> Result<Findings, String> {
+    let mut found: Vec<String> = Vec::new();
+    let mut has_code = false;
+    let mut rule_hit = false;
+    let mut rest = main;
+    let seg_min = min_len.min(5);
+    while let Some(i) = memchr::memchr(b'<', rest) {
+        let seg = &rest[..i];
+        if seg.len() >= seg_min {
+            scan_segment_bytes(
+                seg, path, names, all_triggered, has_non_ascii_names, min_len, finders, text, &mut found, &mut rule_hit,
+            )?;
+        }
+        let rb = &rest[i..];
+        let skipped = match rb.get(1) {
+            Some(b's') => {
+                if rb.starts_with(b"<script") {
+                    finders.end_script.find(&rb[7..]).map(|j| 7 + j + 9)
+                } else if rb.starts_with(b"<section class=\"references\"") {
+                    finders.end_section.find(&rb[27..]).map(|j| 27 + j + 10)
+                } else {
+                    None
+                }
+            }
+            Some(b'n') => {
+                if rb.starts_with(b"<noscript>") {
+                    finders.end_noscript.find(&rb[10..]).map(|j| 10 + j + 11)
+                } else {
+                    None
+                }
+            }
+            Some(b'd') => {
+                if rb.starts_with(b"<div class=\"proof-refs\">") {
+                    finders.end_div.find(&rb[24..]).map(|j| 24 + j + 6)
+                } else {
+                    None
+                }
+            }
+            _ => None,
+        };
+        if let Some(skip_len) = skipped {
+            if !has_code && finders.code.find(&rb[..skip_len]).is_some() {
+                has_code = true;
+            }
+            rest = &rb[skip_len..];
+            let ends_word = match seg.last().copied() {
+                None => false,
+                Some(b) if b < 128 => is_ascii_word_byte(b),
+                Some(_) => std::str::from_utf8(seg)
+                    .map_err(|e| format!("{path}: {e}"))?
+                    .chars()
+                    .next_back()
+                    .is_some_and(word_char),
+            };
+            if ends_word {
+                let starts_word = match rest.first().copied() {
+                    None => false,
+                    Some(b) if b < 128 => is_ascii_word_byte(b),
+                    Some(_) => std::str::from_utf8(rest)
+                        .map_err(|e| format!("{path}: {e}"))?
+                        .chars()
+                        .next()
+                        .is_some_and(word_char),
+                };
+                if starts_word {
+                    let main_s = std::str::from_utf8(main).map_err(|e| format!("{path}: {e}"))?;
+                    let after_s = std::str::from_utf8(after).map_err(|e| format!("{path}: {e}"))?;
+                    return Ok(findings_slow(
+                        main_s, after_s, names, all_triggered, has_non_ascii_names, min_len, finders, text,
+                    ));
+                }
+            }
+            continue;
+        }
+        if !has_code && rb.get(1) == Some(&b'c') && rb.starts_with(b"<code>") {
+            has_code = true;
+        }
+        match memchr::memchr(b'>', &rb[1..]) {
+            Some(j) if j > 0 => {
+                rest = &rb[j + 2..];
+            }
+            _ => {
+                rest = &rb[1..];
+            }
+        }
+    }
+    if rest.len() >= seg_min {
+        scan_segment_bytes(
+            rest, path, names, all_triggered, has_non_ascii_names, min_len, finders, text, &mut found, &mut rule_hit,
+        )?;
+    }
+    if !has_code && after.len() > main.len() {
+        has_code = finders.code.find(&after[main.len()..]).is_some();
+    }
+    let rule_res = if rule_hit {
+        let main_s = std::str::from_utf8(main).map_err(|e| format!("{path}: {e}"))?;
+        reader_text_into(main_s, text);
+        rule(text)
+    } else {
+        None
+    };
+    found.sort();
+    found.dedup();
+    Ok(Findings {
+        code: has_code,
+        rule: rule_res,
+        names: found,
+    })
 }
 
 #[allow(clippy::too_many_arguments)]

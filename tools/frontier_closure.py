@@ -235,9 +235,12 @@ def export_closure_data(content: Content, out_dir: Path, *,
                     nid = id(native)
                     raw_bufs = raw_buf_cache.get(nid)
                     if raw_bufs is None:
-                        raw_bufs = raw_buf_cache[nid] = native.raw_buffers()
+                        raw_bufs = raw_buf_cache[nid] = (
+                            native.raw_buffers(),
+                            (native.n_long, native.long_clauses_bytes()) if long_clauses is None else long_clauses,
+                        )
                     seen[key] = len(programs)
-                    programs.append((o.id, o.arity, fset_to_mask(result), True, (n_lits, long_clauses, raw_bufs)))
+                    programs.append((o.id, o.arity, fset_to_mask(result), True, (n_lits, raw_bufs[1], raw_bufs[0])))
                 else:
                     raw_prog = ev._program_raw(o.id, key)
                     if raw_prog is not None:
@@ -264,7 +267,13 @@ def export_closure_data(content: Content, out_dir: Path, *,
         for _op_id, arity, res_cm, is_raw, prog in programs:
             if is_raw:
                 n_lits, long_clauses, (lit_b, cl_b, uc_b, us_b, uw_b, bc_b, sc_b, wc_b) = prog
-                n_long = len(long_clauses)
+                is_prepacked_long = (
+                    type(long_clauses) is tuple
+                    and len(long_clauses) == 2
+                    and type(long_clauses[0]) is int
+                    and type(long_clauses[1]) is bytes
+                )
+                n_long = long_clauses[0] if is_prepacked_long else len(long_clauses)
                 n_lit_words = (n_lits + 63) // 64
                 n_clause_words = max(1, (n_long + 63) // 64)
                 max_lw = max(max_lw, n_lit_words)
@@ -287,11 +296,14 @@ def export_closure_data(content: Content, out_dir: Path, *,
                     f.write(bc_b)
                     f.write(bytes(clause_bytes * n_lits))
                     f.write(bytes(clause_bytes * n_lits))
-                lb_key = (id(long_clauses), lit_bytes)
-                lb = long_bytes_cache.get(lb_key)
-                if lb is None:
-                    lb = long_bytes_cache[lb_key] = b"".join([x.to_bytes(lit_bytes, "little") for x in long_clauses])
-                f.write(lb)
+                if is_prepacked_long:
+                    f.write(long_clauses[1])
+                else:
+                    lb_key = (id(long_clauses), lit_bytes)
+                    lb = long_bytes_cache.get(lb_key)
+                    if lb is None:
+                        lb = long_bytes_cache[lb_key] = b"".join([x.to_bytes(lit_bytes, "little") for x in long_clauses])
+                    f.write(lb)
             else:
                 (
                     unit_closed, unit_sat, unit_wake,

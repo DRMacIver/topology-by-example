@@ -3912,6 +3912,20 @@ impl PyFrontierProgram {
             .map(|out| pyo3::types::PyBytes::new(py, &out))
     }
 
+    #[getter]
+    fn n_long(&self) -> usize {
+        self.inner.n_long
+    }
+
+    /// Raw little-endian bytes of all long-clause bitsets (`n_long * lw * 8` bytes).
+    fn long_clauses_bytes<'py>(&self, py: Python<'py>) -> Bound<'py, pyo3::types::PyBytes> {
+        let mut out = Vec::with_capacity(self.inner.long_clauses.len() * 8);
+        for &w in &self.inner.long_clauses {
+            out.extend_from_slice(&w.to_le_bytes());
+        }
+        pyo3::types::PyBytes::new(py, &out)
+    }
+
     /// Export raw little-endian closure byte buffers for `export_closure_data`.
     fn raw_buffers<'py>(
         &self,
@@ -4469,4 +4483,337 @@ impl PyBitsetFrontier {
         self.slot_bits.push(set_bits);
         (slot, retired)
     }
+}
+
+#[derive(serde::Deserialize)]
+struct RawCatProblem {
+    id: String,
+    rank: i64,
+    title: String,
+    domain: String,
+    #[serde(default)]
+    domain_label: Option<String>,
+    #[serde(default)]
+    wave: Option<String>,
+    #[serde(default)]
+    provenance: Option<String>,
+    #[serde(default)]
+    logical_type: Option<String>,
+    importance_score: i64,
+    #[serde(default)]
+    tier: Option<String>,
+    #[serde(default)]
+    statement_prose: Option<String>,
+    #[serde(default)]
+    standing_assumptions: Option<Vec<String>>,
+    #[serde(default)]
+    origin_authors: Option<Vec<String>>,
+    #[serde(default)]
+    source_id: Option<String>,
+    #[serde(default)]
+    locator: Option<String>,
+    #[serde(default)]
+    axioms_or_forcing_note: Option<String>,
+    #[serde(default)]
+    status_notes: Option<String>,
+    lean_name: String,
+    lean_module: String,
+    lean_file: String,
+    lean_line: i64,
+    #[serde(default)]
+    literature_search: Option<String>,
+    #[serde(default)]
+    follow_up_to: Option<String>,
+    #[serde(default)]
+    difficulty: Option<String>,
+    #[serde(default)]
+    difficulty_reason: Option<String>,
+    #[serde(default)]
+    bounty: Option<i64>,
+    #[serde(default)]
+    model_question: Option<String>,
+}
+
+#[derive(serde::Deserialize)]
+struct RawCatalogueDoc {
+    #[serde(default)]
+    legacy_points: rustc_hash::FxHashMap<String, i64>,
+    #[serde(default)]
+    problems: Vec<RawCatProblem>,
+    #[serde(default)]
+    coverage_ledger: Option<serde_json::Value>,
+    #[serde(default)]
+    total_new_definitions: Option<i64>,
+    #[serde(default)]
+    total_modules: Option<i64>,
+    #[serde(default)]
+    generated: Option<String>,
+}
+
+/// Fast Rust parser for `notes/open-problems-survey/catalogue.json`.
+/// Returns `None` on any unexpected/invalid structure so Python's reference validator produces
+/// the exact error message.
+#[pyfunction]
+pub fn parse_catalogue_json_bytes<'py>(
+    py: Python<'py>,
+    content: &[u8],
+) -> PyResult<Option<Py<PyAny>>> {
+    use pyo3::types::{PyDict, PyList, PyString, PyTuple};
+
+    let parsed: Option<(RawCatalogueDoc, String)> = py.detach(|| {
+        let doc: RawCatalogueDoc = serde_json::from_slice(content).ok()?;
+        for &n in doc.legacy_points.values() {
+            if !(55..=99).contains(&n) {
+                return None;
+            }
+        }
+        let mut seen_ids = rustc_hash::FxHashSet::with_capacity_and_hasher(doc.problems.len(), Default::default());
+        for p in &doc.problems {
+            let pid = p.id.trim();
+            if !seen_ids.insert(pid) {
+                return None;
+            }
+            if let Some(mq) = p.model_question.as_deref() {
+                let mqt = mq.trim();
+                if !mqt.is_empty() && mqt != "consistent" && mqt != "consistent_not" {
+                    return None;
+                }
+            }
+            let level = p.difficulty.as_deref().unwrap_or("unknown");
+            if !matches!(level, "D1" | "D2" | "D3" | "D4" | "D5" | "unknown") {
+                return None;
+            }
+            let reason_s = p.difficulty_reason.as_deref().unwrap_or("").trim();
+            let notes_s = p.status_notes.as_deref().unwrap_or("").trim();
+            if level != "unknown" && reason_s.is_empty() && notes_s.is_empty() {
+                return None;
+            }
+        }
+        let ledger_json = match &doc.coverage_ledger {
+            Some(v) if !v.is_null() => serde_json::to_string(v).ok()?,
+            _ => "[]".to_string(),
+        };
+        Some((doc, ledger_json))
+    });
+
+    let Some((doc, ledger_json)) = parsed else {
+        return Ok(None);
+    };
+
+    let legacy_dict = PyDict::new(py);
+    for (k, v) in &doc.legacy_points {
+        legacy_dict.set_item(k, *v)?;
+    }
+
+    let empty_str = PyString::intern(py, "").unbind();
+    let empty_tup = PyTuple::empty(py).unbind();
+    let mut interned: rustc_hash::FxHashMap<String, Py<PyString>> = rustc_hash::FxHashMap::default();
+    let intern = |py: Python<'py>, map: &mut rustc_hash::FxHashMap<String, Py<PyString>>, s: &str| -> Py<PyString> {
+        if s.is_empty() {
+            return empty_str.clone_ref(py);
+        }
+        if let Some(hit) = map.get(s) {
+            return hit.clone_ref(py);
+        }
+        let ps = PyString::new(py, s).unbind();
+        if map.len() < 4096 {
+            map.insert(s.to_owned(), ps.clone_ref(py));
+        }
+        ps
+    };
+    let str_or_empty = |py: Python<'py>, s: &str| -> Py<PyAny> {
+        if s.is_empty() {
+            empty_str.clone_ref(py).into_any()
+        } else {
+            PyString::new(py, s).into_any().unbind()
+        }
+    };
+    let mut tuple_cache: rustc_hash::FxHashMap<Vec<String>, Py<PyTuple>> = rustc_hash::FxHashMap::default();
+    let str_tuple = |py: Python<'py>,
+                     tmap: &mut rustc_hash::FxHashMap<Vec<String>, Py<PyTuple>>,
+                     imap: &mut rustc_hash::FxHashMap<String, Py<PyString>>,
+                     opt: &Option<Vec<String>>|
+     -> PyResult<Py<PyAny>> {
+        let Some(xs) = opt else {
+            return Ok(empty_tup.clone_ref(py).into_any());
+        };
+        if xs.is_empty() {
+            return Ok(empty_tup.clone_ref(py).into_any());
+        }
+        if let Some(hit) = tmap.get(xs) {
+            return Ok(hit.clone_ref(py).into_any());
+        }
+        let tptr = unsafe { pyo3::ffi::PyTuple_New(xs.len() as pyo3::ffi::Py_ssize_t) };
+        if tptr.is_null() {
+            return Err(PyErr::fetch(py));
+        }
+        for (i, s) in xs.iter().enumerate() {
+            let elem = intern(py, imap, s).into_any();
+            unsafe { pyo3::ffi::PyTuple_SET_ITEM(tptr, i as pyo3::ffi::Py_ssize_t, elem.into_ptr()) };
+        }
+        let tup: Py<PyTuple> = unsafe { Bound::from_owned_ptr(py, tptr).cast_into_unchecked().unbind() };
+        if tmap.len() < 4096 {
+            tmap.insert(xs.clone(), tup.clone_ref(py));
+        }
+        Ok(tup.into_any())
+    };
+
+    let n = doc.problems.len();
+    let plist_ptr = unsafe { pyo3::ffi::PyList_New(n as pyo3::ffi::Py_ssize_t) };
+    if plist_ptr.is_null() {
+        return Err(PyErr::fetch(py));
+    }
+    let plist: Bound<'py, PyList> = unsafe { Bound::from_owned_ptr(py, plist_ptr).cast_into_unchecked() };
+
+    for (idx, p) in doc.problems.iter().enumerate() {
+        let pid = p.id.trim();
+        let slug = pid.to_lowercase();
+        let dom = p.domain.trim();
+        let dom_label = match p.domain_label.as_deref().map(str::trim) {
+            Some(s) if !s.is_empty() => s,
+            _ => dom,
+        };
+        let wave = p.wave.as_deref().map(str::trim).unwrap_or("");
+        let prov = match p.provenance.as_deref().map(str::trim) {
+            Some(s) if !s.is_empty() => s,
+            _ => "literature",
+        };
+        let ltype = match p.logical_type.as_deref().map(str::trim) {
+            Some(s) if !s.is_empty() => s,
+            _ => "Type A (ZFC)",
+        };
+        let tier = match p.tier.as_deref().map(str::trim) {
+            Some(s) if !s.is_empty() => s,
+            _ => "B",
+        };
+        let level = p.difficulty.as_deref().unwrap_or("unknown");
+        let reason_s = p.difficulty_reason.as_deref().map(str::trim).unwrap_or("");
+        let notes_s = p.status_notes.as_deref().map(str::trim).unwrap_or("");
+        let mq = p.model_question.as_deref().map(str::trim).unwrap_or("");
+        let sa = str_tuple(py, &mut tuple_cache, &mut interned, &p.standing_assumptions)?;
+        let oa = str_tuple(py, &mut tuple_cache, &mut interned, &p.origin_authors)?;
+        let bounty_py: Py<PyAny> = match p.bounty {
+            Some(b) => b.into_pyobject(py)?.into_any().unbind(),
+            None => py.None(),
+        };
+
+        let elems: [Py<PyAny>; 28] = [
+            PyString::new(py, pid).into_any().unbind(),
+            p.rank.into_pyobject(py)?.into_any().unbind(),
+            PyString::new(py, &slug).into_any().unbind(),
+            str_or_empty(py, p.title.trim()),
+            intern(py, &mut interned, dom).into_any(),
+            intern(py, &mut interned, dom_label).into_any(),
+            intern(py, &mut interned, wave).into_any(),
+            intern(py, &mut interned, prov).into_any(),
+            intern(py, &mut interned, ltype).into_any(),
+            p.importance_score.into_pyobject(py)?.into_any().unbind(),
+            intern(py, &mut interned, tier).into_any(),
+            str_or_empty(py, p.statement_prose.as_deref().map(str::trim).unwrap_or("")),
+            sa,
+            oa,
+            intern(py, &mut interned, p.source_id.as_deref().map(str::trim).unwrap_or("")).into_any(),
+            str_or_empty(py, p.locator.as_deref().map(str::trim).unwrap_or("")),
+            str_or_empty(py, p.axioms_or_forcing_note.as_deref().map(str::trim).unwrap_or("")),
+            str_or_empty(py, notes_s),
+            str_or_empty(py, p.lean_name.trim()),
+            intern(py, &mut interned, p.lean_module.trim()).into_any(),
+            intern(py, &mut interned, p.lean_file.trim()).into_any(),
+            p.lean_line.into_pyobject(py)?.into_any().unbind(),
+            str_or_empty(py, p.literature_search.as_deref().map(str::trim).unwrap_or("")),
+            str_or_empty(py, p.follow_up_to.as_deref().map(str::trim).unwrap_or("")),
+            intern(py, &mut interned, level).into_any(),
+            str_or_empty(py, reason_s),
+            bounty_py,
+            intern(py, &mut interned, mq).into_any(),
+        ];
+        let tptr = unsafe { pyo3::ffi::PyTuple_New(28) };
+        if tptr.is_null() {
+            return Err(PyErr::fetch(py));
+        }
+        unsafe {
+            for (ei, elem) in elems.into_iter().enumerate() {
+                pyo3::ffi::PyTuple_SET_ITEM(tptr, ei as pyo3::ffi::Py_ssize_t, elem.into_ptr());
+            }
+            pyo3::ffi::PyList_SET_ITEM(plist_ptr, idx as pyo3::ffi::Py_ssize_t, tptr);
+        }
+    }
+
+    let out = (
+        legacy_dict,
+        ledger_json,
+        doc.total_new_definitions.unwrap_or(0),
+        doc.total_modules.unwrap_or(0),
+        doc.generated.unwrap_or_default(),
+        plist,
+    )
+        .into_pyobject(py)?
+        .into_any()
+        .unbind();
+    Ok(Some(out))
+}
+
+fn parse_lean_def_bodies_text(src: &str) -> Vec<(String, String)> {
+    let mut out = Vec::new();
+    let lines: Vec<&str> = src.split('\n').collect();
+    let n = lines.len();
+    let mut i = 0usize;
+    while i < n {
+        let line = lines[i];
+        if let Some(rest) = line.strip_prefix("def ") {
+            let name_len = rest
+                .char_indices()
+                .take_while(|&(_, c)| c.is_alphanumeric() || c == '_')
+                .last()
+                .map_or(0, |(idx, c)| idx + c.len_utf8());
+            if name_len > 0 {
+                let after_name = &rest[name_len..];
+                if let Some(first_body) = after_name.strip_prefix(" : Prop :=") {
+                    let name = &rest[..name_len];
+                    let mut body = String::with_capacity(first_body.len() + 64);
+                    for tok in first_body.split_whitespace() {
+                        if !body.is_empty() {
+                            body.push(' ');
+                        }
+                        body.push_str(tok);
+                    }
+                    let mut j = i + 1;
+                    while j < n {
+                        let nl = lines[j];
+                        if nl.chars().all(|c| c.is_whitespace()) {
+                            break;
+                        }
+                        for tok in nl.split_whitespace() {
+                            if !body.is_empty() {
+                                body.push(' ');
+                            }
+                            body.push_str(tok);
+                        }
+                        j += 1;
+                    }
+                    out.push((name.to_owned(), body));
+                    i = j;
+                    continue;
+                }
+            }
+        }
+        i += 1;
+    }
+    out
+}
+
+/// Parallel extractor for `^def (\w+) : Prop := ...` compacted bodies across Lean files
+/// (matching `reconstruction._parse_bodies`).
+#[pyfunction]
+pub fn parse_lean_def_bodies(
+    py: Python<'_>,
+    paths: Vec<String>,
+) -> PyResult<Vec<Vec<(String, String)>>> {
+    py.detach(|| {
+        tbe_kernels::par::try_map_indexed(&paths, 0, 2, |p| -> Result<Vec<(String, String)>, String> {
+            let text = std::fs::read_to_string(p).map_err(|e| format!("{p}: {e}"))?;
+            Ok(parse_lean_def_bodies_text(&text))
+        })
+    })
+    .map_err(pyo3::exceptions::PyOSError::new_err)
 }

@@ -787,13 +787,19 @@ impl UnitPropagator {
                             self.prepare_edge_checks(offset, ambient, targets)
                         {
                             let mark = self.trail.len();
+                            let mut sub = if each.len() >= 1000 {
+                                Some(self.compact_at_mark())
+                            } else {
+                                None
+                            };
+                            let w = sub.as_mut().unwrap_or(self);
                             for assumptions in each {
-                                if self.assume(assumptions) {
-                                    if let Some(bits) = self.read_edge_u64(&amb_checks, &tgt_vars) {
+                                if w.assume(assumptions) {
+                                    if let Some(bits) = w.read_edge_u64(&amb_checks, &tgt_vars) {
                                         found.insert(bits);
                                     }
                                 }
-                                self.undo_to(mark);
+                                w.undo_to(mark);
                             }
                         }
                     }

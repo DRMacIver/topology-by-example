@@ -3862,6 +3862,14 @@ pub fn evaluate_query(
             changed_spaces: HashSet<usize>,
         }
 
+        let query_ops_inert = query_ops.iter().all(|op| {
+            !kb.kb.transfers.iter().any(|t| t.operator == *op)
+                && !kb
+                    .kb
+                    .spaces
+                    .iter()
+                    .any(|s| s.construction.as_ref().is_some_and(|c| c.operator == *op))
+        });
         let mut jobs: Vec<SweepJob> = Vec::new();
         for (extra_lits, ext_closed, large_cardinal) in candidate_extensions(
             kb,
@@ -3953,7 +3961,7 @@ pub fn evaluate_query(
                 && new_pos_th
                 && pos_has_exists
                 && only_imps_changed
-                && query_ops.is_empty()
+                && query_ops_inert
                 && !pos_has_fam
             {
                 let mut allowed = unseen_pos_sp;
@@ -3987,7 +3995,7 @@ pub fn evaluate_query(
                 && new_neg_th
                 && neg_has_exists
                 && only_imps_changed
-                && query_ops.is_empty()
+                && query_ops_inert
                 && !neg_has_fam
             {
                 let mut allowed = unseen_neg_sp;

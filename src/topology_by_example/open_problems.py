@@ -26,10 +26,12 @@ from .yaml_load import safe_load_yaml
 
 try:
     from ._query import load_solutions_dir as _LOAD_SOLUTIONS_DIR
+    from ._query import parse_catalogue_json_bytes as _PARSE_CATALOGUE_JSON_BYTES
     from ._query import read_yaml_dir as _READ_YAML_DIR
     from ._query import stat_fingerprint as _NATIVE_STAT_FP
 except ImportError:
     _LOAD_SOLUTIONS_DIR = None
+    _PARSE_CATALOGUE_JSON_BYTES = None
     _READ_YAML_DIR = None
     _NATIVE_STAT_FP = None
 
@@ -1200,7 +1202,9 @@ def load_open_problems_catalogue(
     stat = _stat_key(catalogue_path)
     known = _CATALOGUE_FILES.get(stat[0]) if stat is not None else None
     content: bytes | None = None
-    if stat is not None and known is not None and known[0] == stat and known[1] in _PARSED_CATALOGUES:
+    if stat is not None and known is not None and known[0] == stat and (
+        known[1] in _PARSED_CATALOGUES or known[1] in _PARSED_CATALOGUES_FAST
+    ):
         digest = known[1]
     else:
         content = catalogue_path.read_bytes()
@@ -1217,14 +1221,28 @@ def load_open_problems_catalogue(
     if kept is not None:
         _CATALOGUES[key] = kept  # LRU touch
     else:
-        data = _PARSED_CATALOGUES.pop(digest, None)
-        if data is not None:
-            _PARSED_CATALOGUES[digest] = data  # LRU touch
+        fast = _PARSED_CATALOGUES_FAST.pop(digest, None)
+        if fast is not None:
+            _PARSED_CATALOGUES_FAST[digest] = fast
+            kept = _build_catalogue_fast(fast, solutions_list, bonuses, sources)
         else:
-            if content is None:
-                content = catalogue_path.read_bytes()
-            data = _parsed_catalogue(content, digest)
-        kept = _build_catalogue(data, solutions_list, bonuses, sources)
+            data = _PARSED_CATALOGUES.pop(digest, None)
+            if data is not None:
+                _PARSED_CATALOGUES[digest] = data  # LRU touch
+                kept = _build_catalogue(data, solutions_list, bonuses, sources)
+            else:
+                if content is None:
+                    content = catalogue_path.read_bytes()
+                if _PARSE_CATALOGUE_JSON_BYTES is not None:
+                    fast = _PARSE_CATALOGUE_JSON_BYTES(content)
+                if fast is not None:
+                    if len(_PARSED_CATALOGUES_FAST) >= 16:
+                        del _PARSED_CATALOGUES_FAST[next(iter(_PARSED_CATALOGUES_FAST))]
+                    _PARSED_CATALOGUES_FAST[digest] = fast
+                    kept = _build_catalogue_fast(fast, solutions_list, bonuses, sources)
+                else:
+                    data = _parsed_catalogue(content, digest)
+                    kept = _build_catalogue(data, solutions_list, bonuses, sources)
         if len(_CATALOGUES) >= 32:
             del _CATALOGUES[next(iter(_CATALOGUES))]
         _CATALOGUES[key] = kept
@@ -1258,6 +1276,8 @@ def _own_copy(catalogue: OpenProblemsCatalogue) -> OpenProblemsCatalogue:
 #: The parsed JSON of the last few catalogue files read, by a digest of their bytes (the real
 #: one is 17 MB, and one process reads it many times).
 _PARSED_CATALOGUES: dict[bytes, Any] = {}
+#: Fast Rust-parsed catalogue tuples keyed by file digest.
+_PARSED_CATALOGUES_FAST: dict[bytes, Any] = {}
 
 
 def _parsed_catalogue(content: bytes, digest: bytes | None = None) -> Any:
@@ -1305,6 +1325,155 @@ def read_catalogue_json_digest(catalogue_path: Path = DEFAULT_CATALOGUE_PATH) ->
     return _parsed_catalogue(content, digest), digest
 
 
+def _build_catalogue_fast(
+    fast: tuple[Any, ...],
+    solutions_list: list[SolutionRecord],
+    bonuses: list[BonusEvent],
+    sources: dict[str, SourceCitation],
+) -> OpenProblemsCatalogue:
+    """Fast builder from Rust-parsed catalogue tuples (identical validation and output to `_build_catalogue`)."""
+    legacy, ledger_json, total_new_definitions, total_modules, generated, raw_tuples = fast
+    if bonuses:
+        resolved = _resolve_contributor_names([*solutions_list, *bonuses])
+        bonuses = resolved[len(solutions_list):]
+    awards_by_id: dict[str, list[SolutionRecord]] = collections.defaultdict(list)
+    for sol in solutions_list:
+        awards_by_id[sol.problem_id].append(sol)
+    raw_ids = {t[0] for t in raw_tuples}
+    model_questions = {t[0]: t[27] for t in raw_tuples if t[27]}
+    if unknown_sols := sorted(set(awards_by_id) - raw_ids):
+        raise ValueError(f"solutions ledger references unknown problem_id(s): {', '.join(unknown_sols)}")
+    if unknown_awards := sorted(set(legacy) - raw_ids):
+        raise ValueError(f"legacy_points references unknown problem IDs {unknown_awards}")
+    for b in bonuses:
+        if unknown := sorted(set(b.problem_ids) - raw_ids):
+            raise ValueError(f"bonus {b.id} references unknown problem IDs {unknown}")
+    errors: list[str] = []
+    own_state: dict[str, str] = {}
+    edges: dict[str, tuple[str, bool]] = {}
+    for pid, awards in awards_by_id.items():
+        mq = model_questions.get(pid, "")
+        errors += validate_awards(pid, awards, mq)
+        own_state[pid] = derive_state(awards, mq)
+        frozen = legacy.get(pid)
+        unpinned = [a for a in awards if a.points is None and not a.points_waived]
+        for sol in awards:
+            if frozen is not None and sol.points is not None and not sol.points_waived and sol.points != frozen:
+                errors.append(
+                    f"{pid}: pinned points {sol.points} differ from the frozen legacy award {frozen}"
+                )
+        floating = len(awards) == 1 and not awards[0].is_half and not awards[0].is_equivalence
+        if unpinned and (frozen is None or len(awards) > 1) and not floating:
+            errors.append(
+                f"{pid}: solution record must pin its award (`points: N`, the problem's "
+                "rating when solved) or set `points_waived: true`"
+            )
+        for sol in awards:
+            if sol.is_equivalence:
+                if sol.equivalent_to not in raw_ids:
+                    errors.append(f"{pid}: equivalent_to names unknown problem {sol.equivalent_to!r}")
+                elif sol.equivalent_to in model_questions:
+                    errors.append(f"{pid}: equivalent_to names the model question {sol.equivalent_to}, "
+                                  "which no problem can be merged into")
+                else:
+                    edges[pid] = (sol.equivalent_to, sol.negated)
+    survivors: dict[str, tuple[str, bool]] = {}
+    for start in edges:
+        seen = [start]
+        cur, parity = start, False
+        while cur in edges and own_state.get(cur) == "merged":
+            cur, neg = edges[cur]
+            parity ^= neg
+            if cur in seen:
+                errors.append(f"{start}: equivalence awards form a cycle ({' -> '.join(seen + [cur])})")
+                break
+            seen.append(cur)
+        else:
+            survivors[start] = (cur, parity)
+    if errors:
+        raise ValueError("invalid open-problem awards:\n" + "\n".join(errors))
+
+    entries: list[OpenProblemEntry] = []
+    by_id: dict[str, OpenProblemEntry] = {}
+    by_slug: dict[str, OpenProblemEntry] = {}
+    domain_buckets: dict[str, list[OpenProblemEntry]] = collections.defaultdict(list)
+    domain_labels: dict[str, str] = {}
+    own_state_get = own_state.get
+    awards_get = awards_by_id.get
+    legacy_get = legacy.get
+    ope = OpenProblemEntry
+
+    for (
+        pid, rank, slug, title, dom, dom_label, wave, prov, ltype, imp_score, tier, prose,
+        sa, oa, src_id, loc, ax_note, notes_s, ln, lm, lf, ll, lit, fu, level, reason_s, bounty_ov, mq,
+    ) in raw_tuples:
+        domain_labels[dom] = dom_label
+        state = own_state_get(pid, "open")
+        aw = awards_get(pid)
+        awards_tup = tuple(aw) if aw else ()
+        if state == "merged":
+            survivor, parity = survivors[pid]
+            surv_awards = awards_get(survivor, ())
+            entry = ope(
+                pid, rank, slug, title, dom, dom_label, wave, prov, ltype, imp_score, tier, prose,
+                sa, oa, src_id, loc, ax_note, notes_s, ln, lm, lf, ll, fu, lit,
+                awards_tup, level, reason_s, bounty_ov, legacy_get(pid), state, mq,
+                edges[pid][0], survivor, parity, own_state_get(survivor, "open"),
+                tuple(_flip(a.side, parity) for a in surv_awards if not a.is_equivalence),
+            )
+        else:
+            entry = ope(
+                pid, rank, slug, title, dom, dom_label, wave, prov, ltype, imp_score, tier, prose,
+                sa, oa, src_id, loc, ax_note, notes_s, ln, lm, lf, ll, fu, lit,
+                awards_tup, level, reason_s, bounty_ov, legacy_get(pid), state, mq,
+            )
+        entries.append(entry)
+        by_id[pid] = entry
+        by_slug[slug] = entry
+        domain_buckets[dom].append(entry)
+
+    for entry in entries:
+        if entry.is_half_solved and entry.rating <= entry.paid:
+            errors.append(
+                f"{entry.id}: half solved with {entry.paid} points already paid, but its current "
+                f"rating is {entry.rating}; rate it above {entry.paid} so the remainder stays positive"
+            )
+    if errors:
+        raise ValueError("invalid open-problem awards:\n" + "\n".join(errors))
+
+    follow_up_buckets: dict[str, list[OpenProblemEntry]] = collections.defaultdict(list)
+    for entry in entries:
+        if entry.follow_up_to:
+            if entry.follow_up_to == entry.id:
+                raise ValueError(f"problem {entry.id} cannot set follow_up_to to itself")
+            if entry.follow_up_to not in by_id:
+                raise ValueError(
+                    f"problem {entry.id} references unknown follow_up_to problem_id {entry.follow_up_to!r}"
+                )
+            follow_up_buckets[entry.follow_up_to].append(entry)
+    follow_ups_by_id = {
+        pid: tuple(sorted(children, key=lambda e: (e.rank, e.id)))
+        for pid, children in follow_up_buckets.items()
+    }
+    by_domain = {d: tuple(lst) for d, lst in domain_buckets.items()}
+    return OpenProblemsCatalogue(
+        problems=tuple(entries),
+        by_id=by_id,
+        index_by_id={e.id: i for i, e in enumerate(entries)},
+        by_slug=by_slug,
+        by_domain=by_domain,
+        domain_labels=domain_labels,
+        solutions=tuple(solutions_list),
+        sources=sources,
+        coverage_ledger=tuple(json.loads(ledger_json)),
+        total_new_definitions=int(total_new_definitions),
+        total_modules=int(total_modules),
+        generated=generated,
+        follow_ups_by_id=follow_ups_by_id,
+        bonuses=tuple(bonuses),
+    )
+
+
 def _build_catalogue(
     data: Any,
     solutions_list: list[SolutionRecord],
@@ -1316,8 +1485,9 @@ def _build_catalogue(
     if not isinstance(legacy, dict) or any(type(n) is not int or not 55 <= n <= 99 for n in legacy.values()):
         raise ValueError("legacy_points must map problem IDs to original scores from 55 to 99")
     # Handle-only bonus credits resolve against the names used on awards too.
-    resolved = _resolve_contributor_names([*solutions_list, *bonuses])
-    bonuses = resolved[len(solutions_list):]
+    if bonuses:
+        resolved = _resolve_contributor_names([*solutions_list, *bonuses])
+        bonuses = resolved[len(solutions_list):]
     awards_by_id: dict[str, list[SolutionRecord]] = collections.defaultdict(list)
     for sol in solutions_list:
         awards_by_id[sol.problem_id].append(sol)

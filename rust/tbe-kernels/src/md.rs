@@ -782,15 +782,30 @@ fn push_para<'a>(out: &mut Vec<Block<'a>>, block: &'a str) {
     }
 }
 
-/// A line starting with `[ ]{0,3}[...]:` (a reference definition).
+/// A line that could start a Python-Markdown reference definition
+/// (`^[ ]{0,3}\[([^\[\]]*)\]:[ ]*(?:\n[ ]*)?([^\s]+)[ ]*(?:\n[ ]*)?((["'])(.*)\4[ ]*|\((.*)\)[ ]*)?$`).
 fn has_reference_colon(src: &str) -> bool {
     for line in src.split('\n') {
         let trimmed = line.trim_start_matches(' ');
         if line.len() - trimmed.len() <= 3 && trimmed.starts_with('[') {
             if let Some(close) = trimmed[1..].find(']') {
                 let after = trimmed[1 + close + 1..].trim_start_matches(' ');
-                if after.starts_with(':') {
-                    return true;
+                if let Some(rest) = after.strip_prefix(':') {
+                    // Python-Markdown only accepts `[id]: url` with optional `"title"`, `'title'`,
+                    // or `(title)`. Ordinary prose `[ref, p. 52]: if a space ...` has a second
+                    // unquoted non-parenthesized word on the same line and never matches.
+                    let rest = rest.trim_start_matches(' ');
+                    if rest.is_empty() {
+                        return true;
+                    }
+                    let after_url = rest
+                        .trim_start_matches(|c: char| !c.is_ascii_whitespace())
+                        .trim_start_matches(' ');
+                    if after_url.is_empty()
+                        || matches!(after_url.as_bytes()[0], b'"' | b'\'' | b'(')
+                    {
+                        return true;
+                    }
                 }
             }
         }
@@ -895,6 +910,13 @@ mod tests {
             "<p><em>a</em> and <strong>b <code>c</code></strong></p>"
         );
         assert_eq!(convert("[a] x_y * z", 0).unwrap(), "<p>[a] x_y * z</p>");
+        assert_eq!(
+            convert("[ref, p. 52]: if a space is compact", 0).unwrap(),
+            "<p>[ref, p. 52]: if a space is compact</p>"
+        );
+        assert!(convert("[ref]: https://example.com", 0).is_none());
+        assert!(convert("[ref]: https://example.com \"title\"", 0).is_none());
+        assert!(convert("[ref]:\n  https://example.com", 0).is_none());
         assert!(convert("*a **b** c*", 0).is_none());
         assert!(convert("[a](b)", 0).is_none());
         assert_eq!(convert("- a\n- b `c`", 0).unwrap(), "<ul>\n<li>a</li>\n<li>b <code>c</code></li>\n</ul>");
