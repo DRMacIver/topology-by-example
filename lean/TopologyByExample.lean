@@ -1858,6 +1858,7 @@ public import TopologyByExample.Spaces.PseudoArc
 public import TopologyByExample.Spaces.PseudoArcNotPseudoContractible
 public import TopologyByExample.Spaces.PseudoArcSquares
 public import TopologyByExample.Spaces.PseudoRay
+public import TopologyByExample.Spaces.PseudoTelescope
 public import TopologyByExample.Spaces.Pseudocircle
 public import TopologyByExample.Spaces.PseudocircleAspherical
 public import TopologyByExample.Spaces.PsiSpaceFrechetGroup
@@ -2010,6 +2011,8 @@ public import TopologyByExample.Spaces.ScottRows
 public import TopologyByExample.Spaces.SectionIdeal
 public import TopologyByExample.Spaces.SeparableExtension.Algebra
 public import TopologyByExample.Spaces.SeparableExtension.Base
+public import TopologyByExample.Spaces.SeparableExtension.Homology
+public import TopologyByExample.Spaces.SeparableExtension.Local
 public import TopologyByExample.Spaces.SeparableLevelsConnected
 public import TopologyByExample.Spaces.SeparableRigidCW
 public import TopologyByExample.Spaces.SeqBridge
@@ -2136,6 +2139,7 @@ public import TopologyByExample.Spaces.SuslinProperties
 public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
 public import TopologyByExample.Spaces.T2TorsionNonCompactOpenSpace
+public import TopologyByExample.Spaces.TaggedRationalFan
 public import TopologyByExample.Spaces.TaggedTightSigma
 public import TopologyByExample.Spaces.TallFortRigid
 public import TopologyByExample.Spaces.TameDispersion
@@ -2823,6 +2827,7 @@ public import TopologyByExample.Theorems.PuncturedPlaneHomeomorphisms
 public import TopologyByExample.Theorems.PolishSpacesPlaneValues
 public import TopologyByExample.Theorems.PolishSpacesPseudoArcValues
 public import TopologyByExample.Theorems.PreconnectedCover
+public import TopologyByExample.Theorems.PrivateBaire
 public import TopologyByExample.Theorems.PrivateRay
 public import TopologyByExample.Theorems.ProductNonGroup
 public import TopologyByExample.Theorems.PseudoArcExtensionPower
