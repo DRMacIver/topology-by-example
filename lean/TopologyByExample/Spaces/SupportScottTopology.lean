@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.SupportScottCodes
+public import TopologyByExample.Spaces.SupportScottCodes
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.Bases
@@ -125,6 +125,11 @@ instance : CoherentSpace Point where
         mem_supp _⟩
 
 private def q (n : ℕ) : Point := ⟨atom (n + 1), trivial, by simp⟩
+
+instance : Nontrivial Point := ⟨q 0, q 1, fun h => by
+  have e := congrArg Subtype.val h
+  simp only [q, Tree.atom.injEq] at e
+  omega⟩
 
 private theorem q_limit (x : Point) : Tendsto q atTop (𝓝 x) :=
   tendsto_of_codes (zero_mem _) atom_limit

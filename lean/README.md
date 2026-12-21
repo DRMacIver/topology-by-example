@@ -65,6 +65,15 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
 
 ## Library architecture and major results
 
+### Scott spaces of trees
+
+* `Spaces.SupportScottTree` defines labels and nested supports.
+  `Spaces.SupportScottCodes` proves compactness for finite observations, and
+  `Spaces.SupportScottTopology` proves coherence and failure of well-filteredness.
+  `Spaces.SupportScott` identifies the topology as the Scott topology of a dcpo
+  and uses `Spaces.SupportScottProfiles` to vary compactness, second countability
+  and the Baire property independently.
+
 ### Compact tests and homeomorphism actions
 
 * `Theorems.FiniteLowerCore` relates the core compactness of a space to

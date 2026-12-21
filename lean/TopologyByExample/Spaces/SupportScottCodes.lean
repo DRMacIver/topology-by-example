@@ -5,7 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.SupportScottTree
+public import TopologyByExample.Spaces.SupportScottTree
 public import Mathlib.Order.Filter.Ultrafilter.Basic
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Basic.Finite.Prod

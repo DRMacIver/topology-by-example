@@ -173,7 +173,7 @@ theorem tag_batch {p : Tree} {z : ℕ → Tree} {i n : ℕ} (h : i < n) :
   simp [tag, h]
 
 /-- Positive atoms agree with zero on initial coordinates below their marker. -/
-theorem tag_atom {i n : ℕ} (h : i < n) : tag (atom (n+1)) i = tag (atom 0) i := by
+theorem tag_atom {i n : ℕ} (h : i < n) : tag (atom (n + 1)) i = tag (atom 0) i := by
   simp [tag, h.ne']
 
 

@@ -5,8 +5,8 @@ Authors: Deklan Webster
 -/
 module
 
-public import TopologyByExample.Wip.SupportScottTopology
-public import TopologyByExample.Wip.SupportScottProfiles
+public import TopologyByExample.Spaces.SupportScottTopology
+public import TopologyByExample.Spaces.SupportScottProfiles
 
 /-!
 # Coherent Scott dcpos which fail well-filteredness
