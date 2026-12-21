@@ -544,7 +544,8 @@ def test_window_exchanges(real_content):
     cylinder = "open-extension(stone-cech-extension-cylinder)"
     forest = "open-extension(tagged-ordinal-forest)"
     choices = [{"pseudoradial": split, "contains-beta-nat": forest}]
-    for p in ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4"):
+    diagonals = ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4")
+    for p in diagonals:
         choices.append({p: alpha, "contains-beta-nat": cylinder})
         choices.append({p: alpha, "pseudoradial": split if p in ("alpha-3", "alpha-4") else cylinder})
     proofs, extensions = [], []
@@ -579,9 +580,17 @@ def test_window_exchanges(real_content):
         assert tight["changes"]["countable-pi-character"] == "open-extension(tagged-tight-sigma)"
         union = set.union(set(), *seen)
         assert (left.keys() | right.keys()) - union == {"countable-tightness"}
+        twin = json.loads((path.parent / "twin30.json").read_text())
+        extra = {"semilocally-contractible": "twin-cones"}
+        assert twin["changes"] == triple["changes"] | extra
+        assert len(replay(engine, twin)) == 30
+        wide = union | left.keys()
+        near = set(twin["changes"]) | {"countable-dimensional"}
+        assert len(near) == 29
         for filename, projection, expected in (
             ("window37.json", union, 2_940_272_640),
-            ("tight38.json", union | left.keys(), 3_830_720_000),
+            ("tight38.json", wide, 4_256_366_592),
+            ("twin40.json", wide | {"strongly-choquet", "radial"}, 6_665_404_416),
         ):
             joint = json.loads((path.parent / "covers" / filename).read_text())
             axes = joint["axes"]
@@ -599,6 +608,23 @@ def test_window_exchanges(real_content):
             assert list(labels) == names
             assert rows[0] == "0" * len(axes) + "1"
             assert 4 * count_cnf({row[:-1] for row in rows}, 0) == expected
+            if projection == wide:
+                indices = [i for i, p in enumerate(laws) if p in near]
+                restricted = {"".join(row[i] for i in indices) for row in rows}
+                assert 4 * count_cnf(restricted, 0) == 15 * 2**27
+            if filename == "twin40.json":
+                pool = Pool(tuple(laws), rows, marked=True)
+                maxima, _ = pool.maxima(restarts=2, swaps=4)
+                # Independently check each coordinate set with both switches
+                # and a concrete recipe for its marker and every change.
+                tied = [dict(pool.build(ps).certificate(labels, marked=True), euler=True)
+                        for ps in maxima]
+                largest = {frozenset(axes) for axes in replay_many(engine, tied)}
+                assert len(largest) == len(tied) == 136
+                assert seen <= largest
+                assert all(len(ps) == 30 for ps in largest)
+                assert sum("countable-tightness" in ps for ps in largest) == 68
+                assert set.union(set(), *largest) == projection
         sides = {frozenset(axes) for axes in verified[len(proofs):]}
         assert len(sides) == 88 and all(len(axes) == 29 for axes in sides)
         assert len({s - {"weakly-lindelof", "meta-lindelof"} for s in sides}) == 44
