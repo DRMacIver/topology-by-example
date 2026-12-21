@@ -376,6 +376,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kernels::sieve_cube, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::compact_closure, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::scan_reference_index_files, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::check_reference_index_jsonl, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::compile_frontier_closure, m)?)?;
     m.add_class::<kernels::PyFrontierProgram>()?;
     m.add_class::<kernels::PySatSolver>()?;

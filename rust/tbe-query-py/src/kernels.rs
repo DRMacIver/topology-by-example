@@ -2730,6 +2730,264 @@ pub fn copy_files(py: Python<'_>, pairs: Vec<(String, String)>) -> PyResult<()> 
     .map_err(PyValueError::new_err)
 }
 
+/// Fast fork-safe parallel validation of `sources/*.items.jsonl` files for `tools/reference_index.py`.
+///
+/// `specs` is `[(sid, items_path, max_pages), ...]` in sorted file order.
+/// Returns `(errors, quote_checks)` where `quote_checks` is `[(where, quote), ...]` for the rare
+/// quotes that contain a potential sentence split so Python runs its exact `sentences(quote)` regex.
+#[pyfunction]
+pub fn check_reference_index_jsonl(
+    py: Python<'_>,
+    specs: Vec<(String, String, i64)>,
+    item_kinds: Vec<String>,
+    quote_words: usize,
+    summary_words: usize,
+) -> PyResult<(Vec<String>, Vec<(String, String)>)> {
+    py.detach(move || {
+        use rustc_hash::FxHashSet;
+        let kinds: FxHashSet<String> = item_kinds.into_iter().collect();
+
+        fn may_have_sentence_split(s: &str) -> bool {
+            let trimmed = s.trim();
+            if trimmed.is_empty() {
+                return false;
+            }
+            let bytes = trimmed.as_bytes();
+            for (i, &b) in bytes.iter().enumerate() {
+                if matches!(b, b'.' | b'!' | b'?') {
+                    let mut j = i + 1;
+                    while j < bytes.len() && matches!(bytes[j], b'"' | b'\'' | b')' | b']') {
+                        j += 1;
+                    }
+                    if j < bytes.len() && (bytes[j].is_ascii_whitespace() || bytes[j] >= 0x80) {
+                        return true;
+                    }
+                }
+            }
+            false
+        }
+
+        fn valid_iid(sid: &str, iid: &str) -> bool {
+            let Some(rest) = iid.strip_prefix(sid) else {
+                return false;
+            };
+            let Some(rest) = rest.strip_prefix(':') else {
+                return false;
+            };
+            let Some((a, b)) = rest.split_once(':') else {
+                return false;
+            };
+            !a.is_empty()
+                && !b.is_empty()
+                && a.bytes().all(|c| c.is_ascii_digit())
+                && b.bytes().all(|c| c.is_ascii_digit())
+        }
+
+        #[derive(Default)]
+        struct FileOut {
+            /// `(line_no, err_or_dup)`: `Ok(msg)` is a direct error; `Err((where, iid))` is an id registration
+            events: Vec<(usize, Result<String, (String, String)>)>,
+            quote_checks: Vec<(String, String)>,
+        }
+
+        let check_one = |(sid, path_str, pages): &(String, String, i64)| -> Result<FileOut, String> {
+            let text = std::fs::read_to_string(path_str)
+                .map_err(|e| format!("{path_str}: {e}"))?;
+            let fname = std::path::Path::new(path_str)
+                .file_name()
+                .and_then(|s| s.to_str())
+                .unwrap_or(path_str.as_str());
+            let mut out = FileOut::default();
+            for (idx0, line) in text.lines().enumerate() {
+                let n = idx0 + 1;
+                let where_s = format!("{fname}:{n}");
+                let val: serde_json::Value = match serde_json::from_str(line) {
+                    Ok(v) => v,
+                    Err(_) => {
+                        out.events.push((n, Ok(format!("{where_s}: invalid JSON"))));
+                        continue;
+                    }
+                };
+                let Some(obj) = val.as_object() else {
+                    out.events.push((n, Ok(format!("{where_s}: invalid JSON"))));
+                    continue;
+                };
+                let iid_str = match obj.get("id") {
+                    Some(serde_json::Value::String(s)) => s.as_str(),
+                    None => "",
+                    Some(_) => {
+                        out.events.push((n, Ok(format!("{where_s}: id must be {sid}:<pdf_page>:<n> and source_id {sid}"))));
+                        ""
+                    }
+                };
+                out.events.push((n, Err((where_s.clone(), iid_str.to_string()))));
+                let src_ok = obj
+                    .get("source_id")
+                    .and_then(serde_json::Value::as_str)
+                    .is_some_and(|s| s == sid.as_str());
+                if !valid_iid(sid, iid_str) || !src_ok {
+                    out.events.push((
+                        n,
+                        Ok(format!(
+                            "{where_s}: id must be {sid}:<pdf_page>:<n> and source_id {sid}"
+                        )),
+                    ));
+                }
+                let kind_ok = obj
+                    .get("kind")
+                    .and_then(serde_json::Value::as_str)
+                    .is_some_and(|k| kinds.contains(k));
+                if !kind_ok {
+                    let kind_repr = match obj.get("kind") {
+                        None | Some(serde_json::Value::Null) => "None".to_string(),
+                        Some(serde_json::Value::String(s)) => format!("'{s}'"),
+                        Some(other) => other.to_string(),
+                    };
+                    out.events
+                        .push((n, Ok(format!("{where_s}: invalid kind {kind_repr}"))));
+                }
+                let page_val = obj.get("pdf_page");
+                let page_ok = match page_val {
+                    Some(serde_json::Value::Number(num)) => {
+                        num.as_i64().is_some_and(|p| p >= 1 && p <= *pages)
+                    }
+                    _ => false,
+                };
+                if !page_ok {
+                    let page_repr = match page_val {
+                        None | Some(serde_json::Value::Null) => "None".to_string(),
+                        Some(serde_json::Value::String(s)) => format!("'{s}'"),
+                        Some(serde_json::Value::Bool(b)) => {
+                            if *b { "True" } else { "False" }.to_string()
+                        }
+                        Some(other) => other.to_string(),
+                    };
+                    out.events.push((
+                        n,
+                        Ok(format!("{where_s}: pdf_page {page_repr} outside 1-{pages}")),
+                    ));
+                }
+                match obj.get("quote") {
+                    None => {}
+                    Some(serde_json::Value::String(q)) => {
+                        if q.split_whitespace().count() > quote_words {
+                            out.events.push((
+                                n,
+                                Ok(format!(
+                                    "{where_s}: quote must be one sentence of at most {quote_words} words"
+                                )),
+                            ));
+                        } else if may_have_sentence_split(q) {
+                            out.quote_checks.push((where_s.clone(), q.clone()));
+                        }
+                    }
+                    Some(_) => {
+                        out.events.push((
+                            n,
+                            Ok(format!(
+                                "{where_s}: quote must be one sentence of at most {quote_words} words"
+                            )),
+                        ));
+                    }
+                }
+                let sum_ok = match obj.get("summary") {
+                    Some(serde_json::Value::String(s)) => {
+                        !s.trim().is_empty() && s.split_whitespace().count() <= summary_words
+                    }
+                    _ => false,
+                };
+                if !sum_ok {
+                    out.events.push((
+                        n,
+                        Ok(format!(
+                            "{where_s}: summary must be non-empty, at most {summary_words} words"
+                        )),
+                    ));
+                }
+            }
+            Ok(out)
+        };
+
+        let n = specs.len();
+        let threads = if n < 4 {
+            1
+        } else {
+            std::thread::available_parallelism()
+                .map_or(1, |k| k.get())
+                .min(4)
+                .min(n)
+        };
+        let per_file: Vec<FileOut> = if threads <= 1 {
+            let mut v = Vec::with_capacity(n);
+            for s in &specs {
+                v.push(check_one(s)?);
+            }
+            v
+        } else {
+            let next = std::sync::atomic::AtomicUsize::new(0);
+            let err: std::sync::Mutex<Option<String>> = std::sync::Mutex::new(None);
+            let mut results: Vec<Option<FileOut>> = (0..n).map(|_| None).collect();
+            let parts: Vec<Vec<(usize, FileOut)>> = std::thread::scope(|scope| {
+                let handles: Vec<_> = (0..threads)
+                    .map(|_| {
+                        scope.spawn(|| {
+                            let mut local = Vec::new();
+                            loop {
+                                if err.lock().unwrap().is_some() {
+                                    return local;
+                                }
+                                let i = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                                if i >= n {
+                                    return local;
+                                }
+                                match check_one(&specs[i]) {
+                                    Ok(fo) => local.push((i, fo)),
+                                    Err(e) => {
+                                        err.lock().unwrap().get_or_insert(e);
+                                        return local;
+                                    }
+                                }
+                            }
+                        })
+                    })
+                    .collect();
+                handles
+                    .into_iter()
+                    .map(|h| h.join().expect("refindex jsonl worker does not panic"))
+                    .collect()
+            });
+            if let Some(e) = err.into_inner().unwrap() {
+                return Err(e);
+            }
+            for chunk in parts {
+                for (i, fo) in chunk {
+                    results[i] = Some(fo);
+                }
+            }
+            results.into_iter().map(|o| o.unwrap()).collect()
+        };
+
+        let mut ids: FxHashSet<String> = FxHashSet::default();
+        let mut errors: Vec<String> = Vec::new();
+        let mut quote_checks: Vec<(String, String)> = Vec::new();
+        for fo in per_file {
+            for (_, ev) in fo.events {
+                match ev {
+                    Ok(msg) => errors.push(msg),
+                    Err((where_s, iid)) => {
+                        if !ids.insert(iid.clone()) {
+                            errors.push(format!("{where_s}: duplicate id {iid}"));
+                        }
+                    }
+                }
+            }
+            quote_checks.extend(fo.quote_checks);
+        }
+        Ok((errors, quote_checks))
+    })
+    .map_err(PyValueError::new_err)
+}
+
 /// Parallel extraction of `<ul class="facts-list">` links from built space HTML pages.
 #[pyfunction]
 pub fn site_facts_listed(py: Python<'_>, paths: Vec<String>) -> PyResult<Vec<Vec<String>>> {

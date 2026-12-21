@@ -91,6 +91,50 @@ pub enum QueryResult {
     },
 }
 
+type CompiledDeltaImp = (usize, Vec<(usize, bool)>, Option<(usize, bool)>);
+
+#[derive(Clone)]
+struct BaseForcedModel {
+    named_spaces: Vec<usize>,
+    space_bits: Vec<(Vec<u64>, Vec<u64>)>,
+}
+
+fn delta_imps_satisfied_by_forced(
+    bm: &BaseForcedModel,
+    delta_imps: &[CompiledDeltaImp],
+    changed_spaces: &HashSet<usize>,
+) -> bool {
+    if bm.named_spaces.iter().any(|si| changed_spaces.contains(si)) {
+        return false;
+    }
+    for (kt, kf) in &bm.space_bits {
+        for &(_, ref hyps, concl) in delta_imps {
+            let mut satisfied = false;
+            for &(pi, hv) in hyps {
+                let w = pi / 64;
+                let b = 1u64 << (pi % 64);
+                if (hv && (kf[w] & b) != 0) || (!hv && (kt[w] & b) != 0) {
+                    satisfied = true;
+                    break;
+                }
+            }
+            if !satisfied {
+                if let Some((pi, cv)) = concl {
+                    let w = pi / 64;
+                    let b = 1u64 << (pi % 64);
+                    if (cv && (kt[w] & b) != 0) || (!cv && (kf[w] & b) != 0) {
+                        satisfied = true;
+                    }
+                }
+            }
+            if !satisfied {
+                return false;
+            }
+        }
+    }
+    true
+}
+
 struct ProverState<'a> {
     kb: &'a KbIndex,
     budget: SearchBudget,
@@ -106,6 +150,16 @@ struct ProverState<'a> {
     /// Optional whitelist of named spaces (used in axiom-sweep regimes without new theorems
     /// so we never re-test ZFC spaces that already failed under the base axioms).
     allowed_named_spaces: Option<HashSet<String>>,
+    /// When set during base prove, records forced `(known_true, known_false)` bitsets for failed
+    /// context-free atomic checks so `only_imps_changed` sweep regimes can skip unaffected atoms.
+    record_forced: Option<&'a mut std::collections::HashMap<(Atom, bool), BaseForcedModel>>,
+    /// When set during an `only_imps_changed` sweep regime, skips context-free atoms whose base
+    /// forced bitsets already satisfy every delta implication.
+    delta_prune: Option<(
+        &'a std::collections::HashMap<(Atom, bool), BaseForcedModel>,
+        &'a [CompiledDeltaImp],
+        &'a HashSet<usize>,
+    )>,
 }
 
 impl<'a> ProverState<'a> {
@@ -119,11 +173,31 @@ impl<'a> ProverState<'a> {
             space_env_cache: std::collections::HashMap::new(),
             base_axiom_count: None,
             allowed_named_spaces: None,
+            record_forced: None,
+            delta_prune: None,
         }
     }
 
     fn with_allowed_spaces(mut self, allowed: HashSet<String>) -> Self {
         self.allowed_named_spaces = Some(allowed);
+        self
+    }
+
+    fn with_record_forced(
+        mut self,
+        sink: &'a mut std::collections::HashMap<(Atom, bool), BaseForcedModel>,
+    ) -> Self {
+        self.record_forced = Some(sink);
+        self
+    }
+
+    fn with_delta_prune(
+        mut self,
+        base_models: &'a std::collections::HashMap<(Atom, bool), BaseForcedModel>,
+        delta_imps: &'a [CompiledDeltaImp],
+        changed_spaces: &'a HashSet<usize>,
+    ) -> Self {
+        self.delta_prune = Some((base_models, delta_imps, changed_spaces));
         self
     }
 
@@ -996,14 +1070,44 @@ impl<'a> ProverState<'a> {
         }
     }
 
-    fn prove_qf_by_dpll(&self, env: &DpllEnv, goal: &Formula) -> Option<ProofNode> {
+    fn prove_qf_by_dpll_recording(
+        &self,
+        env: &DpllEnv,
+        goal: &Formula,
+        record: bool,
+    ) -> (Option<ProofNode>, Option<BaseForcedModel>) {
         let mut check = env.clone();
         let neg = goal.negate_nnf();
         check.assert_qf_nnf(&neg, self.kb, true);
-        match check.check_consistency_ok(self.kb) {
-            Err(c) => Some(proof_from_contradiction(goal.to_string(), &c, self.kb)),
-            Ok(_) => None,
+        if record {
+            match check.check_consistency_known(self.kb) {
+                Err(c) => (Some(proof_from_contradiction(goal.to_string(), &c, self.kb)), None),
+                Ok((kt, kf)) => {
+                    let mut named_spaces = Vec::new();
+                    for node in &check.spaces {
+                        if let Some(ref sid) = node.named_id {
+                            if let Some(&si) = self.kb.space_idx.get(sid) {
+                                named_spaces.push(si);
+                            }
+                        }
+                    }
+                    let bm = BaseForcedModel {
+                        named_spaces,
+                        space_bits: kt.into_iter().zip(kf).collect(),
+                    };
+                    (None, Some(bm))
+                }
+            }
+        } else {
+            match check.check_consistency_ok(self.kb) {
+                Err(c) => (Some(proof_from_contradiction(goal.to_string(), &c, self.kb)), None),
+                Ok(_) => (None, None),
+            }
         }
+    }
+
+    fn prove_qf_by_dpll(&self, env: &DpllEnv, goal: &Formula) -> Option<ProofNode> {
+        self.prove_qf_by_dpll_recording(env, goal, false).0
     }
 
     fn prove_signed_atom_cached(
@@ -1020,13 +1124,22 @@ impl<'a> ProverState<'a> {
             if let Some(cached) = self.atom_cache.get(&key) {
                 return cached.clone();
             }
+            if let Some((base_models, delta_imps, changed_spaces)) = self.delta_prune {
+                if let Some(bm) = base_models.get(&key) {
+                    if delta_imps_satisfied_by_forced(bm, delta_imps, changed_spaces) {
+                        self.atom_cache.insert(key, None);
+                        return None;
+                    }
+                }
+            }
             // Reuse a pre-interned DpllEnv for single-space property/cond atoms so checking
             // 6 properties of a constructed space (e.g. `franklin-rajagopalan-power`) builds
             // the SAT solver ONCE instead of 6 times!
-            let res = match atom {
+            let do_record = self.record_forced.is_some();
+            let (res, recorded_bm) = match atom {
                 Atom::Prop { prop, space } => {
                     if let Some(direct) = self.try_direct_space_fact(env, prop, space, positive, atom) {
-                        Some(direct)
+                        (Some(direct), None)
                     } else {
                         self.space_env_cache.entry(space.clone()).or_insert_with(|| {
                             let mut e = env.clone();
@@ -1034,7 +1147,7 @@ impl<'a> ProverState<'a> {
                             e
                         });
                         let cached_env = &self.space_env_cache[space];
-                        self.prove_signed_atom(cached_env, atom, positive)
+                        self.prove_signed_atom_with_record(cached_env, atom, positive, do_record)
                     }
                 }
                 Atom::Cond { space, .. } => {
@@ -1044,7 +1157,7 @@ impl<'a> ProverState<'a> {
                         e
                     });
                     let cached_env = &self.space_env_cache[space];
-                    self.prove_signed_atom(cached_env, atom, positive)
+                    self.prove_signed_atom_with_record(cached_env, atom, positive, do_record)
                 }
                 Atom::CardCmp { left, right, .. } => {
                     let mut single_space: Option<&SpaceExpr> = None;
@@ -1090,16 +1203,21 @@ impl<'a> ProverState<'a> {
                                 e
                             });
                             let cached_env = &self.space_env_cache[space];
-                            self.prove_signed_atom(cached_env, atom, positive)
+                            self.prove_signed_atom_with_record(cached_env, atom, positive, do_record)
                         } else {
-                            self.prove_signed_atom(env, atom, positive)
+                            self.prove_signed_atom_with_record(env, atom, positive, do_record)
                         }
                     } else {
-                        self.prove_signed_atom(env, atom, positive)
+                        self.prove_signed_atom_with_record(env, atom, positive, do_record)
                     }
                 }
-                _ => self.prove_signed_atom(env, atom, positive),
+                _ => self.prove_signed_atom_with_record(env, atom, positive, do_record),
             };
+            if let (None, Some(bm)) = (&res, recorded_bm) {
+                if let Some(ref mut sink) = self.record_forced {
+                    sink.insert(key.clone(), bm);
+                }
+            }
             self.atom_cache.insert(key, res.clone());
             res
         } else {
@@ -1160,33 +1278,39 @@ impl<'a> ProverState<'a> {
     }
 
     fn prove_signed_atom(&self, env: &DpllEnv, atom: &Atom, positive: bool) -> Option<ProofNode> {
+        self.prove_signed_atom_with_record(env, atom, positive, false).0
+    }
+
+    /// Fast direct/bailout rules for `prove_signed_atom_with_record`.
+    /// Returns `Some(res)` if decided without running general DPLL(T), or `None` to run DPLL(T).
+    fn prove_signed_atom_fast(&self, env: &DpllEnv, atom: &Atom, positive: bool) -> Option<Option<ProofNode>> {
         // 0. Fast reflexivity / irreflexivity shortcut for `CardCmp` with identical sides.
         if let Atom::CardCmp { left, op, right } = atom {
             if left == right {
                 let eff = if positive { *op } else { op.negate() };
                 match eff {
                     CmpOp::Eq => {
-                        return Some(ProofNode::DirectAtom {
+                        return Some(Some(ProofNode::DirectAtom {
                             atom: format!("{left} = {right}"),
                             english: format!("{left} = {right} holds by reflexivity."),
                             lean_term: "rfl".to_string(),
                             imports: Vec::new(),
                             cited_theorems: Vec::new(),
                             cited_spaces: Vec::new(),
-                        });
+                        }));
                     }
                     CmpOp::Le | CmpOp::Ge => {
-                        return Some(ProofNode::DirectAtom {
+                        return Some(Some(ProofNode::DirectAtom {
                             atom: format!("{left} {} {right}", eff.symbol()),
                             english: format!("{left} {} {right} holds by reflexivity.", eff.symbol()),
                             lean_term: "le_rfl".to_string(),
                             imports: Vec::new(),
                             cited_theorems: Vec::new(),
                             cited_spaces: Vec::new(),
-                        });
+                        }));
                     }
                     CmpOp::Lt | CmpOp::Gt | CmpOp::Ne if !env.has_query_assumptions => {
-                        return None;
+                        return Some(None);
                     }
                     _ => {}
                 }
@@ -1206,7 +1330,7 @@ impl<'a> ProverState<'a> {
                 if self.kb.prop_idx.contains_key("empty-space-property") {
                     if let Some(proof) = self.prove_qf_by_dpll(env, &nonempty) {
                         let ty = render_space_lean(target, self.kb);
-                        return Some(ProofNode::WithLemmas {
+                        return Some(Some(ProofNode::WithLemmas {
                             lemmas: vec![LocalLemma { formula: nonempty, is_class: false, proof }],
                             body: Box::new(ProofNode::DirectAtom {
                                 atom: format!("~({atom})"),
@@ -1214,7 +1338,7 @@ impl<'a> ProverState<'a> {
                                 lean_term: format!("by\nrintro ⟨f, _, hs⟩\nhave : IsEmpty ({ty}) := ⟨fun y ↦ isEmptyElim (hs y).choose⟩\ncontradiction"),
                                 imports: vec![], cited_theorems: vec![], cited_spaces: vec![],
                             }),
-                        });
+                        }));
                     }
                 }
             }
@@ -1229,7 +1353,7 @@ impl<'a> ProverState<'a> {
                     conditions,
                 } => {
                     if let Some(p) = self.prove_in_family(space, family, conditions) {
-                        return Some(p);
+                        return Some(Some(p));
                     }
                 }
                 Atom::Embeds {
@@ -1238,7 +1362,7 @@ impl<'a> ProverState<'a> {
                     quals,
                 } => {
                     if let Some(p) = self.prove_embeds(env, source, target, *quals) {
-                        return Some(p);
+                        return Some(Some(p));
                     }
                 }
                 Atom::Surjects {
@@ -1247,33 +1371,33 @@ impl<'a> ProverState<'a> {
                     quals,
                 } => {
                     if let Some(p) = self.prove_surjects(env, source, target, *quals) {
-                        return Some(p);
+                        return Some(Some(p));
                     }
                 }
                 Atom::Homeo { left, right } => {
                     if let Some(p) = self.prove_homeo(env, left, right, atom) {
-                        return Some(p);
+                        return Some(Some(p));
                     }
                 }
                 Atom::NatCmp { left, op, right } => {
                     if let Some(p) = self.prove_nat_cmp(env, left, *op, right) {
-                        return Some(p);
+                        return Some(Some(p));
                     }
                 }
                 Atom::Axiom { id } => {
                     if let Some(p) = self.prove_axiom_lit(env, id, true) {
-                        return Some(p);
+                        return Some(Some(p));
                     }
                 }
                 _ => {}
             }
         } else if let Atom::NatCmp { left, op, right } = atom {
             if let Some(p) = self.prove_nat_cmp(env, left, op.negate(), right) {
-                return Some(p);
+                return Some(Some(p));
             }
         } else if let Atom::Axiom { id } = atom {
             if let Some(p) = self.prove_axiom_lit(env, id, false) {
-                return Some(p);
+                return Some(Some(p));
             }
         }
 
@@ -1281,7 +1405,7 @@ impl<'a> ProverState<'a> {
         //    on the space (derived facts fall through to DPLL so they get full Lean derivations!).
         if let Atom::Prop { prop, space } = atom {
             if let Some(direct) = self.try_direct_space_fact(env, prop, space, positive, atom) {
-                return Some(direct);
+                return Some(Some(direct));
             }
         }
 
@@ -1297,9 +1421,21 @@ impl<'a> ProverState<'a> {
             )
             && !env.has_query_assumptions
         {
-            return None;
+            return Some(None);
         }
+        None
+    }
 
+    fn prove_signed_atom_with_record(
+        &self,
+        env: &DpllEnv,
+        atom: &Atom,
+        positive: bool,
+        record: bool,
+    ) -> (Option<ProofNode>, Option<BaseForcedModel>) {
+        if let Some(decided) = self.prove_signed_atom_fast(env, atom, positive) {
+            return (decided, None);
+        }
         // 4. General DPLL(T) check (`env ∧ ¬(signed atom) ⊢ False`):
         //    Handles derived facts, operator transfers, relational transfers, cardinal bounds,
         //    and negated relations (e.g. `~(omega_1 embeds in metrizable)` via hereditary metrizability!).
@@ -1308,7 +1444,7 @@ impl<'a> ProverState<'a> {
         } else {
             Formula::Not(Box::new(Formula::Atom(atom.clone())))
         };
-        self.prove_qf_by_dpll(env, &goal_f)
+        self.prove_qf_by_dpll_recording(env, &goal_f, record)
     }
 
     /// Prove a natural-number / covering-dimension comparison `left op right`.
@@ -2545,6 +2681,7 @@ fn solve_in_context(
     kb: &KbIndex,
     budget: SearchBudget,
     deadline: Deadline,
+    mut record_forced: Option<&mut std::collections::HashMap<(Atom, bool), BaseForcedModel>>,
 ) -> Result<Option<(bool, ProofNode)>, String> {
     deadline.check()?;
     let pos_nnf = formula.to_nnf();
@@ -2558,20 +2695,32 @@ fn solve_in_context(
     let neg_has_exists = has_quantifier(&neg_nnf, Quantifier::Exists);
 
     if !neg_has_exists && pos_has_exists {
-        let mut p_neg = ProverState::new(kb, budget, deadline);
+        let mut p_neg = match record_forced.as_deref_mut() {
+            Some(sink) => ProverState::new(kb, budget, deadline).with_record_forced(sink),
+            None => ProverState::new(kb, budget, deadline),
+        };
         if let Some(proof) = p_neg.prove(&base_env, &neg_nnf, &[], &[])? {
             return Ok(Some((false, proof)));
         }
-        let mut p_pos = ProverState::new(kb, budget, deadline);
+        let mut p_pos = match record_forced.as_deref_mut() {
+            Some(sink) => ProverState::new(kb, budget, deadline).with_record_forced(sink),
+            None => ProverState::new(kb, budget, deadline),
+        };
         if let Some(proof) = p_pos.prove(&base_env, &pos_nnf, &[], &[])? {
             return Ok(Some((true, proof)));
         }
     } else {
-        let mut p_pos = ProverState::new(kb, budget, deadline);
+        let mut p_pos = match record_forced.as_deref_mut() {
+            Some(sink) => ProverState::new(kb, budget, deadline).with_record_forced(sink),
+            None => ProverState::new(kb, budget, deadline),
+        };
         if let Some(proof) = p_pos.prove(&base_env, &pos_nnf, &[], &[])? {
             return Ok(Some((true, proof)));
         }
-        let mut p_neg = ProverState::new(kb, budget, deadline);
+        let mut p_neg = match record_forced.as_deref_mut() {
+            Some(sink) => ProverState::new(kb, budget, deadline).with_record_forced(sink),
+            None => ProverState::new(kb, budget, deadline),
+        };
         if let Some(proof) = p_neg.prove(&base_env, &neg_nnf, &[], &[])? {
             return Ok(Some((false, proof)));
         }
@@ -3306,6 +3455,8 @@ pub fn evaluate_query(
         base_display.push(format!("{l} {} {r}", op.symbol()));
     }
 
+    let mut base_forced_models: std::collections::HashMap<(Atom, bool), BaseForcedModel> =
+        std::collections::HashMap::new();
     if let Some((is_yes, proof_node)) = solve_in_context(
         &query.formula,
         &base_closed,
@@ -3313,6 +3464,11 @@ pub fn evaluate_query(
         kb,
         budget,
         deadline,
+        if sweep_axioms {
+            Some(&mut base_forced_models)
+        } else {
+            None
+        },
     )? {
         let proof = render_proof(
             &proof_node,
@@ -3702,6 +3858,8 @@ pub fn evaluate_query(
             try_neg: bool,
             pos_allowed: Option<HashSet<String>>,
             neg_allowed: Option<HashSet<String>>,
+            delta_imps: Option<Vec<CompiledDeltaImp>>,
+            changed_spaces: HashSet<usize>,
         }
 
         let mut jobs: Vec<SweepJob> = Vec::new();
@@ -3859,6 +4017,11 @@ pub fn evaluate_query(
             if !try_pos && !try_neg {
                 continue;
             }
+            let changed_spaces: HashSet<usize> = if only_imps_changed && !base_forced_models.is_empty() {
+                new_space_keys.iter().map(|(si, _)| *si).collect()
+            } else {
+                HashSet::new()
+            };
             jobs.push(SweepJob {
                 extra_lits,
                 ext_closed,
@@ -3867,6 +4030,12 @@ pub fn evaluate_query(
                 try_neg,
                 pos_allowed,
                 neg_allowed,
+                delta_imps: if only_imps_changed && !base_forced_models.is_empty() {
+                    compiled_delta
+                } else {
+                    None
+                },
+                changed_spaces,
             });
         }
 
@@ -3888,6 +4057,9 @@ pub fn evaluate_query(
             }
             if try_neg && !neg_has_exists {
                 let mut p_neg = ProverState::new(kb, sweep_budget, sweep_deadline);
+                if let Some(ref di) = job.delta_imps {
+                    p_neg = p_neg.with_delta_prune(&base_forced_models, di, &job.changed_spaces);
+                }
                 if let Ok(Some(proof)) = p_neg.prove(&base_env, &neg_nnf, &[], &[]) {
                     return Some((false, proof));
                 }
@@ -3899,6 +4071,9 @@ pub fn evaluate_query(
                     }
                     None => ProverState::new(kb, sweep_budget, sweep_deadline),
                 };
+                if let Some(ref di) = job.delta_imps {
+                    p_pos = p_pos.with_delta_prune(&base_forced_models, di, &job.changed_spaces);
+                }
                 if let Ok(Some(proof)) = p_pos.prove(&base_env, &pos_nnf, &[], &[]) {
                     return Some((true, proof));
                 }
@@ -3910,6 +4085,9 @@ pub fn evaluate_query(
                     }
                     None => ProverState::new(kb, sweep_budget, sweep_deadline),
                 };
+                if let Some(ref di) = job.delta_imps {
+                    p_neg = p_neg.with_delta_prune(&base_forced_models, di, &job.changed_spaces);
+                }
                 if let Ok(Some(proof)) = p_neg.prove(&base_env, &neg_nnf, &[], &[]) {
                     return Some((false, proof));
                 }

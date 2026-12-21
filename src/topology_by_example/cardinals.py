@@ -718,21 +718,35 @@ class Order:
             after_x = self.after[x]
             base = strict or sx
             px_proof = None
-            for y, sy, py in after_b_items:
-                stronger = base or sy
-                old = get((x, y))
-                if old is None:
-                    before[y].append(x)
-                    after_x.append(y)
-                    if stronger:
+            if base:
+                for y, _sy, py in after_b_items:
+                    old = get((x, y))
+                    if old is None:
+                        before[y].append(x)
+                        after_x.append(y)
                         added_strict += 1
-                elif old[0] >= stronger:
-                    continue
-                else:
-                    added_strict += 1
-                if px_proof is None:
-                    px_proof = px + proof
-                paths[x, y] = stronger, px_proof + py
+                    elif old[0]:
+                        continue
+                    else:
+                        added_strict += 1
+                    if px_proof is None:
+                        px_proof = px + proof
+                    paths[x, y] = True, px_proof + py
+            else:
+                for y, sy, py in after_b_items:
+                    old = get((x, y))
+                    if old is None:
+                        before[y].append(x)
+                        after_x.append(y)
+                        if sy:
+                            added_strict += 1
+                    elif old[0] >= sy:
+                        continue
+                    else:
+                        added_strict += 1
+                    if px_proof is None:
+                        px_proof = px + proof
+                    paths[x, y] = sy, px_proof + py
         if added_strict:
             self._strict_count += added_strict
 
@@ -1037,11 +1051,10 @@ class NativeOrder(Order):
         # (once the paths are made they may be added to, so they are what is read)
         if self._live:
             return Order.compare(self, a, b)
-        ia = _idx.get(a)
-        ib = _idx.get(b)
-        if ia is None or ib is None:
+        try:
+            return _rel[self._codes[_idx[a] * _n + _idx[b]]]
+        except KeyError:
             return "?"
-        return _rel[self._codes[ia * _n + ib]]
 
     def __reduce__(self):
         if self._live:

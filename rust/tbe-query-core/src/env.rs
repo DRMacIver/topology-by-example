@@ -1544,7 +1544,10 @@ impl DpllEnv {
 
     /// Run DPLL(T) fixed-point propagation across SAT, Relations, and Cardinals, returning
     /// per-space known-true property bitsets (zero `HashSet<String>` allocations).
-    pub fn check_consistency_bits(&mut self, kb: &KbIndex) -> Result<Vec<Vec<u64>>, Contradiction> {
+    pub fn check_consistency_known(
+        &mut self,
+        kb: &KbIndex,
+    ) -> Result<(Vec<Vec<u64>>, Vec<Vec<u64>>), Contradiction> {
         #[inline]
         fn has_bit(bits: &[u64], pi: usize) -> bool {
             (bits[pi / 64] >> (pi % 64)) & 1 != 0
@@ -1960,7 +1963,11 @@ impl DpllEnv {
             }
         }
 
-        Ok(known_true)
+        Ok((known_true, known_false))
+    }
+
+    pub fn check_consistency_bits(&mut self, kb: &KbIndex) -> Result<Vec<Vec<u64>>, Contradiction> {
+        self.check_consistency_known(kb).map(|(kt, _)| kt)
     }
 
     /// Run DPLL(T) fixed-point propagation and discard per-space property sets.

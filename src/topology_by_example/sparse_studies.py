@@ -63,23 +63,38 @@ _PLAIN = frozenset({str, int, bool, float, type(None)})
 _MATHEMATICAL_FIELDS: dict[type, tuple[str, ...]] = {}
 
 
-def _mathematical(value: Any) -> Any:
+def _mathematical(value: Any, _plain=_PLAIN, _fields=_MATHEMATICAL_FIELDS) -> Any:
     # (asked of every value of every record, some hundreds of thousands of times for a content:
     # the commonest kinds are told by their exact type first; the general tests follow)
     kind = type(value)
-    if kind in _PLAIN:
+    if kind in _plain:
         return value
     if kind is tuple or kind is list:
-        return [v if type(v) in _PLAIN else _mathematical(v) for v in value]
-    names = _MATHEMATICAL_FIELDS.get(kind)
+        return [v if type(v) in _plain else _mathematical(v) for v in value]
+    if kind is dict:
+        if not value:
+            return {}
+        return {
+            k if type(k) is str else str(k): v if type(v) in _plain else _mathematical(v)
+            for k, v in sorted(value.items())
+        }
+    names = _fields.get(kind)
     if names is not None:
-        return {name: _mathematical(getattr(value, name)) for name in names}
+        return {
+            name: val if type(val) in _plain else _mathematical(val)
+            for name in names
+            for val in (getattr(value, name),)
+        }
     if is_dataclass(value):
         names = tuple(f.name for f in fields(value)
                       if not f.name.startswith("_") and f.name not in _PRESENTATION)
         if not isinstance(value, type):
-            _MATHEMATICAL_FIELDS[kind] = names
-        return {name: _mathematical(getattr(value, name)) for name in names}
+            _fields[kind] = names
+        return {
+            name: val if type(val) in _plain else _mathematical(val)
+            for name in names
+            for val in (getattr(value, name),)
+        }
     if isinstance(value, dict):
         return {str(k): _mathematical(v) for k, v in sorted(value.items())}
     if isinstance(value, (tuple, list)):

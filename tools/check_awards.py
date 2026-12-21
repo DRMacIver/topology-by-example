@@ -102,8 +102,9 @@ class Record:
 
 
 def load_records(catalogue: Path = CATALOGUE, solutions: Path = SOLUTIONS) -> list[Record]:
-    problems = {p["id"]: p for p in json.loads(catalogue.read_text(encoding="utf-8"))["problems"]}
-    from topology_by_example.open_problems import load_solutions
+    from topology_by_example.open_problems import load_solutions, read_catalogue_json
+
+    problems = {p["id"]: p for p in read_catalogue_json(catalogue)["problems"]}
     out = []
     by_pid: dict[str, list] = defaultdict(list)
     for award in load_solutions(solutions):
