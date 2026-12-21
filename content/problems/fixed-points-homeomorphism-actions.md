@@ -12,7 +12,6 @@ combinations:
   - [~compact-open-homeo-group, homogeneous, ~bihomogeneous, homeomorphism-fixed-point-property, ~countable-dense-homogeneous]
   - [bihomogeneous, ~strongly-2-homogeneous, homeomorphism-fixed-point-property, t2, ~compact, connected]
   - [homogeneous, homeomorphism-fixed-point-property, ~connected, metrizable]
-  - [countable-homeomorphism-group, ~compact-open-homeo-group, homogeneous, ~strongly-2-homogeneous, homeomorphism-fixed-point-property]
 notes: [notes/homeomorphism-groups-study/obstructions.md]
 ---
 ## Statement
@@ -78,14 +77,3 @@ disconnected, and is metrizable?
 Permuting open components rules out locally connected models. The long rational ray offers a
 fixed-point argument by bounded initial segments. Its uncountable cofinality is helpful
 there, but it does not give a metrizable example.
-
-### A countable transitive action with fixed points and discontinuous operations
-
-Is there a $T_0$ space that has at most countably many homeomorphisms, has a homeomorphism
-group that fails to be topological in the compact-open topology, is homogeneous, is not
-strongly $2$-homogeneous, and has the homeomorphism fixed-point property?
-
-The space would be countable by transitivity. A transitive action on a nontrivial finite set
-has a derangement, by averaging the number of fixed points. A countable projective plane
-suggests a way of forcing fixed points, but the topology must leave more than one orbit of
-ordered distinct pairs.
