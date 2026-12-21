@@ -1,9 +1,11 @@
 # Bottom-up growth of full cubes
 
 The largest replayed cubes have dimension **29**. The current global
-interval over the 312 properties is **29 through 42**. Three examples
+interval over the 312 properties is **29 through 42**. Examples
 are [Euler](euler29.json), [Euler with the forest](euler-forest29.json)
-and [Euler with the cylinder](euler-grown29.json). All three have the
+and [Euler with the cylinder](euler-grown29.json). A
+[fourth cube](extent29.json) keeps countable extent true.
+All four have the
 homeomorphism fixed point and compact-open group coordinates.
 The [forest
 cube](forest28.json) has pseudoradiality, a copy of $\beta\mathbb N$,
@@ -33,7 +35,8 @@ uv run python tools/grow_cubes.py --state work/alpha.json --steps 10000 --triple
 uv run python tools/grow_cubes.py --sum-bounds
 for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26 ordinal27 forest27 forest28 \
             euler28 euler-forest28 euler29 euler-forest29 euler-grown29 \
-            graph-well-filtered9 graph-quasi-sober9 closed-ray25; do
+            graph-well-filtered9 graph-quasi-sober9 closed-ray25 interval-tip26 \
+            prefix-graph10 presentation8 extent29; do
     uv run python tools/full_cubes.py --replay notes/full-cubes/$name.json
 done
 ```
@@ -148,6 +151,7 @@ construction search encounters gaps. None enter the upper bound.
 A separate check with CaDiCaL rechecked the learned rows and all
 556,032 triples against the original clauses, verified the pair
 conflicts in the partition and ruled out 44 with 32 patterns.
+It also ruled out 43 with the 96 patterns.
 The numerical bounds come from external solver decisions.
 
 ## What the finite bounds mean
@@ -175,7 +179,7 @@ uses a model to choose a large set of coordinates.
   27. A homeomorphism fixed point marker adds at most one. For the separate
   group-marker method allow a free switch on each group property and require
   all selected positive group signs on each connected supplier. The relaxed
-  optimum is 27 on the 9,858 inputs including the graph.
+  optimum is 27 on the 9,865 inputs including the presentation extension.
 * `--catalogue-bound` also considers the extra products, sums and nested
   extensions in `tools/grow_cubes.py`. It works with the actual indexed signs.
   A proof by projection has size bounded by the largest seed. For a cube
@@ -187,10 +191,10 @@ uses a model to choose a large set of coordinates.
   at most one for the marker. With Euler, restrict to the Euler-zero face.
   Only direct rows with that sign and corrected sums can contribute on this
   face. Outside the corrected sum laws and the marker the whole face must
-  use direct rows. Otherwise the singleton test on 8,035 signatures and 173
+  use direct rows. Otherwise the singleton test on 8,041 signatures and 173
   columns gives 27, to which we add at most two for the switches.
   This argument applies even with unlimited enumeration.
-  The maximum across these cases is 29. Each of the three examples
+  The maximum across these cases is 29. Each of the four examples
   attains this bound.
 
 Both bounds are specific to their inputs and rules. Adding a theorem,
@@ -209,7 +213,8 @@ brings this to 33,133, and indexing the restricted sets of signs for
 Euler corrections gives 41,121 signatures. Including the dyadic telescope
 raises the total to 41,155. The graph and transfer rules below give
 41,181 signatures on 228 columns. With the homology of the closed long ray
-the total is 41,190.
+the total is 41,190. The product with the binary tree and the presentation
+extension bring it to 41,212.
 The direct-input count gives at most
 15 dimensions outside the sum and marker coordinates.
 
@@ -448,6 +453,59 @@ uv run python tools/full_cubes.py --grow --expanded --marked --restarts 10 --swa
     --require cozero-complemented finitely-generated-homology locally-connected \
     semilocally-contractible t-d
 ~~~
+
+### Extending the completed faces
+
+Adding countable $\pi$-character to the last five-cube left 63 of 64
+assignments covered. The [ray with an interval at its tip](../../content/spaces/long-ray-interval-tip/index.md)
+is $T_D$ because its two Hausdorff pieces are locally closed. It fills
+the last gap and leads to a [26-cube](interval-tip26.json).
+
+On another 192 branches the graph needed to have no isolated points and
+retain the $T_0$ property. Multiply it by the [binary prefix tree](../../content/spaces/binary-prefix/index.md).
+The [product is well-based](../../content/theorems/product-alexandrov-well-based.md),
+and compact generation would pass to the graph. The graph has just
+$\aleph_1$ points, so the product also has density at most $\mathfrak c$.
+This gives a [ten-cube](prefix-graph10.json).
+
+The next 164 branches lacked a strongly zero-dimensional space with trivial
+first homology and torsion in the fundamental group. The
+[extension of the acyclic presentation complex](../../content/spaces/pseudocompact-presentation/index.md)
+has only constant real functions and retains the torsion. This completes
+the three-cube and gives an [eight-cube](presentation8.json).
+
+~~~sh
+uv run python tools/full_cubes.py --grow --expanded --marked --restarts 10 --swaps 60 \
+    --require countable-pi-character cozero-complemented finitely-generated-homology \
+    locally-connected semilocally-contractible t-d
+uv run python tools/full_cubes.py --grow --expanded --marked --restarts 10 --swaps 60 \
+    --require has-isolated-point k2-space locally-connected pseudoradial t0 semiregular \
+    density-at-most-c --supplier 'product(fortissimo-graph,binary-prefix)'
+uv run python tools/full_cubes.py --grow --expanded --marked --restarts 10 --swaps 60 \
+    --require torsion-free-fundamental-group trivial-first-homology strongly-zero-dimensional
+~~~
+
+### A fourth 29-cube with a possible extension
+
+Exchange collectionwise normality, countable paracompactness and
+meta-Lindelöfness in the first Euler cube for collectionwise Hausdorffness,
+countable metacompactness and weak Lindelöfness. Every supplier in the
+[result](extent29.json) has countable extent. One connected space of
+uncountable extent with finite rational homology and all the other sum
+coordinates neutral would give a 30-cube.
+
+Here is a trap in trying to supply it. Take the cone on the closed long
+ray, with the apex at height zero. At height one retain only the interiors
+of the unit intervals, one for each countable ordinal. The midpoints
+at height one form an uncountable closed discrete set. Adjoin to this set
+the points on the long edge at heights $1-1/n$ for $n\ge 2$. The combined
+set is still closed discrete since its potential new limits at height one
+are absent. Yet it cannot be separated by pairwise disjoint open sets.
+For each $n$ a neighbourhood at the long edge contains a final segment
+of the horizontal ray at that height. The countably many starting points
+have a common upper bound. Beyond that bound every neighbourhood of a
+retained midpoint meets one of the chosen neighbourhoods. This rules out
+this example and any extension keeping it as a closed subspace.
 
 ## Following the missing faces
 

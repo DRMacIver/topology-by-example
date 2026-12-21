@@ -127,6 +127,20 @@ theorem fgFundamental (h : FinitelyGeneratedFundamentalGroupSpace (Point o false
   exact Group.fg_of_surjective (fundamental_leftInverse (includeOld o) (collapse o)
     (fun _ ↦ rfl) x).surjective
 
+/-- The inclusion is injective on fundamental groups, so torsion in the
+original space survives the extension. -/
+theorem torsionFree (h : TorsionFreeFundamentalGroupSpace (Point o false)) :
+    TorsionFreeFundamentalGroupSpace X := by
+  constructor
+  intro x g n hn hg
+  let i := FundamentalGroup.mapOfEq (includeOld o) (rfl : includeOld o x = includeOld o x)
+  let j := FundamentalGroup.map (changeTopology o) (includeOld o x)
+  apply (fundamental_leftInverse (includeOld o) (collapse o) (fun _ ↦ rfl) x).injective
+  apply (bijective o (includeOld o x)).injective
+  change j (i g) = j (i 1)
+  rw [map_one, map_one]
+  exact h.out _ _ n hn (by rw [← map_pow, ← map_pow, hg, map_one, map_one])
+
 /-- Acyclicity passes to the strongly connected extension. -/
 theorem acyclic (h : AcyclicSpace X) : AcyclicSpace (Point o false) := by
   have h' := (CWComplexes.acyclicSpace_iff_of_homotopyEquiv (equiv o)).mp h

@@ -265,6 +265,23 @@ def test_catalogue_cube_replays(real_content):
         assert len(axes) == 25 and ray["changes"]["semilocally-contractible"] == "closed-long-ray"
         assert all(axes[p] for p in ("cozero-complemented", FG, "locally-connected",
                                      "semilocally-contractible", "t-d"))
+        interval = json.loads((directory / "interval-tip26.json").read_text())
+        extension = replay(engine, interval)
+        assert len(extension) == 26 and extension["countable-pi-character"]
+        assert interval["changes"]["semilocally-contractible"] == "long-ray-interval-tip"
+        assert all(extension[p] for p in ("cozero-complemented", FG, "locally-connected",
+                                          "semilocally-contractible", "t-d"))
+        graph = json.loads((directory / "prefix-graph10.json").read_text())
+        signs = replay(engine, graph)
+        assert len(signs) == 10 and not signs["has-isolated-point"]
+        assert all(signs[p] for p in ("k2-space", "locally-connected", "pseudoradial",
+                                      "semiregular", "t0", "density-at-most-c"))
+        assert graph["changes"]["k2-space"] == "product(fortissimo-graph,binary-prefix)"
+        presentation = json.loads((directory / "presentation8.json").read_text())
+        signs = replay(engine, presentation)
+        torsion = "torsion-free-fundamental-group"
+        assert len(signs) == 8 and presentation["changes"][torsion] == "pseudocompact-presentation"
+        assert all(signs[p] for p in (torsion, "trivial-first-homology", "strongly-zero-dimensional"))
         for name in ("cube24", "ray24"):
             certificate = json.loads((directory / f"{name}.json").read_text())
             neutral = replay(engine, certificate)
