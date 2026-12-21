@@ -1,13 +1,14 @@
 # Bottom-up growth of full cubes
 
+The [long ray with two wings](ray31.json) gives a full **31-cube**.
+There are [ten choices of coordinates](#growing-the-30-dimensional-layer)
+at this dimension, the maximum for the indexed constructions.
+The global interval over the 312 properties is **31 through 42**.
+The joint count on 45 coordinates gives at least **11,944,501,248**
+distinct profiles.
+
 The [window cone](window30.json), [two joined cones](twin30.json) and
-[interval extensions](intervals30.json) give examples of full 30-cubes.
-The maximum for the indexed constructions is 30, with
-[256 choices of coordinates](#growing-the-29-dimensional-layer).
-The global interval over the 312 properties is **30 through 42**.
-The [joint count](#growing-the-29-dimensional-layer) on the union of
-the 256 sets gives at least **11,311,210,496** distinct profiles. On a fixed
-31-coordinate projection we cover **7,761/8,192** of the assignments.
+[interval extensions](intervals30.json) give earlier full 30-cubes.
 
 Earlier 29-dimensional examples
 are [Euler](euler29.json), [Euler with the forest](euler-forest29.json)
@@ -44,7 +45,8 @@ uv run python tools/grow_cubes.py --sum-bounds
 for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26 ordinal27 forest27 forest28 \
             euler28 euler-forest28 euler29 euler-forest29 euler-grown29 \
             graph-well-filtered9 graph-quasi-sober9 closed-ray25 interval-tip26 \
-            prefix-graph10 presentation8 extent29 star29 window30 tight29 triple29 twin30 marked15 bing15 incidence9; do
+            prefix-graph10 presentation8 extent29 star29 window30 tight29 triple29 twin30 marked15 bing15 incidence9 \
+            doubled30 ray31; do
     uv run python tools/full_cubes.py --replay notes/full-cubes/$name.json
 done
 ```
@@ -1278,6 +1280,85 @@ we have at least
 $$
 10{,}362{,}847{,}232+10{,}311{,}217{,}152-9{,}362{,}853{,}888
 =11{,}311{,}210{,}496
+$$
+distinct profiles.
+
+### Growing the 30-dimensional layer
+
+Two of the previous 30-cubes agree on 29 coordinates. One varies
+meta-Lindelöfness and one varies weak Lindelöfness. To put them
+together, the search first needed a weakly Lindelöf space without
+isolated points, both finite-dimensional and countable-dimensional,
+which is not meta-Lindelöf. This five-coordinate gap occurred on
+672 branches of the preceding layer.
+
+Take the [long ray with two open copies and paired poles](../../content/spaces/double-ray/index.md).
+Each side has a pair of indistinguishable poles whose least
+neighbourhood is that side together with its poles. The two sides
+have dense union, so choosing one cover member per pair suffices for
+weak Lindelöfness. The original ray is closed, countably compact and
+noncompact, preventing meta-Lindelöfness. At a base point use the same
+open interval on all three copies. Such bands lift a shrinking on the
+ray, and adding the two disjoint sides increases its order by at most
+one. A sphere map meets the closed base in a bounded set, which lets
+us [contract the map](../../content/spaces/double-ray/weakly-contractible.md)
+by moving down a bounded interval and using specialisation on the two
+sides. Together with the [doubled star](../../content/spaces/doubled-star/index.md)
+for the opposite change this gives the [31-cube](ray31.json).
+
+Two other five-coordinate gaps have independent sum certificates.
+For the closed discrete set of size $\mathfrak c$ use the product
+of the incidence star with a compact interval. Metacompactness
+passes to this product. For failure of meta-Lindelöfness with
+submetacompactness use the
+[chain with continuum many limits](../../content/spaces/tail-limits/index.md).
+
+~~~sh
+uv run python tools/grow_cubes.py --no-seeds --steps 10000 --greedy 16 \
+    --triple-bound 1 --euler-layer 30 --state work/layer30.json
+uv run python tools/grow_cubes.py --no-seeds --steps 10000 --greedy 16 \
+    --triple-bound 1 --catalogue-bound --euler-maxima --extend-maxima \
+    --state work/ray.json
+uv run pytest -n 0 tests/test_full_cubes.py -k 'five_coordinate_covering_gaps or doubled_star'
+~~~
+
+The first run visits 12,646 nodes and finds 629 witnessed 30-cubes.
+Of 104 children surviving the exclusions and old-witness test, ten
+are full and 94 wait on ten distinct smaller faces. In each full cube
+we can independently choose any of the five diagonal properties and
+either quasi-sobriety or well-filteredness. Deleting either of the
+two Lindelöf coordinates always gives a member of the previous 256.
+
+The second run starts with 39,865 witnessed pairs, 8,526 exclusions
+and 125 unresolved pairs. At `e766d65e6` the ordinary relaxation uses
+62,449 distinct signatures on 232 columns and the Euler relaxation
+uses 8,329 on 173 columns. The earlier run before integration gave
+62,456 and 8,334 respectively. Both runs give dimension 29 in each
+relaxation. Thus even with both switches the maximum here is 31.
+The Euler pass finds exactly the ten maxima above. In the
+[one additional signature test](#what-one-more-input-can-do) all
+60 possibilities are excluded. For each maximum these are connected
+quasicomponents, containing $\beta\mathbb N$, $k_1$, open components,
+open path components and semilocal simple connectivity.
+
+Dropping the restriction on new inputs, we tested all 2,785 distinct
+one-coordinate extensions of the ten cubes. There are 2,665
+exclusions and 120 pending children, with 48 distinct first missing
+faces. Pseudocompactness is among the twelve surviving additions per
+cube. All ten of those branches first need a pseudocompact semiregular
+weakly locally simply connected space whose integral homology is
+not finitely generated. Even settling every extension here would
+leave branches through other 30-cubes.
+
+Add the long ray with two open copies and the chain with limits
+to the [147 inputs](covers/doubled45.json). On all 45 coordinates
+we obtain 10,996,137,984 profiles. Omitting the two cardinality
+coordinates gives 10,845,351,936 profiles, of which 9,896,988,672
+already occur by projection. Counting one extra witness for each
+remaining coarse profile gives at least
+$$
+10{,}996{,}137{,}984 + 10{,}845{,}351{,}936 - 9{,}896{,}988{,}672
+=11{,}944{,}501{,}248
 $$
 distinct profiles.
 
