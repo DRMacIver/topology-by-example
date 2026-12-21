@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11738
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CWEulerGroupAttachments.op11738"
+points: 180
+notes: >-
+  Wedge the Klein bottle attachment to the Higman complex with the simply
+  connected four-square suspension wedge. The Euler characteristic is zero
+  and both summands have the fixed-point property. By retraction the
+  fundamental group is infinite and first homology is nonzero. The open
+  cover by enlarged summands gives an injection of the fundamental group
+  into the torsion-free group of the Klein bottle attachment.
