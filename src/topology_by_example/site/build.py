@@ -201,6 +201,8 @@ NATIVE_LEAN_PAGES = True
 #: whether the pages whose templates read only a view (``native.VIEW_TEMPLATES``) are rendered by
 #: the Rust renderer
 NATIVE_VIEW_PAGES = hasattr(_query, "PageRenderer")
+#: render open-problem catalogue pages natively in Rust (`tbe_site::catalogue`)
+NATIVE_CATALOGUE_PAGES = NATIVE_VIEW_PAGES and hasattr(_query, "CataloguePages")
 #: whether the Rust renderer also renders the templates that read the builder itself, asking it
 #: what Jinja would ask (``native.live_html``): then Jinja renders no page of a build (but those
 #: of ``native.JINJA_TEMPLATES``, where the Lean module pages are not the native renderer's)
@@ -7262,11 +7264,27 @@ class Site:
         root = "../" * entry.page_path.count("/")
         return {"view": views.catalogue_problem_view(self, entry, root)}
 
+    def _use_native_catalogue(self) -> bool:
+        return (
+            NATIVE_VIEW_PAGES
+            and NATIVE_CATALOGUE_PAGES
+            and self.catalogue is not None
+            and bool(self.catalogue.problems)
+        )
+
+    def _has_native_pages(self) -> bool:
+        return self.__dict__.get("_native_lean_proofs") is not None or self._use_native_catalogue()
+
     def python_page_specs(self) -> list[tuple[str, str, Any]]:
         """The pages Jinja renders here: :meth:`page_specs` but those of :meth:`build_native_pages`."""
         specs = self.page_specs()
+        skip: set[str] = set()
         if self.__dict__.get("_native_lean_proofs") is not None:
-            specs = [s for s in specs if s[1] != "lean_module.html"]
+            skip.add("lean_module.html")
+        if self._use_native_catalogue():
+            skip.add("catalogue_problem.html")
+        if skip:
+            specs = [s for s in specs if s[1] not in skip]
         return specs
 
     def is_view_page(self, template: str) -> bool:
@@ -7288,9 +7306,17 @@ class Site:
         (:mod:`.native`), in another thread; what is returned waits for them and records their
         scans."""
         assert self._staging is not None, "prepare_output() comes before rendering"
-        if self.__dict__.get("_native_lean_proofs") is None:
+        include_lean = self.__dict__.get("_native_lean_proofs") is not None
+        include_catalogue = self._use_native_catalogue()
+        if not include_lean and not include_catalogue:
             return lambda: None
-        rendered = native.start_lean_pages(self, self._staging, self._scan_resources)
+        rendered = native.start_native_pages(
+            self,
+            self._staging,
+            self._scan_resources,
+            include_lean=include_lean,
+            include_catalogue=include_catalogue,
+        )
 
         def finish() -> None:
             for path, scan in rendered().items():
@@ -7311,7 +7337,7 @@ class Site:
         ex = self.exclusions
         # Small/synthetic builds (< 64 pages) run synchronously without spawning OS threads
         # (ThreadPoolExecutor + PageSink) whose startup/teardown exceeds rendering time.
-        if len(specs) < 64 and self.__dict__.get("_native_lean_proofs") is None:
+        if len(specs) < 64 and not self._has_native_pages():
             fields = [f.name for f in dataclasses.fields(ex)]
             views_buf: list[tuple[str, str, dict[str, Any]]] = []
             recorded: dict[str, dict[str, list]] = {}

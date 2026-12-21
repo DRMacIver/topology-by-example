@@ -216,6 +216,151 @@ def render_lean_pages(site: Site, out: Path, resources: bool) -> dict[str, PageS
     return start_lean_pages(site, out, resources)()
 
 
+def catalogue_pages(site: Site) -> Any:
+    """The native renderer's copy of what the catalogue problem pages read (``_query.CataloguePages``)."""
+    from markupsafe import escape as html_escape
+
+    from ..open_problems import (
+        PROVENANCE_LABELS,
+        SIDE_LABELS,
+        STATE_LABELS,
+        TIER_DESCRIPTIONS,
+        TYPE_SLUGS,
+        extract_lean_declaration_source,
+    )
+    from ..scoring import POINTS_PER_BIT
+    from .build import NATIVE_HIGHLIGHT, _is_url, mathjax_config
+    from .render import _NOTATION_OPS, _NOTATION_SINGLE, _NOTATION_WORDS, _SUB, _SUP, notation_html, notation_text
+
+    cat = site.catalogue
+    assert cat is not None
+    cfg = site.config
+    src, integrity = cfg.mathjax
+    vendored = not _is_url(src)
+
+    sources_map: dict[str, dict[str, Any]] = {}
+    for p in cat.problems:
+        sid = p.source_id
+        if sid in sources_map:
+            continue
+        cit = cat.source_citation(sid)
+        base_plain = cit.formatted("")
+        if site.bib_entry(sid) is not None:
+            bib_href = f"../bibliography.html#bib-{sid}"
+            head_html = f'<a href="../bibliography.html#bib-{html_escape(sid)}">{notation_html(base_plain, p.id)}</a>'
+        else:
+            bib_href = None
+            head_html = str(notation_html(base_plain, p.id))
+        sources_map[sid] = {"base_plain": base_plain, "head_html": head_html, "bib_href": bib_href}
+
+    head = json.dumps({
+        "site": _jsonable({"config": {"title": cfg.title}, "drafts": bool(site.drafts),
+                           "nav_groups": site.nav_groups}),
+        "mathjax": {"config_script": mathjax_config(vendored), "src": src, "vendored": vendored,
+                    "sri": f' integrity="{integrity}" crossorigin="anonymous"' if integrity else ""},
+        "notation": {"words": _NOTATION_WORDS, "ops": _NOTATION_OPS, "single": "".join(sorted(_NOTATION_SINGLE))},
+        "scripts": {"sub": _SUB, "sup": _SUP},
+        "points_per_bit": POINTS_PER_BIT,
+        "tier_descriptions": TIER_DESCRIPTIONS,
+        "side_labels": SIDE_LABELS,
+        "state_labels": STATE_LABELS,
+        "type_slugs": TYPE_SLUGS,
+        "provenance_labels": PROVENANCE_LABELS,
+        "sources": sources_map,
+    })
+
+    bonuses_by_id: dict[str, list[Any]] = {}
+    for b in cat.bonuses:
+        for pid in b.problem_ids:
+            bonuses_by_id.setdefault(pid, []).append(b)
+
+    consequences_by_id: dict[str, list[Any]] = {}
+    if site.answer_paths:
+        seen_pids: set[str] = set()
+        for seed in site.answer_paths:
+            pid = seed.lstrip("~")
+            if pid in seen_pids or pid not in cat.by_id:
+                continue
+            seen_pids.add(pid)
+            p = cat.by_id[pid]
+            root = "../" * p.page_path.count("/")
+            groups = site.catalogue_consequences(pid, root)
+            if groups:
+                consequences_by_id[pid] = [
+                    (positive, [(other.id, negative, equivalent, steps) for other, negative, equivalent, steps in targets])
+                    for positive, targets in groups
+                ]
+
+    lean_lib = getattr(site.lean_decl, "_lib", None)
+    module_pages = [m.page for m in site.lean_decl._modules] if lean_lib is not None else None
+
+    def lean_decl_lookup(lean_name: str, root: str):
+        target = site.lean_decl.get(lean_name)
+        if target is None:
+            return None
+        m, d = target
+        return (d.statement + (d.proof or ""), d.namespace, list(d.opens), root + m.page + "#" + fragment(d.anchor))
+
+    def sol_href_lookup(sol: Any, root: str):
+        return site.catalogue_solution_lean_href(sol, root)
+
+    def fallback_lean_src(entry: Any) -> str:
+        return extract_lean_declaration_source(entry, site.repo_root)
+
+    hl = site._native_highlighter if (NATIVE_HIGHLIGHT and site.lean_dir is not None) else None
+    return _query.CataloguePages(
+        head,
+        cat.problems,
+        bonuses_by_id,
+        consequences_by_id,
+        lean_lib,
+        module_pages,
+        lean_decl_lookup,
+        sol_href_lookup,
+        fallback_lean_src,
+        notation_text,
+        hl,
+    )
+
+
+def start_native_pages(site: Site, out: Path, resources: bool, *,
+                       include_lean: bool, include_catalogue: bool) -> Callable[[], dict[str, PageScan | None]]:
+    """Start rendering, writing (below ``out``) and scanning native Rust page groups (Lean module
+    pages and/or open-problem catalogue pages) in one background thread."""
+    lean_obj = None
+    if include_lean:
+        proofs = site.__dict__.get("_native_lean_proofs")
+        if proofs is None:
+            raise SiteError("the Lean modules' proofs were released before the native renderer had them")
+        lean_obj = lean_pages(site, proofs)
+    cat_obj = catalogue_pages(site) if include_catalogue else None
+    host = _Host(site)
+    result: dict[str, Any] = {}
+
+    def run() -> None:
+        try:
+            compact = getattr(site, "_compact_links_mode", 0)
+            written: list[tuple[str, Any]] = []
+            if lean_obj is not None:
+                written.extend(lean_obj.render(TEMPLATES, out, resources, host, SiteError, CHECK_SCANS, compact))
+            if cat_obj is not None:
+                written.extend(cat_obj.render(TEMPLATES, out, resources, host, SiteError, CHECK_SCANS, compact))
+            result["written"] = written
+        except BaseException as e:  # raised again by ``finish``, in the thread that waits
+            result["error"] = e
+
+    thread = threading.Thread(target=run, name="native-pages")
+    thread.start()
+
+    def finish() -> dict[str, PageScan | None]:
+        thread.join()
+        if "error" in result:
+            raise result["error"]
+        return {path: None if scan is None else PageScan.of(native_page(scan)) for path, scan in result["written"]}
+
+    return finish
+
+
 # ----- pages rendered from views (:mod:`.views`)
 
 #: the templates that read only a view: their pages are rendered natively

@@ -1148,7 +1148,7 @@ def _merge_discovered_relational_transfers(
     out = list(base_transfers)
     seen = {sig_key(tr) for tr in out}
 
-    decl_sigs = _decl_sigs()
+    decl_sigs = None
     for tid, th in sorted(content.theorems.items()):
         if th.kind != "general" or th.status != "lean" or not th.lean or th.axioms:
             continue
@@ -1156,6 +1156,8 @@ def _merge_discovered_relational_transfers(
         mods = decl_to_mods.get(decl, set())
         if not mods:
             continue
+        if decl_sigs is None:
+            decl_sigs = _decl_sigs()
         mod = sorted(mods)[0]
         sig = _extract_exact_decl_sig(mod, decl, decl_sigs)
         if not sig:
@@ -1483,7 +1485,7 @@ def _discover_operator_relations(
                 op_by_head[full_h] = (oid, full_h)
                 op_by_head[full_h.split(".")[-1]] = (oid, full_h)
 
-    decl_sigs = _decl_sigs()
+    decl_sigs = None
     for tid, th in sorted(content.theorems.items()):
         if th.kind != "general" or th.status != "lean" or not th.lean or th.axioms:
             continue
@@ -1491,6 +1493,8 @@ def _discover_operator_relations(
         mods = decl_to_mods.get(decl, set())
         if not mods:
             continue
+        if decl_sigs is None:
+            decl_sigs = _decl_sigs()
         mod = sorted(mods)[0]
         sig = _extract_exact_decl_sig(mod, decl, decl_sigs)
         if not sig:

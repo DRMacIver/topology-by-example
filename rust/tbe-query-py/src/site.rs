@@ -414,23 +414,531 @@ impl PyLeanPages {
     }
 }
 
+/// Native parallel renderer for the open-problems catalogue pages (`catalogue_problem.html`).
+#[pyclass(name = "CataloguePages")]
+pub struct PyCataloguePages {
+    site: Mutex<Option<tbe_site::catalogue::CatalogueSite>>,
+}
+
+#[pymethods]
+impl PyCataloguePages {
+    #[new]
+    #[pyo3(signature = (head, problems, bonuses_by_id, consequences_by_id, lean_lib, module_pages, lean_decl_lookup, sol_href_lookup, fallback_lean_src, title_text_fn, highlighter=None))]
+    #[allow(clippy::too_many_arguments)]
+    fn new(
+        py: Python<'_>,
+        head: &str,
+        problems: &Bound<'_, PyAny>,
+        bonuses_by_id: &Bound<'_, PyDict>,
+        consequences_by_id: &Bound<'_, PyDict>,
+        lean_lib: Option<&crate::kernels::PyLeanLibrary>,
+        module_pages: Option<Vec<String>>,
+        lean_decl_lookup: &Bound<'_, PyAny>,
+        sol_href_lookup: &Bound<'_, PyAny>,
+        fallback_lean_src: &Bound<'_, PyAny>,
+        title_text_fn: &Bound<'_, PyAny>,
+        highlighter: Option<&crate::kernels::PyLeanHighlighter>,
+    ) -> PyResult<Self> {
+        use pyo3::intern;
+        use tbe_kernels::leanparse::ParsedItem;
+        use tbe_site::catalogue::{
+            CatAnswerGroup, CatAnswerTarget, CatAward, CatBonus, CatHead, CatProblem, CatalogueSite,
+        };
+
+        let parsed_head: CatHead = serde_json::from_str(head)
+            .map_err(|e| pyo3::exceptions::PyValueError::new_err(format!("catalogue head data: {e}")))?;
+
+        let site_title = parsed_head
+            .site
+            .get("config")
+            .and_then(|c| c.get("title"))
+            .and_then(|t| t.as_str())
+            .unwrap_or("")
+            .to_string();
+        let drafts = parsed_head
+            .site
+            .get("drafts")
+            .and_then(|d| d.as_bool())
+            .unwrap_or(false);
+
+        let mut chars = CharSet::default();
+        let mut lean_non_ascii = CharSet::default();
+        for src in parsed_head.sources.values() {
+            chars.note(&src.base_plain);
+            chars.note(&src.head_html);
+        }
+
+        let shared_hl: Option<tbe_site::pages::SharedHighlighter> =
+            highlighter.map(|hl| (hl.inner.clone(), hl.chars.clone()));
+        let lean_chars = highlighter.map(|hl| hl.chars.clone());
+
+        let py_problems: Vec<Bound<'_, PyAny>> = problems.try_iter()?.collect::<PyResult<_>>()?;
+        let n = py_problems.len();
+
+        let mut id_to_idx: rustc_hash::FxHashMap<String, usize> =
+            rustc_hash::FxHashMap::with_capacity_and_hasher(n, Default::default());
+        let mut ids: Vec<String> = Vec::with_capacity(n);
+        let mut ranks: Vec<i64> = Vec::with_capacity(n);
+        for (i, obj) in py_problems.iter().enumerate() {
+            let pid: String = obj.getattr(intern!(py, "id"))?.extract()?;
+            let rank: i64 = obj.getattr(intern!(py, "rank"))?.extract()?;
+            id_to_idx.insert(pid.clone(), i);
+            ids.push(pid);
+            ranks.push(rank);
+        }
+
+        let extract_award = |a: &Bound<'_, PyAny>,
+                             p_obj: &Bound<'_, PyAny>,
+                             root: &str,
+                             chars: &mut CharSet|
+         -> PyResult<CatAward> {
+            let contributor: String = a.getattr(intern!(py, "contributor"))?.extract()?;
+            let github: String = a.getattr(intern!(py, "github"))?.extract()?;
+            let agent: String = a.getattr(intern!(py, "agent"))?.extract()?;
+            let model: String = a.getattr(intern!(py, "model"))?.extract()?;
+            let agent_label: String = a.getattr(intern!(py, "agent_label"))?.extract()?;
+            let lean_declaration: String = a.getattr(intern!(py, "lean_declaration"))?.extract()?;
+            let forcing_declaration: String = a.getattr(intern!(py, "forcing_declaration"))?.extract()?;
+            let is_half: bool = a.getattr(intern!(py, "is_half"))?.extract()?;
+            let pr_url: String = a.getattr(intern!(py, "pr_url"))?.extract()?;
+            let points_waived: bool = a.getattr(intern!(py, "points_waived"))?.extract()?;
+            let date: String = a.getattr(intern!(py, "date"))?.extract()?;
+            let notes: String = a.getattr(intern!(py, "notes"))?.extract()?;
+            let negated: bool = a.getattr(intern!(py, "negated"))?.extract()?;
+            let side: String = a.getattr(intern!(py, "side"))?.extract()?;
+            let side_label: String = a.getattr(intern!(py, "side_label"))?.extract()?;
+            let resolution_label: String = a.getattr(intern!(py, "resolution_label"))?.extract()?;
+            chars.note(&notes);
+            let lean_href: Option<String> = if let (Some(lib), Some(mpages)) = (lean_lib, &module_pages) {
+                lib.decl_index.get(&lean_declaration).and_then(|&(mi, ii)| {
+                    if let ParsedItem::Decl(d) = &lib.modules[mi].items[ii] {
+                        Some(format!("{}{}#{}", root, mpages[mi], tbe_kernels::leanhl::fragment(&d.anchor)))
+                    } else {
+                        None
+                    }
+                })
+            } else {
+                sol_href_lookup.call1((a, root))?.extract()?
+            };
+            let award_points: Option<i64> = if points_waived {
+                None
+            } else {
+                Some(p_obj.call_method1(intern!(py, "award_points"), (a,))?.extract()?)
+            };
+            Ok(CatAward {
+                contributor,
+                github,
+                agent,
+                model,
+                agent_label,
+                lean_declaration,
+                lean_href,
+                forcing_declaration,
+                is_half,
+                pr_url,
+                points_waived,
+                award_points,
+                date,
+                notes,
+                negated,
+                side,
+                side_label,
+                resolution_label,
+            })
+        };
+
+        let mut cat_problems: Vec<CatProblem> = Vec::with_capacity(n);
+        let mut follow_ups: rustc_hash::FxHashMap<usize, Vec<usize>> = Default::default();
+        let mut merged_from: rustc_hash::FxHashMap<usize, Vec<(usize, bool)>> = Default::default();
+
+        for (idx, p_obj) in py_problems.iter().enumerate() {
+            let id = ids[idx].clone();
+            let slug: String = p_obj.getattr(intern!(py, "slug"))?.extract()?;
+            let page_path = format!("problems/{slug}.html");
+            let root = "../".repeat(page_path.bytes().filter(|&b| b == b'/').count());
+            let title: String = p_obj.getattr(intern!(py, "title"))?.extract()?;
+            let domain: String = p_obj.getattr(intern!(py, "domain"))?.extract()?;
+            let domain_label: String = p_obj.getattr(intern!(py, "domain_label"))?.extract()?;
+            let provenance: String = p_obj.getattr(intern!(py, "provenance"))?.extract()?;
+            let logical_type: String = p_obj.getattr(intern!(py, "logical_type"))?.extract()?;
+            let tier: String = p_obj.getattr(intern!(py, "tier"))?.extract()?;
+            let difficulty: String = p_obj.getattr(intern!(py, "difficulty"))?.extract()?;
+            let difficulty_reason: String = p_obj.getattr(intern!(py, "difficulty_reason"))?.extract()?;
+            let statement_prose: String = p_obj.getattr(intern!(py, "statement_prose"))?.extract()?;
+            let standing_assumptions: Vec<String> =
+                strings(&p_obj.getattr(intern!(py, "standing_assumptions"))?)?;
+            let origin_authors: Vec<String> =
+                strings(&p_obj.getattr(intern!(py, "origin_authors"))?)?;
+            let source_id: String = p_obj.getattr(intern!(py, "source_id"))?.extract()?;
+            let locator: String = p_obj.getattr(intern!(py, "locator"))?.extract()?;
+            let axioms_or_forcing_note: String =
+                p_obj.getattr(intern!(py, "axioms_or_forcing_note"))?.extract()?;
+            let status_notes: String = p_obj.getattr(intern!(py, "status_notes"))?.extract()?;
+            let literature_search: String = p_obj.getattr(intern!(py, "literature_search"))?.extract()?;
+            let follow_up_to: String = p_obj.getattr(intern!(py, "follow_up_to"))?.extract()?;
+            let lean_name: String = p_obj.getattr(intern!(py, "lean_name"))?.extract()?;
+            let lean_module: String = p_obj.getattr(intern!(py, "lean_module"))?.extract()?;
+            let lean_file: String = p_obj.getattr(intern!(py, "lean_file"))?.extract()?;
+            let lean_line: i64 = p_obj.getattr(intern!(py, "lean_line"))?.extract()?;
+            let state: String = p_obj.getattr(intern!(py, "state"))?.extract()?;
+            let model_question: String = p_obj.getattr(intern!(py, "model_question"))?.extract()?;
+            let points: i64 = p_obj.getattr(intern!(py, "points"))?.extract()?;
+            let rating: i64 = p_obj.getattr(intern!(py, "rating"))?.extract()?;
+            let paid: i64 = p_obj.getattr(intern!(py, "paid"))?.extract()?;
+            let remaining_points: i64 = p_obj.getattr(intern!(py, "remaining_points"))?.extract()?;
+            let points_waived: bool = p_obj.getattr(intern!(py, "points_waived"))?.extract()?;
+            let legacy_points: Option<i64> = p_obj.getattr(intern!(py, "legacy_points"))?.extract()?;
+            let merged_into_s: String = p_obj.getattr(intern!(py, "merged_into"))?.extract()?;
+            let survivor_s: String = p_obj.getattr(intern!(py, "survivor"))?.extract()?;
+            let survivor_sides: Vec<String> = strings(&p_obj.getattr(intern!(py, "survivor_sides"))?)?;
+
+            chars.note(&title);
+            chars.note(&domain_label);
+            chars.note(&difficulty_reason);
+            chars.note(&statement_prose);
+            for a in &standing_assumptions {
+                chars.note(a);
+            }
+            chars.note(&locator);
+            chars.note(&axioms_or_forcing_note);
+            chars.note(&status_notes);
+            chars.note(&literature_search);
+
+            let title_text_override = if title.contains('$') {
+                Some(title_text_fn.call1((&title,))?.extract::<String>()?)
+            } else {
+                None
+            };
+
+            let parent_idx = if follow_up_to.is_empty() {
+                None
+            } else {
+                let pi = id_to_idx.get(&follow_up_to).copied();
+                if let Some(pidx) = pi {
+                    follow_ups.entry(pidx).or_default().push(idx);
+                }
+                pi
+            };
+            let merged_into_idx = if merged_into_s.is_empty() {
+                None
+            } else {
+                id_to_idx.get(&merged_into_s).copied()
+            };
+            let survivor_idx = if survivor_s.is_empty() {
+                None
+            } else {
+                id_to_idx.get(&survivor_s).copied()
+            };
+
+            let awards_obj = p_obj.getattr(intern!(py, "awards"))?;
+            let mut has_consistent_side = false;
+            let mut award_objs: Vec<Bound<'_, PyAny>> = Vec::new();
+            for a in awards_obj.try_iter()? {
+                let a = a?;
+                let is_eq: bool = a.getattr(intern!(py, "is_equivalence"))?.extract()?;
+                if !is_eq {
+                    let side: String = a.getattr(intern!(py, "side"))?.extract()?;
+                    if side == "consistent" {
+                        has_consistent_side = true;
+                    }
+                }
+                award_objs.push(a);
+            }
+            let is_solved = state == "solved" || state == "merged";
+            let solution = if is_solved && !award_objs.is_empty() {
+                let last = award_objs.last().unwrap();
+                let sol = extract_award(last, p_obj, &root, &mut chars)?;
+                if let Some(midx) = merged_into_idx {
+                    merged_from.entry(midx).or_default().push((idx, sol.negated));
+                }
+                Some(sol)
+            } else {
+                None
+            };
+            let mut half_awards = Vec::new();
+            if model_question.is_empty() && !award_objs.is_empty() {
+                for a in &award_objs {
+                    let is_h: bool = a.getattr(intern!(py, "is_half"))?.extract()?;
+                    if is_h {
+                        half_awards.push(extract_award(a, p_obj, &root, &mut chars)?);
+                    }
+                }
+            }
+
+            let (lean_code, lean_namespace, lean_opens, lean_href) =
+                if let (Some(lib), Some(mpages)) = (lean_lib, &module_pages) {
+                    if let Some(&(mi, ii)) = lib.decl_index.get(&lean_name) {
+                        if let ParsedItem::Decl(d) = &lib.modules[mi].items[ii] {
+                            let mut code = d.statement.clone();
+                            if let Some(ref prf) = d.proof {
+                                code.push_str(prf);
+                            }
+                            let href = format!(
+                                "{}{}#{}",
+                                root,
+                                mpages[mi],
+                                tbe_kernels::leanhl::fragment(&d.anchor)
+                            );
+                            (code, d.namespace.clone(), d.opens.clone(), Some(href))
+                        } else {
+                            let raw: String = fallback_lean_src.call1((p_obj,))?.extract()?;
+                            (raw, lean_module.clone(), Vec::new(), None)
+                        }
+                    } else {
+                        let raw: String = fallback_lean_src.call1((p_obj,))?.extract()?;
+                        (raw, lean_module.clone(), Vec::new(), None)
+                    }
+                } else {
+                    let got = lean_decl_lookup.call1((&lean_name, &root))?;
+                    if got.is_none() {
+                        let raw: String = fallback_lean_src.call1((p_obj,))?.extract()?;
+                        (raw, lean_module.clone(), Vec::new(), None)
+                    } else {
+                        let (code, ns, opens, href): (String, String, Vec<String>, String) =
+                            got.extract()?;
+                        (code, ns, opens, Some(href))
+                    }
+                };
+            lean_non_ascii.note(&lean_code);
+
+            cat_problems.push(CatProblem {
+                id,
+                page_path,
+                title,
+                title_text_override,
+                domain,
+                domain_label,
+                provenance,
+                logical_type,
+                tier,
+                difficulty,
+                difficulty_reason,
+                statement_prose,
+                standing_assumptions,
+                origin_authors,
+                source_id,
+                locator,
+                axioms_or_forcing_note,
+                status_notes,
+                literature_search,
+                follow_up_to,
+                lean_name,
+                lean_module,
+                lean_file,
+                lean_line,
+                state,
+                model_question,
+                points,
+                rating,
+                paid,
+                remaining_points,
+                points_waived,
+                legacy_points,
+                has_consistent_side,
+                merged_into_idx,
+                survivor_idx,
+                survivor_sides,
+                parent_idx,
+                solution,
+                half_awards,
+                lean_code,
+                lean_namespace,
+                lean_opens,
+                lean_href,
+            });
+        }
+
+        if let Some(ref lc) = lean_chars {
+            if !lean_non_ascii.found.is_empty() {
+                let s: String = lean_non_ascii.found.iter().copied().collect();
+                learn_chars(py, lc, [s.as_str()])?;
+            }
+        }
+
+        for children in follow_ups.values_mut() {
+            children.sort_by(|&a, &b| (ranks[a], ids[a].as_str()).cmp(&(ranks[b], ids[b].as_str())));
+        }
+
+        let mut bonuses: rustc_hash::FxHashMap<usize, Vec<CatBonus>> = Default::default();
+        for (k, v) in bonuses_by_id.iter() {
+            let pid: String = k.extract()?;
+            if let Some(&pidx) = id_to_idx.get(&pid) {
+                let mut list = Vec::new();
+                for b in v.try_iter()? {
+                    let b = b?;
+                    let points: i64 = b.getattr(intern!(py, "points"))?.extract()?;
+                    let contributor: String = b.getattr(intern!(py, "contributor"))?.extract()?;
+                    let model_s: String = b.getattr(intern!(py, "model"))?.extract()?;
+                    let agent_s: String = b.getattr(intern!(py, "agent"))?.extract()?;
+                    let labelled = !model_s.is_empty() || !agent_s.is_empty();
+                    let agent_label: String = b.getattr(intern!(py, "agent_label"))?.extract()?;
+                    let date: String = b.getattr(intern!(py, "date"))?.extract()?;
+                    let note: String = b.getattr(intern!(py, "note"))?.extract()?;
+                    list.push(CatBonus {
+                        points,
+                        contributor,
+                        labelled,
+                        agent_label,
+                        date,
+                        note,
+                    });
+                }
+                if !list.is_empty() {
+                    bonuses.insert(pidx, list);
+                }
+            }
+        }
+
+        let mut consequences: rustc_hash::FxHashMap<usize, Vec<CatAnswerGroup>> = Default::default();
+        for (k, v) in consequences_by_id.iter() {
+            let pid: String = k.extract()?;
+            if let Some(&pidx) = id_to_idx.get(&pid) {
+                let mut groups = Vec::new();
+                for g in v.try_iter()? {
+                    let (positive, tgts): (bool, Bound<'_, PyAny>) = g?.extract()?;
+                    let mut targets = Vec::new();
+                    for t in tgts.try_iter()? {
+                        let (other_id, negative, equivalent, steps): (
+                            String,
+                            bool,
+                            bool,
+                            Vec<(String, String, String)>,
+                        ) = t?.extract()?;
+                        if let Some(&oidx) = id_to_idx.get(&other_id) {
+                            targets.push(CatAnswerTarget {
+                                other_idx: oidx,
+                                negative,
+                                equivalent,
+                                steps,
+                            });
+                        }
+                    }
+                    if !targets.is_empty() {
+                        groups.push(CatAnswerGroup { positive, targets });
+                    }
+                }
+                if !groups.is_empty() {
+                    consequences.insert(pidx, groups);
+                }
+            }
+        }
+
+        {
+            let mut table_chars = parsed_head.notation.chars.write().unwrap();
+            let mut buf = [0u8; 4];
+            for c in chars.found {
+                if table_chars.contains_key(&c) {
+                    continue;
+                }
+                let s = PyString::new(py, c.encode_utf8(&mut buf));
+                let alnum: bool = s.call_method0("isalnum")?.extract()?;
+                let alpha: bool = s.call_method0("isalpha")?.extract()?;
+                table_chars.insert(c, alnum as u8 + 2 * alpha as u8);
+            }
+        }
+
+        for p in &mut cat_problems {
+            if p.title_text_override.is_none()
+                && p.title.contains('^')
+                && tbe_site::notation::notation_text(
+                    &parsed_head.notation,
+                    &parsed_head.scripts,
+                    &p.title,
+                )
+                .is_none()
+            {
+                p.title_text_override = Some(title_text_fn.call1((&p.title,))?.extract::<String>()?);
+            }
+        }
+
+        let site = CatalogueSite {
+            site_title,
+            drafts,
+            site_json: parsed_head.site,
+            mathjax: tbe_site::engine::MathJax {
+                config_script: parsed_head.mathjax.config_script,
+                src: parsed_head.mathjax.src,
+                vendored: parsed_head.mathjax.vendored,
+                sri: parsed_head.mathjax.sri,
+            },
+            tables: parsed_head.notation,
+            scripts: parsed_head.scripts,
+            points_per_bit: parsed_head.points_per_bit,
+            tier_descriptions: parsed_head.tier_descriptions,
+            side_labels: parsed_head.side_labels,
+            state_labels: parsed_head.state_labels,
+            type_slugs: parsed_head.type_slugs,
+            provenance_labels: parsed_head.provenance_labels,
+            sources: parsed_head.sources,
+            problems: cat_problems,
+            follow_ups,
+            merged_from,
+            bonuses,
+            consequences,
+            highlighter: shared_hl,
+        };
+
+        Ok(PyCataloguePages {
+            site: Mutex::new(Some(site)),
+        })
+    }
+
+    #[pyo3(signature = (templates, out, resources, host, site_error, check_scan=false, compact_links=0))]
+    #[allow(clippy::too_many_arguments)]
+    fn render(
+        &self,
+        py: Python<'_>,
+        templates: PathBuf,
+        out: PathBuf,
+        resources: bool,
+        host: Py<PyAny>,
+        site_error: Bound<'_, PyAny>,
+        check_scan: bool,
+        compact_links: u8,
+    ) -> PyResult<Vec<(String, Option<PackedScan>)>> {
+        let site = self.site.lock().unwrap().take().ok_or_else(|| {
+            pyo3::exceptions::PyRuntimeError::new_err("the catalogue pages were rendered already")
+        })?;
+        let host = PyHost {
+            obj: host,
+            lock: Mutex::new(()),
+            error: Mutex::new(None),
+        };
+        let result = py.detach(|| {
+            let mut res = site.render(&templates, &out, resources, &host, check_scan, compact_links);
+            if compact_links > 0 {
+                if let Ok(ref mut written) = res {
+                    let mut seen = rustc_hash::FxHashMap::default();
+                    compact_written_links(written, compact_links, &mut seen);
+                }
+            }
+            res
+        });
+        if let Some(e) = host.error.lock().unwrap().take() {
+            return Err(e);
+        }
+        match result {
+            Ok(written) => written
+                .into_iter()
+                .map(|w| Ok((w.path, w.scan.map(|s| pack_ids(py, scan_to_py(py, s)?)).transpose()?)))
+                .collect(),
+            Err(RenderError::Host(m)) => Err(pyo3::exceptions::PyRuntimeError::new_err(m)),
+            Err(RenderError::Site(m)) => Err(PyErr::from_value(site_error.call1((m,))?)),
+        }
+    }
+}
+
 /// Pages ready for the native renderer (`PageRenderer.prepare`): their views as template values.
 #[pyclass(name = "ViewBatch")]
 pub struct PyViewBatch {
     batch: Mutex<Option<tbe_site::pages::Batch>>,
 }
 
-/// The characters beyond ASCII met in the strings of a batch of views: a bit for each (a view
-/// has long texts, and the same few characters over and over).
+/// The characters beyond ASCII met in the strings of a batch of views.
+#[derive(Default)]
 struct CharSet {
-    bits: Vec<u64>,
+    seen: rustc_hash::FxHashSet<char>,
     found: Vec<char>,
-}
-
-impl Default for CharSet {
-    fn default() -> Self {
-        CharSet { bits: vec![0; 0x110000 / 64], found: Vec::new() }
-    }
 }
 
 impl CharSet {
@@ -452,9 +960,7 @@ impl CharSet {
             }
             let n = if b >= 0xF0 { 4 } else if b >= 0xE0 { 3 } else { 2 };
             let c = text[i..i + n].chars().next().expect("a character starts here");
-            let (word, bit) = (c as usize / 64, 1u64 << (c as usize % 64));
-            if self.bits[word] & bit == 0 {
-                self.bits[word] |= bit;
+            if self.seen.insert(c) {
                 self.found.push(c);
             }
             i += n;

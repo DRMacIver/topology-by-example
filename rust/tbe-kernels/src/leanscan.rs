@@ -75,7 +75,11 @@ pub fn stat_fingerprint(prefix: &str, roots: &[String]) -> Result<String, String
             collect_files(d, &mut files)?;
         }
     }
-    files.sort();
+    files.sort_unstable_by(|a, b| {
+        a.as_os_str()
+            .as_encoded_bytes()
+            .cmp(b.as_os_str().as_encoded_bytes())
+    });
     let stats: Vec<(u128, u64)> = crate::par::try_map_indexed(&files, 0, 128, |p| -> Result<(u128, u64), String> {
         let meta = fs::metadata(p).map_err(|e| format!("{}: {e}", p.display()))?;
         let mtime_ns = meta

@@ -334,6 +334,7 @@ fn notation_into(t: &Tables, s: &[char], out: &mut String) {
 /// The tables of the plain-text form (`render._SUB`, `_SUP`): the characters that have a
 /// subscript or a superscript form.
 #[derive(Default)]
+#[derive(Deserialize)]
 pub struct Scripts {
     pub sub: FxHashMap<char, char>,
     pub sup: FxHashMap<char, char>,

@@ -26,17 +26,17 @@ fn as_str(v: &Value) -> &str {
     v.as_str().unwrap_or("")
 }
 
-fn is_clean_attr(s: &str) -> bool {
+pub(crate) fn is_clean_attr(s: &str) -> bool {
     !s.bytes()
         .any(|b| matches!(b, b'&' | b'<' | b'>' | b'"' | b'\r' | b'\n' | b'{' | b'%'))
 }
 
-fn is_clean_plain_html(s: &str) -> bool {
+pub(crate) fn is_clean_plain_html(s: &str) -> bool {
     !s.bytes()
         .any(|b| matches!(b, b'<' | b'&' | b'{' | b'%' | b'\r'))
 }
 
-fn write_escaped(out: &mut String, s: &str) {
+pub(crate) fn write_escaped(out: &mut String, s: &str) {
     if needs_escape(s) {
         escape_into(out, s);
     } else {
@@ -49,16 +49,16 @@ thread_local! {
     static DIRECT_HAS_MATH: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
 }
 
-fn clear_skip_math() {
+pub(crate) fn clear_skip_math() {
     SKIP_MATH.with_borrow_mut(|v| v.clear());
     DIRECT_HAS_MATH.set(false);
 }
 
-fn mark_direct_has_math() {
+pub(crate) fn mark_direct_has_math() {
     DIRECT_HAS_MATH.set(true);
 }
 
-fn push_skip_math(start: usize, end: usize) {
+pub(crate) fn push_skip_math(start: usize, end: usize) {
     if end > start {
         SKIP_MATH.with_borrow_mut(|v| v.push((start, end)));
     }
@@ -138,7 +138,7 @@ fn write_val(out: &mut String, regions: &mut Vec<Region>, v: &Value) -> Result<(
     Ok(())
 }
 
-fn write_notation(
+pub(crate) fn write_notation(
     out: &mut String,
     text: &str,
     tables: &Tables,
@@ -152,9 +152,15 @@ fn write_notation(
         thread_local! {
             static NOTATION_TLS: std::cell::RefCell<rustc_hash::FxHashMap<String, String>> = Default::default();
         }
-        let hit = NOTATION_TLS.with_borrow(|m| m.get(text).cloned());
-        if let Some(s) = hit {
-            out.push_str(&s);
+        let found = NOTATION_TLS.with_borrow(|m| {
+            if let Some(s) = m.get(text) {
+                out.push_str(s);
+                true
+            } else {
+                false
+            }
+        });
+        if found {
             return Ok(());
         }
         let start = out.len();
@@ -170,7 +176,7 @@ fn write_notation(
     notation_html_into(tables, text, "text", lint, host, out)
 }
 
-fn take_body_buffer(min_body: usize, nav: &crate::engine::VouchedNav, site_title: &str) -> (String, usize) {
+pub(crate) fn take_body_buffer(min_body: usize, nav: &crate::engine::VouchedNav, site_title: &str) -> (String, usize) {
     let body_start = nav.html.len() + site_title.len() * 2 + 2048;
     let mut out = crate::engine::take_buffer(body_start + min_body);
     // Reserve leading ASCII spaces so `assemble_page` can write the prefix right before `body_start`
@@ -184,7 +190,7 @@ fn take_body_buffer(min_body: usize, nav: &crate::engine::VouchedNav, site_title
 }
 
 #[allow(clippy::too_many_arguments)]
-fn assemble_page(
+pub(crate) fn assemble_page(
     mut body: String,
     body_start: usize,
     mut body_regions: Vec<Region>,
@@ -300,10 +306,15 @@ fn assemble_page(
     })
 }
 
-fn write_direct_lean_code(
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn write_direct_lean_code_parts(
     out: &mut String,
     regions: &mut Vec<Region>,
-    lc: &crate::pages::LeanCode,
+    code: &str,
+    root: &str,
+    namespace: &str,
+    opens: &[String],
+    self_href: Option<&str>,
     hl: &tbe_kernels::leanhl::Highlighter,
     chars: &std::sync::RwLock<tbe_kernels::leanhl::CharTable>,
     host: &dyn Host,
@@ -318,11 +329,11 @@ fn write_direct_lean_code(
             hl.highlight_links(
                 crate::engine::Code::buffer(),
                 session,
-                &lc.code,
-                &lc.root,
-                &lc.namespace,
-                &lc.opens,
-                lc.self_href.as_deref(),
+                code,
+                root,
+                namespace,
+                opens,
+                self_href,
                 &*chars_guard,
             )
         })
@@ -332,7 +343,7 @@ fn write_direct_lean_code(
         Err(buffer) => {
             drop(crate::engine::Code::new(buffer, None));
             let html = host
-                .highlight(&lc.code, &lc.root, &lc.namespace, &lc.opens, lc.self_href.as_deref())
+                .highlight(code, root, namespace, opens, self_href)
                 .map_err(RenderError::Host)?;
             (html, None)
         }
@@ -355,7 +366,29 @@ fn write_direct_lean_code(
     Ok(())
 }
 
-fn write_base_footer(out: &mut String, regions: &mut Vec<Region>, root: &str) {
+fn write_direct_lean_code(
+    out: &mut String,
+    regions: &mut Vec<Region>,
+    lc: &crate::pages::LeanCode,
+    hl: &tbe_kernels::leanhl::Highlighter,
+    chars: &std::sync::RwLock<tbe_kernels::leanhl::CharTable>,
+    host: &dyn Host,
+) -> Result<(), RenderError> {
+    write_direct_lean_code_parts(
+        out,
+        regions,
+        &lc.code,
+        &lc.root,
+        &lc.namespace,
+        &lc.opens,
+        lc.self_href.as_deref(),
+        hl,
+        chars,
+        host,
+    )
+}
+
+pub(crate) fn write_base_footer(out: &mut String, regions: &mut Vec<Region>, root: &str) {
     out.push_str("</main>\n");
     let f_start = out.len();
     out.push_str("<footer class=\"site-footer\">\n  <p>Primarily AI-authored (Claude, Codex and Gemini), directed and maintained by David R. MacIver. ");

@@ -1207,15 +1207,19 @@ def load_open_problems_catalogue(
     bonuses = load_bonuses(Path(bonuses_path) if bonuses_path else None)
     sources = _load_source_citations(repo_root)
     key = (digest, tuple(solutions_list), tuple(bonuses), tuple(sources.items()))
-    kept = _CATALOGUES.get(key)
-    if kept is None:
-        data = _PARSED_CATALOGUES.get(digest)
-        if data is None:
+    kept = _CATALOGUES.pop(key, None)
+    if kept is not None:
+        _CATALOGUES[key] = kept  # LRU touch
+    else:
+        data = _PARSED_CATALOGUES.pop(digest, None)
+        if data is not None:
+            _PARSED_CATALOGUES[digest] = data  # LRU touch
+        else:
             if content is None:
                 content = catalogue_path.read_bytes()
             data = _parsed_catalogue(content, digest)
         kept = _build_catalogue(data, solutions_list, bonuses, sources)
-        if len(_CATALOGUES) >= 4:
+        if len(_CATALOGUES) >= 32:
             del _CATALOGUES[next(iter(_CATALOGUES))]
         _CATALOGUES[key] = kept
     return _own_copy(kept)
@@ -1253,12 +1257,14 @@ _PARSED_CATALOGUES: dict[bytes, Any] = {}
 def _parsed_catalogue(content: bytes, digest: bytes | None = None) -> Any:
     if digest is None:
         digest = hashlib.blake2b(content, digest_size=20).digest()
-    data = _PARSED_CATALOGUES.get(digest)
-    if data is None:
-        data = json.loads(content.decode("utf-8"))
-        if len(_PARSED_CATALOGUES) >= 4:
-            del _PARSED_CATALOGUES[next(iter(_PARSED_CATALOGUES))]
-        _PARSED_CATALOGUES[digest] = data
+    data = _PARSED_CATALOGUES.pop(digest, None)
+    if data is not None:
+        _PARSED_CATALOGUES[digest] = data  # LRU touch
+        return data
+    data = json.loads(content.decode("utf-8"))
+    if len(_PARSED_CATALOGUES) >= 16:
+        del _PARSED_CATALOGUES[next(iter(_PARSED_CATALOGUES))]
+    _PARSED_CATALOGUES[digest] = data
     return data
 
 

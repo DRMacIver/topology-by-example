@@ -10,6 +10,7 @@
 pub use minijinja;
 pub use minijinja_contrib;
 
+pub mod catalogue;
 pub mod cells;
 pub mod direct;
 pub mod engine;

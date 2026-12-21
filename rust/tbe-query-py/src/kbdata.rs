@@ -553,6 +553,7 @@ pub fn json_dumps_fingerprinted<'py>(
     };
     let pairs: Vec<(Bound<'_, PyAny>, Bound<'_, PyAny>)> = dict.iter().collect();
     let mut keyed: Vec<(&str, &Bound<'_, PyAny>)> = Vec::with_capacity(pairs.len());
+    let mut has_fp_key = false;
     for (key, item) in &pairs {
         let Ok(ks_obj) = key.cast::<PyString>() else {
             return Ok(None);
@@ -561,7 +562,14 @@ pub fn json_dumps_fingerprinted<'py>(
             return Ok(None);
         };
         if ks == fp_key {
-            return Ok(None);
+            // Match `compile_kb`: payload already contains `"fingerprint": ""` before hashing.
+            let Ok(vs) = item.cast_exact::<PyString>() else {
+                return Ok(None);
+            };
+            if vs.to_str().ok() != Some("") {
+                return Ok(None);
+            }
+            has_fp_key = true;
         }
         keyed.push((ks, item));
     }
@@ -569,12 +577,13 @@ pub fn json_dumps_fingerprinted<'py>(
 
     let mut out: Vec<u8> = Vec::with_capacity(1 << 18);
     out.push(b'{');
+    let mut fp_val_pos: Option<usize> = None;
     let mut insert_pos: Option<usize> = None;
     let mut had_before = false;
     let mut had_after = false;
     let mut first = true;
     for (key, item) in keyed {
-        if insert_pos.is_none() && fp_key < key {
+        if !has_fp_key && insert_pos.is_none() && fp_key < key {
             insert_pos = Some(out.len());
             had_before = !first;
             had_after = true;
@@ -585,40 +594,54 @@ pub fn json_dumps_fingerprinted<'py>(
         first = false;
         push_json_string(&mut out, key, &style);
         out.extend_from_slice(style.key_separator.as_bytes());
+        if has_fp_key && key == fp_key {
+            out.push(b'"');
+            fp_val_pos = Some(out.len());
+            out.push(b'"');
+            continue;
+        }
         match push_json(&mut out, item, &style, 1) {
             Ok(()) => {}
             Err(JsonError::Unsupported) => return Ok(None),
             Err(JsonError::Python(e)) => return Err(e),
         }
     }
-    let pos = match insert_pos {
-        Some(p) => p,
-        None => {
-            had_before = !first;
-            had_after = false;
-            out.len()
-        }
-    };
     out.push(b'}');
 
     let full_hex = py.detach(|| tbe_kernels::leanparse::sha256_hex(&out));
     let digest = full_hex[..fp_len.min(full_hex.len())].to_string();
 
-    let mut snippet = Vec::with_capacity(fp_key.len() + digest.len() + 12);
-    if had_before {
-        snippet.extend_from_slice(style.item_separator.as_bytes());
-    }
-    push_json_string(&mut snippet, fp_key, &style);
-    snippet.extend_from_slice(style.key_separator.as_bytes());
-    push_json_string(&mut snippet, &digest, &style);
-    if !had_before && had_after {
-        snippet.extend_from_slice(style.item_separator.as_bytes());
-    }
-
-    let mut final_out = Vec::with_capacity(out.len() + snippet.len());
-    final_out.extend_from_slice(&out[..pos]);
-    final_out.extend_from_slice(&snippet);
-    final_out.extend_from_slice(&out[pos..]);
+    let final_out = if let Some(val_pos) = fp_val_pos {
+        let mut buf = Vec::with_capacity(out.len() + digest.len());
+        buf.extend_from_slice(&out[..val_pos]);
+        buf.extend_from_slice(digest.as_bytes());
+        buf.extend_from_slice(&out[val_pos..]);
+        buf
+    } else {
+        let pos = match insert_pos {
+            Some(p) => p,
+            None => {
+                had_before = !first;
+                had_after = false;
+                out.len() - 1
+            }
+        };
+        let mut snippet = Vec::with_capacity(fp_key.len() + digest.len() + 12);
+        if had_before {
+            snippet.extend_from_slice(style.item_separator.as_bytes());
+        }
+        push_json_string(&mut snippet, fp_key, &style);
+        snippet.extend_from_slice(style.key_separator.as_bytes());
+        push_json_string(&mut snippet, &digest, &style);
+        if !had_before && had_after {
+            snippet.extend_from_slice(style.item_separator.as_bytes());
+        }
+        let mut buf = Vec::with_capacity(out.len() + snippet.len());
+        buf.extend_from_slice(&out[..pos]);
+        buf.extend_from_slice(&snippet);
+        buf.extend_from_slice(&out[pos..]);
+        buf
+    };
     let text = String::from_utf8(final_out).map_err(|e| PyValueError::new_err(e.to_string()))?;
     Ok(Some((PyString::new(py, &text), digest)))
 }

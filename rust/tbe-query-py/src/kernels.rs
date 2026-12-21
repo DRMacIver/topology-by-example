@@ -1581,7 +1581,7 @@ fn parsed_module_to_py(
 pub struct PyLeanLibrary {
     pub modules: std::sync::Arc<Vec<tbe_kernels::leanparse::ParsedModule>>,
     /// `decl_name -> (mod_idx, item_idx)` in module order (first-wins, matching `setdefault`).
-    decl_index: rustc_hash::FxHashMap<String, (usize, usize)>,
+    pub(crate) decl_index: rustc_hash::FxHashMap<String, (usize, usize)>,
     /// `(subject_kind, subject_key, mod_idx, anchor)` for content-check modules.
     check_anchors: Vec<(String, String, usize, String)>,
 }
