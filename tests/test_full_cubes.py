@@ -419,7 +419,7 @@ def test_marked_euler_count(real_content):
             replay_euler_matrix(engine, dict(sample, axes=["aspherical"]))
         full = json.loads((directory / "covers/orbit101.json").read_text())
         terms, inputs = replay_euler_matrix(engine, full)
-        assert inputs == 545 and len(terms) == 544 and "0" * 99 in terms
+        assert inputs == 545 and len(terms) == 536 and "0" * 99 in terms
 
 
 @pytest.mark.integration

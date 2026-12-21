@@ -2,6 +2,12 @@
 name: Two-sided chains of finite spaces
 parameters: 'a finite topological space $X$ and a marked point $p\in X$'
 conditions:
+  - id: t0
+    statement: '$X$ is $T_0$'
+    lean: '(T0Space X)'
+  - id: aspherical
+    statement: '$X$ is aspherical'
+    lean: '(TopologyByExample.AsphericalSpace X)'
   - id: acyclic
     statement: '$X$ is acyclic'
     lean: '(TopologyByExample.AcyclicSpace X)'
@@ -17,7 +23,7 @@ conditions:
 lean:
   binders: '(X : Type) [TopologicalSpace X] [Finite X] (p : X)'
   space: TopologyByExample.BeadChain p
-  module: TopologyByExample.Spaces.BeadProfile
+  module: TopologyByExample.Spaces.BeadAspherical
 forms:
   subject: a two-sided chain of finite spaces
 ---
