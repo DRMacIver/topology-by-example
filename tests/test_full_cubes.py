@@ -419,6 +419,39 @@ def test_finite_orbits_and_independent_generation(real_content):
 
 
 @pytest.mark.integration
+def test_aspherical_triples_over_the_twenty_h_space_cubes(real_content):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    names = json.loads((directory / "rows/aspherical-triples.json").read_text())
+    sample = json.loads((directory / "orbit-h34.json").read_text())
+    common = (set(sample["changes"]) - {"alpha-1", "quasi-sober", "countable-extent"}) | {EULER, HFPP}
+    faces = {("aspherical", *face)
+             for alpha in ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4")
+             for order in ("well-filtered", "quasi-sober")
+             for extent in ("countable-extent", "limit-point-compact")
+             for face in combinations(sorted(common | {alpha, order, extent}), 2)}
+    assert len(faces) == 768
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        sources = list(additional_suppliers(engine, names))
+        props = set().union(*faces)
+        laws = sum_laws(engine, sorted(props - {EULER, HFPP})) | {
+            COMPACT_OPEN: True, "finitely-many-orbits": True}
+        # The Euler corrections are allowed only on the negative asphericity face.
+        one_sided = frozenset(laws.keys() - correction_laws(engine, laws).keys())
+        assert one_sided == {"aspherical"}
+        pools = []
+        for marked, euler in ((False, False), (True, False), (True, True)):
+            rows, labels = matrix(engine, laws, marked=marked, expanded=True, euler=euler,
+                                  sources=sources)
+            pools.append(Sums(Pool(tuple(laws), rows, marked=marked), labels, laws, euler,
+                              one_sided if euler else frozenset()))
+        witnesses = Witnesses(sorted(props), [(n, r) for n, r, _ in sources], sums=pools)
+        for axes in sorted(faces):
+            for signs in product((False, True), repeat=3):
+                assignment = dict(zip(axes, signs, strict=True))
+                assert witnesses.row(assignment) is not None, assignment
+
+
+@pytest.mark.integration
 def test_faces_beyond_the_h_space_cube(real_content):
     # Every sign pattern uses a single checked input, without Euler corrections.
     names = (
