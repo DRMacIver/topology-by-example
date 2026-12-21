@@ -119,3 +119,11 @@
     plural: have finite-dimensional total rational homology
     plural_negation: have infinite-dimensional total rational homology
   lean: TopologyByExample.IndependentProjection.FiniteRationalHomology X
+- id: euler-minus-one
+  forms:
+    adjective: of Euler characteristic $-1$
+    predicate: has Euler characteristic $-1$
+    negation: does not have Euler characteristic $-1$
+    plural: have Euler characteristic $-1$
+    plural_negation: do not have Euler characteristic $-1$
+  lean: TopologyByExample.IndependentProjection.HasEuler X (-1)
