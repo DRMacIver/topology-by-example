@@ -16,9 +16,9 @@ use serde::Deserialize;
 use tbe_kernels::htmlscan::Region;
 
 use crate::direct::{
-    assemble_page, clear_skip_math, is_clean_attr, is_clean_plain_html, push_skip_math,
-    take_body_buffer, write_base_footer, write_direct_lean_code_locked, write_escaped,
-    write_notation_with,
+    assemble_page, clear_skip_math, is_clean_attr, is_clean_plain_html, is_clean_vouch_html,
+    push_skip_math, take_body_buffer, write_base_footer, write_direct_lean_code_locked,
+    write_escaped, write_notation_with,
 };
 use crate::engine::{
     can_dedup_dir, dedup_want_href, ensure_parent_dirs, page_dir, recycle, with_dir_dedup,
@@ -653,11 +653,7 @@ impl CatalogueSite {
         write_notation_with(&mut out, &p.title, &self.tables, not_chars, lint, host)?;
         out.push_str("</h1>\n</header>");
         let hdr_end = out.len();
-        if root_clean
-            && !out[hdr_start..hdr_end]
-                .bytes()
-                .any(|b| matches!(b, b'{' | b'%' | b'\r'))
-        {
+        if root_clean && is_clean_vouch_html(&out[hdr_start..hdr_end]) {
             let mut links = Vec::with_capacity(1);
             let mut bh = String::with_capacity(root.len() + 25);
             bh.push_str(root);
@@ -890,10 +886,7 @@ impl CatalogueSite {
         write_notation_with(&mut out, &p.statement_prose, &self.tables, not_chars, lint, host)?;
         out.push_str("</p>");
         let stmt_end = out.len();
-        if !out[stmt_start..stmt_end]
-            .bytes()
-            .any(|b| matches!(b, b'{' | b'%' | b'\r'))
-        {
+        if is_clean_vouch_html(&out[stmt_start..stmt_end]) {
             regions.push(Region {
                 start: stmt_start,
                 end: stmt_end,
@@ -1037,11 +1030,7 @@ impl CatalogueSite {
         }
         out.push_str("  </dl>");
         let dl_end = out.len();
-        if dl_clean
-            && !out[dl_start..dl_end]
-                .bytes()
-                .any(|b| matches!(b, b'{' | b'%' | b'\r'))
-        {
+        if dl_clean && is_clean_vouch_html(&out[dl_start..dl_end]) {
             regions.push(Region {
                 start: dl_start,
                 end: dl_end,
@@ -1109,9 +1098,16 @@ impl CatalogueSite {
         out.push_str("<section class=\"op-section\" aria-labelledby=\"history-h\">\n  ");
         let hist_h2_off = (out.len() - hist_start) as u32;
         out.push_str("<h2 id=\"history-h\">History and significance</h2>\n  <p>");
-        write_notation_with(&mut out, &origin_summary, &self.tables, not_chars, lint, host)?;
-        out.push_str("</p>\n  <p>");
-        write_notation_with(&mut out, &significance, &self.tables, not_chars, lint, host)?;
+        if p.provenance == "frontier" {
+            // Constant plain-text prose with no notation tokens.
+            out.push_str(&origin_summary);
+            out.push_str("</p>\n  <p>");
+            out.push_str(&significance);
+        } else {
+            write_notation_with(&mut out, &origin_summary, &self.tables, not_chars, lint, host)?;
+            out.push_str("</p>\n  <p>");
+            write_notation_with(&mut out, &significance, &self.tables, not_chars, lint, host)?;
+        }
         out.push_str("</p>\n");
         if !p.status_notes.is_empty() {
             out.push_str("  <p class=\"op-status-notes\"><strong>");
@@ -1129,10 +1125,7 @@ impl CatalogueSite {
         }
         out.push_str("</section>");
         let hist_end = out.len();
-        if !out[hist_start..hist_end]
-            .bytes()
-            .any(|b| matches!(b, b'{' | b'%' | b'\r'))
-        {
+        if is_clean_vouch_html(&out[hist_start..hist_end]) {
             regions.push(Region {
                 start: hist_start,
                 end: hist_end,

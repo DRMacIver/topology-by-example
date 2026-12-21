@@ -57,10 +57,12 @@ from pygments.lexers import get_lexer_by_name
 from pygments.token import Comment, Keyword, Literal, Name, Number, Operator, String
 
 try:
+    from .._query import load_lean_library as _native_load_lean_library
     from .._query import parse_lean_files as _native_parse_lean_files
     from .._query import parse_lean_library as _native_parse_lean_library
     from .._query import parse_lean_module as _native_parse_lean_module
 except ImportError:
+    _native_load_lean_library = None
     _native_parse_lean_files = None
     _native_parse_lean_library = None
     _native_parse_lean_module = None
@@ -1115,6 +1117,25 @@ def load_library(lean_dir: Path, repo_root: Path, *,
         if certificates:
             raise ValueError("registered certificate modules have no Lean library")
         return out
+    if NATIVE_LEAN_PARSE and _native_load_lean_library is not None:
+        cert_lists: dict[str, list[str]] | None = None
+        if certificates:
+            cert_lists = {}
+            for key, endpoints in certificates.items():
+                if isinstance(endpoints, (str, bytes)):
+                    raise ValueError("certificate endpoints must be a collection of declaration names")
+                ep_list = list(endpoints)
+                if any(not isinstance(ep, str) or not ep for ep in ep_list):
+                    raise ValueError("certificate endpoint names must be nonempty strings")
+                cert_lists[key] = ep_list
+        lib, metas, file_paths, has_compact = _native_load_lean_library(
+            str(lean_dir), str(repo_root), cert_lists, release_nondef_proofs
+        )
+        do_release = release_nondef_proofs and not has_compact
+        return [
+            _module_from_native_lazy(meta, Path(fp), release_nondef_proofs=do_release, native_lib=(lib, idx))
+            for idx, (meta, fp) in enumerate(zip(metas, file_paths))
+        ]
     jobs: list[tuple[Path, str, str, Collection[str] | None]] = []
     repo_resolved = repo_root.resolve()
 

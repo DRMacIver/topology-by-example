@@ -1268,6 +1268,148 @@ pub struct FileJob {
     pub endpoints: Option<Vec<String>>,
 }
 
+/// Walk `lean_dir/TopologyByExample/` in Rust (matching `lean_pages.load_library`),
+/// resolve `repo_rel` paths relative to `repo_root`, check `certificates` keys, and return
+/// `FileJob`s sorted by module name.
+pub fn discover_library_jobs(
+    lean_dir: &std::path::Path,
+    repo_root: &std::path::Path,
+    certificates: &rustc_hash::FxHashMap<String, Vec<String>>,
+) -> Result<Vec<FileJob>, String> {
+    use rustc_hash::FxHashMap;
+    use std::path::{Path, PathBuf};
+
+    const LIBRARY: &str = "TopologyByExample";
+    let root = lean_dir.join(LIBRARY);
+    if !root.is_dir() {
+        if !certificates.is_empty() {
+            return Err("registered certificate modules have no Lean library".to_string());
+        }
+        return Ok(Vec::new());
+    }
+    let repo_resolved = fs::canonicalize(repo_root).unwrap_or_else(|_| repo_root.to_path_buf());
+    let path_to_posix = |p: &Path| -> String {
+        let s = p.to_string_lossy();
+        if std::path::MAIN_SEPARATOR == '/' {
+            s.into_owned()
+        } else {
+            s.replace(std::path::MAIN_SEPARATOR, "/")
+        }
+    };
+    let repo_relative = |path: &Path, resolved: &Path| -> String {
+        match resolved.strip_prefix(&repo_resolved) {
+            Ok(rel) => path_to_posix(rel),
+            Err(_) => path_to_posix(path),
+        }
+    };
+
+    let mut lean_files: Vec<(String, PathBuf, String, bool)> = Vec::new();
+    fn walk(
+        dir_path: &Path,
+        rel_prefix: &str,
+        depth: usize,
+        out: &mut Vec<(String, PathBuf, String, bool)>,
+    ) -> Result<(), String> {
+        let rd = fs::read_dir(dir_path).map_err(|e| format!("{}: {e}", dir_path.display()))?;
+        let mut entries: Vec<(String, PathBuf, fs::FileType)> = Vec::new();
+        for ent in rd {
+            let ent = ent.map_err(|e| format!("{}: {e}", dir_path.display()))?;
+            let fname = ent.file_name();
+            let Some(ename) = fname.to_str() else { continue };
+            if ename == ".lake" {
+                continue;
+            }
+            let ft = ent.file_type().map_err(|e| format!("{}: {e}", ent.path().display()))?;
+            entries.push((ename.to_string(), ent.path(), ft));
+        }
+        entries.sort_unstable_by(|a, b| a.0.cmp(&b.0));
+        for (ename, epath, ft) in entries {
+            let is_sym = ft.is_symlink();
+            let is_dir = if is_sym {
+                fs::metadata(&epath).is_ok_and(|m| m.is_dir())
+            } else {
+                ft.is_dir()
+            };
+            if is_dir {
+                if depth == 1 && ename == "Wip" {
+                    continue;
+                }
+                if depth == 2 && rel_prefix == "TopologyByExample/Generated" && ename == "Recipes" {
+                    continue;
+                }
+                let next_prefix = format!("{rel_prefix}/{ename}");
+                walk(&epath, &next_prefix, depth + 1, out)?;
+            } else if ename.ends_with(".lean") {
+                let rel = format!("{rel_prefix}/{ename}");
+                out.push((rel, epath, ename, is_sym));
+            }
+        }
+        Ok(())
+    }
+
+    walk(&root, LIBRARY, 1, &mut lean_files)?;
+
+    let mut dir_cache: FxHashMap<PathBuf, Option<String>> = FxHashMap::default();
+    let mut found_certs: FxHashSet<String> = FxHashSet::default();
+    let mut jobs: Vec<FileJob> = Vec::with_capacity(lean_files.len());
+    for (rel, path, ename, is_sym) in lean_files {
+        let stem_rel = &rel[..rel.len() - 5];
+        let name = stem_rel.replace('/', ".");
+        let repo_rel = if is_sym {
+            let resolved = fs::canonicalize(&path).unwrap_or_else(|_| path.clone());
+            repo_relative(&path, &resolved)
+        } else if let Some(parent) = path.parent() {
+            let inside = if let Some(hit) = dir_cache.get(parent) {
+                hit.as_deref()
+            } else {
+                let resolved = fs::canonicalize(parent).unwrap_or_else(|_| parent.to_path_buf());
+                let rel_opt = resolved
+                    .strip_prefix(&repo_resolved)
+                    .ok()
+                    .map(|r| {
+                        let s = path_to_posix(r);
+                        if s.is_empty() { ".".to_string() } else { s }
+                    });
+                dir_cache.insert(parent.to_path_buf(), rel_opt);
+                dir_cache.get(parent).unwrap().as_deref()
+            };
+            match inside {
+                None => path_to_posix(&path),
+                Some(".") => ename,
+                Some(prefix) => format!("{prefix}/{ename}"),
+            }
+        } else {
+            path_to_posix(&path)
+        };
+        let endpoints = if let Some(eps) = certificates.get(&rel) {
+            found_certs.insert(rel);
+            Some(eps.clone())
+        } else {
+            None
+        };
+        jobs.push(FileJob {
+            file_path: path.to_string_lossy().into_owned(),
+            name,
+            repo_rel,
+            endpoints,
+        });
+    }
+    if found_certs.len() != certificates.len() {
+        let mut missing: Vec<&str> = certificates
+            .keys()
+            .filter(|k| !found_certs.contains(*k))
+            .map(String::as_str)
+            .collect();
+        missing.sort_unstable();
+        return Err(format!(
+            "registered certificate modules not found: {}",
+            missing.join(", ")
+        ));
+    }
+    jobs.sort_unstable_by(|a, b| a.name.cmp(&b.name));
+    Ok(jobs)
+}
+
 /// Read, SHA-256 hash, and parse all Lean files in parallel (fork-safe scoped threads).
 pub fn parse_files_parallel(jobs: &[FileJob]) -> Result<Vec<ParsedModule>, String> {
     crate::par::try_map_indexed(jobs, 0, 16, |job| {

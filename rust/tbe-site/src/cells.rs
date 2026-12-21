@@ -959,6 +959,110 @@ impl Table {
         }
         self.fact_spaces = [fs_false, fs_true];
     }
+
+    /// Compute similar spaces (`Site.similar_spaces`) for all requested spaces in `self.space_order`
+    /// using packed 2-bit-per-property rows (XOR + popcount, bucketed by distance in `space_order`,
+    /// zero sorting). `space_families` is parallel to `self.spaces` (`0` = standalone, `>0` = family id).
+    pub fn similar_spaces_all(
+        &self,
+        max_diff: usize,
+        max_results: usize,
+        space_families: &[u32],
+    ) -> Vec<Vec<(u32, Vec<(u32, u8)>)>> {
+        let n_spaces = self.spaces.len();
+        let mut out: Vec<Vec<(u32, Vec<(u32, u8)>)>> = vec![Vec::new(); n_spaces];
+        if max_results == 0 || self.main == 0 || self.space_order.is_empty() {
+            return out;
+        }
+        let main = self.main;
+        let words = main.div_ceil(32); // 32 properties per u64 (2 bits each)
+        // Collect complete spaces in `space_order` order.
+        let mut valid_spaces: Vec<u32> = Vec::with_capacity(self.space_order.len());
+        let mut valid_fams: Vec<u32> = Vec::with_capacity(self.space_order.len());
+        let mut packed: Vec<u64> = Vec::new();
+        for &s in &self.space_order {
+            let base = (s as usize) * self.properties.len();
+            let row = &self.cells[base..base + main];
+            if row.iter().any(|c| c.value == UNKNOWN) {
+                continue;
+            }
+            valid_spaces.push(s);
+            valid_fams.push(space_families.get(s as usize).copied().unwrap_or(0));
+            let start = packed.len();
+            packed.resize(start + words, 0u64);
+            for (p, cell) in row.iter().enumerate() {
+                packed[start + (p >> 5)] |= ((cell.value as u64) & 3) << ((p & 31) * 2);
+            }
+        }
+        let m = valid_spaces.len();
+        if m <= 1 {
+            return out;
+        }
+        const MASK: u64 = 0x5555_5555_5555_5555;
+        let compute_one = |i: usize| -> (u32, Vec<(u32, Vec<(u32, u8)>)>) {
+            let si = valid_spaces[i];
+            let fi = valid_fams[i];
+            let ri = &packed[i * words..(i + 1) * words];
+            let mut buckets: Vec<Vec<usize>> = (0..=max_diff).map(|_| Vec::new()).collect();
+            for j in 0..m {
+                if j == i {
+                    continue;
+                }
+                let fj = valid_fams[j];
+                if fi != 0 && fj == fi {
+                    continue;
+                }
+                let rj = &packed[j * words..(j + 1) * words];
+                let mut d = 0usize;
+                for w in 0..words {
+                    let x = ri[w] ^ rj[w];
+                    d += ((x | (x >> 1)) & MASK).count_ones() as usize;
+                    if d > max_diff {
+                        break;
+                    }
+                }
+                if d <= max_diff {
+                    buckets[d].push(j);
+                }
+            }
+            let mut picked: Vec<(u32, Vec<(u32, u8)>)> = Vec::with_capacity(max_results);
+            let mut seen_fams: Vec<u32> = Vec::with_capacity(max_results);
+            let base_i = (si as usize) * self.properties.len();
+            let row_i = &self.cells[base_i..base_i + main];
+            'outer: for bucket in &buckets {
+                for &j in bucket {
+                    let fj = valid_fams[j];
+                    if fj != 0 {
+                        if seen_fams.contains(&fj) {
+                            continue;
+                        }
+                        seen_fams.push(fj);
+                    }
+                    let sj = valid_spaces[j];
+                    let base_j = (sj as usize) * self.properties.len();
+                    let row_j = &self.cells[base_j..base_j + main];
+                    let mut diffs = Vec::with_capacity(max_diff);
+                    for p in 0..main {
+                        let vj = row_j[p].value;
+                        if vj != row_i[p].value {
+                            diffs.push((p as u32, vj));
+                        }
+                    }
+                    picked.push((sj, diffs));
+                    if picked.len() >= max_results {
+                        break 'outer;
+                    }
+                }
+            }
+            (si, picked)
+        };
+        let indices: Vec<usize> = (0..m).collect();
+        let results = tbe_kernels::par::map_indexed(&indices, 4, 64, |&i| compute_one(i));
+        for (si, picked) in results {
+            out[si as usize] = picked;
+        }
+        out
+    }
 }
 
 /// Vouched emitter for [`Table::write_noting`]. Emits byte-for-byte identical HTML to

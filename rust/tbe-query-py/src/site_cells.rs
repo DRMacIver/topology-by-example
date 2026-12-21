@@ -769,6 +769,61 @@ impl PyCellTable {
         out
     }
 
+    /// Compute `Site.similar_spaces` for all requested `space_ids` in parallel Rust.
+    fn similar_spaces_batch(
+        &self,
+        py: Python<'_>,
+        space_families: Vec<(String, Option<String>)>,
+        max_diff: usize,
+        max_results: usize,
+    ) -> PyResult<Py<PyDict>> {
+        let mut fam_ids: FxHashMap<String, u32> = FxHashMap::default();
+        let mut fams = vec![0u32; self.spaces.len()];
+        for (sid, fam) in space_families {
+            if let (Some(&sidx), Some(f)) = (self.space_index.get(&sid), fam) {
+                let next = fam_ids.len() as u32 + 1;
+                let fid = *fam_ids.entry(f).or_insert(next);
+                fams[sidx as usize] = fid;
+            }
+        }
+        let all = py.detach(|| self.table.similar_spaces_all(max_diff, max_results, &fams));
+        let val_strs = [
+            PyString::intern(py, "true"),
+            PyString::intern(py, "false"),
+            PyString::intern(py, "independent"),
+            PyString::intern(py, "unknown"),
+        ];
+        let py_spaces: Vec<Bound<'_, PyString>> = self
+            .spaces
+            .iter()
+            .map(|s| PyString::new(py, s))
+            .collect();
+        let py_props: Vec<Bound<'_, PyString>> = self
+            .properties
+            .iter()
+            .map(|p| PyString::new(py, p))
+            .collect();
+        let dict = PyDict::new(py);
+        for (si, picked) in all.into_iter().enumerate() {
+            let items: Vec<Bound<'_, PyTuple>> = picked
+                .into_iter()
+                .map(|(sj, diffs)| {
+                    let py_diffs: Vec<Bound<'_, PyTuple>> = diffs
+                        .into_iter()
+                        .map(|(p, v)| {
+                            PyTuple::new(py, [py_props[p as usize].as_any(), val_strs[v as usize].as_any()])
+                        })
+                        .collect::<PyResult<_>>()?;
+                    let py_diffs_list = pyo3::types::PyList::new(py, py_diffs)?;
+                    PyTuple::new(py, [py_spaces[sj as usize].as_any(), py_diffs_list.as_any()])
+                })
+                .collect::<PyResult<_>>()?;
+            let py_list = pyo3::types::PyList::new(py, items)?;
+            dict.set_item(&py_spaces[si], py_list)?;
+        }
+        Ok(dict.unbind())
+    }
+
     /// How many reasons the builder has been asked for, and how many slots (for measuring).
     fn asked(&self) -> (usize, usize) {
         let supplied = self.table.supplied.read().unwrap();

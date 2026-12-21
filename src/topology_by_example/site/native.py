@@ -154,7 +154,11 @@ def lean_data(site: Site) -> str:
     for m in site.lean_modules:
         t = m.title
         if t not in title_plain:
-            title_plain[t] = t if ("$" not in t and "`" not in t) else site.lean_doc_plain(t)
+            title_plain[t] = (
+                t.strip()
+                if ("$" not in t and "`" not in t and "*" not in t and "_" not in t and "\t" not in t and "  " not in t)
+                else site.lean_doc_plain(t)
+            )
     data = {
         "title": cfg.title,
         "source_base_url": cfg.source_base_url or None,
@@ -373,14 +377,25 @@ def _native_content_url(site: Site) -> dict[str, str | None]:
             content_url[f"families/{fid}/results/{rid}.md"] = site.href("family", fid, site.result_anchor(rid))
     for sid, sp in c.spaces.items():
         content_url[f"spaces/{sid}/index.md"] = site.href("space", sid)
-        if sp.family is not None:
-            for pid in sp.values:
-                content_url[f"spaces/{sid}/{pid}.md"] = site.href("space", sid, f"p-{pid}")
-            for rid in sp.results:
-                content_url[f"spaces/{sid}/results/{rid}.md"] = site.href("space", sid, site.result_anchor(rid))
-    for sid in site.all.spaces:
+        for pid in sp.values:
+            content_url[f"spaces/{sid}/{pid}.md"] = site.href("space", sid, f"p-{pid}")
+        for rid in sp.results:
+            content_url[f"spaces/{sid}/results/{rid}.md"] = site.href("space", sid, site.result_anchor(rid))
+    for sid, sp in site.all.spaces.items():
         if sid not in c.spaces:
             content_url[f"spaces/{sid}/index.md"] = None
+            for pid in sp.values:
+                content_url[f"spaces/{sid}/{pid}.md"] = None
+            for rid in sp.results:
+                content_url[f"spaces/{sid}/results/{rid}.md"] = None
+        else:
+            listed_sp = c.spaces[sid]
+            for pid in sp.values:
+                if pid not in listed_sp.values:
+                    content_url[f"spaces/{sid}/{pid}.md"] = None
+            for rid in sp.results:
+                if rid not in listed_sp.results:
+                    content_url[f"spaces/{sid}/results/{rid}.md"] = None
     site.__dict__["_native_content_url"] = content_url
     return content_url
 
@@ -554,7 +569,7 @@ def theorem_pages(site: Site) -> Any:
     return _query.TheoremPages(
         head,
         list(c.theorems.values()),
-        str(site.renderer.content_root),
+        str(site.full.root),
         listed_ops,
         see_lean_hrefs,
         title_overrides,
@@ -573,7 +588,7 @@ def space_pages(site: Site) -> Any:
     from markupsafe import escape as html_escape
 
     from . import views
-    from .build import _is_url, mathjax_config
+    from .build import SIMILAR_MAX, SIMILAR_MAX_DIFF, _is_url, mathjax_config
     from .render import _VALID_TEX
 
     c = site.c
@@ -651,12 +666,33 @@ def space_pages(site: Site) -> Any:
     space_links = {sid: str(link("space", sid, root)) for sid in c.spaces}
     slice_links = {sid: str(link("slice", sid, root)) for sid in c.slices}
     lean_links_get = site.lean_links.get
+    diff_html = site.difference_html
+    site_plain = site.plain
+    site_name = site.name
+    site_reqs = site.space_requirements
+    site_chars = site.characterisations_of
+    site_uses = site.space_uses
+    site_see_lean = site.see_lean
+    site_refs = site.references
+    site_ref_html = site.reference_html
+    proof_refs = views._proof_references
+    similar_map = (
+        cells.similar_spaces_batch(
+            [(sid, sp.family) for sid, sp in c.spaces.items()],
+            SIMILAR_MAX_DIFF,
+            SIMILAR_MAX,
+        )
+        if hasattr(cells, "similar_spaces_batch")
+        else None
+    )
     if ct is not None:
         ct_unfloored = ct.unfloored
         ct_used = ct.used
         ct_profiles = ct.profiles
         ct_ch = ct.ch
+        ct_ch_spaces = {s for s, _ in ct_ch}
         ct_witness = ct.witness
+        ct_witness_spaces = {s for s, _ in ct_witness}
         ct_relative = ct.relative
         ct_finite = ct.finite
         ct_questions = ct.questions
@@ -665,31 +701,40 @@ def space_pages(site: Site) -> Any:
     space_meta: list[tuple[Any, ...]] = []
     for sp in standalone:
         sid = sp.id
-        title_text = site.plain("space", sid)
-        name_html = _html_s(site.name("space", sid))
+        title_text = site_plain("space", sid)
+        name_html = _html_s(site_name("space", sid))
         aliases_html = [_html_s(inline(x, sid)) for x in site.shown_aliases(sp.name, sp.aliases)] if sp.aliases else []
         construction_html = (
             _html_s(site.construction_html(sp.operator, sp.args, root, initial=True))
             if sp.operator
             else None
         )
-        requirements = list(site.space_requirements(sid))
-        see_lean_html = str(site.see_lean("space", sid, root)) if lean_links_get(("space", sid)) is not None else None
+        requirements = list(site_reqs(sid))
+        sp_lean = lean_links_get(("space", sid))
+        if sp_lean is not None:
+            sp_page, sp_anchor = sp_lean
+            sp_href = root + sp_page + (f"#{fragment(sp_anchor)}" if sp_anchor else "")
+            see_lean_html = f'<a class="see-lean" href="{html_escape(sp_href)}">See it in Lean</a>'
+        else:
+            see_lean_html = None
 
         card_tuple: tuple[bool, list[int], str | None] | None = None
         if ct is not None:
             raw = ct_unfloored.get(sid)
             raw_vals = raw.values if raw is not None else None
             t1 = (sid, "t1") in ct_used
+            has_ch = sid in ct_ch_spaces
+            has_wit = sid in ct_witness_spaces
+            has_raw = raw is not None
             rids: list[int] = []
             for k, value in ct_profiles[sid].values.items():
                 key = (
                     k,
                     value,
-                    raw is not None,
-                    raw_vals[k] if raw_vals is not None else None,
-                    (sid, k) in ct_ch,
-                    (sid, k) in ct_witness,
+                    has_raw,
+                    raw_vals[k] if has_raw else None,
+                    has_ch and (sid, k) in ct_ch,
+                    has_wit and (sid, k) in ct_witness,
                     bool(value.domain) and t1,
                 )
                 idx = cardinal_row_map.get(key)
@@ -715,15 +760,15 @@ def space_pages(site: Site) -> Any:
 
         chars_html = [
             f'{sentence} ({link("theorem", tid, root, text="theorem")}'
-            + (f'; {site.see_lean("theorem", tid, root)}' if lean_links_get(("theorem", tid)) is not None else "")
+            + (f'; {site_see_lean("theorem", tid, root)}' if lean_links_get(("theorem", tid)) is not None else "")
             + ")"
-            for tid, sentence in site.characterisations_of(sid, root)
+            for tid, sentence in site_chars(sid, root)
         ]
 
         results_meta: list[tuple[Any, ...]] = []
         if sp.results:
             for r in sp.results.values():
-                r_sl = str(site.see_lean("result", r.key, root)) if lean_links_get(("result", r.key)) is not None else None
+                r_sl = str(site_see_lean("result", r.key, root)) if lean_links_get(("result", r.key)) is not None else None
                 cits = site.citations("result", r.key)
                 used_html = str(general.used_in(cits, sid)) if cits else ""
                 results_meta.append((
@@ -733,19 +778,19 @@ def space_pages(site: Site) -> Any:
                     list(r.axioms),
                     r_sl,
                     used_html,
-                    views._proof_references(site, r, root),
+                    proof_refs(site, r, root),
                 ))
 
         value_refs: dict[str, str] | None = None
         for pid, v in sp.values.items():
             if v.references or getattr(v, "sources", ()) or getattr(v, "cross_ids", None):
-                pr = views._proof_references(site, v, root)
+                pr = proof_refs(site, v, root)
                 if pr:
                     if value_refs is None:
                         value_refs = {}
                     value_refs[pid] = pr
 
-        uses = site.space_uses(sid)
+        uses = site_uses(sid)
         uses_tuple: tuple[list[str], list[str], list[tuple[str, int, str, str, list[int]]]] | None = None
         if uses["slices"] or uses["built"] or uses["examples"]:
             u_slices = [slice_links[s] for s in uses["slices"]]
@@ -764,12 +809,13 @@ def space_pages(site: Site) -> Any:
                 ))
             uses_tuple = (u_slices, u_built, u_examples)
 
+        sim_entries = similar_map.get(sid, ()) if similar_map is not None else site.similar_spaces(sid)
         similar_html = [
-            f'{space_links[o]}: {site.difference_html(diff, root)}'
-            for o, diff in site.similar_spaces(sid)
+            f'{space_links[o]}: {diff_html(diff, root)}'
+            for o, diff in sim_entries
         ]
         if sp.references or getattr(sp, "sources", ()) or getattr(sp, "cross_ids", None):
-            references_html = [str(site.reference_html(r, root)) for r in site.references(sp)]
+            references_html = [str(site_ref_html(r, root)) for r in site_refs(sp)]
         else:
             references_html = []
 
@@ -810,7 +856,7 @@ def space_pages(site: Site) -> Any:
         space_meta,
         cardinal_rows,
         value_lean_hrefs,
-        str(site.renderer.content_root),
+        str(site.full.root),
         cells,
         examples,
     )
@@ -942,7 +988,7 @@ def _jsonable(x: Any) -> Any:
 
 def view_renderer(site: Site) -> Any:
     """The native renderer of this build's view pages (one for each process that renders)."""
-    from .build import _is_url, mathjax_config
+    from .build import SIMILAR_MAX, SIMILAR_MAX_DIFF, _is_url, mathjax_config
     from .render import _NOTATION_OPS, _NOTATION_SINGLE, _NOTATION_WORDS
 
     key = "_view_renderer"

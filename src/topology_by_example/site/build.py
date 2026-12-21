@@ -7581,7 +7581,7 @@ class Site:
                     else:
                         shutil.copytree(entry, dst)
                 else:
-                    copy_pairs.append((str(entry), str(dst)))
+                    dst.symlink_to(entry.resolve())
         else:
             copy_tree = getattr(_query, "copy_tree", None)
             if copy_tree is not None:
@@ -8132,7 +8132,8 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
             _ = site.nav_groups
             _ = site.implications
             _ = site.lean_decl_hrefs
-            _ = site._near_spaces
+            if not site._use_native_spaces():
+                _ = site._near_spaces
             _ = site._native_highlighter
             _ = site._theorem_impossible_index
             _ = site._induced_by_char

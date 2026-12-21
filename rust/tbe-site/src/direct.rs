@@ -36,6 +36,34 @@ pub(crate) fn is_clean_plain_html(s: &str) -> bool {
         .any(|b| matches!(b, b'<' | b'&' | b'{' | b'%' | b'\r'))
 }
 
+/// True when a self-emitted balanced HTML region (containing only our own balanced tags plus
+/// `write_notation_with` output) cannot contain `\r`, numeric character references, or template
+/// syntax (`{{`, `{%`, `%}`), including across tag boundaries (`{<`, `%<`, `>{`, `>%`, `>}`).
+pub(crate) fn is_clean_vouch_html(s: &str) -> bool {
+    let b = s.as_bytes();
+    if memchr::memchr(b'\r', b).is_some() {
+        return false;
+    }
+    if memchr::memchr(b'&', b).is_some() && memchr::memmem::find(b, b"&#").is_some() {
+        return false;
+    }
+    if memchr::memchr2(b'{', b'%', b).is_some()
+        && (memchr::memmem::find(b, b"{{").is_some()
+            || memchr::memmem::find(b, b"{%").is_some()
+            || memchr::memmem::find(b, b"%}").is_some()
+            || memchr::memmem::find(b, b"{<").is_some()
+            || memchr::memmem::find(b, b"%<").is_some()
+            || memchr::memmem::find(b, b">{").is_some()
+            || memchr::memmem::find(b, b">%").is_some())
+    {
+        return false;
+    }
+    if memchr::memchr(b'}', b).is_some() && memchr::memmem::find(b, b">}").is_some() {
+        return false;
+    }
+    true
+}
+
 pub(crate) fn write_escaped(out: &mut String, s: &str) {
     if needs_escape(s) {
         escape_into(out, s);
@@ -148,7 +176,7 @@ pub(crate) fn write_notation(
     if text.is_empty() {
         return Ok(());
     }
-    if text.len() <= 1024 {
+    if text.len() <= 128 {
         thread_local! {
             static NOTATION_TLS: std::cell::RefCell<rustc_hash::FxHashMap<String, String>> = Default::default();
         }
@@ -187,7 +215,7 @@ pub(crate) fn write_notation_with(
     if text.is_empty() {
         return Ok(());
     }
-    if text.len() <= 1024 {
+    if text.len() <= 128 {
         thread_local! {
             static NOTATION_TLS_W: std::cell::RefCell<rustc_hash::FxHashMap<String, String>> = Default::default();
         }

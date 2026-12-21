@@ -2074,6 +2074,96 @@ pub fn parse_lean_library(
     Ok((lib, out))
 }
 
+/// Walk `lean_dir/TopologyByExample/`, resolve `repo_rel`, and parse all Lean modules in parallel
+/// completely outside the Python GIL (`lean_pages.load_library`).
+#[pyfunction]
+#[pyo3(signature = (lean_dir, repo_root, certificates=None, release_nondef_proofs=false))]
+pub fn load_lean_library(
+    py: Python<'_>,
+    lean_dir: &str,
+    repo_root: &str,
+    certificates: Option<rustc_hash::FxHashMap<String, Vec<String>>>,
+    release_nondef_proofs: bool,
+) -> PyResult<(Py<PyLeanLibrary>, Vec<Py<PyAny>>, Vec<String>, bool)> {
+    let _ = release_nondef_proofs;
+    let certs = certificates.unwrap_or_default();
+    let lean_dir_path = std::path::PathBuf::from(lean_dir);
+    let repo_root_path = std::path::PathBuf::from(repo_root);
+    let (arc, decl_index, check_anchors, file_paths, has_compact) = py
+        .detach(|| -> Result<_, String> {
+            let jobs = tbe_kernels::leanparse::discover_library_jobs(
+                &lean_dir_path,
+                &repo_root_path,
+                &certs,
+            )?;
+            let has_compact = jobs
+                .iter()
+                .any(|j| j.name.starts_with("TopologyByExample.Generated."));
+            let file_paths: Vec<String> = jobs.iter().map(|j| j.file_path.clone()).collect();
+            let parsed = tbe_kernels::leanparse::parse_files_parallel(&jobs)?;
+            let mut decl_index: rustc_hash::FxHashMap<String, (usize, usize)> =
+                rustc_hash::FxHashMap::default();
+            decl_index.reserve(parsed.len() * 24);
+            let mut check_anchors: Vec<(String, String, usize, String)> = Vec::new();
+            for (mod_idx, m) in parsed.iter().enumerate() {
+                let is_cc = m.name == "TopologyByExample.Generated.ContentCheck"
+                    || m.name.starts_with("TopologyByExample.Generated.ContentCheck.");
+                for (item_idx, it) in m.items.iter().enumerate() {
+                    if let tbe_kernels::leanparse::ParsedItem::Decl(d) = it {
+                        if let Some(ref dname) = d.name {
+                            decl_index.entry(dname.clone()).or_insert((mod_idx, item_idx));
+                        }
+                        if is_cc {
+                            if let Some((ref skind, ref skey)) = d.subject {
+                                check_anchors.push((
+                                    skind.clone(),
+                                    skey.clone(),
+                                    mod_idx,
+                                    d.anchor.clone(),
+                                ));
+                            }
+                        }
+                    }
+                }
+            }
+            Ok((
+                std::sync::Arc::new(parsed),
+                decl_index,
+                check_anchors,
+                file_paths,
+                has_compact,
+            ))
+        })
+        .map_err(PyValueError::new_err)?;
+    let mut out = Vec::with_capacity(arc.len());
+    for m in arc.iter() {
+        let first_doc: Option<&str> = m.items.iter().find_map(|it| match it {
+            tbe_kernels::leanparse::ParsedItem::Doc { text, .. } => Some(text.as_str()),
+            _ => None,
+        });
+        let meta = (
+            m.name.as_str(),
+            m.path.as_str(),
+            &m.imports,
+            m.role,
+            m.certificate_mode,
+            &m.endpoints,
+            m.source_sha256.as_str(),
+            first_doc,
+        );
+        out.push(meta.into_pyobject(py)?.into_any().unbind());
+    }
+    let lib = Py::new(
+        py,
+        PyLeanLibrary {
+            modules: arc,
+            decl_index,
+            check_anchors,
+        },
+    )?;
+    Ok((lib, out, file_paths, has_compact))
+}
+
 /// Parse a single Lean module string (`lean_pages.parse_module`).
 #[pyfunction]
 #[pyo3(signature = (text, name, path, endpoints=None))]

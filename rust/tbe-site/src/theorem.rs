@@ -1312,11 +1312,12 @@ impl TheoremSite {
                 .map(|_| {
                     s.spawn(|| {
                         let mut local = Vec::new();
-                        let chunk = 16usize;
                         loop {
                             if error.lock().unwrap().is_some() {
                                 return local;
                             }
+                            let cur = next.load(Ordering::Relaxed);
+                            let chunk = if cur < 64 { 1usize } else { 16usize };
                             let start = next.fetch_add(chunk, Ordering::Relaxed);
                             if start >= total {
                                 return local;

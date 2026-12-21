@@ -171,6 +171,7 @@ impl Table {
         let study_len = self.studies[study as usize].len;
         let mut open = false;
         let mut wrote_math = false;
+        out.reserve(examples.len() * 140);
         if let Some(d) = dedup.as_deref_mut() {
             let seen = d
                 .example_items

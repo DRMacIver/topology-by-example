@@ -444,17 +444,19 @@ impl SpaceSite {
                 }
             }
             let before = out.len();
-            let wrote_math = self
-                .cell_table
-                .write_returning_math(
+            let wrote_math = crate::engine::with_active_dedup(|dedup| {
+                self.cell_table.write_noting_dedup(
                     &CellSpec::Proofs {
                         space: sp.space_idx,
                         own: own_rendered,
                     },
                     self.cell_root,
                     &mut out,
+                    &mut regions,
+                    dedup,
                 )
-                .map_err(|e| RenderError::Site(e.to_string()))?;
+            })
+            .map_err(|e| RenderError::Site(e.to_string()))?;
             if wrote_math {
                 mark_direct_has_math();
             } else {
@@ -671,7 +673,7 @@ impl SpaceSite {
                 .map(|_| {
                     s.spawn(|| {
                         let mut local = Vec::new();
-                        let chunk = 32usize;
+                        let chunk = 16usize;
                         loop {
                             if error.lock().unwrap().is_some() {
                                 return local;

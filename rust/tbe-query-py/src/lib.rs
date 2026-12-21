@@ -402,6 +402,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kernels::parse_lean_module, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::parse_lean_files, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::parse_lean_library, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::load_lean_library, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::scan_lean_headers, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::plan_ci_waves, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::sim_ci_4cpu, m)?)?;
