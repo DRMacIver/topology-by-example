@@ -277,6 +277,18 @@ def test_catalogue_cube_replays(real_content):
         nested = json.loads((directory / "layers23.json").read_text())
         assert len(replay(engine, nested)) == 23
         assert nested["changes"]["contains-beta-nat"] == "open-extension(closed-extension(radial-layers))"
+        ordinal = json.loads((directory / "ordinal24.json").read_text())
+        chain = json.loads((directory / "ordinal25.json").read_text())
+        core = {"contains-beta-nat", "pseudoradial", "countable-dimensional",
+                "k2-space", "quasi-sober"}
+        small = replay(engine, ordinal)
+        large = replay(engine, chain)
+        assert len(small) == 24 and core <= small.keys()
+        assert len(large) == 25 and core | {"has-isolated-point"} <= large.keys()
+        assert not large["has-isolated-point"]
+        assert chain["changes"]["contains-beta-nat"] == "open-extension(ordinal-layer-chain)"
+        limited = json.loads((directory / "ordinal26.json").read_text())
+        assert replay(engine, limited) == large | {"cardinality-at-most-2-to-c": True}
         semilocal = json.loads((directory / "cube28.json").read_text())
         assert replay(engine, semilocal) == neutral | {
             COMPACT_OPEN: True, "semilocally-contractible": True,

@@ -17,7 +17,8 @@ from topology_by_example.profile_dag import OperatorEngine, extract_theory_cnf
 
 DIRECTORY = Path(__file__).resolve().parents[1] / "notes/full-cubes"
 REPEAT = "product(discrete-naturals,real-line)"
-LAYERS = "open-extension(closed-extension(radial-layers))"
+LAYERS = ("open-extension(closed-extension(radial-layers))",
+          "open-extension(closed-extension(ordinal-layers))")
 # Partners selected from missing rows of the first two layers.
 EXTRA = (("product", "circle"), ("product", "figure-eight"),
          ("sum", "balogh-dowker"), ("sum", "circle-cross-real-projective-plane"),
@@ -42,7 +43,7 @@ def sum_bounds(engine):
 def catalogue(engine, props, seeds, recipes):
     laws = sum_laws(engine, props)
     sources = list(suppliers(engine, expanded=True, extra=EXTRA))
-    sources.extend(additional_suppliers(engine, [LAYERS, *recipes]))
+    sources.extend(additional_suppliers(engine, [*LAYERS, *recipes]))
     pools = []
     for restricted in (False, True):
         if restricted and COMPACT_OPEN not in props:
