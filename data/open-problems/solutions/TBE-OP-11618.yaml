@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11618
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: "TopologyByExample.PseudoArcTower.op11618"
+points: 180
+notes: >-
+  A scaled tower of pseudo-arcs gives a compact metrizable example. Maps from the pseudo-arc
+  to the interval with arbitrarily small fibres give the fixed-point property. The tower
+  admits no nonconstant paths. Its totally disconnected core rules out countable dimension,
+  and the complement is a countable union of finite-dimensional compact sets.
