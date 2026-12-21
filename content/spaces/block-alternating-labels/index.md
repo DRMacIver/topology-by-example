@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: TopologyByExample.BlockAlternating.nonempty}
 lean:
   type: TopologyByExample.BlockAlternating.Space
-  module: TopologyByExample.Spaces.BlockAlternating
+  module: TopologyByExample.Spaces.BlockSemilocal
 forms:
   subject: the space of blocks of labels in the alternating group
 ---
