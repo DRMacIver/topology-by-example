@@ -4,6 +4,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import shutil
+import struct
+import subprocess
 import sys
 
 import pytest
@@ -17,6 +19,9 @@ from topology_by_example.content import load_content  # noqa: E402
 
 
 def test_reachable_conditions_are_closed_and_keep_legacy_codes() -> None:
+    assert fc._condition_codes(fc._condition_table([], [], [])) == {frozenset(): 0}
+    assert fc._condition_codes(fc._condition_table(["a"], [], [])) == {
+        frozenset(): 0, frozenset("a"): 1}
     assert fc._condition_table(["a", "b"], [], []) == [
         frozenset(), frozenset("a"), frozenset("b"), frozenset("ab")]
     # The outputs include intermediates that no starting space has.
@@ -26,6 +31,21 @@ def test_reachable_conditions_are_closed_and_keep_legacy_codes() -> None:
     with pytest.raises(ValueError, match="16 reachable"):
         fc._condition_table(list("abcde"), [frozenset(c) for c in "abcde"],
                             [(2, tuple((c, "any") for c in "abcde"))])
+
+
+@pytest.mark.skipif(shutil.which("cc") is None, reason="C compiler not available")
+def test_c_engine_dominance_uses_condition_sets(tmp_path: Path) -> None:
+    engine = fc.compile_engine(n_props=1, cache_dir=tmp_path, opt_level="-O0")
+    # One property, five conditions, no operators. Code 4 represents {a,b},
+    # which dominates codes 1 and 2 but is incomparable with code 3 ({c}).
+    data = tmp_path / "closure_data.bin"
+    data.write_bytes(struct.pack("<7I5Q", 1, 5, 0, 0, 0, 1, 5, 0, 1, 2, 4, 3))
+    states, result = tmp_path / "in.bin", tmp_path / "out.bin"
+    states.write_bytes(struct.pack("<5Q", 4, *(code << 60 for code in range(1, 5))))
+    subprocess.run([engine, data, "unary_fix", states, result, "1"], check=True)
+    count, *kept = struct.unpack("<3Q", result.read_bytes())
+    assert count == 2
+    assert {word >> 60 for word in kept} == {3, 4}
 
 
 def test_state_layout_reserves_condition_bits() -> None:
