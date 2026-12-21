@@ -2643,6 +2643,67 @@ pub fn copy_tree(py: Python<'_>, src: &str, dst: &str) -> PyResult<()> {
         .map_err(PyValueError::new_err)
 }
 
+/// Fast fork-safe parallel batch file copy for `(src, dst)` pairs (creates parent directories).
+#[pyfunction]
+pub fn copy_files(py: Python<'_>, pairs: Vec<(String, String)>) -> PyResult<()> {
+    py.detach(|| -> Result<(), String> {
+        if pairs.is_empty() {
+            return Ok(());
+        }
+        let mut parents: rustc_hash::FxHashSet<&std::path::Path> = rustc_hash::FxHashSet::default();
+        for (_, dst) in &pairs {
+            if let Some(p) = std::path::Path::new(dst).parent() {
+                if parents.insert(p) {
+                    std::fs::create_dir_all(p)
+                        .map_err(|e| format!("create_dir_all({}): {e}", p.display()))?;
+                }
+            }
+        }
+        let threads = if pairs.len() < 16 {
+            1
+        } else {
+            std::thread::available_parallelism()
+                .map_or(1, |n| n.get())
+                .min(4)
+                .min(pairs.len())
+        };
+        if threads <= 1 {
+            for (src, dst) in &pairs {
+                std::fs::copy(src, dst)
+                    .map_err(|e| format!("copy({src} -> {dst}): {e}"))?;
+            }
+            return Ok(());
+        }
+        let next = std::sync::atomic::AtomicUsize::new(0);
+        let err: std::sync::Mutex<Option<String>> = std::sync::Mutex::new(None);
+        std::thread::scope(|s| {
+            for _ in 0..threads {
+                s.spawn(|| loop {
+                    if err.lock().unwrap().is_some() {
+                        return;
+                    }
+                    let i = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                    if i >= pairs.len() {
+                        return;
+                    }
+                    let (ref src, ref dst) = pairs[i];
+                    if let Err(e) = std::fs::copy(src, dst) {
+                        err.lock()
+                            .unwrap()
+                            .get_or_insert_with(|| format!("copy({src} -> {dst}): {e}"));
+                        return;
+                    }
+                });
+            }
+        });
+        if let Some(e) = err.into_inner().unwrap() {
+            return Err(e);
+        }
+        Ok(())
+    })
+    .map_err(PyValueError::new_err)
+}
+
 /// Parallel extraction of `<ul class="facts-list">` links from built space HTML pages.
 #[pyfunction]
 pub fn site_facts_listed(py: Python<'_>, paths: Vec<String>) -> PyResult<Vec<Vec<String>>> {

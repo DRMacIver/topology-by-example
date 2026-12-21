@@ -1379,10 +1379,10 @@ pub fn generate_space_candidates(
     let active_axiom_imps: Vec<(Vec<(usize, bool)>, Option<(usize, bool)>)> = if env.axioms.is_empty() {
         Vec::new()
     } else {
-        kb.kb
-            .implications
+        kb.axiom_gated_implications
             .iter()
-            .filter(|t| !t.axioms.is_empty() && t.axioms.iter().all(|a| env.axioms.contains(a)))
+            .map(|&i| &kb.kb.implications[i])
+            .filter(|t| t.axioms.iter().all(|a| env.axioms.contains(a)))
             .map(|t| {
                 let hyps: Vec<(usize, bool)> = t
                     .hypotheses
@@ -1590,8 +1590,22 @@ pub fn generate_space_candidates(
 
     // 5. Generic transfer-driven backward construction search across ALL registered operators
     //    when no named space satisfies the target (or we have fewer than 4 total candidates)!
+    //    Skip when an exact named space already satisfies a pure property-literal conjunction on `var`.
+    fn formula_only_var_props(var: &str, f: &Formula) -> bool {
+        match f {
+            Formula::And(items) => items.iter().all(|it| formula_only_var_props(var, it)),
+            Formula::Atom(Atom::Prop { space: SpaceExpr::Var { name }, .. }) => name == var,
+            Formula::Not(inner) => matches!(
+                inner.as_ref(),
+                Formula::Atom(Atom::Prop { space: SpaceExpr::Var { name }, .. }) if name == var
+            ),
+            _ => false,
+        }
+    }
+    let pure_exact_hit = exact_count > 0 && formula_only_var_props(var, body);
     let req_contradictory = (0..kb.prop_words).any(|w| (req_pos[w] & req_neg[w]) != 0);
     if !req_contradictory
+        && !pure_exact_hit
         && (exact_count == 0 || candidates.len() < 4.min(budget.max_candidates_per_var))
         && op_var_targets.is_empty()
         && budget.max_construction_depth > 0

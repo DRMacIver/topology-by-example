@@ -900,7 +900,11 @@ impl TheoremSite {
                 &root_owned
             }
         };
-        let (mut out, body_start) = take_body_buffer(4096, nav, &self.site_title);
+        let est_cap = 4096
+            + t.body.len() * 2
+            + if t.derived_thm_idx.is_some() { 32768 } else { 0 }
+            + if t.example_thm_idx.is_some() { 16384 } else { 0 };
+        let (mut out, body_start) = take_body_buffer(est_cap, nav, &self.site_title);
         let mut regions: Vec<Region> = Vec::new();
 
         let crumb_start = out.len();
@@ -1281,6 +1285,17 @@ impl TheoremSite {
             return Ok((out_written, out_excluded));
         }
 
+        // Schedule heaviest theorems first (LPT) with small chunks to eliminate tail stragglers.
+        let mut order: Vec<usize> = (0..total).collect();
+        order.sort_unstable_by_key(|&i| {
+            let t = &self.theorems[i];
+            let weight = (t.derived_thm_idx.is_some() as usize) * 8192
+                + (t.example_thm_idx.is_some() as usize) * 4096
+                + t.body.len()
+                + t.cited.len() * 64;
+            std::cmp::Reverse(weight)
+        });
+        let order_ref = &order;
         let next = AtomicUsize::new(0);
         let error: Mutex<Option<RenderError>> = Mutex::new(None);
         let parts: Vec<Vec<(usize, Written, Vec<(String, String)>)>> = std::thread::scope(|s| {
@@ -1288,7 +1303,7 @@ impl TheoremSite {
                 .map(|_| {
                     s.spawn(|| {
                         let mut local = Vec::new();
-                        let chunk = 64usize;
+                        let chunk = 16usize;
                         loop {
                             if error.lock().unwrap().is_some() {
                                 return local;
@@ -1298,7 +1313,8 @@ impl TheoremSite {
                                 return local;
                             }
                             let end = (start + chunk).min(total);
-                            for i in start..end {
+                            for pos in start..end {
+                                let i = order_ref[pos];
                                 match render_idx(i) {
                                     Ok((w, ex)) => local.push((i, w, ex)),
                                     Err(e) => {

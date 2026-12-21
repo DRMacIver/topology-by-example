@@ -2901,9 +2901,16 @@ fn collect_space_expr_ops(e: &SpaceExpr, out: &mut HashSet<String>) {
                 collect_space_expr_ops(a, out);
             }
         }
-        SpaceExpr::Power { base, .. } => collect_space_expr_ops(base, out),
-        SpaceExpr::IndexedProd { .. }
-        | SpaceExpr::Named { .. }
+        SpaceExpr::Power { base, .. } => {
+            out.insert("power".to_string());
+            collect_space_expr_ops(base, out);
+        }
+        SpaceExpr::IndexedProd { .. } => {
+            out.insert("product".to_string());
+            out.insert("countable-power".to_string());
+            out.insert("power".to_string());
+        }
+        SpaceExpr::Named { .. }
         | SpaceExpr::Var { .. }
         | SpaceExpr::Family { .. } => {}
     }
@@ -3439,7 +3446,65 @@ pub fn evaluate_query(
             }
             let (mut has_sp, mut has_fam) = (false, false);
             scan_quants(f, &mut has_sp, &mut has_fam);
-            if !has_sp || has_fam {
+            if !has_sp {
+                if has_fam {
+                    if let Formula::Quant {
+                        quant: Quantifier::Exists,
+                        sort: Sort::Family,
+                        var,
+                        body,
+                    } = f
+                    {
+                        if let Some((mem_var, mem_body)) = find_member_forall_body(body, var) {
+                            let mut rp = vec![0u64; kb.prop_words];
+                            let mut rn = vec![0u64; kb.prop_words];
+                            fn collect_mem_reqs(
+                                kb: &KbIndex,
+                                f: &Formula,
+                                var: &str,
+                                rp: &mut [u64],
+                                rn: &mut [u64],
+                            ) {
+                                match f {
+                                    Formula::And(items) => {
+                                        for it in items {
+                                            collect_mem_reqs(kb, it, var, rp, rn);
+                                        }
+                                    }
+                                    Formula::Atom(Atom::Prop {
+                                        prop,
+                                        space: SpaceExpr::Var { name },
+                                    }) if name == var => {
+                                        if let Some(&pi) = kb.prop_idx.get(prop) {
+                                            rp[pi / 64] |= 1u64 << (pi % 64);
+                                        }
+                                    }
+                                    Formula::Not(inner) => {
+                                        if let Formula::Atom(Atom::Prop {
+                                            prop,
+                                            space: SpaceExpr::Var { name },
+                                        }) = inner.as_ref()
+                                        {
+                                            if name == var {
+                                                if let Some(&pi) = kb.prop_idx.get(prop) {
+                                                    rn[pi / 64] |= 1u64 << (pi % 64);
+                                                }
+                                            }
+                                        }
+                                    }
+                                    _ => {}
+                                }
+                            }
+                            collect_mem_reqs(kb, mem_body, mem_var, &mut rp, &mut rn);
+                            if rp.iter().any(|&w| w != 0) || rn.iter().any(|&w| w != 0) {
+                                return (true, true, vec![(rp, rn)]);
+                            }
+                        }
+                    }
+                }
+                return (has_sp, has_fam, Vec::new());
+            }
+            if has_fam {
                 return (has_sp, has_fam, Vec::new());
             }
             // Extract top-level chain of `exists(x: space, ...)` and collect direct conjunct
@@ -3531,8 +3596,8 @@ pub fn evaluate_query(
             })
         }
 
-        let (pos_has_sp, _pos_has_fam, pos_var_reqs) = sweep_space_filter(kb, &pos_nnf);
-        let (neg_has_sp, _neg_has_fam, neg_var_reqs) = sweep_space_filter(kb, &neg_nnf);
+        let (pos_has_sp, pos_has_fam, pos_var_reqs) = sweep_space_filter(kb, &pos_nnf);
+        let (neg_has_sp, neg_has_fam, neg_var_reqs) = sweep_space_filter(kb, &neg_nnf);
 
         let include_card_ax =
             !query.card_assumptions.is_empty() || formula_has_card_or_bridge(&query.formula, kb);
@@ -3554,11 +3619,14 @@ pub fn evaluate_query(
             Some(&query_ops),
         );
         let base_space_set: HashSet<usize> = base_sig.0.iter().copied().collect();
+        let base_imp_set: HashSet<usize> = base_sig.1.iter().copied().collect();
         let base_ind_set: HashSet<(usize, usize)> = base_sig.3.iter().copied().collect();
         let mut seen_pos_th = HashSet::new();
         let mut seen_neg_th = HashSet::new();
         let mut seen_pos_sp: HashSet<(usize, Vec<usize>)> = HashSet::new();
         let mut seen_neg_sp: HashSet<(usize, Vec<usize>)> = HashSet::new();
+        let mut seen_pos_zfc_delta: HashSet<(usize, Vec<usize>)> = HashSet::new();
+        let mut seen_neg_zfc_delta: HashSet<(usize, Vec<usize>)> = HashSet::new();
         seen_pos_th.insert((
             base_sig.1.clone(),
             base_sig.2.clone(),
@@ -3571,6 +3639,60 @@ pub fn evaluate_query(
             base_sig.4.clone(),
             base_sig.5.clone(),
         ));
+
+        // Exact propositional clause-satisfaction check: a ZFC-available space `si` whose
+        // ZFC forced bits already satisfy EVERY clause in `delta_imps` has the exact same
+        // SAT models under `ZFC ∪ delta_imps` as under `ZFC`.
+        let compile_delta_imps = |delta_indices: &[usize]| -> Vec<(usize, Vec<(usize, bool)>, Option<(usize, bool)>)> {
+            delta_indices
+                .iter()
+                .map(|&imp_i| {
+                    let imp = &kb.kb.implications[imp_i];
+                    let hyps: Vec<(usize, bool)> = imp
+                        .hypotheses
+                        .iter()
+                        .filter_map(|(p, v)| kb.prop_idx.get(p).map(|&pi| (pi, *v)))
+                        .collect();
+                    let concl = imp
+                        .conclusion
+                        .as_ref()
+                        .and_then(|(p, v)| kb.prop_idx.get(p).map(|&pi| (pi, *v)));
+                    (imp_i, hyps, concl)
+                })
+                .collect()
+        };
+        let space_unsat_delta_imps = |si: usize,
+                                      compiled: &[(usize, Vec<(usize, bool)>, Option<(usize, bool)>)]|
+         -> Vec<usize> {
+            let sp = &kb.space_pos_bits[si];
+            let sn = &kb.space_neg_bits[si];
+            let mut out = Vec::new();
+            for (imp_i, hyps, concl) in compiled {
+                let mut satisfied = false;
+                for &(pi, v) in hyps {
+                    let w = pi / 64;
+                    let b = 1u64 << (pi % 64);
+                    // Hypothesis `(pi, v)` is falsified => clause literal `~(pi, v)` is TRUE.
+                    if (v && (sn[w] & b) != 0) || (!v && (sp[w] & b) != 0) {
+                        satisfied = true;
+                        break;
+                    }
+                }
+                if !satisfied {
+                    if let Some((cpi, cv)) = *concl {
+                        let w = cpi / 64;
+                        let b = 1u64 << (cpi % 64);
+                        if (cv && (sp[w] & b) != 0) || (!cv && (sn[w] & b) != 0) {
+                            satisfied = true;
+                        }
+                    }
+                }
+                if !satisfied {
+                    out.push(*imp_i);
+                }
+            }
+            out
+        };
 
         struct SweepJob {
             extra_lits: Vec<String>,
@@ -3649,23 +3771,94 @@ pub fn evaluate_query(
                 .map(|(si, _)| kb.kb.spaces[*si].id.clone())
                 .collect();
 
-            let try_pos = new_pos_th || (pos_has_exists && !unseen_pos_sp.is_empty());
-            let try_neg = new_neg_th || (neg_has_exists && !unseen_neg_sp.is_empty());
+            let mut try_pos = new_pos_th || (pos_has_exists && !unseen_pos_sp.is_empty());
+            let mut try_neg = new_neg_th || (neg_has_exists && !unseen_neg_sp.is_empty());
             if !try_pos && !try_neg {
                 continue;
             }
+            let only_imps_changed = sig.2 == base_sig.2 && sig.4 == base_sig.4 && sig.5 == base_sig.5;
+            let compiled_delta = if only_imps_changed && ((try_pos && new_pos_th && pos_has_exists) || (try_neg && new_neg_th && neg_has_exists)) {
+                let delta_indices: Vec<usize> = sig
+                    .1
+                    .iter()
+                    .copied()
+                    .filter(|i| !base_imp_set.contains(i))
+                    .collect();
+                Some(compile_delta_imps(&delta_indices))
+            } else {
+                None
+            };
             let pos_allowed = if try_pos && !new_pos_th && pos_has_exists {
                 seen_pos_sp.extend(unseen_pos_keys.iter().cloned());
                 Some(unseen_pos_sp)
+            } else if try_pos
+                && new_pos_th
+                && pos_has_exists
+                && only_imps_changed
+                && query_ops.is_empty()
+                && !pos_has_fam
+            {
+                let mut allowed = unseen_pos_sp;
+                seen_pos_sp.extend(unseen_pos_keys.iter().cloned());
+                if let Some(ref cdelta) = compiled_delta {
+                    if !cdelta.is_empty() {
+                        for &si in &base_space_set {
+                            if !space_passes_filter(kb, si, pos_has_sp, &pos_var_reqs) {
+                                continue;
+                            }
+                            let unsat = space_unsat_delta_imps(si, cdelta);
+                            if !unsat.is_empty() && seen_pos_zfc_delta.insert((si, unsat)) {
+                                allowed.insert(kb.kb.spaces[si].id.clone());
+                            }
+                        }
+                    }
+                }
+                if allowed.is_empty() {
+                    try_pos = false;
+                    None
+                } else {
+                    Some(allowed)
+                }
             } else {
                 None
             };
             let neg_allowed = if try_neg && !new_neg_th && neg_has_exists {
                 seen_neg_sp.extend(unseen_neg_keys.iter().cloned());
                 Some(unseen_neg_sp)
+            } else if try_neg
+                && new_neg_th
+                && neg_has_exists
+                && only_imps_changed
+                && query_ops.is_empty()
+                && !neg_has_fam
+            {
+                let mut allowed = unseen_neg_sp;
+                seen_neg_sp.extend(unseen_neg_keys.iter().cloned());
+                if let Some(ref cdelta) = compiled_delta {
+                    if !cdelta.is_empty() {
+                        for &si in &base_space_set {
+                            if !space_passes_filter(kb, si, neg_has_sp, &neg_var_reqs) {
+                                continue;
+                            }
+                            let unsat = space_unsat_delta_imps(si, cdelta);
+                            if !unsat.is_empty() && seen_neg_zfc_delta.insert((si, unsat)) {
+                                allowed.insert(kb.kb.spaces[si].id.clone());
+                            }
+                        }
+                    }
+                }
+                if allowed.is_empty() {
+                    try_neg = false;
+                    None
+                } else {
+                    Some(allowed)
+                }
             } else {
                 None
             };
+            if !try_pos && !try_neg {
+                continue;
+            }
             jobs.push(SweepJob {
                 extra_lits,
                 ext_closed,

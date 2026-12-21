@@ -191,7 +191,7 @@ impl PyTheoryTable {
             }
             base += 8;
         }
-        tids.sort_by(|&a, &b| self.inner.tids[a].cmp(&self.inner.tids[b]));
+        tids.sort_unstable_by_key(|&t| self.inner.tid_rank[t]);
         Ok(tids.into_iter().map(|t| self.names.tids[t].bind(py).clone()).collect())
     }
 

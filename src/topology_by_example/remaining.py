@@ -65,6 +65,11 @@ from .content import (
 )
 from .frontier import Sources, load_sources
 
+try:
+    from ._query import UnitPropagator as _NATIVE_UNIT_PROP
+except ImportError:  # pragma: no cover
+    _NATIVE_UNIT_PROP = None
+
 Literal = tuple[str, bool]
 
 #: The side conditions a space not yet in the content is assumed to have (every source space but
@@ -137,11 +142,63 @@ class SpaceTheory:
                 self.occ[p].append((i, v))
         self.lens = [len(lits) for _, lits in self.clauses]
         self.units = [i for i, n in enumerate(self.lens) if n <= 1]
+        self._native = None
+        self._prop_to_var: dict[str, int] = {}
+        self._var_to_prop: list[str] = [""]
+        self._base_vals: dict[str, bool] = {}
+        if _NATIVE_UNIT_PROP is not None and self.clauses and all(n > 0 for n in self.lens):
+            p2v: dict[str, int] = {}
+            v2p: list[str] = [""]
+            int_clauses: list[list[int]] = []
+            for _, lits in self.clauses:
+                c_lits: list[int] = []
+                for p, v in lits:
+                    vi = p2v.get(p)
+                    if vi is None:
+                        vi = len(v2p)
+                        p2v[p] = vi
+                        v2p.append(p)
+                    c_lits.append(vi if v else -vi)
+                int_clauses.append(c_lits)
+            native = _NATIVE_UNIT_PROP(int_clauses)
+            # Determine base unit-clause consequences once so propagate() matches SpaceTheory.
+            base_vals: dict[str, bool] = {}
+            ok = True
+            if self.units:
+                base_vals, bad = self._closure_python({}, ())
+                ok = bad is None
+            if ok:
+                self._native = native
+                self._prop_to_var = p2v
+                self._var_to_prop = v2p
+                self._base_vals = base_vals
 
     def closure(self, given: Mapping[str, bool], extra: Sequence[tuple[str, Sequence[Literal]]] = ()
                 ) -> tuple[dict[str, bool], str | None]:
         """Everything unit propagation derives from ``given`` (with the clauses ``extra`` added),
         and the id of a violated clause (then the values are partial), or None."""
+        if not extra and self._native is not None:
+            p2v = self._prop_to_var
+            assumps: list[int] = []
+            for p, val in given.items():
+                vi = p2v.get(p)
+                if vi is not None:
+                    assumps.append(vi if val else -vi)
+            ok, lits = self._native.propagate(assumps)
+            if ok:
+                vals = dict(self._base_vals)
+                vals.update(given)
+                v2p = self._var_to_prop
+                for lit in lits:
+                    if lit > 0:
+                        vals[v2p[lit]] = True
+                    else:
+                        vals[v2p[-lit]] = False
+                return vals, None
+        return self._closure_python(given, extra)
+
+    def _closure_python(self, given: Mapping[str, bool], extra: Sequence[tuple[str, Sequence[Literal]]] = ()
+                        ) -> tuple[dict[str, bool], str | None]:
         vals = dict(given)
         remaining = list(self.lens)
         done = bytearray(len(self.clauses))
