@@ -3,9 +3,10 @@ name: Fan with paired tips and two open wings
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
+  - {condition: finite-point-closures, status: lean, lean: TopologyByExample.PairedFan.wings_finite_point_closures}
 lean:
   type: TopologyByExample.PairedFan.Wings
-  module: TopologyByExample.Spaces.PairedFanWings
+  module: TopologyByExample.Spaces.FanClosures
 forms:
   subject: the fan with paired tips and two open wings
 ---

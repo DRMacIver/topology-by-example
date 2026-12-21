@@ -16,6 +16,18 @@ import frontier_closure as fc  # noqa: E402
 from topology_by_example.content import load_content  # noqa: E402
 
 
+def test_reachable_conditions_are_closed_and_keep_legacy_codes() -> None:
+    assert fc._condition_table(["a", "b"], [], []) == [
+        frozenset(), frozenset("a"), frozenset("b"), frozenset("ab")]
+    # The outputs include intermediates that no starting space has.
+    masks = fc._condition_table(list("abcdef"), [frozenset("af"), frozenset("be")],
+                                [(2, (("a", "any"), ("b", "any"), ("e", "all")))])
+    assert set(masks) == {frozenset(s) for s in ("", "af", "be", "a", "b", "ab")}
+    with pytest.raises(ValueError, match="16 reachable"):
+        fc._condition_table(list("abcde"), [frozenset(c) for c in "abcde"],
+                            [(2, tuple((c, "any") for c in "abcde"))])
+
+
 def test_state_layout_reserves_condition_bits() -> None:
     for n_props in (1, 5, 30, 31, 32, 33, 64, 302, 350):
         *_, last_mask = fc.state_layout(n_props)
@@ -82,8 +94,9 @@ def test_c_engine_export_compile_and_verify(tmp_path: Path, real_content) -> Non
     ops = sorted(o.id for o in content.operators.values() if not o.stub)
     unary = [o for o in ops if content.operators[o].arity == 1][:3]
     binary = [o for o in ops if content.operators[o].arity == 2][:2]
-    data_path, meta_path = fc.export_closure_data(content, tmp_path, operators={*unary, *binary})
+    data_path, meta_path = fc.export_closure_data(content, tmp_path, operators={*unary, *binary, "product"})
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    assert any("odd-class-sizes" in cs for cs in meta["condition_sets"])
     engine_path = fc.compile_engine(
         n_props=int(meta["n_props"]),
         max_clause_words=int(meta["max_cw"]),
