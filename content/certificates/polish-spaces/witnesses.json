@@ -4492,6 +4492,46 @@
     {
       "pattern": "1000000000000010000000001000001",
       "recipe": "rigid-attachment(wedge(dense-attachment(uniform-cone(sum(arcless-pol-compactum, cantor-set)), complete-q-branching-tree), pseudo-arc))"
+    },
+    {
+      "pattern": "1001110000011000001000000000000",
+      "recipe": "solution(tbe-op-6547)"
+    },
+    {
+      "pattern": "0010000000000000001011100000000",
+      "recipe": "product(discrete-three, product(real-power, sphere))"
+    },
+    {
+      "pattern": "1110000000000000001011100000000",
+      "recipe": "product(real-power, sphere)"
+    },
+    {
+      "pattern": "1001110000011000001000001000000",
+      "recipe": "solution(tbe-op-6552)"
+    },
+    {
+      "pattern": "1001110000011000001000000000011",
+      "recipe": "solution(tbe-op-6549)"
+    },
+    {
+      "pattern": "1001110000011000001000001000011",
+      "recipe": "solution(tbe-op-6554)"
+    },
+    {
+      "pattern": "1001110000011000001000000000111",
+      "recipe": "solution(tbe-op-6550)"
+    },
+    {
+      "pattern": "1001110000011000001000001000111",
+      "recipe": "solution(tbe-op-6555)"
+    },
+    {
+      "pattern": "1001110000011000001000000001111",
+      "recipe": "solution(tbe-op-6551)"
+    },
+    {
+      "pattern": "1001110000011000001000001001111",
+      "recipe": "solution(tbe-op-6556)"
     }
   ]
 }
