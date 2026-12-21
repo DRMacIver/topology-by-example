@@ -2666,6 +2666,37 @@ faces. The additional proofs supply 47 assignments and complete 34
 faces. All 519 outstanding assignments still require asphericity
 and torsion in a fundamental group.
 
+### Two obstructions at size six
+
+Both remaining assignments requiring finite dimension, asphericity,
+countable metacompactness, meta-Lindelöfness, torsion in a fundamental
+group and one of the two local homotopy conditions are impossible.
+The proofs for [semilocal contractibility](../../content/theorems/finite-dimension-compact-images-contractions.md)
+and [weak local simple connectivity](../../content/theorems/finite-dimension-compact-images-neighbourhoods.md)
+use the same [multiplicity bound](../../content/theorems/finite-dimension-compact-images.md).
+In dimension at most $d$, over the image of a compact second countable
+space we can refine an open neighbourhood assignment to multiplicity
+at most $(d+1)(d+2)$. This suffices on every finite family of singular
+simplices in the periodic chain comparison.
+
+Each six-property projection now has exactly 63 permitted assignments,
+and every proper subset has constructions for all assignments.
+All twenty 34-cubes contain the other five coordinates of each
+obstruction. The seedless replay excludes **5,480 of 5,500** distinct
+one-step extensions. Only a torsion homeomorphism group remains,
+with 40 verified pairs, 676 of 768 triples and 5,864 of 9,444
+quadruples. The 92 incomplete triples lack 98 assignments.
+No incomplete face counts as an exclusion. The separate search
+for compatible pairs of additions to the 704 smaller cubes of size
+33 still has 20 pending joins out of 140.
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k aspherical_six_property_obstructions
+uv run python tools/grow_cubes.py --no-seeds --steps 10000 --greedy 16 \
+    --triple-bound 1 --catalogue-bound --euler-maxima --extend-maxima \
+    --euler-layer 33 --layer-joins --extension-faces 4 --addition torsion-homeomorphism-group
+~~~
+
 ### Counting the marked sums on 101 properties
 
 The [input list](covers/orbit101.json) specifies the closed square and
