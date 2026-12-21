@@ -275,6 +275,16 @@ def test_catalogue_cube_replays(real_content):
         other = json.loads((directory / "euler-forest28.json").read_text())
         axes = replay(engine, other)
         assert len(axes) == 28 and all(axes[p] for p in (EULER, HFPP, "pseudoradial"))
+        for label, parent in (("euler-grown29", corrected), ("euler-forest29", other)):
+            proof = json.loads((directory / f"{label}.json").read_text())
+            assert proof == {"marker": parent["marker"], "euler": True,
+                             "changes": parent["changes"] | {FG: "dyadic-telescope"}}
+            assert replay(engine, proof) == replay(engine, parent) | {FG: True}
+        proof = json.loads((directory / "euler29.json").read_text())
+        axes = replay(engine, proof)
+        assert len(axes) == 29 and proof["changes"][FG] == "dyadic-telescope"
+        assert all(axes[p] for p in (FG, EULER, HFPP, "torsion-free-homology",
+                                     "semilocally-contractible", "pseudoradial", "alpha-3"))
         with pytest.raises(ValueError, match="finite rational"):
             replay(engine, grown | {"euler": True})
         with pytest.raises(ValueError, match="corrections must be neutral"):
