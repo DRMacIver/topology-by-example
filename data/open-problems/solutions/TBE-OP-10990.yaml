@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10990
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PowerFixedPoints.op10990
+points: 10
+notes: >-
+  The power of the pseudo-arc indexed by the power set of the real line is
+  homogeneous and exceeds weight continuum. The countable power supplies
+  simultaneous solutions to finite sets of fixed-point equations.
