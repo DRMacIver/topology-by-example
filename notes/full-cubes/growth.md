@@ -712,6 +712,50 @@ eight remaining requests under `one_signature`. This argument does not
 bound the gain from a new operator or even from one space that supplies
 several distinct signatures through existing operators.
 
+### A consistent obstruction found by growing another family
+
+There is another way to get 44 starting sets of 28 coordinates.
+From the [window exchanges](#the-30-cube) remove countable extent,
+collectionwise Hausdorffness and the choice of covering property.
+Add either normality or weak infinite dimensionality, using the
+window cone to change that sign. Each of these 28-cubes grows to 29
+by adding either meta-Lindelöfness or weak Lindelöfness, with the
+long line changing that sign. The replay test checks all 88 results.
+
+To reach 31 by this route we would need all three of collectionwise
+Hausdorffness, meta-Lindelöfness and weak Lindelöfness. Trying the
+collectionwise Hausdorff coordinate already exposed a missing triple
+with normality and weak local compactness. Two of the available
+coordinates allow a more specific obstruction. Under
+[diamond for stationary systems](../../content/axioms/diamond-for-stationary-systems.md)
+we have the [implication](../../content/theorems/diamond-stat-small-cover-collectionwise-hausdorff.md)
+
+$$
+\begin{aligned}
+&\text{normal, weakly locally compact, meta-Lindelöf, }d(X)\le\mathfrak c\\
+&\qquad\Longrightarrow\text{collectionwise Hausdorff}.
+\end{aligned}
+$$
+
+The point-countable refinement gives a cover of size at most
+$\aleph_1$ whose members have closures meeting the given closed discrete
+set in at most one point. Compact neighbourhoods allow enlargement of
+the points to a discrete family of closed sets of outer character at
+most $\aleph_1$. This works without a Hausdorff hypothesis on the
+ambient space.
+
+The forbidden assignment uses only five signs. Weak infinite
+dimensionality implies normality, so the implication rules out all
+44 of the proposed extensions in the ZFC search. It already prevents
+adding collectionwise Hausdorffness to the 44 sides with
+meta-Lindelöfness. At this checkpoint the unconditional clauses alone
+admit the assignment. The obstruction enters the search only under
+the indicated consistency assumption.
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k 'small_cover_obstruction or window_exchanges'
+~~~
+
 ### Two D-space faces
 
 The search found two triples with seven witnessed assignments each.
