@@ -1,10 +1,10 @@
 # Constructing full cubes from small ones
 
 A set of properties is **full** if every assignment on it has a ZFC witness.
-There are now [136 choices of 30 coordinates](growth.md#counting-all-maximum-coordinate-sets-in-the-catalogue).
-Each gives **1,073,741,824** distinct assignments. On the 40 properties
-in their union the [joint count](growth.md#two-cones-and-countable-tightness)
-gives **6,665,404,416** distinct profiles. The global maximum over the
+There are now [236 choices of 30 coordinates](growth.md#descending-and-fortissimo-intervals).
+Each gives **1,073,741,824** distinct assignments. On the 43 properties
+in their union the [joint count](growth.md#counting-two-cardinality-refinements)
+gives **at least 9,669,583,872** distinct profiles. The global maximum over the
 312 properties lies between **30 and 42**. Dimension 30 is optimal
 for the indexed constructions.
 
@@ -15,6 +15,10 @@ give a [30-cube with countable tightness](twin30.json), keeping
 compact generation, pseudoradiality and semilocal contractibility.
 Adding countable dimension to this list gives a 31-coordinate
 projection with **2,013,265,920** assignments covered, or **15/16**.
+The [interval construction](intervals30.json) varies semiregularity,
+radiality and compact generation together. Adding the upper bound
+$|X|\le 2^{\mathfrak c}$ gives another projection on 31 coordinates
+with **2,034,499,584** assignments covered.
 
 The [dyadic telescope](../../content/spaces/dyadic-telescope/index.md)
 gives three full 29-cubes, each with **536,870,912** assignments.

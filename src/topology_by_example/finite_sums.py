@@ -220,8 +220,13 @@ def _compact(rows: set[str]) -> set[str]:
             for support, supplies in kept}
 
 
-def count_cnf(rows: set[str], marker: int) -> int:
-    """Independent portable counter. Each auxiliary variable is fixed by the output."""
+def count_cnf(rows: set[str], marker: int, *, project: Iterable[int] | None = None) -> int:
+    """Count distinct certified outputs, optionally on selected zero-based columns.
+
+    All columns must have known signs before projection. Dropping columns
+    from the input rows instead can certify additional coarse outputs.
+    Each auxiliary variable is fixed by the full output.
+    """
     from .profile_dag import exact_model_count
 
     if not rows:
@@ -239,7 +244,12 @@ def count_cnf(rows: set[str], marker: int) -> int:
             if bit == "1":
                 covers[i].append(j)
     clauses.extend((-i, *cover) for i, cover in enumerate(covers, 1))
-    return exact_model_count(n + len(rows), clauses)[0]
+    if project is None:
+        return exact_model_count(n + len(rows), clauses)[0]
+    indices = sorted(set(project))
+    if not indices or indices[0] < 0 or indices[-1] >= n:
+        raise ValueError("expected a nonempty projection onto output columns")
+    return exact_model_count(n + len(rows), clauses, [i + 1 for i in indices])[0]
 
 
 def count_matrices(cases, *, native=None, adaptive=False):
