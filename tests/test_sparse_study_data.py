@@ -148,3 +148,18 @@ def test_homeomorphism_questions_are_minimal_and_cover_the_gap(sparse_content):
 
     assert not questions
     assert covered == sp.candidates.keys() - sp.witnesses.keys()
+
+
+def test_other_properties_conditional_chains(sparse_content):
+    """Count each profile once even when several assumptions give a witness."""
+    from topology_by_example.sparse_studies import conditional_refutations, conditional_witnesses
+    from topology_by_example.slices import slice_chains
+
+    study = sparse_content.slices["other-properties"]
+    clauses = slice_chains(sparse_content, study)
+    assert len(clauses) == 2
+    assert all(set(c.axioms) == {"martins-axiom-aleph-one"} for c in clauses)
+    excluded = conditional_refutations(sparse_content, study)
+    assert len(excluded) == 81
+    assert not excluded.keys() & study.sparse.witnesses.keys()
+    assert len(excluded.keys() & conditional_witnesses(sparse_content, study).keys()) >= 44

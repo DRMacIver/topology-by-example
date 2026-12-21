@@ -90,6 +90,11 @@ OP_DISPLAY = {
 }
 
 AXIOM_SHORT = {
+    "~ch": r"$\neg\mathsf{CH}$",
+    "martins-axiom-sigma-centred": r"$\mathsf{MA}_{\sigma}$",
+    "martins-axiom-aleph-one": r"$\mathsf{MA}_{\aleph_1}$",
+    "nsv-tower": r"$\mathsf{NSV}$",
+    "vidnyanszky-coanalytic-induction": r"$\mathrm{VCI}$",
     "binary-souslin-tree": r"$\mathsf{ST}$",
     "diamond": r"$\diamondsuit$",
     "bounding-number-aleph-one": r"$\mathfrak{b}=\aleph_1$",
@@ -462,7 +467,7 @@ def generate_conditional_appendix(c, cond_by_pat, space_names) -> str:
         f"This appendix lists all {len(rows)} conditional-only 26-property profiles currently witnessed under explicit set-theoretic assumptions beyond $\\ZFC$ (with no $\\ZFC$ witness recorded in this draft).",
         "",
         r"\begingroup\scriptsize",
-        r"\begin{longtable}{@{}r l p{9.5cm}@{}}",
+        r"\begin{longtable}{@{}r p{2.7cm} p{8.8cm}@{}}",
         r"\toprule",
         r"\textbf{\#} & \textbf{Axiom} & \textbf{Witness construction} \\",
         r"\midrule",
