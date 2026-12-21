@@ -349,6 +349,84 @@ impl UnitPropagator {
         Ok(out)
     }
 
+    /// Build a compacted copy fixed at the current trail (`self.trail.len()`): drop clauses
+    /// already satisfied at this assignment, drop permanently-false literals (promoting 2-literal
+    /// remainders to immutable `bin_watches`), and prune satisfied binary watches.
+    /// The returned propagator has the same `assign` and `trail`, so existing trail indices
+    /// (`mark`, `kept`) remain valid for `undo_to` and `read_edge`.
+    fn compact_at_mark(&self) -> Self {
+        let n_vars = self.assign.len();
+        let n_lits = 2 * n_vars;
+        let mut bin_watches: Vec<Vec<u32>> = vec![Vec::new(); n_lits];
+        for (lit, bw) in self.bin_watches.iter().enumerate() {
+            if lit < n_lits && self.value(lit as u32) == 0 {
+                let dst = &mut bin_watches[lit];
+                for &other in bw {
+                    if self.value(other) != 1 {
+                        dst.push(other);
+                    }
+                }
+            }
+        }
+        let mut lits = Vec::new();
+        let mut starts = vec![0u32];
+        let mut watches: Vec<Vec<(u32, u32)>> = vec![Vec::new(); n_lits];
+        let mut rem: Vec<u32> = Vec::with_capacity(8);
+        let n_clauses = self.starts.len().saturating_sub(1);
+        let mut ok = self.ok;
+        for c in 0..n_clauses {
+            let s = self.starts[c] as usize;
+            let e = self.starts[c + 1] as usize;
+            let mut satisfied = false;
+            rem.clear();
+            for &l in &self.lits[s..e] {
+                match self.value(l) {
+                    1 => {
+                        satisfied = true;
+                        break;
+                    }
+                    0 => rem.push(l),
+                    _ => {}
+                }
+            }
+            if satisfied {
+                continue;
+            }
+            match rem.len() {
+                0 => {
+                    ok = false;
+                }
+                1 => {
+                    // Should not happen after fixpoint propagation, keep safe.
+                    let u = rem[0];
+                    bin_watches[u as usize].push(u);
+                }
+                2 => {
+                    bin_watches[rem[0] as usize].push(rem[1]);
+                    bin_watches[rem[1] as usize].push(rem[0]);
+                }
+                _ => {
+                    let index = (starts.len() - 1) as u32;
+                    watches[rem[0] as usize].push((index, rem[1]));
+                    watches[rem[1] as usize].push((index, rem[0]));
+                    lits.extend_from_slice(&rem);
+                    starts.push(lits.len() as u32);
+                }
+            }
+        }
+        UnitPropagator {
+            lits,
+            starts,
+            bin_watches: std::sync::Arc::new(bin_watches),
+            watches,
+            assign: self.assign.clone(),
+            trail: self.trail.clone(),
+            root: self.trail.len(),
+            ok,
+            above: Vec::new(),
+        }
+    }
+
     /// [`Self::edge_bits`] for the assumptions `shared` followed by each of `each` in turn: the
     /// same answers (propagation does not depend on the order of the assumptions), with the
     /// propagation of `shared` done once.
@@ -374,29 +452,39 @@ impl UnitPropagator {
                 } else {
                     1
                 };
-                if nthreads <= 1 {
+                if each.len() >= 1000 {
+                    let mut compact = self.compact_at_mark();
+                    if nthreads <= 1 {
+                        for (slot, assumptions) in out.iter_mut().zip(each) {
+                            if compact.assume(assumptions) {
+                                *slot = compact.read_edge(mark, offset, ambient, targets);
+                            }
+                            compact.undo_to(kept);
+                        }
+                    } else {
+                        let base = &compact;
+                        let chunk_size = each.len().div_ceil(nthreads);
+                        std::thread::scope(|scope| {
+                            for (out_chunk, in_chunk) in out.chunks_mut(chunk_size).zip(each.chunks(chunk_size)) {
+                                scope.spawn(move || {
+                                    let mut local = base.clone();
+                                    for (slot, assumptions) in out_chunk.iter_mut().zip(in_chunk) {
+                                        if local.assume(assumptions) {
+                                            *slot = local.read_edge(mark, offset, ambient, targets);
+                                        }
+                                        local.undo_to(kept);
+                                    }
+                                });
+                            }
+                        });
+                    }
+                } else {
                     for (slot, assumptions) in out.iter_mut().zip(each) {
                         if self.assume(assumptions) {
                             *slot = self.read_edge(mark, offset, ambient, targets);
                         }
                         self.undo_to(kept);
                     }
-                } else {
-                    let base = &*self;
-                    let chunk_size = each.len().div_ceil(nthreads);
-                    std::thread::scope(|scope| {
-                        for (out_chunk, in_chunk) in out.chunks_mut(chunk_size).zip(each.chunks(chunk_size)) {
-                            scope.spawn(move || {
-                                let mut local = base.clone();
-                                for (slot, assumptions) in out_chunk.iter_mut().zip(in_chunk) {
-                                    if local.assume(assumptions) {
-                                        *slot = local.read_edge(mark, offset, ambient, targets);
-                                    }
-                                    local.undo_to(kept);
-                                }
-                            });
-                        }
-                    });
                 }
             }
         }
@@ -528,25 +616,31 @@ impl UnitPropagator {
         } else {
             1
         };
+        let mut compact = if total_work >= 1000 {
+            Some(self.compact_at_mark())
+        } else {
+            None
+        };
+        let work_prop: &mut UnitPropagator = compact.as_mut().unwrap_or(self);
         let mut out: Vec<Vec<u8>> = if use_u64 {
             let mut found: rustc_hash::FxHashSet<u64> = rustc_hash::FxHashSet::default();
             if nthreads <= 1 {
                 for shared in shared_list {
-                    if self.assume(shared) {
-                        let kept = self.trail.len();
+                    if work_prop.assume(shared) {
+                        let kept = work_prop.trail.len();
                         for assumptions in each {
-                            if self.assume(assumptions) {
-                                if let Some(bits) = self.read_edge_u64(&amb_checks, &tgt_vars) {
+                            if work_prop.assume(assumptions) {
+                                if let Some(bits) = work_prop.read_edge_u64(&amb_checks, &tgt_vars) {
                                     found.insert(bits);
                                 }
                             }
-                            self.undo_to(kept);
+                            work_prop.undo_to(kept);
                         }
                     }
-                    self.undo_to(mark);
+                    work_prop.undo_to(mark);
                 }
             } else {
-                let base = &*self;
+                let base = &*work_prop;
                 let amb_ref = &amb_checks;
                 let tgt_ref = &tgt_vars;
                 let chunk_size = shared_list.len().div_ceil(nthreads);
@@ -596,22 +690,22 @@ impl UnitPropagator {
             if nthreads <= 1 {
                 let mut buf = vec![0u8; n_bytes];
                 for shared in shared_list {
-                    if self.assume(shared) {
-                        let kept = self.trail.len();
+                    if work_prop.assume(shared) {
+                        let kept = work_prop.trail.len();
                         for assumptions in each {
-                            if self.assume(assumptions)
-                                && self.read_edge_buf(&amb_checks, &tgt_vars, &mut buf)
+                            if work_prop.assume(assumptions)
+                                && work_prop.read_edge_buf(&amb_checks, &tgt_vars, &mut buf)
                                 && !found.contains(buf.as_slice())
                             {
                                 found.insert(buf.clone());
                             }
-                            self.undo_to(kept);
+                            work_prop.undo_to(kept);
                         }
                     }
-                    self.undo_to(mark);
+                    work_prop.undo_to(mark);
                 }
             } else {
-                let base = &*self;
+                let base = &*work_prop;
                 let amb_ref = &amb_checks;
                 let tgt_ref = &tgt_vars;
                 let chunk_size = shared_list.len().div_ceil(nthreads);
@@ -722,15 +816,21 @@ impl UnitPropagator {
                                             local.prepare_edge_checks(offset, ambient, targets)
                                         {
                                             let mark = local.trail.len();
+                                            let mut sub = if each.len() >= 1000 {
+                                                Some(local.compact_at_mark())
+                                            } else {
+                                                None
+                                            };
+                                            let w = sub.as_mut().unwrap_or(&mut local);
                                             for assumptions in each {
-                                                if local.assume(assumptions) {
+                                                if w.assume(assumptions) {
                                                     if let Some(bits) =
-                                                        local.read_edge_u64(&amb_checks, &tgt_vars)
+                                                        w.read_edge_u64(&amb_checks, &tgt_vars)
                                                     {
                                                         local_found.insert(bits);
                                                     }
                                                 }
-                                                local.undo_to(mark);
+                                                w.undo_to(mark);
                                             }
                                         }
                                     }
@@ -794,9 +894,15 @@ impl UnitPropagator {
                                             local.prepare_edge_checks(offset, ambient, targets)
                                         {
                                             let mark = local.trail.len();
+                                            let mut sub = if each.len() >= 1000 {
+                                                Some(local.compact_at_mark())
+                                            } else {
+                                                None
+                                            };
+                                            let w = sub.as_mut().unwrap_or(&mut local);
                                             for assumptions in each {
-                                                if local.assume(assumptions)
-                                                    && local.read_edge_buf(
+                                                if w.assume(assumptions)
+                                                    && w.read_edge_buf(
                                                         &amb_checks,
                                                         &tgt_vars,
                                                         &mut buf,
@@ -805,7 +911,7 @@ impl UnitPropagator {
                                                 {
                                                     local_found.insert(buf.clone());
                                                 }
-                                                local.undo_to(mark);
+                                                w.undo_to(mark);
                                             }
                                         }
                                     }
@@ -864,21 +970,27 @@ impl UnitPropagator {
         } else {
             1
         };
+        let mut compact = if total_work >= 1000 {
+            Some(self.compact_at_mark())
+        } else {
+            None
+        };
+        let work_prop: &mut UnitPropagator = compact.as_mut().unwrap_or(self);
         if nthreads <= 1 {
             for (row_out, shared) in out.iter_mut().zip(shared_list) {
-                if self.assume(shared) {
-                    let kept = self.trail.len();
+                if work_prop.assume(shared) {
+                    let kept = work_prop.trail.len();
                     for (slot, assumptions) in row_out.iter_mut().zip(each) {
-                        if self.assume(assumptions) {
-                            *slot = self.read_edge(mark, offset, ambient, targets);
+                        if work_prop.assume(assumptions) {
+                            *slot = work_prop.read_edge(mark, offset, ambient, targets);
                         }
-                        self.undo_to(kept);
+                        work_prop.undo_to(kept);
                     }
                 }
-                self.undo_to(mark);
+                work_prop.undo_to(mark);
             }
         } else {
-            let base = &*self;
+            let base = &*work_prop;
             let chunk_size = shared_list.len().div_ceil(nthreads);
             std::thread::scope(|scope| {
                 for (out_chunk, sh_chunk) in

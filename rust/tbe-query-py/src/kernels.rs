@@ -290,20 +290,30 @@ impl PyLeanHighlighter {
     /// declaration name -> absolute URL.
     #[new]
     fn new(
+        py: Python<'_>,
         word_kws: Vec<String>,
         err_kws: Vec<String>,
         ops: Vec<String>,
-        decls: std::collections::HashMap<String, String>,
+        decls: &Bound<'_, PyAny>,
         mathlib: std::collections::HashMap<String, String>,
-    ) -> Self {
+    ) -> PyResult<Self> {
+        let decls_fx: rustc_hash::FxHashMap<String, String> =
+            if let Ok((lib_obj, pages)) = decls.extract::<(Py<PyLeanLibrary>, Vec<String>)>() {
+                let lib = lib_obj.borrow(py);
+                lib.build_decl_hrefs_fx(&pages)
+                    .map_err(PyValueError::new_err)?
+            } else {
+                let map: std::collections::HashMap<String, String> = decls.extract()?;
+                map.into_iter().collect()
+            };
         let resolver = leanhl::Resolver {
-            decls: decls.into_iter().collect(),
+            decls: decls_fx,
             mathlib: mathlib.into_iter().collect(),
         };
-        Self {
+        Ok(Self {
             inner: std::sync::Arc::new(leanhl::Highlighter::new(word_kws, err_kws, ops, resolver)),
             chars: Default::default(),
-        }
+        })
     }
 
     /// Highlighted HTML for ``code``, or None where Python's fast path falls back to Pygments.
@@ -2051,6 +2061,55 @@ impl PyLeanLibrary {
     }
 }
 
+impl PyLeanLibrary {
+    pub(crate) fn build_decl_hrefs_fx(
+        &self,
+        pages: &[String],
+    ) -> Result<rustc_hash::FxHashMap<String, String>, String> {
+        let mut out = rustc_hash::FxHashMap::default();
+        out.reserve(self.decl_index.len());
+        for (name, &(mod_idx, item_idx)) in &self.decl_index {
+            let page = pages
+                .get(mod_idx)
+                .ok_or_else(|| "pages length mismatch".to_string())?;
+            if let tbe_kernels::leanparse::ParsedItem::Decl(d) =
+                &self.modules[mod_idx].items[item_idx]
+            {
+                let frag = tbe_kernels::leanhl::fragment(&d.anchor);
+                let mut href = String::with_capacity(page.len() + 1 + frag.len());
+                href.push_str(page);
+                href.push('#');
+                href.push_str(&frag);
+                out.insert(name.clone(), href);
+            }
+        }
+        Ok(out)
+    }
+
+    pub(crate) fn build_decl_hrefs_std(
+        &self,
+        pages: &[String],
+    ) -> Result<std::collections::HashMap<String, String>, String> {
+        let mut out = std::collections::HashMap::with_capacity(self.decl_index.len());
+        for (name, &(mod_idx, item_idx)) in &self.decl_index {
+            let page = pages
+                .get(mod_idx)
+                .ok_or_else(|| "pages length mismatch".to_string())?;
+            if let tbe_kernels::leanparse::ParsedItem::Decl(d) =
+                &self.modules[mod_idx].items[item_idx]
+            {
+                let frag = tbe_kernels::leanhl::fragment(&d.anchor);
+                let mut href = String::with_capacity(page.len() + 1 + frag.len());
+                href.push_str(page);
+                href.push('#');
+                href.push_str(&frag);
+                out.insert(name.clone(), href);
+            }
+        }
+        Ok(out)
+    }
+}
+
 /// Read, SHA-256 hash, and parse Lean modules in parallel, returning `(LeanLibrary, module_metas)`.
 ///
 /// Each metadata tuple is `(name, path, imports, role, certificate_mode, endpoints, source_sha256, first_doc)`.
@@ -2695,7 +2754,7 @@ pub fn load_solutions_dir<'py>(
     py: Python<'py>,
     dir: &str,
     known: Option<Bound<'py, pyo3::types::PyDict>>,
-) -> PyResult<Vec<Py<PyAny>>> {
+) -> PyResult<Py<pyo3::types::PyList>> {
     use pyo3::types::{PyBytes, PyString};
     let mut known_map = rustc_hash::FxHashMap::default();
     if let Some(d) = known {
@@ -2718,12 +2777,12 @@ pub fn load_solutions_dir<'py>(
         })
         .map_err(PyValueError::new_err)?;
 
-    let mut out = Vec::with_capacity(processed.len());
     let mut interned: rustc_hash::FxHashMap<String, Py<PyString>> = rustc_hash::FxHashMap::default();
     let mut keys = rustc_hash::FxHashMap::default();
     let empty_str = PyString::intern(py, "").unbind();
     let py_true = pyo3::types::PyBool::new(py, true).to_owned().into_any().unbind();
     let py_false = pyo3::types::PyBool::new(py, false).to_owned().into_any().unbind();
+    let mut common_vals_opt = None;
     let intern = |py: Python<'py>, map: &mut rustc_hash::FxHashMap<String, Py<PyString>>, s: &str| -> Py<PyString> {
         if s.is_empty() {
             return empty_str.clone_ref(py);
@@ -2745,13 +2804,32 @@ pub fn load_solutions_dir<'py>(
         }
     };
 
-    for (e, parsed) in &processed {
-        let hash_py = PyBytes::new(py, &e.hash);
+    let out_list_ptr = unsafe { pyo3::ffi::PyList_New(processed.len() as pyo3::ffi::Py_ssize_t) };
+    if out_list_ptr.is_null() {
+        return Err(PyErr::fetch(py));
+    }
+    let out_list: Bound<'py, pyo3::types::PyList> =
+        unsafe { Bound::from_owned_ptr(py, out_list_ptr).cast_into_unchecked() };
+
+    for (idx, (e, parsed)) in processed.iter().enumerate() {
+        let hash_py = PyBytes::new(py, &e.hash).into_any().unbind();
         let (recs_py, fallback_py): (Py<PyAny>, Py<PyAny>) = if e.cached {
             (py.None(), py.None())
         } else if let Some(recs) = parsed {
-            let mut list = Vec::with_capacity(recs.len());
-            for r in recs {
+            let rlist_ptr = unsafe { pyo3::ffi::PyList_New(recs.len() as pyo3::ffi::Py_ssize_t) };
+            if rlist_ptr.is_null() {
+                return Err(PyErr::fetch(py));
+            }
+            for (ri, r) in recs.iter().enumerate() {
+                let tptr = unsafe { pyo3::ffi::PyTuple_New(16) };
+                if tptr.is_null() {
+                    unsafe { pyo3::ffi::Py_DECREF(rlist_ptr) };
+                    return Err(PyErr::fetch(py));
+                }
+                let pts_obj: Py<PyAny> = match r.points {
+                    Some(v) => v.into_pyobject(py)?.into_any().unbind(),
+                    None => py.None(),
+                };
                 let elems: [Py<PyAny>; 16] = [
                     PyString::new(py, &r.problem_id).into_any().unbind(),
                     intern(py, &mut interned, &r.resolution).into_any(),
@@ -2765,36 +2843,55 @@ pub fn load_solutions_dir<'py>(
                     str_or_empty(py, &r.pr_url),
                     str_or_empty(py, &r.notes),
                     if r.points_waived { py_true.clone_ref(py) } else { py_false.clone_ref(py) },
-                    r.points.into_pyobject(py)?.into_any().unbind(),
+                    pts_obj,
                     intern(py, &mut interned, &r.side).into_any(),
                     str_or_empty(py, &r.equivalent_to),
                     if r.negated { py_true.clone_ref(py) } else { py_false.clone_ref(py) },
                 ];
-                list.push(PyTuple::new(py, elems)?.into_any().unbind());
+                unsafe {
+                    for (ei, elem) in elems.into_iter().enumerate() {
+                        pyo3::ffi::PyTuple_SET_ITEM(tptr, ei as pyo3::ffi::Py_ssize_t, elem.into_ptr());
+                    }
+                    pyo3::ffi::PyList_SET_ITEM(rlist_ptr, ri as pyo3::ffi::Py_ssize_t, tptr);
+                }
             }
-            (list.into_pyobject(py)?.into_any().unbind(), py.None())
+            let rlist_obj = unsafe { Bound::from_owned_ptr(py, rlist_ptr).unbind() };
+            (rlist_obj, py.None())
         } else {
-            let common_vals = make_common_yaml_vals(py);
+            let common_vals = common_vals_opt.get_or_insert_with(|| make_common_yaml_vals(py));
             let fb = match &e.node {
-                Some(n) => yaml_node_interned(py, n, &mut keys, &common_vals, false)?.unbind(),
+                Some(n) => yaml_node_interned(py, n, &mut keys, common_vals, false)?.unbind(),
                 None => py.None(),
             };
             (py.None(), fb)
         };
-        let tup = (
-            e.name.as_str(),
-            e.mtime_ns,
-            e.size,
+        let tptr = unsafe { pyo3::ffi::PyTuple_New(9) };
+        if tptr.is_null() {
+            return Err(PyErr::fetch(py));
+        }
+        let raw_py: Py<PyAny> = match e.raw_text.as_deref() {
+            Some(s) => PyString::new(py, s).into_any().unbind(),
+            None => py.None(),
+        };
+        let tup_elems: [Py<PyAny>; 9] = [
+            PyString::new(py, &e.name).into_any().unbind(),
+            e.mtime_ns.into_pyobject(py)?.into_any().unbind(),
+            e.size.into_pyobject(py)?.into_any().unbind(),
             hash_py,
-            e.closes,
-            e.cached,
+            if e.closes { py_true.clone_ref(py) } else { py_false.clone_ref(py) },
+            if e.cached { py_true.clone_ref(py) } else { py_false.clone_ref(py) },
             recs_py,
             fallback_py,
-            e.raw_text.as_deref(),
-        );
-        out.push(tup.into_pyobject(py)?.into_any().unbind());
+            raw_py,
+        ];
+        unsafe {
+            for (ti, elem) in tup_elems.into_iter().enumerate() {
+                pyo3::ffi::PyTuple_SET_ITEM(tptr, ti as pyo3::ffi::Py_ssize_t, elem.into_ptr());
+            }
+            pyo3::ffi::PyList_SET_ITEM(out_list.as_ptr(), idx as pyo3::ffi::Py_ssize_t, tptr);
+        }
     }
-    Ok(out)
+    Ok(out_list.unbind())
 }
 
 /// Shift every literal in `clauses` by `offset` for each copy `1..=copies`, returning the

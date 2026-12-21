@@ -146,25 +146,37 @@ pub struct Propagation {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct UnknownStatus;
 
-/// The values of the keys: per literal (`2 * key + value`), whether it has no value (zero), is
-/// true or is false; per key, the rank of the status of its value.
-#[derive(Clone)]
-struct Values {
-    lit: Vec<u8>,
-    status: Vec<i8>,
+/// Reusable scratch buffers for [`ClauseSet::propagate_with_scratch`] and
+/// [`ClauseSet::propagate_present_with_scratch`], eliminating per-row allocations in batch runs.
+#[derive(Default)]
+pub struct PropagateScratch {
+    last_lit: Vec<u8>,
+    last_status: Vec<i8>,
+    val_lit: Vec<u8>,
+    val_status: Vec<i8>,
+    target: Vec<bool>,
+    pending: Vec<u64>,
+    later: Vec<u64>,
+    own: Vec<u16>,
+    shared: Vec<u16>,
+    open: Vec<u32>,
+    order: Vec<(u32, u32)>,
+    violations: Vec<u32>,
+    held: Vec<(u32, u32)>,
+    plain: Vec<(u32, u32)>,
+    result: Vec<Option<(bool, i8, u32)>>,
+    depth: Vec<u32>,
+    best: Vec<Option<Step>>,
+    first: Vec<u32>,
+    best_keys: Vec<u32>,
+    chosen: Vec<(u32, u32)>,
+    waiting: Vec<u32>,
+    next: Vec<u32>,
+    ready: Vec<u32>,
 }
 
 const TRUE: u8 = 1;
 const FALSE: u8 = 2;
-
-impl Values {
-    #[inline]
-    fn set(&mut self, k: usize, value: bool, status: i8) {
-        self.lit[2 * k + value as usize] = TRUE;
-        self.lit[2 * k + !value as usize] = FALSE;
-        self.status[k] = status;
-    }
-}
 
 /// A candidate step of the preferred derivations: its scalar key and enough to rebuild the rest.
 #[derive(Clone, Copy)]
@@ -179,21 +191,6 @@ struct Step {
     target_lit: u32,
     value: bool,
     status: i8,
-}
-
-/// The state unit propagation ends in.
-struct Units {
-    /// the derived keys in order, with their clauses
-    order: Vec<(u32, u32)>,
-    violations: Vec<u32>,
-    /// the clauses visited that had, or were given, a true literal: (clause, literal), each
-    /// once. Their other literals are false.
-    held: Vec<(u32, u32)>,
-    /// per clause in no block: how many of its literals are not false; with `GONE` on a clause
-    /// (in a block or not) that is not there
-    own: Vec<u16>,
-    /// per block: how many of its shared literals are not false, with `GONE` if one is true
-    shared: Vec<u16>,
 }
 
 impl ClauseSet {
@@ -419,12 +416,20 @@ impl ClauseSet {
     /// propagations that share it ([`ClauseSet::propagate_present`]).
     pub fn present(&self, present: &[(u32, i8)]) -> Present {
         let mut out = self.base.clone();
+        let mut added_short = false;
         for &(j, st) in present {
-            let j = j as usize;
-            out.status[j] = st;
-            out.state[j] &= !GONE;
+            let ju = j as usize;
+            let was_gone = out.state[ju] & GONE != 0;
+            out.status[ju] = st;
+            out.state[ju] &= !GONE;
+            if was_gone && self.block_of[ju] == NO_BLOCK && out.state[ju] <= 1 {
+                out.short.push(j);
+                added_short = true;
+            }
         }
-        out.short = self.short(&out.state);
+        if added_short {
+            out.short.sort_unstable();
+        }
         out
     }
 
@@ -436,7 +441,18 @@ impl ClauseSet {
         facts: &[(u32, bool, i8)],
         role_rank: &[u32],
     ) -> Result<Propagation, UnknownStatus> {
-        self.propagate_from(facts, role_rank, &self.base)
+        let mut scratch = PropagateScratch::default();
+        self.propagate_from_scratch(facts, role_rank, &self.base, &mut scratch)
+    }
+
+    /// [`ClauseSet::propagate`] reusing `scratch` buffers across calls.
+    pub fn propagate_with_scratch(
+        &self,
+        facts: &[(u32, bool, i8)],
+        role_rank: &[u32],
+        scratch: &mut PropagateScratch,
+    ) -> Result<Propagation, UnknownStatus> {
+        self.propagate_from_scratch(facts, role_rank, &self.base, scratch)
     }
 
     /// [`ClauseSet::propagate`] with the clauses `present` (see [`ClauseSet::present`]). The
@@ -451,7 +467,8 @@ impl ClauseSet {
         if present.is_empty() {
             return self.propagate(facts, role_rank);
         }
-        self.propagate_from(facts, role_rank, &self.present(present))
+        let mut scratch = PropagateScratch::default();
+        self.propagate_from_scratch(facts, role_rank, &self.present(present), &mut scratch)
     }
 
     /// [`ClauseSet::propagate_with`], given what [`ClauseSet::present`] made of this set.
@@ -461,134 +478,170 @@ impl ClauseSet {
         role_rank: &[u32],
         present: &Present,
     ) -> Result<Propagation, UnknownStatus> {
-        assert_eq!(present.state.len(), self.n_clauses(), "present is of another clause set");
-        self.propagate_from(facts, role_rank, present)
+        let mut scratch = PropagateScratch::default();
+        self.propagate_present_with_scratch(facts, role_rank, present, &mut scratch)
     }
 
-    fn propagate_from(
+    /// [`ClauseSet::propagate_present`] reusing `scratch` buffers across calls.
+    pub fn propagate_present_with_scratch(
         &self,
         facts: &[(u32, bool, i8)],
         role_rank: &[u32],
         present: &Present,
+        scratch: &mut PropagateScratch,
     ) -> Result<Propagation, UnknownStatus> {
-        let mut last = Values { lit: vec![0; 2 * self.n_keys], status: vec![0; self.n_keys] };
+        assert_eq!(present.state.len(), self.n_clauses(), "present is of another clause set");
+        self.propagate_from_scratch(facts, role_rank, present, scratch)
+    }
+
+    fn propagate_from_scratch(
+        &self,
+        facts: &[(u32, bool, i8)],
+        role_rank: &[u32],
+        present: &Present,
+        sc: &mut PropagateScratch,
+    ) -> Result<Propagation, UnknownStatus> {
+        let nk = self.n_keys;
+        sc.last_lit.clear();
+        sc.last_lit.resize(2 * nk, 0);
+        sc.last_status.clear();
+        sc.last_status.resize(nk, 0);
         for &(k, value, status) in facts {
-            last.set(k as usize, value, status);
+            let ku = k as usize;
+            sc.last_lit[2 * ku + value as usize] = TRUE;
+            sc.last_lit[2 * ku + !value as usize] = FALSE;
+            sc.last_status[ku] = status;
         }
-        let mut values = last.clone();
-        let units = self.unit_propagate(&mut last, present)?;
-        if units.order.is_empty() {
-            return Ok(Propagation { derived: Vec::new(), violations: units.violations });
+        sc.val_lit.clear();
+        sc.val_lit.extend_from_slice(&sc.last_lit);
+        sc.val_status.clear();
+        sc.val_status.extend_from_slice(&sc.last_status);
+
+        self.unit_propagate_scratch(facts, present, sc)?;
+        if sc.order.is_empty() {
+            return Ok(Propagation { derived: Vec::new(), violations: sc.violations.clone() });
         }
-        // the keys unit propagation gave a value (the facts aside): the preferred derivations'
-        // targets
-        let mut target = vec![false; self.n_keys];
-        for &(k, _) in &units.order {
-            target[k as usize] = true;
+        sc.target.clear();
+        sc.target.resize(nk, false);
+        for &(k, _) in &sc.order {
+            sc.target[k as usize] = true;
         }
-        let best = self.preferred(&mut values, &last, &target, role_rank, &present.status, &units);
-        let derived = units
+        self.preferred_scratch(role_rank, &present.status, sc);
+        let derived = sc
             .order
             .iter()
-            .map(|&(k, j)| match best[k as usize] {
+            .map(|&(k, j)| match sc.result[k as usize] {
                 Some((value, status, bj)) => (k, value, status, bj),
-                None => (k, last.lit[2 * k as usize + 1] == TRUE, last.status[k as usize], j),
+                None => (k, sc.last_lit[2 * k as usize + 1] == TRUE, sc.last_status[k as usize], j),
             })
             .collect();
         Ok(Propagation {
             derived,
-            violations: units.violations,
+            violations: sc.violations.clone(),
         })
     }
 
-    /// `_unit_propagate`: the derived keys in order with their clauses, the violations, and
-    /// what it ends with.
-    ///
-    /// A clause is visited, as in the Python, whenever the number of its literals not known
-    /// false becomes one or zero (and it is there): from then on it can give a value or be
-    /// violated. The Python also keeps whether a literal of the clause is known true, and does
-    /// not visit such a clause; here a visit reads the clause's literals, and does nothing
-    /// where one is true, as the sweep's would.
-    ///
-    /// For a clause of a block that number is the block's, for the shared literals, and one
-    /// more unless the clause's own literal is false. So it becomes one or zero when the
-    /// block's does, for the clauses that then have so few, and afterwards for a clause whose
-    /// own literal becomes false: the blocks with one shared literal not known false at most,
-    /// and none true, are kept (`open`: few at any time, of hundreds), and a value is looked
-    /// up among the own literals of those alone. No clause of a block with a shared literal
-    /// true is visited at all.
-    fn unit_propagate(&self, values: &mut Values, present: &Present) -> Result<Units, UnknownStatus> {
+    fn unit_propagate_scratch(
+        &self,
+        facts: &[(u32, bool, i8)],
+        present: &Present,
+        sc: &mut PropagateScratch,
+    ) -> Result<(), UnknownStatus> {
         let n = self.n_clauses();
         let clause_status = &present.status;
-        // This sweep's clauses still to visit and those of the next sweep, as bit sets: a sweep
-        // visits its clauses in increasing order, and only clauses after the one being visited
-        // join it, so the next to visit is the next bit set.
         let words = n.div_ceil(64);
-        let mut pending = vec![0u64; words];
-        let mut later = vec![0u64; words];
-        let mut own = present.state.clone();
-        let mut shared = self.shared_len.clone();
+        sc.pending.clear();
+        sc.pending.resize(words, 0);
+        sc.later.clear();
+        sc.later.resize(words, 0);
+        sc.own.clear();
+        sc.own.extend_from_slice(&present.state);
+        sc.shared.clear();
+        sc.shared.extend_from_slice(&self.shared_len);
         for &j in &present.short {
-            pending[j as usize / 64] |= 1 << (j % 64);
+            sc.pending[j as usize / 64] |= 1 << (j % 64);
         }
-        for c in 0..2 * self.n_keys {
-            match values.lit[c] {
-                TRUE => {
-                    for &b in self.sharing(c) {
-                        shared[b as usize] |= GONE;
+        let mut any = !present.short.is_empty();
+        if facts.len() * 4 < self.n_keys {
+            for &(k, _, _) in facts {
+                let c0 = 2 * k as usize;
+                let (ct, cf) = if sc.last_lit[c0] == TRUE { (c0, c0 + 1) } else { (c0 + 1, c0) };
+                for &b in self.sharing(ct) {
+                    sc.shared[b as usize] |= GONE;
+                }
+                for &j in self.owned(cf) {
+                    let j = j as usize;
+                    sc.own[j] -= 1;
+                    if sc.own[j] <= 1 {
+                        sc.pending[j / 64] |= 1 << (j % 64);
+                        any = true;
                     }
                 }
-                FALSE => {
-                    for &j in self.owned(c) {
-                        let j = j as usize;
-                        own[j] -= 1;
-                        if own[j] <= 1 {
-                            pending[j / 64] |= 1 << (j % 64);
+                for &b in self.sharing(cf) {
+                    sc.shared[b as usize] -= 1;
+                }
+            }
+        } else {
+            for c in 0..2 * self.n_keys {
+                match sc.last_lit[c] {
+                    TRUE => {
+                        for &b in self.sharing(c) {
+                            sc.shared[b as usize] |= GONE;
                         }
                     }
-                    for &b in self.sharing(c) {
-                        shared[b as usize] -= 1;
+                    FALSE => {
+                        for &j in self.owned(c) {
+                            let j = j as usize;
+                            sc.own[j] -= 1;
+                            if sc.own[j] <= 1 {
+                                sc.pending[j / 64] |= 1 << (j % 64);
+                                any = true;
+                            }
+                        }
+                        for &b in self.sharing(c) {
+                            sc.shared[b as usize] -= 1;
+                        }
                     }
+                    _ => {}
                 }
-                _ => {}
             }
         }
-        // the clauses of a block that have one literal not known false at most, the block
-        // having `left` among the shared ones
-        let few = |b: usize, left: u16, own: &[u16], values: &Values, queue: &mut dyn FnMut(usize)| {
+        let few = |b: usize, left: u16, own: &[u16], lit_vals: &[u8], queue: &mut dyn FnMut(usize)| {
             for &(c, q) in &self.by_own[self.blocks[b].first as usize..self.blocks[b].end as usize] {
-                if own[q as usize] & GONE == 0 && left + (values.lit[c as usize] != FALSE) as u16 <= 1 {
+                if own[q as usize] & GONE == 0 && left + (lit_vals[c as usize] != FALSE) as u16 <= 1 {
                     queue(q as usize);
                 }
             }
         };
-        let mut open: Vec<u32> = Vec::new();
+        sc.open.clear();
         for b in 0..self.blocks.len() {
-            if shared[b] <= 1 {
-                open.push(b as u32);
-                few(b, shared[b], &own, values, &mut |q| pending[q / 64] |= 1 << (q % 64));
+            if sc.shared[b] <= 1 {
+                sc.open.push(b as u32);
+                few(b, sc.shared[b], &sc.own, &sc.last_lit, &mut |q| {
+                    sc.pending[q / 64] |= 1 << (q % 64);
+                    any = true;
+                });
             }
         }
-        let mut order = Vec::new();
-        let mut violations = Vec::new();
-        let mut held = Vec::new();
-        let mut any = pending.iter().any(|&w| w != 0);
+        sc.order.clear();
+        sc.violations.clear();
+        sc.held.clear();
         let mut any_later = false;
         while any {
             let mut word = 0;
             while word < words {
-                if pending[word] == 0 {
+                if sc.pending[word] == 0 {
                     word += 1;
                     continue;
                 }
-                let bit = pending[word].trailing_zeros() as usize;
-                pending[word] &= pending[word] - 1;
+                let bit = sc.pending[word].trailing_zeros() as usize;
+                sc.pending[word] &= sc.pending[word] - 1;
                 let j = word * 64 + bit;
                 let mut n_open = 0;
                 let mut at = 0usize;
                 let mut sat = usize::MAX;
                 for l in self.lits(j) {
-                    let t = values.lit[self.lit[l] as usize];
+                    let t = sc.last_lit[self.lit[l] as usize];
                     if t == TRUE {
                         sat = l;
                         break;
@@ -599,96 +652,92 @@ impl ClauseSet {
                     }
                 }
                 if sat != usize::MAX {
-                    held.push((j as u32, sat as u32));
+                    sc.held.push((j as u32, sat as u32));
                     continue;
                 }
                 if n_open == 0 {
-                    violations.push(j as u32);
+                    sc.violations.push(j as u32);
                 } else if n_open == 1 {
                     let target = self.lit[at];
                     let mut st = clause_status[j];
                     for l in self.lits(j) {
                         if self.lit[l] != target {
-                            st = st.min(values.status[(self.lit[l] >> 1) as usize]);
+                            st = st.min(sc.last_status[(self.lit[l] >> 1) as usize]);
                         }
                     }
                     if st < 0 {
                         return Err(UnknownStatus);
                     }
-                    values.set((target >> 1) as usize, target & 1 != 0, st);
-                    order.push((target >> 1, j as u32));
-                    held.push((j as u32, at as u32));
+                    let tk = (target >> 1) as usize;
+                    let tv = target & 1 != 0;
+                    sc.last_lit[2 * tk + tv as usize] = TRUE;
+                    sc.last_lit[2 * tk + !tv as usize] = FALSE;
+                    sc.last_status[tk] = st;
+                    sc.order.push((target >> 1, j as u32));
+                    sc.held.push((j as u32, at as u32));
+                    let pending_ref = &mut sc.pending;
+                    let later_ref = &mut sc.later;
                     let mut queue = |q: usize| {
                         if q <= j {
-                            later[q / 64] |= 1 << (q % 64);
+                            later_ref[q / 64] |= 1 << (q % 64);
                             any_later = true;
                         } else {
-                            pending[q / 64] |= 1 << (q % 64);
+                            pending_ref[q / 64] |= 1 << (q % 64);
                         }
                     };
                     for &b in self.sharing(target as usize) {
-                        shared[b as usize] |= GONE;
+                        sc.shared[b as usize] |= GONE;
                     }
-                    // (a clause that is there, or a block none of whose shared literals is
-                    // true, has a literal left to lose, this one; where a clause loses several
-                    // at once, it is to be visited if it is after the last)
                     let lost = target ^ 1;
                     for &q in self.owned(lost as usize) {
                         let q = q as usize;
-                        own[q] -= 1;
-                        if own[q] <= 1 {
+                        sc.own[q] -= 1;
+                        if sc.own[q] <= 1 {
                             queue(q);
                         }
                     }
-                    // the open blocks, as they were, where it is the own literal of a clause
-                    open.retain(|&b| shared[b as usize] & GONE == 0);
-                    for &b in &open {
+                    sc.open.retain(|&b| sc.shared[b as usize] & GONE == 0);
+                    for &b in &sc.open {
                         let block = &self.by_own[self.blocks[b as usize].first as usize..self.blocks[b as usize].end as usize];
                         let from = block.partition_point(|&(c, _)| c < lost);
                         for &(_, q) in block[from..].iter().take_while(|&&(c, _)| c == lost) {
-                            if own[q as usize] & GONE == 0 {
+                            if sc.own[q as usize] & GONE == 0 {
                                 queue(q as usize);
                             }
                         }
                     }
                     for &b in self.sharing(lost as usize) {
                         let b = b as usize;
-                        shared[b] -= 1;
-                        if shared[b] <= 1 {
-                            if shared[b] == 1 {
-                                open.push(b as u32);
+                        sc.shared[b] -= 1;
+                        if sc.shared[b] <= 1 {
+                            if sc.shared[b] == 1 {
+                                sc.open.push(b as u32);
                             }
-                            few(b, shared[b], &own, values, &mut queue);
+                            few(b, sc.shared[b], &sc.own, &sc.last_lit, &mut queue);
                         }
                     }
                 }
             }
-            // (every bit of this sweep is cleared: each clause was visited)
-            std::mem::swap(&mut pending, &mut later);
+            std::mem::swap(&mut sc.pending, &mut sc.later);
             any = any_later;
             any_later = false;
         }
-        Ok(Units { order, violations, held, own, shared })
+        Ok(())
     }
 
-    /// The supporting clauses, each with its true literal, in clause order: the clauses that
-    /// are there with, in the end (`last`, with the counts of `units`), one literal true, the
-    /// value of a target, and the others false.
-    fn support(&self, last: &Values, target: &[bool], units: &Units) -> Vec<(u32, u32)> {
+    fn support_scratch(&self, sc: &PropagateScratch) -> Vec<(u32, u32)> {
         let mut out = Vec::new();
         let mut j = 0;
         while j < self.n_clauses() {
             match self.blocks.get(self.block_of[j] as usize) {
                 Some(block) => {
-                    self.support_of(last, target, units, self.block_of[j] as usize, &mut out);
+                    self.support_of_slices(&sc.last_lit, &sc.target, &sc.own, &sc.shared, self.block_of[j] as usize, &mut out);
                     j = block.end as usize;
                 }
                 None => {
-                    // one literal is not false, and it is true: a clause with a single
-                    // literal without a value has given it
-                    if units.own[j] == 1 {
-                        let l = self.lits(j).find(|&l| last.lit[self.lit[l] as usize] != FALSE);
-                        if let Some(l) = l.filter(|&l| self.supports(last, target, l)) {
+                    if sc.own[j] == 1 {
+                        let l = self.lits(j).find(|&l| sc.last_lit[self.lit[l] as usize] != FALSE);
+                        if let Some(l) = l.filter(|&l| self.supports_slices(&sc.last_lit, &sc.target, l)) {
                             out.push((j as u32, l as u32));
                         }
                     }
@@ -699,34 +748,36 @@ impl ClauseSet {
         out
     }
 
-    /// Whether a literal is true and its key a target.
     #[inline]
-    fn supports(&self, last: &Values, target: &[bool], l: usize) -> bool {
-        last.lit[self.lit[l] as usize] == TRUE && target[(self.lit[l] >> 1) as usize]
+    fn supports_slices(&self, last_lit: &[u8], target: &[bool], l: usize) -> bool {
+        last_lit[self.lit[l] as usize] == TRUE && target[(self.lit[l] >> 1) as usize]
     }
 
-    /// The supporting clauses of a block ([`ClauseSet::support`]), in clause order, added to
-    /// `out`.
-    fn support_of(&self, last: &Values, target: &[bool], units: &Units, b: usize, out: &mut Vec<(u32, u32)>) {
+    fn support_of_slices(
+        &self,
+        last_lit: &[u8],
+        target: &[bool],
+        own_arr: &[u16],
+        shared_arr: &[u16],
+        b: usize,
+        out: &mut Vec<(u32, u32)>,
+    ) {
         let block = &self.blocks[b];
-        let s = units.shared[b];
-        let there = |j: &usize| units.own[*j] & GONE == 0;
+        let s = shared_arr[b];
+        let there = |j: &usize| own_arr[*j] & GONE == 0;
         let own = |j: usize| self.clause_start[j + 1] as usize - 1;
         if s == 0 {
-            // the shared literals are false: the clauses whose own literal is true
             for j in (block.first as usize..block.end as usize).filter(there) {
-                if self.supports(last, target, own(j)) {
+                if self.supports_slices(last_lit, target, own(j)) {
                     out.push((j as u32, own(j) as u32));
                 }
             }
         } else if s == GONE | 1 {
-            // one shared literal is true and the others false: the clauses whose own literal
-            // is false
             let first = self.clause_start[block.first as usize] as usize;
-            let live = (first..first + block.n_shared as usize).find(|&l| last.lit[self.lit[l] as usize] != FALSE);
-            if let Some(l) = live.filter(|&l| self.supports(last, target, l)) {
+            let live = (first..first + block.n_shared as usize).find(|&l| last_lit[self.lit[l] as usize] != FALSE);
+            if let Some(l) = live.filter(|&l| self.supports_slices(last_lit, target, l)) {
                 for j in (block.first as usize..block.end as usize).filter(there) {
-                    if last.lit[self.lit[own(j)] as usize] == FALSE {
+                    if last_lit[self.lit[own(j)] as usize] == FALSE {
                         out.push((j as u32, (self.clause_start[j] as usize + l - first) as u32));
                     }
                 }
@@ -811,89 +862,89 @@ impl ClauseSet {
     /// step. Nothing depends on the order in which the steps are met: a value takes the least
     /// step in an order that ends with the clause's number, and the values of a round are
     /// assigned in the order of the first clause of each.
-    fn preferred(
+    fn preferred_scratch(
         &self,
-        values: &mut Values,
-        last: &Values,
-        target: &[bool],
         role_rank: &[u32],
         clause_status: &[i8],
-        units: &Units,
-    ) -> Vec<Option<(bool, i8, u32)>> {
-        let mut result: Vec<Option<(bool, i8, u32)>> = vec![None; self.n_keys];
-        let mut depth = vec![0u32; self.n_keys];
-        let mut remaining = units.order.len();
-        let mut best: Vec<Option<Step>> = vec![None; self.n_keys];
-        let mut first: Vec<u32> = vec![u32::MAX; self.n_keys];
-        let mut best_keys: Vec<u32> = Vec::new();
-        // the supporting clauses that are not deferred: those unit propagation visited, but
-        // for the clauses of blocks with a shared literal true, which it did not look at
-        let dead = |b: u32| b != NO_BLOCK && units.shared[b as usize] & GONE != 0;
-        let mut plain: Vec<(u32, u32)> = units
-            .held
-            .iter()
-            .copied()
-            .filter(|&(j, l)| {
-                !self.clause_deferred[j as usize] && self.supports(last, target, l as usize) && !dead(self.block_of[j as usize])
-            })
-            .collect();
+        sc: &mut PropagateScratch,
+    ) {
+        let nk = self.n_keys;
+        sc.result.clear();
+        sc.result.resize(nk, None);
+        sc.depth.clear();
+        sc.depth.resize(nk, 0);
+        let mut remaining = sc.order.len();
+        sc.best.clear();
+        sc.best.resize(nk, None);
+        sc.first.clear();
+        sc.first.resize(nk, u32::MAX);
+        sc.best_keys.clear();
+        let dead = |b: u32, shared: &[u16]| b != NO_BLOCK && shared[b as usize] & GONE != 0;
+        sc.plain.clear();
+        for &(j, l) in &sc.held {
+            if !self.clause_deferred[j as usize]
+                && self.supports_slices(&sc.last_lit, &sc.target, l as usize)
+                && !dead(self.block_of[j as usize], &sc.shared)
+            {
+                sc.plain.push((j, l));
+            }
+        }
         for &b in &self.plain_blocks {
-            if dead(b) {
-                let from = plain.len();
-                self.support_of(last, target, units, b as usize, &mut plain);
+            if dead(b, &sc.shared) {
+                let from = sc.plain.len();
+                self.support_of_slices(&sc.last_lit, &sc.target, &sc.own, &sc.shared, b as usize, &mut sc.plain);
                 let mut at = from;
-                for i in from..plain.len() {
-                    if !self.clause_deferred[plain[i].0 as usize] {
-                        plain[at] = plain[i];
+                for i in from..sc.plain.len() {
+                    if !self.clause_deferred[sc.plain[i].0 as usize] {
+                        sc.plain[at] = sc.plain[i];
                         at += 1;
                     }
                 }
-                plain.truncate(at);
+                sc.plain.truncate(at);
             }
         }
         #[cfg(debug_assertions)]
         {
-            let mut held: Vec<u32> = plain.iter().map(|x| x.0).collect();
+            let mut held: Vec<u32> = sc.plain.iter().map(|x| x.0).collect();
             held.sort_unstable();
-            let mut counted = self.support(last, target, units);
+            let mut counted = self.support_scratch(sc);
             counted.retain(|&(j, _)| !self.clause_deferred[j as usize]);
             let counted: Vec<u32> = counted.iter().map(|x| x.0).collect();
             assert_eq!(held, counted, "the supporting clauses visited are those the counts give");
         }
         let mut all: Option<Vec<(u32, u32)>> = None;
-        // per key: the first of the clauses (indices into the phase's clauses) that wait for
-        // its value; per clause: the next that waits for the same
         const NONE: u32 = u32::MAX;
-        let mut waiting = vec![NONE; self.n_keys];
-        let mut next: Vec<u32> = Vec::new();
-        let mut ready: Vec<u32> = Vec::new();
+        sc.waiting.clear();
+        sc.waiting.resize(nk, NONE);
+        sc.ready.clear();
         for level in (0..N_STATUS).rev() {
             for phase in 0..2 {
                 if remaining == 0 {
-                    return result;
+                    return;
                 }
                 if phase == 1 && !self.has_deferred {
                     continue;
                 }
                 let clauses: &[(u32, u32)] = if phase == 0 {
-                    &plain
+                    &sc.plain
                 } else {
-                    all.get_or_insert_with(|| self.support(last, target, units))
+                    if all.is_none() {
+                        all = Some(self.support_scratch(sc));
+                    }
+                    all.as_deref().unwrap()
                 };
                 let threshold = level as i8;
-                // `best` and `first` are empty here: every phase starts afresh
-                debug_assert!(best_keys.is_empty());
-                // The step of a clause whose premises all have values, unless its literal has
-                // one too or the step's status is too weak.
+                debug_assert!(sc.best_keys.is_empty());
                 let consider = |(j, at): (u32, u32),
                                 best: &mut Vec<Option<Step>>,
                                 first: &mut Vec<u32>,
                                 best_keys: &mut Vec<u32>,
-                                values: &Values,
+                                val_lit: &[u8],
+                                val_status: &[i8],
                                 depth: &[u32]| {
                     let j = j as usize;
                     let code = self.lit[at as usize];
-                    if values.lit[code as usize] != 0 {
+                    if val_lit[code as usize] != 0 {
                         return;
                     }
                     let mut max_dp = 0u32;
@@ -904,7 +955,7 @@ impl ClauseSet {
                             let k = (self.lit[l] >> 1) as usize;
                             max_dp = max_dp.max(depth[k]);
                             n_sec += self.key_secondary[k] as u32;
-                            status = status.min(values.status[k]);
+                            status = status.min(val_status[k]);
                         }
                     }
                     if status < threshold {
@@ -933,10 +984,9 @@ impl ClauseSet {
                     }
                     best[tk] = Some(step);
                 };
-                // Make a clause wait for a premise without a value, if it has one.
-                let wait = |i: usize, waiting: &mut [u32], next: &mut [u32], values: &Values| -> bool {
+                let wait = |i: usize, waiting: &mut [u32], next: &mut [u32], val_lit: &[u8]| -> bool {
                     let (j, at) = clauses[i];
-                    let premise = self.lits(j as usize).find(|&l| l != at as usize && values.lit[self.lit[l] as usize] == 0);
+                    let premise = self.lits(j as usize).find(|&l| l != at as usize && val_lit[self.lit[l] as usize] == 0);
                     if let Some(l) = premise {
                         let k = (self.lit[l] >> 1) as usize;
                         next[i] = waiting[k];
@@ -944,73 +994,74 @@ impl ClauseSet {
                     }
                     premise.is_some()
                 };
-                waiting.fill(NONE);
-                next.clear();
-                next.resize(clauses.len(), NONE);
+                sc.waiting.fill(NONE);
+                sc.next.clear();
+                sc.next.resize(clauses.len(), NONE);
                 for (i, &(j, at)) in clauses.iter().enumerate() {
                     let j = j as usize;
-                    // (a clause this phase does not use; one whose literal has its value)
                     if clause_status[j] < threshold
                         || (phase == 0 && self.clause_deferred[j])
-                        || values.lit[self.lit[at as usize] as usize] != 0
+                        || sc.val_lit[self.lit[at as usize] as usize] != 0
                     {
                         continue;
                     }
-                    if !wait(i, &mut waiting, &mut next, values) {
-                        consider(clauses[i], &mut best, &mut first, &mut best_keys, values, &depth);
+                    if !wait(i, &mut sc.waiting, &mut sc.next, &sc.val_lit) {
+                        consider(clauses[i], &mut sc.best, &mut sc.first, &mut sc.best_keys, &sc.val_lit, &sc.val_status, &sc.depth);
                     }
                 }
                 loop {
                     if remaining == 0 {
-                        return result;
+                        return;
                     }
-                    if best_keys.is_empty() {
+                    if sc.best_keys.is_empty() {
                         break;
                     }
-                    let least = best_keys
+                    let least = sc.best_keys
                         .iter()
-                        .map(|&k| best[k as usize].unwrap().dp)
+                        .map(|&k| sc.best[k as usize].unwrap().dp)
                         .min()
                         .unwrap();
-                    // in the order a scan of the clauses would first meet each value
-                    let mut chosen: Vec<(u32, u32)> = best_keys
-                        .iter()
-                        .filter(|&&k| best[k as usize].unwrap().dp == least)
-                        .map(|&k| (first[k as usize], k))
-                        .collect();
-                    chosen.sort_unstable();
-                    best_keys.retain(|&k| best[k as usize].unwrap().dp != least);
-                    ready.clear();
-                    for &(_, k) in &chosen {
-                        let k = k as usize;
-                        let s = best[k].take().unwrap();
-                        first[k] = u32::MAX;
-                        values.set(k, s.value, s.status);
-                        depth[k] = least;
-                        result[k] = Some((s.value, s.status, s.clause));
+                    sc.chosen.clear();
+                    for &k in &sc.best_keys {
+                        if sc.best[k as usize].unwrap().dp == least {
+                            sc.chosen.push((sc.first[k as usize], k));
+                        }
+                    }
+                    sc.chosen.sort_unstable();
+                    let best_ref = &sc.best;
+                    sc.best_keys.retain(|&k| best_ref[k as usize].unwrap().dp != least);
+                    sc.ready.clear();
+                    for idx in 0..sc.chosen.len() {
+                        let k = sc.chosen[idx].1 as usize;
+                        let s = sc.best[k].take().unwrap();
+                        sc.first[k] = u32::MAX;
+                        sc.val_lit[2 * k + s.value as usize] = TRUE;
+                        sc.val_lit[2 * k + !s.value as usize] = FALSE;
+                        sc.val_status[k] = s.status;
+                        sc.depth[k] = least;
+                        sc.result[k] = Some((s.value, s.status, s.clause));
                         remaining -= 1;
-                        let mut i = std::mem::replace(&mut waiting[k], NONE);
+                        let mut i = std::mem::replace(&mut sc.waiting[k], NONE);
                         while i != NONE {
-                            let after = next[i as usize];
-                            if !wait(i as usize, &mut waiting, &mut next, values) {
-                                ready.push(i);
+                            let after = sc.next[i as usize];
+                            if !wait(i as usize, &mut sc.waiting, &mut sc.next, &sc.val_lit) {
+                                sc.ready.push(i);
                             }
                             i = after;
                         }
                     }
-                    for &i in &ready {
-                        consider(clauses[i as usize], &mut best, &mut first, &mut best_keys, values, &depth);
+                    for ri in 0..sc.ready.len() {
+                        let i = sc.ready[ri] as usize;
+                        consider(clauses[i], &mut sc.best, &mut sc.first, &mut sc.best_keys, &sc.val_lit, &sc.val_status, &sc.depth);
                     }
                 }
-                // leftover candidates of this phase are dropped, as the Python's are
-                for &k in &best_keys {
-                    best[k as usize] = None;
-                    first[k as usize] = u32::MAX;
+                for &k in &sc.best_keys {
+                    sc.best[k as usize] = None;
+                    sc.first[k as usize] = u32::MAX;
                 }
-                best_keys.clear();
+                sc.best_keys.clear();
             }
         }
-        result
     }
 }
 

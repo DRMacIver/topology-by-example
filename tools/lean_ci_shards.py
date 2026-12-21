@@ -78,6 +78,8 @@ if _SHARED_STATE is None:
 
 _GRAPH_CACHE: dict[str, tuple[str, dict[str, Path], set[str], set[str], dict[str, set[str]], dict[str, set[str]], dict[str, int]]] = _SHARED_STATE.graph_cache
 _GRAPH_INDEX_CACHE: dict[int, tuple[list[str], dict[str, int], list[list[int]], list[list[int]] | None]] = _SHARED_STATE.graph_index_cache
+_CPU_INDEX_CACHE: dict[tuple[int, int, int], list[float]] = getattr(_SHARED_STATE, "cpu_index_cache", {})
+_SHARED_STATE.cpu_index_cache = _CPU_INDEX_CACHE
 _TOPO_CACHE: dict[tuple[int, int], list[str]] = _SHARED_STATE.topo_cache
 
 IMPORT_LINE_RE = re.compile(
@@ -1400,7 +1402,15 @@ def _assign_disjoint_owners(
         key=lambda m: (len(builders[m]), -cpu[m], m),
     )
     for m in ordered_mods:
-        chosen = min(builders[m], key=lambda sid: (owner_load[sid], sid))
+        b = builders[m]
+        chosen = b[0]
+        if len(b) > 1:
+            best_load = owner_load[chosen]
+            for sid in b[1:]:
+                ld = owner_load[sid]
+                if ld < best_load or (ld == best_load and sid < chosen):
+                    best_load = ld
+                    chosen = sid
         shard_uploads[chosen].append(m)
         owner_load[chosen] += cpu[m]
         owned.add(m)
@@ -1430,9 +1440,18 @@ def _make_wave_records(
         if not nonempty:
             return []
         all_names, idx_of, deps_i, _ = _graph_index(deps, rdeps)
-        if all(u in idx_of for _, nodes in nonempty for u in nodes):
+        cpu_key = (id(deps), id(cpu), len(cpu))
+        cpu_i = _CPU_INDEX_CACHE.get(cpu_key)
+        if cpu_i is None or len(cpu_i) != len(all_names):
             cpu_i = [float(cpu.get(u, 0.0)) for u in all_names]
+            if len(_CPU_INDEX_CACHE) >= 16:
+                _CPU_INDEX_CACHE.clear()
+            _CPU_INDEX_CACHE[cpu_key] = cpu_i
+        try:
             shards_i = [[idx_of[u] for u in nodes] for _, nodes in nonempty]
+        except KeyError:
+            shards_i = None
+        if shards_i is not None:
             metrics = _NATIVE_WAVE_RECORDS(deps_i, cpu_i, shards_i)
             records: list[dict] = []
             for (i, nodes), (t_idx, tot, mcp, wall) in zip(nonempty, metrics):
@@ -2342,9 +2361,10 @@ def verify_plan(
                 raise AssertionError(f"Module {m} owned by both {seen[m]} and {sid}")
             seen[m] = sid
             this_silo.add(m)
+        silo_allowed = this_silo | w0_set
         for m in this_silo:
-            bad = deps[m] - (this_silo | w0_set)
-            if bad:
+            if not deps[m].issubset(silo_allowed):
+                bad = deps[m] - silo_allowed
                 raise AssertionError(
                     f"Silo module {m} depends outside {sid}+w0: {sorted(bad)[:5]}"
                 )
@@ -2365,8 +2385,8 @@ def verify_plan(
     for wi in range(num_waves):
         cum |= wave_mods[wi]
         for m in wave_mods[wi]:
-            bad = deps[m] - cum
-            if bad:
+            if not deps[m].issubset(cum):
+                bad = deps[m] - cum
                 raise AssertionError(
                     f"Wave {wi} module {m} depends outside waves 0..{wi}: {sorted(bad)[:5]}"
                 )

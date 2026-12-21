@@ -355,7 +355,12 @@ def _missing_projection(theory, clauses, axes):
     freq = Counter(abs(x) for clause in clauses for x in clause)
     encoded = [[n - x if -x in projected else x for x in clause] for clause in clauses]
     calls = 0
-    with Solver(name="g4", bootstrap_with=encoded) as sat:
+    try:
+        from ._query import SatSolver as _NativeSat
+    except ImportError:
+        _NativeSat = None
+    ctx = _NativeSat(encoded) if _NativeSat is not None else Solver(name="g4", bootstrap_with=encoded)
+    with ctx as sat:
         def visit(free, fixed):
             nonlocal calls
             calls += 1

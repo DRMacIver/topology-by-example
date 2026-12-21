@@ -1867,7 +1867,7 @@ def _annotate_problems(c: Content, an: Analysis, theory: Theory) -> None:
                 r = rows[sid]
                 others = [(p, b) for p, b in cmb.literals if p != q]
                 ms = an.options.min_status
-                if all((d := r.derivations.get(p)) is not None and d.value == b and _good(d.status, ms)
+                if all((k := r.known(p)) is not None and k[0] == b and _good(k[1], ms)
                        for p, b in others):
                     cmb.problems.append({"cell": f"{sid}/{q}", "problem": v.problem})
 
@@ -1898,11 +1898,11 @@ def _annotate_sources(c: Content, an: Analysis, src: Sources) -> None:
         r = our_row(sid)
         out = []
         for p, v in lits:
-            d = r.derivations.get(p)
-            if d is None or not _good(d.status, an.options.min_status):
+            k = r.known(p)
+            if k is None or not _good(k[1], an.options.min_status):
                 out.append(f"{p}: unknown here")
-            elif d.value != v:
-                out.append(f"{p}: we say {'true' if d.value else 'false'}")
+            elif k[0] != v:
+                out.append(f"{p}: we say {'true' if k[0] else 'false'}")
         return out
 
     for cmb in an.combinations:

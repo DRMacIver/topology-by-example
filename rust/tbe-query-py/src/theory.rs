@@ -110,6 +110,8 @@ impl PyTheoryTable {
                 }
                 out.push(TransferClause { needs_conditions, lits });
             }
+            let idx = table.inner.transfers.len();
+            table.inner.transfers_by_op.entry(operator.clone()).or_default().push(idx);
             table.inner.transfers.push(Transfer { tid, operator, axioms, status, conditions, clauses: out });
         }
         for id in deferred {
@@ -401,6 +403,17 @@ impl Gathered<'_> {
             None => set.propagate(&self.facts, &self.role_rank),
         }
     }
+
+    fn propagate_with_scratch(
+        &self,
+        set: &tbe_kernels::propagate::ClauseSet,
+        scratch: &mut tbe_kernels::propagate::PropagateScratch,
+    ) -> Result<tbe_kernels::propagate::Propagation, tbe_kernels::propagate::UnknownStatus> {
+        match self.present {
+            Some(present) => set.propagate_present_with_scratch(&self.facts, &self.role_rank, present, scratch),
+            None => set.propagate_with_scratch(&self.facts, &self.role_rank, scratch),
+        }
+    }
 }
 
 /// The facts a row is given, as the parallel lists of `Grounding.row_result`: the role and the
@@ -459,23 +472,26 @@ pub fn derive_rows<'py>(
     let threads = threads.clamp(1, n.max(1));
     let work: Vec<(&tbe_kernels::propagate::ClauseSet, &Gathered<'_>)> = sets.iter().copied().zip(&gathered).collect();
     let propagated: Vec<Option<tbe_kernels::propagate::Propagation>> = py.detach(|| {
-        let run = |i: usize| work[i].1.propagate(work[i].0).ok();
         if threads == 1 {
-            return (0..n).map(run).collect();
+            let mut scratch = tbe_kernels::propagate::PropagateScratch::default();
+            return (0..n)
+                .map(|i| work[i].1.propagate_with_scratch(work[i].0, &mut scratch).ok())
+                .collect();
         }
-        // each thread takes the next row not yet taken
+        // each thread takes the next row not yet taken, reusing its own scratch buffers
         let next = std::sync::atomic::AtomicUsize::new(0);
         let mut parts: Vec<Vec<(usize, Option<tbe_kernels::propagate::Propagation>)>> = std::thread::scope(|scope| {
             let handles: Vec<_> = (0..threads)
                 .map(|_| {
                     scope.spawn(|| {
+                        let mut scratch = tbe_kernels::propagate::PropagateScratch::default();
                         let mut out = Vec::new();
                         loop {
                             let i = next.fetch_add(1, Ordering::Relaxed);
                             if i >= n {
                                 return out;
                             }
-                            out.push((i, run(i)));
+                            out.push((i, work[i].1.propagate_with_scratch(work[i].0, &mut scratch).ok()));
                         }
                     })
                 })
@@ -644,8 +660,23 @@ impl PyGrounding {
             }
         }
         // the subjects' ranks, as their names sort
-        let names: Vec<String> = subjects.iter().map(|s| s.extract()).collect::<PyResult<_>>()?;
-        let role_rank = Theory::rank(&names);
+        let role_rank = match subjects.len() {
+            0 => Vec::new(),
+            1 => vec![0],
+            2 => {
+                let a: String = subjects[0].extract()?;
+                let b: String = subjects[1].extract()?;
+                match a.cmp(&b) {
+                    std::cmp::Ordering::Less => vec![0, 1],
+                    std::cmp::Ordering::Equal => vec![0, 0],
+                    std::cmp::Ordering::Greater => vec![1, 0],
+                }
+            }
+            _ => {
+                let names: Vec<String> = subjects.iter().map(|s| s.extract()).collect::<PyResult<_>>()?;
+                Theory::rank(&names)
+            }
+        };
         Ok(Gathered { facts, own, role_rank, present })
     }
 

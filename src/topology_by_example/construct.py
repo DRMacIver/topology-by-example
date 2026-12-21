@@ -171,25 +171,40 @@ class Refutations:
     """Canonical implication clauses with selector-labelled SAT explanations."""
 
     def __init__(self, content, assume):
-        self.solver = Solver(name='g4')
+        try:
+            from ._query import SatSolver as _NativeSat
+        except ImportError:
+            _NativeSat = None
         self.variables = {p: i + 1 for i, p in enumerate(content.properties)}
         for cid in content.conditions:
             self.variables['?' + cid] = len(self.variables) + 1
         self.selectors = {}
         self.clauses = {}
         axioms = set(assume)
+        batch = []
+        base_n = len(self.variables)
         for theorem in list(content.theorems.values()) + induced_implications(content, assume):
             if (theorem.kind != 'implication' or theorem.status != 'lean'
                     or not set(theorem.axioms) <= axioms):
                 continue
             clause = [self.literal(p, v) for p, v in theorem.implication_clause()]
             clause += [-self.variables['?' + cid] for _, cid in theorem.conditions]
-            self.add(clause, {'theorem': theorem.id, 'assumptions': list(theorem.axioms)})
+            selector = base_n + len(self.selectors) + 1
+            self.selectors[selector] = {'theorem': theorem.id, 'assumptions': list(theorem.axioms)}
+            self.clauses[selector] = clause
+            batch.append([-selector, *clause])
         for cid, condition in content.conditions.items():
             for p, v in condition.implied_by:
                 if p in content.properties:
-                    self.add([-self.literal(p, v), self.variables['?' + cid]],
-                             {'condition': cid, 'implied_by': [p, v]})
+                    clause = [-self.literal(p, v), self.variables['?' + cid]]
+                    selector = base_n + len(self.selectors) + 1
+                    self.selectors[selector] = {'condition': cid, 'implied_by': [p, v]}
+                    self.clauses[selector] = clause
+                    batch.append([-selector, *clause])
+        if _NativeSat is not None:
+            self.solver = _NativeSat(batch)
+        else:
+            self.solver = Solver(name='g4', bootstrap_with=batch)
         if not self.solver.solve(assumptions=list(self.selectors)):
             self.close()
             raise ValueError('canonical implication theory is inconsistent in this context')

@@ -1691,7 +1691,10 @@ def verify_symbolic_reduction(
                     clauses.append(tuple(disj_fwd))
             for op in selectors:
                 clauses.extend(guarded(op, name == "s6"))
-            s = solvers[name] = Solver(name="g4", bootstrap_with=clauses)
+            if _NATIVE_SAT is not None:
+                s = solvers[name] = _NATIVE_SAT([list(cl) for cl in clauses])
+            else:
+                s = solvers[name] = Solver(name="g4", bootstrap_with=clauses)
         return s
 
     guard_3 = [*select, *guard_3]
@@ -1874,10 +1877,18 @@ def discover_symbolic_reductions(
                     held = engine._reduction_solvers.setdefault(("<guard>", tuple(ambient)), {"solvers": {}})
                     sg = held["solvers"].get("sg")
                     if sg is None:
-                        sg = held["solvers"]["sg"] = Solver(
-                            name="g4",
-                            bootstrap_with=[*th.zfc_clauses, *th.ambient_units(ambient)],
-                        )
+                        base_sat = th._get_native_zfc_sat()
+                        if base_sat is not None:
+                            sg = base_sat.clone_solver()
+                            amb_u = [list(cl) for cl in th.ambient_units(ambient)]
+                            if amb_u:
+                                sg.add_clauses(amb_u)
+                            held["solvers"]["sg"] = sg
+                        else:
+                            sg = held["solvers"]["sg"] = Solver(
+                                name="g4",
+                                bootstrap_with=[*th.zfc_clauses, *th.ambient_units(ambient)],
+                            )
                     if not sg.solve(assumptions=[th.lit(p, v) for p, v in g_tuple]):
                         return None
                 return SymbolicReduction(

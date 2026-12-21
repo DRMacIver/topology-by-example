@@ -4551,7 +4551,7 @@ def witness_only(c: Content, sid: str, axioms: Iterable[str] = ()) -> set[str]:
         if p in memo:
             return memo[p]
         memo[p] = False  # no cycles in a derivation, but be safe
-        d = row.derivations.get(p)
+        d = row.derivation(p)
         if d is None:
             ok = False
         elif d.asserted:
@@ -6355,7 +6355,7 @@ def _row_cases(c: Content, sid: str, pid: str, row: Row, state: dict) -> tuple[D
         known = [branch.known(pid) for branch in branches]
         if known[0] is None or known[1] is None or known[0][0] == known[1][0]:
             continue
-        ds = [branch.derivations[pid] for branch in branches]
+        ds = [branch.derivation(pid) for branch in branches]
         if not all(_reconstructible(c, sid, pid, (a,), STATUS_RANK[d.status])
                    for a, d in zip(literals, ds)):
             continue
@@ -6902,8 +6902,8 @@ def book_notion(c: Content, row: Any, p: Property, value: str) -> str:
         return value
     vals = [value]
     for q in p.book_bundles:
-        d = row.derivations.get(q)
-        vals.append("unknown" if d is None else ("true" if d.value else "false"))
+        known = row.known(q)
+        vals.append("unknown" if known is None else ("true" if known[0] else "false"))
     if "false" in vals:
         return "false"
     return "true" if all(v == "true" for v in vals) else "unknown"

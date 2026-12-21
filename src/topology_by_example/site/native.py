@@ -190,7 +190,7 @@ def lean_pages(site: Site, proofs: list[list[str | None]] | bool) -> Any:
         return str(site.decl_heading(m, d, ROOT_SENTINEL))
 
     return _query.LeanPages(
-        lean_data(site), site.lean_modules, None if proofs is True else proofs, site.lean_decl_hrefs, heading
+        lean_data(site), site.lean_modules, None if proofs is True else proofs, site._native_decls_arg(), heading
     )
 
 

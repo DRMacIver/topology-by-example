@@ -474,10 +474,21 @@ def _conditions_html(site: Site, sid: str, pid: str, root: str) -> str:
     t = full.theorems[d.theorem]
     if t.kind != "transfer" or t.forward_lean is None:
         t_conds = t.conditions
+        if not t_conds:
+            return ""
+        thm_cache = sd.get("_view_cond_thm")
+        if thm_cache is None:
+            thm_cache = sd["_view_cond_thm"] = {}
+        thm_key = (sid, d.theorem, root)
+        hit = thm_cache.get(thm_key)
+        if hit is not None:
+            return hit
     else:
         t_conds = site._step_theorem_conditions(cell)
-    if not t_conds:
-        return ""
+        if not t_conds:
+            return ""
+        thm_cache = None
+        thm_key = None
     sp = full.spaces[sid]
     drafts = bool(site.drafts)
     out = []
@@ -504,7 +515,10 @@ def _conditions_html(site: Site, sid: str, pid: str, root: str) -> str:
             item = held[key] = (f'        <li>{site.condition_html(subj, cid, who)} '
                                 f'{site.draft_html(status)} <span class="muted">({how})</span></li>\n')
         out.append(item)
-    return out[0] if len(out) == 1 else "".join(out)
+    res = out[0] if len(out) == 1 else "".join(out)
+    if thm_cache is not None:
+        thm_cache[thm_key] = res
+    return res
 
 
 class _CellHost:

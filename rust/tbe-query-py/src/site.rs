@@ -189,14 +189,22 @@ impl PyLeanPages {
         data: &str,
         modules: &Bound<'_, PyList>,
         proofs: Option<&Bound<'_, PyList>>,
-        decls: std::collections::HashMap<String, String>,
+        decls: &Bound<'_, PyAny>,
         heading: &Bound<'_, PyAny>,
     ) -> PyResult<Self> {
         use pyo3::intern;
         use tbe_kernels::leanparse::ParsedItem;
         let mut site: tbe_site::lean::LeanSite = serde_json::from_str(data)
             .map_err(|e| pyo3::exceptions::PyValueError::new_err(format!("Lean page data: {e}")))?;
-        site.decls = decls;
+        site.decls = if let Ok((lib_obj, pages)) =
+            decls.extract::<(Py<crate::kernels::PyLeanLibrary>, Vec<String>)>()
+        {
+            let lib = lib_obj.borrow(py);
+            lib.build_decl_hrefs_std(&pages)
+                .map_err(pyo3::exceptions::PyValueError::new_err)?
+        } else {
+            decls.extract()?
+        };
         let text = |x: &Bound<'_, PyAny>, name: &Bound<'_, PyString>| -> PyResult<String> {
             Ok(x.getattr(name)?.cast::<PyString>()?.to_str()?.to_owned())
         };

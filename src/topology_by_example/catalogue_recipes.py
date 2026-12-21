@@ -111,7 +111,7 @@ def with_carriers(content, catalogue, problem_ids):
             raise ValueError(f"contradictory solution: {space.name}")
         for cid, rule in content.conditions.items():
             if rule.implied_by_proof and any(
-                (d := row.derivations.get(p)) is not None and d.status == "lean" and d.value == v
+                (k := row.known(p)) is not None and k[1] == "lean" and k[0] == v
                 for p, v in rule.implied_by
             ):
                 space.conditions[cid] = SpaceCondition(cid, "lean")

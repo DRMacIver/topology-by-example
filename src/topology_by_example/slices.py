@@ -128,15 +128,26 @@ def parse_row(s: Slice, text: str) -> int:
 
 
 def _implications_on(c: Content, props: set[str], zfc: bool) -> list[Theorem]:
-    out = []
-    # (asked several times for each study, of thousands of theorems: the properties of an
-    # implication are those of its hypotheses and its conclusion, read here without a set of them)
-    for t in c.theorems.values():
-        if t.kind != "implication" or t.conditions or (not t.axioms) != zfc:
-            continue
-        if (t.conclusion is None or t.conclusion[0] in props) and all(p in props for p, _ in t.hypotheses):
-            out.append(t)
-    return out
+    cache = c.__dict__.get("_uncond_imp_cache")
+    n_thm = len(c.theorems)
+    if cache is None or cache[0] != n_thm:
+        zfc_imps: list[tuple[Theorem, frozenset[str]]] = []
+        non_zfc_imps: list[tuple[Theorem, frozenset[str]]] = []
+        for t in c.theorems.values():
+            if t.kind != "implication" or t.conditions:
+                continue
+            ps = [p for p, _ in t.hypotheses]
+            if t.conclusion is not None:
+                ps.append(t.conclusion[0])
+            entry = (t, frozenset(ps))
+            if not t.axioms:
+                zfc_imps.append(entry)
+            else:
+                non_zfc_imps.append(entry)
+        cache = (n_thm, zfc_imps, non_zfc_imps)
+        c.__dict__["_uncond_imp_cache"] = cache
+    pool = cache[1] if zfc else cache[2]
+    return [t for t, ps in pool if ps <= props]
 
 
 def slice_theorems(c: Content, s: Slice, zfc: bool = True) -> list[Theorem]:
@@ -829,11 +840,41 @@ def _check_slice(c: Content, s: Slice, digest: str | None) -> SliceReport:
         rep.problems.append(f"no base space for the meet-irreducible row {row_str(r, n)}")
     # redundant clauses (implied by the others over the slice)
     ts = study_clauses(c, s)
-    for t in ts:
-        others = [u for u in ts if u is not t]
-        if all(any(violates(u, s, r) for u in others) for r in range(1 << n) if violates(t, s, r)):
-            what = "chain" if t.chain else "implication"
-            rep.notes.append(f"{what} {t.id} is implied by the others over the slice")
+    if ts:
+        pidx = {p: i for i, p in enumerate(s.properties)}
+        n_rows = 1 << n
+        # Track, per row r in 0..n_rows-1, how many clauses violate r:
+        # 0 = none, >=1 = index+1 of the unique violator, -1 = >=2 violators.
+        # A clause i is redundant iff no row has owner[r] == i + 1.
+        owner = bytearray(n_rows) if len(ts) < 254 else [0] * n_rows
+        multi = 255 if len(ts) < 254 else -1
+        for i, t in enumerate(ts):
+            mask = 0
+            want = 0
+            for p, v in t.forbidden():
+                bit = 1 << pidx[p]
+                mask |= bit
+                if v:
+                    want |= bit
+            tag = i + 1
+            # Iterate only over rows matching (r & mask) == want by enumerating submasks of free bits
+            free = ((n_rows - 1) ^ mask)
+            sub = free
+            while True:
+                r = want | sub
+                cur = owner[r]
+                if cur == 0:
+                    owner[r] = tag
+                elif cur != tag:
+                    owner[r] = multi
+                if sub == 0:
+                    break
+                sub = (sub - 1) & free
+        unique_owners = set(owner)
+        for i, t in enumerate(ts):
+            if (i + 1) not in unique_owners:
+                what = "chain" if t.chain else "implication"
+                rep.notes.append(f"{what} {t.id} is implied by the others over the slice")
     return rep
 
 

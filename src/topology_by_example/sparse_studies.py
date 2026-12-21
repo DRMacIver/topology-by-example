@@ -360,12 +360,44 @@ def build_manifest(content, properties, config: dict, *, ambient=(), lean_dir: P
         "input_sha256": digest if digest is not None else input_digest(content),
     }
 
+#: Bounded cache of sparse study manifests keyed by (input_digest, study_id, properties, ambient, witnesses_stat).
+_SPARSE_MANIFEST_CACHE: dict[tuple, tuple[list[str], list[dict]]] = {}
+
+
+def _witnesses_stat_key(path: Path | None) -> tuple | None:
+    if path is None:
+        return None
+    try:
+        st = path.stat()
+    except OSError:
+        return None
+    return (str(path), st.st_mtime_ns, st.st_size, st.st_ino)
+
+
 def ensure_sparse_manifests(content, *, lean_dir=None, force=False):
     """Compute each projection in memory. There is no on-disk proof cache."""
     studies = [s for s in content.slices.values() if s.sparse is not None]
     if not studies:
         return []
     digest = input_digest(content)
+    if not force:
+        cache_keys = [
+            (digest, study.id, tuple(study.properties), tuple(study.ambient),
+             _witnesses_stat_key(study.sparse.witnesses_path))
+            for study in studies
+        ]
+        if all(k[-1] is not None and k in _SPARSE_MANIFEST_CACHE for k in cache_keys):
+            for study, key in zip(studies, cache_keys, strict=True):
+                patterns, ordered_witnesses = _SPARSE_MANIFEST_CACHE[key]
+                study.sparse.manifest = {
+                    "format": FORMAT, "external_sat": True,
+                    "properties": list(study.properties), "ambient": list(study.ambient),
+                    "candidate_patterns": list(patterns), "witnesses": ordered_witnesses,
+                    "candidate_count": len(patterns), "witness_count": len(ordered_witnesses),
+                    "unresolved_candidate_count": len(patterns) - len(ordered_witnesses),
+                    "input_sha256": digest,
+                }
+            return [study.id for study in studies]
     theory = candidate_theory(content)
     projector = candidate_projector(theory)
     precomputed: dict[str, list[str]] = {}
@@ -410,6 +442,13 @@ def ensure_sparse_manifests(content, *, lean_dir=None, force=False):
                 "unresolved_candidate_count": len(patterns) - len(ordered_witnesses),
                 "input_sha256": digest,
             }
+            wstat = _witnesses_stat_key(study.sparse.witnesses_path)
+            if wstat is not None:
+                if len(_SPARSE_MANIFEST_CACHE) >= 128:
+                    _SPARSE_MANIFEST_CACHE.clear()
+                _SPARSE_MANIFEST_CACHE[(digest, study.id, tuple(study.properties), tuple(study.ambient), wstat)] = (
+                    list(patterns), ordered_witnesses
+                )
         else:
             study.sparse.manifest = build_manifest(content, study.properties, config, ambient=study.ambient,
                                                    digest=digest, theory=theory, projector=projector)

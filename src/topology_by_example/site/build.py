@@ -1464,7 +1464,8 @@ class Site:
             self.cardinals = cardinals_done()
             cardinals_done = None
             _ = self.implications
-            _ = self.lean_decl_hrefs
+            if not isinstance(self.lean_decl, _LazyDeclMap):
+                _ = self.lean_decl_hrefs
             for part, cases_done in zip(parts, waits):
                 done = cases_done()
                 adopt_derived_cases(c, part, derived_case_table(c, part) if done is None else done[0])
@@ -3766,6 +3767,7 @@ class Site:
 
         esc_root = escape(root)
         theorems = self.c.theorems
+        rows_cache: dict[str, Any] = {}
 
         def proof(space, prop, seen):
             key = (space, prop)
@@ -3774,7 +3776,12 @@ class Site:
             hit = ctx_cache.get(key)
             if hit is not None:
                 return hit
-            d = space_row(self.c, space, axioms).derivations[prop]
+            row = rows_cache.get(space)
+            if row is None:
+                row = rows_cache[space] = space_row(self.c, space, axioms)
+            d = row.derivation(prop)
+            if d is None:
+                raise KeyError(prop)
             # (markup throughout: what is not markup already is escaped here)
             assertion = (f'{escape(self.arg_subject_link(space, root))} '
                          f'{escape(self.predicate(prop, d.value, subject=""))}')
@@ -4247,6 +4254,11 @@ class Site:
                 return Markup(out)
         return highlight(code, self.lean_resolver(root), namespace, opens, self_href)
 
+    def _native_decls_arg(self):
+        if isinstance(self.lean_decl, _LazyDeclMap):
+            return (self.lean_decl._lib, [m.page for m in self.lean_decl._modules])
+        return self.lean_decl_hrefs
+
     @functools.cached_property
     def _native_highlighter(self):
         """The Rust port of :func:`highlight`'s fast path, with :meth:`_lean_lookup`'s tables:
@@ -4257,7 +4269,7 @@ class Site:
             if url:
                 mathlib[name] = url
         return _query.LeanHighlighter(sorted(_FAST_WORD_KWS), sorted(_FAST_ERR_KWS), list(FAST_OPS),
-                                      self.lean_decl_hrefs, mathlib)
+                                      self._native_decls_arg(), mathlib)
 
     @property
     def lean_decl_hrefs(self) -> dict[str, str]:
@@ -8131,7 +8143,8 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
             # the Lean syntax highlighter, and the native cell/example tables four separate times.
             _ = site.nav_groups
             _ = site.implications
-            _ = site.lean_decl_hrefs
+            if not isinstance(site.lean_decl, _LazyDeclMap):
+                _ = site.lean_decl_hrefs
             if not site._use_native_spaces():
                 _ = site._near_spaces
             _ = site._native_highlighter
