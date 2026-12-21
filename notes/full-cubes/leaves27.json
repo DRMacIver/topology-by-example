@@ -1,0 +1,31 @@
+{
+  "marker": "closed-infinite-broom",
+  "changes": {
+    "alpha-4": "countable-star",
+    "baire": "rationals-open-extension",
+    "cardinality-at-most-2-to-c": "indiscrete-supercontinuum",
+    "coherent": "product(rooted-fork,unit-interval)",
+    "collectionwise-hausdorff": "product(khalimsky-line,unit-interval)",
+    "contains-beta-nat": "open-extension(product(fort-ultrafilter-plank,unit-interval))",
+    "countable-dimensional": "hilbert-cube",
+    "countable-extent": "aronszajn-window-cone",
+    "countable-pi-character": "open-extension(closed-long-ray)",
+    "countably-metacompact": "product(descending-comb,unit-interval)",
+    "cozero-complemented": "product(real-line-sierpinski-wedge,unit-interval)",
+    "density-at-most-c": "open-extension(countable-power(cantor-set-plus-discrete-power-set-reals))",
+    "finitely-generated-fundamental-group": "higman-ray",
+    "finitely-generated-homology": "dyadic-telescope",
+    "has-isolated-point": "discrete-reals-open-extension",
+    "k2-space": "open-extension(product(appert-space,unit-interval))",
+    "meta-lindelof": "product(niemytzki-plane,indiscrete-pair)",
+    "quasi-sober": "product(branch-tip-private,indiscrete-pair)",
+    "semilocally-contractible": "twin-cones",
+    "semiregular": "five-point-diamond-with-leaf-times-indiscrete-pair",
+    "torsion-free-fundamental-group": "five-sheet-presentation",
+    "torsion-free-homology": "higman-cross-suspended-projective-plane-cross-complex-projective-plane-oscillating-wedge",
+    "trivial-first-homology": "circle",
+    "weakly-lindelof": "product(radial-metric,indiscrete-pair)",
+    "weakly-locally-simply-connected": "earring-torus"
+  },
+  "euler": true
+}

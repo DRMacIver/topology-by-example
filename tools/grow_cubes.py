@@ -20,6 +20,7 @@ DIRECTORY = Path(__file__).resolve().parents[1] / "notes/full-cubes"
 REPEAT = "product(discrete-naturals,real-line)"
 ADDITIONAL = ("open-extension(closed-extension(radial-layers))",
               "open-extension(closed-extension(ordinal-layers))",
+              "private-extension(nat-upper-alexandrov)",
               "product(fortissimo-graph,binary-prefix)")
 # Partners selected from missing rows of the first two layers.
 EXTRA = (("product", "circle"), ("product", "figure-eight"),
