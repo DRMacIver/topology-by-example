@@ -8,6 +8,10 @@ of 30 coordinates. It also covers **1,879,048,192** assignments on a fixed
 set of 31 coordinates. The global maximum over the 312 properties lies
 between **30 and 42**. Dimension 30 is optimal for the indexed constructions.
 
+Two [29-cubes with countable tightness](growth.md#countable-tightness)
+add one coordinate to the union of the 44 sets. On these 38 properties
+the joint construction distinguishes at least **3,601,802,240** profiles.
+
 The [dyadic telescope](../../content/spaces/dyadic-telescope/index.md)
 gives three full 29-cubes, each with **536,870,912** assignments.
 The [first](euler29.json) includes pseudoradiality and $\alpha_3$,
