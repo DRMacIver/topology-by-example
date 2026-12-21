@@ -263,7 +263,7 @@ def PolishObstructionRowMUA11613 : Prop :=
     ¬(ZeroDimensionalSpace X) ∧
     TopologyByExample.RigidSpace X
 
-/-- A noncompact σ-compact path connected homogeneous Polish space of infinite dimension. -/
+/-- Countable dense homogeneity in the noncompact σ-compact strongly infinite-dimensional case. -/
 def PolishObstructionRowMUA11614 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
@@ -272,7 +272,8 @@ def PolishObstructionRowMUA11614 : Prop :=
     ¬(CompactSpace X) ∧
     SigmaCompactSpace X ∧
     TopologyByExample.HomogeneousSpace X ∧
-    ¬(TopologyByExample.FiniteDimensionalSpace X)
+    TopologyByExample.CountableDenseHomogeneousSpace X ∧
+    ¬(TopologyByExample.WeaklyInfiniteDimensionalSpace X)
 
 /-- A punctiform Polish space between countable dimension and strong infinite dimension. -/
 def PolishObstructionRowMUA11615 : Prop :=
@@ -352,18 +353,18 @@ def PolishObstructionRowMUA11622 : Prop :=
     ¬(TopologyByExample.FixedPointProperty X) ∧
     TopologyByExample.DimAtMostOneSpace X
 
-/-- A locally compact infinite-dimensional path connected homogeneous space without a group law.
--/
+/-- Dense set matching without a group law on a homogeneous compactum. -/
 def PolishObstructionRowMUA11623 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
     TopologyByExample.PathPreconnectedSpace X ∧
     ¬(ContractibleSpace X) ∧
-    ¬(TopologyByExample.NowhereLocallyCompactSpace X) ∧
+    CompactSpace X ∧
     TopologyByExample.HomogeneousSpace X ∧
+    TopologyByExample.CountableDenseHomogeneousSpace X ∧
     ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) ∧
-    ¬(TopologyByExample.FiniteDimensionalSpace X)
+    ¬(TopologyByExample.WeaklyInfiniteDimensionalSpace X)
 
 /-- A homogeneous noncompact contractible Polish space admitting no group law. -/
 def PolishObstructionRowMUA11624 : Prop :=
@@ -385,16 +386,17 @@ def PolishObstructionRowMUA11625 : Prop :=
     TopologyByExample.AdmitsTopologicalGroupStructure X ∧
     TopologyByExample.WeaklyInfiniteDimensionalSpace X
 
-/-- Nontrivial symmetries without a group law in a nowhere locally compact totally separated
-space. -/
+/-- Countable dense homogeneity without homogeneity in dimension one. -/
 def PolishObstructionRowMUA11626 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologicalSpace.IsCompletelyMetrizableSpace X ∧
     TopologicalSpace.SeparableSpace X ∧
     TotallySeparatedSpace X ∧
+    ¬(ZeroDimensionalSpace X) ∧
     TopologyByExample.NowhereLocallyCompactSpace X ∧
-    ¬(TopologyByExample.AdmitsTopologicalGroupStructure X) ∧
-    ¬(TopologyByExample.RigidSpace X)
+    ¬(TopologyByExample.HomogeneousSpace X) ∧
+    TopologyByExample.CountableDenseHomogeneousSpace X ∧
+    TopologyByExample.DimAtMostOneSpace X
 
 /-- A connected homogeneous Polish space of dimension one without compactness or local
 connectedness. -/
@@ -527,13 +529,14 @@ def CWObstructionRowMUA11637 : Prop :=
     TopologyByExample.HomogeneousSpace X ∧
     TopologyByExample.HomeomorphismFixedPointProperty X
 
-/-- A nonsimply connected complex with fixed points and Euler characteristic zero. -/
+/-- Fixed points and Euler characteristic zero with nontrivial finite fundamental group. -/
 def CWObstructionRowMUA11638 : Prop :=
   ∃ (X : Type) (_ : TopologicalSpace X),
     TopologyByExample.CWComplexSpace X ∧
     PreconnectedSpace X ∧
     CompactSpace X ∧
     ¬(SimplyConnectedSpace X) ∧
+    TopologyByExample.FiniteFundamentalGroupSpace X ∧
     TopologyByExample.EulerCharacteristicZeroSpace X ∧
     TopologyByExample.FixedPointProperty X
 
@@ -1602,5 +1605,28 @@ def GeneralObstructionRowMUA11736 : Prop :=
     ¬(LindelofSpace X) ∧
     ¬(SeqCompactSpace X) ∧
     ¬(WeaklyLocallyCompactSpace X)
+
+/-- The infinite perfect fundamental group case at Euler characteristic zero. -/
+def CWObstructionRowMUA11737 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.CWComplexSpace X ∧
+    PreconnectedSpace X ∧
+    CompactSpace X ∧
+    ¬(TopologyByExample.FiniteFundamentalGroupSpace X) ∧
+    TopologyByExample.TrivialFirstHomologySpace X ∧
+    TopologyByExample.EulerCharacteristicZeroSpace X ∧
+    TopologyByExample.FixedPointProperty X
+
+/-- The infinite torsion-free fundamental group case at Euler characteristic zero. -/
+def CWObstructionRowMUA11738 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    TopologyByExample.CWComplexSpace X ∧
+    PreconnectedSpace X ∧
+    CompactSpace X ∧
+    ¬(TopologyByExample.FiniteFundamentalGroupSpace X) ∧
+    TopologyByExample.TorsionFreeFundamentalGroupSpace X ∧
+    ¬(TopologyByExample.TrivialFirstHomologySpace X) ∧
+    TopologyByExample.EulerCharacteristicZeroSpace X ∧
+    TopologyByExample.FixedPointProperty X
 
 end TopologyByExample.OpenProblems.FrontierMined
