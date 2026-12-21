@@ -1,0 +1,27 @@
+{
+  "marker": "binary-prefix",
+  "changes": {
+    "collectionwise-hausdorff": "product(nonzero-sign-triples,unit-interval)",
+    "contains-beta-nat": "open-extension(product(shared-ultrafilter-interval,unit-interval))",
+    "countable-extent": "aronszajn-window-cone",
+    "countable-pi-character": "open-extension(closed-long-ray)",
+    "countably-metacompact": "product(binary-prefix,descending-comb)",
+    "cozero-complemented": "wedge-cylinder",
+    "density-at-most-c": "open-extension(compact-double-power-star)",
+    "finite-dimensional": "cube-bouquet",
+    "finitely-generated-fundamental-group": "higman-ray",
+    "finitely-generated-homology": "dyadic-telescope",
+    "has-isolated-point": "branch-tip-private",
+    "locally-connected": "closed-infinite-broom",
+    "meta-lindelof": "long-line",
+    "semilocally-contractible": "twin-cones",
+    "semiregular": "chen-dcpo",
+    "t0": "countable-power-indiscrete-pair",
+    "torsion-free-fundamental-group": "five-sheet-presentation",
+    "torsion-free-homology": "higman-cross-suspended-projective-plane-cross-complex-projective-plane-oscillating-wedge",
+    "trivial-first-homology": "circle",
+    "weakly-locally-compact": "complete-q-branching-tree",
+    "weakly-locally-simply-connected": "earring-torus"
+  },
+  "euler": true
+}

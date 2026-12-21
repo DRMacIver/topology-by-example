@@ -21,6 +21,7 @@ REPEAT = "product(discrete-naturals,real-line)"
 ADDITIONAL = ("open-extension(closed-extension(radial-layers))",
               "open-extension(closed-extension(ordinal-layers))",
               "private-extension(nat-upper-alexandrov)",
+              "product(private-extension(nat-upper-alexandrov),unit-interval)",
               "circle-extension(tagged-rational-fan)", "circle-extension(rigid-ordered-tree)",
               "sum(tagged-rational-fan,rigid-cardinal-tree-dense-point-extension)",
               "sum(rigid-hilbert-cube,rigid-cardinal-tree-dense-point-extension)",

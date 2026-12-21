@@ -201,7 +201,7 @@ uses a model to choose a large set of coordinates.
   use direct rows. A law usable on just the changed side still requires
   direct rows on its neutral half. Count the direct inputs with both
   signs fixed and allow two extra dimensions in this case.
-  Otherwise the singleton test on 8,195 signatures and 173
+  Otherwise the singleton test on 8,232 signatures and 173
   columns gives 28, to which we add at most two for the switches.
   This argument applies even with unlimited enumeration.
   The maximum across these cases is 30. The window cone attains it
@@ -1084,6 +1084,37 @@ $\alpha_1$ or $\alpha_{1.5}$.
 
 ~~~sh
 uv run pytest -n 0 tests/test_full_cubes.py -k rigid_retractions
+~~~
+
+### Two spaces with a shared interval
+
+Continue the five-property semiregular face one property at a time.
+The four gaps below had every proper face covered.
+
+| Required witness | Construction | Dimension reached |
+| --- | --- | ---: |
+| Semiregular, incoherent, compact-open group, cardinality at most $2^{\mathfrak c}$ | [Rooted fork](../../content/spaces/rooted-fork/compact-open-homeo-group.md) | [26](fork26.json) |
+| Semiregular Baire $\alpha_1$ space without isolated points, compactly generated but not quasi-sober | Private extension of the upper-set naturals times the interval | [27](private27.json) |
+| Semiregular locally connected radial space of density at most $\mathfrak c$, semilocally contractible but not compactly generated | [Fortissimo space with a shared interval](../../content/spaces/shared-fortissimo-interval/index.md) | [20](shared20.json) |
+| Semiregular $T_0$ space with countable π-character and density at most $\mathfrak c$, cardinality greater than $2^{\mathfrak c}$ | [Ultrafilter space with a shared interval](../../content/spaces/shared-ultrafilter-interval/index.md) | [23](shared23.json) |
+
+In the last two examples the common interval connects the lifted
+basic neighbourhoods. The private intervals detect the exterior of
+each regular open set in the original space. The construction preserves
+a closed copy of the original space. In the ultrafilter case this
+includes a copy of $\beta\mathbb N$, giving a
+[second 23-cube](shared-beta23.json).
+
+A nonempty irreducible closed subset of the pseudocompact telescope
+either contains an isolated point or lies in the original Hausdorff
+space. This proves [quasi-sobriety](../../content/spaces/pseudocompact-dyadic-telescope/quasi-sober.md)
+and hence well-filteredness. The [14-cube](telescope14.json) works
+for either choice of coordinate. In the all-additions pass this
+and the ultrafilter example clear the first gap for 156 children.
+The 1,142 pending extensions now have 98 distinct first gaps.
+
+~~~sh
+uv run pytest -n 0 tests/test_full_cubes.py -k shared_intervals
 ~~~
 
 ### A consistent obstruction found by growing another family
