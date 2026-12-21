@@ -5,8 +5,8 @@ There are [twenty choices of coordinates](#the-h-space-extension-to-34)
 at this dimension, the maximum for the indexed constructions.
 The global interval over the 312 properties is **34 through 42**.
 The [marked sums on 102 properties](#counting-separately-by-the-h-space-property)
-give at least **267,525,722,456** distinct profiles on a fixed projection.
-Allowing the projection to vary gives at least **371,523,880,024**.
+give at least **268,678,153,720** distinct profiles on a fixed projection.
+Allowing the projection to vary gives at least **372,665,012,104**.
 
 The [long ray with two wings](ray31.json) gives an earlier full 31-cube.
 The [window cone](window30.json), [two joined cones](twin30.json) and
@@ -2798,7 +2798,12 @@ of the [four-block order](../../content/spaces/higman-four-block-complex/index.m
 are of this kind. Their fundamental groups are nonabelian, so they also have
 no H-space structure.
 
-@@RESULT@@
+Replaying from the empty cube at `5e9b8aeae` validates **737 of 768** triples
+and **7,220 of 9,444** quadruples. The 31 incomplete triples lack 33
+assignments, none of which requires the failure of an H-space structure.
+Of the other quadruples, 1,054 await a smaller face and 1,170 have passed
+the face check but still lack witnesses. The
+[search notes](frontier.md) list the remaining triple assignments.
 
 ### Counting the marked sums on 101 properties
 
@@ -2904,6 +2909,14 @@ projection and **371,523,880,024** adaptively. The Rust adaptive
 heuristic gives **341,471,271,516** including switches. These are
 alternative bounds. No disjointness from the broader project count
 is assumed.
+
+The table describes the inputs before the 84-point Higman order was known to be
+[rigid](../../content/spaces/acyclic-higman-order/rigid.md). The additional
+signs at `5e9b8aeae` leave 284 terms on the negative side and 603 on the
+positive side. The fixed projection then gives 10,299,779,132 and
+56,869,759,298 before switches, for a total of **268,678,153,720**.
+Adaptive counting in C++ gives 15,872,013,990 and 77,294,239,036, for a total of
+**372,665,012,104**. With Rust the adaptive total is 342,618,231,612.
 
 The new quasi-sobriety rule also supplies a negative sign on the product
 of the countable Scott lattice with an indiscrete pair. Repeating the
@@ -3101,4 +3114,5 @@ also give Lindelöfness under strong paracompactness or under core compactness
 and para-Lindelöfness. Replacing para-Lindelöfness by meta-Lindelöfness
 requires a separate argument.
 
-This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This note was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.

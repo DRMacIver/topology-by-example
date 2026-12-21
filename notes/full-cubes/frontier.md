@@ -4,7 +4,7 @@ The [34-cube](orbit-h34.json) gives $2^{34}=17{,}179{,}869{,}184$
 assignments. There are [twenty choices](growth.md#the-h-space-extension-to-34)
 of the coordinates. Some of their rows can be realised by the same space.
 Counting [disjoint families of profiles](growth.md#counting-separately-by-the-h-space-property)
-instead gives at least **371,523,880,024** profiles using several projections.
+instead gives at least **372,665,012,104** profiles using several projections.
 Do not add this number to the cube count or to a separate count of known spaces
 without controlling the overlap.
 
@@ -45,14 +45,16 @@ coordinate, identifying the same face across parents.
 | ---: | ---: | ---: | ---: | ---: |
 | 1 | 1 | 1 | 0 | 0 |
 | 2 | 40 | 40 | 0 | 0 |
-| 3 | 768 | 728 | 40 | 0 |
-| 4 | 9,444 | 6,745 | 1,351 | 1,348 |
+| 3 | 768 | 737 | 31 | 0 |
+| 4 | 9,444 | 7,220 | 1,170 | 1,054 |
 
 The [private leaves and chains](growth.md#private-leaves-and-rigid-extensions)
 and [five-point correction](growth.md#a-five-point-euler-correction) together
-reduced the number of missing triple assignments from 98 to 42.
-The 1,351 quadruples ready to work on lack 1,946 assignments. The
-other 1,348 become eligible as the missing triples are completed.
+reduced the number of missing triple assignments from 98 to 42. Products with a
+[rigid Higman order](growth.md#products-with-a-rigid-higman-order) supply all
+nine that required the failure of an H-space structure, leaving 33.
+The 1,170 quadruples ready to work on lack 1,697 assignments. The
+other 1,054 become eligible as the missing triples are completed.
 
 A separate test starts with 704 cubes of dimension 33 and joins pairs
 of compatible additions. It excludes 120 of 140 joins. The other 20
@@ -63,7 +65,7 @@ settles the consistency direction of TBE-OP-11337. A ZFC construction
 is still needed here. Neither the consistency result nor the lack of
 a ZFC witness excludes these joins from the global search.
 
-## The 42 missing assignments
+## The 33 missing assignments
 
 Every entry requires `+torsion-homeomorphism-group`. Choose the first
 sign in a row and **one** partner in the same row. The signs refer to
@@ -75,7 +77,6 @@ homeomorphism of finite order.
 | First sign | Partners, one per assignment | Count |
 | --- | --- | ---: |
 | `+finitely-many-orbits` | `-cardinality-at-most-2-to-c`, `-compact-open-homeo-group`, `-countable-pi-character`, `-cozero-complemented`, `-density-at-most-c`, `-finitely-generated-fundamental-group`, `-k2-space`, `-locally-connected`, `-meta-lindelof`, `-radial`, `-weakly-lindelof`, `-countable-extent` | 12 |
-| `-h-space` | `-cardinality-at-most-2-to-c`, `-compact-open-homeo-group`, `-countably-metacompact`, `-density-at-most-c`, `-meta-lindelof`, `-weakly-lindelof`, `-countable-extent`, `-quasi-sober`, `-well-filtered` | 9 |
 | `+euler-characteristic-zero` | `-finitely-generated-fundamental-group`, `-finitely-generated-homology`, `-semilocally-contractible`, `-torsion-free-fundamental-group`, `-weakly-lindelof`, `-weakly-locally-simply-connected` | 6 |
 | `-finitely-generated-fundamental-group` | `+countably-metacompact`, `+cozero-complemented`, `+finitely-generated-homology`, `+pseudocompact`, `+trivial-first-homology` | 5 |
 | `+finitely-generated-homology` | `-semilocally-contractible`, `-weakly-lindelof`, `-weakly-locally-simply-connected` | 3 |
@@ -85,13 +86,21 @@ homeomorphism of finite order.
 | `+semilocally-contractible` | `-weakly-locally-simply-connected` | 1 |
 | `-semilocally-contractible` | `+weakly-locally-simply-connected` | 1 |
 
-Thirty-six incomplete triples occur in all twenty extensions. Each
-of the other four occurs in ten. They are the two involving countable
-extent and the two involving quasi-sobriety or well-filteredness.
+Thirty incomplete triples occur in all twenty extensions. The other
+occurs in ten. It is the one involving countable extent.
 The two signs of the Euler condition with fundamental group torsion
 occur on the same triple. So do the two opposite local homotopy
 assignments. All entries are gaps in the construction search. None
 has been used as a forbidden assignment.
+
+Two of the quadruples ready to work on still need a space without an H-space
+structure. Both also require a torsion homeomorphism group and vanishing
+Euler characteristic. One requires the homeomorphism fixed point property
+and the other requires infinitely many homeomorphism orbits. The products
+with the 84-point order would supply the first if there were a $T_1$ space $Y$ with
+these other properties. For the second it would suffice that $Y$ is $T_1$
+with vanishing Euler characteristic, a torsion homeomorphism group and
+infinitely many orbits.
 
 ## Replay
 
@@ -106,7 +115,7 @@ even when the list of properties is unchanged.
 
 | Run | Revision | Input fingerprint |
 | --- | --- | --- |
-| Torsion faces | `160b90e49` | `6f23e89913336e0642241f1c59907ba1917f8bc458b03abe49dcc8fb7b0bb1b0` |
+| Torsion faces | `5e9b8aeae` | `195f1f2ec2c5ce83ff6543050529b80e30b65edffbe2fc31e55c3c9a93372906` |
 | Global bound | `e60217fab` | `42f5288c6ea7929dc5ea513ae944f58f4094200e9bd94fd86931f89601790c77` |
 
 ```sh
@@ -148,22 +157,7 @@ PY
 These are informal leads. They have contributed no witnesses or cuts to
 the counts above.
 
-1. **Start with a product for the negative H-space assignments.**
-   Let $F$ be a nonempty finite connected space and $Y$ a nonempty
-   $T_1$ space with torsion homeomorphism group. A continuous map
-   $F\to Y$ is constant since its finite image is connected and
-   discrete. Thus every homeomorphism of $F\times Y$ and its inverse
-   induce mutually inverse continuous maps of $Y$ by restriction to
-   a section followed by projection. If the induced map has order
-   $n$, the $n$th power acts by permutations on individual fibres.
-   Raising it to $|F|!$ fixes every point. This suggests extending the
-   [rigid factor rule](../../content/theorems/product-rigid-alexandrov.md).
-   Try the [84-point Higman space](../../content/spaces/acyclic-higman-order/index.md)
-   for $F$. Its nonabelian fundamental group rules out an H-space
-   structure, which [passes to factors](../../content/theorems/product-h-space.md).
-   Try the [rigid cardinal-labelled tree](../../content/spaces/rigid-cardinal-tree/index.md)
-   for $Y$ first. Check the required failure on each product separately.
-2. **Use the two Euler signs on one triple.** Apply the
+1. **Use the two Euler signs on one triple.** Apply the
    [chain construction](../../content/theorems/rigid-retraction.md)
    to the [real projective plane](../../content/spaces/real-projective-plane/index.md).
    Collapsing the chains should retain rational acyclicity and the
@@ -173,7 +167,7 @@ the counts above.
    the five-point space should supply zero. The projective plane's
    integral homology has torsion, so a different base is needed for
    the torsion-free homology assignment.
-3. **Test countable metacompactness on the rigid bouquet.**
+2. **Test countable metacompactness on the rigid bouquet.**
    Restrict a countable open cover to the base. Pull a point-finite
    open refinement back along the collapse. Every open set containing
    an attachment point contains its entire chain, so the pullback
@@ -182,7 +176,7 @@ the counts above.
    can handle finite generation of homology and trivial first homology.
    This base need not be Hausdorff. The existing rigidity argument
    for separable Hausdorff spaces would need replacement.
-4. **For large spaces with finitely many orbits**, try to generalise the
+3. **For large spaces with finitely many orbits**, try to generalise the
    [incidence construction](../../content/families/incidence-spaces/index.md).
    The countable construction uses finite multiplicities to
    distinguish differences up to inversion. There are too few such
@@ -203,4 +197,5 @@ before attempting any larger face containing it. If the search runs out
 of extensions of these parents, resume the unrestricted branch and
 bound from smaller validated faces.
 
-This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This note was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.

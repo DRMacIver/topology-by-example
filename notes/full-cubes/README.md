@@ -4,8 +4,8 @@ A set of properties is **full** if every assignment on it has a ZFC witness.
 There are [twenty choices of 34 coordinates](growth.md#the-h-space-extension-to-34).
 Each gives **17,179,869,184** distinct assignments. The
 [marked sums split by the H-space property](growth.md#counting-separately-by-the-h-space-property)
-give **267,525,722,456** profiles on a fixed set of 102 properties and
-at least **371,523,880,024** when different branches may use different
+give **268,678,153,720** profiles on a fixed set of 102 properties and
+at least **372,665,012,104** when different branches may use different
 subsets. The global maximum over the 312 properties lies
 between **34 and 42**. Dimension 34 is optimal for the indexed constructions.
 
@@ -28,7 +28,7 @@ Every assignment on each of these faces has a witness.
 At size six, [two obstructions](growth.md#two-obstructions-at-size-six)
 exclude asphericity from all twenty extensions. Only a torsion
 homeomorphism group remains as a possible single addition.
-The [current search notes](frontier.md) give the 42 missing assignments
+The [current search notes](frontier.md) give the 33 missing assignments
 on 40 triples, how to reproduce them, and construction ideas for resuming.
 The [finite Euler correction](growth.md#a-five-point-euler-correction)
 accounts for 21 of the latest completed triples.
