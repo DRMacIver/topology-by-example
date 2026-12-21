@@ -1,18 +1,25 @@
 ---
-name: Fixed points of maps on Polish spaces with a dispersion point
+name: Fixed points and dimension of Polish spaces with a dispersion point
 origin: here
 literature_search: We checked fixed-point arguments for one-point connectifications of complete Erdős space, but have not made an exhaustive search for other Polish examples.
 status: open
 studies: [polish-spaces]
-properties: [has-dispersion-point, fixed-point-property, completely-metrizable, separable]
+properties: [has-dispersion-point, fixed-point-property, weakly-infinite-dimensional, countable-dimensional, completely-metrizable, separable]
 combinations:
-  - [has-dispersion-point, ~fixed-point-property]
+  - [has-dispersion-point, ~fixed-point-property, weakly-infinite-dimensional, ~countable-dimensional]
 ---
 ## Statement
 
-Can a [Polish space](../properties/polish.md) with a
+Can a [weakly infinite-dimensional](../properties/weakly-infinite-dimensional.md)
+[Polish space](../properties/polish.md) with a
 [dispersion point](../properties/has-dispersion-point.md) admit
-a continuous self-map without a fixed point?
+a continuous self-map without a fixed point if the space is
+not [countable-dimensional](../properties/countable-dimensional.md)?
+
+Without the dimension requirements there are examples, even with
+covering dimension at most one. The restriction here asks for the
+intermediate case between countable dimension and strong infinite
+dimension.
 
 ## Restrictions on a counterexample
 

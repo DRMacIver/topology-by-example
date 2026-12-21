@@ -4492,6 +4492,122 @@
     {
       "pattern": "1000000000000010000000001000001",
       "recipe": "rigid-attachment(wedge(dense-attachment(uniform-cone(sum(arcless-pol-compactum, cantor-set)), complete-q-branching-tree), pseudo-arc))"
+    },
+    {
+      "pattern": "1001110000011000001000000000000",
+      "recipe": "solution(tbe-op-6547)"
+    },
+    {
+      "pattern": "0010000000000000001011100000000",
+      "recipe": "product(discrete-three, product(real-power, sphere))"
+    },
+    {
+      "pattern": "1110000000000000001011100000000",
+      "recipe": "product(real-power, sphere)"
+    },
+    {
+      "pattern": "1001110000011000001000001000000",
+      "recipe": "solution(tbe-op-6552)"
+    },
+    {
+      "pattern": "1001110000011000001000000000011",
+      "recipe": "solution(tbe-op-6549)"
+    },
+    {
+      "pattern": "1001110000011000001000001000011",
+      "recipe": "solution(tbe-op-6554)"
+    },
+    {
+      "pattern": "1001110000011000001000000000111",
+      "recipe": "solution(tbe-op-6550)"
+    },
+    {
+      "pattern": "1001110000011000001000001000111",
+      "recipe": "solution(tbe-op-6555)"
+    },
+    {
+      "pattern": "1001110000011000001000000001111",
+      "recipe": "solution(tbe-op-6551)"
+    },
+    {
+      "pattern": "1001110000011000001000001001111",
+      "recipe": "solution(tbe-op-6556)"
+    },
+    {
+      "pattern": "0000000000000000001000100001111",
+      "recipe": "sum(irrational-coordinate-plane, baire-space)"
+    },
+    {
+      "pattern": "0010000000000000000000100000111",
+      "recipe": "sum(irrational-coordinate-plane, plane)"
+    },
+    {
+      "pattern": "0010000000000000000000100001111",
+      "recipe": "sum(irrational-coordinate-plane, circle)"
+    },
+    {
+      "pattern": "0010000000000000000100100001111",
+      "recipe": "sum(irrational-coordinate-plane, finite-discrete)"
+    },
+    {
+      "pattern": "0010000000000000001000100000000",
+      "recipe": "sum(irrational-coordinate-plane, real-power)"
+    },
+    {
+      "pattern": "0010000000000000001011100001111",
+      "recipe": "product(finite-discrete, irrational-coordinate-plane)"
+    },
+    {
+      "pattern": "1000000000000000001011000000111",
+      "recipe": "product(dyadic-solenoid, irrational-coordinate-plane)"
+    },
+    {
+      "pattern": "1110000000000000001011100001111",
+      "recipe": "irrational-coordinate-plane"
+    },
+    {
+      "pattern": "0000000000000000000000100001111",
+      "recipe": "sum(irrational-coordinate-plane, cantor-set)"
+    },
+    {
+      "pattern": "0000000000000000000100100001111",
+      "recipe": "sum(irrational-coordinate-plane, sum(cantor-set, finite-discrete))"
+    },
+    {
+      "pattern": "0010000000000000000100100000111",
+      "recipe": "sum(irrational-coordinate-plane, torus-plus-point)"
+    },
+    {
+      "pattern": "0000000000000000000000100000011",
+      "recipe": "sum(sum-of-euclidean-spaces, baire-space)"
+    },
+    {
+      "pattern": "0000000000000000000100100000011",
+      "recipe": "sum(sum(sum-of-euclidean-spaces, baire-space), one-point-space)"
+    },
+    {
+      "pattern": "0000000000000000110000100000011",
+      "recipe": "sum(sum-of-euclidean-spaces, cantor-set)"
+    },
+    {
+      "pattern": "0000000000000000110100100000011",
+      "recipe": "sum(sum(sum-of-euclidean-spaces, cantor-set), one-point-space)"
+    },
+    {
+      "pattern": "0010000000000000000000100000011",
+      "recipe": "sum(irrational-coordinate-plane, sum-of-euclidean-spaces)"
+    },
+    {
+      "pattern": "0010000000000000000100100000011",
+      "recipe": "sum(sum(sum-of-euclidean-spaces, irrational-coordinate-plane), one-point-space)"
+    },
+    {
+      "pattern": "0010000000000000110000100000011",
+      "recipe": "sum-of-euclidean-spaces"
+    },
+    {
+      "pattern": "0010000000000000110100100000011",
+      "recipe": "sum(sum-of-euclidean-spaces, discrete-three)"
     }
   ]
 }

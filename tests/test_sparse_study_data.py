@@ -104,7 +104,7 @@ def test_homeomorphism_questions_are_minimal_and_cover_the_gap(sparse_content):
         value = sum(1 << study.properties.index(p) for p, v in literals if v)
         return {r for r in sp.candidates if r & mask == value}
 
-    # Follow-up combinations are study questions without catalogue bounties.
+    # Follow-up questions share a single study page but have individual bounties.
     # Check their minimality and coverage against the same verified examples.
     covered = set()
 
@@ -141,10 +141,28 @@ def test_homeomorphism_questions_are_minimal_and_cover_the_gap(sparse_content):
         else:
             assert set(rows[pid]) == {("t0", True), *signed}
         if pid not in {"TBE-OP-5110", "TBE-OP-5793"}:
-            assert problems[pid]["bounty"] == 10
+            assert problems[pid]["bounty"] >= 10
 
     for q in followups:
-        check_combination(q, "homeomorphism-groups-after-punctures")
+        signed = check_combination(q, "homeomorphism-groups-after-punctures")
+        pid = q["id"]
+        assert pid not in settled and problems[pid]["bounty"] > 0
+        assert set(rows[pid]) == {("t0", True), *signed}
 
     assert not questions
     assert covered == sp.candidates.keys() - sp.witnesses.keys()
+
+
+def test_other_properties_conditional_chains(sparse_content):
+    """Count each profile once even when several assumptions give a witness."""
+    from topology_by_example.sparse_studies import conditional_refutations, conditional_witnesses
+    from topology_by_example.slices import slice_chains
+
+    study = sparse_content.slices["other-properties"]
+    clauses = slice_chains(sparse_content, study)
+    assert len(clauses) == 2
+    assert all(set(c.axioms) == {"martins-axiom-aleph-one"} for c in clauses)
+    excluded = conditional_refutations(sparse_content, study)
+    assert len(excluded) == 81
+    assert not excluded.keys() & study.sparse.witnesses.keys()
+    assert len(excluded.keys() & conditional_witnesses(sparse_content, study).keys()) >= 44

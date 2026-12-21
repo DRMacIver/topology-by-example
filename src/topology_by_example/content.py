@@ -1605,7 +1605,7 @@ def _load_content(c: Content, root: Path, study_manifests: bool) -> None:
         sparse = None
         if "sparse" in meta:
             from .sparse_studies import load_sparse
-            dense_fields = {"base_spaces", "top_space", "combine", "chains", "conditional_spaces", "conditional"}
+            dense_fields = {"base_spaces", "top_space", "combine", "conditional_spaces", "conditional"}
             if dense_fields & set(meta):
                 raise _Bad("a sparse study cannot specify dense algorithm fields: " + ", ".join(sorted(dense_fields & set(meta))))
             try:
@@ -5545,6 +5545,27 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
                 problems.append(f"{where}: {pid!r} is a secondary property; a slice lists only main properties")
         if len(set(s.properties)) != len(s.properties):
             problems.append(f"{where}: repeated property")
+        seen_chains: set[tuple[str, ...]] = set()
+        for ch in s.chains:
+            label = "--".join(ch)
+            if ch in seen_chains:
+                problems.append(f"{where}: chain {label} is listed twice")
+            seen_chains.add(ch)
+            try:
+                lits = chain_resolvent(c, ch)
+            except ValueError as exc:
+                problems.append(f"{where}: chain {label}: {exc}")
+                continue
+            outside = sorted({p for p, _ in lits} - set(s.properties))
+            if outside:
+                problems.append(f"{where}: chain {label}: its resolvent mentions {', '.join(outside)}, which are not "
+                                "properties of the slice")
+            axioms = sorted({a for tid in ch for a in c.theorems[tid].axioms})
+            if s.sparse is not None and not axioms:
+                problems.append(f"{where}: sparse chains must be conditional, ZFC implications are already projected")
+            if axioms and not consistency_covered(c, axioms):
+                problems.append(f"{where}: chain {label}: the axioms {', '.join(axioms)} are not known to be jointly "
+                                f"consistent (record it in content/{CONSISTENCY_FILE})")
         if s.sparse is not None:
             from .sparse_studies import input_digest, laws_of, prefetch_projections, proof_problems
             if sparse_digest is None:
@@ -5577,25 +5598,6 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
                 problems.append(f"{where}: conditional space {b!r} is also a base space")
         if len(set(s.conditional_spaces)) != len(s.conditional_spaces):
             problems.append(f"{where}: repeated conditional space")
-        seen_chains: set[tuple[str, ...]] = set()
-        for ch in s.chains:
-            label = "--".join(ch)
-            if ch in seen_chains:
-                problems.append(f"{where}: chain {label} is listed twice")
-            seen_chains.add(ch)
-            try:
-                lits = chain_resolvent(c, ch)
-            except ValueError as exc:
-                problems.append(f"{where}: chain {label}: {exc}")
-                continue
-            outside = sorted({p for p, _ in lits} - set(s.properties))
-            if outside:
-                problems.append(f"{where}: chain {label}: its resolvent mentions {', '.join(outside)}, which are not "
-                                "properties of the slice")
-            axioms = sorted({a for tid in ch for a in c.theorems[tid].axioms})
-            if axioms and not consistency_covered(c, axioms):
-                problems.append(f"{where}: chain {label}: the axioms {', '.join(axioms)} are not known to be jointly "
-                                f"consistent (record it in content/{CONSISTENCY_FILE})")
         if s.combine not in c.operators:
             problems.append(f"{where}: the slice algorithm needs the operator {s.combine!r}")
         elif c.operators[s.combine].arity != 2:
