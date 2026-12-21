@@ -2043,6 +2043,47 @@ The global interval remains **34 through 42**. The independent bound
 run with 160 necessary rows and a 1,200,000-conflict budget on the
 earlier search state also returned 42, with no deferrals.
 
+### Aspherical Euler corrections
+
+The Euler coordinate accounts for 378 of the 560 missing quadruples.
+To keep an aspherical row aspherical, take the Higman complex for a
+correction of $+1$. For $-1$ take the order complex of two copies of
+the finite model of an aspherical homology three-sphere joined at a
+maximal point. The two open pieces have contractible intersection.
+The resulting complex is aspherical with two copies of $\mathbb Z$
+in degree three and zero homology in all other positive degrees.
+Both corrections have trivial first homology, nonabelian fundamental
+group and finitely many homeomorphism orbits.
+
+Use a marker of Euler characteristic zero. Neither correction can be
+homeomorphic to the marker. Positive multiplicities of both corrections
+can give any prescribed integer difference.
+The signed construction checks the hypotheses for **both** corrections
+on each row. An input must still supply each requested change, even
+when a correction could also supply it.
+
+[The 32-cube](aspherical32.json) trades the H-space property, finite
+generation of homology and torsion-freeness of the fundamental group
+for asphericity in the 34-cube. It uses a private extension of the
+four-point Y order times an interval for failure of collectionwise
+Hausdorffness. The five diagonal choices, two order choices and two
+extent choices give twenty versions.
+
+~~~sh
+uv run python tools/full_cubes.py --replay notes/full-cubes/aspherical32.json
+uv run pytest -n 0 tests/test_full_cubes.py -k aspherical_euler_corrections
+~~~
+
+Use `--marked --euler --signed` for a fresh search with these corrections.
+Repeating the growth command above with both correction methods gives
+78,519 ordinary signatures and 34,116 signatures on the zero-Euler face.
+The catalogue optimum stays at 34. The enumerated layer of 704 parents
+uses the suspension corrections alone. The row checks combine methods.
+They validate 9,269 of 9,444 asphericity quadruples, with all smaller
+faces constructed. Of the remaining 175, 161 involve torsion-freeness
+of the fundamental group and 12 involve Euler characteristic zero.
+The counts for the torsion homeomorphism group are unchanged.
+
 ### Counting the marked sums on 101 properties
 
 The [input list](covers/orbit101.json) specifies the closed square and
