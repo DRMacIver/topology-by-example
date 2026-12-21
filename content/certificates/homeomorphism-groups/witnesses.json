@@ -1290,6 +1290,10 @@
       "recipe": "sum(rising-tori, uncountably-many-copies-of-dyadic-solenoid)"
     },
     {
+      "pattern": "00000100000101000000000",
+      "recipe": "sum(finite-history-ray, rising-tori)"
+    },
+    {
       "pattern": "00000100000101001000000",
       "recipe": "sum(rising-tori, cofinite-naturals)"
     },
@@ -1348,6 +1352,10 @@
     {
       "pattern": "00000100000110101100100",
       "recipe": "sum(sum(rising-tori, pseudo-arc), discrete-reals)"
+    },
+    {
+      "pattern": "00000100000111000000000",
+      "recipe": "sum(finite-history-ray, one-point-space-plus-punctured-tori)"
     },
     {
       "pattern": "00000100000111001000000",
@@ -1662,6 +1670,10 @@
       "recipe": "dyadic-solenoid-plus-homogeneous-cellularity-aleph-one"
     },
     {
+      "pattern": "00000100001101000000000",
+      "recipe": "sum(finite-history-ray, finite-discrete)"
+    },
+    {
       "pattern": "00000100001101001000000",
       "recipe": "sum(cofinite-naturals, discrete-naturals)"
     },
@@ -1760,6 +1772,10 @@
     {
       "pattern": "00000100001110101110000",
       "recipe": "sum(one-point-space, dyadic-solenoid-plus-homogeneous-cellularity-aleph-one)"
+    },
+    {
+      "pattern": "00000100001111000000000",
+      "recipe": "sum(finite-history-ray, one-point-space)"
     },
     {
       "pattern": "00000100001111001000000",
@@ -1880,6 +1896,14 @@
     {
       "pattern": "00000110001100101101000",
       "recipe": "product(solution(tbe-op-6248), large-circle-power)"
+    },
+    {
+      "pattern": "00000110001101000000000",
+      "recipe": "product(finite-discrete, finite-history-ray)"
+    },
+    {
+      "pattern": "00000110001101000001000",
+      "recipe": "finite-history-ray"
     },
     {
       "pattern": "00000110001101100000000",
@@ -2678,8 +2702,16 @@
       "recipe": "solution(tbe-op-6268)"
     },
     {
+      "pattern": "00001011101100011100000",
+      "recipe": "solution(tbe-op-6272)"
+    },
+    {
       "pattern": "00001011101100101100000",
       "recipe": "solution(tbe-op-6277)"
+    },
+    {
+      "pattern": "00001011101100111100000",
+      "recipe": "solution(tbe-op-6281)"
     },
     {
       "pattern": "00001011101101001100000",
@@ -5318,6 +5350,10 @@
       "recipe": "solution(tbe-op-6380)"
     },
     {
+      "pattern": "00100011001110001001000",
+      "recipe": "solution(tbe-op-6381)"
+    },
+    {
       "pattern": "00100100000000000000000",
       "recipe": "sum(rational-affine-plane-co-line-space, two-copies-of-closed-extension-rigid-tree-layer)"
     },
@@ -6040,6 +6076,10 @@
     {
       "pattern": "00101011001100001101000",
       "recipe": "solution(tbe-op-6416)"
+    },
+    {
+      "pattern": "00101011001110001001000",
+      "recipe": "solution(tbe-op-6417)"
     },
     {
       "pattern": "00101011101100001001000",

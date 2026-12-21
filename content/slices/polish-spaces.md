@@ -254,4 +254,4 @@ remains open, even though it holds for certain
 
 Other questions concern [local connectedness in connected CDH spaces](../problems/polish-connected-cdh-local-connectedness.md),
 [biconnected spaces without a dispersion point](../problems/polish-biconnected-no-dispersion-point.md)
-and [fixed points of maps on spaces with a dispersion point](../problems/polish-dispersion-point-fixed-points.md).
+and [fixed points and dimension in spaces with a dispersion point](../problems/polish-dispersion-point-fixed-points.md).
