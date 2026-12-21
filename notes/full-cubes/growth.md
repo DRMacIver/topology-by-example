@@ -15,7 +15,7 @@ mkdir -p work
 uv run python tools/grow_cubes.py --state work/growth.json --steps 10000 --catalogue-bound
 uv run python tools/grow_cubes.py --state work/growth.json --steps 1000
 uv run python tools/grow_cubes.py --sum-bounds
-for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26; do
+for name in grown28 layers19 layers23 ordinal24 ordinal25 ordinal26 ordinal27; do
     uv run python tools/full_cubes.py --replay notes/full-cubes/$name.json
 done
 ```
@@ -113,8 +113,8 @@ Of 48,516 pairs, 39,862 have witnesses, 8,526 are excluded and 128
 are unresolved. After 10,000 child attempts there are 25 untried prefixes.
 The coarse bound from the remaining branches is 81 with or without
 deferrals. The mixed catalogue bound used 225 columns and 33,065 distinct
-signatures before adding ordinal intervals, then 33,101 signatures with
-the additional spaces and nested extension before bounding their size.
+signatures before adding ordinal intervals, then 33,105 signatures with
+the additional spaces, including the tagged chain, and nested extension.
 The direct-input count gives at most
 15 dimensions outside the sum and marker coordinates.
 
@@ -155,6 +155,19 @@ resulting space. Applying the Scott chain construction to this restriction
 adds the cardinality coordinate to the 25-cube with every previous
 supplier unchanged. The [26-cube](ordinal26.json) covers 67,108,864 profiles.
 
+For the compact-open group property, add [two layers of tags](../../content/spaces/tagged-ordinal-chain/index.md)
+before putting the chain on top. Their specializations encode a well-order
+of the retained part. Thus every homeomorphism fixes the lower space
+pointwise. This fills the missing all-positive assignment on the original
+triple together with the group property. The [27-cube](ordinal27.json)
+keeps the five coordinates of the 24-cube identified above, the isolated
+point and cardinality coordinates, and adds the group coordinate. It
+covers 134,217,728 assignments. Other coordinates change, since requiring
+every coordinate of the 26-cube together with the group coordinate
+leaves missing suppliers. After another 10,000 steps from the root the
+most frequent gap is the original triple together with coherence, with
+308 branches waiting for the all-positive assignment.
+
 ## Following the missing faces
 
 The positive signs of containing a copy of $\beta\mathbb N$, pseudoradiality
@@ -183,6 +196,10 @@ uv run python tools/full_cubes.py --grow --expanded --marked \
 uv run python tools/full_cubes.py --grow --expanded --marked \
     --require contains-beta-nat countable-dimensional pseudoradial quasi-sober k2-space \
               has-isolated-point cardinality-at-most-2-to-c
+uv run python tools/full_cubes.py --grow --expanded --marked \
+    --require contains-beta-nat countable-dimensional pseudoradial quasi-sober k2-space \
+              has-isolated-point cardinality-at-most-2-to-c compact-open-homeo-group \
+    --repeat 'product(discrete-naturals,real-line)'
 uv run python tools/full_cubes.py --grow --expanded --marked --restarts 8 --swaps 60 \
     --require compact-open-homeo-group --repeat 'product(discrete-naturals,real-line)'
 ```
