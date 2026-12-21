@@ -450,7 +450,7 @@ class Growth:
                     return block
         return self.require(parent | bit)
 
-    def extend(self, parents):
+    def extend(self, parents, *, through=None, additions=None):
         """Try each distinct one-axis extension of the given witnessed cubes.
 
         Keep the global queue intact. Several parents may lead to the same
@@ -458,6 +458,12 @@ class Growth:
         the small faces involving the added axis first, sharing the answers
         across parents. Every positive result still goes through require().
         """
+        if through is not None and through < 1:
+            raise ValueError("expected a positive face size")
+        if additions is not None:
+            additions = dict.fromkeys(additions)
+            if through is None or not additions.keys() <= self.bit.keys():
+                raise ValueError("expected search axes and a face size")
         parents = sorted(set(parents))
         if any(p not in self.valid for p in parents):
             raise ValueError("extensions need validated parents")
@@ -481,7 +487,53 @@ class Growth:
                 if block := self._extend_one(parent, b):
                     blocked[child] = block
 
-        return self._extension_report(len(parents), children, blocked)
+        if through is None:
+            return self._extension_report(len(parents), children, blocked)
+        # A first missing deletion suffices to suspend a branch. For research
+        # we can additionally expose all independent gaps on its small faces.
+        # Each new obstruction immediately prunes the other affected branches.
+        faces = {}
+        for p in self.props if additions is None else additions:
+            bit = self.bit[p]
+            targets = [child for child in blocked if bit in children[child]
+                       and self.candidates(child, 0, working=True) is not None]
+            if targets:
+                faces[p] = self._extension_faces(bit, targets, through)
+        report = self._extension_report(len(parents), children, blocked)
+        return {**report, "faces": faces}
+
+    def _extension_faces(self, bit, targets, through):
+        """Count distinct faces containing bit, in order of dimension.
+
+        A missing assignment belongs to the first face on which it is
+        needed. Supersets blocked by that face count separately as waiting.
+        """
+        layers = []
+        for size in range(1, through + 1):
+            faces = Counter(bit | sum(face) for child in targets
+                            for face in combinations(_bits(child ^ bit), size - 1))
+            if not faces:
+                break
+            gaps = []
+            validated = excluded = waiting = 0
+            for mask, count in faces.most_common():
+                block = self.require(mask)
+                if block is None:
+                    validated += 1
+                elif block in self.gaps and mask == block:
+                    gaps.append({"axes": self.names(mask), "children": count, **self.gaps[mask]})
+                elif block in self.gaps:
+                    waiting += 1
+                else:
+                    excluded += 1
+            layers.append({"size": size, "children": len(targets), "faces": len(faces),
+                           "validated": validated, "excluded": excluded, "waiting": waiting,
+                           "gaps": gaps})
+            if not validated:
+                break
+            if excluded:
+                targets = [m for m in targets if self.candidates(m, 0, working=True) is not None]
+        return layers
 
     def _extension_report(self, parents, children, blocked):
         # Later calls can learn a smaller cut covering an earlier gap.
@@ -504,7 +556,7 @@ class Growth:
                 "gaps": [{"axes": self.names(m), "children": n, **self.gaps[m]}
                          for m, n in hits.most_common()]}
 
-    def euler_layer(self, sums, size):
+    def euler_layer(self, sums, size, *, pairs=False):
         """Grow a witnessed layer, prioritising children missing just one input.
 
         Retain the marker and all previous single changes. Their witnesses
@@ -520,7 +572,7 @@ class Growth:
         if size < 3 or not set(pool.properties) <= self.bit.keys():
             raise ValueError("expected a nonempty projection in the search vocabulary")
         layer, nodes = pool.layer(size - 2)
-        children, blocked = {}, {}
+        children, blocked, joins = {}, {}, {}
         switches = self.bit[EULER] | self.bit[HFPP]
         columns = self.mask(pool.properties)
         for axes in layer:
@@ -533,10 +585,19 @@ class Growth:
             options = self.candidates(parent, columns)
             if options is None:
                 raise ValueError("a validated parent contradicts the theory")
+            compatible = {}
             for bit in _bits(options):
                 p = self.props[_first(bit)]
-                if not all(w & pool.neutral[p] for w in cube.witnesses):
+                witnesses = tuple(w & pool.neutral[p] for w in cube.witnesses)
+                if not all(witnesses):
                     continue
+                if pairs:
+                    # Each old supplier must allow *both* new signs to
+                    # stay neutral at once, including the same marker.
+                    for other, previous in compatible.items():
+                        if all(w & pool.neutral[p] for w in previous):
+                            joins.setdefault(parent | bit | other, set()).add(bit | other)
+                    compatible[bit] = witnesses
                 child = parent | bit
                 additions = children.setdefault(child, [])
                 additions.append(bit)
@@ -547,7 +608,55 @@ class Growth:
                 gap = next((m for m in self.gaps if m & child == m), None)
                 if gap or (gap := self._extend_one(parent, bit)):
                     blocked[child] = gap
-        return {"nodes": nodes, **self._extension_report(len(layer), children, blocked)}
+        extra = {"joins": self._layer_joins(sums, joins)} if pairs else {}
+        return {"nodes": nodes, **self._extension_report(len(layer), children, blocked), **extra}
+
+    def _layer_joins(self, sums, joins):
+        """Check which two one-step branches can still lead to a common cube.
+
+        Even for suspended siblings, known implications on a witnessed
+        parent's neutral row can rule out the joint extension. Never enter
+        the joint branch until both siblings have complete constructions.
+        """
+        pending, deferred, validated = [], [], []
+        for mask, pairs in joins.items():
+            if self.candidates(mask, 0) is None:
+                continue
+            if self.candidates(mask, 0, working=True) is None:
+                deferred.append(self.names(mask))
+                continue
+            for pair in sorted(pairs):
+                if mask in self.valid:
+                    break
+                if self._incompatible(sums, mask, pair):
+                    break
+                if all(mask ^ b in self.valid for b in _bits(pair)):
+                    # require checks every other deletion as well.
+                    self.require(mask)
+                    break
+            if mask in self.valid:
+                validated.append(self.names(mask))
+            elif self.candidates(mask, 0) is not None:
+                pending.append({"axes": self.names(mask),
+                                "additions": [self.names(p) for p in sorted(pairs)]})
+        # A cut learned on a later branch may also rule out an earlier one.
+        pending = [r for r in pending if self.candidates(self.mask(r["axes"]), 0) is not None]
+        deferred = [r for r in deferred if self.candidates(self.mask(r), 0) is not None]
+        return {"considered": len(joins), "pending": pending, "deferred": deferred,
+                "validated": validated,
+                "excluded": len(joins) - len(pending) - len(validated) - len(deferred)}
+
+    def _incompatible(self, sums, mask, pair):
+        varying = self.names(pair) + [HFPP, EULER]
+        row = {p: sums.laws[p] for p in self.names(mask) if p not in varying}
+        for signs in product((True, False), repeat=len(varying)):
+            row.update(zip(varying, signs))
+            if cut := self.sat.obstruction(row):
+                if not pair & self.mask(cut["forbidden"]):
+                    raise ValueError("an obstruction contradicts the parent")
+                self._learn(cut)
+                return True
+        return False
 
     def greedy(self, restarts=16):
         """Improve the incumbent by constructive walks before exhaustive branching.

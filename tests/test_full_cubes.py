@@ -7,6 +7,7 @@ from random import Random
 
 import pytest
 
+from topology_by_example.cube_growth import Sums
 from topology_by_example.cube_recipes import (
     COMPACT_OPEN, _face_counts, _upward_count, additional_suppliers, correction_laws, group_laws,
     matrix, replay, replay_cover, replay_many,
@@ -340,6 +341,42 @@ def test_eighteen_direct_group_triples(real_content):
             for r in others:
                 observed = {(v[p], v[q], v[r]) for _, v, _ in rows if {p, q, r} <= v.keys()}
                 assert observed == set(product((False, True), repeat=3)), (p, q, r)
+
+
+@pytest.mark.integration
+def test_orbit_triples_over_all_ten_wings(real_content):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    names = json.loads((directory / "rows/orbit-triples.json").read_text())
+    sample = json.loads((directory / "wings32.json").read_text())
+    orbit = "finitely-many-orbits"
+    common = (set(sample["changes"]) - {"alpha-4", "quasi-sober"}) | {EULER, HFPP}
+    triples = {tuple(sorted((orbit, p, q)))
+               for alpha in ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4")
+               for order in ("well-filtered", "quasi-sober")
+               for p, q in combinations(common | {alpha, order}, 2)}
+    assert len(triples) == 655
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        sources = list(additional_suppliers(engine, names))
+        props = set().union(*triples) - {EULER, HFPP}
+        laws = sum_laws(engine, sorted(props)) | {COMPACT_OPEN: True, orbit: True}
+        assert correction_laws(engine, laws) == laws
+        pools = []
+        for marked, euler in ((False, False), (True, False), (True, True)):
+            rows, labels = matrix(engine, laws, marked=marked, expanded=True, euler=euler,
+                                  sources=sources)
+            pools.append(Sums(Pool(tuple(laws), rows, marked=marked), labels, laws, euler))
+        proofs = []
+        for axes in sorted(triples):
+            proof = next((c for s in pools if (c := s.cube(axes))), None)
+            assert proof, axes
+            proofs.append(proof)
+        for axes, result in zip(sorted(triples), replay_many(engine, proofs), strict=True):
+            assert set(axes) <= result.keys()
+        joint = json.loads((directory / "orbit-euler23.json").read_text())
+        signs = replay(engine, joint)
+        assert len(signs) == 23 and {orbit, EULER, HFPP, COMPACT_OPEN} <= signs.keys()
+        assert joint["changes"]["weakly-locally-simply-connected"] == "pinched-circle"
+        assert signs["semilocally-contractible"] and signs["coherent"]
 
 
 @pytest.mark.integration

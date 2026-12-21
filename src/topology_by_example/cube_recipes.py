@@ -37,8 +37,12 @@ def _finite_rational(row):
 
 
 def _correction_row(engine):
+    # The corrections in MarkedEuler are iterated suspensions of finite sets.
+    # Finiteness of the orbit set follows at every suspension, independently
+    # of the other CW hypotheses (ProjectionNegative).
     hypotheses = {"compact": True, "cw-complex": True, "simply-connected": True,
-                  "torsion-free-homology": True, "subsingleton": False}
+                  "torsion-free-homology": True, "subsingleton": False,
+                  "finitely-many-orbits": True}
     return next(forced_rows(engine.theory, [hypotheses]))
 
 
