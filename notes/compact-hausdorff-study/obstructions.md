@@ -229,6 +229,7 @@ question was merged, the target is the surviving problem.
 | 235028364 | Missing | [TBE-OP-5881](https://topologybyexample.com/problems/tbe-op-5881.html) | 120 |  |
 
 Recheck with `uv run python monographs/02-compact-hausdorff/obstructions.py`.
-The audit follows equivalences and checks the unpaid direction against the catalogue.
+The audit checks the Lean conjunctions against the 598 candidates, follows equivalences
+and checks the unpaid direction against the catalogue.
 
 This note was written by Codex (OpenAI’s AI model) working under the direction of David R. MacIver.
