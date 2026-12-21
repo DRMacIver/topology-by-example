@@ -196,6 +196,15 @@ def _condition_table(conds, inputs, operators):
     raise ValueError("more than 16 reachable condition sets for four-bit state codes")
 
 
+def _condition_codes(masks):
+    # With zero or one condition the four-slot legacy table repeats entries.
+    # Use the first slot, just like the mask itself and the cluster reader.
+    codes = {}
+    for i, cs in enumerate(masks):
+        codes.setdefault(cs, i)
+    return codes
+
+
 def export_closure_data(content: Content, out_dir: Path, *,
                         operators: Collection[str] | None = None) -> tuple[Path, Path]:
     """Export compiled base spaces and operator programs to ``closure_data.bin`` and ``meta.json``.
@@ -225,7 +234,7 @@ def export_closure_data(content: Content, out_dir: Path, *,
                              if status == "lean") for sid in content.spaces)
     masks = _condition_table(conds, initial, [(o.arity, ev._cond_rules(o.id)) for o in ops])
     n_cond_masks = len(masks)
-    code = {cs: i for i, cs in enumerate(masks)}
+    code = _condition_codes(masks)
 
     def result_code(state):
         return code[frozenset(cid for cid in conds if (state >> bits.cond[cid]) & 1)]
