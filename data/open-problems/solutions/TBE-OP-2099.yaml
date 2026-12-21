@@ -1,0 +1,12 @@
+problem_id: TBE-OP-2099
+resolution: equivalent
+equivalent_to: TBE-OP-1262
+date: "2026-12-20"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.ShaninCaliberReindexing.tall"
+points: 60
+notes: >-
+  Caliber is invariant under reindexing by a bijection. Every index type is equinumerous with the carrier of its initial ordinal, and the two regularity conditions agree.
