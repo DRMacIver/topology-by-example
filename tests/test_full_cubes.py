@@ -620,6 +620,23 @@ def test_aspherical_torsion_with_local_conditions(real_content):
 
 
 @pytest.mark.integration
+def test_step_function_torsion_faces(real_content):
+    names = ("step-induced-labels", "step-induced-tip", "marked-step-induced-tip")
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        step, tip, marked = (r for _, r, _ in additional_suppliers(engine, names))
+    for row in (step, tip, marked):
+        assert row["aspherical"] and not row["torsion-free-fundamental-group"]
+        assert row["countably-metacompact"]
+    for row in (step, tip):
+        assert row["countable-dimensional"] and row["finitely-many-orbits"]
+        assert row[FG] and row["torsion-free-homology"] and row["trivial-first-homology"]
+    assert step["coherent"] and step["quasi-sober"] and step["well-filtered"]
+    assert step["metrizable"] and step["homogeneous"] and step["locally-contractible"]
+    assert tip["connected"] and tip["finite-dimensional"]
+    assert marked[COMPACT_OPEN] and marked["finite-dimensional"]
+
+
+@pytest.mark.integration
 def test_finite_dimensional_aspherical_torsion_faces(real_content):
     names = ("ranked-alternating-labels", "numbered-induced-labels")
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
