@@ -842,6 +842,35 @@ impl SatSolver {
         Ok(out)
     }
 
+    /// PySAT/Glucose-compatible unit propagation under `assumptions`: propagates any pending
+    /// level-0 units first, then returns only literals set above decision level 0 (or `Err(())`
+    /// on conflict).
+    pub fn unit_propagate_above_root(&mut self, assumptions: &[Lit]) -> Result<Vec<(usize, bool)>, ()> {
+        self.backtrack(0);
+        if !self.ok {
+            return Err(());
+        }
+        if self.propagate().is_some() {
+            self.ok = false;
+            return Err(());
+        }
+        for &a in assumptions {
+            if a.var() >= self.num_vars {
+                self.ensure_vars(a.var() + 1);
+            }
+        }
+        let root = self.trail.len();
+        if !self.enter_level1_assumptions(assumptions) {
+            return Err(());
+        }
+        let out: Vec<(usize, bool)> = self.trail[root..]
+            .iter()
+            .map(|l| (l.var(), l.is_pos()))
+            .collect();
+        self.backtrack(0);
+        Ok(out)
+    }
+
     /// Helper for `forced_literals`: push all `assumptions` together at decision level 1 and propagate once.
     /// Returns `false` if propagation conflicts (impossible when `assumptions` is already known SAT).
     fn enter_level1_assumptions(&mut self, assumptions: &[Lit]) -> bool {
@@ -1140,5 +1169,24 @@ mod tests {
         assert!(forced.contains(&(a, true)));
         assert!(forced.contains(&(b, true)));
         assert!(!forced.iter().any(|&(v, _)| v == c));
+    }
+
+    #[test]
+    fn test_unit_propagate_above_root_omits_level0_units() {
+        let mut s = SatSolver::new();
+        let a = s.new_var();
+        let b = s.new_var();
+        let c = s.new_var();
+        let d = s.new_var();
+        s.add_clause(vec![Lit::pos(a)]);
+        s.add_clause(vec![Lit::neg(a), Lit::pos(b)]);
+        s.add_clause(vec![Lit::neg(c), Lit::pos(d)]);
+        assert_eq!(s.unit_propagate_above_root(&[]), Ok(vec![]));
+        assert_eq!(s.unit_propagate_above_root(&[Lit::pos(a)]), Ok(vec![]));
+        assert_eq!(s.unit_propagate_above_root(&[Lit::neg(a)]), Err(()));
+        assert_eq!(
+            s.unit_propagate_above_root(&[Lit::pos(a), Lit::pos(c)]),
+            Ok(vec![(c, true), (d, true)])
+        );
     }
 }

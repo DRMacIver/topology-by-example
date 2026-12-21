@@ -4057,7 +4057,7 @@ impl PySatSolver {
     fn propagate(&mut self, py: Python<'_>, assumptions: Vec<i32>) -> (bool, Vec<i32>) {
         let lits: Vec<_> = assumptions.into_iter().map(dimacs_to_lit).collect();
         let inner = &mut self.inner;
-        py.detach(|| match inner.unit_propagate_under(&lits) {
+        py.detach(|| match inner.unit_propagate_above_root(&lits) {
             Ok(trail) => (
                 true,
                 trail
