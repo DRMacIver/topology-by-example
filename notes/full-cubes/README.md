@@ -25,6 +25,9 @@ the fundamental group together.
 Across the twenty 34-cubes, adjoining asphericity to each choice
 of four coordinates gives [83,700 distinct five-property faces](growth.md#all-five-property-faces-for-asphericity).
 Every assignment on each of these faces has a witness.
+At size six, [two obstructions](growth.md#two-obstructions-at-size-six)
+exclude asphericity from all twenty extensions. Only a torsion
+homeomorphism group remains as a possible single addition.
 
 The [33-cube](orbit-euler33.json) extends the [finite-orbit construction](orbit-euler32.json)
 by adding finite generation of homology. The

@@ -598,6 +598,19 @@ def test_aspherical_cubes_with_torsion(real_content, name, dimension, diagonal):
 
 
 @pytest.mark.integration
+def test_aspherical_six_property_obstructions(real_content):
+    theory = extract_theory_cnf(real_content)
+    for local in ("semilocally-contractible", "weakly-locally-simply-connected"):
+        axes = ("aspherical", "finite-dimensional", "countably-metacompact", "meta-lindelof",
+                local, "torsion-free-fundamental-group")
+        rows, truncated = theory.enumerate_models(axes)
+        # The five hypotheses rule out torsion. Every proper projection
+        # is full, so neither obstruction can be replaced by a smaller one.
+        assert not truncated
+        assert set(range(64)) - set(rows) == {0b011111}
+
+
+@pytest.mark.integration
 @pytest.mark.parametrize("size, filename, total", [(3, "triples", 768), (4, "quadruples", 9444)])
 def test_aspherical_faces_over_the_twenty_h_space_cubes(real_content, size, filename, total):
     directory = Path(__file__).parents[1] / "notes/full-cubes"
