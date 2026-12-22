@@ -742,13 +742,18 @@ def space_pages(site: Site, *, content_url_map: Any = None) -> Any:
     ex_places: dict[str, dict[int, int]] = {}
 
     def _html_s(x: Any) -> str:
-        return str(x) if isinstance(x, Markup) else str(html_escape(x))
+        if isinstance(x, Markup):
+            return str(x)
+        if "&" not in x and "<" not in x and ">" not in x and '"' not in x and "'" not in x:
+            return x
+        return str(html_escape(x))
 
     link, inline, draft = site.link, site.renderer.inline, site.draft_html
     space_links = {sid: str(link("space", sid, root)) for sid in c.spaces}
     slice_links = {sid: str(link("slice", sid, root)) for sid in c.slices}
     lean_links_get = site.lean_links.get
     diff_html = site.difference_html
+    diff_html_cache: dict[Any, str] = {}
     site_plain = site.plain
     site_name = site.name
     site_reqs = site.space_requirements
@@ -779,6 +784,7 @@ def space_pages(site: Site, *, content_url_map: Any = None) -> Any:
         card_tails = views._CARDINAL_TAILS
         card_rows_fast = views.CARDINAL_ROWS
         card_profile_rids: dict[Any, list[int]] = {}
+        card_vals_rids: dict[Any, list[int]] = {}
     space_meta: list[tuple[Any, ...]] = []
     for sp in standalone:
         sid = sp.id
@@ -807,9 +813,15 @@ def space_pages(site: Site, *, content_url_map: Any = None) -> Any:
             has_wit = sid in ct_witness_spaces
             prof = ct_profiles[sid]
             rids: list[int] | None = None
+            vkey: Any = None
             if not has_ch and not has_wit:
                 pkey = (id(prof), id(raw) if raw is not None else 0, t1)
                 rids = card_profile_rids.get(pkey)
+                if rids is None and raw is None:
+                    vkey = (tuple(prof.values.items()), t1)
+                    rids = card_vals_rids.get(vkey)
+                    if rids is not None:
+                        card_profile_rids[pkey] = rids
             else:
                 pkey = None
             if rids is None:
@@ -839,6 +851,8 @@ def space_pages(site: Site, *, content_url_map: Any = None) -> Any:
                     rids.append(idx)
                 if pkey is not None:
                     card_profile_rids[pkey] = rids
+                    if vkey is not None:
+                        card_vals_rids[vkey] = rids
             if card_rows_fast and not (
                 ct_relative[sid] or sid in ct_finite or sid in card_tails or ct_questions.get(sid)
             ):
@@ -903,10 +917,13 @@ def space_pages(site: Site, *, content_url_map: Any = None) -> Any:
             uses_tuple = (u_slices, u_built, u_examples)
 
         sim_entries = similar_map.get(sid, ()) if similar_map is not None else site.similar_spaces(sid)
-        similar_html = [
-            f'{space_links[o]}: {diff_html(diff, root)}'
-            for o, diff in sim_entries
-        ]
+        similar_html = []
+        for o, diff in sim_entries:
+            dkey = tuple(diff)
+            dh = diff_html_cache.get(dkey)
+            if dh is None:
+                dh = diff_html_cache[dkey] = str(diff_html(diff, root))
+            similar_html.append(f"{space_links[o]}: {dh}")
         if sp.references or sp.cross_ids:
             references_html = [str(site_ref_html(r, root)) for r in site_refs(sp)]
         else:
