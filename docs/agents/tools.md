@@ -13,6 +13,7 @@ Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
 - `cube_bound.py --below 44 --warm 60 --common` finds the largest projection on which every sign
   pattern is consistent with the recorded theorems, an upper bound for full cubes. Pass `--state` with
   a `grow_cubes.py` checkpoint to bound its untried prefixes.
+  `--deny '+t0 -radial'` adds one model of ZFC without that pattern, which has to be justified separately.
   See the [method and results](../../notes/full-cubes/projection-bound.md).
 - `solution_witness_search.py --all-pairs --deeper 90 --exclude-ids FILE` checks every ordered
   pair of profiles (including self-pairs) under sum, product and wedge, and every

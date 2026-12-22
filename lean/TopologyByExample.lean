@@ -1145,6 +1145,7 @@ public import TopologyByExample.Spaces.IncidenceEmbed
 public import TopologyByExample.Spaces.IncidenceExamples
 public import TopologyByExample.Spaces.IncidenceTags
 public import TopologyByExample.Spaces.IndecomposableExamples
+public import TopologyByExample.Spaces.IndependentPowerset
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.InfiniteCage
 public import TopologyByExample.Spaces.InjectiveMADCompact
@@ -3732,6 +3733,7 @@ public import TopologyByExample.Theorems.PunctiformActions
 public import TopologyByExample.Theorems.PuncturedLoops
 public import TopologyByExample.Theorems.PuncturedPlane
 public import TopologyByExample.Theorems.QuasiSoberCompactOpenBasis
+public import TopologyByExample.Theorems.RadialDensity
 public import TopologyByExample.Theorems.RadialExtremal
 public import TopologyByExample.Theorems.RadialMore
 public import TopologyByExample.Theorems.RankedTrees

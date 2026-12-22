@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from topology_by_example.content import load_content
-from topology_by_example.cube_bound import Projections
+from topology_by_example.cube_bound import Projections, denied_regime
 from topology_by_example.full_cubes import contexts
 from topology_by_example.profile_clauses import irredundant_prefix
 from topology_by_example.profile_dag import extract_theory_cnf
@@ -27,6 +27,9 @@ def main():
     parser.add_argument("--warm", type=int, default=0, metavar="N",
                         help="first learn from N selections of size BELOW - 2")
     parser.add_argument("--limit", type=int, help="selections to try in each branch")
+    parser.add_argument("--deny", action="append", default=[], metavar="PATTERN",
+                        help="assume a model of ZFC without this pattern, e.g. '+t0 -radial'; "
+                             "several patterns share one model")
     parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()
     if args.warm and args.below is None:
@@ -42,7 +45,13 @@ def main():
         branches = [(names(state["order"], mask), names(state["order"], rest))
                     for mask, rest in state["stack"]]
     report = []
-    with Projections(theory, contexts(content, theory)) as search:
+    regimes = list(contexts(content, theory))
+    if args.deny:
+        try:
+            regimes.append(denied_regime(theory, args.deny))
+        except ValueError as error:
+            parser.error(str(error))
+    with Projections(theory, regimes) as search:
         if args.warm:
             search.maximum(below=args.below - 1, limit=args.warm, common=True, seed=args.seed)
         for prefix, allowed in branches:
@@ -54,7 +63,7 @@ def main():
                 entry["common"] = sorted(set(r.full[0]).intersection(*r.full))
             report.append(entry)
         print(json.dumps({"properties": len(theory.all_props), "regimes": len(search.regimes),
-                          "rows": len(search.rows), "branches": report}, indent=2))
+                          "denied": args.deny, "rows": len(search.rows), "branches": report}, indent=2))
 
 
 if __name__ == "__main__":
