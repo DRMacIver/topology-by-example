@@ -20,7 +20,7 @@ import Mathlib.Topology.ClopenBox
 
 * `TopologyByExample.DyadicSteps.isEmbedding_const`: `X` embeds as the constant functions.
 * `t1Space_iff`, `t2Space_iff`, `t25Space_iff`, `functionallyHausdorffSpace_iff`,
-  `regularSpace_iff`, `completelyRegularSpace_iff`, `semiregularSpace`: separation axioms.
+  `regularSpace_iff`, `completelyRegularSpace_iff`, `semiregularSpace_iff`: separation axioms.
 * `preconnectedSpace_iff`, `stronglyConnectedSpace_iff`: connectedness.
 * `firstCountableTopology_iff`, `secondCountableTopology_iff`, `separableSpace`, `mk_le`:
   countability and cardinality.
@@ -275,6 +275,63 @@ theorem semiregularSpace [SemiregularSpace X] : SemiregularSpace (DyadicSteps X)
   intro t ht
   rw [mem_ofPred_eq, hk] at ht
   exact hVU _ (hzV _ _ ht)
+
+/-- Values in the closures of the prescribed sets can be moved into the sets. -/
+theorem near_closure_subset (f : DyadicSteps X) (V : X → Set X) (r : ℝ) :
+    near f (fun x ↦ closure (V x)) r ⊆ closure (near f V r) := by
+  classical
+  refine fun g hg ↦ mem_closure_iff_nhds.mpr fun W hW ↦ ?_
+  obtain ⟨N, s, hs, hN, hsub⟩ := exists_near_subset hW
+  obtain ⟨n, _, hf', hg'⟩ := exists_common_level f g 0
+  have hz (x y : X) : ∃ z ∈ N y, (y ∈ closure (V x) → z ∈ V x) := by
+    by_cases hy : y ∈ closure (V x)
+    · obtain ⟨z, hz, hz'⟩ := mem_closure_iff.mp hy _ (hN y).2 (hN y).1
+      exact ⟨z, hz, fun _ ↦ hz'⟩
+    · exact ⟨y, (hN y).1, fun h ↦ (hy h).elim⟩
+  choose z hzN hzV using hz
+  let k : DyadicSteps X := ofLevel n fun a ↦ z (f (extend a)) (g (extend a))
+  have hk (t) : k t = z (f t) (g t) := by
+    change z (f (extend (initial n t))) (g (extend (initial n t))) = _
+    rw [hf' _ t (by simp), hg' _ t (by simp)]
+  refine ⟨k, hsub ?_, (show r < _ from hg).trans_le (measureReal_mono fun t ht ↦ ?_)⟩
+  · have : {t | k t ∈ N (g t)} = univ := eq_univ_of_forall fun t ↦ by
+      rw [mem_ofPred_eq, hk]
+      exact hzN _ _
+    simpa [near, this]
+  · rw [mem_ofPred_eq, hk]
+    exact hzV _ _ ht
+
+/-- The space of step functions is semiregular exactly when `X` is. -/
+theorem semiregularSpace_iff : SemiregularSpace (DyadicSteps X) ↔ SemiregularSpace X := by
+  refine ⟨fun h ↦ ⟨isTopologicalBasis_of_isOpen_of_nhds (fun s hs ↦ hs ▸ isOpen_interior)
+    fun x U hx hU ↦ ?_⟩, fun _ ↦ semiregularSpace⟩
+  have mem (y : X) {A : Set X} : const y ∈ many univ A 0 ↔ y ∈ A := by
+    by_cases hy : y ∈ A
+    · have : const y ⁻¹' A = univ := eq_univ_of_forall fun t ↦ hy
+      simp [many, this, hy]
+    · have : const y ⁻¹' A = ∅ := eq_empty_of_forall_notMem fun t h ↦ hy h
+      simp [many, this, hy]
+  obtain ⟨O, hO, hxO, hOU⟩ := h.isTopologicalBasis.exists_subset_of_mem_open
+    ((mem x).mpr hx) (isOpen_many isClopen_univ hU 0)
+  obtain ⟨V, r, hr, hV, hVO⟩ := exists_near_subset
+    ((h.isTopologicalBasis.isOpen hO).mem_nhds hxO)
+  refine ⟨interior (closure (V x)), ?_, interior_maximal subset_closure (hV x).2 (hV x).1,
+    fun y hy ↦ (mem y).mp (hOU ?_)⟩
+  · change interior (closure (interior (closure (V x)))) = _
+    exact subset_antisymm
+      (interior_mono (closure_minimal interior_subset isClosed_closure))
+      (interior_maximal subset_closure isOpen_interior)
+  · rw [← show interior (closure O) = O from hO]
+    refine interior_maximal ?_
+      (isOpen_near (const x) (U := fun x ↦ interior (closure (V x))) (fun _ ↦ isOpen_interior) r)
+      ?_
+    · exact (near_subset _ (fun _ ↦ interior_subset) le_rfl).trans
+        ((near_closure_subset _ _ _).trans (closure_mono hVO))
+    · have : {t | const y t ∈ interior (closure (V (const x t)))} = univ :=
+        eq_univ_of_forall fun t ↦ hy
+      change r < coins.real _
+      rw [this, probReal_univ]
+      exact hr
 
 /-- The space of step functions is connected exactly when `X` is. -/
 theorem preconnectedSpace_iff : PreconnectedSpace (DyadicSteps X) ↔ PreconnectedSpace X := by

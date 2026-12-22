@@ -458,7 +458,7 @@ theorem not_semiregular : ¬ SemiregularSpace Space := fun _ ↦
 /-! ### The open part above the lowest line -/
 
 /-- The open subspace of Roy's lattice that omits the lowest line. -/
-abbrev Upper := tail 0
+abbrev Upper : Type := tail 0
 
 private theorem mem_upper {p : Point} : ordinary p ∈ tail 0 ↔ 1 ≤ idx p := by
   rw [mem_tail]
@@ -633,6 +633,12 @@ theorem semiregularSpace_upper : SemiregularSpace Upper := by
 
 /-- The part above the lowest line is Urysohn. -/
 theorem t25Space_upper : T25Space Upper := inferInstance
+
+/-- The part above the lowest line has no isolated point. -/
+theorem not_hasIsolatedPoint_upper : ¬ HasIsolatedPoint Upper := by
+  rintro ⟨x, hx⟩
+  exact not_hasIsolatedPoint ⟨x.val, by
+    simpa using (isOpen_tail 0).isOpenEmbedding_subtypeVal.isOpenMap _ hx⟩
 
 theorem countable_upper : Countable Upper := inferInstance
 

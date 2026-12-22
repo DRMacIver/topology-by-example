@@ -844,6 +844,7 @@ public import TopologyByExample.Theorems.DenseStrataCovers
 public import TopologyByExample.Theorems.ExtremallyDisconnectedSeqCompactChain
 public import TopologyByExample.Theorems.ExtremallyDisconnectedSequential
 public import TopologyByExample.Theorems.DuplicateLocallyConnected
+public import TopologyByExample.Theorems.GDeltaTransfers
 public import TopologyByExample.Theorems.PairedPlaneCompact
 public import TopologyByExample.Spaces.OrdinalChainStar
 public import TopologyByExample.Spaces.CountableMetrizableWitnesses

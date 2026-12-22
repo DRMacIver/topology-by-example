@@ -268,6 +268,14 @@ theorem exists_near_subset {f : DyadicSteps X} {W : Set (DyadicSteps X)} (hW : W
     obtain ⟨U, r, hr, hU, h⟩ := hS s hs hfs
     exact ⟨U, r, hr, hU, h.trans (subset_sUnion_of_mem hs)⟩
 
+/-- All sets `near f U r` given by open sets `U x` are open, and those with `x ∈ U x` and `r < 1`
+form a neighbourhood basis at `f`. -/
+theorem isOpen_near_and_nhds_basis (f : DyadicSteps X) :
+    (∀ U : X → Set X, (∀ x, IsOpen (U x)) → ∀ r, IsOpen (near f U r)) ∧
+      ∀ W, W ∈ 𝓝 f ↔ ∃ U : X → Set X, ∃ r < 1, (∀ x, x ∈ U x ∧ IsOpen (U x)) ∧ near f U r ⊆ W :=
+  ⟨fun _ hU r ↦ isOpen_near f hU r, fun _ ↦ ⟨exists_near_subset, fun ⟨_, r, hr, hU, h⟩ ↦
+    mem_nhds_iff.mpr ⟨_, h, isOpen_near f (fun x ↦ (hU x).2) r, mem_near f (fun x ↦ (hU x).1) hr⟩⟩⟩
+
 end Topology
 
 /-- Replace the values of `g` on a clopen set `D` by the constant `x`. -/
@@ -293,6 +301,8 @@ theorem patch_of_notMem {D : Set (ℕ → Bool)} (hD : IsClopen D) (g : DyadicSt
 def const (x : X) : DyadicSteps X := LocallyConstant.const _ x
 
 @[simp] theorem const_apply (x : X) (t : ℕ → Bool) : const x t = x := rfl
+
+instance [Nonempty X] : Nonempty (DyadicSteps X) := ‹Nonempty X›.map const
 
 variable [TopologicalSpace X]
 
