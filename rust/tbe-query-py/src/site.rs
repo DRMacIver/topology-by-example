@@ -426,6 +426,13 @@ fn simple_local_resources(resources: &[tbe_kernels::htmlscan::Resource]) -> Opti
                 }
                 out.push(url.as_str());
             }
+            tbe_kernels::htmlscan::Resource::Script { text, .. } => {
+                // `_SCRIPT_URL` requires `//`, so an inline script without `//`
+                // (e.g. `window.MathJax = {...};`) never records any external URL.
+                if text.contains("//") {
+                    return None;
+                }
+            }
             _ => return None,
         }
     }

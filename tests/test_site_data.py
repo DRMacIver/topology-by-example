@@ -342,16 +342,15 @@ def _parallel_site_checks(request, built, content) -> dict[str, str] | None:
     ):
         return None
     has_node = node() is not None
-    # Balance the 17 read-only checks across 4 workers:
-    # - Group 0 holds the 3 Rust multi-threaded file-scanning checks so they never oversubscribe
-    #   4-vCPU CI runners by spawning competing Rust thread pools from multiple forked workers.
+    # Balance the 18 read-only checks across 4 workers:
+    # - Group 0 holds `no_lean_identifiers` (Rust multi-threaded reader-text scan).
     # - Group 1 holds both Node-backed JS checks so they reuse one persistent Node worker instead
     #   of cold-starting two separate Node processes.
+    # - Group 2 holds `references_sections` + fast Python model checks.
+    # - Group 3 holds `facts_section` + `lean_terms` + fast Python page/cardinal checks.
     groups: list[list[tuple[str, object]]] = [
         [
-            ("references_sections", lambda: _check_references_sections(built, content)),
-            ("facts_section", lambda: _check_facts_section(built)),
-            ("lean_terms", lambda: _check_lean_terms(built)),
+            ("no_lean_identifiers", lambda: _check_no_lean_identifiers(built, content)),
         ],
         [
             ("grid_data", lambda: _check_grid_data(built)),
@@ -362,6 +361,7 @@ def _parallel_site_checks(request, built, content) -> dict[str, str] | None:
             ),
         ],
         [
+            ("references_sections", lambda: _check_references_sections(built, content)),
             ("implications_page", lambda: _check_implications_page(built, content)),
             ("every_cell", lambda: _check_every_cell(built, content)),
             ("every_record", lambda: _check_every_record(built, content)),
@@ -369,6 +369,8 @@ def _parallel_site_checks(request, built, content) -> dict[str, str] | None:
             ("bibliography", lambda: _check_bibliography(built)),
         ],
         [
+            ("facts_section", lambda: _check_facts_section(built)),
+            ("lean_terms", lambda: _check_lean_terms(built)),
             ("front_page_lists", lambda: _check_front_page_lists(built, content)),
             ("front_page_nav", lambda: _check_front_page_nav(built, content)),
             ("study_diagrams", lambda: _check_study_diagrams(built, content)),
@@ -824,10 +826,12 @@ def _check_references_sections(built, content):
         if kind == "Space":
             idx = 0
             for pid, v in rec.values.items():
-                assert counts[idx] == (1 if record_references(v, ctx) else 0), (rec.id, pid)
+                has_ref = bool(v.references or v.sources) and bool(record_references(v, ctx))
+                assert counts[idx] == (1 if has_ref else 0), (rec.id, pid)
                 idx += 1
             for rid, r in rec.results.items():
-                assert counts[idx] == (1 if record_references(r, ctx) else 0), (rec.id, rid)
+                has_ref = bool(r.references or r.sources) and bool(record_references(r, ctx))
+                assert counts[idx] == (1 if has_ref else 0), (rec.id, rid)
                 idx += 1
         refs = record_references(rec, ctx)
         if not refs:
@@ -915,9 +919,17 @@ _IDENT_TRIGGER = re.compile(r"[a-z][A-Z]|[A-Z][0-9]")
 
 
 @pytest.mark.integration
-def test_no_lean_identifiers_on_reader_pages(built, content):
+def test_no_lean_identifiers_on_reader_pages(built, content, _parallel_site_checks):
     """Reader-facing pages name no Lean declaration and show no code: the site links each item to
     its Lean instead."""
+    _assert_parallel_check(
+        _parallel_site_checks,
+        "no_lean_identifiers",
+        lambda: _check_no_lean_identifiers(built, content),
+    )
+
+
+def _check_no_lean_identifiers(built, content):
     site = built.site
     lean_names = site.lean_decl.non_tbe_names() if hasattr(site.lean_decl, "non_tbe_names") else site.lean_decl
     names = set(lean_names) | set(site.mathlib_decls)
@@ -991,27 +1003,31 @@ def _check_grid_data(built):
     assert len(gdata["props"]) == len(built.site.grid_all_properties)
     assert sum(1 for p in gdata["props"] if p["m"] == 1) == len(built.site.property_order)
     assert len(gdata["spaces"]) == len(built.site.space_order)
-    from topology_by_example.site.jscheck import grid_determined_in_node, grid_suggestions_in_node, node
+    from topology_by_example.site.jscheck import grid_determined_and_suggestions_in_node, node
     if node():
         prop_idx = {p["i"]: i for i, p in enumerate(gdata["props"])}
-        det = grid_determined_in_node(gdata, [
-            [[prop_idx["compact"], True], [prop_idx["t2"], True]],
-            [[prop_idx["t2"], False]],
-        ])
+        det, sugs_all = grid_determined_and_suggestions_in_node(
+            gdata,
+            [
+                [[prop_idx["compact"], True], [prop_idx["t2"], True]],
+                [[prop_idx["t2"], False]],
+            ],
+            [{
+                "state": {
+                    "items": gdata["defaults"]["starter"],
+                    "cols": gdata["defaults"]["cols"],
+                    "pins": [[prop_idx["compact"], True], [prop_idx["t2"], True]],
+                },
+                "limit": 5,
+            }],
+        )
         assert det[0]["contradiction"] is False
         assert det[0]["values"][str(prop_idx["normal"])] == 1
         assert det[0]["values"][str(prop_idx["regular"])] == 1
         assert str(prop_idx["connected"]) not in det[0]["values"]
         assert det[1]["contradiction"] is False
         assert det[1]["values"][str(prop_idx["metrizable"])] == 0
-        sugs = grid_suggestions_in_node(gdata, [{
-            "state": {
-                "items": gdata["defaults"]["starter"],
-                "cols": gdata["defaults"]["cols"],
-                "pins": [[prop_idx["compact"], True], [prop_idx["t2"], True]],
-            },
-            "limit": 5,
-        }])[0]
+        sugs = sugs_all[0]
         assert 3 <= len(sugs) <= 5
         excluded = set(gdata["defaults"]["starter"]) | {int(k) for k in det[0]["values"]}
         assert all(s["idx"] not in excluded and s["reason"] for s in sugs)
