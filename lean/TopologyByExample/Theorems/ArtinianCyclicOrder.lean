@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Order.Hom.Basic
-import Mathlib.Tactic.DeriveFintype
 
 /-!
 # Finite partial orders with cyclic automorphism groups
@@ -31,13 +30,21 @@ inductive ChainCycle (linked : Bool) (n : ℕ) where
   | foot (i : ZMod (n + 3))
   | middle (i : ZMod (n + 3))
   | head (i : ZMod (n + 3))
-  deriving Fintype
 
 namespace ChainCycle
 
 variable {a : Bool} {n : ℕ}
 
 instance : Nonempty (ChainCycle a n) := ⟨foot 0⟩
+
+instance : Finite (ChainCycle a n) := by
+  let tag : ChainCycle a n → Fin 3 × ZMod (n + 3)
+    | foot i => (0, i)
+    | middle i => (1, i)
+    | head i => (2, i)
+  apply Finite.of_injective tag
+  intro x y
+  cases x <;> cases y <;> simp [tag]
 
 /-- The order within chains, together with the optional comparisons between chains. -/
 def rel : ChainCycle a n → ChainCycle a n → Prop
