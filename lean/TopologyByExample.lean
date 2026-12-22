@@ -255,6 +255,7 @@ public import TopologyByExample.Forcing.CreatureQSet.ClassIterate
 public import TopologyByExample.Forcing.CreatureQSet.ClassLimit
 public import TopologyByExample.Forcing.CreatureQSet.Creature
 public import TopologyByExample.Forcing.CreatureQSet.Family
+public import TopologyByExample.Forcing.CreatureQSet.Primitive
 public import TopologyByExample.Forcing.Examples.BucketDGCH
 public import TopologyByExample.Forcing.Examples.CichonCohen
 public import TopologyByExample.Forcing.Examples.CichonInternal
@@ -732,6 +733,12 @@ public import TopologyByExample.Forcing.PartitionPromise.SouslinFree
 public import TopologyByExample.Forcing.PartitionPromise.State
 public import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
 public import TopologyByExample.Forcing.PartitionPromise.Uniformity
+public import TopologyByExample.Forcing.PartitionTight.Arithmetic
+public import TopologyByExample.Forcing.PartitionTight.Closure
+public import TopologyByExample.Forcing.PartitionTight.Join
+public import TopologyByExample.Forcing.PartitionTight.Labels
+public import TopologyByExample.Forcing.PartitionTight.Relations
+public import TopologyByExample.Forcing.PartitionTight.Switch
 public import TopologyByExample.Forcing.PowerCollapse.Collapse
 public import TopologyByExample.Forcing.PowerCollapse.Realised
 public import TopologyByExample.Forcing.PowerCollapse.Sequences
