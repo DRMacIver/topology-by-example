@@ -61,7 +61,7 @@ import sys
 
 from finite_poset_search import (
     PROPERTIES, Order, automorphisms, beat_core, bits, component_invariants, connected_components,
-    covers, evaluate, order_complex, simplicial_core, upper_sets,
+    covers, evaluate, homology as evaluator_homology, order_complex, simplicial_core, upper_sets,
 )
 
 # The 23 coordinates handled by the solver-guided search.
@@ -1035,9 +1035,13 @@ def computed_components(order: Order) -> list[Component]:
         homology = _integral_homology_poset(core, order)
         inv = component_invariants(core, order)
         flags = [bool(t) for _, t in homology]
-        if (_trim([(b, ()) for b in inv.betti]) != _trim([(b, ()) for b, _ in homology])
-                or any(inv.torsion[len(flags):]) or flags != inv.torsion[:len(flags)]):
-            raise AssertionError("integral homology disagrees with the evaluator")
+        # (the two above may both come of one elimination in Rust: the evaluator's own way, by
+        # the diagonal form of each boundary matrix of the complex, must agree as well)
+        for betti, torsion in ((inv.betti, inv.torsion),
+                               evaluator_homology(simplicial_core(order_complex(core, order)))):
+            if (_trim([(b, ()) for b in betti]) != _trim([(b, ()) for b, _ in homology])
+                    or any(torsion[len(flags):]) or flags != list(torsion[:len(flags)])):
+                raise AssertionError("integral homology disagrees with the evaluator")
         group = Group("computed", inv.simply_connected, inv.abelian_fundamental_group,
                       inv.finite_fundamental_group, inv.torsion_free_fundamental_group)
         out.append(Component(homology, group, inv.aspherical, frozenset({"computed"})))

@@ -818,7 +818,7 @@ def space_pages(site: Site, *, content_url_map: Any = None) -> Any:
                 pkey = (id(prof), id(raw) if raw is not None else 0, t1)
                 rids = card_profile_rids.get(pkey)
                 if rids is None and raw is None:
-                    vkey = (tuple(prof.values.values()), t1)
+                    vkey = (tuple(prof.values.items()), t1)
                     rids = card_vals_rids.get(vkey)
                     if rids is not None:
                         card_profile_rids[pkey] = rids

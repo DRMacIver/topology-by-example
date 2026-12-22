@@ -588,6 +588,7 @@ fn scan_segment_bytes(
 
 /// Fast 16-byte SIMD search for `b'>'` starting at the beginning of `bytes`.
 /// Optimized for short HTML tags (2..64 bytes) where avoiding `memchr` call setup pays off.
+#[cfg(any(target_arch = "aarch64", target_arch = "x86_64"))]
 #[inline(always)]
 fn find_gt_fast(bytes: &[u8]) -> Option<usize> {
     let len = bytes.len();
@@ -626,10 +627,6 @@ fn find_gt_fast(bytes: &[u8]) -> Option<usize> {
             pos += 16;
         }
     }
-    #[cfg(not(any(target_arch = "aarch64", target_arch = "x86_64")))]
-    {
-        return memchr::memchr(b'>', bytes);
-    }
     while pos < len {
         if bytes[pos] == b'>' {
             return Some(pos);
@@ -637,6 +634,13 @@ fn find_gt_fast(bytes: &[u8]) -> Option<usize> {
         pos += 1;
     }
     None
+}
+
+/// (The vectors above are part of every machine of those two kinds; others search with `memchr`.)
+#[cfg(not(any(target_arch = "aarch64", target_arch = "x86_64")))]
+#[inline(always)]
+fn find_gt_fast(bytes: &[u8]) -> Option<usize> {
+    memchr::memchr(b'>', bytes)
 }
 
 /// Scan `bytes` from 0 to the first `b'<'` (or `bytes.len()`), simultaneously checking whether
@@ -653,7 +657,9 @@ fn find_gt_fast(bytes: &[u8]) -> Option<usize> {
 /// Returns `(lt_offset, has_trigger)`.
 #[inline(always)]
 fn scan_text_to_lt_triggered(bytes: &[u8]) -> (usize, bool) {
+    #[cfg(any(target_arch = "aarch64", target_arch = "x86_64"))]
     let len = bytes.len();
+    #[cfg_attr(not(any(target_arch = "aarch64", target_arch = "x86_64")), allow(unused_mut))]
     let mut pos = 0usize;
 
     #[cfg(target_arch = "aarch64")]
@@ -774,7 +780,13 @@ fn scan_text_to_lt_triggered(bytes: &[u8]) -> (usize, bool) {
         }
     }
 
-    // Scalar tail (or portable fallback on non-aarch64/x86_64 architectures).
+    scan_text_to_lt_from(bytes, pos)
+}
+
+/// [`scan_text_to_lt_triggered`] a byte at a time from `pos`, before which there is no `<` and
+/// nothing that triggers: what is left after the vectors, and all of it on other machines.
+fn scan_text_to_lt_from(bytes: &[u8], mut pos: usize) -> (usize, bool) {
+    let len = bytes.len();
     let mut prev = if pos > 0 { bytes[pos - 1] } else { 0 };
     while pos < len {
         let b = bytes[pos];
@@ -815,6 +827,8 @@ fn findings_in_main_bytes(
     let len = main.len();
     let seg_min = min_len.min(5);
     let fast_text = all_triggered && !names.is_empty();
+    // whether text ends where a skipped block, or several, began
+    let mut joins = false;
 
     while pos < len {
         let seg_start = pos;
@@ -885,26 +899,11 @@ fn findings_in_main_bytes(
                     }
                     pos += skip_len;
                     let rest = &main[pos..];
-                    let ends_word = match seg.last().copied() {
-                        None => false,
-                        Some(b) if b < 128 => is_ascii_word_byte(b),
-                        Some(_) => std::str::from_utf8(seg)
-                            .map_err(|e| format!("{path}: {e}"))?
-                            .chars()
-                            .next_back()
-                            .is_some_and(word_char),
-                    };
-                    if ends_word {
-                        let starts_word = match rest.first().copied() {
-                            None => false,
-                            Some(b) if b < 128 => is_ascii_word_byte(b),
-                            Some(_) => std::str::from_utf8(rest)
-                                .map_err(|e| format!("{path}: {e}"))?
-                                .chars()
-                                .next()
-                                .is_some_and(word_char),
-                        };
-                        if starts_word {
+                    // (the text on its two sides may make one word, or one symbol)
+                    joins = seg.last().map_or(joins, |b| !b.is_ascii_whitespace());
+                    if joins {
+                        let starts_text = rest.first().is_some_and(|b| *b != b'<' && !b.is_ascii_whitespace());
+                        if starts_text {
                             let main_s = std::str::from_utf8(main).map_err(|e| format!("{path}: {e}"))?;
                             let after_s = std::str::from_utf8(after).map_err(|e| format!("{path}: {e}"))?;
                             return Ok(findings_slow(
@@ -919,6 +918,7 @@ fn findings_in_main_bytes(
                 }
             }
         }
+        joins = false;
         match find_gt_fast(&rb[1..]) {
             Some(j) if j > 0 => {
                 pos += j + 2;
@@ -1783,6 +1783,109 @@ mod tests {
         assert!(findings(&page("Counterexamples.Bar"), &names).unwrap().rule.is_some());
         assert!(findings(&page("Counterexamples. In"), &names).unwrap().rule.is_none());
         assert!(findings(&page("a ×ₗ b"), &names).unwrap().rule.is_some());
+    }
+
+    /// The scan by vectors finds what the definitions say, and what the scan a byte at a time
+    /// finds: at every length about the width of a vector, from every alignment, with the pairs
+    /// that trigger across the vectors' edges.
+    #[test]
+    fn vectors_agree_with_bytes() {
+        const PIECES: &[&[u8]] = &[
+            b" ", b"  ", b"a", b"z", b"A", b"Z", b"0", b"9", b"aA", b"zZ", b"A0", b"Z9", b"0A", b"Aa", b".", b"&",
+            b"<", b">", b"`", b"{", b"@", b"[", b"/", b":", b"plain words ", b"Capital ", b"\x82", b"\x97",
+            b"\x82\x97", b"\x97\x82", b"\xff", b"\x80", b"\xe1", b"\xc1", b"\xb0",
+            "×ₗ".as_bytes(), "×".as_bytes(), "δ".as_bytes(), "Č".as_bytes(), "𝒜".as_bytes(), "–".as_bytes(),
+        ];
+        let mut state = 0x1234_5678_9abc_def1u64;
+        let mut next = |n: usize| {
+            state ^= state << 13;
+            state ^= state >> 7;
+            state ^= state << 17;
+            (state % n as u64) as usize
+        };
+        let (mut hits, mut late) = (0, 0);
+        for _ in 0..60_000 {
+            // (mostly a single thing that matters, somewhere in quiet text)
+            let mut buf: Vec<u8> = Vec::new();
+            let start = next(17);
+            let quiet = next(4) > 0;
+            let want = start + next(70);
+            while buf.len() < want {
+                if quiet && next(12) > 0 {
+                    buf.push([b' ', b'b', 0xc3, 0x82, b'-'][next(5)]);
+                } else {
+                    buf.extend_from_slice(PIECES[next(PIECES.len())]);
+                }
+            }
+            buf.truncate(want);
+            let bytes = &buf[start.min(want)..];
+            assert_eq!(find_gt_fast(bytes), bytes.iter().position(|&b| b == b'>'), "{bytes:x?}");
+            let lt = bytes.iter().position(|&b| b == b'<').unwrap_or(bytes.len());
+            let text = &bytes[..lt];
+            let triggers = text.iter().any(|b| matches!(b, b'&' | b'.'))
+                || text.windows(2).any(|w| {
+                    matches!(w, [0x82, 0x97] | [b'a'..=b'z', b'A'..=b'Z'] | [b'A'..=b'Z', b'0'..=b'9'])
+                });
+            assert_eq!(scan_text_to_lt_triggered(bytes), (lt, triggers), "{bytes:x?}");
+            assert_eq!(scan_text_to_lt_from(bytes, 0), (lt, triggers), "{bytes:x?}");
+            hits += usize::from(triggers);
+            late += usize::from(lt >= 16 && !triggers);
+        }
+        assert!(hits > 10_000 && late > 5_000, "{hits} {late}");
+    }
+
+    /// On random pages the scan of the bytes tells what reading the whole text first tells.
+    #[test]
+    fn scan_agrees_with_the_whole_text() {
+        const PIECES: &[&str] = &[
+            " ", "a", "word ", "Compact ", "isOpen", "is", "Open", "Foo.bar", "Foo", ".", "bar", "T0Space", "T0",
+            "IsGδ", "δ", "Is", "×ₗ", "×", "ₗ", "–", "𝒜", "Č", "&amp;", "&lt;", "&#79;pen", "is&#79;pen", "&",
+            "<p>", "</p>", "<b>", "<a href=\"isOpen.html\">", "</a>", "<code>", "</code>", "<", ">", "<>", "< ",
+            "<span class=\"x\">", "<script>isOpen</script>", "<script>", "<noscript>Foo.bar</noscript>",
+            "<section class=\"references\">T0Space</section>", "<div class=\"proof-refs\">IsGδ</div>",
+            "TopologyByExample.X", "Counterexamples.X", "Counterexamples.", "'", "_", "0", "A", "αBeta",
+        ];
+        let sets: Vec<FxHashSet<String>> = [
+            &["isOpen", "Foo.bar", "T0Space", "IsGδ"][..],
+            &["isOpen", "αBeta", "word"],
+            &["isOpen", "is.Open", "a×B"],
+        ]
+        .iter()
+        .map(|v| v.iter().map(|s| s.to_string()).collect())
+        .collect();
+        let mut state = 0xfeed_beef_cafe_1235u64;
+        let mut next = |n: usize| {
+            state ^= state << 13;
+            state ^= state >> 7;
+            state ^= state << 17;
+            (state % n as u64) as usize
+        };
+        let (mut named, mut ruled) = (0, 0);
+        for round in 0..40_000 {
+            let names = &sets[round % sets.len()];
+            let pieces: Vec<&str> = (0..1 + next(14)).map(|_| PIECES[next(PIECES.len())]).collect();
+            let main = pieces.concat();
+            let html = page(&main);
+            let got = findings(&html, names).unwrap();
+            let text = reader_text(&html).unwrap();
+            let mut want: Vec<String> = text
+                .split(|c| !word_char(c))
+                .map(|w| w.trim_matches('.'))
+                .filter(|w| names.contains(*w))
+                .map(str::to_string)
+                .collect();
+            want.sort();
+            want.dedup();
+            assert_eq!(got.names, want, "{main:?}");
+            assert_eq!(got.rule, rule(&text), "{main:?}");
+            // (a `<` on its own makes a tag of all up to the next `>`, a `<code>` too)
+            if !pieces.iter().any(|p| matches!(*p, "<" | "< ")) {
+                assert_eq!(got.code, main.contains("<code>"), "{main:?}");
+            }
+            named += usize::from(!want.is_empty());
+            ruled += usize::from(got.rule.is_some());
+        }
+        assert!(named > 5_000 && ruled > 2_000, "{named} {ruled}");
     }
 
     #[test]
