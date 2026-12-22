@@ -680,6 +680,7 @@ public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitCycle
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitDiagonal
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitDoubles
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitExtensions
+public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitFrameProduct
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitLeaves
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitMaps
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitMarkers
@@ -1404,10 +1405,15 @@ public import TopologyByExample.Theorems.ArtinianAlgebraFixed
 public import TopologyByExample.Theorems.ArtinianAlgebraRetraction
 public import TopologyByExample.Theorems.ArtinianAttachment
 public import TopologyByExample.Theorems.ArtinianAttachmentActions
+public import TopologyByExample.Theorems.ArtinianAttachmentAgreement
 public import TopologyByExample.Theorems.ArtinianAttachmentCovers
 public import TopologyByExample.Theorems.ArtinianAttachmentCuts
 public import TopologyByExample.Theorems.ArtinianAttachmentDimension
+public import TopologyByExample.Theorems.ArtinianAttachmentFixed
+public import TopologyByExample.Theorems.ArtinianAttachmentMarks
 public import TopologyByExample.Theorems.ArtinianAttachmentModels
+public import TopologyByExample.Theorems.ArtinianAttachmentPointed
+public import TopologyByExample.Theorems.ArtinianAttachmentProduct
 public import TopologyByExample.Theorems.ArtinianAttachmentSeparation
 public import TopologyByExample.Theorems.ArtinianChains
 public import TopologyByExample.Theorems.ArtinianCompactControl
@@ -1441,6 +1447,8 @@ public import TopologyByExample.Theorems.ArtinianFiniteUnitDoor
 public import TopologyByExample.Theorems.ArtinianFiniteUnitFibreActions
 public import TopologyByExample.Theorems.ArtinianFiniteUnitFibreGroups
 public import TopologyByExample.Theorems.ArtinianFiniteUnitFibreTorsion
+public import TopologyByExample.Theorems.ArtinianFiniteUnitFrame
+public import TopologyByExample.Theorems.ArtinianFiniteUnitFrameModels
 public import TopologyByExample.Theorems.ArtinianFiniteUnitMovingCut
 public import TopologyByExample.Theorems.ArtinianFiniteness
 public import TopologyByExample.Theorems.ArtinianHSpace
@@ -1476,6 +1484,11 @@ public import TopologyByExample.Theorems.ArtinianMarkedMore
 public import TopologyByExample.Theorems.ArtinianMarkedMoreClosed
 public import TopologyByExample.Theorems.ArtinianMarkedMoreEnds
 public import TopologyByExample.Theorems.ArtinianMarkedMoreModels
+public import TopologyByExample.Theorems.ArtinianMarkedSparse
+public import TopologyByExample.Theorems.ArtinianMarkedSparseDouble
+public import TopologyByExample.Theorems.ArtinianMarkedSparseModels
+public import TopologyByExample.Theorems.ArtinianMarkedSparseOrbit
+public import TopologyByExample.Theorems.ArtinianMarkedSparseSize
 public import TopologyByExample.Theorems.ArtinianModel
 public import TopologyByExample.Theorems.ArtinianModelHomology
 public import TopologyByExample.Theorems.ArtinianModelPi

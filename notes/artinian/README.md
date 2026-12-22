@@ -191,9 +191,10 @@ and retains singleton fibres at an isolated point and a closed point
 according to the bits $A,B$. When there is a cut point both bits are
 required. The other fibres have size given by the cardinal cell $K$,
 using four for the finite cell. The [calculation](marked.py) fixes the
-quotient, applies the conclusions of the construction, then accepts an
-output only if it has a completion and blocking that completion makes
-the constraints unsatisfiable.
+quotient and applies the conclusions of the construction. When unit
+propagation determines all 312 signs, the construction gives existence
+and the forced signs give uniqueness. Otherwise the calculation tests for
+a completion and checks that blocking it makes the constraints unsatisfiable.
 
 The [additional choices](marked_more.py) use the same test. In
 [`strict(X,K,A,B)`](../../content/theorems/strict-marked-indiscrete-fibres.md)
@@ -237,6 +238,18 @@ we check [connectedness](../../content/theorems/connected-no-clopen-singleton.md
 or identify a [nontrivial connected factor](../../content/theorems/product-no-clopen-singleton.md)
 in a product. Both the infinite ordinal chains and the spaces
 beginning with the long initial chains below qualify.
+
+For an infinite quotient with finite homeomorphism group we can also
+use [finitely many exceptional fibres](marked_sparse.py), without
+changing the cardinality or the finiteness of the group. In
+[`sparse(X,n,a,b,d)`](../../content/theorems/sparse-marked-indiscrete-fibres.md)
+the choices of $n,a,b$ are as in `bounded`. For $d=1$ a unique singleton
+in one orbit forces a fixed point. For $d=0$ we require $b\ne 1$ and a
+fixed-point-free homeomorphism on $X$. Two further orbits ensure
+nontrivial point stabilizers. Over a rigid quotient
+[`double(X,g,b)`](../../content/theorems/single-doubleton-indiscrete-fibres.md)
+doubles just the generic point if $g=1$, the focal point if $b=1$ or
+a point neither isolated nor closed if both bits are zero.
 
 ## Products with longer initial chains
 
