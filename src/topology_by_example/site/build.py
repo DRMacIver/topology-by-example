@@ -1141,7 +1141,7 @@ class Site:
                   "_theorem_impossible_index", "_example_table", "_space_examples_index", "_axiom_derived_values",
                   "_expr_text_cache", "_lean_lookup_cache", "_lean_lookup_pa_cache", "_lean_prefix_cache", "_lean_resolvers", "_witnessed_li_cache",
                   "_native_lean_proofs", "_native_highlighter", "_cleanup", "_view_renderer", "_live", "_memos", "_lean_decl_hrefs",
-                  "_view_strings", "_view_strings_sent", "_view_macros", "_view_legends", "_view_held", "_cell_table",
+                  "_view_strings", "_view_strings_sent", "_col_space_ids", "_view_macros", "_view_legends", "_view_held", "_cell_table",
                   "_proofs_aside", "_conditional_proofs", "_links_aside", "_links_thread"):
             state.pop(k, None)
         return state
@@ -5000,31 +5000,44 @@ class Site:
             self.__dict__["_lean_decl_hrefs"] = held
         return held
 
+    _LEAN_DOC_BIB_RE = re.compile(r"\[([^\]\[]+)\]\[[\w-]+\]")
+    _LEAN_DOC_TOP_H1_RE = re.compile(r"^\s*#\s+.+\n?")
+    _LEAN_DOC_H1_RE = re.compile(r"<(/?)h1>")
+    _LEAN_DOC_H12_RE = re.compile(r"<(/?)h[12]>")
+    _LEAN_DOC_H36_RE = re.compile(r"<(/?)h[3-6]>")
+    _LEAN_DOC_IDENT_RE = re.compile(r"[^\s()\[\]{}:,]+")
+    _LEAN_DOC_CODE_RE = re.compile(r"<code>([^<]*)</code>")
+
     def lean_doc(self, text: str, root: str, namespace: str = "", opens: tuple[str, ...] = (), top: bool = False) -> Markup:
         """A Lean docstring as prose: Markdown, mathematics typeset, identifiers in code linked.
         For a module's first docstring (``top``), its title heading is dropped (it is the page's
         title); in later module docstrings, headings become section headings."""
-        text = re.sub(r"\[([^\]\[]+)\]\[[\w-]+\]", r"\1", text)  # [text][bibkey]: no bibliography here
-        if top:
-            text = re.sub(r"^\s*#\s+.+\n?", "", text, count=1)
+        if "][" in text:
+            text = self._LEAN_DOC_BIB_RE.sub(r"\1", text)  # [text][bibkey]: no bibliography here
+        if top and "#" in text:
+            text = self._LEAN_DOC_TOP_H1_RE.sub("", text, count=1)
         html = str(self.renderer.markdown(text, f"Lean docstring ({namespace or 'root'})"))
-        if top:
-            html = re.sub(r"<(/?)h1>", r"<\1h2>", html)
-        else:
-            html = re.sub(r"<(/?)h[12]>", r"<\1h2>", html)
-            html = re.sub(r"<(/?)h[3-6]>", r"<\1h3>", html)
+        if "<h" in html:
+            if top:
+                html = self._LEAN_DOC_H1_RE.sub(r"<\1h2>", html)
+            else:
+                html = self._LEAN_DOC_H12_RE.sub(r"<\1h2>", html)
+                html = self._LEAN_DOC_H36_RE.sub(r"<\1h3>", html)
+        if "<code>" not in html:
+            return Markup(html)
         resolve = self.lean_resolver(root)
+        ident_fullmatch = self._LEAN_DOC_IDENT_RE.fullmatch
 
         def link(m: re.Match) -> str:
             inner = m.group(1)
-            ident = html_unescape(inner)
-            if re.fullmatch(r"[^\s()\[\]{}:,]+", ident):
+            ident = html_unescape(inner) if "&" in inner else inner
+            if ident_fullmatch(ident):
                 href = resolve(ident, namespace, opens)
                 if href:
                     return f'<a href="{escape(href)}"><code>{inner}</code></a>'
             return m.group(0)
 
-        return Markup(re.sub(r"<code>([^<]*)</code>", link, html))
+        return Markup(self._LEAN_DOC_CODE_RE.sub(link, html))
 
     def lean_doc_plain(self, text: str) -> str:
         """A one-line Lean docstring fragment (a module title) as plain text, for the ``<title>``

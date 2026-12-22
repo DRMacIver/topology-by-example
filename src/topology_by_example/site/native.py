@@ -993,6 +993,7 @@ def property_pages(site: Site, *, content_url_map: Any = None) -> Any:
 
     draft_by_status = {st: str(site_draft(st)) for st in ("lean", "proved", "claimed", "expected")}
     axiom_str_cache: dict[str, str] = {}
+    plain_inline_match = site.renderer._PLAIN_INLINE.match
 
     def _thm_item_ids(ts_list: list[Any]) -> list[int]:
         out_ids: list[int] = []
@@ -1016,10 +1017,23 @@ def property_pages(site: Site, *, content_url_map: Any = None) -> Any:
                 if dr is None:
                     dr = draft_by_status[st] = str(site_draft(st))
                 idx = theorem_item_idx[tid] = len(theorem_items)
-                theorem_items.append(
-                    f'<li data-filter="{_fast_esc(site_filter_text("theorem", tid))}">'
-                    f'{site_link("theorem", tid, root)} {dr}{axioms}</li>\n'
-                )
+                tname = t.name
+                if (
+                    tname
+                    and "'" not in tname
+                    and "  " not in tname
+                    and not tname.endswith(" ")
+                    and plain_inline_match(tname) is not None
+                ):
+                    theorem_items.append(
+                        f'<li data-filter="{tname}">'
+                        f'<a href="../theorems/{tid}.html">{tname}</a> {dr}{axioms}</li>\n'
+                    )
+                else:
+                    theorem_items.append(
+                        f'<li data-filter="{_fast_esc(site_filter_text("theorem", tid))}">'
+                        f'{site_link("theorem", tid, root)} {dr}{axioms}</li>\n'
+                    )
             append(idx)
         return out_ids
 
@@ -1041,8 +1055,9 @@ def property_pages(site: Site, *, content_url_map: Any = None) -> Any:
 
         def by_property(xs: list[Any], prefix: str) -> None:
             if len(xs) > LIST_SECTIONS_MIN:
+                ep = _fast_esc(prefix)
                 for key, label, group in site.theorems_by_property_group(xs, root):
-                    add_section(f"{html_escape(prefix)}-{html_escape(key)}-{h}", hy, html_escape(label), len(group))
+                    add_section(f"{ep}-{_fast_esc(key)}-{h}", hy, _fast_esc(label), len(group))
                     add_items(group)
                     pieces.append("</section>\n")
             else:
@@ -1055,7 +1070,7 @@ def property_pages(site: Site, *, content_url_map: Any = None) -> Any:
             if len(imps) > LIST_SECTIONS_MIN:
                 for p_id, group in site.implications_by_conclusion(imps):
                     add_section(
-                        f"tg-imp-{html_escape(p_id or 'none')}-{h}",
+                        f"tg-imp-{_fast_esc(p_id or 'none')}-{h}",
                         hy,
                         site_link("property", p_id, root) if p_id else "Combinations that never occur",
                         len(group),
@@ -1067,7 +1082,7 @@ def property_pages(site: Site, *, content_url_map: Any = None) -> Any:
             pieces.append("</section>\n")
         for oid, ots in site.theorems_by_operator(ts):
             if ots:
-                add_section(f"tg-op-{html_escape(oid)}-{h}", hx, f'Constructions: {site_link("operator", oid, root)}', len(ots))
+                add_section(f"tg-op-{_fast_esc(oid)}-{h}", hx, f'Constructions: {site_link("operator", oid, root)}', len(ots))
                 by_property(ots, f"tg-op-{oid}")
                 pieces.append("</section>\n")
         cts = [t for t in ts if t.kind == "characterisation"]
