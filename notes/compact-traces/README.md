@@ -25,8 +25,10 @@ The two examples illustrate different obstructions.
   Even so, an open ω-cover has no groupable subcover. The P-ideal
   dichotomy would give [σ-compactness](../../content/theorems/compact-traces-analytic-dichotomy.md)
   here. In fact [stationary escape rules out the dichotomy](../../content/theorems/stationary-escape-dichotomy.md)
-  before any assumption about 𝔡. The [Cohen-model argument](cohen.md)
-  for the extra hypothesis is informal.
+  before any assumption about 𝔡. The [Cohen-model certificate](cohen.md)
+  gives the [finite observation hypothesis](../../content/theorems/cohen-finite-tests.md)
+  together with cov(ℳ) > ℵ₁. It supplies the assumptions for the
+  [single-selection example at ℵ₁](../../content/theorems/stationary-escape-k-rothberger.md).
 
 Requiring each compact set to be caught at all sufficiently late rounds
 makes a difference. This [gives groupability](../../content/theorems/eventual-compact-groupable.md)
