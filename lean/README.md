@@ -2450,6 +2450,13 @@ It also proves selectivity on ℤ by passage to a half-line.
 analytic/coanalytic partition theorem for free selective ultrafilters on
 the actual Cantor-product space of infinite subsets.
 
+`Theorems/ParameterizedHL.lean` proves [parametrised Halpern–Läuchli for
+finite products](../notes/halpern-lauchli/README.md). Every infinite subset
+of the chosen levels contains infinitely many monochromatic levels with
+its own initial segment as parameter, all of one fixed colour.
+`ParameterizedHL/Grid` and `Limits` give simultaneous decisions on products
+of cylinders. `Ranks` and `Fusion` prove recurrence and perfectness.
+
 `Theorems/RealIntervalOperations.lean`, `RealSubspaceEmbeddings.lean`,
 `ReciprocalMetricExamples.lean`, `HarmonicSequenceIllustrations.lean`,
 `BoundedMetricExamples.lean` and `CompressedMetricExamples.lean` complete
