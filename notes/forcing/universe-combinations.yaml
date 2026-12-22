@@ -47,6 +47,8 @@ realised:
 - {cell: '5', row: power, souslin: true, by: [Hechler], lean: realised_hechler_power}
 - {cell: '5', row: plain, souslin: true, by: [Hechler], lean: realised_hechler}
 - {cell: '5', row: plain, souslin: false, by: [Hechler and coherent tree], lean: realised_hechler_noTree}
+- {cell: '5', row: qset, souslin: true, by: [Hechler and avoiding posets], lean: realised_hechler_qset_tree}
+- {cell: '5', row: qset, souslin: false, by: ['Hechler, avoiding posets and Souslin trees'], lean: realised_hechler_qset_noTree}
 - {cell: '6', row: power, souslin: true, by: [9e], lean: realised_random_bounding_power}
 - {cell: '6', row: plain, souslin: true, by: [9d], lean: realised_random_bounding}
 - {cell: '6', row: power, souslin: false, by: [random over MA], lean: realised_random_martin_power}

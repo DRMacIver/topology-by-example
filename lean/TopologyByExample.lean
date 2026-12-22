@@ -255,6 +255,14 @@ public import TopologyByExample.Forcing.HechlerIteration.Poset
 public import TopologyByExample.Forcing.HechlerIteration.Preserve
 public import TopologyByExample.Forcing.HechlerIteration.Reals
 public import TopologyByExample.Forcing.HechlerIteration.Step
+public import TopologyByExample.Forcing.HechlerQSet.Book
+public import TopologyByExample.Forcing.HechlerQSet.Model
+public import TopologyByExample.Forcing.HechlerQSet.Poset
+public import TopologyByExample.Forcing.HechlerQSet.Preserve
+public import TopologyByExample.Forcing.HechlerQSet.Realised
+public import TopologyByExample.Forcing.HechlerQSet.Separate
+public import TopologyByExample.Forcing.HechlerQSet.Slim
+public import TopologyByExample.Forcing.HechlerQSet.Step
 public import TopologyByExample.Forcing.HechlerSouslin.Admissible
 public import TopologyByExample.Forcing.HechlerSouslin.Antichain
 public import TopologyByExample.Forcing.HechlerSouslin.Book

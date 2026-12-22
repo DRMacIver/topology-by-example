@@ -6,10 +6,10 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 39 of the 101 occur, and Lean proves this for 38 of them.** The other one is CH with
+**At least 41 of the 101 occur, and Lean proves this for 40 of them.** The other one is CH with
 Souslin's hypothesis, due to Jensen.
 Five more published models are placed only up to a short list of possibilities, and they add at least four
-further combinations. So **at least 43 occur, and 39 of them are identified**. What is left mostly
+further combinations. So **at least 45 occur, and 41 of them are identified**. What is left mostly
 involves Souslin's hypothesis without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
 
 Nine of the library models were added for this note. Models 9a to 9e add
@@ -54,7 +54,7 @@ An entry names a model. A dash marks an assignment not settled here.
 | 2B | > | > | > | 1 | > | Borel | Mathias | – | Mathias | – | – | – |
 | 3 | > | 1 | > | > | > | | FS | – | FS, tree | – | – | – |
 | 4 | > | 1 | > | 1 | > | | d | d | e | e | e | e |
-| 5 | 1 | > | > | > | > | | Hechler | – | Hechler | Hechler, coherent tree | – | – |
+| 5 | 1 | > | > | > | > | | Hechler | – | Hechler | Hechler, coherent tree | avoiding | avoiding, trees |
 | 6 | 1 | > | > | 1 | > | not Borel | 9e | r/MA | 9d | r/MA | – | – |
 | 6B | 1 | > | > | 1 | > | Borel | 11a | – | 11 | – | – | – |
 | 7 | 1 | 1 | > | > | > | | A1 | – | A | narrow, trees | narrow/$Q$ | narrow/$Q$, trees |
@@ -69,7 +69,7 @@ An entry names a model. A dash marks an assignment not settled here.
 Here r/MA means many random reals over a model of Martin's axiom, FS is the Fischer–Steprāns model, and
 *tree* and *short* refer to the constructions below. The letters b to f each mark a
 model which realises **at least one** of the places with that letter. They are not
-counted among the 39.
+counted among the 41.
 
 * **b** is the [Judah–Shelah model](https://shelah.logic.at/files/95365/336.pdf), with a
   $Q$-set, the Sacks property and, by the [earlier note](topological-extremes.md), a Souslin
@@ -436,6 +436,22 @@ $x\ge x_0$ settles all of them: either $x$ is in the subset, or no extension of 
   $q\le r$ and $y\ge x$, and let $u$ be the stem of $q$. Then $y\in W_u$, contradicting the choice of $x$. So $x$ lies in every
   $W_t$, and finitely many trees with the stems needed at level $n$ can be joined.
 
+### A Hechler real which avoids some branches
+
+This is a variant of a poset of Dow, used by [Brendle](https://cambridge.org/core/journals/canadian-mathematical-bulletin/article/dows-principle-and-qsets/E71FF3E112AD4F4A77557CB3CA35BF94)
+to obtain $Q$-sets. Let $A\subseteq X\subseteq2^\omega$, and code finite binary sequences by numbers. Let $b_x$ be the set of
+codes of initial segments of $x$. Call $c\subseteq\omega$ *small* if every infinite subset of $c$ meets some $b_x$
+with $x\in A$ in an infinite set. A condition is a pair $(s,f)$, where $s$ is a finite sequence of numbers and $f$ assigns a
+small set to each finite sequence. An extension of $s$ must choose each next value outside the set assigned to the sequence so far. The set of values of
+the generic sequence has finite intersection with $b_x$ for $x\in A$ and infinite intersection with $b_x$ for $x\in X\setminus A$. So $X\setminus A$ becomes a relative
+$G_\delta$. When $A$ is empty this is Hechler forcing.
+
+Conditions with the same first coordinate are compatible, and the argument for Hechler forcing shows that these posets preserve sets $a_\xi$
+of which all late ones split any given infinite set. Iterate them with Hechler forcing over GCH, with finite supports, until each subset of one set $X$ of
+size $\aleph_1$ has been treated. This gives **cell 5, $Q$ T**. A Souslin tree has countable traces, so stages which force with Souslin
+trees also preserve the sets $a_\xi$, and adding them gives **cell 5, $Q$ S**. Both are
+[proved in Lean](../../lean/TopologyByExample/Forcing/HechlerQSet/Realised.lean).
+
 ### Lowering the power of $\aleph_1$
 
 Suppose that $\mathfrak c=\aleph_2<2^{\aleph_1}$. Force with the partial functions of size at most $\aleph_1$ from $\omega_2$ to the power
@@ -446,8 +462,8 @@ Souslin tree. This is [proved in Lean](../../lean/TopologyByExample/Forcing/Powe
 
 ## What remains
 
-Of the 62 assignments not identified, 40 have Souslin's hypothesis and 22 a Souslin tree. By row, 19 are power,
-15 plain and 28 $Q$. Cell 2 is the only one with no model at all.
+Of the 60 assignments not identified, 39 have Souslin's hypothesis and 21 a Souslin tree. By row, 19 are power,
+15 plain and 26 $Q$. Cell 2 is the only one with no model at all.
 
 I found no new implication, so 101 may still be too large. These steps seem most useful.
 
