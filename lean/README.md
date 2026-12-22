@@ -239,6 +239,29 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianFiniteUnitBranchMasks`, `ArtinianFiniteUnitBranchProduct` and
   `ArtinianFiniteUnitBranchModels` vary the isolated fibres and attach
   unbounded chains at moving closed points.
+  `ArtinianComponentOrdinals`, `ArtinianOrdinalSymmetry`,
+  `ArtinianEqualComponents` and `ArtinianForestCovers` identify components
+  with lower ordinals in the completely normal extremally disconnected
+  case and restrict their cofinalities and symmetries.
+  `ArtinianOrdinalCopies` and `ArtinianSumBlocks` realise sums of
+  different ordinal types with prescribed multiplicities.
+  `ArtinianFreePoles`, `ArtinianFreePoleBody`, `ArtinianFreePoleArms`
+  and `ArtinianFreePoleModels` exchange two infinite branches over
+  a finite rigid space. `Slices/FiniteT0/ArtinianFreePoleSource`
+  gives the finite inputs.
+  `ArtinianEraseClosed`, `ArtinianEraseLarge` and `ArtinianEraseTwins`
+  remove closed marks while controlling cuts and pseudonormality.
+  `ArtinianFiniteUnitPoint`, `ArtinianFiniteUnitEndpoints` and
+  `ArtinianFiniteUnitEndpointModels` keep one closed point.
+  `ArtinianFiniteUnitMiddleFixed`, `ArtinianFiniteUnitGrowing` and
+  `ArtinianFiniteUnitMiddleLarge` retain one point that is neither
+  isolated nor closed.
+  `ArtinianMarkedTails`, `ArtinianMarkedTailTag`, `ArtinianMarkedTailSites`,
+  `ArtinianMarkedTailActions`, `ArtinianMarkedTailCovers`,
+  `ArtinianMarkedTailDimension`, `ArtinianMarkedTailSeparation`,
+  `ArtinianMarkedTailMotion` and `ArtinianMarkedTailModels` attach
+  upper chains to selected closed points. `Slices/FiniteT0/ArtinianMarkedRetained`
+  also treats the choices used for exact Euler cancellation.
   `ArtinianFiniteUnitCuts`, `ArtinianFiniteUnitDoor` and `ArtinianFiniteUnitAlmost`
   restrict cut points and the symmetries of door and almost discrete spaces.
   `ArtinianFiniteUnitMovingCut` shows when commutativity forces a fixed
