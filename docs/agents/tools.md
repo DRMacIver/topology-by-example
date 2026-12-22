@@ -77,7 +77,9 @@ Use `python -m topology_by_example.rows` (or the Python API `topology_by_example
 for **all** unresolved-row counts, per-property marginals, pairwise property-assignment breakdowns,
 boolean slicing (`--where`), split ranking, minimal unwitnessed gaps, candidate implications,
 SAT-simplifying pockets (`pockets`), what-if checks (`check`), axiom impact (`axioms`), frontier
-analysis (`neighbors`, `witness-targets`, `generators`), and ad-hoc SAT projection / projected
+analysis (`neighbors`, `witness-targets`, `generators`), timeout-bounded parallel Rust witness
+discovery (`discover`, with optional `--axioms` and `--apply`), near-miss Lean obligation ranking
+(`near-misses`), instant recipe evaluation (`eval`), and ad-hoc SAT projection / projected
 `#SAT` counting. It is backed by the Rust crate `rust/tbe-rows/` (compiled via `maturin`/PyO3 into
 `topology_by_example._query`) with an automatically invalidated binary cache under
 `work/rows-index/snapshot.bin`, and tracks the exact 6-way resolution partition (`zfc_witness`,

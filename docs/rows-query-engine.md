@@ -104,7 +104,13 @@ uv run python -m topology_by_example.rows neighbors non-hausdorff-domain-theory 
 uv run python -m topology_by_example.rows witness-targets other-properties --diff --top 10
 uv run python -m topology_by_example.rows generators weak-separation --status cond_witness_only --diff
 
-# 6. Ad-hoc property sets (Rust SAT projection or exact projected #SAT count)
+# 6. Unified timeout-bounded Rust witness discovery, near-miss ranking, and recipe evaluation
+uv run python -m topology_by_example.rows discover --all --rounds 2 --timeout-ms 5000 [--apply]
+uv run python -m topology_by_example.rows discover other-properties --status cond_refuted_only --axioms binary-souslin-tree --apply
+uv run python -m topology_by_example.rows near-misses --all --max-unknown 2 --timeout-ms 5000 --top 30
+uv run python -m topology_by_example.rows eval other-properties "product(circle-two-origins, compact-uncountable-star)"
+
+# 7. Ad-hoc property sets (Rust SAT projection or exact projected #SAT count)
 uv run python -m topology_by_example.rows project --properties t0,t1,t2,regular,normal,compact,connected
 uv run python -m topology_by_example.rows project --properties t0,t1,t2,compact,connected,metrizable --count-only
 ```
@@ -120,6 +126,9 @@ uv run python -m topology_by_example.rows project --properties t0,t1,t2,compact,
 - `neighbors <study>`: Hamming-distance histogram to witnesses plus aggregated single-property flips (`F->T` / `T->F`) with concrete witness recipes.
 - `witness-targets <study>`: ranks unresolved rows by how many minimal unwitnessed gaps a single space realizing that row closes (with greedy cover by default; `--no-cover` for raw ranking).
 - `generators <study>`: bitwise `AND` (product-like, default) or `OR` irreducibility and greedy unlock cover relative to a base witness pool (`--base-status zfc_witness`).
+- `discover [<study> | --all]`: `rayon`-parallel, strictly timeout-bounded (`--timeout-ms`, default 5000) Rust witness discovery across all eligible named spaces, existing study witnesses, Lean unary operators (with depth-1 seed expansion), prioritized binary operators, and goal-directed backward search. Pass `--axioms a1,a2` to discover conditional witnesses (e.g. targeting `--status cond_refuted_only` to establish independence), and `--apply` to verify every hit via `sparse_studies` and write valid witnesses to `witnesses.json` (or `conditional_recipes` when `--axioms` is set).
+- `near-misses [<study> | --all]`: timeout-bounded (`--timeout-ms`, default 5000) Rust scan for 0-contradiction partial matches (`--max-unknown`, `--include-constructions`), aggregated by `(recipe, minimal_missing_facts, requires)` to rank single Lean lemmas by how many unresolved rows they unlock.
+- `eval <study> <recipe>`: evaluates any construction recipe in Rust (~50 µs), reports study status/unknowns/ambient failures, and shows Hamming distance and exact property flips to the nearest row in the selected target set.
 
 ### Filter DSL (`--where` / `rowset.where(...)`)
 
@@ -177,7 +186,14 @@ eng.pockets_all(exclude_open_problems=True, top=25)
 eng.study("compact-hausdorff").axioms()
 eng.check_all("completely-normal & ~hereditarily-paracompact")
 
-# 6. Ad-hoc property set via Rust SAT / #SAT
+# 6. Unified timeout-bounded Rust discovery, near-misses, and recipe eval
+from topology_by_example.rows import open_query_engine
+qe = open_query_engine()
+hits = sub.discover(qe, rounds=2, timeout_ms=5000)
+obligs = sub.near_misses(qe, max_unknown=2, timeout_ms=5000)
+check = eng.study("other-properties").eval_recipe(qe, "product(real-line, circle)")
+
+# 7. Ad-hoc property set via Rust SAT / #SAT
 custom = eng.project(["t0", "t1", "t2", "compact", "connected"], ambient=["t0"])
 exact = eng.count_projected(["t0", "t1", "t2", "compact", "connected"])
 ```

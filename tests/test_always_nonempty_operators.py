@@ -9,7 +9,7 @@ from topology_by_example.content import CONDITION_TRANSFERS, established_conditi
 # `Nonempty` instance: the added point of `CofinitePoint` and `ClosedExtension`, the poles of
 # `TwoPoleExtension`, and `OrdinalSumLeft.instNonempty` for the two decorated suspensions.
 ALWAYS = ["cofinite-point", "asymmetric-suspension", "s3-decorated-suspension", "two-pole-extension",
-          "closed-extension"]
+          "closed-extension", "open-extension", "one-point-compactification"]
 
 
 @pytest.mark.parametrize("op", ALWAYS)

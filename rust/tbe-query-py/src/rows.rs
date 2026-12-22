@@ -211,8 +211,8 @@ fn parse_theory_from_py(obj: &Bound<'_, PyDict>) -> PyResult<TheoryData> {
 #[pyclass(name = "RsRowSet")]
 #[derive(Clone)]
 pub struct PyRowSet {
-    table: Arc<StudyTable>,
-    mask: BitSet,
+    pub(crate) table: Arc<StudyTable>,
+    pub(crate) mask: BitSet,
 }
 
 #[pymethods]
@@ -717,7 +717,7 @@ impl PyRowSet {
 #[pyclass(name = "RsStudy")]
 #[derive(Clone)]
 pub struct PyStudy {
-    table: Arc<StudyTable>,
+    pub(crate) table: Arc<StudyTable>,
 }
 
 #[pymethods]
