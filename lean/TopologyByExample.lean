@@ -742,6 +742,7 @@ public import TopologyByExample.Slices.S6.Complete
 public import TopologyByExample.Slices.Sparse
 public import TopologyByExample.Slices.SparseBounds
 public import TopologyByExample.Slices.SparseDecision
+public import TopologyByExample.Spaces.ArensStrata
 public import TopologyByExample.Spaces.BranchLimits
 public import TopologyByExample.Spaces.CofiniteDescendingCircles
 public import TopologyByExample.Spaces.CrownSheets
@@ -1554,6 +1555,7 @@ public import TopologyByExample.Theorems.CozeroProducts
 public import TopologyByExample.Theorems.PytkeevSubsequences
 public import TopologyByExample.Theorems.SheetStrata
 public import TopologyByExample.Theorems.SigmaCompactTotallySeparated
+public import TopologyByExample.Theorems.SpaceStrata
 public import TopologyByExample.Theorems.StabilizerEvaluation
 public import TopologyByExample.Theorems.StabilizerTransfers
 public import TopologyByExample.Theorems.AlphaSelection

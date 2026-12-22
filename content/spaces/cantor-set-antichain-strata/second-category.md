@@ -2,6 +2,7 @@
 value: false
 status: lean
 lean: TopologyByExample.FlatCantor.isMeagre_univ
+lean_proof: "fun h => h TopologyByExample.FlatCantor.isMeagre_univ"
 ---
 Let $R=r^{-1}(0)$. The complement of $R$ is the union of the open sets $\{x:r(x)\geq p\}$ with $p\neq0$, so $R$ is
 closed. By density every nonempty open set contains a point outside $R$, so $R$ is nowhere dense.

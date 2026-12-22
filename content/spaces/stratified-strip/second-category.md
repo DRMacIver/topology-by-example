@@ -2,6 +2,7 @@
 value: false
 status: lean
 lean: TopologyByExample.StratifiedStrip.isMeagre_univ
+lean_proof: "fun h => h TopologyByExample.StratifiedStrip.isMeagre_univ"
 ---
 Let $p\in\{0,m\}$. If $x$ is in the closure of $r^{-1}(p)$, then the neighbourhood $\{z:r(z)\geq r(x)\}$ of $x$ meets $r^{-1}(p)$, so $r(x)\leq p$. By density every nonempty open set contains a point $x$ for which
 $r(x)$ is maximal, and then $r(x)\not\leq p$. So $r^{-1}(0)$ and $r^{-1}(m)$ are nowhere dense.

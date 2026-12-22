@@ -2,6 +2,7 @@
 value: false
 status: lean
 lean: TopologyByExample.SmallCrownCube.isMeagre_univ
+lean_proof: "fun h => h TopologyByExample.SmallCrownCube.isMeagre_univ"
 ---
 (1) For each $i$ the set $r^{-1}(a_i)$ is nowhere dense. Its complement is the union of the open sets $\{z:r(z)\geq p\}$ with $p\not\leq a_i$, because $a_i$ is minimal, so
 it is closed. By density every nonempty open set $\{(y,k):y\in U,\ r(y,k)\geq p\}$ contains a point $z$ for which $r(z)$ is maximal, so
