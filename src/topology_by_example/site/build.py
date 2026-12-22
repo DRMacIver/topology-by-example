@@ -1155,7 +1155,7 @@ class Site:
         for k in ("renderer", "env", "_theorem_uses_index", "_theorem_witnessed_index",
                   "_theorem_uses_subset", "_theorem_witnessed_subset",
                   "_theorem_impossible_index", "_example_table", "_space_examples_index", "_axiom_derived_values",
-                  "_expr_text_cache", "_lean_lookup_cache", "_lean_lookup_pa_cache", "_lean_prefix_cache", "_lean_all_tails", "_lean_resolvers", "_witnessed_li_cache",
+                  "_expr_text_cache", "_lean_lookup_cache", "_lean_lookup_pa_cache", "_lean_prefix_cache", "_lean_tail_info", "_lean_lookup_ml_cache", "_lean_resolvers", "_witnessed_li_cache",
                   "_native_lean_proofs", "_native_highlighter", "_cleanup", "_view_renderer", "_live", "_memos", "_lean_decl_hrefs",
                   "_view_strings", "_view_strings_sent", "_view_macros", "_view_legends", "_view_held", "_cell_table",
                   "_proofs_aside", "_conditional_proofs", "_links_aside", "_links_thread",
@@ -3688,6 +3688,9 @@ class Site:
         ok_r1_other_get = ok_r1_other.get
         ok_r2: dict[tuple[str, str, bool, str, bool], int] = {}
         ok_r2_get = ok_r2.get
+        ok_keys: dict[tuple, int] = {}
+        ok_keys_get = ok_keys.get
+        spaces_map = self.full.spaces
 
         def _verify(r, ridx: int, sid: str, pid: str) -> None:
             rid = id(r)
@@ -3750,15 +3753,18 @@ class Site:
                 else:
                     t = theorems[tid]
                     if t.forward_lean is None or t.rule != "iff-all":
-                        sp_args = self.full.spaces[sid].args
+                        sp_args = spaces_map[sid].args
                         ckey = (tid, "c", (p0,), tuple(
                             (None if r in (None, "result") else sp_args[int(r[3:]) - 1], cid)
                             for r, cid in t.conditions
                         ))
+                        if ok_keys_get(ckey) == ridx:
+                            continue
                         hit = r_get(ckey)
                         if hit is None:
                             hit = reasons[ckey] = compute(cell)
                         _verify(hit, ridx, sid, pid)
+                        ok_keys[ckey] = ridx
                     else:
                         _verify(compute(cell), ridx, sid, pid)
                 continue
@@ -3816,10 +3822,13 @@ class Site:
                                      and all(role in (None, "result") for role, _ in t.conditions))
                 if ok:
                     key = (tid, ()) if n_prem == 0 else (tid, tuple((q, v) for _, q, v in premises))
+                    if ok_keys_get(key) == ridx:
+                        continue
                     hit = r_get(key)
                     if hit is None:
                         hit = reasons[key] = compute(cell)
                     _verify(hit, ridx, sid, pid)
+                    ok_keys[key] = ridx
                 else:
                     _verify(compute(cell), ridx, sid, pid)
             else:
@@ -3828,14 +3837,17 @@ class Site:
                     has_nc = no_cond[tid] = not theorems[tid].conditions
                 if has_nc:
                     key = (tid, None, tuple((None if s == sid else s, q, v) for s, q, v in premises))
+                    if ok_keys_get(key) == ridx:
+                        continue
                     hit = r_get(key)
                     if hit is None:
                         hit = reasons[key] = compute(cell)
                     _verify(hit, ridx, sid, pid)
+                    ok_keys[key] = ridx
                 else:
                     t = theorems[tid]
                     if t.forward_lean is None or t.rule != "iff-all":
-                        sp_args = self.full.spaces[sid].args
+                        sp_args = spaces_map[sid].args
                         ckey = (
                             tid,
                             "c",
@@ -3845,10 +3857,13 @@ class Site:
                                 for r, cid in t.conditions
                             ),
                         )
+                        if ok_keys_get(ckey) == ridx:
+                            continue
                         hit = r_get(ckey)
                         if hit is None:
                             hit = reasons[ckey] = compute(cell)
                         _verify(hit, ridx, sid, pid)
+                        ok_keys[ckey] = ridx
                     else:
                         _verify(compute(cell), ridx, sid, pid)
         return len(entries)
@@ -4395,7 +4410,10 @@ class Site:
 
         esc_root = str(escape(root))
         theorems = self.c.theorems
-        rows_cache: dict[str, Any] = {}
+        rows_by_ax = self._memo_table("cond_rows")
+        rows_cache = rows_by_ax.get(axioms)
+        if rows_cache is None:
+            rows_cache = rows_by_ax[axioms] = {}
         subj_cache = self.__dict__.get("_cond_subj_cache")
         if subj_cache is None:
             subj_cache = self.__dict__["_cond_subj_cache"] = {}
@@ -4411,49 +4429,67 @@ class Site:
         thm_root = thm_link_cache.get(root)
         if thm_root is None:
             thm_root = thm_link_cache[root] = {}
+        seen: set[tuple[str, str]] = set()
+        seen_add = seen.add
+        seen_discard = seen.discard
+        ctx_get = ctx_cache.get
+        rows_get = rows_cache.get
+        subj_get = subj_root.get
+        pred_get = pred_cache.get
+        thm_get = thm_root.get
 
-        def proof(space, prop, seen):
+        def proof(space, prop):
             key = (space, prop)
             if key in seen:
                 raise SiteError(f"cyclic conditional proof: {space}/{prop}")
-            hit = ctx_cache.get(key)
+            hit = ctx_get(key)
             if hit is not None:
                 return hit
-            row = rows_cache.get(space)
+            row = rows_get(space)
             if row is None:
                 row = rows_cache[space] = space_row(self.c, space, axioms)
             d = row.derivation(prop)
             if d is None:
                 raise KeyError(prop)
-            sl = subj_root.get(space)
+            sl = subj_get(space)
             if sl is None:
-                sl = subj_root[space] = str(escape(self.arg_subject_link(space, root)))
+                s_val = self.arg_subject_link(space, root)
+                sl = subj_root[space] = str(s_val) if isinstance(s_val, Markup) else str(escape(s_val))
             pkey = (prop, d.value)
-            pr = pred_cache.get(pkey)
+            pr = pred_get(pkey)
             if pr is None:
-                pr = pred_cache[pkey] = str(escape(self.predicate(prop, d.value, subject="")))
+                p_val = self.predicate(prop, d.value, subject="")
+                pr = pred_cache[pkey] = str(p_val) if isinstance(p_val, Markup) else str(escape(p_val))
             assertion = f"{sl} {pr}"
             if d.asserted:
                 out = (f'{assertion} (<a href="{esc_root}{escape(self.href("space", space, "p-" + prop))}">'
                        f'the proof</a>)')
                 ctx_cache[key] = out
                 return out
-            next_seen = seen | {key}
-            steps = [f"<li>{proof(subj, p, next_seen)}</li>" for subj, p, _ in dict.fromkeys(d.premises)]
+            seen_add(key)
+            try:
+                prems = d.premises
+                if len(prems) <= 1:
+                    steps = [f"<li>{proof(subj, p)}</li>" for subj, p, _ in prems]
+                else:
+                    steps = [f"<li>{proof(subj, p)}</li>" for subj, p, _ in dict.fromkeys(prems)]
+            finally:
+                seen_discard(key)
             thm = theorems.get(d.theorem)
             if thm is not None and thm.conditions:
                 branch_cell = Cell(space, prop, "true" if d.value else "false", d.status,
                                    d, False, {}, [])
                 for subj, cid in self.step_conditions(branch_cell):
                     steps.append(f"<li>{escape(self.condition_html(subj, cid, self.arg_subject_link(subj, root)))}</li>")
-            tl = thm_root.get(d.theorem)
+            tl = thm_get(d.theorem)
             if tl is None:
-                tl = thm_root[d.theorem] = str(escape(self.link("theorem", d.theorem, root)))
+                t_val = self.link("theorem", d.theorem, root)
+                tl = thm_root[d.theorem] = str(t_val) if isinstance(t_val, Markup) else str(escape(t_val))
             out = f'{assertion} by “{tl}”<ul>{"".join(steps)}</ul>'
             ctx_cache[key] = out
             return out
 
-        return Markup(proof(sid, pid, set()))
+        return Markup(proof(sid, pid))
 
     @staticmethod
     def how_word(cell: Cell) -> str:
@@ -4939,30 +4975,65 @@ class Site:
         decls = self.lean_decl
         if isinstance(decls, _LazyDeclMap):
             pa_cache = self.__dict__.setdefault("_lean_lookup_pa_cache", {})
+            ml_pa_cache = self.__dict__.setdefault("_lean_lookup_ml_cache", {})
             prefix_cache = self.__dict__.setdefault("_lean_prefix_cache", {})
-            all_tails = self.__dict__.get("_lean_all_tails")
-            if all_tails is None:
+            tail_info = self.__dict__.get("_lean_tail_info")
+            if tail_info is None:
                 lib_tails = decls.decl_tails()
                 if lib_tails is not None:
-                    ml_tails = {k.rsplit(".", 1)[-1] for k in self.mathlib_decls}
-                    all_tails = self.__dict__["_lean_all_tails"] = lib_tails | ml_tails
+                    ml_tails = frozenset(k.rsplit(".", 1)[-1] for k in self.mathlib_decls)
+                    ml_roots = frozenset(k.split(".", 1)[0] for k in self.mathlib_decls if "." in k)
+                    all_tails = lib_tails | ml_tails
+                    tail_info = self.__dict__["_lean_tail_info"] = (lib_tails, ml_tails, ml_roots, all_tails)
+            if tail_info is not None:
+                lib_tails, ml_tails, ml_roots, all_tails = tail_info
+            else:
+                lib_tails = ml_tails = ml_roots = all_tails = None
             lookup_pa = decls.lookup_page_anchor
             mathlib_get = self.mathlib_decls.get
             mathlib_url = self.mathlib_module_url
             _miss = object()
 
             def resolve(ident: str, namespace: str, opens: tuple[str, ...]) -> str | None:
-                if all_tails is not None:
-                    tail = ident.rsplit(".", 1)[-1] if "." in ident else ident
-                    if tail not in all_tails:
-                        return None
+                tail = ident.rsplit(".", 1)[-1] if "." in ident else ident
+                if all_tails is not None and tail not in all_tails:
+                    return None
+                # Fast path: identifier tail is only in Mathlib (never in library decls) and the
+                # current namespace root is not a Mathlib namespace (e.g. TopologyByExample.*).
+                # Result then depends only on (ident, opens), hitting O(1) across all Lean modules.
+                if (
+                    lib_tails is not None
+                    and tail not in lib_tails
+                    and not ident.startswith("_root_.")
+                    and (not namespace or namespace.split(".", 1)[0] not in ml_roots)
+                ):
+                    mkey = (ident, opens)
+                    mtarget = ml_pa_cache.get(mkey, _miss)
+                    if mtarget is _miss:
+                        mtarget = None
+                        for o in reversed(opens):
+                            if o.split(".", 1)[0] in ml_roots:
+                                hit = mathlib_get(f"{o}.{ident}")
+                                if hit is not None:
+                                    url = mathlib_url(hit.module)
+                                    if url:
+                                        mtarget = url
+                                        break
+                        if mtarget is None:
+                            hit = mathlib_get(ident)
+                            if hit is not None:
+                                url = mathlib_url(hit.module)
+                                if url:
+                                    mtarget = url
+                        ml_pa_cache[mkey] = mtarget
+                    return mtarget
                 key = (ident, namespace, opens)
                 target = pa_cache.get(key, _miss)
                 if target is _miss:
                     if ident.startswith("_root_."):
                         bare = ident[7:]
-                        target = lookup_pa(bare)
-                        if target is None:
+                        target = lookup_pa(bare) if (lib_tails is None or tail in lib_tails) else None
+                        if target is None and (ml_tails is None or tail in ml_tails):
                             hit = mathlib_get(bare)
                             if hit is not None:
                                 target = mathlib_url(hit.module) or None
@@ -4978,27 +5049,35 @@ class Site:
                             )
                             prefix_cache[pkey] = prefixes
                         target = None
-                        for pre in prefixes:
-                            hit = lookup_pa(pre + ident if pre else ident)
-                            if hit is not None:
-                                target = hit
-                                break
-                        if target is None:
+                        if lib_tails is None or tail in lib_tails:
                             for pre in prefixes:
+                                hit = lookup_pa(pre + ident if pre else ident)
+                                if hit is not None:
+                                    target = hit
+                                    break
+                        if target is None and (ml_tails is None or tail in ml_tails):
+                            for pre in prefixes:
+                                if pre and ml_roots is not None and pre.split(".", 1)[0] not in ml_roots:
+                                    continue
                                 hit = mathlib_get(pre + ident if pre else ident)
                                 if hit is not None:
                                     url = mathlib_url(hit.module)
                                     if url:
                                         target = url
                                         break
+                    if isinstance(target, tuple):
+                        page, anchor = target
+                        f = frag_cache.get(anchor)
+                        if f is None:
+                            f = frag_cache[anchor] = fragment(anchor)
+                        target = (page + "#" + f,)
                     pa_cache[key] = target
                 if isinstance(target, tuple):
-                    page, anchor = target
-                    f = frag_cache.get(anchor)
-                    if f is None:
-                        f = frag_cache[anchor] = fragment(anchor)
-                    return root + page + "#" + f
+                    return root + target[0]
                 return target
+
+            if all_tails is not None:
+                resolve._all_tails = all_tails  # type: ignore[attr-defined]
         else:
             lookup = self._lean_lookup
 
@@ -6427,11 +6506,25 @@ class Site:
         the spaces list, id)) whose main values differ from its in at most ``SIMILAR_MAX_DIFF``
         properties: the candidates :meth:`similar_spaces` examines."""
         order = self.space_order
-        codes: dict[str, int] = {}
-        rows = []
+        props = self.property_order
+        cell_map = self.cell
+        codes: dict[str, int] = {"true": 0, "false": 1, "independent": 2, "inapplicable": 3}
+        codes_get = codes.get
+        rows: list[bytes | None] = []
+        n_props = len(props)
         for s in order:
-            vals = [self.cell[(s, p)].value for p in self.property_order]
-            rows.append(None if "unknown" in vals else bytes(codes.setdefault(v, len(codes)) for v in vals))
+            buf = bytearray(n_props)
+            complete = True
+            for pi, p in enumerate(props):
+                v = cell_map[(s, p)].value
+                if v == "unknown":
+                    complete = False
+                    break
+                code = codes_get(v)
+                if code is None:
+                    code = codes[v] = len(codes)
+                buf[pi] = code
+            rows.append(bytes(buf) if complete else None)
         near = _query.near_rows(rows, SIMILAR_MAX_DIFF)
         return {
             s: sorted(((d, j, order[j]) for j, d in near[i]), key=lambda x: (x[0], x[1]))

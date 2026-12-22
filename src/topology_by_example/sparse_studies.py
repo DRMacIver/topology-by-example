@@ -309,6 +309,11 @@ def candidate_projector(theory):
     return proj
 
 
+#: what the native search found: (projector, patterns) by the projector's id, the coordinates and
+#: ambient variables, the limit and the budget (with another budget it may leave it to the solver)
+_ENUM_CAND_CACHE: dict[tuple, tuple[object, tuple[str, ...]]] = {}
+
+
 def enumerate_candidates(content, properties, *, ambient=(), candidate_limit=100000, theory=None,
                          projector=None) -> list[str]:
     """Enumerate canonical SAT-projected candidate patterns for a sparse study (``theory``:
@@ -328,14 +333,22 @@ def enumerate_candidates(content, properties, *, ambient=(), candidate_limit=100
     coords = [var[p] for p in properties]
 
     if projector is not None and type(candidate_limit) is int and 0 <= candidate_limit < 2**62:
+        amb = [var[p] for p in ambient]
+        ckey = (id(projector), tuple(coords), tuple(amb), candidate_limit, _PROJECTION_BUDGET)
+        hit = _ENUM_CAND_CACHE.get(ckey)
+        if hit is not None and hit[0] is projector:
+            return list(hit[1])
         try:
-            found = projector.project(coords, [var[p] for p in ambient], candidate_limit, _PROJECTION_BUDGET)
+            found = projector.project(coords, amb, candidate_limit, _PROJECTION_BUDGET)
         except (TypeError, ValueError, OverflowError):
             found = None
         if found == "limit":
             raise ValueError("candidate limit exceeded; projection is not sparse enough")
         if isinstance(found, list):
             found.sort()
+            if len(_ENUM_CAND_CACHE) >= 256:
+                _ENUM_CAND_CACHE.clear()
+            _ENUM_CAND_CACHE[ckey] = (projector, tuple(found))
             return found
 
     from pysat.solvers import Solver
@@ -383,23 +396,33 @@ def enumerate_candidates_batch(
         var = theory[0]
         jobs = []
         job_studies = []
+        job_ckeys = []
         for s in study_list:
             if all(p in var for p in s.properties) and all(p in var for p in s.ambient):
                 coords = [var[p] for p in s.properties]
                 amb = [var[p] for p in s.ambient]
+                ckey = (id(projector), tuple(coords), tuple(amb), candidate_limit, _PROJECTION_BUDGET)
+                hit = _ENUM_CAND_CACHE.get(ckey)
+                if hit is not None and hit[0] is projector:
+                    out[s.id] = list(hit[1])
+                    continue
                 jobs.append((coords, amb, candidate_limit, _PROJECTION_BUDGET))
                 job_studies.append(s)
+                job_ckeys.append(ckey)
         if jobs:
             try:
                 results = projector.project_many(jobs)
             except (TypeError, ValueError, OverflowError):
                 results = None
             if results is not None:
-                for s, found in zip(job_studies, results, strict=True):
+                for s, ckey, found in zip(job_studies, job_ckeys, results, strict=True):
                     if found == "limit":
                         raise ValueError("candidate limit exceeded; projection is not sparse enough")
                     if isinstance(found, list):
                         found.sort()
+                        if len(_ENUM_CAND_CACHE) >= 256:
+                            _ENUM_CAND_CACHE.clear()
+                        _ENUM_CAND_CACHE[ckey] = (projector, tuple(found))
                         out[s.id] = found
     for s in study_list:
         if s.id not in out:
@@ -1026,6 +1049,8 @@ def check_sparse(c, s, *, lean_dir: Path | None = None, prechecked_problems: lis
     candidates, witnesses = s.sparse.candidates, s.sparse.witnesses
     if catalogue is None:
         catalogue = solution_catalogue(c, witnesses.values())
+    elif not isinstance(catalogue, _SolutionBatch):
+        catalogue = solution_catalogue(c, witnesses.values(), base_catalogue=catalogue)
     # the rows of the examples, thousands that do not depend on one another, are derived
     # together; each is then checked as it would be alone
     if prefetched is not None:

@@ -606,6 +606,7 @@ impl CatalogueSite {
                     Some("Breadcrumb".to_string()),
                     Some("crumb".to_string()),
                 )],
+                resources: Vec::new(),
                 whole: true,
             });
         }
@@ -671,6 +672,7 @@ impl CatalogueSite {
                 links,
                 ids: Vec::new(),
                 landmarks: Vec::new(),
+                resources: Vec::new(),
                 whole: true,
             });
         }
@@ -922,6 +924,7 @@ impl CatalogueSite {
                 links: Vec::new(),
                 ids: vec![("statement-h".to_string(), 0)],
                 landmarks: Vec::new(),
+                resources: Vec::new(),
                 whole: true,
             });
         }
@@ -1066,6 +1069,7 @@ impl CatalogueSite {
                 links: dl_links,
                 ids: Vec::new(),
                 landmarks: Vec::new(),
+                resources: Vec::new(),
                 whole: true,
             });
         }
@@ -1159,6 +1163,7 @@ impl CatalogueSite {
                 links: Vec::new(),
                 ids: vec![("history-h".to_string(), hist_h2_off)],
                 landmarks: Vec::new(),
+                resources: Vec::new(),
                 whole: true,
             });
         }
@@ -1202,6 +1207,7 @@ impl CatalogueSite {
                 links: lean_hdr_links,
                 ids: vec![("lean-h".to_string(), 0)],
                 landmarks: Vec::new(),
+                resources: Vec::new(),
                 whole: true,
             });
         }
@@ -1292,6 +1298,7 @@ impl CatalogueSite {
                 links: Vec::new(),
                 ids: Vec::new(),
                 landmarks: Vec::new(),
+                resources: Vec::new(),
                 whole: true,
             });
         } else {
@@ -1301,6 +1308,7 @@ impl CatalogueSite {
                 links: Vec::new(),
                 ids: Vec::new(),
                 landmarks: Vec::new(),
+                resources: Vec::new(),
                 whole: false,
             });
         }
@@ -1364,6 +1372,7 @@ impl CatalogueSite {
                     ("op-prompt-text".to_string(), wb_pre),
                 ],
                 landmarks: Vec::new(),
+                resources: Vec::new(),
                 whole: true,
             });
         } else if prompt_end > prompt_start {
@@ -1373,6 +1382,7 @@ impl CatalogueSite {
                 links: Vec::new(),
                 ids: Vec::new(),
                 landmarks: Vec::new(),
+                resources: Vec::new(),
                 whole: false,
             });
         }
@@ -1445,6 +1455,7 @@ impl CatalogueSite {
                     Some("Adjacent catalogue problems".to_string()),
                     Some("op-pager-nav".to_string()),
                 )],
+                resources: Vec::new(),
                 whole: true,
             });
         }
@@ -1526,10 +1537,11 @@ impl CatalogueSite {
             .map_err(|e| RenderError::Site(format!("{first_path}: {e}")))?
             .0;
 
-        let not_chars_guard = self.tables.chars.read().unwrap();
-        let not_chars_ref: &FxHashMap<char, u8> = &not_chars_guard;
-        let hl_chars_guard = self.highlighter.as_ref().map(|(_, c)| c.read().unwrap());
-        let hl_chars_ref: Option<&tbe_kernels::leanhl::CharTable> = hl_chars_guard.as_deref();
+        let not_chars_owned: FxHashMap<char, u8> = self.tables.chars.read().unwrap().clone();
+        let not_chars_ref: &FxHashMap<char, u8> = &not_chars_owned;
+        let hl_chars_owned: Option<tbe_kernels::leanhl::CharTable> =
+            self.highlighter.as_ref().map(|(_, c)| c.read().unwrap().clone());
+        let hl_chars_ref: Option<&tbe_kernels::leanhl::CharTable> = hl_chars_owned.as_ref();
 
         // Pre-render each distinct domain label once (~12 domains instead of 11,500+ lookups).
         let mut domain_labels: FxHashMap<String, String> = FxHashMap::default();

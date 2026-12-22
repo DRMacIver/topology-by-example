@@ -308,6 +308,14 @@
     {
       "pattern": "1111000000110100001",
       "recipe": "seq-thin-bridge-product-fortissimo-large"
+    },
+    {
+      "pattern": "1111101000110100000",
+      "recipe": "thin-rim-tree"
+    },
+    {
+      "pattern": "1111100000110100001",
+      "recipe": "thin-rim-product-peng-wu"
     }
   ]
 }

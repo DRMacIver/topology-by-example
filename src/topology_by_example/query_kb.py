@@ -506,7 +506,27 @@ def _catalogue_shapes(meta_by_id: dict[str, dict[str, Any]]) -> list[tuple]:
         except (OSError, ValueError, KeyError, TypeError):
             shapes = None
     if shapes is None:
-        shapes = _problem_shapes(meta_by_id, _catalogue_bodies(meta_by_id))
+        raw_shapes = None
+        if _problem_shapes is _DEFAULT_PROBLEM_SHAPES and not kb_reference():
+            try:
+                from . import _query as _q
+                extract_catalogue_shapes = getattr(_q, "extract_catalogue_shapes", None)
+            except ImportError:
+                extract_catalogue_shapes = None
+            if extract_catalogue_shapes is not None:
+                by_file: dict[str, list[tuple[str, int]]] = {}
+                for qid, meta in meta_by_id.items():
+                    lf = meta.get("lean_file")
+                    if lf:
+                        by_file.setdefault(lf, []).append((qid, int(meta.get("lean_line", 1))))
+                if not by_file:
+                    raw_shapes = []
+                else:
+                    raw_shapes = extract_catalogue_shapes(str(REPO_ROOT), list(by_file.items()))
+        if raw_shapes is not None:
+            shapes = [(qid, meta_by_id[qid], *rest) for qid, *rest in raw_shapes]
+        else:
+            shapes = _problem_shapes(meta_by_id, _catalogue_bodies(meta_by_id))
         # (kept under the digest only if the files read were those the digest is of)
         if store is not None and kept is not None and store.name == f"shapes_{_shapes_key(kept[1], names)}.json":
             try:
@@ -525,10 +545,19 @@ def _catalogue_shapes(meta_by_id: dict[str, dict[str, Any]]) -> list[tuple]:
 
 def _shapes_key(catalogue_digest: bytes, names: list[str]) -> str:
     """A digest of everything the shapes of the catalogue's statements are made from: the
-    catalogue's bytes (by their digest), each Lean file named and its bytes, and this module."""
+    catalogue's bytes (by their digest), each Lean file named and its bytes, this module, and the
+    extension that takes the statements apart (its time and size)."""
     global _OWN_SOURCE_DIGEST
     if _OWN_SOURCE_DIGEST is None:
-        _OWN_SOURCE_DIGEST = hashlib.blake2b(Path(__file__).read_bytes(), digest_size=20).digest()
+        own = hashlib.blake2b(Path(__file__).read_bytes(), digest_size=20)
+        try:
+            from . import _query
+
+            st = Path(_query.__file__).stat()
+            own.update(f"\0{st.st_mtime_ns}\0{st.st_size}".encode())
+        except (ImportError, OSError):
+            pass
+        _OWN_SOURCE_DIGEST = own.digest()
     h = hashlib.blake2b(digest_size=20)
     h.update(_OWN_SOURCE_DIGEST)
     h.update(catalogue_digest)
@@ -714,6 +743,9 @@ def _problem_shapes(meta_by_id: dict[str, dict[str, Any]], bodies: dict[str, str
             if len(parts) == 2:
                 shapes.append((qid, meta, "cell", neg, parts[0], parts[1].strip("() ")))
     return shapes
+
+
+_DEFAULT_PROBLEM_SHAPES = _problem_shapes
 
 
 def _extract_profiles(
@@ -955,6 +987,8 @@ def _python_mod_resolver(decl_to_mods: Any, space_ext: Any):
     tbe_findall = _TBE_REF_RE.findall
     dotted_findall = _DOTTED_REF_RE.findall
     single_dotted_fullmatch = _DOTTED_REF_RE.fullmatch
+    decl_get = decl_to_mods.get
+    space_ext_get = space_ext.get
 
     def _resolve_text(text: str) -> tuple[str, ...]:
         hit = text_memo.get(text)
@@ -963,23 +997,26 @@ def _python_mod_resolver(decl_to_mods: Any, space_ext: Any):
         if not text or "." not in text:
             text_memo[text] = ()
             return ()
-        direct = decl_to_mods.get(text)
+        direct = decl_get(text)
         if direct is not None and single_dotted_fullmatch(text) is not None:
             res = tuple(direct)
             text_memo[text] = res
             return res
+        if direct is None and "TopologyByExample." not in text and single_dotted_fullmatch(text) is not None:
+            text_memo[text] = ()
+            return ()
         found: set[str] = set()
         if "TopologyByExample." in text:
             for ref in tbe_findall(text):
                 parts = ref.split(".")
                 for k in range(len(parts), 1, -1):
                     pref = ".".join(parts[:k])
-                    mods = decl_to_mods.get(pref)
+                    mods = decl_get(pref)
                     if mods is not None:
                         found.update(mods)
                         break
         for ref in dotted_findall(text):
-            mods = decl_to_mods.get(ref)
+            mods = decl_get(ref)
             if mods is not None:
                 found.update(mods)
         res = tuple(found)
@@ -996,12 +1033,27 @@ def _python_mod_resolver(decl_to_mods: Any, space_ext: Any):
             out: list[str] = []
             extra_memo[key] = out
             return out
+        if len(base) == 1 and not extra:
+            mod = base[0]
+            ext = space_ext_get(mod)
+            out = [mod] if ext is None else sorted({mod, *ext})
+            extra_memo[key] = out
+            return out
+        if not base and len(extra) == 1:
+            mod = extra[0]
+            if not mod:
+                out = []
+            else:
+                ext = space_ext_get(mod)
+                out = [mod] if ext is None else sorted({mod, *ext})
+            extra_memo[key] = out
+            return out
         selected: set[str] = set(base)
         for m in extra:
             if m:
                 selected.add(m)
         for mod in list(selected):
-            ext = space_ext.get(mod)
+            ext = space_ext_get(mod)
             if ext is not None:
                 selected.update(ext)
         out = sorted(selected)
@@ -2310,11 +2362,15 @@ def compile_kb(
             elif row_props is not None:
                 pos_props, neg_props = row_props(row.derivations, prop_index, allowed_statuses)
             else:
+                pi_get = prop_index.get
+                pos_app = pos_props.append
+                neg_app = neg_props.append
                 for pid, deriv in row.derivations.items():
-                    if deriv.status in allowed_statuses and isinstance(deriv.value, bool):
-                        pi = prop_index.get(pid)
+                    val = deriv.value
+                    if (val is True or val is False) and deriv.status in allowed_statuses:
+                        pi = pi_get(pid)
                         if pi is not None:
-                            (pos_props if deriv.value else neg_props).append(pi)
+                            (pos_app if val else neg_app)(pi)
 
         # 1. Direct space value files (always have exact verified Lean proof terms!)
         sp_mod_t = (sp_mod,) if sp_mod else ()

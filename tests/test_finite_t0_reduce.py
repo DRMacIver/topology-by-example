@@ -67,6 +67,108 @@ def test_canonical_on_random_relabellings():
         assert R.canonical(shuffled(down, rng)).key == key
 
 
+def _isomorphic(a, b) -> bool:
+    """Whether two posets are isomorphic, by matching their points one after another in every way
+    that keeps the order: nothing here is shared with ``canonical``."""
+    n = len(a)
+    if n != len(b):
+        return False
+    less = lambda down, x, y: down[y] >> x & 1
+
+    def extend(image: list[int]) -> bool:
+        x = len(image)
+        if x == n:
+            return True
+        return any(
+            all(less(a, x, y) == less(b, v, image[y]) and less(a, y, x) == less(b, image[y], v) for y in range(x))
+            and extend([*image, v])
+            for v in range(n) if v not in image)
+
+    return extend([])
+
+
+def test_canonical_forms_tell_isomorphism():
+    """Two posets have one canonical form exactly when a search for an isomorphism finds one:
+    random pairs of small posets with as many relations, half of them alike but for a cover."""
+    rng = random.Random(1680)
+    same = different = 0
+    for _ in range(1500):
+        n = rng.randint(4, 8)
+        covers = [(x, y) for y in range(n) for x in range(y) if rng.random() < rng.choice([.2, .4])]
+        a = R.from_covers(n, covers)
+        if rng.random() < .3:
+            b = a
+        elif covers:  # (one relation moved)
+            moved = list(covers)
+            moved[rng.randrange(len(moved))] = tuple(sorted(rng.sample(range(n), 2)))
+            b = R.from_covers(n, moved)
+        else:
+            b = random_poset(n, .3, rng)
+        b = shuffled(b, rng)
+        ca, cb = R.canonical(a), R.canonical(b)
+        assert ca.exact and cb.exact
+        # each form is the poset it was made from, relabelled
+        assert _isomorphic(a, ca.down) and R.down_of_encoding(n, ca.encoding) == ca.down
+        alike = _isomorphic(a, b)
+        assert (ca.key == cb.key) == alike == (ca.down == cb.down), (a, b)
+        same += alike
+        different += not alike and R.relations(a) == R.relations(b)
+    assert same > 400 and different > 100, (same, different)
+
+
+@pytest.mark.skipif(R._NATIVE_CANONICAL is None, reason="needs the native kernels")
+def test_native_poset_kernels_agree_with_python(monkeypatch):
+    """``canonical`` (cut short by its budget or not), ``upper_sets``, ``refinement`` and
+    ``component_invariants`` in Rust give what their Python forms give, on posets of fewer and of
+    more than 64 points and on face posets of complexes with torsion and relators."""
+    import finite_poset_search as search
+    from topology_by_example import _query
+
+    rng = random.Random(1681)
+    posets = [(), (1,), tuple(1 << i for i in range(66)), tuple((2 << i) - 1 for i in range(66))]
+    posets += [shuffled(random_poset(rng.randint(1, 14), rng.choice([.1, .25, .5]), rng), rng) for _ in range(300)]
+    posets += [shuffled(random_poset(rng.randint(60, 72), rng.choice([.02, .05]), rng), rng) for _ in range(12)]
+    plane = [(0, 1, 2), (0, 1, 3), (0, 2, 4), (0, 3, 5), (0, 4, 5), (1, 2, 5), (1, 3, 4), (1, 4, 5), (2, 3, 4), (2, 3, 5)]
+    surfaces = [plane] + [rng.sample([(a, b, c) for a in range(7) for b in range(a) for c in range(b)], rng.randint(6, 16))
+                          for _ in range(40)]
+    faces = []
+    for facets in surfaces:
+        masks = sorted({m for f in facets for m in range(1, 128) if all(v in f for v in search.bits(m))})
+        faces.append(shuffled(tuple(sum(1 << i for i, v in enumerate(masks) if v & m == v) for m in masks), rng))
+
+    def answers():
+        out = []
+        for down in posets + faces:
+            up = search.upper_sets(down)
+            out.append((up, search.refinement(down, up)))
+            for budget in (4000,) if len(down) > 40 else (4000, 5, 1):
+                out.append(R.canonical(down, budget))
+        for down in [*posets[4:304], *faces]:
+            out.append(search.component_invariants((1 << len(down)) - 1, down))
+            some = rng.randrange(1, 1 << len(down))
+            out.append((some, search.component_invariants(some, down)))
+        return out
+
+    state = rng.getstate()
+    native = answers()
+    presentations = [_query.poset_component_algebra(len(d), d, (1 << len(d)) - 1) for d in faces]
+    monkeypatch.setattr(R, "_NATIVE_CANONICAL", None)
+    monkeypatch.setattr(search, "_NATIVE_UPPER_SETS", None)
+    monkeypatch.setattr(search, "_NATIVE_REFINEMENT", None)
+    monkeypatch.delattr(_query, "poset_component_algebra")
+    rng.setstate(state)
+    assert native == answers()
+    related = twisted = 0
+    for down, (betti, torsion, generators, relators) in zip(faces, presentations, strict=True):
+        core = search.simplicial_core(search.order_complex((1 << len(down)) - 1, down))
+        assert (list(betti), [bool(t) for t in torsion]) == search.homology(core)
+        names, words = search.fundamental_presentation(core)
+        assert (generators, [tuple(w) for w in relators]) == (len(names), words)
+        related += bool(words)
+        twisted += any(torsion)
+    assert related and twisted, (related, twisted)
+
+
 # ---------------------------------------------------------------- the passes
 
 def _passes():

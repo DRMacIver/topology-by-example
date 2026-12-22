@@ -3,7 +3,7 @@ series: Topology by Example
 status: wip
 title: Lipham Spaces
 subtitle: A Work-in-Progress Partial Classification of Nineteen Properties of Nondegenerate Dispersion-Free Biconnected T1 Spaces
-version: "0.5.0"
+version: "0.5.1"
 date: "2026-12-22"
 slice: lipham-spaces
 summary: >-
@@ -19,8 +19,8 @@ summary: >-
   and countable dense homogeneity.
   Finite stabilisers show that a separable countable dense homogeneous
   Lipham space is strongly 2-homogeneous. Of 668 candidate profiles,
-  77 are realised in ZFC. These
-  include twelve locally connected examples. Under V=L, 69 further profiles
+  79 are realised in ZFC. These
+  include twelve locally connected examples. Under V=L, 67 further profiles
   are realised and 110 excluded, leaving 412 unresolved. The classification
   of locally connected Lipham spaces is complete under V=L. Coanalytic induction
   gives further examples, including a nonhomogeneous Polish space.
