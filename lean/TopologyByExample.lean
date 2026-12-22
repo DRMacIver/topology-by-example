@@ -4842,6 +4842,7 @@ public import TopologyByExample.Spaces.RigidLineRows
 public import TopologyByExample.Spaces.RigidLineSpace
 public import TopologyByExample.Spaces.SharedRay
 public import TopologyByExample.Spaces.SpikedHurewiczSet
+public import TopologyByExample.Spaces.SumLuzin
 public import TopologyByExample.Spaces.TaggedRationalCurve
 public import TopologyByExample.Spaces.TaggedSpace.Basic
 public import TopologyByExample.Spaces.TaggedSpace.Homeomorphisms
@@ -4860,6 +4861,7 @@ public import TopologyByExample.Theorems.CompactlyAnalyticGroupable
 public import TopologyByExample.Theorems.CompactlyAnalyticMeasure
 public import TopologyByExample.Theorems.CompactlyGeneratedLocallyCompactProduct
 public import TopologyByExample.Theorems.CopiesWithLimit
+public import TopologyByExample.Theorems.CountableDeletionGames
 public import TopologyByExample.Theorems.CountableErrors
 public import TopologyByExample.Theorems.FilterExtension
 public import TopologyByExample.Theorems.FilterSubspaces

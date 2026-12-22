@@ -3677,6 +3677,7 @@ construction or its results.
 - `Spaces/RigidLineSpace`: a Noetherian T₁ space whose nonconstant retractions are the identity.
 - `Spaces/SharedRay`: two arcs sharing a ray.
 - `Spaces/SpikedHurewiczSet`: Menger sets with countably many points added off a line.
+- `Spaces/SumLuzin`: a Luzin set with prescribed sums.
 - `Spaces/UltrafilterCollapse`: two sequences with an ultrafilter point.
 - `Spaces/UltrafilterLevelsAnalytic`: the tower of free ultrafilters is not K-analytic.
 - `Spaces/WideSetLayers`: layers of points attached to wide subsets of a Cantor cube.
@@ -3689,6 +3690,7 @@ construction or its results.
 - `Theorems/CompactlyAnalyticMeasure`: compact subsets of K-analytic spaces with large images.
 - `Theorems/CompactlyGeneratedLocallyCompactProduct`: products of locally compact and compactly generated spaces.
 - `Theorems/CopiesWithLimit`: copies of a compact space with a limit point.
+- `Theorems/CountableDeletionGames`: selection principles and countable deletions.
 - `Theorems/CountableErrors`: games on spaces determined by a compact space up to countable sets.
 - `Theorems/FilterExtension`: extending a discrete space by points with prescribed filters.
 - `Theorems/FilterSubspaces`: Menger filters as subspaces of Cantor space.
