@@ -1,5 +1,9 @@
 # Capture a fresh exact-#SAT combinatorial bounds snapshot (Python 3.13 + pyganak)
 # and push it directly to `main`.
+#
+# The measurement is divided into independent parts (`tools/scoring.py snapshot-part --list`),
+# each on its own runner. A last job combines them. A whole run should take under 10 minutes.
+# Dispatched on any other branch, it measures and combines but publishes nothing.
 
 name: Bounds snapshot
 
@@ -25,25 +29,37 @@ on:
         default: ""
 
 permissions:
-  contents: write
-  actions: write
+  contents: read
 
 concurrency:
-  group: bounds-snapshot
+  # A dry run on another branch must not displace a snapshot waiting on main.
+  group: bounds-snapshot${{ github.ref != 'refs/heads/main' && format('-{0}', github.ref) || '' }}
   cancel-in-progress: false
 
+env:
+  UV_PYTHON: "3.13"
+  # The package is imported from src/, with the extension built once for all jobs.
+  UV_NO_SYNC: "1"
+  PYTHONPATH: src
+
 jobs:
-  snapshot:
+  plan:
     runs-on: ubuntu-latest
-    # Replay compound witnesses and count both fixed-point classes as well as the upper sets.
-    timeout-minutes: 90
+    timeout-minutes: 10
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+      sha: ${{ steps.check.outputs.sha }}
+      short: ${{ steps.check.outputs.short }}
+      timestamp: ${{ steps.check.outputs.timestamp }}
+      parts: ${{ steps.parts.outputs.parts }}
     steps:
       - uses: actions/checkout@v7
         with:
           # A queued event can predate the previous run's append. Start from
           # the published history and record the actual checkout SHA below.
-          ref: main
+          ref: ${{ github.ref }}
           fetch-depth: 0
+          filter: blob:none
 
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
 
@@ -52,6 +68,11 @@ jobs:
         env:
           FORCE_CAPTURE: ${{ inputs.force == true }}
         run: |
+          {
+            echo "sha=$(git rev-parse HEAD)"
+            echo "short=$(git rev-parse --short=9 HEAD)"
+            echo "timestamp=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } >> "$GITHUB_OUTPUT"
           if [ "$FORCE_CAPTURE" = "true" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             exit 0
@@ -74,31 +95,126 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Capture live bounds snapshot with pyganak (Python 3.13)
+      - name: Restore the Rust extension
+        id: extension
         if: steps.check.outputs.run == 'true'
+        uses: actions/cache@v6
+        with:
+          path: src/topology_by_example/_query.*.so
+          key: >-
+            query-extension-py3.13-x86-64-v3-${{ hashFiles('pyproject.toml', 'rust/Cargo.lock',
+            'rust/**/Cargo.toml', 'rust/**/*.rs') }}
+
+      - name: Build the Rust extension
+        if: steps.check.outputs.run == 'true' && steps.extension.outputs.cache-hit != 'true'
+        env:
+          # The counting loops use bit operations that the baseline x86-64 lacks.
+          RUSTFLAGS: -C target-cpu=x86-64-v3
+        run: uv sync --locked --no-dev
+
+      - uses: actions/upload-artifact@v4
+        if: steps.check.outputs.run == 'true'
+        with:
+          name: query-extension
+          path: src/topology_by_example/_query.*.so
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: List the parts to measure
+        id: parts
+        if: steps.check.outputs.run == 'true'
+        run: |
+          uv sync --locked --no-dev --no-install-project
+          parts=$(uv run python tools/scoring.py snapshot-part --list)
+          echo "$parts"
+          echo "parts=$parts" >> "$GITHUB_OUTPUT"
+
+  measure:
+    needs: plan
+    if: needs.plan.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: query-extension
+          path: src/topology_by_example
+
+      - name: Install dependencies
+        run: |
+          uv sync --locked --no-dev --no-install-project
+          uv pip install pyganak==2.11.0
+          # Without the extension the counts would be right but take hours.
+          uv run python -c "from topology_by_example import _query; import pyganak"
+
+      - name: Measure ${{ matrix.part }}
+        env:
+          PART: ${{ matrix.part }}
+          COMMIT: ${{ needs.plan.outputs.short }}
+        run: >-
+          uv run python tools/scoring.py snapshot-part --part "$PART" --commit "$COMMIT"
+          --out-dir snapshot-parts
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snapshot-part-${{ matrix.part }}
+          path: snapshot-parts/*.json
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: [plan, measure]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+          fetch-depth: 0
+          filter: blob:none
+
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: snapshot-part-*
+          path: ${{ runner.temp }}/snapshot-parts
+          merge-multiple: true
+
+      - name: Combine the parts into a snapshot
         env:
           CUSTOM_LABEL: ${{ inputs.label }}
+          COMMIT: ${{ needs.plan.outputs.short }}
+          TIMESTAMP: ${{ needs.plan.outputs.timestamp }}
         run: |
-          head_short=$(git rev-parse --short HEAD)
-          ts=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-          date_str=${ts:0:10}
-          hhmm=$(date -u +%H%M)
-          snap_id="${date_str}-${hhmm}-${head_short}"
-          label="${CUSTOM_LABEL:-${date_str} ${ts:11:5} UTC (${head_short})}"
-          # Build the project's Rust evaluator for the thousands of compound recipes.
-          uv run --locked --no-dev --python 3.13 --with pyganak \
-            python tools/scoring.py snapshot \
-            --id "$snap_id" \
+          uv sync --locked --no-dev --no-install-project
+          date_str=${TIMESTAMP:0:10}
+          hhmm=${TIMESTAMP:11:2}${TIMESTAMP:14:2}
+          uv run python tools/scoring.py snapshot \
+            --id "${date_str}-${hhmm}-${COMMIT}" \
             --date "$date_str" \
-            --timestamp "$ts" \
-            --commit "$head_short" \
-            --label "$label" \
+            --timestamp "$TIMESTAMP" \
+            --commit "$COMMIT" \
+            --label "${CUSTOM_LABEL:-${date_str} ${TIMESTAMP:11:5} UTC (${COMMIT})}" \
+            --parts "$RUNNER_TEMP/snapshot-parts" \
             --append
-          uv run --locked --no-dev --python 3.13 \
-            python tools/scoring.py check
+          uv run python tools/scoring.py check
+          git diff data/bounds-history/snapshots.yaml
 
       - name: Commit and push updated snapshots.yaml to main
-        if: steps.check.outputs.run == 'true'
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

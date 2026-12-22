@@ -55,7 +55,8 @@ import math
 import re
 import warnings
 from collections import defaultdict
-from dataclasses import dataclass, field, replace
+from dataclasses import asdict, dataclass, field, replace
+from functools import cached_property
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
@@ -94,7 +95,7 @@ POINTS_PER_BIT_MAIN: int = POINTS_PER_BIT
 
 #: Row cap for enumerating a study's candidate rows in a bounds snapshot. It must exceed every
 #: study's U: a truncated enumeration drops witnesses and the partial-profile and meta-DAG
-#: counts. Both enumerations in :func:`capture_bounds_snapshot` use it.
+#: counts. Both enumerations in :meth:`SnapshotMeasurement._measure_study` use it.
 STUDY_ROW_CAP: int = 10_000
 
 #: Default repository data paths (relative to repo root).
@@ -591,6 +592,310 @@ def save_bounds_history(snapshots: Sequence[BoundsSnapshot], path: Path | str) -
     )
 
 
+def _sum_part_names() -> tuple[str, ...]:
+    from .finite_sums import SUM_PARTS
+
+    return SUM_PARTS
+
+
+class SnapshotMeasurement:
+    """The measurements behind one snapshot, in parts that can run on different machines.
+
+    :meth:`part_names` lists the parts, :meth:`measure_part` gives each as JSON data, and
+    :meth:`load_parts` accepts all of them in place of measuring. The theory and the operator
+    engine are only built when something is measured.
+    """
+
+    def __init__(self, c: Content, *, previous: BoundsSnapshot | None = None,
+                 tracked: Sequence[str] | None = None, admit: Sequence[str] = (),
+                 include_all: bool = True, include_closure: bool = True,
+                 include_studies: bool = True, closure_cap: int = 300_000) -> None:
+        all_ids = tuple(sorted(c.properties))
+        old = tuple(sorted(tracked)) if tracked is not None else all_ids
+        active = tuple(sorted((*old, *admit)))
+        self.pending = tuple(sorted(set(all_ids).difference(active)))
+        if len(set(active)) != len(active) or not set(active) <= set(all_ids):
+            raise ValueError("expected distinct known scoring properties")
+        if include_all and previous and previous.scoring_bounds.n_props != len(old):
+            raise ValueError("tracked properties must match the preceding scoring set")
+        if admit and previous is None:
+            raise ValueError("admission requires a preceding snapshot")
+        if not include_all and (self.pending or admit):
+            raise ValueError("scoring projections require an all-property snapshot")
+        self.content = c
+        self.all_ids = all_ids
+        self.main_props = tuple(p for p in all_ids if c.properties[p].main)
+        self.include_closure = include_closure
+        self.include_studies = include_studies
+        self.closure_cap = closure_cap
+        self.scopes: dict[str, tuple[str, ...]] = {}
+        #: Projections of the sums to try besides the full one of each scope.
+        self.keep_sets: dict[str, list[tuple[str, ...]]] = {}
+        self._parts: dict[str, Any] | None = None
+        self._engine: OperatorEngine | None = None
+        if include_all:
+            prior = previous.scoring_bounds.semilattice_keep if previous else None
+            keeps = [prior] if prior is not None else []
+            if admit:
+                self.scopes["before"], self.keep_sets["before"] = old, keeps
+            if self.pending:
+                # The winner on the old set is one of these. Naming both leaves the parts independent.
+                self.scopes["scored"] = active
+                self.keep_sets["scored"] = [*keeps, old] if admit else keeps
+            keep = previous.all_props.semilattice_keep if previous and previous.all_props else None
+            self.scopes["all"], self.keep_sets["all"] = all_ids, [keep] if keep is not None else []
+
+    def __enter__(self) -> SnapshotMeasurement:
+        return self
+
+    def __exit__(self, *exc: object) -> None:
+        if self._engine is not None:
+            self._engine.__exit__(*exc)
+            self._engine = None
+
+    @cached_property
+    def theory(self) -> TheoryCNF:
+        from .profile_clauses import irredundant_prefix
+
+        th = extract_theory_cnf(self.content)
+        # An equivalent small CNF is much cheaper for repeated model counts.
+        return replace(th, zfc_clauses=irredundant_prefix(th.zfc_clauses))
+
+    @cached_property
+    def rows(self) -> SpaceRowCache:
+        return precompute_space_rows(self.content)
+
+    @property
+    def engine(self) -> OperatorEngine:
+        if self._engine is None:
+            self._engine = OperatorEngine(self.content, self.theory).__enter__()
+        return self._engine
+
+    @property
+    def backend(self) -> str:
+        return "pyganak" if has_pyganak() else "modelcount"
+
+    # -- parts ---------------------------------------------------------------------------
+
+    def part_names(self) -> list[str]:
+        names = ["main", *(["studies"] if self.include_studies else [])]
+        for scope in self.scopes:
+            names.append(f"{scope}-counts")
+            if self.include_closure:
+                names += [f"{scope}-sums-{part}" for part in _sum_part_names()]
+        return names
+
+    def measure_part(self, name: str) -> Any:
+        """Measure one part, as data for JSON."""
+        if name not in self.part_names():
+            raise ValueError(f"unknown snapshot part {name!r}: expected one of {self.part_names()}")
+        if name == "main":
+            return asdict(self._measure_bounds(self.main_props, main=True))
+        if name == "studies":
+            return {sid: asdict(self._measure_study(sid)) for sid in sorted(self.content.slices)}
+        scope, kind, *rest = name.split("-", 2)
+        if kind == "counts":
+            props = self.scopes[scope]
+            subset = tuple(p for p in self.main_props if p in props)
+            # A witness count for a larger main set need not survive projection.
+            own = None if subset == self.main_props else self._measure_bounds(subset, main=True)
+            return {"bounds": asdict(self._measure_bounds(props)), "main": own and asdict(own)}
+        if not has_pyganak():
+            raise ValueError("counting sums for a snapshot requires pyganak")
+        layout, counts = self._sums(scope, part=rest[0])
+        return {"layout": layout and layout.to_json(), "counts": counts}
+
+    def load_parts(self, parts: Mapping[str, Any]) -> None:
+        """Use these results of :meth:`measure_part`, which must be complete."""
+        if set(parts) != set(self.part_names()):
+            raise ValueError(f"expected exactly the snapshot parts {self.part_names()}, got {sorted(parts)}")
+        self._parts = dict(parts)
+
+    # -- results -------------------------------------------------------------------------
+
+    @cached_property
+    def main(self) -> ScopeBounds:
+        if self._parts is not None:
+            return ScopeBounds.from_dict(self._parts["main"])
+        return self._measure_bounds(self.main_props, main=True)
+
+    def studies(self) -> dict[str, ScopeBounds]:
+        if not self.include_studies:
+            return {}
+        if self._parts is not None:
+            return {sid: ScopeBounds.from_dict(raw) for sid, raw in self._parts["studies"].items()}
+        return {sid: self._measure_study(sid) for sid in sorted(self.content.slices)}
+
+    def scope(self, name: str) -> ScopeBounds | None:
+        """All bounds on one of the larger scopes, or None if the snapshot does not need it."""
+        if name not in self.scopes:
+            return None
+        raw = self._parts[f"{name}-counts"] if self._parts is not None else self.measure_part(f"{name}-counts")
+        bounds = ScopeBounds.from_dict(raw["bounds"])
+        lower = ScopeBounds.from_dict(raw["main"]) if raw["main"] else self.main
+        closure = max(bounds.l_zfc_named, lower.l_zfc_eff, bounds.l_zfc_closure or 0)
+        cond = bounds.l_cons_closure
+        keep = None
+        if (sums := self._sum_count(name)) is not None:
+            count, info = sums
+            closure = max(closure, count)
+            keep = tuple(info.get("best_keep", ()))
+        if cond is not None:
+            cond = max(cond, closure)
+        if sums is not None and (semi_cons := info.get("conditional_count", 0)):
+            cond = max(cond or 0, semi_cons)
+        return replace(bounds, l_zfc_closure=closure, l_cons_closure=cond, semilattice_keep=keep)
+
+    def _sum_count(self, scope: str) -> tuple[int, dict[str, Any]] | None:
+        from .finite_sums import SumLayout, combine_sums
+
+        if not self.include_closure:
+            return None
+        if self._parts is None:
+            return self._sums(scope) if has_pyganak() else None
+        results = [self._parts[f"{scope}-sums-{part}"] for part in _sum_part_names()]
+        layout = results[0]["layout"]
+        if any(r["layout"] != layout for r in results):
+            raise ValueError(f"the parts of the {scope} sums were measured on different inputs")
+        counts = {name: n for r in results for name, n in r["counts"].items()}
+        return combine_sums(layout and SumLayout.from_json(layout), counts)
+
+    # -- measurements --------------------------------------------------------------------
+
+    def _sums(self, scope: str, part: str | None = None) -> tuple[Any, dict[str, Any]]:
+        return exact_sum_semilattice_count(
+            self.engine, self.scopes[scope], self.rows, zfc_only=True, include_conditional=True,
+            extra_keep_sets=self.keep_sets[scope], part=part,
+        )
+
+    def _measure_bounds(self, props: tuple[str, ...], *, main: bool = False) -> ScopeBounds:
+        """Everything but the sums and the comparison with the main properties."""
+        # Always use the full theory and all space facts. Project the counts,
+        # including conditional contexts, reductions and witness families.
+        rep = assess_global_bounds(
+            self.content, props, scope=f"{'main' if main else 'all'}-{len(props)}",
+            theory=self.theory, engine=self.engine, space_rows=self.rows,
+            run_symbolic_reductions=True, count_strata=False, count_collapsed=False,
+            run_unary_and_sum_closure=main and self.include_closure,
+            run_profile_families=self.include_closure, closure_cap=self.closure_cap,
+        )
+        blocks = [r.blocking_clause for r in rep.symbolic_reductions]
+        u_cons_red = rep.u_cons
+        if blocks:
+            u_cons_red, _ = self.theory.count_all_conditional_union(
+                None if props == self.all_ids else props, extra_clauses=blocks
+            )
+        return ScopeBounds(
+            n_props=rep.n_props, u_zfc=rep.u_zfc, u_zfc_reduced=rep.u_zfc_reduced,
+            u_cons=rep.u_cons, u_cons_reduced=u_cons_red,
+            l_zfc_named=max(rep.l_named_complete_zfc, rep.l_named_distinct_zfc),
+            l_zfc_closure=rep.l_closure_zfc,
+            l_cons_named=max(rep.l_named_complete_cons, rep.l_named_distinct_cons),
+            l_cons_closure=rep.closure_lower_cons(rep.l_closure_zfc or 0),
+            collapsed_rows=rep.u_zfc - rep.u_zfc_reduced if rep.u_zfc_reduced is not None else 0,
+            backend=rep.backend,
+        )
+
+    def _measure_study(self, sid: str) -> ScopeBounds:
+        s = self.content.slices[sid]
+        dag_rep = build_profile_dag(
+            self.content,
+            s.properties,
+            s.ambient,
+            label=f"slice:{sid}",
+            theory=self.theory,
+            engine=self.engine,
+            space_rows=self.rows,
+            max_rows=STUDY_ROW_CAP,
+            binary_section_ops=("sum",),
+            max_section_spaces=10,
+        )
+        reds = discover_symbolic_reductions(
+            self.engine, s.properties, s.ambient, count_collapsed=False
+        )
+        u_red = dag_rep.u_zfc
+        u_cons_s_red = dag_rep.u_cons
+        if reds:
+            blocks = [r.blocking_clause for r in reds]
+            u_red, _ = self.theory.count_zfc(s.properties, ambient=s.ambient, extra_clauses=blocks)
+            u_cons_s_red, _ = self.theory.count_all_conditional_union(
+                s.properties, ambient=s.ambient, extra_clauses=blocks
+            )
+        # Account for provably pairwise-distinct partial-profile spaces in the study
+        # (e.g. biconnected-polish-spaces where several ZFC spaces have partial profiles).
+        # When complete rows are enumerated, seed with all complete witnessed rows so
+        # extra partial spaces are only added if provably incompatible with every one.
+        # A study whose U exceeds STUDY_ROW_CAP gets a truncated profile DAG. That case
+        # is scored by the fallback below (no seeding with complete rows, no meta-DAG
+        # reduction), which undercounts L; it is reported with a warning rather than
+        # silently, and `test_study_row_cap_exceeds_every_study_upper_bound` keeps every
+        # current study below the cap.
+        if not dag_rep.truncated:
+            all_enum, enum_truncated = self.theory.enumerate_models(
+                s.properties, s.ambient, limit=STUDY_ROW_CAP
+            )
+            if enum_truncated:
+                # Cannot happen when the DAG (same rows, same cap) was not truncated.
+                raise RuntimeError(
+                    f"study {sid}: enumeration of candidate rows truncated at "
+                    f"STUDY_ROW_CAP={STUDY_ROW_CAP} although its profile DAG was not"
+                )
+            unres_set = set(dag_rep.unresolved_zfc_rows)
+            comp_zfc_bits = [b for b in all_enum if b not in unres_set]
+        else:
+            warnings.warn(
+                f"study {sid}: more than STUDY_ROW_CAP={STUDY_ROW_CAP} candidate rows; "
+                "its bounds use the truncated fallback and undercount L",
+                stacklevel=2,
+            )
+            comp_zfc_bits = []
+        l_zfc_named_p, l_zfc_total_p, _l_cons_named_p, l_cons_total_p = (
+            count_study_distinct_profiles(
+                s.properties,
+                s.ambient,
+                self.rows,
+                complete_zfc_bits=comp_zfc_bits,
+                complete_cons_bits=comp_zfc_bits,
+            )
+        )
+        l_zfc_named_eff = max(dag_rep.witnessed_zfc_named, l_zfc_named_p)
+        l_zfc_clos_eff = max(dag_rep.witnessed_zfc_closure, l_zfc_total_p)
+        l_cons_clos_eff = max(
+            dag_rep.witnessed_zfc_closure + dag_rep.witnessed_cons_extra,
+            l_cons_total_p,
+            l_zfc_clos_eff,
+        )
+        extra_partial = max(0, l_zfc_clos_eff - dag_rep.witnessed_zfc_closure)
+        adj_scc = (
+            max(0, dag_rep.scc_count - extra_partial)
+            if not dag_rep.truncated
+            else None
+        )
+        adj_eff_ind = (
+            max(0.0, dag_rep.effective_independent_rows - extra_partial)
+            if (not dag_rep.truncated and dag_rep.effective_independent_rows is not None)
+            else None
+        )
+        return ScopeBounds(
+            n_props=len(s.properties),
+            u_zfc=dag_rep.u_zfc,
+            u_zfc_reduced=u_red,
+            u_cons=dag_rep.u_cons,
+            u_cons_reduced=u_cons_s_red,
+            l_zfc_named=l_zfc_named_eff,
+            l_zfc_closure=l_zfc_clos_eff,
+            l_cons_closure=l_cons_clos_eff,
+            scc_count=adj_scc,
+            effective_independent_rows=adj_eff_ind,
+            collapsed_rows=(
+                dag_rep.scc_collapsed_rows
+                if not dag_rep.truncated
+                else max(0, dag_rep.u_zfc - u_red)
+            ),
+            backend=dag_rep.meta_backend if not dag_rep.truncated else self.backend,
+        )
+
+
 def capture_bounds_snapshot(
     c: Content,
     *,
@@ -607,208 +912,39 @@ def capture_bounds_snapshot(
     previous: BoundsSnapshot | None = None,
     tracked: Sequence[str] | None = None,
     admit: Sequence[str] = (),
+    parts: Mapping[str, Any] | None = None,
 ) -> BoundsSnapshot:
     """Compute a live, Lean-verified bounds snapshot directly from ``content/``.
 
     ``previous`` (normally the latest recorded snapshot) supplies the property set kept by
     its sum-semilattice lower bound. Retry this projection alongside the full one.
     Adaptive branching may change as new values become available.
+
+    ``parts`` supplies every part of the measurement (:class:`SnapshotMeasurement`), made
+    beforehand from the same content and history.
     """
     _parse_iso_date(date, field_name="snapshot.date")
-    all_ids = tuple(sorted(c.properties))
-    old = tuple(sorted(tracked)) if tracked is not None else all_ids
-    active = tuple(sorted((*old, *admit)))
-    pending = tuple(sorted(set(all_ids).difference(active)))
-    if len(set(active)) != len(active) or not set(active) <= set(all_ids):
-        raise ValueError("expected distinct known scoring properties")
-    if include_all and previous and previous.scoring_bounds.n_props != len(old):
-        raise ValueError("tracked properties must match the preceding scoring set")
-    if admit and previous is None:
-        raise ValueError("admission requires a preceding snapshot")
-    if not include_all and (pending or admit):
-        raise ValueError("scoring projections require an all-property snapshot")
-
-    from .profile_clauses import irredundant_prefix
-
-    th = extract_theory_cnf(c)
-    # An equivalent small CNF is much cheaper for repeated model counts.
-    th = replace(th, zfc_clauses=irredundant_prefix(th.zfc_clauses))
-    rows_cache: SpaceRowCache = precompute_space_rows(c)
-    with OperatorEngine(c, th) as eng:
-        main_props = tuple(p for p in all_ids if c.properties[p].main)
-
-        def measure(props: tuple[str, ...], *, main: bool = False,
-                    prior: ScopeBounds | None = None) -> ScopeBounds:
-            # Always use the full theory and all space facts. Project the counts,
-            # including conditional contexts, reductions and witness families.
-            rep = assess_global_bounds(
-                c, props, scope=f"{'main' if main else 'all'}-{len(props)}",
-                theory=th, engine=eng, space_rows=rows_cache,
-                run_symbolic_reductions=True, count_strata=False,
-                run_unary_and_sum_closure=main and include_closure,
-                run_profile_families=include_closure, closure_cap=closure_cap,
-            )
-            blocks = [r.blocking_clause for r in rep.symbolic_reductions]
-            u_cons_red = rep.u_cons
-            if blocks:
-                u_cons_red, _ = th.count_all_conditional_union(
-                    None if props == all_ids else props, extra_clauses=blocks
-                )
-            named = max(rep.l_named_complete_zfc, rep.l_named_distinct_zfc)
-            closure = rep.l_closure_zfc
-            keep = None
-            semi_cons = 0
-            if not main:
-                # A witness count for a larger main set need not survive projection.
-                subset = tuple(p for p in main_props if p in props)
-                lower = main_bounds if subset == main_props else measure(subset, main=True)
-                closure = max(named, lower.l_zfc_eff, closure or 0)
-                if include_closure and has_pyganak():
-                    prev_keep = prior.semilattice_keep if prior else None
-                    count, info = exact_sum_semilattice_count(
-                        eng, props, rows_cache, zfc_only=True, include_conditional=True,
-                        extra_keep_sets=[prev_keep] if prev_keep is not None else (),
-                    )
-                    closure = max(closure, count)
-                    keep = tuple(info.get("best_keep", ()))
-                    semi_cons = info.get("conditional_count", 0)
-            cond = rep.closure_lower_cons(closure or 0)
-            return ScopeBounds(
-                n_props=rep.n_props, u_zfc=rep.u_zfc, u_zfc_reduced=rep.u_zfc_reduced,
-                u_cons=rep.u_cons, u_cons_reduced=u_cons_red,
-                l_zfc_named=named, l_zfc_closure=closure,
-                l_cons_named=max(rep.l_named_complete_cons, rep.l_named_distinct_cons),
-                l_cons_closure=max(cond or 0, semi_cons) if semi_cons else cond,
-                collapsed_rows=rep.u_zfc - rep.u_zfc_reduced if rep.u_zfc_reduced is not None else 0,
-                backend=rep.backend, semilattice_keep=keep,
-            )
-
-        main_bounds = measure(main_props, main=True)
-        all_bounds = scored = before = None
-        if include_all:
-            prior = previous.scoring_bounds if previous else None
-            if admit:
-                before = measure(old, prior=prior)
-            if pending:
-                scored = measure(active, prior=before or prior)
-            all_bounds = measure(all_ids, prior=previous.all_props if previous else None)
-
-        studies: dict[str, ScopeBounds] = {}
-        if include_studies:
-            for sid in sorted(c.slices):
-                s = c.slices[sid]
-                dag_rep = build_profile_dag(
-                    c,
-                    s.properties,
-                    s.ambient,
-                    label=f"slice:{sid}",
-                    theory=th,
-                    engine=eng,
-                    space_rows=rows_cache,
-                    max_rows=STUDY_ROW_CAP,
-                    binary_section_ops=("sum",),
-                    max_section_spaces=10,
-                )
-                reds = discover_symbolic_reductions(
-                    eng, s.properties, s.ambient, count_collapsed=False
-                )
-                u_red = dag_rep.u_zfc
-                u_cons_s_red = dag_rep.u_cons
-                if reds:
-                    blocks = [r.blocking_clause for r in reds]
-                    u_red, _ = th.count_zfc(s.properties, ambient=s.ambient, extra_clauses=blocks)
-                    u_cons_s_red, _ = th.count_all_conditional_union(
-                        s.properties, ambient=s.ambient, extra_clauses=blocks
-                    )
-                # Account for provably pairwise-distinct partial-profile spaces in the study
-                # (e.g. biconnected-polish-spaces where several ZFC spaces have partial profiles).
-                # When complete rows are enumerated, seed with all complete witnessed rows so
-                # extra partial spaces are only added if provably incompatible with every one.
-                # A study whose U exceeds STUDY_ROW_CAP gets a truncated profile DAG. That case
-                # is scored by the fallback below (no seeding with complete rows, no meta-DAG
-                # reduction), which undercounts L; it is reported with a warning rather than
-                # silently, and `test_study_row_cap_exceeds_every_study_upper_bound` keeps every
-                # current study below the cap.
-                if not dag_rep.truncated:
-                    all_enum, enum_truncated = th.enumerate_models(
-                        s.properties, s.ambient, limit=STUDY_ROW_CAP
-                    )
-                    if enum_truncated:
-                        # Cannot happen when the DAG (same rows, same cap) was not truncated.
-                        raise RuntimeError(
-                            f"study {sid}: enumeration of candidate rows truncated at "
-                            f"STUDY_ROW_CAP={STUDY_ROW_CAP} although its profile DAG was not"
-                        )
-                    unres_set = set(dag_rep.unresolved_zfc_rows)
-                    comp_zfc_bits = [b for b in all_enum if b not in unres_set]
-                else:
-                    warnings.warn(
-                        f"study {sid}: more than STUDY_ROW_CAP={STUDY_ROW_CAP} candidate rows; "
-                        "its bounds use the truncated fallback and undercount L",
-                        stacklevel=2,
-                    )
-                    comp_zfc_bits = []
-                l_zfc_named_p, l_zfc_total_p, _l_cons_named_p, l_cons_total_p = (
-                    count_study_distinct_profiles(
-                        s.properties,
-                        s.ambient,
-                        rows_cache,
-                        complete_zfc_bits=comp_zfc_bits,
-                        complete_cons_bits=comp_zfc_bits,
-                    )
-                )
-                l_zfc_named_eff = max(dag_rep.witnessed_zfc_named, l_zfc_named_p)
-                l_zfc_clos_eff = max(dag_rep.witnessed_zfc_closure, l_zfc_total_p)
-                l_cons_clos_eff = max(
-                    dag_rep.witnessed_zfc_closure + dag_rep.witnessed_cons_extra,
-                    l_cons_total_p,
-                    l_zfc_clos_eff,
-                )
-                extra_partial = max(0, l_zfc_clos_eff - dag_rep.witnessed_zfc_closure)
-                adj_scc = (
-                    max(0, dag_rep.scc_count - extra_partial)
-                    if not dag_rep.truncated
-                    else None
-                )
-                adj_eff_ind = (
-                    max(0.0, dag_rep.effective_independent_rows - extra_partial)
-                    if (not dag_rep.truncated and dag_rep.effective_independent_rows is not None)
-                    else None
-                )
-                studies[sid] = ScopeBounds(
-                    n_props=len(s.properties),
-                    u_zfc=dag_rep.u_zfc,
-                    u_zfc_reduced=u_red,
-                    u_cons=dag_rep.u_cons,
-                    u_cons_reduced=u_cons_s_red,
-                    l_zfc_named=l_zfc_named_eff,
-                    l_zfc_closure=l_zfc_clos_eff,
-                    l_cons_closure=l_cons_clos_eff,
-                    scc_count=adj_scc,
-                    effective_independent_rows=adj_eff_ind,
-                    collapsed_rows=(
-                        dag_rep.scc_collapsed_rows
-                        if not dag_rep.truncated
-                        else max(0, dag_rep.u_zfc - u_red)
-                    ),
-                    backend=dag_rep.meta_backend if not dag_rep.truncated else main_bounds.backend,
-                )
-
-    return BoundsSnapshot(
-        id=snapshot_id,
-        date=date,
-        timestamp=timestamp,
-        commit=commit,
-        label=label,
-        main=main_bounds,
-        all_props=all_bounds,
-        pending=pending,
-        scored=scored,
-        admitted=tuple(admit),
-        before_admission=before,
-        studies=studies,
-        notes=notes,
-    )
+    with SnapshotMeasurement(
+        c, previous=previous, tracked=tracked, admit=admit, include_all=include_all,
+        include_closure=include_closure, include_studies=include_studies, closure_cap=closure_cap,
+    ) as measured:
+        if parts is not None:
+            measured.load_parts(parts)
+        return BoundsSnapshot(
+            id=snapshot_id,
+            date=date,
+            timestamp=timestamp,
+            commit=commit,
+            label=label,
+            main=measured.main,
+            all_props=measured.scope("all"),
+            pending=measured.pending,
+            scored=measured.scope("scored"),
+            admitted=tuple(admit),
+            before_admission=measured.scope("before"),
+            studies=measured.studies(),
+            notes=notes,
+        )
 
 
 # ---------------------------------------------------------------------------

@@ -4,7 +4,8 @@ Usage:
     uv run tools/scoring.py check
     uv run tools/scoring.py leaderboard [--json]
     uv run tools/scoring.py diff --base <SNAP-ID> --head <SNAP-ID> [--date YYYY-MM-DD]
-    uv run tools/scoring.py snapshot --id <ID> --label <LABEL> [--date YYYY-MM-DD] [--append]
+    uv run tools/scoring.py snapshot --id <ID> --label <LABEL> [--date YYYY-MM-DD] [--parts DIR] [--append]
+    uv run tools/scoring.py snapshot-part (--list | --part <PART>) [--commit <SHA>] [--out-dir DIR]
     uv run tools/scoring.py suggest-bounties [--slice <SLICE>] [--top N]
 """
 
@@ -33,6 +34,7 @@ from topology_by_example.scoring import (
     DEFAULT_ROW_AWARDS_REL,
     DEFAULT_SNAPSHOTS_REL,
     POINTS_PER_BIT,
+    SnapshotMeasurement,
     capture_bounds_snapshot,
     compute_unified_leaderboard,
     extract_catalogue_bounties,
@@ -219,6 +221,40 @@ def cmd_diff(args: argparse.Namespace) -> int:
     return 0
 
 
+def _part_provenance(commit: str, history: list) -> dict:
+    """What all parts of one snapshot must have in common."""
+    return {"commit": commit, "previous": history[-1].id if history else None}
+
+
+def cmd_snapshot_part(args: argparse.Namespace) -> int:
+    c = load_content()
+    history = load_bounds_history(DEFAULT_SNAPSHOTS_REL)
+    tracked, admit = scoring_properties(c, history)
+    with SnapshotMeasurement(c, previous=history[-1] if history else None,
+                             tracked=tracked, admit=admit) as measured:
+        if args.list:
+            print(json.dumps(measured.part_names()))
+            return 0
+        result = measured.measure_part(args.part)
+    out = Path(args.out_dir) / f"{args.part}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    record = _part_provenance(args.commit or _git_head_short(), history) | {"part": args.part, "result": result}
+    out.write_text(json.dumps(record), encoding="utf-8")
+    print(f"Wrote {out}")
+    return 0
+
+
+def _load_parts(directory: str, commit: str, history: list) -> dict:
+    expected = _part_provenance(commit, history)
+    parts = {}
+    for path in sorted(Path(directory).rglob("*.json")):
+        record = json.loads(path.read_text(encoding="utf-8"))
+        if {key: record[key] for key in expected} != expected:
+            raise ValueError(f"{path} was not measured from {expected}")
+        parts[record["part"]] = record["result"]
+    return parts
+
+
 def cmd_snapshot(args: argparse.Namespace) -> int:
     c = load_content()
     now_utc = dt.datetime.now(dt.timezone.utc)
@@ -234,8 +270,12 @@ def cmd_snapshot(args: argparse.Namespace) -> int:
     if args.append and any(s.id == args.id for s in history):
         print(f"ERROR: snapshot {args.id!r} already exists", file=sys.stderr)
         return 1
+    if args.parts and (args.no_all or args.no_closure or args.no_studies):
+        print("ERROR: measured parts always cover a whole snapshot", file=sys.stderr)
+        return 1
     try:
         tracked, admit = scoring_properties(c, history)
+        parts = _load_parts(args.parts, commit, history) if args.parts else None
     except ValueError as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 1
@@ -254,6 +294,7 @@ def cmd_snapshot(args: argparse.Namespace) -> int:
         previous=history[-1] if history else None,
         tracked=tracked if not args.no_all else None,
         admit=admit if not args.no_all else (),
+        parts=parts,
     )
     if args.append:
         history.append(snap)
@@ -332,7 +373,17 @@ def main() -> int:
     p_snap.add_argument("--no-studies", action="store_true")
     p_snap.add_argument("--closure-cap", type=int, default=300_000)
     p_snap.add_argument("--append", action="store_true")
+    p_snap.add_argument("--parts", default=None, metavar="DIR",
+                        help="Combine the results of snapshot-part in DIR instead of measuring.")
     p_snap.set_defaults(func=cmd_snapshot)
+
+    p_part = sub.add_parser("snapshot-part", help="Measure one independent part of a bounds snapshot.")
+    which = p_part.add_mutually_exclusive_group(required=True)
+    which.add_argument("--list", action="store_true", help="Print the names of the parts as a JSON list.")
+    which.add_argument("--part")
+    p_part.add_argument("--commit", default=None, help="Must match the commit later given to snapshot.")
+    p_part.add_argument("--out-dir", default="work/snapshot-parts")
+    p_part.set_defaults(func=cmd_snapshot_part)
 
     p_sug = sub.add_parser("suggest-bounties", help="Surface candidate obstruction tuples from open study sinks.")
     p_sug.add_argument("--slice", default=None)

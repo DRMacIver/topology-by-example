@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import inspect
+import json
 import math
 from dataclasses import replace
 from pathlib import Path
@@ -13,7 +14,7 @@ import yaml
 from topology_by_example import scoring
 from topology_by_example.content import load_content
 from topology_by_example.open_problems import load_open_problems_catalogue
-from topology_by_example.profile_dag import extract_theory_cnf
+from topology_by_example.profile_dag import has_pyganak, extract_theory_cnf
 from topology_by_example.scoring import (
     DEFAULT_BOUNTIES_REL,
     DEFAULT_CATALOGUE_BOUNTIES_REL,
@@ -122,10 +123,21 @@ def test_admission_and_spillover_end_to_end(tmp_path):
         c = load_content(tmp_path)
         assert not c.problems
         tracked, admit = scoring.scoring_properties(c, history, roster)
-        return scoring.capture_bounds_snapshot(
-            c, snapshot_id=name, date="2026-12-18", commit="x", label=name,
-            previous=history[-1] if history else None, tracked=tracked, admit=admit, include_studies=False,
-        )
+        labels = dict(snapshot_id=name, date="2026-12-18", commit="x", label=name)
+        options = dict(previous=history[-1] if history else None, tracked=tracked, admit=admit,
+                       include_studies=False)
+        snap = scoring.capture_bounds_snapshot(c, **labels, **options)
+        # Measure every part separately, as CI does.
+        options["include_closure"] = has_pyganak()
+        with scoring.SnapshotMeasurement(c, **options) as measured:
+            parts = {part: measured.measure_part(part) for part in measured.part_names()}
+        parts = json.loads(json.dumps(parts))
+        combined = scoring.capture_bounds_snapshot(c, **labels, **options, parts=parts)
+        assert combined == (snap if has_pyganak() else scoring.capture_bounds_snapshot(c, **labels, **options))
+        del parts["all-counts"]
+        with pytest.raises(ValueError, match="snapshot parts"):
+            scoring.capture_bounds_snapshot(c, **labels, **options, parts=parts)
+        return snap
 
     for pid in "abc":
         prop(pid)
@@ -479,7 +491,7 @@ def test_study_row_cap_exceeds_every_study_upper_bound(real_content):
                 over[sid] = u
     assert over == {}, f"studies with U above the snapshot row cap {cap}: {over}"
     # Both enumerations in the snapshot must use the cap, not a literal.
-    src = inspect.getsource(scoring.capture_bounds_snapshot)
+    src = inspect.getsource(scoring.SnapshotMeasurement)
     assert "max_rows=STUDY_ROW_CAP" in src and "limit=STUDY_ROW_CAP" in src
 
 
