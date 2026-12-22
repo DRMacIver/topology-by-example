@@ -1112,6 +1112,7 @@ public import TopologyByExample.Spaces.DoubledBaireMillerSet
 public import TopologyByExample.Spaces.DoubledBetaNat
 public import TopologyByExample.Spaces.DoubledBoundary
 public import TopologyByExample.Spaces.DoubledBridgePoint
+public import TopologyByExample.Spaces.DoubledTowerPoint
 public import TopologyByExample.Spaces.DoubledZeroLine
 public import TopologyByExample.Spaces.DowVanMillEDDowker
 public import TopologyByExample.Spaces.DowVanMillEDDowker.CantorCube
@@ -2010,6 +2011,7 @@ public import TopologyByExample.Theorems.AsphericalBettiNumbers
 public import TopologyByExample.Theorems.AsphericalBinomialCycles
 public import TopologyByExample.Theorems.AsphericalFiniteGroupHomology
 public import TopologyByExample.Theorems.AsphericalOddHomology
+public import TopologyByExample.Theorems.AsymptoticHelly
 public import TopologyByExample.Theorems.BaireNetwork
 public import TopologyByExample.Theorems.ChoquetBlocks
 public import TopologyByExample.Theorems.ChoquetCharacterization
@@ -2230,6 +2232,7 @@ public import TopologyByExample.Spaces.PairAlphaSlice
 public import TopologyByExample.Spaces.PairAlphaTree
 public import TopologyByExample.Spaces.PairProximalTree
 public import TopologyByExample.Spaces.PairedMoore
+public import TopologyByExample.Spaces.ParabolicSheets
 public import TopologyByExample.Spaces.ParacompactCantorChains
 public import TopologyByExample.Spaces.ParityGroup
 public import TopologyByExample.Spaces.PathlessChoice
@@ -2638,6 +2641,7 @@ public import TopologyByExample.Spaces.Torus
 public import TopologyByExample.Spaces.TowerChoices
 public import TopologyByExample.Spaces.TowerFan
 public import TopologyByExample.Spaces.TowerFusion
+public import TopologyByExample.Spaces.TowerHull
 public import TopologyByExample.Spaces.TowerRecursion
 public import TopologyByExample.Spaces.TowerSeqGraph
 public import TopologyByExample.Spaces.TraceCodeSpace
@@ -4259,6 +4263,7 @@ public import TopologyByExample.Theorems.ScottComponents
 public import TopologyByExample.Theorems.ScottPairs
 public import TopologyByExample.Theorems.ScottRanks
 public import TopologyByExample.Theorems.ScottTightness
+public import TopologyByExample.Theorems.SeamedSheets
 public import TopologyByExample.Theorems.SecondCountableDispersion
 public import TopologyByExample.Theorems.SecondLimitOrdinal
 public import TopologyByExample.Theorems.SecondScottSobriety
