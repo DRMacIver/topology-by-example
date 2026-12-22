@@ -1,0 +1,19 @@
+# Fourteen more properties: working notes
+
+These notes extend the study of [which topological properties occur together](../universe-combinations.md)
+to the fourteen properties without an exact translation, and to the set-theoretic principles that decide them.
+[The brief](brief.md) gives the aim and the rules.
+
+**These are drafts of ordinary mathematical arguments, not Lean results.** A combination counts as realised only
+once Lean proves it. Each manuscript is checked by an independent reader who did not write it, and the reports are
+kept here. A manuscript may be older than its report, or contain newer sections that have not been checked.
+
+| Properties | Manuscript | Reports |
+|---|---|---|
+| F, Hp | [normality](normality.md) | [first](normality-check.md), [second](normality-check-2.md) |
+| L, N, K | [perfect normality](perfect-normality.md) | [first](perfect-normality-check.md) |
+| Mp, Al | [Menger and α-spaces](menger-alpha.md) | [first](menger-alpha-check.md) |
+| T, A, B, J, V, I | [compactness and convergence](compact-convergence.md) | [first](compact-convergence-check.md) |
+| Tr and the principles | [axioms](axioms.md) | [first](axioms-check.md) |
+
+These notes were written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
