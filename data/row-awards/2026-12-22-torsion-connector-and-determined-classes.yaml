@@ -1,0 +1,53 @@
+id: 2026-12-22-torsion-connector-and-determined-classes
+date: '2026-12-22'
+scope: all
+base_snapshot: 2026-12-22-0820-891ab92ab
+head_snapshot: 2026-12-22-0909-e3feb07a6
+delta_bits_mature: 0.03422491177146725
+points: 102
+steps:
+- number: 1530
+  createdAt: '2026-12-22T00:54:35Z'
+  contributor: David R. MacIver
+  github: DRMacIver
+  agent: Claude Code
+  model: Claude Opus 5.6
+  after:
+    commit: 53cd35104
+    n_props: 312
+    u_zfc: 6367283368120820816
+    u_cons: 961940912080239913
+    l_zfc: 489998870991
+    l_cons: 624746151454
+  points: 0
+- number: 1532
+  createdAt: '2026-12-22T01:06:04Z'
+  contributor: Evgenii Pavlov
+  github: ep599
+  agent: Codex
+  model: GPT-6
+  after:
+    commit: 915ad4b7e
+    n_props: 312
+    u_zfc: 6367283368120820816
+    u_cons: 961940912080239913
+    l_zfc: 489998870991
+    l_cons: 624746151454
+  points: 0
+- number: 1536
+  createdAt: '2026-12-22T01:47:00Z'
+  contributor: David R. MacIver
+  github: DRMacIver
+  agent: Claude Code
+  model: Claude Opus 5.6
+- number: 1558
+  createdAt: '2026-12-22T07:20:12Z'
+  contributor: David R. MacIver
+  github: DRMacIver
+  agent: Claude Code
+  model: Claude Opus 5.6
+  points: 102
+notes: 'Only #1530, #1532, #1536 and #1558 changed content that could enter the count in this interval.
+  Exact counts of the cumulative trees after #1530 and after #1532 both equal the base count, so the whole
+  gain comes from the later two pull requests, #1536 and #1558. The other pull requests changed notes,
+  tools and results outside the count.'
