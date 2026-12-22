@@ -5846,24 +5846,39 @@ def witness_only(c: Content, sid: str, axioms: Iterable[str] = ()) -> set[str]:
         return set(hit[1])
     fam_conds = set(inherited_conditions(c, sid))
     memo: dict[str, bool] = {}
+    derivs = row.derivations
+    derivs_get = derivs.get
+    theorems_get = c.theorems.get
 
     def general(p: str) -> bool:
-        if p in memo:
-            return memo[p]
+        hit_g = memo.get(p)
+        if hit_g is not None:
+            return hit_g
         memo[p] = False  # no cycles in a derivation, but be safe
-        d = row.derivation(p)
+        d = derivs_get(p)
         if d is None:
             ok = False
         elif d.asserted:
             ok = d.family is not None
         else:
-            t = c.theorems.get(d.theorem)
-            conds = [cid for role, cid in (t.conditions if t is not None else ()) if role is None]
-            ok = all(cid in fam_conds for cid in conds) and all(general(q) for s, q, _ in d.premises if s == sid)
+            t = theorems_get(d.theorem)
+            if t is not None and t.conditions:
+                ok = True
+                for role, cid in t.conditions:
+                    if role is None and cid not in fam_conds:
+                        ok = False
+                        break
+            else:
+                ok = True
+            if ok:
+                for s, q, _ in d.premises:
+                    if s == sid and not general(q):
+                        ok = False
+                        break
         memo[p] = ok
         return ok
 
-    only = {p for p in row.derivations if not general(p)}
+    only = {p for p in derivs if not general(p)}
     cache[cache_key] = (row, frozenset(only))
     return only
 
@@ -7582,34 +7597,46 @@ def _plain_branch(c: Content, sid: str, lit: str, base: Row, ac: dict) -> bool:
                 all_compiled = qc_cls(all_idx) if (qc_cls is not None and all_idx) else all_idx
                 if qc_cls is not None and scoped:
                     by_spaces: dict[tuple[str, ...], list[list[tuple[int, bool]]]] = {}
+                    scoped_space_set: set[str] = set()
+                    all_plus_scoped_list = list(all_idx)
                     for cl_idx, spaces in scoped:
                         by_spaces.setdefault(spaces, []).append(cl_idx)
+                        scoped_space_set.update(spaces)
+                        all_plus_scoped_list.append(cl_idx)
                     scoped_compiled: Any = [(qc_cls(cls), spaces) for spaces, cls in by_spaces.items()]
+                    all_plus_scoped = qc_cls(all_plus_scoped_list)
+                    scoped_space_fset: frozenset[str] = frozenset(scoped_space_set)
                 else:
                     scoped_compiled = scoped
-                compiled = (all_compiled, scoped_compiled, qc_cls is not None)
+                    all_plus_scoped = all_compiled
+                    scoped_space_fset = frozenset()
+                compiled = (all_compiled, scoped_compiled, qc_cls is not None, all_plus_scoped, scoped_space_fset)
             else:
                 compiled = False
             branch_compiled[idx_key] = compiled
         if compiled is not False:
-            all_compiled, scoped_compiled, is_native_qc = compiled
-            if all_compiled:
-                quiet = (
-                    base_res.clauses_quiet_compiled(all_compiled)
-                    if is_native_qc
-                    else base_res.clauses_quiet(all_compiled)
-                )
-                if not quiet:
+            all_compiled, scoped_compiled, is_native_qc, all_plus_scoped, scoped_space_fset = compiled
+            if is_native_qc and plain not in scoped_space_fset:
+                if all_plus_scoped and not base_res.clauses_quiet_compiled(all_plus_scoped):
                     return False
-            if scoped_compiled:
-                if is_native_qc:
-                    for qc_sc, spaces in scoped_compiled:
-                        if plain not in spaces and not base_res.clauses_quiet_compiled(qc_sc):
-                            return False
-                else:
-                    active = [cl for cl, spaces in scoped_compiled if plain not in spaces]
-                    if active and not base_res.clauses_quiet(active):
+            else:
+                if all_compiled:
+                    quiet = (
+                        base_res.clauses_quiet_compiled(all_compiled)
+                        if is_native_qc
+                        else base_res.clauses_quiet(all_compiled)
+                    )
+                    if not quiet:
                         return False
+                if scoped_compiled:
+                    if is_native_qc:
+                        for qc_sc, spaces in scoped_compiled:
+                            if plain not in spaces and not base_res.clauses_quiet_compiled(qc_sc):
+                                return False
+                    else:
+                        active = [cl for cl, spaces in scoped_compiled if plain not in spaces]
+                        if active and not base_res.clauses_quiet(active):
+                            return False
         else:
             base_known = base.known
             for clause, spaces in implications:
@@ -7755,48 +7782,59 @@ def derived_cases(c: Content, sid: str, pid: str) -> tuple[DerivedCase, ...]:
 
 
 def _reconstructible(c: Content, space: str, prop: str, axioms: tuple[str, ...], minimum: int,
-                     seen: frozenset = frozenset(), memo: dict | None = None,
+                     seen: set | frozenset | None = None, memo: dict | None = None,
                      closed_ax: tuple[str, ...] | None = None) -> bool:
     """Is the value of ``prop`` in the row of ``space`` under ``axioms`` derived, at status rank
     ``minimum`` at least, by implications and transfer theorems from recorded values?"""
-    key = space, prop
-    if key in seen or space not in c.spaces:
-        return False
+    c_spaces = c.spaces
     rows_cache = c._rows
-    branch = rows_cache.get((space, closed_ax, True)) if closed_ax is not None else None
-    if branch is None:
-        branch = space_row(c, space, axioms)
-    if memo is not None:
-        mkey = (space, prop, axioms, minimum)
-        hit = memo.get(mkey)
-        if hit is not None and hit[0] is branch:
-            return hit[1]
-    d = branch.derivation(prop)
-    if branch.contradictions or d is None or STATUS_RANK[d.status] < minimum:
-        ok = False
-    elif d.asserted:
-        ok = True
-    else:
-        theorem = c.theorems.get(d.theorem)
-        if theorem is None or theorem.kind not in ("implication", "transfer"):
+    theorems_get = c.theorems.get
+    ranks = STATUS_RANK
+    active_seen: set[tuple[str, str]] = set(seen) if seen else set()
+
+    def _rec(sp_id: str, pid: str) -> bool:
+        key = (sp_id, pid)
+        if key in active_seen or sp_id not in c_spaces:
+            return False
+        branch = rows_cache.get((sp_id, closed_ax, True)) if closed_ax is not None else None
+        if branch is None:
+            branch = space_row(c, sp_id, axioms)
+        if memo is not None:
+            mkey = (sp_id, pid, axioms, minimum)
+            hit = memo.get(mkey)
+            if hit is not None and hit[0] is branch:
+                return hit[1]
+        d = branch.derivation(pid)
+        if branch.contradictions or d is None or ranks[d.status] < minimum:
             ok = False
-        else:
-            next_seen = seen | {key}
+        elif d.asserted:
             ok = True
-            for subj, p, value in d.premises:
-                if not _reconstructible(c, subj, p, axioms, minimum, next_seen, memo, closed_ax):
-                    ok = False
-                    break
-                sub_row = rows_cache.get((subj, closed_ax, True)) if closed_ax is not None else None
-                if sub_row is None:
-                    sub_row = space_row(c, subj, axioms)
-                k = sub_row.known(p)
-                if k is None or k[0] != value:
-                    ok = False
-                    break
-    if memo is not None and (ok or not seen):
-        memo[(space, prop, axioms, minimum)] = (branch, ok)
-    return ok
+        else:
+            theorem = theorems_get(d.theorem)
+            if theorem is None or theorem.kind not in ("implication", "transfer"):
+                ok = False
+            else:
+                active_seen.add(key)
+                ok = True
+                try:
+                    for subj, p, value in d.premises:
+                        if not _rec(subj, p):
+                            ok = False
+                            break
+                        sub_row = rows_cache.get((subj, closed_ax, True)) if closed_ax is not None else None
+                        if sub_row is None:
+                            sub_row = space_row(c, subj, axioms)
+                        k = sub_row.known(p)
+                        if k is None or k[0] != value:
+                            ok = False
+                            break
+                finally:
+                    active_seen.remove(key)
+        if memo is not None and (ok or not active_seen):
+            memo[(sp_id, pid, axioms, minimum)] = (branch, ok)
+        return ok
+
+    return _rec(space, prop)
 
 
 def _row_cases(c: Content, sid: str, pid: str, row: Row, state: dict) -> tuple[DerivedCase, ...]:
