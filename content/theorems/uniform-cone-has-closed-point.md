@@ -14,5 +14,5 @@ The [uniform-height cone](../operators/uniform-cone.md) over any space
 
 ## Proof
 
-The complement of the apex is the open cylinder $X 	imes (0, 1]$, so the apex
+The complement of the apex is the open cylinder $X \times (0, 1]$, so the apex
 forms a closed singleton.

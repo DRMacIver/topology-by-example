@@ -3589,10 +3589,10 @@ public import TopologyByExample.Theorems.Develop
 public import TopologyByExample.Theorems.DiagonalRoots
 public import TopologyByExample.Theorems.DiamondLadders
 public import TopologyByExample.Theorems.DiamondMetaLindelof
-public import TopologyByExample.Theorems.DiamondStatUnivBridge
 public import TopologyByExample.Theorems.DiamondScatteredConstruction
 public import TopologyByExample.Theorems.DiamondScatteredProperties
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
+public import TopologyByExample.Theorems.DiamondStatUnivBridge
 public import TopologyByExample.Theorems.DimensionPairs
 public import TopologyByExample.Theorems.DimensionSmallClasses
 public import TopologyByExample.Theorems.DimensionPathSplicing

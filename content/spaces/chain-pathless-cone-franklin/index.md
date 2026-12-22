@@ -11,8 +11,7 @@ forms:
 ---
 ## Definition
 
-Let $K = C_P(F)$ be the [pathless circle cone](../../operators/pathless-circle-cone.md) over the [Franklin compactum](../franklin-compact/index.md), with apex $a$ and a chosen base point $b 
-e a$. Form the quotient of $\mathbb{N} 	imes K$ by identifying $(n, b)$ with $(n + 1, a)$ for every $n \in \mathbb{N}$.
+Let $K = C_P(F)$ be the [pathless circle cone](../../operators/pathless-circle-cone.md) over the [Franklin compactum](../franklin-compact/index.md), with apex $a$ and a chosen base point $b \ne a$. Form the quotient of $\mathbb{N} \times K$ by identifying $(n, b)$ with $(n + 1, a)$ for every $n \in \mathbb{N}$.
 
 ## Description
 

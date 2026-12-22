@@ -327,11 +327,9 @@ private theorem isMeagre_rimForestOpen : IsMeagre rimForestOpen := by
       closure_minimal inter_subset_left ((closedDepth_rim n).preimage continuous_subtypeVal)
     rw [IsNowhereDense]
     refine eq_empty_iff_forall_notMem.mpr fun x hx ↦ ?_
-    -- `x ∈ interior (closure (A n))` and `A n ⊆ rimForestOpen`, so `x ∈ closure rimForestOpen`?
-    -- Better: `interior (closure (A n)) ∩ rimForestOpen` is open and nonempty!
+    -- The open set `interior (closure (A n)) ∩ rimForestOpen` is nonempty, since it meets `A n`.
     have hx_cl : x ∈ closure (A n) := interior_subset hx
     obtain ⟨y, hyint, hyA⟩ := mem_closure_iff.mp hx_cl _ isOpen_interior hx
-    -- Now `y ∈ rimForestOpen` and `y ∈ interior (closure (A n))`!
     let W : Set ThinRim.Thin := interior (closure (A n)) ∩ rimForestOpen
     have hWo : IsOpen W := isOpen_interior.inter isOpen_rimForestOpen
     obtain ⟨U, hu, he⟩ := isOpen_induced_iff.mp hWo
