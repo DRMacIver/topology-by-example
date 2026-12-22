@@ -32,6 +32,17 @@ covering number in Model 13 and excludes the Miller principles in Models
 for Model 13. The comparison gives the ordinary mathematical argument for
 that entry. An unknown cell need not represent an open mathematical question.
 
+The [comparison of topological implications](topological-extremes.md#what-the-existing-catalogue-favours)
+uses `uv run tools/forcing_discovery.py compare`. Supply any two model numbers
+to see witnesses in both directions. For example, `compare 12 1` compares PFA
+and the constructible universe. In the JSON output, `left_to_right` lists
+the implications supported on the left with a named counterexample on the
+right. The report gives the known counterexamples for each implication.
+It also groups them by example in a short cover. A collection of implications
+with pairwise disjoint lists of witnesses gives a lower bound on the size
+of a cover. When the bounds match, the grouping uses the fewest recorded
+examples possible.
+
 **Update on 19 December.** The live matrix adds the
 [two-column principle with coding](../../content/axioms/cohen-two-columns.md)
 to the companion's 22 columns. [The Cohen extension](../../content/theorems/cohen-two-columns-extension.md)

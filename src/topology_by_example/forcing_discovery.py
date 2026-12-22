@@ -1946,6 +1946,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_mat = sub.add_parser("matrix", help="Show the forcing matrix and live Lean bridge coverage.")
     p_mat.add_argument("--format", choices=("text", "json"), default="text")
 
+    p_cmp = sub.add_parser("compare", help="Compare conditional implications and named counterexamples.")
+    p_cmp.add_argument("models", nargs="*", metavar="MODEL",
+                       help="Model numbers (default all). Choose two for individual witnesses, e.g. 12 B.")
+    p_cmp.add_argument("--format", choices=("text", "json"), default="text")
+
     p_con = sub.add_parser("consistent", help="Query joint consistency of axiom literals across the registered CTMs.")
     p_con.add_argument("literals", nargs="+", help="Axiom literals, e.g. ~ch bounding-number-aleph-one ~dominating-number-aleph-one")
     p_con.add_argument("--format", choices=("text", "json"), default="text")
@@ -1983,6 +1988,18 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_fc.add_argument("--format", choices=("text", "json"), default="text")
 
     args = parser.parse_args(argv)
+
+    if args.cmd == "compare":
+        from .forcing_comparison import compare, format_comparison
+
+        by_number = {m.number: m for m in FORCING_MODELS}
+        for number in args.models:
+            if number not in by_number:
+                p_cmp.error(f"Unknown model {number!r}. Choose from {', '.join(by_number)}.")
+        selected = [by_number[n] for n in dict.fromkeys(args.models)] or FORCING_MODELS
+        report = compare(load_content(study_manifests=False), selected)
+        print(json.dumps(report, ensure_ascii=False, indent=2) if args.format == "json" else format_comparison(report))
+        return 0
 
     if args.cmd == "frontier-crossjoin":
         try:
