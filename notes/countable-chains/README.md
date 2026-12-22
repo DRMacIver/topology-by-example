@@ -23,15 +23,25 @@ linear order and its automorphism group. With `countable` added, back-and-forth 
 
 ## Counts
 
-Rows of the main properties not excluded by the content's implications, counted with an exact model counter with the
-continuum hypothesis assumed (so that the conditional clauses form one theory):
+Rows of all 312 recorded properties, the secondary ones included, that the content's theorems allow. They were
+enumerated on 22 December 2026 with the continuum hypothesis assumed (so that the conditional clauses form one theory).
+"Before" leaves out the seventeen implications of this classification and keeps every other theorem:
 
 | assignment | before | after |
 |---|---|---|
-| `hereditarily-connected & t0 & alexandrov & countable` | 723 | 85 |
-| `hereditarily-connected & t0 & alexandrov` | 61,540 | 17,375 |
+| `hereditarily-connected & t0 & alexandrov & countable` | 657 | 85 |
+| `hereditarily-connected & t0 & alexandrov` | 47,418 | 12,240 |
 
-Sixteen implications do this. For the countable case each one is needed: leaving any one out admits further rows.
+Seventeen implications do this. In the countable case thirteen of them are needed: leaving any one out admits further
+rows. The other four follow there from the remaining theorems, and leaving out all four together still gives 85 rows:
+
+- `alexandrov-chain-anticompact-implies-toronto`
+- `countable-alexandrov-chain-trivial-stabilizer-no-generic-point-implies-compact`
+- `hereditarily-connected-alexandrov-quasi-sober-implies-artinian`
+- `hereditarily-connected-finite-cantor-bendixson-rank-implies-finite`
+
+`tests/test_countable_chains.py` checks that the allowed rows are exactly the profiles of the recorded spaces.
+
 The Lean is in `CountableChainOrbits`, `CountableChainOrders` and `CountableChainSpaces` under
 `lean/TopologyByExample/Theorems/`. The central fact is that in a countable linear order with countably many
 automorphisms, only finitely many points of an orbit lie between two of its points. Consequently each orbit is a
@@ -52,7 +62,7 @@ A space's id spells its words with `1` = point, `w` = `ω`, `r` = `ω*`, `z` = `
 `1 + (1+ℤ)·ℤ + 1 + ω*`. The Lean is in `BlockSums` and `BlockSumWords` under `lean/TopologyByExample/Theorems/` and in
 `lean/TopologyByExample/Spaces/RationalUpperSets.lean`.
 
-The uncountable case (17,375 rows) is untouched. `BlockSums` allows any linearly ordered index set, but its description of
+The uncountable case (12,240 rows) is untouched. `BlockSums` allows any linearly ordered index set, but its description of
 the homeomorphisms says nothing about dense blocks.
 
 ## The 85 profiles

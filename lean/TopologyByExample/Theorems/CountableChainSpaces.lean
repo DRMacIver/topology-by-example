@@ -519,6 +519,17 @@ theorem quasiSober [FixedPointProperty X] [ScottTopologySpace X] : QuasiSober X 
   obtain ⟨_, hX⟩ := exists_order (X := X)
   exact quasiSober_of_fixedPoint hX
 
+/-- A linear order with the fixed-point property has a generic point: without a greatest element,
+some monotone self-map moves every point up. -/
+theorem hasGenericPoint_of_fixedPointProperty [FixedPointProperty X] : HasGenericPoint X := by
+  obtain ⟨_, hX⟩ := exists_order (X := X)
+  rw [hasGenericPoint_iff hX]
+  by_contra! hmax
+  refine not_fixedPointProperty_of_gap hX (C := univ) isLowerSet_univ (fun x _ ↦ ?_)
+    (fun x hx ↦ (hx (mem_univ x)).elim) inferInstance
+  obtain ⟨y, hy⟩ := not_forall.1 (hmax x)
+  exact ⟨y, mem_univ y, not_le.1 hy⟩
+
 /-- A Noetherian linear order with the Scott topology is a Toronto space. -/
 theorem torontoSpace_of_noetherian [NoetherianSpace X] [ScottTopologySpace X] :
     TorontoSpace X := by
