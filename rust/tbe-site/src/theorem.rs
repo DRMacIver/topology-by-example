@@ -18,8 +18,8 @@ use tbe_kernels::md::{LINK_OPEN, LINK_SEP};
 
 use crate::cells::{self, Spec as CellSpec};
 use crate::direct::{
-    assemble_page, clear_skip_math, is_clean_attr, mark_direct_has_math, push_skip_math,
-    take_body_buffer, write_base_footer, write_escaped,
+    assemble_page, clear_skip_math, has_usual_references, is_clean_attr, is_plain_prose,
+    mark_direct_has_math, push_skip_math, take_body_buffer, write_base_footer, write_escaped,
 };
 use crate::engine::{
     can_dedup_dir, dedup_want_href, ensure_parent_dirs_fds, page_dir, recycle,
@@ -1095,65 +1095,15 @@ impl TheoremSite {
         out.push_str(&body_html);
         out.push_str("\n</div>");
         let prose_end = out.len();
-        if !body_html.bytes().any(|b| matches!(b, b'{' | b'%' | b'\r'))
-            && !body_html.contains("<a ")
-            && !body_html.contains("<a>")
-            && !body_html.contains("id=")
-            && !body_html.contains("<nav")
-            && !body_html.contains("<main")
-            && !body_html.contains("<script")
-            && !body_html.contains("<style")
-            && !body_html.contains("<img")
-            && !body_html.contains("<link")
-            && !body_html.contains("src=")
-            && !body_html.contains("<!--")
-        {
-            // Fast path: when body_html came from Markdown without links/ids/landmarks/scripts/raw tags,
-            // verify balanced standard inline/block tags or vouch if no `<` outside clean tags.
-            // Specifically check it contains no raw `<` other than known balanced markdown tags.
-            let mut simple = true;
-            let bytes = body_html.as_bytes();
-            let mut k = 0;
-            let mut depth: Vec<&[u8]> = Vec::new();
-            while let Some(rel) = memchr::memchr(b'<', &bytes[k..]) {
-                let p = k + rel;
-                let Some(gt_rel) = memchr::memchr(b'>', &bytes[p + 1..]) else {
-                    simple = false;
-                    break;
-                };
-                let tag_body = &bytes[p + 1..p + 1 + gt_rel];
-                if let Some(name) = tag_body.strip_prefix(b"/") {
-                    if depth.pop() != Some(name) {
-                        simple = false;
-                        break;
-                    }
-                } else {
-                    let name_end = tag_body.iter().position(|&b| b == b' ').unwrap_or(tag_body.len());
-                    let name = &tag_body[..name_end];
-                    if matches!(
-                        name,
-                        b"p" | b"ul" | b"ol" | b"li" | b"em" | b"strong" | b"code" | b"span"
-                            | b"h2" | b"h3" | b"h4" | b"h5" | b"h6" | b"blockquote" | b"pre"
-                    ) && !tag_body.ends_with(b"/")
-                    {
-                        depth.push(name);
-                    } else {
-                        simple = false;
-                        break;
-                    }
-                }
-                k = p + 2 + gt_rel;
-            }
-            if simple && depth.is_empty() {
-                regions.push(Region {
-                    start: prose_start,
-                    end: prose_end,
-                    links: Vec::new(),
-                    ids: Vec::new(),
-                    landmarks: Vec::new(),
-                    whole: true,
-                });
-            }
+        if is_plain_prose(&body_html) {
+            regions.push(Region {
+                start: prose_start,
+                end: prose_end,
+                links: Vec::new(),
+                ids: Vec::new(),
+                landmarks: Vec::new(),
+                whole: true,
+            });
         }
         out.push_str("\n\n");
 
@@ -1264,7 +1214,8 @@ impl TheoremSite {
                     out.push_str("</a></li>");
                     if cit_clean {
                         if is_clean_attr(href)
-                            && !label.bytes().any(|b| matches!(b, b'<' | b'>' | b'{' | b'%' | b'\r'))
+                            && !label.contains(['<', '>', '{', '%', '\r'])
+                            && has_usual_references(label)
                         {
                             let mut full = String::with_capacity(root.len() + href.len());
                             full.push_str(root);

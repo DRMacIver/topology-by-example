@@ -13,7 +13,7 @@ use tbe_kernels::htmlscan::Region;
 use tbe_kernels::leanhl::{self, CharTable, Highlighter, Resolver, Target};
 use tbe_kernels::leanparse::{ParsedItem, ParsedModule};
 
-use crate::direct::write_base_footer;
+use crate::direct::{has_usual_references, write_base_footer};
 use crate::engine::{
     can_dedup_dir, ensure_parent_dirs_fds, escape_into, has_math, page_dir, recycle,
     with_active_dedup, with_active_dedup_dir, with_dir_dedup, write_and_scan_in_dir_fd, MathJax,
@@ -69,7 +69,7 @@ fn write_uses_noting(
     };
     let is_clean_plain = |s: &str| !s.bytes().any(|b| matches!(b, b'{' | b'%' | b'\r'));
     let is_clean_html = |s: &str| {
-        !s.bytes().any(|b| matches!(b, b'<' | b'>' | b'{' | b'%' | b'\r'))
+        !s.bytes().any(|b| matches!(b, b'<' | b'>' | b'{' | b'%' | b'\r')) && has_usual_references(s)
     };
     let mut clean = links_out.is_some() && !root.bytes().any(|b| {
         matches!(b, b'&' | b'<' | b'>' | b'"' | b'\'' | b'\r' | b'\n' | b'{' | b'%')
@@ -701,6 +701,7 @@ impl Ctx {
         if !root.bytes().any(|b| matches!(b, b'&' | b'<' | b'>' | b'"' | b'\'' | b'\r' | b'\n' | b'{' | b'%'))
             && !m.name.bytes().any(|b| matches!(b, b'{' | b'%' | b'\r'))
             && !title_inline.bytes().any(|b| matches!(b, b'<' | b'>' | b'{' | b'%' | b'\r'))
+            && has_usual_references(title_inline)
         {
             let mut kh = String::with_capacity(root.len() + 15);
             kh.push_str(root);
