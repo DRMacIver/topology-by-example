@@ -1022,36 +1022,7 @@ def _assert_reasons_match(site, table, *, only_spaces=None, listed=None, threads
         cell_map = site.cell
         cap_cache = host._reason_cap_cache
         cap_html = host._cap_html
-        if hasattr(site, "_check_reasons_batch"):
-            return site._check_reasons_batch(entries, unique, cell_map, cap_cache, cap_html)
-        # Memoize validated (r_id, ridx) pairs keeping a strong reference to `r` so ids stay unique;
-        # still resolves every single derived cell via `site._reasons_batch` / `site._reason_of`.
-        cap_by_id: dict[int, tuple[object, tuple[str, str]]] = {}
-        ok_pairs: set[tuple[int, int]] = set()
-        reasons_iter = (
-            site._reasons_batch(entries, cell_map)
-            if hasattr(site, "_reasons_batch")
-            else (site._reason_of(cell_map[(sid, pid)]) for sid, pid, _ in entries)
-        )
-        for (sid, pid, ridx), r in zip(entries, reasons_iter):
-            rid = id(r)
-            pair = (rid, ridx)
-            if pair in ok_pairs:
-                hit = cap_by_id.get(rid)
-                if hit is not None and hit[0] is r:
-                    continue
-            hit = cap_by_id.get(rid)
-            if hit is not None and hit[0] is r:
-                want = hit[1]
-            else:
-                s = str(r)
-                want = cap_cache.get(s)
-                if want is None:
-                    want = cap_cache[s] = (s, str(cap_html(r)))
-                cap_by_id[rid] = (r, want)
-            assert unique[ridx] == want, (sid, pid)
-            ok_pairs.add(pair)
-        return len(entries)
+        return site._check_reasons_batch(entries, unique, cell_map, cap_cache, cap_html)
     worded = 0
     for (sid, pid), cell in site.cell.items():
         if sid not in allowed_spaces or pid not in listed:

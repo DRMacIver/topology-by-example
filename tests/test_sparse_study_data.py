@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 import pytest
 import yaml
+from forked import exit_child
 from topology_by_example.mathlib_crosswalk import LEAN_DIR
 from topology_by_example.sparse_studies import selected_inventory, word
 from topology_by_example.study_replay import no_collection, replay
@@ -79,12 +80,7 @@ def test_selected_witnesses_match_exact_candidate_projection(sparse_content, rea
                 except BaseException:
                     err = _tb.format_exc()
                 payload = _json.dumps(err).encode("utf-8")
-                view = memoryview(payload)
-                while view:
-                    n = os.write(w_fd, view)
-                    view = view[n:]
-                os.close(w_fd)
-                os._exit(1 if err else 0)
+                exit_child(w_fd, payload, 1 if err else 0)
             os.close(w_fd)
             children.append((pid, r_fd))
 

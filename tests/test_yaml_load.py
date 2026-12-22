@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 import yaml
+from forked import exit_child
 
 from topology_by_example import yaml_load
 from topology_by_example.yaml_load import safe_load_yaml
@@ -381,12 +382,7 @@ def _bg_yaml_heavy(request, tmp_path_factory):
                 payload = _json.dumps([True, ""]).encode("utf-8")
             except BaseException:
                 payload = _json.dumps([False, _tb.format_exc()]).encode("utf-8")
-            view = memoryview(payload)
-            while view:
-                n = os.write(w_fd, view)
-                view = view[n:]
-            os.close(w_fd)
-            os._exit(0)
+            exit_child(w_fd, payload)
         os.close(w_fd)
         children.append((key, pid, r_fd))
 

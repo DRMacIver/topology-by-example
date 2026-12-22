@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import pytest
 
+from forked import exit_child
 from topology_by_example.query import QueryEngine
 from topology_by_example.query_kb import KB_VERSION, compile_kb_json
 
@@ -436,6 +437,8 @@ def _bg_kb_reference_check(request, real_content):
     in forked children) with ``real_kb_engine`` and the KB query tests during serial module runs."""
     import hashlib
     import os
+    import signal
+    import traceback
     from topology_by_example import content_lean, query_kb
 
     if (
@@ -467,27 +470,23 @@ def _bg_kb_reference_check(request, real_content):
                 b = out.encode("utf-8")
                 digest = hashlib.sha256(b).hexdigest()
                 n_spaces = len(json.loads(out)["spaces"]) if not is_ref else 0
-                os.write(w_fd, f"OK:{digest}:{len(b)}:{n_spaces}".encode("ascii"))
-                os.close(w_fd)
-                os._exit(0)
-            except BaseException as exc:
-                os.write(w_fd, f"ERR:{type(exc).__name__}: {exc}".encode("utf-8", errors="replace"))
-                os.close(w_fd)
-                os._exit(1)
+                payload, status = f"OK:{digest}:{len(b)}:{n_spaces}", 0
+            except BaseException:
+                payload, status = f"ERR:{traceback.format_exc()}", 1
+            exit_child(w_fd, payload.encode("utf-8", errors="replace"), status)
         os.close(w_fd)
         return pid, r_fd
 
-    ref_proc = _spawn(True)
-    nat_proc = _spawn(False)
-    consumed: list[bool] = [False]
+    running: list[tuple[int, int]] = []  # (the children not waited for yet)
 
     def _collect() -> tuple[str, str]:
-        consumed[0] = True
         msgs: list[str] = []
-        for pid, r_fd in (ref_proc, nat_proc):
+        while running:
+            pid, r_fd = running[0]
             parts = []
             while data := os.read(r_fd, 65536):
                 parts.append(data)
+            del running[0]
             os.close(r_fd)
             _, status = os.waitpid(pid, 0)
             msg = b"".join(parts).decode("utf-8", errors="replace")
@@ -496,18 +495,14 @@ def _bg_kb_reference_check(request, real_content):
         return msgs[0], msgs[1]
 
     try:
+        running.append(_spawn(True))
+        running.append(_spawn(False))
         yield _collect
     finally:
-        if not consumed[0]:
-            for pid, r_fd in (ref_proc, nat_proc):
-                try:
-                    os.close(r_fd)
-                except OSError:
-                    pass
-                try:
-                    os.waitpid(pid, 0)
-                except ChildProcessError:
-                    pass
+        for pid, r_fd in running:  # (their result is not wanted: do not wait for it)
+            os.close(r_fd)
+            os.kill(pid, signal.SIGKILL)
+            os.waitpid(pid, 0)
 
 
 @pytest.fixture(scope="module")

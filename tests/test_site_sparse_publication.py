@@ -4,6 +4,7 @@ import pytest
 import yaml
 
 from test_sparse_studies import select, fixture
+from forked import exit_child
 from topology_by_example.content import load_content
 from topology_by_example import sparse_studies as sparse
 from topology_by_example.site import SiteConfig, build_site
@@ -284,12 +285,7 @@ def _install_parallel_sparse_pub_tests():
                     except BaseException:
                         out[name] = [False, _tb.format_exc()]
                 payload = _json.dumps(out).encode("utf-8")
-                view = memoryview(payload)
-                while view:
-                    n = _os.write(w_fd, view)
-                    view = view[n:]
-                _os.close(w_fd)
-                _os._exit(0)
+                exit_child(w_fd, payload)
             _os.close(w_fd)
             children.append((pid, r_fd, names))
         results: dict[str, tuple[bool, str]] = {}

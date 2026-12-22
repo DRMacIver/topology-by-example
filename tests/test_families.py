@@ -11,6 +11,7 @@ from pathlib import Path
 import pytest
 from test_site import leanify
 
+from forked import exit_child
 from topology_by_example.content import (applicable_family_values, condition_closure, grid, inherited_values,
                                          load_content, space_row, validate_content, witness_only)
 from topology_by_example.catalogue import families
@@ -179,12 +180,7 @@ def _parallel_fam_tests(request, tmp_path_factory):
                 except BaseException:
                     out[name] = [False, _tb.format_exc()]
             payload = json.dumps(out).encode("utf-8")
-            view = memoryview(payload)
-            while view:
-                n = os.write(w_fd, view)
-                view = view[n:]
-            os.close(w_fd)
-            os._exit(0)
+            exit_child(w_fd, payload)
         os.close(w_fd)
         children.append((pid, r_fd, names))
     results: dict[str, tuple[bool, str]] = {}

@@ -314,24 +314,6 @@ class _TexPool:
             raise AssertionError(err)
         return count
 
-    def _collect(self) -> int:
-        import struct
-
-        total = 0
-        errors: list[str] = []
-        for _, _, out_r in self.workers:
-            hdr = _read_exact(out_r, 8)
-            if len(hdr) < 8:
-                errors.append("worker exited unexpectedly")
-                continue
-            count, size = struct.unpack("!II", hdr)
-            total += count
-            if size:
-                errors.append(_read_exact(out_r, size).decode("utf-8", errors="replace"))
-        if errors:
-            raise AssertionError("; ".join(errors))
-        return total
-
     def close(self) -> None:
         import os
 

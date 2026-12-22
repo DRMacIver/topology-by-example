@@ -6,6 +6,7 @@ The Lean job checks the corresponding original claims against the library.
 import os
 import pytest
 
+from forked import exit_child
 from topology_by_example.content import (
     CONTENT_DIR,
     book_claims,
@@ -407,12 +408,7 @@ def _bg_content_checks(request, content, refs, digest):
                 except BaseException:
                     out[name] = [False, _tb.format_exc()]
             payload = _json.dumps(out).encode("utf-8")
-            view = memoryview(payload)
-            while view:
-                n = os.write(w_fd, view)
-                view = view[n:]
-            os.close(w_fd)
-            os._exit(0)
+            exit_child(w_fd, payload)
         os.close(w_fd)
         children.append((pid, r_fd, names))
     bg = _BgContentChecks(children)
@@ -534,12 +530,7 @@ def _parallel_slice_checks(request, content, digest, real_candidate_theory, cell
                 except BaseException:
                     out[sid] = [False, _tb.format_exc()]
             payload = _json.dumps(out).encode("utf-8")
-            view = memoryview(payload)
-            while view:
-                n = os.write(w_fd, view)
-                view = view[n:]
-            os.close(w_fd)
-            os._exit(0)
+            exit_child(w_fd, payload)
         os.close(w_fd)
         children.append((pid, r_fd, bucket))
 

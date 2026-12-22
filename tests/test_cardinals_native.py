@@ -354,26 +354,6 @@ class _CardSeedPool:
             raise AssertionError("; ".join(errors))
         return total
 
-    def _collect(self) -> int:
-        import struct
-
-        total = 0
-        errors: list[str] = []
-        for _, _, out_r in self.workers:
-            hdr = _read_exact(out_r, 4)
-            if len(hdr) < 4:
-                errors.append("worker exited unexpectedly")
-                continue
-            (size,) = struct.unpack("!I", hdr)
-            msg_str = _read_exact(out_r, size).decode("utf-8", errors="replace")
-            if msg_str.startswith("OK:"):
-                total += int(msg_str[3:])
-            else:
-                errors.append(msg_str)
-        if errors:
-            raise AssertionError("; ".join(errors))
-        return total
-
     def close(self) -> None:
         import os
 

@@ -13,6 +13,7 @@ from pathlib import Path
 import pytest
 from study_fixtures import forms
 
+from forked import exit_child
 from topology_by_example import _query
 from topology_by_example import content as content_mod
 from topology_by_example.content import (
@@ -1870,12 +1871,7 @@ def _parallel_real_content_checks(request, real_content):
                 payload = _json.dumps([True, ""]).encode("utf-8")
             except BaseException:
                 payload = _json.dumps([False, _tb.format_exc()]).encode("utf-8")
-            view = memoryview(payload)
-            while view:
-                n = os.write(w_fd, view)
-                view = view[n:]
-            os.close(w_fd)
-            os._exit(0)
+            exit_child(w_fd, payload)
         os.close(w_fd)
         children.append((key, pid, r_fd))
     out: dict[str, tuple[bool, str]] = {}

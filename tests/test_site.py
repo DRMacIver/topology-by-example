@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 import pytest
 from study_fixtures import forms
 
+from forked import exit_child
 from topology_by_example.content import load_content
 from topology_by_example.site import SiteConfig, SiteError, build_site
 from topology_by_example.site import build as site_build
@@ -29,13 +30,12 @@ VENDOR = Path(site_build.__file__).parent / "static" / "vendor"
 
 _LEANIFY_TEMPLATE_DIR = None
 _LEANIFY_BASE: Path | None = None
-_LEANIFY_PID: int | None = None
 
 
 def _leanified_fixture_dir() -> Path:
     import os
 
-    global _LEANIFY_TEMPLATE_DIR, _LEANIFY_BASE, _LEANIFY_PID
+    global _LEANIFY_TEMPLATE_DIR, _LEANIFY_BASE
     if _LEANIFY_BASE is not None and _LEANIFY_BASE.is_dir():
         return _LEANIFY_BASE
     import atexit
@@ -43,7 +43,6 @@ def _leanified_fixture_dir() -> Path:
 
     pid = os.getpid()
     _LEANIFY_TEMPLATE_DIR = tempfile.TemporaryDirectory(prefix=f"tbx-site-leanify-{pid}-")
-    _LEANIFY_PID = pid
     atexit.register(_LEANIFY_TEMPLATE_DIR.cleanup)
     dest = Path(_LEANIFY_TEMPLATE_DIR.name) / "content"
     from topology_by_example import _query
@@ -2679,12 +2678,7 @@ def _install_parallel_site_tests():
                     except BaseException:
                         out[name] = [False, _tb.format_exc()]
                 payload = json.dumps(out).encode("utf-8")
-                view = memoryview(payload)
-                while view:
-                    n = _os.write(w_fd, view)
-                    view = view[n:]
-                _os.close(w_fd)
-                _os._exit(0)
+                exit_child(w_fd, payload)
             _os.close(w_fd)
             children.append((pid, r_fd, names))
         results: dict[str, tuple[bool, str]] = {}

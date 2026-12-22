@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from forked import exit_child
 from topology_by_example.content import load_content
 from topology_by_example.expand_open_problems import (
     ExistingOpenProblemsIndex,
@@ -270,12 +271,7 @@ def _bg_expand_heavy(request, tmp_path_factory, real_content):
                 payload = json.dumps([True, ""]).encode("utf-8")
             except BaseException:
                 payload = json.dumps([False, _tb.format_exc()]).encode("utf-8")
-            view = memoryview(payload)
-            while view:
-                n = os.write(w_fd, view)
-                view = view[n:]
-            os.close(w_fd)
-            os._exit(0)
+            exit_child(w_fd, payload)
         os.close(w_fd)
         children.append((key, pid, r_fd))
     out: dict[str, tuple[bool, str]] = {}
