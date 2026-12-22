@@ -899,24 +899,82 @@ fn yaml_node_interned<'a, 'py>(
     })
 }
 
-fn make_common_yaml_vals(py: Python<'_>) -> rustc_hash::FxHashMap<&'static str, Py<pyo3::types::PyString>> {
-    const COMMON: &[&str] = &[
-        "", "lean", "proved", "claimed", "implication", "transfer", "general",
-        "characterisation", "true", "false", "unknown", "independent", "result",
-        "main", "secondary", "base", "arg1", "arg2", "nonempty", "product", "sum",
-    ];
-    let mut m = rustc_hash::FxHashMap::with_capacity_and_hasher(COMMON.len(), Default::default());
-    for &s in COMMON {
-        m.insert(s, pyo3::types::PyString::intern(py, s).unbind());
-    }
-    m
+fn common_yaml_vals(py: Python<'_>) -> &'static rustc_hash::FxHashMap<&'static str, Py<pyo3::types::PyString>> {
+    use pyo3::sync::PyOnceLock;
+    static COMMON_MAP: PyOnceLock<rustc_hash::FxHashMap<&'static str, Py<pyo3::types::PyString>>> =
+        PyOnceLock::new();
+    COMMON_MAP.get_or_init(py, || {
+        const COMMON: &[&str] = &[
+            "", "lean", "proved", "claimed", "implication", "transfer", "general",
+            "characterisation", "true", "false", "unknown", "independent", "result",
+            "main", "secondary", "base", "arg1", "arg2", "nonempty", "product", "sum",
+        ];
+        let mut m = rustc_hash::FxHashMap::with_capacity_and_hasher(COMMON.len(), Default::default());
+        for &s in COMMON {
+            m.insert(s, pyo3::types::PyString::intern(py, s).unbind());
+        }
+        m
+    })
+}
+
+fn yaml_node_simple<'py>(
+    py: Python<'py>,
+    node: &tbe_kernels::yamlsubset::Node,
+    common_vals: &rustc_hash::FxHashMap<&'static str, Py<pyo3::types::PyString>>,
+    is_key: bool,
+) -> PyResult<Bound<'py, PyAny>> {
+    use tbe_kernels::yamlsubset::Node;
+    Ok(match node {
+        Node::Null => py.None().into_bound(py),
+        Node::Bool(b) => pyo3::types::PyBool::new(py, *b).to_owned().into_any(),
+        Node::Int(n) => n.into_pyobject(py)?.into_any(),
+        Node::BigInt(s) => {
+            let int_ty = py.get_type::<pyo3::types::PyInt>();
+            int_ty.call1((s.as_str(),))?
+        }
+        Node::Float(f) => f.into_pyobject(py)?.into_any(),
+        Node::Str(s) => {
+            let slice = s.as_str();
+            if is_key {
+                return Ok(pyo3::types::PyString::intern(py, slice).into_any());
+            }
+            if slice.len() <= 20 {
+                if let Some(cached) = common_vals.get(slice) {
+                    return Ok(cached.bind(py).clone().into_any());
+                }
+            }
+            pyo3::types::PyString::new(py, slice).into_any()
+        }
+        Node::Seq(items) => unsafe {
+            let ptr = pyo3::ffi::PyList_New(items.len() as pyo3::ffi::Py_ssize_t);
+            if ptr.is_null() {
+                return Err(PyErr::fetch(py));
+            }
+            let list = Bound::from_owned_ptr(py, ptr);
+            for (i, item) in items.iter().enumerate() {
+                let obj = yaml_node_simple(py, item, common_vals, false)?;
+                pyo3::ffi::PyList_SET_ITEM(ptr, i as pyo3::ffi::Py_ssize_t, obj.into_ptr());
+            }
+            list
+        },
+        Node::Map(entries) => {
+            let dict = pyo3::types::PyDict::new(py);
+            let dptr = dict.as_ptr();
+            for (k, v) in entries {
+                let pk = yaml_node_simple(py, k, common_vals, true)?;
+                let pv = yaml_node_simple(py, v, common_vals, false)?;
+                let rc = unsafe { pyo3::ffi::PyDict_SetItem(dptr, pk.as_ptr(), pv.as_ptr()) };
+                if rc < 0 {
+                    return Err(PyErr::fetch(py));
+                }
+            }
+            dict.into_any()
+        }
+    })
 }
 
 fn yaml_node<'py>(py: Python<'py>, node: &tbe_kernels::yamlsubset::Node) -> PyResult<Bound<'py, PyAny>> {
-    let mut keys = rustc_hash::FxHashMap::default();
-    let mut vals = rustc_hash::FxHashMap::default();
-    let common_vals = make_common_yaml_vals(py);
-    yaml_node_interned(py, node, &mut keys, &mut vals, &common_vals, false)
+    yaml_node_simple(py, node, common_yaml_vals(py), false)
 }
 
 /// The value of a YAML document written in the plain subset `tbe_kernels::yamlsubset` reads
@@ -949,7 +1007,7 @@ fn build_front_matter_dict<'py>(
     let blank_body = pyo3::types::PyString::intern(py, "");
     let mut keys = rustc_hash::FxHashMap::with_capacity_and_hasher(64, Default::default());
     let mut vals = rustc_hash::FxHashMap::with_capacity_and_hasher(2048, Default::default());
-    let common_vals = make_common_yaml_vals(py);
+    let common_vals = common_yaml_vals(py);
     for (path, node, body) in files {
         let py_node = yaml_node_interned(py, node, &mut keys, &mut vals, &common_vals, false)?;
         let py_body = if body == "\n" {
@@ -2704,11 +2762,11 @@ pub fn read_yaml_dir<'py>(
     let mut out = Vec::with_capacity(entries.len());
     let mut keys = rustc_hash::FxHashMap::default();
     let mut vals = rustc_hash::FxHashMap::default();
-    let common_vals = make_common_yaml_vals(py);
+    let common_vals = common_yaml_vals(py);
     for e in &entries {
         let hash_py = PyBytes::new(py, &e.hash);
         let obj: Py<PyAny> = match &e.node {
-            Some(n) => yaml_node_interned(py, n, &mut keys, &mut vals, &common_vals, false)?.unbind(),
+            Some(n) => yaml_node_interned(py, n, &mut keys, &mut vals, common_vals, false)?.unbind(),
             None => py.None(),
         };
         let tup = (
@@ -2968,7 +3026,6 @@ pub fn load_solutions_dir<'py>(
     let empty_str = PyString::intern(py, "").unbind();
     let py_true = pyo3::types::PyBool::new(py, true).to_owned().into_any().unbind();
     let py_false = pyo3::types::PyBool::new(py, false).to_owned().into_any().unbind();
-    let mut common_vals_opt = None;
     let intern = |py: Python<'py>, map: &mut rustc_hash::FxHashMap<String, Py<PyString>>, s: &str| -> Py<PyString> {
         if s.is_empty() {
             return empty_str.clone_ref(py);
@@ -3058,7 +3115,7 @@ pub fn load_solutions_dir<'py>(
             let rlist_obj = unsafe { Bound::from_owned_ptr(py, rlist_ptr).unbind() };
             (rlist_obj, py.None())
         } else {
-            let common_vals = common_vals_opt.get_or_insert_with(|| make_common_yaml_vals(py));
+            let common_vals = common_yaml_vals(py);
             let fb = match &e.node {
                 Some(n) => yaml_node_interned(py, n, &mut keys, &mut vals, common_vals, false)?.unbind(),
                 None => py.None(),

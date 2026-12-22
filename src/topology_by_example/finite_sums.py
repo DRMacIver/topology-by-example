@@ -144,7 +144,7 @@ def forced_rows(theory: TheoryCNF, rows: Iterable[Mapping[str, bool]]):
         base_sat = theory._get_native_zfc_sat() if hasattr(theory, "_get_native_zfc_sat") else None
         if base_sat is not None and hasattr(base_sat, "forced_literals"):
             probe_vars = list(range(1, nvars + 1))
-            if len(pending) >= 16 and hasattr(base_sat, "forced_literals_batch"):
+            if len(pending) >= 4 and hasattr(base_sat, "forced_literals_batch"):
                 batch_res = base_sat.forced_literals_batch([sorted(key) for key, _ in pending], probe_vars)
                 for (key, row), res in zip(pending, batch_res, strict=True):
                     if res is None:

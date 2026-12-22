@@ -25,6 +25,12 @@ from .content import axiom_closure, consistency_covered
 from .finite_sums import HFPP
 from .profile_dag import TheoryCNF
 
+try:
+    from . import _query as _native_query
+    _NATIVE_CUBE_POOL_GROW = getattr(_native_query, "cube_pool_grow", None)
+except ImportError:
+    _NATIVE_CUBE_POOL_GROW = None
+
 
 @dataclass(frozen=True)
 class Cube:
@@ -218,6 +224,31 @@ class Pool:
             common &= self.neutral[p]
         neutral = [self.neutral[p] for p in axes]
         changes = [self.changed[p] & common for p in axes]
+        if nodes is None and type(self) is Pool and _NATIVE_CUBE_POOL_GROW is not None:
+            n_rows = self.suppliers.bit_length()
+            n_bytes = max(1, (n_rows + 7) // 8)
+            rw_bytes = [w.to_bytes(n_bytes, "little") for w in root.witnesses]
+            nu_bytes = [m.to_bytes(n_bytes, "little") for m in neutral]
+            ch_bytes = [m.to_bytes(n_bytes, "little") for m in changes]
+            init_best_extra = len(best.properties) - len(required)
+            layer_extra = None if layer is None else layer - len(required)
+            best_idx, ties_idx, visited = _NATIVE_CUBE_POOL_GROW(
+                n_rows,
+                rw_bytes,
+                nu_bytes,
+                ch_bytes,
+                init_best_extra,
+                layer_extra,
+                ties is not None,
+            )
+            if best_idx is not None:
+                best = self.build((*required, *(axes[i] for i in best_idx)))
+                if ties is not None:
+                    ties.clear()
+            if ties is not None:
+                for idxs in ties_idx:
+                    ties.add(tuple(sorted((*required, *(axes[i] for i in idxs)))))
+            return self.build(sorted(best.properties)), visited, True
         visited = 0
         with Solver(name="cadical195") as sat:
             # Layer one is axes. Only try triples with three validated pairs.

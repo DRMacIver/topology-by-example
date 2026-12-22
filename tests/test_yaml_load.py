@@ -363,13 +363,21 @@ def test_front_matter_tree_fuzz(tmp_path):
         paths.append(path)
     tree = yaml_load.front_matter_tree(tmp_path)
     assert set(tree) <= {str(p) for p in paths}
-    taken = errors = 0
-    for path in paths:
-        expected = _split_outcome(path)
-        errors += expected[0] == "error"
-        if str(path) in tree:
-            taken += 1
-            assert expected == ("value", tree[str(path)]), path.read_bytes()
+
+    def _check_fuzz(chunk):
+        t = e = 0
+        for path in chunk:
+            expected = _split_outcome(path)
+            e += expected[0] == "error"
+            key = str(path)
+            if key in tree:
+                t += 1
+                assert expected == ("value", tree[key]), path.read_bytes()
+        return (t << 20) | e
+
+    packed = _fork_count(paths, _check_fuzz)
+    taken = packed >> 20
+    errors = packed & ((1 << 20) - 1)
     assert taken > 300 and errors > 100
 
 

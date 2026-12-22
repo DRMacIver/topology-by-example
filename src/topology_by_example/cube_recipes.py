@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from functools import cache, cached_property
 
-from .content import established_conditions, parse_expr, space_requirements, space_row
+from .content import established_conditions, parse_expr, prefetch_space_rows, space_requirements, space_row
 from .finite_sums import (
     EMPTY, EULER, FG, GROUP_SIZES, GROUPS, HFPP, _finite_clopens, _moves_clopens, forced_rows,
     sum_laws,
@@ -128,6 +128,8 @@ def _inputs(engine, recipes):
 
     missing = [n for n in wanted if n not in leaf_cache]
     if missing:
+        if len(missing) >= 4:
+            prefetch_space_rows(engine.content, missing)
         row_to_names: dict[frozenset[tuple[str, bool]], list[str]] = {}
         unique_rows: list[dict[str, bool]] = []
         unique_keys: list[frozenset[tuple[str, bool]]] = []
@@ -154,13 +156,8 @@ def _operator(engine, name):
         raise ValueError(f"no verified transfer for {name}")
 
 
-def _conditional_result(engine, op, args, operands, row):
-    """Apply extra transfers guarded by verified conditions on named inputs.
-
-    The operator SAT instance only sees the property bits. For example the
-    sizes of the inseparability classes are evidence about a specific space,
-    and must not be inferred for another input with the same profile.
-    """
+def _conditional_extra(engine, op, args, operands):
+    """Return extra forced properties from condition-guarded transfers (or empty dict)."""
     rules = getattr(engine, "_cube_conditional", None)
     if rules is None:
         rules = engine._cube_conditional = {}
@@ -168,7 +165,7 @@ def _conditional_result(engine, op, args, operands, row):
         rules[op] = [t for t in engine.content.transfers(op) if t.status == "lean"
                      and any(c not in SIDE_CONDITION_LITERAL for _, c in t.conditions)]
     if not rules[op]:
-        return row
+        return {}
     subjects = {f"arg{i}": established_conditions(engine.content, name)
                 for i, name in enumerate(args, 1) if isinstance(name, str)}
     known = {f"arg{i}": r for i, r in enumerate(operands, 1)}
@@ -188,6 +185,17 @@ def _conditional_result(engine, op, args, operands, row):
             if len(outputs) == 1 and all(known[role].get(p) == (not v)
                                          for role, p, v in clause if role != "result"):
                 supplement(extra, *outputs[0], rule.id)
+    return extra
+
+
+def _conditional_result(engine, op, args, operands, row):
+    """Apply extra transfers guarded by verified conditions on named inputs.
+
+    The operator SAT instance only sees the property bits. For example the
+    sizes of the inseparability classes are evidence about a specific space,
+    and must not be inferred for another input with the same profile.
+    """
+    extra = _conditional_extra(engine, op, args, operands)
     if not extra:
         return row
     combined = row.copy()
@@ -229,9 +237,11 @@ def _group_markers(engine, axes, markers):
     if not isinstance(markers, list) or len(markers) != 1 << len(axes):
         raise ValueError("expected one marker per group assignment")
     named = _inputs(engine, markers)
+    parsed = [parse_expr(recipe) for recipe in markers]
+    _prefetch_expressions(engine, named, parsed)
     rows = {}
-    for recipe in markers:
-        row = _evaluate(engine, named, parse_expr(recipe))[0]
+    for recipe, expr in zip(markers, parsed, strict=True):
+        row = _evaluate(engine, named, expr)[0]
         if (row.get(EMPTY) is not False or not row.get("connected")
                 or any(p not in row for p in axes)):
             raise ValueError(f"missing group marker evidence: {recipe}")
@@ -266,8 +276,10 @@ def _replay_groups(engine, certificate):
     if any(r.get(p) != b for r in markers for p, b in laws.items()):
         raise ValueError("non-neutral group marker")
     named = _inputs(engine, changes.values())
-    for change, recipe in changes.items():
-        row = _evaluate(engine, named, parse_expr(recipe))[0]
+    parsed_changes = [(change, recipe, parse_expr(recipe)) for change, recipe in changes.items()]
+    _prefetch_expressions(engine, named, [expr for _, _, expr in parsed_changes])
+    for change, recipe, expr in parsed_changes:
+        row = _evaluate(engine, named, expr)[0]
         if (row.get(EMPTY) is not False or not row.get("connected")
                 or not all(row.get(p) for p in axes)):
             raise ValueError(f"missing group supplier evidence: {recipe}")
@@ -319,11 +331,12 @@ class _Evidence:
         return {p: self.laws[p] for p in props if p in self.laws}
 
     def prepare(self, recipes):
-        missing = dict.fromkeys(r for r in recipes if r not in self.inputs)
+        missing = list(dict.fromkeys(r for r in recipes if r not in self.inputs))
         if missing:
             named = _inputs(self.engine, missing)
-            for recipe in missing:
-                expr = parse_expr(recipe)
+            parsed = [parse_expr(recipe) for recipe in missing]
+            _prefetch_expressions(self.engine, named, parsed)
+            for recipe, expr in zip(missing, parsed, strict=True):
                 self.inputs[recipe] = expr, _evaluate(self.engine, named, expr)
 
 
@@ -496,51 +509,76 @@ def _close(theory, inputs):
     return {n: v for n, v in zip(names.values(), closed, strict=True) if v.get(EMPTY) is False}
 
 
+def _prefetch_expressions(engine, named, parsed) -> None:
+    """Pre-evaluate nested expressions layer-by-layer (bottom-up) so independent SAT backbone
+    calls of the same operator run in parallel across threads in Rust."""
+    if not hasattr(engine, "prefetch_result_backbones"):
+        return
+    eval_cache = getattr(engine, "_cube_eval_cache", None)
+    if eval_cache is None:
+        eval_cache = {}
+        engine._cube_eval_cache = eval_cache
+    by_depth: dict[int, list] = {}
+    seen_expr: set = set()
+
+    def collect(e) -> int:
+        if isinstance(e, str):
+            return 0
+        if e in eval_cache:
+            return 0
+        d = 1 + max((collect(a) for a in e[1]), default=0)
+        if e not in seen_expr:
+            seen_expr.add(e)
+            by_depth.setdefault(d, []).append(e)
+        return d
+
+    for e in parsed:
+        collect(e)
+    for depth in sorted(by_depth):
+        grouped: dict[str, list[tuple[dict, dict | None]]] = {}
+        for e in by_depth[depth]:
+            op, args = e
+            _operator(engine, op)
+            ops_args = [
+                named[a] if isinstance(a, str) else eval_cache[a][0]
+                for a in args
+            ]
+            grouped.setdefault(op, []).append(
+                (ops_args[0], ops_args[1] if len(ops_args) > 1 else None)
+            )
+        for op, pairs in grouped.items():
+            if len(pairs) >= 4:
+                engine.prefetch_result_backbones(op, pairs)
+        # Pre-batch conditional-result forced_rows closures across this depth layer.
+        cond_batch: list[dict[str, bool]] = []
+        for e in by_depth[depth]:
+            op, args = e
+            ops_args = [
+                named[a] if isinstance(a, str) else eval_cache[a][0]
+                for a in args
+            ]
+            row = engine.forced_result_literals(op, *ops_args, full_sat_backbone=True)
+            if row is None:
+                continue
+            extra = _conditional_extra(engine, op, args, ops_args)
+            if extra:
+                combined = row.copy()
+                for p, v in extra.items():
+                    supplement(combined, p, v, op)
+                cond_batch.append(combined)
+        if len(cond_batch) >= 4:
+            for _ in forced_rows(engine.theory, cond_batch):
+                pass
+        for e in by_depth[depth]:
+            _evaluate(engine, named, e)
+
+
 def additional_suppliers(engine, recipes):
     """Replay selected nested expressions before admitting their signs to the index."""
     if recipes:
         named = _inputs(engine, recipes)
         parsed = [parse_expr(name) for name in recipes]
-        # Pre-evaluate expressions layer-by-layer (bottom-up) so independent SAT backbone
-        # calls of the same operator run in parallel across threads in Rust.
-        if hasattr(engine, "prefetch_result_backbones"):
-            eval_cache = getattr(engine, "_cube_eval_cache", None)
-            if eval_cache is None:
-                eval_cache = {}
-                engine._cube_eval_cache = eval_cache
-            by_depth: dict[int, list] = {}
-            seen_expr: set = set()
-
-            def collect(e) -> int:
-                if isinstance(e, str):
-                    return 0
-                if e in eval_cache:
-                    return 0
-                d = 1 + max((collect(a) for a in e[1]), default=0)
-                if e not in seen_expr:
-                    seen_expr.add(e)
-                    by_depth.setdefault(d, []).append(e)
-                return d
-
-            for e in parsed:
-                collect(e)
-            for depth in sorted(by_depth):
-                grouped: dict[str, list[tuple[dict, dict | None]]] = {}
-                for e in by_depth[depth]:
-                    op, args = e
-                    _operator(engine, op)
-                    ops_args = [
-                        named[a] if isinstance(a, str) else eval_cache[a][0]
-                        for a in args
-                    ]
-                    grouped.setdefault(op, []).append(
-                        (ops_args[0], ops_args[1] if len(ops_args) > 1 else None)
-                    )
-                for op, pairs in grouped.items():
-                    if len(pairs) >= 16:
-                        engine.prefetch_result_backbones(op, pairs)
-                for e in by_depth[depth]:
-                    _evaluate(engine, named, e)
+        _prefetch_expressions(engine, named, parsed)
         for name, expr in zip(recipes, parsed, strict=True):
             row, moves, _ = _evaluate(engine, named, expr)
             if row.get(EMPTY) is not False:
@@ -641,8 +679,9 @@ def suppliers(engine, expanded, *, exact=False, extra=()):
         fixed = engine.forced_result_literals(op, {EMPTY: False}, right, full_sat_backbone=True)
         if fixed is None:
             raise ValueError(f"inconsistent operator {op}")
+        if exact and len(inputs) >= 4 and hasattr(engine, "prefetch_result_backbones"):
+            engine.prefetch_result_backbones(op, [(left, right) for left in inputs.values()])
         for name, left in inputs.items():
-            left = dict(sorted(left.items()))
             row = engine.forced_result_literals(op, left, right, full_sat_backbone=exact)
             if row is None or any(row.get(p, v) != v for p, v in fixed.items()):
                 raise ValueError(f"inconsistent {op} for {name}")

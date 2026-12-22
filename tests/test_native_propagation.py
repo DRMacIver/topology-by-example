@@ -221,7 +221,8 @@ class _SeedPool:
         import struct
 
         self.workers: list[tuple[int, int, int]] = []
-        for idx in range(n_workers):
+        self._results: dict[int, str] = {}
+        for _ in range(n_workers):
             in_r, in_w = os.pipe()
             out_r, out_w = os.pipe()
             pid = os.fork()
@@ -240,11 +241,8 @@ class _SeedPool:
                         err = b""
                         try:
                             rng = random.Random(seed)
-                            for k in range(500):
-                                case = _random_case(rng)
-                                if k % n_workers != idx:
-                                    continue
-                                facts, clauses, secondary, order, deferred, subj_of, roles = case
+                            for _ in range(500):
+                                facts, clauses, secondary, order, deferred, subj_of, roles = _random_case(rng)
                                 expected = _outcome(_reference, facts, clauses, secondary, order, deferred, subj_of)
                                 got = _outcome(_native, facts, clauses, secondary, order, deferred, subj_of, roles)
                                 assert got == expected, (facts, clauses, secondary, order, deferred, subj_of)
@@ -259,23 +257,49 @@ class _SeedPool:
             os.close(out_w)
             self.workers.append((pid, in_w, out_r))
 
-    def run_seed(self, seed: int) -> None:
+    def run_seeds(self, seeds: list[int]) -> None:
+        import select
         import struct
 
-        msg = struct.pack("!I", seed)
-        for _, in_w, _ in self.workers:
-            _write_all(in_w, msg)
-        errors: list[str] = []
-        for _, _, out_r in self.workers:
-            hdr = _read_exact(out_r, 4)
-            if len(hdr) < 4:
-                errors.append("worker exited unexpectedly")
-                continue
-            (size,) = struct.unpack("!I", hdr)
-            if size:
-                errors.append(_read_exact(out_r, size).decode("utf-8", errors="replace"))
-        if errors:
-            raise AssertionError("; ".join(errors))
+        todo = [s for s in seeds if s not in self._results]
+        if not todo:
+            return
+        in_flight: dict[int, tuple[int, int]] = {}
+        next_idx = 0
+
+        def dispatch(w_idx: int) -> None:
+            nonlocal next_idx
+            if next_idx >= len(todo):
+                return
+            seed = todo[next_idx]
+            next_idx += 1
+            _, in_w, out_r = self.workers[w_idx]
+            _write_all(in_w, struct.pack("!I", seed))
+            in_flight[out_r] = (w_idx, seed)
+
+        for w_idx in range(min(len(self.workers), len(todo))):
+            dispatch(w_idx)
+
+        while in_flight:
+            ready, _, _ = select.select(list(in_flight), [], [])
+            for out_r in ready:
+                w_idx, seed = in_flight.pop(out_r)
+                hdr = _read_exact(out_r, 4)
+                if len(hdr) < 4:
+                    self._results[seed] = "worker exited unexpectedly"
+                    continue
+                (size,) = struct.unpack("!I", hdr)
+                self._results[seed] = (
+                    _read_exact(out_r, size).decode("utf-8", errors="replace") if size else ""
+                )
+                dispatch(w_idx)
+
+    def run_seed(self, seed: int) -> None:
+        if seed not in self._results:
+            self.run_seeds([seed])
+        err = self._results[seed]
+        if err:
+            raise AssertionError(err)
 
     def close(self) -> None:
         import os
@@ -289,12 +313,23 @@ class _SeedPool:
 
 
 @pytest.fixture(scope="module")
-def _prop_seed_pool():
+def _prop_seed_pool(request):
     n_workers = _can_fork_parallel()
     if n_workers <= 1:
         yield None
         return
+    selected_seeds = [
+        item.callspec.params["seed"]
+        for item in request.session.items
+        if item.originalname == "test_random_clause_sets_agree"
+        and hasattr(item, "callspec")
+        and "seed" in item.callspec.params
+    ]
+    if len(selected_seeds) <= 1:
+        yield None
+        return
     pool = _SeedPool(n_workers)
+    pool.run_seeds(selected_seeds)
     try:
         yield pool
     finally:

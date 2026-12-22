@@ -312,10 +312,40 @@ fn irredundant_prefix(py: Python<'_>, clauses: Vec<Vec<i32>>) -> Vec<Vec<i32>> {
     py.detach(|| tbe_query_core::sat::SatSolver::irredundant_prefix(clauses))
 }
 
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn cube_pool_grow(
+    py: Python<'_>,
+    n_rows: usize,
+    root_witnesses: Vec<Vec<u8>>,
+    neutral: Vec<Vec<u8>>,
+    changes: Vec<Vec<u8>>,
+    init_best_extra: usize,
+    layer_extra: Option<usize>,
+    collect_ties: bool,
+) -> (Option<Vec<usize>>, Vec<Vec<usize>>, usize) {
+    py.detach(move || {
+        let rw: Vec<&[u8]> = root_witnesses.iter().map(Vec::as_slice).collect();
+        let nu: Vec<&[u8]> = neutral.iter().map(Vec::as_slice).collect();
+        let ch: Vec<&[u8]> = changes.iter().map(Vec::as_slice).collect();
+        let res = tbe_query_core::cube_pool::grow_exhaustive(
+            n_rows,
+            &rw,
+            &nu,
+            &ch,
+            init_best_extra,
+            layer_extra,
+            collect_ties,
+        );
+        (res.best, res.ties, res.visited)
+    })
+}
+
 #[pymodule]
 fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<PyEngine>()?;
     m.add_function(wrap_pyfunction!(irredundant_prefix, m)?)?;
+    m.add_function(wrap_pyfunction!(cube_pool_grow, m)?)?;
     m.add_class::<kernels::PyClauseSet>()?;
     m.add_class::<theory::PyTheoryTable>()?;
     m.add_class::<theory::PyGrounding>()?;

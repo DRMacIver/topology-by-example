@@ -101,7 +101,10 @@ _PIECES = ["Foo", "Foo.bar", "bar", "baz'", "Top", "X", "y", "z", "α₁", "x₀
 
 
 @pytest.mark.parametrize("seed", range(10))
-def test_random_token_soup(native, seed):
+def test_random_token_soup(native, seed, _native_fuzz_pool):
+    if _native_fuzz_pool is not None:
+        _native_fuzz_pool.run("token_soup", seed)
+        return
     rnd = random.Random(seed)
     handled = 0
     for _ in range(400):
@@ -176,7 +179,10 @@ _MD_RISKY = ["<a", "&", "*", "_", "-", "- ", "1. ", "=", "|", ">", "\\", "[", "]
 
 
 @pytest.mark.parametrize("seed", range(10))
-def test_markdown_random(seed):
+def test_markdown_random(seed, _native_fuzz_pool):
+    if _native_fuzz_pool is not None:
+        _native_fuzz_pool.run("md_random", seed)
+        return
     rnd = random.Random(seed)
     handled = 0
     for _ in range(300):
@@ -190,8 +196,11 @@ _MD_EMPHASIS = ["a", "b c", " ", " ", "*", "*", "**", "***", "_", "__", "a_b", "
 
 
 @pytest.mark.parametrize("seed", range(20))
-def test_markdown_random_emphasis(seed):
+def test_markdown_random_emphasis(seed, _native_fuzz_pool):
     """Emphasis and brackets, densely: the native port's delimiter classification."""
+    if _native_fuzz_pool is not None:
+        _native_fuzz_pool.run("md_emphasis", seed)
+        return
     rnd = random.Random(seed)
     handled = 0
     for _ in range(500):
@@ -205,9 +214,12 @@ _MD_LISTS = ["- ", "- ", "* ", "+ ", "-", "a", "b c", "`x`", "*e*", "\n", "\n", 
 
 
 @pytest.mark.parametrize("seed", range(20))
-def test_markdown_random_lists(seed):
+def test_markdown_random_lists(seed, _native_fuzz_pool):
     """Bulleted and numbered lists, densely: tight lists are in the native subset (a numbered one
     that starts at 1), the rest must be refused."""
+    if _native_fuzz_pool is not None:
+        _native_fuzz_pool.run("md_lists", seed)
+        return
     rnd = random.Random(seed)
     handled = 0
     for _ in range(500):
@@ -282,15 +294,92 @@ def _md_write_all(fd: int, data: bytes) -> None:
         view = view[written:]
 
 
-class _MdLinksPool:
-    """Persistent 4-worker fork pool for test_markdown_links_random[0..9] (4 forks total)."""
+_FUZZ_KINDS = {
+    "token_soup": 0,
+    "md_random": 1,
+    "md_emphasis": 2,
+    "md_lists": 3,
+    "md_links": 4,
+    "extract_math": 5,
+}
+_TEST_TO_FUZZ_KIND = {
+    "test_random_token_soup": "token_soup",
+    "test_markdown_random": "md_random",
+    "test_markdown_random_emphasis": "md_emphasis",
+    "test_markdown_random_lists": "md_lists",
+    "test_markdown_links_random": "md_links",
+    "test_extract_math_random": "extract_math",
+}
 
-    def __init__(self, n_workers: int) -> None:
+
+def _run_fuzz_task(native_hl, kind_id: int, seed: int) -> None:
+    if kind_id == 0:
+        rnd = random.Random(seed)
+        handled = 0
+        for _ in range(400):
+            code = "".join(rnd.choice(_PIECES) for _ in range(rnd.randint(0, 40)))
+            ns = rnd.choice(["", "Top", "Top.X"])
+            opens = tuple(rnd.sample(["Top", "Foo", "Top.X"], rnd.randint(0, 2)))
+            handled += check(native_hl, code, rnd.choice(["", "../", "../../"]), ns, opens,
+                             rnd.choice([None, "../lean/Foo.html#Foo.bar"]))
+        assert handled > 100
+    elif kind_id == 1:
+        rnd = random.Random(seed)
+        handled = 0
+        for _ in range(300):
+            text = "".join(rnd.choice(_MD_SAFE if rnd.random() < 0.95 else _MD_RISKY) for _ in range(rnd.randint(0, 30)))
+            handled += check_markdown(text, rnd.choice([0, 0, 1, 2]))
+        assert handled > 60
+    elif kind_id == 2:
+        rnd = random.Random(seed)
+        handled = 0
+        for _ in range(500):
+            text = "".join(rnd.choice(_MD_EMPHASIS) for _ in range(rnd.randint(0, 16)))
+            handled += check_markdown(text, 0)
+        assert handled > 100
+    elif kind_id == 3:
+        rnd = random.Random(seed)
+        handled = 0
+        for _ in range(500):
+            text = "".join(rnd.choice(_MD_LISTS) for _ in range(rnd.randint(0, 14)))
+            handled += check_markdown(text, rnd.choice([0, 1]))
+        assert handled > 100
+    elif kind_id == 4:
+        rnd = random.Random(seed)
+        for _ in range(300):
+            text = "".join(rnd.choice(_MD_LINKS) for _ in range(rnd.randint(0, 12)))
+            shift = rnd.choice([0, 1])
+            assert _linked(text, True, shift) == _linked(text, False, shift), text
+    elif kind_id == 5:
+        from topology_by_example.site import render
+
+        def run(f, text):
+            try:
+                return f(text)
+            except render.SiteError as e:
+                return str(e)
+
+        rnd = random.Random(seed)
+        for _ in range(500):
+            text = "".join(rnd.choice(_MATH) for _ in range(rnd.randint(0, 14)))
+            want = run(lambda t: render._extract_math(t, "here"), text)
+            got = run(lambda t: render._NATIVE_EXTRACT(t, "here", render.SiteError), text)
+            assert got == want, text
+    else:
+        raise ValueError(f"unknown fuzz kind {kind_id}")
+
+
+class _NativeFuzzPool:
+    """Persistent 4-worker fork pool running all selected parametrized fuzz seeds concurrently."""
+
+    def __init__(self, n_workers: int, native_hl) -> None:
         import os
         import struct
 
+        _link_renderer()
         self.workers: list[tuple[int, int, int]] = []
-        for idx in range(n_workers):
+        self._results: dict[tuple[str, int], str] = {}
+        for _ in range(n_workers):
             in_r, in_w = os.pipe()
             out_r, out_w = os.pipe()
             pid = os.fork()
@@ -302,19 +391,13 @@ class _MdLinksPool:
                     os.close(p_out_r)
                 try:
                     while True:
-                        hdr = _md_read_exact(in_r, 4)
-                        if len(hdr) < 4:
+                        hdr = _md_read_exact(in_r, 8)
+                        if len(hdr) < 8:
                             break
-                        (seed,) = struct.unpack("!I", hdr)
+                        kind_id, seed = struct.unpack("!II", hdr)
                         err = b""
                         try:
-                            rnd = random.Random(seed)
-                            for k in range(300):
-                                text = "".join(rnd.choice(_MD_LINKS) for _ in range(rnd.randint(0, 12)))
-                                shift = rnd.choice([0, 1])
-                                if k % n_workers != idx:
-                                    continue
-                                assert _linked(text, True, shift) == _linked(text, False, shift), text
+                            _run_fuzz_task(native_hl, kind_id, seed)
                         except BaseException as exc:
                             err = f"{type(exc).__name__}: {exc}".encode("utf-8", errors="replace")
                         _md_write_all(out_w, struct.pack("!I", len(err)) + err)
@@ -326,23 +409,49 @@ class _MdLinksPool:
             os.close(out_w)
             self.workers.append((pid, in_w, out_r))
 
-    def run_seed(self, seed: int) -> None:
+    def run_batch(self, tasks: list[tuple[str, int]]) -> None:
+        import select
         import struct
 
-        msg = struct.pack("!I", seed)
-        for _, in_w, _ in self.workers:
-            _md_write_all(in_w, msg)
-        errors: list[str] = []
-        for _, _, out_r in self.workers:
-            hdr = _md_read_exact(out_r, 4)
-            if len(hdr) < 4:
-                errors.append("worker exited unexpectedly")
-                continue
-            (size,) = struct.unpack("!I", hdr)
-            if size:
-                errors.append(_md_read_exact(out_r, size).decode("utf-8", errors="replace"))
-        if errors:
-            raise AssertionError("; ".join(errors))
+        pending = [t for t in tasks if t not in self._results]
+        if not pending:
+            return
+        in_flight: dict[int, tuple[int, tuple[str, int]]] = {}
+        next_idx = 0
+
+        def dispatch(w_idx: int) -> None:
+            nonlocal next_idx
+            if next_idx >= len(pending):
+                return
+            task = pending[next_idx]
+            next_idx += 1
+            _, in_w, out_r = self.workers[w_idx]
+            _md_write_all(in_w, struct.pack("!II", _FUZZ_KINDS[task[0]], task[1]))
+            in_flight[out_r] = (w_idx, task)
+
+        for w_idx in range(min(len(self.workers), len(pending))):
+            dispatch(w_idx)
+
+        while in_flight:
+            ready, _, _ = select.select(list(in_flight), [], [])
+            for out_r in ready:
+                w_idx, task = in_flight.pop(out_r)
+                hdr = _md_read_exact(out_r, 4)
+                if len(hdr) < 4:
+                    self._results[task] = "worker exited unexpectedly"
+                    continue
+                (size,) = struct.unpack("!I", hdr)
+                err = _md_read_exact(out_r, size).decode("utf-8", errors="replace") if size else ""
+                self._results[task] = err
+                dispatch(w_idx)
+
+    def run(self, kind: str, seed: int) -> None:
+        key = (kind, seed)
+        if key not in self._results:
+            self.run_batch([key])
+        err = self._results[key]
+        if err:
+            raise AssertionError(err)
 
     def close(self) -> None:
         import os
@@ -356,14 +465,23 @@ class _MdLinksPool:
 
 
 @pytest.fixture(scope="module")
-def _md_links_pool():
+def _native_fuzz_pool(request, native):
     import os
 
     n_workers = min(4, os.process_cpu_count() or 1)
     if n_workers <= 1 or not hasattr(os, "fork") or os.environ.get("PYTEST_XDIST_WORKER"):
         yield None
         return
-    pool = _MdLinksPool(n_workers)
+    selected: list[tuple[str, int]] = []
+    for item in request.session.items:
+        kind = _TEST_TO_FUZZ_KIND.get(item.originalname)
+        if kind is not None and hasattr(item, "callspec") and "seed" in item.callspec.params:
+            selected.append((kind, item.callspec.params["seed"]))
+    if len(selected) <= 1:
+        yield None
+        return
+    pool = _NativeFuzzPool(n_workers, native)
+    pool.run_batch(selected)
     try:
         yield pool
     finally:
@@ -371,11 +489,11 @@ def _md_links_pool():
 
 
 @pytest.mark.parametrize("seed", range(10))
-def test_markdown_links_random(seed, _md_links_pool):
+def test_markdown_links_random(seed, _native_fuzz_pool):
     """Bodies with links and mathematics: the native conversion with the Python resolver gives
     Python-Markdown's page (or its error), finding the same unlisted links in the same order."""
-    if _md_links_pool is not None:
-        _md_links_pool.run_seed(seed)
+    if _native_fuzz_pool is not None:
+        _native_fuzz_pool.run("md_links", seed)
         return
     rnd = random.Random(seed)
     for _ in range(300):
@@ -432,7 +550,10 @@ _MATH = ["a", " ", "$", "$", "$$", "\\$", "\\(", "\\)", "\\[", "\\]", "x^2", "`"
 
 
 @pytest.mark.parametrize("seed", range(10))
-def test_extract_math_random(seed):
+def test_extract_math_random(seed, _native_fuzz_pool):
+    if _native_fuzz_pool is not None:
+        _native_fuzz_pool.run("extract_math", seed)
+        return
     from topology_by_example.site import render
 
     def run(f, text):
@@ -532,32 +653,38 @@ def test_pieces_join_numbered_and_own_strings():
     assert pieces and not Pieces(table, [])
 
 
+@pytest.fixture(scope="module")
+def _view_pages_contents(tmp_path_factory):
+    from pathlib import Path
+    import shutil
+
+    from big_fixture import make_big_content
+    import study_fixtures
+    from topology_by_example.content import load_content
+
+    base = tmp_path_factory.mktemp("view_pages_contents")
+    big = base / "content"
+    make_big_content(big, spaces=24, properties=10, theorems=40)
+    fixture = Path(__file__).parent / "fixtures" / "content"
+    conditional = base / "conditional-content"  # (with an axiom, a secondary property and an open problem)
+    shutil.copytree(fixture, conditional)
+    study_fixtures.conditional_study(conditional)
+    return fixture, big, conditional, load_content(big)
+
+
 @pytest.mark.parametrize("drafts", [False, True])
-def test_view_pages_match_jinja(tmp_path, drafts, monkeypatch):
+def test_view_pages_match_jinja(tmp_path, drafts, monkeypatch, _view_pages_contents):
     """Every page the Rust renderer renders, from a view (the pages of the spaces, families,
     properties, constructions and axioms among them, and the bibliography) or reading the builder
     itself (the monographs, the lists, the journal: every other page but a Lean module's), is,
     byte for byte, the page Jinja renders; and so is the whole site built without the native
     renderer of either (where the fragments of the views that macros make are Jinja's too)."""
-    from pathlib import Path
-
-    from big_fixture import make_big_content
-
     from topology_by_example.site import SiteConfig, build_site, native
     from topology_by_example.site import build as site_build
 
     if not hasattr(_query, "PageRenderer") or not site_build.NATIVE_LIVE_PAGES:
         pytest.skip("the extension has no view renderer")
-    big = tmp_path / "content"
-    make_big_content(big, spaces=24, properties=10, theorems=40)
-    import shutil
-
-    import study_fixtures
-
-    fixture = Path(__file__).parent / "fixtures" / "content"
-    conditional = tmp_path / "conditional-content"  # (with an axiom, a secondary property and an open problem)
-    shutil.copytree(fixture, conditional)
-    study_fixtures.conditional_study(conditional)
+    fixture, big, conditional, big_loaded = _view_pages_contents
     contents = (("fixture", fixture), ("big", big), ("conditional", conditional))
     live = set()
     # (each native page is also scanned twice, from what its renderer noted as it wrote it, the
@@ -609,8 +736,6 @@ def test_view_pages_match_jinja(tmp_path, drafts, monkeypatch):
     import os
     if hasattr(os, "fork") and not os.environ.get("PYTEST_XDIST_WORKER") and (os.process_cpu_count() or 1) >= 2:
         import json as _json
-        from topology_by_example.content import load_content
-        big_loaded = load_content(big)
         work = [
             lambda: _check_native("big", big, big_loaded),
             lambda: (_build_jinja("big", big, big_loaded), set())[1],
