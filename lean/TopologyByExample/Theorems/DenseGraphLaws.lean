@@ -29,7 +29,8 @@ vertices are pulled back along this map. This is all that is needed here.
 * `TopologyByExample.EdgeGraph.metacompactSpace`, `countablyMetacompactSpace`,
   `countablyParacompactSpace`, `paracompactSpace`, `lindelofSpace`, `secondCountableTopology`.
 * `TopologyByExample.EdgeGraph.t2Space`, `t25Space`, `functionallyHausdorffSpace`,
-  `completelyRegularSpace`, `semiregularSpace`, `normalSpace`, `completelyNormalSpace`.
+  `completelyRegularSpace`, `semiregularSpace`, `not_semiregularSpace`, `normalSpace`,
+  `completelyNormalSpace`.
 * `TopologyByExample.EdgeGraph.not_pseudocompactSpace`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
@@ -779,6 +780,38 @@ theorem semiregularSpace [T1Space X] [SemiregularSpace X] [RegularSpace E] :
       mem_image_of_mem _ (mem_interior_iff_mem_nhds.mpr hK), interior_subset.trans
         ((closure_minimal (image_mono interior_subset) hc).trans
           (image_subset_iff.mpr fun s hs ↦ (hKW hs).1))⟩
+
+/-- The graph is not semiregular if a point `x` of the base has an open neighbourhood `U` such that
+every smaller open neighbourhood `V` of `x` has a point `y` outside `U` in its closure at which no
+edge ends and for which `V ∪ {y}` is open. -/
+theorem not_semiregularSpace {x : X} {U : Set X} (hU : IsOpen U) (hx : x ∈ U)
+    (h : ∀ V : Set X, IsOpen V → x ∈ V →
+      ∃ y ∈ closure V, y ∉ U ∧ y ∉ S ∧ IsOpen (insert y V)) : ¬SemiregularSpace G := by
+  intro hs
+  obtain ⟨W, hW, hxW, hWU⟩ := semiregular_iff.mp hs _ _ (O.isOpen_tube hU one_pos)
+    (O.v_mem_tube.mpr hx)
+  obtain ⟨V, hV, hxV, r, hr, hVW⟩ := O.exists_tube (hW.mem_nhds hxW)
+  obtain ⟨y, hyV, hyU, hyS, hy⟩ := h V hV hxV
+  have hVt : O.v '' V ⊆ W := by
+    rintro _ ⟨a, ha, rfl⟩
+    exact hVW (O.v_mem_tube.mpr ha)
+  have hyc : O.v y ∈ closure W :=
+    (closure_mono hVt
+      (image_closure_subset_closure_image O.isClosedEmbedding_v.continuous
+        (mem_image_of_mem _ hyV)))
+  have hm (a : S) (ha : a.val ∈ insert y V) : a.val ∈ V :=
+    ha.resolve_left fun e ↦ hyS (e ▸ a.property)
+  have hsub : O.tube (insert y V) r ⊆ closure W := by
+    intro z hz
+    rcases O.cover z with ⟨a, rfl⟩ | ⟨i, t, rfl⟩
+    · rcases O.v_mem_tube.mp hz with rfl | ha
+      · exact hyc
+      · exact subset_closure (hVW (O.v_mem_tube.mpr ha))
+    · refine subset_closure (hVW (O.e_mem_tube.mpr ?_))
+      exact (O.e_mem_tube.mp hz).imp (fun k ↦ ⟨hm _ k.1, hm _ k.2⟩)
+        (Or.imp (fun k ↦ ⟨hm _ k.1, k.2⟩) fun k ↦ ⟨hm _ k.1, k.2⟩)
+  exact hyU (O.v_mem_tube.mp (hWU (interior_maximal hsub (O.isOpen_tube hy hr)
+    (O.v_mem_tube.mpr (mem_insert y V)))))
 
 /-! ### Normality -/
 
