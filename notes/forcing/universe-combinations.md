@@ -6,10 +6,10 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 35 of the 101 occur, and Lean proves this for 34 of them.** The other one is CH with
+**At least 36 of the 101 occur, and Lean proves this for 35 of them.** The other one is CH with
 Souslin's hypothesis, due to Jensen.
 Five more published models are placed only up to a short list of possibilities, and they add at least four
-further combinations. So **at least 39 occur, and 35 of them are identified**. What is left mostly
+further combinations. So **at least 40 occur, and 36 of them are identified**. What is left mostly
 involves Souslin's hypothesis without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
 
 Nine of the library models were added for this note. Models 9a to 9e add
@@ -54,7 +54,7 @@ An entry names a model. A dash marks an assignment not settled here.
 | 2B | > | > | > | 1 | > | Borel | Mathias | – | Mathias | – | – | – |
 | 3 | > | 1 | > | > | > | | FS | – | FS, tree | – | – | – |
 | 4 | > | 1 | > | 1 | > | | d | d | e | e | e | e |
-| 5 | 1 | > | > | > | > | | Hechler | – | Hechler | – | – | – |
+| 5 | 1 | > | > | > | > | | Hechler | – | Hechler | Hechler, coherent tree | – | – |
 | 6 | 1 | > | > | 1 | > | not Borel | 9e | r/MA | 9d | r/MA | – | – |
 | 6B | 1 | > | > | 1 | > | Borel | 11a | – | 11 | – | – | – |
 | 7 | 1 | 1 | > | > | > | | A1 | – | A | – | – | – |
@@ -69,7 +69,7 @@ An entry names a model. A dash marks an assignment not settled here.
 Here r/MA means many random reals over a model of Martin's axiom, FS is the Fischer–Steprāns model, and
 *tree* and *short* refer to the constructions below. The letters b to f each mark a
 model which realises **at least one** of the places with that letter. They are not
-counted among the 35.
+counted among the 36.
 
 * **b** is the [Judah–Shelah model](https://shelah.logic.at/files/95365/336.pdf), with a
   $Q$-set, the Sacks property and, by the [earlier note](topological-extremes.md), a Souslin
@@ -203,6 +203,16 @@ names a Souslin tree. Coherence gives an uncountable set of pairs $(s,t)$, where
 $\dot T$, and a poset which divides it into countably many pieces that $S$ forces to be antichains. Its product with $S$ is ccc because
 $S$ forces $\dot T$ to be Souslin. So the axiom applies to it, and $\dot T$ is not Souslin after all. This argument is
 [proved in Lean](../../lean/TopologyByExample/Forcing/CoherentTree/Models.lean).
+
+**With Hechler forcing.** Use only Hechler forcing and the posets which divide the trees $\dot T$ into antichains. Then
+$\mathfrak s=\aleph_1$ in the end. Under CH there are sets $a_\xi$ for $\xi<\omega_1$ such that every infinite $x\subseteq\omega$ is
+split by $a_\xi$ for all large $\xi$, and we show that this is preserved.
+Hechler forcing keeps it, by the argument for the Hechler model. The other posets $P$ have *countable traces*: for
+a countable elementary submodel $K$, there are only countably many sets of the form
+$\{q\in P\cap K:q\text{ is compatible with }p\}$. Let $\dot x\in K$ name an infinite set. For $p\in P$ let $E_p$ be the set of $j$ such that
+some $q\in P\cap K$ compatible with $p$ forces $j\in\dot x$. There are only countably many sets $E_p$, all infinite, so all large $a_\xi$ split
+all of them. If $p$ forced $a_\xi$ not to split $\dot x$, then $a_\xi$ would not split $E_p$. This gives **cell 5, plain S**, also
+[proved in Lean](../../lean/TopologyByExample/Forcing/HechlerSouslin/Model.lean).
 
 ### Adding many random reals
 
@@ -412,8 +422,8 @@ $x\ge x_0$ settles all of them: either $x$ is in the subset, or no extension of 
 
 ## What remains
 
-Of the 66 assignments not identified, 43 have Souslin's hypothesis and 23 a Souslin tree. By row, 19 are power,
-17 plain and 30 $Q$. Cell 2 is the only one with no model at all.
+Of the 65 assignments not identified, 42 have Souslin's hypothesis and 23 a Souslin tree. By row, 19 are power,
+16 plain and 30 $Q$. Cell 2 is the only one with no model at all.
 
 I found no new implication, so 101 may still be too large. These steps seem most useful.
 
