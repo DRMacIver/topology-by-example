@@ -29,11 +29,11 @@ namespace TopologyByExample.Forcing
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {T : ZFSet.{u}}
 
-/-- A property obtainable by pure extension on each subtree holds on
-a bounded predense family below an extension preserving level n. -/
-theorem laver_keep_pieces (hT : IsLaverTree M T) (n : ℕ) {P : ZFSet.{u} → Prop}
-    (hp : ∀ U, (laverPoset M).Le U T → ∀ u, IsLaverStem U u →
-      ∃ V, (laverPoset M).Le V U ∧ IsLaverStem V u ∧ P V) :
+/-- To obtain a bounded predense family preserving level n, it suffices to
+obtain the property on a subtree with each prescribed stem in the tree. -/
+theorem laver_keep_pieces_at (hT : IsLaverTree M T) (n : ℕ) {P : ZFSet.{u} → Prop}
+    (hp : ∀ s, IsLaverStem T s → ∀ t ∈ T, s ⊆ t →
+      ∃ V, (laverPoset M).Le V T ∧ IsLaverStem V t ∧ P V) :
     ∃ S, LaverLeAt M (zfNat n) S T ∧
       ∃ F : Fin (laverWidth n) → ZFSet.{u}, (∀ i, (laverPoset M).Le (F i) S ∧ P (F i)) ∧
         ∀ R, (laverPoset M).Le R S → ∃ i, (laverPoset M).Compat R (F i) := by
@@ -44,12 +44,7 @@ theorem laver_keep_pieces (hT : IsLaverTree M T) (n : ℕ) {P : ZFSet.{u} → Pr
     · rw [he]
       exact ⟨hs.1, fun _ hx ↦ hx⟩
     exact ⟨(ZFSet.mem_sep.mp h).1, (ZFSet.mem_sep.mp h).2.1⟩
-  have h (i) : ∃ V, (laverPoset M).Le V T ∧ IsLaverStem V (f i) ∧ P V := by
-    obtain ⟨hu, hu'⟩ := isLaverTree_laverSubtree hT hs (hnode i).1 (hnode i).2
-    have huT := laverPoset_le_iff.mpr ⟨hu, hT, laverSubtree_subset T (f i)⟩
-    obtain ⟨V, hv, hvs, hvp⟩ := hp _ huT _ hu'
-    exact ⟨V, hv.trans huT, hvs, hvp⟩
-  choose F hF hFs hFp using h
+  choose F hF hFs hFp using fun i ↦ hp s hs (f i) (hnode i).1 (hnode i).2
   have htree (i) := (laverPoset_le_iff.mp (hF i)).1
   let S := ZFSet.sUnion (ZFSet.range F)
   have hSM : S ∈ M :=
@@ -94,6 +89,21 @@ theorem laver_keep_pieces (hT : IsLaverTree M T) (n : ℕ) {P : ZFSet.{u} → Pr
       ⟨htree i, hS, fun _ hx ↦ (hmem _).mpr ⟨i, hx⟩⟩, hFp i⟩, fun R hr ↦ ?_⟩
   obtain ⟨hR, -, hRS⟩ := laverPoset_le_iff.mp hr
   exact laver_compat_of_finite_cover hR F htree fun _ hx ↦ (hmem _).mp (hRS hx)
+
+/-- A property obtainable by pure extension on each subtree holds on
+a bounded predense family below an extension preserving level n. -/
+theorem laver_keep_pieces (hT : IsLaverTree M T) (n : ℕ) {P : ZFSet.{u} → Prop}
+    (hp : ∀ U, (laverPoset M).Le U T → ∀ u, IsLaverStem U u →
+      ∃ V, (laverPoset M).Le V U ∧ IsLaverStem V u ∧ P V) :
+    ∃ S, LaverLeAt M (zfNat n) S T ∧
+      ∃ F : Fin (laverWidth n) → ZFSet.{u}, (∀ i, (laverPoset M).Le (F i) S ∧ P (F i)) ∧
+        ∀ R, (laverPoset M).Le R S → ∃ i, (laverPoset M).Compat R (F i) := by
+  refine laver_keep_pieces_at hT n (P := P) ?_
+  intro s hs t ht hst
+  obtain ⟨hU, hu⟩ := isLaverTree_laverSubtree hT hs ht hst
+  have hle := laverPoset_le_iff.mpr ⟨hU, hT, laverSubtree_subset _ _⟩
+  obtain ⟨V, hv, hv', hh⟩ := hp _ hle t hu
+  exact ⟨V, hv.trans hle, hv', hh⟩
 
 /-- A finite-valued name can be forced into a set of at most `laverWidth n` values
 without disturbing the nodes protected by level n of the fusion order. -/

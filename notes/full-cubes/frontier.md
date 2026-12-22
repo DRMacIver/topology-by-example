@@ -49,8 +49,8 @@ coordinate, identifying the same face across parents.
 | ---: | ---: | ---: | ---: | ---: |
 | 1 | 1 | 1 | 0 | 0 |
 | 2 | 40 | 40 | 0 | 0 |
-| 3 | 768 | 765 | 3 | 0 |
-| 4 | 9,444 | 7,220 | 1,170 | 1,054 |
+| 3 | 768 | 768 | 0 | 0 |
+| 4 | 9,444 | 8,036 | 1,408 | 0 |
 
 The [private leaves and chains](growth.md#private-leaves-and-rigid-extensions)
 and [five-point correction](growth.md#a-five-point-euler-correction) together
@@ -59,9 +59,9 @@ reduced the number of missing triple assignments from 98 to 42. The
 [rigid Higman order](growth.md#products-with-a-rigid-higman-order) supplied all
 nine that required the failure of an H-space structure, and the two
 [finite-subset-order spaces](finite-subset-orders.md) supplied all twelve with
-finitely many orbits, leaving 3. The quadruple counts above were taken before
-combining the chain-extension and finite-subset-order spaces and await a fresh
-combined replay.
+finitely many orbits. The [stars of chains](growth.md#stars-of-chains) supplied
+the last three, so every triple is now full. The 1,408 incomplete quadruples
+lack 2,127 assignments.
 
 A separate test starts with 704 cubes of dimension 33 and joins pairs
 of compatible additions. It excludes 120 of 140 joins. The other 20
@@ -72,30 +72,24 @@ settles the consistency direction of TBE-OP-11337. A ZFC construction
 is still needed here. Neither the consistency result nor the lack of
 a ZFC witness excludes these joins from the global search.
 
-## The 3 missing assignments
+## The missing assignments of size four
 
-Every entry requires `+torsion-homeomorphism-group`. Choose the first
-sign in a row and **one** partner in the same row. The signs refer to
-the identifiers in [the property list](../../content/properties).
-The twelve entries with `+finitely-many-orbits` are now
-[filled by two spaces](finite-subset-orders.md) and have been removed from the table.
+Every entry requires `+torsion-homeomorphism-group` and three other signs.
+These are the signs occurring most often. An assignment is counted once
+for each sign it contains.
 
-| First sign | Partners, one per assignment | Count |
-| --- | --- | ---: |
-| `-weakly-lindelof` | `+euler-characteristic-zero`, `+finitely-generated-homology`, `+pseudocompact` | 3 |
+| Sign | Assignments |
+| --- | ---: |
+| `+euler-characteristic-zero` | 871 |
+| `+finitely-many-orbits` | 448 |
+| `+semiregular` | 336 |
+| `-euler-characteristic-zero` | 274 |
+| `-finitely-generated-fundamental-group` | 217 |
+| `-torsion-free-fundamental-group` | 191 |
+| `-weakly-lindelof` | 164 |
 
-All three incomplete triples occur in all twenty extensions.
 All entries are gaps in the construction search. None has been used as
-a forbidden assignment.
-
-Two of the quadruples ready to work on still need a space without an H-space
-structure. Both also require a torsion homeomorphism group and vanishing
-Euler characteristic. One requires the homeomorphism fixed point property
-and the other requires infinitely many homeomorphism orbits. The products
-with the 84-point order would supply the first if there were a $T_1$ space $Y$ with
-these other properties. For the second it would suffice that $Y$ is $T_1$
-with vanishing Euler characteristic, a torsion homeomorphism group and
-infinitely many orbits.
+a forbidden assignment. The commands below print the full list.
 
 ## Replay
 
@@ -110,6 +104,7 @@ even when the list of properties is unchanged.
 
 | Run | Revision | Input fingerprint |
 | --- | --- | --- |
+| Torsion faces (all constructions) | `16d67ddf` | `f2c897dc26faf07bb70e07fca5748eeb3cacf3a11e92c5d674679fa5eb98d8dd` |
 | Torsion faces (chain extension) | `f6e21ded` | `d4afbfe612d0e91bc6467f399fc0ffdba145fccc90ab05e711d23702f872ad59` |
 | Torsion faces (rigid Higman products) | `5e9b8aeae` | `195f1f2ec2c5ce83ff6543050529b80e30b65edffbe2fc31e55c3c9a93372906` |
 | Global bound | `e60217fab` | `42f5288c6ea7929dc5ea513ae944f58f4094200e9bd94fd86931f89601790c77` |
@@ -140,8 +135,8 @@ from pathlib import Path
 report = json.loads(Path("work/torsion.json").read_text())
 axis = "torsion-homeomorphism-group"
 layers = report["extensions"]["faces"][axis]
-triples = next(layer for layer in layers if layer["size"] == 3)
-for face in sorted(triples["gaps"], key=lambda g: -g["children"]):
+quadruples = next(layer for layer in layers if layer["size"] == 4)
+for face in sorted(quadruples["gaps"], key=lambda g: -g["children"]):
     for row in face["missing"]:
         print(face["children"], *(("+" if value else "-") + key
                                   for key, value in sorted(row.items())))
@@ -153,18 +148,12 @@ PY
 These are informal leads. They have contributed no witnesses or cuts to
 the counts above.
 
-1. **Find a rigid space that is not weakly Lindelöf.** The three remaining
-   assignments outside the finitely-many-orbits row of the table need this together
-   with pseudocompactness, finitely generated homology or, after
-   adding the five-point space, vanishing Euler characteristic. The
-   [chain extension](growth.md#the-chain-extension) of a separable space is
-   separable, so it cannot help. A candidate is the following order with its
-   upper sets as open sets. Take a point $r$, and for each
-   $\alpha<\omega_1$ a chain of order type $\alpha+1$ whose least point also
-   lies below $r$. The chains have distinct types, which suggests rigidity.
-   Collapsing each chain to its least point and then everything to $r$
-   suggests contractibility. The least neighbourhoods of the least points
-   suggest failure of the weak Lindelöf property.
+1. **Look for variants of the stars of chains.** The two
+   [stars of chains](growth.md#stars-of-chains) are neither semiregular nor
+   quasi-sober nor finite-dimensional. Many missing quadruples with
+   `-weakly-lindelof` ask for one of these properties. Reversing the order of
+   each chain, with the new least point still below $r$, would leave no
+   infinite increasing sequence, which suggests a sober space.
 2. **For large spaces with finitely many orbits**, try to generalise the
    [incidence construction](../../content/families/incidence-spaces/index.md).
    The countable construction uses finite multiplicities to
