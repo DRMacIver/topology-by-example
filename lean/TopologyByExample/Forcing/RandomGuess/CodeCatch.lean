@@ -190,6 +190,7 @@ theorem CodesSubs.mem {G X : Set ℕ} (h : CodesSubs G X) {a n q : ℕ} {L : Lis
 /-- The relation whose value at each point is the given set of strings. -/
 def constRel (B : Set Str) : Set ℕ := {q | ∃ c s : Str, q = encode (c, s) ∧ s ∈ B}
 
+/-- Membership in a constant relation. -/
 theorem encode_mem_constRel {B : Set Str} {c s : Str} : encode (c, s) ∈ constRel B ↔ s ∈ B := by
   constructor
   · rintro ⟨c', s', he, hs⟩
@@ -197,15 +198,18 @@ theorem encode_mem_constRel {B : Set Str} {c s : Str} : encode (c, s) ∈ constR
     exact hs
   · exact fun h ↦ ⟨c, s, rfl, h⟩
 
+/-- The value of a constant relation at a point. -/
 theorem value_constRel (B : Set Str) (y : ℕ → Bool) : value (constRel B) y = B := by
   ext s
   simp only [value, encode_mem_constRel, exists_const, Set.mem_ofPred_eq]
 
+/-- The value of a constant relation at a string. -/
 theorem valueAt_constRel (B : Set Str) (c : Str) : valueAt (constRel B) c = B := by
   ext s
   simp only [valueAt, encode_mem_constRel, Set.mem_ofPred_eq]
   exact ⟨fun ⟨_, _, h⟩ ↦ h, fun h ↦ ⟨c, List.prefix_rfl, h⟩⟩
 
+/-- The constant relation of a set in the model belongs to the model. -/
 theorem constRel_mem {B : Set Str} (hB : Ar (reals V) fun s ↦ s ∈ B) : constRel B ∈ reals V := by
   have hA := arithClosed_reals (V := V)
   have : Ar (reals V) fun q : ℕ ↦ ∃ c s : Str, q = encode (c, s) ∧ s ∈ B := by arith hA [hB]

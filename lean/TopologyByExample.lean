@@ -586,6 +586,7 @@ public import TopologyByExample.Forcing.MeasuredQSet.Instances
 public import TopologyByExample.Forcing.MeasuredQSet.Narrow
 public import TopologyByExample.Forcing.MeasuredQSet.Numbers
 public import TopologyByExample.Forcing.MeasuredQSet.Params
+public import TopologyByExample.Forcing.MeasuredQSet.Splitting
 public import TopologyByExample.Forcing.MeasuredQSet.System
 public import TopologyByExample.Forcing.MeasuredQSet.Tests
 public import TopologyByExample.Forcing.MeasuredQSet.Tree
@@ -999,6 +1000,7 @@ public import TopologyByExample.Forcing.RandomGuess.CodeCatch
 public import TopologyByExample.Forcing.RandomGuess.CodeFusion
 public import TopologyByExample.Forcing.RandomGuess.CodeGeneric
 public import TopologyByExample.Forcing.RandomGuess.CodePoset
+public import TopologyByExample.Forcing.RandomGuess.CodeProper
 public import TopologyByExample.Forcing.RandomGuess.CodeSouslin
 public import TopologyByExample.Forcing.RandomGuess.CodeStep
 public import TopologyByExample.Forcing.RandomGuess.Coordinate
