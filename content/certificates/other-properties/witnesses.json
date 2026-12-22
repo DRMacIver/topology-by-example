@@ -16208,6 +16208,22 @@
     {
       "pattern": "11111110011110001010000001",
       "recipe": "wedge(rudin-manifold, product(closed-half-plane, helly-space))"
+    },
+    {
+      "pattern": "00001100010100000010000001",
+      "recipe": "wedge(wedge(uniform-cone(indiscrete-double(pathless-circle-limit-cube)), rudin-manifold), wedge(chain-gated-continuum, prufer-half-plane))"
+    },
+    {
+      "pattern": "00001100011100000010000001",
+      "recipe": "wedge(wedge(uniform-cone(indiscrete-double(pathless-circle-limit-cube)), rudin-manifold), wedge(wedge(uniform-cone(gated-continuum), real-line), prufer-half-plane))"
+    },
+    {
+      "pattern": "00001100010100001010000001",
+      "recipe": "wedge(wedge(uniform-cone(indiscrete-double(pathless-circle-limit-cube)), rudin-manifold), wedge(punctured-pathless-circle-limit-power, prufer-half-plane))"
+    },
+    {
+      "pattern": "00001100011100001010000001",
+      "recipe": "wedge(wedge(uniform-cone(indiscrete-double(pathless-circle-limit-cube)), rudin-manifold), wedge(prufer-half-plane, wedge(product(closed-half-plane, helly-space), uniform-cone(pathless-circle-limit-cube))))"
     }
   ]
 }

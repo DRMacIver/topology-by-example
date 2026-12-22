@@ -150,6 +150,10 @@ def graphData [T2Space D] [TotallyDisconnectedSpace D] :
 @[simp] theorem graphData_core [T2Space D] [TotallyDisconnectedSpace D] :
     (graphData D).core = graphCore D := DenseFilterExpansion.ofCore_core ..
 
+theorem countable_tails [T2Space D] [TotallyDisconnectedSpace D] :
+    ((graphData D).tails 0).Countable :=
+  DenseFilterExpansion.countable_tails_ofCore ..
+
 private theorem not_strong_graph : ¬StronglyConnectedSpace (RadialGraph basePoint D) := by
   intro hs
   obtain ⟨x, hx⟩ := exists_ne basePoint

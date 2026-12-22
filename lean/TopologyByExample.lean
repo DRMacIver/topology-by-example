@@ -803,6 +803,7 @@ public import TopologyByExample.Spaces.AnticompactCorkscrew
 public import TopologyByExample.Spaces.AnticompactCorkscrewValues
 public import TopologyByExample.Spaces.ArensStrata
 public import TopologyByExample.Spaces.BranchLimits
+public import TopologyByExample.Spaces.BrianStackValues
 public import TopologyByExample.Spaces.Clouds
 public import TopologyByExample.Spaces.CofiniteDescendingCircles
 public import TopologyByExample.Spaces.ColumnRefinementExamples
@@ -832,6 +833,7 @@ public import TopologyByExample.Spaces.LayeredMooreValues
 public import TopologyByExample.Spaces.LongDispersionCone
 public import TopologyByExample.Spaces.ManyOrigins
 public import TopologyByExample.Spaces.MetricAmalgamSize
+public import TopologyByExample.Spaces.MisraLimitDispersion
 public import TopologyByExample.Spaces.OddThreeSphere
 public import TopologyByExample.Spaces.DescendingTree
 public import TopologyByExample.Spaces.FiniteSubsetOrder.Stabilizers
@@ -854,8 +856,11 @@ public import TopologyByExample.Spaces.SharpBouquetModels
 public import TopologyByExample.Spaces.SplitCompactum.Convergence
 public import TopologyByExample.Spaces.StrataProducts
 public import TopologyByExample.Spaces.StratifiedStrip
+public import TopologyByExample.Spaces.SwingleValues
 public import TopologyByExample.Spaces.UncountableStrata
+public import TopologyByExample.Spaces.VaughanChainValues
 public import TopologyByExample.Spaces.WindowCone.NotCountablyParacompact
+public import TopologyByExample.Spaces.WinningPointGraphs
 public import TopologyByExample.Spaces.WordSpaceValues
 public import TopologyByExample.Theorems.AttachLimits
 public import TopologyByExample.Theorems.AttachedRigidContinua
@@ -877,6 +882,7 @@ public import TopologyByExample.Theorems.ConeBlowUpCovering
 public import TopologyByExample.Theorems.CountablyCompactGroupSubmonoid
 public import TopologyByExample.Theorems.CpOmegaOnePlusOne.NotNormal
 public import TopologyByExample.Theorems.CrownStrata
+public import TopologyByExample.Theorems.DenseFilterCountable
 public import TopologyByExample.Theorems.DenseGraphLaws
 public import TopologyByExample.Theorems.DenseGraphSizeLaws
 public import TopologyByExample.Theorems.DenseStrataCovers
@@ -4828,6 +4834,7 @@ public import TopologyByExample.Theorems.WeissCountablyCompact
 public import TopologyByExample.Theorems.WellBasedPaths
 public import TopologyByExample.Theorems.WellOrderLowerSet
 public import TopologyByExample.Theorems.WellOrderUpperSets
+public import TopologyByExample.Theorems.WinningPoints
 public import TopologyByExample.Theorems.ZeroDimAndScatteredChar
 public import TopologyByExample.Theorems.ZeroDimensionalUnions
 public import TopologyByExample.Theorems.ZeroSetCompactness
