@@ -419,17 +419,32 @@ def _heavy_shard_runs(tmp_path_factory):
     # so they overlap with `_live_plan_17_workers()` in the parent.
     live_procs = _start_live_hashseed(dirs["live"])
     _live_plan_17_workers()
-    # Now fork the CPU-bound Python tasks (sharing the warm graph + 17-worker plan copy-on-write)
-    # so `plan19`, `rebal`, `silos`, `warm`, and `syn` run in true parallel without GIL contention.
+    # Fork only 2 workers so total concurrent processes (2 forked + 2 live subprocesses) fit
+    # 4-vCPU CI runners without oversubscription or excessive copy-on-write page-table copies.
+    def _group_rebal_plan19():
+        return _run_live_rebalance(dirs["rebal"]), shards.compute_plan(lean_dir, workers=19, max_waves=9)
+
+    def _group_silos_warm_syn():
+        with ThreadPoolExecutor(max_workers=2) as subpool:
+            f_warm = subpool.submit(_run_warm_rebuild, dirs["warm"])
+            f_syn = subpool.submit(_run_synthetic_hashseed, dirs["syn"])
+            silos = _run_dual_silos(dirs["silos"])
+            return silos, f_warm.result(), f_syn.result()
+
     forked = _fork_shard_tasks({
-        "rebal": lambda: _run_live_rebalance(dirs["rebal"]),
-        "silos": lambda: _run_dual_silos(dirs["silos"]),
-        "plan19": lambda: shards.compute_plan(lean_dir, workers=19, max_waves=9),
-        "warm": lambda: _run_warm_rebuild(dirs["warm"]),
-        "syn": lambda: _run_synthetic_hashseed(dirs["syn"]),
+        "g1": _group_rebal_plan19,
+        "g2": _group_silos_warm_syn,
     })
-    forked["live"] = _finish_hash_seed_procs(live_procs)
-    return forked
+    rebal_res, plan19_res = forked["g1"]
+    silos_res, warm_res, syn_res = forked["g2"]
+    return {
+        "rebal": rebal_res,
+        "plan19": plan19_res,
+        "silos": silos_res,
+        "warm": warm_res,
+        "syn": syn_res,
+        "live": _finish_hash_seed_procs(live_procs),
+    }
 
 
 def _live_plan(shards, lean_dir: Path) -> dict:
