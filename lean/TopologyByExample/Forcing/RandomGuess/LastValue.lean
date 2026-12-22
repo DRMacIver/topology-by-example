@@ -212,21 +212,25 @@ theorem exists_interprets {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPo
 
 /-- **The one-step property gives a generic set at the successor stage** which works for the
 submodel, contains the condition `p` if possible, and respects the demands on a table. -/
-theorem exists_good_join (E' : Ctx S hs T R O J z θ N) (hI : T.IsIn M.carrier)
+theorem exists_good_join {β₀ Bd O' : ZFSet.{u}} {h₀ : β₀ ∈ insert κ κ}
+    (hBd : BadName S h₀ O' Bd) (hbγ : β₀ ⊆ γ) (E' : Ctx S hs T R O J z θ N) (hI : T.IsIn M.carrier)
     (hprop : CSIterAllProper M S) (hγN : γ ∈ N) (hK : IsGeneric (stage S hγ) K)
     (he : IsNGenericIn M.carrier (stage S hγ) N e) (heK : e ∈ K)
-    (hgood : GoodAt T R (stage S hγ) N e)
+    (hgood : Relative.GoodAt T (BadAt β₀ Bd) R (stage S hγ) N e)
     (hstep : Model (M.extend _ hK).carrier θ (genericSubmodel (stage S hγ) N K) →
       ∃ ζ ∈ genericSubmodel (stage S hγ) N K,
-        OneStepR (M.extend _ hK) T R ((csIterStageQ M S hγ).eval hK) ζ)
+        OneStepR (M.extend _ hK) (systemAt T β₀ Bd K) R
+          ((csIterStageQ M S hγ).eval hK) ζ)
     {c : ℕ} (hp : p ∈ (P S hs).P) (hpN : p ∈ N) (hR : Rated R W) (hW : W ∈ N)
     (hD : Table (P S hs) grid T.A W D) (hDN : D ∈ N) (hE : Table (stage S hγ) grid T.A W E)
     (hEN : E ∈ N) (hZ : Demand (zfNat c) Z)
     (hr : Reads T.A (stage S hγ) (P S hs) γ E D (restrict p γ) p) :
-    ∃ H, IsGeneric ((csIterStageQ M S hγ).eval hK) H ∧ Works (P S hs) T R N (join S hs K H) ∧
+    ∃ H, IsGeneric ((csIterStageQ M S hγ).eval hK) H ∧
+      Works (P S hs) T (BadAt β₀ Bd) R N (join S hs K H) ∧
       (restrict p γ ∈ K → p ∈ join S hs K H) ∧
-      (restrict p γ ∈ K → ∀ u ∈ K, FreeOn (stage S hγ) T.bad E Z u → ∀ w ∈ join S hs K H,
-        ∀ z ∈ Z, ∀ a, ZFSet.pair w (ZFSet.pair z a) ∈ D → a ∉ T.bad) := by
+      (restrict p γ ∈ K → ∀ u ∈ K, Relative.FreeOn (stage S hγ) (BadAt β₀ Bd) E Z u →
+        ∀ w ∈ join S hs K H, ∀ z ∈ Z, ∀ a, ZFSet.pair w (ZFSet.pair z a) ∈ D →
+          ¬ BadAt β₀ Bd w a) := by
   classical
   let Q := csIterStageQ M S hγ
   let N₁ := genericSubmodel (stage S hγ) N K
@@ -266,7 +270,7 @@ theorem exists_good_join (E' : Ctx S hs T R O J z θ N) (hI : T.IsIn M.carrier)
   obtain ⟨hoQ, ho⟩ := ZFSet.mem_sep.mp ho
   obtain ⟨Y, hYN, hY⟩ := exists_last (hs := hs) hm hγN hb E'.has.carrier h0
   have hΛ : val K Y ∈ N₁ := (mem_genericSubmodel_iff _ hK.one_mem).mpr ⟨Y, hYN, hY.name, rfl⟩
-  have hsys : T.Mem N₁ :=
+  have hsys : (systemAt T β₀ Bd K).Mem N₁ :=
     ⟨up E'.sys.A, up E'.sys.W, up E'.sys.B, up E'.sys.U, up E'.sys.X⟩
   -- The tables in the extension.
   have hgN := grid_in hm E'.has
@@ -315,7 +319,7 @@ theorem exists_good_join (E' : Ctx S hs T R O J z θ N) (hI : T.IsIn M.carrier)
       rw [hte hd.2]
       exact (last_le hK ((P S hs).le_refl p hp) hd.2 hd.1).2.mem_left
     · exact ⟨o, hoN, hoQ, fun h1 h2 ↦ (hd ⟨h1, h2⟩).elim, fun _ ↦ ho⟩
-  let F := restrict p γ ∈ K ∧ ∃ u ∈ K, FreeOn (stage S hγ) T.bad E Z u
+  let F := restrict p γ ∈ K ∧ ∃ u ∈ K, Relative.FreeOn (stage S hγ) (BadAt β₀ Bd) E Z u
   let c' := if F then c else 0
   have hcF (h : F) : c' = c := ite_eq_left h
   have hlt {e : ℕ} (h : e < c') : F ∧ e < c := by
@@ -366,7 +370,7 @@ theorem exists_good_join (E' : Ctx S hs T R O J z θ N) (hI : T.IsIn M.carrier)
       exact (mem_quot hK hY hD).mpr ⟨s, h2, h3, rfl, hD.down h1 h6⟩
     · exact ⟨y₀, (Q.eval hK).le_refl _ hy₀Q, fun e he ↦ (hF (hlt he).1).elim⟩
   obtain ⟨r, hrN, hri, hr0⟩ :=
-    exists_interprets m₁ hQ hsys.A hD' hg hgf hrate hy₀ hy₀Q hfin
+    exists_interprets (T := systemAt T β₀ Bd K) m₁ hQ hsys.A hD' hg hgf hrate hy₀ hy₀Q hfin
   have hex (e : ℕ) : ∃ k : ℕ, e < c → ∀ m : ℕ, ZFSet.pair (zfNat e) (zfNat m) ∈ Z ↔ k ≤ m := by
     by_cases h : e < c
     · obtain ⟨k, hk, h1⟩ := hZ.bound _ (zfNat_mem_iff.mpr h)
@@ -374,14 +378,19 @@ theorem exists_good_join (E' : Ctx S hs T R O J z θ N) (hI : T.IsIn M.carrier)
       exact ⟨k, fun _ m ↦ (h1 _ (zfNat_mem_omega m)).trans zfNat_notMem⟩
     · exact ⟨0, fun h' ↦ (h h').elim⟩
   choose n hn using hex
-  have hG₁ := goodR_of_goodAt hm Eγ.power Eγ.has h0 E'.sys hI E'.rates E'.trace he hgood hK heK
+  have hG₁ : GoodR (systemAt T β₀ Bd K) R N₁ := Relative.goodR_of_goodAt hm Eγ.power Eγ.has h0
+    E'.sys hI E'.rates E'.trace hBd.definable (fun _ _ _ ↦ hBd.mono) he hgood hK heK
+    fun _ ↦ (mem_systemAt_bad (T := T)).mp
   obtain ⟨y, hy, hyg, hyk⟩ := hstep m₁.mem m₁.regular (hal.symm ▸ m₁.large) hpowQ m₁.elem
     hQ.carrier hQ.order hζ hsys (up E'.rates) hG₁ hD' (up hW) hDt hR hrN hg hri
-    (n := n) fun e he m hm ↦ by
+    (n := n) fun e he m hm hbad ↦ by
       obtain ⟨⟨-, u, hu, hf⟩, hec⟩ := hlt he
       obtain ⟨w, hw, hwE⟩ := hgv e m
-      obtain ⟨v, -, hvu, hvw⟩ := hK.directed hu hw
-      exact hf v hvu _ ((hn e hec m).mpr hm) _ (hE.down hvw hwE)
+      obtain ⟨v, hv, hvu, hvw⟩ := hK.directed hu hw
+      obtain ⟨t, ht, hta⟩ := mem_systemAt_bad.mp hbad
+      obtain ⟨v', -, hvv, hvt⟩ := hK.directed hv ht
+      exact hf v' (hvv.trans hvu) _ ((hn e hec m).mpr hm) _ (hE.down (hvv.trans hvw) hwE)
+        (hBd.mono hvt hta)
   rw [hr0] at hy
   obtain ⟨H, hH, hyH⟩ := exists_generic (M.extend _ hK) (Q.eval hK) hy.mem_left
   obtain ⟨hG₂, hkeep⟩ := hyk H hH hyH
@@ -389,9 +398,9 @@ theorem exists_good_join (E' : Ctx S hs T R O J z θ N) (hI : T.IsIn M.carrier)
     proper_preserves_aleph1 _ _ (hprop γ hγ K hK) hH
   have m₂ := NoNewReals.model_extend hH hal₂ m₁ hQ.carrier hQ.order hpowQ hyg hyH
   have hoH := hH.upward hH.one_mem hoQ (ho _ (Q.eval hK).one_mem_P)
-  refine ⟨H, hH, works_join E' hγN hK hH hYN hY he heK m₁ hQ hoN hoH m₂ hyg hyH hG₂,
+  refine ⟨H, hH, works_join E' hγN hK hH hYN hY he heK m₁ hQ hoN hoH m₂ hyg hyH hbγ hG₂,
     fun hpK ↦ ⟨hp, hpK, fun hd ↦ hyp hpK hd ▸ hH.upward hyH hy₀Q hy⟩,
-    fun hpK u hu hf w hw z hz a ha ↦ ?_⟩
+    fun hpK u hu hf w hw z hz a ha hbad ↦ ?_⟩
   have hF : F := ⟨hpK, u, hu, hf⟩
   obtain ⟨v, hv, hvw, hd⟩ := exists_active hK hH hw
   obtain ⟨e, he, m, hm, rfl⟩ := ZFSet.mem_prod.mp (hZ.sub hz)
@@ -399,5 +408,6 @@ theorem exists_good_join (E' : Ctx S hs T R O J z θ N) (hI : T.IsIn M.carrier)
   obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
   exact hkeep e ((hcF hF).symm ▸ hec) m ((hn e hec m).mp hz) _ (hv.2.2 hd) a
     ((mem_quot hK hY hD).mpr ⟨v, hd, hv.2.1, rfl, hD.down hvw ha⟩)
+    (mem_systemAt_bad.mpr ⟨_, hw.2.1, (badAt_restrict hbγ).mpr hbad⟩)
 
 end TopologyByExample.Forcing.RandomGuess

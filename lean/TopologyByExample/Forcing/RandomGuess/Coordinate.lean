@@ -36,10 +36,11 @@ variable {M : CTM.{u}} {κ γ e r x y z Y θ N R O J : ZFSet.{u}} {S : CSIterSpe
 /-- The generic set `G` meets the dense sets of the submodel `N` inside `N`, and the names of
 sequences in `N` are avoided and caught. -/
 structure Works {V : Set ZFSet.{u}} [TransitiveModel V] (P : ForcingPoset V) (T : TestSystem.{u})
-    (R N : ZFSet.{u}) (G : Set ZFSet.{u}) : Prop where
+    (bad : ZFSet.{u} → ZFSet.{u} → Prop) (R N : ZFSet.{u}) (G : Set ZFSet.{u}) : Prop where
   gen : ∀ X ∈ N, (∀ r ∈ P.P, ∃ d ∈ X, P.Le d r) → ∃ p ∈ N, p ∈ G ∧ ∃ d ∈ X, P.Le p d
   avoid : ∀ ρ ∈ R, ∀ A ∈ N, Table P ZFSet.omega T.A ρ A →
-    ∃ k : ℕ, ∀ m ≥ k, ∀ w ∈ G, ∀ a, ZFSet.pair w (ZFSet.pair (zfNat m) a) ∈ A → a ∉ T.bad
+    ∃ k : ℕ, ∀ m ≥ k, ∀ w ∈ G, ∀ a, ZFSet.pair w (ZFSet.pair (zfNat m) a) ∈ A →
+      ¬ bad w a
   catch_ : ∀ t ∈ N, Table P ZFSet.omega T.B T.U t → ∀ k : ℕ,
     ∃ n ≥ k, ∃ b ∈ T.hit, ∃ w ∈ G, ZFSet.pair w (ZFSet.pair (zfNat n) b) ∈ t
 
@@ -101,6 +102,64 @@ theorem GoodR.single {V : Set ZFSet.{u}} [TransitiveModel V] {f ρ : ZFSet.{u}} 
       pair_apply_mem (isFunction_of_isFunc hff) ((dom_eq_of_isFunc hff).symm ▸ zfNat_mem_omega m)⟩)
   obtain ⟨k, hk⟩ := h.avoid ρ hρ g hgN hgf fun i m ↦ by rw [hap]; exact hr m
   exact ⟨k, fun m hm ↦ hap k m ▸ hk k le_rfl m hm⟩
+
+/-- **Good conditions make the extension of the submodel good**, for bad tests given by names. Here
+each member of `C` is made bad by some condition in the generic set. -/
+theorem Relative.goodR_of_goodAt {bad : ZFSet.{u} → ZFSet.{u} → Prop} {q C : ZFSet.{u}}
+    (hm : Model M.carrier θ N) (hpow : powersetIn M.carrier P.P ∈ heredCardLtIn M.carrier θ)
+    (hPN : Has N P) (ho : P.one ∈ N) (hT : T.Mem N) (hTI : T.IsIn M.carrier) (hR : R ∈ N)
+    (htr : ∀ x ∈ T.X, x ∈ N ↔ x ∈ T.K) (hb : Definable2 M.carrier bad)
+    (hdown : ∀ w w' a, P.Le w' w → bad w a → bad w' a) (hq : IsNGenericIn M.carrier P N q)
+    (hgood : Relative.GoodAt T bad R P N q) (hG : IsGeneric P G) (hqG : q ∈ G)
+    (hC : ∀ a ∈ C, ∃ t ∈ G, bad t a) : GoodR { T with bad := C } R (genericSubmodel P N G) := by
+  have hω := omega_in hm hPN
+  have hgr := grid_in hm hPN
+  have hgA := prod_in hm hgr hT.A
+  have hne : ∃ a, a ∈ N := ⟨_, hω⟩
+  have hPM := P.P_mem
+  have hlM := P.le_mem
+  have hAM := hTI.A
+  have h0 : (∅ : ZFSet.{u}) ∈ M.carrier := trans (omega_mem (M := M.carrier)) (zfNat_mem_omega 0)
+  -- The other parts do not mention bad tests.
+  have h := RandomGuess.goodR_of_goodAt (T := { T with bad := ∅ }) hm hpow hPN ho
+    ⟨hT.A, hT.W, hT.B, hT.U, hT.X⟩ { hTI with bad := h0 } hR htr hq
+    ⟨fun _ _ _ _ _ u hu ↦ ⟨u, .refl hu.mem_left, 0, fun _ _ _ _ _ _ _ _ ↦ ZFSet.notMem_empty _⟩,
+      hgood.catch_⟩ hG hqG
+  refine ⟨fun ρ hρ g hg hgf hgρ ↦ ?_, fun t ht hs ↦ h.catch_ t ht ⟨hs.func, hs.small⟩, h.trace⟩
+  obtain ⟨σ, hσR, hσN, hgσ⟩ := exists_rate hm hpow hPN ho hq hG hqG hT.A hR hg hgf hρ hgρ
+  have hA := hT.A
+  have hwN : wide T.A σ ∈ N := sep_mem_model hm hgA (by bdef hne)
+  obtain ⟨H, hH, hHt, hHv⟩ := exists_table_of_name hm hpow hPN ho hG hgr hA hwN hg hgf
+    fun x hx ↦ by
+      have hap := apply_mem_codomain hgf hx
+      obtain ⟨e, he, m, hm', rfl⟩ := ZFSet.mem_prod.mp hx
+      obtain ⟨e, rfl⟩ := mem_omega_iff.mp he
+      obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm'
+      exact mem_wide.mpr ⟨he, hm', hap, hgσ e m⟩
+  have hHM := hm.trans hH
+  let K (u : ZFSet.{u}) : Prop := ∃ k ∈ ZFSet.omega, ∀ i ∈ ZFSet.omega, i ∉ k →
+    ∀ m ∈ ZFSet.omega, m ∉ i → ∀ w ∈ P.P, ZFSet.pair w u ∈ P.le → ∀ a ∈ T.A,
+      ZFSet.pair w (ZFSet.pair (ZFSet.pair i m) a) ∈ H → ¬ bad w a
+  obtain ⟨u, huG, hu, -⟩ := hG.meets_denseBelow hqG (D := ZFSet.sep K P.P)
+    (sep_mem_of_definable (by unfold K; zfdef [hb]) hPM) fun v _ hv ↦ by
+      obtain ⟨u, h1, k, hk⟩ := hgood.avoid σ hσR H hH hHt v hv
+      refine ⟨u, ZFSet.mem_sep.mpr ⟨h1.mem_left, zfNat k, zfNat_mem_omega k,
+        fun i hi hik m hm' hmi w _ hw a _ h ↦ ?_⟩, h1⟩
+      obtain ⟨i, rfl⟩ := mem_omega_iff.mp hi
+      obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm'
+      exact hk i (not_lt.mp fun h ↦ hik (zfNat_mem_iff.mpr h)) m
+        (not_lt.mp fun h ↦ hmi (zfNat_mem_iff.mpr h)) w hw a h
+  obtain ⟨-, k, hk, hu⟩ := ZFSet.mem_sep.mp hu
+  obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
+  refine ⟨k, fun i hi m hm' hbad ↦ ?_⟩
+  obtain ⟨t, ht, hta⟩ := hC _ hbad
+  obtain ⟨w, hw, h1⟩ := hHv (ZFSet.pair (zfNat i) (zfNat m))
+    (ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega i, zfNat_mem_omega m⟩)
+  obtain ⟨v₀, hv₀, h2, h3⟩ := hG.directed huG hw
+  obtain ⟨v, hv, h4, h5⟩ := hG.directed hv₀ ht
+  exact hu _ (zfNat_mem_omega i) (fun h ↦ (zfNat_mem_iff.mp h).not_ge hi) _ (zfNat_mem_omega m)
+    (fun h ↦ (zfNat_mem_iff.mp h).not_ge hm') v (hG.subset hv) (h4.trans h2) _ (hHt.mem h1).2.2
+    (hHt.down (h4.trans h3) h1) (hdown _ _ _ h5 hta)
 
 end Submodel
 
@@ -178,9 +237,9 @@ theorem works_join (he : IsNGenericIn M.carrier (stage S hγ) N e) (heK : e ∈ 
       (genericSubmodel ((csIterStageQ M S hγ).eval hK) (genericSubmodel (stage S hγ) N K) H))
     (hy : IsNGenericIn (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK)
       (genericSubmodel (stage S hγ) N K) y) (hyH : y ∈ H)
-    (hgood : GoodR T R
+    {β₀ Bd : ZFSet.{u}} (hb : β₀ ⊆ γ) (hgood : GoodR (systemAt T β₀ Bd K) R
       (genericSubmodel ((csIterStageQ M S hγ).eval hK) (genericSubmodel (stage S hγ) N K) H)) :
-    Works (P S hs) T R N (join S hs K H) := by
+    Works (P S hs) T (BadAt β₀ Bd) R N (join S hs K H) := by
   let Q := (csIterStageQ M S hγ).eval hK
   let N₁ := genericSubmodel (stage S hγ) N K
   have hm := E.model
@@ -244,9 +303,9 @@ theorem works_join (he : IsNGenericIn M.carrier (stage S hγ) N e) (heK : e ∈ 
     obtain ⟨k, hk⟩ := hgood.single m₂ hA' hω hρ hf hff fun m ↦ by
       obtain ⟨w, -, hw⟩ := (hfm _ _).mp (mem hff (zfNat_mem_omega m))
       exact ht.small hw
-    refine ⟨k, fun m hm w hw a ha ↦ ?_⟩
-    rw [← apply_eq_of_mem (isFunction_of_isFunc hff) ((hfm _ _).mpr ⟨w, hw, ha⟩)]
-    exact hk m hm
+    refine ⟨k, fun m hm w hw a ha hbad ↦ hk m hm ?_⟩
+    rw [apply_eq_of_mem (isFunction_of_isFunc hff) ((hfm _ _).mpr ⟨w, hw, ha⟩)]
+    exact mem_systemAt_bad.mpr ⟨_, hw.2.1, (badAt_restrict hb).mpr hbad⟩
   · obtain ⟨f, hf, hff, hfm⟩ := value hωN E.sys.B htN ht
     obtain ⟨n, hn, hit⟩ := hgood.catch_ f hf ⟨hff, fun m ↦ by
       obtain ⟨w, -, hw⟩ := (hfm _ _).mp (mem hff (zfNat_mem_omega m))

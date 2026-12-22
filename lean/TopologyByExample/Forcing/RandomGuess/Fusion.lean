@@ -675,6 +675,7 @@ theorem exists_fusion (hq : IsNGenericIn M.carrier (P S (E.index 0)) N q₀)
           (P S hβ).Le v p) ∧
       ∀ G, IsGeneric (P S hβ) G → r ∈ G → ∃ x : ℕ → ZFSet.{u}, (∀ i, x i ∈ L) ∧
         (∀ i s y, x i = ZFSet.pair s y → s ∈ G) ∧ (∀ i, Ref (zfNat i) (x (i + 1)) (x i)) ∧
+        (∀ i, ∃ a ∈ G, a ∈ (P S (E.index i)).P ∧ Sup (zfNat i) (x i) a) ∧
         ∀ a ∈ G, (P S (E.index 0)).Le a (restrict p (stage w 0)) →
           Sup (zfNat 0) (ZFSet.pair p y) a → x 0 = ZFSet.pair p y := by
   obtain ⟨F₀, hF₀, H₀, hH₀, hv, hfirst, hm, hstart⟩ := E.start hq.1 hp hy₁ hy₂ h₁ h₂
@@ -756,7 +757,7 @@ theorem exists_fusion (hq : IsNGenericIn M.carrier (P S (E.index 0)) N q₀)
     obtain ⟨u, hu, h1, h2⟩ := hG.directed (haG i) hb
     exact (hv' i).2.2.2.agree _ (hG.subset (haG i)) _ (hxL i) (hax i) b (hG.subset hb) y hy h
       ⟨u, hG.subset hu, h1, h2⟩
-  refine ⟨x, hxL, fun i s y h ↦ ?_, fun i ↦ ?_, fun a ha h1 h2 ↦ ?_⟩
+  refine ⟨x, hxL, fun i s y h ↦ ?_, fun i ↦ ?_, fun i ↦ ?_, fun a ha h1 h2 ↦ ?_⟩
   · have hsy : ZFSet.pair s y ∈ L := h ▸ hxL i
     obtain ⟨s', hsP, -, y', hyM, he⟩ := E.label _ hsy
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
@@ -766,6 +767,9 @@ theorem exists_fusion (hq : IsNGenericIn M.carrier (P S (E.index 0)) N q₀)
   · obtain ⟨b, -, y, hy, h1, h2, h3⟩ := (hstep i).2.2.2.2.2.2 _ (hG.subset (haG (i + 1))) _
       (hxL (i + 1)) (hax (i + 1))
     rwa [huniq i b (hG.upward (haG (i + 1)) h1.mem_right h1) y hy h2]
+  · obtain ⟨s, hsP, -, y, hyM, he⟩ := E.label _ (hxL i)
+    have h := (hv' i).2.2.2.label _ (hG.subset (haG i)) s hsP y hyM (he ▸ hax i)
+    exact ⟨a i, haG i, haP i, he ▸ h.2⟩
   · exact huniq 0 a ha _ hp (hH0 ▸ hstart a h1 h2)
 
 end Rules

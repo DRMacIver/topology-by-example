@@ -127,14 +127,14 @@ theorem IsCodes.dense_restrict (hP : IsCodes V W x Y P) {G : Set ℕ} (hG : natS
   obtain ⟨S, rfl⟩ := exists_natSet (hP.omega p hp)
   exact ⟨S, hp, fun s hs ↦ hFt ▸ zfNat_mem_natSet.mp (hpF (zfNat_mem_natSet.mpr hs)), hpK⟩
 
-/-- A sequence of conditions `F`, light sets `E` and nodes `u` above the nodes `t`. The conditions
-follow the points with index in `L` from the nodes `u` on. -/
+/-- A sequence of conditions `F` below the conditions `G`, light sets `E` and nodes `u` above the
+nodes `t`. The conditions follow the points with index in `L` from the nodes `u` on. -/
 structure Steps (V : Set ZFSet.{u}) [TransitiveModel V] (P : ZFSet.{u}) (x : κ → ℕ → Bool)
-    (K : ZFSet.{u} → ZFSet.{u} → Prop) (G : Set ℕ) (t : ℕ → Seq) (L : Set κ) (F E : Set ℕ)
+    (K : ZFSet.{u} → ZFSet.{u} → Prop) (G : ℕ → Set ℕ) (t : ℕ → Seq) (L : Set κ) (F E : Set ℕ)
     (u : ℕ → Seq) : Prop where
   mem : ∀ i, natSet (row F i) ∈ P
   req : ∀ i, K (zfNat i) (natSet (row F i))
-  le : ∀ i, row F i ⊆ G
+  le : ∀ i, row F i ⊆ G i
   stem : ∀ i, ∀ s ∈ treeOf (row F i), s <+: t i ∨ t i <+: s
   light : ∀ i, row E i ∈ reals V
   small : ∀ i, weight (strings (row E i)) ≠ ∞
@@ -150,10 +150,10 @@ structure Steps (V : Set ZFSet.{u}) [TransitiveModel V] (P : ZFSet.{u}) (x : κ 
 theorem exists_steps (hm : ArithModel W θ N) (hP : IsCodes V W x Y P) (hPN : P ∈ N)
     (hVN : powersetIn V ZFSet.omega ∈ N) {K : ZFSet.{u} → ZFSet.{u} → Prop}
     (hK : BDef N fun ρ ↦ K (ρ 0) (ρ 1))
-    {G : Set ℕ} (hG : G ∈ reals N) (hGP : natSet G ∈ P) (hKd : ∀ i : ℕ, ∀ t ∈ treeOf G,
-      ∃ F, natSet F ∈ P ∧ treeOf F ⊆ restrict (treeOf G) t ∧ K (zfNat i) (natSet F))
-    {t : ℕ → Seq} (ht : Ar (reals N) fun p : ℕ × Seq ↦ t p.1 = p.2)
-    (htG : ∀ i, t i ∈ treeOf G) {L : Set κ} (hL : L.Finite)
+    {G : ℕ → Set ℕ} (hG : Ar (reals N) fun p : ℕ × ℕ ↦ p.2 ∈ G p.1) {t : ℕ → Seq}
+    (ht : Ar (reals N) fun p : ℕ × Seq ↦ t p.1 = p.2) (hKd : ∀ i : ℕ,
+      ∃ F, natSet F ∈ P ∧ treeOf F ⊆ restrict (treeOf (G i)) (t i) ∧ K (zfNat i) (natSet F))
+    {L : Set κ} (hL : L.Finite)
     (hLN : ∀ l ∈ L, Ar (reals N) fun i ↦ x l i = true) (hLY : L ⊆ Y) :
     ∃ F ∈ reals N, ∃ E ∈ reals N, ∃ u : ℕ → Seq, (Ar (reals N) fun p : ℕ × Seq ↦ u p.1 = p.2) ∧
       Steps V P x K G t L F E u := by
@@ -161,24 +161,24 @@ theorem exists_steps (hm : ArithModel W θ N) (hP : IsCodes V W x Y P) (hPN : P 
   have hAV := arithClosed_reals (V := V)
   have hAW := arithClosed_reals (V := W)
   have hne := hm.nonempty
-  have hcG := ((hP.mem G).mp hGP).2.2
   -- the conditions
   obtain ⟨R, hR, hRt⟩ : ∃ R ∈ reals N, ∀ i, row R i =
-      {n | ∃ s ∈ restrict (treeOf G) (t i), encode s = n} := by
+      {n | ∃ s ∈ restrict (treeOf (G i)) (t i), encode s = n} := by
     refine exists_row_eq hA ?_
     obtain ⟨Q, hQ, hQt⟩ : ∃ Q : ℕ × Seq → Prop, Ar (reals N) Q ∧ ∀ i s, t i = s ↔ Q (i, s) :=
       ⟨_, ht, fun _ _ ↦ Iff.rfl⟩
-    have h1 : Ar (reals N) fun n : ℕ ↦ n ∈ G := by simpa [Ar] using hG
-    have : Ar (reals N) fun p : ℕ × ℕ ↦ ∃ s r : Seq, Q (p.1, r) ∧ encode s ∈ G ∧
-        (s <+: r ∨ r <+: s) ∧ encode s = p.2 := by arith hA [hQ, h1]
+    obtain ⟨O, hO, hOG⟩ : ∃ O : ℕ × ℕ → Prop, Ar (reals N) O ∧ ∀ i n, n ∈ G i ↔ O (i, n) :=
+      ⟨_, hG, fun _ _ ↦ Iff.rfl⟩
+    have : Ar (reals N) fun p : ℕ × ℕ ↦ ∃ s r : Seq, Q (p.1, r) ∧ O (p.1, encode s) ∧
+        (s <+: r ∨ r <+: s) ∧ encode s = p.2 := by arith hA [hQ, hO]
     refine this.of_iff fun ⟨i, n⟩ ↦ ?_
-    simp only [← hQt]
+    simp only [← hQt, ← hOG]
     constructor
     · rintro ⟨s, r, rfl, h1, h2, h3⟩
       exact ⟨s, ⟨h1, h2⟩, h3⟩
     · rintro ⟨s, ⟨h1, h2⟩, h3⟩
       exact ⟨s, _, rfl, h1, h2, h3⟩
-  have hRr (i : ℕ) : treeOf (row R i) = restrict (treeOf G) (t i) := by
+  have hRr (i : ℕ) : treeOf (row R i) = restrict (treeOf (G i)) (t i) := by
     ext s
     rw [hRt]
     exact ⟨fun ⟨_, h, he⟩ ↦ encode_injective he ▸ h, fun h ↦ ⟨s, h, rfl⟩⟩
@@ -186,7 +186,7 @@ theorem exists_steps (hm : ArithModel W θ N) (hP : IsCodes V W x Y P) (hPN : P 
     (by parith [Primrec₂.natPair]) hR
   obtain ⟨F, hF, hFK⟩ := exists_real_choice hm hPN hP.omega
     (K := fun i p ↦ K i p ∧ K₁ i p) (hK.and hK₁) fun i ↦ by
-    obtain ⟨S, hS, hSG, hSK⟩ := hKd i _ (htG i)
+    obtain ⟨S, hS, hSG, hSK⟩ := hKd i
     refine ⟨_, hS, hSK, (hK₁R i S).mpr fun m hm ↦ ?_⟩
     obtain ⟨s, rfl⟩ := ((hP.mem S).mp hS).2.1 m hm
     have h1 : s ∈ treeOf (row R i) := by
@@ -382,8 +382,8 @@ theorem ar_piece {α : Type*} [Primcodable α] (h𝒩 : ArithClosed 𝒩) {t u :
   exact ⟨fun ⟨_, _, h1, h2, h3⟩ ↦ h1 ▸ h2 ▸ h3, fun h ↦ ⟨_, _, rfl, rfl, h⟩⟩
 
 /-- The weight of a piece. -/
-theorem Steps.weight_piece {K : ZFSet.{u} → ZFSet.{u} → Prop} {G F E : Set ℕ} {t u : ℕ → Seq}
-    {L : Set κ} (h : Steps V P x K G t L F E u) (hP : IsCodes V W x Y P) {i : ℕ}
+theorem Steps.weight_piece {K : ZFSet.{u} → ZFSet.{u} → Prop} {G : ℕ → Set ℕ} {F E : Set ℕ}
+    {t u : ℕ → Seq} {L : Set κ} (h : Steps V P x K G t L F E u) (hP : IsCodes V W x Y P) {i : ℕ}
     (hi : i + 1 ≤ (t (i + 1)).length) :
     weight (piece (t (i + 1)) (u (i + 1)) (strings (row E (i + 1)))) ≤ 2⁻¹ ^ i := by
   have h1 := weight_path_le ((hP.mem _).mp (h.mem (i + 1))).2.2 (h.node (i + 1)) hi
@@ -395,7 +395,7 @@ theorem exists_advance (hm : ArithModel W θ N) (hP : IsCodes V W x Y P) (hPN : 
     (hVN : powersetIn V ZFSet.omega ∈ N) {S : Set Str} {z : ℕ → ℕ → Bool} {f : ℕ → Prop}
     (hS : Catches V (reals N) S z f) {K : ZFSet.{u} → ZFSet.{u} → Prop}
     (hK : BDef N fun ρ ↦ K (ρ 0) (ρ 1))
-    {G : Set ℕ} (hG : G ∈ reals N) (hGP : natSet G ∈ P) (hKd : ∀ i : ℕ, ∀ t ∈ treeOf G,
+    {G : Set ℕ} (hG : G ∈ reals N) (_ : natSet G ∈ P) (hKd : ∀ i : ℕ, ∀ t ∈ treeOf G,
       ∃ F, natSet F ∈ P ∧ treeOf F ⊆ restrict (treeOf G) t ∧ K (zfNat i) (natSet F))
     {t : ℕ → Seq} (ht : Ar (reals N) fun p : ℕ × Seq ↦ t p.1 = p.2)
     (htG : ∀ i, t i ∈ treeOf G) (htl : ∀ i, i ≤ (t i).length) {L : Set κ} (hL : L.Finite)
@@ -408,7 +408,9 @@ theorem exists_advance (hm : ArithModel W θ N) (hP : IsCodes V W x Y P) (hPN : 
         v ≠ seg (z j') n := by
   have hA := hm.arithClosed
   have hAV := arithClosed_reals (V := V)
-  obtain ⟨F, hF, E, hE, u, hu, h⟩ := exists_steps hm hP hPN hVN hK hG hGP hKd ht htG hL hLN hLY
+  obtain ⟨F, hF, E, hE, u, hu, h⟩ := exists_steps hm hP hPN hVN hK (G := fun _ ↦ G) (by
+    have h0 : Ar (reals N) fun n : ℕ ↦ n ∈ G := by simpa [Ar] using hG
+    exact h0.comp hA (f := fun p : ℕ × ℕ ↦ p.2) .snd) ht (fun i ↦ hKd i _ (htG i)) hL hLN hLY
   have h1 := ar_piece hA (E := fun i ↦ strings (row E i)) ht hu (ar_strings hA hE)
   obtain ⟨i, hi, h2, h3⟩ := hS (fun i ↦ piece (t (i + 1)) (u (i + 1)) (strings (row E (i + 1))))
     (h1.comp hA (f := fun p : ℕ × Str ↦ (p.1 + 1, p.2))

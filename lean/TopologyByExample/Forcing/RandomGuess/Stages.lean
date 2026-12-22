@@ -30,7 +30,7 @@ open TransitiveModel PPointLimit PPointLimit.Setup PartitionTight
 section Raw
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {P Q : ForcingPoset V} {T : TestSystem.{u}}
-  {N R I C W D A L q c Z : ZFSet.{u}}
+  {bad : ZFSet.{u} → ZFSet.{u} → Prop} {N R I C W D A L q c Z : ZFSet.{u}}
 
 /-- Being a table, for a poset given by its carrier `A` and its order `L`. -/
 def TableR (A L I C W D : ZFSet.{u}) : Prop :=
@@ -106,13 +106,14 @@ theorem wides_mem (hA : A ∈ V) (hR : R ∈ V) : wides V A R ∈ V := by
   rw [h]
   exact sep_mem_of_definable (by zfdef) hB
 
-/-- Being a good condition, for a poset given by its carrier and its order. Here `Ω` is the set of
-sets of small pairs. -/
-def GoodAtR (T : TestSystem.{u}) (Ω N A L q : ZFSet.{u}) : Prop :=
+/-- Being a good condition for bad tests given by names, for a poset given by its carrier and its
+order. Here `Ω` is the set of sets of small pairs. -/
+def Relative.GoodAtR (T : TestSystem.{u}) (bad : ZFSet.{u} → ZFSet.{u} → Prop)
+    (Ω N A L q : ZFSet.{u}) : Prop :=
   (∀ W ∈ Ω, ∀ H ∈ N, TableR A L grid T.A W H → ∀ u ∈ A, ZFSet.pair u q ∈ L →
     ∃ u' ∈ A, ZFSet.pair u' u ∈ L ∧ ∃ k ∈ ZFSet.omega, ∀ i ∈ ZFSet.omega, i ∉ k →
       ∀ m ∈ ZFSet.omega, m ∉ i → ∀ w ∈ A, ZFSet.pair w u' ∈ L → ∀ a ∈ T.A,
-        ZFSet.pair w (ZFSet.pair (ZFSet.pair i m) a) ∈ H → a ∉ T.bad) ∧
+        ZFSet.pair w (ZFSet.pair (ZFSet.pair i m) a) ∈ H → ¬ bad w a) ∧
   ∀ t ∈ N, TableR A L ZFSet.omega T.B T.U t → ∀ u ∈ A, ZFSet.pair u q ∈ L →
     ∀ k ∈ ZFSet.omega, ∃ u' ∈ A, ZFSet.pair u' u ∈ L ∧ ∃ n ∈ ZFSet.omega, n ∉ k ∧ ∃ b ∈ T.hit,
       ZFSet.pair u' (ZFSet.pair n b) ∈ t
@@ -122,8 +123,8 @@ theorem zfNat_notMem {m n : ℕ} : zfNat.{u} m ∉ zfNat n ↔ n ≤ m := by
   rw [zfNat_mem_iff, not_lt]
 
 /-- The formula describes good conditions. -/
-theorem goodAtR_iff (hA : T.A ∈ V) (hR : R ∈ V) :
-    GoodAtR T (wides V T.A R) N P.P P.le q ↔ GoodAt T R P N q := by
+theorem Relative.goodAtR_iff (hA : T.A ∈ V) (hR : R ∈ V) :
+    Relative.GoodAtR T bad (wides V T.A R) N P.P P.le q ↔ Relative.GoodAt T bad R P N q := by
   constructor
   · rintro ⟨h1, h2⟩
     refine ⟨fun ρ hρ H hH ht u hu ↦ ?_, fun t ht h u hu k ↦ ?_⟩
@@ -148,9 +149,25 @@ theorem goodAtR_iff (hA : T.A ∈ V) (hR : R ∈ V) :
       obtain ⟨u', hu', n, hn, h1⟩ := h.catch_ t ht (tableR_iff.mp h') u hu k
       exact ⟨u', hu'.mem_left, hu', _, zfNat_mem_omega n, zfNat_notMem.mpr hn, h1⟩
 
+/-- Being a good condition, for a poset given by its carrier and its order. Here `Ω` is the set of
+sets of small pairs. -/
+def GoodAtR (T : TestSystem.{u}) (Ω N A L q : ZFSet.{u}) : Prop :=
+  (∀ W ∈ Ω, ∀ H ∈ N, TableR A L grid T.A W H → ∀ u ∈ A, ZFSet.pair u q ∈ L →
+    ∃ u' ∈ A, ZFSet.pair u' u ∈ L ∧ ∃ k ∈ ZFSet.omega, ∀ i ∈ ZFSet.omega, i ∉ k →
+      ∀ m ∈ ZFSet.omega, m ∉ i → ∀ w ∈ A, ZFSet.pair w u' ∈ L → ∀ a ∈ T.A,
+        ZFSet.pair w (ZFSet.pair (ZFSet.pair i m) a) ∈ H → a ∉ T.bad) ∧
+  ∀ t ∈ N, TableR A L ZFSet.omega T.B T.U t → ∀ u ∈ A, ZFSet.pair u q ∈ L →
+    ∀ k ∈ ZFSet.omega, ∃ u' ∈ A, ZFSet.pair u' u ∈ L ∧ ∃ n ∈ ZFSet.omega, n ∉ k ∧ ∃ b ∈ T.hit,
+      ZFSet.pair u' (ZFSet.pair n b) ∈ t
+
+/-- The formula describes good conditions. -/
+theorem goodAtR_iff (hA : T.A ∈ V) (hR : R ∈ V) :
+    GoodAtR T (wides V T.A R) N P.P P.le q ↔ GoodAt T R P N q :=
+  (Relative.goodAtR_iff hA hR).trans goodAt_iff.symm
+
 /-- A condition is good if good conditions are dense below it. -/
-theorem GoodAt.of_dense (hq : ∀ v, P.Le v q → ∃ v' e, P.Le v' v ∧ P.Le v' e ∧ GoodAt T R P N e) :
-    GoodAt T R P N q := by
+theorem Relative.GoodAt.of_dense (hq : ∀ v, P.Le v q → ∃ v' e, P.Le v' v ∧ P.Le v' e ∧
+    Relative.GoodAt T bad R P N e) : Relative.GoodAt T bad R P N q := by
   constructor
   · intro ρ hρ H hH ht u hu
     obtain ⟨v, e, h1, h2, h⟩ := hq u hu
@@ -182,7 +199,7 @@ end Raw
 section Stage
 
 variable {M : CTM.{u}} {κ β k : ZFSet.{u}} {S : CSIterSpec M κ} {T : TestSystem.{u}}
-  {N R w q Ω : ZFSet.{u}}
+  {bad : ZFSet.{u} → ZFSet.{u} → Prop} {N R w q Ω : ZFSet.{u}}
 
 /-- The stage with number `i` is `k`, with carrier `A` and order `L`. -/
 def AtS (S : CSIterSpec M κ) (w i k A L : ZFSet.{u}) : Prop :=
@@ -204,14 +221,16 @@ theorem AtS.eq (hw : ZFSet.IsFunc ZFSet.omega β w) {i : ℕ}
   exact ⟨rfl, ((pair_mem_wfRecGraph_csIter S).mp h.2).2⟩
 
 /-- The condition is good at the stage with number `i`. -/
-def GoodS (S : CSIterSpec M κ) (T : TestSystem.{u}) (Ω N w i q : ZFSet.{u}) : Prop :=
-  ∃ k ∈ M.carrier, ∃ A ∈ M.carrier, ∃ L ∈ M.carrier, AtS S w i k A L ∧ GoodAtR T Ω N A L q
+def Relative.GoodS (S : CSIterSpec M κ) (T : TestSystem.{u})
+    (bad : ZFSet.{u} → ZFSet.{u} → Prop) (Ω N w i q : ZFSet.{u}) : Prop :=
+  ∃ k ∈ M.carrier, ∃ A ∈ M.carrier, ∃ L ∈ M.carrier, AtS S w i k A L ∧ GoodAtR T bad Ω N A L q
 
 /-- The relation describes good conditions. -/
-theorem goodS_iff (hA : T.A ∈ M.carrier) (hR : R ∈ M.carrier)
+theorem Relative.goodS_iff (hA : T.A ∈ M.carrier) (hR : R ∈ M.carrier)
     (hw : ZFSet.IsFunc ZFSet.omega β w) {i : ℕ} (hi : stage w i ∈ insert κ κ) :
-    GoodS S T (wides M.carrier T.A R) N w (zfNat i) q ↔ GoodAt T R (P S hi) N q := by
-  rw [← goodAtR_iff hA hR]
+    Relative.GoodS S T bad (wides M.carrier T.A R) N w (zfNat i) q ↔
+      Relative.GoodAt T bad R (P S hi) N q := by
+  rw [← Relative.goodAtR_iff hA hR]
   constructor
   · rintro ⟨k, -, A, -, L, -, h, h'⟩
     obtain ⟨-, rfl, rfl⟩ := h.eq hw hi
@@ -220,13 +239,14 @@ theorem goodS_iff (hA : T.A ∈ M.carrier) (hR : R ∈ M.carrier)
       atS_stage hw hi, h⟩
 
 /-- Goodness at a variable stage is definable. -/
-theorem definable_goodS (hT : T.IsIn M.carrier) (hΩ : Ω ∈ M.carrier) (hN : N ∈ M.carrier)
-    (hw : w ∈ M.carrier) : Definable2 M.carrier (GoodS S T Ω N w) := by
+theorem Relative.definable_goodS (hT : T.IsIn M.carrier) (hb : Definable2 M.carrier bad)
+    (hΩ : Ω ∈ M.carrier) (hN : N ∈ M.carrier) (hw : w ∈ M.carrier) :
+    Definable2 M.carrier (Relative.GoodS S T bad Ω N w) := by
   obtain ⟨hA, -, hbad, hB, hU, hhit, -, -⟩ := hT
   have hg : grid ∈ M.carrier := prod_mem omega_mem omega_mem
   have hG := csIterGraph_mem S
   unfold GoodS AtS GoodAtR TableR
-  zfdef
+  zfdef [hb]
 
 end Stage
 

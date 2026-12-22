@@ -32,14 +32,14 @@ open TransitiveModel PPointLimit PartitionTight CanjarIteration
 open LaverHitting.Successor (stage steps)
 
 /-- The property of the generic set `G`, as a formula. -/
-def WorksF (G L N X K U ω bad hit : ZFSet.{u}) : Prop :=
+def WorksF (G L N X K U ω bad hit A : ZFSet.{u}) : Prop :=
   (∀ x ∈ X, ∃ p ∈ N, p ∈ G ∧ ∃ d ∈ x, ZFSet.pair p d ∈ L) ∧
-  (∀ F ∈ K, ∃ k ∈ ω, ∀ m ∈ ω, m ∉ k → ∀ w ∈ G, ∀ a ∈ bad,
-    ZFSet.pair w (ZFSet.pair m a) ∉ F) ∧
+  (∀ F ∈ K, ∃ k ∈ ω, ∀ m ∈ ω, m ∉ k → ∀ w ∈ G, ∀ a ∈ A,
+    ZFSet.pair w a ∈ bad → ZFSet.pair w (ZFSet.pair m a) ∉ F) ∧
   ∀ F ∈ U, ∀ k ∈ ω, ∃ n ∈ ω, n ∉ k ∧ ∃ b ∈ hit, ∃ w ∈ G, ZFSet.pair w (ZFSet.pair n b) ∈ F
 
 private theorem pure_worksF : PureFormula (fun (_ : Set ZFSet.{u}) ρ ↦ WorksF (ρ 0) (ρ 1) (ρ 2)
-    (ρ 3) (ρ 4) (ρ 5) (ρ 6) (ρ 7) (ρ 8)) := by
+    (ρ 3) (ρ 4) (ρ 5) (ρ 6) (ρ 7) (ρ 8) (ρ 9)) := by
   unfold WorksF
   pure_terms
 
@@ -70,10 +70,10 @@ theorem exists_forced_set {Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} 
     fun ⟨s, hs, h⟩ ↦ ⟨s, hs, (ZFSet.mem_sep.mp h).2⟩⟩
 
 /-- The conditions forcing that the generic set works for `N` form a set of the model. -/
-theorem exists_works_set (hN : N ∈ M.carrier) (hR : R ∈ M.carrier) (hT : T.IsIn M.carrier) :
+theorem exists_works_set {bad : ZFSet.{u} → ZFSet.{u} → Prop} (hN : N ∈ M.carrier)
+    (hR : R ∈ M.carrier) (hT : T.IsIn M.carrier) (hb : Definable2 M.carrier bad) :
     ∃ X ∈ M.carrier, (∀ s ∈ X, s ∈ P.P) ∧ (∀ s ∈ X, ∀ s', P.Le s' s → s' ∈ X) ∧
-      ∀ G, IsGeneric P G → (Works P T R N G ↔ ∃ s ∈ G, s ∈ X) := by
-  have hbad := hT.bad
+      ∀ G, IsGeneric P G → (Works P T bad R N G ↔ ∃ s ∈ G, s ∈ X) := by
   have hhit := hT.hit
   have hA := hT.A
   have hB := hT.B
@@ -87,6 +87,16 @@ theorem exists_works_set (hN : N ∈ M.carrier) (hR : R ∈ M.carrier) (hT : T.I
   have hD : D ∈ M.carrier := sep_mem_of_definable (by zfdef [hle]) hN
   have hK : K ∈ M.carrier := sep_mem_of_definable (by unfold TableR; zfdef) hN
   have hU : U ∈ M.carrier := sep_mem_of_definable (by unfold TableR; zfdef) hN
+  let C := ZFSet.sep (fun z ↦ ∃ w ∈ P.P, ∃ a ∈ T.A, z = ZFSet.pair w a ∧ bad w a)
+    (ZFSet.prod P.P T.A)
+  have hC : C ∈ M.carrier := sep_mem_of_definable (by zfdef [hb]) (prod_mem hP hA)
+  have hCm {w a : ZFSet.{u}} (hw : w ∈ P.P) (ha : a ∈ T.A) : ZFSet.pair w a ∈ C ↔ bad w a := by
+    constructor
+    · intro h
+      obtain ⟨-, w', -, a', -, he, h⟩ := ZFSet.mem_sep.mp h
+      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
+      exact h
+    · exact fun h ↦ ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hw, ha⟩, w, hw, a, ha, rfl, h⟩
   let ν : ℕ → ZFSet.{u} := fun
     | 0 => gDot P.P P.one
     | 1 => check P.one P.le
@@ -95,21 +105,24 @@ theorem exists_works_set (hN : N ∈ M.carrier) (hR : R ∈ M.carrier) (hT : T.I
     | 4 => check P.one K
     | 5 => check P.one U
     | 6 => check P.one ZFSet.omega
-    | 7 => check P.one T.bad
-    | _ => check P.one T.hit
+    | 7 => check P.one C
+    | 8 => check P.one T.hit
+    | _ => check P.one T.A
   have hν (i : ℕ) : ν i ∈ M.carrier := by
     have hc {x : ZFSet.{u}} (hx : x ∈ M.carrier) := check_mem P.one_mem hx
-    rcases i with _ | _ | _ | _ | _ | _ | _ | _ | _
-    exacts [gDot_mem P, hc hL, hc hN, hc hD, hc hK, hc hU, hc omega_mem, hc hbad, hc hhit]
+    rcases i with _ | _ | _ | _ | _ | _ | _ | _ | _ | _
+    exacts [gDot_mem P, hc hL, hc hN, hc hD, hc hK, hc hU, hc omega_mem, hc hC, hc hhit, hc hA]
   have hνn (i : ℕ) : IsName P.P (ν i) := by
     have hc (x : ZFSet.{u}) := isName_check P.one_mem_P x
-    rcases i with _ | _ | _ | _ | _ | _ | _ | _ | _
-    exacts [isName_gDot P.one_mem_P, hc _, hc _, hc _, hc _, hc _, hc _, hc _, hc _]
+    rcases i with _ | _ | _ | _ | _ | _ | _ | _ | _ | _
+    exacts [isName_gDot P.one_mem_P, hc _, hc _, hc _, hc _, hc _, hc _, hc _, hc _,
+      hc _]
   obtain ⟨X, hX, h1, h2, h3⟩ := exists_forced_set (P := P) pure_worksF hν hνn
   refine ⟨X, hX, h1, h2, fun G hG ↦ Iff.trans ?_ (h3 G hG)⟩
   change _ ↔ WorksF (val G (gDot P.P P.one)) (val G (check P.one P.le)) (val G (check P.one N))
     (val G (check P.one D)) (val G (check P.one K)) (val G (check P.one U))
-    (val G (check P.one ZFSet.omega)) (val G (check P.one T.bad)) (val G (check P.one T.hit))
+    (val G (check P.one ZFSet.omega)) (val G (check P.one C)) (val G (check P.one T.hit))
+    (val G (check P.one T.A))
   simp only [val_check hG.one_mem, val_gDot hG.toIsFilter]
   have hg {w : ZFSet.{u}} : w ∈ genericSet P G ↔ w ∈ G := mem_genericSet hG.subset
   constructor
@@ -120,9 +133,10 @@ theorem exists_works_set (hN : N ∈ M.carrier) (hR : R ∈ M.carrier) (hT : T.I
       exact ⟨p, hp, hg.mpr hpG, d, hd, hle⟩
     · obtain ⟨hF, ρ, hρ, ht⟩ := ZFSet.mem_sep.mp hF
       obtain ⟨k, hk⟩ := h.avoid ρ hρ F hF (tableR_iff.mp ht)
-      refine ⟨_, zfNat_mem_omega k, fun m hm hmk w hw a ha hwa ↦ ?_⟩
+      refine ⟨_, zfNat_mem_omega k, fun m hm hmk w hw a ha hab hwa ↦ ?_⟩
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
-      exact hk m (zfNat_notMem.mp hmk) w (hg.mp hw) a hwa ha
+      exact hk m (zfNat_notMem.mp hmk) w (hg.mp hw) a hwa
+        ((hCm (hG.subset (hg.mp hw)) ha).mp hab)
     · obtain ⟨hF, ht⟩ := ZFSet.mem_sep.mp hF
       obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
       obtain ⟨n, hn, b, hb, w, hw, hwb⟩ := h.catch_ F hF (tableR_iff.mp ht) k
@@ -133,8 +147,9 @@ theorem exists_works_set (hN : N ∈ M.carrier) (hR : R ∈ M.carrier) (hT : T.I
       exact ⟨p, hp, hg.mp hpG, d, hd, hle⟩
     · obtain ⟨k, hk, h⟩ := h2 F (ZFSet.mem_sep.mpr ⟨hF, ρ, hρ, tableR_iff.mpr ht⟩)
       obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
-      exact ⟨k, fun m hm w hw a hwa ha ↦
-        h _ (zfNat_mem_omega m) (zfNat_notMem.mpr hm) w (hg.mpr hw) a ha hwa⟩
+      exact ⟨k, fun m hm w hw a hwa hab ↦
+        h _ (zfNat_mem_omega m) (zfNat_notMem.mpr hm) w (hg.mpr hw) a (ht.mem hwa).2.2
+          ((hCm (hG.subset hw) (ht.mem hwa).2.2).mpr hab) hwa⟩
     · obtain ⟨n, hn, hnk, b, hb, w, hw, hwb⟩ :=
         h3 F (ZFSet.mem_sep.mpr ⟨hF, tableR_iff.mpr ht⟩) _ (zfNat_mem_omega k)
       obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn

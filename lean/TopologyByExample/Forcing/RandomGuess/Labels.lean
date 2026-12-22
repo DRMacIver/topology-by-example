@@ -25,7 +25,10 @@ namespace TopologyByExample.Forcing.RandomGuess
 open TransitiveModel PPointLimit PPointLimit.Setup PartitionTight
 
 variable {M : CTM.{u}} {κ β : ZFSet.{u}} {S : CSIterSpec M κ} {hβ : β ∈ insert κ κ}
-  {T : TestSystem.{u}} {B R O J θ N w e x t s c W D Z F E s' c' W' D' Z' F' E' : ZFSet.{u}} {i : ℕ}
+  {T : TestSystem.{u}} {bad : ZFSet.{u} → ZFSet.{u} → Prop}
+  {B R O J θ N w e x t s c W D Z F E s' c' W' D' Z' F' E' : ZFSet.{u}} {i : ℕ}
+
+namespace Relative
 
 /-- The components of a pair in the model belong to the model. -/
 theorem pair_proj_mem {a b : ZFSet.{u}} (h : ZFSet.pair a b ∈ M.carrier) :
@@ -42,7 +45,7 @@ theorem triple_mem {u z a : ZFSet.{u}} (hE : E ∈ M.carrier)
   exact ⟨h1, pair_proj_mem h2⟩
 
 theorem freeV_iff (hE : E ∈ M.carrier) :
-    FreeV S hβ T.bad E Z t ↔ FreeOn (P S hβ) T.bad E Z t :=
+    FreeV S hβ bad E Z t ↔ FreeOn (P S hβ) bad E Z t :=
   ⟨fun h w hw z hz a ha ↦ h w hw.mem_left hw z hz a (triple_mem hE ha).2.2 ha,
     fun h w _ hw z hz a _ ↦ h w hw z hz a⟩
 
@@ -57,10 +60,10 @@ structure InM (M : CTM.{u}) (s c W D Z F E : ZFSet.{u}) : Prop where
   E : E ∈ M.carrier
 
 theorem sup_iff (hw : ZFSet.IsFunc ZFSet.omega B w) (hi : stage w i ∈ insert κ κ)
-    (h : InM M s c W D Z F E) : Sup S hβ T w (zfNat i) (labelSet s c W D Z F E) t ↔
+    (h : InM M s c W D Z F E) : Sup S hβ T bad w (zfNat i) (labelSet s c W D Z F E) t ↔
       Table (P S hi) grid T.A W E ∧
         Reads T.A (P S hi) (P S hβ) (stage w i) E D (restrict s (stage w i)) s ∧
-        FreeOn (P S hβ) T.bad E Z t := by
+        FreeOn (P S hβ) bad E Z t := by
   constructor
   · rintro ⟨_, -, _, -, _, -, _, -, _, -, _, -, _, -, he, ⟨k, -, A, -, L, -, h1, h2, h3⟩, h4⟩
     obtain ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ := lab_inj.mp he
@@ -73,11 +76,11 @@ theorem sup_iff (hw : ZFSet.IsFunc ZFSet.omega B w) (hi : stage w i ∈ insert �
 
 theorem preAt_iff (hw : ZFSet.IsFunc ZFSet.omega B w) (hi : stage w i ∈ insert κ κ)
     (hi' : stage w (i + 1) ∈ insert κ κ) (h : InM M s c W D Z F E) :
-    PreAt S hβ T w (zfNat i) (labelSet s c W D Z F E) t ↔
+    PreAt S hβ T bad w (zfNat i) (labelSet s c W D Z F E) t ↔
       Table (P S hi) grid T.A W F ∧ Table (P S hi') grid T.A W E ∧
         Reads T.A (P S hi') (P S hβ) (stage w (i + 1)) E D (restrict s (stage w (i + 1))) s ∧
         Reads T.A (P S hi) (P S hi') (stage w i) F E (restrict s (stage w i))
-          (restrict s (stage w (i + 1))) ∧ FreeOn (P S hβ) T.bad F Z t := by
+          (restrict s (stage w (i + 1))) ∧ FreeOn (P S hβ) bad F Z t := by
   constructor
   · rintro ⟨_, -, _, -, _, -, _, -, _, -, _, -, _, -, he, ⟨k, -, A, -, L, -, k', -, A', -, L', -,
       h1, h1', h2, h3, h5, h6⟩, h4⟩
@@ -96,7 +99,7 @@ theorem preAt_iff (hw : ZFSet.IsFunc ZFSet.omega B w) (hi : stage w i ∈ insert
 theorem ref_iff (hN : N ∈ M.carrier) (h : InM M s c W D Z F E)
     (h' : InM M s' c' W' D' Z' F' E') :
     Ref S hβ T R N e (zfNat i) (labelSet s' c' W' D' Z' F' E') (labelSet s c W D Z F E) ↔
-      c' = insert c c ∧ Z ⊆ Z' ∧ SameRows c D D' ∧ Safe T.bad D' Z (zfNat i) s' ∧
+      c' = insert c c ∧ Z ⊆ Z' ∧ SameRows c D D' ∧ Settles D' Z (zfNat i) s' ∧
       ∃ t ∈ N, (∃ j ∈ ZFSet.omega, ZFSet.pair (zfNat i) (ZFSet.pair t j) ∈ e) ∧
         Done T R (P S hβ) t (zfNat i) c D' s' := by
   constructor
@@ -130,8 +133,8 @@ theorem ref_iff (hN : N ∈ M.carrier) (h : InM M s c W D Z F E)
       _, h'.Z, _, h'.F, _, h'.E, rfl, fun z hz ↦ h1 hz, fun r _ e he m _ a _ ↦ h2 r e he m a,
       fun e he m hm hz ↦ ?_, t, ht, h4, h5.dense, fun h ↦ h5.catch_ (tableR_iff.mp h),
       fun ⟨ρ, hρ, h⟩ r _ m _ a _ ↦ h5.row ⟨ρ, hρ, tableR_iff.mp h⟩ r m a⟩
-    obtain ⟨a, h6, h7⟩ := h3 e he m hm hz
-    exact ⟨a, (triple_mem h'.D h7).2.2, h6, h7⟩
+    obtain ⟨a, h7⟩ := h3 e he m hm hz
+    exact ⟨a, (triple_mem h'.D h7).2.2, h7⟩
 
 /-- Labels are determined by a condition, a table and demands in the submodel. -/
 theorem exists_of_mem_labels (hN : N ∈ M.carrier) (h : x ∈ labels S hβ T R N) :
@@ -162,4 +165,7 @@ theorem mem_labels (hm : Model M.carrier θ N) (hs : s ∈ N) (hsP : s ∈ (P S 
     tableR_iff.mpr ht, demand_iff.mp hd⟩
   obtain ⟨ρ, hρ, h⟩ := hR e he
   exact ⟨ρ, hρ, fun m _ a _ ↦ h m a⟩
+
+end Relative
+
 end TopologyByExample.Forcing.RandomGuess

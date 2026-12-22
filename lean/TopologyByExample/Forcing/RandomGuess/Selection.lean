@@ -98,93 +98,6 @@ structure Done (T : TestSystem.{u}) (R : ZFSet.{u}) (Q : ForcingPoset V) (x j c 
   row : (∃ ρ ∈ R, Table Q ZFSet.omega T.A ρ x) → ∀ r m a,
     ZFSet.pair r (ZFSet.pair (ZFSet.pair c m) a) ∈ D ↔ ZFSet.pair r (ZFSet.pair m a) ∈ x
 
-/-! ### The selected condition -/
-
-/-- Below a condition which avoids the bad tests in all sections from `i` on, we find a condition in
-the submodel which meets the requirement with index `i`. -/
-theorem exists_selected (hm : Model V θ N) (hPN : Has N P) (hQN : Has N Q) (hk : k ∈ N)
-    (h : Proj P Q k) (hq : IsNGenericIn V P N q) {c i : ℕ}
-    (hD' : Table Q grid T.A W D') (hsame : SameRows (zfNat c) D D')
-    (hF : Table P ZFSet.omega Q.P X F) (hFN : F ∈ N)
-    (hH : Table P (ZFSet.prod ZFSet.omega grid) T.A (lift₂ T.A W) H)
-    (hFH : ∀ v i r, ZFSet.pair v (ZFSet.pair i r) ∈ F → Choice T.A P Q k E D D' p s v i r ∧
-      Reads T.A P Q k (sec P.P T.A H i) D' v r)
-    (hZ : ∀ z ∈ Z, ∃ e < c, ∃ m : ℕ, z = ZFSet.pair (zfNat e) (zfNat m)) (hci : c ≤ i)
-    (haq : P.Le a q) (has : P.Le a s) (hfree : FreeOn P T.bad E Z a)
-    (hav : ∀ e < c, ∀ m ≥ i, ∀ w, P.Le w a → ∀ b, ZFSet.pair w (ZFSet.pair (ZFSet.pair (zfNat i)
-      (ZFSet.pair (zfNat e) (zfNat m))) b) ∈ H → b ∉ T.bad) :
-    ∃ a', P.Le a' a ∧ ∃ r, ∃ p' ∈ N, ZFSet.pair a' (ZFSet.pair (zfNat i) r) ∈ F ∧ Q.Le r p ∧
-      Q.Le p' r ∧ P.Le a' (restrict p' k) ∧
-      Reads T.A P Q k (sec P.P T.A H (zfNat i)) D' (restrict p' k) p' ∧
-      FreeOn P T.bad (sec P.P T.A H (zfNat i)) Z a' ∧ Safe T.bad D' Z (zfNat i) p' := by
-  have hne : ∃ a, a ∈ N := ⟨_, hk⟩
-  have hω := omega_in hm hPN
-  have hres := resSet_in hm hPN hQN hk
-  have hiN : zfNat i ∈ N := elemSubmodel_omega_subset hm.mem hm.regular hm.omega hm.elem.2.2 hne
-    (zfNat_mem_omega i)
-  have hPN' := hPN
-  obtain ⟨hPc, hPo⟩ := hPN
-  obtain ⟨hQc, hQo⟩ := hQN
-  have hi := zfNat_mem_omega.{u} i
-  -- A member of the submodel which carries a choice.
-  let Δ := ZFSet.sep (fun v ↦ ∃ r ∈ Q.P, ZFSet.pair v (ZFSet.pair (zfNat i) r) ∈ F) P.P
-  have hΔ : Δ ∈ N := sep_mem_model hm hPc (by bdef hne)
-  obtain ⟨d, hd, u, -, hua, hud⟩ := hq.2 Δ hΔ ZFSet.sep_subset (fun t ht ↦ by
-    obtain ⟨v, r, h1, h2⟩ := hF.dense t ht _ hi
-    exact ⟨v, ZFSet.mem_sep.mpr ⟨h1.mem_left, r, (hF.mem h2).2.2, h2⟩, h1⟩) a haq
-  obtain ⟨hd, hdN⟩ := ZFSet.mem_inter.mp hd
-  obtain ⟨r, hrN, hr⟩ := hm.pick (sep_mem_model hm hQc
-    (R := fun r ↦ ZFSet.pair d (ZFSet.pair (zfNat i) r) ∈ F) (by bdef hne)) (by
-      obtain ⟨-, r, hr, h1⟩ := ZFSet.mem_sep.mp hd
-      exact ⟨r, ZFSet.mem_sep.mpr ⟨hr, h1⟩⟩)
-  obtain ⟨hrQ, hdr⟩ := ZFSet.mem_sep.mp hr
-  have hur := hF.down hud hdr
-  obtain ⟨⟨hdrk, -, -⟩, hread⟩ := hFH _ _ _ hdr
-  obtain ⟨-, -, hch⟩ := (hFH _ _ _ hur).1
-  obtain ⟨hrp, hag⟩ : Q.Le r p ∧ Agree T.A E D u r (zfNat i) := by
-    rcases hch with ⟨-, h1, h2⟩ | h1
-    · exact ⟨h1, h2⟩
-    · exact (h1 u hua.mem_left (.refl hua.mem_left) (hua.trans has)).elim
-  -- The condition with restriction `d`.
-  obtain ⟨p', hpN, hp⟩ := hm.pick (A := ZFSet.sep (fun x ↦ ZFSet.pair x r ∈ Q.le ∧
-    ZFSet.pair x d ∈ resSet P Q k ∧ ∀ y ∈ Q.P, ZFSet.pair y r ∈ Q.le →
-      (∀ t ∈ P.P, ZFSet.pair y t ∈ resSet P Q k → ZFSet.pair t d ∈ P.le) → ZFSet.pair y x ∈ Q.le)
-    Q.P) (sep_mem_model hm hQc (by bdef hne)) (by
-      obtain ⟨x, h1, h2, h3⟩ := h.meet hrQ hdrk
-      exact ⟨x, ZFSet.mem_sep.mpr ⟨h1.mem_left, h1, (mem_resSet h).mpr ⟨h1.mem_left, h2.symm⟩,
-        fun y hy h4 h5 ↦ h3 y h4 (h5 _ (h.res hy) ((mem_resSet h).mpr ⟨hy, rfl⟩))⟩⟩)
-  obtain ⟨hpQ, hpr, hpd, huniv⟩ := ZFSet.mem_sep.mp hp
-  obtain rfl := ((mem_resSet h).mp hpd).2
-  have hpr : Q.Le p' r := hpr
-  have hsec := table_sec hH hi
-  -- The value at an old place.
-  have hval {e m : ℕ} (he : e < c) (hmi : m < i)
-      (hz : ZFSet.pair (zfNat e) (zfNat m) ∈ Z) : ∃ b, b ∉ T.bad ∧
-        ZFSet.pair r (ZFSet.pair (ZFSet.pair (zfNat e) (zfNat m)) b) ∈ D' := by
-    obtain ⟨b, -, h1, h2⟩ := hag _ (zfNat_mem_iff.mpr (he.trans_le hci)) _ (zfNat_mem_iff.mpr hmi)
-    exact ⟨b, hfree u hua _ hz b h1, (hsame r _ (zfNat_mem_iff.mpr he) _ b).mp h2⟩
-  refine ⟨u, hua, r, p', hpN, hur, hrp, hpr, hud, fun j hj t ht hle ↦ ?_, fun w hw z hz b hb ↦ ?_,
-    fun e he m hmi hz ↦ ?_⟩
-  · obtain ⟨r', h1, h2, h3, h4⟩ := hread j hj t ht hle
-    refine ⟨r', h1, huniv r' h1 h2 fun t' _ h5 ↦ ?_, h3, h4⟩
-    obtain rfl := ((mem_resSet h).mp h5).2
-    exact h3.trans hle
-  · obtain ⟨e, he, m, rfl⟩ := hZ z hz
-    rcases Nat.lt_or_ge m i with hmi | hmi
-    · obtain ⟨b', h1, h2⟩ := hval he hmi hz
-      obtain ⟨r', -, h3, h4, h5⟩ := hread _ hi w hw.mem_left (hw.trans hud)
-      obtain ⟨b'', -, h6, h7⟩ := h5 _ (zfNat_mem_iff.mpr (he.trans_le hci)) _
-        (zfNat_mem_iff.mpr hmi)
-      obtain rfl := hD'.unique h7 (hD'.down h3 h2)
-      obtain rfl := hsec.unique h6 (hsec.down h4 hb)
-      exact h1
-    · exact hav e he m hmi w (hw.trans hua) b ((mem_sec hH).mp hb)
-  · obtain ⟨m, hm', rfl⟩ := mem_zfNat.mp hmi
-    obtain ⟨e', he', m', h1⟩ := hZ _ hz
-    obtain ⟨rfl, h2⟩ := ZFSet.pair_inj.mp h1
-    obtain ⟨b, h3, h4⟩ := hval he' hm' hz
-    exact ⟨b, h3, hD'.down hpr h4⟩
-
 /-! ### Requirements -/
 
 /-- A set of pairs of a number and a condition which contains, for each number, a dense set of
@@ -383,14 +296,133 @@ theorem exists_row (hm : Model V θ N) (hω : ZFSet.omega ∈ N) (hQN : Has N Q)
         exact ⟨h1, ZFSet.pair_mem_prod.mpr ⟨hc, h2⟩, h3, hK.mpr ⟨hc, h2, .inr ⟨rfl, h⟩⟩⟩
   · exact ⟨W, hWN, hW, D, hDN, hD, fun _ _ _ _ _ ↦ Iff.rfl, fun h ↦ (hd h).elim⟩
 
-/-! ### Selection -/
+/-! ### Bad tests given by names
+
+The set of bad tests may belong to a generic extension. It is then described in the ground model by
+a relation `B w a`, which means that the condition `w` makes the test `a` bad. -/
+
+namespace Relative
+
+variable {B : ZFSet.{u} → ZFSet.{u} → Prop}
+
+/-- Below `u` no value of the table at a place in `Z` is made bad. -/
+def FreeOn (P : ForcingPoset V) (B : ZFSet.{u} → ZFSet.{u} → Prop)
+    (E Z u : ZFSet.{u}) : Prop :=
+  ∀ w, P.Le w u → ∀ z ∈ Z, ∀ a, ZFSet.pair w (ZFSet.pair z a) ∈ E → ¬ B w a
+
+/-- Freeness passes to stronger conditions. -/
+theorem FreeOn.mono (h : FreeOn P B E Z u) (hv : P.Le v u) : FreeOn P B E Z v :=
+  fun w hw ↦ h w (hw.trans hv)
+
+/-- Below `q` the names of double sequences in `N` avoid the bad tests, and the names of sequences
+are caught. -/
+structure GoodAt (T : TestSystem.{u}) (B : ZFSet.{u} → ZFSet.{u} → Prop) (R : ZFSet.{u})
+    (P : ForcingPoset V) (N q : ZFSet.{u}) : Prop where
+  avoid : ∀ ρ ∈ R, ∀ H ∈ N, Table P grid T.A (wide T.A ρ) H → ∀ u, P.Le u q → ∃ u', P.Le u' u ∧
+    ∃ k : ℕ, ∀ i ≥ k, ∀ m ≥ i, ∀ w, P.Le w u' → ∀ a,
+      ZFSet.pair w (ZFSet.pair (ZFSet.pair (zfNat i) (zfNat m)) a) ∈ H → ¬ B w a
+  catch_ : ∀ t ∈ N, Table P ZFSet.omega T.B T.U t → ∀ u, P.Le u q → ∀ k : ℕ, ∃ u', P.Le u' u ∧
+    ∃ n ≥ k, ∃ b ∈ T.hit, ZFSet.pair u' (ZFSet.pair (zfNat n) b) ∈ t
+
+/-- The condition `p` decides the values of the table at the places in `Z` below `j`. -/
+def Settles (D Z j p : ZFSet.{u}) : Prop := ∀ e ∈ j, ∀ m ∈ j, ZFSet.pair e m ∈ Z →
+  ∃ a, ZFSet.pair p (ZFSet.pair (ZFSet.pair e m) a) ∈ D
+
+/-! ### The selected condition -/
+
+/-- Below a condition which avoids the bad tests in all sections from `i` on, we find a condition in
+the submodel which meets the requirement with index `i`. -/
+theorem exists_selected (hm : Model V θ N) (hPN : Has N P) (hQN : Has N Q) (hk : k ∈ N)
+    (h : Proj P Q k) (hq : IsNGenericIn V P N q) {c i : ℕ} {C : ZFSet.{u}}
+    (hE : Table P grid T.A C E) (hD' : Table Q grid T.A W D') (hsame : SameRows (zfNat c) D D')
+    (hF : Table P ZFSet.omega Q.P X F) (hFN : F ∈ N)
+    (hH : Table P (ZFSet.prod ZFSet.omega grid) T.A (lift₂ T.A W) H)
+    (hFH : ∀ v i r, ZFSet.pair v (ZFSet.pair i r) ∈ F → Choice T.A P Q k E D D' p s v i r ∧
+      Reads T.A P Q k (sec P.P T.A H i) D' v r)
+    (hZ : ∀ z ∈ Z, ∃ e < c, ∃ m : ℕ, z = ZFSet.pair (zfNat e) (zfNat m)) (hci : c ≤ i)
+    (haq : P.Le a q) (has : P.Le a s) (hfree : FreeOn P B E Z a)
+    (hav : ∀ e < c, ∀ m ≥ i, ∀ w, P.Le w a → ∀ b, ZFSet.pair w (ZFSet.pair (ZFSet.pair (zfNat i)
+      (ZFSet.pair (zfNat e) (zfNat m))) b) ∈ H → ¬ B w b) :
+    ∃ a', P.Le a' a ∧ ∃ r, ∃ p' ∈ N, ZFSet.pair a' (ZFSet.pair (zfNat i) r) ∈ F ∧ Q.Le r p ∧
+      Q.Le p' r ∧ P.Le a' (restrict p' k) ∧
+      Reads T.A P Q k (sec P.P T.A H (zfNat i)) D' (restrict p' k) p' ∧
+      FreeOn P B (sec P.P T.A H (zfNat i)) Z a' ∧ Settles D' Z (zfNat i) p' := by
+  have hne : ∃ a, a ∈ N := ⟨_, hk⟩
+  have hω := omega_in hm hPN
+  have hres := resSet_in hm hPN hQN hk
+  have hiN : zfNat i ∈ N := elemSubmodel_omega_subset hm.mem hm.regular hm.omega hm.elem.2.2 hne
+    (zfNat_mem_omega i)
+  have hPN' := hPN
+  obtain ⟨hPc, hPo⟩ := hPN
+  obtain ⟨hQc, hQo⟩ := hQN
+  have hi := zfNat_mem_omega.{u} i
+  -- A member of the submodel which carries a choice.
+  let Δ := ZFSet.sep (fun v ↦ ∃ r ∈ Q.P, ZFSet.pair v (ZFSet.pair (zfNat i) r) ∈ F) P.P
+  have hΔ : Δ ∈ N := sep_mem_model hm hPc (by bdef hne)
+  obtain ⟨d, hd, u, -, hua, hud⟩ := hq.2 Δ hΔ ZFSet.sep_subset (fun t ht ↦ by
+    obtain ⟨v, r, h1, h2⟩ := hF.dense t ht _ hi
+    exact ⟨v, ZFSet.mem_sep.mpr ⟨h1.mem_left, r, (hF.mem h2).2.2, h2⟩, h1⟩) a haq
+  obtain ⟨hd, hdN⟩ := ZFSet.mem_inter.mp hd
+  obtain ⟨r, hrN, hr⟩ := hm.pick (sep_mem_model hm hQc
+    (R := fun r ↦ ZFSet.pair d (ZFSet.pair (zfNat i) r) ∈ F) (by bdef hne)) (by
+      obtain ⟨-, r, hr, h1⟩ := ZFSet.mem_sep.mp hd
+      exact ⟨r, ZFSet.mem_sep.mpr ⟨hr, h1⟩⟩)
+  obtain ⟨hrQ, hdr⟩ := ZFSet.mem_sep.mp hr
+  have hur := hF.down hud hdr
+  obtain ⟨⟨hdrk, -, -⟩, hread⟩ := hFH _ _ _ hdr
+  obtain ⟨-, -, hch⟩ := (hFH _ _ _ hur).1
+  obtain ⟨hrp, hag⟩ : Q.Le r p ∧ Agree T.A E D u r (zfNat i) := by
+    rcases hch with ⟨-, h1, h2⟩ | h1
+    · exact ⟨h1, h2⟩
+    · exact (h1 u hua.mem_left (.refl hua.mem_left) (hua.trans has)).elim
+  -- The condition with restriction `d`.
+  obtain ⟨p', hpN, hp⟩ := hm.pick (A := ZFSet.sep (fun x ↦ ZFSet.pair x r ∈ Q.le ∧
+    ZFSet.pair x d ∈ resSet P Q k ∧ ∀ y ∈ Q.P, ZFSet.pair y r ∈ Q.le →
+      (∀ t ∈ P.P, ZFSet.pair y t ∈ resSet P Q k → ZFSet.pair t d ∈ P.le) → ZFSet.pair y x ∈ Q.le)
+    Q.P) (sep_mem_model hm hQc (by bdef hne)) (by
+      obtain ⟨x, h1, h2, h3⟩ := h.meet hrQ hdrk
+      exact ⟨x, ZFSet.mem_sep.mpr ⟨h1.mem_left, h1, (mem_resSet h).mpr ⟨h1.mem_left, h2.symm⟩,
+        fun y hy h4 h5 ↦ h3 y h4 (h5 _ (h.res hy) ((mem_resSet h).mpr ⟨hy, rfl⟩))⟩⟩)
+  obtain ⟨hpQ, hpr, hpd, huniv⟩ := ZFSet.mem_sep.mp hp
+  obtain rfl := ((mem_resSet h).mp hpd).2
+  have hpr : Q.Le p' r := hpr
+  have hsec := table_sec hH hi
+  -- The value at an old place.
+  have hval {e m : ℕ} (he : e < c) (hmi : m < i)
+      (hz : ZFSet.pair (zfNat e) (zfNat m) ∈ Z) : ∃ b, (∀ w, P.Le w u → ¬ B w b) ∧
+        ZFSet.pair r (ZFSet.pair (ZFSet.pair (zfNat e) (zfNat m)) b) ∈ D' := by
+    obtain ⟨b, -, h1, h2⟩ := hag _ (zfNat_mem_iff.mpr (he.trans_le hci)) _ (zfNat_mem_iff.mpr hmi)
+    exact ⟨b, fun w hw ↦ hfree w (hw.trans hua) _ hz b (hE.down hw h1),
+      (hsame r _ (zfNat_mem_iff.mpr he) _ b).mp h2⟩
+  refine ⟨u, hua, r, p', hpN, hur, hrp, hpr, hud, fun j hj t ht hle ↦ ?_, fun w hw z hz b hb ↦ ?_,
+    fun e he m hmi hz ↦ ?_⟩
+  · obtain ⟨r', h1, h2, h3, h4⟩ := hread j hj t ht hle
+    refine ⟨r', h1, huniv r' h1 h2 fun t' _ h5 ↦ ?_, h3, h4⟩
+    obtain rfl := ((mem_resSet h).mp h5).2
+    exact h3.trans hle
+  · obtain ⟨e, he, m, rfl⟩ := hZ z hz
+    rcases Nat.lt_or_ge m i with hmi | hmi
+    · obtain ⟨b', h1, h2⟩ := hval he hmi hz
+      obtain ⟨r', -, h3, h4, h5⟩ := hread _ hi w hw.mem_left (hw.trans hud)
+      obtain ⟨b'', -, h6, h7⟩ := h5 _ (zfNat_mem_iff.mpr (he.trans_le hci)) _
+        (zfNat_mem_iff.mpr hmi)
+      obtain rfl := hD'.unique h7 (hD'.down h3 h2)
+      obtain rfl := hsec.unique h6 (hsec.down h4 hb)
+      exact h1 w hw
+    · exact hav e he m hmi w (hw.trans hua) b ((mem_sec hH).mp hb)
+  · obtain ⟨m, hm', rfl⟩ := mem_zfNat.mp hmi
+    obtain ⟨e', he', m', h1⟩ := hZ _ hz
+    obtain ⟨rfl, h2⟩ := ZFSet.pair_inj.mp h1
+    obtain ⟨b, -, h4⟩ := hval he' hm' hz
+    exact ⟨b, hD'.down hpr h4⟩
 
 /-- A row of a table avoids the bad tests from some place on. -/
-theorem GoodAt.exists_free (hG : GoodAt T R P N q) (hm : Model V θ N) (hPN : Has N P)
+theorem GoodAt.exists_free (hG : GoodAt T B R P N q) (hm : Model V θ N) (hPN : Has N P)
     (hT : T.Mem N) (hW : Rated R W) (hE : Table P grid T.A W E) (hEN : E ∈ N) (c : ℕ)
     (hu : P.Le u q) :
     ∃ u', P.Le u' u ∧ ∃ k : ℕ, ∀ m ≥ k, ∀ w, P.Le w u' → ∀ a,
-      ZFSet.pair w (ZFSet.pair (ZFSet.pair (zfNat c) (zfNat m)) a) ∈ E → a ∉ T.bad := by
+      ZFSet.pair w (ZFSet.pair (ZFSet.pair (zfNat c) (zfNat m)) a) ∈ E →
+        ¬ B w a := by
   have hω := omega_in hm hPN
   have hne : ∃ a, a ∈ N := ⟨_, hω⟩
   obtain ⟨hPc, hPo⟩ := hPN
@@ -429,12 +461,12 @@ theorem GoodAt.exists_free (hG : GoodAt T R P N q) (hm : Model V θ N) (hPN : Ha
     (hE.mem ha).2.2, hK.mpr ⟨zfNat_mem_omega k, zfNat_mem_omega m, ha⟩⟩
 
 /-- Finitely many rows of all sections avoid the bad tests from the index of the section on. -/
-theorem GoodAt.exists_avoid (hG : GoodAt T R P N q) (hm : Model V θ N) (hPN : Has N P)
+theorem GoodAt.exists_avoid (hG : GoodAt T B R P N q) (hm : Model V θ N) (hPN : Has N P)
     (hT : T.Mem N) (hW : Rated R W) (hH : Table P (ZFSet.prod ZFSet.omega grid) T.A (lift₂ T.A W) H)
     (hHN : H ∈ N) (c : ℕ) (hu : P.Le u q) :
     ∃ u', P.Le u' u ∧ ∃ k : ℕ, ∀ i ≥ k, ∀ e < c, ∀ m ≥ i, ∀ w, P.Le w u' → ∀ b,
       ZFSet.pair w (ZFSet.pair (ZFSet.pair (zfNat i) (ZFSet.pair (zfNat e) (zfNat m))) b) ∈ H →
-        b ∉ T.bad := by
+        ¬ B w b := by
   have hω := omega_in hm hPN
   have hne : ∃ a, a ∈ N := ⟨_, hω⟩
   obtain ⟨hPc, hPo⟩ := hPN
@@ -490,17 +522,17 @@ supports a label there is a condition which supports a refined label, and the re
 the given task. -/
 theorem select (hm : Model V θ N) (hPN : Has N P) (hQN : Has N Q) (hk : k ∈ N)
     (h : Proj P Q k) (hT : T.Mem N) (hRN : R ∈ N) (hq : IsNGenericIn V P N q)
-    (hG : GoodAt T R P N q) {c : ℕ}
+    (hG : GoodAt T B R P N q) {c : ℕ}
     (hW : Rated R W) (hWN : W ∈ N) (hD : Table Q grid T.A W D) (hDN : D ∈ N)
     (hE : Table P grid T.A W E) (hEN : E ∈ N)
     (hZN : Z ∈ N) (hZ : Demand (zfNat c) Z) (hp : p ∈ Q.P) (hpN : p ∈ N)
     (hsN : restrict p k ∈ N) (hr : Reads T.A P Q k E D (restrict p k) p) (haq : P.Le a q)
-    (has : P.Le a (restrict p k)) (hfree : FreeOn P T.bad E Z a) (hx : x ∈ N) (j : ℕ) :
+    (has : P.Le a (restrict p k)) (hfree : FreeOn P B E Z a) (hx : x ∈ N) (j : ℕ) :
     ∃ a', P.Le a' a ∧ ∃ p' ∈ N, ∃ W' ∈ N, ∃ D' ∈ N, ∃ E' ∈ N, ∃ Z' ∈ N, Q.Le p' p ∧
       Rated R W' ∧ Table Q grid T.A W' D' ∧ Table P grid T.A W' E' ∧ Demand (zfNat (c + 1)) Z' ∧
       Reads T.A P Q k E' D' (restrict p' k) p' ∧ P.Le a' (restrict p' k) ∧
-      FreeOn P T.bad E' Z' a' ∧ Z ⊆ Z' ∧ SameRows (zfNat c) D D' ∧
-      Safe T.bad D' Z (zfNat j) p' ∧ Done T R Q x (zfNat j) (zfNat c) D' p' := by
+      FreeOn P B E' Z' a' ∧ Z ⊆ Z' ∧ SameRows (zfNat c) D D' ∧
+      Settles D' Z (zfNat j) p' ∧ Done T R Q x (zfNat j) (zfNat c) D' p' := by
   have hω := omega_in hm hPN
   have hne : ∃ a, a ∈ N := ⟨_, hω⟩
   have hg := prod_in hm hω hω
@@ -551,7 +583,7 @@ theorem select (hm : Model V θ N) (hPN : Has N P) (hQN : Has N Q) (hk : k ∈ N
   have hn₃ : j ≤ n := le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hn
   have ha₂' := ha₂.trans ha₁
   obtain ⟨a₃, ha₃, r, p', hpN', hrF, hrp, hpr, hap, hread, hfr, hsafe⟩ := exists_selected hm hPN hQN
-    hk h hq hD' hsame hF hFN hH hFH (Z := Z) (fun z hz ↦ by
+    hk h hq hE hD' hsame hF hFN hH hFH (Z := Z) (fun z hz ↦ by
       obtain ⟨e, he, m, hm, rfl⟩ := ZFSet.mem_prod.mp (hZ.sub hz)
       obtain ⟨e, he', rfl⟩ := mem_zfNat.mp (hZ.row _ _ hz)
       obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
@@ -634,5 +666,37 @@ theorem select (hm : Model V θ N) (hPN : Has N P) (hQN : Has N Q) (hk : k ∈ N
     exact ⟨_, zfNat_mem_omega n, fun h ↦ by have := zfNat_mem_iff.mp h; omega, b, hb,
       hc.down hpr h4⟩
   · exact hrow
+
+end Relative
+
+/-- **Selection in the submodel**, for a set of bad tests in the model. -/
+theorem select (hm : Model V θ N) (hPN : Has N P) (hQN : Has N Q) (hk : k ∈ N)
+    (h : Proj P Q k) (hT : T.Mem N) (hRN : R ∈ N) (hq : IsNGenericIn V P N q)
+    (hG : GoodAt T R P N q) {c : ℕ}
+    (hW : Rated R W) (hWN : W ∈ N) (hD : Table Q grid T.A W D) (hDN : D ∈ N)
+    (hE : Table P grid T.A W E) (hEN : E ∈ N)
+    (hZN : Z ∈ N) (hZ : Demand (zfNat c) Z) (hp : p ∈ Q.P) (hpN : p ∈ N)
+    (hsN : restrict p k ∈ N) (hr : Reads T.A P Q k E D (restrict p k) p) (haq : P.Le a q)
+    (has : P.Le a (restrict p k)) (hfree : FreeOn P T.bad E Z a) (hx : x ∈ N) (j : ℕ) :
+    ∃ a', P.Le a' a ∧ ∃ p' ∈ N, ∃ W' ∈ N, ∃ D' ∈ N, ∃ E' ∈ N, ∃ Z' ∈ N, Q.Le p' p ∧
+      Rated R W' ∧ Table Q grid T.A W' D' ∧ Table P grid T.A W' E' ∧ Demand (zfNat (c + 1)) Z' ∧
+      Reads T.A P Q k E' D' (restrict p' k) p' ∧ P.Le a' (restrict p' k) ∧
+      FreeOn P T.bad E' Z' a' ∧ Z ⊆ Z' ∧ SameRows (zfNat c) D D' ∧
+      Safe T.bad D' Z (zfNat j) p' ∧ Done T R Q x (zfNat j) (zfNat c) D' p' := by
+  obtain ⟨a', h1, p', h2, W', h3, D', h4, E', h5, Z', h6, h7, h8, h9, h10, h11, h12, h13, h14, h15,
+    h16, h17, h18⟩ := Relative.select (B := fun _ a ↦ a ∈ T.bad) hm hPN hQN hk h hT hRN hq
+      ⟨hG.avoid, hG.catch_⟩ hW hWN hD hDN hE hEN hZN hZ hp hpN hsN hr haq has hfree hx j
+  refine ⟨a', h1, p', h2, W', h3, D', h4, E', h5, Z', h6, h7, h8, h9, h10, h11, h12, h13, h14, h15,
+    h16, fun e he m hm' hz ↦ ?_, h18⟩
+  -- The value is read at the condition `a'`, where the demands are met.
+  obtain ⟨a₁, ha₁⟩ := h17 e he m hm' hz
+  refine ⟨a₁, ?_, ha₁⟩
+  obtain ⟨e, -, rfl⟩ := mem_zfNat.mp he
+  obtain ⟨m, -, rfl⟩ := mem_zfNat.mp hm'
+  obtain ⟨r, -, hr₁, hr₂, hag⟩ := h12 _ (zfNat_mem_omega (max e m + 1)) a' h1.mem_left h13
+  obtain ⟨b, -, hb₁, hb₂⟩ := hag _ (zfNat_mem_iff.mpr (Nat.lt_succ_of_le (le_max_left _ _))) _
+    (zfNat_mem_iff.mpr (Nat.lt_succ_of_le (le_max_right _ _)))
+  obtain rfl := h9.unique (h9.down hr₁ ha₁) hb₂
+  exact h14 _ hr₂ _ (h15 hz) _ hb₁
 
 end TopologyByExample.Forcing.RandomGuess
