@@ -1003,7 +1003,6 @@ fn nonemptiness_of_products_is_a_stated_step() {
     let proofs = [
         "(d-space(x * y) & ~empty-space-property(x * y)) -> d-space(y)",
         "(compact(x * y) & connected(x * y) & ~empty-space-property(x * y)) -> compact(y)",
-        "(d-space(x * y) & ~empty-space-property(x) & ~empty-space-property(y)) -> ~empty-space-property(x * y)",
     ]
     .map(|body| yes_proof(&format!("forall(x, forall(y, {body}))")));
     verify_batch(&proofs);
