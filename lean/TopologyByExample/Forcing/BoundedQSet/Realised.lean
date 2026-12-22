@@ -8,17 +8,9 @@ module
 public import TopologyByExample.Forcing.PartitionForcing.Avoid
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.BoundedQSet.Ground
-import TopologyByExample.Forcing.BoundedQSet.Separate
-import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import TopologyByExample.Forcing.Examples.CountablyClosedAndCardinals
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.Iteration.PowerBounds
-import TopologyByExample.Forcing.PartitionForcing.Cardinals
-import TopologyByExample.Forcing.PartitionForcing.Hereditary
-import TopologyByExample.Forcing.PartitionForcing.Rows
+import TopologyByExample.Forcing.BoundedQSet.Backdrop
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Universe.Borel
-import TopologyByExample.Forcing.Universe.Splitting
 
 /-!
 # An uncountable `Q`-set with `𝔡 = non(ℳ) = ℵ₁`
@@ -38,7 +30,14 @@ universe u
 
 namespace TopologyByExample.Forcing.BoundedQSet
 
-open TransitiveModel PartitionForcing
+open TransitiveModel PartitionForcing ProperIteration PartitionForcing.Different
+
+/-- The forcings for the tasks can also be used at the stages without a task. -/
+private theorem isBackdrop_spec {M : CTM.{u}} (D : Ground M.carrier) {b : ZFSet.{u}}
+    (hb : b ∈ M.carrier) : IsBackdrop (spec M D hb) where
+  pic := supplies_task_isPicIn D hb
+  bounding := supplies_task_givesBounding D hb
+  small := fun _ _ ↦ mixData_small M D
 
 /-- A model with an uncountable `Q`-set and a Souslin tree in which point-countable families of
 closed sets omit points, with `𝔡 = non(ℳ) = ℵ₁` and `𝔠 = 2^ℵ₁ = ℵ₂`. -/
@@ -51,20 +50,23 @@ theorem exists_ctm_qSet :
   obtain ⟨b, hb, hbf, hbs⟩ := exists_book hGCH
   obtain ⟨B, A, e, S⟩ := exists_setting hCH
   let D : Ground M.carrier := ⟨B, A, e, S.memB, S.memA, S.meme⟩
-  obtain ⟨G, hG, -⟩ := exists_generic M (iter M D hb) (iter M D hb).one_mem_P
+  have hT : IsBackdrop (spec M D hb) := isBackdrop_spec D hb
+  obtain ⟨G, hG, -⟩ := exists_generic M
+    (csIterPoset M (withTasks D hb (spec M D hb)) (ZFSet.mem_insert _ _))
+    (ForcingPoset.one_mem_P _)
+  obtain ⟨hQ, ha, hc, hp, hd⟩ := hT.last_model D hb S hGCH hbf hbs hG
+  have hAll := hT.allPic D hb
   have hsub := subset_genericExtension _ hG.one_mem
-  have h1 := proper_preserves_aleph1 M _ (iter_proper M D hb) hG
-  have hs := iter_slalom D hb _ hG
-  have ha := iter_avoiding D hb hCH hbf hbs hG
-  obtain ⟨h3, h0, -⟩ := csIter_cardinal_upper_bounds _ (iter_cc M D hb hCH) (fun _ _ _ ↦ rfl)
-    (iter_proper M D hb) hGCH hG
-  have h2 := hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem)
-    aleph1In_mem ha.not_ch
-  exact ⟨M.extend _ hG, iter_existsQSetIn D hb S hCH hbf hbs hG,
-    ⟨W, hsub hW, iter_souslin D hb hW hWT hG⟩, ha, ⟨h2, h0⟩,
-    hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem
-      (powersetIn_mem omega_mem) h3 h2, hs.dominatingNumberEqAleph1In hsub hCH h1,
-    hs.meagreUniformityEqAleph1In hsub hCH h1⟩
+  have hs := slalom_iteration_of_proper hAll.proper (fun γ hγ K hK H hH ↦
+    withTasks_stage D hb (supplies_task_slalom D hb) (supplies_task_slalom D hb) hγ hK H hH) _
+      (ZFSet.mem_insert _ _) G hG
+  have hWS := souslin_iteration_of_step hAll.proper (fun γ hγ K hK H hH hTK ↦
+    withTasks_stage D hb (supplies_task_preservesSouslin D hb)
+      (supplies_task_preservesSouslin D hb) hγ hK H hH W
+        (subset_genericExtension _ hK.one_mem hW) hTK) hW hWT _ (ZFSet.mem_insert _ _) G hG
+  exact ⟨M.extend _ hG, hQ, ⟨W, hsub hW, hWS⟩, ha, hc, hp, hd,
+    hs.meagreUniformityEqAleph1In hsub hCH
+      (proper_preserves_aleph1 M _ (hAll.isProper_stage (ZFSet.mem_insert _ _)) hG)⟩
 
 end BoundedQSet
 

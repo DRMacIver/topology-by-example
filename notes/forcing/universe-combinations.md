@@ -6,7 +6,7 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 73 of the 101 occur, and Lean proves this for 72 of them.** The other one is CH with
+**At least 75 of the 101 occur, and Lean proves this for 74 of them.** The other one is CH with
 Souslin's hypothesis, due to Jensen.
 What is left mostly involves Souslin's hypothesis
 without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
@@ -60,9 +60,9 @@ An entry names a model. A dash marks an assignment not settled here.
 | 8 | 1 | 1 | > | > | 1 | | 5b | Cohen/$R$ | 2, 3 | Cohen, trees | Cohen/$Q$ | Cohen/$Q$, trees |
 | 9 | 1 | 1 | > | 1 | > | | 9c | r/rMA | 9b | r/rMA | – | – |
 | 10 | 1 | 1 | > | 1 | 1 | | 13a | Miller/$R$ | 13 | Miller/$R$ | – | – |
-| 11 | 1 | 1 | 1 | 1 | > | no partition | all partitions, wide trees | the same/$R$ | wide trees | all partitions, wide trees/$R$ | coding, wide trees | – |
+| 11 | 1 | 1 | 1 | 1 | > | no partition | all partitions, wide trees | the same/$R$ | wide trees | all partitions, wide trees/$R$ | coding, wide trees | the same, trees |
 | 11P | 1 | 1 | 1 | 1 | > | partition | 9a | – | 9 | – | – | – |
-| 12 | 1 | 1 | 1 | 1 | 1 | no partition | all partitions | all partitions/$R$ | partition posets | all partitions/$R$ | coding | – |
+| 12 | 1 | 1 | 1 | 1 | 1 | no partition | all partitions | all partitions/$R$ | partition posets | all partitions/$R$ | coding | coding, trees |
 | 12P | 1 | 1 | 1 | 1 | 1 | partition | B1, short | – | B, short | – | – | – |
 
 Here r/MA means many random reals over a model of Martin's axiom, r/rMA the same over a model of the
@@ -505,6 +505,9 @@ If wide trees are used at the remaining stages, the old reals become meagre agai
 keeps its property, as every new function is dominated by an old one. This gives **cell 11, $Q$ T**, also
 [proved in Lean](../../lean/TopologyByExample/Forcing/BoundedQSet/Uniformity.lean).
 
+Souslin trees can also be used as posets at some of the stages, one at a time. They add no reals, and each is destroyed by its own generic branch. This gives
+**cells 11 and 12, $Q$ S**, [proved in Lean](../../lean/TopologyByExample/Forcing/BoundedQSet/SouslinFree.lean).
+
 ### Big families of finite sets
 
 For cell 4 we want $\mathfrak s>\aleph_1$ and $\mathfrak b=\operatorname{cov}(\mathcal M)=\aleph_1$. Call a family $Z$ of nonempty finite subsets of $\omega$ *big* if for
@@ -588,15 +591,15 @@ old reals become meagre and $\mathfrak d$ is still $\aleph_1$. This gives **cell
 
 ## What remains
 
-Of the 28 assignments not identified, 17 have Souslin's hypothesis and 11 a Souslin tree. By row, 4 are power,
-4 plain and 20 $Q$. Cell 2 is the only one with no model at all.
+Of the 26 assignments not identified, 15 have Souslin's hypothesis and 11 a Souslin tree. By row, 4 are power,
+4 plain and 18 $Q$. Cell 2 is the only one with no model at all.
 
 I found no new implication, so 101 may still be too large. The open places fall into groups.
 
 1. **Souslin's hypothesis by countable supports** (cells 11P and 12P). The poset $R$ should be alternated with a poset which adds reals.
    What is needed is a theorem that a partition of the ground model survives.
 2. **CH with Souslin's hypothesis.** This needs a theorem that an iteration of $R$ adds no reals at limit stages.
-3. **$Q$-sets with $\mathfrak d=\aleph_1$** (cells 11 to 12P), by the posets of Judah and Shelah.
+3. **$Q$-sets with $\mathfrak d=\aleph_1$ and a partition** (cells 11P and 12P). The partition must survive the posets of Judah and Shelah.
 4. **$Q$-sets with $\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak d$** (cells 2, 2B, 4, 6, 6B, 9 and 10).
 5. **Can Borel's conjecture fail with $\operatorname{cov}(\mathcal M)=\aleph_1$ and large $\mathfrak b$ and $\mathfrak s$?** This is cell 2. Random reals over a
    model of Martin's axiom make $\mathfrak s=\aleph_1$, iterations with finite supports add Cohen reals, and the Mathias model satisfies Borel's conjecture.

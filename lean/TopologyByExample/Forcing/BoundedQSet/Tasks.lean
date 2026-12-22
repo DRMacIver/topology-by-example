@@ -6,26 +6,18 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.Separate
+public import TopologyByExample.Forcing.BoundedQSet.Spec
 public import TopologyByExample.Forcing.PartitionForcing.Different.Avoid
 import all TopologyByExample.Forcing.BoundedQSet.Separate
 import all TopologyByExample.Forcing.PartitionForcing.Different.Avoid
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.NewPoint
-import TopologyByExample.Forcing.PartitionForcing.Rows
-import TopologyByExample.Forcing.TreeIteration.SouslinDistributive
-import TopologyByExample.Forcing.PartitionForcing.Width
-import all TopologyByExample.Forcing.PartitionForcing.Iterate
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.Internal.Selector
-import TopologyByExample.Forcing.PartitionForcing.Cardinals
-import TopologyByExample.Forcing.PartitionForcing.Hereditary
 
 /-!
 # Tasks in iterations with other iterands
 
 Consider a countable support iteration of length `ω₂` with small conditions. The bookkeeping
-function gives a set for each stage. Two sets are reserved for other iterands. At all other stages
-the iteration uses the forcing for the task described by the given set. We show that
+function gives a set for each stage. The empty set and the sets with the element `{∅}` are reserved
+for other iterands. At all other stages the iteration uses the forcing for the task described by the
+given set. We show that
 point-countable families of closed sets omit points in the last model and, if new functions are
 dominated by functions of the ground model, that there is an uncountable `Q`-set.
 
@@ -41,34 +33,12 @@ namespace TopologyByExample.Forcing.BoundedQSet
 
 open TransitiveModel PartitionForcing
 
-/-- A tower remains a tower if new functions are dominated by old ones. -/
-theorem IsTower.extend_of_dominated {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-    {I B A : ZFSet.{u}} (h : IsTower V I B A)
-    (hs : ∀ f ∈ omegaFunsIn W, ∃ g ∈ omegaFunsIn V, ∀ n ∈ ZFSet.omega,
-      apply f n ∈ apply g n) :
-    IsTower W I B A := by
-  refine ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, fun f hf hff ↦ ?_⟩
-  obtain ⟨g, hg, hfg⟩ := hs f (mem_omegaFunsIn.mpr ⟨hf, hff⟩)
-  obtain ⟨hgV, hgf⟩ := mem_omegaFunsIn.mp hg
-  obtain ⟨i, hi, m, hm, hg⟩ := h.2.2.2.2 g hgV hgf
-  refine ⟨i, hi, m, hm, fun x hx hmx hxB y hy hyB hxy z _ hxz ↦ ?_⟩
-  have := hg x hx hmx hxB y hy hyB hxy _ (apply_mem_codomain hgf hx)
-    (pair_apply_mem (isFunction_of_isFunc hgf) ((dom_eq_of_isFunc hgf).symm ▸ hx))
-  have hz := hfg x hx
-  rw [apply_eq_of_mem (isFunction_of_isFunc hff) hxz] at hz
-  exact (isOrdinal_omega.mem hy).isTransitive _ this hz
+/-- A set with this element does not describe a task. -/
+def tag : ZFSet.{u} := {∅}
 
-/-- A set which does not describe a task and is different from `∅`. -/
-def mark : ZFSet.{u} := {{∅}}
-
-/-- A set without the element `{∅}` is not the mark. -/
-theorem ne_mark {E : ZFSet.{u}} (h : {∅} ∉ E) : E ≠ mark := fun he ↦
-  h (he ▸ ZFSet.mem_singleton.mpr rfl)
-
-/-- A set with the element `∅` is not the mark. -/
-theorem ne_mark_of_mem {E : ZFSet.{u}} (h : ∅ ∈ E) : E ≠ mark := fun he ↦ by
-  have h0 : (∅ : ZFSet.{u}) = {∅} := ZFSet.mem_singleton.mp (show ∅ ∈ mark from he ▸ h)
-  exact ZFSet.notMem_empty _ ((ZFSet.ext_iff.mp h0 ∅).mpr (ZFSet.mem_singleton.mpr rfl))
+/-- The tag is not empty. -/
+theorem tag_ne_empty : tag.{u} ≠ ∅ := fun h ↦
+  ZFSet.notMem_empty ∅ (h.subset (show ∅ ∈ tag from ZFSet.mem_singleton.mpr rfl))
 
 variable {M : CTM.{u}} (D : Ground M.carrier) {b : ZFSet.{u}} (hb : b ∈ M.carrier)
   {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
@@ -76,7 +46,7 @@ variable {M : CTM.{u}} (D : Ground M.carrier) {b : ZFSet.{u}} (hb : b ∈ M.carr
 /-- The iteration uses the forcing for the given task at all stages where the bookkeeping gives a
 task. -/
 def UsesTasks (S : CSIterSpec M (aleph2In M.carrier)) : Prop :=
-  ∀ β (hβ : β ∈ aleph2In M.carrier), ∀ c, ZFSet.pair β c ∈ b → c ≠ ∅ → c ≠ mark → ∀ K
+  ∀ β (hβ : β ∈ aleph2In M.carrier), ∀ c, ZFSet.pair β c ∈ b → c ≠ ∅ → tag ∉ c → ∀ K
     (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hβ)) K),
       (csIterStageQ M S hβ).eval hK = stagePoset M D _ hK hb (trans aleph2In_mem hβ)
 
@@ -198,7 +168,7 @@ theorem avoiding_of_tasks (hprop : CSIterAllProper M S)
     obtain ⟨s, hs, hts, h⟩ := hT.2 i ((h1W.trans h1N.symm) ▸ hi) t ht
     exact ⟨s, hs, hts, fun h' ↦ h ((hR' i hi s (hT.1.2.1 hs)).mp h')⟩
   obtain ⟨H, hH, hsubW⟩ := exists_step hG hβ
-  have hev := (hst β hβ E hbβ hEe (ne_mark hE1) K hK).trans (mixPoset_thin (hen.symm ▸ hE0))
+  have hev := (hst β hβ E hbβ hEe hE1 K hK).trans (mixPoset_thin (hen.symm ▸ hE0))
   revert hH
   rw [hev]
   intro hH hsubW
@@ -244,10 +214,10 @@ theorem separates_of_tasks (hD : Setting M.carrier D.B D.A D.e ∅)
     obtain ⟨i, hi, x, hx, rfl⟩ := ZFSet.mem_prod.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hi, ZFSet.mem_singleton.mp hx ▸
       omega_subset_alephNatIn 1 ZFSet.omega_zero⟩
-  obtain ⟨E, hE, -, α, hα, hEY⟩ := exists_taskName hcc hPs hG hp0 (fun z hz ↦ by
+  obtain ⟨E, hE, ⟨-, hE1⟩, α, hα, hEY⟩ := exists_taskName hcc hPs hG hp0 (fun z hz ↦ by
     obtain ⟨i, hi, x, hx, rfl⟩ := ZFSet.mem_prod.mp hz
     exact small_pair (hsm hi) (ZFSet.mem_singleton.mp hx ▸ small_empty)) hinj hX
-  have hEs : insert ∅ E ∈ PartitionForcing.Small M.carrier := small_insert hE
+  have hEs : insert ∅ E ∈ PartitionForcing.Small M.carrier := small_insert small_empty hE
   obtain ⟨β, hβ, hαβ, hbβ⟩ := hbs _ hEs α hα
   have hK := generic_upTo hG hβ
   let P := csIterPoset M (S) (ZFSet.mem_insert_of_mem _ hβ)
@@ -272,7 +242,7 @@ theorem separates_of_tasks (hD : Setting M.carrier D.B D.A D.e ∅)
     exact ZFSet.mem_insert_iff.trans (or_iff_right hpair)
   obtain ⟨H, hH, hsubW⟩ := exists_step hG hβ
   have hev := (hst β hβ _ hbβ (fun h ↦ ZFSet.notMem_empty _ (h ▸ ZFSet.mem_insert ∅ E))
-    (ne_mark_of_mem (ZFSet.mem_insert ∅ E)) K hK).trans
+    (fun h ↦ (ZFSet.mem_insert_iff.mp h).elim tag_ne_empty hE1) K hK).trans
     (mixPoset_code (hen.symm ▸ ZFSet.mem_insert ∅ E))
   have hSN : ∀ Z ∈ N, Setting N D.B D.A D.e Z := fun Z hZ ↦ ⟨hMN D.memB, hMN D.memA, hMN D.meme, hZ,
     hD.code, h1N.symm ▸ hD.tower.extend_of_dominated (hdom β _ K hK)⟩

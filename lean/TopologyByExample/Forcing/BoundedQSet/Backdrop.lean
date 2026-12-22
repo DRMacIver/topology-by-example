@@ -5,17 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BoundedQSet.Avoid
 public import TopologyByExample.Forcing.BoundedQSet.Tasks
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
-import TopologyByExample.Forcing.BoundedQSet.Ground
-import TopologyByExample.Forcing.Examples.CohenAndRandomTheory
-import TopologyByExample.Forcing.Iteration.Continuum
-import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.PartitionForcing.Hereditary
 import TopologyByExample.Forcing.PartitionForcing.Rows
-import TopologyByExample.Forcing.ProperIteration.Continuum
 import TopologyByExample.Forcing.ProperIteration.Iterands
-import all TopologyByExample.Forcing.ProperModels.Bounded
 
 /-!
 # The iteration with tasks and another iterand
@@ -46,11 +40,8 @@ theorem eval_eq_stagePoset {β : ZFSet.{u}} (hβ : β ∈ M.carrier) (P : Forcin
     (ho : P.one = ∅) (Q : ForcedPosetData M P) (h₁ : Q.qP = (spec M D hb).stageQP β P.P P.le)
     (h₂ : Q.qLe = (spec M D hb).stageQle β P.P P.le)
     (h₃ : Q.qOne = (spec M D hb).stageQone β P.P P.le) {K : Set ZFSet.{u}} (hK : IsGeneric P K) :
-    Q.eval hK = stagePoset M D P hK hb hβ := by
-  refine BoundedPoset.poset_ext ?_ ?_ ?_
-  · exact (Q.eval_P hK).trans (h₁ ▸ val_stageQP M D P ho hK hb hβ)
-  · exact (Q.eval_le hK).trans (h₂ ▸ val_stageQle M D P ho hK hb hβ)
-  · exact ((Q.eval_one hK).trans (h₃ ▸ val_check (ho ▸ hK.one_mem) _)).trans mixPoset_one.symm
+    Q.eval hK = stagePoset M D P hK hb hβ :=
+  (mixData D).eval_eq hb hβ P ho Q h₁ h₂ h₃ hK
 
 /-- The iterands for the tasks satisfy the isomorphism condition. -/
 theorem supplies_task_isPicIn : Supplies (spec M D hb) fun N Q ↦ IsPicIn N.carrier Q := by
@@ -80,19 +71,19 @@ theorem supplies_task_preservesSouslin : Supplies (spec M D hb) PreservesSouslin
 
 /-- The stages at which the bookkeeping gives a task. -/
 noncomputable def tasks (M : CTM.{u}) (b : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun β ↦ ∃ y ∈ ran b, ZFSet.pair β y ∈ b ∧ y ≠ ∅ ∧ y ≠ mark) (aleph2In M.carrier)
+  ZFSet.sep (fun β ↦ ∃ y ∈ ran b, ZFSet.pair β y ∈ b ∧ y ≠ ∅ ∧ tag ∉ y) (aleph2In M.carrier)
 
 include hb in
 /-- The set of stages with a task belongs to the model. -/
 theorem tasks_mem : tasks M b ∈ M.carrier := by
   have hr := ran_mem hb
   have h0 := empty_mem M.carrier
-  have hm : mark ∈ M.carrier := singleton_mem (singleton_mem h0)
+  have hm : tag ∈ M.carrier := singleton_mem h0
   exact sep_mem_of_definable (by zfdef) aleph2In_mem
 
 /-- A stage at which the bookkeeping gives a set has a task if this set describes one. -/
 theorem mem_tasks (hf : IsFunction b) {β c : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier)
-    (hc : ZFSet.pair β c ∈ b) : β ∈ tasks M b ↔ c ≠ ∅ ∧ c ≠ mark := by
+    (hc : ZFSet.pair β c ∈ b) : β ∈ tasks M b ↔ c ≠ ∅ ∧ tag ∉ c := by
   refine (ZFSet.mem_sep.trans (and_iff_right hβ)).trans ⟨?_, fun h ↦
     ⟨c, mem_ran.mpr ⟨β, hc⟩, hc, h⟩⟩
   rintro ⟨y, -, hy, h⟩
@@ -146,7 +137,7 @@ theorem IsBackdrop.small_withTasks (hT : IsBackdrop T) (hCH : CHIn M.carrier) :
   refine small_conditions_of_stage _ ((hT.allPic D hb).aleph2CC hCH) (fun γ P hcc hs ↦ ?_) _ _
   by_cases h : γ ∈ tasks M b
   · simp only [withTasks, mix, ite_eq_left h]
-    exact fun _ ↦ small_niceName hcc hs
+    exact mixData_small M D hcc hs
   · simp only [withTasks, mix, ite_eq_right h]
     exact hT.small γ P hcc hs
 
