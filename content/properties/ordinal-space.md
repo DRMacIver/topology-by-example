@@ -2,6 +2,7 @@
 name: Ordinal space
 aliases: []
 role: secondary
+counted: false
 cross_ids:
   pi-base: P000190
 lean: TopologyByExample.OrdinalTopologySpace X

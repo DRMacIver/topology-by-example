@@ -2,6 +2,7 @@
 name: Has a closed discrete subset of cardinality $\mathfrak{c}$
 aliases: []
 role: secondary
+counted: false
 cross_ids:
   pi-base: P000227
 lean: "∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s"

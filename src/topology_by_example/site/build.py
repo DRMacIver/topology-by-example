@@ -6957,7 +6957,7 @@ class Site:
         return f"{int(round(val)):,}"
 
     def bounds_svg(self, scope: str = "all", title: str | None = None) -> Markup:
-        from ..scoring import render_bounds_svg
+        from ..scoring import property_pads, render_bounds_svg
         snaps_sb: list[tuple[Any, Any]] = []
         for snap in self.bounds_history:
             if scope == "main":
@@ -6982,15 +6982,14 @@ class Site:
         if len(snaps_sb) < 2:
             return Markup(svg_html)
 
-        target_n_props = max(sb.n_props for _, sb in snaps_sb)
+        pads = property_pads([sb.n_props for _, sb in snaps_sb])
         js_points = []
         # History is in integration order. A branch can bring in snapshots
         # captured before the latest main snapshot. Draw these as a vertical
         # step, retaining their capture times and every measured value.
         plot_ts = ""
-        for snap, sb in snaps_sb:
+        for (snap, sb), pad in zip(snaps_sb, pads):
             plot_ts = max(plot_ts, snap.effective_timestamp)
-            pad = max(0, target_n_props - sb.n_props)
             js_points.append(
                 {
                     "ts": plot_ts,
@@ -7011,7 +7010,6 @@ class Site:
             "title": chart_title,
             "width": 820,
             "height": h,
-            "targetN": target_n_props,
             "points": js_points,
         }
         json_str = json.dumps(payload, separators=(",", ":")).replace("</", "<\\/")

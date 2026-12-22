@@ -2,6 +2,7 @@
 name: Cardinality at most $2^{\mathfrak{c}}$
 aliases: []
 role: main
+counted: false
 cross_ids:
   steen-seebach: cardinality-at-most-2-to-c
   pi-base: P000059

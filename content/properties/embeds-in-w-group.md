@@ -2,6 +2,7 @@
 name: Embeds in a topological $W$-group
 aliases: []
 role: secondary
+counted: false
 cross_ids:
   pi-base: P000186
 lean: TopologyByExample.EmbedsInWGroup X

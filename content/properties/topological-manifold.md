@@ -1,6 +1,7 @@
 ---
 name: Topological manifold
 role: secondary
+counted: false
 cross_ids:
   pi-base: P000124
 lean: TopologyByExample.LocalModels.Manifold false X

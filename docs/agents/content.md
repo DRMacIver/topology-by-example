@@ -94,7 +94,9 @@ argument of a construction, and it heads the member's column on the family page)
   of a complete linear order) carry these intermediate facts: they are not columns of the grid or
   of any slice, unknown values need no fact entry, theorems may mention them anywhere, and a
   space's values of them are its *facts* (`content.facts`). One marked `counted: false` is used in
-  values, theorems and derivations but left out of the global bounds (`content/README.md`). A secondary property that a later
+  values, theorems and derivations but left out of the global bounds (`content/README.md`); on
+  22 December 2026 the owner retired 39 properties this way, mostly names of particular classes of
+  spaces and large cardinalities. A secondary property that a later
   slice needs is promoted to main. The slice check fails if the content's theorems, projected onto
   a slice's properties, imply anything the slice's implications do not.
 - **Partial profiles are allowed** (owner decision, 2 December 2026). Adding a space or

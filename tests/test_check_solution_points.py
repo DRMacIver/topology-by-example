@@ -389,6 +389,11 @@ def test_scoring_set_is_append_only():
     assert "NEW SCORING PROPERTY" in notes[0]
     assert tool._check_property_history(new, old, [])
     assert tool._check_property_history(old, {**old, "initial": ["a", "x"]}, [])
+    retired = {**old, "retirements": [{"properties": ["b"], "review": "why"}]}
+    notes = []
+    assert not tool._check_property_history(old, retired, notes) and "RETIRED" in notes[0]
+    assert tool._check_property_history(retired, old, [])
+    assert tool._check_property_history(retired, {**old, "retirements": [{"properties": ["a"], "review": "why"}]}, [])
 
 
 def test_award_verification_uses_previous_projection():

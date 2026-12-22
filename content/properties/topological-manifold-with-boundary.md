@@ -1,6 +1,7 @@
 ---
 name: Topological manifold with boundary
 role: secondary
+counted: false
 cross_ids:
   pi-base: P000237
 lean: TopologyByExample.LocalModels.Manifold true X

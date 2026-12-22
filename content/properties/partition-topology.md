@@ -2,6 +2,7 @@
 name: 'Partition topology'
 aliases: []
 role: secondary
+counted: false
 cross_ids:
   pi-base: P000185
 lean: TopologyByExample.PartitionTopologySpace X

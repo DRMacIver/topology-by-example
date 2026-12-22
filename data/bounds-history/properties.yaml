@@ -314,3 +314,50 @@ initial:
 - zero-dimensional
 - zero-set-f-space
 admissions: []
+# Properties that no longer count, in order (see ../row-awards/README.md, "Retiring a property").
+retirements:
+- properties:
+  - almost-discrete
+  - complete-linearly-orderable
+  - cut-point-space
+  - cw-complex
+  - door
+  - embeddable-in-euclidean-space
+  - embeddable-in-real-line
+  - embeds-in-w-group
+  - has-cofinite-topology
+  - indiscrete
+  - locally-euclidean
+  - locally-euclidean-half-space
+  - locally-half-line
+  - locally-n-euclidean
+  - locally-n-euclidean-half-space
+  - locally-one-euclidean
+  - ordinal-space
+  - partition-topology
+  - real-tvs-topology
+  - scott
+  - topological-manifold
+  - topological-manifold-with-boundary
+  - toronto
+  review: Each says that a space belongs to a particular class. The other properties already describe it.
+- properties:
+  - below-measurable
+  - cardinality-2-to-c
+  - cardinality-aleph-one
+  - cardinality-at-most-2-to-c
+  - cardinality-at-most-c
+  - cardinality-c
+  - cardinality-less-than-2-to-c
+  - cardinality-less-than-c
+  review: Large cardinality markers. Cardinal invariants will replace them.
+- properties:
+  - closed-discrete-continuum
+  - countable-endomorphisms
+  - dispersion-free
+  - has-closed-point
+  - nontrivial-point-stabilizers
+  - pointed-contractions
+  - sigma-relatively-compact
+  - unique-path-class
+  review: Technical conditions that serve proofs rather than the classification.

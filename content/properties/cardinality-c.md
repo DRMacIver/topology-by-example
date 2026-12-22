@@ -2,6 +2,7 @@
 name: Cardinality equal to $\mathfrak{c}$
 aliases: []
 role: main
+counted: false
 cross_ids:
   steen-seebach: cardinality-c
   pi-base: P000065

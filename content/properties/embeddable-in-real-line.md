@@ -2,6 +2,7 @@
 name: Embeddable in the real line
 aliases: ["subspace of $\\mathbb{R}$"]
 role: secondary
+counted: false
 cross_ids:
   pi-base: P000097
 lean: TopologyByExample.EmbeddableInRealLine X

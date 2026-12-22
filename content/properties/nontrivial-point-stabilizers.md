@@ -2,6 +2,7 @@
 name: Nontrivial point stabilizers
 aliases: []
 role: secondary
+counted: false
 lean: "∀ x : X, ∃ e : X ≃ₜ X, e x = x ∧ e ≠ Homeomorph.refl X"
 forms:
   noun: nontrivial point stabilizers

@@ -2,6 +2,7 @@
 name: Cofinite topology
 aliases: []
 role: secondary
+counted: false
 cross_ids:
   pi-base: P000222
 lean: TopologyByExample.HasCofiniteTopology X

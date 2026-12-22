@@ -2,6 +2,7 @@
 name: Almost discrete
 aliases: []
 role: secondary
+counted: false
 cross_ids:
   pi-base: P000203
 lean: TopologyByExample.AlmostDiscreteSpace X

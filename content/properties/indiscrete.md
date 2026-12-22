@@ -2,6 +2,7 @@
 name: Indiscrete
 aliases: [trivial topology]
 role: secondary
+counted: false
 cross_ids:
   pi-base: P000129
 lean: IndiscreteTopology X

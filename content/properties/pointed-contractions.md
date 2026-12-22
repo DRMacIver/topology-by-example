@@ -2,6 +2,7 @@
 name: Pointed contractions at every point
 aliases: []
 role: secondary
+counted: false
 lean: "∀ x : X, (ContinuousMap.id X).HomotopicRel (ContinuousMap.const X x) {x}"
 forms:
   noun: a pointed contraction at every point

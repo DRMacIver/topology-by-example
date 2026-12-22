@@ -89,6 +89,29 @@ properties awaiting review, `scored` stores the projected bounds used for
 awards. Historical count changes without projections cannot be crossed by
 an award. Use `scope: all` for awards. Other scopes are diagnostic.
 
+## Retiring a property
+
+A property stops counting when it is not worth telling two combinations apart by, for example
+because it only names a particular class of spaces. It keeps its page, values and theorems, takes
+part in every deduction, and can still be listed by a study.
+
+Append an entry to `retirements` in [properties.yaml](../bounds-history/properties.yaml), and mark
+each property `counted: false`. Leave `initial`, `admissions` and earlier
+entries untouched.
+
+```yaml
+retirements:
+- properties:
+  - door
+  review: Says that a space belongs to a particular class.
+```
+
+The next snapshot records the IDs in `retired` and measures the **same theory twice**, as for an
+admission. The `before_admission` projection closes the old interval on the old set, so work that
+landed in the same step is paid in full. The smaller set starts the next interval. Retiring a
+property therefore earns nothing and costs nothing, whichever way the gap moves. Awards already
+recorded never change. A retired property cannot be admitted again.
+
 ## How to claim a row award
 
 The automated snapshots measure progress. Only an award file credits a contributor.

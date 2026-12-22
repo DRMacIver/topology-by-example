@@ -31,7 +31,7 @@ changing the weights, in the change that pays it gains nothing. It fails if
   new paying one pins other points or bits than its two snapshots give under
   ``scoring.score_award_interval`` (using the old projection at admission), or its
   snapshot interval overlaps that of another paying row award;
-* the original scoring properties or any existing admissions change;
+* the original scoring properties or any existing admissions or retirements change;
 * a bounds snapshot recorded at the base is changed, removed or reordered (new snapshots are
   reported, since this check does not recompute them).
 
@@ -461,6 +461,11 @@ def _check_property_history(base: dict, current: dict, notes: list[str]) -> list
         return ["existing property admissions cannot be edited, removed or reordered"]
     for entry in new[len(old):]:
         notes.append(f"NEW SCORING PROPERTY: {entry}")
+    old, new = base.get("retirements", []), current.get("retirements", [])
+    if not isinstance(new, list) or new[:len(old)] != old:
+        return ["existing property retirements cannot be edited, removed or reordered"]
+    for entry in new[len(old):]:
+        notes.append(f"RETIRED SCORING PROPERTIES: {entry}")
     return []
 
 

@@ -2,6 +2,7 @@
 name: Dispersion-free
 aliases: [has no dispersion point, without a dispersion point]
 role: secondary
+counted: false
 lean: ¬ TopologyByExample.HasDispersionPoint X
 lean_invariant: TopologyByExample.Homeomorph.not_hasDispersionPoint_iff
 forms:

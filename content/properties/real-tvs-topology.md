@@ -2,6 +2,7 @@
 name: Has a real TVS topology
 aliases: [real topological vector space]
 role: secondary
+counted: false
 cross_ids:
   pi-base: P000238
 lean: TopologyByExample.RealVectorTopologySpace X

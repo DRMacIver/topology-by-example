@@ -2,6 +2,7 @@
 name: Toronto
 aliases: []
 role: secondary
+counted: false
 cross_ids:
   pi-base: P000219
 lean: TopologyByExample.TorontoSpace X

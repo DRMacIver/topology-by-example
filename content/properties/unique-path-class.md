@@ -2,6 +2,7 @@
 name: Unique path class
 aliases: [Simply connected or empty]
 role: secondary
+counted: false
 cross_ids:
   pi-base: P000200
 lean: IsEmpty X ∨ SimplyConnectedSpace X

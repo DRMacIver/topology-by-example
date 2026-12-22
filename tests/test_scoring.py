@@ -121,7 +121,7 @@ def test_admission_and_spillover_end_to_end(tmp_path):
         roster.write_text(yaml.safe_dump(dict(initial=list("abc"), admissions=list(entries))))
         c = load_content(tmp_path)
         assert not c.problems
-        tracked, admit = scoring.scoring_properties(c, history, roster)
+        tracked, admit, _ = scoring.scoring_properties(c, history, roster)
         return scoring.capture_bounds_snapshot(
             c, snapshot_id=name, date="2026-12-18", commit="x", label=name,
             previous=history[-1] if history else None, tracked=tracked, admit=admit, include_studies=False,
@@ -164,7 +164,7 @@ def test_admission_and_spillover_end_to_end(tmp_path):
     path = tmp_path / "snapshots.yaml"
     save_bounds_history(history, path)
     assert load_bounds_history(path) == history
-    assert scoring.scoring_properties(load_content(tmp_path), history, roster) == (tuple("abcd"), ())
+    assert scoring.scoring_properties(load_content(tmp_path), history, roster) == (tuple("abcd"), (), ())
     # A snapshot taken before proving the definition cannot be used for admission.
     invalid = replace(defined, all_props=pending.all_props)
     with pytest.raises(ValueError, match="profile count"):
@@ -192,7 +192,7 @@ def test_uncounted_property_stays_in_the_theory(tmp_path):
     assert not c.problems
     roster = tmp_path / "roster.yaml"
     roster.write_text(yaml.safe_dump(dict(initial=["a", "b"], admissions=[])))
-    tracked, admit = scoring.scoring_properties(c, [], roster)
+    tracked, admit, _ = scoring.scoring_properties(c, [], roster)
     snap = scoring.capture_bounds_snapshot(
         c, snapshot_id="s", date="2026-12-22", commit="x", label="s", tracked=tracked, admit=admit,
         include_studies=False,
@@ -202,6 +202,66 @@ def test_uncounted_property_stays_in_the_theory(tmp_path):
     roster.write_text(yaml.safe_dump(dict(initial=["a", "b", "c"], admissions=[])))
     with pytest.raises(ValueError, match="counted: false"):
         scoring.scoring_properties(c, [], roster)
+
+
+def test_retirement_neither_pays_nor_costs(tmp_path):
+    """A retirement measures one theory on both sets, so only real progress moves the score."""
+    (tmp_path / "properties").mkdir()
+    (tmp_path / "theorems").mkdir()
+    roster = tmp_path / "roster.yaml"
+
+    def prop(pid, **extra):
+        forms = dict(adjective=pid, predicate=pid, negation=pid, plural=pid, plural_negation=pid)
+        meta = dict(name=pid, lean=f"{pid.upper()} X", forms=forms, **extra)
+        (tmp_path / "properties" / f"{pid}.md").write_text("---\n" + yaml.safe_dump(meta) + "---\n")
+
+    def roster_of(*retirements):
+        entry = [dict(properties=list(retirements), review="Names a class.")] if retirements else []
+        roster.write_text(yaml.safe_dump(dict(initial=list("abcd"), admissions=[], retirements=entry)))
+
+    def capture(name, history):
+        c = load_content(tmp_path)
+        tracked, admit, retire = scoring.scoring_properties(c, history, roster)
+        return scoring.capture_bounds_snapshot(
+            c, snapshot_id=name, date="2026-12-22", commit="x", label=name, include_studies=False,
+            previous=history[-1] if history else None, tracked=tracked, admit=admit, retire=retire,
+        )
+
+    for pid in "abcd":
+        prop(pid)
+    roster_of()
+    start = capture("start", [])
+    roster_of("c", "d")
+    with pytest.raises(ValueError, match="need 'counted: false'"):
+        capture("still-counted", [start])
+    for pid in "cd":
+        prop(pid, role="secondary", counted=False)
+    retired = capture("retired", [start])
+    assert retired.retired == ("c", "d") and retired.before_admission.u_zfc == 16
+    assert (retired.scoring_bounds.n_props, retired.scoring_bounds.u_zfc) == (2, 4)
+    assert score_award_interval([start, retired], "start", "retired").points == 0
+
+    # Progress made in the same step is paid on the old set: a -> c -> b leaves 8 of 16.
+    for a, b in ("ac", "cb"):
+        meta = dict(name=a+b, kind="implication", hypotheses=[a], conclusion=b, status="lean", lean="test")
+        (tmp_path / "theorems" / f"{a}{b}.md").write_text("---\n" + yaml.safe_dump(meta) + "---\n")
+    both = capture("both", [start])
+    assert score_award_interval([start, both], "start", "both").points == 3000
+    # Later progress is paid on the smaller set, where it leaves 3 of 4.
+    later = capture("later", [start, retired])
+    history = [start, retired, later]
+    assert score_award_interval(history, "retired", "later").points == math.floor(3000 * math.log2(4 / 3))
+    path = tmp_path / "snapshots.yaml"
+    save_bounds_history(history, path)
+    assert load_bounds_history(path) == history
+    c = load_content(tmp_path)
+    assert scoring.scoring_properties(c, history, roster) == (("a", "b"), (), ())
+    with pytest.raises(ValueError, match="retirements disagree"):
+        scoring.scoring_properties(c, [start, replace(retired, retired=("d", "c"))], roster)
+    with pytest.raises(ValueError, match="profile count"):
+        scoring.scoring_properties(c, [start, replace(retired, before_admission=replace(
+            retired.before_admission, u_zfc=17))], roster)
+    assert scoring.property_pads([2, 4, 3, 3, 5]) == [4, 2, 2, 2, 0]
 
 
 def test_bounty_and_row_award_validation_and_unified_leaderboard(tmp_path: Path):

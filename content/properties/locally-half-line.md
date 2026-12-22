@@ -1,6 +1,7 @@
 ---
 name: Locally a Euclidean half-line
 role: secondary
+counted: false
 cross_ids:
   pi-base: P000241
 lean: "TopologyByExample.LocalModels.Charts X (Set.Ici (0 : ℝ))"

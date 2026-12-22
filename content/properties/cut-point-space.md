@@ -2,6 +2,7 @@
 name: Cut-point space
 aliases: [cut point space]
 role: secondary
+counted: false
 cross_ids:
   pi-base: P000205
 lean: TopologyByExample.CutPointSpace X

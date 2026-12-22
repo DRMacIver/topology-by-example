@@ -2,6 +2,7 @@
 name: Cardinality less than $\mathfrak{c}$
 aliases: []
 role: main
+counted: false
 cross_ids:
   steen-seebach: cardinality-less-than-c
   pi-base: P000058

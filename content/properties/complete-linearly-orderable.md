@@ -2,6 +2,7 @@
 name: Completely linearly orderable
 aliases: [order topology of a complete linear order]
 role: secondary
+counted: false
 lean: "∃ o : CompleteLinearOrder X, @OrderTopology X inferInstance o.toLinearOrder.toPartialOrder.toPreorder"
 lean_invariant: TopologyByExample.Homeomorph.completeLinearlyOrderable_iff
 forms:

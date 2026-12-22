@@ -35,7 +35,8 @@ This module implements the combinatorial bounds-and-scoring infrastructure for
    The public bounds cover every counted property. Awards track the reviewed set in
    data/bounds-history/properties.yaml. An admission measures the same theory
    on both sets. Progress on the old set earns credit, and the new measurement
-   starts the next comparison. Dates never affect the score.
+   starts the next comparison. Retiring properties works the same way, so
+   dropping them neither pays nor costs anything. Dates never affect the score.
 
 3. **Curated Obstruction Bounties (`data/bounties/<ID>.yaml`)** and
    **Row-Resolution Awards (`data/row-awards/<ID>.yaml`)**:
@@ -400,7 +401,9 @@ class BoundsSnapshot:
     pending: tuple[str, ...] = ()
     scored: ScopeBounds | None = None
     admitted: tuple[str, ...] = ()
+    # Measured on the set in force before this snapshot's admissions and retirements.
     before_admission: ScopeBounds | None = None
+    retired: tuple[str, ...] = ()
     # Only the named historical expansions predating reviewed admission.
     legacy_change: bool = False
 
@@ -431,6 +434,8 @@ class BoundsSnapshot:
             out["scored"] = self.scored.to_dict()
         if self.admitted:
             out["admitted"] = list(self.admitted)
+        if self.retired:
+            out["retired"] = list(self.retired)
         if self.before_admission is not None:
             out["before_admission"] = self.before_admission.to_dict()
         if self.studies:
@@ -456,6 +461,7 @@ class BoundsSnapshot:
             pending=_property_ids(raw.get("pending", []), "pending"),
             scored=ScopeBounds.from_dict(raw["scored"]) if raw.get("scored") else None,
             admitted=_property_ids(raw.get("admitted", []), "admitted"),
+            retired=_property_ids(raw.get("retired", []), "retired"),
             before_admission=(
                 ScopeBounds.from_dict(raw["before_admission"]) if raw.get("before_admission") else None
             ),
@@ -473,16 +479,16 @@ def _property_ids(raw: Any, field: str) -> tuple[str, ...]:
 
 def scoring_properties(
     c: Content, history: Sequence[BoundsSnapshot], path: Path = DEFAULT_PROPERTIES_REL,
-) -> tuple[tuple[str, ...], tuple[str, ...]]:
-    """Return the last scoring set and the reviewed additions due at the next capture.
+) -> tuple[tuple[str, ...], tuple[str, ...], tuple[str, ...]]:
+    """Return the last scoring set, and the reviewed additions and retirements due at the next capture.
 
-    Check the ordered admission log against the snapshot sequence. Completeness of
+    Check the ordered admission and retirement logs against the snapshot sequence. Completeness of
     the defining relationships is a review decision. Every cited implication must
     actually connect the property to the reviewed set in the unconditional theory.
     """
     raw = safe_load_yaml(path.read_text(encoding="utf-8"))
-    if not isinstance(raw, dict) or set(raw) != {"initial", "admissions"}:
-        raise ValueError(f"{path}: expected initial and admissions")
+    if not isinstance(raw, dict) or set(raw) - {"retirements"} != {"initial", "admissions"}:
+        raise ValueError(f"{path}: expected initial, admissions and optional retirements")
     initial = _property_ids(raw["initial"], "initial")
     entries = raw["admissions"]
     if not initial or not isinstance(entries, list) or not all(isinstance(e, dict) for e in entries):
@@ -493,8 +499,13 @@ def scoring_properties(
         raise ValueError("cannot readmit an initial scoring property")
     if missing := approved.difference(c.properties):
         raise ValueError(f"missing scoring properties: {sorted(missing)}")
-    if uncounted := approved.difference(c.counted_properties):
-        raise ValueError(f"scoring properties marked 'counted: false': {sorted(uncounted)}")
+    retirements = _retired_ids(raw.get("retirements", []))
+    if unknown := set(retirements).difference(approved):
+        raise ValueError(f"only scoring properties can be retired: {sorted(unknown)}")
+    if uncounted := approved.difference(retirements, c.counted_properties):
+        raise ValueError(f"scoring properties marked 'counted: false' but not retired: {sorted(uncounted)}")
+    if counted := set(retirements).intersection(c.counted_properties):
+        raise ValueError(f"retired properties need 'counted: false': {sorted(counted)}")
     variables = {pid: i for i, pid in enumerate(initial, 1)}
     for pid, entry in zip(additions, entries):
         review = entry.get("review")
@@ -527,7 +538,7 @@ def scoring_properties(
         variables[pid] = len(variables) + 1
 
     active = set(initial)
-    count = 0
+    count = dropped = 0
     # Reconstructed history may contain older expansions without projections.
     # They must precede the first measurement of the immutable initial set.
     start = 0
@@ -542,24 +553,48 @@ def scoring_properties(
     for i, snap in enumerate(history[start:]):
         if snap.admitted != additions[count:count + len(snap.admitted)]:
             raise ValueError(f"{snap.id}: admissions disagree with {path}")
+        if snap.retired != retirements[dropped:dropped + len(snap.retired)]:
+            raise ValueError(f"{snap.id}: retirements disagree with {path}")
         if snap.before_admission:
             # A defined coordinate adds no choices for any old assignment.
             # Compare raw ZFC counts before any heuristic reductions.
             new_entries = entries[count:count + len(snap.admitted)]
             splits = sum(not e["defined"] for e in new_entries)
             old = snap.before_admission.u_zfc
-            if not old <= snap.scoring_bounds.u_zfc <= old * 2**splits:
-                raise ValueError(f"{snap.id}: profile count inconsistent with admission")
+            # Forgetting a coordinate merges at most two assignments.
+            new = snap.scoring_bounds.u_zfc
+            if not old <= new * 2**len(snap.retired) or not new <= old * 2**splits:
+                raise ValueError(f"{snap.id}: profile count inconsistent with admission or retirement")
         count += len(snap.admitted)
+        dropped += len(snap.retired)
         active.update(snap.admitted)
+        if not active.issuperset(snap.retired):
+            raise ValueError(f"{snap.id}: retires a property that was not yet admitted")
+        active.difference_update(snap.retired)
         if (snap.all_props is None or snap.scoring_bounds.n_props != len(active)
                 or active.intersection(snap.pending)
                 or snap.all_props.n_props != len(active) + len(snap.pending)
                 or bool(snap.pending) != (snap.scored is not None)):
             raise ValueError(f"{snap.id}: inconsistent scoring property set or missing projection")
-        if not i and (snap.admitted or snap.before_admission):
-            raise ValueError("initial snapshot cannot admit properties")
-    return tuple(sorted(active)), additions[count:]
+        if not i and (snap.admitted or snap.retired or snap.before_admission):
+            raise ValueError("initial snapshot cannot admit or retire properties")
+    admit, retire = additions[count:], retirements[dropped:]
+    if early := set(retire).difference(active, admit):
+        raise ValueError(f"retired before admission: {sorted(early)}")
+    return tuple(sorted(active)), admit, retire
+
+
+def _retired_ids(raw: Any) -> tuple[str, ...]:
+    """The retired properties in log order; each entry retires a group for one stated reason."""
+    if not isinstance(raw, list):
+        raise ValueError("retirements must be a list")
+    for entry in raw:
+        if not isinstance(entry, dict) or set(entry) != {"properties", "review"} or not entry["properties"]:
+            raise ValueError("each retirement needs properties and a review")
+        if not isinstance(entry["review"], str) or not entry["review"].strip():
+            raise ValueError("a retirement requires a review")
+    ids = [pid for entry in raw for pid in _property_ids(entry["properties"], "retirements")]
+    return _property_ids(ids, "retirements")
 
 
 def load_bounds_history(path: Path | str) -> list[BoundsSnapshot]:
@@ -610,6 +645,7 @@ def capture_bounds_snapshot(
     previous: BoundsSnapshot | None = None,
     tracked: Sequence[str] | None = None,
     admit: Sequence[str] = (),
+    retire: Sequence[str] = (),
 ) -> BoundsSnapshot:
     """Compute a live, Lean-verified bounds snapshot directly from ``content/``.
 
@@ -621,15 +657,17 @@ def capture_bounds_snapshot(
     # Uncounted properties stay in the theory and are projected away from every count.
     all_ids = tuple(sorted(c.counted_properties))
     old = tuple(sorted(tracked)) if tracked is not None else all_ids
-    active = tuple(sorted((*old, *admit)))
+    if not set(retire) <= {*old, *admit}:
+        raise ValueError("only scoring properties can be retired")
+    active = tuple(sorted(p for p in (*old, *admit) if p not in set(retire)))
     pending = tuple(sorted(set(all_ids).difference(active)))
     if len(set(active)) != len(active) or not set(active) <= set(all_ids):
         raise ValueError("expected distinct known scoring properties")
     if include_all and previous and previous.scoring_bounds.n_props != len(old):
         raise ValueError("tracked properties must match the preceding scoring set")
-    if admit and previous is None:
-        raise ValueError("admission requires a preceding snapshot")
-    if not include_all and (pending or admit):
+    if (admit or retire) and previous is None:
+        raise ValueError("a change of scoring set requires a preceding snapshot")
+    if not include_all and (pending or admit or retire):
         raise ValueError("scoring projections require an all-property snapshot")
 
     from .profile_clauses import irredundant_prefix
@@ -691,7 +729,7 @@ def capture_bounds_snapshot(
         all_bounds = scored = before = None
         if include_all:
             prior = previous.scoring_bounds if previous else None
-            if admit:
+            if admit or retire:
                 before = measure(old, prior=prior)
             if pending:
                 scored = measure(active, prior=before or prior)
@@ -813,6 +851,7 @@ def capture_bounds_snapshot(
         pending=pending,
         scored=scored,
         admitted=tuple(admit),
+        retired=tuple(retire),
         before_admission=before,
         studies=studies,
         notes=notes,
@@ -883,12 +922,12 @@ def _previous_projection(previous: BoundsSnapshot, head: BoundsSnapshot) -> Scop
     """Head theory on the scoring set in force immediately before this step."""
     old = previous.scoring_bounds
     new = head.scoring_bounds
-    if (head.legacy_change or new.n_props != old.n_props + len(head.admitted)
-            or bool(head.admitted) != (head.before_admission is not None)
+    if (head.legacy_change or new.n_props != old.n_props + len(head.admitted) - len(head.retired)
+            or bool(head.admitted or head.retired) != (head.before_admission is not None)
             or (head.before_admission and head.before_admission.n_props != old.n_props)):
         raise ValueError(
             f"snapshot {head.id!r} changes the tracked property set without a matching "
-            "admission and projection onto the previous set"
+            "admission or retirement and projection onto the previous set"
         )
     return head.before_admission or new
 
@@ -904,9 +943,10 @@ def score_award_interval(
 ) -> ScoreDeltaReport:
     """Sum improvements to the record, rounding once for the whole interval.
 
-    An admission has two simultaneous measurements. Pay the improvement on the
-    previous set. Transfer any shortfall from the record to the expanded set so
-    that restoring lost progress cannot pay again, even across an admission.
+    An admission or retirement has two simultaneous measurements. Pay the
+    improvement on the previous set. Transfer any shortfall from the record to
+    the new set so that restoring lost progress cannot pay again, even across
+    a change of set.
     """
     order = {s.id: i for i, s in enumerate(history)}
     if len(order) != len(history):
@@ -954,7 +994,7 @@ def score_award_interval(
             gains.append(max(0.0, best - measured))
             additions.extend(snap.admitted)
         best = min(best, measured)
-        if snap.admitted:
+        if snap.before_admission is not None:
             best = max(0.0, snap.scoring_bounds.remaining_bits - (measured - best))
     return ScoreDeltaReport(
         date, points_per_bit, base_best, history[hi].scoring_bounds.remaining_bits,
@@ -1932,6 +1972,17 @@ def _nice_ticks(y_min: float, y_max: float, target_ticks: int = 6) -> tuple[floa
     return lo, hi, ticks
 
 
+def property_pads(counts: Sequence[int]) -> list[int]:
+    """Bits to add to each snapshot's upper bound for the properties counted only later.
+
+    Retired properties add nothing, so the chart steps down where they stop counting.
+    """
+    pads = [0] * len(counts)
+    for i in range(len(counts) - 2, -1, -1):
+        pads[i] = pads[i + 1] + max(0, counts[i + 1] - counts[i])
+    return pads
+
+
 def render_bounds_svg(
     points: Sequence[tuple[str, str, ScopeBounds]],
     *,
@@ -1958,8 +2009,7 @@ def render_bounds_svg(
     # the current property space: adding a property without theorems leaves the
     # upper bound flat, while theorems and forcing results push it monotonically
     # downward.
-    target_n_props = max(b.n_props for _, _, b in points)
-    pads = [max(0, target_n_props - b.n_props) for _, _, b in points]
+    pads = property_pads([b.n_props for _, _, b in points])
 
     u_zfc_vals = [b.log2_u_zfc + pad for (_, _, b), pad in zip(points, pads)]
     u_eff_vals = [b.log2_u_zfc_eff + pad for (_, _, b), pad in zip(points, pads)]
@@ -2097,11 +2147,11 @@ def render_bounds_svg(
         pad = pads[i]
         if pad > 0:
             u_tip = (
-                f"{esc_tip}: {u_eff_vals[i]:.2f}b in {target_n_props}p space "
+                f"{esc_tip}: {u_eff_vals[i]:.2f}b in {sb.n_props + pad}p space "
                 f"({sb.log2_u_zfc_eff:.2f}b on {sb.n_props}p + {pad} untracked)"
             )
             uc_tip = (
-                f"{esc_tip}: {u_cons_vals[i]:.2f}b consistent in {target_n_props}p space "
+                f"{esc_tip}: {u_cons_vals[i]:.2f}b consistent in {sb.n_props + pad}p space "
                 f"({sb.log2_u_cons_eff:.2f}b on {sb.n_props}p + {pad} untracked)"
             )
         else:
