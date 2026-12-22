@@ -5566,6 +5566,7 @@ public import TopologyByExample.Theorems.SpecializationPairs
 public import TopologyByExample.Theorems.SplitHomeomorphisms
 public import TopologyByExample.Theorems.SpreadDensity
 public import TopologyByExample.Theorems.SpreadDimension
+public import TopologyByExample.Theorems.SpreadPiecesPFA
 public import TopologyByExample.Theorems.SquareCompactOpen
 public import TopologyByExample.Theorems.SquareSequence.FanTightness
 public import TopologyByExample.Theorems.StarCountableCovers
