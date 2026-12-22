@@ -65,15 +65,13 @@ def marked_balanced(c, th, decisions):
     def bit(p):
         return 1 << (th.var[p] - 1)
 
-    t0, ab, con, hf, cc, coh, closed, lipc, d, stab, art, finite = map(
+    t0, ab, con, hf, closed, lipc, d, stab, art, finite = map(
         bit,
         (
             "t0",
             ABELIAN,
             "connected",
             HFPP,
-            "countably-compact",
-            "coherent",
             CLOSED,
             LIPC,
             D,
@@ -96,7 +94,7 @@ def marked_balanced(c, th, decisions):
             if k & con:
                 store(rows, (1, k & m["size"], h), k)
             store(cols, (1, k & m["size"], h), k)
-        if k & (ab | cc | coh | hf) == ab | cc | coh:
+        if k & (ab | hf) == ab:
             if k & t0:
                 store(cols, (0, k & m["size"], h), k)
             elif k & con:

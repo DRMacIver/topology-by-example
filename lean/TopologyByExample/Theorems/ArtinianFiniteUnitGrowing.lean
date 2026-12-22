@@ -33,7 +33,9 @@ universe u
 variable {X : Type u} [TopologicalSpace X] [Infinite X]
 
 omit [TopologicalSpace X] in
-private theorem growing_sizes {S : X → Prop} (hf : {x | S x}.Finite) :
+/-- On an infinite set, prescribe the finite set of singleton fibres and
+attain every larger finite size on its complement. -/
+theorem growing_sizes {S : X → Prop} (hf : {x | S x}.Finite) :
     ∃ m : X → Cardinal.{u}, (∀ x, 0 < m x) ∧ (∀ x, m x < ℵ₀) ∧ (∀ x, m x = 1 ↔ S x) ∧
       ∀ n : ℕ, ∃ x, m x = ((n + 2 : ℕ) : Cardinal) := by
   classical
