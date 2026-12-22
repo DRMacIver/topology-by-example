@@ -916,3 +916,193 @@ fn rules_for_closed_maps_derive_closedness_from_compactness() {
         verify_result_lean(&result, &query);
     }
 }
+
+/// `embeds` and `surjects` are existential, so qualifiers asserted by separate relations on one
+/// pair may hold of different maps and must not be combined.
+#[test]
+fn separate_relations_are_not_assumed_to_share_a_map() {
+    let engine = load_engine();
+    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
+
+    // Satisfied by a one-point space and an infinite particular-point space: the particular point
+    // is dense, every other point is closed, and the target is not compact.
+    let query = "exists(x, exists(y, closed_embeds(x, y) & dense_embeds(x, y) & compact(x) & ~compact(y)))";
+    let result = engine.run(query, budget, false).unwrap();
+    assert!(!matches!(result, QueryResult::No { .. }), "{query}\n{result:?}");
+
+    for query in [
+        "forall(x, forall(y, (closed_embeds(x, y) & dense_embeds(x, y)) -> embeds(closed dense, x, y)))",
+        "forall(x, forall(y, (open_surjects(x, y) & closed_surjects(x, y)) -> surjects(open closed, x, y)))",
+    ] {
+        let result = engine.run(query, budget, false).unwrap();
+        assert!(!matches!(result, QueryResult::Yes { .. }), "{query}\n{result:?}");
+    }
+}
+
+/// Qualifiers of one map still combine, including those gained by an upgrade that applies to every
+/// map (compact source and Hausdorff target), and separate maps can each contribute a transfer.
+#[test]
+fn qualifiers_of_one_map_still_combine() {
+    let engine = load_engine();
+    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
+    for query in [
+        "exists(x, exists(y, embeds(closed dense, x, y) & compact(x) & ~compact(y)))",
+        "exists(x, exists(y, dense_embeds(x, y) & compact(x) & t2(y) & ~compact(y)))",
+        "exists(x, exists(y, closed_embeds(x, y) & open_embeds(x, y) & compact(y) & ~compact(x)))",
+    ] {
+        let result = engine.run(query, budget, false).unwrap();
+        assert!(matches!(result, QueryResult::No { .. }), "{query}\n{result:?}");
+    }
+    let query = "forall(x, forall(y, (open_surjects(x, y) & compact(x) & t2(y)) -> surjects(open closed, x, y)))";
+    let result = engine.run(query, budget, false).unwrap();
+    assert!(matches!(result, QueryResult::Yes { .. }), "{query}\n{result:?}");
+}
+
+/// Connected fibres compose only when the first map is open or closed, and compact connected
+/// fibres only when it is closed. The two-point discrete space maps bijectively onto the two-point
+/// indiscrete space, which maps to a point: both maps are cell-like, but the composite is not even
+/// monotone.
+#[test]
+fn connected_fibres_compose_only_over_open_or_closed_maps() {
+    let engine = load_engine();
+    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
+    let compose = |first: &str, second: &str, composite: &str| {
+        let query = format!(
+            "forall(x, forall(y, forall(z, (surjects({first}, x, y) & surjects({second}, y, z)) -> surjects({composite}, x, z))))"
+        );
+        let result = engine.run(&query, budget, false).unwrap();
+        (matches!(result, QueryResult::Yes { .. }), format!("{query}\n{result:?}"))
+    };
+    for (first, second, composite) in [
+        ("monotone", "monotone", "monotone"),
+        ("cell-like", "cell-like", "monotone"),
+        ("cell-like", "cell-like", "cell-like"),
+        ("open cell-like", "cell-like", "cell-like"),
+        ("monotone", "closed monotone", "monotone"),
+    ] {
+        let (yes, detail) = compose(first, second, composite);
+        assert!(!yes, "{detail}");
+    }
+    for (first, second, composite) in [
+        ("open monotone", "monotone", "monotone"),
+        ("closed monotone", "monotone", "monotone"),
+        ("closed cell-like", "cell-like", "cell-like"),
+        ("light", "light", "light"),
+        ("proper", "proper", "proper"),
+    ] {
+        let (yes, detail) = compose(first, second, composite);
+        assert!(yes, "{detail}");
+    }
+}
+
+/// Two indiscrete points mapped to one point have a finite fibre that is not totally disconnected.
+#[test]
+fn finite_fibres_are_not_assumed_totally_disconnected() {
+    let engine = load_engine();
+    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
+    for query in [
+        "forall(x, forall(y, finite_to_one_surjects(x, y) -> light_surjects(x, y)))",
+        "exists(x, exists(y, finite_to_one_surjects(x, y) & ~light_surjects(x, y)))",
+        "forall(x, forall(y, forall(z, (surjects(finite-to-one, x, y) & surjects(light, y, z)) -> surjects(light, x, z))))",
+        // True, since a finite T₁ fibre is discrete, but the engine has no rule for it.
+        "forall(x, forall(y, (t1(x) & finite_to_one_surjects(x, y)) -> light_surjects(x, y)))",
+    ] {
+        let result = engine.run(query, budget, false).unwrap();
+        assert!(matches!(result, QueryResult::Unknown { .. }), "{query}\n{result:?}");
+    }
+}
+
+/// Following a map by a homeomorphism does not change its fibres.
+#[test]
+fn fibre_qualifiers_survive_a_homeomorphism() {
+    let engine = load_engine();
+    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
+    for quals in ["monotone", "cell-like", "light", "finite-to-one"] {
+        for guard in [
+            format!("surjects({quals}, x, y) & homeo(y, z)"),
+            format!("homeo(x, y) & surjects({quals}, y, z)"),
+        ] {
+            let query = format!("forall(x, forall(y, forall(z, ({guard}) -> surjects({quals}, x, z))))");
+            let result = engine.run(&query, budget, false).unwrap();
+            assert!(matches!(result, QueryResult::Yes { .. }), "{query}\n{result:?}");
+        }
+    }
+}
+
+/// The compact-to-Hausdorff upgrade strengthens each map separately and keeps its other qualifiers.
+#[test]
+fn upgraded_maps_keep_their_own_qualifiers() {
+    let engine = load_engine();
+    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
+    let yes = |guard: &str, goal: &str| {
+        let query = format!("forall(x, forall(y, ({guard} & compact(x) & t2(y)) -> {goal}))");
+        let result = engine.run(&query, budget, false).unwrap();
+        (matches!(result, QueryResult::Yes { .. }), format!("{query}\n{result:?}"))
+    };
+    let (ok, detail) = yes("open_surjects(x, y) & surjects(light, x, y)", "surjects(open closed, x, y)");
+    assert!(ok, "{detail}");
+    let (ok, detail) = yes("open_surjects(x, y) & surjects(light, x, y)", "surjects(open light, x, y)");
+    assert!(!ok, "{detail}");
+    let (ok, detail) = yes("open_embeds(x, y) & embeds(x, y)", "embeds(clopen, x, y)");
+    assert!(ok, "{detail}");
+    let query = "exists(x, exists(y, compact(x) & t2(y) & open_embeds(x, y) & embeds(dense, x, y) & sequential(y) & ~sequential(x)))";
+    let result = engine.run(query, budget, false).unwrap();
+    assert!(matches!(result, QueryResult::No { .. }), "{query}\n{result:?}");
+}
+
+/// The compact-to-Hausdorff upgrade can apply to a composite but to neither map. The rule is then
+/// preceded by a step that builds the composite from the maps that the query gives.
+#[test]
+fn composites_are_built_from_the_given_maps() {
+    let engine = load_engine();
+    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
+    for body in [
+        "compact(x) & t2(z) & surjects(x, y) & surjects(y, z) & tightness(z) > tightness(x)",
+        "compact(x) & t2(z) & embeds(x, y) & embeds(y, z) & sequential(z) & ~sequential(x)",
+    ] {
+        let query = format!("exists(x, exists(y, exists(z, {body})))");
+        let result = engine.run(&query, budget, false).unwrap();
+        let QueryResult::No { proof, .. } = &result else {
+            panic!("Expected a refutation of {query}\n{result:?}");
+        };
+        assert!(proof.lean.contains("have _comp"), "{}", proof.lean);
+        verify_lean(&proof.lean, &query);
+    }
+    // Given maps are used before composites, whatever the hash order.
+    let query = "exists(x, exists(y, exists(z, surjects(x, y) & surjects(y, z) & density(z) > density(x))))";
+    let proofs: std::collections::HashSet<String> = (0..20)
+        .map(|_| match engine.run(query, budget, false).unwrap() {
+            QueryResult::No { proof, .. } => proof.lean,
+            other => panic!("Expected a refutation of {query}\n{other:?}"),
+        })
+        .collect();
+    assert_eq!(proofs.len(), 1, "{proofs:?}");
+    let proof = proofs.iter().next().unwrap();
+    assert!(!proof.contains("have _comp"), "{proof}");
+    verify_lean(proof, query);
+}
+
+/// Relations that follow from several given maps, or from an upgrade of one, are proved from the
+/// matching hypotheses.
+#[test]
+fn relations_derived_from_given_maps_compile() {
+    let engine = load_engine();
+    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
+    for (guard, goal) in [
+        ("open_surjects(x, y) & open_surjects(y, z)", "open_surjects(x, z)"),
+        ("closed_surjects(x, y) & perfect_surjects(y, z)", "closed_surjects(x, z)"),
+        ("quotient(x, y) & open_surjects(y, z)", "quotient(x, z)"),
+        ("embeds(dense, x, y) & embeds(dense, y, z)", "embeds(dense, x, z)"),
+        ("closed_embeds(x, y) & embeds(clopen, y, z)", "closed_embeds(x, z)"),
+        ("surjects(x, y) & surjects(y, z) & compact(x) & t2(z)", "closed_surjects(x, z)"),
+        ("embeds(x, y) & embeds(y, z) & compact(x) & t2(z)", "closed_embeds(x, z)"),
+        ("open_surjects(x, y) & compact(x) & t2(y)", "surjects(open closed, x, y)"),
+        ("open_embeds(x, y) & compact(x) & t2(y)", "embeds(clopen, x, y)"),
+        ("open_surjects(x, y) & light_surjects(x, y)", "light_surjects(x, y)"),
+    ] {
+        let query = format!("forall(x, forall(y, forall(z, ({guard}) -> {goal})))");
+        let result = engine.run(&query, budget, false).unwrap();
+        assert!(matches!(result, QueryResult::Yes { .. }), "{query}\n{result:?}");
+        verify_result_lean(&result, &query);
+    }
+}
