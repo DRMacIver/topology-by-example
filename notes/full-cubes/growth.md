@@ -5,8 +5,8 @@ There are [twenty choices of coordinates](#the-h-space-extension-to-34)
 at this dimension, the maximum for the indexed constructions.
 The global interval over the 312 properties is **34 through 42**.
 The [marked sums on 102 properties](#counting-separately-by-the-h-space-property)
-give at least **267,525,722,456** distinct profiles on a fixed projection.
-Allowing the projection to vary gives at least **371,523,880,024**.
+give at least **268,678,153,720** distinct profiles on a fixed projection.
+Allowing the projection to vary gives at least **372,665,012,104**.
 
 The [long ray with two wings](ray31.json) gives an earlier full 31-cube.
 The [window cone](window30.json), [two joined cones](twin30.json) and
@@ -2810,6 +2810,57 @@ All twenty extensions remain open, so the best cube still has dimension 34.
 uv run pytest -n 0 tests/test_full_cubes.py -k chain_extensions
 ```
 
+### Products with a rigid Higman order
+
+Let $F$ be the [84-point order](../../content/spaces/acyclic-higman-order/index.md)
+with Higman's group as its fundamental group. It is path connected, and it is
+[rigid](../../content/spaces/acyclic-higman-order/rigid.md) since its points
+start different numbers of three-step walks in the comparability relation.
+The fundamental group of a path connected H-space is abelian, so $F$ admits
+no H-space structure. Neither does $F\times Y$ for any nonempty $Y$, since
+an H-space structure on a product [passes to the factors](../../content/theorems/product-h-space.md).
+
+Suppose that $Y$ is also $T_1$. Every continuous map $F\to Y$ is constant.
+Hence every homeomorphism of $F\times Y$ has the form $(x,y)\mapsto(x,g(y))$
+for a [homeomorphism $g$ of $Y$](../../content/theorems/product-rigid-alexandrov.md).
+In particular the homeomorphism group of $F\times Y$ is torsion exactly when
+that of $Y$ is. Each of the nine properties below fails in $F\times Y$ if it
+fails in $Y$. The cardinality bound passes to subspaces, while
+[density](../../content/theorems/product-density-at-most-c-second-factor.md) and
+[weak Lindelöfness](../../content/theorems/weakly-lindelof-product-factors.md)
+pass to $Y$ by projection. The compact-open condition passes to $Y$ by
+[embedding its homeomorphism group](../../content/theorems/product-compact-open-homeo-group-second-factor.md).
+The other five properties pass to closed subspaces, and a closed point of $F$
+gives a closed copy of $Y$ in the product.
+
+| Factor $Y$ | Properties failing in $F\times Y$ |
+| --- | --- |
+| [Nonseparable rigid CW complex](../../content/spaces/nonseparable-rigid-cw-complex/index.md) | Cardinality at most $2^{\mathfrak c}$, density at most $\mathfrak c$, weakly Lindelöf, countable extent |
+| [Hausdorff torsion space](../../content/spaces/t2-torsion-non-compact-open-space/index.md) | Compact-open topological homeomorphism group |
+| [Rigid Dowker space](../../content/spaces/rigid-dowker/index.md) | Countably metacompact |
+| [Rigid rational sequence space](../../content/spaces/rigid-rational-sequence-space/index.md) | Meta-Lindelöf |
+| [Boolean incidence space](../../content/spaces/incidence-boolean/index.md) | Quasi-sober, well-filtered |
+
+These products fill all nine missing triples with a torsion homeomorphism
+group and no H-space structure.
+
+The $T_1$ condition can be weakened by changing the finite factor. If
+the classes of topologically indistinguishable points in a finite space have
+distinct sizes, its product with any $T_0$ space with a torsion
+homeomorphism group [again has a torsion homeomorphism group](../../content/theorems/product-distinct-class-sizes-torsion.md).
+The [pointed](../../content/spaces/pointed-higman-order/index.md) and
+[closed-point-free](../../content/spaces/odd-higman-order/index.md) versions
+of the [four-block order](../../content/spaces/higman-four-block-complex/index.md)
+are of this kind. Their fundamental groups are nonabelian, so they also have
+no H-space structure.
+
+Replaying from the empty cube at `5e9b8aeae` validates **737 of 768** triples
+and **7,220 of 9,444** quadruples. The 31 incomplete triples lack 33
+assignments, none of which requires the failure of an H-space structure.
+Of the other quadruples, 1,054 await a smaller face and 1,170 have passed
+the face check but still lack witnesses. The
+[search notes](frontier.md) list the remaining triple assignments.
+
 ### Counting the marked sums on 101 properties
 
 The [input list](covers/orbit101.json) specifies the closed square and
@@ -2914,6 +2965,14 @@ projection and **371,523,880,024** adaptively. The Rust adaptive
 heuristic gives **341,471,271,516** including switches. These are
 alternative bounds. No disjointness from the broader project count
 is assumed.
+
+The table describes the inputs before the 84-point Higman order was known to be
+[rigid](../../content/spaces/acyclic-higman-order/rigid.md). The additional
+signs at `5e9b8aeae` leave 284 terms on the negative side and 603 on the
+positive side. The fixed projection then gives 10,299,779,132 and
+56,869,759,298 before switches, for a total of **268,678,153,720**.
+Adaptive counting in C++ gives 15,872,013,990 and 77,294,239,036, for a total of
+**372,665,012,104**. With Rust the adaptive total is 342,618,231,612.
 
 The new quasi-sobriety rule also supplies a negative sign on the product
 of the countable Scott lattice with an indiscrete pair. Repeating the
@@ -3111,5 +3170,5 @@ also give Lindelöfness under strong paracompactness or under core compactness
 and para-Lindelöfness. Replacing para-Lindelöfness by meta-Lindelöfness
 requires a separate argument.
 
-This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
-The section on the chain extension was written by Claude (Anthropic's AI model) under the same direction.
+This note was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working under
+the direction of David R. MacIver.
