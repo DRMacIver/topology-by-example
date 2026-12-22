@@ -53,7 +53,7 @@ def _compiled_engines(tmp_path_factory):
             n_props=est_n_props,
             max_clause_words=default_cw,
             cache_dir=cache_dir,
-            opt_level="-O1",
+            opt_level="-O0",
         )
         if est_n_props > 0
         else None
@@ -89,7 +89,7 @@ def test_c_engine_export_compile_and_verify(tmp_path: Path, real_content, _compi
             n_props=int(meta["n_props"]),
             max_clause_words=int(meta["max_cw"]),
             cache_dir=tmp_path / "bin",
-            opt_level="-O1",
+            opt_level="-O0",
         )
     n_verified = fc.verify_engine(engine_path, data_path, meta)
     assert n_verified == len(meta["samples"])

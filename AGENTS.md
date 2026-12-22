@@ -192,6 +192,7 @@ staging/                   spaces and families being prepared, outside content/ 
 lean/                      the Lean library TopologyByExample on pinned Mathlib (lean/README.md);
                            lean/TopologyByExample/Wip/ is the holding directory for work in progress
 src/topology_by_example/   Python package: loaders, validation, deduction, content, slices, site, tools
+rust/                      Rust workspace (tbe-rows, tbe-rows-py): bitset row query engine & SAT projection
 tools/                     standalone scripts (uv run tools/<script>.py)
 tests/                     pytest: synthetic fixtures and data-integrity checks
 .github/workflows/         CI: checks.yml (tests, checks, Lean build and lint), pages.yml (the site),
@@ -209,6 +210,8 @@ uv run pytest                                          # unit tests + data-integ
 uv run pytest --no-test-cache                          # ... including the tests that passed with the same inputs before
 uv run pytest -m 'not integration'                     # broad synthetic development checks
 uv run python -m topology_by_example.content check     # validate content/, grid, slices, source differences
+uv run python -m topology_by_example.rows summary      # fast Rust-backed unresolved-row counts (with independence) across studies; see docs/rows-query-engine.md
+uv run python -m topology_by_example.rows marginals|pairs|group-by|splits|gaps|implications|pockets|check|axioms|neighbors|witness-targets|generators|project <study>  # slice & query unresolved rows
 uv run python -m topology_by_example.remaining <space-id>      # what remains for a space (--all: progress report)
 uv run python -m topology_by_example.catalogue          # check claims against the compiled library
 uv run python -m topology_by_example.study_replay       # compare SAT projections and replay recipes

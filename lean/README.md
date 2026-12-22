@@ -2057,6 +2057,28 @@ combines its first-order sentence and faithfulness proof with this model.
 The conditional topological application is `CompactHausdorff.Cohen.containsBetaNat`
 in `Theorems/Consolidated/GeneralLayer025.lean`.
 
+## Escape in the Cohen extension
+
+`Forcing/CohenEscape/Statement.lean` formulates escape for partial rules
+using finite positive observations. `Records` and `Support` bound the
+coordinates needed by a rule and by individual branch bits. `Gaps` uses
+`Forcing/Examples/CohenGaps` to put the family of functions in the extension.
+`Meeting`, `Witnesses` and `Density` handle definability, finite common
+extensions and escape at a stage. `Model` proves the joint result with
+cov(ℳ) > ℵ₁. `Syntax` supplies the closed sentence. `Bounding` derives
+𝔟 = ℵ₁ internally from singleton observations, and `Bridge` proves the
+implication to stationary escape for tables.
+
+`Forcing/Bridge/MeagreCovering` and `MeagreCoveringSyntax` relate the
+internal cover of Cantor space by nowhere dense trees to the usual
+covering number on Baire space and give its first-order expression.
+`Axioms/Independence/MeagreCovering` checks independence of cov(ℳ) = ℵ₁.
+`Axioms/Independence/CohenEscape` gives the joint certificate. Its
+`escapeIndependent` separates escape itself in two models with
+cov(ℳ) > ℵ₁. `Spaces/PoolRothberger` proves the two
+implications about a k-Rothberger example of compact cofinality ℵ₁.
+As in `Forcing/Bridge/Basic`, the consistency claims concern the hypotheses.
+
 ## The Stone–Čech remainder
 
 `Spaces/StoneCechRemainder.lean` defines the free-ultrafilter subspace of βℕ, proves its clopen classification and finite-difference inclusion criterion, compactness and separation properties, failure of ccc and extremal disconnectedness, absence of isolated points and nontrivial convergent sequences, exact cardinality, and a closed embedding of βℕ yielding failure of complete normality.
@@ -3369,5 +3391,11 @@ relates that to partitions of the unit interval into `ℵ₁` closed sets and to
 `Theorems/DeterminedClasses`, `Theorems/CountableRankOrbits` and `Theorems/CountableMetrizableActions` prove
 the implications special to real intervals, one-point compactifications of discrete spaces, homogeneous
 partition spaces and countable metrizable spaces. `Spaces/DeterminedClassWitnesses` has examples for them.
+`Theorems/CompactOpenShifts` and `Theorems/CountableMetrizableOrbits` treat the orbits and the compact-open topology
+for metrizable spaces that are countable or have a dense set of isolated points, with examples in
+`Spaces/CountableMetrizableWitnesses`. `Theorems/DoorSymmetry` and `Spaces/DoorWitnesses` treat door spaces.
+`Theorems/AlmostDiscreteStructure` relates local properties, cozero sets and the compact-open topology of an almost discrete
+space to the neighbourhood filter of its nonisolated point, and `Spaces/SierpinskiLimits` has examples that are not `T₁`.
+`Spaces/MetricStar` and `Spaces/MetricStarCardinals` define metrizable almost discrete spaces of prescribed cardinality.
 `Theorems/OneDimensionalManifolds` shows that a manifold of covering dimension at most one is discrete
 or locally homeomorphic to the real line.

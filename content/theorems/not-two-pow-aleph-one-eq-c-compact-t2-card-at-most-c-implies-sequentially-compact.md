@@ -1,14 +1,19 @@
 ---
-name: 'Under $2^{\aleph_1} > \mathfrak{c}$, compact Hausdorff spaces of cardinality at most continuum are sequentially compact'
-kind: general
+name: Under $2^{\aleph_1} > \mathfrak{c}$, compact Hausdorff spaces of cardinality
+  at most continuum are sequentially compact
+kind: implication
+hypotheses:
+- compact
+- t2
+- cardinality-at-most-c
+conclusion: sequentially-compact
 status: lean
-axioms: [~continuum-power-aleph-one]
+axioms:
+- ~continuum-power-aleph-one
 lean: TopologyByExample.CompactHausdorff.not_two_pow_aleph_one_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
-concerns:
-  properties: [compact, t2, cardinality-at-most-c, sequentially-compact]
 references:
-  - source: handbook-set-theoretic-topology
-    locator: Chapter 3 (van Douwen), §6
+- source: handbook-set-theoretic-topology
+  locator: Chapter 3 (van Douwen), §6
 ---
 ## Statement
 

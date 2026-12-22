@@ -431,7 +431,87 @@ def test_describe_and_search(synth_engine: QueryEngine) -> None:
 
 
 @pytest.fixture(scope="module")
-def real_kb_engine(real_content) -> QueryEngine:
+def _bg_kb_reference_check(request, real_content):
+    """Overlap ``test_query_data_kernels_match_reference`` (reference + native ``compile_kb_json``
+    in forked children) with ``real_kb_engine`` and the KB query tests during serial module runs."""
+    import hashlib
+    import os
+    from topology_by_example import content_lean, query_kb
+
+    if (
+        not hasattr(os, "fork")
+        or os.environ.get("PYTEST_XDIST_WORKER")
+        or (os.process_cpu_count() or 1) < 2
+        or len(request.session.items) < 8
+    ):
+        yield None
+        return
+    # Warm shared solution YAML cache once before fork so parent and children share it COW.
+    from topology_by_example.open_problems import DEFAULT_SOLUTIONS_PATH, load_solutions
+    if DEFAULT_SOLUTIONS_PATH.is_dir():
+        load_solutions(DEFAULT_SOLUTIONS_PATH)
+
+    def _spawn(is_ref: bool) -> tuple[int, int]:
+        r_fd, w_fd = os.pipe()
+        pid = os.fork()
+        if pid == 0:
+            os.close(r_fd)
+            try:
+                if is_ref:
+                    os.environ["TBX_KB_REFERENCE"] = "1"
+                    content_lean._DECL_INDEX_CACHE = {}
+                    content_lean._DECL_SIGS_CACHE = {}
+                    query_kb._READ = {}
+                    query_kb._SIG_SCANS = {}
+                out = compile_kb_json(real_content, lean_only=False, use_cache=False)
+                b = out.encode("utf-8")
+                digest = hashlib.sha256(b).hexdigest()
+                n_spaces = len(json.loads(out)["spaces"]) if not is_ref else 0
+                os.write(w_fd, f"OK:{digest}:{len(b)}:{n_spaces}".encode("ascii"))
+                os.close(w_fd)
+                os._exit(0)
+            except BaseException as exc:
+                os.write(w_fd, f"ERR:{type(exc).__name__}: {exc}".encode("utf-8", errors="replace"))
+                os.close(w_fd)
+                os._exit(1)
+        os.close(w_fd)
+        return pid, r_fd
+
+    ref_proc = _spawn(True)
+    nat_proc = _spawn(False)
+    consumed: list[bool] = [False]
+
+    def _collect() -> tuple[str, str]:
+        consumed[0] = True
+        msgs: list[str] = []
+        for pid, r_fd in (ref_proc, nat_proc):
+            parts = []
+            while data := os.read(r_fd, 65536):
+                parts.append(data)
+            os.close(r_fd)
+            _, status = os.waitpid(pid, 0)
+            msg = b"".join(parts).decode("utf-8", errors="replace")
+            assert status == 0 and msg.startswith("OK:"), msg
+            msgs.append(msg)
+        return msgs[0], msgs[1]
+
+    try:
+        yield _collect
+    finally:
+        if not consumed[0]:
+            for pid, r_fd in (ref_proc, nat_proc):
+                try:
+                    os.close(r_fd)
+                except OSError:
+                    pass
+                try:
+                    os.waitpid(pid, 0)
+                except ChildProcessError:
+                    pass
+
+
+@pytest.fixture(scope="module")
+def real_kb_engine(real_content, _bg_kb_reference_check) -> QueryEngine:
     return QueryEngine(compile_kb_json(real_content, lean_only=True, include_open_problems=True))
 
 
@@ -1694,13 +1774,21 @@ def test_site_data_kernels_match_reference(tmp_path, monkeypatch) -> None:
 
 
 @pytest.mark.integration
-def test_query_data_kernels_match_reference(real_content, monkeypatch) -> None:
+def test_query_data_kernels_match_reference(real_content, monkeypatch, _bg_kb_reference_check) -> None:
     """The query data of the real content, compiled with the Rust kernels (the index of the Lean
     library, the loop over each row, the writer of the JSON, the kept shapes of the catalogue's
     statements), is byte for byte what the Python reference compiles."""
     import hashlib
     import os
     from topology_by_example import content_lean, query_kb
+
+    if _bg_kb_reference_check is not None:
+        ref_msg, nat_msg = _bg_kb_reference_check()
+        _, ref_digest, ref_len, _ = ref_msg.split(":")
+        _, nat_digest, nat_len, nat_spaces = nat_msg.split(":")
+        assert (int(ref_len), ref_digest) == (int(nat_len), nat_digest)
+        assert int(nat_spaces) > 1000
+        return
 
     if hasattr(os, "fork") and not os.environ.get("PYTEST_XDIST_WORKER") and (os.process_cpu_count() or 1) > 1:
         # Warm shared solution YAML cache once before fork so parent and child share it copy-on-write.

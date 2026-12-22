@@ -71,6 +71,22 @@ Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
   member of a family; `<id> --new-family --name "…"` a new family in `staging/families/<id>/`, which moves into
   `content/families/` with its first member.
 
+## Unresolved-rows query engine (Rust + Python)
+
+Use `python -m topology_by_example.rows` (or the Python API `topology_by_example.rows.open_engine`)
+for **all** unresolved-row counts, per-property marginals, pairwise property-assignment breakdowns,
+boolean slicing (`--where`), split ranking, minimal unwitnessed gaps, candidate implications,
+SAT-simplifying pockets (`pockets`), what-if checks (`check`), axiom impact (`axioms`), frontier
+analysis (`neighbors`, `witness-targets`, `generators`), and ad-hoc SAT projection / projected
+`#SAT` counting. It is backed by the Rust crate `rust/tbe-rows/` (compiled via `maturin`/PyO3 into
+`topology_by_example._query`) with an automatically invalidated binary cache under
+`work/rows-index/snapshot.bin`, and tracks the exact 5-way resolution partition (`zfc_witness`,
+`independent`, `cond_witness_only`, `cond_refuted_only`, `unresolved`) plus orthogonal
+`open_problem` tags. **Never** read `manifest.json` directly or write bespoke scripts to count
+unresolved rows (which silently drops independence and conditional resolutions). Full guide:
+[docs/rows-query-engine.md](../rows-query-engine.md). Tests: `tests/test_rows.py`,
+`tests/test_rows_data.py`, and `cargo test --manifest-path rust/Cargo.toml -p tbe-rows`.
+
 ## Ambient surveys, redundant values and conditional row witnesses
 
 Three small read-only tools, each a thin wrapper of a module in `src/topology_by_example/` whose
