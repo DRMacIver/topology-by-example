@@ -652,9 +652,11 @@ public import TopologyByExample.Slices.Sparse
 public import TopologyByExample.Slices.SparseBounds
 public import TopologyByExample.Slices.SparseDecision
 public import TopologyByExample.Spaces.CofiniteDescendingCircles
+public import TopologyByExample.Spaces.OddThreeSphere
 public import TopologyByExample.Spaces.ParticularFour
 public import TopologyByExample.Spaces.CocompactOrdinal
 public import TopologyByExample.Spaces.CornerCube
+public import TopologyByExample.Spaces.PointedThreeSphere
 public import TopologyByExample.Spaces.SierpinskiDensity
 public import TopologyByExample.Spaces.SierpinskiPowerGeneric
 public import TopologyByExample.Spaces.RealUpperFaces
@@ -1304,6 +1306,7 @@ public import TopologyByExample.Theorems.CoreCompactFan
 public import TopologyByExample.Theorems.AlephOneCoherence
 public import TopologyByExample.Theorems.CoherentArcSplice
 public import TopologyByExample.Theorems.CompactRemainders
+public import TopologyByExample.Theorems.PaintedLeaves
 public import TopologyByExample.Theorems.PseudoradialKC
 public import TopologyByExample.Theorems.CompactlyGeneratedAlephOne
 public import TopologyByExample.Theorems.SemiHausdorffOrbits
@@ -2206,6 +2209,7 @@ public import TopologyByExample.Spaces.ThomasCorkscrew
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.ThreeColourGraph
 public import TopologyByExample.Spaces.ThreeSequenceDispersionSpace
+public import TopologyByExample.Spaces.ThreeSphereProfile
 public import TopologyByExample.Spaces.TightNovak
 public import TopologyByExample.Spaces.TinyBundle001
 public import TopologyByExample.Spaces.TinyBundle002
@@ -2794,6 +2798,7 @@ public import TopologyByExample.Theorems.Crossing.PathAvoidance
 public import TopologyByExample.Theorems.Crossing.Projection
 public import TopologyByExample.Theorems.Crossing.ResidualHeight
 public import TopologyByExample.Theorems.Crossing.Suslinian
+public import TopologyByExample.Theorems.ThreeSphereProduct
 public import TopologyByExample.Theorems.TwistedPathCover
 public import TopologyByExample.Theorems.TwistedPathLight
 public import TopologyByExample.Theorems.TwistedPathSphere

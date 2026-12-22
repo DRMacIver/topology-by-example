@@ -2861,6 +2861,37 @@ Of the other quadruples, 1,054 await a smaller face and 1,170 have passed
 the face check but still lack witnesses. The
 [search notes](frontier.md) list the remaining triple assignments.
 
+### Products with a finite three-sphere
+
+Many four-property gaps ask for vanishing Euler characteristic and a torsion
+homeomorphism group. A factor with the homology of the three-sphere helps with these. Let $M$ be the
+[two-pole extension of the nonzero sign triples](../../content/spaces/two-pole-sign-triples/index.md),
+a simply connected order with 28 points. Two successive covers of the sign triples and
+one of $M$, all by pairs of contractible open sets, show that $\chi(X\times M)=0$ whenever the total
+rational homology of $X$ is [finite-dimensional](../../content/theorems/product-three-sphere-model-euler-characteristic-zero.md).
+Here $X$ may be disconnected and of any cardinality. For path connected $X$ of
+cardinality at most $2^{\mathfrak c}$, multiplying by $M$ also
+[preserves torsion-freeness and finite generation of homology](../../content/theorems/product-three-sphere-model-homology.md).
+
+The two-pole extension is not semiregular and has a homeomorphism swapping
+its poles. Adding private leaves and taking distinct odd multiplicities gives
+finite semiregular models with [one closed point](../../content/spaces/pointed-three-sphere-model/index.md)
+and with [none](../../content/spaces/odd-three-sphere-model/index.md). Since their classes of
+topologically indistinguishable points have distinct sizes, the product of either model
+with a $T_0$ space with a torsion homeomorphism group
+[again has a torsion homeomorphism group](../../content/theorems/product-distinct-class-sizes-torsion.md).
+
+The product rules do not decide whether these products admit an H-space
+structure, so the gaps requiring one remain.
+
+The supplier list in `tools/grow_cubes.py` includes 98 recipes, chosen greedily from
+these products and from sums, products and extensions of earlier spaces.
+Replaying the torsion search from the empty cube with them validates **765 of 768** triples and
+**8,515 of 9,444** quadruples. Of the other quadruples, 818 lack witnesses for
+945 assignments and 111 await one of the three incomplete triples. The same
+search without these spaces and recipes, but with witnesses for the last three triples,
+validated 8,036 quadruples.
+
 ### Counting the marked sums on 101 properties
 
 The [input list](covers/orbit101.json) specifies the closed square and
