@@ -199,4 +199,14 @@ theorem hemi_of_compact_gdelta (h : Wins .compact .fin .current X)
     CompactTests.Hemicompact X :=
   (compact_bounds h.strategic.selection hg).hemi h
 
+/-- With Gδ points one may use singleton compact sets in the cover. -/
+theorem sigma_of_gdelta_points [SigmaRelative X] (h : Wins .compact .fin .sequence X)
+    (hg : ∀ x : X, IsGδ ({x} : Set X)) : SigmaCompactSpace X :=
+  sigma_of_compact_gdelta h fun x ↦ ⟨_, isCompact_singleton, hg x, rfl⟩
+
+/-- A Markov strategy gives hemicompactness if all points are Gδ. -/
+theorem hemi_of_gdelta_points (h : Wins .compact .fin .current X)
+    (hg : ∀ x : X, IsGδ ({x} : Set X)) : CompactTests.Hemicompact X :=
+  hemi_of_compact_gdelta h fun x ↦ ⟨_, isCompact_singleton, hg x, rfl⟩
+
 end TopologyByExample.ParameterizedHL
