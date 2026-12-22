@@ -98,6 +98,28 @@ The [disjoint sum of two Moore spaces](../spaces/paired-moore/index.md) is
 [Rothberger](../spaces/paired-moore/rothberger.md), but it is
 [not ω-Lindelöf](../spaces/paired-moore/omega-lindelof.md) and so not ω-Menger.
 
+## Spaces built from countable ordinals
+
+The [ladder tree](../spaces/ladder-tree/index.md) is [Hausdorff](../spaces/ladder-tree/t2.md),
+[ω-Rothberger](../spaces/ladder-tree/omega-rothberger.md) and
+[nowhere locally compact](../spaces/ladder-tree/nowhere-locally-compact.md), and it has
+[groupable ω-subcovers](../spaces/ladder-tree/omega-choose-groupable.md). It is
+[not strategically Menger](../spaces/ladder-tree/strategically-menger.md) and
+[not k-Lindelöf](../spaces/ladder-tree/k-lindelof.md).
+
+Bernstein sets separate the properties for compact sets from those for finite sets. The
+[ladder tree with Bernstein exceptional sets](../spaces/bernstein-ladder-tree/index.md) is
+[ω-Rothberger](../spaces/bernstein-ladder-tree/omega-rothberger.md),
+[k-Lindelöf](../spaces/bernstein-ladder-tree/k-lindelof.md) and
+[strongly Choquet](../spaces/bernstein-ladder-tree/strongly-choquet.md), but it is
+[not strategically Menger](../spaces/bernstein-ladder-tree/strategically-menger.md),
+[not k-Menger](../spaces/bernstein-ladder-tree/k-menger.md) and
+[not Hausdorff](../spaces/bernstein-ladder-tree/t2.md). The
+[Bernstein–Fort space](../spaces/bernstein-fort/index.md) is also
+[k-Lindelöf](../spaces/bernstein-fort/k-lindelof.md) without being
+[σ-compact](../spaces/bernstein-fort/sigma-compact.md) or
+[k-Menger](../spaces/bernstein-fort/k-menger.md).
+
 ## Local compactness without separation
 
 In a Hausdorff space [every retract is closed](../theorems/t2-implies-closed-retracts.md),
@@ -120,6 +142,22 @@ this hypothesis.
   is a [$k_1$-space](../theorems/product-locally-compact-k1-space.md) that is
   [nowhere locally compact](../theorems/product-nowhere-locally-compact-clauses.md) and
   [not a $k_2$-space](../theorems/product-k2-space-reflection.md).
+
+A [locally compact well-filtered space is strongly Choquet](../theorems/well-filtered-locally-compact-implies-strongly-choquet.md).
+Compact subsets may also fail to have compact intersections when every retract is closed. In two examples a
+compact Hausdorff space is enlarged by limits of new sequences, and closed retracts are kept.
+
+- The [limit of sequences meeting all perfect sets](../spaces/perfect-set-sequences-limit/index.md) is
+  [compact](../spaces/perfect-set-sequences-limit/compact.md),
+  [semiregular](../spaces/perfect-set-sequences-limit/semiregular.md) and
+  [strongly Choquet](../spaces/perfect-set-sequences-limit/strongly-choquet.md). It is
+  [not coherent](../spaces/perfect-set-sequences-limit/coherent.md), but all its retracts
+  [are closed](../spaces/perfect-set-sequences-limit/closed-retracts.md).
+- The [Cantor cube with limits of sequences in faces](../spaces/cantor-cube-face-sequences/index.md) is a
+  [$k_2$-space](../spaces/cantor-cube-face-sequences/k2-space.md) with
+  [closed retracts](../spaces/cantor-cube-face-sequences/closed-retracts.md). It is
+  [nowhere locally compact](../spaces/cantor-cube-face-sequences/nowhere-locally-compact.md) and
+  [not coherent](../spaces/cantor-cube-face-sequences/coherent.md).
 
 ## Status of the classification
 

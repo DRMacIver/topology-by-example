@@ -3574,6 +3574,7 @@ CONDITION_TRANSFERS: dict[tuple[str, str], str] = {
     (NONEMPTY, "closed-extension"): "always",
     (NONEMPTY, "open-extension"): "always",
     (NONEMPTY, "one-point-compactification"): "always",
+    (NONEMPTY, "private-star"): "always",
     (NONEMPTY, "finite-support-extension"): "always",
     (NONEMPTY, "alexandroff-duplicate"): "all",
     (NONEMPTY, "private-extension"): "all",

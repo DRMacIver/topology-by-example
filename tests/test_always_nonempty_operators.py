@@ -8,9 +8,10 @@ from topology_by_example.content import CONDITION_TRANSFERS, established_conditi
 # Each adds a point (or decoration points) to its argument, so its Lean type has an unconditional
 # `Nonempty` instance: the added point of `CofinitePoint` and `ClosedExtension`, the poles of
 # `TwoPoleExtension`, the points at infinity of `OpenExtension` and `OnePoint`, the empty vertex of
-# `FiniteSupportExtension`, and `OrdinalSumLeft.instNonempty` for the two decorated suspensions.
+# `FiniteSupportExtension`, the root of `PrivateStar`, and `OrdinalSumLeft.instNonempty` for the two decorated suspensions.
 ALWAYS = ["cofinite-point", "asymmetric-suspension", "s3-decorated-suspension", "two-pole-extension",
-          "closed-extension", "open-extension", "one-point-compactification", "finite-support-extension"]
+          "closed-extension", "open-extension", "one-point-compactification", "finite-support-extension",
+          "private-star"]
 
 # Each contains a copy of its argument or is a quotient of it, so its Lean type is nonempty when the
 # argument is.
