@@ -248,37 +248,47 @@ def export_closure_data(content: Content, out_dir: Path, *,
         if rules is None:
             continue
         prog_ids = []
-        # Input conditions affect the result mask or enable transfer clauses.
-        # Reuse the program for all other differences between input masks.
-        needed = {cid for thm in content.transfers(o.id, ()) for _, cid in thm.conditions}
+        # Input conditions affect the result mask or enable transfer/implication clauses.
+        # Reuse the program whenever the result mask and enabled clause sets match.
         seen = {}
-        raw_buf_cache: dict[int, tuple] = {}
+        imp_conds = ev._implication_conds
+        compact_pack_cache: dict[int, tuple] = {}
         for args in itertools.product(masks, repeat=o.arity):
             result = _result_conditions(rules, args)
-            key = (result, *(cs & needed for cs in args))
-            if key not in seen:
-                prog = ev._program(o.id, key)
-                if prog is not None and prog[0] == "native":
-                    _, native, _, long_clauses, n_lits = prog
-                    nid = id(native)
-                    raw_bufs = raw_buf_cache.get(nid)
-                    if raw_bufs is None:
-                        raw_bufs = raw_buf_cache[nid] = (
-                            native.raw_buffers(),
-                            (native.n_long, native.long_clauses_bytes()) if long_clauses is None else long_clauses,
+            cond_tuple = (result, *args)
+            own = (result & imp_conds) if ev._implications_own else cond_tuple
+            act_mask = ev._active_transfer_mask(o.id, cond_tuple)
+            dedup_key = (code[result], own, act_mask)
+            if dedup_key not in seen:
+                compact = ev._program_compact(o.id, cond_tuple)
+                if compact is not None and compact[0] <= 0xFFFF:
+                    cid_obj = id(compact)
+                    packed = compact_pack_cache.get(cid_obj)
+                    if packed is None:
+                        import array
+                        n_lits_c, u_lits, b_edges, l_starts, l_lits = compact
+                        u_arr = array.array("H", u_lits)
+                        b_flat = array.array("H")
+                        for u_e, v_e in b_edges:
+                            b_flat.append(u_e)
+                            b_flat.append(v_e)
+                        ls_arr = array.array("I", l_starts)
+                        ll_arr = array.array("H", l_lits)
+                        if sys.byteorder != "little":
+                            u_arr.byteswap(); b_flat.byteswap(); ls_arr.byteswap(); ll_arr.byteswap()
+                        packed = compact_pack_cache[cid_obj] = (
+                            n_lits_c, len(l_starts) - 1,
+                            len(u_lits), len(b_edges), len(l_lits),
+                            u_arr.tobytes(), b_flat.tobytes(), ls_arr.tobytes(), ll_arr.tobytes(),
                         )
-                    seen[key] = len(programs)
-                    programs.append((o.id, o.arity, code[result], True, (n_lits, raw_bufs[1], raw_bufs[0])))
+                    seen[dedup_key] = len(programs)
+                    programs.append((o.id, o.arity, code[result], "compact", packed))
                 else:
-                    raw_prog = ev._program_raw(o.id, key)
-                    if raw_prog is not None:
-                        seen[key] = len(programs)
-                        programs.append((o.id, o.arity, code[result], True, raw_prog))
-                    else:
-                        assert prog is not None
-                        seen[key] = len(programs)
-                        programs.append((o.id, o.arity, code[result], False, prog))
-            prog_ids.append(seen[key])
+                    prog = ev._program(o.id, cond_tuple)
+                    assert prog is not None
+                    seen[dedup_key] = len(programs)
+                    programs.append((o.id, o.arity, code[result], False, prog))
+            prog_ids.append(seen[dedup_key])
         op_meta.append({"id": o.id, "arity": o.arity, "prog_ids": prog_ids})
 
     bin_path = out_dir / "closure_data.bin"
@@ -297,7 +307,19 @@ def export_closure_data(content: Content, out_dir: Path, *,
             f.write(struct.pack(f"<I{n_cond_masks ** 2}I", om["arity"], *pids))
         long_bytes_cache: dict[tuple[int, int], bytes] = {}
         for _op_id, arity, res_cm, is_raw, prog in programs:
-            if is_raw:
+            if is_raw == "compact":
+                n_lits, n_long, n_unit, n_bin, n_ll, u_b, b_b, ls_b, ll_b = prog
+                n_lit_words = (n_lits + 63) // 64
+                n_clause_words = max(1, (n_long + 63) // 64)
+                max_lw = max(max_lw, n_lit_words)
+                max_cw = max(max_cw, n_clause_words)
+                f.write(struct.pack("<6I", arity | 0x80000000, res_cm, n_lits, n_long, n_lit_words, n_clause_words))
+                f.write(struct.pack("<3I", n_unit, n_bin, n_ll))
+                f.write(u_b)
+                f.write(b_b)
+                f.write(ls_b)
+                f.write(ll_b)
+            elif is_raw:
                 n_lits, long_clauses, (lit_b, cl_b, uc_b, us_b, uw_b, bc_b, sc_b, wc_b) = prog
                 is_prepacked_long = (
                     type(long_clauses) is tuple

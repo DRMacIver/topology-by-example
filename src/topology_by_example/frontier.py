@@ -399,6 +399,28 @@ class _CandidateEvaluator:
             )
         return hit
 
+    def _active_transfer_mask(self, op: str, conditions: tuple[frozenset[str], ...]) -> int:
+        """Bitmask of conditional transfer theorems of ``op`` whose side conditions hold under ``conditions``."""
+        cache = self.__dict__.setdefault("_op_cond_specs", {})
+        specs = cache.get(op)
+        if specs is None:
+            role_map = {None: 0, "result": 0, "arg1": 1, "arg2": 2}
+            specs = []
+            for i, t in enumerate(self._transfers(op)):
+                if t.conditions:
+                    specs.append((1 << i, tuple((role_map.get(r, -1), cid) for r, cid in t.conditions)))
+            specs = tuple(specs)
+            cache[op] = specs
+        n_conds = len(conditions)
+        mask = 0
+        for bit, cond_pairs in specs:
+            for r_idx, cid in cond_pairs:
+                if r_idx < 0 or r_idx >= n_conds or cid not in conditions[r_idx]:
+                    break
+            else:
+                mask |= bit
+        return mask
+
     def _cond_rules(self, op: str) -> tuple[tuple[str, str], ...] | None:
         if self._cond_snap != CONDITION_TRANSFERS:
             self._cond_snap = dict(CONDITION_TRANSFERS)
@@ -445,13 +467,8 @@ class _CandidateEvaluator:
         key = (op, conditions)
         if key in self.programs:
             return self.programs[key]
-        op_need = self._op_needed(op)
         own = (conditions[0] & self._implication_conds) if self._implications_own else conditions
-        core_key = (
-            op,
-            (conditions[0] & (self._implication_conds | op_need),)
-            + tuple(cs & op_need for cs in conditions[1:]),
-        )
+        core_key = (op, own, self._active_transfer_mask(op, conditions))
         core = self._compiled_core.get(core_key, _MISSING)
         if core is not _MISSING:
             if core is None:
@@ -478,6 +495,53 @@ class _CandidateEvaluator:
         prog = self._compile(key, conditions, clauses, more, own)
         self._compiled_core[core_key] = prog
         return prog
+
+    def _program_compact(self, op: str, conditions: tuple[frozenset[str], ...]) -> tuple | None:
+        """Return compact clause arrays ``(n_lits, unit_lits, bin_edges, long_starts, long_lits)``
+        for ``(op, conditions)`` without materializing dense bitset closure tables."""
+        own = (conditions[0] & self._implication_conds) if self._implications_own else conditions
+        core_key = (op, own, self._active_transfer_mask(op, conditions))
+        compact_cache = self.__dict__.setdefault("_compiled_compact", {})
+        hit = compact_cache.get(core_key, _MISSING)
+        if hit is not _MISSING:
+            return hit
+        roles = {None: 0, "result": 0, **{f"arg{i}": i for i in range(1, len(conditions))}}
+        clauses = self._implication_bits.get(own, _MISSING)
+        if clauses is _MISSING:
+            clauses = self._implication_bits[own] = self._imp_clause_bits(conditions, roles)
+        more = None if clauses is None else self._clause_bits(self._transfers(op), conditions, roles)
+        if more is None:
+            compact_cache[core_key] = None
+            return None
+        prefix = self._implication_prefix(own, clauses)
+        if prefix is None:
+            compact_cache[core_key] = None
+            return None
+        _, _, prefix_long, p_unit_lits, p_bin_edges, p_long_starts, p_long_lits = prefix
+        n_lits = len(conditions) * self.width
+        unit_lits = list(p_unit_lits)
+        bin_edges = list(p_bin_edges)
+        long_starts = list(p_long_starts)
+        long_lits = list(p_long_lits)
+        seen_long: set[tuple[int, ...]] = set()
+        for clause in more:
+            n_cl = len(clause)
+            if n_cl == 0:
+                compact_cache[core_key] = None
+                return None
+            if n_cl == 1:
+                unit_lits.append(clause[0])
+            elif n_cl == 2:
+                a, b = clause
+                bin_edges.append((a ^ 1, b))
+                bin_edges.append((b ^ 1, a))
+            elif clause not in prefix_long and clause not in seen_long:
+                seen_long.add(clause)
+                long_lits.extend(clause)
+                long_starts.append(len(long_lits))
+        res = (n_lits, unit_lits, bin_edges, long_starts, long_lits)
+        compact_cache[core_key] = res
+        return res
 
     def _imp_clause_bits(self, conditions: tuple[frozenset[str], ...], roles) -> list[int] | None:
         """Bitsets for ``self.implications``, computing unconditional implications once."""
