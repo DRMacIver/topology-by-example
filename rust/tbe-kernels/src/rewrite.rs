@@ -394,6 +394,7 @@ pub fn kb_complete(
     let mut seq = 0u64;
     let push_eq = |u: &[u32],
                    v: &[u32],
+                   force: bool,
                    arena: &mut Vec<u32>,
                    seen: &mut FxHashMap<u64, Vec<(u32, u16, u32, u16)>>,
                    heap: &mut BinaryHeap<Item>,
@@ -401,13 +402,15 @@ pub fn kb_complete(
         let (a, b) = if (u.len(), u) <= (v.len(), v) { (u, v) } else { (v, u) };
         let h = hash_word(a).rotate_left(17) ^ hash_word(b);
         let bucket = seen.entry(h).or_default();
-        for &(ao, al, bo, bl) in bucket.iter() {
-            if al as usize == a.len()
-                && bl as usize == b.len()
-                && &arena[ao as usize..ao as usize + al as usize] == a
-                && &arena[bo as usize..bo as usize + bl as usize] == b
-            {
-                return;
+        if !force {
+            for &(ao, al, bo, bl) in bucket.iter() {
+                if al as usize == a.len()
+                    && bl as usize == b.len()
+                    && &arena[ao as usize..ao as usize + al as usize] == a
+                    && &arena[bo as usize..bo as usize + bl as usize] == b
+                {
+                    return;
+                }
             }
         }
         let u_off = arena.len() as u32;
@@ -416,7 +419,9 @@ pub fn kb_complete(
         arena.extend_from_slice(b);
         let u_len = a.len() as u16;
         let v_len = b.len() as u16;
-        bucket.push((u_off, u_len, v_off, v_len));
+        if !force {
+            bucket.push((u_off, u_len, v_off, v_len));
+        }
         let max_len = a.len().max(b.len()) as u32;
         let s = *seq;
         *seq += 1;
@@ -424,7 +429,7 @@ pub fn kb_complete(
     };
 
     for r in rels {
-        push_eq(r, &[], &mut arena, &mut seen_pairs, &mut pending, &mut seq);
+        push_eq(r, &[], false, &mut arena, &mut seen_pairs, &mut pending, &mut seq);
     }
 
     #[inline]
@@ -489,9 +494,8 @@ pub fn kb_complete(
             }
         });
         if !removed.is_empty() {
-            seen_pairs.clear();
             for (other_lhs, other_rhs) in removed {
-                push_eq(&other_lhs, &other_rhs, &mut arena, &mut seen_pairs, &mut pending, &mut seq);
+                push_eq(&other_lhs, &other_rhs, true, &mut arena, &mut seen_pairs, &mut pending, &mut seq);
             }
         }
 
@@ -594,7 +598,7 @@ pub fn kb_complete(
                 trie.normal_form_unchecked(r_lhs, x, &mut out2, &mut todo);
             }
             if out1 != out2 {
-                push_eq(&out1, &out2, &mut arena, &mut seen_pairs, &mut pending, &mut seq);
+                push_eq(&out1, &out2, false, &mut arena, &mut seen_pairs, &mut pending, &mut seq);
             }
         }
     }

@@ -837,6 +837,62 @@ impl PyCellTable {
         self.native_reason(self.host.bind(py), cell)
     }
 
+    /// Compute native reasons for every derived cell of `spaces` (filtered to `properties` when
+    /// provided) in one batch call, returning `(unique_reasons, [(space, property, reason_idx)])`.
+    /// Each cell is worded directly by `native_reason_locked` with zero shortcutting.
+    #[pyo3(signature = (spaces, properties=None))]
+    fn native_reasons_for_spaces(
+        &self,
+        py: Python<'_>,
+        spaces: Vec<String>,
+        properties: Option<Vec<String>>,
+    ) -> PyResult<(Vec<(String, String)>, Vec<(String, String, u32)>)> {
+        if self.reasons.get().is_none() {
+            return Ok((Vec::new(), Vec::new()));
+        }
+        let host = self.host.bind(py);
+        let prop_indices: Vec<u32> = match properties {
+            Some(ps) => ps
+                .iter()
+                .filter_map(|p| self.property_index.get(p).copied())
+                .collect(),
+            None => (0..self.properties.len() as u32).collect(),
+        };
+        let mut lexicon = self.lexicon.lock().unwrap();
+        let mut unique: Vec<(String, String)> = Vec::new();
+        let mut unique_map: FxHashMap<(String, String), u32> = FxHashMap::default();
+        let mut entries: Vec<(String, String, u32)> = Vec::new();
+        for sid in &spaces {
+            let Some(&s) = self.space_index.get(sid) else {
+                continue;
+            };
+            for &p in &prop_indices {
+                let cell = self.table.cell_index(s, p);
+                let c = self.table.cells[cell as usize];
+                if c.flags & cells::PRESENT == 0
+                    || c.flags & cells::DERIVATION == 0
+                    || c.flags & cells::ASSERTED != 0
+                    || c.value == cells::INDEPENDENT
+                {
+                    continue;
+                }
+                if let Some(pair) = self.native_reason_locked(host, cell, &mut lexicon)? {
+                    let idx = match unique_map.get(&pair) {
+                        Some(&i) => i,
+                        None => {
+                            let i = unique.len() as u32;
+                            unique.push(pair.clone());
+                            unique_map.insert(pair, i);
+                            i
+                        }
+                    };
+                    entries.push((self.spaces[s as usize].clone(), self.properties[p as usize].clone(), idx));
+                }
+            }
+        }
+        Ok((unique, entries))
+    }
+
     /// The rows of the table of a space's properties (`views._SpaceCells.rows`).
     fn rows(&self, py: Python<'_>, space: &str, root: &str) -> PyResult<PyCellMarkup> {
         self.markup(py, Spec::Rows { space: self.space(space)? }, root)

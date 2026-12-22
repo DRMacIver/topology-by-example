@@ -450,23 +450,49 @@ pub fn environment(
     });
     // one of Python's objects prints as its text, a number that is not whole as Python prints it
     env.set_formatter(|out, _state, v| {
-        let mut s = String::new();
-        if let Some(o) = v.downcast_object_ref::<PyObj>() {
+        if v.is_safe() {
+            if let Some(text) = v.as_str() {
+                return out
+                    .write_str(text)
+                    .map_err(|_| Error::new(ErrorKind::WriteFailure, "write"));
+            }
+        } else if v.kind() == ValueKind::String {
+            if let Some(text) = v.as_str() {
+                if !text.bytes().any(|b| matches!(b, b'&' | b'<' | b'>' | b'"' | b'\'')) {
+                    return out
+                        .write_str(text)
+                        .map_err(|_| Error::new(ErrorKind::WriteFailure, "write"));
+                }
+            }
+        }
+        thread_local! {
+            static LIVE_SCRATCH: std::cell::Cell<String> = const { std::cell::Cell::new(String::new()) };
+        }
+        let mut s = LIVE_SCRATCH.take();
+        s.clear();
+        let res = if let Some(o) = v.downcast_object_ref::<PyObj>() {
             Python::attach(|py| -> Result<(), Error> {
                 let text = o.obj.bind(py).str().map_err(fail)?;
                 tbe_site::engine::escape_into(&mut s, &text.to_string_lossy());
                 Ok(())
-            })?;
+            })
         } else if v.kind() == ValueKind::Number && !v.is_integer() {
             Python::attach(|py| -> Result<(), Error> {
                 let text = object(py, v).and_then(|f| f.str()).map_err(fail)?;
                 s.push_str(&text.to_string_lossy());
                 Ok(())
-            })?;
+            })
         } else {
-            tbe_site::engine::format_value(&mut s, v)?;
+            tbe_site::engine::format_value(&mut s, v)
+        };
+        let wrote = res.and_then(|()| {
+            out.write_str(&s)
+                .map_err(|_| Error::new(ErrorKind::WriteFailure, "write"))
+        });
+        if s.capacity() <= 65536 {
+            LIVE_SCRATCH.set(s);
         }
-        out.write_str(&s).map_err(|_| Error::new(ErrorKind::WriteFailure, "write"))
+        wrote
     });
     Ok(env)
 }

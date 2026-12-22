@@ -582,6 +582,20 @@ def _assert_reasons_match(site, table, *, only_spaces=None, listed=None):
     if listed is None:
         listed = set(site.property_order) | set(site.c.secondary_properties)
     allowed_spaces = site.c.spaces if only_spaces is None else only_spaces
+    if hasattr(table, "native_reasons_for_spaces"):
+        unique, entries = table.native_reasons_for_spaces(list(allowed_spaces), list(listed))
+        cell_map = site.cell
+        reason_of = site._reason_of
+        cap_cache = host._reason_cap_cache
+        cap_html = host._cap_html
+        for sid, pid, ridx in entries:
+            r = reason_of(cell_map[(sid, pid)])
+            s = str(r)
+            want = cap_cache.get(s)
+            if want is None:
+                want = cap_cache[s] = (s, str(cap_html(r)))
+            assert unique[ridx] == want, (sid, pid)
+        return len(entries)
     worded = 0
     for (sid, pid), cell in site.cell.items():
         if sid not in allowed_spaces or pid not in listed:

@@ -3253,7 +3253,11 @@ class Site:
         those of the property or side condition named): the reasons of thirty thousand values are
         a few thousand predicates of different subjects."""
         memo = self._memo_table("predicates")
-        key = (tuple([(x[2], x[3], x[1]) for x in items]), plural, root)
+        if len(items) == 1:
+            x0 = items[0]
+            key = (((x0[2], x0[3], x0[1]),), plural, root)
+        else:
+            key = (tuple((x[2], x[3], x[1]) for x in items), plural, root)
         out = memo.get(key)
         if out is None:
             out = memo[key] = self._predicates(items, plural, root)
@@ -3294,19 +3298,28 @@ class Site:
         """Literals about several subjects, as clauses joined by "and": ``groups`` is a list of
         (subject, items). Subjects with the same literals share a plural clause ("$X$ and $Y$ are
         nonempty")."""
+        if len(groups) == 1:
+            subj, items = groups[0]
+            word = subject_html(subj) if subject_html else subj
+            pred = self.predicates(items, False, root)
+            return Markup(f"{word} {pred}" if isinstance(word, Markup) else f"{escape(word)} {pred}")
         merged: list[tuple[list, list]] = []
+        merged_keys: list[list] = []
         for subj, items in groups:
             key = [(x[2], x[3], x[1]) for x in items]
-            for m in merged:
-                if [(x[2], x[3], x[1]) for x in m[1]] == key:
-                    m[0].append(subj)
+            for idx, mkey in enumerate(merged_keys):
+                if mkey == key:
+                    merged[idx][0].append(subj)
                     break
             else:
                 merged.append(([subj], list(items)))
+                merged_keys.append(key)
         out = []
         for subjects, items in merged:
             words = [subject_html(s) if subject_html else s for s in subjects]
-            out.append(Markup(f"{escape(_and_list(words))} {self.predicates(items, len(subjects) > 1, root)}"))
+            pred = self.predicates(items, len(subjects) > 1, root)
+            lhs = _and_list(words)
+            out.append(Markup(f"{lhs} {pred}" if isinstance(lhs, Markup) else f"{escape(lhs)} {pred}"))
         return _and_list(out)
 
     def literal_html(self, pid: str, value: bool, root: str, initial: bool = False) -> Markup:
@@ -3389,6 +3402,8 @@ class Site:
         d = cell.derivation
         # A step all about the space itself, by a theorem whose side conditions are the space's,
         # reads the same for every space ("because it is separable"): by its theorem and premises.
+        # Likewise any conditionless step (including transfer theorems) depends only on the theorem
+        # and its premises with own-space normalized to None.
         key = None
         space, premises = cell.space, d.premises
         n_prem = len(premises)
@@ -3404,11 +3419,11 @@ class Site:
                 if x[0] != space:
                     all_own = False
                     break
+        tid = d.theorem
         if all_own:
             own = self.__dict__.get("_own_conditions")
             if own is None:
                 own = self._own_conditions = self._memo_table("own_conditions")
-            tid = d.theorem
             ok = own.get(tid)
             if ok is None:
                 t = self.full.theorems[tid]
@@ -3421,6 +3436,21 @@ class Site:
                     key = (tid, ())
                 else:
                     key = (tid, tuple((q, v) for _, q, v in premises))
+                hit = self._reasons.get(key)
+                if hit is not None:
+                    return hit
+        else:
+            no_cond = self.__dict__.get("_no_conditions")
+            if no_cond is None:
+                no_cond = self._no_conditions = self._memo_table("no_conditions")
+            has_no_cond = no_cond.get(tid)
+            if has_no_cond is None:
+                has_no_cond = no_cond[tid] = not self.full.theorems[tid].conditions
+            if has_no_cond:
+                if n_prem == 1:
+                    key = (tid, None, ((None if p0[0] == space else p0[0], p0[1], p0[2]),))
+                else:
+                    key = (tid, None, tuple((None if s == space else s, q, v) for s, q, v in premises))
                 hit = self._reasons.get(key)
                 if hit is not None:
                     return hit
@@ -3439,8 +3469,8 @@ class Site:
         if all(x[2] == "condition" for _, items in groups for x in items):
             # only side conditions ("the summands are nonempty"): name the theorem, or the reason
             # would read as if being nonempty were the cause
-            return Markup(f'by the theorem “{escape(self.full_name("theorem", d.theorem))}”, since {escape(clauses)}')
-        return Markup(f"because {escape(clauses)}")
+            return Markup(f'by the theorem “{escape(self.full_name("theorem", d.theorem))}”, since {clauses}')
+        return Markup(f"because {clauses}")
 
     def how_text(self, cell: Cell, initial: bool = False) -> Markup:
         """How a value is known, for a reader: the reason of a derived value, else "proved
@@ -5835,17 +5865,39 @@ class Site:
         """The pages the sidebar's "find a page" box looks through: kind, name, aliases, href (from
         the site root)."""
         out = []
+        fam_label_cache: dict[str, str] = {}
         for kind, label in (("glossary", "Concept"), ("space", "Space"), ("family", "Family of spaces"),
                             ("property", "Property"), ("slice", "Monograph"), ("theorem", "Theorem"),
                             ("operator", "Construction"), ("problem", "Open problem"), ("axiom", "Axiom")):
-            ids = (self.space_order if kind == "space" else self.family_order if kind == "family"
-                   else sorted(self._table(kind), key=lambda r: self.plain(kind, r).lower()))
-            for rid in ids:
-                rec = self.record(kind, rid)
+            table = self._table(kind)
+            monos = self.monograph_by_slice if kind == "slice" else None
+            if kind == "space":
+                items = [(rid, table[rid], plain_text(table[rid].name, f"space {rid}")) for rid in self.space_order]
+            elif kind == "family":
+                items = [(rid, table[rid], plain_text(table[rid].name, f"family {rid}")) for rid in self.family_order]
+            elif monos is not None:
+                items = [
+                    (rid, rec, monos[rid].short_title if rid in monos else plain_text(rec.name, f"slice {rid}"))
+                    for rid, rec in table.items()
+                ]
+                items.sort(key=lambda x: x[2].lower())
+            else:
+                items = [(rid, rec, plain_text(rec.name, f"{kind} {rid}")) for rid, rec in table.items()]
+                items.sort(key=lambda x: x[2].lower())
+            kind_dir = OUT_DIRS[kind] if kind not in ("space", "slice") else None
+            for rid, rec, plain_name in items:
                 fam = getattr(rec, "family", None) if kind == "space" else None
-                out.append({"k": f"Space, in the family “{self.plain('family', fam)}”" if fam else label,
-                            "n": self.plain(kind, rid), "h": self.href(kind, rid),
-                            "a": [plain_text(a, f"{kind} {rid}") for a in getattr(rec, "aliases", ()) or ()]})
+                if fam:
+                    k_label = fam_label_cache.get(fam)
+                    if k_label is None:
+                        k_label = fam_label_cache[fam] = f"Space, in the family “{self.plain('family', fam)}”"
+                else:
+                    k_label = label
+                href = f"{kind_dir}/{rid}.html" if kind_dir is not None else self.href(kind, rid)
+                aliases = getattr(rec, "aliases", ()) or ()
+                out.append({"k": k_label,
+                            "n": plain_name, "h": href,
+                            "a": [plain_text(a, f"{kind} {rid}") for a in aliases] if aliases else []})
         for mono in self.standalone_monographs:
             if mono.page_href:
                 out.append({"k": "Monograph", "n": mono.full_title, "h": mono.page_href,
