@@ -1351,6 +1351,9 @@ public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
 public import TopologyByExample.Theorems.AlephOneWeight
 public import TopologyByExample.Theorems.ContactWeight
 public import TopologyByExample.Theorems.CoreCompactWeight
+public import TopologyByExample.Theorems.CountableChainOrbits
+public import TopologyByExample.Theorems.CountableChainOrders
+public import TopologyByExample.Theorems.CountableChainSpaces
 public import TopologyByExample.Theorems.CutStabilizers
 public import TopologyByExample.Theorems.MovingCutReal
 public import TopologyByExample.Theorems.DisconnectedStabilizers
