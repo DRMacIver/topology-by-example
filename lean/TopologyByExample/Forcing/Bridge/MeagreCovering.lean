@@ -6,235 +6,163 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.CichonDiagram
-public import TopologyByExample.Forcing.Examples.CichonInternal
-import Mathlib.Topology.MetricSpace.PiNat
-import TopologyByExample.Forcing.CohenSymmetry.Maps
+public import TopologyByExample.Forcing.Bridge.CantorTreeCoding
+import all TopologyByExample.Axioms.Independence.CardinalCharacteristics
 import TopologyByExample.Theorems.PolishSpacesOperators
+import Mathlib.Topology.Baire.Lemmas
 
 /-!
-# Cantor-space trees and the covering number of category
+# Category and Luzin sets in the full universe
 
-A finite binary graph codes a basic cylinder in Cantor space. A tree
-missing an extension of every finite graph has nowhere dense body.
-Conversely the finite prefixes of any nowhere dense set form such a tree.
-Replacing each meagre set in a cover by countably many tree bodies
-preserves the upper bound of the first uncountable cardinal.
+A cover by an infinite number of meagre sets can be replaced by a cover by the
+same number of nowhere dense trees. This identifies the covering number defined
+using trees on Cantor space with the covering number on Baire space. Restriction
+to a dense Gδ copy of Baire space and transport in the other direction identify
+the two Luzin set assertions as well.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver.
+This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
-public noncomputable section
+noncomputable section
+
+open Set Cardinal
 
 namespace TopologyByExample.Forcing
 
-open CardinalCharacteristics Set
-open scoped Cardinal
+open CantorTree CardinalCharacteristics SetTheory TransitiveModel
 
-namespace CantorCover
+private abbrev C := ℕ → Bool
+private abbrev Z := ZFSet.{0}
 
-open CohenSymmetry Coding
+local instance : PolishSpace C := {}
 
-private abbrev Cantor := ℕ → Bool
-private abbrev U := (Set.univ : Set ZFSet.{0})
-
-private def bits : Coding Bool (zfNat 2) where
-  enc b := if b then zfNat 1 else zfNat 0
-  inj := by
-    intro b c
-    cases b <;> cases c <;>
-      simp only [Bool.false_eq_true, ite_false, ite_true, zfNat_injective.eq_iff] <;> decide
-  mem := by
-    intro b
-    cases b
-    · exact mem_zfNat_two.mpr (.inl rfl)
-    · exact mem_zfNat_two.mpr (.inr rfl)
-  onto := by
-    intro z hz
-    rcases mem_zfNat_two.mp hz with rfl | rfl
-    · exact ⟨false, rfl⟩
-    · exact ⟨true, rfl⟩
-
-private def encode (x : Cantor) := naturals.relation bits x
-
-private theorem encoded (x : Cantor) : encode x ∈ cantorRealsIn U :=
-  mem_cantorRealsIn.mpr ⟨mem_univ _, naturals.relation_func bits x⟩
-
-private theorem extend {s d : ZFSet.{0}} (hd : d ⊆ ZFSet.omega) (hs : ZFSet.IsFunc d (zfNat 2) s) :
-    ∃ x : Cantor, s ⊆ encode x := by
-  classical
-  let x (i : ℕ) : Bool := if h : zfNat i ∈ d then
-      (bits.onto _ (apply_mem_codomain hs h)).choose else false
-  refine ⟨x, fun p hp ↦ ?_⟩
-  obtain ⟨j, hj, b, _, rfl⟩ := ZFSet.mem_prod.mp (hs.1 hp)
-  obtain ⟨i, rfl⟩ := mem_omega_iff.mp (hd hj)
-  apply (naturals.mem_relation bits (x := i) (f := x)).mpr
-  rw [show x i = _ from dite_eq_left hj]
-  exact (bits.onto _ (apply_mem_codomain hs hj)).choose_spec.trans
-    (apply_eq_of_mem (isFunction_of_isFunc hs) hp)
-
-private def stem (x : Cantor) (n : ℕ) := restrict (encode x) (zfNat n)
-
-private theorem stem_mem (x : Cantor) (n : ℕ) : stem x n ∈ rndBinSeqs :=
-  restrict_mem_rndBinSeqs_of_cantor (mem_cantorRealsIn.mp (encoded x)).2 n
-
-private theorem has_stem {s : ZFSet.{0}} (hs : s ∈ rndBinSeqs) :
-    ∃ (x : Cantor) (n : ℕ), s = stem x n := by
-  obtain ⟨d, hd, hf⟩ := mem_finSeqs.mp hs
-  obtain ⟨x, hsub⟩ := extend (isOrdinal_omega.subset_of_mem hd) hf
-  obtain ⟨n, rfl⟩ := mem_omega_iff.mp hd
-  refine ⟨x, n, ?_⟩
-  rw [eq_restrict_of_subset_cantor (mem_cantorRealsIn.mp (encoded x)).2 hs hsub,
-    dom_eq_of_isFunc hf]
-  rfl
-
-private theorem stem_subset {x y : Cantor} {n : ℕ} :
-    stem x n ⊆ encode y ↔ y ∈ PiNat.cylinder x n := by
-  rw [PiNat.mem_cylinder_iff]
+private theorem small_trees_iff {A : Set C} {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) :
+    (∃ F : Z, F.card ≤ κ ∧ (∀ T ∈ F, IsNowhereDenseTree T) ∧
+      ∀ x ∈ A, ∃ T ∈ F, InTreeBody (cantor.enc x) T) ↔
+    ∃ G : Set (Set C), #G ≤ κ ∧ (∀ B ∈ G, IsMeagre B) ∧ A ⊆ ⋃₀ G := by
   constructor
-  · intro h i hi
-    apply bits.inj
-    apply (naturals.mem_relation bits).mp
-    exact h (pair_mem_restrict.mpr ⟨(naturals.mem_relation bits).mpr rfl,
-      zfNat_mem_iff.mpr hi⟩)
-  intro h p hp
-  obtain ⟨he, j, hj, b, rfl⟩ := mem_restrict.mp hp
-  obtain ⟨i, rfl⟩ := mem_omega_iff.mp (isOrdinal_omega.isTransitive _ (zfNat_mem_omega n) hj)
-  apply (naturals.mem_relation bits (x := i) (f := y)).mpr
-  rw [h i (zfNat_mem_iff.mp hj)]
-  exact (naturals.mem_relation bits (x := i) (f := x)).mp he
-
-private theorem cylinder_inside {A : Set Cantor} {x : Cantor} (hx : x ∈ A) (ho : IsOpen A) :
-    ∃ n, PiNat.cylinder x n ⊆ A := by
-  obtain ⟨_, ⟨y, n, rfl⟩, hxy, hsub⟩ :=
-    (PiNat.isTopologicalBasis_cylinders (fun _ ↦ Bool)).exists_subset_of_mem_open hx ho
-  exact ⟨n, (PiNat.mem_cylinder_iff_eq.mp hxy).subset.trans hsub⟩
-
-private def tree (A : Set Cantor) :=
-  ZFSet.sep (fun s ↦ ∃ x ∈ A, s ⊆ encode x) rndBinSeqs
-
-private theorem tree_sparse {A : Set Cantor} (hA : IsNowhereDense A) :
-    IsNowhereDenseTree (tree A) := by
-  refine ⟨ZFSet.sep_subset, ?_⟩
-  intro s hs
-  obtain ⟨x, n, rfl⟩ := has_stem hs
-  have ho := PiNat.isOpen_cylinder (fun _ ↦ Bool) x n
-  have hn : ¬ PiNat.cylinder x n ⊆ closure A := by
-    intro h
-    have hm := interior_maximal h ho (PiNat.self_mem_cylinder x n)
-    rw [show interior (closure A) = ∅ from hA] at hm
-    exact hm
-  obtain ⟨y, hy, hyA⟩ := not_subset.mp hn
-  obtain ⟨m, hm⟩ := cylinder_inside (show y ∈ (closure A)ᶜ from hyA) isClosed_closure.isOpen_compl
-  refine ⟨_, stem_mem y (max n m), ?_, ?_⟩
-  · intro p hp
-    obtain ⟨_, i, hi, b, rfl⟩ := mem_restrict.mp hp
-    exact pair_mem_restrict.mpr ⟨stem_subset.mpr hy hp, zfNat_subset_iff.mpr (le_max_left n m) hi⟩
-  · intro h
-    obtain ⟨z, hz, hsub⟩ := (ZFSet.mem_sep.mp h).2
-    exact hm (PiNat.cylinder_anti y (le_max_right n m) (stem_subset.mp hsub)) (subset_closure hz)
-
-private def body (T : ZFSet.{0}) : Set Cantor := {x | InTreeBody (encode x) T}
-
-private theorem body_sparse {T : ZFSet.{0}} (hT : IsNowhereDenseTree T) :
-    IsNowhereDense (body T) := by
-  change interior (closure (body T)) = ∅
-  apply eq_empty_iff_forall_notMem.mpr
-  intro x hx
-  obtain ⟨n, hn⟩ := cylinder_inside hx isOpen_interior
-  obtain ⟨s, hs, hsub, hmiss⟩ := hT.2 _ (stem_mem x n)
-  obtain ⟨y, m, rfl⟩ := has_stem hs
-  have hxy : stem x n ⊆ encode y := fun _ h ↦ (mem_restrict.mp (hsub h)).1
-  have hy := interior_subset (hn (stem_subset.mp hxy))
-  obtain ⟨z, hz, hzT⟩ := mem_closure_iff.mp hy _ (PiNat.isOpen_cylinder (fun _ ↦ Bool) y m)
-    (PiNat.self_mem_cylinder y m)
-  exact hmiss (hzT _ hs (stem_subset.mpr hz))
-
-
-private theorem cantor_cov : meagreCoveringNumberOf Cantor = meagreCoveringNumber := by
-  have : PolishSpace Cantor := {}
-  exact meagreCoveringNumberOf_eq_baire _ PolishSpaces.piNat_not_hasIsolatedPoint
-
-private theorem of_internal (h : MeagreCoveringEqAleph1In U) : meagreCoveringNumber = ℵ₁ := by
-  obtain ⟨F, _, hcard, hF, hcov⟩ := h
-  rw [hasInjectionIn_univ_iff, card_aleph1In_univ] at hcard
-  let A := body '' (F : Set ZFSet.{0})
-  have hA : ∀ t ∈ A, IsMeagre t := by
-    rintro _ ⟨T, hT, rfl⟩
-    exact (body_sparse (hF T hT)).isMeagre
-  have hu : ⋃₀ A = univ := by
-    apply eq_univ_of_forall
-    intro x
-    obtain ⟨T, hT, hx⟩ := hcov _ (encoded x)
-    exact mem_sUnion.mpr ⟨body T, ⟨T, hT, rfl⟩, hx⟩
-  have hc : #A ≤ F.card := by
-    have he : #(F : Set ZFSet.{0}) = Cardinal.lift.{1} F.card := ZFSet.cardinalMk_coe_sort
-    have hl := Cardinal.mk_image_le_lift (f := body) (s := (F : Set ZFSet.{0}))
-    rw [Cardinal.lift_id', he] at hl
-    exact Cardinal.lift_le.mp hl
-  have hle : meagreCoveringNumberOf Cantor ≤ #A := csInf_le' ⟨A, hA, hu, rfl⟩
-  rw [cantor_cov] at hle
-  exact le_antisymm (hle.trans (hc.trans hcard)) aleph_one_le_meagreCoveringNumber
-
-private theorem cover_nonempty :
-    {κ | ∃ F : Set (Set Cantor), (∀ A ∈ F, IsMeagre A) ∧ ⋃₀ F = univ ∧ #F = κ}.Nonempty := by
-  refine ⟨_, Set.range (fun x : Cantor ↦ ({x} : Set Cantor)), ?_, ?_, rfl⟩
-  · rintro _ ⟨x, rfl⟩
-    apply IsNowhereDense.isMeagre
-    rw [isClosed_singleton.isNowhereDense_iff]
-    by_contra h
-    obtain ⟨y, hy⟩ := Set.ne_empty_iff_nonempty.mp h
-    have hyx : y = x := interior_subset hy
-    subst y
-    have he := Subset.antisymm interior_subset (singleton_subset_iff.mpr hy)
-    exact PolishSpaces.piNat_not_hasIsolatedPoint ⟨x, he ▸ isOpen_interior⟩
-  · exact eq_univ_of_forall fun x ↦ mem_sUnion.mpr ⟨{x}, ⟨x, rfl⟩, rfl⟩
-
-private theorem cover_sparse (h : meagreCoveringNumber = ℵ₁) :
-    ∃ F : Set (Set Cantor), #F ≤ ℵ₁ ∧ (∀ A ∈ F, IsNowhereDense A) ∧ ⋃₀ F = univ := by
-  obtain ⟨G, hg, hu, he⟩ := csInf_mem cover_nonempty
-  change #G = meagreCoveringNumberOf Cantor at he
-  rw [cantor_cov, h] at he
-  choose B hb hc hs using fun i : G ↦ isMeagre_iff_countable_union_isNowhereDense.mp
-    (hg _ i.property)
-  refine ⟨⋃ i, B i, ?_, ?_, ?_⟩
-  · refine (Cardinal.mk_iUnion_le B).trans ?_
-    rw [he]
-    refine (mul_le_mul_right (show ⨆ i, #(B i) ≤ ℵ₀ from
-      ciSup_le' fun i ↦ Cardinal.le_aleph0_iff_set_countable.mpr (hc i)) ℵ₁).trans_eq ?_
-    exact Cardinal.mul_aleph0_eq Cardinal.aleph0_lt_aleph_one.le
-  · intro A hA
-    obtain ⟨i, hi⟩ := mem_iUnion.mp hA
-    exact hb i A hi
-  · apply eq_univ_of_forall
-    intro x
-    obtain ⟨A, hA, hx⟩ := mem_sUnion.mp (show x ∈ ⋃₀ G from hu.symm ▸ mem_univ x)
-    obtain ⟨C, hC, hxC⟩ := mem_sUnion.mp (hs ⟨A, hA⟩ hx)
-    exact mem_sUnion.mpr ⟨C, mem_iUnion.mpr ⟨_, hC⟩, hxC⟩
-
-private theorem to_internal (h : meagreCoveringNumber = ℵ₁) : MeagreCoveringEqAleph1In U := by
-  obtain ⟨F, hc, hF, hu⟩ := cover_sparse h
-  let f (A : F) := tree A.val
-  refine ⟨ZFSet.range f, mem_univ _, ?_, ?_, ?_⟩
-  · rw [hasInjectionIn_univ_iff, card_aleph1In_univ]
-    have he : (ZFSet.range f).card ≤ #F := by
-      simpa only [Cardinal.lift_id] using ZFSet.lift_card_range_le (f := f)
-    exact he.trans hc
+  · rintro ⟨F, hf, ht, hcov⟩
+    refine ⟨body '' (F : Set Z), (card_image_zfSet_le body F).trans hf, ?_, ?_⟩
+    · rintro _ ⟨T, hT, rfl⟩
+      exact (isNowhereDense_body (ht T hT)).isMeagre
+    intro x hx
+    obtain ⟨T, hT, hb⟩ := hcov x hx
+    exact ⟨_, ⟨T, hT, rfl⟩, hb⟩
+  rintro ⟨G, hg, hm, hcov⟩
+  choose D hd hc hsub using fun B : G ↦ isMeagre_iff_countable_union_isNowhereDense.mp
+    (hm _ B.property)
+  let F := ⋃ B, D B
+  have hF : #F ≤ κ := calc
+    #F ≤ #G * ⨆ B, #(D B) := mk_iUnion_le D
+    _ ≤ κ * ℵ₀ := mul_le_mul' hg (ciSup_le' fun B ↦
+      mk_le_aleph0_iff.mpr (countable_coe_iff.mpr (hc B)))
+    _ = κ := mul_aleph0_eq hκ
+  let code := fun U : F ↦ tree U.val
+  have hcode : (ZFSet.range code).card ≤ #F := by
+    simpa only [lift_id] using ZFSet.lift_card_range_le (f := code)
+  refine ⟨_, hcode.trans hF, ?_, ?_⟩
   · intro T hT
-    obtain ⟨A, rfl⟩ := ZFSet.mem_range.mp hT
-    exact tree_sparse (hF _ A.property)
-  · intro y hy
-    obtain ⟨x, hx⟩ := extend (fun _ h ↦ h) (mem_cantorRealsIn.mp hy).2
-    obtain ⟨A, hA, hxA⟩ := mem_sUnion.mp (show x ∈ ⋃₀ F from hu.symm ▸ mem_univ x)
-    refine ⟨tree A, ZFSet.mem_range.mpr ⟨⟨A, hA⟩, rfl⟩, fun s hs hsy ↦ ?_⟩
-    exact ZFSet.mem_sep.mpr ⟨hs, x, hxA, fun _ h ↦ hx (hsy h)⟩
+    obtain ⟨U, rfl⟩ := ZFSet.mem_range.mp hT
+    obtain ⟨B, hu⟩ := mem_iUnion.mp U.property
+    exact isNowhereDenseTree_tree (hd B _ hu)
+  intro x hx
+  obtain ⟨B, hB, hb⟩ := hcov hx
+  obtain ⟨U, hU, hu⟩ := hsub ⟨B, hB⟩ hb
+  exact ⟨_, ZFSet.mem_range.mpr ⟨⟨U, mem_iUnion.mpr ⟨⟨B, hB⟩, hU⟩⟩, rfl⟩,
+    subset_body_tree U hu⟩
 
-end CantorCover
+private theorem noIsolated : ¬HasIsolatedPoint C :=
+  PolishSpaces.piNat_not_hasIsolatedPoint
 
-/-- In the full universe, a cover of binary reals by at most ℵ₁ nowhere dense
-trees expresses the usual covering number equation for the meagre ideal. -/
-theorem meagreCoveringEqAleph1In_univ_iff :
-    MeagreCoveringEqAleph1In (Set.univ : Set ZFSet.{0}) ↔ meagreCoveringNumber = Cardinal.aleph 1 :=
-  ⟨CantorCover.of_internal, CantorCover.to_internal⟩
+/-- The internal covering assertion has its usual meaning on Baire space. -/
+public theorem meagreCoveringEqAleph1In_univ_iff :
+    MeagreCoveringEqAleph1In (univ : Set ZFSet.{0}) ↔ meagreCoveringNumber = ℵ₁ := by
+  have h₁ : ℵ₀ < ℵ₁ := aleph0_lt_aleph_one
+  have e : meagreCoveringNumberOf C = meagreCoveringNumber :=
+    meagreCoveringNumberOf_eq_baire _ noIsolated
+  have h : MeagreCoveringEqAleph1In (univ : Set Z) ↔
+      ∃ G : Set (Set C), #G ≤ ℵ₁ ∧ (∀ B ∈ G, IsMeagre B) ∧ (Set.univ : Set C) ⊆ ⋃₀ G := by
+    rw [← small_trees_iff h₁.le]
+    unfold MeagreCoveringEqAleph1In
+    simp only [mem_univ, true_and, hasInjectionIn_univ_iff, card_aleph1In_univ,
+      cantor.all_iff, forall_const]
+  rw [h]
+  constructor
+  · rintro ⟨G, hg, hm, hcov⟩
+    refine le_antisymm ?_ aleph_one_le_meagreCoveringNumber
+    rw [← e]
+    have hle : meagreCoveringNumberOf C ≤ #G :=
+      csInf_le' ⟨G, hm, univ_subset_iff.mp hcov, rfl⟩
+    exact hle.trans hg
+  intro he
+  have hne :
+      {κ | ∃ G : Set (Set C), (∀ B ∈ G, IsMeagre B) ∧ ⋃₀ G = Set.univ ∧ #G = κ}.Nonempty := by
+    refine ⟨_, Set.range (fun x : C ↦ ({x} : Set C)), ?_, by ext; simp, rfl⟩
+    rintro _ ⟨x, rfl⟩
+    exact isMeagre_of_mk_lt_meagreUniformityNumber_polish noIsolated
+      (mk_le_aleph0.trans_lt (h₁.trans_le aleph_one_le_meagreUniformityNumber))
+  obtain ⟨G, hm, hcov, hg⟩ := csInf_mem hne
+  exact ⟨G, (hg.trans (e.trans he)).le, hm, hcov.ge⟩
+
+private theorem countable_iff {A : Set C} :
+    IsCountableIn Set.univ (cantor.subsetCode A) ↔ A.Countable := by
+  rw [isCountableIn_univ_iff, cantor.card_subsetCode, mk_le_aleph0_iff, countable_coe_iff]
+
+private theorem countable_trace_iff {A : Set C} {T : Z} :
+    IsCountableIn Set.univ (ZFSet.sep (fun x ↦ InTreeBody x T) (cantor.subsetCode A)) ↔
+      (A ∩ body T).Countable := by
+  rw [← countable_iff]
+  apply Iff.of_eq
+  apply congrArg (IsCountableIn Set.univ)
+  ext x
+  rw [ZFSet.mem_sep, cantor.mem_subsetCode, cantor.mem_subsetCode]
+  constructor
+  · rintro ⟨⟨y, hy, rfl⟩, hb⟩
+    exact ⟨y, ⟨hy, hb⟩, rfl⟩
+  rintro ⟨y, ⟨hy, hb⟩, rfl⟩
+  exact ⟨⟨y, hy, rfl⟩, hb⟩
+
+private theorem luzin_cantor_iff :
+    ExistsLuzinSetIn (Set.univ : Set Z) ↔ ∃ L : Set C, IsLuzinSet L := by
+  constructor
+  · rintro ⟨X, _, hn, hs, h⟩
+    obtain ⟨L, rfl⟩ := (cantor.pow.mem_iff _).mp (mem_powersetIn_univ.mpr hs)
+    refine ⟨L, fun hc ↦ hn (countable_iff.mpr hc), fun A ha ↦ ?_⟩
+    obtain ⟨G, hg, hc, hsub⟩ := isMeagre_iff_countable_union_isNowhereDense.mp ha
+    have hcount : (⋃ B ∈ G, L ∩ B).Countable := hc.biUnion fun B hb ↦
+      (countable_trace_iff.mp (h _ (mem_univ _) (isNowhereDenseTree_tree (hg B hb)))).mono
+        (inter_subset_inter_right _ (subset_body_tree B))
+    refine hcount.mono fun x hx ↦ ?_
+    obtain ⟨B, hb, hxB⟩ := hsub hx.2
+    exact mem_iUnion₂.mpr ⟨B, hb, hx.1, hxB⟩
+  rintro ⟨L, hn, h⟩
+  exact ⟨_, mem_univ _, fun hc ↦ hn (countable_iff.mp hc),
+    mem_powersetIn_univ.mp (cantor.pow.mem L),
+    fun _ _ ht ↦ countable_trace_iff.mpr (h _ (isNowhereDense_body ht).isMeagre)⟩
+
+/-- The existence of an uncountable Luzin set is invariant between Baire and Cantor space.
+The image of a meagre subset under a topological embedding is meagre, and here the
+complement of the image of the whole space is meagre as well. -/
+public theorem existsLuzinSetIn_univ_iff :
+    ExistsLuzinSetIn (Set.univ : Set ZFSet.{0}) ↔ ExistsLuzinSet := by
+  rw [luzin_cantor_iff]
+  obtain ⟨e, he, hd, hG⟩ := exists_isEmbedding_baire_dense_gdelta noIsolated
+  constructor
+  · rintro ⟨L, hn, h⟩
+    refine ⟨e ⁻¹' L, fun hc ↦ hn ?_, fun A ha ↦ ?_⟩
+    · refine ((hc.image e).union (h _ (isMeagre_compl_of_dense_isGδ hd hG))).mono fun x hx ↦ ?_
+      by_cases hx' : x ∈ range e
+      · obtain ⟨y, rfl⟩ := hx'
+        exact Or.inl ⟨y, hx, rfl⟩
+      exact Or.inr ⟨hx, hx'⟩
+    refine ((h _ (he.isInducing.isMeagre_image ha)).preimage he.injective).mono ?_
+    intro x hx
+    exact ⟨hx.1, x, hx.2, rfl⟩
+  rintro ⟨L, hn, h⟩
+  refine ⟨e '' L, fun hc ↦ hn ((hc.preimage he.injective).mono (subset_preimage_image e L)),
+    fun A ha ↦ ?_⟩
+  refine ((h _ (isMeagre_preimage_of_isEmbedding_dense he hd ha)).image e).mono ?_
+  rintro _ ⟨⟨x, hx, rfl⟩, hxa⟩
+  exact ⟨x, ⟨hx, hxa⟩, rfl⟩
 
 end TopologyByExample.Forcing

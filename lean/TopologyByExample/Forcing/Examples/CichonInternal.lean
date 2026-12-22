@@ -1568,10 +1568,16 @@ private theorem cohenOnePoset_le_iff {t s : ZFSet.{u}} :
   · rintro ⟨ht, hs, hst⟩
     exact ⟨ZFSet.pair_mem_prod.mpr ⟨ht, hs⟩, t, ht, s, hs, rfl, hst⟩
 
-/-- **ZFC implication (`MA(ℵ₁) → cov(ℳ) > ℵ₁`)**: Martin's Axiom at `ℵ₁` refutes
-`MeagreCoveringEqAleph1In M`. -/
-theorem martinAxiomAleph1In_implies_not_meagreCoveringEqAleph1In
-    (hMA : MartinAxiomAleph1In M) : ¬ MeagreCoveringEqAleph1In M := by
+/-- Meeting ℵ₁ dense sets just for countable forcing posets suffices for cov(ℳ) > ℵ₁.
+Use the poset of finite binary strings and meet one dense set per tree and length. -/
+theorem not_meagreCoveringEqAleph1In_of_countable_forcing
+    (hMA : ∀ (P : ForcingPoset M), IsCountableIn M P.P →
+      ∀ D ∈ M, HasInjectionIn M D (aleph1In M) → (∀ d ∈ D, P.IsDense d) →
+        ∃ H ∈ M, H ⊆ P.P ∧ P.one ∈ H ∧
+          (∀ p ∈ H, ∀ q ∈ P.P, P.Le p q → q ∈ H) ∧
+          (∀ p ∈ H, ∀ q ∈ H, ∃ r ∈ H, P.Le r p ∧ P.Le r q) ∧
+          (∀ d ∈ D, ∃ p ∈ H, p ∈ d)) :
+    ¬ MeagreCoveringEqAleph1In M := by
   intro hCov
   obtain ⟨ℱ, hℱM, hℱInj, hℱNwd, hℱCov⟩ := hCov
   have hW : ZFSet.omega.{u} ∈ M := TransitiveModel.omega_mem
@@ -1579,10 +1585,6 @@ theorem martinAxiomAleph1In_implies_not_meagreCoveringEqAleph1In
   have hω1M : aleph1In M ∈ M := aleph1In_mem
   let P1 := cohenOnePoset M
   have hP1Cnt : IsCountableIn M P1.P := isCountableIn_rndBinSeqs
-  have hP1CCC : HasCCC M P1 := fun A hAM hAnti =>
-    hasInjectionIn_trans hAM hB hW (hasInjectionIn_of_subset hAM hAnti.1) hP1Cnt
-  have hP1Inj1 : HasInjectionIn M P1.P (aleph1In M) :=
-    hasInjectionIn_trans hB hW hω1M hP1Cnt (hasInjectionIn_of_subset hW omega_subset_aleph1In)
   -- Dense sets: `D_T = {s | s ∉ T}` for `T ∈ ℱ`, and `E_n = {s | n ∈ dom s}`.
   let hPowB := TransitiveModel.powersetIn M rndBinSeqs.{u}
   have hPowBM : hPowB ∈ M := TransitiveModel.powersetIn_mem hB
@@ -1700,7 +1702,7 @@ theorem martinAxiomAleph1In_implies_not_meagreCoveringEqAleph1In
         exact ⟨n, hnW, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hnW, hD⟩, n, hnW, _, hD, rfl,
           fun s hs => (ZFSet.mem_sep.mp hs).2, fun s hsB h => ZFSet.mem_sep.mpr ⟨hsB, h⟩⟩⟩⟩)
       (hasInjectionIn_of_subset hW omega_subset_aleph1In)
-  obtain ⟨H, hHM, hHSub, _, _, hHDir, hHMeet⟩ := hMA P1 hP1CCC hP1Inj1 (𝒟₀ ∪ 𝒟₁)
+  obtain ⟨H, hHM, hHSub, _, _, hHDir, hHMeet⟩ := hMA P1 hP1Cnt (𝒟₀ ∪ 𝒟₁)
     (TransitiveModel.union_mem h𝒟₀M h𝒟₁M) (hasInjectionIn_union_aleph1 h𝒟₀M h𝒟₁M h𝒟₀Inj h𝒟₁Inj)
     (fun D hD => by
       rcases ZFSet.mem_union.mp hD with h0 | h1
@@ -1738,6 +1740,17 @@ theorem martinAxiomAleph1In_implies_not_meagreCoveringEqAleph1In
   obtain ⟨T, hTℱ, hxT⟩ := hℱCov x (mem_cantorRealsIn.mpr ⟨hxM, hxF⟩)
   obtain ⟨s, hsH, hsD⟩ := hHMeet _ (ZFSet.mem_union.mpr (Or.inl ((hMem𝒟₀ _).mpr ⟨T, hTℱ, rfl⟩)))
   exact (ZFSet.mem_sep.mp hsD).2 (hxT s (hHSub hsH) fun z hz => ZFSet.mem_sUnion.mpr ⟨s, hsH, hz⟩)
+
+/-- Martin's axiom at ℵ₁ implies cov(ℳ) > ℵ₁ internally. -/
+theorem martinAxiomAleph1In_implies_not_meagreCoveringEqAleph1In
+    (hMA : MartinAxiomAleph1In M) : ¬ MeagreCoveringEqAleph1In M := by
+  apply not_meagreCoveringEqAleph1In_of_countable_forcing
+  intro P hP
+  have hw : ZFSet.omega ∈ M := TransitiveModel.omega_mem
+  exact hMA P (fun _ ha h ↦
+    hasInjectionIn_trans ha P.P_mem hw (hasInjectionIn_of_subset ha h.1) hP)
+    (hasInjectionIn_trans P.P_mem hw aleph1In_mem hP
+      (hasInjectionIn_of_subset hw omega_subset_aleph1In))
 
 end ZFCImplications
 
