@@ -559,7 +559,7 @@ def theorem_pages(site: Site, *, content_url_map: Any = None) -> Any:
             ch = site.characterisation_consequences(tid, root)
             if ch:
                 consequences_by_id[tid] = str(ch)
-        elif tkind == "transfer" and t.forward_lean is not None and t.conditions:
+        elif tkind == "transfer" and (t.stated is not None or (t.forward_lean is not None and t.conditions)):
             statement_overrides[tid] = str(site.statement_html(t, root))
         if t.references or getattr(t, "sources", ()) or getattr(t, "cross_ids", None):
             refs = site.references(t)
