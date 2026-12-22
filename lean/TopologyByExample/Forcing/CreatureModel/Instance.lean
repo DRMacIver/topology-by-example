@@ -122,9 +122,10 @@ def fullDescribed (D : Params M) {s : ZFSet.{u}} (hs : Width M Num.s' s) : Descr
 
 end
 
-/-- The posets of trees are splitting posets. -/
-theorem nonempty_splittingPoset {M : CTM.{u}} {D : Params M.carrier} (h : TreeFacts D) :
-    Nonempty (SplittingPoset M) := by
+/-- The posets of trees are splitting posets which localize functions for the widths and the bounds
+of their parameters. -/
+theorem exists_splittingPoset {M : CTM.{u}} {D : Params M.carrier} (h : TreeFacts D) :
+    ∃ F : SplittingPoset M, F.𝒲 = widths M.carrier ∧ F.𝓑 = CreatureQSet.Bound M.carrier := by
   obtain ⟨s, hs⟩ := exists_width_of_primrec (V := M.carrier) Num.primrec_s'
   have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hF := finSeqs_mem_of_mem (M := M.carrier) hω
@@ -171,6 +172,12 @@ theorem nonempty_splittingPoset {M : CTM.{u}} {D : Params M.carrier} (h : TreeFa
       h.meagre N hN omega_mem (hI N hN hc hg) ⟨h1, hx⟩ hωi
     splits := fun N hN _ _ hc hg h1 hx H hH ↦ by
       obtain ⟨Δ, hΔ, h'⟩ := h.splits N hN omega_mem (hI N hN hc hg) ⟨h1, hx⟩ hωi H hH
-      exact ⟨Δ, hΔ, fun l hl ↦ (h'.2 l hl).mono fun j hj ↦ hj (zfNat_mem_omega j)⟩ }⟩
+      exact ⟨Δ, hΔ, fun l hl ↦ (h'.2 l hl).mono fun j hj ↦ hj (zfNat_mem_omega j)⟩ }, rfl, rfl⟩
+
+/-- The posets of trees are splitting posets. -/
+theorem nonempty_splittingPoset {M : CTM.{u}} {D : Params M.carrier} (h : TreeFacts D) :
+    Nonempty (SplittingPoset M) :=
+  let ⟨F, _⟩ := exists_splittingPoset h
+  ⟨F⟩
 
 end TopologyByExample.Forcing.CreatureModel
