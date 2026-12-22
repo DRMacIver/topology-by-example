@@ -11,13 +11,13 @@ concerns:
 
 Assume [Martin’s axiom for $\sigma$-centred posets](../axioms/martins-axiom-sigma-centred.md). Let $B$ be a nonempty
 [compact](../properties/compact.md) [Hausdorff](../properties/t2.md) [second countable](../properties/second-countable.md) space, and let
-$(F_i)_{i \in I}$ be a family of closed subsets of $B$ with empty interior, where $|I| < \mathfrak c$. Then
-$\bigcup_{i \in I} F_i \neq B$.
+$(F_i)_{i \in \Lambda}$ be a family of closed subsets of $B$ with empty interior, where $|\Lambda| < \mathfrak c$. Then
+$\bigcup_{i \in \Lambda} F_i \neq B$.
 
 ## Proof
 
 Fix a countable base of nonempty open sets for $B$, and let $P$ be this base, ordered so that $V$ extends $U$ when
-$V \subseteq U$. A one-element subset of $P$ is centred, so the countable poset $P$ is $\sigma$-centred. For $i \in I$ put
+$V \subseteq U$. A one-element subset of $P$ is centred, so the countable poset $P$ is $\sigma$-centred. For $i \in \Lambda$ put
 
 $$D_i = \{U \in P : \overline U \cap F_i = \emptyset\}.$$
 

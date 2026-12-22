@@ -26,6 +26,11 @@
   - {source: friedman-honzik-2008, locator: 'Definition 3.1 and Theorem 3.8'}
   - {source: godel-1940, locator: 'consistency of GCH'}
   note: 'Set $F(\aleph_0)=\aleph_1$ and $F(\kappa)=\max(\kappa^+,\aleph_{\omega+1})$ for every uncountable regular $\kappa$. This preserves CH while making the power set of the continuum have cardinality $\aleph_{\omega+1}$.'
+- axioms: ['~ch', '~continuum-at-least-aleph-omega', power-continuum-at-least-aleph-omega]
+  references:
+  - {source: friedman-honzik-2008, locator: 'Definition 3.1 and Theorem 3.8'}
+  - {source: godel-1940, locator: 'consistency of GCH'}
+  note: 'Set $F(\aleph_0)=\aleph_2$ and $F(\kappa)=\max(\kappa^+,\aleph_{\omega+1})$ for every uncountable regular $\kappa$. The continuum is then $\aleph_2$, and its power set has cardinality $\aleph_{\omega+1}$.'
 - axioms: [ch, power-continuum-at-least-aleph-omega]
   references:
   - {source: friedman-honzik-2008, locator: 'Definition 3.1 and Theorem 3.8'}

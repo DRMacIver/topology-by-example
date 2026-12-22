@@ -85,6 +85,15 @@ def test_exclusions_and_two_sided_profiles(toy):
     assert found["c",].status == "open"
 
 
+def test_one_uncitable_exclusion_is_enough_to_star_a_profile(toy):
+    both = CITED + "  - {source: cohen-1963, note: consistency of the negation}\n"
+    write(toy / "axioms" / "other.md", AXIOM.format("other", both))
+    implication(toy, "other-a-implies-c", "a", "c", "axioms: [other]\n")
+    assert not by_status(load_content(toy), "a")["~c",].one_sided
+    implication(toy, "toy-a-implies-c", "a", "c", "axioms: [toy]\n")
+    assert by_status(load_content(toy), "a")["~c",].one_sided
+
+
 def test_limit_and_unknown_property(toy):
     c = load_content(toy)
     assert [r.profiles for r in P.clamp(c, ["~a"], limit=3, jobs=1)] == [None]
@@ -98,3 +107,19 @@ def test_real_content_smoke(capsys):
     assert P.main(["empty-space-property", "--json", "--jobs", "1"]) == 0
     [result] = json.loads(capsys.readouterr().out)
     assert [p["status"] for p in result["profiles"]] == ["realised"]
+
+
+def test_a_conjunction_clamps_several_properties(toy):
+    assert len(by_status(load_content(toy), "b+~c")) == 2
+    assert len(by_status(load_content(toy), "a+c")) == 1
+
+
+def test_undetermined_lists_the_variables_with_both_values(toy):
+    theory = P.extract_theory_cnf(load_content(toy))
+    pad = [[v, -v] for v in range(1, theory.nvars + 1)]
+    with P.Solver(name="g4", bootstrap_with=[*map(list, theory.zfc_clauses), *pad]) as solver:
+        names = lambda text: [theory.all_props[v - 1] for v in
+                              P.undetermined(solver, P.parse_conjunction(theory, text))]
+        assert names("a") == ["c"]
+        assert names("~a") == ["b", "c"]
+        assert P.undetermined(solver, P.parse_conjunction(theory, "a+~b")) is None

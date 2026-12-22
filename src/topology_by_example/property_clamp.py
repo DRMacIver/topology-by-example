@@ -6,6 +6,13 @@ or shown independent. This tool finds the literals for which this is feasible an
 
     uv run python -m topology_by_example.property_clamp                       # every literal, up to 1000 profiles
     uv run python -m topology_by_example.property_clamp discrete ~at-least-four-points --show 20
+    uv run python -m topology_by_example.property_clamp finite+homogeneous compact+t2+almost-discrete
+    uv run python -m topology_by_example.property_clamp --at-fixed-size 40     # classes nearly determined by size
+
+A literal may be a conjunction, written with ``+``. The last form ranks the literals by how many
+properties they leave undetermined once the cardinality is fixed (the largest number over the size
+classes of ``SIZES``). This finds classes, like the cofinite spaces, with many profiles only because
+several properties depend on the cardinality or on one unresolved question.
 
 A profile assigns true or false to every property, secondary ones included. A profile is *allowed*
 if it satisfies all ZFC theorems. Each allowed profile under the literal has one status:
@@ -53,6 +60,14 @@ LIMIT = 1000
 RESOLVED = frozenset({"realised", "independent"})
 STATUSES = ("realised", "independent", "excluded", "conditional", "open")
 
+#: Size classes used by `at_fixed_size`: together the literals settle every cardinality property.
+SIZES: Mapping[str, tuple[str, ...]] = {
+    "countably infinite": ("countably-infinite",),
+    "c": ("cardinality-c", "~cardinality-aleph-one"),
+    "2^c": ("cardinality-2-to-c",),
+    "above 2^c": ("below-measurable", "~cardinality-at-most-2-to-c"),
+}
+
 Clause = tuple[int, ...]
 Context = tuple[str, ...]
 
@@ -65,7 +80,7 @@ class Profile:
     status: str
     witnesses: tuple[tuple[str, Context], ...] = ()
     exclusions: tuple[Context, ...] = ()
-    #: excluded only by axioms whose negation has no cited consistency proof
+    #: some exclusion uses only axioms whose negations have no cited consistency proof
     one_sided: bool = False
 
 
@@ -97,11 +112,52 @@ def literal_name(theory: TheoryCNF, lit: int) -> str:
     return ("" if lit > 0 else "~") + theory.all_props[abs(lit) - 1]
 
 
-def enumerate_models(clauses: Sequence[Clause], nvars: int, lit: int, limit: int) -> list[frozenset[int]] | None:
-    """Every total model with ``lit`` true, or ``None`` when there are more than ``limit``."""
+def parse_conjunction(theory: TheoryCNF, text: str) -> tuple[int, ...]:
+    """The signed variables of literals joined by ``+``."""
+    return tuple(parse_literal(theory, part.strip()) for part in text.split("+"))
+
+
+def undetermined(solver: Solver, assumptions: Sequence[int]) -> list[int] | None:
+    """The variables that take both values in the models of ``assumptions``; ``None`` if there is no
+    model. The solver must assign every variable in each model."""
+    if not solver.solve(assumptions=assumptions):
+        return None
+    first = solver.get_model()
+    fixed = set(first)
+    for x in first:
+        if x in fixed and solver.solve(assumptions=[*assumptions, -x]):
+            fixed.intersection_update(solver.get_model())
+    return sorted(abs(x) for x in first if x not in fixed)
+
+
+def _size_job(args: tuple[Sequence[Clause], int, int, Sequence[Sequence[int]]]) -> list[list[int] | None]:
+    clauses, nvars, lit, sizes = args
+    pad = [[v, -v] for v in range(1, nvars + 1)]
+    with Solver(name="g4", bootstrap_with=[*map(list, clauses), *pad]) as solver:
+        return [undetermined(solver, [lit, *size]) for size in sizes]
+
+
+def at_fixed_size(c: Content, jobs: int = 4) -> list[tuple[str, dict[str, list[str] | None]]]:
+    """For every literal, the properties it leaves undetermined in each size class, fewest first.
+    Literals that allow no space in any of the classes are left out."""
+    theory = extract_theory_cnf(c)
+    clauses = [tuple(cl) for cl in irredundant_prefix(theory.zfc_clauses)]
+    sizes = [tuple(parse_literal(theory, t) for t in size) for size in SIZES.values()]
+    lits = [s * v for v in range(1, theory.nvars + 1) for s in (1, -1)]
+    with ProcessPoolExecutor(jobs) as pool:
+        found = list(pool.map(_size_job, [(clauses, theory.nvars, lit, sizes) for lit in lits], chunksize=8))
+    out = [(literal_name(theory, lit), {k: None if vs is None else [theory.all_props[v - 1] for v in vs]
+                                        for k, vs in zip(SIZES, row, strict=True)})
+           for lit, row in zip(lits, found, strict=True) if any(vs is not None for vs in row)]
+    return sorted(out, key=lambda r: (max(len(v) for v in r[1].values() if v is not None), r[0]))
+
+
+def enumerate_models(clauses: Sequence[Clause], nvars: int, lits: Sequence[int],
+                     limit: int) -> list[frozenset[int]] | None:
+    """Every total model with ``lits`` true, or ``None`` when there are more than ``limit``."""
     models: list[frozenset[int]] = []
     pad = [[v, -v] for v in range(1, nvars + 1)]  # every variable is assigned in each model
-    with Solver(name="g4", bootstrap_with=[*map(list, clauses), *pad, [lit]]) as solver:
+    with Solver(name="g4", bootstrap_with=[*map(list, clauses), *pad, *([lit] for lit in lits)]) as solver:
         while solver.solve():
             model = solver.get_model()
             if len(models) == limit:
@@ -111,7 +167,7 @@ def enumerate_models(clauses: Sequence[Clause], nvars: int, lit: int, limit: int
     return models
 
 
-def _job(args: tuple[Sequence[Clause], int, int, int]) -> list[frozenset[int]] | None:
+def _job(args: tuple[Sequence[Clause], int, Sequence[int], int]) -> list[frozenset[int]] | None:
     return enumerate_models(*args)
 
 
@@ -204,20 +260,20 @@ def classify(c: Content, theory: TheoryCNF, models: Sequence[frozenset[int]],
         else:
             status = {(True, True): "independent", (False, True): "excluded",
                       (True, False): "conditional", (False, False): "open"}[bool(ws), bool(ex)]
-        one_sided = status == "excluded" and all(
-            any(not literal_consistency_cited(c, a[1:] if a.startswith("~") else "~" + a) for a in ctx)
+        one_sided = status == "excluded" and any(
+            all(not literal_consistency_cited(c, a[1:] if a.startswith("~") else "~" + a) for a in ctx)
             for ctx in ex)
         out.append(Profile(m, status, tuple(ws), tuple(ex), one_sided))
     return out
 
 
 def clamp(c: Content, literals: Sequence[str] = (), limit: int = LIMIT, jobs: int = 4) -> list[Clamp]:
-    """Clamp each of ``literals``, or every literal. Without explicit literals those with more than
+    """Clamp each of ``literals`` (literals or conjunctions), or every literal. Without explicit literals those with more than
     ``limit`` profiles, and those allowing none, are left out."""
     theory = extract_theory_cnf(c)
     clauses = [tuple(cl) for cl in irredundant_prefix(theory.zfc_clauses)]
-    lits = [parse_literal(theory, t) for t in literals]
-    lits = lits or [s * v for v in range(1, theory.nvars + 1) for s in (1, -1)]
+    lits = [parse_conjunction(theory, t) for t in literals]
+    lits = lits or [(s * v,) for v in range(1, theory.nvars + 1) for s in (1, -1)]
     args = [(clauses, theory.nvars, lit, limit) for lit in lits]
     if jobs > 1 and len(args) > 1:
         with ProcessPoolExecutor(jobs) as pool:
@@ -227,7 +283,7 @@ def clamp(c: Content, literals: Sequence[str] = (), limit: int = LIMIT, jobs: in
     ctxs, rows = contexts(c, theory), space_values(c)
     out = []
     for lit, models in zip(lits, found, strict=True):
-        name = literal_name(theory, lit)
+        name = "+".join(literal_name(theory, x) for x in lit)
         if models is None:
             if literals:
                 out.append(Clamp(name, None))
@@ -250,13 +306,24 @@ def describe(theory: TheoryCNF, result: Clamp, profile: Profile) -> dict[str, ob
 
 def main(argv: Sequence[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Literals with few allowed profiles, and what is left to settle.")
-    ap.add_argument("literals", nargs="*", metavar="literal", help="<property id> or ~<property id> (default: all)")
+    ap.add_argument("literals", nargs="*", metavar="literal", help="<property id>, ~<property id> or several joined by + (default: all)")
     ap.add_argument("--limit", type=int, default=LIMIT, help="most profiles to enumerate per literal")
     ap.add_argument("--show", type=int, default=0, metavar="N", help="list up to N unresolved profiles per literal")
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--json", action="store_true", help="every profile, as JSON")
+    ap.add_argument("--at-fixed-size", type=int, default=0, metavar="N",
+                    help="rank by the properties undetermined at fixed cardinality, and list the first N literals")
     a = ap.parse_args(argv)
     c = load_content()
+    if a.at_fixed_size:
+        ranking = at_fixed_size(c, a.jobs)[: a.at_fixed_size]
+        if a.json:
+            json.dump([{"literal": name, "undetermined": row} for name, row in ranking], sys.stdout, indent=1)
+            print()
+            return 0
+        for name, row in ranking:
+            print(f"{name}: " + ", ".join(f"{k}: {'-' if v is None else len(v)}" for k, v in row.items()))
+        return 0
     theory = extract_theory_cnf(c)
     try:
         results = clamp(c, a.literals, a.limit, a.jobs)

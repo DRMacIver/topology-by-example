@@ -14,7 +14,7 @@ is [locally contractible](../properties/locally-contractible.md).
 ## Proof
 
 Let $X$ be such a space. It has [pointed contractions](cofinite-nonconstant-path-implies-pointed-contractions.md), so
-it is contractible. It is infinite, since a finite cofinite space is discrete and has only constant paths. Let $U$ be a
+it is [contractible](nonempty-pointed-contractions-contractible.md). It is infinite, since a finite cofinite space is discrete and has only constant paths. Let $U$ be a
 nonempty open subset of $X$. Its complement is finite, so $|U| = |X|$, and the subspace topology on $U$ is the
-cofinite topology. A bijection between two cofinite spaces is a homeomorphism, so $U$ is homeomorphic to $X$ and
+cofinite topology. A bijection between two cofinite spaces [is a homeomorphism](has-cofinite-topology-implies-toronto.md), so $U$ is homeomorphic to $X$ and
 is contractible. Thus every open neighbourhood of a point is contractible. $\blacksquare$

@@ -2700,6 +2700,7 @@ public import TopologyByExample.Spaces.CountableActionsTreeGroup
 public import TopologyByExample.Spaces.CountableActionsTreeLong
 public import TopologyByExample.Spaces.CountableActionsTreeMotions
 public import TopologyByExample.Spaces.CofinalRows
+public import TopologyByExample.Spaces.DeterminedClassWitnesses
 public import TopologyByExample.Spaces.UniformSpikes
 public import TopologyByExample.Spaces.UniformSpikesAction
 public import TopologyByExample.Spaces.UniformSpikesCompression
@@ -3762,6 +3763,10 @@ public import TopologyByExample.Theorems.RigidCountableHomotopy
 public import TopologyByExample.Theorems.RigidEnvelopeProperties
 public import TopologyByExample.Theorems.RigidGapOrbit
 public import TopologyByExample.Theorems.CountableActionsRigidProduct
+public import TopologyByExample.Theorems.CountableMetrizableActions
+public import TopologyByExample.Theorems.CountableRankOrbits
+public import TopologyByExample.Theorems.DeterminedClasses
+public import TopologyByExample.Theorems.OneDimensionalManifolds
 public import TopologyByExample.Theorems.RigidGapCentre
 public import TopologyByExample.Theorems.RigidMetricBouquet
 public import TopologyByExample.Theorems.RigidRetraction

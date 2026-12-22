@@ -3181,3 +3181,11 @@ is countable with finitely many homeomorphism orbits.
 discrete if its homeomorphism group is topological in the compact-open topology.
 `Theorems/OrdinalSums` gives sums and products of ordinal spaces, and
 `Theorems/OrdinalProfiles` applies them to initial ordinals of many cardinalities.
+`Theorems/CofiniteProfiles` decides the properties of cofinite spaces that depend on
+cardinality, reduces the homotopical ones to the existence of a nonconstant path, and
+relates that to partitions of the unit interval into `ℵ₁` closed sets and to Martin's axiom.
+`Theorems/DeterminedClasses`, `Theorems/CountableRankOrbits` and `Theorems/CountableMetrizableActions` prove
+the implications special to real intervals, one-point compactifications of discrete spaces, homogeneous
+partition spaces and countable metrizable spaces. `Spaces/DeterminedClassWitnesses` has examples for them.
+`Theorems/OneDimensionalManifolds` shows that a manifold of covering dimension at most one is discrete
+or locally homeomorphic to the real line.

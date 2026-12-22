@@ -12,9 +12,10 @@ An [infinite](../properties/finite.md) space with the [cofinite topology](../pro
 
 ## Proof
 
-In an infinite cofinite space any two nonempty open sets meet, since the union of their complements is finite.
+In an infinite cofinite space [any two nonempty open sets meet](../families/cofinite-topology/results/open-sets-meet.md),
+since the union of their complements is finite.
 So an infinite cofinite space is not Hausdorff, and it is not homeomorphic to $[0, 1]$. The subspace topology on
-a subset of a cofinite space is the cofinite topology. Hence no subspace of a cofinite space is
-homeomorphic to $[0, 1]$.
+a subset of a cofinite space is the cofinite topology. A finite subspace is not homeomorphic
+to the infinite space $[0, 1]$ either. Hence no subspace of a cofinite space is homeomorphic to $[0, 1]$.
 
 An infinite space has two distinct points, and in a cofinite space no arc joins them. $\blacksquare$

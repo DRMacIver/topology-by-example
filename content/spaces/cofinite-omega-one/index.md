@@ -29,7 +29,8 @@ It belongs to the [family of cofinite spaces](../../families/cofinite-topology/i
 
 Whether the space has a nonconstant path is not decided by ZFC when $\aleph_1 < \mathfrak c$. It has one if
 [the unit interval is a union of $\aleph_1$ disjoint nonempty closed sets](../../axioms/interval-aleph-one-closed-partition.md), by
-[a direct construction](../../theorems/interval-partition-cofinite-uncountable-implies-nonconstant-path.md), and the space is
-then [contractible](../../theorems/cofinite-nonconstant-path-implies-pointed-contractions.md). Under
+[a direct construction](../../theorems/interval-partition-cofinite-uncountable-implies-nonconstant-path.md), and the space then has
+[pointed contractions](../../theorems/cofinite-nonconstant-path-implies-pointed-contractions.md), so it is
+[contractible](../../theorems/nonempty-pointed-contractions-contractible.md). Under
 [Martin’s axiom for $\sigma$-centred posets](../../axioms/martins-axiom-sigma-centred.md) and $\aleph_1 < \mathfrak c$,
 [every path is constant](../../theorems/ma-sigma-centred-cofinite-less-than-c-implies-totally-path-disconnected.md).
