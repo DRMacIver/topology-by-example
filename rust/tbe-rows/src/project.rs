@@ -193,6 +193,7 @@ pub fn project_study(
                 zfc_recipe: Some(rec),
                 cond_witnesses: vec![],
                 cond_refutations: vec![],
+                pending_on: vec![],
             });
             continue;
         }
@@ -215,6 +216,7 @@ pub fn project_study(
             zfc_recipe: None,
             cond_witnesses: cw,
             cond_refutations: cr,
+            pending_on: vec![],
         });
     }
 
