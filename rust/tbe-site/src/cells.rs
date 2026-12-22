@@ -1293,6 +1293,7 @@ impl<'a> Noter<'a> {
                     links: std::mem::take(&mut self.item_links),
                     ids: std::mem::take(&mut self.item_ids),
                     landmarks: Vec::new(),
+                    resources: Vec::new(),
                     whole: true,
                 });
                 self.open = true;
@@ -2007,6 +2008,7 @@ impl<'a> Noter<'a> {
                                 links: std::mem::take(&mut reg_links),
                                 ids: Vec::new(),
                                 landmarks: Vec::new(),
+                                resources: Vec::new(),
                                 whole: true,
                             });
                             reg_open = false;
@@ -2020,6 +2022,7 @@ impl<'a> Noter<'a> {
                         links: reg_links,
                         ids: Vec::new(),
                         landmarks: Vec::new(),
+                        resources: Vec::new(),
                         whole: true,
                     });
                     self.open = true;
@@ -2369,6 +2372,7 @@ impl<'a> Noter<'a> {
                                 links: std::mem::take(&mut reg_links),
                                 ids: Vec::new(),
                                 landmarks: Vec::new(),
+                                resources: Vec::new(),
                                 whole: true,
                             });
                             reg_open = false;
@@ -2382,6 +2386,7 @@ impl<'a> Noter<'a> {
                         links: reg_links,
                         ids: Vec::new(),
                         landmarks: Vec::new(),
+                        resources: Vec::new(),
                         whole: true,
                     });
                     self.open = true;
