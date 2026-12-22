@@ -98,8 +98,9 @@ already integrated space must not remain an apparent unfinished work item.
    so `--auto` merges immediately without waiting for CI. Record the pull request and
    Checks/Pages run links, release the freeze, and continue the next ready parcel immediately.
    Check CI at natural coordinator checkpoints (never with a blocking watch or an idle polling
-   loop), and merge manually (`gh pr merge <PR> --merge`, or `--squash`/`--rebase` as appropriate)
-   once all Checks pass. Investigate failures while unrelated work continues; pause only dependent
+   loop). When all Checks pass, report that and leave the pull request open. Merge it
+   (`gh pr merge <PR> --merge`, or `--squash`/`--rebase` as appropriate) only if the owner has
+   explicitly asked for that. Investigate failures while unrelated work continues; pause only dependent
    integration.
    Report the last observed result, including pending at handoff, without waiting to do more
    goal work. Keep plan-only follow-ups for the next substantial push.

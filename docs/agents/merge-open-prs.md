@@ -2,7 +2,8 @@
 
 Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). Follow this playbook whenever the owner asks
 to review all non-draft open pull requests, fix minor issues, resolve conflicts, adjudicate open-problem
-priority clashes, and merge them into one unified pull request on top of the latest `main`.
+priority clashes, and merge them into one unified pull request on top of the latest `main`. Never start it on
+your own initiative: only the owner's explicit request authorises the merges it describes.
 
 ## Batch boundaries and handoff
 
