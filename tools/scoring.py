@@ -269,7 +269,7 @@ def cmd_suggest_bounties(args: argparse.Namespace) -> int:
     c = load_content()
     th = extract_theory_cnf(c)
     rows_cache = precompute_space_rows(c)
-    slice_ids = [args.slice] if args.slice else sorted(c.slices)
+    slice_ids = [args.slice] if args.slice else sorted(k for k, s in c.slices.items() if not s.in_progress)
     with OperatorEngine(c, th) as eng:
         for sid in slice_ids:
             s = c.slices[sid]

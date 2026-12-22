@@ -481,7 +481,7 @@ def main():
         if args.sum_bounds:
             if (args.within or args.first or args.seed or args.supplier or args.defer or args.state
                     or args.catalogue_bound or args.triple_bound is not None):
-                parser.error("the supplier bound is always over all coordinates")
+                parser.error("the supplier bound is always over all counted properties")
             print(json.dumps({"sum_bounds": sum_bounds(engine)}, indent=2))
             return
         certificates = {}
@@ -491,7 +491,7 @@ def main():
             certificates[label] = json.loads(path.read_text())
         verified = replay_many(engine, certificates.values())
         seeds = {label: sorted(axes) for label, axes in zip(certificates, verified, strict=True)}
-    universe = args.within or theory.all_props
+    universe = args.within or sorted(c.counted_properties)
     if not set(args.addition or ()) <= set(universe):
         parser.error("unknown or out-of-scope addition")
     if not set(args.first) <= set(universe) <= theory.var.keys():

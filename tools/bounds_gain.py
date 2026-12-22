@@ -27,7 +27,8 @@ and the previous record low.
   bound gain ``-log2(1 - freq)`` of a theorem forbidding the pair, and ``tested``: how many
   recorded ZFC spaces settle one literal and have the other (evidence the forbidding implication
   is true). Most high-frequency pairs are only gaps in the recorded values; the list is a triage
-  queue, not a list of theorems.
+  queue, not a list of theorems. The models are drawn over every property, so with uncounted
+  properties the frequencies are only rough. Use ``implication`` for the exact gain.
 * ``free``: per property, the fraction of sampled models in which it can be flipped without
   violating a theorem. High values mark properties the theory barely constrains.
 
