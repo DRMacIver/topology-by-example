@@ -85,7 +85,9 @@ undetermined:
   one_of: [{cell: '4', row: power, souslin: true}, {cell: '4', row: power, souslin: false}]
 - by: small ultrafilter number and large splitting number, over GCH
   one_of:
-  - {cell: '4', row: plain, souslin: true}
+  - {cell: '3', row: qset, souslin: true, by: [Q-set posets and Canjar ultrafilters], lean: realised_qset_largeSplitting_tree}
+- {cell: '3', row: qset, souslin: false, by: ['Q-set posets, Canjar ultrafilters and trees'], lean: realised_qset_largeSplitting_noTree}
+- {cell: '4', row: plain, souslin: true}
   - {cell: '4', row: plain, souslin: false}
   - {cell: '4', row: qset, souslin: true}
   - {cell: '4', row: qset, souslin: false}

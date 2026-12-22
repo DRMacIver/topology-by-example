@@ -6,10 +6,10 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 44 of the 101 occur, and Lean proves this for 43 of them.** The other one is CH with
+**At least 46 of the 101 occur, and Lean proves this for 45 of them.** The other one is CH with
 Souslin's hypothesis, due to Jensen.
 Four more published models are placed only up to a short list of possibilities, and they add at least four
-further combinations. So **at least 48 occur, and 44 of them are identified**. What is left mostly
+further combinations. So **at least 50 occur, and 46 of them are identified**. What is left mostly
 involves Souslin's hypothesis without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
 
 Nine of the library models were added for this note. Models 9a to 9e add
@@ -52,7 +52,7 @@ An entry names a model. A dash marks an assignment not settled here.
 | 1 | > | > | > | > | > | | 7b | – | tree | coherent tree | – | – |
 | 2 | > | > | > | 1 | > | not Borel | – | – | – | – | – | – |
 | 2B | > | > | > | 1 | > | Borel | Mathias | – | Mathias | – | – | – |
-| 3 | > | 1 | > | > | > | | FS | – | FS, tree | – | – | – |
+| 3 | > | 1 | > | > | > | | FS | – | FS, tree | – | $Q$/Canjar | $Q$/Canjar, trees |
 | 4 | > | 1 | > | 1 | > | | d | d | e | e | e | e |
 | 5 | 1 | > | > | > | > | | Hechler | – | Hechler | Hechler, coherent tree | avoiding | avoiding, trees |
 | 6 | 1 | > | > | 1 | > | not Borel | 9e | r/MA | 9d | r/MA | – | – |
@@ -70,7 +70,7 @@ Here r/MA means many random reals over a model of Martin's axiom, r/rMA the same
 restricted axiom described below, FS is the Fischer–Steprāns model, and
 *tree* and *short* refer to the constructions below. The letters b, d, e and f each mark a
 model which realises **at least one** of the places with that letter. They are not
-counted among the 44.
+counted among the 46.
 
 * **b** is the [Judah–Shelah model](https://shelah.logic.at/files/95365/336.pdf), with a
   $Q$-set, the Sacks property and, by the [earlier note](topological-extremes.md), a Souslin
@@ -479,6 +479,21 @@ a piece form a point-countable family, since $S$ is ccc. Remove from $2^\omega$ 
 them. In what is left, each of them is nowhere dense. So some old point is in none of them, which is a contradiction. This gives **cell 12, plain T**, and it is
 [proved in Lean](../../lean/TopologyByExample/Forcing/PartitionForcing/Model.lean).
 
+### Splitting reals and $Q$-sets with $\mathfrak b=\aleph_1$
+
+For cell 3 with a $Q$-set we iterate, with finite supports, the $Q$-set posets for sets $Y\subseteq X$, countable posets, and
+Mathias–Prikry posets for ultrafilters built under CH. The last kind makes $\mathfrak s>\aleph_1$. An increasing unbounded family $B$ of length
+$\omega_1$ must survive, so $X$ cannot be the set of all reals of the ground model $M$. For let $Y=X\setminus C$, with $C$ countable and dense. The $Q$-set poset covers
+$Y$ by countably many compact sets which miss $C$, and this gives a function dominating all functions in $M$. Instead let $M=M_0[g]$, with $g$ a
+sequence of $\omega_1$ Cohen reals, and let $X$ be the set of reals of $M_0$.
+
+The property preserved is that $B$ is *unbounded with labels*. A condition of the $Q$-set posets mentions finitely many points of $X$. So a name
+for a function gives a family of relations, indexed by finite sets of points, which are the labels. One member of $B$ must escape all of these
+relations which are total. The ultrafilters are built by a recursion of length $\omega_1$ which treats each name once.
+Here compactness of the set of finite partitions of $\omega$ shows that a single promise deals with all labels at once. This gives **cell 3, $Q$ T**, and with stages forcing with
+Souslin trees it gives **cell 3, $Q$ S**. Both are
+[proved in Lean](../../lean/TopologyByExample/Forcing/CanjarQSet/Model.lean).
+
 ### Lowering the power of $\aleph_1$
 
 Suppose that $\mathfrak c=\aleph_2<2^{\aleph_1}$. Force with the partial functions of size at most $\aleph_1$ from $\omega_2$ to the power
@@ -489,8 +504,8 @@ Souslin tree. This is [proved in Lean](../../lean/TopologyByExample/Forcing/Powe
 
 ## What remains
 
-Of the 57 assignments not identified, 37 have Souslin's hypothesis and 20 a Souslin tree. By row, 18 are power,
-13 plain and 26 $Q$. Cell 2 is the only one with no model at all.
+Of the 55 assignments not identified, 36 have Souslin's hypothesis and 19 a Souslin tree. By row, 18 are power,
+13 plain and 24 $Q$. Cell 2 is the only one with no model at all.
 
 I found no new implication, so 101 may still be too large. These steps seem most useful.
 
