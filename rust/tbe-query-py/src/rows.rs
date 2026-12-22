@@ -913,7 +913,12 @@ impl PyEngine {
         let mut matched_any_study = false;
         for sid in self.study_ids() {
             let t = &self.studies[&sid];
-            if !needed_props.iter().all(|p| t.prop_index.contains_key(p)) {
+            let all_known = needed_props
+                .iter()
+                .all(|p| t.prop_index.contains_key(p) || t.ambient.iter().any(|a| a == p));
+            let any_non_ambient = needed_props.is_empty()
+                || needed_props.iter().any(|p| t.prop_index.contains_key(p));
+            if !all_known || !any_non_ambient {
                 continue;
             }
             matched_any_study = true;
