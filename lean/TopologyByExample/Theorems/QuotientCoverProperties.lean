@@ -510,7 +510,7 @@ end SameOpens
 
 namespace KolmogorovQuotient
 
-variable (X : Type u) [TopologicalSpace X]
+variable {X : Type u} [TopologicalSpace X]
 
 /-- Meta-Lindelöfness is invariant under the Kolmogorov quotient. -/
 theorem metaLindelofSpace_iff :

@@ -300,7 +300,7 @@ private theorem connectedQuasicomponents_of (h : SameOpens f g)
   obtain ⟨s, hs, hx, hys⟩ := hX.out hn
   refine ⟨g ⁻¹' s, hs.preimage h.right, hx, hys⟩
 
-variable (X : Type u) [TopologicalSpace X]
+variable {X : Type u} [TopologicalSpace X]
 
 /-- The Kolmogorov quotient preserves and reflects local contractibility in the classical sense. -/
 theorem lc_iff : LocallyContractibleSpace (SeparationQuotient X) ↔ LocallyContractibleSpace X :=

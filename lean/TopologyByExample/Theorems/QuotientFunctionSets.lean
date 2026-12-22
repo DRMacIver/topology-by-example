@@ -210,7 +210,7 @@ private theorem stronglyChoquet_of (h : SameOpens f g) (hX : StronglyChoquetSpac
     obtain ⟨x, hx⟩ := hw (e ∘ p) (fun n ↦ hm _ (hp n)) hr'
     exact ⟨f x, fun n ↦ interior_subset (hx n)⟩
 
-variable (X : Type u) [TopologicalSpace X]
+variable {X : Type u} [TopologicalSpace X]
 
 /-- The Kolmogorov quotient preserves and reflects basic disconnectedness. -/
 theorem basicallyDisconnected_iff :
