@@ -23,3 +23,12 @@ every [simply connected](simply-connected.md) space and every
 connected space with both an
 [abelian fundamental group](abelian-fundamental-group.md) and trivial first
 homology is simply connected.
+
+## Motivation
+
+Having trivial first homology captures the vanishing of one-dimensional
+homological obstructions, weakening [simple connectedness](simply-connected.md)
+by passing to the abelianisation of the fundamental group. It distinguishes
+spaces with non-trivial perfect fundamental group from simply connected ones,
+and sits naturally alongside [acyclicity](acyclic.md) among algebraic invariants
+of topological spaces.

@@ -16,3 +16,7 @@ forms:
 ## Definition
 
 A space $X$ is **completely normal Hausdorff** if it is [completely normal](completely-normal.md) and [Hausdorff](t2.md).
+
+## Motivation
+
+Combining [complete normality](completely-normal.md) with [Hausdorff](t2.md) gives the traditional T₅ separation axiom: every subspace is a normal Hausdorff space. It sits between [perfectly normal](perfectly-normal.md) Hausdorff spaces (including all [metrizable](metrizable.md) spaces) and normal Hausdorff spaces, separating spaces like the [Tychonoff plank](../spaces/tychonoff-plank/index.md), which is normal and Hausdorff but not completely normal.

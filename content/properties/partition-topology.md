@@ -25,3 +25,7 @@ class of topologically indistinguishable points, since complements
 of open sets are open. These classes form a partition and a base.
 Conversely, if the blocks of a partition form a base, the complement
 of an open set is a union of blocks, hence open.
+
+## Motivation
+
+Partition topologies interpolate between [discrete](discrete.md) and [indiscrete](indiscrete.md) spaces: they are precisely the topologies induced by equivalence relations, where the open sets are arbitrary unions of equivalence classes. Every partition space is [normal](normal.md) and [completely regular](completely-regular.md), and a partition space is [T₁](t1.md) if and only if it is discrete. They provide simple, transparent test cases for unbundled separation axioms and covering properties.

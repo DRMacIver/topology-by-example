@@ -35,6 +35,10 @@ $f(z) = r\bigl((g(z) - g(x)) / (g(y) - g(x))\bigr)$ is continuous, with
 $f(x) = 0$ and $f(y) = 1$. Conversely a map $f$ as in the definition is such a
 $g$.
 
+## Motivation
+
+Functionally Hausdorff spaces are those whose continuous real-valued functions are rich enough to distinguish every pair of points, which is equivalent to admitting a continuous injection into a [Tychonoff](tychonoff-space.md) space. The property sits strictly between [Urysohn](urysohn.md) and [Tychonoff](tychonoff-space.md), and is independent of [regularity](regular.md): there exist regular Hausdorff spaces on which every continuous real-valued function is constant, as well as functionally Hausdorff spaces that fail to be regular. It therefore separates the existence of enough continuous functions from the ability of those functions to generate the topology.
+
 ## Conventions
 
 - Some authors call this property *completely Hausdorff*.

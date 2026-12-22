@@ -23,6 +23,10 @@ is an injective continuous map $\gamma : [0, 1] \to X$ with $\gamma(0) = x$ and
 $\gamma(1) = y$. In particular the empty space and every one-point space are
 arc connected.
 
+## Motivation
+
+Arc connectedness strengthens [path connectedness](path-connected.md) by forbidding self-intersections in the connecting path, and both sit above [connectedness](connected.md). In Hausdorff spaces, path connectedness and arc connectedness are equivalent, because any continuous path between distinct points can be pared down to an embedded arc. The distinction between the two properties therefore isolates non-Hausdorff phenomena, where a space can be path connected yet admit no injective continuous map from $[0, 1]$ between certain points.
+
 ## Conventions
 
 - Some authors require $\gamma$ to be an embedding, that is, a homeomorphism

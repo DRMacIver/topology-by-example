@@ -50,6 +50,10 @@ Equivalently, every countable family of closed sets with the
 [finite intersection property](compact.md) has nonempty intersection: pass to
 complements.
 
+## Motivation
+
+Countable compactness is the natural weakening of [compactness](compact.md) obtained by restricting attention to countable open covers. It is implied by both compactness and [sequential compactness](sequentially-compact.md), implies [pseudocompactness](pseudocompact.md), and coincides with compactness in [Lindelöf](lindelof.md) spaces and in [metrizable](metrizable.md) spaces. Unlike compactness, countable compactness is not preserved by arbitrary products, and comparing it with compactness and sequential compactness is a central source of counterexamples such as the ordinal space $\omega_1$.
+
 ## Conventions
 
 - Some authors additionally require a countably compact space to be Hausdorff.

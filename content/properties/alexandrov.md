@@ -28,3 +28,7 @@ Equivalently, the union of every family of closed subsets of $X$ is closed, by
 taking complements.
 
 In particular every finite space and every discrete space is Alexandrov.
+
+## Motivation
+
+Alexandrov spaces provide a direct correspondence between topology and order theory: the specialisation preorder on an Alexandrov space completely determines its topology, and conversely every preorder defines an Alexandrov topology whose open sets are the upward-closed sets. In particular, [$T_0$](t0.md) Alexandrov spaces correspond bijectively to partially ordered sets, while every [$T_1$](t1.md) Alexandrov space is [discrete](discrete.md). Because arbitrary intersections of open sets remain open, Alexandrov spaces are a rich source of finite and infinite non-Hausdorff examples in general topology and domain theory.

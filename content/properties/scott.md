@@ -17,6 +17,10 @@ In a topological space $X$ with specialisation preorder $x \le_\tau y \iff x \in
 
 A space $X$ **has the Scott topology** if its open subsets are precisely the Scott-open subsets of $(X, \le_\tau)$.
 
+## Motivation
+
+The Scott topology is the canonical topology on partially ordered sets in domain theory and denotational semantics, where continuous maps coincide with functions that preserve directed suprema. It is a non-Hausdorff [T₀](t0.md) topology (when the specialisation preorder is antisymmetric) that coarsens the [Alexandrov](alexandrov.md) topology by requiring open sets to respect directed joins. Together with the [$d$-space](d-space.md) and [sober](sober.md) conditions, it links order theory with general topology and locale theory.
+
 ## Conventions
 
 Some authors reserve the phrase "Scott space" for a directed-complete partial order equipped with its Scott topology, which corresponds here to having the Scott topology and being a [$d$-space](d-space.md).

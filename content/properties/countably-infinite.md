@@ -17,3 +17,7 @@ forms:
 
 A space $X$ is **countably infinite** if its underlying set has cardinality
 $\aleph_0$, the cardinality of $\mathbb{N}$.
+
+## Motivation
+
+Countably infinite spaces are the smallest infinite topological spaces, sitting immediately above [finite](finite.md) spaces inside the class of [countable](countable.md) spaces. Many topological phenomena that vanish on finite spaces—such as non-compactness, non-trivial convergent sequences, and connected Hausdorff spaces with no non-trivial paths—first appear at cardinality $\aleph_0$. Because every countably infinite space is automatically separable and Lindelöf, the class isolates how much structure can fail even under the strongest global countability constraints.

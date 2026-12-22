@@ -16,3 +16,7 @@ forms:
 
 A space is **embeddable in Euclidean space** if it is homeomorphic to a subspace
 of $\mathbb{R}^n$ for some finite $n$.
+
+## Motivation
+
+Embeddability in $\mathbb{R}^n$ characterises the spaces that can be realised concretely inside finite-dimensional Euclidean geometry. By the Menger–Nöbeling embedding theorem, a space is embeddable in some Euclidean space if and only if it is [second-countable](second-countable.md), [metrizable](metrizable.md), and [finite-dimensional](finite-dimensional.md). The property thus ties together metrization theory, countability axioms, and covering dimension into a single geometric condition.

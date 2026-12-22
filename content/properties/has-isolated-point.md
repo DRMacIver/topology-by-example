@@ -18,3 +18,7 @@ forms:
 A point $x$ of a space $X$ is *isolated* if the set $\{x\}$ is open. A space
 **has an isolated point** if some point of it is isolated. In particular the
 empty space has no isolated point.
+
+## Motivation
+
+Isolated points are the points where a topology is locally discrete, and their presence or absence separates spaces with discrete pockets from spaces that are dense in themselves. Every nonempty [scattered](scattered.md) space has an isolated point, whereas spaces such as the [Cantor set](../spaces/cantor-set/index.md) or the real line have none. In a [$T_1$](t1.md) space, having no isolated points is equivalent to every nonempty open set being infinite.

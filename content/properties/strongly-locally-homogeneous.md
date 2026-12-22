@@ -23,3 +23,7 @@ $U \subseteq W$ on which the subgroup of autohomeomorphisms supported in $U$
 acts transitively. Every [discrete](discrete.md) space is strongly locally
 homogeneous, and every strongly locally homogeneous space has
 [open homeomorphism orbits](open-orbits.md).
+
+## Motivation
+
+Strong local homogeneity captures spaces whose local symmetry is rich enough to move any point within a small neighbourhood without disturbing the rest of the space. Every [connected](connected.md) strongly locally homogeneous space is [homogeneous](homogeneous.md), and more generally the orbits of the homeomorphism group are always open. Topological manifolds, the Cantor space, and the Hilbert cube are strongly locally homogeneous, making the property a standard tool in studying homeomorphism groups and proving $n$-homogeneity.

@@ -23,3 +23,7 @@ is [rationally acyclic](rationally-acyclic.md), has
 [trivial first homology](trivial-first-homology.md), has
 [torsion-free homology](torsion-free-homology.md), and has
 [finitely generated total homology](finitely-generated-homology.md).
+
+## Motivation
+
+Acyclicity is the homological analogue of [contractibility](contractible.md): an acyclic space is indistinguishable from a point by integral singular homology. Because homology is coarser than homotopy, a space can be acyclic without being contractible or even [simply connected](simply-connected.md), as demonstrated by spaces with nontrivial perfect fundamental groups. Acyclicity is therefore a standard testbed for comparing homological triviality against stronger homotopy conditions such as [weak contractibility](weakly-contractible.md) and [asphericity](aspherical.md).

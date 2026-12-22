@@ -38,6 +38,10 @@ Conversely, given a closed set $F$ and $x \notin F$, the open set $X \setminus F
 contains a closed neighbourhood $C$ of $x$; then $U = \operatorname{int} C$ and
 $V = X \setminus C$ are disjoint open sets containing $x$ and $F$.
 
+## Motivation
+
+Regularity is the separation axiom that ensures every point has a local base of closed neighbourhoods, allowing one to shrink open neighbourhoods without losing control of their closures. It is weaker than [complete regularity](completely-regular.md) and [normality](normal.md) (in the presence of [T₁](t1.md)), yet strong enough to support fundamental results such as Urysohn's metrization theorem for [second countable](second-countable.md) regular [Hausdorff](t2.md) spaces. Separating regularity from [T₀](t0.md) keeps the axiom purely about closed-neighbourhood bases, so that pseudometrizable and indiscrete spaces are regular.
+
 ## Conventions
 
 - Some authors call this property T₃ and use "regular" for regular [T₀](t0.md)

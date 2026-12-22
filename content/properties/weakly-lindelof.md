@@ -17,3 +17,13 @@ forms:
 
 A space $X$ is **weakly Lindelöf** if every open cover of $X$ contains
 a countable subfamily whose union is dense in $X$.
+
+## Motivation
+
+The weakly Lindelöf property is a common generalisation of
+[Lindelöfness](lindelof.md) and the
+[countable chain condition](countable-chain-condition.md), requiring only a
+countable subfamily with dense union rather than a countable subcover. It arises
+frequently in cardinal-invariant theory and in the study of products and
+continuous images where neither the Lindelöf property nor the countable chain
+condition alone suffices.

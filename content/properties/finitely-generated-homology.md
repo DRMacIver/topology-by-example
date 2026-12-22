@@ -19,3 +19,7 @@ $H_n(X; \mathbb{Z})$ is finitely generated as an abelian group for every
 $n \ge 0$.
 
 Every [acyclic](acyclic.md) space has finitely generated total homology.
+
+## Motivation
+
+Finitely generated total homology captures the homological finiteness shared by compact [manifolds](topological-manifold.md) and finite [CW complexes](cw-complex.md), ruling out infinitely many components, infinitely generated homology groups, and unboundedly high-dimensional homology. It ensures that rational homology is finite-dimensional and concentrated in bounded degrees, so that the Euler characteristic is well defined (as used in [vanishing Euler characteristic](euler-characteristic-zero.md)). Together with [torsion-free homology](torsion-free-homology.md), it describes the simplest homological behaviour beyond [acyclic](acyclic.md) spaces.

@@ -38,6 +38,19 @@ $V \subseteq \overline{V} \subseteq X \setminus \overline{U} = V$. Hence
 $V = \overline{V}$ is closed and $\overline{U} = X \setminus V$ is open.
 $\blacksquare$
 
+## Motivation
+
+Extremal disconnectedness is the topological counterpart of completeness for
+Boolean algebras: a compact Hausdorff space is extremally disconnected if and
+only if its Boolean algebra of clopen sets is complete, and such spaces are
+precisely the projective objects in the category of compact Hausdorff spaces.
+Every [discrete space is extremally disconnected](../theorems/discrete-implies-extremally-disconnected.md),
+and the [Stone–Čech compactification of $\mathbb{N}$](../spaces/stone-cech-naturals/index.md)
+is the prototypical non-discrete compact example. Among
+[semiregular](semiregular.md) spaces, extremal disconnectedness implies
+[zero-dimensionality](../theorems/extremally-disconnected-semiregular-implies-zero-dimensional.md),
+and in general it implies being an [F-space](../theorems/extremally-disconnected-implies-f-space.md).
+
 ## Conventions
 
 - Some authors also require extremally disconnected spaces to be Hausdorff,

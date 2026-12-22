@@ -17,3 +17,7 @@ forms:
 
 A **CGWH** space is a [compactly generated](k2-space.md)
 [weak Hausdorff](weak-hausdorff.md) space.
+
+## Motivation
+
+Compactly generated weak Hausdorff spaces form a convenient category for algebraic topology: the category is complete, cocomplete, and Cartesian closed, and every CW-complex belongs to it. Relaxing [Hausdorff](t2.md) to [weak Hausdorff](weak-hausdorff.md) ensures that quotients and colimits behave well while still keeping compact subspaces closed.

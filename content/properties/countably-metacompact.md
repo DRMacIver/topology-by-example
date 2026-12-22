@@ -28,3 +28,7 @@ is contained in some member of $\mathcal{U}$.
 
 A space $X$ is **countably metacompact** if every countable open cover of $X$
 is refined by a point-finite open cover of $X$.
+
+## Motivation
+
+Countable metacompactness is the countable-cover analogue of [metacompactness](metacompact.md) and a natural weakening of [countable paracompactness](countably-paracompact.md). For [normal](normal.md) spaces, Dowker's theorem shows that countable metacompactness is equivalent to countable paracompactness, and both are equivalent to the normality of the product $X \times [0, 1]$. Outside the normal setting, countable metacompactness is strictly weaker and provides a finer measure of covering tameness for countable covers.

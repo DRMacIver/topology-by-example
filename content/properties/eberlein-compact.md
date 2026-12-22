@@ -21,3 +21,7 @@ $c_0(\Gamma) = \{f \in \mathbb{R}^\Gamma : \forall \varepsilon > 0,\; \{\gamma \
 of $\mathbb{R}^\Gamma$ equipped with the product topology, for some set $\Gamma$.
 
 Equivalently, $X$ is homeomorphic to a weakly compact subset of a Banach space.
+
+## Motivation
+
+Eberlein compact spaces connect general topology with functional analysis by characterising the compact spaces that arise as weakly compact subsets of Banach spaces. Every compact [metrizable](metrizable.md) space is Eberlein compact, and every Eberlein compact space is [Fréchet–Urysohn](frechet-urysohn.md) and has a dense metrizable $G_\delta$ subspace. They therefore form a well-behaved class of non-metrizable compact Hausdorff spaces with strong sequential and covering properties.

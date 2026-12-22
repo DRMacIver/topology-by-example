@@ -22,3 +22,7 @@ $X^{(0)} = X$ and $X^{(n+1)} = (X^{(n)})'$.
 A space $X$ has **finite Cantor-Bendixson rank** if $X^{(n)} = \varnothing$ for
 some natural number $n$. Every such space is [scattered](scattered.md), whereas a
 scattered space may require transfinite iterations to exhaust.
+
+## Motivation
+
+The Cantor–Bendixson rank measures how many stages of peeling off isolated points are needed to exhaust a [scattered](scattered.md) space, providing a fine structural hierarchy above [discrete](discrete.md) spaces (which have rank at most $1$). Spaces of finite rank are the simplest scattered spaces, capturing finite-depth accumulation phenomena such as convergent sequences and their finite iterates without invoking transfinite ordinals. For [compact](compact.md) countable spaces, the Cantor–Bendixson rank and the size of the last nonempty derivative completely determine the space up to homeomorphism.

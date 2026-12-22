@@ -30,6 +30,15 @@ $t \in [0, 1]$, the map $s \mapsto \gamma(st)$ is a path from $\gamma(0)$ to
 $\gamma(t)$, so $\gamma(t) = \gamma(0)$. Conversely, a constant path from $x$ to
 $y$ has $x = \gamma(0) = \gamma(1) = y$.
 
+## Motivation
+
+Total path disconnectedness is the path analogue of
+[total disconnectedness](totally-disconnected.md), capturing spaces in which no
+two distinct points can be joined by a continuous path. It is strictly weaker
+than total disconnectedness, since a [connected](connected.md) space can still
+admit only constant paths, and it separates the absence of non-trivial paths
+from the absence of non-trivial connected subsets.
+
 ## Conventions
 
 - This property is also called *totally pathwise disconnected*.

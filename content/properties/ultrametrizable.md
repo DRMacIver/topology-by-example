@@ -21,3 +21,12 @@ $$
 d(x,z) \le \max\{d(x,y),d(y,z)\}
 $$
 for all $x,y,z$.
+
+## Motivation
+
+Ultrametrizability is the non-Archimedean strengthening of
+[metrizability](metrizable.md), arising naturally in $p$-adic analysis,
+valuation theory, and spaces of infinite sequences. Because open balls of the
+same radius are either disjoint or equal and every open ball is clopen, every
+ultrametrizable space is [zero-dimensional](zero-dimensional.md) and
+[ultraparacompact](ultraparacompact.md).

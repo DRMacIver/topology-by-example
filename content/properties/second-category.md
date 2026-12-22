@@ -44,6 +44,10 @@ $\blacksquare$
 
 [A nonempty Baire space is of second category](../theorems/baire-nonempty-implies-second-category.md).
 
+## Motivation
+
+Being of second category is a global largeness condition in the sense of Baire category: the space cannot be decomposed into countably many nowhere dense pieces. It is strictly weaker than being a nonempty [Baire](baire.md) space, which requires every nonempty open subset to be of second category, yet it already suffices for existence arguments that produce a point in a countable intersection of dense open sets. Typical examples include [completely metrizable](completely-metrizable.md) and [locally compact](locally-compact.md) Hausdorff nonempty spaces, whereas the rational numbers form a classic first-category space.
+
 ## Conventions
 
 - This property is also called being *of second category in itself*, or

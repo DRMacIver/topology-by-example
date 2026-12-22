@@ -22,3 +22,12 @@ A space $X$ is **weakly infinite-dimensional** if for every sequence
 $(A_n, B_n)_{n \in \mathbb{N}}$ of pairs of disjoint closed subsets of $X$,
 there exist partitions $L_n$ between $A_n$ and $B_n$ such that
 $\bigcap_{n \in \mathbb{N}} L_n = \varnothing$.
+
+## Motivation
+
+Weak infinite-dimensionality extends finite-dimensionality to
+infinite-dimensional spaces using partitions between disjoint closed sets. Every
+[finite-dimensional](finite-dimensional.md) and every
+[countable-dimensional](countable-dimensional.md) [normal](normal.md) space is
+weakly infinite-dimensional, whereas the Hilbert cube fails the condition,
+making it a central dividing line in infinite-dimensional dimension theory.

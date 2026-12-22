@@ -32,3 +32,7 @@ that:
 Every CW-complex is [locally path connected](locally-path-connected.md) and
 [locally connected](locally-connected.md); in particular, its connected
 components coincide with its path components and are open.
+
+## Motivation
+
+CW-complexes are the standard class of spaces in algebraic topology, built inductively by attaching Euclidean balls along their boundaries so that homotopy and homology invariants can be computed cell by cell. From a point-set perspective, every CW-complex is [paracompact](paracompact.md), normal, and [locally path connected](locally-path-connected.md), yet infinite-dimensional or non-locally-finite CW-complexes need not be metrizable or even first-countable. They therefore provide a natural family of well-behaved geometric spaces that go beyond metric spaces.

@@ -42,6 +42,10 @@ and $t \ge 1/2$ to $\delta(2t - 1)$ is continuous, since its two pieces are
 continuous on the closed sets $[0, 1/2]$ and $[1/2, 1]$ and agree at $1/2$, where
 both take the value $x_0$; it is a path from $x$ to $y$.
 
+## Motivation
+
+Path connectedness is the geometric strengthening of [connectedness](connected.md) that underlies algebraic topology: in a path connected space, the fundamental group is independent of the choice of basepoint up to isomorphism. Every path connected space is connected, but the converse fails for spaces such as the [topologist's sine curve](../spaces/topologists-sine-curve/index.md). In spaces with [open path components](open-path-components.md)—in particular, in [locally path connected](locally-path-connected.md) spaces such as manifolds—connectedness and path connectedness coincide.
+
 ## Conventions
 
 - A space is [arc connected](arc-connected.md) when any two distinct points are

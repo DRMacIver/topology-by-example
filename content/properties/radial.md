@@ -32,3 +32,7 @@ $A$: if a single point appears cofinally often in a converging transfinite
 sequence then the one-point sequence consisting of that point converges to $x$,
 and otherwise ordering the occurring values by their strict upper bounds yields
 an injective cofinal subsequence.
+
+## Motivation
+
+Radiality is the transfinite counterpart of the [Fréchet–Urysohn](frechet-urysohn.md) property, allowing closures of sets to be witnessed by well-ordered transfinite sequences rather than ordinary sequences. Every Fréchet–Urysohn space and every [linearly orderable](linearly-orderable.md) space is radial, and every radial space is [pseudoradial](pseudoradial.md). Unlike [first-countability](first-countable.md), radiality encompasses uncountable ordinal spaces and other order topologies where points have uncountable character.

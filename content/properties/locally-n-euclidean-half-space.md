@@ -20,3 +20,7 @@ topology, and let $H^0$ be a one-point space.
 A space is **locally an $n$-dimensional Euclidean half-space** if there is a single
 integer $n\ge 0$ such that every point has an open neighbourhood
 homeomorphic to an open subset of $H^n$.
+
+## Motivation
+
+Being locally an $n$-dimensional Euclidean half-space is the fixed-dimension local chart condition for an $n$-manifold with boundary, requiring every point—whether interior or on the boundary—to be modelled on the same half-space $H^n$. It strengthens [locally a Euclidean half-space](locally-euclidean-half-space.md) by forbidding components of different dimensions, and generalises [locally $n$-Euclidean](locally-n-euclidean.md) spaces by allowing boundary points. Invariance of domain ensures that the dimension $n$ and the distinction between interior and boundary points are topological invariants.

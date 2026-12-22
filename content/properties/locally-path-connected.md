@@ -46,3 +46,7 @@ Equivalently, every point has a neighbourhood base of open path connected sets.
   $y$ with $M \subseteq W$, and concatenating a path in $W$ from $x$ to $y$ with
   a path in $M$ from $y$ to any $z \in M$ shows that $M \subseteq P$. Thus $P$
   is a neighbourhood of each of its points, hence open.
+
+## Motivation
+
+Local path-connectedness ensures that a space is well supplied with paths at arbitrarily small scales, so that its path components are open and coincide with its connected components. In particular, a [connected](connected.md) locally path-connected space is automatically [path connected](path-connected.md), which is why the property is a standard hypothesis in covering-space theory and algebraic topology. It sits strictly between [local contractibility](locally-contractible.md) and [local connectedness](locally-connected.md).

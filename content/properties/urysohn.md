@@ -40,6 +40,16 @@ neighbourhoods of $x$ and $y$, then $\operatorname{int} F$ and
 $\operatorname{int} G$ are open neighbourhoods of $x$ and $y$ whose closures lie
 in $F$ and $G$, and are therefore disjoint.
 
+## Motivation
+
+The Urysohn (T₂½) axiom is a natural intermediate separation condition between
+[Hausdorff](t2.md) and [regular](regular.md) Hausdorff spaces, strengthening
+disjoint open neighbourhoods to disjoint closed neighbourhoods. It is implied by
+[functional Hausdorffness](functionally-hausdorff.md) and by
+[regularity](regular.md) together with Hausdorffness, and distinguishes
+Hausdorff spaces that still lack enough closed neighbourhoods to separate
+points.
+
 ## Conventions
 
 - Some authors call this property *completely Hausdorff* and use "Urysohn" for

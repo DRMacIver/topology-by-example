@@ -19,3 +19,7 @@ $$
 \mu(x,U)\cap\mu(y,V)\ne\varnothing
 \quad\Longrightarrow\quad x\in V\ \text{or}\ y\in U.
 $$
+
+## Motivation
+
+Monotone normality is a strong, hereditary form of normality in which separating open neighbourhoods can be chosen functorially with respect to inclusion. It is enjoyed by all [metrizable](metrizable.md) spaces and all [linearly orderable](linearly-orderable.md) spaces (and their subspaces), providing a common framework that unifies metric and order topologies. Every monotonically normal space is both [collectionwise normal](collectionwise-normal.md) and [completely normal](completely-normal.md), yet need not be [paracompact](paracompact.md).

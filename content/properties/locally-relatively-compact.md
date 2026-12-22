@@ -43,6 +43,10 @@ neighbourhood $M$ of $x$ with $\overline{M}$ compact, and the open set
 $\operatorname{int} M$ contains $x$ and has closure inside $\overline{M}$, hence
 compact.
 
+## Motivation
+
+Local relative compactness strengthens [weak local compactness](weakly-locally-compact.md) by requiring each point to lie in an open set with compact closure, which is often the form needed when passing to closures or constructing compact exhaustions. For [Hausdorff](t2.md) spaces it coincides with both [local compactness](locally-compact.md) and weak local compactness, so the distinction matters primarily in non-Hausdorff spaces. In non-Hausdorff settings it provides a strong local compactness hypothesis that still guarantees closed compact neighbourhoods.
+
 ## Conventions
 
 - This property is also called *strongly locally compact*, and some authors

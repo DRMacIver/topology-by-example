@@ -22,6 +22,15 @@ A space $X$ is an **F-space in the zero-set sense** if for any two disjoint
 cozero sets $U,V$ there are disjoint zero sets $A,B$ with $U \subseteq A$
 and $V \subseteq B$.
 
+## Motivation
+
+F-spaces in the zero-set sense arise in the study of rings of continuous
+real-valued functions $C(X)$ and Stone–Čech remainders such as
+$\beta\mathbb{N} \setminus \mathbb{N}$. For [Tychonoff](tychonoff-space.md)
+spaces the condition is equivalent to every cozero set being $C^*$-embedded, and
+it strengthens the disjoint-closures [F-space](f-space.md) property while
+agreeing with it on [normal](normal.md) spaces.
+
 ## Conventions
 
 The [disjoint-closures definition](f-space.md) is also called the

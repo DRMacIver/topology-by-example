@@ -20,3 +20,7 @@ forms:
 A space $X$ is **countable** if its underlying set is countable, that is, if
 there is an injection $X \to \mathbb{N}$. In particular every finite space,
 including the empty space, is countable.
+
+## Motivation
+
+Countability is the simplest cardinality bound beyond [finiteness](finite.md), and it already forces several covering and density properties: every countable space is [separable](separable.md) and [Lindelöf](lindelof.md) regardless of its topology. At the same time, countable spaces can still exhibit rich topological pathology, such as failing to be first-countable, regular, or connected while remaining T₂. They therefore provide some of the most accessible counterexamples in general topology.

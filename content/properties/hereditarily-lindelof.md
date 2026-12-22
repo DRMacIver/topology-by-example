@@ -40,3 +40,7 @@ $U_i$ cover the subspace $\bigcup_i U_i$, so countably many of them do.
 Conversely, if this holds and $U \subseteq X$ is open, every cover of $U$ by
 open subsets of $U$, which are open in $X$, has a countable subfamily with
 union $U$; so every open subspace is Lindelöf.
+
+## Motivation
+
+The [Lindelöf](lindelof.md) property is not hereditary in general, so hereditary Lindelöfness isolates the spaces in which every open subspace and every subset retains countable covering behaviour. Every [second-countable](second-countable.md) space is hereditarily Lindelöf, and the [Sorgenfrey line](../spaces/sorgenfrey-line/index.md) is a standard example of a hereditarily Lindelöf space that is not second-countable. Together with [hereditary separability](hereditarily-separable.md), it plays a major role in set-theoretic topology, where the symmetry between the two properties gives rise to the S-space and L-space problems.

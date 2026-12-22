@@ -56,6 +56,10 @@ intersections has a cluster point.
   $X \setminus U$, so $x \notin \overline{X \setminus U}$; thus the filter has
   no cluster point.
 
+## Motivation
+
+The Lindelöf property is the countable analogue of [compactness](compact.md), replacing finite subcovers with countable subcovers. Every [second-countable](second-countable.md) space and every [$\sigma$-compact](sigma-compact.md) space is Lindelöf, and every [regular](regular.md) Lindelöf space is [paracompact](paracompact.md) and hence [normal](normal.md). Because it is not preserved by arbitrary subspaces or finite products—as shown by the [Sorgenfrey line](../spaces/sorgenfrey-line/index.md) and its square—the Lindelöf property is a central benchmark in general topology.
+
 ## Conventions
 
 - Some authors include [regularity](regular.md) in the definition of a Lindelöf

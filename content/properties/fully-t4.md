@@ -25,3 +25,7 @@ in some member of $\mathcal{U}$.
 
 A space $X$ is **fully T₄** if every open cover of $X$ has an open point-star
 refinement.
+
+## Motivation
+
+Full T₄ is the separation-free core of [full normality](fully-normal.md), expressing the existence of open star refinements without imposing the [T₁](t1.md) axiom. Every fully T₄ space is [normal](normal.md), and by A. H. Stone's theorem a [Hausdorff](t2.md) space is fully T₄ if and only if it is [paracompact](paracompact.md). Separating the covering condition from T₁ makes it possible to track how star refinements behave in non-Hausdorff spaces.

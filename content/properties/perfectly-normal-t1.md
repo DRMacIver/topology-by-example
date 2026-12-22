@@ -16,3 +16,7 @@ forms:
 ## Definition
 
 A space $X$ is **perfectly normal T₁** if it is [perfectly normal](perfectly-normal.md) and [T₁](t1.md).
+
+## Motivation
+
+Combining [perfect normality](perfectly-normal.md) with [T₁](t1.md) yields the classical $T_6$ separation axiom, the strongest standard separation property in the hierarchy above [normal Hausdorff](normal-hausdorff.md). Every [metrizable](metrizable.md) space and the [Sorgenfrey line](../spaces/sorgenfrey-line/index.md) are perfectly normal T₁, and the property is inherited by all subspaces. In this setting, every closed set is the exact zero set of a continuous real-valued function and singletons are closed $G_\delta$ sets.

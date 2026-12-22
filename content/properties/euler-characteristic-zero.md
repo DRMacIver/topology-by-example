@@ -23,3 +23,7 @@ is equal to $0$.
 The empty space has vanishing Euler characteristic, whereas no
 [rationally acyclic](rationally-acyclic.md) space does, since its Euler
 characteristic is $1$.
+
+## Motivation
+
+The Euler characteristic is one of the oldest and most robust homotopy invariants, extending the alternating sum of vertices, edges, and faces of a polyhedron to arbitrary spaces with finite-dimensional rational homology. Its vanishing is a primary obstruction in algebraic and differential topology: for instance, a closed smooth [manifold](topological-manifold.md) admits a nowhere-vanishing vector field if and only if its Euler characteristic is zero, and spaces such as the circle and the torus share this property. It sits naturally alongside finiteness conditions on homology such as [finitely generated homology](finitely-generated-homology.md).

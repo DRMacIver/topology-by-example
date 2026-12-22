@@ -16,3 +16,7 @@ forms:
 ## Definition
 
 A space $X$ is **a continuum** if it is [compact](compact.md), [Hausdorff](t2.md), and [connected](connected.md).
+
+## Motivation
+
+Continua are the central objects of continuum theory, generalising intervals, circles, spheres, and manifolds to arbitrary compact connected Hausdorff spaces. They support a rich structure theory—including irreducibility, indecomposability, and Peano continua—while examples such as the [topologist's sine curve](../spaces/topologists-sine-curve/index.md) show that a continuum need not be [path connected](path-connected.md) or [locally connected](locally-connected.md).

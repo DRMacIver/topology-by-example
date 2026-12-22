@@ -35,6 +35,19 @@ complements of a family of closed sets with empty intersection form an open
 cover, and a finite subcover corresponds to a finite subfamily with empty
 intersection.
 
+## Motivation
+
+Compactness is the topological analogue of finiteness, turning local conditions
+into global ones: continuous real-valued functions on a nonempty compact space
+attain their extrema, and continuous bijections from a compact space to a
+[Hausdorff](t2.md) space are homeomorphisms. It sits at the top of the
+hierarchy of covering properties, implying both
+[paracompactness](../theorems/compact-implies-paracompact.md) and
+[countable compactness](../theorems/compact-implies-countably-compact.md), and
+it is preserved by arbitrary products (Tychonoff's theorem) and continuous
+images. Canonical examples include the [Cantor set](../spaces/cantor-set/index.md)
+and the [Stone–Čech compactification of $\mathbb{N}$](../spaces/stone-cech-naturals/index.md).
+
 ## Conventions
 
 - Some authors additionally require a compact space to be Hausdorff, and call

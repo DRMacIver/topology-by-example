@@ -34,6 +34,10 @@ $C(X, \mathbb{R})$ is the set of continuous functions from $X$ to $\mathbb{R}$,
 is a closed embedding, by the theorem on
 [realcompactness and the evaluation embedding](../theorems/realcompact-evaluation-criterion.md).
 
+## Motivation
+
+Realcompactness is the natural analogue of [compactness](compact.md) when the unit interval is replaced by the real line as the target of continuous functions. It plays a central role in the theory of rings of continuous functions $C(X)$, where realcompact spaces are precisely those determined up to homeomorphism by their ring of real-valued continuous functions. Every compact [Hausdorff](t2.md) space and every Lindelöf [completely regular](completely-regular.md) Hausdorff space is realcompact, whereas spaces such as the countable ordinals $[0, \omega_1)$ fail to be realcompact because every continuous real-valued function on them extends to a larger space.
+
 ## Conventions
 
 - Every realcompact space is

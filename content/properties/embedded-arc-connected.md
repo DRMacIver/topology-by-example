@@ -21,3 +21,7 @@ space and the one-point space.
 
 The weaker [arc connectedness](arc-connected.md) condition only asks
 that $f$ be continuous and injective.
+
+## Motivation
+
+Being connected by embedded arcs strengthens both [path connectedness](path-connected.md) and [arc connectedness](arc-connected.md) by requiring the connecting map $[0, 1] \to X$ to be a topological embedding rather than merely continuous and injective. Because $[0, 1]$ is compact, the two notions of arc connectedness agree in every [Hausdorff](t2.md) space, where any continuous bijection onto its image is automatically a homeomorphism. Separating them therefore requires non-Hausdorff spaces, where a continuous injection from $[0, 1]$ can fail to have a continuous inverse.

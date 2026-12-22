@@ -25,3 +25,7 @@ subset $E$ of a closed discrete set $D$ is again closed and discrete. It is disc
 of a discrete set. It is closed: a point $x \notin E$ either lies outside $D$, and then has the
 neighbourhood $X \setminus D$, which misses $E$, or lies in $D$, and then has a neighbourhood
 meeting $D$ only in $x$, which misses $E$.
+
+## Motivation
+
+Having a closed discrete subset of cardinality $\mathfrak{c}$ is a standard obstruction to normality in [separable](separable.md) spaces: by Jones's lemma, no separable [normal](normal.md) space can contain such a subset. Both the [Niemytzki plane](../spaces/niemytzki-plane/index.md) and the [Sorgenfrey plane](../spaces/sorgenfrey-plane/index.md) have a closed discrete subset of cardinality $\mathfrak{c}$, which immediately proves that neither is normal.

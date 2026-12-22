@@ -44,6 +44,18 @@ interior; hence $\bigcap_{n \in N} G_n$ is dense. $\blacksquare$
 
 [A nonempty Baire space is of second category](../theorems/baire-nonempty-implies-second-category.md).
 
+## Motivation
+
+The Baire property abstracts the conclusion of the Baire category theorem: in
+a Baire space, a countable collection of dense open conditions can be satisfied
+simultaneously on a dense set, so generic existence arguments succeed. Every
+[completely metrizable space is a Baire space](../theorems/completely-metrizable-implies-baire.md),
+as is every locally compact Hausdorff space; by contrast,
+[the rationals](../spaces/rationals/index.md) fail to be Baire because they
+are a countable union of nowhere dense singletons. In functional analysis, the
+Baire property underpins the uniform boundedness principle and the open mapping
+theorem.
+
 ## Conventions
 
 - The name *Baire space* also denotes one particular space,
