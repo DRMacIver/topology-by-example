@@ -3517,6 +3517,8 @@ public import TopologyByExample.Theorems.PeriodicComparison
 public import TopologyByExample.Theorems.OrbitRestrictions
 public import TopologyByExample.Spaces.PairedFanExtent
 public import TopologyByExample.Spaces.ReverseOrdinalComb
+public import TopologyByExample.Spaces.StratifiedCantor
+public import TopologyByExample.Spaces.TwinCube
 public import TopologyByExample.Spaces.UpperSetSumExtent
 public import TopologyByExample.Theorems.FiniteSubsetExtent
 public import TopologyByExample.Theorems.OrbitPiCardinality
@@ -3833,6 +3835,8 @@ public import TopologyByExample.Theorems.RigidCountableHomotopy
 public import TopologyByExample.Theorems.RigidEnvelopeProperties
 public import TopologyByExample.Theorems.RigidGapOrbit
 public import TopologyByExample.Theorems.CountableActionsRigidProduct
+public import TopologyByExample.Theorems.DenseStrata
+public import TopologyByExample.Theorems.DenseStrataPower
 public import TopologyByExample.Theorems.RigidGapCentre
 public import TopologyByExample.Theorems.RigidMetricBouquet
 public import TopologyByExample.Theorems.RigidRetraction
@@ -4025,6 +4029,7 @@ public import TopologyByExample.Theorems.StoneCechButterflyCH
 public import TopologyByExample.Theorems.StoneCechNotCDH
 public import TopologyByExample.Theorems.StoneCechZeroSetConstruction
 public import TopologyByExample.Theorems.StoneFiniteCode
+public import TopologyByExample.Theorems.StratifiedPower
 public import TopologyByExample.Theorems.StrongRigidity
 public import TopologyByExample.Theorems.StronglyConnectedCovering
 public import TopologyByExample.Theorems.StronglyConnectedHomology
@@ -4140,6 +4145,7 @@ public import TopologyByExample.Theorems.TriageBatch7Theorems
 public import TopologyByExample.Theorems.TripleCW
 public import TopologyByExample.Theorems.TrivialStabilizers
 public import TopologyByExample.Theorems.TwinDenseExpansion
+public import TopologyByExample.Theorems.TwinDenseStrata
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.TwoDiscreteLayers
 public import TopologyByExample.Theorems.TwoLayerGroup
