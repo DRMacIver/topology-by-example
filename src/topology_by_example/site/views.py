@@ -633,8 +633,15 @@ class _CellHost:
         fwd_cache = sd.get("_view_cond_fwd")
         if fwd_cache is None:
             fwd_cache = sd["_view_cond_fwd"] = {}
+        held_cond = sd.get("_view_conditions")
+        if held_cond is None:
+            held_cond = sd["_view_conditions"] = {}
+        how_cache = sd.get("_view_cond_how")
+        if how_cache is None:
+            how_cache = sd["_view_cond_how"] = {}
         step_conds = site._step_theorem_conditions
         cells = site.cell
+        full_spaces = site.full.spaces
         out: list[str] = []
         append = out.append
         for kind, a, b, flag in items:
@@ -656,7 +663,17 @@ class _CellHost:
                     fkey = (a, tid, t_conds, root)
                     fhit = fwd_cache.get(fkey)
                     if fhit is None:
-                        fhit = fwd_cache[fkey] = _render_conditions_for(site, a, tid, t_conds, root)
+                        if len(t_conds) == 1:
+                            role, cid = t_conds[0]
+                            subj = a if role in (None, "result") else full_spaces[a].args[int(role[3:]) - 1]
+                            info = how_cache.get((subj, cid))
+                            if info is not None:
+                                how, status = info
+                                item = held_cond.get(("condition", None if subj == a else subj, cid, root, how, status != "lean"))
+                                if item is not None:
+                                    fhit = fwd_cache[fkey] = item
+                        if fhit is None:
+                            fhit = fwd_cache[fkey] = _render_conditions_for(site, a, tid, t_conds, root)
                     append(fhit)
                     continue
                 hit = thm_cache.get((a, tid, root))
