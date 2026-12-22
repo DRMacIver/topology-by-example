@@ -78,8 +78,136 @@ def test_monograph_manifests_valid():
         dt.date.fromisoformat(date_str)
 
 
+def _run_check_monograph_versions(tmp_path: Path) -> None:
+    import os
+    import subprocess
+
+    build_mod = _load_generator(MONOGRAPHS_DIR / "build.py")
+
+    def git(*args: str) -> str:
+        res = subprocess.run(
+            ["git", *args], cwd=tmp_path, capture_output=True, text=True, check=True,
+            env={
+                "GIT_AUTHOR_NAME": "Test", "GIT_AUTHOR_EMAIL": "t@example.com",
+                "GIT_COMMITTER_NAME": "Test", "GIT_COMMITTER_EMAIL": "t@example.com",
+                "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": "/dev/null",
+                "PATH": os.environ.get("PATH", ""),
+            },
+        )
+        return res.stdout.strip()
+
+    git("init")
+    vol1 = tmp_path / "monographs" / "01-toy"
+    (vol1 / "chapters").mkdir(parents=True)
+    (vol1 / "monograph.yaml").write_text("id: 01-toy\nstatus: series\nvolume: 1\nversion: '0.1.0'\ndate: '2026-12-05'\n")
+    (vol1 / "chapters" / "01.tex").write_text("Initial text.\n")
+    (tmp_path / "monographs" / "build.py").write_text("# helper\n")
+    git("add", ".")
+    git("commit", "-m", "base")
+    base = git("rev-parse", "HEAD")
+
+    # 1. Unchanged monograph passes; touching monographs/build.py or generate.py alone also passes.
+    (tmp_path / "monographs" / "build.py").write_text("# helper updated\n")
+    (vol1 / "generate.py").write_text("# generator speed refactor\n")
+    git("add", ".")
+    git("commit", "-m", "tool only")
+    assert build_mod.check_monograph_versions(base, root=tmp_path) == []
+
+    # 2. Brand-new WIP monograph passes at initial version 0.1.0 without bumping.
+    wip = tmp_path / "monographs" / "wip" / "new-wip"
+    (wip / "chapters").mkdir(parents=True)
+    (wip / "monograph.yaml").write_text("id: new-wip\nstatus: wip\nversion: '0.1.0'\ndate: '2026-12-05'\n")
+    (wip / "chapters" / "01.tex").write_text("New WIP.\n")
+    git("add", ".")
+    git("commit", "-m", "add new wip")
+    assert build_mod.check_monograph_versions(base, root=tmp_path) == []
+
+    # 3. Editing existing monograph without version bump fails.
+    (vol1 / "chapters" / "01.tex").write_text("Edited text.\n")
+    git("add", ".")
+    git("commit", "-m", "edit without bump")
+    errs = build_mod.check_monograph_versions(base, root=tmp_path)
+    assert len(errs) == 1 and "01-toy" in errs[0] and "0.1.0" in errs[0]
+
+    # 4. Downgrading version still fails.
+    (vol1 / "monograph.yaml").write_text("id: 01-toy\nstatus: series\nvolume: 1\nversion: '0.0.9'\ndate: '2026-12-05'\n")
+    git("add", ".")
+    git("commit", "-m", "downgrade")
+    errs = build_mod.check_monograph_versions(base, root=tmp_path)
+    assert len(errs) == 1 and "01-toy" in errs[0]
+
+    # 5. Patch bump passes.
+    (vol1 / "monograph.yaml").write_text("id: 01-toy\nstatus: series\nvolume: 1\nversion: '0.1.1'\ndate: '2026-12-05'\n")
+    git("add", ".")
+    git("commit", "-m", "patch bump")
+    assert build_mod.check_monograph_versions(base, root=tmp_path) == []
+
+
+@pytest.fixture(scope="module")
+def _monograph_bg_versions(request, tmp_path_factory):
+    """Run ``test_check_monograph_versions`` (18 git subprocesses in a temp dir) in a forked child
+    overlapping with ``test_monograph_generated_files_up_to_date`` during full-module serial runs."""
+    import os
+
+    names = {item.originalname for item in request.session.items}
+    if (
+        "test_check_monograph_versions" not in names
+        or "test_monograph_generated_files_up_to_date" not in names
+        or not hasattr(os, "fork")
+        or os.environ.get("PYTEST_XDIST_WORKER")
+        or (os.process_cpu_count() or 1) < 2
+    ):
+        yield None
+        return
+
+    tmp_dir = tmp_path_factory.mktemp("monograph_versions")
+    r_fd, w_fd = os.pipe()
+    pid = os.fork()
+    if pid == 0:
+        import gc
+        gc.disable()
+        os.close(r_fd)
+        err = ""
+        try:
+            _run_check_monograph_versions(tmp_dir)
+        except BaseException as exc:
+            err = f"{type(exc).__name__}: {exc}"
+        try:
+            if err:
+                os.write(w_fd, err.encode("utf-8", errors="replace"))
+        finally:
+            os.close(w_fd)
+            os._exit(1 if err else 0)
+    os.close(w_fd)
+    done: list[tuple[bool, str]] = []
+
+    def _collect() -> None:
+        if not done:
+            parts = []
+            while data := os.read(r_fd, 65536):
+                parts.append(data)
+            os.close(r_fd)
+            _, status = os.waitpid(pid, 0)
+            msg = b"".join(parts).decode("utf-8", errors="replace")
+            done.append((status == 0, msg or f"worker exited with status {status}"))
+        ok, msg = done[0]
+        if not ok:
+            raise AssertionError(msg)
+
+    try:
+        yield _collect
+    finally:
+        if not done:
+            try:
+                while os.read(r_fd, 65536):
+                    pass
+            finally:
+                os.close(r_fd)
+                os.waitpid(pid, 0)
+
+
 @pytest.mark.integration
-def test_monograph_generated_files_up_to_date(real_content):
+def test_monograph_generated_files_up_to_date(real_content, _monograph_bg_versions):
     import os
 
     def shared():
@@ -118,6 +246,8 @@ def test_monograph_generated_files_up_to_date(real_content):
         r_fd, w_fd = os.pipe()
         pid = os.fork()
         if pid == 0:
+            import gc
+            gc.disable()
             os.close(r_fd)
             err = ""
             try:
@@ -195,67 +325,9 @@ def test_monograph_labels_and_citations_complete():
         assert not missing_cites, f"{meta['id']}: undefined citation key(s): {missing_cites}"
 
 
-def test_check_monograph_versions(tmp_path):
+def test_check_monograph_versions(tmp_path, _monograph_bg_versions):
     """Any change to an existing monograph requires a strictly greater SemVer version."""
-    import os
-    import subprocess
-
-    build_mod = _load_generator(MONOGRAPHS_DIR / "build.py")
-
-    def git(*args: str) -> str:
-        res = subprocess.run(
-            ["git", *args], cwd=tmp_path, capture_output=True, text=True, check=True,
-            env={
-                "GIT_AUTHOR_NAME": "Test", "GIT_AUTHOR_EMAIL": "t@example.com",
-                "GIT_COMMITTER_NAME": "Test", "GIT_COMMITTER_EMAIL": "t@example.com",
-                "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": "/dev/null",
-                "PATH": os.environ.get("PATH", ""),
-            },
-        )
-        return res.stdout.strip()
-
-    git("init")
-    vol1 = tmp_path / "monographs" / "01-toy"
-    (vol1 / "chapters").mkdir(parents=True)
-    (vol1 / "monograph.yaml").write_text("id: 01-toy\nstatus: series\nvolume: 1\nversion: '0.1.0'\ndate: '2026-12-05'\n")
-    (vol1 / "chapters" / "01.tex").write_text("Initial text.\n")
-    (tmp_path / "monographs" / "build.py").write_text("# helper\n")
-    git("add", ".")
-    git("commit", "-m", "base")
-    base = git("rev-parse", "HEAD")
-
-    # 1. Unchanged monograph passes; touching monographs/build.py or generate.py alone also passes.
-    (tmp_path / "monographs" / "build.py").write_text("# helper updated\n")
-    (vol1 / "generate.py").write_text("# generator speed refactor\n")
-    git("add", ".")
-    git("commit", "-m", "tool only")
-    assert build_mod.check_monograph_versions(base, root=tmp_path) == []
-
-    # 2. Brand-new WIP monograph passes at initial version 0.1.0 without bumping.
-    wip = tmp_path / "monographs" / "wip" / "new-wip"
-    (wip / "chapters").mkdir(parents=True)
-    (wip / "monograph.yaml").write_text("id: new-wip\nstatus: wip\nversion: '0.1.0'\ndate: '2026-12-05'\n")
-    (wip / "chapters" / "01.tex").write_text("New WIP.\n")
-    git("add", ".")
-    git("commit", "-m", "add new wip")
-    assert build_mod.check_monograph_versions(base, root=tmp_path) == []
-
-    # 3. Editing existing monograph without version bump fails.
-    (vol1 / "chapters" / "01.tex").write_text("Edited text.\n")
-    git("add", ".")
-    git("commit", "-m", "edit without bump")
-    errs = build_mod.check_monograph_versions(base, root=tmp_path)
-    assert len(errs) == 1 and "01-toy" in errs[0] and "0.1.0" in errs[0]
-
-    # 4. Downgrading version still fails.
-    (vol1 / "monograph.yaml").write_text("id: 01-toy\nstatus: series\nvolume: 1\nversion: '0.0.9'\ndate: '2026-12-05'\n")
-    git("add", ".")
-    git("commit", "-m", "downgrade")
-    errs = build_mod.check_monograph_versions(base, root=tmp_path)
-    assert len(errs) == 1 and "01-toy" in errs[0]
-
-    # 5. Patch bump passes.
-    (vol1 / "monograph.yaml").write_text("id: 01-toy\nstatus: series\nvolume: 1\nversion: '0.1.1'\ndate: '2026-12-05'\n")
-    git("add", ".")
-    git("commit", "-m", "patch bump")
-    assert build_mod.check_monograph_versions(base, root=tmp_path) == []
+    if _monograph_bg_versions is not None:
+        _monograph_bg_versions()
+        return
+    _run_check_monograph_versions(tmp_path)
