@@ -4608,6 +4608,14 @@
     {
       "pattern": "0010000000000000110100100000011",
       "recipe": "sum(sum-of-euclidean-spaces, discrete-three)"
+    },
+    {
+      "pattern": "0000010000011000001000001001111",
+      "recipe": "sum(marked-railway(discrete-naturals), marker-tree-nat-rigid)"
+    },
+    {
+      "pattern": "1110000000000001110011100000000",
+      "recipe": "countable-power(sphere)"
     }
   ]
 }

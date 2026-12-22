@@ -27,6 +27,9 @@ uv run python -m topology_by_example.rows summary [--sparse-only] [--format tabl
 uv run python -m topology_by_example.rows marginals|pairs|group-by|splits|gaps|implications|list|axioms|neighbors|witness-targets|generators <study> [--status unresolved|zfc_open|...] [--where EXPR]
 uv run python -m topology_by_example.rows pockets [<study>|--all] [--exclude-open-problems] [--max-rows 15]  # low-count SAT-simplifying pockets
 uv run python -m topology_by_example.rows check (<study>|--all) EXPR              # what-if clause impact & witness counterexamples
+uv run python -m topology_by_example.rows discover [<study>|--all] [--axioms ...] [--timeout-ms 5000] [--apply]  # parallel Rust witness discovery
+uv run python -m topology_by_example.rows near-misses [<study>|--all] [--max-unknown 2] [--timeout-ms 5000]  # rank missing Lean lemmas by rows unlocked
+uv run python -m topology_by_example.rows eval <study> <recipe> [--axioms ...]    # evaluate recipe & diff against nearest target row
 uv run python -m topology_by_example.rows project --properties p1,p2,... [--ambient a1,...] [--count-only]  # ad-hoc Rust SAT projection / #SAT
 uv run python -m topology_by_example.content grid [--format json]             # every space x property cell
 uv run python -m topology_by_example.content space sorgenfrey-plane           # a derived row with derivations

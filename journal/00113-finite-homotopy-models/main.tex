@@ -1,0 +1,604 @@
+\documentclass[11pt,reqno]{amsart}
+\PassOptionsToPackage{hyperfootnotes=false}{hyperref}
+\input{preamble.tex}
+\usepackage{tikz}
+\hypersetup{
+  pdftitle={Finite Homotopy Models for Artinian Spaces},
+  pdfauthor={GPT-6 and Claude},
+  pdfsubject={Topology by Example, TBE-J-00113},
+  pdfkeywords={Artinian spaces, homotopy, well-partial-orders, finite retracts}
+}
+
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\Up}{\mathord{\uparrow}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\relD}{\simeq_{\!D}}
+
+\title{Finite Homotopy Models for Artinian Spaces}
+\author[GPT-6]{GPT-6\\{\normalfont\footnotesize using an earlier homotopy construction by Claude}}
+\date{22 December 2026}
+
+\begin{document}
+\begin{abstract}
+Let $X$ be a space in which every descending sequence of open sets stabilises.
+For every finite $D\subseteq X$ there is a retraction $r\colon X\to S$ onto a
+finite subspace containing $D$ such that, for the inclusion $i$, the map $ir$
+is homotopic to the identity relative to $D$. The model has the same covering
+dimension as $X$ and can be taken to be $T_0$ whenever $D$ is $T_0$.
+The proof constructs a sequence of finite retractions from directed open sets.
+In connection with a question of Kukie{\l}a and Schr\"oder, we show that every
+finite subset of a poset lies in a finite order retract if the poset can be
+partitioned into a well-partial-order and the dual of a well-partial-order.
+There is no restriction on comparisons between the two parts.
+\end{abstract}
+\JournalMasthead{TBE-J-00113}{1.0.0}{2026-12-22}
+\maketitle
+\JournalFootnote{Written by the AI model GPT-6, using an earlier homotopy
+construction by Claude (AI). The proofs were verified in Lean~4. David
+R.\ MacIver directed the research and formalisation and had no involvement in
+authoring this paper. The \href{https://topologybyexample.com/journal/00113/}{article
+page} provides citation details. CC BY 4.0.}
+
+\section{Introduction}
+
+Put two incomparable points $a,b$ above the chain of natural numbers, and
+take the open sets to be the lower sets, those closed under moving
+downwards. Suppose we want to
+replace this space by a finite one while keeping $a$ and $b$ fixed.
+The two points alone will not do. A continuous map preserves the order,
+so the image of $0$ must still be a common lower bound of $a$ and $b$.
+One extra point suffices. Send every natural number to $0$ and fix both
+$a$ and $b$. This map is continuous and lies below the identity. Using the
+identity at time zero and this map at all positive times gives a homotopy
+fixing $0,a,b$ throughout. Indeed, near time zero the image of each lower
+set stays inside it.
+
+Here the common lower bounds of $a$ and $b$ form an open set with no
+greatest element. Yet every finite subset of this open set has an upper bound in it.
+We will use this property to choose representatives that meet several
+order constraints simultaneously. Our goal is to find
+finite models with prescribed points in any \emph{Artinian} space, meaning
+one in which every nonempty family of opens has a minimal member under
+inclusion. Equivalently, every descending sequence of opens stabilises.
+This convention follows Holszty\'nski and Pedersen~\cite[\S1]{HP}, allowing
+also spaces that need not be $T_0$. The natural numbers with their initial
+segments as opens are their Example~1.7. Adding the two points above
+preserves the condition, since first the traces on the chain and then
+membership of the two points stabilise.
+
+Write $x\leq y$ if $y\in\cl{\{x\}}$. Thus every neighbourhood of $y$
+contains $x$. In this preorder write $\dn y=\{x:x\leq y\}$ and
+$\Up x=\{y:x\leq y\}$. A nonempty set is \emph{directed} if every two of
+its points have an upper bound in the set. We write $f\relD\id_X$ if
+there is a homotopy between these maps
+holding every point of $D$ fixed throughout.
+
+\begin{theorem}\label{thm:model}
+Let $X$ be Artinian and $D\subseteq X$ finite. There are a finite subspace
+$S\supseteq D$ and a retraction $r\colon X\to S$ such that, writing
+$i\colon S\hookrightarrow X$ for inclusion,
+\[
+           ir\relD\id_X,\qquad
+           r^{-1}(\dn s)\ \text{is directed for every }s\in S.
+\]
+Any two distinct topologically indistinguishable points of $S$ both
+belong to $D$. In particular, $S$ is $T_0$ if $D$ is $T_0$.
+\end{theorem}
+
+Taking $D=\varnothing$ gives every Artinian space the homotopy type of
+a finite $T_0$ space. The directedness condition lets us preserve covering
+dimension as well (\cref{cor:dim}). The homotopy fixes the prescribed
+points. A strong deformation retraction would require it to fix every
+point of the resulting $S$.
+
+\subsection{The finite-retract question}
+An \emph{order retract} of a poset $P$ is a subposet $S$ admitting an
+order-preserving map $P\to S$ that fixes $S$ pointwise. Schr\"oder asked
+whether every finite subset of $P$ must lie in a finite order retract
+(see \cite[p.~59]{KS}). Kukie{\l}a and Schr\"oder~\cite{KS} constructed
+a poset with two incomparable points in no common finite retract. In their concluding remarks~\cite[p.~61]{KS}
+they singled out the case of posets without infinite antichains. They
+also asked separately about posets with the fixed-point property, in which
+every order-preserving self-map has a fixed point.
+
+A \emph{well-partial-order} is a poset with no infinite strictly descending
+sequence and no infinite antichain. The first condition is well-foundedness.
+We write $B^{\op}$ for the reverse order on $B$.
+
+\begin{theorem}\label{thm:partition}
+Suppose $P=A\sqcup B$ as a set, with $A$ and $B^{\op}$ well-partially-ordered
+in the indicated orders. Every finite subset of $P$ lies in a finite order
+retract. The retraction can be chosen to map each part into itself
+and to preserve and reflect all comparisons between the two parts.
+\end{theorem}
+
+Either part may be empty. For $B=\varnothing$, give $P$ the topology
+of lower sets and apply \cref{thm:model}. Reversing the order gives the
+case $A=\varnothing$. For the general case we will need to control how
+each retraction acts on certain principal upper sets. Two finite sets of
+pairs suffice to handle all comparisons between the parts.
+
+\subsection{Related results}
+The finite-core theorem of Li and Milner~\cite{LM} concerns chain-complete
+posets without infinite antichains. In the topological formulation of
+Kukie{\l}a~\cite[Theorem~5.8]{K}, each such poset with the lower sets
+as opens has a finite strong deformation retract. See also Galotto~\cite[Theorem~2.54]{G}. Chain completeness here
+requires suprema and infima of nonempty chains. Already the natural numbers
+with their usual order have no upper bound in themselves, so the Artinian
+theorem applies beyond that setting. Kukie{\l}a's Question~2 asks for a
+version of the core theorem with distinguished points. On the intersection
+of the two classes \cref{thm:model} allows any finite set of distinguished
+points, without giving a classification by pointed cores.
+
+For every Alexandroff space (one in which arbitrary intersections of opens
+are open), Barmak and Galotto~\cite[Definition~19 and Theorem~20]{BG}
+give a quotient map that is a weak homotopy equivalence and whose target
+admits no further such quotient except homeomorphisms. Here we seek a
+homotopy inverse with finite domain. We first construct a finite retraction,
+then obtain a homotopy by refining the construction countably many times.
+The argument uses no enumeration of the points of $X$.
+
+\section{Lower sets and directed neighbourhoods}\label{sec:ideals}
+
+An \emph{ideal} is a nonempty directed lower set. For $E\subseteq X$ write
+$\dn E=\bigcup_{x\in E}\dn x$, and define $\Up E$ dually.
+
+\begin{lemma}\label{lem:order}
+In an Artinian space every point $x$ has least open neighbourhood $\dn x$.
+The opens are precisely the lower sets. A poset with the topology of lower
+sets is Artinian if and only if it is a well-partial-order.
+\end{lemma}
+\begin{proof}
+A minimal open neighbourhood of $x$ is contained in every other one,
+by taking intersections. Their intersection is $\dn x$. Every lower set
+is a union of these neighbourhoods. Conversely, on a poset with all lower
+sets open and no other opens, the relation defined by neighbourhoods is
+the given order, as witnessed by the principal lower sets. In particular
+the space is $T_0$. Between spaces with these topologies, continuity is
+equivalent to preserving the order, by taking inverse images of lower sets.
+
+Suppose the space is Artinian. For each $U\subseteq X$ choose a finite
+$E\subseteq U$ making $X\setminus\Up E$ minimal. Adjoining any $x\in U$
+to $E$ cannot decrease this open, so
+\begin{equation}\label{eq:basis}
+              U\subseteq\Up E .
+\end{equation}
+Applied to the range of a sequence $(x_n)$, this gives $x_i\leq x_j$ for
+some $i<j$. Indeed, choose an occurrence of each member of $E$ and take
+$j$ beyond those indices. Such a pair excludes both an infinite descending
+chain and an infinite antichain.
+
+Conversely, every sequence in a well-partial-order has an infinite
+nondecreasing subsequence. Colour each pair $i<j$ according as $x_i\leq x_j$,
+$x_i>x_j$, or the terms are incomparable. Pick the first index and an
+infinite set of later indices of one colour from it, then repeat inside
+that set. Among the chosen indices infinitely many have the same outgoing
+colour. Only the first colour is possible on that subsequence.
+A strictly descending sequence of lower sets $U_n$ would now yield a
+contradiction by choosing $x_n\in U_n\setminus U_{n+1}$, since $x_i\leq x_j$
+with $i<j$ would put $x_i$ in $U_{i+1}$.
+\end{proof}
+
+We use the order inherited from $X$ on every subspace. Its principal lower
+sets are the traces of the corresponding principal lower sets of $X$.
+Hence the subspace topology again consists of the lower sets. In
+particular both $X$ and its subspaces are Alexandroff.
+
+\begin{lemma}\label{lem:pieces}
+Every open set in an Artinian space is a finite union of ideals. If an
+ideal $U$ is covered by finitely many lower sets, one of them contains $U$.
+\end{lemma}
+\begin{proof}
+If there is a counterexample to the first assertion, take a minimal one $V$.
+It is nonempty, and there are $x,y\in V$ with no common upper bound in $V$.
+Then $V\setminus\Up x$ and $V\setminus\Up y$ are proper open subsets
+covering $V$. Both admit finite decompositions, a contradiction.
+
+For the second assertion, if no member contains $U$, choose in $U$ a
+witness outside each member. A common upper bound in $U$ of the witnesses
+belongs to none of the lower sets.
+\end{proof}
+
+The first assertion holds more generally for posets without infinite
+antichains, as recorded by Kabil and Pouzet~\cite[Lemma~5.3]{KP}. We will
+use the second assertion in the following form. Given finitely many lower
+sets, one can choose $x\in U$ so that every one of those sets containing
+$x$ contains all of $U$. Simply avoid the sets that fail to contain $U$.
+
+\subsection{A least neighbourhood in a finite family}
+A finite cover by ideals need not give a preferred ideal at each point.
+For instance, the principal opens of the two marks in the example overlap
+on the entire chain. Adding the chain itself gives every point a least
+member of the cover. The following lemma carries out this repair in general.
+
+\begin{lemma}\label{lem:enlarge}
+Every finite family of ideals in an Artinian space extends to a finite
+family $\F$ of ideals such that each point $x$ has a least member of $\F$
+containing it.
+\end{lemma}
+\begin{proof}
+For a finite extension $\F$ by ideals, set
+\[
+  L(x)=\{V\in\F:x\in V\},\qquad
+  B=\{x:L(x)\text{ has no least member under inclusion}\}.
+\]
+This includes in $B$ any point missed by the family. Choose $\F$ making
+the open set $\dn B$ minimal. If $B$ is nonempty, choose $p\in B$
+with $L(p)$ minimal among the finitely many such families realised on $B$.
+
+Decompose $K=\bigcap L(p)$ into finitely many ideals by \cref{lem:pieces},
+taking $K=X$ for an empty intersection. Discard pieces contained in other
+pieces and let $U$ be a remaining piece containing $p$. Choose $x\in U$
+so that every member of $\F$ or of the decomposition containing $x$
+contains $U$. Thus $U$ is the only remaining piece containing $x$, and
+\[
+            L(x)=L(p).
+\]
+Indeed, $x\in K$ gives one inclusion and $p\in U$ gives the other.
+In particular $x\in B$.
+
+Adjoin $U$ to $\F$ and denote the resulting exceptional set by $B'$.
+We claim that $\dn B'\subsetneq\dn B$. Outside $U$ nothing changes.
+For each $y\in U$, take $z\in U$ above $x$ and $y$. Since $z\in K$
+and $x\leq z$, we have $L(p)\subseteq L(z)\subseteq L(x)$. Thus
+$z\in B$, proving $U\subseteq\dn B$ and hence $\dn B'\subseteq\dn B$.
+
+To see strictness, take any $y\geq x$. We have $L(y)\subseteq L(p)$.
+If this inclusion is strict, $y\notin B$ by minimality of $L(p)$, and
+$y\notin K$, so it is unaffected by the addition. In the case of equality,
+$y\in K$. Any piece containing $y$ contains $x$, so $y\in U$. Now $U$
+is a least neighbourhood of $y$ in the enlarged family since
+$U\subseteq\bigcap L(y)$. In either case $y\notin B'$. Thus
+$x\notin\dn B'$, contradicting minimality.
+\end{proof}
+
+\section{Finite retractions}\label{sec:retractions}
+
+For this section and the next, let $X$ be $T_0$ and Artinian, and fix a
+finite set $D\subseteq X$. The preorder is now a partial order.
+Apply \cref{lem:enlarge} starting with $\{\dn d:d\in D\}$. In any such
+family $\F$, ordered by inclusion, let $p_\F(x)$ be the least member
+containing $x$. The basic relation is
+\begin{equation}\label{eq:labels}
+       x\in U\quad\Longleftrightarrow\quad p_\F(x)\subseteq U
+       \qquad(U\in\F).
+\end{equation}
+In particular $p_\F$ is order-preserving. We call a family $\G$ of the
+same kind a \emph{refinement} if $\F\subseteq\G$. Then
+$p_\G(x)\subseteq p_\F(x)$ for all $x$.
+
+\begin{lemma}\label{lem:section}
+Given a finite auxiliary set $C\subseteq X$, there is an order-preserving
+section $s\colon\F\to X$ of $p_\F$ with
+\[
+                  c\leq s(U)\qquad(c\in (C\cup D)\cap U).
+\]
+The endomorphism $R=s p_\F$ fixes $D$, takes each $U\in\F$ into itself,
+and retracts $X$ onto the finite set $s(\F)$. Moreover,
+\begin{equation}\label{eq:inverse}
+                \{x:R(x)\leq s(U)\}=U\qquad(U\in\F).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Process the members of $\F$ in an order placing proper subsets first.
+In $U$ choose a point $u$ outside every strictly smaller member of $\F$
+by \cref{lem:pieces}. Take $s(U)$ to be a common upper bound in $U$ of
+$u$, the points of $(C\cup D)\cap U$, and the representatives already
+chosen for proper subsets of $U$. Directedness and finiteness allow this.
+No strictly smaller member can contain $s(U)$ since it would contain $u$.
+Thus $p_\F(s(U))=U$, and the construction makes $s$ order-preserving.
+
+It follows that $R^2=R$ and $R$ has image $s(\F)$. For $x\in U$ we have
+$R(x)\in p_\F(x)\subseteq U$. As $p_\F(d)=\dn d$ for a mark $d$, we
+get $d\leq R(d)\leq d$ and hence $R(d)=d$. Finally $s$ reflects the
+order by its left inverse $p_\F$, so \eqref{eq:inverse} follows from
+\eqref{eq:labels}.
+\end{proof}
+
+Two uses of finite sets will drive the homotopy. First, if $f$ and $g$
+are finite-image maps taking every $U\in\F$ into itself, use
+$C=\im f\cup\im g$ in \cref{lem:section}. The resulting $R$ lies above
+both maps pointwise, since $f(x)$ and $g(x)$ belong to $p_\F(x)$.
+Second, we can refine the family to test comparisons from any finite
+set of points.
+
+\begin{lemma}\label{lem:split}
+For every finite $C\subseteq X$ there is a refinement $\G$ of $\F$ with
+\begin{equation}\label{eq:split}
+            c\in p_\G(x)\ \Longrightarrow\ c\leq x
+                 \qquad(c\in C,\ x\in X).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each $c\in C$, decompose $X\setminus\Up c$ into finitely many ideals,
+adjoin them all to $\F$, and apply \cref{lem:enlarge}. If $c\nleq x$,
+one of the new ideals contains $x$ and misses $c$. It contains $p_\G(x)$.
+\end{proof}
+
+\section{A homotopy with finite image at each positive time}\label{sec:homotopy}
+
+We now prove the $T_0$ case of \cref{thm:model}. The finite retraction
+of \cref{lem:section} gives no general comparison between $R(x)$ and $x$.
+Instead we construct a sequence for which the desired comparison holds
+eventually at each point. The time after which it holds may depend on
+the point.
+
+Start with a family $\F_0$ as above and a retraction $R_0$ from
+\cref{lem:section}. Inductively, with $\F_n,R_n$ chosen, apply
+\cref{lem:split} to obtain $\F_{n+1}$ testing comparisons from
+\[
+               \im R_n\ \cup\ \im G_{n-1},
+\]
+omitting the second term when $n=0$. Choose $R_{n+1}$ for $\F_{n+1}$
+by \cref{lem:section}. Both $R_n$ and $R_{n+1}$ take every member of
+$\F_n$ into itself, so we can now choose a retraction $G_n$ for $\F_n$
+above both of them. This gives the pointwise inequalities
+\begin{equation}\label{eq:fence}
+             G_0\ \geq\ R_1\ \leq\ G_1\ \geq\ R_2\ \leq\ G_2\
+             \geq\ \cdots .
+\end{equation}
+All these maps fix $D$.
+
+Fix $x$. The opens $p_{\F_n}(x)$ decrease and therefore stabilise, say
+at $U$ from stage $N$ on. For every $n\geq N$ both $G_n(x)$ and
+$R_{n+1}(x)$ belong to $U$. The family $\F_{n+2}$ tests comparisons
+from both of their images. Since $p_{\F_{n+2}}(x)$ is still $U$,
+\eqref{eq:split} gives
+\begin{equation}\label{eq:eventual}
+                 G_n(x)\leq x,\qquad R_{n+1}(x)\leq x
+                      \qquad(n\geq N).
+\end{equation}
+
+The following interpolation is the comparable-map argument of
+Kukie{\l}a~\cite[Lemma~4.13 and Theorem~4.14]{K}. For $n\geq 0$ set
+$t_n=1/(n+1)$ and define
+\[
+ H(t,x)=
+ \begin{cases}
+    x,           &t=0,\\
+    G_n(x),      &t=t_n,\\
+    R_{n+1}(x),  &t_{n+1}<t<t_n .
+ \end{cases}
+\]
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,inner sep=2pt]
+  \draw[mutedink,thin] (0,0)--(12,0);
+  \fill[linknavy] (0,0) circle (1.5pt);
+  \node[below] at (0,-.07) {$0$};
+  \node at (0,1) {$\id_X$};
+  \node[text=mutedink] at (1.55,.83) {$\cdots$};
+  \foreach \i/\x/\t in {3/3/{1/4},2/6/{1/3},1/9/{1/2},0/12/1}{
+    \draw[boxrule,dashed] (\x,.09)--(\x,1.2);
+    \fill[linknavy] (\x,0) circle (1.5pt);
+    \node[below] at (\x,-.07) {$\t$};
+    \node[text=linknavy] (g\i) at (\x,1.45) {$G_{\i}$};
+  }
+  \foreach \i/\j/\x in {3/2/4.5,2/1/7.5,1/0/10.5}{
+    \node[text=accentteal] (r\i) at (\x,.48) {$R_{\i}$};
+    \draw[->,accentteal] (r\i)--(g\i);
+    \draw[->,accentteal] (r\i)--(g\j);
+  }
+\end{tikzpicture}
+\caption{The maps $H(t,-)$, with time increasing to the right and
+spacing schematic. Arrows point from the map on an open interval to
+the maps above it at the endpoints.}\label{fig:time}
+\end{figure}
+
+To check continuity at $(t,x)$ it suffices to map a neighbourhood into
+$\dn H(t,x)$. At a positive time inside one interval use that interval
+times $\dn x$. At $t_n$ use a small relative neighbourhood of $t_n$
+meeting only the adjacent intervals and $t_n$ itself, again times
+$\dn x$. The adjacent maps lie below $G_n$ by \eqref{eq:fence}, and
+every map is order-preserving. At time zero, \eqref{eq:eventual} and
+monotonicity give $H([0,t_N]\times\dn x)\subseteq\dn x$.
+
+We have joined $\id_X$ to $G_0$ relative to $D$. Set $S=\im G_0$ and
+corestrict $G_0$ to $r\colon X\to S$. The identity \eqref{eq:inverse}
+identifies every $r^{-1}(\dn s)$ with an ideal of $\F_0$, completing
+the proof in the $T_0$ case.
+
+\section{Lifting the marks and comparing finite covers}\label{sec:lift}
+
+\begin{proof}[Completion of the proof of \cref{thm:model}]
+Let $q\colon X\to Q$ identify points with the same open neighbourhoods,
+and give $Q$ the quotient topology. Every open in $X$ is a union of
+classes. Thus taking preimages under $q$ identifies the two lattices of
+opens, $Q$ is Artinian and $T_0$, and a map into $X$ is continuous if
+and only if its composite with $q$ is continuous. Also $x\leq y$ if
+and only if $q(x)\leq q(y)$.
+
+Apply the $T_0$ case in $Q$ with marks $q(D)$. Write $f\colon Q\to K$
+for the retraction and $H$ for the homotopy from $\id_Q$ to $f$ followed
+by inclusion. Choose a section $j$ of $q$ using a point of $D$ in every
+class that meets $D$. Set
+\[
+  S=D\cup j(K),\qquad
+  r(x)=
+  \begin{cases}
+       x,             &x\in D,\\
+       j(f(q(x))),     &x\notin D .
+  \end{cases}
+\]
+Then $S$ is finite, $r$ fixes $S$, and $qir=fq$ with $K$ viewed inside
+$Q$. This proves continuity of $ir$ and hence of $r$. The only classes
+represented more than once in $S$ consist there entirely of marks.
+For $s\in S$ we have
+\[
+        r^{-1}(\dn s)=q^{-1}\bigl(f^{-1}(\dn q(s))\bigr).
+\]
+A common upper bound in $f^{-1}(\dn q(s))$ of two projected points
+lifts to a common upper bound of the original points by surjectivity and
+reflection of the order relation.
+
+Finally set $\widetilde H(t,x)=x$ when $t=0$ or $x\in D$, and set
+$\widetilde H(t,x)=j(H(t,q(x)))$ otherwise. In every case
+$q(\widetilde H(t,x))=H(t,q(x))$, since $H$ fixes $q(D)$. This proves
+continuity and gives the required homotopy from $\id_X$ to $ir$.
+\end{proof}
+
+\begin{corollary}\label{cor:point}
+For each $d\in D$, the space $X$ contracts to $d$ by a homotopy fixing
+$d$ if and only if $S$ does.
+\end{corollary}
+\begin{proof}
+Restrict a contraction of $X$ to $S$ and follow it by $r$. In the other
+direction, first deform $\id_X$ to $ir$ and then apply the contraction
+of $S$ to $r(x)$, viewing its values in $X$. Both stages fix $d$.
+\end{proof}
+
+For a space $Y$ and $n\geq 0$, write $\dim Y\leq n$ if every finite
+open cover $(U_j)$ has an open shrinking $(W_j)$ covering $Y$ such that
+$W_j\subseteq U_j$ and no point lies in more than $n+1$ of the $W_j$.
+We use this covering dimension convention without any separation axiom.
+
+\begin{corollary}\label{cor:dim}
+For the same $S$ and every $n\geq0$, we have
+$\dim X\leq n$ if and only if $\dim S\leq n$.
+\end{corollary}
+\begin{proof}
+To pass a bound from $X$ to $S$, pull a cover back by $r$, shrink it,
+and restrict the shrinking to $S$. For the converse let $(U_j)$ be a
+finite open cover of $X$. Put
+\[
+             V_j=\{s\in S:r^{-1}(\dn s)\subseteq U_j\}.
+\]
+These are lower sets, hence open in $S$. Each $r^{-1}(\dn s)$ is a
+nonempty directed lower set, so \cref{lem:pieces} puts it inside some
+$U_j$. Thus the $V_j$ cover $S$. Since $r^{-1}(V_j)\subseteq U_j$,
+pulling back a shrinking of $(V_j)$ gives the required shrinking on $X$
+with the same multiplicity bound.
+\end{proof}
+
+\section{Finite order retracts}\label{sec:partition}
+
+For a well-partial-order, \cref{lem:order,thm:model} give a finite order
+retract containing any prescribed finite set, with directed inverse images
+of principal lower sets. On reversing the order we obtain, for a poset
+without infinite antichains or infinite strictly increasing sequences,
+a finite order retract in which inverse images of principal upper sets
+are filtered, meaning that every two of their points have a common lower
+bound there. To combine the two results we use a different property of
+the construction.
+
+\begin{lemma}\label{lem:reflect}
+In a well-partial-order $A$, given a finite $M\subseteq A$, there is an
+order-preserving idempotent $f\colon A\to A$ with finite image fixing $M$
+such that
+\[
+                 m\leq f(x)\quad\Longleftrightarrow\quad m\leq x
+                   \qquad(m\in M,\ x\in A).
+\]
+\end{lemma}
+\begin{proof}
+Use $M$ as the marks, refine the family by \cref{lem:split} with $C=M$,
+and take $f$ from \cref{lem:section} for this refined family $\G$.
+If $m\leq f(x)$ then $m\in p_\G(x)$ because this lower set contains
+$f(x)$. Hence $m\leq x$ by \eqref{eq:split}. The converse follows by
+monotonicity since $f(m)=m$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:partition}]
+The product $A\times B^{\op}$ is a well-partial-order. Indeed, from any
+sequence of pairs, first extract a subsequence nondecreasing in the first
+coordinate and then one nondecreasing in the second, as in the proof of
+\cref{lem:order}. In this product consider the two sets
+\[
+      L=\{(a,b): b\leq a\},\qquad
+      N=\{(a,b): a\nleq b\}.
+\]
+Here the comparisons inside the braces are taken in $P$. Increasing the
+first coordinate and decreasing the second in $P$ preserves each condition,
+so both sets are upper sets. Thus \eqref{eq:basis} gives finite sets
+$E_L\subseteq L$ and $E_N\subseteq N$ with
+$L=\Up E_L$ and $N=\Up E_N$ in the product.
+
+In each part mark the points of the given finite subset that lie there
+and all the corresponding coordinates of $E_L\cup E_N$. Apply
+\cref{lem:reflect} on $A$ and on $B^{\op}$, obtaining $f$ and $g$,
+respectively. Write $h(a,b)=(f(a),g(b))$. For each of our finitely
+many pairs $e$ and every $z\in A\times B^{\op}$, the lemma applied
+coordinatewise gives
+\[
+                     e\leq h(z)\quad\Longleftrightarrow\quad e\leq z .
+\]
+Membership in each of $L$ and $N$ is therefore equivalent for $z$ and
+$h(z)$. Using $L$ and the complement of $N$ gives, respectively,
+\[
+   b\leq a\ \Longleftrightarrow\ g(b)\leq f(a),\qquad
+   a\leq b\ \Longleftrightarrow\ f(a)\leq g(b).
+\]
+Using the \emph{failure} of the second comparison to define $N$ is what
+allows us to work with upper sets in a single well-partial-order.
+
+The map equal to $f$ on $A$ and $g$ on $B$ is therefore order-preserving
+on $P$. It is idempotent with finite image, fixes the prescribed points,
+and maps each part into itself. Its corestriction to its image is the
+desired retraction.
+\end{proof}
+
+\subsection{Scope of the question}
+The integers have neither chain condition, but splitting at zero gives
+the partition in \cref{thm:partition}. The nonnegative integers and the
+reversed negative integers both embed in the natural numbers by absolute
+value. The rational chain has no such partition. If its well-founded part
+is nonempty, it has a least element $c$. All rationals below $c$ would
+then belong to the other part, but this nonempty set has no greatest
+element. An empty well-founded part is impossible for the same reason
+applied to the whole chain.
+
+Nevertheless, in any chain every nonempty finite subset $D$ is itself
+a retract. Map $x$ to the greatest member of
+$\{\min D\}\cup(D\cap\dn x)$. The sets are nested as $x$ increases and
+the map fixes $D$. Thus failure of the partition hypothesis alone gives
+no obstruction to finite retracts.
+
+The question suggested by Kukie{\l}a and Schr\"oder~\cite[p.~61]{KS}
+is whether the absence of infinite antichains by itself suffices for
+every finite subset to lie in a finite retract. The proof above leaves
+that general case, as well as the separate fixed-point question, undecided.
+
+\begin{thebibliography}{99}
+
+\bibitem{BG}
+J.~A. Barmak and J.~Galotto,
+\emph{Directed systems of A-spaces and weak cores},
+preprint (2026), \href{https://arxiv.org/abs/2611.09886}{arXiv:2611.09886}.
+
+\bibitem{G}
+J.~Galotto,
+\href{https://web.dm.uba.ar/files/tesis_lic/2026/Tesis_Galotto.pdf}{\emph{Desmantelamientos en espacios de Alexandroff}},
+Tesis de Licenciatura, Universidad de Buenos Aires, 2026.
+
+\bibitem{HP}
+W.~Holszty\'nski and F.~Pedersen,
+\href{https://doi.org/10.4064/fm-98-2-127-139}{\emph{Finite $T_0$-spaces and universal mappings}},
+Fund. Math. \textbf{98} (1978), 127--139.
+
+\bibitem{KP}
+M.~Kabil and M.~Pouzet,
+\href{https://www.numdam.org/item/ITA_1992__26_5_449_0/}{\emph{Une extension d'un th\'eor\`eme de P.~Jullien sur les \^ages de mots}},
+RAIRO Inform. Th\'eor. Appl. \textbf{26} (1992), 449--482.
+
+\bibitem{K}
+M.~J. Kukie{\l}a,
+\href{https://doi.org/10.1007/s11083-009-9134-8}{\emph{On homotopy types of Alexandroff spaces}},
+Order \textbf{27} (2010), 9--21. Numbering follows
+\href{https://arxiv.org/abs/0901.2621v2}{arXiv:0901.2621v2}.
+
+\bibitem{KS}
+M.~Kukie{\l}a and B.~S.~W. Schr\"oder,
+\href{https://doi.org/10.1007/s00012-012-0169-0}{\emph{A 2-element antichain that is not contained in any finite retract}},
+Algebra Universalis \textbf{67} (2012), 59--62.
+
+\bibitem{LM}
+B.~Li and E.~C. Milner,
+\href{https://doi.org/10.1007/BF01108708}{\emph{A chain complete poset with no infinite antichain has a finite core}},
+Order \textbf{10} (1993), 55--63.
+
+\end{thebibliography}
+\end{document}

@@ -449,8 +449,14 @@ def _bg_kb_reference_check(request, real_content):
     ):
         yield None
         return
-    # Warm shared solution YAML cache once before fork so parent and children share it COW.
-    from topology_by_example.open_problems import DEFAULT_SOLUTIONS_PATH, load_solutions
+    # Warm shared solution YAML cache and ZFC space rows once before forking so parent and children
+    # share them copy-on-write. Fork `ref_proc` BEFORE warming `native_index()` (which `ref_proc`
+    # ignores under `TBX_KB_REFERENCE=1`) so the slowest child starts ~80ms earlier.
+    import gc
+    from topology_by_example.content import prefetch_space_rows
+    from topology_by_example.open_problems import DEFAULT_CATALOGUE_PATH, DEFAULT_SOLUTIONS_PATH, load_solutions
+
+    prefetch_space_rows(real_content, real_content.spaces)
     if DEFAULT_SOLUTIONS_PATH.is_dir():
         load_solutions(DEFAULT_SOLUTIONS_PATH)
 
@@ -458,6 +464,7 @@ def _bg_kb_reference_check(request, real_content):
         r_fd, w_fd = os.pipe()
         pid = os.fork()
         if pid == 0:
+            gc.disable()
             os.close(r_fd)
             try:
                 if is_ref:
@@ -466,7 +473,8 @@ def _bg_kb_reference_check(request, real_content):
                     content_lean._DECL_SIGS_CACHE = {}
                     query_kb._READ = {}
                     query_kb._SIG_SCANS = {}
-                out = compile_kb_json(real_content, lean_only=False, use_cache=False)
+                with content_lean.one_module_listing():
+                    out = compile_kb_json(real_content, lean_only=False, use_cache=False)
                 b = out.encode("utf-8")
                 digest = hashlib.sha256(b).hexdigest()
                 n_spaces = len(json.loads(out)["spaces"]) if not is_ref else 0
@@ -496,6 +504,12 @@ def _bg_kb_reference_check(request, real_content):
 
     try:
         running.append(_spawn(True))
+        content_lean.native_index()
+        if DEFAULT_CATALOGUE_PATH.is_file():
+            meta = query_kb._catalogue_meta(DEFAULT_CATALOGUE_PATH)
+            if meta:
+                query_kb._catalogue_shapes(meta)
+        query_kb._load_checked_links_from_lean()
         running.append(_spawn(False))
         yield _collect
     finally:
@@ -507,7 +521,10 @@ def _bg_kb_reference_check(request, real_content):
 
 @pytest.fixture(scope="module")
 def real_kb_engine(real_content, _bg_kb_reference_check) -> QueryEngine:
-    return QueryEngine(compile_kb_json(real_content, lean_only=True, include_open_problems=True))
+    from topology_by_example import content_lean
+
+    with content_lean.one_module_listing():
+        return QueryEngine(compile_kb_json(real_content, lean_only=True, include_open_problems=True))
 
 
 @pytest.mark.integration
@@ -609,7 +626,20 @@ def _real_kb_prefetched(request, real_kb_engine: QueryEngine) -> dict[tuple[str,
                 "forall(x, y, k : card, k >= 1 & compact(y) & y homeomorphic to x^k -> compact(x))",
             )
         ])
-    return _run_queries_parallel(real_kb_engine, specs) if specs else {}
+    if not specs:
+        return {}
+    # Submit the heaviest sweep_axioms=True queries first (LPT): family-product and two-space
+    # relational sweeps are longest, followed by remaining sweeps longest-first.
+    def _sweep_priority(item: tuple[str, dict]) -> tuple[int, int]:
+        q, kw = item
+        if not kw.get("sweep_axioms"):
+            return (3, -len(q))
+        if q.startswith(("forall(f : family,", "exists(x, y,")):
+            return (0, -len(q))
+        return (1, -len(q))
+
+    specs.sort(key=_sweep_priority)
+    return _run_queries_parallel(real_kb_engine, specs)
 
 
 @pytest.mark.integration
@@ -1672,6 +1702,91 @@ def test_catalogue_statement_shapes() -> None:
     assert query_kb._extract_profiles(shapes, set(), lits, {}, {}) == []
 
 
+def _shapes_agree(monkeypatch, meta) -> list:
+    """The kernels and the references find the same bodies and shapes (returned) of the statements."""
+    from topology_by_example import query_kb
+
+    shapes = {}
+    for reference in ("", "1"):
+        monkeypatch.setenv("TBX_KB_REFERENCE", reference)
+        monkeypatch.setenv("TBX_SITE_CACHE", "0")
+        monkeypatch.setattr(query_kb, "_READ", {})
+        shapes[reference] = query_kb._catalogue_bodies(meta), query_kb._catalogue_shapes(meta)
+    assert shapes[""] == shapes["1"]
+    return shapes[""][1]
+
+
+def test_native_catalogue_shapes_are_the_references(tmp_path, monkeypatch) -> None:
+    """Statements put together at random from the parts of the three shapes."""
+    import random
+    from collections import Counter
+
+    from topology_by_example import query_kb
+
+    pytest.importorskip("topology_by_example._query")
+    monkeypatch.setattr(query_kb, "REPO_ROOT", tmp_path)
+    rng = random.Random(20261222)
+
+    def pick(*choices):
+        return rng.choice(choices)
+
+    def sloppy(text):  # now and then a character is lost, doubled or changed
+        if text and rng.random() < 0.15:
+            i = rng.randrange(len(text))
+            text = text[:i] + pick("", text[i] * 2, *" ()[]:,X0¬∧→∨_{}.") + text[i + 1:]
+        return text.replace(" ", pick(" ", " ", "  ", "\n  ", "\t"))
+
+    def atom(v):
+        return pick("", "", "¬ ", "¬", "(¬ ") + pick("(", "", "") + pick("T2Space", "Foo", f"My{v}Prop", "α₁.Bar") + pick(
+            f" {v}", f" ({v} × {v})", f" {v}'", f" {v}{v} {v}", f" {v}_1", "") + pick(")", "", "")
+
+    def statement():
+        v = pick("X", "X", "Y", "α", "X₁", "Z_0", "X'")
+        w = pick(v, v, v, v, v, "X", "Y")
+        kind = pick("", " 0", "0", ".{0}", ".{1}", " ", "")
+        if (r := rng.random()) < 0.35:
+            return f"∃{pick(' ', '')}({v} : Type{kind}) (_ : TopologicalSpace {w}), " + pick(" ∧ ", "∧", " ∨ ", " ∧ ").join(
+                atom(v) for _ in range(rng.randint(1, 3)))
+        if r < 0.7:
+            left, right = pick("[]", "[]", "()", "[)")
+            return (f"∀ ({v} : Type{kind}) {left}{pick('', '', '_ : ', '_')}TopologicalSpace {w}{right}"
+                    + "".join(pick(" ", "") + pick(f"[T2Space {v}]", f"[Foo {v}]", "[]", "[Foo (X]")
+                              for _ in range(pick(0, 0, 1, 2)))
+                    + ", " + pick(" → ", "→").join(atom(v) + pick("", "", f" ∧ {atom(v)}") for _ in range(rng.randint(1, 3)))
+                    + pick("", f" ∨ {atom(v)}", " ∀ x, P x"))
+        return pick("", "¬ ", "¬¬ ", "¬ (", "(", "let n := 3; ") + pick("CompactSpace", "") + pick(" SomeSpace", " (Prod A B)", "")
+
+    (tmp_path / "A.lean").write_text("", encoding="utf-8")
+    meta, lines = {}, []
+    for i in range(6000):
+        meta[f"Q-{rng.randrange(10**6)}"] = {"lean_file": "B.lean", "lean_line": len(lines) + pick(1, 1, 1, 1, 1, 0, 2, 3)}
+        lines += (f"def P{i} : Prop :=" + pick(" ", "\n") + sloppy(statement())).split("\n") + pick([], [""], ["/-- doc -/"])
+    meta |= {"no-file": {}, "missing": {"lean_file": "C.lean", "lean_line": 1}, "empty": {"lean_file": "A.lean"},
+             "end": {"lean_file": "B.lean", "lean_line": len(lines) + 1},
+             "past": {"lean_file": "B.lean", "lean_line": len(lines) + 100}, "first": {"lean_file": "B.lean"}}
+    (tmp_path / "B.lean").write_text("\n".join(lines), encoding="utf-8")
+    kinds = Counter(s[2] for s in _shapes_agree(monkeypatch, meta))
+    assert min(kinds[k] for k in ("exists", "forall", "cell")) > 100
+    # a file that is no text is an error, not a file without statements
+    (tmp_path / "C.lean").write_bytes(b"def P : Prop := Foo \xff")
+    for reference in ("", "1"):
+        monkeypatch.setenv("TBX_KB_REFERENCE", reference)
+        monkeypatch.setattr(query_kb, "_READ", {})
+        with pytest.raises(ValueError):
+            query_kb._catalogue_bodies(meta)
+        with pytest.raises(ValueError):
+            query_kb._catalogue_shapes(meta)
+
+
+@pytest.mark.integration
+def test_native_real_catalogue_shapes_are_the_references(monkeypatch) -> None:
+    from topology_by_example import query_kb
+    from topology_by_example.open_problems import DEFAULT_CATALOGUE_PATH
+
+    pytest.importorskip("topology_by_example._query")
+    assert len(_shapes_agree(monkeypatch, query_kb._catalogue_meta(DEFAULT_CATALOGUE_PATH))) > 5_000
+
+
 def test_json_kernel_writes_what_json_writes() -> None:
     """``_query.json_dumps`` gives the text of ``json.dumps``, or declines."""
     from topology_by_example import _query
@@ -1847,6 +1962,8 @@ def test_query_data_kernels_match_reference(real_content, monkeypatch, _bg_kb_re
         r_fd, w_fd = os.pipe()
         pid = os.fork()
         if pid == 0:
+            import gc
+            gc.disable()
             os.close(r_fd)
             try:
                 native = compile_kb_json(real_content, lean_only=False, use_cache=False)

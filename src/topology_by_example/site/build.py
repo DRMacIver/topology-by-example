@@ -170,8 +170,23 @@ class _LazyDeclMap(collections.abc.Mapping):
         mod_idx, anchor = loc
         return self._modules[mod_idx].page, anchor
 
+    def lookup_page_anchors_batch(self, keys: Iterable[str]) -> dict[str, tuple[str, str]]:
+        if hasattr(self._lib, "lookup_anchors_dict"):
+            return self._lib.lookup_anchors_dict(list(keys), [m.page for m in self._modules])
+        out: dict[str, tuple[str, str]] = {}
+        for k in keys:
+            hit = self.lookup_page_anchor(k)
+            if hit is not None:
+                out[k] = hit
+        return out
+
     def decl_hrefs(self) -> dict[str, str]:
         return self._lib.decl_hrefs([m.page for m in self._modules])
+
+    def decl_tails(self) -> frozenset[str] | None:
+        if hasattr(self._lib, "decl_tails"):
+            return self._lib.decl_tails()
+        return None
 
     def __len__(self) -> int:
         return self._lib.decl_count()
@@ -1138,11 +1153,13 @@ class Site:
         template environment, which :meth:`__setstate__` makes afresh."""
         state = dict(self.__dict__)
         for k in ("renderer", "env", "_theorem_uses_index", "_theorem_witnessed_index",
+                  "_theorem_uses_subset", "_theorem_witnessed_subset",
                   "_theorem_impossible_index", "_example_table", "_space_examples_index", "_axiom_derived_values",
-                  "_expr_text_cache", "_lean_lookup_cache", "_lean_lookup_pa_cache", "_lean_prefix_cache", "_lean_resolvers", "_witnessed_li_cache",
+                  "_expr_text_cache", "_lean_lookup_cache", "_lean_lookup_pa_cache", "_lean_prefix_cache", "_lean_tail_info", "_lean_lookup_ml_cache", "_lean_resolvers", "_witnessed_li_cache",
                   "_native_lean_proofs", "_native_highlighter", "_cleanup", "_view_renderer", "_live", "_memos", "_lean_decl_hrefs",
-                  "_view_strings", "_view_strings_sent", "_col_space_ids", "_view_macros", "_view_legends", "_view_held", "_cell_table",
-                  "_proofs_aside", "_conditional_proofs", "_links_aside", "_links_thread"):
+                  "_view_strings", "_view_strings_sent", "_view_macros", "_view_legends", "_view_held", "_cell_table",
+                  "_proofs_aside", "_conditional_proofs", "_links_aside", "_links_thread",
+                  "_cell_reason_dict", "_own_conditions", "_reasons_1", "_no_conditions", "_col_space_ids"):
             state.pop(k, None)
         return state
 
@@ -3541,10 +3558,9 @@ class Site:
             return None
         # (a value's reason is asked for wherever the value is a premise: remembered by the cell,
         # which the memo holds so that its identity stays its own)
-        memos = self.__dict__.get("_memos")
-        cells = memos.get("cell_reason") if memos is not None else None
+        cells = self.__dict__.get("_cell_reason_dict")
         if cells is None:
-            cells = self._cell_reasons
+            cells = self.__dict__["_cell_reason_dict"] = self._cell_reasons
         cid = id(cell)
         hit = cells.get(cid)
         if hit is not None and hit[0] is cell:
@@ -3663,13 +3679,18 @@ class Site:
         r_get = reasons.get
         cap_by_id: dict[int, tuple[object, tuple[str, str]]] = {}
         ok_pairs: set[tuple[int, int]] = set()
-        # Fast-path memos for the ~96% 0/1/2-premise own-space cases: map key -> verified ridx.
+        # Fast-path memos for the ~96% 0/1/2-premise own-space and 1-premise transfer cases: map key -> verified ridx.
         ok_r0: dict[str, int] = {}
         ok_r0_get = ok_r0.get
         ok_r1: dict[tuple[str, str, bool], int] = {}
         ok_r1_get = ok_r1.get
+        ok_r1_other: dict[tuple[str, tuple[str, str, bool]], int] = {}
+        ok_r1_other_get = ok_r1_other.get
         ok_r2: dict[tuple[str, str, bool, str, bool], int] = {}
         ok_r2_get = ok_r2.get
+        ok_keys: dict[tuple, int] = {}
+        ok_keys_get = ok_keys.get
+        spaces_map = self.full.spaces
 
         def _verify(r, ridx: int, sid: str, pid: str) -> None:
             rid = id(r)
@@ -3720,23 +3741,30 @@ class Site:
                 if has_nc is None:
                     has_nc = no_cond[tid] = not theorems[tid].conditions
                 if has_nc:
+                    k1o = (tid, p0)
+                    if ok_r1_other_get(k1o) == ridx:
+                        continue
                     key = (tid, None, (p0,))
                     hit = r_get(key)
                     if hit is None:
                         hit = reasons[key] = compute(cell)
                     _verify(hit, ridx, sid, pid)
+                    ok_r1_other[k1o] = ridx
                 else:
                     t = theorems[tid]
                     if t.forward_lean is None or t.rule != "iff-all":
-                        sp_args = self.full.spaces[sid].args
+                        sp_args = spaces_map[sid].args
                         ckey = (tid, "c", (p0,), tuple(
                             (None if r in (None, "result") else sp_args[int(r[3:]) - 1], cid)
                             for r, cid in t.conditions
                         ))
+                        if ok_keys_get(ckey) == ridx:
+                            continue
                         hit = r_get(ckey)
                         if hit is None:
                             hit = reasons[ckey] = compute(cell)
                         _verify(hit, ridx, sid, pid)
+                        ok_keys[ckey] = ridx
                     else:
                         _verify(compute(cell), ridx, sid, pid)
                 continue
@@ -3794,10 +3822,13 @@ class Site:
                                      and all(role in (None, "result") for role, _ in t.conditions))
                 if ok:
                     key = (tid, ()) if n_prem == 0 else (tid, tuple((q, v) for _, q, v in premises))
+                    if ok_keys_get(key) == ridx:
+                        continue
                     hit = r_get(key)
                     if hit is None:
                         hit = reasons[key] = compute(cell)
                     _verify(hit, ridx, sid, pid)
+                    ok_keys[key] = ridx
                 else:
                     _verify(compute(cell), ridx, sid, pid)
             else:
@@ -3806,14 +3837,17 @@ class Site:
                     has_nc = no_cond[tid] = not theorems[tid].conditions
                 if has_nc:
                     key = (tid, None, tuple((None if s == sid else s, q, v) for s, q, v in premises))
+                    if ok_keys_get(key) == ridx:
+                        continue
                     hit = r_get(key)
                     if hit is None:
                         hit = reasons[key] = compute(cell)
                     _verify(hit, ridx, sid, pid)
+                    ok_keys[key] = ridx
                 else:
                     t = theorems[tid]
                     if t.forward_lean is None or t.rule != "iff-all":
-                        sp_args = self.full.spaces[sid].args
+                        sp_args = spaces_map[sid].args
                         ckey = (
                             tid,
                             "c",
@@ -3823,10 +3857,13 @@ class Site:
                                 for r, cid in t.conditions
                             ),
                         )
+                        if ok_keys_get(ckey) == ridx:
+                            continue
                         hit = r_get(ckey)
                         if hit is None:
                             hit = reasons[ckey] = compute(cell)
                         _verify(hit, ridx, sid, pid)
+                        ok_keys[ckey] = ridx
                     else:
                         _verify(compute(cell), ridx, sid, pid)
         return len(entries)
@@ -4373,7 +4410,10 @@ class Site:
 
         esc_root = str(escape(root))
         theorems = self.c.theorems
-        rows_cache: dict[str, Any] = {}
+        rows_by_ax = self._memo_table("cond_rows")
+        rows_cache = rows_by_ax.get(axioms)
+        if rows_cache is None:
+            rows_cache = rows_by_ax[axioms] = {}
         subj_cache = self.__dict__.get("_cond_subj_cache")
         if subj_cache is None:
             subj_cache = self.__dict__["_cond_subj_cache"] = {}
@@ -4389,49 +4429,67 @@ class Site:
         thm_root = thm_link_cache.get(root)
         if thm_root is None:
             thm_root = thm_link_cache[root] = {}
+        seen: set[tuple[str, str]] = set()
+        seen_add = seen.add
+        seen_discard = seen.discard
+        ctx_get = ctx_cache.get
+        rows_get = rows_cache.get
+        subj_get = subj_root.get
+        pred_get = pred_cache.get
+        thm_get = thm_root.get
 
-        def proof(space, prop, seen):
+        def proof(space, prop):
             key = (space, prop)
             if key in seen:
                 raise SiteError(f"cyclic conditional proof: {space}/{prop}")
-            hit = ctx_cache.get(key)
+            hit = ctx_get(key)
             if hit is not None:
                 return hit
-            row = rows_cache.get(space)
+            row = rows_get(space)
             if row is None:
                 row = rows_cache[space] = space_row(self.c, space, axioms)
             d = row.derivation(prop)
             if d is None:
                 raise KeyError(prop)
-            sl = subj_root.get(space)
+            sl = subj_get(space)
             if sl is None:
-                sl = subj_root[space] = str(escape(self.arg_subject_link(space, root)))
+                s_val = self.arg_subject_link(space, root)
+                sl = subj_root[space] = str(s_val) if isinstance(s_val, Markup) else str(escape(s_val))
             pkey = (prop, d.value)
-            pr = pred_cache.get(pkey)
+            pr = pred_get(pkey)
             if pr is None:
-                pr = pred_cache[pkey] = str(escape(self.predicate(prop, d.value, subject="")))
+                p_val = self.predicate(prop, d.value, subject="")
+                pr = pred_cache[pkey] = str(p_val) if isinstance(p_val, Markup) else str(escape(p_val))
             assertion = f"{sl} {pr}"
             if d.asserted:
                 out = (f'{assertion} (<a href="{esc_root}{escape(self.href("space", space, "p-" + prop))}">'
                        f'the proof</a>)')
                 ctx_cache[key] = out
                 return out
-            next_seen = seen | {key}
-            steps = [f"<li>{proof(subj, p, next_seen)}</li>" for subj, p, _ in dict.fromkeys(d.premises)]
+            seen_add(key)
+            try:
+                prems = d.premises
+                if len(prems) <= 1:
+                    steps = [f"<li>{proof(subj, p)}</li>" for subj, p, _ in prems]
+                else:
+                    steps = [f"<li>{proof(subj, p)}</li>" for subj, p, _ in dict.fromkeys(prems)]
+            finally:
+                seen_discard(key)
             thm = theorems.get(d.theorem)
             if thm is not None and thm.conditions:
                 branch_cell = Cell(space, prop, "true" if d.value else "false", d.status,
                                    d, False, {}, [])
                 for subj, cid in self.step_conditions(branch_cell):
                     steps.append(f"<li>{escape(self.condition_html(subj, cid, self.arg_subject_link(subj, root)))}</li>")
-            tl = thm_root.get(d.theorem)
+            tl = thm_get(d.theorem)
             if tl is None:
-                tl = thm_root[d.theorem] = str(escape(self.link("theorem", d.theorem, root)))
+                t_val = self.link("theorem", d.theorem, root)
+                tl = thm_root[d.theorem] = str(t_val) if isinstance(t_val, Markup) else str(escape(t_val))
             out = f'{assertion} by “{tl}”<ul>{"".join(steps)}</ul>'
             ctx_cache[key] = out
             return out
 
-        return Markup(proof(sid, pid, set()))
+        return Markup(proof(sid, pid))
 
     @staticmethod
     def how_word(cell: Cell) -> str:
@@ -4537,19 +4595,26 @@ class Site:
             compact_module(m, shown[m.page], None if m.source_file is not None
                            else (self.repo_root / m.path).read_bytes())
 
-    def _lean_target(self, name: str | None, subject: tuple[str, str] | None, where: str) -> tuple[str, str] | None:
+    def _lean_target(self, name: str | None, subject: tuple[str, str] | None, where: str,
+                     anchor_map: dict[str, tuple[str, str]] | None = None) -> tuple[str, str] | None:
         """Prefer the defining declaration, then the exact expression in the record."""
         if self.lean_dir is None:
             return None
         if name and name != "instance":
-            if isinstance(self.lean_decl, _LazyDeclMap):
+            if anchor_map is not None:
+                hit = anchor_map.get(name)
+                if hit is not None:
+                    return hit
+            elif isinstance(self.lean_decl, _LazyDeclMap):
                 hit = self.lean_decl.lookup_page_anchor(name)
                 if hit is not None:
                     return hit
             elif name in self.lean_decl:
                 m, d = self.lean_decl[name]
                 return m.page, d.anchor
-        if name and name.startswith(LIBRARY + ".") and name not in self.lean_decl and name not in self.lean_module:
+        if name and name.startswith(LIBRARY + ".") and (
+            (anchor_map is not None and name not in anchor_map) or (anchor_map is None and name not in self.lean_decl)
+        ) and name not in self.lean_module:
             raise SiteError(f"{where}: Lean declaration {name!r} is not in the Lean library under {self.lean_dir}")
         if subject is not None and subject in self.check_anchor:
             return self.check_anchor[subject]
@@ -4557,25 +4622,33 @@ class Site:
             return None
         raise SiteError(f"{where}: missing Lean declaration or original proof field {name!r}")
 
-    def _index_terms(self):
+    def _index_terms(self, anchor_map: dict[str, tuple[str, str]] | None = None):
         """Display original terms that do not have a local declaration page."""
-        lazy = self.lean_decl if isinstance(self.lean_decl, _LazyDeclMap) else None
+        lazy = self.lean_decl if (anchor_map is None and isinstance(self.lean_decl, _LazyDeclMap)) else None
+        check_anchor = self.check_anchor
+        terms_map = self.terms
+
         def add(kind, key, term):
-            if not term or (kind, key) in self.check_anchor:
+            if not term or (kind, key) in check_anchor:
                 return
-            if lazy is not None:
+            if anchor_map is not None:
+                hit = anchor_map.get(term)
+                if hit is not None:
+                    check_anchor[kind, key] = hit
+                    return
+            elif lazy is not None:
                 hit = lazy.lookup_page_anchor(term)
                 if hit is not None:
-                    self.check_anchor[kind, key] = hit
+                    check_anchor[kind, key] = hit
                     return
             elif term in self.lean_decl:
                 module, decl = self.lean_decl[term]
-                self.check_anchor[kind, key] = module.page, decl.anchor
+                check_anchor[kind, key] = module.page, decl.anchor
                 return
             page = f"lean/terms/{kind}.html"
             anchor = f"{kind}-{key.replace('/', '--')}"
-            self.terms.setdefault(page, {})[anchor] = (key, term)
-            self.check_anchor[kind, key] = page, anchor
+            terms_map.setdefault(page, {})[anchor] = (key, term)
+            check_anchor[kind, key] = page, anchor
 
         def proof(kind, key, record):
             if record.status == "lean":
@@ -4616,11 +4689,61 @@ class Site:
             return
         c = self.c
 
-        self._index_terms()
+        lazy_decl = self.lean_decl if isinstance(self.lean_decl, _LazyDeclMap) else None
+        anchor_map: dict[str, tuple[str, str]] | None = None
+        if lazy_decl is not None:
+            # Batch-resolve every declaration name referenced by `_index_terms` and
+            # `_resolve_lean_links` in a single Rust FFI call instead of ~30,000 individual lookups.
+            needed: set[str] = set()
+            for group in (c.properties, c.operators, c.axioms):
+                for rec in group.values():
+                    if rec.lean:
+                        needed.add(rec.lean)
+            for t in c.theorems.values():
+                if t.status == "lean":
+                    if t.lean:
+                        needed.add(t.lean)
+                    if t.lean_proof:
+                        needed.add(t.lean_proof)
+            for sp in c.spaces.values():
+                if sp.lean and sp.lean.get("type"):
+                    needed.add(sp.lean["type"])
+                for v in sp.values.values():
+                    if v.value == "independent":
+                        for cs in v.cases:
+                            if cs.status == "lean":
+                                if cs.lean:
+                                    needed.add(cs.lean)
+                                if cs.lean_proof:
+                                    needed.add(cs.lean_proof)
+                    elif v.status == "lean":
+                        if v.lean:
+                            needed.add(v.lean)
+                        if v.lean_proof:
+                            needed.add(v.lean_proof)
+                for r in sp.results.values():
+                    if r.lean:
+                        needed.add(r.lean)
+            for f in c.families.values():
+                if f.lean and f.lean.get("space"):
+                    needed.add(f.lean["space"])
+                for v in f.values.values():
+                    if v.status == "lean":
+                        if v.lean:
+                            needed.add(v.lean)
+                        if v.lean_proof:
+                            needed.add(v.lean_proof)
+                for r in f.results.values():
+                    if r.lean:
+                        needed.add(r.lean)
+            needed.discard("instance")
+            needed.add("inferInstance")
+            anchor_map = lazy_decl.lookup_page_anchors_batch(needed)
+
+        self._index_terms(anchor_map)
 
         seen_uses: dict[tuple[str, str], set[tuple[Markup, str]]] = {}
 
-        lazy_decl = self.lean_decl if isinstance(self.lean_decl, _LazyDeclMap) else None
         pred_phrase = self._predicate_phrase
         pred_cache: dict[tuple[str, bool], str] = {}
         lean_target = self._lean_target
@@ -4659,19 +4782,21 @@ class Site:
 
         for tid, t in c.theorems.items():
             if t.status == "lean":
-                add(("theorem", tid), lean_target(t.lean, ("theorem", tid), f"theorem {tid}"),
+                add(("theorem", tid), lean_target(t.lean, ("theorem", tid), f"theorem {tid}", anchor_map),
                     Markup(f"Theorem: {self.name('theorem', tid)}"), f"theorems/{tid}.html")
         for sid, sp in c.spaces.items():
             if sp.lean:
                 typ, mod = sp.lean.get("type"), sp.lean.get("module")
-                if lazy_decl is not None and typ and (hit := lazy_decl.lookup_page_anchor(typ)) is not None:
+                if anchor_map is not None and typ and (hit := anchor_map.get(typ)) is not None:
+                    target = hit
+                elif lazy_decl is not None and anchor_map is None and typ and (hit := lazy_decl.lookup_page_anchor(typ)) is not None:
                     target = hit
                 elif lazy_decl is None and typ in self.lean_decl:
                     target = (self.lean_decl[typ][0].page, self.lean_decl[typ][1].anchor)
                 elif mod in self.lean_module:
                     target = (self.lean_module[mod].page, "")
                 else:
-                    target = lean_target(None, ("space", sid), f"space {sid}")
+                    target = lean_target(None, ("space", sid), f"space {sid}", anchor_map)
                 add(("space", sid), target, Markup(f"Space: {self.name('space', sid)}"), self.href("space", sid))
             sp_subj_esc = None
             sp_prop_prefix = None
@@ -4686,7 +4811,7 @@ class Site:
                             key = f"{sid}/{pid}/{k}"
                             pred = f"{sp_subj_esc} {cached_pred(pid, bool(cs.value))}"
                             axs = ", ".join(str(self.axiom_literal_markup(a)) for a in cs.axioms)
-                            add(("case", key), lean_target(cs.lean, ("case", key), f"spaces/{sid}/{pid} case {k}"),
+                            add(("case", key), lean_target(cs.lean, ("case", key), f"spaces/{sid}/{pid} case {k}", anchor_map),
                                 Markup(f"{pred} (assuming {axs})"),
                                 f"{sp_prop_prefix}{pid}")
                 elif v.status == "lean":
@@ -4696,12 +4821,12 @@ class Site:
                                           else f"{self.href('space', sid)}#p-")
                     phrase = cached_pred(pid, v.bool_value is not False)
                     add(("value", f"{sid}/{pid}"),
-                        lean_target(v.lean, ("value", f"{sid}/{pid}"), f"spaces/{sid}/{pid}"),
+                        lean_target(v.lean, ("value", f"{sid}/{pid}"), f"spaces/{sid}/{pid}", anchor_map),
                         Markup(f"{sp_subj_esc} {phrase}"),
                         f"{sp_prop_prefix}{pid}")
             for r in sp.results.values():
                 if r.status == "lean":
-                    add(("result", r.key), self._lean_target(r.lean, ("result", r.key), f"spaces/{r.key}"),
+                    add(("result", r.key), lean_target(r.lean, ("result", r.key), f"spaces/{r.key}", anchor_map),
                         Markup(f"{self.name('space', sid)}: {self.result_name(r)}"),
                         self.href("space", sid, self.result_anchor(r.id)))
         for fid, f in c.families.items():
@@ -4709,16 +4834,16 @@ class Site:
                 continue
             mod = f.lean.get("module")
             target = ((self.lean_module[mod].page, "") if mod in self.lean_module
-                      else self._lean_target(None, ("family", fid), f"family {fid}"))
+                      else lean_target(None, ("family", fid), f"family {fid}", anchor_map))
             add(("family", fid), target, Markup(f"Family: {self.name('family', fid)}"), self.href("family", fid))
             for v in f.values.values():
                 if v.status == "lean":
-                    add(("family-value", v.key), self._lean_target(v.lean, ("family-value", v.key), f"families/{v.key}"),
+                    add(("family-value", v.key), lean_target(v.lean, ("family-value", v.key), f"families/{v.key}", anchor_map),
                         Markup(f"{self.name('family', fid)}: {self.family_value_phrase(v)}"),
                         self.href("family", fid, self.family_value_anchor(v.id)))
             for r in f.results.values():
                 if r.status == "lean":
-                    add(("result", r.key), self._lean_target(r.lean, ("result", r.key), f"families/{r.key}"),
+                    add(("result", r.key), lean_target(r.lean, ("result", r.key), f"families/{r.key}", anchor_map),
                         Markup(f"{self.name('family', fid)}: {self.result_name(r)}"),
                         self.href("family", fid, self.result_anchor(r.id)))
         for sid, sp in c.spaces.items():
@@ -4850,20 +4975,65 @@ class Site:
         decls = self.lean_decl
         if isinstance(decls, _LazyDeclMap):
             pa_cache = self.__dict__.setdefault("_lean_lookup_pa_cache", {})
+            ml_pa_cache = self.__dict__.setdefault("_lean_lookup_ml_cache", {})
             prefix_cache = self.__dict__.setdefault("_lean_prefix_cache", {})
+            tail_info = self.__dict__.get("_lean_tail_info")
+            if tail_info is None:
+                lib_tails = decls.decl_tails()
+                if lib_tails is not None:
+                    ml_tails = frozenset(k.rsplit(".", 1)[-1] for k in self.mathlib_decls)
+                    ml_roots = frozenset(k.split(".", 1)[0] for k in self.mathlib_decls if "." in k)
+                    all_tails = lib_tails | ml_tails
+                    tail_info = self.__dict__["_lean_tail_info"] = (lib_tails, ml_tails, ml_roots, all_tails)
+            if tail_info is not None:
+                lib_tails, ml_tails, ml_roots, all_tails = tail_info
+            else:
+                lib_tails = ml_tails = ml_roots = all_tails = None
             lookup_pa = decls.lookup_page_anchor
             mathlib_get = self.mathlib_decls.get
             mathlib_url = self.mathlib_module_url
             _miss = object()
 
             def resolve(ident: str, namespace: str, opens: tuple[str, ...]) -> str | None:
+                tail = ident.rsplit(".", 1)[-1] if "." in ident else ident
+                if all_tails is not None and tail not in all_tails:
+                    return None
+                # Fast path: identifier tail is only in Mathlib (never in library decls) and the
+                # current namespace root is not a Mathlib namespace (e.g. TopologyByExample.*).
+                # Result then depends only on (ident, opens), hitting O(1) across all Lean modules.
+                if (
+                    lib_tails is not None
+                    and tail not in lib_tails
+                    and not ident.startswith("_root_.")
+                    and (not namespace or namespace.split(".", 1)[0] not in ml_roots)
+                ):
+                    mkey = (ident, opens)
+                    mtarget = ml_pa_cache.get(mkey, _miss)
+                    if mtarget is _miss:
+                        mtarget = None
+                        for o in reversed(opens):
+                            if o.split(".", 1)[0] in ml_roots:
+                                hit = mathlib_get(f"{o}.{ident}")
+                                if hit is not None:
+                                    url = mathlib_url(hit.module)
+                                    if url:
+                                        mtarget = url
+                                        break
+                        if mtarget is None:
+                            hit = mathlib_get(ident)
+                            if hit is not None:
+                                url = mathlib_url(hit.module)
+                                if url:
+                                    mtarget = url
+                        ml_pa_cache[mkey] = mtarget
+                    return mtarget
                 key = (ident, namespace, opens)
                 target = pa_cache.get(key, _miss)
                 if target is _miss:
                     if ident.startswith("_root_."):
                         bare = ident[7:]
-                        target = lookup_pa(bare)
-                        if target is None:
+                        target = lookup_pa(bare) if (lib_tails is None or tail in lib_tails) else None
+                        if target is None and (ml_tails is None or tail in ml_tails):
                             hit = mathlib_get(bare)
                             if hit is not None:
                                 target = mathlib_url(hit.module) or None
@@ -4879,27 +5049,35 @@ class Site:
                             )
                             prefix_cache[pkey] = prefixes
                         target = None
-                        for pre in prefixes:
-                            hit = lookup_pa(pre + ident if pre else ident)
-                            if hit is not None:
-                                target = hit
-                                break
-                        if target is None:
+                        if lib_tails is None or tail in lib_tails:
                             for pre in prefixes:
+                                hit = lookup_pa(pre + ident if pre else ident)
+                                if hit is not None:
+                                    target = hit
+                                    break
+                        if target is None and (ml_tails is None or tail in ml_tails):
+                            for pre in prefixes:
+                                if pre and ml_roots is not None and pre.split(".", 1)[0] not in ml_roots:
+                                    continue
                                 hit = mathlib_get(pre + ident if pre else ident)
                                 if hit is not None:
                                     url = mathlib_url(hit.module)
                                     if url:
                                         target = url
                                         break
+                    if isinstance(target, tuple):
+                        page, anchor = target
+                        f = frag_cache.get(anchor)
+                        if f is None:
+                            f = frag_cache[anchor] = fragment(anchor)
+                        target = (page + "#" + f,)
                     pa_cache[key] = target
                 if isinstance(target, tuple):
-                    page, anchor = target
-                    f = frag_cache.get(anchor)
-                    if f is None:
-                        f = frag_cache[anchor] = fragment(anchor)
-                    return root + page + "#" + f
+                    return root + target[0]
                 return target
+
+            if all_tails is not None:
+                resolve._all_tails = all_tails  # type: ignore[attr-defined]
         else:
             lookup = self._lean_lookup
 
@@ -5907,8 +6085,94 @@ class Site:
                 wit_by_tid.setdefault(tid, []).append((sid, used))
         return wit_by_tid
 
+    def _warm_theorem_subset(self, tids: Iterable[str]) -> None:
+        """Precompute ``theorem_witnessed`` and ``theorem_uses`` entries for ``tids`` only,
+        in a single pass, so parity checks over a subset of theorems avoid building the full
+        ~3.7M-entry indexes across every forked worker."""
+        want = set(tids)
+        if not want:
+            return
+        if "_theorem_witnessed_index" not in self.__dict__:
+            sub_wit: dict[str, list[tuple[str, list[OccurringView]]]] = self.__dict__.setdefault(
+                "_theorem_witnessed_subset", {}
+            )
+            missing_wit = want - sub_wit.keys()
+            if missing_wit:
+                for tid in missing_wit:
+                    sub_wit[tid] = []
+                for sid, st in self.studies.items():
+                    study_wit: dict[str, list[OccurringView]] = {}
+                    for o in st.occurring:
+                        hits = missing_wit.intersection(o.used_theorems)
+                        if hits:
+                            for tid in hits:
+                                lst = study_wit.get(tid)
+                                if lst is None:
+                                    study_wit[tid] = [o]
+                                else:
+                                    lst.append(o)
+                    for tid, used in study_wit.items():
+                        sub_wit[tid].append((sid, used))
+        if "_theorem_uses_index" not in self.__dict__:
+            sub_uses: dict[str, list[Cell]] = self.__dict__.setdefault("_theorem_uses_subset", {})
+            missing_uses = want - sub_uses.keys()
+            if missing_uses:
+                for tid in missing_uses:
+                    sub_uses[tid] = []
+                n_main = len(self.property_order)
+                c_spaces = list(self.c.spaces)
+                if (
+                    n_main
+                    and len(self.cells) == len(c_spaces) * n_main
+                    and len(self.space_order) == len(c_spaces)
+                    and tuple(self.property_order) == tuple(self.c.main_properties)
+                ):
+                    space_pos = {sid: i * n_main for i, sid in enumerate(c_spaces)}
+                    cells = self.cells
+                    shown = self.shown_facts
+                    sec_rank = {p: i for i, p in enumerate(self.c.secondary_properties)}
+                    for sid in self.space_order:
+                        base = space_pos[sid]
+                        for x in cells[base : base + n_main]:
+                            d = x.derivation
+                            if d is not None:
+                                tid = d.theorem
+                                if tid in missing_uses:
+                                    sub_uses[tid].append(x)
+                        xs = shown.get(sid)
+                        if xs:
+                            if len(xs) > 1:
+                                xs = sorted(xs, key=lambda x: sec_rank[x.property])
+                            for x in xs:
+                                d = x.derivation
+                                if d is not None:
+                                    tid = d.theorem
+                                    if tid in missing_uses:
+                                        sub_uses[tid].append(x)
+                else:
+                    for x in self.cells:
+                        if x.derivation is not None and x.derivation.theorem in missing_uses:
+                            sub_uses[x.derivation.theorem].append(x)
+                    for xs in self.shown_facts.values():
+                        for x in xs:
+                            if x.derivation is not None and x.derivation.theorem in missing_uses:
+                                sub_uses[x.derivation.theorem].append(x)
+                    prop_rank = {p: i for i, p in enumerate(self.property_order + list(self.c.secondary_properties))}
+                    width = len(prop_rank)
+                    space_rank = {s: i * width for i, s in enumerate(self.space_order)}
+                    for tid in missing_uses:
+                        xs = sub_uses[tid]
+                        if len(xs) > 1:
+                            ranks = [space_rank[x.space] + prop_rank[x.property] for x in xs]
+                            if sorted(ranks) != ranks:
+                                xs[:] = [xs[i] for i in sorted(range(len(xs)), key=ranks.__getitem__)]
+
     def theorem_witnessed(self, tid: str) -> list[tuple[str, list[OccurringView]]]:
         """The examples of combinations that occur whose properties a theorem works out, by study."""
+        if "_theorem_witnessed_index" not in self.__dict__:
+            sub = self.__dict__.get("_theorem_witnessed_subset")
+            if sub is not None and tid in sub:
+                return sub[tid]
         return self._theorem_witnessed_index.get(tid, [])
 
     @functools.cached_property
@@ -6003,7 +6267,14 @@ class Site:
         """Where a theorem is used: the minimal impossible combinations it rules out
         (:meth:`theorem_impossible`) and the values of spaces it gives. (The examples of
         combinations that occur whose properties it works out are :meth:`theorem_witnessed`.)"""
-        derived = self._theorem_uses_index.get(tid, [])
+        if "_theorem_uses_index" not in self.__dict__:
+            sub = self.__dict__.get("_theorem_uses_subset")
+            if sub is not None and tid in sub:
+                derived = sub[tid]
+            else:
+                derived = self._theorem_uses_index.get(tid, [])
+        else:
+            derived = self._theorem_uses_index.get(tid, [])
         # (where the values it gives are, for the places that cite it to leave out: asked of a
         # theorem that is cited only)
         derived_hrefs = ([self.href("space", x.space, f"p-{x.property}") for x in derived]
@@ -6235,11 +6506,25 @@ class Site:
         the spaces list, id)) whose main values differ from its in at most ``SIMILAR_MAX_DIFF``
         properties: the candidates :meth:`similar_spaces` examines."""
         order = self.space_order
-        codes: dict[str, int] = {}
-        rows = []
+        props = self.property_order
+        cell_map = self.cell
+        codes: dict[str, int] = {"true": 0, "false": 1, "independent": 2, "inapplicable": 3}
+        codes_get = codes.get
+        rows: list[bytes | None] = []
+        n_props = len(props)
         for s in order:
-            vals = [self.cell[(s, p)].value for p in self.property_order]
-            rows.append(None if "unknown" in vals else bytes(codes.setdefault(v, len(codes)) for v in vals))
+            buf = bytearray(n_props)
+            complete = True
+            for pi, p in enumerate(props):
+                v = cell_map[(s, p)].value
+                if v == "unknown":
+                    complete = False
+                    break
+                code = codes_get(v)
+                if code is None:
+                    code = codes[v] = len(codes)
+                buf[pi] = code
+            rows.append(bytes(buf) if complete else None)
         near = _query.near_rows(rows, SIMILAR_MAX_DIFF)
         return {
             s: sorted(((d, j, order[j]) for j, d in near[i]), key=lambda x: (x[0], x[1]))
@@ -8421,6 +8706,7 @@ class Site:
                 self.c,
                 lean_only=not self.drafts,
                 include_open_problems=self.catalogue is not None,
+                lean_dir=self.lean_dir,
             ),
             encoding="utf-8",
         )
@@ -8698,6 +8984,8 @@ def _aside(task: Callable[[], Any]) -> Callable[[], tuple[Any] | None]:
         warnings.simplefilter("ignore", DeprecationWarning)
         pid = os.fork()
     if pid == 0:
+        import gc
+        gc.disable()
         code = 1
         try:
             from .parallel import die_with_parent
@@ -8926,13 +9214,22 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
         if config.strict and site.exclusions.unverified:
             raise SiteError("--strict: rows or cells are not verified in Lean:\n  "
                             + "\n  ".join(site.exclusions.lines()))
+        use_parallel = False
         if jobs is None:
             if len(site.page_specs()) >= parallel.PARALLEL_MIN_PAGES:
                 jobs = parallel.default_jobs()
-                if not os.environ.get(parallel.JOBS_ENV, "").strip() and len(site.python_page_specs()) <= 1500:
-                    jobs = min(jobs, 2)
+                n_py = len(site.python_page_specs())
+                if not os.environ.get(parallel.JOBS_ENV, "").strip():
+                    if n_py <= 800 and parallel.start_method() == "fork" and site._has_native_pages():
+                        jobs = 1
+                        use_parallel = True
+                    elif n_py <= 1500:
+                        jobs = min(jobs, 2)
+                use_parallel = use_parallel or jobs != 1
             else:
                 jobs = 1
+        else:
+            use_parallel = jobs != 1
     except BaseException:
         gc.unfreeze()
         raise
@@ -8944,35 +9241,53 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
         # Compact duplicate links in Rust before IPC/check_output: mode 2 (per-dir + self-link
         # verification) for non-cached full builds, mode 1 (per-page dedup) for incremental cache.
         site._compact_links_mode = 1 if use_cache else 2
-        if jobs != 1 and parallel.start_method() == "fork":
+        if use_parallel and parallel.start_method() == "fork":
             # Warm read-only caches once before forking so every rendering worker shares them via
             # copy-on-write instead of rebuilding Lean decl hrefs, near-space rows, implications,
-            # the Lean syntax highlighter, and the native cell/example tables four separate times.
-            _ = site.nav_groups
-            _ = site.implications
-            if not isinstance(site.lean_decl, _LazyDeclMap):
-                _ = site.lean_decl_hrefs
-            # Warm _near_spaces (read by both family.html workers and native space_pages) and
-            # glossary_items (read by both list_glossary.html/glossary workers and _data_aside).
-            _ = site._near_spaces
-            _ = site.glossary_items
-            _ = site._native_highlighter
-            _ = site._theorem_impossible_index
-            _ = site._induced_by_char
-            _ = site._space_examples_index
-            _ = site._axiom_derived_values
-            if site.cardinals is not None:
-                site.cardinals.warm_matrices()
-            ct = views.cell_table(site)
-            if ct is None:
-                _ = site._theorem_uses_index
-            et = views.example_table(site)
-            if et is None:
-                _ = site._theorem_witnessed_index
-            else:
-                for sid, st in site.studies.items():
-                    if st.occurring:
-                        et.items(sid, "../", list(range(len(st.occurring))))
+            # the Lean syntax highlighter, and the native cell/example tables separately.
+            # Build _native_highlighter on a background thread (its Rust construction releases the
+            # GIL) overlapped with glossary/near-spaces/cardinals/cell_table, joining BEFORE fork.
+            hl_err: list[BaseException] = []
+
+            def _warm_hl() -> None:
+                try:
+                    _ = site._native_highlighter
+                except BaseException as exc:  # noqa: BLE001
+                    hl_err.append(exc)
+
+            hl_t = threading.Thread(target=_warm_hl, name="warm-hl") if site.lean_dir is not None else None
+            if hl_t is not None:
+                hl_t.start()
+            try:
+                _ = site.nav_groups
+                _ = site.implications
+                if not isinstance(site.lean_decl, _LazyDeclMap):
+                    _ = site.lean_decl_hrefs
+                # Warm _near_spaces (read by both family.html workers and native space_pages) and
+                # glossary_items (read by both list_glossary.html/glossary workers and _data_aside).
+                _ = site._near_spaces
+                _ = site.glossary_items
+                _ = site._theorem_impossible_index
+                _ = site._induced_by_char
+                _ = site._space_examples_index
+                _ = site._axiom_derived_values
+                if site.cardinals is not None:
+                    site.cardinals.warm_matrices()
+                ct = views.cell_table(site)
+                if ct is None:
+                    _ = site._theorem_uses_index
+                et = views.example_table(site)
+                if et is None:
+                    _ = site._theorem_witnessed_index
+                else:
+                    for sid, st in site.studies.items():
+                        if st.occurring:
+                            et.items(sid, "../", list(range(len(st.occurring))))
+            finally:
+                if hl_t is not None:
+                    hl_t.join()
+            if hl_err:
+                raise hl_err[0]
         try:
             # the model is read, never freed: the collector need not walk it for every page, nor
             # (all of it, at once) before the build is over
@@ -8988,7 +9303,7 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
             frozen.callback(sys.setswitchinterval, sys.getswitchinterval())
             sys.setswitchinterval(RENDER_SWITCH_INTERVAL)
             # (in the parent of rendering processes too: it renders the native pages meanwhile)
-            if jobs == 1:
+            if not use_parallel:
                 # the data files need none of the pages: where the parts of the model had
                 # processes of their own, another writes them while this one renders
                 data_done = _data_aside(site) if validated is not None and parallel.start_method() == "fork" else None

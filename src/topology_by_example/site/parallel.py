@@ -22,6 +22,7 @@ import gc
 import os
 import pickle
 import threading
+import traceback
 import warnings
 from concurrent.futures import ProcessPoolExecutor
 from concurrent.futures.process import BrokenProcessPool
@@ -261,6 +262,21 @@ def _chunks(specs: list, stop: int, jobs: int) -> list[list[int]]:
     return chunks
 
 
+def _rendered(site: Site, stop: int) -> bytes:
+    """In a forked process: the first ``stop`` pages rendered and written, or the error, pickled."""
+    try:
+        _init_worker(site)
+        return pickle.dumps((True, _render_chunk(list(range(stop)))), protocol=pickle.HIGHEST_PROTOCOL)
+    except BaseException as exc:  # noqa: BLE001 (raised again in the parent)
+        exc.add_note("in the process rendering pages:\n" + traceback.format_exc())
+        try:
+            payload = pickle.dumps((False, exc), protocol=pickle.HIGHEST_PROTOCOL)
+            pickle.loads(payload)
+        except Exception:  # noqa: BLE001 (an error of a kind that cannot be sent as it is)
+            payload = pickle.dumps((False, SiteError(f"{type(exc).__name__}: {exc}")))
+        return payload
+
+
 def render_pages(site: Site, jobs: int, method: str | None = None,
                  meanwhile: Callable[[], object] | None = None) -> None:
     """Render and write every page of ``site`` (as :meth:`.Site.build_pages` does) with ``jobs``
@@ -279,6 +295,102 @@ def render_pages(site: Site, jobs: int, method: str | None = None,
             break
         seen.add(path)
     method = method or start_method()
+    scans = site.scans
+    ex = site.exclusions
+    if jobs == 1 and method == "fork" and hasattr(os, "fork"):
+        # Direct single-fork worker: avoids ProcessPoolExecutor startup/manager thread and
+        # per-chunk pickle IPC when all remaining Python pages fit comfortably on one worker
+        # while the parent renders the ~31k native Rust pages.
+        import select
+        import signal
+        import time
+
+        r_fd, w_fd = os.pipe()
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", DeprecationWarning)
+            pid = os.fork()
+        if pid == 0:
+            code = 1
+            try:  # (whatever happens, this process must not go on with what its parent is doing)
+                gc.disable()  # (it renders some hundreds of pages and ends)
+                os.close(r_fd)
+                payload = _rendered(site, stop)
+                with os.fdopen(w_fd, "wb") as f:
+                    f.write(payload)
+                code = 0
+            finally:
+                os._exit(code)
+        os.close(w_fd)
+        later: dict[str, list] = {}
+        try:
+            if meanwhile is not None:
+                before = {f.name: len(getattr(ex, f.name)) for f in dataclasses.fields(ex)}
+                meanwhile()
+                for name, n in before.items():
+                    current = getattr(ex, name)
+                    if len(current) > n:
+                        later[name] = current[n:]
+                        del current[n:]
+            deadline = (time.monotonic() + FORCED_FORK_TIMEOUT) if forced_fork() else None
+            chunks_raw: list[bytes] = []
+            try:
+                while True:
+                    if deadline is not None:
+                        rem = deadline - time.monotonic()
+                        if rem <= 0 or not select.select([r_fd], [], [], rem)[0]:
+                            os.kill(pid, signal.SIGKILL)
+                            raise TimeoutError
+                    chunk_b = os.read(r_fd, 1 << 20)
+                    if not chunk_b:
+                        break
+                    chunks_raw.append(chunk_b)
+            finally:
+                os.close(r_fd)
+                r_fd = -1
+            _, status = os.waitpid(pid, 0)
+        except TimeoutError as exc:
+            if r_fd >= 0:
+                os.close(r_fd)
+            os.kill(pid, signal.SIGKILL)
+            os.waitpid(pid, 0)
+            raise SiteError(f"the processes rendering pages took over {FORCED_FORK_TIMEOUT:.0f} s") from exc
+        except BaseException:
+            if r_fd >= 0:
+                os.close(r_fd)
+            try:
+                os.kill(pid, signal.SIGKILL)
+            except OSError:
+                pass
+            try:
+                os.waitpid(pid, 0)
+            except OSError:
+                pass
+            raise
+        data = b"".join(chunks_raw)
+        if status != 0 or not data:
+            raise SiteError(f"a process rendering pages stopped unexpectedly (status {status})")
+        ok, payload_val = pickle.loads(data)
+        if not ok:
+            raise payload_val
+        for page in payload_val:
+            if page.path in scans:
+                raise SiteError(f"two pages at {page.path}")
+            scans[page.path] = page.scan
+            for name, items in page.exclusions.items():
+                current = getattr(ex, name)
+                if name == "links":
+                    for x in items:
+                        if x not in current:
+                            current.append(x)
+                else:
+                    current.extend(items)
+        for name, items in later.items():
+            current = getattr(ex, name)
+            current.extend(x for x in items if name != "links" or x not in current)
+        if stop < len(specs):
+            raise SiteError(f"two pages at {specs[stop][0]}")
+        return
+
     import multiprocessing
 
     context = multiprocessing.get_context(method)
@@ -286,8 +398,6 @@ def render_pages(site: Site, jobs: int, method: str | None = None,
         state: Site | bytes = site
     else:
         state = pickle.dumps(site, protocol=pickle.HIGHEST_PROTOCOL)
-    scans = site.scans
-    ex = site.exclusions
     pool = ProcessPoolExecutor(max_workers=jobs, mp_context=context, initializer=_init_worker,
                                initargs=(state,))
     chunks = _chunks(specs, stop, jobs)

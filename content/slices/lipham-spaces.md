@@ -218,7 +218,7 @@ If it is also first countable and Hausdorff, it is
 
 ## Examples in ZFC
 
-The examples below realise 75 distinct combinations in ZFC. The individual lists give exactly the properties each example has. Every property takes both truth values except second countability and complete metrizability, which all these examples lack.
+The examples below realise 77 distinct combinations in ZFC. The individual lists give exactly the properties each example has. Every property takes both truth values except second countability, which all these examples lack.
 
 ### Ultrafilter topologies
 
@@ -278,6 +278,12 @@ All of these are Hausdorff.
 - [Fan test bouquet](../operators/fan-test-bouquet.md) over the [single ultrafilter space](../spaces/single-ultrafilter/index.md): Hausdorff, regular, completely regular, normal, perfectly normal, paracompact, countable dense homogeneous.
 - [Fan test bouquet](../operators/fan-test-bouquet.md) over the topological sum of the single ultrafilter space and the [Alexandroff duplicate of the Cantor set](../spaces/alexandroff-duplicate-cantor/index.md): Hausdorff, regular, completely regular, normal, paracompact, countable dense homogeneous.
 
+### The complete metric amalgam
+
+This is the only completely metrizable example here. It is not separable.
+
+- [Cantor tree metric amalgam](../spaces/cantor-tree-metric-amalgam/index.md): Hausdorff, regular, completely regular, normal, perfectly normal, first countable, metrizable, completely metrizable, paracompact, Baire, countable dispersion set, countable dense homogeneous.
+
 ### Bouquets of the complete metric amalgam
 
 Copies of the [Cantor tree metric amalgam](../spaces/cantor-tree-metric-amalgam/index.md) are attached to the points of a second space; in the last example a single amalgam has one point replaced by the rationals. All are Hausdorff Baire spaces.
@@ -333,22 +339,22 @@ for the two bridge trees gives two more examples. These retain the properties of
 the perfectly normal bridge bouquets above except that both are now metrizable
 and paracompact.
 
-### A refined product
+### Two Lindelöf products
 
-This one is Hausdorff and not regular.
+Both are Hausdorff, and only the first is regular.
 
+- [Sequentially discrete thin bridge product over the one-point Lindelöfisation of $\omega_1$](../spaces/seq-thin-bridge-product-fortissimo-omega-one/index.md): Hausdorff, regular, completely regular, normal, Lindelöf, paracompact, countable dispersion set, countable dense homogeneous.
 - [Sequential refinement of the thin bridge product](../spaces/thin-bridge-product-sigma-reals-sequential-refinement/index.md): Hausdorff, Lindelöf, countable dispersion set, countable dense homogeneous.
 
 ## Examples beyond ZFC
 
-Under the [continuum hypothesis](../axioms/ch.md), four further candidate combinations are realised, again followed by exactly the properties each example has:
+Under the [continuum hypothesis](../axioms/ch.md), three further candidate combinations are realised, again followed by exactly the properties each example has:
 
-- [Complete metric dispersion-free biconnected space](../spaces/complete-metric-biconnected-space/index.md): Hausdorff, regular, completely regular, normal, perfectly normal, first countable, metrizable, completely metrizable, paracompact, Baire, countable dispersion set, countable dense homogeneous.
 - [Doubled-point Baire Miller biconnected set](../spaces/doubled-baire-miller-set/index.md): first countable, separable, second countable, Lindelöf, paracompact, Baire, countable dispersion set.
 - [Asymmetric Baire Miller biconnected set](../spaces/asymmetric-baire-miller-set/index.md): Hausdorff, regular, completely regular, normal, perfectly normal, first countable, separable, second countable, metrizable, Lindelöf, paracompact, Baire, countable dispersion set.
 - [$\omega_1$-multiplied-point Baire Miller biconnected set](../spaces/omega-one-point-miller-set/index.md): first countable, separable, Baire, countable dispersion set.
 
-With these, all nineteen properties take both truth values. The [metric port bouquet over $\omega_1$](../spaces/metric-port-bouquet-ordinal/index.md), constructed under the continuum hypothesis, has the same combination as the amalgam port bouquet over $\omega_1$ above.
+With these, all nineteen properties take both truth values. Two other constructions under the continuum hypothesis repeat combinations found above. The [complete metric dispersion-free biconnected space](../spaces/complete-metric-biconnected-space/index.md) has the same combination as the Cantor tree metric amalgam, and the [metric port bouquet over $\omega_1$](../spaces/metric-port-bouquet-ordinal/index.md) has the same one as the amalgam port bouquet over $\omega_1$.
 
 ### Examples from coanalytic induction
 
@@ -435,8 +441,8 @@ if it is [homogeneous and Lindelöf](../theorems/gch-lindelof-homogeneous-locall
 
 ## Status of the classification
 
-Of the 668 combinations left by the ZFC obstructions, 75 are realised in
-ZFC. Under $V=L$, 71 further combinations are realised and 110 are
+Of the 668 combinations left by the ZFC obstructions, 77 are realised in
+ZFC. Under $V=L$, 69 further combinations are realised and 110 are
 excluded. This settles the locally connected case, with twelve distinct
 combinations, all realised in ZFC.
 

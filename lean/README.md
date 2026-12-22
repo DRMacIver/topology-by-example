@@ -65,6 +65,17 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
 
 ## Library architecture and major results
 
+### Partition topologies
+
+* In `Theorems/`, `PartitionSingletons`, `PartitionLocal` and `PartitionActions`
+  express the tests for a partition topology in terms of block sizes.
+  `PartitionActionBounds`, `PartitionDispersion` and `PartitionPathOrbits`
+  apply these tests to the discrete Kolmogorov quotient.
+* `PartitionModels` and `PartitionUniform` construct mixed and homogeneous
+  examples. `PartitionPatterns` prescribes their local properties and orbit
+  counts, using the cardinal sequences of `PartitionLarge`. See the
+  [full classification](../notes/partitions/README.md) for the replay.
+
 ### Scott spaces of trees
 
 * `Spaces.SupportScottTree` defines labels and nested supports.
@@ -187,24 +198,112 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   of the intervals of an ordinal with a free action of the two-element group.
   `ArtinianMinChains`, `ArtinianMinActions` and `ArtinianMinIntervals`
   lengthen the initial chains of these examples while retaining the action.
+  `ArtinianMinCuts`, `ArtinianMinNormal` and `ArtinianMinSuppression` use this
+  operation to remove isolated cuts and compare complete normality.
+  `ArtinianNormalEnds` puts a finite space below an infinite well-order.
   `ArtinianMinProducts` separates product factors by an obstruction
   to retractions.
+  `ArtinianMinSums`, `ArtinianMinLevels` and `ArtinianMinRotations`
+  add infinite groups with a fixed-point-free element. `ArtinianMinMarks`,
+  `ArtinianMinDimension`, `ArtinianMinTerminals`, `ArtinianMinBranches` and
+  `ArtinianMinChoices` attach chains to several minima of a vertical line.
+  `ArtinianForkArms`, `ArtinianForkCuts`, `ArtinianForkTests` and
+  `ArtinianForkProducts` introduce pairs of inseparable closed points
+  without losing the dimension bound. `ArtinianForkDisconnected` treats
+  disconnected finite factors and tests the dimension in the presence
+  of a generic point.
+  `ArtinianSumActions` distinguishes summands by their closed points.
+  `ArtinianSumCore` and `ArtinianSumDimension` vary a contractible summand
+  and the dimension of a rigid space. `ArtinianDoubles` computes properties
+  of the sum of two copies. `ArtinianSumLines`, `ArtinianMixedEuler`,
+  `ArtinianMarkedSums` and `ArtinianMarkedBalanced` distinguish summands
+  and control Euler cancellation.
+  `ArtinianInvariantPiece` and `ArtinianInvariantFixed` give fixed points
+  using an invariant component of an infinite abelian action.
+  `ArtinianCofinalFixed` treats cofinal invariant classes and groups of
+  countable size. `UltraconnectedCovers` gives a cover dichotomy under
+  complete normality. `ArtinianGenericCut` forces fixed points from
+  a cut in a compact T₀ space of dimension at most one with a generic point.
+  `ArtinianGenericRoot`, `ArtinianGenericDimension`, `ArtinianGenericFixed`,
+  `ArtinianGenericActions`, `ArtinianGenericArms`, `ArtinianGenericModels`
+  and `ArtinianArmRetract` analyse two arms above a finite space.
+  `ArtinianCrown`, `ArtinianCrownActions`, `ArtinianCrownCovers`,
+  `ArtinianCrownPointed`, `ArtinianCrownTests`, `ArtinianCrownModels`,
+  `ArtinianCrownPrefix` and `ArtinianCrownIntervals` pair isolated and
+  closed points to build compact incoherent spaces.
   `ArtinianFiniteSymmetry` treats transpositions in finite forests and stars.
   `ArtinianMovingClosed` produces a closed discrete kernel from two
-  closed points in a common orbit.
+  closed points in a common orbit. `ArtinianClopenPairs` gives a
+  compactness criterion from closed points that cannot be separated.
+  `ArtinianOrbitIdeals` and `ArtinianOrbitPair` rule out a fixed-point-free
+  action by studying a pair of ultraconnected open sets.
+  `ArtinianClosedTriple`, `ArtinianTripleControl`, `ArtinianTripleMarks`,
+  `ArtinianTripleFinite` and `ArtinianTripleLarge` retain two closed
+  points with a common generisation while enlarging a third fibre.
+  `ArtinianTwinCovers`, `ArtinianTwinActions`, `ArtinianTwinDimension`,
+  `ArtinianTwinMotion`, `ArtinianTwinModels` and `ArtinianSuppressMotion`
+  interchange branches with a choice of cut points. `ArtinianSoloActions`,
+  `ArtinianSoloMotion` and `ArtinianSoloModels` confine the action to
+  one branch.
+  `ArtinianFiniteUnitHidden`, `ArtinianFiniteUnitVertical`,
+  `ArtinianFiniteUnitBranchSites`, `ArtinianFiniteUnitBranchMarks`,
+  `ArtinianFiniteUnitBranchMasks`, `ArtinianFiniteUnitBranchProduct` and
+  `ArtinianFiniteUnitBranchModels` vary the isolated fibres and attach
+  unbounded chains at moving closed points.
+  `ArtinianComponentOrdinals`, `ArtinianOrdinalSymmetry`,
+  `ArtinianEqualComponents` and `ArtinianForestCovers` identify components
+  with lower ordinals in the completely normal extremally disconnected
+  case and restrict their cofinalities and symmetries.
+  `ArtinianOrdinalCopies` and `ArtinianSumBlocks` realise sums of
+  different ordinal types with prescribed multiplicities.
+  `ArtinianFreePoles`, `ArtinianFreePoleBody`, `ArtinianFreePoleArms`
+  and `ArtinianFreePoleModels` exchange two infinite branches over
+  a finite rigid space. `Slices/FiniteT0/ArtinianFreePoleSource`
+  gives the finite inputs.
+  `ArtinianEraseClosed`, `ArtinianEraseLarge` and `ArtinianEraseTwins`
+  remove closed marks while controlling cuts and pseudonormality.
+  `ArtinianFiniteUnitPoint`, `ArtinianFiniteUnitEndpoints` and
+  `ArtinianFiniteUnitEndpointModels` keep one closed point.
+  `ArtinianFiniteUnitMiddleFixed`, `ArtinianFiniteUnitGrowing` and
+  `ArtinianFiniteUnitMiddleLarge` retain one point that is neither
+  isolated nor closed.
+  `ArtinianMarkedTails`, `ArtinianMarkedTailTag`, `ArtinianMarkedTailSites`,
+  `ArtinianMarkedTailActions`, `ArtinianMarkedTailCovers`,
+  `ArtinianMarkedTailDimension`, `ArtinianMarkedTailSeparation`,
+  `ArtinianMarkedTailMotion` and `ArtinianMarkedTailModels` attach
+  upper chains to selected closed points. `Slices/FiniteT0/ArtinianMarkedRetained`
+  also treats the choices used for exact Euler cancellation.
   `ArtinianFiniteUnitCuts`, `ArtinianFiniteUnitDoor` and `ArtinianFiniteUnitAlmost`
   restrict cut points and the symmetries of door and almost discrete spaces.
   `ArtinianFiniteUnitMovingCut` shows when commutativity forces a fixed
   point in the absence of isolated or closed points.
+  `ArtinianFiniteUnitSuspension` computes fundamental groups for two poles
+  above a finite space. `Slices/FiniteT0/ArtinianFiniteUnitPoleCore`
+  characterises contractibility of the extension via the finite core.
+  `ArtinianFiniteUnitBounded`, `ArtinianFiniteUnitExceptional`,
+  `ArtinianFiniteUnitForest`, `ArtinianFiniteUnitForestKernel` and
+  `ArtinianFiniteUnitPartition` use stabilizers and closed points to restrict
+  D-spaces, H-spaces and completely normal semiregular spaces.
   `ArtinianFiniteUnitMovingMinima` treats moving closed points when
   no isolated points are present.
+  `ArtinianEndpointFixed` and `ArtinianMarkedNormalFixed` force fixed
+  points using complete normality, a generic point or a noncompact
+  normal component. `ArtinianHyperPseudo` restricts countable closed
+  sets in hyperconnected pseudonormal spaces. `ArtinianPowerIntervals`
+  constructs Toronto chains between the continuum and its power set.
   `ArtinianCountableFixed` uses least upper bounds of sequences to
   obtain the homeomorphism fixed-point property under countable
   compactness, coherence and rational acyclicity in the T₀ case.
   `ArtinianFence`, `ArtinianFenceFamily` and `ArtinianDeformation` construct finite
-  homotopy models relative to prescribed finite sets. `ArtinianIsolatedUnit`,
+  homotopy models relative to prescribed finite sets. `ArtinianOrderRetract` applies
+  this to finite retracts of well-partial-orders and their duals.
+  `ArtinianPartitionRetract` joins retractions across a partition into one part
+  of each kind. `ArtinianOrderExamples` compares the integer and rational chains,
+  and `ArtinianPoleModel` illustrates the need to enlarge a set of marks.
+  `ArtinianIsolatedUnit`,
   `ArtinianDeformationUnit` and `ArtinianHomotopyAgreement` apply these models
-  to H-spaces, contractions and dimension.
+  to H-spaces, contractions and dimension. `ArtinianMarkedDeformation` lifts
+  the relative homotopy with all marked points through the Kolmogorov quotient.
   `ArtinianInflation`, `ArtinianInflationSize`, `ArtinianInflationPoints`,
   `ArtinianInflationSeparation`, `ArtinianInflationActions` and
   `ArtinianInflationChange` allow arbitrary indiscrete fibres over a T₀ space.
@@ -233,10 +332,52 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianMarkedCutControl` locate the cut points of attachments and
   describe which fibres retain them. `ArtinianMarkedCapLength` and
   `ArtinianMarkedCaps` add a finite chain below every closed point.
+  `ArtinianIsolatedSpurs` makes an isolated cut beside each closed
+  point. `ArtinianDoubledEnds` allows these cuts to survive doubling
+  all closed points. `ArtinianMarkedSingle`, `ArtinianMarkedSingleFork`
+  and `ArtinianMarkedSingleTerminal` give a single doubleton on a
+  rigid quotient. `ArtinianMarkedDistinguished`,
+  `ArtinianMarkedDistinguishedGeneric`, `ArtinianMarkedDistinguishedCuts`
+  and `ArtinianMarkedDistinguishedSum` locate the closed point to double.
+  `ArtinianMarkedFiniteGroup`, `ArtinianMarkedMixed` and
+  `ArtinianMarkedLift` treat finite groups on quotients and invariant
+  subsums in spaces with different types of fibre.
+  `ArtinianLowerMotion` controls exchanges in ordered sums and
+  `ArtinianMovingGrowth` uses finite fibres of unbounded size over an
+  infinite chain. `ArtinianThickGeneric` enlarges the fibres over a
+  space with a generic point. `ArtinianFiniteUnitFanTop` and
+  `ArtinianFiniteUnitFan` give finite spaces with moving closed points,
+  while `ArtinianFiniteUnitCone` varies the isolated fibres with all
+  closed points retained. `ArtinianMovingClosedCuts` retains closed
+  cuts while removing all isolated marks.
+  `ArtinianTipProduct`, `ArtinianTipMaps` and `ArtinianTipHomotopy`
+  replace each nonclosed point by a copy of a finite space.
+  `ArtinianTipMotion`, `ArtinianTipSections`, `ArtinianTipStems`,
+  `ArtinianTipOverlap`, `ArtinianTipSplit` and `ArtinianTipTests`
+  calculate the action. `ArtinianTipProperties`, `ArtinianTipCrowns`
+  and `ArtinianTipModels` apply this to the paired extensions.
+  `ArtinianFiniteUnitVaried` and `ArtinianFiniteUnitVariedFrames`
+  distinguish three fibre sizes. `ArtinianFiniteUnitAnchor` protects
+  a single closed point, and `ArtinianFiniteUnitPartitionContinuum`
+  gives the continuum threshold for homogeneity of partition spaces
+  with local injective paths and no isolated points.
+  `ArtinianMarkedQuotients` separates summands using their Kolmogorov
+  quotients. `ArtinianMarkedVertical` chooses singleton fibres by the
+  action on a second factor. `ArtinianFiniteUnitPoleExceptional` doubles
+  one distinguished point of a rigid space.
   `ArtinianFiniteUnitFrame` and `ArtinianFiniteUnitFrameModels` prescribe fibres
   over selected points of finite rigid quotients.
   `ArtinianFiniteUnitMotion` treats an action without fixed points on the
   marked subset of a finite quotient.
+  `ArtinianMarkedMotion`, `ArtinianMarkedMotionProduct`,
+  `ArtinianMarkedMotionControl`, `ArtinianMarkedMotionExtension`,
+  `ArtinianMarkedMotionCap` and `ArtinianMarkedMotionModels` transport
+  such actions to infinite quotients. `ArtinianMarkedMotionComponents`,
+  `ArtinianMarkedSupport` and `ArtinianMarkedSupportDouble` control the
+  fixed points in products and ordinal sums.
+  `ArtinianMarkedMotionBranch`, `ArtinianMarkedMotionBranches`,
+  `ArtinianMarkedMotionTerminal`, `ArtinianMarkedMotionFork` and
+  `ArtinianMarkedMotionArms` extend the markings to branches and terminal arms.
   `ArtinianOrdinalFibres`, `ArtinianOrdinalFibresPoints` and `ArtinianOrdinalFibresSize`
   describe the hereditarily connected case by ordinals with indiscrete fibres.
   `ArtinianOrdinalFibresActions` and `ArtinianOrdinalFibresGroups` compute the
@@ -281,10 +422,30 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianFiniteUnitMotionBase`, `ArtinianFiniteUnitMotionTests`,
   `ArtinianFiniteUnitMotionProduct` and `ArtinianFiniteUnitMotionLeaves`
   prepare finite quotients with moving marks. `ArtinianFiniteUnitMotionFork`,
-  `ArtinianFiniteUnitMotionForkModels`, `ArtinianFiniteUnitMotionCanopy`
-  `ArtinianFiniteUnitMotionCanopyModels`, `ArtinianFiniteUnitMotionArms`
-  and `ArtinianFiniteUnitMotionArmModels` realise combinations of the
+  `ArtinianFiniteUnitMotionForkModels`, `ArtinianFiniteUnitMotionCanopy`,
+  `ArtinianFiniteUnitMotionCanopyModels`, `ArtinianFiniteUnitMotionArms`,
+  `ArtinianFiniteUnitMotionArmModels` and `ArtinianFiniteUnitMotionLinks`
+  realise combinations of the
   cut point, stabilizer and separation conditions.
+  `ArtinianFiniteUnitMaskActions`, `ArtinianFiniteUnitMaskTests` and
+  `ArtinianFiniteUnitMasks` check explicit orders with marked subsets
+  and actions for finite spaces that need not be T₀.
+  `ArtinianFiniteUnitLargeMask` and `ArtinianFiniteUnitLargeMaskTests`
+  test infinite fibres on these orders. `ArtinianFiniteUnitVariedLayout`,
+  `ArtinianFiniteUnitVariedModels` and `ArtinianFiniteUnitVariedCertificates`
+  adapt moving marks to a choice of three sizes.
+  `ArtinianFiniteUnitAnchorSum`, `ArtinianFiniteUnitAnchorGeometry`
+  and `ArtinianFiniteUnitAnchorCertificates` prepare the distinguished
+  summand for disconnected spaces. `ArtinianTipSource` supplies the
+  equators for thickening the paired extensions.
+  `ArtinianFiniteUnitPoleEuler`, `ArtinianFiniteUnitPoleAcyclic`,
+  `ArtinianFiniteUnitPoleRigid`, `ArtinianFiniteUnitPoleSource` and
+  `ArtinianFiniteUnitPoleData` prepare rigid equators and two poles with
+  prescribed homological invariants. `ArtinianFiniteUnitPoleMotion`,
+  `ArtinianFiniteUnitPoleBody`, `ArtinianFiniteUnitPoleModels`,
+  `ArtinianFiniteUnitPoleSums`, `ArtinianFiniteUnitPoleOmissions`,
+  `ArtinianFiniteUnitPolePair` and `ArtinianFiniteUnitPoleFinish`
+  use them with moving or distinguished fibres.
   `ArtinianContractions` and `ArtinianLongChains` give criteria for pointed contractions.
   `ArtinianFiniteUnit` proves the existence of homotopy units for contractible
   spaces with finitely many opens. `ArtinianFiniteUnitBeat` characterises pointed

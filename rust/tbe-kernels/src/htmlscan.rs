@@ -86,6 +86,9 @@ pub struct Region {
     pub ids: Vec<(String, u32)>,
     /// each landmark `(tag, id, aria-label, class)` in the stretch, in order
     pub landmarks: Vec<(String, Option<String>, Option<String>, Option<String>)>,
+    /// optional resources `(resource, offset_in_stretch)` when the vouched stretch includes
+    /// `<link>`, `<script>`, or `<style>` tags (such as `<head>...</head>`)
+    pub resources: Vec<(Resource, u32)>,
     /// whether the stretch is one that [`vouch`] answered for (or several, one after another)
     pub whole: bool,
 }
@@ -888,6 +891,21 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, '_, U, 
                     if !self.regions[k].landmarks.is_empty() {
                         self.scan.landmarks.extend(self.regions[k].landmarks.drain(..));
                     }
+                    if self.resources && !self.regions[k].resources.is_empty() {
+                        let mut r_line = self.line_at(i);
+                        let mut r_at = i;
+                        for (mut res, offset) in self.regions[k].resources.drain(..) {
+                            let tag = i + offset as usize;
+                            r_line += memchr::memchr_iter(b'\n', &b[r_at..tag]).count() as u32;
+                            r_at = tag;
+                            match &mut res {
+                                Resource::Url { line, .. }
+                                | Resource::Css { line, .. }
+                                | Resource::Script { line, .. } => *line = r_line,
+                            }
+                            self.scan.resources.push(res);
+                        }
+                    }
                     if !self.regions[k].links.is_empty() {
                         let mut line = self.line_at(i);
                         let mut at = i;
@@ -952,7 +970,8 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, '_, U, 
             if i >= n {
                 break;
             }
-            if stretch.is_some() {
+            // (a stretch that begins here, after text, is looked at above)
+            if stretch.is_some() || self.regions.get(self.behind).is_some_and(|r| r.start == i) {
                 continue;
             }
             let rest = &b[i..];
@@ -1202,7 +1221,7 @@ mod tests {
             let page = format!("{before}{code}{after}{before}{code}{after}");
             let mut regions: Vec<Region> = [before.len(), before.len() * 2 + code.len() + after.len()]
                 .iter()
-                .map(|&start| Region { start, end: start + code.len(), links: links(code), ids: Vec::new(), landmarks: Vec::new(), whole: false })
+                .map(|&start| Region { start, end: start + code.len(), links: links(code), ids: Vec::new(), landmarks: Vec::new(), resources: Vec::new(), whole: false })
                 .collect();
             let un = |t: &str| t.replace("&#39;", "'").replace("&amp;", "&");
             let plain = scan(&page, true, un, un);
@@ -1214,7 +1233,7 @@ mod tests {
         let page = format!("<pre><code>{code}</code></pre>");
         let plain = scan(&page, true, |t| t.to_string(), |t| t.to_string());
         for (start, end) in [(0, 5), (3, 9), (11, 10_000), (11, 11)] {
-            let mut regions = vec![Region { start, end, links: vec![("nowhere".into(), 0)], ids: Vec::new(), landmarks: Vec::new(), whole: false }];
+            let mut regions = vec![Region { start, end, links: vec![("nowhere".into(), 0)], ids: Vec::new(), landmarks: Vec::new(), resources: Vec::new(), whole: false }];
             let got = scan_with(&page, true, |t| t.to_string(), |t| t.to_string(), &mut regions);
             assert_eq!(got, plain, "{start} {end}");
         }
@@ -1240,6 +1259,10 @@ mod tests {
         for (before, after) in [
             ("<ul id=\"a\">\n", "</ul><a href=\"c\">c</a>"),
             ("<p>text</p><ul>", "</ul>{{ x }}"),
+            ("<ul>text\n", "</ul>"),
+            ("<ul>{", "</ul>"),
+            ("<ul>{{ ", "</ul>"),
+            ("<ul>%", "</ul>"),
             // (where an expression is half open, or the text is not looked at)
             ("<p>{{ </p><ul>", "</ul>"),
             ("<p>{</p><ul>", "</ul><p>%</p>"),
@@ -1257,7 +1280,7 @@ mod tests {
                 for round in 0..3 {
                     for item in &items[round..] {
                         let links = vouch(item).unwrap();
-                        regions.push(Region { start: page.len(), end: page.len() + item.len(), links, ids: Vec::new(), landmarks: Vec::new(), whole: true });
+                        regions.push(Region { start: page.len(), end: page.len() + item.len(), links, ids: Vec::new(), landmarks: Vec::new(), resources: Vec::new(), whole: true });
                         page.push_str(item);
                     }
                     page.push_str("<li>{\n</li>");
@@ -1266,6 +1289,19 @@ mod tests {
                 let plain = scan(&page, resources, un, un);
                 assert_eq!(scan_with(&page, resources, un, un, &mut regions), plain, "{page}");
             }
+        }
+    }
+
+    #[test]
+    fn a_stretch_after_text_is_taken() {
+        let item = "<p><a href=\"x\">x</a></p>";
+        for (before, taken) in [("<div>", true), ("<div>\n\n", true), ("<div>text", true), ("<div>{", false), ("<div>{{ ", false)] {
+            let page = format!("{before}{item}\n</div>");
+            let start = before.len();
+            let mut regions = vec![Region { start, end: start + item.len(), links: vec![("noted".into(), 3)], ids: Vec::new(), landmarks: Vec::new(), resources: Vec::new(), whole: true }];
+            let got = scan_with(&page, true, |t| t.to_string(), |t| t.to_string(), &mut regions).unwrap();
+            let line = 1 + before.matches('\n').count() as u32;
+            assert_eq!(got.links, vec![((if taken { "noted" } else { "x" }).to_string(), line)], "{page}");
         }
     }
 

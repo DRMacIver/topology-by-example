@@ -661,7 +661,7 @@ impl PyContentUrlMap {
 /// of a declaration of the generated content check). Rendered by `render`, once.
 #[pyclass(name = "LeanPages")]
 pub struct PyLeanPages {
-    site: Mutex<Option<tbe_site::lean::LeanSite>>,
+    site: Mutex<Option<(tbe_site::lean::LeanSite, Option<tbe_kernels::leanhl::CharTable>)>>,
 }
 
 fn opt_string(x: &Bound<'_, PyAny>) -> PyResult<Option<String>> {
@@ -679,7 +679,7 @@ fn strings(x: &Bound<'_, PyAny>) -> PyResult<Vec<String>> {
 #[pymethods]
 impl PyLeanPages {
     #[new]
-    #[pyo3(signature = (data, modules, proofs, decls, heading, uses=None, markup_cls=None))]
+    #[pyo3(signature = (data, modules, proofs, decls, heading, uses=None, markup_cls=None, highlighter=None))]
     #[allow(clippy::too_many_arguments)]
     fn new(
         py: Python<'_>,
@@ -690,6 +690,7 @@ impl PyLeanPages {
         heading: &Bound<'_, PyAny>,
         uses: Option<&Bound<'_, PyDict>>,
         markup_cls: Option<&Bound<'_, PyAny>>,
+        highlighter: Option<&crate::kernels::PyLeanHighlighter>,
     ) -> PyResult<Self> {
         use pyo3::intern;
         use tbe_kernels::leanparse::ParsedItem;
@@ -758,26 +759,38 @@ impl PyLeanPages {
             }
             site.uses = out_uses;
         }
-        site.decls = if let Ok((lib_obj, pages)) =
-            decls.extract::<(Py<crate::kernels::PyLeanLibrary>, Vec<String>)>()
-        {
-            let lib = lib_obj.borrow(py);
-            lib.build_decl_hrefs_std(&pages)
-                .map_err(pyo3::exceptions::PyValueError::new_err)?
+        if let Some(hl) = highlighter {
+            site.shared_highlighter = Some((hl.inner.clone(), hl.chars.clone()));
         } else {
-            decls.extract()?
-        };
+            site.decls = if let Ok((lib_obj, pages)) =
+                decls.extract::<(Py<crate::kernels::PyLeanLibrary>, Vec<String>)>()
+            {
+                let lib = lib_obj.borrow(py);
+                lib.build_decl_hrefs_std(&pages)
+                    .map_err(pyo3::exceptions::PyValueError::new_err)?
+            } else {
+                decls.extract()?
+            };
+        }
         let text = |x: &Bound<'_, PyAny>, name: &Bound<'_, PyString>| -> PyResult<String> {
             Ok(x.getattr(name)?.cast::<PyString>()?.to_str()?.to_owned())
         };
         // Fast path: attach `Arc<Vec<ParsedModule>>` zero-copy for modules whose data already
         // lives in Rust (`PyLeanLibrary`) and is unmodified by compact/certificate mode.
+        let mut seen_libs: rustc_hash::FxHashSet<usize> = rustc_hash::FxHashSet::default();
+        let mut pre_chars = String::new();
+        let mut all_chars_known = true;
         for (site_idx, (out, m)) in site.modules.iter_mut().zip(modules.iter()).enumerate() {
             let certificate = out.certificate_mode;
             if !certificate && !out.compact {
                 if let Ok(nref) = m.getattr(intern!(py, "_native_lib")) {
                     if let Ok((lib_obj, mod_idx)) = nref.extract::<(Py<crate::kernels::PyLeanLibrary>, usize)>() {
-                        let arc = lib_obj.borrow(py).modules.clone();
+                        let lib_ref = lib_obj.borrow(py);
+                        if seen_libs.insert(lib_obj.as_ptr() as usize) {
+                            pre_chars.push_str(&lib_ref.non_ascii_chars);
+                        }
+                        let arc = lib_ref.modules.clone();
+                        drop(lib_ref);
                         let pm = &arc[mod_idx];
                         let mut headings = Vec::new();
                         let mut decl_idx = 0usize;
@@ -808,6 +821,7 @@ impl PyLeanPages {
                     }
                 }
             }
+            all_chars_known = false;
             let mproofs = proofs
                 .ok_or_else(|| pyo3::exceptions::PyValueError::new_err("missing proofs for non-native module"))?
                 .get_item(site_idx)?;
@@ -854,8 +868,50 @@ impl PyLeanPages {
                 });
             }
         }
+        // Pre-learn all non-ASCII characters on the calling thread (while we already hold the GIL
+        // with zero contention) so `render()` does not scan ~80 MB of Lean text or contend for the
+        // GIL while other native page groups prepare.
+        let prelearned_chars = if all_chars_known {
+            if let Some((_, ref shared_chars)) = site.shared_highlighter {
+                learn_chars(py, shared_chars, [pre_chars.as_str()])?;
+                Some(shared_chars.read().unwrap().clone())
+            } else {
+                let table = std::sync::RwLock::new(tbe_kernels::leanhl::CharTable::default());
+                learn_chars(py, &table, [pre_chars.as_str()])?;
+                Some(table.into_inner().unwrap())
+            }
+        } else {
+            // Also scan any small non-native modules (e.g. compact/certificate modules) here.
+            for out in &site.modules {
+                if out.native.is_none() {
+                    for i in &out.items {
+                        if !i.text.is_ascii() {
+                            pre_chars.push_str(&i.text);
+                        }
+                    }
+                    for d in &out.decls {
+                        if !d.statement.is_ascii() {
+                            pre_chars.push_str(&d.statement);
+                        }
+                        if let Some(p) = d.proof.as_deref() {
+                            if !p.is_ascii() {
+                                pre_chars.push_str(p);
+                            }
+                        }
+                    }
+                }
+            }
+            if let Some((_, ref shared_chars)) = site.shared_highlighter {
+                learn_chars(py, shared_chars, [pre_chars.as_str()])?;
+                Some(shared_chars.read().unwrap().clone())
+            } else {
+                let table = std::sync::RwLock::new(tbe_kernels::leanhl::CharTable::default());
+                learn_chars(py, &table, [pre_chars.as_str()])?;
+                Some(table.into_inner().unwrap())
+            }
+        };
         Ok(PyLeanPages {
-            site: Mutex::new(Some(site)),
+            site: Mutex::new(Some((site, prelearned_chars))),
         })
     }
 
@@ -878,21 +934,38 @@ impl PyLeanPages {
         max_threads: usize,
         scan_factory: Option<ScanFactory>,
     ) -> PyResult<Py<PyAny>> {
-        let site = self.site.lock().unwrap().take().ok_or_else(|| {
+        let (site, prelearned_chars) = self.site.lock().unwrap().take().ok_or_else(|| {
             pyo3::exceptions::PyRuntimeError::new_err("the Lean pages were rendered already")
         })?;
-        let table = std::sync::RwLock::new(tbe_kernels::leanhl::CharTable::default());
-        let chars: String = py.detach(|| tbe_site::lean::non_ascii_chars(&site).into_iter().collect());
-        learn_chars(py, &table, [chars.as_str()])?;
-        let chars = table.into_inner().unwrap();
+        let prof = tbe_site::engine::rust_profile_enabled();
+        let tp0 = std::time::Instant::now();
+        let chars = if let Some(c) = prelearned_chars {
+            c
+        } else if let Some((_, ref shared_chars)) = site.shared_highlighter {
+            let missing_chars: String = py.detach(|| tbe_site::lean::non_ascii_chars(&site).into_iter().collect());
+            learn_chars(py, shared_chars, [missing_chars.as_str()])?;
+            shared_chars.read().unwrap().clone()
+        } else {
+            let table = std::sync::RwLock::new(tbe_kernels::leanhl::CharTable::default());
+            let chars: String = py.detach(|| tbe_site::lean::non_ascii_chars(&site).into_iter().collect());
+            learn_chars(py, &table, [chars.as_str()])?;
+            table.into_inner().unwrap()
+        };
+        let tp1 = std::time::Instant::now();
+        if prof {
+            let _ = tbe_site::engine::take_io_scan_profile_ns();
+        }
         let host = Arc::new(PyHost {
             obj: host,
             lock: Mutex::new(()),
             error: Mutex::new(None),
         });
         let h: Arc<dyn Host> = host.clone();
+        let mut t_render = 0.0f64;
+        let mut t_compact = 0.0f64;
         let result = py.detach(|| {
-            tbe_site::lean::render_with_opts(
+            let tr0 = std::time::Instant::now();
+            let written = tbe_site::lean::render_with_opts(
                 site,
                 &templates,
                 &out,
@@ -902,17 +975,30 @@ impl PyLeanPages {
                 check_scan,
                 compact_links,
                 max_threads,
-            )
-            .map(|written| compact_and_pack_written(written, compact_links, None, false))
+            )?;
+            let tr1 = std::time::Instant::now();
+            t_render = (tr1 - tr0).as_secs_f64();
+            let packed = compact_and_pack_written(written, compact_links, None, false);
+            t_compact = tr1.elapsed().as_secs_f64();
+            Ok::<_, RenderError>(packed)
         });
         if let Some(e) = host.error.lock().unwrap().take() {
             return Err(e);
         }
-        match result {
+        let tp2 = std::time::Instant::now();
+        let res = match result {
             Ok(pages) => prepacked_pages_to_scans(py, pages, scan_factory.as_ref()),
             Err(RenderError::Host(m)) => Err(pyo3::exceptions::PyRuntimeError::new_err(m)),
             Err(RenderError::Site(m)) => Err(PyErr::from_value(site_error.call1((m,))?)),
+        };
+        if prof {
+            let (w_ns, s_ns) = tbe_site::engine::take_io_scan_profile_ns();
+            eprintln!(
+                "[rust-prof] lean: chars={:.3}s render_wall={:.3}s (write_cpu={:.3}s scan_cpu={:.3}s) compact={:.3}s py_scans={:.3}s",
+                (tp1 - tp0).as_secs_f64(), t_render, w_ns as f64 / 1e9, s_ns as f64 / 1e9, t_compact, tp2.elapsed().as_secs_f64()
+            );
         }
+        res
     }
 }
 
@@ -1403,23 +1489,43 @@ impl PyCataloguePages {
         let site = self.site.lock().unwrap().take().ok_or_else(|| {
             pyo3::exceptions::PyRuntimeError::new_err("the catalogue pages were rendered already")
         })?;
+        let prof = tbe_site::engine::rust_profile_enabled();
+        if prof {
+            let _ = tbe_site::engine::take_io_scan_profile_ns();
+        }
         let host = PyHost {
             obj: host,
             lock: Mutex::new(()),
             error: Mutex::new(None),
         };
+        let mut t_render = 0.0f64;
+        let mut t_compact = 0.0f64;
         let result = py.detach(|| {
-            site.render(&templates, &out, resources, &host, check_scan, compact_links, max_threads)
-                .map(|written| compact_and_pack_written(written, compact_links, None, false))
+            let tr0 = std::time::Instant::now();
+            let written = site.render(&templates, &out, resources, &host, check_scan, compact_links, max_threads)?;
+            let tr1 = std::time::Instant::now();
+            t_render = (tr1 - tr0).as_secs_f64();
+            let packed = compact_and_pack_written(written, compact_links, None, false);
+            t_compact = tr1.elapsed().as_secs_f64();
+            Ok::<_, RenderError>(packed)
         });
         if let Some(e) = host.error.lock().unwrap().take() {
             return Err(e);
         }
-        match result {
+        let tp2 = std::time::Instant::now();
+        let res = match result {
             Ok(pages) => prepacked_pages_to_scans(py, pages, scan_factory.as_ref()),
             Err(RenderError::Host(m)) => Err(pyo3::exceptions::PyRuntimeError::new_err(m)),
             Err(RenderError::Site(m)) => Err(PyErr::from_value(site_error.call1((m,))?)),
+        };
+        if prof {
+            let (w_ns, s_ns) = tbe_site::engine::take_io_scan_profile_ns();
+            eprintln!(
+                "[rust-prof] catalogue: render_wall={:.3}s (write_cpu={:.3}s scan_cpu={:.3}s) compact={:.3}s py_scans={:.3}s",
+                t_render, w_ns as f64 / 1e9, s_ns as f64 / 1e9, t_compact, tp2.elapsed().as_secs_f64()
+            );
         }
+        res
     }
 }
 
@@ -1853,28 +1959,43 @@ impl PyTheoremPages {
         let site = self.site.lock().unwrap().take().ok_or_else(|| {
             pyo3::exceptions::PyRuntimeError::new_err("the theorem pages were rendered already")
         })?;
+        let prof = tbe_site::engine::rust_profile_enabled();
+        if prof {
+            let _ = tbe_site::engine::take_io_scan_profile_ns();
+        }
         let host = PyHost {
             obj: host,
             lock: Mutex::new(()),
             error: Mutex::new(None),
         };
+        let mut t_render = 0.0f64;
+        let mut t_compact = 0.0f64;
         let result = py.detach(|| {
-            site.render(&templates, &out, resources, &host, check_scan, compact_links, max_threads)
-                .map(|(written, excluded)| {
-                    (
-                        compact_and_pack_written(written, compact_links, None, compact_links == 2 && !check_scan),
-                        excluded,
-                    )
-                })
+            let tr0 = std::time::Instant::now();
+            let (written, excluded) = site.render(&templates, &out, resources, &host, check_scan, compact_links, max_threads)?;
+            let tr1 = std::time::Instant::now();
+            t_render = (tr1 - tr0).as_secs_f64();
+            let packed = compact_and_pack_written(written, compact_links, None, compact_links == 2 && !check_scan);
+            t_compact = tr1.elapsed().as_secs_f64();
+            Ok::<_, RenderError>((packed, excluded))
         });
         if let Some(e) = host.error.lock().unwrap().take() {
             return Err(e);
         }
-        match result {
+        let tp2 = std::time::Instant::now();
+        let res = match result {
             Ok((pages, excluded)) => Ok((prepacked_pages_to_scans(py, pages, scan_factory.as_ref())?, excluded)),
             Err(RenderError::Host(m)) => Err(pyo3::exceptions::PyRuntimeError::new_err(m)),
             Err(RenderError::Site(m)) => Err(PyErr::from_value(site_error.call1((m,))?)),
+        };
+        if prof {
+            let (w_ns, s_ns) = tbe_site::engine::take_io_scan_profile_ns();
+            eprintln!(
+                "[rust-prof] theorem: render_wall={:.3}s (write_cpu={:.3}s scan_cpu={:.3}s) compact={:.3}s py_scans={:.3}s",
+                t_render, w_ns as f64 / 1e9, s_ns as f64 / 1e9, t_compact, tp2.elapsed().as_secs_f64()
+            );
         }
+        res
     }
 }
 
@@ -1990,6 +2111,20 @@ impl PySpacePages {
         let mut sp_val_map: rustc_hash::FxHashMap<u32, SpaceValueBody> = Default::default();
         let mut sh_map: rustc_hash::FxHashMap<u32, String> = Default::default();
         let mut vr_map: rustc_hash::FxHashMap<u32, String> = Default::default();
+        let mut path_cache: rustc_hash::FxHashMap<usize, (String, String, String)> =
+            rustc_hash::FxHashMap::with_capacity_and_hasher(count, Default::default());
+        let mut extract_space_path = |obj: &Bound<'_, PyAny>| -> PyResult<(String, String, String)> {
+            let p_obj = obj.getattr(path_attr)?;
+            let ptr = p_obj.as_ptr() as usize;
+            if let Some(cached) = path_cache.get(&ptr) {
+                return Ok(cached.clone());
+            }
+            let p: String = p_obj.str()?.extract()?;
+            let (bn, br) = rel_paths(&p, "spaces");
+            let entry = (p, bn, br);
+            path_cache.insert(ptr, entry.clone());
+            Ok(entry)
+        };
 
         for (sp_obj, meta_obj) in spaces.try_iter()?.zip(space_meta.iter()) {
             let sp = sp_obj?;
@@ -2006,9 +2141,7 @@ impl PySpacePages {
             let (sp_path, sp_body_name, sp_base_rel) = if sp_body.trim().is_empty() {
                 (String::new(), String::new(), String::new())
             } else {
-                let p: String = sp.getattr(path_attr)?.str()?.extract()?;
-                let (bn, br) = rel_paths(&p, "spaces");
-                (p, bn, br)
+                extract_space_path(&sp)?
             };
 
             let title_text: String = meta.get_item(0)?.extract()?;
@@ -2051,9 +2184,7 @@ impl PySpacePages {
                     let (r_path, r_body_name, r_base_rel) = if r_body.trim().is_empty() {
                         (String::new(), String::new(), String::new())
                     } else {
-                        let p: String = rv.getattr(path_attr)?.str()?.extract()?;
-                        let (bn, br) = rel_paths(&p, "spaces");
-                        (p, bn, br)
+                        extract_space_path(&rv)?
                     };
                     results.push(SpaceResult {
                         anchor,
@@ -2133,9 +2264,7 @@ impl PySpacePages {
                         let (v_path, v_body_name, v_base_rel) = if v_body.trim().is_empty() {
                             (String::new(), String::new(), String::new())
                         } else {
-                            let p: String = v_obj.getattr(path_attr)?.str()?.extract()?;
-                            let (bn, br) = rel_paths(&p, "spaces");
-                            (p, bn, br)
+                            extract_space_path(&v_obj)?
                         };
                         let refs_html = vr_map.remove(&pidx).unwrap_or_default();
                         sp_val_map.insert(
@@ -2657,6 +2786,21 @@ impl PyFamilyPages {
         let mut sp_val_map: rustc_hash::FxHashMap<u32, SpaceValueBody> = Default::default();
         let mut sh_map: rustc_hash::FxHashMap<u32, String> = Default::default();
         let mut vr_map: rustc_hash::FxHashMap<u32, String> = Default::default();
+        let mut fam_path_cache: rustc_hash::FxHashMap<(usize, bool), (String, String, String)> =
+            Default::default();
+        let mut extract_fam_path =
+            |obj: &Bound<'_, PyAny>, is_space: bool| -> PyResult<(String, String, String)> {
+                let p_obj = obj.getattr(path_attr)?;
+                let key = (p_obj.as_ptr() as usize, is_space);
+                if let Some(cached) = fam_path_cache.get(&key) {
+                    return Ok(cached.clone());
+                }
+                let p: String = p_obj.str()?.extract()?;
+                let (bn, br) = rel_paths(&p, if is_space { "spaces" } else { "families" });
+                let entry = (p, bn, br);
+                fam_path_cache.insert(key, entry.clone());
+                Ok(entry)
+            };
 
         for (fam_obj, meta_obj) in families.try_iter()?.zip(family_meta.iter()) {
             let fam = fam_obj?;
@@ -2669,9 +2813,7 @@ impl PyFamilyPages {
             let (fam_path, fam_body_name, fam_base_rel) = if fam_body.trim().is_empty() {
                 (String::new(), String::new(), String::new())
             } else {
-                let p: String = fam.getattr(path_attr)?.str()?.extract()?;
-                let (bn, br) = rel_paths(&p, "families");
-                (p, bn, br)
+                extract_fam_path(&fam, false)?
             };
 
             let title_text: String = meta.get_item(0)?.extract()?;
@@ -2702,9 +2844,7 @@ impl PyFamilyPages {
                     let (r_path, r_body_name, r_base_rel) = if r_body.trim().is_empty() {
                         (String::new(), String::new(), String::new())
                     } else {
-                        let p: String = rv.getattr(path_attr)?.str()?.extract()?;
-                        let (bn, br) = rel_paths(&p, "families");
-                        (p, bn, br)
+                        extract_fam_path(&rv, false)?
                     };
                     results.push(FamilyResult {
                         anchor,
@@ -2759,9 +2899,7 @@ impl PyFamilyPages {
                     let (v_path, v_body_name, v_base_rel) = if v_body.trim().is_empty() {
                         (String::new(), String::new(), String::new())
                     } else {
-                        let p: String = v_obj.getattr(path_attr)?.str()?.extract()?;
-                        let (bn, br) = rel_paths(&p, "families");
-                        (p, bn, br)
+                        extract_fam_path(&v_obj, false)?
                     };
                     items.push(FamilyValueItem {
                         anchor,
@@ -2808,9 +2946,7 @@ impl PyFamilyPages {
                 let (sp_path, sp_body_name, sp_base_rel) = if sp_body.trim().is_empty() {
                     (String::new(), String::new(), String::new())
                 } else {
-                    let p: String = sp.getattr(path_attr)?.str()?.extract()?;
-                    let (bn, br) = rel_paths(&p, "spaces");
-                    (p, bn, br)
+                    extract_fam_path(&sp, true)?
                 };
 
                 let sp_title_text: String = sp_meta.get_item(0)?.extract()?;
@@ -2851,9 +2987,7 @@ impl PyFamilyPages {
                         let (r_path, r_body_name, r_base_rel) = if r_body.trim().is_empty() {
                             (String::new(), String::new(), String::new())
                         } else {
-                            let p: String = rv.getattr(path_attr)?.str()?.extract()?;
-                            let (bn, br) = rel_paths(&p, "spaces");
-                            (p, bn, br)
+                            extract_fam_path(&rv, true)?
                         };
                         sp_results.push(SpaceResult {
                             anchor,
@@ -2905,9 +3039,7 @@ impl PyFamilyPages {
                             let (v_path, v_body_name, v_base_rel) = if v_body.trim().is_empty() {
                                 (String::new(), String::new(), String::new())
                             } else {
-                                let p: String = v_obj.getattr(path_attr)?.str()?.extract()?;
-                                let (bn, br) = rel_paths(&p, "spaces");
-                                (p, bn, br)
+                                extract_fam_path(&v_obj, true)?
                             };
                             let refs_html = vr_map.remove(&pidx).unwrap_or_default();
                             sp_val_map.insert(
@@ -3620,6 +3752,37 @@ pub fn extract_math(
         Ok(r) => Ok(r),
         Err(e) => Err(PyErr::from_value(site_error.call1((e.to_string(),))?)),
     }
+}
+
+/// Extract all unique valid TeX math formulas across `bodies` in parallel (skipping bodies with
+/// unterminated/empty math spans), returning `(sorted_unique_formulas, plain_tex_accepted)`.
+#[pyfunction]
+pub fn extract_real_formulas(py: Python<'_>, bodies: Vec<String>) -> (Vec<String>, Vec<String>) {
+    py.detach(|| {
+        let per_body: Vec<Vec<String>> = tbe_kernels::par::map_indexed(&bodies, 0, 64, |body| {
+            if !body.contains('$') {
+                return Vec::new();
+            }
+            match tbe_site::mathtext::extract_math(body, "test") {
+                Ok((_, spans)) => spans.into_iter().map(|(latex, _)| latex).collect(),
+                Err(_) => Vec::new(),
+            }
+        });
+        let mut set: rustc_hash::FxHashSet<String> = rustc_hash::FxHashSet::default();
+        for v in per_body {
+            for s in v {
+                set.insert(s);
+            }
+        }
+        let mut all: Vec<String> = set.into_iter().collect();
+        all.sort();
+        let plain: Vec<String> = all
+            .iter()
+            .filter(|f| tbe_kernels::texlint::plain_tex(f))
+            .cloned()
+            .collect();
+        (all, plain)
+    })
 }
 
 /// `Renderer.body` for a text in the subset of `tbe_kernels::md`: the mathematics cut out, the

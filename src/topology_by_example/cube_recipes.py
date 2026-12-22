@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from functools import cache, cached_property
+from typing import Any
 
 from .content import established_conditions, parse_expr, prefetch_space_rows, space_requirements, space_row
 from .finite_sums import (
@@ -571,42 +572,67 @@ def _prefetch_expressions(engine, named, parsed) -> None:
     for e in parsed:
         collect(e)
     for depth in sorted(by_depth):
-        grouped: dict[str, list[tuple[dict, dict | None]]] = {}
-        for e in by_depth[depth]:
+        layer = by_depth[depth]
+        grouped_exprs: dict[str, list[tuple[Any, list[dict]]]] = {}
+        for e in layer:
             op, args = e
             _operator(engine, op)
             ops_args = [
                 named[a] if isinstance(a, str) else eval_cache[a][0]
                 for a in args
             ]
-            grouped.setdefault(op, []).append(
-                (ops_args[0], ops_args[1] if len(ops_args) > 1 else None)
-            )
-        for op, pairs in grouped.items():
-            if len(pairs) >= 4:
-                engine.prefetch_result_backbones(op, pairs)
-        # Pre-batch conditional-result forced_rows closures across this depth layer.
-        cond_batch: list[dict[str, bool]] = []
-        for e in by_depth[depth]:
+            grouped_exprs.setdefault(op, []).append((e, ops_args))
+        # Batch SAT backbones per operator and collect raw rows directly without re-running
+        # arg_literals/forced_result_literals a second and third time.
+        raw_rows: dict[Any, tuple[list[dict], dict[str, bool] | None]] = {}
+        for op, items in grouped_exprs.items():
+            pairs = [(oa[0], oa[1] if len(oa) > 1 else None) for _, oa in items]
+            batch_rows = engine.prefetch_result_backbones(op, pairs) if len(pairs) >= 4 else None
+            if batch_rows is not None:
+                for (e, oa), row in zip(items, batch_rows, strict=True):
+                    raw_rows[e] = (oa, row)
+            else:
+                for e, oa in items:
+                    raw_rows[e] = (oa, engine.forced_result_literals(op, *oa, full_sat_backbone=True))
+        # Batch conditional-result forced_rows closures across this depth layer, and populate
+        # eval_cache[e] directly in one pass.
+        cond_exprs: list[tuple[Any, str, list[dict], dict[str, bool]]] = []
+        for e in layer:
             op, args = e
-            ops_args = [
-                named[a] if isinstance(a, str) else eval_cache[a][0]
-                for a in args
-            ]
-            row = engine.forced_result_literals(op, *ops_args, full_sat_backbone=True)
+            ops_args, row = raw_rows[e]
             if row is None:
-                continue
+                _evaluate(engine, named, e)  # (raises, and says which expression)
             extra = _conditional_extra(engine, op, args, ops_args)
             if extra:
                 combined = row.copy()
                 for p, v in extra.items():
                     supplement(combined, p, v, op)
-                cond_batch.append(combined)
-        if len(cond_batch) >= 4:
-            for _ in forced_rows(engine.theory, cond_batch):
-                pass
-        for e in by_depth[depth]:
-            _evaluate(engine, named, e)
+                cond_exprs.append((e, op, ops_args, combined))
+            else:
+                moves = op == "product" and any(_moves_clopens(x) for x in ops_args)
+                absorbs_double = (op == "product" and ops_args[0].get("discrete") is True
+                                  and ops_args[0].get("finite") is False)
+                eval_cache[e] = (row, moves, absorbs_double)
+        if cond_exprs:
+            # Deduplicate identical combined dicts while mapping every expression back to its closure.
+            unique_rows: list[dict[str, bool]] = []
+            key_to_idx: dict[frozenset[tuple[str, bool]], int] = {}
+            expr_key_idx: list[int] = []
+            for _e, _op, _oa, combined in cond_exprs:
+                k = frozenset(combined.items())
+                idx = key_to_idx.get(k)
+                if idx is None:
+                    idx = len(unique_rows)
+                    key_to_idx[k] = idx
+                    unique_rows.append(combined)
+                expr_key_idx.append(idx)
+            closed_list = list(forced_rows(engine.theory, unique_rows))
+            for (e, op, ops_args, _combined), idx in zip(cond_exprs, expr_key_idx, strict=True):
+                row = closed_list[idx]
+                moves = op == "product" and any(_moves_clopens(x) for x in ops_args)
+                absorbs_double = (op == "product" and ops_args[0].get("discrete") is True
+                                  and ops_args[0].get("finite") is False)
+                eval_cache[e] = (row, moves, absorbs_double)
 
 
 def additional_suppliers(engine, recipes):
@@ -814,10 +840,10 @@ def matrix(engine, laws, *, marked, expanded, preserve=None, repeat=None, groups
         if preserve_items and any(row.get(p) != v for p, v in preserve_items):
             continue
         row_get = row.get
-        bits = "".join(
+        bits = "".join([
             "?" if (rv := row_get(p)) is None else ("0" if rv == v else "1")
             for p, v in law_items
-        )
+        ])
         if marked:
             eligible_marker = _marker(row) and (not signed or row.get(EULER))
             bits += "1" if eligible_marker else "0"

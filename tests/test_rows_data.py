@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import time
 
 import pytest
@@ -110,12 +111,16 @@ def test_real_data_ergonomic_queries(engine):
     assert ("diamond",) in ax and ax[("diamond",)]["witness_total"] >= 100
     assert ("martins-axiom-aleph-one",) in ax and ax[("martins-axiom-aleph-one",)]["refute_total"] >= 100
 
-    # 2. Check across studies finds Compact Hausdorff with ZFC counterexamples and 100% unresolved hit.
+    # 2. Check across studies finds Compact Hausdorff with ZFC counterexamples and 100% unresolved hit,
+    # and respects ambient properties (matching biconnected-polish-spaces and lipham-spaces too).
     chk = engine.check_all("completely-normal & ~hereditarily-paracompact")
     by_study = {r["study"]: r for r in chk}
     assert "compact-hausdorff" in by_study
     assert by_study["compact-hausdorff"]["zfc_safe"] is False
     assert by_study["compact-hausdorff"]["counts"]["unresolved"] == ch.counts()["unresolved"]
+
+    chk_amb = {r["study"] for r in engine.check_all("biconnected & completely-metrizable & homogeneous")}
+    assert {"polish-spaces", "biconnected-polish-spaces", "lipham-spaces"}.issubset(chk_amb)
 
     # 3. Polish spaces deduplicates equivalent minimal gaps cleanly and covers unresolved rows.
     ps_u = engine.study("polish-spaces").unresolved()
@@ -145,3 +150,67 @@ def test_real_data_ergonomic_queries(engine):
     op_u = engine.study("other-properties").unresolved()
     op_min = op_u.pairs(sort="min_cell", max_cell_count=10, top=10)
     assert op_min and all(0 < p["min_nonzero_count"] <= 10 for p in op_min)
+
+
+def test_real_data_discover_near_misses_and_eval(engine):
+    """Smoke-test timeout-bounded Rust discovery, near-misses, and recipe evaluation on live data."""
+    from topology_by_example.rows import open_query_engine
+
+    qe = open_query_engine(content_dir=CONTENT_DIR, use_cache=True)
+
+    # eval_recipe on a known ZFC witness evaluates instantaneously and matches study status.
+    s1 = engine.study("s1")
+    ev = s1.eval_recipe(qe, "real-line", target=s1.candidates())
+    assert ev["consistent"] is True and ev["complete"] is True
+    assert ev["study_status"] == "zfc_witness" and ev["hits_selection"] is True
+
+    # near_misses respects timeout and returns structured obligations.
+    hg_nm = engine.study("homeomorphism-groups").unresolved().near_misses(
+        qe, max_unknown=1, max_rows=40, timeout_ms=1500
+    )
+    assert hg_nm["study"] == "homeomorphism-groups"
+    assert hg_nm["scanned"] > 0
+
+    # A flip status is given only when the missing fact is the only unknown of its rows.
+    two = engine.study("lipham-spaces").unresolved().near_misses(qe, max_unknown=2, max_rows=0, timeout_ms=30000)
+    several = {(m["recipe"], *m["minimal_missing"]) for m in two["row_matches"] if len(m["unknown"]) > 1}
+    assert several
+    assert all(
+        o["flip_status"] is None for o in two["obligations"] if (o["recipe"], *o["missing_facts"]) in several
+    )
+
+    # discover strictly honors timeout_ms without hanging.
+    cc_disc = engine.study("compact-connected-cw-complexes").unresolved().discover(
+        qe, rounds=1, backward_limit=0, timeout_ms=500
+    )
+    assert cc_disc["study"] == "compact-connected-cw-complexes"
+    assert cc_disc["evaluated"] > 0
+    assert cc_disc["elapsed_ms"] < 4000
+
+    # Near-misses agree with a direct search for each row, up to the same number of matches per row.
+    lipham = engine.study("lipham-spaces")
+    near = lipham.unresolved().near_misses(qe, max_unknown=2, per_row_limit=3, timeout_ms=30000)
+    assert near["timed_out"] is False
+    found = {}
+    for m in near["row_matches"]:
+        found.setdefault(m["pattern"], []).append((m["recipe"], m["minimal_missing"]))
+    assert found
+    for pattern in sorted(found)[:10]:
+        targets = [*lipham.ambient, *(p if b == "1" else f"~{p}" for p, b in zip(lipham.properties, pattern))]
+        direct = json.loads(
+            qe.partial_matches_json(targets, axioms=[], max_contradicted=0, max_unknown=2, limit=3)
+        )["matches"]
+        assert found[pattern] == [
+            (m["recipe"], sorted(m["minimal_missing_facts"])) for m in direct if m["consistent_with_unknowns"]
+        ]
+
+    # The limit also holds within a row whose constructions take longer than it to try.
+    built = engine.study("homeomorphism-groups").unresolved().near_misses(
+        qe, max_unknown=1, max_rows=3, include_constructions=True, timeout_ms=300
+    )
+    assert built["timed_out"] is True
+    assert built["elapsed_ms"] < 1500
+
+    # A search that its limit cut short says so.
+    cut = engine.study("homeomorphism-groups").unresolved().discover(qe, backward_limit=0, timeout_ms=500)
+    assert cut["timed_out"] is True

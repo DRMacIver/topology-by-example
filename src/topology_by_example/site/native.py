@@ -86,6 +86,8 @@ def _text(x: Any) -> dict[str, str]:
 #: builder (its Markdown converter, its memos) serves one caller at a time.
 HOST_LOCK = threading.RLock()
 _MD_PLAIN_LOCK = threading.Lock()
+_TEX_LINT_LOCK = threading.Lock()
+_HIGHLIGHT_LOCK = threading.Lock()
 
 
 class _Host:
@@ -108,8 +110,9 @@ class _Host:
     def highlight(self, code: str, root: str, namespace: str, opens: list[str], self_href: str | None) -> str:
         from .lean_pages import highlight
 
-        with HOST_LOCK:
-            return str(highlight(code, self.site.lean_resolver(root), namespace, tuple(opens), self_href))
+        with _HIGHLIGHT_LOCK:
+            resolver = self.site.lean_resolver(root)
+            return str(highlight(code, resolver, namespace, tuple(opens), self_href))
 
     def lean_doc(self, text: str, root: str, namespace: str, opens: list[str], top: bool) -> str:
         with HOST_LOCK:
@@ -117,7 +120,7 @@ class _Host:
 
     @staticmethod
     def lint_tex(latex: str, where: str) -> None:
-        with HOST_LOCK:
+        with _TEX_LINT_LOCK:
             lint_tex(latex, where)
 
     @staticmethod
@@ -144,7 +147,7 @@ def lean_proofs(site: Site) -> list[list[str | None]]:
     return [[d.proof for d in m.decls] for m in site.lean_modules]
 
 
-def lean_data(site: Site, *, include_uses: bool = True) -> str:
+def lean_data(site: Site, *, include_uses: bool = True, include_mathlib: bool = True) -> str:
     """What the Lean module pages read, as JSON (see ``tbe_site::lean::LeanSite``), but the
     large parts, which the binding reads from the builder's objects (:func:`lean_pages`): each
     module's declarations and items, and each declaration's page."""
@@ -154,10 +157,11 @@ def lean_data(site: Site, *, include_uses: bool = True) -> str:
     src, integrity = cfg.mathjax
     vendored = not _is_url(src)
     mathlib = {}
-    for name, hit in site.mathlib_decls.items():
-        url = site.mathlib_module_url(hit.module)
-        if url:
-            mathlib[name] = url
+    if include_mathlib:
+        for name, hit in site.mathlib_decls.items():
+            url = site.mathlib_module_url(hit.module)
+            if url:
+                mathlib[name] = url
     modules = []
     for m in site.lean_modules:
         modules.append({
@@ -222,17 +226,21 @@ def lean_data(site: Site, *, include_uses: bool = True) -> str:
 
 def lean_pages(site: Site, proofs: list[list[str | None]] | bool) -> Any:
     """The native renderer's copy of what the Lean module pages read (``_query.LeanPages``)."""
+    from .build import NATIVE_HIGHLIGHT
+
     def heading(m: Any, d: Any) -> str:
         return str(site.decl_heading(m, d, ROOT_SENTINEL))
 
+    hl = site._native_highlighter if (NATIVE_HIGHLIGHT and site.lean_dir is not None) else None
     return _query.LeanPages(
-        lean_data(site, include_uses=False),
+        lean_data(site, include_uses=False, include_mathlib=hl is None),
         site.lean_modules,
         None if proofs is True else proofs,
-        site._native_decls_arg(),
+        {} if hl is not None else site._native_decls_arg(),
         heading,
         site.decl_uses,
         Markup,
+        hl,
     )
 
 
@@ -1530,89 +1538,110 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
     """Start rendering, writing (below ``out``) and scanning native Rust page groups (Lean module
     pages, open-problem catalogue pages, and/or theorem pages) in background threads.
 
-    Overlaps Python preparation of group N+1 with Rust rendering of group N, while ensuring at
-    most one Rust thread pool renders at a time (avoiding 12+ thread oversubscription on 4-vCPU CI)."""
+    Overlaps Python preparation of group N+1 with Rust rendering of group N, in two
+    lanes of one Rust thread pool at a time, each with at most half the processors (the last
+    group all of them, if the other lane has ended)."""
     host = _Host(site)
     compact = getattr(site, "_compact_links_mode", 0)
-    threads: list[threading.Thread] = []
+    # Dynamic 2-lane work queue across distinct directories: launch `lean-pages` FIRST (0.06s
+    # prep, heaviest group) and `catalogue-pages` SECOND on half the cores each so both start
+    # immediately while the main thread preps `theorem`, `space`, `property`, and `family`.
+    # Whichever lane finishes first picks the next ready job, and when only one job remains and
+    # the other lane is done, it runs with all available cores (zero half-idle tail).
+    import collections
+
+    cpus = os.cpu_count() or 4
+    per_pool = min(6, max(1, cpus // 2))
+    full_pool = min(8, max(per_pool, cpus))
+    queue_lock = threading.Lock()
+    queue_cond = threading.Condition(queue_lock)
+    ready_jobs: collections.deque[tuple[str, Any, bool, dict[str, Any]]] = collections.deque()
+    prep_done = False
+    active_lanes = 0
     results: list[dict[str, Any]] = []
 
-    def launch(name: str, obj: Any, wait_for: list[threading.Thread], *,
-               has_excluded: bool = False, max_threads: int = 0) -> threading.Thread:
+    def _enqueue(name: str, obj: Any, *, has_excluded: bool = False) -> None:
         box: dict[str, Any] = {}
-        results.append(box)
+        with queue_cond:
+            results.append(box)
+            ready_jobs.append((name, obj, has_excluded, box))
+            queue_cond.notify()
 
-        def run() -> None:
-            for prev in wait_for:
-                prev.join()
+    def _lane_worker(lane_idx: int) -> None:
+        nonlocal active_lanes
+        while True:
+            with queue_cond:
+                while not ready_jobs and not prep_done:
+                    queue_cond.wait()
+                if not ready_jobs:
+                    return
+                name, obj, has_excluded, box = ready_jobs.popleft()
+                # If no more jobs are queued and no other lane is running, use all cores.
+                mt = full_pool if (prep_done and not ready_jobs and active_lanes == 0) else per_pool
+                active_lanes += 1
             try:
                 if has_excluded:
                     w, ex = obj.render(
-                        TEMPLATES, out, resources, host, SiteError, CHECK_SCANS, compact, max_threads, _SCAN_FACTORY
+                        TEMPLATES, out, resources, host, SiteError, CHECK_SCANS, compact, mt, _SCAN_FACTORY
                     )
                     box["written"] = w
                     box["excluded_links"] = ex
                 else:
                     box["written"] = obj.render(
-                        TEMPLATES, out, resources, host, SiteError, CHECK_SCANS, compact, max_threads, _SCAN_FACTORY
+                        TEMPLATES, out, resources, host, SiteError, CHECK_SCANS, compact, mt, _SCAN_FACTORY
                     )
             except BaseException as e:  # raised again by ``finish``, in the thread that waits
                 box["error"] = e
+            finally:
+                with queue_cond:
+                    active_lanes -= 1
 
-        t = threading.Thread(target=run, name=name)
+    n_lanes = 2 if cpus >= 2 else 1
+    threads = [threading.Thread(target=_lane_worker, args=(i,), name=f"native-lane-{i}") for i in range(n_lanes)]
+    for t in threads:
         t.start()
-        threads.append(t)
-        return t
 
-    # On small runners (<= 6 vCPUs, e.g. 4-vCPU CI), run 2 balanced independent lanes across
-    # distinct directories (`lean -> theorem` ~8.1s and `catalogue -> space` ~7.7s) at 2 threads
-    # each (<= 4 total) without a cross-lane barrier so `theorem` starts as soon as `lean` finishes
-    # and `space` starts as soon as `catalogue` finishes.
-    cpus = os.cpu_count() or 4
-    paired_pools = cpus <= 6
-    per_pool = max(1, cpus // 2) if paired_pools else 0
-    lean_thread: threading.Thread | None = None
-    cat_thread: threading.Thread | None = None
-    if include_lean:
-        proofs = site.__dict__.get("_native_lean_proofs")
-        if proofs is None:
-            raise SiteError("the Lean modules' proofs were released before the native renderer had them")
-        lean_thread = launch("lean-pages", lean_pages(site, proofs), [], max_threads=per_pool)
-    if include_catalogue:
-        with HOST_LOCK:
-            cat_obj = catalogue_pages(site)
-        cat_thread = launch("catalogue-pages", cat_obj, [], max_threads=per_pool)
-    content_url_map: Any = None
-    if (
-        (include_theorems or include_spaces or include_properties or include_families)
-        and hasattr(_query, "ContentUrlMap")
-    ):
-        with HOST_LOCK:
-            content_url_map = _query.ContentUrlMap(_native_content_url(site))
-    if include_theorems:
-        with HOST_LOCK:
-            thm_obj = theorem_pages(site, content_url_map=content_url_map)
-        thm_wait = [lean_thread] if (paired_pools and lean_thread is not None) else []
-        # Theorem pages are the largest lane (911 MB); allow full worker parallelism once lean finishes
-        # so the tail never stalls on 2 threads after space/view pages complete.
-        launch("theorem-pages", thm_obj, thm_wait, has_excluded=True, max_threads=0)
-    sp_thread: threading.Thread | None = None
-    if include_spaces:
-        with HOST_LOCK:
-            sp_obj = space_pages(site, content_url_map=content_url_map)
-        sp_wait = [cat_thread] if (paired_pools and cat_thread is not None) else []
-        sp_thread = launch("space-pages", sp_obj, sp_wait, has_excluded=True, max_threads=per_pool)
-    prop_thread: threading.Thread | None = None
-    if include_properties:
-        with HOST_LOCK:
-            prop_obj = property_pages(site, content_url_map=content_url_map)
-        prop_wait = [sp_thread] if (paired_pools and sp_thread is not None) else ([cat_thread] if (paired_pools and cat_thread is not None) else [])
-        prop_thread = launch("property-pages", prop_obj, prop_wait, has_excluded=True, max_threads=per_pool)
-    if include_families:
-        with HOST_LOCK:
-            fam_obj = family_pages(site, content_url_map=content_url_map)
-        fam_wait = [prop_thread] if (paired_pools and prop_thread is not None) else ([sp_thread] if (paired_pools and sp_thread is not None) else [])
-        launch("family-pages", fam_obj, fam_wait, has_excluded=True, max_threads=per_pool)
+    try:
+        if include_lean:
+            proofs = site.__dict__.get("_native_lean_proofs")
+            if proofs is None:
+                raise SiteError("the Lean modules' proofs were released before the native renderer had them")
+            for depth in range(1, 5):
+                site.lean_resolver("../" * depth)
+            _enqueue("lean-pages", lean_pages(site, proofs))
+        # (the pages prepared before are being rendered meanwhile, and their threads ask the host
+        # for docstrings and bodies: each group is prepared under the lock those questions wait for)
+        if include_catalogue:
+            with HOST_LOCK:
+                cat_obj = catalogue_pages(site)
+            _enqueue("catalogue-pages", cat_obj)
+        content_url_map: Any = None
+        if (
+            (include_theorems or include_spaces or include_properties or include_families)
+            and hasattr(_query, "ContentUrlMap")
+        ):
+            with HOST_LOCK:
+                content_url_map = _query.ContentUrlMap(_native_content_url(site))
+        if include_theorems:
+            with HOST_LOCK:
+                thm_obj = theorem_pages(site, content_url_map=content_url_map)
+            _enqueue("theorem-pages", thm_obj, has_excluded=True)
+        if include_spaces:
+            with HOST_LOCK:
+                sp_obj = space_pages(site, content_url_map=content_url_map)
+            _enqueue("space-pages", sp_obj, has_excluded=True)
+        if include_properties:
+            with HOST_LOCK:
+                prop_obj = property_pages(site, content_url_map=content_url_map)
+            _enqueue("property-pages", prop_obj, has_excluded=True)
+        if include_families:
+            with HOST_LOCK:
+                fam_obj = family_pages(site, content_url_map=content_url_map)
+            _enqueue("family-pages", fam_obj, has_excluded=True)
+    finally:
+        with queue_cond:
+            prep_done = True
+            queue_cond.notify_all()
 
     def finish() -> tuple[dict[str, PageScan | None], list[tuple[str, str]]]:
         for t in threads:

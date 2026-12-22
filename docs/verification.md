@@ -128,6 +128,23 @@ construction using the proved inputs. Each claimed bit must follow, including
 negative bits. Assumptions are local to their recipes. Missing witnesses remain
 visible, and a conditional witness never counts as an unconditional example.
 
+For [Artinian spaces on all 312 properties](../notes/artinian/README.md),
+`uv run python notes/artinian/decision.py` checks the named exclusions
+against the current theory and counts the cardinal cases with the row
+engine. The longer `uv run python notes/artinian/replay.py --proofs`
+checks finite refinements against the compiled library, constructs the
+examples and tests their complete profiles and cardinal requirements.
+The finite catalogue input and its archived revision are described in
+the [reproduction instructions](../notes/artinian/README.md#finite-inputs).
+
+For [partition topologies](../notes/partitions/README.md),
+`uv run python -m notes.partitions.classify --proofs` checks the construction
+interfaces and matches each infinite-block signature to a unique full
+assignment. The finite-block cases use the Artinian classification.
+The replay also checks the exclusions and their axiom contexts. It
+keeps assumptions involving measurable cardinals separate from the
+registry of consistency results relative to ZFC.
+
 Lean has no theorem asserting that these external computations are correct.
 They rely on the record interpretation, the Python rules and the counters. The
 study construction lemmas under `StudyCertificates/` take explicit mathematical

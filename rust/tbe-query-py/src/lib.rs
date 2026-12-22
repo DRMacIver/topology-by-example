@@ -1,6 +1,7 @@
 //! PyO3 Python bindings (`topology_by_example._query`) for `tbe-query-core`.
 
 mod cardinals;
+mod discover;
 mod grid;
 mod kbdata;
 mod kernels;
@@ -17,8 +18,8 @@ use pyo3::prelude::*;
 use tbe_query_core::{HypotheticalTransferSpec, QueryEngine, Recipe, SearchBudget};
 
 #[pyclass(name = "Engine", frozen)]
-struct PyEngine {
-    inner: QueryEngine,
+pub(crate) struct PyEngine {
+    pub(crate) inner: QueryEngine,
 }
 
 #[pymethods]
@@ -353,6 +354,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<theory::PyPresent>()?;
     m.add_class::<theory::PyRowResult>()?;
     m.add_class::<theory::PyQuietClauses>()?;
+    m.add_class::<theory::PyQuietTransferClauses>()?;
     m.add_function(wrap_pyfunction!(grid::row_cells, m)?)?;
     m.add_function(wrap_pyfunction!(grid::fact_closure, m)?)?;
     m.add_function(wrap_pyfunction!(grid::compute_facts, m)?)?;
@@ -373,8 +375,11 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kernels::read_yaml_dir, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::load_solutions_dir, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::parse_catalogue_json_bytes, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::build_catalogue_entries, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::parse_lean_def_bodies, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::parse_frontier_lean_defs, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::extract_catalogue_bodies, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::extract_catalogue_shapes, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::copy_tree, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::copy_files, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::arg_literals, m)?)?;
@@ -435,6 +440,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kernels::markdown_links, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::stat_fingerprint, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::tree_digests, m)?)?;
+    m.add_class::<kernels::PyReaderNames>()?;
     m.add_function(wrap_pyfunction!(kernels::reader_page_findings, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::check_pages_contain_terms, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::site_facts_listed, m)?)?;
@@ -472,6 +478,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<site_cells::PyCellMarkup>()?;
     m.add_class::<site_cells::PyExampleTable>()?;
     m.add_function(wrap_pyfunction!(site::extract_math, m)?)?;
+    m.add_function(wrap_pyfunction!(site::extract_real_formulas, m)?)?;
     m.add_function(wrap_pyfunction!(links::content_links, m)?)?;
     m.add_function(wrap_pyfunction!(links::content_citation_keys, m)?)?;
     m.add_function(wrap_pyfunction!(site::body_html, m)?)?;
@@ -480,5 +487,6 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kernels::blake3_hex, m)?)?;
     m.add("KB_VERSION", tbe_query_core::KB_VERSION)?;
     rows::register(m)?;
+    discover::register(m)?;
     Ok(())
 }

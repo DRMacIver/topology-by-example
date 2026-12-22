@@ -5,8 +5,9 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Arc;
 
 use pyo3::exceptions::{PyKeyError, PyValueError};
+use pyo3::ffi;
 use pyo3::prelude::*;
-use pyo3::types::{PyBytes, PyDict, PyString};
+use pyo3::types::{PyBool, PyBytes, PyDict, PyList, PyString, PyTuple};
 use rustc_hash::FxHashMap;
 use tbe_kernels::theory::{
     GroundRequest, Grounding, Implication, PresentRequest, Theory, Transfer, TransferClause,
@@ -283,12 +284,14 @@ impl PyTheoryTable {
         if established.len() != grounding.n_roles {
             return Err(PyValueError::new_err("one set of established conditions is needed per role"));
         }
-        let clauses = self
+        let (n, present) = self
             .inner
-            .present(&grounding.inner, &PresentRequest { axioms: &axioms, established: &established, base: base.as_deref() })
+            .present_fast(
+                &grounding.inner,
+                &PresentRequest { axioms: &axioms, established: &established, base: base.as_deref() },
+            )
             .map_err(|e| PyKeyError::new_err(format!("theorem {} has a status outside content.STATUSES", e.0)))?;
-        let present = grounding.inner.clause_set.present(&clauses);
-        Ok(PyPresent { n: clauses.len(), present, grounding: grounding.id })
+        Ok(PyPresent { n, present, grounding: grounding.id })
     }
 }
 
@@ -1606,6 +1609,368 @@ impl PyRowResult {
             Some(&keep),
         )
     }
+
+    /// Directly build the `Cell` list for `pids` from this `RowResult` and `given` asserted
+    /// derivations without constructing an intermediate Python `derivations` dict.
+    #[pyo3(signature = (cell, cell_fields, deriv_make, deriv_statuses, deriv_fields, space, pids, prop_indices, given, values, cases, only, member, facts, names, shared_empty=false))]
+    #[allow(clippy::too_many_arguments)]
+    fn row_cells<'py>(
+        &self,
+        py: Python<'py>,
+        cell: Bound<'py, PyAny>,
+        cell_fields: Vec<Bound<'py, PyString>>,
+        deriv_make: Bound<'py, PyAny>,
+        deriv_statuses: Vec<Bound<'py, PyAny>>,
+        deriv_fields: Option<DerivationFields<'py>>,
+        space: Bound<'py, PyAny>,
+        pids: Bound<'py, PyList>,
+        prop_indices: Vec<Option<usize>>,
+        given: Bound<'py, PyDict>,
+        values: Bound<'py, PyDict>,
+        cases: Bound<'py, PyDict>,
+        only: Bound<'py, PyAny>,
+        member: bool,
+        facts: bool,
+        names: (Bound<'py, PyAny>, Bound<'py, PyAny>, Bound<'py, PyAny>, Bound<'py, PyAny>),
+        shared_empty: bool,
+    ) -> PyResult<Bound<'py, PyList>> {
+        if cell_fields.len() != 11 {
+            return Err(PyValueError::new_err("a cell has eleven fields"));
+        }
+        if pids.len() != prop_indices.len() {
+            return Err(PyValueError::new_err("pids and prop_indices must have the same length"));
+        }
+        let cell_slots = Slots::of(&cell, &cell_fields);
+        let deriv_slots = deriv_fields.as_ref().and_then(|(fnames, _)| Slots::of(&deriv_make, fnames));
+        let deriv_blank = match &deriv_fields {
+            Some((fnames, rest)) if fnames.len() == 4 + rest.len() => {
+                Some(deriv_make.getattr(pyo3::intern!(py, "__new__"))?)
+            }
+            Some(_) => return Err(PyValueError::new_err("fields: four names and one for each other value")),
+            None => None,
+        };
+        let grounding = self.grounding.get();
+        let g = &grounding.inner;
+        let subjects: Vec<Bound<'py, PyAny>> = self.subjects.iter().map(|s| s.bind(py).clone()).collect();
+
+        // Map property index -> last index in `self.derived` (matching dict overwrite semantics).
+        let mut derived_at: Vec<u32> = vec![u32::MAX; g.n_props];
+        for (idx, &(prop, ..)) in self.derived.iter().enumerate() {
+            if let Some(slot) = derived_at.get_mut(prop as usize) {
+                *slot = idx as u32;
+            }
+        }
+
+        let (name_true, name_false, name_independent, name_unknown) = &names;
+        let (value_attr, status_attr, problem_attr) =
+            (pyo3::intern!(py, "value"), pyo3::intern!(py, "status"), pyo3::intern!(py, "problem"));
+        let none = py.None().into_bound(py);
+        let no_cases = PyTuple::empty(py).into_any();
+        let (yes, no) = (PyBool::new(py, true).to_owned().into_any(), PyBool::new(py, false).to_owned().into_any());
+        let shared_sources = if shared_empty { Some(PyDict::new(py).into_any()) } else { None };
+        let shared_flags = if shared_empty { Some(PyList::empty(py).into_any()) } else { None };
+        let any_given = !given.is_empty();
+        let any_values = !values.is_empty();
+        let any_only = only.len()? != 0;
+        let any_cases = !cases.is_empty();
+        let mut val_slots: Option<Option<Slots>> = None;
+        let mut given_deriv_slots: Option<Option<Slots>> = None;
+        let read_slot = |slots_opt: &mut Option<Option<Slots>>,
+                         obj: &Bound<'py, PyAny>,
+                         attr_names: &[Bound<'py, PyString>],
+                         idx: usize|
+         -> PyResult<Bound<'py, PyAny>> {
+            let slots = slots_opt.get_or_insert_with(|| {
+                let tp = unsafe { Bound::from_borrowed_ptr(py, ffi::Py_TYPE(obj.as_ptr()) as *mut ffi::PyObject) };
+                Slots::of_read(&tp, attr_names)
+            });
+            if let Some(s) = slots {
+                if s.matches_ptr(obj.as_ptr()) {
+                    let ptr = unsafe { s.read_ptr_unchecked(obj.as_ptr(), idx) };
+                    if !ptr.is_null() {
+                        return Ok(unsafe { Bound::from_borrowed_ptr(py, ptr) });
+                    }
+                }
+            }
+            obj.getattr(&attr_names[idx])
+        };
+        let val_attrs = [value_attr.clone(), status_attr.clone(), problem_attr.clone()];
+        let deriv_attrs = [value_attr.clone(), status_attr.clone()];
+        let make_cell = |parts: [&Bound<'py, PyAny>; 11]| -> PyResult<Bound<'py, PyAny>> {
+            match &cell_slots {
+                Some(slots) => slots.make(py, parts.into_iter()),
+                None => cell.call1(PyTuple::new(py, parts)?),
+            }
+        };
+        let flag = |x: bool| if x { &yes } else { &no };
+
+        let lit_cap = 2 * grounding.n_roles * g.n_props;
+        let mut literals: Vec<*mut ffi::PyObject> = vec![std::ptr::null_mut(); lit_cap];
+        let mut touched: Vec<usize> = Vec::with_capacity(self.derived.len().min(lit_cap));
+        let py_true = PyBool::new(py, true).as_ptr();
+        let py_false = PyBool::new(py, false).as_ptr();
+        let mut prem_ptrs: Vec<*mut ffi::PyObject> = Vec::with_capacity(16);
+
+        let build_result: PyResult<Vec<Bound<'py, PyAny>>> = (|| {
+            let mut groups: [Vec<Bound<'py, PyAny>>; 4] = Default::default();
+            let mut out: Vec<Bound<'py, PyAny>> = Vec::with_capacity(if facts { 0 } else { pids.len() });
+
+            for (pid, p_idx_opt) in pids.iter().zip(prop_indices.iter().copied()) {
+                let v = if any_values { values.get_item(&pid)? } else { None };
+                let (mut independent, mut recorded_unknown) = (false, false);
+                if let Some(v) = &v {
+                    let value = read_slot(&mut val_slots, v, &val_attrs, 0)?;
+                    independent = value.as_ptr() == name_independent.as_ptr() || value.eq(name_independent)?;
+                    recorded_unknown = !independent
+                        && (value.as_ptr() == name_unknown.as_ptr() || value.eq(name_unknown)?);
+                }
+
+                let di = p_idx_opt
+                    .and_then(|pi| derived_at.get(pi).copied())
+                    .filter(|&x| x != u32::MAX);
+                let given_d = if di.is_none() && any_given {
+                    given.get_item(&pid)?
+                } else {
+                    None
+                };
+                let has_d = di.is_some() || given_d.is_some();
+
+                let derived_cases = if v.is_none() && !has_d && any_cases {
+                    cases.get_item(&pid)?
+                } else {
+                    None
+                };
+                let derived_cases: Option<(Bound<'py, PyAny>, Bound<'py, PyAny>)> = match derived_cases {
+                    Some(x) => Some(x.extract()?),
+                    None => None,
+                };
+
+                if facts && !independent && !has_d && derived_cases.is_none() && !recorded_unknown {
+                    continue;
+                }
+
+                // Materialize Derivation only if present for this cell.
+                let (d_obj, d_truth, d_status): (Option<Bound<'py, PyAny>>, bool, Option<Bound<'py, PyAny>>) =
+                    if let Some(di) = di {
+                        let (prop, value, status, j) = self.derived[di as usize];
+                        let clause_lits = g.clause_lits(j as usize);
+                        prem_ptrs.clear();
+                        for (a, b, w) in clause_lits {
+                            if a == 0 && b == prop && w == value {
+                                continue;
+                            }
+                            let at = 2 * (a as usize * g.n_props + b as usize) + w as usize;
+                            let mut lit_ptr = literals[at];
+                            if lit_ptr.is_null() {
+                                unsafe {
+                                    let tptr = ffi::PyTuple_New(3);
+                                    if tptr.is_null() {
+                                        return Err(PyErr::fetch(py));
+                                    }
+                                    let subj_ptr = subjects[a as usize].as_ptr();
+                                    let prop_ptr = grounding.names.props[b as usize].as_ptr();
+                                    let bool_ptr = if !w { py_true } else { py_false };
+                                    ffi::Py_INCREF(subj_ptr);
+                                    ffi::Py_INCREF(prop_ptr);
+                                    ffi::Py_INCREF(bool_ptr);
+                                    ffi::PyTuple_SET_ITEM(tptr, 0, subj_ptr);
+                                    ffi::PyTuple_SET_ITEM(tptr, 1, prop_ptr);
+                                    ffi::PyTuple_SET_ITEM(tptr, 2, bool_ptr);
+                                    literals[at] = tptr;
+                                    touched.push(at);
+                                    lit_ptr = tptr;
+                                }
+                            }
+                            prem_ptrs.push(lit_ptr);
+                        }
+                        let premises_ptr = unsafe {
+                            let tptr = ffi::PyTuple_New(prem_ptrs.len() as ffi::Py_ssize_t);
+                            if tptr.is_null() {
+                                return Err(PyErr::fetch(py));
+                            }
+                            for (idx, &lp) in prem_ptrs.iter().enumerate() {
+                                ffi::Py_INCREF(lp);
+                                ffi::PyTuple_SET_ITEM(tptr, idx as ffi::Py_ssize_t, lp);
+                            }
+                            tptr
+                        };
+                        let premises: Bound<'py, PyAny> = unsafe { Bound::from_owned_ptr(py, premises_ptr) };
+                        let status_obj = deriv_statuses
+                            .get(status as usize)
+                            .ok_or_else(|| PyKeyError::new_err("a derivation uses a status outside content.STATUSES"))?;
+                        let tid = grounding.names.tids[g.clause_tid[j as usize] as usize].bind(py);
+                        let d = match (&deriv_blank, &deriv_fields) {
+                            (Some(new), Some((fnames, rest))) => {
+                                let val_bound = PyBool::new(py, value);
+                                let first: [&Bound<'py, PyAny>; 4] =
+                                    [val_bound.as_any(), status_obj, tid.as_any(), &premises];
+                                let fvals = first.into_iter().chain(rest.iter());
+                                match &deriv_slots {
+                                    Some(slots) => slots.make(py, fvals)?,
+                                    None => {
+                                        let d = new.call1((&deriv_make,))?;
+                                        for (name, x) in fnames.iter().zip(fvals) {
+                                            let ok = unsafe {
+                                                ffi::PyObject_GenericSetAttr(d.as_ptr(), name.as_ptr(), x.as_ptr())
+                                            };
+                                            if ok != 0 {
+                                                return Err(PyErr::fetch(py));
+                                            }
+                                        }
+                                        d
+                                    }
+                                }
+                            }
+                            _ => deriv_make.call1((value, status_obj, tid, &premises))?,
+                        };
+                        (Some(d), value, Some(status_obj.clone()))
+                    } else if let Some(gd) = given_d {
+                        let truth = read_slot(&mut given_deriv_slots, &gd, &deriv_attrs, 0)?.is_truthy()?;
+                        let st = read_slot(&mut given_deriv_slots, &gd, &deriv_attrs, 1)?;
+                        (Some(gd), truth, Some(st))
+                    } else {
+                        (None, false, None)
+                    };
+
+                let d_any = d_obj.as_ref().unwrap_or(&none);
+                let in_only = |pid: &Bound<'py, PyAny>| -> PyResult<bool> { Ok(any_only && only.contains(pid)?) };
+                let owned_sources;
+                let empty_sources = match &shared_sources {
+                    Some(s) => s,
+                    None => {
+                        owned_sources = PyDict::new(py).into_any();
+                        &owned_sources
+                    }
+                };
+                let owned_flags;
+                let empty_flags = match &shared_flags {
+                    Some(f) => f,
+                    None => {
+                        owned_flags = PyList::empty(py).into_any();
+                        &owned_flags
+                    }
+                };
+
+                if facts {
+                    let (group, made) = if independent {
+                        let status = read_slot(&mut val_slots, v.as_ref().unwrap(), &val_attrs, 1)?;
+                        (
+                            2,
+                            make_cell([
+                                &space,
+                                &pid,
+                                name_independent,
+                                &status,
+                                d_any,
+                                &no,
+                                empty_sources,
+                                empty_flags,
+                                &none,
+                                flag(member),
+                                &no_cases,
+                            ])?,
+                        )
+                    } else if let Some(d) = &d_obj {
+                        let st = d_status.as_ref().unwrap();
+                        (
+                            if d_truth { 0 } else { 1 },
+                            make_cell([
+                                &space,
+                                &pid,
+                                if d_truth { name_true } else { name_false },
+                                st,
+                                d,
+                                &no,
+                                empty_sources,
+                                empty_flags,
+                                &none,
+                                flag(in_only(&pid)?),
+                                &no_cases,
+                            ])?,
+                        )
+                    } else if let Some((derived, status)) = &derived_cases {
+                        (
+                            2,
+                            make_cell([
+                                &space,
+                                &pid,
+                                name_independent,
+                                status,
+                                &none,
+                                &no,
+                                empty_sources,
+                                empty_flags,
+                                &none,
+                                flag(member),
+                                derived,
+                            ])?,
+                        )
+                    } else {
+                        let problem = read_slot(&mut val_slots, v.as_ref().unwrap(), &val_attrs, 2)?;
+                        (
+                            3,
+                            make_cell([
+                                &space,
+                                &pid,
+                                name_unknown,
+                                &none,
+                                &none,
+                                &yes,
+                                empty_sources,
+                                empty_flags,
+                                &problem,
+                                &no,
+                                &no_cases,
+                            ])?,
+                        )
+                    };
+                    groups[group].push(made);
+                    continue;
+                }
+
+                let (value, status, known) = if independent {
+                    (name_independent, read_slot(&mut val_slots, v.as_ref().unwrap(), &val_attrs, 1)?, true)
+                } else if let Some((_, status)) = &derived_cases {
+                    (name_independent, status.clone(), true)
+                } else if d_obj.is_some() {
+                    (if d_truth { name_true } else { name_false }, d_status.unwrap(), true)
+                } else {
+                    (name_unknown, none.clone(), false)
+                };
+                let problem = if recorded_unknown {
+                    read_slot(&mut val_slots, v.as_ref().unwrap(), &val_attrs, 2)?
+                } else {
+                    none.clone()
+                };
+                let witness_only = member && known && (d_obj.is_none() || in_only(&pid)?);
+                let cases_any = derived_cases.as_ref().map_or(&no_cases, |x| &x.0);
+                out.push(make_cell([
+                    &space,
+                    &pid,
+                    value,
+                    &status,
+                    d_any,
+                    flag(recorded_unknown),
+                    empty_sources,
+                    empty_flags,
+                    &problem,
+                    flag(witness_only),
+                    cases_any,
+                ])?);
+            }
+            if facts {
+                out = groups.into_iter().flatten().collect();
+            }
+            Ok(out)
+        })();
+
+        for at in touched {
+            unsafe {
+                ffi::Py_DECREF(literals[at]);
+            }
+        }
+        PyList::new(py, build_result?)
+    }
 }
 
 impl PyRowResult {
@@ -1718,6 +2083,32 @@ impl Slots {
         }
     }
 
+    /// A new instance with its fields set from borrowed raw `PyObject*` pointers (`INCREF`d
+    /// directly into each slot). Caller must ensure `ptrs.len() == self.offsets.len()` and
+    /// every pointer is a valid non-null `PyObject*`.
+    pub(crate) unsafe fn make_borrowed<'py>(
+        &self,
+        py: Python<'py>,
+        ptrs: &[*mut pyo3::ffi::PyObject],
+    ) -> PyResult<Bound<'py, PyAny>> {
+        use pyo3::ffi;
+        debug_assert_eq!(ptrs.len(), self.offsets.len());
+        unsafe {
+            let d = (*self.class).tp_alloc.unwrap()(self.class, 0);
+            if d.is_null() {
+                return Err(PyErr::fetch(py));
+            }
+            let d = Bound::from_owned_ptr(py, d);
+            for (&offset, &p) in self.offsets.iter().zip(ptrs.iter()) {
+                let slot = (d.as_ptr() as *mut u8).offset(offset) as *mut *mut ffi::PyObject;
+                debug_assert!((*slot).is_null());
+                ffi::Py_INCREF(p);
+                *slot = p;
+            }
+            Ok(d)
+        }
+    }
+
     /// The slots of the fields `names` of `class` for reading only, if every one is a
     /// `Py_T_OBJECT_EX` member descriptor of this class and the class uses default attribute lookup.
     pub(crate) fn of_read(class: &Bound<'_, PyAny>, names: &[Bound<'_, PyString>]) -> Option<Self> {
@@ -1821,5 +2212,72 @@ impl PyQuietClauses {
 
     fn __bool__(&self) -> bool {
         self.starts.len() > 1
+    }
+}
+
+/// Pre-compiled flat transfer clause list for `_plain_branch`: each literal is `(role_idx, prop_idx, value)`,
+/// where `role_idx == 0` is `result`, `1..=k` is `arg1..argk`, and `u8::MAX` is an unknown role.
+#[pyclass(name = "QuietTransferClauses", module = "topology_by_example._query", frozen)]
+pub struct PyQuietTransferClauses {
+    starts: Vec<u32>,
+    lits: Vec<(u8, u32, bool)>,
+}
+
+#[pymethods]
+impl PyQuietTransferClauses {
+    #[new]
+    fn new(clauses: Vec<Vec<(u8, usize, bool)>>) -> Self {
+        let mut starts = Vec::with_capacity(clauses.len() + 1);
+        let mut lits = Vec::new();
+        starts.push(0);
+        for cl in clauses {
+            for (r, p, v) in cl {
+                lits.push((r, p as u32, v));
+            }
+            starts.push(lits.len() as u32);
+        }
+        PyQuietTransferClauses { starts, lits }
+    }
+
+    fn __bool__(&self) -> bool {
+        self.starts.len() > 1
+    }
+
+    /// Return True iff every transfer clause is satisfied or has at least two distinct undecided
+    /// `(subject_id, prop_idx, value)` literals across `rows` (indexed by `role_idx`).
+    fn is_quiet(&self, rows: Vec<PyRef<'_, PyRowResult>>, subj_ids: Vec<u32>) -> bool {
+        let n_rows = rows.len();
+        if subj_ids.len() != n_rows {
+            return false;
+        }
+        for w in self.starts.windows(2) {
+            let mut first_open: Option<(u32, u32, bool)> = None;
+            let mut sat = false;
+            for &(role, p, v) in &self.lits[w[0] as usize..w[1] as usize] {
+                let r_idx = role as usize;
+                if r_idx >= n_rows {
+                    return false;
+                }
+                let tv = rows[r_idx].truth_at(p as usize);
+                if tv < 0 {
+                    let item = (subj_ids[r_idx], p, v);
+                    if let Some(first) = first_open {
+                        if first != item {
+                            sat = true;
+                            break;
+                        }
+                    } else {
+                        first_open = Some(item);
+                    }
+                } else if tv == v as i8 {
+                    sat = true;
+                    break;
+                }
+            }
+            if !sat {
+                return false;
+            }
+        }
+        true
     }
 }

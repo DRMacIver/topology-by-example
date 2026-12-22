@@ -258,7 +258,7 @@ def _check_skipped_branches(content):
                 assert _row_values(branch) == b_vals, (sid, literal)
 
 
-def _check_native_kernels(content, digest, *, allow_fork=True):
+def _check_native_kernels(content, digest):
     from topology_by_example import sparse_studies
 
     if sparse_studies._NATIVE_PROJECTOR is None or sparse_studies._NATIVE_JSON is None:
@@ -269,7 +269,7 @@ def _check_native_kernels(content, digest, *, allow_fork=True):
         mp.setattr(sparse_studies, "_NATIVE_PROJECTOR", None)
         mp.setattr(sparse_studies, "_NATIVE_JSON", None)
         n_workers = min(4, os.process_cpu_count() or 1)
-        if allow_fork and n_workers > 1 and len(studies) >= n_workers and hasattr(os, "fork") and not os.environ.get("PYTEST_XDIST_WORKER"):
+        if n_workers > 1 and len(studies) >= n_workers and hasattr(os, "fork") and not os.environ.get("PYTEST_XDIST_WORKER"):
             theory = sparse_studies.candidate_theory(content)
             children = []
             for k in range(n_workers):
@@ -277,6 +277,8 @@ def _check_native_kernels(content, digest, *, allow_fork=True):
                 r_fd, w_fd = os.pipe()
                 pid = os.fork()
                 if pid == 0:
+                    import gc
+                    gc.disable()
                     os.close(r_fd)
                     try:
                         for s in chunk:
@@ -353,6 +355,25 @@ class _BgContentChecks:
         self._collect_for(None)
 
 
+def _check_native_kernels_part(content, digest, *, parity: int, check_digest: bool) -> None:
+    from topology_by_example import sparse_studies
+
+    if sparse_studies._NATIVE_PROJECTOR is None or sparse_studies._NATIVE_JSON is None:
+        pytest.skip("the extension is not built")
+    studies = [s for s in content.slices.values() if s.sparse is not None]
+    assert studies and all(s.sparse.manifest["input_sha256"] == digest for s in studies)
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(sparse_studies, "_NATIVE_PROJECTOR", None)
+        mp.setattr(sparse_studies, "_NATIVE_JSON", None)
+        if check_digest:
+            assert sparse_studies.input_digest(content) == digest
+        theory = sparse_studies.candidate_theory(content)
+        for s in studies[parity::2]:
+            assert sparse_studies.enumerate_candidates(
+                content, s.properties, ambient=s.ambient, theory=theory
+            ) == s.sparse.manifest["candidate_patterns"], s.id
+
+
 @pytest.fixture(scope="module")
 def _bg_content_checks(request, content, refs, digest):
     if (
@@ -367,27 +388,39 @@ def _bg_content_checks(request, content, refs, digest):
     import json as _json
     import traceback as _tb
     from topology_by_example import sparse_studies
+    from topology_by_example.content import _theory_table, prefetch_space_rows
+
+    # Warm ZFC space rows and TheoryTable once before forking so `cells` (main thread),
+    # `content_valid`, `skipped_branches`, and `families_and_members` share them COW.
+    prefetch_space_rows(content, content.spaces)
+    _theory_table(content, True)
 
     has_native = sparse_studies._NATIVE_PROJECTOR is not None and sparse_studies._NATIVE_JSON is not None
     # Keep `cells` and `test_slice_check` on the main thread so `real_content._rows` stays warm.
-    # Run the other independent read-only checks concurrently across 3 forked workers.
+    # Balance the independent read-only checks evenly across 3 forked workers (~0.62s each instead
+    # of a 0.91s straggler that would contend with `_parallel_slice_checks`).
     buckets = [
         [
             ("content_valid", lambda: _check_content_valid(content, refs)),
-            ("pibase_theory", lambda: _check_pibase_theory(content, refs)),
             ("references_render", lambda: _check_references_render(content)),
         ],
         [
             ("skipped_branches", lambda: _check_skipped_branches(content)),
-            ("families_and_members", lambda: _check_families_and_members(content)),
-            ("dispersion_profiles", lambda: _check_dispersion_profiles(content)),
-        ],
-        [
             *(
-                [("native_kernels", lambda: _check_native_kernels(content, digest, allow_fork=False))]
+                [("native_kernels_0", lambda: _check_native_kernels_part(content, digest, parity=0, check_digest=False))]
                 if has_native
                 else []
             ),
+            ("families_and_members", lambda: _check_families_and_members(content)),
+        ],
+        [
+            *(
+                [("native_kernels_1", lambda: _check_native_kernels_part(content, digest, parity=1, check_digest=True))]
+                if has_native
+                else []
+            ),
+            ("pibase_theory", lambda: _check_pibase_theory(content, refs)),
+            ("dispersion_profiles", lambda: _check_dispersion_profiles(content)),
             ("catalogue_inputs", lambda: _check_catalogue_inputs(content)),
         ],
     ]
@@ -399,6 +432,8 @@ def _bg_content_checks(request, content, refs, digest):
         r_fd, w_fd = os.pipe()
         pid = os.fork()
         if pid == 0:
+            import gc
+            gc.disable()
             os.close(r_fd)
             out = {}
             for name, fn in bucket:
@@ -458,25 +493,49 @@ def test_grid_complete(cells):
     assert problems == [], "\n".join(problems)
 
 
-def _run_slice_check_one(content, digest, theory, slice_id: str) -> None:
+def _run_slice_check_one(
+    content,
+    digest,
+    theory,
+    slice_id: str,
+    *,
+    check_enum: bool = True,
+    prefetched: dict | None = None,
+    base_catalogue=None,
+) -> None:
     s = content.slices[slice_id]
-    rep = check_slice(content, s, digest=digest)
+    sol_cat = None
+    if s.sparse is not None and base_catalogue is not None:
+        from topology_by_example.sparse_studies import solution_catalogue
+
+        sol_cat = solution_catalogue(content, s.sparse.witnesses.values(), base_catalogue=base_catalogue)
+    rep = check_slice(content, s, digest=digest, prefetched=prefetched, catalogue=sol_cat)
     assert rep.problems == [], "\n".join(rep.problems)
     if s.sparse is not None:
-        from topology_by_example.sparse_studies import enumerate_candidates
-        # Independently of the cached manifest, compare the complete SAT projection
-        # with the table whose signed recipes check_slice just replayed.
-        assert enumerate_candidates(content, s.properties, ambient=s.ambient, theory=theory) \
-            == s.sparse.manifest["candidate_patterns"]
+        if check_enum:
+            from topology_by_example.sparse_studies import enumerate_candidates
+            # Independently of the cached manifest, compare the complete SAT projection
+            # with the table whose signed recipes check_slice just replayed.
+            assert enumerate_candidates(content, s.properties, ambient=s.ambient, theory=theory) \
+                == s.sparse.manifest["candidate_patterns"]
         assert set(rep.results) == set(s.sparse.candidates)
     else:
         assert len(rep.results) == 2 ** len(s.properties)
 
 
+def _check_differences_pinned(content, refs, cells) -> None:
+    computed = []
+    for s in content.slices.values():
+        computed += pibase_crosscheck(content, s, refs)
+    computed += source_differences(content, cells)
+    problems = compare_pinned(computed, load_pinned())
+    assert problems == [], "\n".join(problems)
+
+
 @pytest.fixture(scope="module")
-def _parallel_slice_checks(request, content, digest, real_candidate_theory, cells):
-    """Check all selected slices concurrently across 4 forked workers after `cells` warms
-    `real_content._rows` on the main process (copy-on-write for all workers)."""
+def _parallel_slice_checks(request, content, refs, digest, real_candidate_theory, cells):
+    """Check all selected slices (and `test_differences_pinned` when selected) concurrently
+    across 4 forked workers after `cells` warms `real_content._rows` on the main process."""
     selected = [
         item.callspec.params["slice_id"]
         for item in request.session.items
@@ -484,6 +543,7 @@ def _parallel_slice_checks(request, content, digest, real_candidate_theory, cell
         and hasattr(item, "callspec")
         and "slice_id" in item.callspec.params
     ]
+    include_diffs = any(item.originalname == "test_differences_pinned" for item in request.session.items)
     n_workers = min(4, os.process_cpu_count() or 1)
     if (
         len(selected) < 4
@@ -493,26 +553,91 @@ def _parallel_slice_checks(request, content, digest, real_candidate_theory, cell
     ):
         return None
     import json as _json
+    import threading
     import traceback as _tb
-    from topology_by_example.reconstruction import catalogue_targets
+    from topology_by_example import content as _cmod
+    from topology_by_example import sparse_studies
+    from topology_by_example.catalogue_recipes import solution_ids
+    from topology_by_example.content import _theory_table
+    from topology_by_example.reconstruction import catalogue_rows
 
-    # Warm catalogue_targets once before forking so all 4 workers inherit it copy-on-write
-    # instead of re-reading 8,000+ solution files and Lean defs 4 times in parallel.
-    catalogue_targets(content)
+    # Warm shared caches/projectors and run ONE shared multi-threaded Rust batch for both
+    # sparse SAT enumerations and sparse recipe derivations (sharing subexpressions across all
+    # sparse studies and avoiding 4x4=16-thread contention inside forked workers).
+    _theory_table(content, True)
+    laws = sparse_studies.laws_of(content, digest)
+    sparse_studies._laws_projector(laws, len(content.properties))
+    cand_proj = sparse_studies.candidate_projector(real_candidate_theory)
 
-    # LPT-balance slices heaviest-first (sparse candidate count or dense cube size).
-    def _weight(sid: str) -> int:
+    sparse_selected = [content.slices[sid] for sid in selected if content.slices[sid].sparse is not None]
+    enum_results: dict[str, tuple[bool, str]] = {}
+
+    def _run_batch_enums() -> None:
+        try:
+            got = sparse_studies.enumerate_candidates_batch(
+                content, sparse_selected, theory=real_candidate_theory, projector=cand_proj
+            )
+            for st in sparse_selected:
+                if got[st.id] == st.sparse.manifest["candidate_patterns"]:
+                    enum_results[st.id] = (True, "")
+                else:
+                    enum_results[st.id] = (False, f"AssertionError: {st.id}: candidate_patterns mismatch")
+        except BaseException:
+            tb = _tb.format_exc()
+            for st in sparse_selected:
+                enum_results.setdefault(st.id, (False, tb))
+
+    base_cat_box: list = [None]
+    cat_err_box: list = [None]
+
+    def _run_base_cat() -> None:
+        try:
+            base_cat_box[0] = catalogue_rows(content)
+        except BaseException as exc:
+            cat_err_box[0] = exc
+
+    enum_t = threading.Thread(target=_run_batch_enums, name="slice-enums") if sparse_selected else None
+    cat_t = threading.Thread(target=_run_base_cat, name="slice-cat") if sparse_selected else None
+    if enum_t is not None:
+        enum_t.start()
+    if cat_t is not None:
+        cat_t.start()
+    try:
+        all_recipes: list[tuple[str, tuple[str, ...]]] = []
+        for st in sparse_selected:
+            for w in st.sparse.witnesses.values():
+                if not solution_ids(w["recipe"]):
+                    all_recipes.append((w["recipe"], ()))
+            for entry in st.sparse.conditional_recipes:
+                all_recipes.append((entry.recipe, entry.axioms))
+        shared_checked = sparse_studies.prefetch_recipes(content, all_recipes) if all_recipes else None
+    finally:
+        if enum_t is not None:
+            enum_t.join()
+        if cat_t is not None:
+            cat_t.join()
+    if cat_err_box[0] is not None:
+        raise cat_err_box[0]
+    base_cat = base_cat_box[0]
+
+    # Build weighted work items for slice checks and differences_pinned.
+    items: list[tuple[int, str, str]] = []
+    for sid in selected:
         sl = content.slices[sid]
         if sl.sparse is not None:
-            return len(sl.sparse.candidates) * 4 + len(sl.properties) * 10
-        return 1 << min(len(sl.properties), 16)
+            w = len(sl.sparse.candidates) * 4 + len(sl.properties) * 10
+            items.append((w, "slice", sid))
+        else:
+            items.append((1 << min(len(sl.properties), 16), "slice", sid))
+    if include_diffs:
+        items.append((4000, "diffs", "__differences_pinned__"))
 
-    bins: list[list[str]] = [[] for _ in range(n_workers)]
+    bins: list[list[tuple[str, str]]] = [[] for _ in range(n_workers)]
     loads = [0] * n_workers
-    for sid in sorted(selected, key=_weight, reverse=True):
+    for weight, kind, sid in sorted(items, key=lambda x: x[0], reverse=True):
         j = min(range(n_workers), key=loads.__getitem__)
-        bins[j].append(sid)
-        loads[j] += _weight(sid)
+        bins[j].append((kind, sid))
+        loads[j] += weight
 
     children = []
     for bucket in bins:
@@ -521,20 +646,35 @@ def _parallel_slice_checks(request, content, digest, real_candidate_theory, cell
         r_fd, w_fd = os.pipe()
         pid = os.fork()
         if pid == 0:
+            import gc
+            gc.disable()
             os.close(r_fd)
+            _cmod.ROW_THREADS = 1
             out = {}
-            for sid in bucket:
+            for kind, sid in bucket:
+                key = f"{kind}:{sid}"
                 try:
-                    _run_slice_check_one(content, digest, real_candidate_theory, sid)
-                    out[sid] = [True, ""]
+                    if kind == "diffs":
+                        _check_differences_pinned(content, refs, cells)
+                    else:
+                        _run_slice_check_one(
+                            content,
+                            digest,
+                            real_candidate_theory,
+                            sid,
+                            check_enum=content.slices[sid].sparse is None,
+                            prefetched=shared_checked,
+                            base_catalogue=base_cat,
+                        )
+                    out[key] = [True, ""]
                 except BaseException:
-                    out[sid] = [False, _tb.format_exc()]
+                    out[key] = [False, _tb.format_exc()]
             payload = _json.dumps(out).encode("utf-8")
             exit_child(w_fd, payload)
         os.close(w_fd)
         children.append((pid, r_fd, bucket))
 
-    results: dict[str, tuple[bool, str]] = {}
+    raw_results: dict[str, tuple[bool, str]] = {}
     for pid, r_fd, bucket in children:
         parts = []
         while data := os.read(r_fd, 65536):
@@ -545,10 +685,23 @@ def _parallel_slice_checks(request, content, digest, real_candidate_theory, cell
         try:
             res = _json.loads(raw)
             for k, v in res.items():
-                results[k] = (v[0], v[1])
+                raw_results[k] = (v[0], v[1])
         except Exception:
-            for sid in bucket:
-                results[sid] = (False, raw or f"worker exited with status {status}")
+            for kind, sid in bucket:
+                raw_results[f"{kind}:{sid}"] = (False, raw or f"worker exited with status {status}")
+
+    results: dict[str, tuple[bool, str]] = {}
+    for sid in selected:
+        ok1, err1 = raw_results.get(f"slice:{sid}", (False, "missing slice result"))
+        if content.slices[sid].sparse is not None:
+            ok2, err2 = enum_results.get(sid, (False, "missing enum result"))
+            results[sid] = (ok1 and ok2, "\n".join(e for e in (err1, err2) if e))
+        else:
+            results[sid] = (ok1, err1)
+    if include_diffs:
+        results["__differences_pinned__"] = raw_results.get(
+            "diffs:__differences_pinned__", (False, "missing differences result")
+        )
     return results
 
 
@@ -565,13 +718,13 @@ def test_slice_check(content, digest, real_candidate_theory, _parallel_slice_che
     _run_slice_check_one(content, digest, real_candidate_theory, slice_id)
 
 
-def test_differences_pinned(content, refs, cells):
-    computed = []
-    for s in content.slices.values():
-        computed += pibase_crosscheck(content, s, refs)
-    computed += source_differences(content, cells)
-    problems = compare_pinned(computed, load_pinned())
-    assert problems == [], "\n".join(problems)
+def test_differences_pinned(content, refs, cells, _parallel_slice_checks):
+    if _parallel_slice_checks is not None and "__differences_pinned__" in _parallel_slice_checks:
+        ok, err = _parallel_slice_checks["__differences_pinned__"]
+        if not ok:
+            raise AssertionError(err)
+        return
+    _check_differences_pinned(content, refs, cells)
 
 
 def test_pointwise_functions_on_named_domains(content):
@@ -670,6 +823,7 @@ def test_skipped_branches_decide_nothing_new(content, _bg_content_checks):
 def test_native_kernels_of_the_loader_agree_with_their_references(content, digest, _bg_content_checks):
     """The candidates of every sparse study and the digest of the mathematical records, by the
     Rust kernels (as the content was loaded) and by the SAT solver and ``json``."""
-    if _assert_bg(_bg_content_checks, "native_kernels"):
+    if _assert_bg(_bg_content_checks, "native_kernels_0"):
+        assert _assert_bg(_bg_content_checks, "native_kernels_1")
         return
     _check_native_kernels(content, digest)

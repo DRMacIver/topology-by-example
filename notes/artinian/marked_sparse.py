@@ -8,7 +8,7 @@ from topology_by_example.profile_dag import OperatorEngine, decode_profile
 import chains
 from marked import KQ, guard, solve_quotients
 from marked_infinite import BY_SIG, SIZES
-from marked_layers import no_clopen
+from marked_layers import connected_factor, no_clopen
 
 PAGES = {
     "sparse-marked-indiscrete-fibres": "realize_sparse",
@@ -18,7 +18,7 @@ PAGES = {
 }
 
 
-def unchanged_bases(c, th, decisions, required, extra):
+def unchanged_bases(c, th, decisions, required, extra, *, control=None):
     """Take actual witnesses with the same absolute size as the target."""
     n = th.nvars
     with OperatorEngine(c, th, only={KQ}) as engine:
@@ -33,7 +33,9 @@ def unchanged_bases(c, th, decisions, required, extra):
     for key, (hyp, w) in sorted(decisions.items()):
         if key & include != include or key & forbid:
             continue
-        sig = key & mask
+        # A product description may certify control or rule out clopen singletons.
+        # Neither assertion can be transferred to a different witness by a projection.
+        sig = key & mask, connected_factor(w), control(w) if control else None
         if sig in seen:
             continue
         r = decode_profile(key, th.all_props)

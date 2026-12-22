@@ -234,24 +234,23 @@ pub fn learn_chars<'a>(
     table: &std::sync::RwLock<leanhl::CharTable>,
     texts: impl IntoIterator<Item = &'a str>,
 ) -> PyResult<()> {
-    let mut missing: Vec<char> = Vec::new();
-    {
+    // Both locks are waited for without the GIL: a thread that renders may hold the table while it
+    // waits for the GIL (to ask Python for a block that the fast highlighter hands back).
+    let texts: Vec<&str> = texts.into_iter().filter(|s| !s.is_ascii()).collect();
+    let missing: Vec<char> = py.detach(|| {
         let t = table.read().unwrap();
-        for s in texts {
-            if s.is_ascii() {
-                continue;
-            }
-            for c in s.chars() {
-                if !c.is_ascii() && !t.0.contains_key(&c) && !missing.contains(&c) {
-                    missing.push(c);
-                }
+        let mut missing = Vec::new();
+        for c in texts.iter().flat_map(|s| s.chars()) {
+            if !c.is_ascii() && !t.0.contains_key(&c) && !missing.contains(&c) {
+                missing.push(c);
             }
         }
-    }
+        missing
+    });
     if missing.is_empty() {
         return Ok(());
     }
-    let mut t = table.write().unwrap();
+    let mut learnt: Vec<(char, u8)> = Vec::with_capacity(missing.len());
     for c in missing {
         let s = pyo3::types::PyString::new(py, &c.to_string());
         let ask = |m: &str| -> PyResult<bool> { s.call_method0(m)?.extract() };
@@ -272,8 +271,9 @@ pub fn learn_chars<'a>(
         if cont.call_method0("isidentifier")?.extract::<bool>()? {
             f |= leanhl::ID_CONTINUE;
         }
-        t.0.insert(c, f);
+        learnt.push((c, f));
     }
+    py.detach(|| table.write().unwrap().0.extend(learnt));
     Ok(())
 }
 
@@ -448,18 +448,53 @@ pub fn tree_digests(
     .map_err(PyValueError::new_err)
 }
 
+/// Pre-compiled name set for `reader_page_findings`, reusable across forked workers without
+/// re-transferring or rehashing ~100k Lean identifier names per chunk.
+#[pyclass(name = "ReaderNames", module = "topology_by_example._query", frozen)]
+pub struct PyReaderNames {
+    inner: tbe_kernels::readertext::PreparedNames,
+}
+
+#[pymethods]
+impl PyReaderNames {
+    #[new]
+    fn new(py: Python<'_>, names: Vec<String>) -> Self {
+        let inner = py.detach(|| {
+            let set: rustc_hash::FxHashSet<String> = names.into_iter().collect();
+            tbe_kernels::readertext::PreparedNames::new(set)
+        });
+        Self { inner }
+    }
+
+    /// :func:`reader_page_findings` of these files with the names given.
+    #[pyo3(signature = (paths, threads=0))]
+    #[allow(clippy::type_complexity)]
+    fn findings_of_files(
+        &self,
+        py: Python<'_>,
+        paths: Vec<String>,
+        threads: usize,
+    ) -> PyResult<Vec<Option<(bool, Option<String>, Vec<String>)>>> {
+        py.detach(|| tbe_kernels::readertext::findings_of_files_prepared(&paths, &self.inner, threads))
+            .map(|v| v.into_iter().map(|f| f.map(|f| (f.code, f.rule, f.names))).collect())
+            .map_err(PyValueError::new_err)
+    }
+}
+
 /// What each built page (a file) shows of Lean in the visible text of its main content, read in
 /// parallel: ``(has a <code> element, the text around a library namespace or Lean-only symbol or
 /// None, the words that are among names)``, or None for a page without the main element.
 #[pyfunction]
+#[pyo3(signature = (paths, names, threads=0))]
 #[allow(clippy::type_complexity)]
 pub fn reader_page_findings(
     py: Python<'_>,
     paths: Vec<String>,
     names: Vec<String>,
+    threads: usize,
 ) -> PyResult<Vec<Option<(bool, Option<String>, Vec<String>)>>> {
     let names: rustc_hash::FxHashSet<String> = names.into_iter().collect();
-    py.detach(|| tbe_kernels::readertext::findings_of_files(&paths, &names))
+    py.detach(|| tbe_kernels::readertext::findings_of_files_with_threads(&paths, &names, threads))
         .map(|v| v.into_iter().map(|f| f.map(|f| (f.code, f.rule, f.names))).collect())
         .map_err(PyValueError::new_err)
 }
@@ -467,11 +502,13 @@ pub fn reader_page_findings(
 /// Read files in parallel and return `(index, missing_terms)` for any file that does not
 /// directly contain all of its required substrings as raw UTF-8 bytes.
 #[pyfunction]
+#[pyo3(signature = (items, threads=0))]
 pub fn check_pages_contain_terms(
     py: Python<'_>,
     items: Vec<(String, Vec<String>)>,
+    threads: usize,
 ) -> PyResult<Vec<(usize, Vec<String>)>> {
-    py.detach(|| tbe_kernels::readertext::check_pages_contain_terms(&items))
+    py.detach(|| tbe_kernels::readertext::check_pages_contain_terms_with_threads(&items, threads))
         .map_err(PyValueError::new_err)
 }
 
@@ -2059,6 +2096,8 @@ pub struct PyLeanLibrary {
     pub(crate) decl_index: rustc_hash::FxHashMap<String, (usize, usize)>,
     /// `(subject_kind, subject_key, mod_idx, anchor)` for content-check modules.
     check_anchors: Vec<(String, String, usize, String)>,
+    /// Unique non-ASCII characters across all parsed modules (for pre-learning `CharTable`).
+    pub(crate) non_ascii_chars: String,
 }
 
 fn parsed_decl_to_py(
@@ -2202,12 +2241,48 @@ impl PyLeanLibrary {
         }
     }
 
+    fn lookup_anchors_dict(
+        &self,
+        py: Python<'_>,
+        names: Vec<String>,
+        module_pages: Vec<Py<pyo3::types::PyString>>,
+    ) -> PyResult<Py<pyo3::types::PyDict>> {
+        let out = pyo3::types::PyDict::new(py);
+        for name in names {
+            if let Some(&(mod_idx, item_idx)) = self.decl_index.get(&name) {
+                if let tbe_kernels::leanparse::ParsedItem::Decl(d) =
+                    &self.modules[mod_idx].items[item_idx]
+                {
+                    let page = module_pages[mod_idx].bind(py);
+                    let pair = (page, d.anchor.as_str());
+                    out.set_item(&name, pair)?;
+                }
+            }
+        }
+        Ok(out.unbind())
+    }
+
     fn decl_count(&self) -> usize {
         self.decl_index.len()
     }
 
     fn decl_names(&self) -> Vec<&str> {
         self.decl_index.keys().map(String::as_str).collect()
+    }
+
+    /// Unique final dot-separated segments of every declaration name in this library, as a Python
+    /// `frozenset[str]`, for O(1) rejection of unresolved local identifiers in `Site.lean_resolver`.
+    fn decl_tails<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, pyo3::types::PyFrozenSet>> {
+        let mut tails: rustc_hash::FxHashSet<&str> = rustc_hash::FxHashSet::default();
+        tails.reserve(self.decl_index.len() / 2 + 16);
+        for name in self.decl_index.keys() {
+            let tail = match name.rsplit_once('.') {
+                Some((_, t)) => t,
+                None => name.as_str(),
+            };
+            tails.insert(tail);
+        }
+        pyo3::types::PyFrozenSet::new(py, tails)
     }
 
     fn non_tbe_decl_names(&self) -> Vec<&str> {
@@ -2322,14 +2397,18 @@ pub fn parse_lean_library(
             endpoints,
         })
         .collect();
-    let (arc, decl_index, check_anchors) = py
+    let (arc, decl_index, check_anchors, non_ascii_chars) = py
         .detach(|| -> Result<_, String> {
             let parsed = tbe_kernels::leanparse::parse_files_parallel(&rust_jobs)?;
             let mut decl_index: rustc_hash::FxHashMap<String, (usize, usize)> =
                 rustc_hash::FxHashMap::default();
             decl_index.reserve(parsed.len() * 24);
             let mut check_anchors: Vec<(String, String, usize, String)> = Vec::new();
+            let mut seen_non_ascii: rustc_hash::FxHashSet<char> = rustc_hash::FxHashSet::default();
             for (mod_idx, m) in parsed.iter().enumerate() {
+                for &c in &m.non_ascii_chars {
+                    seen_non_ascii.insert(c);
+                }
                 let is_cc = m.name == "TopologyByExample.Generated.ContentCheck"
                     || m.name.starts_with("TopologyByExample.Generated.ContentCheck.");
                 for (item_idx, it) in m.items.iter().enumerate() {
@@ -2350,7 +2429,10 @@ pub fn parse_lean_library(
                     }
                 }
             }
-            Ok((std::sync::Arc::new(parsed), decl_index, check_anchors))
+            let mut chars_vec: Vec<char> = seen_non_ascii.into_iter().collect();
+            chars_vec.sort_unstable();
+            let non_ascii_chars: String = chars_vec.into_iter().collect();
+            Ok((std::sync::Arc::new(parsed), decl_index, check_anchors, non_ascii_chars))
         })
         .map_err(PyValueError::new_err)?;
     let mut out = Vec::with_capacity(arc.len());
@@ -2377,6 +2459,7 @@ pub fn parse_lean_library(
             modules: arc,
             decl_index,
             check_anchors,
+            non_ascii_chars,
         },
     )?;
     Ok((lib, out))
@@ -2397,7 +2480,7 @@ pub fn load_lean_library(
     let certs = certificates.unwrap_or_default();
     let lean_dir_path = std::path::PathBuf::from(lean_dir);
     let repo_root_path = std::path::PathBuf::from(repo_root);
-    let (arc, decl_index, check_anchors, file_paths, has_compact) = py
+    let (arc, decl_index, check_anchors, non_ascii_chars, file_paths, has_compact) = py
         .detach(|| -> Result<_, String> {
             let jobs = tbe_kernels::leanparse::discover_library_jobs(
                 &lean_dir_path,
@@ -2413,7 +2496,11 @@ pub fn load_lean_library(
                 rustc_hash::FxHashMap::default();
             decl_index.reserve(parsed.len() * 24);
             let mut check_anchors: Vec<(String, String, usize, String)> = Vec::new();
+            let mut seen_non_ascii: rustc_hash::FxHashSet<char> = rustc_hash::FxHashSet::default();
             for (mod_idx, m) in parsed.iter().enumerate() {
+                for &c in &m.non_ascii_chars {
+                    seen_non_ascii.insert(c);
+                }
                 let is_cc = m.name == "TopologyByExample.Generated.ContentCheck"
                     || m.name.starts_with("TopologyByExample.Generated.ContentCheck.");
                 for (item_idx, it) in m.items.iter().enumerate() {
@@ -2434,10 +2521,14 @@ pub fn load_lean_library(
                     }
                 }
             }
+            let mut chars_vec: Vec<char> = seen_non_ascii.into_iter().collect();
+            chars_vec.sort_unstable();
+            let non_ascii_chars: String = chars_vec.into_iter().collect();
             Ok((
                 std::sync::Arc::new(parsed),
                 decl_index,
                 check_anchors,
+                non_ascii_chars,
                 file_paths,
                 has_compact,
             ))
@@ -2467,6 +2558,7 @@ pub fn load_lean_library(
             modules: arc,
             decl_index,
             check_anchors,
+            non_ascii_chars,
         },
     )?;
     Ok((lib, out, file_paths, has_compact))
@@ -3574,11 +3666,13 @@ pub fn site_facts_listed(py: Python<'_>, paths: Vec<String>) -> PyResult<Vec<Vec
 
 /// Parallel extraction of reference-section items and proof-refs section counts from built HTML pages.
 #[pyfunction]
+#[pyo3(signature = (jobs, threads=0))]
 pub fn site_references_inspect(
     py: Python<'_>,
     jobs: Vec<(String, Vec<String>)>,
+    threads: usize,
 ) -> PyResult<Vec<(Option<Vec<String>>, Vec<Option<usize>>)>> {
-    py.detach(|| tbe_kernels::readertext::references_of_files(&jobs))
+    py.detach(|| tbe_kernels::readertext::references_of_files_with_threads(&jobs, threads))
         .map_err(PyValueError::new_err)
 }
 
@@ -4784,6 +4878,99 @@ impl PySatSolver {
         })
     }
 
+    /// Parallel batch evaluation of `finite_sums.sum_laws` for `(a, b, z)` variable triples
+    /// under `guard` assumptions. Returns `Some(true)` (AND), `Some(false)` (OR), or `None` per triple.
+    fn sum_laws_batch(
+        &mut self,
+        py: Python<'_>,
+        guard: Vec<i32>,
+        triples: Vec<(i32, i32, i32)>,
+    ) -> Vec<Option<bool>> {
+        let guard_lits: Vec<_> = guard.into_iter().map(dimacs_to_lit).collect();
+        let inner = &mut self.inner;
+        let eval_one = |solver: &mut tbe_query_core::sat::SatSolver,
+                        g: &[tbe_query_core::sat::Lit],
+                        a: i32,
+                        b: i32,
+                        z: i32|
+         -> Option<bool> {
+            let mut buf = Vec::with_capacity(g.len() + 3);
+            let mut possible = |extra: &[i32]| -> bool {
+                buf.clear();
+                buf.extend_from_slice(g);
+                for &x in extra {
+                    buf.push(dimacs_to_lit(x));
+                }
+                matches!(solver.solve(&buf), tbe_query_core::sat::SolveResult::Sat)
+            };
+            if !(possible(&[z]) && possible(&[-z])) {
+                return None;
+            }
+            for d in [1i32, -1i32] {
+                if !possible(&[d * a, d * b, -d * z])
+                    && !possible(&[-d * a, d * z])
+                    && !possible(&[-d * b, d * z])
+                {
+                    return Some(d == 1);
+                }
+            }
+            None
+        };
+        py.detach(|| {
+            let n = triples.len();
+            let threads = if n < 8 {
+                1
+            } else {
+                std::thread::available_parallelism()
+                    .map_or(1, |k| k.get())
+                    .min(4)
+                    .min(n / 4)
+                    .max(1)
+            };
+            if threads <= 1 {
+                return triples
+                    .iter()
+                    .map(|&(a, b, z)| eval_one(inner, &guard_lits, a, b, z))
+                    .collect();
+            }
+            let base: &tbe_query_core::sat::SatSolver = inner;
+            let g_ref = &guard_lits;
+            let t_ref = &triples;
+            let next_idx = std::sync::atomic::AtomicUsize::new(0);
+            let parts: Vec<Vec<(usize, Option<bool>)>> = std::thread::scope(|s| {
+                let next_ref = &next_idx;
+                let handles: Vec<_> = (0..threads)
+                    .map(|_| {
+                        s.spawn(move || {
+                            let mut local = base.clone();
+                            let mut local_out: Vec<(usize, Option<bool>)> = Vec::new();
+                            loop {
+                                let i = next_ref.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                                if i >= n {
+                                    break;
+                                }
+                                let (a, b, z) = t_ref[i];
+                                local_out.push((i, eval_one(&mut local, g_ref, a, b, z)));
+                            }
+                            local_out
+                        })
+                    })
+                    .collect();
+                handles
+                    .into_iter()
+                    .map(|h| h.join().expect("sum_laws batch worker does not panic"))
+                    .collect()
+            });
+            let mut out = vec![None; n];
+            for part in parts {
+                for (i, v) in part {
+                    out[i] = v;
+                }
+            }
+            out
+        })
+    }
+
     /// Enumerate all satisfying projected bitmasks over `target_vars` (at most 64 1-based DIMACS
     /// variable ids), up to optional `limit`. Returns `(profiles, truncated)`.
     #[pyo3(signature = (target_vars, limit=None))]
@@ -5450,6 +5637,87 @@ pub fn parse_lean_def_bodies(
     .map_err(pyo3::exceptions::PyOSError::new_err)
 }
 
+fn parse_frontier_lean_defs_text(src: &str) -> Vec<(String, String)> {
+    let mut out = Vec::new();
+    let lines: Vec<&str> = src.lines().collect();
+    let n = lines.len();
+    let mut i = 0usize;
+    while i < n {
+        let line = lines[i];
+        if !line.starts_with("def ") {
+            i += 1;
+            continue;
+        }
+        let rest = line[3..].trim_start();
+        let bytes = rest.as_bytes();
+        if bytes.is_empty() || !(bytes[0].is_ascii_alphabetic() || bytes[0] == b'_') {
+            i += 1;
+            continue;
+        }
+        let mut name_end = 1usize;
+        while name_end < bytes.len()
+            && (bytes[name_end].is_ascii_alphanumeric() || bytes[name_end] == b'_' || bytes[name_end] == b'\'')
+        {
+            name_end += 1;
+        }
+        let name = &rest[..name_end];
+        let after_name = rest[name_end..].trim_start();
+        let Some(after_colon) = after_name.strip_prefix(':') else {
+            i += 1;
+            continue;
+        };
+        let after_colon = after_colon.trim_start();
+        let Some(after_prop) = after_colon.strip_prefix("Prop") else {
+            i += 1;
+            continue;
+        };
+        if after_prop.as_bytes().first().is_some_and(|c| c.is_ascii_alphanumeric() || *c == b'_') {
+            i += 1;
+            continue;
+        }
+        let after_prop = after_prop.trim_start();
+        let Some(first_body) = after_prop.strip_prefix(":=") else {
+            i += 1;
+            continue;
+        };
+        let mut body = String::from(first_body);
+        let mut j = i + 1;
+        while j < n {
+            let s = lines[j];
+            if s.starts_with("/--")
+                || s.starts_with("/-!")
+                || s.starts_with("def ")
+                || s.starts_with("end ")
+                || s.starts_with("theorem ")
+                || s.starts_with("abbrev ")
+            {
+                break;
+            }
+            body.push('\n');
+            body.push_str(s);
+            j += 1;
+        }
+        out.push((name.to_owned(), body.trim().to_owned()));
+        i = j;
+    }
+    out
+}
+
+/// Parallel extractor matching `expand_open_problems._parse_frontier_lean_defs`.
+#[pyfunction]
+pub fn parse_frontier_lean_defs(
+    py: Python<'_>,
+    paths: Vec<String>,
+) -> PyResult<Vec<Vec<(String, String)>>> {
+    py.detach(|| {
+        tbe_kernels::par::try_map_indexed(&paths, 0, 2, |p| -> Result<Vec<(String, String)>, String> {
+            let text = std::fs::read_to_string(p).map_err(|e| format!("{p}: {e}"))?;
+            Ok(parse_frontier_lean_defs_text(&text))
+        })
+    })
+    .map_err(pyo3::exceptions::PyOSError::new_err)
+}
+
 /// Parallel extractor for `query_kb._catalogue_bodies`: given `repo_root` and a list of
 /// `(rel_path, [(qid, lean_line), ...])`, reads each file in parallel and returns `(qid, body)`
 /// pairs matching Python's `:=` slice and whitespace compaction.
@@ -5460,59 +5728,441 @@ pub fn extract_catalogue_bodies(
     file_jobs: Vec<(String, Vec<(String, usize)>)>,
 ) -> PyResult<Vec<(String, String)>> {
     let root = std::path::PathBuf::from(repo_root);
-    let chunks = py.detach(|| {
-        tbe_kernels::par::map_indexed(&file_jobs, 0, 2, |(rel, items)| {
-            let path = root.join(rel);
-            let Ok(text) = std::fs::read_to_string(&path) else {
-                return Vec::new();
-            };
-            let lines: Vec<&str> = text.lines().collect();
-            if lines.is_empty() {
-                return Vec::new();
-            }
-            let mut out = Vec::with_capacity(items.len());
-            let mut joined = String::with_capacity(512);
-            for (qid, lean_line) in items {
-                let ln = lean_line.saturating_sub(1);
-                let end = lines.len().min(ln + 25);
-                joined.clear();
-                for (k, &line) in lines[ln..end].iter().enumerate() {
-                    if k > 0
-                        && (line.starts_with("def ")
-                            || line.starts_with("theorem ")
-                            || line.starts_with("/--")
-                            || line.starts_with("end ")
-                            || line.starts_with("section ")
-                            || line.starts_with("noncomputable def "))
-                    {
-                        break;
-                    }
-                    if k > 0 {
-                        joined.push('\n');
-                    }
-                    joined.push_str(line);
-                }
-                if let Some(pos) = joined.find(":=") {
-                    let tail = &joined[pos + 2..];
-                    let mut compacted = String::with_capacity(tail.len());
-                    for tok in tail.split_whitespace() {
-                        if !compacted.is_empty() {
-                            compacted.push(' ');
-                        }
-                        compacted.push_str(tok);
-                    }
-                    out.push((qid.clone(), compacted));
-                }
-            }
-            out
-        })
-    });
-    let total: usize = chunks.iter().map(Vec::len).sum();
-    let mut flat = Vec::with_capacity(total);
-    for c in chunks {
-        flat.extend(c);
+    py.detach(|| tbe_kernels::catshape::extract_catalogue_bodies_par(&root, &file_jobs))
+        .map_err(PyValueError::new_err)
+}
+
+/// Fast Rust builder for `open_problems._build_catalogue_fast`: constructs all `OpenProblemEntry`
+/// slot instances directly via `Slots::make_borrowed`, populates presized `problems`, `by_id`,
+/// `index_by_id`, `by_slug`, `by_domain`, and `domain_labels`, and collects `half_entries` and
+/// `follow_up_entries` in a single pass. Returns `None` if slot introspection fails so Python can
+/// fall back cleanly.
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+pub fn build_catalogue_entries<'py>(
+    py: Python<'py>,
+    entry_cls: Bound<'py, PyAny>,
+    entry_fields: Vec<Bound<'py, pyo3::types::PyString>>,
+    raw_tuples: Bound<'py, pyo3::types::PyList>,
+    own_state: Bound<'py, pyo3::types::PyDict>,
+    awards_by_id: Bound<'py, pyo3::types::PyDict>,
+    legacy: Bound<'py, pyo3::types::PyDict>,
+    merged_info: Bound<'py, pyo3::types::PyDict>,
+) -> PyResult<Option<Py<PyAny>>> {
+    use pyo3::ffi;
+    use pyo3::types::{PyBool, PyDict, PyList, PyString, PyTuple};
+
+    if entry_fields.len() != 36 {
+        return Ok(None);
     }
-    Ok(flat)
+    let Some(slots) = crate::theory::Slots::of(&entry_cls, &entry_fields) else {
+        return Ok(None);
+    };
+
+    let n = raw_tuples.len();
+    let problems_ptr = unsafe { ffi::PyTuple_New(n as ffi::Py_ssize_t) };
+    if problems_ptr.is_null() {
+        return Err(PyErr::fetch(py));
+    }
+    let problems: Bound<'py, PyTuple> =
+        unsafe { Bound::from_owned_ptr(py, problems_ptr).cast_into_unchecked() };
+    let by_id = PyDict::new(py);
+    let index_by_id = PyDict::new(py);
+    let by_slug = PyDict::new(py);
+    let domain_labels = PyDict::new(py);
+    let domain_lists = PyDict::new(py);
+    let half_entries = PyList::empty(py);
+    let follow_up_entries = PyList::empty(py);
+
+    let py_open = PyString::intern(py, "open");
+    let py_empty = PyString::intern(py, "");
+    let py_empty_tup = PyTuple::empty(py);
+    let py_false = PyBool::new(py, false);
+    let py_none = py.None();
+
+    let raw_list_ptr = raw_tuples.as_ptr();
+    let own_state_ptr = own_state.as_ptr();
+    let awards_ptr = awards_by_id.as_ptr();
+    let legacy_ptr = legacy.as_ptr();
+    let merged_ptr = merged_info.as_ptr();
+    let by_id_ptr = by_id.as_ptr();
+    let idx_by_id_ptr = index_by_id.as_ptr();
+    let by_slug_ptr = by_slug.as_ptr();
+    let dom_labels_ptr = domain_labels.as_ptr();
+    let dom_lists_ptr = domain_lists.as_ptr();
+    let half_ptr = half_entries.as_ptr();
+    let fu_ptr = follow_up_entries.as_ptr();
+
+    for i in 0..n {
+        unsafe {
+            let raw_item = ffi::PyList_GET_ITEM(raw_list_ptr, i as ffi::Py_ssize_t);
+            if ffi::PyTuple_Check(raw_item) == 0 || ffi::PyTuple_GET_SIZE(raw_item) != 28 {
+                return Ok(None);
+            }
+            let pid = ffi::PyTuple_GET_ITEM(raw_item, 0);
+            let slug = ffi::PyTuple_GET_ITEM(raw_item, 2);
+            let dom = ffi::PyTuple_GET_ITEM(raw_item, 4);
+            let dom_label = ffi::PyTuple_GET_ITEM(raw_item, 5);
+            let lit = ffi::PyTuple_GET_ITEM(raw_item, 22);
+            let fu = ffi::PyTuple_GET_ITEM(raw_item, 23);
+
+            if ffi::PyDict_SetItem(dom_labels_ptr, dom, dom_label) < 0 {
+                return Err(PyErr::fetch(py));
+            }
+
+            let state_raw = ffi::PyDict_GetItemWithError(own_state_ptr, pid);
+            let state_p = if !state_raw.is_null() {
+                state_raw
+            } else {
+                if !ffi::PyErr_Occurred().is_null() {
+                    return Err(PyErr::fetch(py));
+                }
+                py_open.as_ptr()
+            };
+
+            let aw_raw = ffi::PyDict_GetItemWithError(awards_ptr, pid);
+            let owned_aw: Option<Bound<'py, PyAny>>;
+            let aw_p = if !aw_raw.is_null() {
+                if ffi::PyTuple_Check(aw_raw) != 0 {
+                    owned_aw = None;
+                    aw_raw
+                } else if ffi::PyList_Check(aw_raw) != 0 {
+                    let tp = ffi::PyList_AsTuple(aw_raw);
+                    if tp.is_null() {
+                        return Err(PyErr::fetch(py));
+                    }
+                    let b = Bound::from_owned_ptr(py, tp);
+                    let p = b.as_ptr();
+                    owned_aw = Some(b);
+                    p
+                } else {
+                    let tp = ffi::PySequence_Tuple(aw_raw);
+                    if tp.is_null() {
+                        return Err(PyErr::fetch(py));
+                    }
+                    let b = Bound::from_owned_ptr(py, tp);
+                    let p = b.as_ptr();
+                    owned_aw = Some(b);
+                    p
+                }
+            } else {
+                if !ffi::PyErr_Occurred().is_null() {
+                    return Err(PyErr::fetch(py));
+                }
+                owned_aw = None;
+                py_empty_tup.as_ptr()
+            };
+
+            let leg_raw = ffi::PyDict_GetItemWithError(legacy_ptr, pid);
+            let leg_p = if !leg_raw.is_null() {
+                leg_raw
+            } else {
+                if !ffi::PyErr_Occurred().is_null() {
+                    return Err(PyErr::fetch(py));
+                }
+                py_none.as_ptr()
+            };
+
+            let m_raw = ffi::PyDict_GetItemWithError(merged_ptr, pid);
+            let (m_into, m_surv, m_neg, m_sstate, m_ssides) = if !m_raw.is_null() {
+                if ffi::PyTuple_Check(m_raw) == 0 || ffi::PyTuple_GET_SIZE(m_raw) != 5 {
+                    return Ok(None);
+                }
+                (
+                    ffi::PyTuple_GET_ITEM(m_raw, 0),
+                    ffi::PyTuple_GET_ITEM(m_raw, 1),
+                    ffi::PyTuple_GET_ITEM(m_raw, 2),
+                    ffi::PyTuple_GET_ITEM(m_raw, 3),
+                    ffi::PyTuple_GET_ITEM(m_raw, 4),
+                )
+            } else {
+                if !ffi::PyErr_Occurred().is_null() {
+                    return Err(PyErr::fetch(py));
+                }
+                (
+                    py_empty.as_ptr(),
+                    py_empty.as_ptr(),
+                    py_false.as_ptr(),
+                    py_empty.as_ptr(),
+                    py_empty_tup.as_ptr(),
+                )
+            };
+
+            let ptrs: [*mut ffi::PyObject; 36] = [
+                pid,
+                ffi::PyTuple_GET_ITEM(raw_item, 1),
+                slug,
+                ffi::PyTuple_GET_ITEM(raw_item, 3),
+                dom,
+                dom_label,
+                ffi::PyTuple_GET_ITEM(raw_item, 6),
+                ffi::PyTuple_GET_ITEM(raw_item, 7),
+                ffi::PyTuple_GET_ITEM(raw_item, 8),
+                ffi::PyTuple_GET_ITEM(raw_item, 9),
+                ffi::PyTuple_GET_ITEM(raw_item, 10),
+                ffi::PyTuple_GET_ITEM(raw_item, 11),
+                ffi::PyTuple_GET_ITEM(raw_item, 12),
+                ffi::PyTuple_GET_ITEM(raw_item, 13),
+                ffi::PyTuple_GET_ITEM(raw_item, 14),
+                ffi::PyTuple_GET_ITEM(raw_item, 15),
+                ffi::PyTuple_GET_ITEM(raw_item, 16),
+                ffi::PyTuple_GET_ITEM(raw_item, 17),
+                ffi::PyTuple_GET_ITEM(raw_item, 18),
+                ffi::PyTuple_GET_ITEM(raw_item, 19),
+                ffi::PyTuple_GET_ITEM(raw_item, 20),
+                ffi::PyTuple_GET_ITEM(raw_item, 21),
+                fu,
+                lit,
+                aw_p,
+                ffi::PyTuple_GET_ITEM(raw_item, 24),
+                ffi::PyTuple_GET_ITEM(raw_item, 25),
+                ffi::PyTuple_GET_ITEM(raw_item, 26),
+                leg_p,
+                state_p,
+                ffi::PyTuple_GET_ITEM(raw_item, 27),
+                m_into,
+                m_surv,
+                m_neg,
+                m_sstate,
+                m_ssides,
+            ];
+
+            let entry = slots.make_borrowed(py, &ptrs)?;
+            drop(owned_aw);
+            let entry_ptr = entry.as_ptr();
+
+            if ffi::PyDict_SetItem(by_id_ptr, pid, entry_ptr) < 0 {
+                return Err(PyErr::fetch(py));
+            }
+            let py_idx = ffi::PyLong_FromSsize_t(i as ffi::Py_ssize_t);
+            if py_idx.is_null() {
+                return Err(PyErr::fetch(py));
+            }
+            let rc_idx = ffi::PyDict_SetItem(idx_by_id_ptr, pid, py_idx);
+            ffi::Py_DECREF(py_idx);
+            if rc_idx < 0 {
+                return Err(PyErr::fetch(py));
+            }
+            if ffi::PyDict_SetItem(by_slug_ptr, slug, entry_ptr) < 0 {
+                return Err(PyErr::fetch(py));
+            }
+
+            let bkt = ffi::PyDict_GetItemWithError(dom_lists_ptr, dom);
+            if !bkt.is_null() {
+                if ffi::PyList_Append(bkt, entry_ptr) < 0 {
+                    return Err(PyErr::fetch(py));
+                }
+            } else {
+                if !ffi::PyErr_Occurred().is_null() {
+                    return Err(PyErr::fetch(py));
+                }
+                let nl = ffi::PyList_New(1);
+                if nl.is_null() {
+                    return Err(PyErr::fetch(py));
+                }
+                ffi::Py_INCREF(entry_ptr);
+                ffi::PyList_SET_ITEM(nl, 0, entry_ptr);
+                let rc = ffi::PyDict_SetItem(dom_lists_ptr, dom, nl);
+                ffi::Py_DECREF(nl);
+                if rc < 0 {
+                    return Err(PyErr::fetch(py));
+                }
+            }
+
+            if ffi::PyUnicode_Check(state_p) != 0
+                && ffi::PyUnicode_CompareWithASCIIString(state_p, c"half".as_ptr()) == 0
+                && ffi::PyList_Append(half_ptr, entry_ptr) < 0
+            {
+                return Err(PyErr::fetch(py));
+            }
+            if ffi::PyObject_IsTrue(fu) > 0 && ffi::PyList_Append(fu_ptr, entry_ptr) < 0 {
+                return Err(PyErr::fetch(py));
+            }
+
+            // Steal `entry` ownership into `problems` tuple.
+            ffi::PyTuple_SET_ITEM(problems_ptr, i as ffi::Py_ssize_t, entry.into_ptr());
+        }
+    }
+
+    let by_domain = PyDict::new(py);
+    for (dom, lst) in domain_lists.iter() {
+        let tup_ptr = unsafe { pyo3::ffi::PyList_AsTuple(lst.as_ptr()) };
+        if tup_ptr.is_null() {
+            return Err(PyErr::fetch(py));
+        }
+        let tup = unsafe { Bound::from_owned_ptr(py, tup_ptr) };
+        by_domain.set_item(dom, tup)?;
+    }
+
+    let out = (
+        problems,
+        by_id,
+        index_by_id,
+        by_slug,
+        by_domain,
+        domain_labels,
+        half_entries,
+        follow_up_entries,
+    )
+        .into_pyobject(py)?
+        .into_any()
+        .unbind();
+    Ok(Some(out))
+}
+
+/// Parallel extractor for `query_kb._catalogue_shapes`: reads each Lean file in parallel,
+/// parses `exists`, `forall`, and `cell` statement shapes directly in Rust, and returns
+/// `(qid, kind, ...)` tuples sorted by `qid`.
+#[pyfunction]
+pub fn extract_catalogue_shapes<'py>(
+    py: Python<'py>,
+    repo_root: String,
+    file_jobs: Vec<(String, Vec<(String, usize)>)>,
+) -> PyResult<Bound<'py, pyo3::types::PyList>> {
+    use pyo3::ffi;
+    use pyo3::types::{PyBool, PyList, PyString};
+    use tbe_kernels::catshape::CatShape;
+
+    let root = std::path::PathBuf::from(repo_root);
+    let parsed = py
+        .detach(|| tbe_kernels::catshape::extract_catalogue_shapes_par(&root, &file_jobs))
+        .map_err(PyValueError::new_err)?;
+
+    let s_exists = PyString::intern(py, "exists");
+    let s_forall = PyString::intern(py, "forall");
+    let s_cell = PyString::intern(py, "cell");
+    let py_true = PyBool::new(py, true);
+    let py_false = PyBool::new(py, false);
+    let py_none = py.None();
+    let mut atom_intern: rustc_hash::FxHashMap<String, Py<PyString>> =
+        rustc_hash::FxHashMap::with_capacity_and_hasher(2048, Default::default());
+
+    let intern_str = |py: Python<'py>,
+                      map: &mut rustc_hash::FxHashMap<String, Py<PyString>>,
+                      s: &str|
+     -> Py<PyString> {
+        if let Some(hit) = map.get(s) {
+            return hit.clone_ref(py);
+        }
+        let ps = PyString::new(py, s).unbind();
+        if map.len() < 8192 {
+            map.insert(s.to_owned(), ps.clone_ref(py));
+        }
+        ps
+    };
+
+    let build_atoms = |py: Python<'py>,
+                       map: &mut rustc_hash::FxHashMap<String, Py<PyString>>,
+                       atoms: &[(String, Option<String>)]|
+     -> PyResult<*mut ffi::PyObject> {
+        unsafe {
+            let lptr = ffi::PyList_New(atoms.len() as ffi::Py_ssize_t);
+            if lptr.is_null() {
+                return Err(PyErr::fetch(py));
+            }
+            for (ai, (sx, inner)) in atoms.iter().enumerate() {
+                let tptr = ffi::PyTuple_New(2);
+                if tptr.is_null() {
+                    ffi::Py_DECREF(lptr);
+                    return Err(PyErr::fetch(py));
+                }
+                let p_sx = intern_str(py, map, sx).into_ptr();
+                let p_in = match inner {
+                    Some(s) => intern_str(py, map, s).into_ptr(),
+                    None => {
+                        ffi::Py_INCREF(py_none.as_ptr());
+                        py_none.as_ptr()
+                    }
+                };
+                ffi::PyTuple_SET_ITEM(tptr, 0, p_sx);
+                ffi::PyTuple_SET_ITEM(tptr, 1, p_in);
+                ffi::PyList_SET_ITEM(lptr, ai as ffi::Py_ssize_t, tptr);
+            }
+            Ok(lptr)
+        }
+    };
+
+    let out_ptr = unsafe { ffi::PyList_New(parsed.len() as ffi::Py_ssize_t) };
+    if out_ptr.is_null() {
+        return Err(PyErr::fetch(py));
+    }
+    let out: Bound<'py, PyList> = unsafe { Bound::from_owned_ptr(py, out_ptr).cast_into_unchecked() };
+
+    for (i, (qid, shape)) in parsed.iter().enumerate() {
+        let p_qid = PyString::new(py, qid).into_ptr();
+        unsafe {
+            let tup = match shape {
+                CatShape::Exists(atoms) => {
+                    let a_ptr = match build_atoms(py, &mut atom_intern, atoms) {
+                        Ok(p) => p,
+                        Err(e) => {
+                            ffi::Py_DECREF(p_qid);
+                            return Err(e);
+                        }
+                    };
+                    let t = ffi::PyTuple_New(3);
+                    if t.is_null() {
+                        ffi::Py_DECREF(p_qid);
+                        ffi::Py_DECREF(a_ptr);
+                        return Err(PyErr::fetch(py));
+                    }
+                    ffi::PyTuple_SET_ITEM(t, 0, p_qid);
+                    ffi::Py_INCREF(s_exists.as_ptr());
+                    ffi::PyTuple_SET_ITEM(t, 1, s_exists.as_ptr());
+                    ffi::PyTuple_SET_ITEM(t, 2, a_ptr);
+                    t
+                }
+                CatShape::Forall(hyps, concs) => {
+                    let h_ptr = match build_atoms(py, &mut atom_intern, hyps) {
+                        Ok(p) => p,
+                        Err(e) => {
+                            ffi::Py_DECREF(p_qid);
+                            return Err(e);
+                        }
+                    };
+                    let c_ptr = match build_atoms(py, &mut atom_intern, concs) {
+                        Ok(p) => p,
+                        Err(e) => {
+                            ffi::Py_DECREF(p_qid);
+                            ffi::Py_DECREF(h_ptr);
+                            return Err(e);
+                        }
+                    };
+                    let t = ffi::PyTuple_New(4);
+                    if t.is_null() {
+                        ffi::Py_DECREF(p_qid);
+                        ffi::Py_DECREF(h_ptr);
+                        ffi::Py_DECREF(c_ptr);
+                        return Err(PyErr::fetch(py));
+                    }
+                    ffi::PyTuple_SET_ITEM(t, 0, p_qid);
+                    ffi::Py_INCREF(s_forall.as_ptr());
+                    ffi::PyTuple_SET_ITEM(t, 1, s_forall.as_ptr());
+                    ffi::PyTuple_SET_ITEM(t, 2, h_ptr);
+                    ffi::PyTuple_SET_ITEM(t, 3, c_ptr);
+                    t
+                }
+                CatShape::Cell { negated, head, space } => {
+                    let t = ffi::PyTuple_New(5);
+                    if t.is_null() {
+                        ffi::Py_DECREF(p_qid);
+                        return Err(PyErr::fetch(py));
+                    }
+                    ffi::PyTuple_SET_ITEM(t, 0, p_qid);
+                    ffi::Py_INCREF(s_cell.as_ptr());
+                    ffi::PyTuple_SET_ITEM(t, 1, s_cell.as_ptr());
+                    let b_ptr = if *negated { py_true.as_ptr() } else { py_false.as_ptr() };
+                    ffi::Py_INCREF(b_ptr);
+                    ffi::PyTuple_SET_ITEM(t, 2, b_ptr);
+                    ffi::PyTuple_SET_ITEM(t, 3, intern_str(py, &mut atom_intern, head).into_ptr());
+                    ffi::PyTuple_SET_ITEM(t, 4, intern_str(py, &mut atom_intern, space).into_ptr());
+                    t
+                }
+            };
+            ffi::PyList_SET_ITEM(out_ptr, i as ffi::Py_ssize_t, tup);
+        }
+    }
+    Ok(out)
 }
 
 /// Fast SIMD BLAKE3 hex digest of raw bytes (used by `site.lean_pages.Module.raw_bytes`).

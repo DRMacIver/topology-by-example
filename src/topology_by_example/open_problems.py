@@ -35,6 +35,21 @@ except ImportError:
     _READ_YAML_DIR = None
     _NATIVE_STAT_FP = None
 
+try:
+    from ._query import build_catalogue_entries as _BUILD_CATALOGUE_ENTRIES
+except ImportError:
+    _BUILD_CATALOGUE_ENTRIES = None
+
+_OPEN_PROBLEM_ENTRY_FIELDS: list[str] = [
+    "id", "rank", "slug", "title", "domain", "domain_label", "wave", "provenance",
+    "logical_type", "importance_score", "tier", "statement_prose", "standing_assumptions",
+    "origin_authors", "source_id", "locator", "axioms_or_forcing_note", "status_notes",
+    "lean_name", "lean_module", "lean_file", "lean_line", "follow_up_to", "literature_search",
+    "awards", "difficulty", "difficulty_reason", "bounty_override", "legacy_points", "state",
+    "model_question", "merged_into", "survivor", "merge_negated", "survivor_state",
+    "survivor_sides",
+]
+
 DEFAULT_CATALOGUE_PATH = REPO_ROOT / "notes" / "open-problems-survey" / "catalogue.json"
 DEFAULT_SOLUTIONS_PATH = REPO_ROOT / "data" / "open-problems" / "solutions"
 DEFAULT_SOURCES_INDEX = REPO_ROOT / "data" / "sources" / "index.yaml"
@@ -1027,6 +1042,7 @@ def load_solutions(path: Path | None) -> list[SolutionRecord]:
                     fast_entries = None
             if fast_entries is not None:
                 out = []
+                seen.clear()  # (a file read before may be gone)
                 for name, mtime_ns, size, digest, closes, cached, recs_tuples, fallback, raw_text in fast_entries:
                     seen[name] = (mtime_ns, size, closes)
                     if cached:
@@ -1069,6 +1085,7 @@ def load_solutions(path: Path | None) -> list[SolutionRecord]:
             entries = None
         if entries is not None:
             out = []
+            seen.clear()
             for name, mtime_ns, size, digest, closes, cached, parsed, raw_text in entries:
                 seen[name] = (mtime_ns, size, closes)
                 if cached:
@@ -1097,6 +1114,7 @@ def load_solutions(path: Path | None) -> list[SolutionRecord]:
     with os.scandir(path) as entries:
         names = sorted(e.name for e in entries
                        if os.path.splitext(e.name)[1] in (".yaml", ".yml") and e.is_file())
+    seen.clear()
     for name in names:
         with open(os.path.join(directory, name), encoding="utf-8") as handle:
             text = handle.read()
@@ -1448,6 +1466,16 @@ def read_catalogue_target_stubs_fast(catalogue_path: Path = DEFAULT_CATALOGUE_PA
     ]
 
 
+def read_catalogue_dedup_fast(catalogue_path: Path = DEFAULT_CATALOGUE_PATH) -> list[tuple[str, str, str]] | None:
+    """Fast path for ``expand_open_problems.ExistingOpenProblemsIndex`` returning
+    ``(lean_name, lean_module, status_notes)`` per problem without Python ``json.loads``."""
+    got = _get_parsed_catalogue_fast(catalogue_path)
+    if got is None:
+        return None
+    raw_tuples = got[0][5]
+    return [(t[18], t[19], t[17]) for t in raw_tuples]
+
+
 def _build_catalogue_fast(
     fast: tuple[Any, ...],
     solutions_list: list[SolutionRecord],
@@ -1525,6 +1553,78 @@ def _build_catalogue_fast(
     awards_get = awards_by_id.get
     legacy_get = legacy.get
     ope = OpenProblemEntry
+
+    native_built = None
+    if _BUILD_CATALOGUE_ENTRIES is not None:
+        merged_info = {
+            pid: (
+                edges[pid][0],
+                survivor,
+                parity,
+                own_state_get(survivor, "open"),
+                tuple(_flip(a.side, parity) for a in awards_get(survivor, ()) if not a.is_equivalence),
+            )
+            for pid, (survivor, parity) in survivors.items()
+            if own_state_get(pid) == "merged"
+        }
+        native_built = _BUILD_CATALOGUE_ENTRIES(
+            ope,
+            _OPEN_PROBLEM_ENTRY_FIELDS,
+            raw_tuples,
+            own_state,
+            awards_by_id,
+            legacy,
+            merged_info,
+        )
+
+    if native_built is not None:
+        (
+            problems_tup,
+            by_id,
+            index_by_id,
+            by_slug,
+            by_domain,
+            domain_labels,
+            half_entries,
+            follow_up_entries,
+        ) = native_built
+        for entry in half_entries:
+            if entry.rating <= entry.paid:
+                errors.append(
+                    f"{entry.id}: half solved with {entry.paid} points already paid, but its current "
+                    f"rating is {entry.rating}; rate it above {entry.paid} so the remainder stays positive"
+                )
+        if errors:
+            raise ValueError("invalid open-problem awards:\n" + "\n".join(errors))
+        follow_up_buckets: dict[str, list[OpenProblemEntry]] = collections.defaultdict(list)
+        for entry in follow_up_entries:
+            if entry.follow_up_to == entry.id:
+                raise ValueError(f"problem {entry.id} cannot set follow_up_to to itself")
+            if entry.follow_up_to not in by_id:
+                raise ValueError(
+                    f"problem {entry.id} references unknown follow_up_to problem_id {entry.follow_up_to!r}"
+                )
+            follow_up_buckets[entry.follow_up_to].append(entry)
+        follow_ups_by_id = {
+            pid: tuple(sorted(children, key=lambda e: (e.rank, e.id)))
+            for pid, children in follow_up_buckets.items()
+        }
+        return OpenProblemsCatalogue(
+            problems=problems_tup,
+            by_id=by_id,
+            index_by_id=index_by_id,
+            by_slug=by_slug,
+            by_domain=by_domain,
+            domain_labels=domain_labels,
+            solutions=tuple(solutions_list),
+            sources=sources,
+            coverage_ledger=tuple(json.loads(ledger_json)),
+            total_new_definitions=int(total_new_definitions),
+            total_modules=int(total_modules),
+            generated=generated,
+            follow_ups_by_id=follow_ups_by_id,
+            bonuses=tuple(bonuses),
+        )
 
     for (
         pid, rank, slug, title, dom, dom_label, wave, prov, ltype, imp_score, tier, prose,

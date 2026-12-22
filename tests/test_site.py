@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 import pytest
 from study_fixtures import forms
 
-from forked import exit_child
+from forked import run_pool
 from topology_by_example.content import load_content
 from topology_by_example.site import SiteConfig, SiteError, build_site
 from topology_by_example.site import build as site_build
@@ -890,6 +890,55 @@ def test_lean_highlight_escapes_tokens_and_links():
     own = Parsed()
     own.feed(highlight(code, resolve, "", (), self_href=href))
     assert own.links == [] and "".join(own.text) == code.rstrip("\n")
+
+
+def test_lean_highlight_agrees_with_pygments():
+    """The short ways of ``lean_pages.highlight`` write what Pygments' tokens give: on random
+    strings of what begins and ends comments, attributes and names. (What Pygments reads of a
+    keyword that touches a letter it does not know is left out: there they have always differed.)"""
+    import random
+
+    from topology_by_example.site import lean_pages
+
+    pages = {"Foo.bar": "a.html#x", "simp": "m.html", "bar": "b.html#q'", "Set.foo'": "c&d.html",
+             "ext": "e.html", "_x": "u.html", "x": "v.html"}
+
+    def resolve(ident, namespace, opens):
+        for prefix in (*([namespace + "."] if namespace else []), *(o + "." for o in opens), ""):
+            if prefix + ident in pages:
+                return pages[prefix + ident]
+        return None
+
+    def told(ident, namespace, opens):
+        return resolve(ident, namespace, opens)
+
+    told._all_tails = frozenset(name.rsplit(".", 1)[-1] for name in pages)
+    pieces = ["/-", "-/", "/--", "--", "/", "-", "@[", "]", "[", ",", ", ", " ", "\n", "\t", "a", "simp", "ext",
+              "Foo.bar", "bar", "_x", "_", "foo'", "high", "x", "1", "2.5", ".", "..", "'", "!", "?", "`x", "<-",
+              "λ", "ℕ", "α", "/\\", " by ", " def ", " sorry ", "@[simp]", "@[simp, ext]", "@[_x]", "@[simp ext]",
+              "@[simp, _x]", "@[ simp]", "@[simp,]", "/- a -/", "/-- b c/d-e -/", "/-/", "/--/", "/-!", "&", "<",
+              "Foo.", "⁻¹", "x₁"]
+    rng = random.Random(1671)
+    pygments, slow = lean_pages._highlight_pygments, 0
+
+    def counted(*args, **kwargs):
+        nonlocal slow
+        slow += 1
+        return pygments(*args, **kwargs)
+
+    cases = 20000
+    keyword = re.compile(r"\w(?:by|def|sorry)|(?:by|def|sorry)\w")
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(lean_pages, "_highlight_pygments", counted)
+        for n in range(cases):
+            code = "a " + "".join(rng.choice(pieces) for _ in range(rng.randint(1, 8))) + " b"
+            if keyword.search(code):
+                continue
+            at = (rng.choice(["", "Set", "Foo"]), rng.choice([(), ("Set",), ("Foo", "Set")]))
+            own = rng.choice([None, "m.html"])
+            assert (str(highlight(code, told if n % 2 else resolve, *at, own))
+                    == str(pygments(code, resolve, *at, own))), code
+    assert slow < cases * 2 // 3  # (the rest went a short way)
 
 
 def _toy_lean(root: Path, content: Path) -> Path:
@@ -2261,6 +2310,8 @@ def test_parallel_build_with_fork_matches_serial(tmp_path):
                 r_fd, w_fd = os.pipe()
                 pid = os.fork()
                 if pid == 0:
+                    import gc
+                    gc.disable()
                     os.close(r_fd)
                     err = ""
                     try:
@@ -2308,6 +2359,41 @@ def test_parallel_build_with_fork_matches_serial(tmp_path):
         "test_site._check_first_error(d)\n"
     )
     subprocess.run([sys.executable, "-c", script], check=True, timeout=600)
+
+
+def test_one_forked_worker_matches_serial(tmp_path, monkeypatch):
+    """The one process that renders the Python pages of a large build (``jobs=1`` with ``fork``):
+    its output and first error are the serial build's, and an error that cannot be pickled is
+    reported all the same."""
+    import os
+
+    from topology_by_example.site import parallel
+
+    if not hasattr(os, "fork"):
+        pytest.skip("no fork on this platform")
+    render_pages = parallel.render_pages
+    asked = []
+
+    def one_worker(site, jobs, meanwhile=None):
+        asked.append(jobs)
+        render_pages(site, 1, "fork", meanwhile)
+
+    monkeypatch.setattr(parallel, "render_pages", one_worker)
+    for name, check in (("same", lambda d: _check_parallel_matches_serial(d, False)), ("error", _check_first_error)):
+        (tmp_path / name).mkdir()
+        check(tmp_path / name)
+    assert asked == [2, 2]
+
+    class Unpicklable(Exception):
+        def __reduce__(self):
+            raise TypeError("not to be pickled")
+
+    def fail(indices):
+        raise Unpicklable("the page")
+
+    monkeypatch.setattr(parallel, "_render_chunk", fail)
+    with pytest.raises(SiteError, match="Unpicklable: the page"):
+        build_site(tmp_path / "unpicklable", _copy_fixture(tmp_path), with_sources=False, jobs=2)
 
 
 def test_parallel_build_reports_the_first_error(tmp_path, monkeypatch):
@@ -2596,7 +2682,6 @@ def _install_parallel_site_tests():
     import functools as _ft
     import inspect as _inspect
     import os as _os
-    import traceback as _tb
 
     excluded: set[str] = set()
     bg_funcs: dict[str, tuple[object, tuple[str, ...]]] = {}
@@ -2609,7 +2694,7 @@ def _install_parallel_site_tests():
         if hasattr(fn, "pytestmark"):
             continue
         params = tuple(_inspect.signature(fn).parameters)
-        if params not in (("tmp_path",), ("tmp_path", "monkeypatch")):
+        if params not in (("tmp_path",), ("tmp_path", "monkeypatch"), ("monkeypatch", "tmp_path")):
             continue
         bg_funcs[name] = (fn, params)
 
@@ -2644,57 +2729,35 @@ def _install_parallel_site_tests():
             bg_results = None
             yield
             return
-        # Pre-warm the shared read-only leanified fixture once before forking.
+        # Pre-warm the shared read-only leanified fixture and LeanIndex once before forking so
+        # every worker inherits them copy-on-write instead of rebuilding LeanIndex 4 times.
+        from topology_by_example import content_lean as _cl
+
         _leanified_fixture_dir()
-        # Put the heaviest tests first so LPT/round-robin spreads them across distinct workers.
+        _cl.native_index()
+        # Put the heaviest tests first in a dynamic work queue so long builds never stall a tail.
         heavy = (
             "test_parallel_build_matches_serial",
-            "test_parallel_build_reports_the_first_error",
             "test_parallel_build_with_fork_matches_serial",
+            "test_parallel_build_reports_the_first_error",
+            "test_parallel_check_matches_serial_check",
+            "test_browser_decision_procedure_matches_the_package",
+            "test_example_finder",
         )
         ordered = [n for n in heavy if n in selected] + [n for n in selected if n not in heavy]
         base = tmp_path_factory.mktemp("site_par")
-        buckets = [ordered[i::n_workers] for i in range(n_workers)]
-        children = []
-        for wi, names in enumerate(buckets):
-            if not names:
-                continue
-            r_fd, w_fd = _os.pipe()
-            pid = _os.fork()
-            if pid == 0:
-                _os.close(r_fd)
-                out = {}
-                for name in names:
-                    fn, params = bg_funcs[name]
-                    try:
-                        tdir = base / f"w{wi}_{name}"
-                        tdir.mkdir(parents=True, exist_ok=True)
-                        if params == ("tmp_path",):
-                            fn(tdir)
-                        else:
-                            with pytest.MonkeyPatch.context() as mp:
-                                fn(tdir, mp)
-                        out[name] = [True, ""]
-                    except BaseException:
-                        out[name] = [False, _tb.format_exc()]
-                payload = json.dumps(out).encode("utf-8")
-                exit_child(w_fd, payload)
-            _os.close(w_fd)
-            children.append((pid, r_fd, names))
-        results: dict[str, tuple[bool, str]] = {}
-        for pid, r_fd, names in children:
-            parts = []
-            while data := _os.read(r_fd, 65536):
-                parts.append(data)
-            _os.close(r_fd)
-            _, status = _os.waitpid(pid, 0)
-            raw = b"".join(parts).decode("utf-8", errors="replace")
-            try:
-                for k, v in json.loads(raw).items():
-                    results[k] = (v[0], v[1])
-            except Exception:
-                for k in names:
-                    results[k] = (False, raw or f"worker exited with status {status}")
+
+        def _run_one(name: str) -> None:
+            fn, params = bg_funcs[name]
+            tdir = base / name
+            tdir.mkdir()
+            with pytest.MonkeyPatch.context() as mp:
+                given = {"tmp_path": tdir, "monkeypatch": mp}
+                fn(*(given[p] for p in params))
+
+        answers = run_pool([_ft.partial(_run_one, name) for name in ordered], n_workers,
+                           _cl.one_module_listing)
+        results = {name: (not error, error) for name, (error, _) in zip(ordered, answers, strict=True)}
         bg_results = results
         try:
             yield

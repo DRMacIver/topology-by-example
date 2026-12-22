@@ -14,10 +14,10 @@ Let $X$ be [Artinian](../properties/artinian.md) and
 family of marked points. Write $x\le y$ when
 $y\in\overline{\{x\}}$. Fix integers $0\le m\le n$ and adjoin
 disjoint chains
-\[
+$$
 q_{i,0}<q_{i,1}<\cdots<q_{i,n},
 \qquad q_{i,m}<a_i.
-\]
+$$
 Take only the comparisons forced by these and the original order on
 $X$. Equivalently, an open set restricts to an open set in $X$ and
 an initial segment in each chain, and must contain $q_{i,m}$ whenever

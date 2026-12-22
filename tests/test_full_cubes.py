@@ -7,11 +7,10 @@ import json
 import os
 from pathlib import Path
 from random import Random
-import traceback
 
 import pytest
 
-from forked import exit_child
+from forked import run_pool
 from topology_by_example.cube_growth import Sums, Witnesses
 from topology_by_example.cube_recipes import (
     COMPACT_OPEN, _conditional_result, _face_counts, _upward_count, additional_suppliers,
@@ -50,38 +49,6 @@ def _real_engine(real_content):
     return nullcontext(_SHARED_REAL_ENGINE[1])
 
 
-def _run_forked_cube_checks(groups: list[list[tuple[str, object]]]) -> dict[str, str]:
-    children: list[tuple[int, int]] = []
-    for group in groups:
-        if not group:
-            continue
-        r_fd, w_fd = os.pipe()
-        pid = os.fork()
-        if pid == 0:
-            os.close(r_fd)
-            res: dict[str, str] = {}
-            for name, fn in group:
-                try:
-                    fn()
-                    res[name] = ""
-                except BaseException:
-                    res[name] = traceback.format_exc()
-            exit_child(w_fd, json.dumps(res).encode("utf-8"))
-        os.close(w_fd)
-        children.append((pid, r_fd))
-    out: dict[str, str] = {}
-    for pid, r_fd in children:
-        parts = []
-        while data := os.read(r_fd, 65536):
-            parts.append(data)
-        os.close(r_fd)
-        _, status = os.waitpid(pid, 0)
-        if status != 0 or not parts:
-            raise AssertionError(f"forked cube worker exited with status {status}")
-        out.update(json.loads(b"".join(parts).decode("utf-8")))
-    return out
-
-
 def _assert_cube_check(results: dict[str, str] | None, name: str, fn) -> None:
     if results is None:
         fn()
@@ -102,26 +69,58 @@ def _parallel_heavy_cubes(request, real_content) -> dict[str, str] | None:
         or len(request.session.items) < 8
     ):
         return None
-    # Build the shared OperatorEngine once before forking so workers share its CNF/tables COW.
-    with _real_engine(real_content):
-        pass
-    groups: list[list[tuple[str, object]]] = [
-        [("marked_euler", lambda: _check_marked_euler_count(real_content))],
-        [
-            (f"aspherical_{size}", partial(_check_aspherical_faces, real_content, size, name, total))
-            for size, name, total in reversed(ASPHERICAL_FACES)
-        ],
-        [
-            ("doubled_star", lambda: _check_doubled_star_refinements(real_content)),
-            ("search_and_bound", _check_search_and_bound),
-        ],
-        [
-            *((f"orbit_{size}", partial(_check_orbit_faces, real_content, size, name, total))
-              for size, name, total in reversed(ORBIT_FACES)),
-            ("growth_marker", _check_growth_marker),
-        ],
+    # Build the shared OperatorEngine, ZFC space rows, and sum_laws cache once before forking so
+    # all 4 workers share them copy-on-write instead of running ~500 SAT solves per worker.
+    from topology_by_example.content import prefetch_space_rows
+
+    prefetch_space_rows(real_content, real_content.spaces)
+    with _real_engine(real_content) as engine:
+        sum_laws(engine, engine.theory.all_props)
+    selected = {
+        item.originalname
+        for item in request.session.items
+        if item.fspath.basename == "test_full_cubes.py"
+    }
+    # the last list of faces of each kind is far longer than the others
+    aspherical = [(f"aspherical_{size}", partial(_check_aspherical_faces, real_content, size, name, total))
+                  for size, name, total in ASPHERICAL_FACES]
+    orbit = [(f"orbit_{size}", partial(_check_orbit_faces, real_content, size, name, total))
+             for size, name, total in ORBIT_FACES]
+    extra = [(name, partial(_EXTRA_CUBE_ORIGINALS[name], real_content))
+             for name in EXTRA_CUBES if name in selected]
+    # Each worker takes the next check when it has done one, the longest first.
+    tasks: list[tuple[str, object]] = [
+        ("marked_euler_split_main", partial(_check_marked_euler_split_main, real_content)),
+        ("doubled_star", partial(_check_doubled_star_refinements, real_content)),
+        *aspherical[-1:],
+        *extra[:1],
+        *orbit[-1:],
+        ("marked_euler_split_agree", partial(_check_marked_euler_split_agree, real_content)),
+        *extra[1:3],
+        ("search_and_bound", _check_search_and_bound),
+        ("growth_marker", _check_growth_marker),
+        *aspherical[:-1],
+        *orbit[:-1],
+        ("marked_euler_matrix", partial(_check_marked_euler_matrix, real_content)),
+        *extra[3:],
     ]
-    return _run_forked_cube_checks(groups)
+    results = run_pool([check for _, check in tasks], n_workers)
+    return {name: error for (name, _), (error, _) in zip(tasks, results, strict=True)}
+
+
+#: further tests of the real content alone that the workers run, the longest first
+EXTRA_CUBES = (
+    "test_sequential_retraction_excludes_five_additions",
+    "test_catalogue_cube_replays",
+    "test_group_markers_cover_every_combination",
+    "test_eighteen_direct_group_triples",
+    "test_private_leaves_and_weak_local_compactness",
+    "test_finite_euler_correction_with_torsion_homeomorphisms",
+    "test_private_extension_faces",
+    "test_chain_stars_are_not_weakly_lindelof",
+    "test_descending_and_fortissimo_intervals",
+)
+_EXTRA_CUBE_ORIGINALS: dict[str, object] = {}
 
 
 def subsets(items):
@@ -1251,10 +1250,12 @@ def test_nested_extension_witnesses(real_content):
 
 @pytest.mark.integration
 def test_marked_euler_count(real_content, _parallel_heavy_cubes):
-    _assert_cube_check(_parallel_heavy_cubes, "marked_euler", lambda: _check_marked_euler_count(real_content))
+    _assert_cube_check(_parallel_heavy_cubes, "marked_euler_matrix", lambda: _check_marked_euler_matrix(real_content))
+    _assert_cube_check(_parallel_heavy_cubes, "marked_euler_split_main", lambda: _check_marked_euler_split_main(real_content))
+    _assert_cube_check(_parallel_heavy_cubes, "marked_euler_split_agree", lambda: _check_marked_euler_split_agree(real_content))
 
 
-def _check_marked_euler_count(real_content):
+def _check_marked_euler_matrix(real_content):
     directory = Path(__file__).parents[1] / "notes/full-cubes"
     proof = json.loads((directory / "orbit-euler23.json").read_text())
     sample = {"marker": proof["marker"], "axes": list(proof["changes"]),
@@ -1273,7 +1274,24 @@ def _check_marked_euler_count(real_content):
         # Six suppliers gained known signs. The same inputs now compress
         # to three fewer terms in the marked family.
         assert inputs == 546 and len(terms) == 533 and "0" * 99 in terms
-        sign = json.loads((directory / "orbit-h34.json").read_text())
+        joint = json.loads((directory / "covers/orbit33.json").read_text())
+        parent = json.loads((directory / "orbit-euler32.json").read_text())
+        assert set(joint["axes"]) == set(parent["changes"]) | {FG}
+        terms, inputs = replay_euler_matrix(engine, joint)
+        assert inputs == 37 and 4 * count_cnf(terms, 0) == 2**33
+        joint["suppliers"].remove("product(private-extension(dyadic-circle-chain),indiscrete-pair)")
+        terms, inputs = replay_euler_matrix(engine, joint)
+        assert inputs == 36 and 4 * count_cnf(terms, 0) == 6_710_099_968
+
+
+def _check_marked_euler_split_main(real_content):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    proof = json.loads((directory / "orbit-euler23.json").read_text())
+    sample = {"marker": proof["marker"], "axes": list(proof["changes"]),
+              "suppliers": list(proof["changes"].values())}
+    full = json.loads((directory / "covers/orbit101.json").read_text())
+    sign = json.loads((directory / "orbit-h34.json").read_text())
+    with _real_engine(real_content) as engine:
         with pytest.raises(ValueError, match="one new"):
             replay_euler_split(engine, sample, sign)
         axis, (neutral, changed), inputs = replay_euler_split(
@@ -1281,6 +1299,16 @@ def _check_marked_euler_count(real_content):
         assert axis == "h-space" and inputs == 1188
         assert len(neutral) == 297 and len(changed) == 611
         assert "0" * 99 in neutral & changed
+
+
+def _check_marked_euler_split_agree(real_content):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    proof = json.loads((directory / "orbit-euler23.json").read_text())
+    sample = {"marker": proof["marker"], "axes": list(proof["changes"]),
+              "suppliers": list(proof["changes"].values())}
+    sign = json.loads((directory / "orbit-h34.json").read_text())
+    axis = "h-space"
+    with _real_engine(real_content) as engine:
         # On a common set of coordinates the two faces agree with a direct
         # count that never projects away the H-space axis.
         family = dict(sample, axes=["baire", "coherent", "k2-space"])
@@ -1290,14 +1318,6 @@ def _check_marked_euler_count(real_content):
                     "suppliers": [*cube["changes"].values(), sample["marker"], *sample["suppliers"]]}
         whole, _ = replay_euler_matrix(engine, combined)
         assert sum(count_cnf(s, 0) for s in sides) == count_cnf(whole, 0) == 16
-        joint = json.loads((directory / "covers/orbit33.json").read_text())
-        parent = json.loads((directory / "orbit-euler32.json").read_text())
-        assert set(joint["axes"]) == set(parent["changes"]) | {FG}
-        terms, inputs = replay_euler_matrix(engine, joint)
-        assert inputs == 37 and 4 * count_cnf(terms, 0) == 2**33
-        joint["suppliers"].remove("product(private-extension(dyadic-circle-chain),indiscrete-pair)")
-        terms, inputs = replay_euler_matrix(engine, joint)
-        assert inputs == 36 and 4 * count_cnf(terms, 0) == 6_710_099_968
 
 
 @pytest.mark.integration
@@ -2026,3 +2046,30 @@ def test_forced_triples(real_content, monkeypatch):
     from check_triples import CERTIFICATE, check
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
         assert not check(engine, json.loads(CERTIFICATE.read_text()))
+
+
+def _install_extra_parallel_cubes() -> None:
+    import functools as _ft
+
+    g = globals()
+    for name in EXTRA_CUBES:
+        fn = g[name]
+        _EXTRA_CUBE_ORIGINALS[name] = fn
+
+        def _make_wrapper(_name, _fn):
+            @_ft.wraps(_fn)
+            def _wrapped(real_content, _parallel_heavy_cubes):
+                if _parallel_heavy_cubes is not None and _name in _parallel_heavy_cubes:
+                    _assert_cube_check(_parallel_heavy_cubes, _name, lambda: _fn(real_content))
+                    return
+                _fn(real_content)
+            return _wrapped
+
+        w = _make_wrapper(name, fn)
+        # Ensure pytest sees the extra fixture parameter `_parallel_heavy_cubes` rather than
+        # `_fn`'s original `(real_content)` signature from `@functools.wraps`.
+        delattr(w, "__wrapped__")
+        g[name] = w
+
+
+_install_extra_parallel_cubes()

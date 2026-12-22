@@ -18,7 +18,9 @@ The lines have positive numbers. Their indices below start at zero, so the
 neighbourhoods at index zero meet indices zero and one.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+David R. MacIver, who reviews it and is responsible for it. The section on the open part above the
+lowest line was written by Claude (Anthropic's AI model) working under the direction of
+David R. MacIver.
 -/
 
 @[expose] public section
@@ -454,5 +456,194 @@ theorem not_semiregular_point : ¬ SemiregularSpace Point := by
 /-- The open ordinary subspace prevents semiregularity of the full lattice. -/
 theorem not_semiregular : ¬ SemiregularSpace Space := fun _ ↦
   not_semiregular_point (SemiregularSpace.of_isOpenEmbedding isOpenEmbedding_ordinary)
+
+/-! ### The open part above the lowest line -/
+
+/-- The open subspace of Roy's lattice that omits the lowest line. -/
+abbrev Upper : Type := tail 0
+
+private theorem mem_upper {p : Point} : ordinary p ∈ tail 0 ↔ 1 ≤ idx p := by
+  rw [mem_tail]
+
+/-- The ideal point of the upper part. -/
+def upperInfinity : Upper := ⟨infinity, by rintro p ⟨⟩⟩
+
+instance : Nontrivial Upper := by
+  obtain ⟨r, hr, _⟩ := level_meets 1 (show (0 : ℚ) < 1 by norm_num)
+  exact ⟨upperInfinity, ⟨ordinary ⟨(1, r), hr⟩, mem_upper.mpr le_rfl⟩,
+    fun h ↦ by cases congrArg Subtype.val h⟩
+
+private theorem hit_successor_upper {U : Set Upper} (hU : IsClopen U)
+    {i : ℕ} (h : ∃ p, ∃ hp : ordinary p ∈ tail 0, idx p = i ∧ (⟨ordinary p, hp⟩ : Upper) ∈ U) :
+    ∃ p, ∃ hp : ordinary p ∈ tail 0, idx p = i + 1 ∧ (⟨ordinary p, hp⟩ : Upper) ∈ U := by
+  obtain ⟨p, hp, rfl, hpU⟩ := h
+  obtain ⟨V, hV, rfl⟩ := hU.isOpen
+  obtain ⟨a, b, hab, hsub⟩ := hV.1 p hpU
+  obtain ⟨r, hr, hrab⟩ := level_meets (idx p + 1) (hab.1.trans hab.2)
+  let q : Point := ⟨(idx p + 1, r), hr⟩
+  have h1 := mem_upper.mp hp
+  have hqT : ordinary q ∈ tail 0 := mem_upper.mpr (Nat.le_add_left 1 _)
+  refine ⟨q, hqT, rfl, hU.isClosed.closure_eq ▸ ?_⟩
+  rw [((isOpen_tail 0).isOpenEmbedding_subtypeVal.isEmbedding).closure_eq_preimage_closure_image,
+    mem_preimage, Subtype.image_preimage_coe]
+  refine (isOpen_tail 0).inter_closure ⟨hqT, closure_mono hsub ?_⟩
+  have hq : idx q = idx p + 1 := rfl
+  by_cases he : idx p % 2 = 0
+  · apply mem_closure_strip hrab (idx q) _ (Or.inl rfl)
+    unfold Near
+    omega
+  · apply mem_closure_strip hrab (idx p) (Or.inl rfl)
+    unfold Near
+    omega
+
+private theorem empty_of_misses_upperInfinity {U : Set Upper} (hU : IsClopen U)
+    (hi : upperInfinity ∉ U) : U = ∅ := by
+  apply eq_empty_iff_forall_notMem.mpr
+  rintro ⟨_ | p, hp⟩ hpU
+  · exact hi hpU
+  · obtain ⟨V, hV, hVU⟩ := hU.compl.isOpen
+    obtain ⟨n, hn⟩ := hV.2 (show infinity ∈ V from
+      (show upperInfinity ∈ Subtype.val ⁻¹' V from hVU ▸ hi))
+    have hh : ∀ k : ℕ, ∃ q, ∃ hq : ordinary q ∈ tail 0,
+        idx q = idx p + k ∧ (⟨ordinary q, hq⟩ : Upper) ∈ U := by
+      intro k
+      induction k with
+      | zero => exact ⟨p, hp, by omega, hpU⟩
+      | succ k h => exact hit_successor_upper hU h
+    obtain ⟨q, hq, hqi, hqU⟩ := hh (2 * n + 1)
+    have : (⟨ordinary q, hq⟩ : Upper) ∈ Uᶜ :=
+      hVU ▸ (hn ((mem_tail n q).mpr (by omega)) : ordinary q ∈ V)
+    exact this hqU
+
+/-- The part above the lowest line is connected. -/
+theorem preconnectedSpace_upper : PreconnectedSpace Upper := by
+  refine preconnectedSpace_iff_clopen.mpr ?_
+  intro U hU
+  by_cases hi : upperInfinity ∈ U
+  · exact Or.inr (compl_empty_iff.mp (empty_of_misses_upperInfinity hU.compl (by simpa)))
+  · exact Or.inl (empty_of_misses_upperInfinity hU hi)
+
+/-- The ideal point is a dispersion point of the part above the lowest line. -/
+theorem hasDispersionPoint_upper : HasDispersionPoint Upper where
+  __ := preconnectedSpace_upper
+  exists_point := by
+    refine ⟨upperInfinity, IsEmbedding.subtypeVal.isTotallyDisconnected fun t ht ↦ ?_⟩
+    refine isEmbedding_ordinary.isTotallyDisconnected_range.mpr inferInstance t (ht.trans ?_)
+    rintro _ ⟨x, hx, rfl⟩
+    rw [range_ordinary]
+    exact fun h ↦ hx (Subtype.ext h)
+
+/-- The closure of a strip, up to its two end coordinates. -/
+private theorem of_mem_closure_strip {i : ℕ} {a b : ℚ} {p : Point}
+    (h : ordinary p ∈ closure (ordinary '' strip i a b)) :
+    a ≤ coord p ∧ coord p ≤ b ∧ ∃ j, Near i j ∧ Near (idx p) j := by
+  have hb := (mem_closure_iff_nhds_basis (hasBasis_ordinary p)).mp h
+  refine ⟨?_, ?_, ?_⟩
+  · by_contra hlt
+    obtain ⟨_, ⟨q, hq, rfl⟩, q', hq', he⟩ := hb (coord p - 1, a) ⟨by simp, not_le.mp hlt⟩
+    obtain rfl := isEmbedding_ordinary.injective he
+    exact lt_asymm hq.2.1 hq'.2.2
+  · by_contra hlt
+    obtain ⟨_, ⟨q, hq, rfl⟩, q', hq', he⟩ := hb (b, coord p + 1) ⟨not_le.mp hlt, by simp⟩
+    obtain rfl := isEmbedding_ordinary.injective he
+    exact lt_asymm hq.2.2 hq'.2.1
+  · obtain ⟨_, ⟨q, hq, rfl⟩, q', hq', he⟩ := hb (coord p - 1, coord p + 1) ⟨by simp, by simp⟩
+    obtain rfl := isEmbedding_ordinary.injective he
+    exact ⟨idx q', hq.1, hq'.1⟩
+
+private theorem of_mem_interior_closure {A : Set Space} {x : Upper}
+    (hx : x ∈ interior (closure (Subtype.val ⁻¹' A : Set Upper))) :
+    ∃ O, IsOpen O ∧ x.val ∈ O ∧ O ⊆ closure A := by
+  refine ⟨_, (isOpen_tail 0).isOpenEmbedding_subtypeVal.isOpenMap _ isOpen_interior,
+    mem_image_of_mem _ hx, ?_⟩
+  rintro _ ⟨y, hy, rfl⟩
+  exact closure_mono (image_preimage_subset _ _)
+    (image_closure_subset_closure_image continuous_subtypeVal
+      (mem_image_of_mem _ (interior_subset hy)))
+
+private theorem isRegularOpen_strip (i : ℕ) (a b : ℚ) :
+    interior (closure (Subtype.val ⁻¹' (ordinary '' strip i a b) : Set Upper)) =
+      Subtype.val ⁻¹' (ordinary '' strip i a b) := by
+  refine subset_antisymm ?_ (interior_maximal subset_closure
+    ((isOpen_strip i a b).preimage continuous_subtypeVal))
+  rintro ⟨_ | p, hp⟩ hx
+  · obtain ⟨O, hO, hxO, hOc⟩ := of_mem_interior_closure hx
+    obtain ⟨n, hn⟩ := hO.2 hxO
+    obtain ⟨r, hr, hrb⟩ := level_meets (2 * n + 1) (lt_add_one b)
+    exact absurd (of_mem_closure_strip (p := ⟨(2 * n + 1, r), hr⟩)
+      (hOc (hn ((mem_tail _ _).mpr le_rfl)))).2.1 (not_le.mpr hrb.1)
+  · obtain ⟨O, hO, hxO, hOc⟩ := of_mem_interior_closure hx
+    obtain ⟨c, d, hcd, hs⟩ := hO.1 p hxO
+    have key {k : ℕ} (hk : Near (idx p) k) {c' d' : ℚ} (h : c' < d') (hc : c ≤ c') (hd : d' ≤ d) :
+        ∃ q, idx q = k ∧ coord q ∈ Ioo c' d' ∧ a ≤ coord q ∧ coord q ≤ b ∧
+          ∃ j, Near i j ∧ Near k j := by
+      obtain ⟨r, hr, hrc⟩ := level_meets k h
+      exact ⟨⟨(k, r), hr⟩, rfl, hrc, of_mem_closure_strip (hOc (hs
+        ⟨⟨(k, r), hr⟩, ⟨hk, hc.trans_lt hrc.1, hrc.2.trans_le hd⟩, rfl⟩))⟩
+    obtain ⟨q, _, hq, haq, _, _⟩ := key (Or.inl rfl) hcd.1 le_rfl hcd.2.le
+    obtain ⟨q', _, hq', _, hbq, _⟩ := key (Or.inl rfl) hcd.2 hcd.1.le le_rfl
+    refine ⟨p, ⟨?_, haq.trans_lt hq.2, hq'.1.trans_le hbq⟩, rfl⟩
+    have h1 := mem_upper.mp hp
+    have hcd' := hcd.1.trans hcd.2
+    by_cases he : idx p % 2 = 0
+    · obtain ⟨_, _, _, _, _, j, hj, hj'⟩ :=
+        key (k := idx p + 1) (by unfold Near; omega) hcd' le_rfl le_rfl
+      obtain ⟨_, _, _, _, _, l, hl, hl'⟩ :=
+        key (k := idx p - 1) (by unfold Near; omega) hcd' le_rfl le_rfl
+      unfold Near at *
+      omega
+    · obtain ⟨_, _, _, _, _, j, hj, hj'⟩ := key (Or.inl rfl) hcd' le_rfl le_rfl
+      unfold Near at *
+      omega
+
+private theorem isRegularOpen_tail (n : ℕ) :
+    interior (closure (Subtype.val ⁻¹' tail n : Set Upper)) = Subtype.val ⁻¹' tail n := by
+  refine subset_antisymm ?_ (interior_maximal subset_closure
+    ((isOpen_tail n).preimage continuous_subtypeVal))
+  rintro ⟨_ | p, hp⟩ hx
+  · exact fun q h ↦ (nomatch h)
+  · obtain ⟨O, hO, hxO, hOc⟩ := of_mem_interior_closure hx
+    obtain ⟨c, d, hcd, hs⟩ := hO.1 p hxO
+    have hcl : closure (tail n) ⊆ (initial n)ᶜ := by
+      refine (isOpen_initial n).isClosed_compl.closure_subset_iff.mpr fun x hx hi ↦ ?_
+      obtain ⟨q, hq, rfl⟩ := hi
+      have := (mem_tail n q).mp hx
+      change idx q < 2 * n at hq
+      omega
+    have key {k : ℕ} (hk : Near (idx p) k) : 2 * n ≤ k := by
+      obtain ⟨r, hr, hrc⟩ := level_meets k (hcd.1.trans hcd.2)
+      let q : Point := ⟨(k, r), hr⟩
+      by_contra hlt
+      exact hcl (hOc (hs ⟨q, ⟨hk, hrc⟩, rfl⟩)) ((mem_initial q n).mpr (not_le.mp hlt))
+    refine (mem_tail n p).mpr ?_
+    have h1 := mem_upper.mp hp
+    have h2 := key (Or.inl rfl)
+    by_contra hlt
+    have h3 := key (k := idx p - 1) (by unfold Near; omega)
+    omega
+
+/-- Without its lowest line, Roy's lattice has a base of regular open sets. -/
+theorem semiregularSpace_upper : SemiregularSpace Upper := by
+  refine ⟨isTopologicalBasis_of_isOpen_of_nhds (fun s hs ↦ hs ▸ isOpen_interior) ?_⟩
+  rintro ⟨_ | p, hp⟩ U hxU hU
+  · obtain ⟨V, hV, rfl⟩ := hU
+    obtain ⟨n, hn⟩ := hV.2 hxU
+    exact ⟨_, isRegularOpen_tail n, fun q h ↦ (nomatch h), preimage_mono hn⟩
+  · obtain ⟨V, hV, rfl⟩ := hU
+    obtain ⟨a, b, hab, hs⟩ := hV.1 p hxU
+    exact ⟨_, isRegularOpen_strip (idx p) a b, ⟨p, ⟨Or.inl rfl, hab⟩, rfl⟩, preimage_mono hs⟩
+
+/-- The part above the lowest line is Urysohn. -/
+theorem t25Space_upper : T25Space Upper := inferInstance
+
+/-- The part above the lowest line has no isolated point. -/
+theorem not_hasIsolatedPoint_upper : ¬ HasIsolatedPoint Upper := by
+  rintro ⟨x, hx⟩
+  exact not_hasIsolatedPoint ⟨x.val, by
+    simpa using (isOpen_tail 0).isOpenEmbedding_subtypeVal.isOpenMap _ hx⟩
+
+theorem countable_upper : Countable Upper := inferInstance
+
+theorem firstCountableTopology_upper : FirstCountableTopology Upper := inferInstance
 
 end TopologyByExample.RoyLattice

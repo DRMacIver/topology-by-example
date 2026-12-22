@@ -1,0 +1,43 @@
+# A set of 35 properties containing a copy of βℕ
+
+**Of the sets of 35 we found, this is the closest to being a full cube. It lacks two spaces.** Neither is known to exist in ZFC,
+and neither has been ruled out. Work on them stopped on 22 December 2026.
+
+Take the [34-cube with countable tightness](../tight-h34.json), drop
+[countable tightness](../../../content/properties/countable-tightness.md) and add
+[pseudoradial](../../../content/properties/pseudoradial.md) and
+[containing a copy of βℕ](../../../content/properties/contains-beta-nat.md). Replacing quasi-sober by well-filtered, or
+countable extent by limit point compactness or a closed discrete subset of size continuum, gives the six versions
+under `contains-beta-nat` in [swaps35.json](../swaps35.json). The claims below are for the version with quasi-sober and
+countable extent.
+
+## The two missing spaces
+
+The *neutral* value of a property is true, except for the H-space property, having an isolated point and
+containing a copy of βℕ, where it is false. Two of the 35 properties, the homeomorphism fixed point property and
+vanishing Euler characteristic, are treated separately, which leaves 33. If ZFC proves that both spaces below exist, the
+35 properties form a full cube. This is a paper claim, checked separately. Each space must be
+connected and have the neutral value at each of the 33 properties except the one named.
+
+| Space | Exception | It must in particular have |
+|---|---|---|
+| (a) | not pseudoradial | no copy of βℕ, k₂, α₄, coherent, semiregular, density at most 𝔠, countable π-character, finitely many orbits |
+| (b) | contains a copy of βℕ | pseudoradial, k₂, α₄, coherent, semiregular, density at most 𝔠, countable π-character, finitely many orbits |
+
+## What is known
+
+| Space | Assumption | Result | Status |
+|---|---|---|---|
+| (a) | 𝔰 < 𝔟 | [it exists](not-pseudoradial.md) | paper, checked |
+| (a) | CH | [a criterion, and a partial exclusion](not-pseudoradial-ch.md) for spaces built by it; undecided | paper, the exclusion not checked separately |
+| (b) | none | [a space](../../../lean/TopologyByExample/OpenProblems/Resolved/BetaNatPseudoradial.lean) that contains βℕ and is pseudoradial and α₄, not checked for the other properties | Lean |
+| (b) | CH | [a space with five orbits](five-orbits-ch.md) that is not coherent | paper, checked |
+| (b) | CH | [a coherent space](coherent-ch.md) with infinitely many orbits when built from βℕ | paper, checked |
+
+So under CH a space for (b) can be coherent or have finitely many orbits. No space with both, and no proof
+that there is none, was found. Some coordinates, such as the covering properties, were not examined for either
+space. For (a) the case 𝔟 ≤ 𝔰 is open, which includes CH.
+
+"Checked" means that a separate agent rederived the proof. None of the paper proofs is in Lean.
+
+This note was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

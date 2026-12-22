@@ -5,15 +5,19 @@ from __future__ import annotations
 import copy
 from concurrent.futures import ThreadPoolExecutor
 import functools
+import gc
 import importlib.util
 import json
 import os
 from pathlib import Path
+import pickle
 import subprocess
 import sys
+import traceback
 import urllib.request
 
 import pytest
+from forked import exit_child
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SHARDS_PATH = REPO_ROOT / "tools" / "lean_ci_shards.py"
@@ -82,7 +86,9 @@ def _run_live_rebalance(tmp_path: Path):
         stderr=subprocess.PIPE,
         text=True,
     )
-    p1 = shards.rebalance_plan(plan_path, lean_dir, build_dir, out1, after_wave=0)
+    timings = shards._load_timings(shards.DEFAULT_TIMINGS_PATH)
+    live_graph = shards._load_graph(lean_dir, timings)
+    p1 = shards.rebalance_plan(plan_path, lean_dir, build_dir, out1, after_wave=0, _graph=live_graph)
     _, stderr = proc.communicate()
     assert proc.returncode == 0, f"rebalance subprocess failed: {stderr}"
     out1_text = out1.read_text(encoding="utf-8")
@@ -105,7 +111,7 @@ def _run_live_rebalance(tmp_path: Path):
             encoding="utf-8",
         )
     out3 = tmp_path / "rebalanced_w1.json"
-    p3 = shards.rebalance_plan(out1, lean_dir, build_dir, out3, after_wave=1)
+    p3 = shards.rebalance_plan(out1, lean_dir, build_dir, out3, after_wave=1, _graph=live_graph)
     return init_plan, speeds, out1_text, out2_text, p1, p3
 
 
@@ -128,11 +134,13 @@ def _run_dual_silos(tmp_path: Path):
             json.dumps({"worker": f"{idx:02d}", "wave_index": 0, "speed_ratio": ratio}),
             encoding="utf-8",
         )
+    timings = shards._load_timings(shards.DEFAULT_TIMINGS_PATH)
+    live_graph = shards._load_graph(lean_dir, timings)
     out0 = tmp_path / "r0.json"
-    p0 = shards.rebalance_plan(plan_path, lean_dir, build_dir, out0, after_wave=0)
+    p0 = shards.rebalance_plan(plan_path, lean_dir, build_dir, out0, after_wave=0, _graph=live_graph)
     silo_workers = [s["worker"] for s in p0["silos"]]
     out1 = tmp_path / "r1.json"
-    p1 = shards.rebalance_plan(out0, lean_dir, build_dir, out1, after_wave=1)
+    p1 = shards.rebalance_plan(out0, lean_dir, build_dir, out1, after_wave=1, _graph=live_graph)
     for wi in (1, 2):
         for idx, ratio in enumerate(speeds):
             w = f"{idx:02d}"
@@ -143,9 +151,9 @@ def _run_dual_silos(tmp_path: Path):
                 encoding="utf-8",
             )
     out2 = tmp_path / "r2.json"
-    p2 = shards.rebalance_plan(out1, lean_dir, build_dir, out2, after_wave=2)
+    p2 = shards.rebalance_plan(out1, lean_dir, build_dir, out2, after_wave=2, _graph=live_graph)
     out2_b = tmp_path / "r2_b.json"
-    p2_b = shards.rebalance_plan(out1, lean_dir, build_dir, out2_b, after_wave=2)
+    p2_b = shards.rebalance_plan(out1, lean_dir, build_dir, out2_b, after_wave=2, _graph=live_graph)
     return init_plan, out0, p0, p1, out2, p2, p2_b
 
 
@@ -302,7 +310,10 @@ print(json.dumps({{"sim": [repr(x) for x in sim_res], "plan": plan_json, "reb": 
     return _run_with_hash_seeds(script, seeds=("0", "7", "42"))
 
 
-def _run_live_hashseed():
+def _start_live_hashseed(tmp_path: Path) -> list[tuple[str, subprocess.Popen]]:
+    """The live plan by two processes with different hash seeds. The second has a temporary
+    directory of its own, and so none of the planner's cache of the import graph there: it reads
+    the Lean files, while the first may take the graph from the cache."""
     script = f"""
 import importlib.util, json
 from pathlib import Path
@@ -314,28 +325,126 @@ spec.loader.exec_module(m)
 plan = m.compute_plan(Path({str(REPO_ROOT / "lean")!r}), workers=8, max_waves=9)
 print(json.dumps(plan, indent=2))
 """
-    return _run_with_hash_seeds(script, seeds=("0", "7"))
+    return (_start_hash_seed_procs(script, ("0",))
+            + _start_hash_seed_procs(script, ("7",), {"TMPDIR": str(tmp_path)}))
+
+
+def _fork_shard_tasks(tasks: dict[str, object]) -> dict[str, object]:
+    """What each of ``tasks`` gives, each run in a forked process."""
+    children: list[tuple[str, int, int]] = []
+    for name, fn in tasks.items():
+        r_fd, w_fd = os.pipe()
+        pid = os.fork()
+        if pid == 0:
+            payload = b""
+            try:
+                gc.disable()
+                os.close(r_fd)
+                payload = pickle.dumps((True, fn()))
+            except BaseException:
+                payload = pickle.dumps((False, traceback.format_exc()))
+            finally:
+                exit_child(w_fd, payload)
+        os.close(w_fd)
+        children.append((name, pid, r_fd))
+    out: dict[str, object] = {}
+    errors = []
+    for name, pid, r_fd in children:
+        with os.fdopen(r_fd, "rb") as answer:
+            payload = answer.read()
+        os.waitpid(pid, 0)
+        ok, out[name] = pickle.loads(payload) if payload else (False, "it ended before it answered")
+        if not ok:
+            errors.append(f"{name}: {out[name]}")
+    assert not errors, "\n".join(errors)
+    return out
+
+
+def _start_hash_seed_procs(script: str, seeds: tuple[str, ...], env: dict[str, str] | None = None,
+                           ) -> list[tuple[str, subprocess.Popen]]:
+    return [
+        (
+            seed,
+            subprocess.Popen(
+                [sys.executable, "-c", script],
+                env={**os.environ, **(env or {}), "PYTHONHASHSEED": seed},
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+            ),
+        )
+        for seed in seeds
+    ]
+
+
+def _finish_hash_seed_procs(procs: list[tuple[str, subprocess.Popen]]) -> dict[str, str]:
+    outputs: dict[str, str] = {}
+    for seed, proc in procs:
+        stdout, stderr = proc.communicate()
+        assert proc.returncode == 0, f"seed={seed} failed ({proc.returncode}): {stderr}"
+        outputs[seed] = stdout
+    return outputs
 
 
 @pytest.fixture(scope="module")
 def _heavy_shard_runs(tmp_path_factory):
-    """Run the 6 independent subprocess/plan/rebalance tasks concurrently across worker threads."""
+    """Run the 6 independent subprocess/plan/rebalance tasks concurrently with warm graph cache."""
     shards = _load_shards_module()
     lean_dir = REPO_ROOT / "lean"
-    dirs = {k: tmp_path_factory.mktemp(k) for k in ("rebal", "silos", "warm", "syn")}
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        # Start subprocess tasks immediately (zero GIL contention) while warming the shared
-        # Lean-tree scan + 17-worker plan once on the main thread.
-        futs = {
-            "warm": pool.submit(_run_warm_rebuild, dirs["warm"]),
-            "syn": pool.submit(_run_synthetic_hashseed, dirs["syn"]),
-            "live": pool.submit(_run_live_hashseed),
-        }
-        _live_plan_17_workers()
-        futs["plan19"] = pool.submit(shards.compute_plan, lean_dir, workers=19, max_waves=9)
-        futs["rebal"] = pool.submit(_run_live_rebalance, dirs["rebal"])
-        futs["silos"] = pool.submit(_run_dual_silos, dirs["silos"])
-        return {k: f.result() for k, f in futs.items()}
+    dirs = {k: tmp_path_factory.mktemp(k) for k in ("rebal", "silos", "warm", "syn", "live")}
+    # Warm the Lean import graph + marshal disk cache ONCE before spawning any subprocesses so
+    # `rebal` and one of the two `live` hash-seed subprocesses hit the disk cache instead of scanning 6.5k files.
+    timings = shards._load_timings(shards.DEFAULT_TIMINGS_PATH)
+    shards._load_graph(lean_dir, timings)
+
+    use_fork = (
+        hasattr(os, "fork")
+        and not os.environ.get("PYTEST_XDIST_WORKER")
+        and (os.process_cpu_count() or 1) > 1
+    )
+    if not use_fork:
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            futs = {
+                "warm": pool.submit(_run_warm_rebuild, dirs["warm"]),
+                "syn": pool.submit(_run_synthetic_hashseed, dirs["syn"]),
+                "live": pool.submit(lambda: _finish_hash_seed_procs(_start_live_hashseed(dirs["live"]))),
+            }
+            _live_plan_17_workers()
+            futs["plan19"] = pool.submit(shards.compute_plan, lean_dir, workers=19, max_waves=9)
+            futs["rebal"] = pool.submit(_run_live_rebalance, dirs["rebal"])
+            futs["silos"] = pool.submit(_run_dual_silos, dirs["silos"])
+            return {k: f.result() for k, f in futs.items()}
+
+    # Launch the two live hash-seed subprocesses immediately (zero threads in parent -> fork-safe)
+    # so they overlap with `_live_plan_17_workers()` in the parent.
+    live_procs = _start_live_hashseed(dirs["live"])
+    _live_plan_17_workers()
+    # Fork only 2 workers so total concurrent processes (2 forked + 2 live subprocesses) fit
+    # 4-vCPU CI runners without oversubscription or excessive copy-on-write page-table copies.
+    def _group_rebal_plan19():
+        return _run_live_rebalance(dirs["rebal"]), shards.compute_plan(lean_dir, workers=19, max_waves=9)
+
+    def _group_silos_warm_syn():
+        with ThreadPoolExecutor(max_workers=2) as subpool:
+            f_warm = subpool.submit(_run_warm_rebuild, dirs["warm"])
+            f_syn = subpool.submit(_run_synthetic_hashseed, dirs["syn"])
+            silos = _run_dual_silos(dirs["silos"])
+            return silos, f_warm.result(), f_syn.result()
+
+    forked = _fork_shard_tasks({
+        "g1": _group_rebal_plan19,
+        "g2": _group_silos_warm_syn,
+    })
+    rebal_res, plan19_res = forked["g1"]
+    silos_res, warm_res, syn_res = forked["g2"]
+    return {
+        "rebal": rebal_res,
+        "plan19": plan19_res,
+        "silos": silos_res,
+        "warm": warm_res,
+        "syn": syn_res,
+        "live": _finish_hash_seed_procs(live_procs),
+    }
 
 
 def _live_plan(shards, lean_dir: Path) -> dict:
@@ -921,6 +1030,63 @@ def test_lean_worker_job_never_uses_venv():
     assert "silo_rejoin" in {s.get("id") for s in worker_steps}
 
 
+@pytest.mark.parametrize(
+    ("build", "proofs", "cached", "decided", "cold"),
+    [
+        ("false", "true", "BASE", False, "false"),  # main saved the base commit's build
+        ("false", "true", "OLD", True, "true"),  # only an older build: decide as for a build
+        ("false", "true", "", False, "true"),  # no build at all
+        ("false", "false", "OLD", False, "false"),  # nothing needs our library
+        ("true", "true", "BASE", True, "true"),  # a Lean change always decides
+    ],
+)
+def test_plan_decides_when_base_build_is_not_cached(
+    tmp_path: Path, build: str, proofs: str, cached: str, decided: bool, cold: str
+):
+    """An engine-only pull request may skip building only if main saved the base commit's build."""
+    import yaml
+
+    wf = yaml.safe_load((REPO_ROOT / ".github/workflows/checks.yml").read_text(encoding="utf-8"))
+    script = next(s["run"] for s in wf["jobs"]["lean-plan"]["steps"] if s.get("id") == "mode")
+    prefix, base, old = "lean-build-v1-x-", "b" * 40, "a" * 40
+    key = {"BASE": f"{prefix}{base}-1", "OLD": f"{prefix}{old}-1", "": ""}[cached]
+    # Stand-ins: `gh` applies the API's prefix match, and `python3` is the `decide-cold` call.
+    stubs = {
+        "gh": 'q=${2#*key=}; q=${q%%&*}; [ -z "$KEY" ] || [ "${KEY#"$q"}" = "$KEY" ] || echo "$KEY"',
+        "git": "exit 0",
+        "python3": 'touch "$DECIDED"; echo cold=true >> "$GITHUB_OUTPUT"',
+    }
+    for name, body in stubs.items():
+        stub = tmp_path / name
+        stub.write_text(f"#!/bin/bash\n{body}\n", encoding="utf-8")
+        stub.chmod(0o755)
+    env = {
+        "PATH": f"{tmp_path}:{os.environ['PATH']}", "GITHUB_OUTPUT": str(tmp_path / "out"),
+        "DECIDED": str(tmp_path / "decided"), "KEY": key, "GH_REPO": "o/r", "CLEAN": "false",
+        "BUILD": build, "PROOFS": proofs, "BASE": base, "PREFIX": prefix,
+        "CACHE_BASE": f"{prefix}{base}-",
+    }
+    subprocess.run(["bash", "-e", "-c", script], env=env, check=True, capture_output=True)
+    assert (tmp_path / "out").read_text(encoding="utf-8").split() == [f"cold={cold}"]
+    assert (tmp_path / "decided").exists() == decided
+
+
+def test_emitted_proofs_never_use_another_commits_build_as_restored():
+    import yaml
+
+    wf = yaml.safe_load((REPO_ROOT / ".github/workflows/checks.yml").read_text(encoding="utf-8"))
+    steps = wf["jobs"]["lean"]["steps"]
+    names = [s.get("name") for s in steps]
+    update = names.index("Bring another commit's build up to date for the emitted proofs")
+    assert names.index("Restore our build") < update
+    assert update < names.index("Compile the query engine's emitted proofs")
+    condition = steps[update]["if"]
+    assert "env.PROOFS == 'true' && env.BUILD != 'true'" in condition
+    assert "!startsWith(steps.build-cache.outputs.cache-matched-key, env.CACHE_BASE)" in condition
+    run = steps[update]["run"]
+    assert run.index("prune_lean_cache.py") < run.index("lake build --wfail")
+
+
 def test_sync_wave_polls_and_unpacks(tmp_path: Path, monkeypatch):
     shards = _load_shards_module()
     plan_path = tmp_path / "plan.json"
@@ -1178,25 +1344,7 @@ def test_estimate_warm_rebuild_fanout_and_proof_only(_heavy_shard_runs):
 
 def _run_with_hash_seeds(script: str, seeds: tuple[str, ...] = ("0", "7")) -> dict[str, str]:
     """Run ``script`` concurrently in fresh Python processes under distinct PYTHONHASHSEEDs."""
-    procs = [
-        (
-            seed,
-            subprocess.Popen(
-                [sys.executable, "-c", script],
-                env={**os.environ, "PYTHONHASHSEED": seed},
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
-                text=True,
-            ),
-        )
-        for seed in seeds
-    ]
-    outputs: dict[str, str] = {}
-    for seed, proc in procs:
-        stdout, stderr = proc.communicate()
-        assert proc.returncode == 0, f"seed={seed} failed ({proc.returncode}): {stderr}"
-        outputs[seed] = stdout
-    return outputs
+    return _finish_hash_seed_procs(_start_hash_seed_procs(script, seeds))
 
 
 def test_sim_4cpu_and_synthetic_plan_independent_of_pythonhashseed(_heavy_shard_runs):

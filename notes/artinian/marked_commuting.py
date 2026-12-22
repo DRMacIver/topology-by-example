@@ -20,6 +20,17 @@ PAGES = {
     "connected-no-clopen-singleton": "no_clopen",
     "product-no-clopen-singleton": "no_clopen_prod",
 }
+CONTROLS = {
+    "artinian-parallel-chains-control": "MultiMarks.controlled",
+    "product-vertical-lines-control": "MultiMarks.controlled_product",
+    "artinian-removing-isolated-cuts": "MinChains.suppression",
+    "artinian-terminal-arms-several-minima": "MultiMarks.terminal_extension",
+    "artinian-unbounded-arms-several-minima": "MultiMarks.branch_choice",
+    "artinian-product-two-stage-chains": "ForkArms.properties",
+    "artinian-disconnected-two-stage-chains": "ForkArms.disconnected",
+    "artinian-generic-arms": "GenericRoot.properties",
+    "sum-closed-point-controls": "GenericRoot.arm_control",
+}
 
 
 def product_controls(w):
@@ -27,14 +38,19 @@ def product_controls(w):
 
     The ordinal factors are infinite and ultraconnected. An end begins with a chain
     of length |X|+2 ≥ 3 for X the finite nontrivial first factor, and is collectionwise
-    Hausdorff except for the fork. See ends.models and products.products.
+    Hausdorff except for the fork. In a paired interval product all points
+    are controlled, as they are after the indicated chain attachments.
     """
+    if w.startswith(("terminal(", "unbounded(", "forkarms(", "suppress(", "arms(")):
+        return True, True
     if w.startswith("product(") and w.endswith(")"):
         body = w[len("product("):-1]
         depth = 0
         for i, ch in enumerate(body):
             if ch == "," and not depth:
                 y = body[i + 1:]
+                if re.fullmatch(r"pair\([^()]+\)|levels\(pair\([^()]+\),[01],[01]\)", y):
+                    return True, True
                 if re.fullmatch(r"chain\(ordinal,[^,]+,k,(?:initial|1|omega|omega1|times_omega),-\)", y):
                     return True, True
                 if re.fullmatch(r"end\([^(),]+,(?:R|[01]{2}),[01],[01],[^(),]+\)", y):
@@ -48,7 +64,8 @@ def applications(c, th, decisions):
     extra = ("van-douwen-d-space", "has-closed-point", "connected", "collectionwise-hausdorff",
              "has-generic-point", "has-focal-point", "torsion-homeomorphism-group",
              "finite-homeomorphism-group")
-    for key, r, w, k in unchanged_bases(c, th, decisions, ("abelian-homeomorphism-group",), extra):
+    for key, r, w, k in unchanged_bases(c, th, decisions, ("abelian-homeomorphism-group",),
+                                         extra, control=product_controls):
         op, cl = product_controls(w)
         for a, b in product((True, False), (0, 1, 2)):
             if not a and not op and not r["has-generic-point"]:
@@ -76,9 +93,10 @@ def applications(c, th, decisions):
 
 
 def marked_commuting(c, th, decisions):
-    for page, name in PAGES.items():
+    pages = {p: "MarkedFibres.InfiniteBase." + name for p, name in PAGES.items()}
+    for page, name in (pages | CONTROLS).items():
         t = c.theorems[page]
         if (t.status != "lean" or t.kind != "general" or t.axioms
-                or t.lean != "TopologyByExample.MarkedFibres.InfiniteBase." + name):
+                or t.lean != "TopologyByExample." + name):
             raise ValueError("unexpected theorem linkage", page)
     return solve_quotients(c, th, applications(c, th, decisions))

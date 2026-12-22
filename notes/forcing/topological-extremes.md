@@ -546,7 +546,8 @@ each open set as a countable union of closed sets. In the other direction
 those closed sets are compact.
 
 Absence of compact S-spaces also gives O, since a nonseparable ccc ordered
-space gives a Souslin tree and such a tree gives a compact S-space. For the
+space gives a Souslin tree and such a tree gives a compact S-space
+([Dow, pp. 1–2](https://webpages.charlotte.edu/~adow/pfaSMoore.pdf)). For the
 first implication, a maximal disjoint family of separable open intervals is
 countable, so its union cannot be dense. Take an open interval with no
 separable nonempty open subinterval, then split each interval at one internal

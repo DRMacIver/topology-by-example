@@ -602,13 +602,14 @@ def extract_theory_cnf(c: Content, *, include_induced: bool = True,
         else:
             zfc_set.add(cl)
 
-    theory = TheoryCNF(
-        all_props=all_props,
-        var=var,
-        zfc_clauses=tuple(sorted(zfc_set)),
-        conditional_clauses={ctx: tuple(sorted(cls)) for ctx, cls in sorted(cond_sets.items())},
-    )
+    cond_sorted = {ctx: tuple(sorted(cls)) for ctx, cls in sorted(cond_sets.items())}
     if not include_reuse:
+        theory = TheoryCNF(
+            all_props=all_props,
+            var=var,
+            zfc_clauses=tuple(sorted(zfc_set)),
+            conditional_clauses=cond_sorted,
+        )
         if cacheable:
             c.__dict__[cache_key] = theory
         return theory
@@ -616,16 +617,32 @@ def extract_theory_cnf(c: Content, *, include_induced: bool = True,
     from .profile_clauses import by_cases, checked_clauses, operator_exclusions
 
     if c.root.resolve() != CONTENT_DIR.resolve():
+        theory = TheoryCNF(
+            all_props=all_props,
+            var=var,
+            zfc_clauses=tuple(sorted(zfc_set)),
+            conditional_clauses=cond_sorted,
+        )
         if cacheable:
             c.__dict__[cache_key] = theory
         return theory
     # Both input and output satisfy the independently checked clauses. Keep
     # the operator queries themselves out of the theory used to verify them.
     zfc_set.update(checked_clauses(c, var))
-    premises = replace(theory, zfc_clauses=tuple(sorted(zfc_set)))
+    premises = TheoryCNF(
+        all_props=all_props,
+        var=var,
+        zfc_clauses=tuple(zfc_set),
+        conditional_clauses=cond_sorted,
+    )
     extra = set(operator_exclusions(c, premises))
-    extra.update(by_cases(c, theory, "ch"))
-    out = replace(theory, zfc_clauses=tuple(sorted(zfc_set | extra)))
+    extra.update(by_cases(c, premises, "ch"))
+    out = TheoryCNF(
+        all_props=all_props,
+        var=var,
+        zfc_clauses=tuple(sorted(zfc_set | extra)),
+        conditional_clauses=cond_sorted,
+    )
     if cacheable:
         c.__dict__[cache_key] = out
     return out
@@ -1112,7 +1129,7 @@ class OperatorEngine:
                 if op.arity == arity:
                     top += 1
                     selector[op_id] = top
-                    clauses.extend((*cl, -top) for cl in op.own_clauses)
+                    clauses.extend((-top, *cl) for cl in op.own_clauses)
             op_given = {
                 op_id: (sel, *(-v for k, v in selector.items() if k != op_id))
                 for op_id, sel in selector.items()
@@ -1166,17 +1183,21 @@ class OperatorEngine:
         self,
         op_id: str,
         arg_pairs: Sequence[tuple[Mapping[str, bool], Mapping[str, bool] | None]],
-    ) -> None:
-        """Batch-populate the exact SAT backbone cache for ``op_id`` across many independent inputs."""
+    ) -> list[dict[str, bool] | None] | None:
+        """Batch-populate the exact SAT backbone cache for ``op_id`` across many independent inputs.
+
+        Returns the list of backbone dicts (aligned with ``arg_pairs``) when the native batch path
+        is available, or ``None`` otherwise."""
         if not arg_pairs:
-            return
+            return []
         solver = self._solver(op_id)
         if not hasattr(solver, "forced_literals_batch"):
-            return
+            return None
         cache = self._backbone_cache()
         if cache is None:
-            return
+            return None
         op = self.operators[op_id]
+        ordered_keys: list[tuple[str, frozenset[int]]] = []
         pending_keys: list[tuple[str, frozenset[int]]] = []
         pending_assumps: list[list[int]] = []
         seen: set[frozenset[int]] = set()
@@ -1187,26 +1208,27 @@ class OperatorEngine:
                 assumps += self.arg_literals(arg2, op.arg2_offset)
             fkey = frozenset(assumps)
             ckey = (op_id, fkey)
+            ordered_keys.append(ckey)
             if ckey in cache or fkey in seen:
                 continue
             seen.add(fkey)
             pending_keys.append(ckey)
             pending_assumps.append(assumps)
-        if not pending_keys:
-            return
-        res_off = op.result_offset
-        var = self.theory.var
-        all_props = self.theory.all_props
-        probe_vars = [res_off + var[p] for p in all_props]
-        results = solver.forced_literals_batch(pending_assumps, probe_vars)
-        for ckey, res in zip(pending_keys, results, strict=True):
-            if res is None:
-                cache[ckey] = None
-            else:
-                cache[ckey] = {
-                    all_props[(l if l > 0 else -l) - res_off - 1]: (l > 0)
-                    for l in res
-                }
+        if pending_keys:
+            res_off = op.result_offset
+            var = self.theory.var
+            all_props = self.theory.all_props
+            probe_vars = [res_off + var[p] for p in all_props]
+            results = solver.forced_literals_batch(pending_assumps, probe_vars)
+            for ckey, res in zip(pending_keys, results, strict=True):
+                if res is None:
+                    cache[ckey] = None
+                else:
+                    cache[ckey] = {
+                        all_props[(l if l > 0 else -l) - res_off - 1]: (l > 0)
+                        for l in res
+                    }
+        return [cache[ckey] for ckey in ordered_keys]
 
     def forced_result_literals(
         self,

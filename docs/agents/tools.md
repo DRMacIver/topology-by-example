@@ -90,7 +90,9 @@ Use `python -m topology_by_example.rows` (or the Python API `topology_by_example
 for **all** unresolved-row counts, per-property marginals, pairwise property-assignment breakdowns,
 boolean slicing (`--where`), split ranking, minimal unwitnessed gaps, candidate implications,
 SAT-simplifying pockets (`pockets`), what-if checks (`check`), axiom impact (`axioms`), frontier
-analysis (`neighbors`, `witness-targets`, `generators`), and ad-hoc SAT projection / projected
+analysis (`neighbors`, `witness-targets`, `generators`), timeout-bounded parallel Rust witness
+discovery (`discover`, with optional `--axioms` and `--apply`), near-miss Lean obligation ranking
+(`near-misses`), instant recipe evaluation (`eval`), and ad-hoc SAT projection / projected
 `#SAT` counting. It is backed by the Rust crate `rust/tbe-rows/` (compiled via `maturin`/PyO3 into
 `topology_by_example._query`) with an automatically invalidated binary cache under
 `work/rows-index/snapshot.bin`, and tracks the exact 5-way resolution partition (`zfc_witness`,
@@ -221,6 +223,13 @@ cited consistency proof, such as the absence of measurable cardinals: examples t
 that assumes a large cardinal (`content/theorems/existence-*-above-measurable.md`). Look first for general theorems
 that the open profiles violate, add them, and only then construct spaces for what survives. Tests:
 `tests/test_property_clamp.py`. Results so far: [`notes/property-clamping.md`](../../notes/property-clamping.md).
+
+For the [full Artinian classification](../../notes/artinian/README.md),
+use `python3 notes/artinian/classify.py` with optional signed properties or
+`--key` for a complete assignment. This includes constructions beyond the
+named spaces considered by `property_clamp`. The
+[verification guide](../verification.md) gives the cross-check against the
+row engine and the full construction replay.
 
 ## Random-row sampling
 

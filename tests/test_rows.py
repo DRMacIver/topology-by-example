@@ -512,3 +512,147 @@ def test_ergonomic_queries_api_and_cli(tmp_path, monkeypatch, capsys):
 
     assert rows_cli([*base, "check", "toy", "beta & gamma"]) == 0
     assert "open_pr" in capsys.readouterr().out
+
+
+def test_discover_near_misses_and_eval_synthetic(tmp_path, monkeypatch, capsys):
+    """Exercise Rust parallel `discover`, `near_misses`, and `eval_recipe` (API + CLI + timeout)."""
+    from topology_by_example.rows import open_query_engine
+
+    def write(path: Path, text: str) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+    root, c = _build_synthetic_sparse_content(tmp_path, monkeypatch)
+    # Add a space s002 that has beta=True, alpha=False, gamma=UNKNOWN (1-fact near-miss for 010!)
+    write(
+        root / "spaces/s002/index.md",
+        "---\nname: S002\nconstruction: base\nlean:\n  type: S002\n  module: Toy\n---\nSpace 2.\n",
+    )
+    write(root / "spaces/s002/alpha.md", "---\nvalue: false\nstatus: lean\nlean: Toy.h_s002_na\n---\nNo.\n")
+    write(root / "spaces/s002/beta.md", "---\nvalue: true\nstatus: lean\nlean: Toy.h_s002_b\n---\nYes.\n")
+    # Add a space s003 that completely realizes 010 (alpha=F, beta=T, gamma=F) so `discover` finds it!
+    write(
+        root / "spaces/s003/index.md",
+        "---\nname: S003\nconstruction: base\nlean:\n  type: S003\n  module: Toy\n---\nSpace 3.\n",
+    )
+    write(root / "spaces/s003/alpha.md", "---\nvalue: false\nstatus: lean\nlean: Toy.h_s003_na\n---\nNo.\n")
+    write(root / "spaces/s003/beta.md", "---\nvalue: true\nstatus: lean\nlean: Toy.h_s003_b\n---\nYes.\n")
+    write(root / "spaces/s003/gamma.md", "---\nvalue: false\nstatus: lean\nlean: Toy.h_s003_ng\n---\nNo.\n")
+
+    c2 = load_content(root)
+    eng = RowEngine.from_content(c2)
+    qe = open_query_engine(content_dir=root, use_cache=False)
+    st = eng.study("toy")
+    u = st.unresolved()  # 010 and 111
+
+    # 1. discover finds s003 for unresolved row 010 cleanly within timeout.
+    disc = u.discover(qe, timeout_ms=2000, backward_limit=4)
+    assert disc["study"] == "toy"
+    assert disc["timed_out"] is False
+    hits = {h["pattern"]: h for h in disc["hits"]}
+    assert "010" in hits and hits["010"]["recipe"] == "s003" and hits["010"]["source"] == "named"
+
+    # 2. near_misses finds s002 as a 1-fact near-miss for 010 (missing ~gamma),
+    # and reports flip_status='cond_witness_only' with raw_unknown_count=1.
+    nm = u.near_misses(qe, max_unknown=1, timeout_ms=2000)
+    assert nm["study"] == "toy" and nm["timed_out"] is False
+    obligs = {(o["recipe"], tuple(o["missing_facts"])): o for o in nm["obligations"]}
+    assert ("s002", ("~gamma",)) in obligs
+    assert obligs[("s002", ("~gamma",))]["unlock_count"] == 1
+    assert obligs[("s002", ("~gamma",))]["flip_status"] == "cond_witness_only"
+    assert obligs[("s002", ("~gamma",))]["raw_unknown_count"] == 1
+
+    # 3. eval_recipe reports exact status, nearest target diff, and 2^k completions for incomplete recipes.
+    ev_hit = st.eval_recipe(qe, "s003")
+    assert ev_hit["complete"] is True
+    assert ev_hit["hits_selection"] is True
+    assert ev_hit["study_status"] == "unresolved"
+    assert ev_hit["completions"] == []
+
+    ev_inc = st.eval_recipe(qe, "s002")
+    assert ev_inc["complete"] is False
+    assert ev_inc["unknown_props"] == ["gamma"]
+    assert ev_inc["nearest_target_dist"] == 1
+    comp_map = {tuple(c["assignment"]): c["status"] for c in ev_inc["completions"]}
+    assert comp_map[(("gamma", False),)] == "unresolved"
+    assert comp_map[(("gamma", True),)] == "cond_witness_only"
+
+    # 4. CLI smoke tests for discover, near-misses, eval, and --sweep-axioms.
+    cache_file = tmp_path / "cache" / "snapshot.bin"
+    base = ["--content", str(root), "--cache", str(cache_file)]
+
+    assert rows_cli([*base, "discover", "toy", "--timeout-ms", "2000", "--format", "json"]) == 0
+    disc_json = json.loads(capsys.readouterr().out)
+    assert any(h["recipe"] == "s003" for h in disc_json["hits"])
+
+    assert rows_cli([*base, "discover", "toy", "--sweep-axioms", "--timeout-ms", "1000", "--sweep-timeout-ms", "3000"]) == 0
+    capsys.readouterr()
+
+    assert rows_cli([*base, "near-misses", "--all", "--max-unknown", "1", "--per-study", "5", "--timeout-ms", "2000"]) == 0
+    out_nm = capsys.readouterr().out
+    assert "s002" in out_nm and "~gamma" in out_nm and "cond_witness_only" in out_nm
+
+    assert rows_cli([*base, "eval", "toy", "s002"]) == 0
+    out_ev = capsys.readouterr().out
+    assert "incomplete" in out_ev and "Candidate completions" in out_ev and "cond_witness_only" in out_ev
+
+    # 5. --axioms ... --apply does not record an example that holds in ZFC as a conditional one.
+    slice_md = root / "slices/toy.md"
+    before = slice_md.read_text(encoding="utf-8")
+    assert rows_cli([*base, "discover", "toy", "--axioms", "toy-axiom", "--apply", "--format", "json"]) == 0
+    applied = json.loads(capsys.readouterr().out)
+    assert applied["applied"] == {"toy": 0}
+    assert any("s003" in note and "holds in ZFC" in note for note in applied["rejected"]["toy"])
+    assert slice_md.read_text(encoding="utf-8") == before
+
+    # ... nor does a sweep, which also says on standard error when its limits cut it short.
+    sweep = [*base, "discover", "toy", "--sweep-axioms", "--apply", "--format", "json"]
+    assert rows_cli(sweep) == 0
+    swept = json.loads(capsys.readouterr().out)
+    assert swept["applied"] == {"toy": 0}
+    assert slice_md.read_text(encoding="utf-8") == before
+    assert rows_cli([*sweep, "--sweep-timeout-ms", "1"]) == 0
+    assert "sweep cut short" in capsys.readouterr().err
+
+
+def test_ambient_aware_where_and_check_all(tmp_path, monkeypatch):
+    """Ambient properties evaluate as True in where/check and allow check_all to match studies."""
+    root, _ = _build_synthetic_sparse_content(tmp_path, monkeypatch)
+    # Add an ambient property 'amb' to the toy slice (beta => amb or simply an ambient property).
+    (root / "properties/amb.md").write_text(
+        "---\n"
+        "name: Ambient\n"
+        "role: secondary\n"
+        "lean: Toy.Amb X\n"
+        "forms:\n"
+        "  adjective: ambient\n"
+        "  predicate: is ambient\n"
+        "  negation: is not ambient\n"
+        "  plural: are ambient\n"
+        "  plural_negation: are not ambient\n"
+        "---\n"
+        "Ambient property.\n"
+    )
+    for sp_dir in (root / "spaces").iterdir():
+        if sp_dir.is_dir():
+            (sp_dir / "amb.md").write_text("---\nvalue: true\nstatus: lean\nlean: Toy.decl\n---\nYes.\n")
+    slice_path = root / "slices/toy.md"
+    raw = slice_path.read_text()
+    meta_str, body = raw.split("---", 2)[1:]
+    meta = yaml.safe_load(meta_str)
+    meta["ambient"] = ["amb"]
+    slice_path.write_text("---\n" + yaml.safe_dump(meta) + "---" + body)
+
+    eng = RowEngine.from_content(load_content(root))
+    st = eng.study("toy")
+    assert st.candidates().where("amb & alpha & gamma").patterns() == ["111"]
+    assert st.candidates().where("~amb").patterns() == []
+    # check_all matches studies where every referenced prop is in properties U ambient
+    # (and at least one is a study property).
+    hits = eng.check_all("amb & alpha & gamma")
+    assert [h["study"] for h in hits] == ["toy"]
+    assert hits[0]["counts"]["unresolved"] == 1
+    # Purely ambient-only queries do not trivially match.
+    with pytest.raises(ValueError, match="no canonical study"):
+        eng.check_all("amb")
+

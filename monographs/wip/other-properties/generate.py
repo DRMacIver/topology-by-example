@@ -87,6 +87,9 @@ OP_DISPLAY = {
     "indiscrete-tail-blowup": r"\mathrm{Tail}",
     "indiscrete-loop-blowup": r"\mathrm{Loop}",
     "countable-power": r"(-)^{\omega}",
+    "private-extension": r"P",
+    "cofinite-layer": r"L",
+    "kolmogorov-quotient": r"\mathrm{KQ}",
 }
 
 AXIOM_SHORT = {
@@ -114,7 +117,7 @@ def display_space_name(sid: str, fallback: str) -> str:
 
 
 _TEX_MATH_SPLIT_RE = re.compile(r"(\$[^$]+\$)")
-_TEX_UNICODE_MAP = {'–': '--', '—': '---', '’': "'", '‘': '`', '“': '``', '”': "''", 'é': "\\'e", 'è': '\\`e', 'á': "\\'a", 'í': "\\'\\i{}", 'ó': "\\'o", 'ö': '\\"o', 'ő': '\\H{o}', 'ü': '\\"u', 'ä': '\\"a', 'č': '\\v{c}', 'Č': '\\v{C}', 'ć': "\\'c", 'ł': '\\l{}', 'ś': "\\'s", 'ń': "\\'n", 'ż': '\\.z', 'ã': '\\~a', '×': '$\\times$', 'ℕ': '$\\mathbb{N}$', 'ℝ': '$\\mathbb{R}$', 'ℚ': '$\\mathbb{Q}$', 'ℤ': '$\\mathbb{Z}$', 'ω': '$\\omega$', 'σ': '$\\sigma$', 'π': '$\\pi$', 'α': '$\\alpha$', 'β': '$\\beta$', 'ℵ': '$\\aleph$', '₁': '$_1$', '₀': '$_0$', '≤': '$\\le$', '≥': '$\\ge$', '≠': '$\\ne$', '∞': '$\\infty$', '◇': '$\\diamondsuit$', 'Λ': '$\\Lambda$', 'Ψ': '$\\Psi$', 'κ': '$\\kappa$', 'δ': '$\\delta$', 'ě': '\\v{e}', 'š': '\\v{s}', 'ž': '\\v{z}', 'ř': '\\v{r}', 'ů': '\\r{u}', 'ᵒ': '$^{o}$', 'ᵈ': '$^{d}$', '⊤': '$\\top$', '⊥': '$\\bot$', '→': '$\\to$', '⊕': '$\\oplus$', '₂': '$_2$', '₃': '$_3$', '₄': '$_4$', '₅': '$_5$', '₆': '$_6$', '∈': '$\\in$', '∅': '$\\emptyset$', '·': '$\\cdot$'}
+_TEX_UNICODE_MAP = {'–': '--', '—': '---', '’': "'", '‘': '`', '“': '``', '”': "''", 'é': "\\'e", 'è': '\\`e', 'á': "\\'a", 'í': "\\'\\i{}", 'ó': "\\'o", 'ö': '\\"o', 'ő': '\\H{o}', 'ü': '\\"u', 'ä': '\\"a', 'č': '\\v{c}', 'Č': '\\v{C}', 'ć': "\\'c", 'ł': '\\l{}', 'ś': "\\'s", 'ń': "\\'n", 'ż': '\\.z', 'ã': '\\~a', '×': '$\\times$', 'ℕ': '$\\mathbb{N}$', 'ℝ': '$\\mathbb{R}$', 'ℚ': '$\\mathbb{Q}$', 'ℤ': '$\\mathbb{Z}$', 'ω': '$\\omega$', 'σ': '$\\sigma$', 'π': '$\\pi$', 'α': '$\\alpha$', 'β': '$\\beta$', 'γ': '$\\gamma$', 'ℵ': '$\\aleph$', '₁': '$_1$', '₀': '$_0$', '≤': '$\\le$', '≥': '$\\ge$', '≠': '$\\ne$', '∞': '$\\infty$', '◇': '$\\diamondsuit$', 'Λ': '$\\Lambda$', 'Ψ': '$\\Psi$', 'κ': '$\\kappa$', 'δ': '$\\delta$', 'ě': '\\v{e}', 'š': '\\v{s}', 'ž': '\\v{z}', 'ř': '\\v{r}', 'ů': '\\r{u}', 'ᵒ': '$^{o}$', 'ᵈ': '$^{d}$', '⊤': '$\\top$', '⊥': '$\\bot$', '→': '$\\to$', '⊕': '$\\oplus$', '₂': '$_2$', '₃': '$_3$', '₄': '$_4$', '₅': '$_5$', '₆': '$_6$', '∈': '$\\in$', '∅': '$\\emptyset$', '·': '$\\cdot$'}
 _TEX_MULTI_REPLACE = [('⁻¹', '$^{-1}$')]
 _TEX_TEXT_TRANS = str.maketrans({
     "\\": r"\textbackslash\{\}",
@@ -340,12 +343,16 @@ def generate_operator_table(c, m) -> str:
             walk(parse_expr(w["recipe"]))
 
     notes = {
+        "private-extension": "Adjoin two isolated points to each point of $X$",
+        "cofinite-layer": "Adjoin a cofinite copy of $\\mathbb{R}$, with each nonempty open set containing all but finitely many of its points",
+        "kolmogorov-quotient": "Identify points with the same open neighbourhoods",
         "indiscrete-double": "Replace every point by a two-point indiscrete fibre",
         "pathless-graph": "Join points of a dense subset by copies of a pathless continuum",
         "alexandroff-duplicate": "Preserves and reflects compactness and countable compactness",
         "product": "Finite Cartesian product $X \\times Y$; adds projection reflection for $\\mathrm{CC}$",
         "sum": "Finite disjoint union $X \\oplus Y$; preserves/reflects all 24 properties other than $\\mathrm{C}$ and $\\mathrm{P}$ (nonempty summands)",
         "indiscrete-loop-blowup": "Wedge with $S^1$ + doubled antipode; preserves/reflects all 8 new properties",
+        "indiscrete-tail-blowup": "Wedge with $[0,1]$ + doubled free endpoint; preserves/reflects all 8 new properties",
         "wedge": "Closed-point wedge $X \\vee Y$; preserves/reflects all 8 new properties",
         "uniform-cone": "Uniform-height cone $C_u(X)$; preserves/reflects 7 new properties, $\\mathrm{WLC} \\iff \\mathrm{Cmp}(X)$",
         "open-extension": "Open extension $X^{\\triangledown}$; always compact and sequentially compact",

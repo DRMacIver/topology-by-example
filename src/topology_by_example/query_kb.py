@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
@@ -194,27 +195,48 @@ def _implication_lean_expr(content: Content, th) -> str | None:
 
 
 def _member_inherited_proof(content: Content, sid: str, fv, _cache: dict[str, Any] | None = None) -> str | None:
-    """Build a self-contained Lean tactic/term proving an inherited family value at a member's witness."""
+    """Build a self-contained Lean tactic/term proving an inherited family value at a member's witness.
+
+    Each proof is stated as the catalogue check states it: the family's own proofs about its
+    parameters, as local lemmas, and a member's proofs with its data bound by ``let``. A tactic
+    proof need not survive replacing a parameter by its value. Every proof is bracketed, because
+    a tactic proof would otherwise take in the steps joined after it by ``;``."""
     sp = content.spaces[sid]
     if not sp.family or sp.family not in content.families:
         return None
     fam = content.families[sp.family]
     if not fam.lean or not sp.witness:
         return None
+    binders = re.sub(r"\bType u\b", "Type", fam.lean["binders"])
+    at_witness = " ".join(f"({k} := {v})" for k, v in sp.witness.items())
+
+    def is_class(cid: str) -> bool:
+        return bool(FAMILY_CLASS_RE.match(fam.conditions[cid].lean))
+
+    def given(cid: str, proof: str) -> list[str]:
+        name = _cond_name(cid)
+        out = [f"have {name} : {substitute(fam.conditions[cid].lean, sp.witness)} := {proof}"]
+        return [*out, f"let := {name}"] if is_class(cid) else out
+
+    def general(name: str, premises: Iterable[str], goal: str, proof: str) -> tuple[str, str]:
+        """A local lemma about the family's parameters, and its value at the witness."""
+        premises = list(premises)
+        hyps = " ".join(
+            ("[{} : {}]" if is_class(x) else "({} : {})").format(_cond_name(x), fam.conditions[x].lean)
+            for x in premises)
+        explicit = " ".join(_cond_name(x) for x in premises if not is_class(x))
+        return (f"have {name} {binders} {hyps} : {goal} := ({proof})",
+                f"{name} {at_witness} {explicit}".rstrip())
+
     cached = None if _cache is None else _cache.get(sid)
     if cached is None:
         closure = condition_closure(fam, sp.hypothesis)
         base_lines: list[str] = []
-        # Bind member's witness conditions
         for cid in sp.hypothesis:
-            cond_expr = substitute(fam.conditions[cid].lean, sp.witness)
-            wproof = sp.witness_proofs.get(cid, "inferInstance")
-            cname = _cond_name(cid)
-            if FAMILY_CLASS_RE.match(fam.conditions[cid].lean):
-                base_lines.append(f"have {cname} : {cond_expr} := {wproof}")
-                base_lines.append(f"let := {cname}")
-            else:
-                base_lines.append(f"have {cname} : {cond_expr} := {wproof}")
+            goal = fam.conditions[cid].lean
+            for k, v in sp.witness.items():
+                goal = f"let {k} := {v}; {goal}"
+            base_lines += given(cid, f"(show ({goal}) from {sp.witness_proofs.get(cid, 'inferInstance')})")
         step_lines: dict[str, list[str]] = {}
         cached = (closure, base_lines, step_lines)
         if _cache is not None:
@@ -237,21 +259,18 @@ def _member_inherited_proof(content: Content, sid: str, fv, _cache: dict[str, An
     for x in need:
         sl = step_lines.get(x)
         if sl is None:
-            parent = fam.conditions[closure[x]]
-            cond_expr = substitute(fam.conditions[x].lean, sp.witness)
-            imp_p = substitute(parent.implies_proof or "inferInstance", sp.witness)
-            cname = _cond_name(x)
-            sl = [f"have {cname} : {cond_expr} := {imp_p}"]
-            if FAMILY_CLASS_RE.match(fam.conditions[x].lean):
-                sl.append(f"let := {cname}")
-            step_lines[x] = sl
+            parent = closure[x]
+            lemma, value = general(f"_from_{_cond_name(x)}", [parent], fam.conditions[x].lean,
+                                   fam.conditions[parent].implies_proof or "inferInstance")
+            sl = step_lines[x] = [lemma, *given(x, value)]
         lines.extend(sl)
 
-    body_proof = substitute(_family_value_proof(fam, fv), sp.witness)
-    if not lines:
-        return body_proof
-    joined = "; ".join(lines)
-    return f"(by {joined}; exact {body_proof})"
+    stated = content.properties[fv.property].lean if fv.property else content.conditions[fv.condition].lean
+    goal = substitute(stated, {"X": fam.lean["space"]})
+    if fv.property and not fv.value:
+        goal = f"¬({goal})"
+    lemma, value = general("_family", fv.when, goal, _family_value_proof(fam, fv))
+    return f"(by {'; '.join([*lines, lemma])}; exact {value})"
 
 
 #: what the two readers below last read, with the signature of the files it was read from: a
@@ -267,9 +286,35 @@ def _resolved_solution_ids(sol_dir: Path) -> frozenset[str]:
     if not sol_dir.is_dir():
         return frozenset()
     directory = os.path.abspath(str(sol_dir))
-    from .open_problems import _NATIVE_STAT_FP, _SOLUTION_TEXTS, load_solutions, solution_closes
+    from .open_problems import (
+        _NATIVE_STAT_FP,
+        _SOLUTION_DIR_FP_CACHE,
+        _SOLUTION_TEXTS,
+        load_solutions,
+        solution_closes,
+    )
 
     if _NATIVE_STAT_FP is not None:
+        cached_dir_fp = _SOLUTION_DIR_FP_CACHE.get(directory)
+        if cached_dir_fp is None:
+            # Cold path: avoid a redundant full-directory stat scan before `load_solutions`,
+            # because `_LOAD_SOLUTIONS_DIR` stats, parses, and computes the exact same fingerprint
+            # in a single parallel Rust pass and stores it in `_SOLUTION_DIR_FP_CACHE`.
+            try:
+                load_solutions(sol_dir)
+            except ValueError:
+                pass
+            else:
+                seen = _SOLUTION_TEXTS.get(directory)
+                cached_dir_fp = _SOLUTION_DIR_FP_CACHE.get(directory)
+                if seen is not None and cached_dir_fp is not None:
+                    result = frozenset(
+                        name[:-len(".yaml")]
+                        for name, (_mt, _sz, closes) in seen.items()
+                        if name.endswith(".yaml") and closes
+                    )
+                    _READ["solutions"] = (("fp", directory, cached_dir_fp[0]), result)
+                    return result
         try:
             fp = _NATIVE_STAT_FP("solutions-dir", [directory])
         except OSError:
@@ -279,7 +324,18 @@ def _resolved_solution_ids(sol_dir: Path) -> frozenset[str]:
             known = _READ.get("solutions")
             if known is not None and known[0] == sig:
                 return known[1]
-            # Try loading via Rust parallel YAML reader (also warms _SOLUTION_TEXTS and _SOLUTION_DIR_FP_CACHE).
+            # If `load_solutions` already loaded this exact directory snapshot, read directly
+            # from `_SOLUTION_TEXTS` without re-statting the directory a second time.
+            if cached_dir_fp is not None and cached_dir_fp[0] == fp:
+                seen = _SOLUTION_TEXTS.get(directory)
+                if seen is not None:
+                    result = frozenset(
+                        name[:-len(".yaml")]
+                        for name, (_mt, _sz, closes) in seen.items()
+                        if name.endswith(".yaml") and closes
+                    )
+                    _READ["solutions"] = (sig, result)
+                    return result
             try:
                 load_solutions(sol_dir)
             except ValueError:
@@ -450,7 +506,27 @@ def _catalogue_shapes(meta_by_id: dict[str, dict[str, Any]]) -> list[tuple]:
         except (OSError, ValueError, KeyError, TypeError):
             shapes = None
     if shapes is None:
-        shapes = _problem_shapes(meta_by_id, _catalogue_bodies(meta_by_id))
+        raw_shapes = None
+        if _problem_shapes is _DEFAULT_PROBLEM_SHAPES and not kb_reference():
+            try:
+                from . import _query as _q
+                extract_catalogue_shapes = getattr(_q, "extract_catalogue_shapes", None)
+            except ImportError:
+                extract_catalogue_shapes = None
+            if extract_catalogue_shapes is not None:
+                by_file: dict[str, list[tuple[str, int]]] = {}
+                for qid, meta in meta_by_id.items():
+                    lf = meta.get("lean_file")
+                    if lf:
+                        by_file.setdefault(lf, []).append((qid, int(meta.get("lean_line", 1))))
+                if not by_file:
+                    raw_shapes = []
+                else:
+                    raw_shapes = extract_catalogue_shapes(str(REPO_ROOT), list(by_file.items()))
+        if raw_shapes is not None:
+            shapes = [(qid, meta_by_id[qid], *rest) for qid, *rest in raw_shapes]
+        else:
+            shapes = _problem_shapes(meta_by_id, _catalogue_bodies(meta_by_id))
         # (kept under the digest only if the files read were those the digest is of)
         if store is not None and kept is not None and store.name == f"shapes_{_shapes_key(kept[1], names)}.json":
             try:
@@ -469,10 +545,19 @@ def _catalogue_shapes(meta_by_id: dict[str, dict[str, Any]]) -> list[tuple]:
 
 def _shapes_key(catalogue_digest: bytes, names: list[str]) -> str:
     """A digest of everything the shapes of the catalogue's statements are made from: the
-    catalogue's bytes (by their digest), each Lean file named and its bytes, and this module."""
+    catalogue's bytes (by their digest), each Lean file named and its bytes, this module, and the
+    extension that takes the statements apart (its time and size)."""
     global _OWN_SOURCE_DIGEST
     if _OWN_SOURCE_DIGEST is None:
-        _OWN_SOURCE_DIGEST = hashlib.blake2b(Path(__file__).read_bytes(), digest_size=20).digest()
+        own = hashlib.blake2b(Path(__file__).read_bytes(), digest_size=20)
+        try:
+            from . import _query
+
+            st = Path(_query.__file__).stat()
+            own.update(f"\0{st.st_mtime_ns}\0{st.st_size}".encode())
+        except (ImportError, OSError):
+            pass
+        _OWN_SOURCE_DIGEST = own.digest()
     h = hashlib.blake2b(digest_size=20)
     h.update(_OWN_SOURCE_DIGEST)
     h.update(catalogue_digest)
@@ -658,6 +743,9 @@ def _problem_shapes(meta_by_id: dict[str, dict[str, Any]], bodies: dict[str, str
             if len(parts) == 2:
                 shapes.append((qid, meta, "cell", neg, parts[0], parts[1].strip("() ")))
     return shapes
+
+
+_DEFAULT_PROBLEM_SHAPES = _problem_shapes
 
 
 def _extract_profiles(
@@ -899,6 +987,8 @@ def _python_mod_resolver(decl_to_mods: Any, space_ext: Any):
     tbe_findall = _TBE_REF_RE.findall
     dotted_findall = _DOTTED_REF_RE.findall
     single_dotted_fullmatch = _DOTTED_REF_RE.fullmatch
+    decl_get = decl_to_mods.get
+    space_ext_get = space_ext.get
 
     def _resolve_text(text: str) -> tuple[str, ...]:
         hit = text_memo.get(text)
@@ -907,23 +997,26 @@ def _python_mod_resolver(decl_to_mods: Any, space_ext: Any):
         if not text or "." not in text:
             text_memo[text] = ()
             return ()
-        direct = decl_to_mods.get(text)
+        direct = decl_get(text)
         if direct is not None and single_dotted_fullmatch(text) is not None:
             res = tuple(direct)
             text_memo[text] = res
             return res
+        if direct is None and "TopologyByExample." not in text and single_dotted_fullmatch(text) is not None:
+            text_memo[text] = ()
+            return ()
         found: set[str] = set()
         if "TopologyByExample." in text:
             for ref in tbe_findall(text):
                 parts = ref.split(".")
                 for k in range(len(parts), 1, -1):
                     pref = ".".join(parts[:k])
-                    mods = decl_to_mods.get(pref)
+                    mods = decl_get(pref)
                     if mods is not None:
                         found.update(mods)
                         break
         for ref in dotted_findall(text):
-            mods = decl_to_mods.get(ref)
+            mods = decl_get(ref)
             if mods is not None:
                 found.update(mods)
         res = tuple(found)
@@ -940,12 +1033,27 @@ def _python_mod_resolver(decl_to_mods: Any, space_ext: Any):
             out: list[str] = []
             extra_memo[key] = out
             return out
+        if len(base) == 1 and not extra:
+            mod = base[0]
+            ext = space_ext_get(mod)
+            out = [mod] if ext is None else sorted({mod, *ext})
+            extra_memo[key] = out
+            return out
+        if not base and len(extra) == 1:
+            mod = extra[0]
+            if not mod:
+                out = []
+            else:
+                ext = space_ext_get(mod)
+                out = [mod] if ext is None else sorted({mod, *ext})
+            extra_memo[key] = out
+            return out
         selected: set[str] = set(base)
         for m in extra:
             if m:
                 selected.add(m)
         for mod in list(selected):
-            ext = space_ext.get(mod)
+            ext = space_ext_get(mod)
             if ext is not None:
                 selected.update(ext)
         out = sorted(selected)
@@ -985,14 +1093,20 @@ class _LazyDeclModules:
 _NATIVE_RESOLVE_MEMO: dict[int, tuple[Any, dict[str, list[str]], dict[tuple[str, tuple[str, ...]], list[str]]]] = {}
 
 
-def _make_mod_resolver():
+def _make_mod_resolver(lean_dir: Path | None = LEAN_DIR):
     """``(resolve, decl_to_mods)``: the function giving the modules a Lean expression needs, and
     the modules of each declaration (asked by ``get``).
 
     Both read the index the Rust kernel holds (:func:`.content_lean.native_index`), which
     answers without the Python tables being made; where it is not available, or for a text it
     leaves to Python (a letter of another script directly before a name), the tables of
-    ``_hand_written_index`` are read by the reference above. Initialized lazily on first use."""
+    ``_hand_written_index`` are read by the reference above. Initialized lazily on first use.
+    When ``lean_dir is None``, returns a no-op resolver without scanning the repository."""
+    if lean_dir is None:
+        def _empty_resolve(text: str, extra: tuple[str, ...] = ()) -> list[str]:
+            return sorted({m for m in extra if m}) if extra else []
+
+        return _empty_resolve, {}
     state: list[Any] = []
     fast_plain: list[dict[str, list[str]]] = []
     fast_extra: list[dict[tuple[str, tuple[str, ...]], list[str]]] = []
@@ -1002,9 +1116,9 @@ def _make_mod_resolver():
             return state[0]
         from .content_lean import native_index
 
-        index = native_index(LEAN_DIR)
+        index = native_index(lean_dir)
         if index is None:
-            decl_to_mods, _core_inst, _mod_imports, space_ext = _hand_written_index(LEAN_DIR)
+            decl_to_mods, _core_inst, _mod_imports, space_ext = _hand_written_index(lean_dir)
             py_resolve = _python_mod_resolver(decl_to_mods, space_ext)
             plain_memo: dict[str, list[str]] = {}
             extra_memo: dict[tuple[str, tuple[str, ...]], list[str]] = {}
@@ -1055,7 +1169,7 @@ def _make_mod_resolver():
                     found = native(text, ())
                     if found is None:
                         if not reference:
-                            decl_to_mods, _core_inst, _mod_imports, space_ext = _hand_written_index(LEAN_DIR)
+                            decl_to_mods, _core_inst, _mod_imports, space_ext = _hand_written_index(lean_dir)
                             reference.append(_python_mod_resolver(decl_to_mods, space_ext))
                         found = reference[0](text, ())
                     plain_memo[text] = found
@@ -1067,7 +1181,7 @@ def _make_mod_resolver():
                 found = native(text, extra)
                 if found is None:
                     if not reference:
-                        decl_to_mods, _core_inst, _mod_imports, space_ext = _hand_written_index(LEAN_DIR)
+                        decl_to_mods, _core_inst, _mod_imports, space_ext = _hand_written_index(lean_dir)
                         reference.append(_python_mod_resolver(decl_to_mods, space_ext))
                     found = reference[0](text, extra)
                 extra_memo[key] = found
@@ -1100,7 +1214,7 @@ def _make_mod_resolver():
             return
         from .content_lean import native_index
 
-        index = native_index(LEAN_DIR)
+        index = native_index(lean_dir)
         if index is None or not hasattr(index, "resolve_many_pairs"):
             return
         held = _NATIVE_RESOLVE_MEMO.get(id(index))
@@ -1192,12 +1306,23 @@ def _extract_exact_decl_sig(mod: str, full_decl: str,
 _SIG_SCANS: dict[tuple[str, str], tuple[tuple[int, int], str | None]] = {}
 
 
+_NS_LINE_RE = re.compile(r"^namespace\s+([A-Za-z0-9_.]+)")
+_SEC_LINE_RE = re.compile(
+    r"^(?:(?:@\[[^\]]*\]\s+)*(?:public\s+|noncomputable\s+)*)section(?:\s+([A-Za-z0-9_.]+))?\s*$"
+)
+_END_LINE_RE = re.compile(r"^end(?:\s+([A-Za-z0-9_.]+))?\s*$")
+_STOP_SIG_RE = re.compile(r"(?::=|\bwhere\b)")
+
+
 def _scan_exact_decl_sig(path: Path, full_decl: str) -> str | None:
     """The signature of the theorem ``full_decl`` as the lines of the file ``path`` declare it."""
     text = path.read_text(encoding="utf-8", errors="ignore")
     # (a declaration found below is a line "theorem <name>" whose name ends with the last part
     # of ``full_decl``: most files asked about have no such line)
-    last = re.escape(full_decl.rsplit(".", 1)[-1])
+    last_plain = full_decl.rsplit(".", 1)[-1]
+    if last_plain not in text:
+        return None
+    last = re.escape(last_plain)
     if not re.search(rf"(?:theorem|lemma)\s+(?:[A-Za-z0-9_.']*\.)?{last}(?![A-Za-z0-9_.'])", text):
         return None
     lines = text.splitlines()
@@ -1206,19 +1331,16 @@ def _scan_exact_decl_sig(path: Path, full_decl: str) -> str | None:
     n = len(lines)
     for idx, raw_line in enumerate(lines):
         s = raw_line.strip()
-        m_ns = re.match(r"^namespace\s+([A-Za-z0-9_.]+)", s)
+        m_ns = _NS_LINE_RE.match(s)
         if m_ns:
             for seg in m_ns.group(1).split("."):
                 stack.append(("ns", seg))
             continue
-        m_sec = re.match(
-            r"^(?:(?:@\[[^\]]*\]\s+)*(?:public\s+|noncomputable\s+)*)section(?:\s+([A-Za-z0-9_.]+))?\s*$",
-            s,
-        )
+        m_sec = _SEC_LINE_RE.match(s)
         if m_sec:
             stack.append(("sec", m_sec.group(1)))
             continue
-        m_end = re.match(r"^end(?:\s+([A-Za-z0-9_.]+))?\s*$", s)
+        m_end = _END_LINE_RE.match(s)
         if m_end and stack:
             target_end = m_end.group(1)
             if target_end is None:
@@ -1246,20 +1368,26 @@ def _scan_exact_decl_sig(path: Path, full_decl: str) -> str | None:
             if " :=" in joined or joined.endswith(":=") or " where" in joined:
                 break
         joined = " ".join(" ".join(chunk).split())
-        m_stop = re.search(r"(?::=|\bwhere\b)", joined)
+        m_stop = _STOP_SIG_RE.search(joined)
         return joined[: m_stop.start()].strip() if m_stop else joined
     return None
 
 
+_COLON_BRACKET_RE = re.compile(r"[()\[\]{}:]")
+
+
 def _split_top_level_colon(sig: str) -> tuple[str, str] | None:
     depth = 0
-    for i, ch in enumerate(sig):
-        if ch in "([{":
+    for m in _COLON_BRACKET_RE.finditer(sig):
+        ch = m.group(0)
+        if ch == ":":
+            if depth == 0:
+                i = m.start()
+                return sig[:i].strip(), sig[i + 1 :].strip()
+        elif ch in "([{":
             depth += 1
-        elif ch in ")]}":
-            depth = max(0, depth - 1)
-        elif ch == ":" and depth == 0:
-            return sig[:i].strip(), sig[i + 1 :].strip()
+        elif depth > 0:
+            depth -= 1
     return None
 
 
@@ -1625,10 +1753,10 @@ def _discover_operator_relations(
         "arg_index": 0,
         "embed_quals": {"closed": True, "open": False, "dense": False},
         "map_quals": {},
-        "lean_embed_expr": "TopologyByExample.AlexandroffDuplicate.isClosedEmbedding_base",
-        "lean_closed_proof": "TopologyByExample.AlexandroffDuplicate.exists_isClosedEmbedding",
-        "lean_bare_proof": "let ⟨f, hf⟩ := TopologyByExample.AlexandroffDuplicate.exists_isClosedEmbedding; ⟨f, hf.isEmbedding⟩",
-        "lean_module": "TopologyByExample.Spaces.ConcentricCircles",
+        "lean_embed_expr": "TopologyByExample.AlexandroffDuplicate.closedInnerEmbedding",
+        "lean_closed_proof": "⟨_, TopologyByExample.AlexandroffDuplicate.closedInnerEmbedding⟩",
+        "lean_bare_proof": "⟨_, TopologyByExample.AlexandroffDuplicate.closedInnerEmbedding.isEmbedding⟩",
+        "lean_module": "TopologyByExample.Operators.DuplicateTransfers",
         "desc": "closed embedding into its Alexandroff duplicate",
     })
     add({
@@ -1638,8 +1766,8 @@ def _discover_operator_relations(
         "arg_index": 0,
         "embed_quals": {"closed": False, "open": False, "dense": False},
         "map_quals": {"open": False, "closed": False, "quotient": False, "perfect": False},
-        "lean_embed_expr": "TopologyByExample.AlexandroffDuplicate.continuous_proj",
-        "lean_bare_proof": "⟨TopologyByExample.AlexandroffDuplicate.proj, TopologyByExample.AlexandroffDuplicate.continuous_proj, TopologyByExample.AlexandroffDuplicate.surjective_proj⟩",
+        "lean_embed_expr": "TopologyByExample.AlexandroffDuplicate.continuous_fst",
+        "lean_bare_proof": "⟨TopologyByExample.AlexandroffDuplicate.fst, TopologyByExample.AlexandroffDuplicate.continuous_fst, fun y ↦ ⟨TopologyByExample.AlexandroffDuplicate.inner y, rfl⟩⟩",
         "lean_module": "TopologyByExample.Spaces.ConcentricCircles",
         "desc": "continuous projection from its Alexandroff duplicate",
     })
@@ -1962,13 +2090,14 @@ def compile_kb(
     *,
     lean_only: bool = True,
     include_open_problems: bool = True,
+    lean_dir: Path | None = LEAN_DIR,
     _return_json: bool = False,
 ) -> Any:
     """Compile `content/` into a JSON-serializable Knowledge Base dictionary."""
     if content is None:
         content = load_content(CONTENT_DIR)
 
-    _mods_for, decl_to_mods = _make_mod_resolver()
+    _mods_for, decl_to_mods = _make_mod_resolver(lean_dir)
     _member_proof_cache: dict[str, Any] = {}
     allowed_statuses = {"lean"} if lean_only else {"lean", "proved", "claimed"}
     if hasattr(_mods_for, "prewarm") and not kb_reference():
@@ -2032,7 +2161,11 @@ def compile_kb(
             "lean": c.lean,
             "is_class": bool(CLASS_EXPR_RE.match(c.lean or "")),
             "forms": _forms_dict(c.forms),
-            "implied_by": [[prop, val] for prop, val in c.implied_by],
+            "implied_by": [
+                # Being nonempty is itself a property; the engine proves this link directly.
+                *([["empty-space-property", False]] if c.id == "nonempty" else []),
+                *([prop, val] for prop, val in c.implied_by if prop != "empty-space-property"),
+            ],
             "implied_by_proof": c.implied_by_proof,
             "lean_modules": _mods_for((c.lean or "") + " " + (c.implied_by_proof or "")),
         }
@@ -2178,12 +2311,8 @@ def compile_kb(
 
     from .content import STATUS_RANK, prefetch_space_rows
 
-    # Prefetch all ZFC space rows in parallel Rust threads before iterating.
-    zfc_sids = [
-        sid for sid, sp in content.spaces.items()
-        if (not lean_only or sp.lean) and not space_requirements(content, sid)
-    ]
-    prefetch_space_rows(content, zfc_sids)
+    # Prefetch all eligible space rows (including those with axiom requirements) in parallel Rust threads.
+    prefetch_space_rows(content, [sid for sid, sp in content.spaces.items() if not lean_only or sp.lean])
     allowed_mask = 0
     for st in allowed_statuses:
         r = STATUS_RANK.get(st, -1)
@@ -2233,11 +2362,15 @@ def compile_kb(
             elif row_props is not None:
                 pos_props, neg_props = row_props(row.derivations, prop_index, allowed_statuses)
             else:
+                pi_get = prop_index.get
+                pos_app = pos_props.append
+                neg_app = neg_props.append
                 for pid, deriv in row.derivations.items():
-                    if deriv.status in allowed_statuses and isinstance(deriv.value, bool):
-                        pi = prop_index.get(pid)
+                    val = deriv.value
+                    if (val is True or val is False) and deriv.status in allowed_statuses:
+                        pi = pi_get(pid)
                         if pi is not None:
-                            (pos_props if deriv.value else neg_props).append(pi)
+                            (pos_app if val else neg_app)(pi)
 
         # 1. Direct space value files (always have exact verified Lean proof terms!)
         sp_mod_t = (sp_mod,) if sp_mod else ()
@@ -2672,9 +2805,10 @@ def compile_kb_json(
     lean_only: bool = True,
     include_open_problems: bool = True,
     use_cache: bool = True,
+    lean_dir: Path | None = LEAN_DIR,
 ) -> str:
     cache_path: Path | None = None
-    if content is None and use_cache:
+    if content is None and use_cache and lean_dir == LEAN_DIR:
         try:
             key = _kb_inputs_stat_key(
                 lean_only=lean_only,
@@ -2691,6 +2825,7 @@ def compile_kb_json(
         content,
         lean_only=lean_only,
         include_open_problems=include_open_problems,
+        lean_dir=lean_dir,
         _return_json=True,
     )
     if cache_path is not None:

@@ -14012,6 +14012,2102 @@
     {
       "pattern": "00001111010000000000000111",
       "recipe": "indiscrete-double(wedge(wedge(long-circle, long-line), arcless-frame))"
+    },
+    {
+      "pattern": "10000010011110000010000111",
+      "recipe": "closed-extension(omega-one-tail-novak)"
+    },
+    {
+      "pattern": "00000010011110000010000111",
+      "recipe": "closed-extension(omega-one-tail-novak-indiscrete)"
+    },
+    {
+      "pattern": "00000010011110000010000001",
+      "recipe": "closed-extension(product(omega-one-tail-novak-indiscrete, right-order-reals))"
+    },
+    {
+      "pattern": "11111111111100000011001000",
+      "recipe": "uniform-cone(network-comb)"
+    },
+    {
+      "pattern": "11111111111000000001000000",
+      "recipe": "uniform-cone(peng-wu-group)"
+    },
+    {
+      "pattern": "11111110011100000011011101",
+      "recipe": "uniform-cone(gated-continuum)"
+    },
+    {
+      "pattern": "11111110011110001001001000",
+      "recipe": "uniform-cone(sequence-porcupine)"
+    },
+    {
+      "pattern": "11111110011100000011001000",
+      "recipe": "uniform-cone(chain-gated-continuum)"
+    },
+    {
+      "pattern": "11111110011110001001011111",
+      "recipe": "uniform-cone(connected-eberlein-comb)"
+    },
+    {
+      "pattern": "11111111111100000001000000",
+      "recipe": "uniform-cone(peng-wu-bernstein-space)"
+    },
+    {
+      "pattern": "11111110011100001011011111",
+      "recipe": "uniform-cone(pathless-circle-limit-cube)"
+    },
+    {
+      "pattern": "11100000011000000000000110",
+      "recipe": "uniform-cone(seq-compact-non-urysohn-hausdorff)"
+    },
+    {
+      "pattern": "11111110011100000011011111",
+      "recipe": "uniform-cone(pathless-diagonal-quotient-product)"
+    },
+    {
+      "pattern": "11111110011100001011001000",
+      "recipe": "uniform-cone(punctured-pathless-circle-limit-power)"
+    },
+    {
+      "pattern": "11111111111100001011001000",
+      "recipe": "uniform-cone(pathless-graph(double-arrow))"
+    },
+    {
+      "pattern": "00001111111100000011001000",
+      "recipe": "uniform-cone(indiscrete-double(network-comb))"
+    },
+    {
+      "pattern": "00001110011100000011011101",
+      "recipe": "uniform-cone(indiscrete-double(gated-continuum))"
+    },
+    {
+      "pattern": "00001111111000000001000000",
+      "recipe": "uniform-cone(sum(peng-wu-group, deleted-integer))"
+    },
+    {
+      "pattern": "00001110011110001001001000",
+      "recipe": "uniform-cone(indiscrete-double(sequence-porcupine))"
+    },
+    {
+      "pattern": "00001110011100000011001000",
+      "recipe": "uniform-cone(sum(deleted-integer, gated-continuum))"
+    },
+    {
+      "pattern": "11111110011110000000000110",
+      "recipe": "uniform-cone(sum(long-line, fuzzy-tower-compactum))"
+    },
+    {
+      "pattern": "10000010011000001010000000",
+      "recipe": "uniform-cone(sum(metric-fan, omega-one-tail-kirch))"
+    },
+    {
+      "pattern": "11110000011110001001000000",
+      "recipe": "uniform-cone(sum(deleted-radius, sequence-porcupine))"
+    },
+    {
+      "pattern": "11000000011110000001001000",
+      "recipe": "uniform-cone(sum(sequence-porcupine, cofinite-reals))"
+    },
+    {
+      "pattern": "00001110011110001001011111",
+      "recipe": "uniform-cone(indiscrete-double(connected-eberlein-comb))"
+    },
+    {
+      "pattern": "00001111111100000001000000",
+      "recipe": "uniform-cone(indiscrete-double(peng-wu-bernstein-space))"
+    },
+    {
+      "pattern": "11000000011110001001001000",
+      "recipe": "uniform-cone(sum(sequence-porcupine, circle-two-origins))"
+    },
+    {
+      "pattern": "11100000011110001001001000",
+      "recipe": "uniform-cone(sum(sequence-porcupine, double-origin-plane))"
+    },
+    {
+      "pattern": "00001110011100001011011111",
+      "recipe": "uniform-cone(indiscrete-double(pathless-circle-limit-cube))"
+    },
+    {
+      "pattern": "11000000011100000010000100",
+      "recipe": "uniform-cone(sum(novak-cofinite-extension, gated-continuum))"
+    },
+    {
+      "pattern": "11000000011110001001011111",
+      "recipe": "uniform-cone(sum(connected-eberlein-comb, circle-two-origins))"
+    },
+    {
+      "pattern": "00001110011100001011001000",
+      "recipe": "uniform-cone(sum(deleted-integer, pathless-circle-limit-cube))"
+    },
+    {
+      "pattern": "11100000011000000000000100",
+      "recipe": "uniform-cone(sum(novak-space, seq-compact-non-urysohn-hausdorff))"
+    },
+    {
+      "pattern": "11111110011110001001000000",
+      "recipe": "uniform-cone(sum(irrational-coordinate-plane, sequence-porcupine))"
+    },
+    {
+      "pattern": "00001110011100000011011111",
+      "recipe": "uniform-cone(indiscrete-double(pathless-diagonal-quotient-product))"
+    },
+    {
+      "pattern": "11100000011110000001000000",
+      "recipe": "uniform-cone(sum(peng-wu-meagre-vector-space, double-origin-plane))"
+    },
+    {
+      "pattern": "11111000011000000000000110",
+      "recipe": "uniform-cone(alexandroff-duplicate(seq-compact-tychonoff-corkscrew))"
+    },
+    {
+      "pattern": "10000010011110001001000000",
+      "recipe": "uniform-cone(sum(closed-ray-omega-one, irrational-coordinate-plane))"
+    },
+    {
+      "pattern": "11111000011000000000000100",
+      "recipe": "uniform-cone(product(cantor-cube-two-to-c, seq-compact-tychonoff-corkscrew))"
+    },
+    {
+      "pattern": "00001111111100001011001000",
+      "recipe": "uniform-cone(indiscrete-double(pathless-graph(double-arrow)))"
+    },
+    {
+      "pattern": "11100000011110000011000000",
+      "recipe": "uniform-cone(sum(countable-power(double-origin-plane), continuum-cube))"
+    },
+    {
+      "pattern": "00001110011110000000000110",
+      "recipe": "uniform-cone(indiscrete-double(wedge(compact-uncountable-star, long-line)))"
+    },
+    {
+      "pattern": "11100000011110001001000000",
+      "recipe": "uniform-cone(sum(countable-power(double-origin-plane), sequence-porcupine))"
+    },
+    {
+      "pattern": "00001110011110001001000000",
+      "recipe": "uniform-cone(sum(countable-power(double-pointed-reals), sequence-porcupine))"
+    },
+    {
+      "pattern": "11000000011110001001000000",
+      "recipe": "uniform-cone(sum(sum(circle-two-origins, deleted-radius), sequence-porcupine))"
+    },
+    {
+      "pattern": "11000000011110000001011101",
+      "recipe": "uniform-cone(sum(sum(compact-uncountable-star, continuum-cube), cofinite-reals))"
+    },
+    {
+      "pattern": "00000010011110001001000000",
+      "recipe": "uniform-cone(sum(countable-power(double-pointed-reals), product(circle, either-or)))"
+    },
+    {
+      "pattern": "00001000011000000000000110",
+      "recipe": "uniform-cone(sum(alexandroff-duplicate(seq-compact-tychonoff-corkscrew), indiscrete-naturals))"
+    },
+    {
+      "pattern": "00001000011000000000000100",
+      "recipe": "uniform-cone(sum(product(cantor-cube-two-to-c, seq-compact-tychonoff-corkscrew), indiscrete-naturals))"
+    },
+    {
+      "pattern": "11000000011110000010000111",
+      "recipe": "cofinite-layer(long-line)"
+    },
+    {
+      "pattern": "11000000011110000010000110",
+      "recipe": "cofinite-layer(omega-one-power)"
+    },
+    {
+      "pattern": "11000000011110000010000101",
+      "recipe": "cofinite-layer(long-ray-times-continuum-cube)"
+    },
+    {
+      "pattern": "10000010011000000010000001",
+      "recipe": "kolmogorov-quotient(product(omega-one-tail-novak-indiscrete, right-order-reals))"
+    },
+    {
+      "pattern": "10000010010100000000000110",
+      "recipe": "kolmogorov-quotient(wedge(closed-long-ray, uniform-cone(omega-one-tail-kirch-indiscrete)))"
+    },
+    {
+      "pattern": "10000010010100000001001001",
+      "recipe": "private-extension(chain-gated-continuum)"
+    },
+    {
+      "pattern": "10000011010100000000000001",
+      "recipe": "private-extension(wedge(closed-long-ray, open-long-ray))"
+    },
+    {
+      "pattern": "10000011010100001000000000",
+      "recipe": "private-extension(wedge(bernstein-connected-set, long-line))"
+    },
+    {
+      "pattern": "10000011010100001000000111",
+      "recipe": "private-extension(wedge(lexicographic-hilbert-cube, long-line))"
+    },
+    {
+      "pattern": "10000011010100000000000111",
+      "recipe": "private-extension(wedge(closed-long-ray, long-lexicographic-ray))"
+    },
+    {
+      "pattern": "10000011010100001000000001",
+      "recipe": "private-extension(wedge(lexicographic-hilbert-cube, open-long-ray))"
+    },
+    {
+      "pattern": "10000010010100001000000000",
+      "recipe": "private-extension(product(lexicographic-hilbert-cube, radial-metric))"
+    },
+    {
+      "pattern": "10000010010000000001001001",
+      "recipe": "private-extension(product(continuum-cube, topologists-sine-curve-chain))"
+    },
+    {
+      "pattern": "10000011010000001000000111",
+      "recipe": "private-extension(wedge(arcless-hereditarily-decomposable-continuum, long-line))"
+    },
+    {
+      "pattern": "10000011010000001000000001",
+      "recipe": "private-extension(wedge(arcless-hereditarily-decomposable-continuum, open-long-ray))"
+    },
+    {
+      "pattern": "10000010010000001000000001",
+      "recipe": "private-extension(product(arcless-hereditarily-decomposable-continuum, open-long-ray))"
+    },
+    {
+      "pattern": "10000011010000000000000111",
+      "recipe": "private-extension(wedge(wedge(long-circle, long-line), arcless-frame))"
+    },
+    {
+      "pattern": "10000011010000000000000001",
+      "recipe": "private-extension(wedge(wedge(long-circle, open-long-ray), arcless-frame))"
+    },
+    {
+      "pattern": "10000010010000000000000001",
+      "recipe": "private-extension(wedge(wedge(continuum-cube, open-long-ray), arcless-frame))"
+    },
+    {
+      "pattern": "00000011010100001000000000",
+      "recipe": "private-extension(indiscrete-loop-blowup(product(bernstein-connected-set, radial-metric)))"
+    },
+    {
+      "pattern": "00000010010100001000000000",
+      "recipe": "private-extension(indiscrete-loop-blowup(product(lexicographic-hilbert-cube, radial-metric)))"
+    },
+    {
+      "pattern": "10000010010100001000000111",
+      "recipe": "private-extension(wedge(long-lexicographic-ray, product(lexicographic-hilbert-cube, lexicographic-hilbert-cube)))"
+    },
+    {
+      "pattern": "11111110010100000000000001",
+      "recipe": "wedge(gated-continuum, open-long-ray)"
+    },
+    {
+      "pattern": "10000010010100000011001000",
+      "recipe": "wedge(poset-two-zeros, network-comb)"
+    },
+    {
+      "pattern": "10000010010100000011011101",
+      "recipe": "wedge(poset-two-zeros, gated-continuum)"
+    },
+    {
+      "pattern": "10000011010100000011001000",
+      "recipe": "wedge(sierpinski-space, network-comb)"
+    },
+    {
+      "pattern": "11111111011100001001001000",
+      "recipe": "wedge(sequence-porcupine, dense-segment-fan)"
+    },
+    {
+      "pattern": "10000010011000001010000001",
+      "recipe": "product(omega-one-tail-comb, gao-space)"
+    },
+    {
+      "pattern": "00000010011000001010000001",
+      "recipe": "product(omega-one-tail-comb, nested-interval)"
+    },
+    {
+      "pattern": "10000011010100000001001000",
+      "recipe": "wedge(closed-ray-omega-one, network-comb)"
+    },
+    {
+      "pattern": "10000010010100000001011101",
+      "recipe": "wedge(closed-ray-omega-one, gated-continuum)"
+    },
+    {
+      "pattern": "10000010010000000011001001",
+      "recipe": "wedge(chain-gated-continuum, integer-broom)"
+    },
+    {
+      "pattern": "10000010010100000011001001",
+      "recipe": "wedge(chain-gated-continuum, poset-two-zeros)"
+    },
+    {
+      "pattern": "11111111011000001001001000",
+      "recipe": "wedge(closed-infinite-broom, sequence-porcupine)"
+    },
+    {
+      "pattern": "11111110011110000000000111",
+      "recipe": "wedge(fuzzy-tower-compactum, long-line)"
+    },
+    {
+      "pattern": "10000010010100001111001000",
+      "recipe": "wedge(sine-continuum-network, poset-two-zeros)"
+    },
+    {
+      "pattern": "10000011010100001111001000",
+      "recipe": "wedge(sine-continuum-network, sierpinski-space)"
+    },
+    {
+      "pattern": "10000011010100001001001000",
+      "recipe": "wedge(sine-continuum-network, closed-ray-omega-one)"
+    },
+    {
+      "pattern": "10000010010100000001001000",
+      "recipe": "wedge(colimit-gated-continuum, closed-ray-omega-one)"
+    },
+    {
+      "pattern": "11111110011110001001001001",
+      "recipe": "product(connected-eberlein-comb, real-line)"
+    },
+    {
+      "pattern": "11111111011110001001001001",
+      "recipe": "wedge(connected-eberlein-comb, real-line)"
+    },
+    {
+      "pattern": "11111110010100001000000001",
+      "recipe": "wedge(pathless-circle-limit-cube, open-long-ray)"
+    },
+    {
+      "pattern": "10000010010100001011011111",
+      "recipe": "wedge(pathless-circle-limit-cube, poset-two-zeros)"
+    },
+    {
+      "pattern": "11111111011110001001000000",
+      "recipe": "wedge(irrational-coordinate-plane, sequence-porcupine)"
+    },
+    {
+      "pattern": "11000000011110001001001001",
+      "recipe": "product(line-countably-many-origins, connected-eberlein-comb)"
+    },
+    {
+      "pattern": "00000011010100000011001000",
+      "recipe": "wedge(indiscrete-pair-open-extension, network-comb)"
+    },
+    {
+      "pattern": "00000010010100000011011101",
+      "recipe": "wedge(indiscrete-pair-open-extension, gated-continuum)"
+    },
+    {
+      "pattern": "00000010010100000011001001",
+      "recipe": "wedge(indiscrete-pair-open-extension, chain-gated-continuum)"
+    },
+    {
+      "pattern": "00000011010100001111001000",
+      "recipe": "wedge(indiscrete-pair-open-extension, sine-continuum-network)"
+    },
+    {
+      "pattern": "00000010010100000011001000",
+      "recipe": "wedge(indiscrete-pair-open-extension, colimit-gated-continuum)"
+    },
+    {
+      "pattern": "00000010010100001011011111",
+      "recipe": "wedge(indiscrete-pair-open-extension, pathless-circle-limit-cube)"
+    },
+    {
+      "pattern": "11111110010100000000000111",
+      "recipe": "wedge(pathless-diagonal-quotient-product, long-line)"
+    },
+    {
+      "pattern": "10000010010100000011011111",
+      "recipe": "wedge(pathless-diagonal-quotient-product, poset-two-zeros)"
+    },
+    {
+      "pattern": "00000010010100000011011111",
+      "recipe": "wedge(pathless-diagonal-quotient-product, indiscrete-pair-open-extension)"
+    },
+    {
+      "pattern": "10000010010000001011001001",
+      "recipe": "wedge(punctured-pathless-circle-limit-power, integer-broom)"
+    },
+    {
+      "pattern": "10000010010100001011001001",
+      "recipe": "wedge(punctured-pathless-circle-limit-power, poset-two-zeros)"
+    },
+    {
+      "pattern": "10000010010100001001001001",
+      "recipe": "wedge(punctured-pathless-circle-limit-power, closed-ray-omega-one)"
+    },
+    {
+      "pattern": "00000010010100001011001001",
+      "recipe": "wedge(punctured-pathless-circle-limit-power, indiscrete-pair-open-extension)"
+    },
+    {
+      "pattern": "11111111011000001001000000",
+      "recipe": "wedge(uniform-cone(baire-space), sequence-porcupine)"
+    },
+    {
+      "pattern": "11111110011100000000000111",
+      "recipe": "wedge(product(circle, long-line), long-circle)"
+    },
+    {
+      "pattern": "10000010010100001011001000",
+      "recipe": "wedge(pathless-graph(double-arrow), poset-two-zeros)"
+    },
+    {
+      "pattern": "10000011010100001011001000",
+      "recipe": "wedge(pathless-graph(double-arrow), sierpinski-space)"
+    },
+    {
+      "pattern": "00000011010100001011001000",
+      "recipe": "wedge(pathless-graph(double-arrow), indiscrete-pair-open-extension)"
+    },
+    {
+      "pattern": "11111110011100000000000001",
+      "recipe": "wedge(product(circle, long-circle), open-long-ray)"
+    },
+    {
+      "pattern": "11111110011100000000000101",
+      "recipe": "wedge(wedge(long-circle, long-line), continuum-cube)"
+    },
+    {
+      "pattern": "11111111011000000000000111",
+      "recipe": "wedge(wedge(long-circle, long-line), closed-infinite-broom)"
+    },
+    {
+      "pattern": "10000010010000001001001001",
+      "recipe": "wedge(open-extension(baire-metric-c), punctured-pathless-circle-limit-power)"
+    },
+    {
+      "pattern": "10000010011000000000000101",
+      "recipe": "wedge(wedge(integer-broom, long-line), continuum-cube)"
+    },
+    {
+      "pattern": "10000010010000000000000101",
+      "recipe": "wedge(wedge(integer-broom, long-line), gated-continuum)"
+    },
+    {
+      "pattern": "10000010011110000000000101",
+      "recipe": "wedge(wedge(continuum-cube, long-line), poset-two-zeros)"
+    },
+    {
+      "pattern": "00000010011110000000000101",
+      "recipe": "wedge(wedge(continuum-cube, long-line), indiscrete-pair-open-extension)"
+    },
+    {
+      "pattern": "10000010011100000000000101",
+      "recipe": "wedge(wedge(continuum-cube, long-line), open-extension-cofinite-naturals)"
+    },
+    {
+      "pattern": "00001110010100000000000001",
+      "recipe": "wedge(indiscrete-loop-blowup(long-line), chain-gated-continuum)"
+    },
+    {
+      "pattern": "00001110011110000000000111",
+      "recipe": "wedge(indiscrete-loop-blowup(long-line), fuzzy-tower-compactum)"
+    },
+    {
+      "pattern": "00001110010100000000000111",
+      "recipe": "wedge(indiscrete-loop-blowup(long-line), pathless-diagonal-quotient-product)"
+    },
+    {
+      "pattern": "00001110010100001000000001",
+      "recipe": "wedge(indiscrete-loop-blowup(long-line), punctured-pathless-circle-limit-power)"
+    },
+    {
+      "pattern": "00001110011100000000000111",
+      "recipe": "wedge(indiscrete-loop-blowup(long-line), product(circle, long-circle))"
+    },
+    {
+      "pattern": "11111111011000000000000001",
+      "recipe": "wedge(wedge(long-circle, open-long-ray), closed-infinite-broom)"
+    },
+    {
+      "pattern": "11111100011100000000000001",
+      "recipe": "product(wedge(long-circle, open-long-ray), long-ray-times-continuum-cube)"
+    },
+    {
+      "pattern": "10000010010100000000000111",
+      "recipe": "wedge(wedge(long-line, poset-two-zeros), closed-long-ray)"
+    },
+    {
+      "pattern": "10000010010100000000000101",
+      "recipe": "wedge(wedge(long-line, poset-two-zeros), gated-continuum)"
+    },
+    {
+      "pattern": "10000010010100000000000001",
+      "recipe": "wedge(wedge(long-line, poset-two-zeros), chain-gated-continuum)"
+    },
+    {
+      "pattern": "10000010010100001000000001",
+      "recipe": "wedge(wedge(long-line, poset-two-zeros), punctured-pathless-circle-limit-power)"
+    },
+    {
+      "pattern": "00000010010100000001001001",
+      "recipe": "indiscrete-double(private-extension(chain-gated-continuum))"
+    },
+    {
+      "pattern": "00000011010100000001001000",
+      "recipe": "indiscrete-double(wedge(closed-ray-omega-one, network-comb))"
+    },
+    {
+      "pattern": "00001111011110001001001001",
+      "recipe": "indiscrete-double(wedge(connected-eberlein-comb, real-line))"
+    },
+    {
+      "pattern": "00001110011110001001001001",
+      "recipe": "indiscrete-double(product(connected-eberlein-comb, real-line))"
+    },
+    {
+      "pattern": "00000010010000000011001001",
+      "recipe": "indiscrete-double(wedge(chain-gated-continuum, integer-broom))"
+    },
+    {
+      "pattern": "00000010010100000001011101",
+      "recipe": "indiscrete-double(wedge(closed-ray-omega-one, gated-continuum))"
+    },
+    {
+      "pattern": "00001111011100001001001000",
+      "recipe": "indiscrete-double(wedge(sequence-porcupine, dense-segment-fan))"
+    },
+    {
+      "pattern": "00000010010100001111001000",
+      "recipe": "indiscrete-double(wedge(sine-continuum-network, poset-two-zeros))"
+    },
+    {
+      "pattern": "00001111011000001001001000",
+      "recipe": "indiscrete-double(wedge(closed-infinite-broom, sequence-porcupine))"
+    },
+    {
+      "pattern": "00000011010100001001001000",
+      "recipe": "indiscrete-double(wedge(sine-continuum-network, closed-ray-omega-one))"
+    },
+    {
+      "pattern": "00000010010100000001001000",
+      "recipe": "indiscrete-double(wedge(colimit-gated-continuum, closed-ray-omega-one))"
+    },
+    {
+      "pattern": "00001111011110001001000000",
+      "recipe": "indiscrete-double(wedge(irrational-coordinate-plane, sequence-porcupine))"
+    },
+    {
+      "pattern": "00000010010000001011001001",
+      "recipe": "indiscrete-double(wedge(punctured-pathless-circle-limit-power, integer-broom))"
+    },
+    {
+      "pattern": "00000010010100001001001001",
+      "recipe": "indiscrete-double(wedge(punctured-pathless-circle-limit-power, closed-ray-omega-one))"
+    },
+    {
+      "pattern": "00001110011100000000000001",
+      "recipe": "indiscrete-double(wedge(product(circle, long-circle), open-long-ray))"
+    },
+    {
+      "pattern": "00000010010100001011001000",
+      "recipe": "indiscrete-double(wedge(pathless-graph(double-arrow), poset-two-zeros))"
+    },
+    {
+      "pattern": "00001111011000001001000000",
+      "recipe": "indiscrete-double(wedge(uniform-cone(baire-space), sequence-porcupine))"
+    },
+    {
+      "pattern": "00001110011100000000000101",
+      "recipe": "indiscrete-double(wedge(wedge(long-circle, long-line), continuum-cube))"
+    },
+    {
+      "pattern": "00000010011000000000000101",
+      "recipe": "indiscrete-double(wedge(wedge(integer-broom, long-line), continuum-cube))"
+    },
+    {
+      "pattern": "00000010010000000000000101",
+      "recipe": "indiscrete-double(wedge(wedge(integer-broom, long-line), gated-continuum))"
+    },
+    {
+      "pattern": "00000011010100000000000001",
+      "recipe": "indiscrete-double(private-extension(wedge(closed-long-ray, open-long-ray)))"
+    },
+    {
+      "pattern": "00000010010100000000000111",
+      "recipe": "indiscrete-double(wedge(wedge(long-line, poset-two-zeros), closed-long-ray))"
+    },
+    {
+      "pattern": "00000010010100000000000101",
+      "recipe": "indiscrete-double(wedge(wedge(long-line, poset-two-zeros), gated-continuum))"
+    },
+    {
+      "pattern": "00001111011000000000000111",
+      "recipe": "indiscrete-double(wedge(wedge(long-circle, long-line), closed-infinite-broom))"
+    },
+    {
+      "pattern": "00000011010100001000000111",
+      "recipe": "indiscrete-double(private-extension(wedge(lexicographic-hilbert-cube, long-line)))"
+    },
+    {
+      "pattern": "00001111011000000000000001",
+      "recipe": "indiscrete-double(wedge(wedge(long-circle, open-long-ray), closed-infinite-broom))"
+    },
+    {
+      "pattern": "00000010010100000000000001",
+      "recipe": "indiscrete-double(wedge(wedge(long-line, poset-two-zeros), chain-gated-continuum))"
+    },
+    {
+      "pattern": "00000011010100000000000111",
+      "recipe": "indiscrete-double(private-extension(wedge(closed-long-ray, long-lexicographic-ray)))"
+    },
+    {
+      "pattern": "00000011010100001000000001",
+      "recipe": "indiscrete-double(private-extension(wedge(lexicographic-hilbert-cube, open-long-ray)))"
+    },
+    {
+      "pattern": "00001100011100000000000001",
+      "recipe": "indiscrete-double(product(wedge(long-circle, open-long-ray), long-ray-times-continuum-cube))"
+    },
+    {
+      "pattern": "00000010011100000000000101",
+      "recipe": "indiscrete-double(wedge(wedge(continuum-cube, long-line), open-extension-cofinite-naturals))"
+    },
+    {
+      "pattern": "00000010010000001001001001",
+      "recipe": "indiscrete-double(wedge(open-extension(baire-metric-c), punctured-pathless-circle-limit-power))"
+    },
+    {
+      "pattern": "10000010011110000010000001",
+      "recipe": "closed-extension(kolmogorov-quotient(product(omega-one-tail-novak-indiscrete, right-order-reals)))"
+    },
+    {
+      "pattern": "00000010010100001000000001",
+      "recipe": "indiscrete-double(wedge(wedge(long-line, poset-two-zeros), punctured-pathless-circle-limit-power))"
+    },
+    {
+      "pattern": "00000011010000001000000111",
+      "recipe": "indiscrete-double(private-extension(wedge(arcless-hereditarily-decomposable-continuum, long-line)))"
+    },
+    {
+      "pattern": "00000011010000001000000001",
+      "recipe": "indiscrete-double(private-extension(wedge(arcless-hereditarily-decomposable-continuum, open-long-ray)))"
+    },
+    {
+      "pattern": "00000010010000001000000001",
+      "recipe": "indiscrete-double(private-extension(product(arcless-hereditarily-decomposable-continuum, open-long-ray)))"
+    },
+    {
+      "pattern": "00000011010000000000000111",
+      "recipe": "indiscrete-double(private-extension(wedge(wedge(long-circle, long-line), arcless-frame)))"
+    },
+    {
+      "pattern": "00000011010000000000000001",
+      "recipe": "indiscrete-double(private-extension(wedge(wedge(long-circle, open-long-ray), arcless-frame)))"
+    },
+    {
+      "pattern": "00000010010000000000000001",
+      "recipe": "indiscrete-double(private-extension(wedge(wedge(continuum-cube, open-long-ray), arcless-frame)))"
+    },
+    {
+      "pattern": "00000010010100001000000111",
+      "recipe": "indiscrete-double(private-extension(wedge(long-lexicographic-ray, product(lexicographic-hilbert-cube, lexicographic-hilbert-cube))))"
+    },
+    {
+      "pattern": "11000000000110000010000111",
+      "recipe": "sum(cofinite-layer(long-line), circle)"
+    },
+    {
+      "pattern": "11000000000110000010000110",
+      "recipe": "sum(cofinite-layer(omega-one-power), circle)"
+    },
+    {
+      "pattern": "11000000000110000010000101",
+      "recipe": "sum(cofinite-layer(long-line), continuum-cube)"
+    },
+    {
+      "pattern": "11000000000100000010000101",
+      "recipe": "sum(cofinite-layer(long-line), gated-continuum)"
+    },
+    {
+      "pattern": "11000000010000000010000111",
+      "recipe": "wedge(cofinite-layer(long-line), opc-rationals)"
+    },
+    {
+      "pattern": "11111110011100000011001001",
+      "recipe": "wedge(uniform-cone(gated-continuum), real-line)"
+    },
+    {
+      "pattern": "11000000000100000010000111",
+      "recipe": "sum(cofinite-layer(long-line), van-douwen-space)"
+    },
+    {
+      "pattern": "11000000010100000010000101",
+      "recipe": "wedge(cofinite-layer(long-line), gated-continuum)"
+    },
+    {
+      "pattern": "11000000010100000010000111",
+      "recipe": "wedge(cofinite-layer(long-line), van-douwen-space)"
+    },
+    {
+      "pattern": "11000000000100000010000110",
+      "recipe": "sum(cofinite-layer(omega-one-power), van-douwen-space)"
+    },
+    {
+      "pattern": "11000000011000000010000111",
+      "recipe": "wedge(cofinite-layer(long-line), closed-infinite-broom)"
+    },
+    {
+      "pattern": "11000000010100000010000110",
+      "recipe": "wedge(cofinite-layer(omega-one-power), van-douwen-space)"
+    },
+    {
+      "pattern": "00001110011100000011001001",
+      "recipe": "product(uniform-cone(gated-continuum), double-pointed-reals)"
+    },
+    {
+      "pattern": "11000000011100000010000101",
+      "recipe": "wedge(uniform-cone(gated-continuum), cofinite-layer(long-line))"
+    },
+    {
+      "pattern": "10000010010100001001001000",
+      "recipe": "wedge(pathless-graph(double-arrow-square), closed-ray-omega-one)"
+    },
+    {
+      "pattern": "11000000011100000010000111",
+      "recipe": "wedge(uniform-cone(van-douwen-space), cofinite-layer(long-line))"
+    },
+    {
+      "pattern": "11000000011000000010000101",
+      "recipe": "wedge(uniform-cone(stone-cech-naturals), cofinite-layer(long-line))"
+    },
+    {
+      "pattern": "11000000011100000010000110",
+      "recipe": "wedge(cofinite-layer(omega-one-power), uniform-cone(van-douwen-space))"
+    },
+    {
+      "pattern": "00000010010100001001001000",
+      "recipe": "indiscrete-double(wedge(pathless-graph(double-arrow-square), closed-ray-omega-one))"
+    },
+    {
+      "pattern": "11000000010000000010000101",
+      "recipe": "wedge(continuum-cube, wedge(cofinite-layer(long-line), opc-rationals))"
+    },
+    {
+      "pattern": "00000010010000000001001001",
+      "recipe": "indiscrete-double(private-extension(product(continuum-cube, topologists-sine-curve-chain)))"
+    },
+    {
+      "pattern": "10000010011100000010000111",
+      "recipe": "product(open-extension(cofinite-reals), omega-one-tail-kirch)"
+    },
+    {
+      "pattern": "00000010011100000010000111",
+      "recipe": "product(open-extension(cofinite-reals), omega-one-tail-kirch-indiscrete)"
+    },
+    {
+      "pattern": "10000010011100000010000001",
+      "recipe": "product(gap-grid, product(open-extension(cofinite-reals), omega-one-tail-kirch))"
+    },
+    {
+      "pattern": "00000010011100000010000001",
+      "recipe": "product(nested-interval, product(open-extension(cofinite-reals), omega-one-tail-kirch))"
+    },
+    {
+      "recipe": "one-dense-hilbert-cube",
+      "pattern": "11110000011110001111000000"
+    },
+    {
+      "pattern": "11111100011100001000000001",
+      "recipe": "wedge(aronszajn-window-cone, wedge(cone-lexicographic-square, open-long-ray))"
+    },
+    {
+      "pattern": "11110000000110001111000000",
+      "recipe": "sum(one-dense-hilbert-cube, one-dense-hilbert-cube)"
+    },
+    {
+      "pattern": "11110000000100001111000000",
+      "recipe": "sum(one-dense-hilbert-cube, bernstein-sine-network)"
+    },
+    {
+      "pattern": "11110000011100001111000000",
+      "recipe": "wedge(one-dense-hilbert-cube, uniform-cone(bernstein-connected-set))"
+    },
+    {
+      "pattern": "11111111011000001001011111",
+      "recipe": "wedge(connected-eberlein-comb, uniform-cone(double-arrow))"
+    },
+    {
+      "pattern": "11110000010100001111000000",
+      "recipe": "wedge(one-dense-hilbert-cube, bernstein-sine-network)"
+    },
+    {
+      "pattern": "00001111011000001001011111",
+      "recipe": "indiscrete-double(wedge(connected-eberlein-comb, closed-infinite-broom))"
+    },
+    {
+      "pattern": "11111111011000001001001001",
+      "recipe": "wedge(wedge(closed-half-plane, uniform-cone(double-arrow)), connected-eberlein-comb)"
+    },
+    {
+      "pattern": "11111110011000001001001001",
+      "recipe": "wedge(product(closed-half-plane, cone-lexicographic-square), uniform-cone(concentric-circles))"
+    },
+    {
+      "pattern": "11000000011000001001001001",
+      "recipe": "wedge(product(cone-lexicographic-square, line-countably-many-origins), wedge(line-countably-many-origins, uniform-cone(double-arrow)))"
+    },
+    {
+      "pattern": "11111111011000000001001001",
+      "recipe": "wedge(wedge(long-circle, real-line), wedge(long-circle, warsaw-circle))"
+    },
+    {
+      "pattern": "00001110011000001001001001",
+      "recipe": "product(product(double-pointed-reals, helly-space), wedge(connected-eberlein-comb, closed-infinite-broom))"
+    },
+    {
+      "pattern": "00001111011000001001001001",
+      "recipe": "wedge(indiscrete-loop-blowup(wedge(closed-half-plane, uniform-cone(double-arrow))), wedge(wedge(closed-half-plane, uniform-cone(double-arrow)), connected-eberlein-comb))"
+    },
+    {
+      "pattern": "00001111011000000001001001",
+      "recipe": "wedge(wedge(real-line, indiscrete-tail-blowup(long-circle)), indiscrete-tail-blowup(wedge(long-circle, warsaw-circle)))"
+    },
+    {
+      "pattern": "00001100011100001000000001",
+      "recipe": "wedge(indiscrete-loop-blowup(wedge(cone-lexicographic-square, open-long-ray)), aronszajn-window-cone)"
+    },
+    {
+      "pattern": "11111100000100001000000001",
+      "recipe": "sum(aronszajn-window-cone, wedge(cone-lexicographic-square, open-long-ray))"
+    },
+    {
+      "pattern": "00001100000100001000000001",
+      "recipe": "sum(product(cone-lexicographic-square, doubled-discrete-reals), aronszajn-window-cone)"
+    },
+    {
+      "pattern": "11111100011000001000000001",
+      "recipe": "wedge(product(closed-infinite-broom, open-long-ray), aronszajn-window-cone)"
+    },
+    {
+      "pattern": "11111100010100001000000001",
+      "recipe": "wedge(aronszajn-window-cone, wedge(lexicographic-hilbert-cube, open-long-ray))"
+    },
+    {
+      "pattern": "11111100010000001000000001",
+      "recipe": "wedge(product(arcless-hereditarily-decomposable-continuum, open-long-ray), aronszajn-window-cone)"
+    },
+    {
+      "pattern": "00001100011000001000000001",
+      "recipe": "wedge(indiscrete-loop-blowup(product(closed-infinite-broom, open-long-ray)), aronszajn-window-cone)"
+    },
+    {
+      "pattern": "00001100010100001000000001",
+      "recipe": "wedge(indiscrete-loop-blowup(wedge(lexicographic-hilbert-cube, open-long-ray)), aronszajn-window-cone)"
+    },
+    {
+      "pattern": "00001100010000001000000001",
+      "recipe": "wedge(indiscrete-loop-blowup(product(arcless-hereditarily-decomposable-continuum, open-long-ray)), aronszajn-window-cone)"
+    },
+    {
+      "pattern": "00000010010100000000000100",
+      "recipe": "wedge(wedge(closed-long-ray, uniform-cone(omega-one-tail-kirch-indiscrete)), indiscrete-loop-blowup(uniform-cone(sum(closed-long-ray, sum(continuum-cube, left-ray-omega-one)))))"
+    },
+    {
+      "pattern": "00000010010100000010000000",
+      "recipe": "wedge(indiscrete-loop-blowup(uniform-cone(sum(bernstein-connected-set, sum(continuum-cube, left-ray-omega-one)))), indiscrete-loop-blowup(wedge(bernstein-connected-set, open-extension(cofinite-reals))))"
+    },
+    {
+      "pattern": "00000010010100000010000110",
+      "recipe": "wedge(wedge(uniform-cone(sum(left-ray-omega-one, open-extension(free-ultrafilter-topology))), pathless-diagonal-quotient-product), indiscrete-loop-blowup(uniform-cone(sum(left-ray-omega-one, open-extension(free-ultrafilter-topology)))))"
+    },
+    {
+      "pattern": "00000010010100001000000110",
+      "recipe": "wedge(wedge(uniform-cone(sum(cone-lexicographic-square, left-ray-omega-one)), wedge(lexicographic-hilbert-cube, poset-two-zeros)), indiscrete-loop-blowup(uniform-cone(sum(cone-lexicographic-square, left-ray-omega-one))))"
+    },
+    {
+      "pattern": "00000010010100001010000000",
+      "recipe": "wedge(uniform-cone(indiscrete-loop-blowup(sum(bernstein-connected-set, product(circle, left-ray-omega-one)))), indiscrete-loop-blowup(wedge(bernstein-connected-set, closed-extension(excluded-point-uncountable))))"
+    },
+    {
+      "pattern": "00000010010100001010000110",
+      "recipe": "wedge(uniform-cone(omega-one-tail-kirch-indiscrete), wedge(uniform-cone(omega-one-tail-kirch), pathless-circle-limit-cube))"
+    },
+    {
+      "pattern": "00000011000000000000000100",
+      "recipe": "sum(sum(sum(closed-long-ray, countable-cofinality-ordinals-omega1-omega), indiscrete-pair-open-extension), ultrafilter-chain)"
+    },
+    {
+      "pattern": "00000011000100000000000110",
+      "recipe": "sum(indiscrete-loop-blowup(sum(closed-long-ray, left-ray-omega-one)), long-ray-chain)"
+    },
+    {
+      "pattern": "00000011000100001000000110",
+      "recipe": "sum(indiscrete-loop-blowup(sum(left-ray-omega-one, lexicographic-hilbert-cube)), long-ray-chain)"
+    },
+    {
+      "pattern": "00000011000110000000000110",
+      "recipe": "sum(sum(left-ray-omega-one, indiscrete-loop-blowup(open-extension(radial-interval))), long-ray-chain)"
+    },
+    {
+      "pattern": "00000011000110001000000110",
+      "recipe": "sum(wedge(indiscrete-pair-open-extension, long-line), long-ray-chain)"
+    },
+    {
+      "pattern": "00000011010000000000000110",
+      "recipe": "wedge(wedge(private-extension(wedge(wedge(long-circle, long-line), arcless-frame)), long-ray-chain), wedge(indiscrete-loop-blowup(wedge(long-line, open-extension(appert-space))), long-ray-chain))"
+    },
+    {
+      "pattern": "00000011010000000001001001",
+      "recipe": "wedge(wedge(wedge(closed-half-plane, open-extension(bing-example-g)), wedge(closed-ray-omega-one, topologists-sine-curve-chain)), indiscrete-loop-blowup(wedge(closed-half-plane, open-extension(bing-example-g))))"
+    },
+    {
+      "pattern": "00000011010000000011001001",
+      "recipe": "wedge(indiscrete-loop-blowup(wedge(closed-half-plane, open-extension(appert-space))), wedge(indiscrete-pair-open-extension, topologists-sine-curve-chain))"
+    },
+    {
+      "pattern": "00000011010000001000000110",
+      "recipe": "wedge(wedge(private-extension(wedge(arcless-hereditarily-decomposable-continuum, long-line)), long-ray-chain), wedge(indiscrete-loop-blowup(wedge(long-line, rationals-open-extension)), long-ray-chain))"
+    },
+    {
+      "pattern": "00000011010000001011001001",
+      "recipe": "wedge(indiscrete-loop-blowup(wedge(closed-half-plane, open-extension(double-arrow))), wedge(indiscrete-pair-open-extension, topologists-sine-curve-chain))"
+    },
+    {
+      "pattern": "00000011010100000000000110",
+      "recipe": "wedge(wedge(private-extension(wedge(closed-long-ray, long-lexicographic-ray)), long-ray-chain), wedge(indiscrete-loop-blowup(wedge(long-line, open-extension(closed-long-ray))), long-ray-chain))"
+    },
+    {
+      "pattern": "00000011010100000001001001",
+      "recipe": "wedge(indiscrete-loop-blowup(wedge(closed-half-plane, open-extension(closed-long-ray))), wedge(real-line, indiscrete-loop-blowup(closed-long-ray)))"
+    },
+    {
+      "pattern": "00000011010100001000000110",
+      "recipe": "wedge(wedge(private-extension(wedge(lexicographic-hilbert-cube, long-line)), long-ray-chain), wedge(indiscrete-loop-blowup(wedge(long-line, open-extension(bernstein-connected-set))), long-ray-chain))"
+    },
+    {
+      "pattern": "00000011010100001001001001",
+      "recipe": "wedge(indiscrete-loop-blowup(wedge(closed-half-plane, open-extension(lexicographic-hilbert-cube))), indiscrete-loop-blowup(wedge(closed-half-plane, lexicographic-hilbert-cube)))"
+    },
+    {
+      "pattern": "00000011011000000000000110",
+      "recipe": "wedge(indiscrete-loop-blowup(wedge(long-line, open-extension(appert-space))), long-ray-chain)"
+    },
+    {
+      "pattern": "00000011011000001000000110",
+      "recipe": "wedge(indiscrete-loop-blowup(wedge(long-line, rationals-open-extension)), long-ray-chain)"
+    },
+    {
+      "pattern": "00000011011100000000000110",
+      "recipe": "wedge(indiscrete-loop-blowup(wedge(long-line, open-extension(closed-long-ray))), long-ray-chain)"
+    },
+    {
+      "pattern": "00000011011100001000000110",
+      "recipe": "wedge(indiscrete-loop-blowup(wedge(long-line, open-extension(bernstein-connected-set))), long-ray-chain)"
+    },
+    {
+      "pattern": "00000011011110000000000110",
+      "recipe": "wedge(indiscrete-loop-blowup(wedge(long-line, open-extension(countable-bouquet-of-circles))), long-ray-chain)"
+    },
+    {
+      "pattern": "00000011011110001000000110",
+      "recipe": "wedge(wedge(indiscrete-pair-open-extension, long-line), long-ray-chain)"
+    },
+    {
+      "pattern": "00001000000000000010000100",
+      "recipe": "sum(indiscrete-loop-blowup(novak-space), cube-chain)"
+    },
+    {
+      "pattern": "00001000000000000010000110",
+      "recipe": "sum(indiscrete-loop-blowup(uniform-cone(franklin-rajagopalan-plank)), franklin-rajagopalan-chain)"
+    },
+    {
+      "pattern": "00001000000000001000000110",
+      "recipe": "sum(indiscrete-loop-blowup(uniform-cone(vaughan-space)), vaughan-chain)"
+    },
+    {
+      "pattern": "00001000000100000000000100",
+      "recipe": "sum(indiscrete-loop-blowup(uniform-cone(sum(closed-long-ray, long-ray-times-continuum-cube))), cube-chain)"
+    },
+    {
+      "pattern": "00001000000100000000000110",
+      "recipe": "sum(indiscrete-tail-blowup(uniform-cone(long-lexicographic-product)), long-cone-chain)"
+    },
+    {
+      "pattern": "00001000000100000010000100",
+      "recipe": "sum(cube-chain, indiscrete-double(gated-continuum))"
+    },
+    {
+      "pattern": "00001000000100001000000110",
+      "recipe": "sum(indiscrete-loop-blowup(uniform-cone(sum(cone-lexicographic-square, long-line))), convex-vaughan-chain)"
+    },
+    {
+      "pattern": "00001000000110000000000100",
+      "recipe": "sum(indiscrete-loop-blowup(uniform-cone(long-ray-times-continuum-cube)), cube-chain)"
+    },
+    {
+      "pattern": "00001000000110000000000110",
+      "recipe": "sum(uniform-cone(indiscrete-double(wedge(compact-uncountable-star, long-line))), long-cone-chain)"
+    },
+    {
+      "pattern": "00001000000110000010000100",
+      "recipe": "sum(cube-chain, indiscrete-tail-blowup(continuum-cube))"
+    },
+    {
+      "pattern": "00001000000110001000000110",
+      "recipe": "sum(indiscrete-loop-blowup(uniform-cone(product(circle, long-line))), convex-vaughan-chain)"
+    },
+    {
+      "pattern": "00001000010000000000000100",
+      "recipe": "wedge(indiscrete-loop-blowup(wedge(arcless-hereditarily-decomposable-continuum, uniform-cone(long-ray-times-continuum-cube))), uniform-cone(sum(product(cantor-cube-two-to-c, seq-compact-tychonoff-corkscrew), indiscrete-naturals)))"
+    },
+    {
+      "pattern": "00001000010000000000000110",
+      "recipe": "wedge(countable-power(indiscrete-loop-blowup(product(alexandroff-square, long-lexicographic-product))), uniform-cone(sum(alexandroff-duplicate(seq-compact-tychonoff-corkscrew), indiscrete-naturals)))"
+    },
+    {
+      "pattern": "00001000010000000010000100",
+      "recipe": "wedge(indiscrete-loop-blowup(wedge(arcless-hereditarily-decomposable-continuum, uniform-cone(novak-space))), cube-chain)"
+    },
+    {
+      "pattern": "00001000010000001000000110",
+      "recipe": "wedge(indiscrete-loop-blowup(product(uniform-cone(vaughan-space), lexicographic-square)), convex-vaughan-chain)"
+    },
+    {
+      "pattern": "00001000010100000000000100",
+      "recipe": "wedge(indiscrete-loop-blowup(wedge(closed-long-ray, uniform-cone(long-ray-times-continuum-cube))), cube-chain)"
+    },
+    {
+      "pattern": "00001000010100000000000110",
+      "recipe": "wedge(countable-power(indiscrete-loop-blowup(long-lexicographic-product)), long-cone-chain)"
+    },
+    {
+      "pattern": "00001000010100000010000100",
+      "recipe": "wedge(wedge(cube-chain, uniform-cone(indiscrete-double(gated-continuum))), wedge(cube-chain, gated-continuum))"
+    },
+    {
+      "pattern": "00001000010100001000000110",
+      "recipe": "wedge(wedge(indiscrete-loop-blowup(uniform-cone(sum(cone-lexicographic-square, long-line))), convex-vaughan-chain), wedge(indiscrete-loop-blowup(long-lexicographic-ray), long-ray-chain))"
+    },
+    {
+      "pattern": "00001000011000000010000100",
+      "recipe": "wedge(indiscrete-loop-blowup(uniform-cone(novak-space)), cube-chain)"
+    },
+    {
+      "pattern": "00001000011000001000000110",
+      "recipe": "wedge(indiscrete-loop-blowup(uniform-cone(vaughan-space)), convex-vaughan-chain)"
+    },
+    {
+      "pattern": "00001000011100000000000100",
+      "recipe": "wedge(indiscrete-loop-blowup(uniform-cone(sum(closed-long-ray, long-ray-times-continuum-cube))), cube-chain)"
+    },
+    {
+      "pattern": "00001000011100000000000110",
+      "recipe": "wedge(indiscrete-tail-blowup(uniform-cone(long-lexicographic-product)), long-cone-chain)"
+    },
+    {
+      "pattern": "00001000011100000010000100",
+      "recipe": "wedge(cube-chain, uniform-cone(indiscrete-double(gated-continuum)))"
+    },
+    {
+      "pattern": "00001000011100001000000110",
+      "recipe": "wedge(indiscrete-loop-blowup(uniform-cone(sum(cone-lexicographic-square, long-line))), convex-vaughan-chain)"
+    },
+    {
+      "pattern": "00001000011110000000000100",
+      "recipe": "wedge(indiscrete-loop-blowup(uniform-cone(long-ray-times-continuum-cube)), cube-chain)"
+    },
+    {
+      "pattern": "00001000011110000000000110",
+      "recipe": "wedge(uniform-cone(indiscrete-double(wedge(compact-uncountable-star, long-line))), long-cone-chain)"
+    },
+    {
+      "pattern": "00001000011110000010000100",
+      "recipe": "wedge(cube-chain, indiscrete-tail-blowup(continuum-cube))"
+    },
+    {
+      "pattern": "00001000011110001000000110",
+      "recipe": "wedge(indiscrete-loop-blowup(uniform-cone(product(circle, long-line))), convex-vaughan-chain)"
+    },
+    {
+      "pattern": "00001100000100000010000001",
+      "recipe": "sum(sum(sum(deleted-integer, gated-continuum), rudin-manifold), prufer-half-plane)"
+    },
+    {
+      "pattern": "00001100000100000010000100",
+      "recipe": "sum(dense-convex-cube-product, indiscrete-double(gated-continuum))"
+    },
+    {
+      "pattern": "00001100000100001000000110",
+      "recipe": "sum(indiscrete-loop-blowup(uniform-cone(sum(cone-lexicographic-square, long-line))), convex-vaughan-extension)"
+    },
+    {
+      "pattern": "00001100000100001010000001",
+      "recipe": "sum(sum(sum(deleted-integer, pathless-circle-limit-cube), rudin-manifold), prufer-half-plane)"
+    },
+    {
+      "pattern": "00001100000110000000000110",
+      "recipe": "sum(uniform-cone(indiscrete-double(wedge(compact-uncountable-star, long-line))), long-cone-product)"
+    },
+    {
+      "pattern": "00001100000110000000000111",
+      "recipe": "sum(sum(indiscrete-loop-blowup(long-line), fuzzy-tower-compactum), long-cone-product)"
+    },
+    {
+      "pattern": "00001100000110000010000001",
+      "recipe": "sum(sum(sum(odd-even, continuum-cube), rudin-manifold), prufer-half-plane)"
+    },
+    {
+      "pattern": "00001100000110000010000100",
+      "recipe": "sum(dense-convex-cube-product, indiscrete-tail-blowup(continuum-cube))"
+    },
+    {
+      "pattern": "00001100000110001000000001",
+      "recipe": "sum(product(doubled-discrete-reals, helly-space), prufer-half-plane)"
+    },
+    {
+      "pattern": "00001100000110001000000110",
+      "recipe": "sum(indiscrete-loop-blowup(uniform-cone(product(circle, long-line))), convex-vaughan-extension)"
+    },
+    {
+      "pattern": "00001100000110001010000001",
+      "recipe": "sum(sum(product(deleted-integer, helly-space), rudin-manifold), prufer-half-plane)"
+    },
+    {
+      "pattern": "00001100010100000010000100",
+      "recipe": "wedge(wedge(dense-convex-cube-product, uniform-cone(indiscrete-double(gated-continuum))), wedge(dense-convex-cube-product, gated-continuum))"
+    },
+    {
+      "pattern": "00001100010100001000000110",
+      "recipe": "wedge(wedge(indiscrete-loop-blowup(uniform-cone(sum(cone-lexicographic-square, long-line))), convex-vaughan-extension), wedge(indiscrete-loop-blowup(long-lexicographic-ray), long-ray-chain))"
+    },
+    {
+      "pattern": "00001100011000000000000111",
+      "recipe": "wedge(indiscrete-loop-blowup(wedge(alexandroff-square, long-line)), long-cone-product)"
+    },
+    {
+      "pattern": "00001100011000000010000001",
+      "recipe": "wedge(indiscrete-loop-blowup(wedge(closed-half-plane, uniform-cone(rational-sequence-compactification))), prufer-half-plane)"
+    },
+    {
+      "pattern": "00001100011000001010000001",
+      "recipe": "wedge(indiscrete-loop-blowup(wedge(closed-half-plane, uniform-cone(double-arrow))), prufer-half-plane)"
+    },
+    {
+      "pattern": "00001100011100000000000111",
+      "recipe": "wedge(wedge(indiscrete-loop-blowup(long-line), product(circle, long-circle)), long-cone-product)"
+    },
+    {
+      "pattern": "00001100011100000010000100",
+      "recipe": "wedge(dense-convex-cube-product, uniform-cone(indiscrete-double(gated-continuum)))"
+    },
+    {
+      "pattern": "00001100011100001000000110",
+      "recipe": "wedge(indiscrete-loop-blowup(uniform-cone(sum(cone-lexicographic-square, long-line))), convex-vaughan-extension)"
+    },
+    {
+      "pattern": "00001100011110000000000110",
+      "recipe": "wedge(uniform-cone(indiscrete-double(wedge(compact-uncountable-star, long-line))), long-cone-product)"
+    },
+    {
+      "pattern": "00001100011110000000000111",
+      "recipe": "wedge(wedge(indiscrete-loop-blowup(long-line), fuzzy-tower-compactum), long-cone-product)"
+    },
+    {
+      "pattern": "00001100011110000010000100",
+      "recipe": "wedge(dense-convex-cube-product, indiscrete-tail-blowup(continuum-cube))"
+    },
+    {
+      "pattern": "00001100011110001000000001",
+      "recipe": "wedge(indiscrete-loop-blowup(product(circle, open-long-ray)), prufer-half-plane)"
+    },
+    {
+      "pattern": "00001100011110001000000110",
+      "recipe": "wedge(indiscrete-loop-blowup(uniform-cone(product(circle, long-line))), convex-vaughan-extension)"
+    },
+    {
+      "pattern": "00001110000100000010000000",
+      "recipe": "sum(indiscrete-loop-blowup(sum(bernstein-connected-set, continuum-cube)), rudin-manifold)"
+    },
+    {
+      "pattern": "00001110000100000010000001",
+      "recipe": "sum(sum(deleted-integer, gated-continuum), rudin-manifold)"
+    },
+    {
+      "pattern": "00001110000100001010000000",
+      "recipe": "sum(indiscrete-loop-blowup(sum(bernstein-connected-set, helly-space)), rudin-manifold)"
+    },
+    {
+      "pattern": "00001110000100001010000001",
+      "recipe": "sum(sum(deleted-integer, pathless-circle-limit-cube), rudin-manifold)"
+    },
+    {
+      "pattern": "00001110000110000010000000",
+      "recipe": "sum(indiscrete-loop-blowup(sum(continuum-cube, irrational-coordinate-plane)), rudin-manifold)"
+    },
+    {
+      "pattern": "00001110000110000010000001",
+      "recipe": "sum(sum(odd-even, continuum-cube), rudin-manifold)"
+    },
+    {
+      "pattern": "00001110000110001010000000",
+      "recipe": "sum(indiscrete-loop-blowup(sum(helly-space, irrational-coordinate-plane)), rudin-manifold)"
+    },
+    {
+      "pattern": "00001110000110001010000001",
+      "recipe": "sum(product(deleted-integer, helly-space), rudin-manifold)"
+    },
+    {
+      "pattern": "00001110010100000000000100",
+      "recipe": "wedge(indiscrete-loop-blowup(uniform-cone(sum(continuum-cube, long-lexicographic-ray))), indiscrete-loop-blowup(wedge(continuum-cube, long-lexicographic-ray)))"
+    },
+    {
+      "pattern": "00001110010100000000000110",
+      "recipe": "wedge(indiscrete-loop-blowup(uniform-cone(sum(closed-long-ray, product(circle, long-line)))), indiscrete-loop-blowup(wedge(closed-long-ray, long-lexicographic-ray)))"
+    },
+    {
+      "pattern": "00001110010100001000000110",
+      "recipe": "wedge(wedge(indiscrete-loop-blowup(long-lexicographic-ray), long-ray-chain), indiscrete-loop-blowup(uniform-cone(sum(cone-lexicographic-square, long-line))))"
+    },
+    {
+      "pattern": "00001111000100000000000110",
+      "recipe": "sum(sum(long-circle, indiscrete-loop-blowup(long-line)), long-ray-chain)"
+    },
+    {
+      "pattern": "00001111000100001000000110",
+      "recipe": "sum(indiscrete-loop-blowup(long-lexicographic-ray), long-ray-chain)"
+    },
+    {
+      "pattern": "00001111000110000000000110",
+      "recipe": "sum(indiscrete-double(wedge(compact-uncountable-star, long-line)), long-ray-chain)"
+    },
+    {
+      "pattern": "00001111000110001000000110",
+      "recipe": "sum(sum(indiscrete-reals, long-line), long-ray-chain)"
+    },
+    {
+      "pattern": "00001111010000000000000110",
+      "recipe": "wedge(wedge(indiscrete-loop-blowup(wedge(closed-long-ray, long-lexicographic-ray)), long-ray-chain), wedge(indiscrete-loop-blowup(wedge(arcless-hereditarily-decomposable-continuum, long-line)), long-ray-chain))"
+    },
+    {
+      "pattern": "00001111010000001000000110",
+      "recipe": "wedge(indiscrete-loop-blowup(wedge(arcless-hereditarily-decomposable-continuum, long-line)), long-ray-chain)"
+    },
+    {
+      "pattern": "00001111010100000000000110",
+      "recipe": "wedge(indiscrete-loop-blowup(wedge(closed-long-ray, long-lexicographic-ray)), long-ray-chain)"
+    },
+    {
+      "pattern": "00001111010100001000000110",
+      "recipe": "wedge(indiscrete-loop-blowup(long-lexicographic-ray), long-ray-chain)"
+    },
+    {
+      "pattern": "00001111011000000000000110",
+      "recipe": "wedge(wedge(indiscrete-tail-blowup(wedge(long-circle, long-line)), long-ray-chain), wedge(indiscrete-tail-blowup(wedge(long-line, warsaw-circle)), long-ray-chain))"
+    },
+    {
+      "pattern": "00001111011000001000000110",
+      "recipe": "wedge(indiscrete-tail-blowup(wedge(long-line, warsaw-circle)), long-ray-chain)"
+    },
+    {
+      "pattern": "00001111011100000000000110",
+      "recipe": "wedge(indiscrete-tail-blowup(wedge(long-circle, long-line)), long-ray-chain)"
+    },
+    {
+      "pattern": "00001111011110001000000110",
+      "recipe": "wedge(indiscrete-tail-blowup(long-line), long-ray-chain)"
+    },
+    {
+      "pattern": "10000010010100000000000100",
+      "recipe": "wedge(uniform-cone(sum(closed-long-ray, sum(continuum-cube, left-ray-omega-one))), wedge(closed-long-ray, poset-two-zeros))"
+    },
+    {
+      "pattern": "10000010010100000010000000",
+      "recipe": "wedge(uniform-cone(sum(bernstein-connected-set, sum(continuum-cube, left-ray-omega-one))), wedge(bernstein-connected-set, open-extension(cofinite-reals)))"
+    },
+    {
+      "pattern": "10000010010100000010000100",
+      "recipe": "wedge(uniform-cone(sum(continuum-cube, sum(left-ray-omega-one, open-extension(cofinite-naturals)))), gated-continuum)"
+    },
+    {
+      "pattern": "10000010010100000010000110",
+      "recipe": "wedge(uniform-cone(sum(left-ray-omega-one, open-extension(free-ultrafilter-topology))), pathless-diagonal-quotient-product)"
+    },
+    {
+      "pattern": "10000010010100001000000110",
+      "recipe": "wedge(uniform-cone(sum(cone-lexicographic-square, left-ray-omega-one)), wedge(lexicographic-hilbert-cube, poset-two-zeros))"
+    },
+    {
+      "pattern": "10000010010100001010000110",
+      "recipe": "wedge(uniform-cone(omega-one-tail-kirch), pathless-circle-limit-cube)"
+    },
+    {
+      "pattern": "10000011000100000000000110",
+      "recipe": "sum(omega-one-tail-long-circle, long-ray-chain)"
+    },
+    {
+      "pattern": "10000011000100001000000110",
+      "recipe": "sum(sum(left-ray-omega-one, lexicographic-hilbert-cube), long-ray-chain)"
+    },
+    {
+      "pattern": "10000011000110000000000110",
+      "recipe": "sum(wedge(long-line, open-extension(countable-bouquet-of-circles)), long-ray-chain)"
+    },
+    {
+      "pattern": "10000011000110001000000110",
+      "recipe": "sum(sum(long-ray, nat-top-scott), long-ray-chain)"
+    },
+    {
+      "pattern": "10000011010000000000000110",
+      "recipe": "wedge(private-extension(wedge(wedge(long-circle, long-line), arcless-frame)), long-ray-chain)"
+    },
+    {
+      "pattern": "10000011010000000001001001",
+      "recipe": "wedge(wedge(closed-half-plane, open-extension(bing-example-g)), wedge(closed-ray-omega-one, topologists-sine-curve-chain))"
+    },
+    {
+      "pattern": "10000011010000000011001001",
+      "recipe": "wedge(wedge(real-line, open-extension(appert-space)), wedge(closed-ray-bounded-rationals, topologists-sine-curve-chain))"
+    },
+    {
+      "pattern": "10000011010000001000000110",
+      "recipe": "wedge(private-extension(wedge(arcless-hereditarily-decomposable-continuum, long-line)), long-ray-chain)"
+    },
+    {
+      "pattern": "10000011010000001011001001",
+      "recipe": "wedge(wedge(closed-half-plane, open-extension(double-arrow)), wedge(closed-ray-bounded-rationals, topologists-sine-curve-chain))"
+    },
+    {
+      "pattern": "10000011010100000000000110",
+      "recipe": "wedge(private-extension(wedge(closed-long-ray, long-lexicographic-ray)), long-ray-chain)"
+    },
+    {
+      "pattern": "10000011010100000001001001",
+      "recipe": "wedge(wedge(real-line, open-extension(long-circle)), wedge(closed-long-ray, closed-ray-bounded-rationals))"
+    },
+    {
+      "pattern": "10000011010100001000000110",
+      "recipe": "wedge(private-extension(wedge(lexicographic-hilbert-cube, long-line)), long-ray-chain)"
+    },
+    {
+      "pattern": "10000011010100001001001001",
+      "recipe": "wedge(wedge(closed-half-plane, open-extension(lexicographic-hilbert-cube)), wedge(closed-ray-bounded-rationals, lexicographic-hilbert-cube))"
+    },
+    {
+      "pattern": "10000011011000000000000110",
+      "recipe": "wedge(wedge(long-line, open-extension(appert-space)), long-ray-chain)"
+    },
+    {
+      "pattern": "10000011011100001000000110",
+      "recipe": "wedge(wedge(long-line, open-extension(bernstein-connected-set)), long-ray-chain)"
+    },
+    {
+      "pattern": "10000011011110000000000110",
+      "recipe": "wedge(wedge(long-line, open-extension(countable-bouquet-of-circles)), long-ray-chain)"
+    },
+    {
+      "pattern": "10000011011110001000000110",
+      "recipe": "wedge(wedge(long-line, sierpinski-space), long-ray-chain)"
+    },
+    {
+      "pattern": "11000000011100001011001001",
+      "recipe": "wedge(product(helly-space, line-countably-many-origins), wedge(closed-half-plane, uniform-cone(cofinite-naturals)))"
+    },
+    {
+      "pattern": "11100000000000000010000100",
+      "recipe": "sum(sum(torus, tight-novak), doubled-tower-point)"
+    },
+    {
+      "pattern": "11100000000000000010000110",
+      "recipe": "sum(doubled-tower-point, uniform-cone(franklin-rajagopalan-point))"
+    },
+    {
+      "pattern": "11100000000001000010000100",
+      "recipe": "sum(doubled-tower-point, tight-novak)"
+    },
+    {
+      "recipe": "doubled-tower-point",
+      "pattern": "11100000000001000010000110"
+    },
+    {
+      "pattern": "11100000000100000000000100",
+      "recipe": "sum(doubled-tower-hull, uniform-cone(sum(closed-long-ray, long-ray-times-continuum-cube)))"
+    },
+    {
+      "pattern": "11100000000100000000000110",
+      "recipe": "sum(doubled-tower-hull, uniform-cone(long-lexicographic-product))"
+    },
+    {
+      "pattern": "11100000000100000010000100",
+      "recipe": "sum(doubled-tower-hull, gated-continuum)"
+    },
+    {
+      "pattern": "11100000000100000010000110",
+      "recipe": "sum(doubled-tower-hull, pathless-diagonal-quotient-product)"
+    },
+    {
+      "pattern": "11100000000110000000000100",
+      "recipe": "sum(doubled-tower-hull, uniform-cone(long-ray-times-continuum-cube))"
+    },
+    {
+      "pattern": "11100000000110000000000110",
+      "recipe": "sum(doubled-tower-hull, sum(uniform-cone(product(circle, long-line)), fuzzy-tower-compactum))"
+    },
+    {
+      "pattern": "11100000000110000010000100",
+      "recipe": "sum(doubled-tower-hull, continuum-cube)"
+    },
+    {
+      "pattern": "11100000000110000010000110",
+      "recipe": "sum(doubled-tower-hull, doubled-tower-hull)"
+    },
+    {
+      "pattern": "11100000010000000000000100",
+      "recipe": "wedge(wedge(altered-long-ray, continuum-cube), doubled-tower-hull)"
+    },
+    {
+      "pattern": "11100000010000000000000110",
+      "recipe": "wedge(altered-long-ray, doubled-tower-hull)"
+    },
+    {
+      "pattern": "11100000010000000010000100",
+      "recipe": "wedge(wedge(uniform-cone(sum(continuum-cube, franklin-rajagopalan-point)), arcless-frame), doubled-tower-hull)"
+    },
+    {
+      "pattern": "11100000010000000010000110",
+      "recipe": "wedge(wedge(arcless-hereditarily-decomposable-continuum, uniform-cone(franklin-rajagopalan-point)), doubled-tower-hull)"
+    },
+    {
+      "pattern": "11100000010100000000000100",
+      "recipe": "wedge(wedge(closed-long-ray, uniform-cone(long-ray-times-continuum-cube)), doubled-tower-hull)"
+    },
+    {
+      "pattern": "11100000010100000000000110",
+      "recipe": "wedge(doubled-tower-hull, countable-power(long-lexicographic-product))"
+    },
+    {
+      "pattern": "11100000010100000010000100",
+      "recipe": "wedge(doubled-tower-hull, gated-continuum)"
+    },
+    {
+      "pattern": "11100000010100000010000110",
+      "recipe": "wedge(doubled-tower-hull, pathless-diagonal-quotient-product)"
+    },
+    {
+      "pattern": "11100000011000000010000100",
+      "recipe": "wedge(uniform-cone(sum(continuum-cube, franklin-rajagopalan-point)), doubled-tower-hull)"
+    },
+    {
+      "pattern": "11100000011000000010000110",
+      "recipe": "wedge(uniform-cone(franklin-rajagopalan-point), doubled-tower-hull)"
+    },
+    {
+      "pattern": "11100000011100000000000100",
+      "recipe": "wedge(doubled-tower-hull, uniform-cone(sum(closed-long-ray, long-ray-times-continuum-cube)))"
+    },
+    {
+      "pattern": "11100000011100000000000110",
+      "recipe": "wedge(doubled-tower-hull, uniform-cone(long-lexicographic-product))"
+    },
+    {
+      "pattern": "11100000011100000010000100",
+      "recipe": "wedge(wedge(doubled-tower-hull, continuum-cube), uniform-cone(gated-continuum))"
+    },
+    {
+      "pattern": "11100000011100000010000110",
+      "recipe": "wedge(doubled-tower-hull, uniform-cone(pathless-diagonal-quotient-product))"
+    },
+    {
+      "pattern": "11100000011110000000000100",
+      "recipe": "wedge(doubled-tower-hull, uniform-cone(long-ray-times-continuum-cube))"
+    },
+    {
+      "pattern": "11100000011110000000000110",
+      "recipe": "wedge(doubled-tower-hull, uniform-cone(product(circle, long-line)))"
+    },
+    {
+      "pattern": "11100000011110000010000100",
+      "recipe": "wedge(doubled-tower-hull, continuum-cube)"
+    },
+    {
+      "recipe": "doubled-tower-hull",
+      "pattern": "11100000011110000010000110"
+    },
+    {
+      "pattern": "11110000000001000010000100",
+      "recipe": "sum(tight-novak, franklin-rajagopalan-chain)"
+    },
+    {
+      "pattern": "11110000000001000010000110",
+      "recipe": "sum(franklin-rajagopalan-chain, franklin-rajagopalan-point)"
+    },
+    {
+      "pattern": "11110000000100000000000100",
+      "recipe": "sum(uniform-cone(sum(closed-long-ray, long-ray-times-continuum-cube)), refined-tower-hull)"
+    },
+    {
+      "pattern": "11110000000100000000000110",
+      "recipe": "sum(refined-tower-hull, uniform-cone(long-lexicographic-product))"
+    },
+    {
+      "pattern": "11110000000100000001001000",
+      "recipe": "sum(colimit-large-gated, parabolic-cap-deleted-sequence)"
+    },
+    {
+      "pattern": "11110000000100000010000100",
+      "recipe": "sum(refined-tower-hull, gated-continuum)"
+    },
+    {
+      "pattern": "11110000000100000010000110",
+      "recipe": "sum(refined-tower-hull, pathless-diagonal-quotient-product)"
+    },
+    {
+      "pattern": "11110000000100000011001000",
+      "recipe": "sum(colimit-gated-continuum, parabolic-cap-deleted-sequence)"
+    },
+    {
+      "pattern": "11110000000100001001001000",
+      "recipe": "sum(parabolic-cap-deleted-sequence, sum(butterfly-space, cone-lexicographic-square))"
+    },
+    {
+      "pattern": "11110000000100001011001000",
+      "recipe": "sum(parabolic-cap-deleted-sequence, sum(dense-segment-fan, helly-space))"
+    },
+    {
+      "pattern": "11110000000100001111001000",
+      "recipe": "sum(parabolic-cap-deleted-sequence, dense-segment-fan)"
+    },
+    {
+      "pattern": "11110000000110000000000100",
+      "recipe": "sum(refined-tower-hull, uniform-cone(long-ray-times-continuum-cube))"
+    },
+    {
+      "pattern": "11110000000110000000000110",
+      "recipe": "sum(refined-tower-hull, sum(uniform-cone(product(circle, long-line)), fuzzy-tower-compactum))"
+    },
+    {
+      "pattern": "11110000000110000001001000",
+      "recipe": "sum(finite-support-real-large, parabolic-cap-deleted-sequence)"
+    },
+    {
+      "pattern": "11110000000110000010000100",
+      "recipe": "sum(refined-tower-hull, continuum-cube)"
+    },
+    {
+      "pattern": "11110000000110000010000110",
+      "recipe": "sum(refined-tower-hull, refined-tower-hull)"
+    },
+    {
+      "pattern": "11110000000110000011001000",
+      "recipe": "sum(parabolic-cap-deleted-sequence, sum(butterfly-space, continuum-cube))"
+    },
+    {
+      "pattern": "11110000000110001001001000",
+      "recipe": "sum(parabolic-cap-deleted-sequence, sum(sequence-porcupine, helly-space))"
+    },
+    {
+      "pattern": "11110000000110001011001000",
+      "recipe": "sum(parabolic-cap-deleted-sequence, sum(butterfly-space, helly-space))"
+    },
+    {
+      "pattern": "11110000000110001111001000",
+      "recipe": "sum(parabolic-cap-deleted-sequence, parabolic-cap-deleted-sequence)"
+    },
+    {
+      "pattern": "11110000010100000000000100",
+      "recipe": "wedge(wedge(closed-long-ray, uniform-cone(long-ray-times-continuum-cube)), refined-tower-hull)"
+    },
+    {
+      "pattern": "11110000010100000000000110",
+      "recipe": "wedge(countable-power(long-lexicographic-product), refined-tower-hull)"
+    },
+    {
+      "pattern": "11110000010100000001001000",
+      "recipe": "wedge(colimit-large-gated, parabolic-cap-deleted-sequence)"
+    },
+    {
+      "pattern": "11110000010100000010000100",
+      "recipe": "wedge(refined-tower-hull, gated-continuum)"
+    },
+    {
+      "pattern": "11110000010100000010000110",
+      "recipe": "wedge(refined-tower-hull, pathless-diagonal-quotient-product)"
+    },
+    {
+      "pattern": "11110000010100000011001000",
+      "recipe": "wedge(colimit-gated-continuum, parabolic-cap-deleted-sequence)"
+    },
+    {
+      "pattern": "11110000010100001001001000",
+      "recipe": "wedge(product(butterfly-space, lexicographic-hilbert-cube), parabolic-cap-deleted-sequence)"
+    },
+    {
+      "pattern": "11110000010100001011001000",
+      "recipe": "wedge(parabolic-cap-deleted-sequence, pathless-graph(double-arrow-square))"
+    },
+    {
+      "pattern": "11110000010100001111001000",
+      "recipe": "wedge(parabolic-cap-deleted-sequence, sine-continuum-network)"
+    },
+    {
+      "pattern": "11110000011100000000000100",
+      "recipe": "wedge(uniform-cone(sum(closed-long-ray, long-ray-times-continuum-cube)), refined-tower-hull)"
+    },
+    {
+      "pattern": "11110000011100000000000110",
+      "recipe": "wedge(refined-tower-hull, uniform-cone(long-lexicographic-product))"
+    },
+    {
+      "pattern": "11110000011100000001001000",
+      "recipe": "wedge(product(butterfly-space, long-circle), parabolic-cap-deleted-sequence)"
+    },
+    {
+      "pattern": "11110000011100000010000100",
+      "recipe": "wedge(wedge(refined-tower-hull, continuum-cube), uniform-cone(gated-continuum))"
+    },
+    {
+      "pattern": "11110000011100000010000110",
+      "recipe": "wedge(refined-tower-hull, uniform-cone(pathless-diagonal-quotient-product))"
+    },
+    {
+      "pattern": "11110000011100000011001000",
+      "recipe": "wedge(wedge(parabolic-cap-deleted-sequence, product(butterfly-space, continuum-cube)), dense-segment-fan)"
+    },
+    {
+      "pattern": "11110000011100001001001000",
+      "recipe": "wedge(parabolic-cap-deleted-sequence, product(butterfly-space, cone-lexicographic-square))"
+    },
+    {
+      "pattern": "11110000011100001011001000",
+      "recipe": "wedge(wedge(parabolic-cap-deleted-sequence, product(butterfly-space, helly-space)), dense-segment-fan)"
+    },
+    {
+      "pattern": "11110000011100001111001000",
+      "recipe": "wedge(parabolic-cap-deleted-sequence, dense-segment-fan)"
+    },
+    {
+      "pattern": "11110000011110000000000100",
+      "recipe": "wedge(refined-tower-hull, uniform-cone(long-ray-times-continuum-cube))"
+    },
+    {
+      "pattern": "11110000011110000000000110",
+      "recipe": "wedge(refined-tower-hull, uniform-cone(product(circle, long-line)))"
+    },
+    {
+      "pattern": "11110000011110000001001000",
+      "recipe": "wedge(finite-support-real-large, parabolic-cap-deleted-sequence)"
+    },
+    {
+      "pattern": "11110000011110000010000100",
+      "recipe": "wedge(refined-tower-hull, continuum-cube)"
+    },
+    {
+      "recipe": "refined-tower-hull",
+      "pattern": "11110000011110000010000110"
+    },
+    {
+      "pattern": "11110000011110000011001000",
+      "recipe": "wedge(parabolic-cap-deleted-sequence, product(butterfly-space, continuum-cube))"
+    },
+    {
+      "pattern": "11110000011110001001001000",
+      "recipe": "wedge(parabolic-cap-deleted-sequence, sequence-porcupine)"
+    },
+    {
+      "pattern": "11110000011110001011001000",
+      "recipe": "wedge(parabolic-cap-deleted-sequence, product(butterfly-space, helly-space))"
+    },
+    {
+      "recipe": "parabolic-cap-deleted-sequence",
+      "pattern": "11110000011110001111001000"
+    },
+    {
+      "pattern": "11111000000000000010000100",
+      "recipe": "sum(sum(torus, novak-space), cube-chain)"
+    },
+    {
+      "pattern": "11111000000000000010000110",
+      "recipe": "sum(franklin-rajagopalan-chain, uniform-cone(franklin-rajagopalan-plank))"
+    },
+    {
+      "pattern": "11111000000000001000000110",
+      "recipe": "sum(vaughan-chain, uniform-cone(vaughan-space))"
+    },
+    {
+      "pattern": "11111000000001000010000100",
+      "recipe": "sum(franklin-rajagopalan-chain, novak-space)"
+    },
+    {
+      "recipe": "franklin-rajagopalan-chain",
+      "pattern": "11111000000001000010000110"
+    },
+    {
+      "recipe": "vaughan-chain",
+      "pattern": "11111000000001001000000110"
+    },
+    {
+      "pattern": "11111000000001100000000100",
+      "recipe": "sum(duplicate-novak-space, half-franklin-rajagopalan-chain)"
+    },
+    {
+      "pattern": "11111000000001100000000110",
+      "recipe": "sum(eventually-constant-graph, half-franklin-rajagopalan-chain)"
+    },
+    {
+      "pattern": "11111000000001100010000100",
+      "recipe": "sum(half-franklin-rajagopalan-chain, novak-space)"
+    },
+    {
+      "recipe": "half-franklin-rajagopalan-chain",
+      "pattern": "11111000000001100010000110"
+    },
+    {
+      "recipe": "half-vaughan-chain",
+      "pattern": "11111000000001101000000110"
+    },
+    {
+      "pattern": "11111000000100000000000100",
+      "recipe": "sum(uniform-cone(sum(closed-long-ray, long-ray-times-continuum-cube)), cube-chain)"
+    },
+    {
+      "pattern": "11111000000100000000000110",
+      "recipe": "sum(long-cone-chain, uniform-cone(long-lexicographic-product))"
+    },
+    {
+      "pattern": "11111000000100000010000100",
+      "recipe": "sum(cube-chain, gated-continuum)"
+    },
+    {
+      "pattern": "11111000000100001000000110",
+      "recipe": "sum(convex-vaughan-chain, uniform-cone(sum(cone-lexicographic-square, long-line)))"
+    },
+    {
+      "pattern": "11111000000110000000000100",
+      "recipe": "sum(cube-chain, long-cone-chain)"
+    },
+    {
+      "pattern": "11111000000110000000000110",
+      "recipe": "sum(long-cone-chain, long-cone-chain)"
+    },
+    {
+      "pattern": "11111000000110000010000100",
+      "recipe": "sum(cube-chain, cube-chain)"
+    },
+    {
+      "pattern": "11111000000110001000000110",
+      "recipe": "sum(convex-vaughan-chain, convex-vaughan-chain)"
+    },
+    {
+      "pattern": "11111000010000000000000100",
+      "recipe": "wedge(wedge(arcless-hereditarily-decomposable-continuum, uniform-cone(long-ray-times-continuum-cube)), uniform-cone(product(cantor-cube-two-to-c, seq-compact-tychonoff-corkscrew)))"
+    },
+    {
+      "pattern": "11111000010000000000000110",
+      "recipe": "wedge(countable-power(product(alexandroff-square, long-lexicographic-product)), uniform-cone(alexandroff-duplicate(seq-compact-tychonoff-corkscrew)))"
+    },
+    {
+      "pattern": "11111000010000000010000100",
+      "recipe": "wedge(wedge(arcless-hereditarily-decomposable-continuum, uniform-cone(novak-space)), cube-chain)"
+    },
+    {
+      "pattern": "11111000010000001000000110",
+      "recipe": "wedge(product(uniform-cone(vaughan-space), lexicographic-square), convex-vaughan-chain)"
+    },
+    {
+      "pattern": "11111000010100000000000100",
+      "recipe": "wedge(wedge(closed-long-ray, uniform-cone(long-ray-times-continuum-cube)), cube-chain)"
+    },
+    {
+      "pattern": "11111000010100000000000110",
+      "recipe": "wedge(countable-power(long-lexicographic-product), long-cone-chain)"
+    },
+    {
+      "pattern": "11111000010100000010000100",
+      "recipe": "wedge(cube-chain, gated-continuum)"
+    },
+    {
+      "pattern": "11111000010100001000000110",
+      "recipe": "wedge(convex-vaughan-chain, wedge(wedge(long-lexicographic-ray, product(lexicographic-hilbert-cube, lexicographic-hilbert-cube)), uniform-cone(sum(cone-lexicographic-square, long-line))))"
+    },
+    {
+      "pattern": "11111000011000000010000100",
+      "recipe": "wedge(uniform-cone(novak-space), cube-chain)"
+    },
+    {
+      "pattern": "11111000011000001000000110",
+      "recipe": "wedge(uniform-cone(vaughan-space), convex-vaughan-chain)"
+    },
+    {
+      "pattern": "11111000011100000000000100",
+      "recipe": "wedge(uniform-cone(sum(closed-long-ray, long-ray-times-continuum-cube)), cube-chain)"
+    },
+    {
+      "pattern": "11111000011100000000000110",
+      "recipe": "wedge(long-cone-chain, uniform-cone(long-lexicographic-product))"
+    },
+    {
+      "pattern": "11111000011100000010000100",
+      "recipe": "wedge(cube-chain, uniform-cone(gated-continuum))"
+    },
+    {
+      "pattern": "11111000011100001000000110",
+      "recipe": "wedge(convex-vaughan-chain, uniform-cone(sum(cone-lexicographic-square, long-line)))"
+    },
+    {
+      "pattern": "11111000011110000000000100",
+      "recipe": "wedge(cube-chain, long-cone-chain)"
+    },
+    {
+      "recipe": "long-cone-chain",
+      "pattern": "11111000011110000000000110"
+    },
+    {
+      "recipe": "cube-chain",
+      "pattern": "11111000011110000010000100"
+    },
+    {
+      "recipe": "convex-vaughan-chain",
+      "pattern": "11111000011110001000000110"
+    },
+    {
+      "pattern": "11111100000001000000000100",
+      "recipe": "sum(doubled-eventually-constant-graph, duplicate-novak-space)"
+    },
+    {
+      "recipe": "doubled-eventually-constant-graph",
+      "pattern": "11111100000001000000000110"
+    },
+    {
+      "pattern": "11111100000001100000000100",
+      "recipe": "sum(duplicate-novak-space, eventually-constant-graph)"
+    },
+    {
+      "recipe": "eventually-constant-graph",
+      "pattern": "11111100000001100000000110"
+    },
+    {
+      "pattern": "11111100000100000010000001",
+      "recipe": "sum(sum(chain-gated-continuum, rudin-manifold), prufer-half-plane)"
+    },
+    {
+      "pattern": "11111100000100000010000100",
+      "recipe": "sum(dense-convex-cube-product, gated-continuum)"
+    },
+    {
+      "pattern": "11111100000100001000000110",
+      "recipe": "sum(uniform-cone(sum(cone-lexicographic-square, long-line)), convex-vaughan-extension)"
+    },
+    {
+      "pattern": "11111100000100001010000001",
+      "recipe": "sum(sum(punctured-pathless-circle-limit-power, rudin-manifold), prufer-half-plane)"
+    },
+    {
+      "pattern": "11111100000110000000000110",
+      "recipe": "sum(long-cone-product, uniform-cone(sum(long-line, fuzzy-tower-compactum)))"
+    },
+    {
+      "pattern": "11111100000110000000000111",
+      "recipe": "sum(long-cone-product, long-cone-product)"
+    },
+    {
+      "pattern": "11111100000110000010000001",
+      "recipe": "sum(sum(continuum-circle-cylinder, rudin-manifold), prufer-half-plane)"
+    },
+    {
+      "pattern": "11111100000110000010000100",
+      "recipe": "sum(dense-convex-cube-product, dense-convex-cube-product)"
+    },
+    {
+      "pattern": "11111100000110001000000001",
+      "recipe": "sum(product(circle, open-long-ray), prufer-half-plane)"
+    },
+    {
+      "pattern": "11111100000110001000000110",
+      "recipe": "sum(convex-vaughan-extension, uniform-cone(product(circle, long-line)))"
+    },
+    {
+      "pattern": "11111100000110001010000001",
+      "recipe": "sum(sum(product(discrete-naturals, helly-space), rudin-manifold), prufer-half-plane)"
+    },
+    {
+      "pattern": "11111100010000001010000001",
+      "recipe": "wedge(product(helly-space, topologists-sine-curve-chain), prufer-half-plane)"
+    },
+    {
+      "pattern": "11111100010100000010000001",
+      "recipe": "wedge(chain-gated-continuum, prufer-half-plane)"
+    },
+    {
+      "pattern": "11111100010100000010000100",
+      "recipe": "wedge(dense-convex-cube-product, gated-continuum)"
+    },
+    {
+      "pattern": "11111100010100001000000110",
+      "recipe": "wedge(wedge(wedge(long-lexicographic-ray, product(lexicographic-hilbert-cube, lexicographic-hilbert-cube)), uniform-cone(sum(cone-lexicographic-square, long-line))), convex-vaughan-extension)"
+    },
+    {
+      "pattern": "11111100010100001010000001",
+      "recipe": "wedge(punctured-pathless-circle-limit-power, prufer-half-plane)"
+    },
+    {
+      "pattern": "11111100011000000000000111",
+      "recipe": "wedge(wedge(alexandroff-square, long-line), long-cone-product)"
+    },
+    {
+      "pattern": "11111100011000000010000001",
+      "recipe": "wedge(wedge(closed-half-plane, uniform-cone(rational-sequence-compactification)), prufer-half-plane)"
+    },
+    {
+      "pattern": "11111100011000001010000001",
+      "recipe": "wedge(wedge(wedge(closed-half-plane, uniform-cone(double-arrow)), product(closed-half-plane, helly-space)), prufer-half-plane)"
+    },
+    {
+      "pattern": "11111100011100000000000111",
+      "recipe": "wedge(long-cone-product, wedge(product(circle, long-line), long-circle))"
+    },
+    {
+      "pattern": "11111100011100000010000001",
+      "recipe": "wedge(wedge(uniform-cone(gated-continuum), real-line), prufer-half-plane)"
+    },
+    {
+      "pattern": "11111100011100000010000100",
+      "recipe": "wedge(dense-convex-cube-product, uniform-cone(gated-continuum))"
+    },
+    {
+      "pattern": "11111100011100001000000110",
+      "recipe": "wedge(uniform-cone(sum(cone-lexicographic-square, long-line)), convex-vaughan-extension)"
+    },
+    {
+      "pattern": "11111100011100001010000001",
+      "recipe": "wedge(prufer-half-plane, wedge(product(closed-half-plane, helly-space), uniform-cone(pathless-circle-limit-cube)))"
+    },
+    {
+      "pattern": "11111100011110000000000110",
+      "recipe": "wedge(long-cone-product, uniform-cone(sum(long-line, fuzzy-tower-compactum)))"
+    },
+    {
+      "recipe": "long-cone-product",
+      "pattern": "11111100011110000000000111"
+    },
+    {
+      "pattern": "11111100011110000010000001",
+      "recipe": "wedge(continuum-circle-cylinder, prufer-half-plane)"
+    },
+    {
+      "recipe": "dense-convex-cube-product",
+      "pattern": "11111100011110000010000100"
+    },
+    {
+      "pattern": "11111100011110001000000001",
+      "recipe": "wedge(product(circle, open-long-ray), prufer-half-plane)"
+    },
+    {
+      "pattern": "11111100011110001000000110",
+      "recipe": "wedge(convex-vaughan-extension, uniform-cone(product(circle, long-line)))"
+    },
+    {
+      "pattern": "11111100011110001010000001",
+      "recipe": "wedge(prufer-half-plane, product(closed-half-plane, helly-space))"
+    },
+    {
+      "pattern": "11111110000100000010000000",
+      "recipe": "sum(gated-baire-subspace, rudin-manifold)"
+    },
+    {
+      "pattern": "11111110000100000010000001",
+      "recipe": "sum(chain-gated-continuum, rudin-manifold)"
+    },
+    {
+      "pattern": "11111110000100001010000000",
+      "recipe": "sum(bernstein-graph-double-arrow, rudin-manifold)"
+    },
+    {
+      "pattern": "11111110000100001010000001",
+      "recipe": "sum(punctured-pathless-circle-limit-power, rudin-manifold)"
+    },
+    {
+      "pattern": "11111110000110000010000000",
+      "recipe": "sum(sum(continuum-cube, irrational-coordinate-plane), rudin-manifold)"
+    },
+    {
+      "pattern": "11111110000110000010000001",
+      "recipe": "sum(continuum-circle-cylinder, rudin-manifold)"
+    },
+    {
+      "pattern": "11111110000110001010000000",
+      "recipe": "sum(sum(helly-space, irrational-coordinate-plane), rudin-manifold)"
+    },
+    {
+      "pattern": "11111110000110001010000001",
+      "recipe": "sum(product(discrete-naturals, helly-space), rudin-manifold)"
+    },
+    {
+      "pattern": "11111110010100000000000100",
+      "recipe": "wedge(uniform-cone(sum(continuum-cube, long-lexicographic-ray)), wedge(continuum-cube, long-lexicographic-ray))"
+    },
+    {
+      "pattern": "11111110010100000000000110",
+      "recipe": "wedge(uniform-cone(sum(closed-long-ray, product(circle, long-line))), wedge(closed-long-ray, long-line))"
+    },
+    {
+      "pattern": "11111110010100001000000110",
+      "recipe": "wedge(wedge(long-lexicographic-ray, product(lexicographic-hilbert-cube, lexicographic-hilbert-cube)), uniform-cone(sum(cone-lexicographic-square, long-line)))"
+    },
+    {
+      "pattern": "11111110011000001011001001",
+      "recipe": "wedge(wedge(closed-half-plane, uniform-cone(double-arrow)), product(closed-half-plane, helly-space))"
+    },
+    {
+      "pattern": "11111110011100001011001001",
+      "recipe": "wedge(product(closed-half-plane, helly-space), uniform-cone(pathless-circle-limit-cube))"
+    },
+    {
+      "pattern": "11111111000100000000000110",
+      "recipe": "sum(sum(long-circle, long-line), long-ray-chain)"
+    },
+    {
+      "pattern": "11111111000100001000000110",
+      "recipe": "sum(long-lexicographic-ray, long-ray-chain)"
+    },
+    {
+      "pattern": "11111111000110000000000110",
+      "recipe": "sum(sum(compact-uncountable-star, long-line), long-ray-chain)"
+    },
+    {
+      "pattern": "11111111000110001000000110",
+      "recipe": "sum(long-ray, long-ray-chain)"
+    },
+    {
+      "pattern": "11111111010000000000000110",
+      "recipe": "wedge(wedge(wedge(long-circle, long-line), arcless-frame), long-ray-chain)"
+    },
+    {
+      "pattern": "11111111010000001000000110",
+      "recipe": "wedge(wedge(arcless-hereditarily-decomposable-continuum, long-line), long-ray-chain)"
+    },
+    {
+      "pattern": "11111111010100000000000110",
+      "recipe": "wedge(wedge(closed-long-ray, long-line), long-ray-chain)"
+    },
+    {
+      "pattern": "11111111010100001000000110",
+      "recipe": "wedge(long-lexicographic-ray, long-ray-chain)"
+    },
+    {
+      "pattern": "11111111011000000000000110",
+      "recipe": "wedge(wedge(wedge(long-circle, long-line), closed-infinite-broom), long-ray-chain)"
+    },
+    {
+      "pattern": "11111111011000001000000110",
+      "recipe": "wedge(wedge(long-line, warsaw-circle), long-ray-chain)"
+    },
+    {
+      "pattern": "11111111011100000000000110",
+      "recipe": "wedge(wedge(long-circle, long-line), long-ray-chain)"
+    },
+    {
+      "pattern": "11111111011100001001000000",
+      "recipe": "wedge(sequence-porcupine, uniform-cone(sum(bernstein-connected-set, butterfly-space)))"
+    },
+    {
+      "pattern": "11111111011110000000000110",
+      "recipe": "wedge(wedge(compact-uncountable-star, long-line), long-ray-chain)"
+    },
+    {
+      "pattern": "11111111011110001000000110",
+      "recipe": "wedge(long-ray, long-ray-chain)"
     }
   ]
 }

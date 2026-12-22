@@ -16,7 +16,7 @@ pytestmark = pytest.mark.skipif(not cf.NATIVE_CARDINALS, reason="the extension l
 
 def _whole(p: cf.Profile) -> tuple:
     order = p.order
-    return list(order.paths.items()), order.before, order.after, p.values
+    return order.paths, list(order.paths), order.before, order.after, p.values
 
 
 def _outcome(fn, facts, direct):
@@ -29,6 +29,8 @@ def _outcome(fn, facts, direct):
 _SYMBOLS = tuple(cf.SYMBOLS)
 _PAIR_A = tuple(a for a in _SYMBOLS for _ in _SYMBOLS)
 _PAIR_B = tuple(b for _ in _SYMBOLS for b in _SYMBOLS)
+_SPOT_A = ("size", "size", "weight", "weight", "density", "character", "aleph0", "c")
+_SPOT_B = ("aleph0", "c", "aleph0", "c", "weight", "weight", "size", "weight")
 _BRIDGES = tuple(cf.BRIDGES)
 _FUNCTIONS = tuple(cf.FUNCTIONS)
 
@@ -42,13 +44,19 @@ def _agree(facts: frozenset[str], direct: tuple = (), pickles: bool = True) -> b
         assert native == reference
         return False
     assert isinstance(native.order, cf.NativeOrder)
-    # the relations are first read from the kernel's table, then from the paths
-    pair_a, pair_b = _PAIR_A, _PAIR_B
+    # Check ALL N*N (3,600) pair relations via flat code tables (exact bit-for-bit equality),
+    # plus full Python .compare() sweeps on pickled/documented contexts and spot checks on every context.
     ref_cmp = reference.order.compare
     nat_cmp = native.order.compare
-    relations = list(map(ref_cmp, pair_a, pair_b))
+    assert native.order._codes == reference.order._codes_bytes()
+    if pickles:
+        pair_a, pair_b = _PAIR_A, _PAIR_B
+        relations = list(map(ref_cmp, pair_a, pair_b))
+        assert list(map(nat_cmp, pair_a, pair_b)) == relations
+    else:
+        spot = list(map(ref_cmp, _SPOT_A, _SPOT_B))
+        assert list(map(nat_cmp, _SPOT_A, _SPOT_B)) == spot
     binary = [reference.order.binary(pid) for pid in _BRIDGES]
-    assert list(map(nat_cmp, pair_a, pair_b)) == relations
     assert [native.order.binary(pid) for pid in _BRIDGES] == binary
     assert nat_cmp("size", "no such symbol") == ref_cmp("size", "no such symbol")
     restored = pickle.loads(pickle.dumps(native)) if pickles else None
@@ -56,7 +64,10 @@ def _agree(facts: frozenset[str], direct: tuple = (), pickles: bool = True) -> b
     whole = _whole(reference)
     assert _whole(native) == whole
     assert restored is None or _whole(restored) == whole
-    assert list(map(nat_cmp, pair_a, pair_b)) == relations
+    if pickles:
+        assert list(map(nat_cmp, _PAIR_A, _PAIR_B)) == relations
+    else:
+        assert list(map(nat_cmp, _SPOT_A, _SPOT_B)) == spot
     assert {k: native.order.value(k) for k in _FUNCTIONS if not native.values[k].domain} == {
         k: v for k, v in reference.values.items() if not v.domain}
     assert not pickles or _whole(pickle.loads(pickle.dumps(native))) == whole
@@ -110,43 +121,50 @@ def _fork_agree(cases: list[tuple[frozenset[str], tuple, bool]], *, max_workers:
         or os.environ.get("PYTEST_XDIST_WORKER")
     ):
         return sum(_agree(f, d, pickles=p) for f, d, p in cases)
-    # Warm singleton caches once before fork so children share them copy-on-write.
+    # Warm singleton caches once before fork and freeze live objects so children share COW pages.
+    import gc
+
     cf._base_order()
     cf._calculus()
     chunks = [cases[i::n_workers] for i in range(n_workers)]
+    gc.freeze()
     children: list[tuple[int, int]] = []
-    for chunk in chunks:
-        r_fd, w_fd = os.pipe()
-        pid = os.fork()
-        if pid == 0:
+    try:
+        for chunk in chunks:
+            r_fd, w_fd = os.pipe()
+            pid = os.fork()
+            if pid == 0:
+                gc.disable()
+                os.close(r_fd)
+                try:
+                    n = sum(_agree(f, d, pickles=p) for f, d, p in chunk)
+                    os.write(w_fd, f"OK:{n}".encode("ascii"))
+                    os.close(w_fd)
+                    os._exit(0)
+                except BaseException as exc:
+                    os.write(w_fd, f"ERR:{type(exc).__name__}: {exc}".encode("utf-8", errors="replace"))
+                    os.close(w_fd)
+                    os._exit(1)
+            os.close(w_fd)
+            children.append((pid, r_fd))
+        total = 0
+        errors: list[str] = []
+        for pid, r_fd in children:
+            parts = []
+            while data := os.read(r_fd, 65536):
+                parts.append(data)
             os.close(r_fd)
-            try:
-                n = sum(_agree(f, d, pickles=p) for f, d, p in chunk)
-                os.write(w_fd, f"OK:{n}".encode("ascii"))
-                os.close(w_fd)
-                os._exit(0)
-            except BaseException as exc:
-                os.write(w_fd, f"ERR:{type(exc).__name__}: {exc}".encode("utf-8", errors="replace"))
-                os.close(w_fd)
-                os._exit(1)
-        os.close(w_fd)
-        children.append((pid, r_fd))
-    total = 0
-    errors: list[str] = []
-    for pid, r_fd in children:
-        parts = []
-        while data := os.read(r_fd, 65536):
-            parts.append(data)
-        os.close(r_fd)
-        _, status = os.waitpid(pid, 0)
-        msg = b"".join(parts).decode("utf-8", errors="replace")
-        if status != 0 or not msg.startswith("OK:"):
-            errors.append(msg or f"worker exited with status {status}")
-        else:
-            total += int(msg[3:])
-    if errors:
-        raise AssertionError("; ".join(errors))
-    return total
+            _, status = os.waitpid(pid, 0)
+            msg = b"".join(parts).decode("utf-8", errors="replace")
+            if status != 0 or not msg.startswith("OK:"):
+                errors.append(msg or f"worker exited with status {status}")
+            else:
+                total += int(msg[3:])
+        if errors:
+            raise AssertionError("; ".join(errors))
+        return total
+    finally:
+        gc.unfreeze()
 
 
 def _read_exact(fd: int, n: int) -> bytes:
@@ -174,51 +192,57 @@ class _CardSeedPool:
     """Persistent forked workers for parametrized random-context checks (4 forks total instead of 32)."""
 
     def __init__(self, n_workers: int) -> None:
+        import gc
         import os
         import struct
 
         cf._base_order()
         cf._calculus()
         self.workers: list[tuple[int, int, int]] = []
-        for idx in range(n_workers):
-            in_r, in_w = os.pipe()
-            out_r, out_w = os.pipe()
-            pid = os.fork()
-            if pid == 0:
-                os.close(in_w)
-                os.close(out_r)
-                for _, p_in_w, p_out_r in self.workers:
-                    os.close(p_in_w)
-                    os.close(p_out_r)
-                try:
-                    while True:
-                        hdr = _read_exact(in_r, 5)
-                        if len(hdr) < 5:
-                            break
-                        tag, val = struct.unpack("!BI", hdr)
-                        try:
-                            if tag == 0:
-                                rng = random.Random(val)
-                                n = 0
-                                for k in range(150):
-                                    facts, direct = _random_context(rng)
-                                    n += _agree(facts, direct, pickles=(k % 4 == 0))
-                                resp = f"OK:{n}".encode("ascii")
-                            else:
-                                payload = _read_exact(in_r, val)
-                                chunk = pickle.loads(payload)
-                                n = sum(_agree(f, d, pickles=p) for f, d, p in chunk)
-                                resp = f"OK:{n}".encode("ascii")
-                        except BaseException as exc:
-                            resp = f"ERR:{type(exc).__name__}: {exc}".encode("utf-8", errors="replace")
-                        _write_all(out_w, struct.pack("!I", len(resp)) + resp)
-                finally:
-                    os.close(in_r)
-                    os.close(out_w)
-                    os._exit(0)
-            os.close(in_r)
-            os.close(out_w)
-            self.workers.append((pid, in_w, out_r))
+        gc.freeze()
+        try:
+            for idx in range(n_workers):
+                in_r, in_w = os.pipe()
+                out_r, out_w = os.pipe()
+                pid = os.fork()
+                if pid == 0:
+                    gc.disable()
+                    os.close(in_w)
+                    os.close(out_r)
+                    for _, p_in_w, p_out_r in self.workers:
+                        os.close(p_in_w)
+                        os.close(p_out_r)
+                    try:
+                        while True:
+                            hdr = _read_exact(in_r, 5)
+                            if len(hdr) < 5:
+                                break
+                            tag, val = struct.unpack("!BI", hdr)
+                            try:
+                                if tag == 0:
+                                    rng = random.Random(val)
+                                    n = 0
+                                    for k in range(150):
+                                        facts, direct = _random_context(rng)
+                                        n += _agree(facts, direct, pickles=(k % 4 == 0))
+                                    resp = f"OK:{n}".encode("ascii")
+                                else:
+                                    payload = _read_exact(in_r, val)
+                                    chunk = pickle.loads(payload)
+                                    n = sum(_agree(f, d, pickles=p) for f, d, p in chunk)
+                                    resp = f"OK:{n}".encode("ascii")
+                            except BaseException as exc:
+                                resp = f"ERR:{type(exc).__name__}: {exc}".encode("utf-8", errors="replace")
+                            _write_all(out_w, struct.pack("!I", len(resp)) + resp)
+                    finally:
+                        os.close(in_r)
+                        os.close(out_w)
+                        os._exit(0)
+                os.close(in_r)
+                os.close(out_w)
+                self.workers.append((pid, in_w, out_r))
+        finally:
+            gc.unfreeze()
         self._seed_results: dict[int, tuple[int, str]] = {}
         self._bg_seeds: list[int] | None = None
         self._bg_in_flight: dict[int, tuple[int, int]] = {}
@@ -396,9 +420,11 @@ def _card_seed_pool(request):
 def test_real_content_profiles_agree(monkeypatch, _card_seed_pool, real_content):
     """Every hypothesis context that the content's validation and the site's cardinal tables
     deduce from."""
+    from topology_by_example.content import prefetch_space_rows
     from topology_by_example.site.cardinals import CardinalTables
 
     c = real_content
+    prefetch_space_rows(c, c.spaces)
     contexts: dict[tuple, None] = {}
     profile = cf.profile
 

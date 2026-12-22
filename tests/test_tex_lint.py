@@ -6,6 +6,7 @@ from __future__ import annotations
 import random
 
 import pytest
+from forked import exit_child
 from latex2mathml.converter import convert
 
 from topology_by_example import _query
@@ -142,55 +143,66 @@ class _TexPool:
     """Module-scoped persistent forked workers so repeated checks pay fork cost once."""
 
     def __init__(self, n_workers: int) -> None:
+        import gc
         import os
         import pickle
         import struct
 
         self.workers: list[tuple[int, int, int]] = []
-        for idx in range(n_workers):
-            in_r, in_w = os.pipe()
-            out_r, out_w = os.pipe()
-            pid = os.fork()
-            if pid == 0:
-                os.close(in_w)
-                os.close(out_r)
-                for _, p_in_w, p_out_r in self.workers:
-                    os.close(p_in_w)
-                    os.close(p_out_r)
-                try:
-                    while True:
-                        hdr = _read_exact(in_r, 5)
-                        if len(hdr) < 5:
-                            break
-                        tag, size = struct.unpack("!BI", hdr)
-                        err = b""
-                        count = 0
-                        try:
-                            if tag == 0:
-                                payload = _read_exact(in_r, size)
-                                if len(payload) < size:
-                                    break
-                                items = pickle.loads(payload)
-                                for latex in items:
-                                    assert parses(latex), latex
-                                count = len(items)
-                            else:
-                                formulas = Formulas(size)
-                                for _ in range(2500):
-                                    latex = formulas.sequence()
-                                    if _query.plain_tex(latex):
-                                        assert parses(latex), latex
-                                        count += 1
-                        except BaseException as exc:
-                            err = f"{type(exc).__name__}: {exc}".encode("utf-8", errors="replace")
-                        _write_all(out_w, struct.pack("!II", count, len(err)) + err)
-                finally:
-                    os.close(in_r)
-                    os.close(out_w)
-                    os._exit(0)
-            os.close(in_r)
-            os.close(out_w)
-            self.workers.append((pid, in_w, out_r))
+        gc.freeze()
+        try:
+            for idx in range(n_workers):
+                in_r, in_w = os.pipe()
+                out_r, out_w = os.pipe()
+                pid = os.fork()
+                if pid == 0:
+                    gc.disable()
+                    os.close(in_w)
+                    os.close(out_r)
+                    for _, p_in_w, p_out_r in self.workers:
+                        os.close(p_in_w)
+                        os.close(p_out_r)
+                    try:
+                        seen_ok: set[str] = set()
+                        while True:
+                            hdr = _read_exact(in_r, 5)
+                            if len(hdr) < 5:
+                                break
+                            tag, size = struct.unpack("!BI", hdr)
+                            err = b""
+                            count = 0
+                            try:
+                                if tag == 0:
+                                    payload = _read_exact(in_r, size)
+                                    if len(payload) < size:
+                                        break
+                                    items = pickle.loads(payload)
+                                    for latex in items:
+                                        if latex not in seen_ok:
+                                            assert parses(latex), latex
+                                            seen_ok.add(latex)
+                                    count = len(items)
+                                else:
+                                    formulas = Formulas(size)
+                                    for _ in range(2500):
+                                        latex = formulas.sequence()
+                                        if _query.plain_tex(latex):
+                                            if latex not in seen_ok:
+                                                assert parses(latex), latex
+                                                seen_ok.add(latex)
+                                            count += 1
+                            except BaseException as exc:
+                                err = f"{type(exc).__name__}: {exc}".encode("utf-8", errors="replace")
+                            _write_all(out_w, struct.pack("!II", count, len(err)) + err)
+                    finally:
+                        os.close(in_r)
+                        os.close(out_w)
+                        os._exit(0)
+                os.close(in_r)
+                os.close(out_w)
+                self.workers.append((pid, in_w, out_r))
+        finally:
+            gc.unfreeze()
         self._seed_results: dict[int, tuple[int, str]] = {}
         self._bg_seeds: list[int] | None = None
         self._bg_in_flight: dict[int, tuple[int, int]] = {}
@@ -367,39 +379,41 @@ def _fork_check_formulas(items: list[str], *, max_workers: int = 4, pool: _TexPo
         for latex in items:
             assert parses(latex), latex
         return
+    import gc
+
     chunks = [items[i::n_workers] for i in range(n_workers)]
     children: list[tuple[int, int]] = []
-    for chunk in chunks:
-        r_fd, w_fd = os.pipe()
-        pid = os.fork()
-        if pid == 0:
+    gc.freeze()
+    try:
+        for chunk in chunks:
+            r_fd, w_fd = os.pipe()
+            pid = os.fork()
+            if pid == 0:
+                gc.disable()
+                os.close(r_fd)
+                err = ""
+                try:
+                    for latex in chunk:
+                        assert parses(latex), latex
+                except BaseException as exc:
+                    err = f"{type(exc).__name__}: {exc}"
+                exit_child(w_fd, err.encode("utf-8", errors="replace"), 1 if err else 0)
+            os.close(w_fd)
+            children.append((pid, r_fd))
+        errors: list[str] = []
+        for pid, r_fd in children:
+            parts = []
+            while data := os.read(r_fd, 65536):
+                parts.append(data)
             os.close(r_fd)
-            err = ""
-            try:
-                for latex in chunk:
-                    assert parses(latex), latex
-            except BaseException as exc:
-                err = f"{type(exc).__name__}: {exc}"
-            try:
-                if err:
-                    os.write(w_fd, err.encode("utf-8", errors="replace"))
-            finally:
-                os.close(w_fd)
-                os._exit(1 if err else 0)
-        os.close(w_fd)
-        children.append((pid, r_fd))
-    errors: list[str] = []
-    for pid, r_fd in children:
-        parts = []
-        while data := os.read(r_fd, 65536):
-            parts.append(data)
-        os.close(r_fd)
-        _, status = os.waitpid(pid, 0)
-        if status != 0:
-            msg = b"".join(parts).decode("utf-8", errors="replace")
-            errors.append(msg or f"worker exited with status {status}")
-    if errors:
-        raise AssertionError("; ".join(errors))
+            _, status = os.waitpid(pid, 0)
+            if status != 0:
+                msg = b"".join(parts).decode("utf-8", errors="replace")
+                errors.append(msg or f"worker exited with status {status}")
+        if errors:
+            raise AssertionError("; ".join(errors))
+    finally:
+        gc.unfreeze()
 
 
 @pytest.mark.integration
@@ -407,18 +421,26 @@ def test_parser_takes_accepted_real_formulas_and_their_mutations(real_content, _
     from topology_by_example.content import iter_records
     from topology_by_example.site.render import SiteError, extract_math
 
-    formulas: set[str] = set()
-    for rec in iter_records(real_content):
-        body = getattr(rec, "body", "")
-        if not body or "$" not in body:
-            continue
-        try:
-            formulas.update(latex for latex, _ in extract_math(body, "test")[1])
-        except SiteError:
-            continue
-    real = sorted(formulas)
+    if hasattr(_query, "extract_real_formulas"):
+        bodies = [
+            body
+            for rec in iter_records(real_content)
+            if (body := getattr(rec, "body", "")) and "$" in body
+        ]
+        real, plain = _query.extract_real_formulas(bodies)
+    else:
+        formulas: set[str] = set()
+        for rec in iter_records(real_content):
+            body = getattr(rec, "body", "")
+            if not body or "$" not in body:
+                continue
+            try:
+                formulas.update(latex for latex, _ in extract_math(body, "test")[1])
+            except SiteError:
+                continue
+        real = sorted(formulas)
+        plain = [f for f in real if _query.plain_tex(f)]
     assert len(real) > 5000
-    plain = [f for f in real if _query.plain_tex(f)]
     assert len(plain) > 0.9 * len(real)  # the acceptor spares the parser most of the formulas
     rng = random.Random(0)
     to_check = list(rng.sample(plain, 4000))
@@ -432,7 +454,7 @@ def test_parser_takes_accepted_real_formulas_and_their_mutations(real_content, _
             taken += 1
             to_check.append(mutated)
     assert taken > 1000
-    _fork_check_formulas(to_check, pool=_tex_pool)
+    _fork_check_formulas(list(dict.fromkeys(to_check)), pool=_tex_pool)
 
 
 @pytest.mark.parametrize("seed", range(4))

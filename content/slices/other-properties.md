@@ -581,6 +581,228 @@ sparse:
     axioms: [ch]
   - recipe: wedge(uniform-cone(suslin-parovicenko-zero-dim), connected-fedorchuk-compactum)
     axioms: [diamond]
+  - recipe: wedge(network-comb, suslin-line)
+    axioms: [binary-souslin-tree]
+  - recipe: wedge(infinite-broom, suslin-line)
+    axioms: [binary-souslin-tree]
+  - recipe: wedge(butterfly-space, suslin-line)
+    axioms: [binary-souslin-tree]
+  - recipe: wedge(suslin-cantor-cone, network-comb)
+    axioms: [binary-souslin-tree]
+  - recipe: indiscrete-double(wedge(network-comb, suslin-line))
+    axioms: [binary-souslin-tree]
+  - recipe: indiscrete-double(wedge(infinite-broom, suslin-line))
+    axioms: [binary-souslin-tree]
+  - recipe: indiscrete-double(wedge(butterfly-space, suslin-line))
+    axioms: [binary-souslin-tree]
+  - recipe: indiscrete-double(wedge(suslin-cantor-cone, network-comb))
+    axioms: [binary-souslin-tree]
+  - recipe: wedge(closed-ray-omega-one, suslin-line)
+    axioms: [binary-souslin-tree]
+  - recipe: wedge(bernstein-connected-set, suslin-line)
+    axioms: [binary-souslin-tree]
+  - recipe: wedge(indiscrete-pair-open-extension, suslin-line)
+    axioms: [binary-souslin-tree]
+  - recipe: wedge(open-extension(appert-space), suslin-line)
+    axioms: [binary-souslin-tree]
+  - recipe: wedge(open-extension(closed-long-ray), suslin-line)
+    axioms: [binary-souslin-tree]
+  - recipe: indiscrete-double(wedge(bernstein-connected-set, suslin-line))
+    axioms: [binary-souslin-tree]
+  - recipe: indiscrete-double(wedge(open-extension(appert-space), suslin-line))
+    axioms: [binary-souslin-tree]
+  - recipe: indiscrete-double(wedge(open-extension(closed-long-ray), suslin-line))
+    axioms: [binary-souslin-tree]
+  - recipe: franklin-rajagopalan-space
+    axioms: [ch]
+  - recipe: indiscrete-double(franklin-rajagopalan-space)
+    axioms: [ch]
+  - recipe: indiscrete-loop-blowup(franklin-rajagopalan-space)
+    axioms: [ch]
+  - recipe: wedge(filippov-disk, real-line)
+    axioms: [ch]
+  - recipe: wedge(cone-kunen-line, real-line)
+    axioms: [ch]
+  - recipe: wedge(cone-kunen-line, cp-delta-set)
+    axioms: [ch]
+  - recipe: wedge(cone-kunen-line, network-comb)
+    axioms: [ch]
+  - recipe: wedge(luzin-comb-compact, real-line)
+    axioms: [ch]
+  - recipe: product(luzin-comb-compact, real-line)
+    axioms: [ch]
+  - recipe: wedge(cone-kunen-line, butterfly-space)
+    axioms: [ch]
+  - recipe: wedge(luzin-comb-compact, infinite-broom)
+    axioms: [ch]
+  - recipe: wedge(luzin-comb-compact, butterfly-space)
+    axioms: [ch]
+  - recipe: product(double-pointed-reals, filippov-disk)
+    axioms: [ch]
+  - recipe: wedge(miller-biconnected-set, luzin-comb-compact)
+    axioms: [ch]
+  - recipe: wedge(irrational-coordinate-plane, luzin-comb-compact)
+    axioms: [ch]
+  - recipe: wedge(arcless-hereditarily-decomposable-continuum, cone-kunen-line)
+    axioms: [ch]
+  - recipe: wedge(miller-todorcevic-strong-s-attachment, attached-dispersion-fan)
+    axioms: [ch]
+  - recipe: wedge(arcless-hereditarily-decomposable-continuum, luzin-comb-compact)
+    axioms: [ch]
+  - recipe: wedge(miller-todorcevic-strong-s-attachment, indiscrete-pair-open-extension)
+    axioms: [ch]
+  - recipe: wedge(open-extension(appert-space), miller-todorcevic-strong-s-attachment)
+    axioms: [ch]
+  - recipe: indiscrete-double(wedge(cone-kunen-line, real-line))
+    axioms: [ch]
+  - recipe: indiscrete-double(wedge(cone-kunen-line, cp-delta-set))
+    axioms: [ch]
+  - recipe: indiscrete-double(wedge(cone-kunen-line, network-comb))
+    axioms: [ch]
+  - recipe: indiscrete-double(wedge(luzin-comb-compact, real-line))
+    axioms: [ch]
+  - recipe: indiscrete-double(product(luzin-comb-compact, real-line))
+    axioms: [ch]
+  - recipe: indiscrete-double(wedge(cone-kunen-line, butterfly-space))
+    axioms: [ch]
+  - recipe: indiscrete-double(wedge(luzin-comb-compact, infinite-broom))
+    axioms: [ch]
+  - recipe: indiscrete-double(wedge(luzin-comb-compact, butterfly-space))
+    axioms: [ch]
+  - recipe: indiscrete-double(wedge(miller-biconnected-set, luzin-comb-compact))
+    axioms: [ch]
+  - recipe: kolmogorov-quotient(indiscrete-loop-blowup(franklin-rajagopalan-space))
+    axioms: [ch]
+  - recipe: indiscrete-double(wedge(irrational-coordinate-plane, luzin-comb-compact))
+    axioms: [ch]
+  - recipe: indiscrete-double(wedge(arcless-hereditarily-decomposable-continuum, cone-kunen-line))
+    axioms: [ch]
+  - recipe: indiscrete-double(wedge(arcless-hereditarily-decomposable-continuum, luzin-comb-compact))
+    axioms: [ch]
+  - recipe: indiscrete-double(wedge(open-extension(appert-space), miller-todorcevic-strong-s-attachment))
+    axioms: [ch]
+  - recipe: wedge(long-circle, wedge(cone-kunen-line, real-line))
+    axioms: [ch]
+  - recipe: wedge(connected-eberlein-comb, wedge(luzin-comb-compact, real-line))
+    axioms: [ch]
+  - recipe: product(connected-eberlein-comb, wedge(luzin-comb-compact, real-line))
+    axioms: [ch]
+  - recipe: wedge(uniform-cone(cofinite-naturals), wedge(filippov-disk, real-line))
+    axioms: [ch]
+  - recipe: wedge(open-extension-cofinite-naturals, wedge(filippov-disk, real-line))
+    axioms: [ch]
+  - recipe: wedge(indiscrete-loop-blowup(long-circle), wedge(cone-kunen-line, real-line))
+    axioms: [ch]
+  - recipe: wedge(open-extension(bernstein-connected-set), wedge(filippov-disk, real-line))
+    axioms: [ch]
+  - recipe: wedge(uniform-cone(pathless-circle-limit-cube), wedge(filippov-disk, real-line))
+    axioms: [ch]
+  - recipe: wedge(arcless-hereditarily-decomposable-continuum, wedge(cone-kunen-line, real-line))
+    axioms: [ch]
+  - recipe: wedge(arcless-hereditarily-decomposable-continuum, wedge(luzin-comb-compact, real-line))
+    axioms: [ch]
+  - recipe: product(indiscrete-double(connected-eberlein-comb), wedge(luzin-comb-compact, real-line))
+    axioms: [ch]
+  - recipe: product(uniform-cone(pathless-circle-limit-cube), product(double-pointed-reals, filippov-disk))
+    axioms: [ch]
+  - recipe: wedge(product(circle-two-origins, cone-lexicographic-square), wedge(luzin-comb-compact, real-line))
+    axioms: [ch]
+  - recipe: wedge(uniform-cone(seq-compact-non-urysohn-hausdorff), wedge(arcless-hereditarily-decomposable-continuum, cone-kunen-line))
+    axioms: [ch]
+  - recipe: wedge(wedge(closed-half-plane, rationals-open-extension), wedge(arcless-hereditarily-decomposable-continuum, cone-kunen-line))
+    axioms: [ch]
+  - recipe: wedge(wedge(closed-half-plane, rationals-open-extension), wedge(arcless-hereditarily-decomposable-continuum, luzin-comb-compact))
+    axioms: [ch]
+  - recipe: wedge(fedorchuk-stalk-dup-full, cone-kunen-line)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-quotient, cone-kunen-line)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-quotient, small-fedorchuk)
+    axioms: [diamond]
+  - recipe: wedge(rationals-open-extension, fedorchuk-stalk-dup-full)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-quotient, luzin-comb-compact)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-quotient, suslin-cantor-cone)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-quotient, fedorchuk-duplicate)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-quotient, suslin-double-arrow)
+    axioms: [diamond]
+  - recipe: wedge(connected-fedorchuk-compactum, rationals-open-extension)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-quotient, luzin-compact-s-space)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-double-quotient, fedorchuk-compactum)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-double-quotient, fedorchuk-duplicate)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-double-quotient, suslin-double-arrow)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-double-quotient, luzin-compact-s-space)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-quotient, ostaszewski-compactification)
+    axioms: [diamond]
+  - recipe: sum(diamond-scattered-interval-double-quotient, ostaszewski-compactification)
+    axioms: [diamond]
+  - recipe: indiscrete-double(wedge(fedorchuk-stalk-dup-full, cone-kunen-line))
+    axioms: [diamond]
+  - recipe: uniform-cone(sum(diamond-scattered-interval-quotient, suslin-cantor-cone))
+    axioms: [diamond]
+  - recipe: indiscrete-double(sum(diamond-scattered-interval-quotient, cone-kunen-line))
+    axioms: [diamond]
+  - recipe: indiscrete-double(wedge(rationals-open-extension, fedorchuk-stalk-dup-full))
+    axioms: [diamond]
+  - recipe: indiscrete-double(sum(diamond-scattered-interval-quotient, luzin-comb-compact))
+    axioms: [diamond]
+  - recipe: indiscrete-double(sum(diamond-scattered-interval-quotient, suslin-cantor-cone))
+    axioms: [diamond]
+  - recipe: indiscrete-double(wedge(connected-fedorchuk-compactum, rationals-open-extension))
+    axioms: [diamond]
+  - recipe: wedge(long-line, wedge(fedorchuk-stalk-dup-full, cone-kunen-line))
+    axioms: [diamond]
+  - recipe: wedge(long-line, wedge(rationals-open-extension, fedorchuk-stalk-dup-full))
+    axioms: [diamond]
+  - recipe: wedge(indiscrete-loop-blowup(long-line), wedge(fedorchuk-stalk-dup-full, cone-kunen-line))
+    axioms: [diamond]
+  - recipe: wedge(indiscrete-loop-blowup(long-line), wedge(rationals-open-extension, fedorchuk-stalk-dup-full))
+    axioms: [diamond]
+  - recipe: wedge(uniform-cone(seq-compact-non-urysohn-hausdorff), wedge(fedorchuk-stalk-dup-full, cone-kunen-line))
+    axioms: [diamond]
+  - recipe: wedge(long-line, uniform-cone(sum(diamond-scattered-interval-quotient, suslin-cantor-cone)))
+    axioms: [diamond]
+  - recipe: wedge(long-circle, uniform-cone(sum(diamond-scattered-interval-quotient, suslin-cantor-cone)))
+    axioms: [diamond]
+  - recipe: wedge(closed-long-ray, uniform-cone(sum(diamond-scattered-interval-quotient, suslin-cantor-cone)))
+    axioms: [diamond]
+  - recipe: wedge(suslin-cantor-cone, uniform-cone(sum(diamond-scattered-interval-quotient, suslin-cantor-cone)))
+    axioms: [diamond]
+  - recipe: wedge(closed-ray-omega-one, uniform-cone(sum(diamond-scattered-interval-quotient, suslin-cantor-cone)))
+    axioms: [diamond]
+  - recipe: product(indiscrete-naturals, uniform-cone(sum(diamond-scattered-interval-quotient, suslin-cantor-cone)))
+    axioms: [diamond]
+  - recipe: wedge(fedorchuk-stalk-dup-full, uniform-cone(sum(diamond-scattered-interval-quotient, suslin-cantor-cone)))
+    axioms: [diamond]
+  - recipe: wedge(lexicographic-hilbert-cube, uniform-cone(sum(diamond-scattered-interval-quotient, suslin-cantor-cone)))
+    axioms: [diamond]
+  - recipe: wedge(open-extension(appert-space), uniform-cone(sum(diamond-scattered-interval-quotient, suslin-cantor-cone)))
+    axioms: [diamond]
+  - recipe: wedge(indiscrete-pair-open-extension, uniform-cone(sum(diamond-scattered-interval-quotient, suslin-cantor-cone)))
+    axioms: [diamond]
+  - recipe: wedge(indiscrete-loop-blowup(long-line), uniform-cone(sum(diamond-scattered-interval-quotient, suslin-cantor-cone)))
+    axioms: [diamond]
+  - recipe: wedge(indiscrete-loop-blowup(long-circle), uniform-cone(sum(diamond-scattered-interval-quotient, suslin-cantor-cone)))
+    axioms: [diamond]
+  - recipe: wedge(indiscrete-loop-blowup(closed-long-ray), uniform-cone(sum(diamond-scattered-interval-quotient, suslin-cantor-cone)))
+    axioms: [diamond]
+  - recipe: wedge(wedge(closed-long-ray, rationals-open-extension), uniform-cone(sum(diamond-scattered-interval-quotient, suslin-cantor-cone)))
+    axioms: [diamond]
+  - recipe: wedge(indiscrete-loop-blowup(lexicographic-hilbert-cube), uniform-cone(sum(diamond-scattered-interval-quotient, suslin-cantor-cone)))
+    axioms: [diamond]
+  - recipe: wedge(wedge(closed-long-ray, indiscrete-pair-open-extension), uniform-cone(sum(diamond-scattered-interval-quotient, suslin-cantor-cone)))
+    axioms: [diamond]
+  - recipe: wedge(uniform-cone(sum(diamond-scattered-interval-quotient, suslin-cantor-cone)), wedge(rationals-open-extension, fedorchuk-stalk-dup-full))
+    axioms: [diamond]
 ---
 This work-in-progress collection considers twenty-six properties together, organised into four groups:
 
@@ -611,7 +833,7 @@ Implications among these twenty-six properties restrict every topological space 
 
 ## Examples in ZFC and conditional examples
 
-In ZFC, 3,503 of the 5,226 candidate combinations are realised by the examples listed below,
+In ZFC, 4,027 of the 5,226 candidate combinations are realised by the examples listed below,
 built from individual spaces using [disjoint sums](../operators/sum.md),
 [products](../operators/product.md), [closed-point wedge sums](../operators/wedge.md),
 [uniform-height cones](../operators/uniform-cone.md),
@@ -620,10 +842,11 @@ built from individual spaces using [disjoint sums](../operators/sum.md),
 [graphs with pathless edges](../operators/pathless-graph.md),
 [open extensions](../operators/open-extension.md),
 [closed extensions](../operators/closed-extension.md),
-[Alexandroff duplicates](../operators/alexandroff-duplicate.md) and
-[countable powers](../operators/countable-power.md).
+[Alexandroff duplicates](../operators/alexandroff-duplicate.md),
+[countable powers](../operators/countable-power.md) and
+[indiscrete tail blow-ups](../operators/indiscrete-tail-blowup.md).
 
-A further 241 combinations have examples under additional assumptions.
+A further 312 combinations have examples under additional assumptions.
 For instance, the [Fedorchuk compactum](../spaces/fedorchuk-compactum/index.md)
 under [diamond](../axioms/diamond.md) and the
 [Filippov disk](../spaces/filippov-disk/index.md) under
@@ -639,7 +862,7 @@ locally compact Hausdorff spaces. Countable extent and the $G_\delta$
 property give [countable spread](../theorems/countable-extent-t1-gdelta-space-implies-countable-spread.md).
 First countability gives countable tightness, so
 [separability follows](../theorems/ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable.md).
-For 44 of these 81 combinations there is also an example under another
+For 52 of these 81 combinations there is also an example under another
 assumption.
 
 ## Status of the classification
@@ -650,6 +873,6 @@ of the [dense segment fan](../spaces/dense-segment-fan/index.md) and the
 connected and $\sigma$-compact. It fails local path connectedness and weak
 local compactness.
 
-Of the 5,226 candidate combinations, 1,482 have no example here, including
-817 that require countable compactness without compactness. A gap in this
+Of the 5,226 candidate combinations, 887 have no example here, including
+508 that require countable compactness without compactness. A gap in this
 classification may have a known answer in the literature.

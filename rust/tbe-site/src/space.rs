@@ -187,6 +187,7 @@ impl PreVouched {
                 links,
                 ids: vb.ids.clone(),
                 landmarks: vb.landmarks.clone(),
+                resources: Vec::new(),
                 whole: true,
             });
         }
@@ -717,6 +718,7 @@ pub(crate) fn write_space_body(
                     links,
                     ids: Vec::new(),
                     landmarks: Vec::new(),
+                    resources: Vec::new(),
                     whole: true,
                 }));
                 out.push_str("</ul>\n  </details>\n");

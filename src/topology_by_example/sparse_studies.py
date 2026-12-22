@@ -309,6 +309,11 @@ def candidate_projector(theory):
     return proj
 
 
+#: what the native search found: (projector, patterns) by the projector's id, the coordinates and
+#: ambient variables, the limit and the budget (with another budget it may leave it to the solver)
+_ENUM_CAND_CACHE: dict[tuple, tuple[object, tuple[str, ...]]] = {}
+
+
 def enumerate_candidates(content, properties, *, ambient=(), candidate_limit=100000, theory=None,
                          projector=None) -> list[str]:
     """Enumerate canonical SAT-projected candidate patterns for a sparse study (``theory``:
@@ -328,14 +333,22 @@ def enumerate_candidates(content, properties, *, ambient=(), candidate_limit=100
     coords = [var[p] for p in properties]
 
     if projector is not None and type(candidate_limit) is int and 0 <= candidate_limit < 2**62:
+        amb = [var[p] for p in ambient]
+        ckey = (id(projector), tuple(coords), tuple(amb), candidate_limit, _PROJECTION_BUDGET)
+        hit = _ENUM_CAND_CACHE.get(ckey)
+        if hit is not None and hit[0] is projector:
+            return list(hit[1])
         try:
-            found = projector.project(coords, [var[p] for p in ambient], candidate_limit, _PROJECTION_BUDGET)
+            found = projector.project(coords, amb, candidate_limit, _PROJECTION_BUDGET)
         except (TypeError, ValueError, OverflowError):
             found = None
         if found == "limit":
             raise ValueError("candidate limit exceeded; projection is not sparse enough")
         if isinstance(found, list):
             found.sort()
+            if len(_ENUM_CAND_CACHE) >= 256:
+                _ENUM_CAND_CACHE.clear()
+            _ENUM_CAND_CACHE[ckey] = (projector, tuple(found))
             return found
 
     from pysat.solvers import Solver
@@ -353,6 +366,75 @@ def enumerate_candidates(content, properties, *, ambient=(), candidate_limit=100
             solver.add_clause([-v if v in model else v for v in coords])
     patterns.sort()
     return patterns
+
+
+def enumerate_candidates_batch(
+    content,
+    studies,
+    *,
+    candidate_limit: int = 100000,
+    theory=None,
+    projector=None,
+) -> dict[str, list[str]]:
+    """Batch-enumerate canonical SAT-projected candidate patterns across ``studies`` in parallel
+    using Rust ``Projector.project_many`` when available, falling back per study to
+    :func:`enumerate_candidates`."""
+    study_list = list(studies)
+    if not study_list:
+        return {}
+    if theory is None:
+        theory = candidate_theory(content)
+    if projector is None:
+        projector = candidate_projector(theory)
+    out: dict[str, list[str]] = {}
+    if (
+        projector is not None
+        and hasattr(projector, "project_many")
+        and type(candidate_limit) is int
+        and 0 <= candidate_limit < 2**62
+    ):
+        var = theory[0]
+        jobs = []
+        job_studies = []
+        job_ckeys = []
+        for s in study_list:
+            if all(p in var for p in s.properties) and all(p in var for p in s.ambient):
+                coords = [var[p] for p in s.properties]
+                amb = [var[p] for p in s.ambient]
+                ckey = (id(projector), tuple(coords), tuple(amb), candidate_limit, _PROJECTION_BUDGET)
+                hit = _ENUM_CAND_CACHE.get(ckey)
+                if hit is not None and hit[0] is projector:
+                    out[s.id] = list(hit[1])
+                    continue
+                jobs.append((coords, amb, candidate_limit, _PROJECTION_BUDGET))
+                job_studies.append(s)
+                job_ckeys.append(ckey)
+        if jobs:
+            try:
+                results = projector.project_many(jobs)
+            except (TypeError, ValueError, OverflowError):
+                results = None
+            if results is not None:
+                for s, ckey, found in zip(job_studies, job_ckeys, results, strict=True):
+                    if found == "limit":
+                        raise ValueError("candidate limit exceeded; projection is not sparse enough")
+                    if isinstance(found, list):
+                        found.sort()
+                        if len(_ENUM_CAND_CACHE) >= 256:
+                            _ENUM_CAND_CACHE.clear()
+                        _ENUM_CAND_CACHE[ckey] = (projector, tuple(found))
+                        out[s.id] = found
+    for s in study_list:
+        if s.id not in out:
+            out[s.id] = enumerate_candidates(
+                content,
+                s.properties,
+                ambient=s.ambient,
+                candidate_limit=candidate_limit,
+                theory=theory,
+                projector=projector,
+            )
+    return out
 
 
 def build_manifest(content, properties, config: dict, *, ambient=(), lean_dir: Path | None = None,
@@ -800,15 +882,45 @@ def prefetch_recipes(c, recipes) -> dict:
     """Derive together the rows of these recipes, each ``(recipe, axioms)``, that pass
     :func:`recipe_expression` (``content.prefetch_rows``): :func:`recipe_pattern` then finds
     them. Returns the expressions of those, by ``(recipe, axioms)``, for its ``checked``."""
-    from .content import prefetch_rows
+    from .content import axiom_closure, consistency_covered, parse_expr, prefetch_rows
+    from .recipe_validation import validate_recipe
+
     checked = {}
+    ax_info: dict[tuple[str, ...], tuple[frozenset[str], set[str]] | None] = {}
+    c_axioms = c.axioms
     for recipe, axioms in recipes:
-        key = (recipe, tuple(axioms))
-        if key not in checked:
-            try:
-                checked[key] = recipe_expression(c, recipe, key[1])
-            except (ValueError, KeyError):
-                pass  # (recipe_pattern says what is wrong with it)
+        ax = axioms if type(axioms) is tuple else tuple(axioms)
+        key = (recipe, ax)
+        if key in checked:
+            continue
+        info = ax_info.get(ax)
+        if info is None and ax not in ax_info:
+            ok = True
+            for literal in ax:
+                axiom = c_axioms.get(literal.lstrip("~"))
+                if axiom is None or axiom.lean is None:
+                    ok = False
+                    break
+            if ok:
+                try:
+                    ok = consistency_covered(c, ax)
+                except (ValueError, KeyError):
+                    ok = False
+            if ok:
+                closed = axiom_closure(c, ax) if ax else frozenset()
+                info = (closed, set())
+            else:
+                info = None
+            ax_info[ax] = info
+        if info is None:
+            continue  # (recipe_pattern says what is wrong with it)
+        closed_ax, done_spaces = info
+        try:
+            expression = parse_expr(recipe)
+            validate_recipe(c, expression, ax, _done=done_spaces, _axioms=closed_ax)
+            checked[key] = expression
+        except (ValueError, KeyError):
+            pass  # (recipe_pattern says what is wrong with it)
     prefetch_rows(c, [(expression, key[1]) for key, expression in checked.items()])
     return checked
 
