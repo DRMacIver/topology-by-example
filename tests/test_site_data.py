@@ -8,13 +8,12 @@ import json
 import os
 import re
 import time
-import traceback
 from pathlib import Path
 from typing import NamedTuple
 
 import pytest
 
-from forked import exit_child
+from forked import run_pool
 from topology_by_example import _query
 from topology_by_example.content import facts, iter_records, no_collection, parse_expr
 from topology_by_example.content_references import load_reference_context, record_references
@@ -352,97 +351,6 @@ def test_native_pages_match_python(built, monkeypatch, _parallel_site_checks):
     _fork_verify(sample, _check_page)
 
 
-def _read_exact_fd(fd: int, n: int) -> bytes:
-    buf = bytearray()
-    while len(buf) < n:
-        chunk = os.read(fd, n - len(buf))
-        if not chunk:
-            return bytes(buf)
-        buf.extend(chunk)
-    return bytes(buf)
-
-
-def _write_all_fd(fd: int, data: bytes) -> None:
-    view = memoryview(data)
-    while view:
-        n = os.write(fd, view)
-        view = view[n:]
-
-
-def _run_forked_task_pool(tasks: list[tuple[str, object]], n_workers: int) -> dict[str, tuple[str, int]]:
-    """Run ``tasks`` dynamically across ``n_workers`` persistent forked workers (one fork per
-    worker instead of re-forking a 2 GB process per test phase), returning ``{name: (err, count)}``."""
-    import select
-    import struct
-
-    workers: list[tuple[int, int, int]] = []
-    for _ in range(n_workers):
-        in_r, in_w = os.pipe()
-        out_r, out_w = os.pipe()
-        pid = os.fork()
-        if pid == 0:
-            os.close(in_w)
-            os.close(out_r)
-            for _, p_in_w, p_out_r in workers:
-                os.close(p_in_w)
-                os.close(p_out_r)
-            try:
-                while True:
-                    hdr = _read_exact_fd(in_r, 4)
-                    if len(hdr) < 4:
-                        break
-                    (idx,) = struct.unpack("!I", hdr)
-                    err_b = b""
-                    count = 0
-                    try:
-                        val = tasks[idx][1]()
-                        if isinstance(val, int):
-                            count = val
-                    except BaseException:
-                        err_b = traceback.format_exc().encode("utf-8", errors="replace")
-                    _write_all_fd(out_w, struct.pack("!II", count, len(err_b)) + err_b)
-            finally:
-                exit_child(out_w, b"")
-        os.close(in_r)
-        os.close(out_w)
-        workers.append((pid, in_w, out_r))
-
-    results: dict[str, tuple[str, int]] = {}
-    in_flight: dict[int, tuple[int, int]] = {}
-    next_idx = 0
-    for w_idx in range(min(n_workers, len(tasks))):
-        _, in_w, out_r = workers[w_idx]
-        _write_all_fd(in_w, struct.pack("!I", next_idx))
-        in_flight[out_r] = (w_idx, next_idx)
-        next_idx += 1
-
-    try:
-        while in_flight:
-            ready, _, _ = select.select(list(in_flight), [], [])
-            for out_r in ready:
-                w_idx, t_idx = in_flight.pop(out_r)
-                name = tasks[t_idx][0]
-                hdr = _read_exact_fd(out_r, 8)
-                if len(hdr) < 8:
-                    results[name] = ("forked check worker exited unexpectedly", 0)
-                else:
-                    count, err_len = struct.unpack("!II", hdr)
-                    err = _read_exact_fd(out_r, err_len).decode("utf-8", errors="replace") if err_len else ""
-                    results[name] = (err, count)
-                if next_idx < len(tasks):
-                    _, in_w, next_out_r = workers[w_idx]
-                    _write_all_fd(in_w, struct.pack("!I", next_idx))
-                    in_flight[next_out_r] = (w_idx, next_idx)
-                    next_idx += 1
-    finally:
-        for _, in_w, _ in workers:
-            os.close(in_w)
-        for pid, _, out_r in workers:
-            os.close(out_r)
-            os.waitpid(pid, 0)
-    return results
-
-
 def _assert_parallel_check(results: dict[str, str] | None, name: str, fn) -> None:
     if results is None:
         fn()
@@ -525,7 +433,7 @@ def _parallel_site_checks(request, built, content) -> dict[str, str] | None:
     tasks.append(("bibliography", lambda: _check_bibliography(built)))
     tasks.append(("cardinal_questions", lambda: _check_cardinal_questions(built)))
 
-    raw = _run_forked_task_pool(tasks, n_workers)
+    raw = dict(zip((name for name, _ in tasks), run_pool([fn for _, fn in tasks], n_workers), strict=True))
     out: dict[str, str] = {k: err for k, (err, _) in raw.items() if not k.startswith("__")}
     if pages_keys:
         errs = [raw[k][0] for k in pages_keys if raw[k][0]]

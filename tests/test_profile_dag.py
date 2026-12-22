@@ -332,11 +332,6 @@ def _check_weak_sep_reds(real):
     assert any(r.verified and r.canonical_op == "kolmogorov-quotient" for r in reds)
 
 
-def _check_weak_sep(real):
-    _check_weak_sep_dag(real)
-    _check_weak_sep_reds(real)
-
-
 @pytest.mark.integration
 def test_compile_bitwise_sum_and_symbolic_reductions_on_main_68(real, _parallel_dag_checks):
     _assert_dag_check(_parallel_dag_checks, "main_68", lambda: _check_main_68(real))

@@ -59,6 +59,28 @@ print(size, os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1]))
     assert out == "1000000 3\n"
 
 
+def test_a_pool_reports_every_task():
+    """What each task returned or raised, one whose process ends without an answer, and those
+    that no process is left to run."""
+    out = _run("""
+import os
+from forked import run_pool
+def bad():
+    raise ValueError("x" * 200_000)
+end = lambda: os._exit(0)
+got = run_pool([lambda: 7, bad, lambda: None, *[lambda k=k: k for k in range(20)]], 3)
+print(got[0], got[1][0].startswith("Traceback"), len(got[1][0]) > 200_000, got[2], got[3:] == [("", k) for k in range(20)])
+print(run_pool([end, end, lambda: 1], 2))
+print(run_pool([], 2))
+""")
+    assert out.splitlines() == [
+        "('', 7) True True ('', 0) True",
+        "[('the forked worker ended before it answered', 0), ('the forked worker ended before it answered', 0),"
+        " ('no forked worker was left to run this', 0)]",
+        "[]",
+    ]
+
+
 def test_the_result_cache_sees_a_fork():
     """What a child reads is not seen in this process, so a module that forks depends on
     everything."""

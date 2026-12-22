@@ -1597,23 +1597,30 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
         (include_theorems or include_spaces or include_properties or include_families)
         and hasattr(_query, "ContentUrlMap")
     ):
-        content_url_map = _query.ContentUrlMap(_native_content_url(site))
+        with HOST_LOCK:
+            content_url_map = _query.ContentUrlMap(_native_content_url(site))
+    # (the pages prepared before are being rendered meanwhile, and their threads ask the host for
+    # docstrings and bodies: each group is prepared under the lock those questions wait for)
     thm_thread: threading.Thread | None = None
     if include_theorems:
-        thm_obj = theorem_pages(site, content_url_map=content_url_map)
+        with HOST_LOCK:
+            thm_obj = theorem_pages(site, content_url_map=content_url_map)
         thm_wait = [cat_thread] if (paired_pools and cat_thread is not None) else []
         thm_thread = launch("theorem-pages", thm_obj, thm_wait, has_excluded=True, max_threads=per_pool)
     sp_thread: threading.Thread | None = None
     if include_spaces:
-        sp_obj = space_pages(site, content_url_map=content_url_map)
+        with HOST_LOCK:
+            sp_obj = space_pages(site, content_url_map=content_url_map)
         sp_wait = [lean_thread] if (paired_pools and lean_thread is not None) else []
         sp_thread = launch("space-pages", sp_obj, sp_wait, has_excluded=True, max_threads=per_pool)
     if include_properties:
-        prop_obj = property_pages(site, content_url_map=content_url_map)
+        with HOST_LOCK:
+            prop_obj = property_pages(site, content_url_map=content_url_map)
         prop_wait = [thm_thread] if (paired_pools and thm_thread is not None) else ([cat_thread] if (paired_pools and cat_thread is not None) else [])
         launch("property-pages", prop_obj, prop_wait, has_excluded=True, max_threads=per_pool)
     if include_families:
-        fam_obj = family_pages(site, content_url_map=content_url_map)
+        with HOST_LOCK:
+            fam_obj = family_pages(site, content_url_map=content_url_map)
         fam_wait = [sp_thread] if (paired_pools and sp_thread is not None) else ([lean_thread] if (paired_pools and lean_thread is not None) else [])
         launch("family-pages", fam_obj, fam_wait, has_excluded=True, max_threads=per_pool)
 

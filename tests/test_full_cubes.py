@@ -1340,11 +1340,6 @@ def _check_marked_euler_split(real_content):
         assert sum(count_cnf(s, 0) for s in sides) == count_cnf(whole, 0) == 16
 
 
-def _check_marked_euler_count(real_content):
-    _check_marked_euler_matrix(real_content)
-    _check_marked_euler_split(real_content)
-
-
 @pytest.mark.integration
 def test_doubled_star_refinements_and_maxima(real_content, _parallel_heavy_cubes):
     _assert_cube_check(_parallel_heavy_cubes, "doubled_star", lambda: _check_doubled_star_refinements(real_content))

@@ -364,6 +364,8 @@ def _bg_yaml_heavy(request, tmp_path_factory):
         or (os.process_cpu_count() or 1) < 3
     ):
         return None
+    # Warm the directory listing once before forking so all children share it copy-on-write.
+    files = _content_md_files()
     fuzz_dir = tmp_path_factory.mktemp("yaml_fuzz")
     tasks = [
         ("subset", lambda: _run_native_subset_real_and_mutations(max_workers=1)),
@@ -384,26 +386,13 @@ def _bg_yaml_heavy(request, tmp_path_factory):
         os.close(w_fd)
         children.append((key, pid, r_fd))
 
-    # Build the Rust front_matter_tree (along with its directory listing so we avoid a second
-    # serial `os.walk` on the parent) while `subset` and `fuzz` run in parallel.
+    # Build the Rust front_matter_tree while `subset` and `fuzz` run in parallel.
     tree = None
-    files: list[str] | None = None
     content_err = ""
     try:
-        tree, dirs, has_symlinks = yaml_load.front_matter_tree_with_dirs(CONTENT_DIR)
-        if not has_symlinks and dirs:
-            md_files: list[str] = []
-            for dpath, (all_names, dir_names) in dirs.items():
-                dir_set = set(dir_names) if dir_names else ()
-                for n in all_names:
-                    if n.endswith(".md") and n not in dir_set:
-                        md_files.append(os.path.join(dpath, n))
-            md_files.sort()
-            files = md_files
+        tree = yaml_load.front_matter_tree(CONTENT_DIR)
     except BaseException:
         content_err = _tb.format_exc()
-    if files is None and not content_err:
-        files = _content_md_files()
 
     out: dict[str, tuple[bool, str]] = {}
     for key, pid, r_fd in children:

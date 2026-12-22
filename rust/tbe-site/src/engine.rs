@@ -920,8 +920,6 @@ pub struct DirDedup {
     pub derived_cells: FxHashMap<(usize, u8), Vec<u64>>,
     /// `cells::Table` `SPACE_LINK` space indices already noted in this `dir` for `(table_ptr, root)`.
     pub space_links: FxHashMap<(usize, u8), Vec<u64>>,
-    /// `cells::Table` slots already noted in this `dir` for `(table_ptr, slot)`.
-    pub slots: FxHashSet<(usize, u64)>,
     /// O(1) bitset of `cells::Supplied::slot_entries` indices already noted for `slot_bits_table` in this `dir`.
     pub slot_bits_table: usize,
     pub slot_bits: Vec<u64>,
@@ -948,7 +946,6 @@ impl DirDedup {
             self.example_items.clear();
             self.derived_cells.clear();
             self.space_links.clear();
-            self.slots.clear();
             self.slot_bits.fill(0);
             self.how_bits.fill(0);
         }

@@ -494,14 +494,6 @@ def _run_slice_check_one(
         assert len(rep.results) == 2 ** len(s.properties)
 
 
-def _check_slice_enum_only(content, theory, slice_id: str) -> None:
-    from topology_by_example.sparse_studies import enumerate_candidates
-
-    s = content.slices[slice_id]
-    assert enumerate_candidates(content, s.properties, ambient=s.ambient, theory=theory) \
-        == s.sparse.manifest["candidate_patterns"]
-
-
 def _check_differences_pinned(content, refs, cells) -> None:
     computed = []
     for s in content.slices.values():

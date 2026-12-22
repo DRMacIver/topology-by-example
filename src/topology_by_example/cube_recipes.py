@@ -601,7 +601,7 @@ def _prefetch_expressions(engine, named, parsed) -> None:
             op, args = e
             ops_args, row = raw_rows[e]
             if row is None:
-                continue  # let _evaluate raise its exact ValueError
+                _evaluate(engine, named, e)  # (raises, and says which expression)
             extra = _conditional_extra(engine, op, args, ops_args)
             if extra:
                 combined = row.copy()

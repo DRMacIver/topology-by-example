@@ -22,6 +22,7 @@ import gc
 import os
 import pickle
 import threading
+import traceback
 import warnings
 from concurrent.futures import ProcessPoolExecutor
 from concurrent.futures.process import BrokenProcessPool
@@ -261,6 +262,21 @@ def _chunks(specs: list, stop: int, jobs: int) -> list[list[int]]:
     return chunks
 
 
+def _rendered(site: Site, stop: int) -> bytes:
+    """In a forked process: the first ``stop`` pages rendered and written, or the error, pickled."""
+    try:
+        _init_worker(site)
+        return pickle.dumps((True, _render_chunk(list(range(stop)))), protocol=pickle.HIGHEST_PROTOCOL)
+    except BaseException as exc:  # noqa: BLE001 (raised again in the parent)
+        exc.add_note("in the process rendering pages:\n" + traceback.format_exc())
+        try:
+            payload = pickle.dumps((False, exc), protocol=pickle.HIGHEST_PROTOCOL)
+            pickle.loads(payload)
+        except Exception:  # noqa: BLE001 (an error of a kind that cannot be sent as it is)
+            payload = pickle.dumps((False, SiteError(f"{type(exc).__name__}: {exc}")))
+        return payload
+
+
 def render_pages(site: Site, jobs: int, method: str | None = None,
                  meanwhile: Callable[[], object] | None = None) -> None:
     """Render and write every page of ``site`` (as :meth:`.Site.build_pages` does) with ``jobs``
@@ -294,22 +310,15 @@ def render_pages(site: Site, jobs: int, method: str | None = None,
             warnings.simplefilter("ignore", DeprecationWarning)
             pid = os.fork()
         if pid == 0:
-            os.close(r_fd)
-            die_with_parent()
-            try:
-                _init_worker(site)
-                res_pages = _render_chunk(list(range(stop)))
-                payload = pickle.dumps((True, res_pages), protocol=pickle.HIGHEST_PROTOCOL)
-            except BaseException as exc:  # noqa: BLE001
-                payload = pickle.dumps((False, exc), protocol=pickle.HIGHEST_PROTOCOL)
-            try:
-                view = memoryview(payload)
-                while view:
-                    n = os.write(w_fd, view)
-                    view = view[n:]
+            code = 1
+            try:  # (whatever happens, this process must not go on with what its parent is doing)
+                os.close(r_fd)
+                payload = _rendered(site, stop)
+                with os.fdopen(w_fd, "wb") as f:
+                    f.write(payload)
+                code = 0
             finally:
-                os.close(w_fd)
-                os._exit(0)
+                os._exit(code)
         os.close(w_fd)
         later: dict[str, list] = {}
         try:
@@ -336,11 +345,17 @@ def render_pages(site: Site, jobs: int, method: str | None = None,
                     chunks_raw.append(chunk_b)
             finally:
                 os.close(r_fd)
+                r_fd = -1
             _, status = os.waitpid(pid, 0)
         except TimeoutError as exc:
+            if r_fd >= 0:
+                os.close(r_fd)
+            os.kill(pid, signal.SIGKILL)
             os.waitpid(pid, 0)
             raise SiteError(f"the processes rendering pages took over {FORCED_FORK_TIMEOUT:.0f} s") from exc
         except BaseException:
+            if r_fd >= 0:
+                os.close(r_fd)
             try:
                 os.kill(pid, signal.SIGKILL)
             except OSError:

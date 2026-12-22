@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 import pytest
 from study_fixtures import forms
 
-from forked import exit_child
+from forked import run_pool
 from topology_by_example.content import load_content
 from topology_by_example.site import SiteConfig, SiteError, build_site
 from topology_by_example.site import build as site_build
@@ -2310,6 +2310,41 @@ def test_parallel_build_with_fork_matches_serial(tmp_path):
     subprocess.run([sys.executable, "-c", script], check=True, timeout=600)
 
 
+def test_one_forked_worker_matches_serial(tmp_path, monkeypatch):
+    """The one process that renders the Python pages of a large build (``jobs=1`` with ``fork``):
+    its output and first error are the serial build's, and an error that cannot be pickled is
+    reported all the same."""
+    import os
+
+    from topology_by_example.site import parallel
+
+    if not hasattr(os, "fork"):
+        pytest.skip("no fork on this platform")
+    render_pages = parallel.render_pages
+    asked = []
+
+    def one_worker(site, jobs, meanwhile=None):
+        asked.append(jobs)
+        render_pages(site, 1, "fork", meanwhile)
+
+    monkeypatch.setattr(parallel, "render_pages", one_worker)
+    for name, check in (("same", lambda d: _check_parallel_matches_serial(d, False)), ("error", _check_first_error)):
+        (tmp_path / name).mkdir()
+        check(tmp_path / name)
+    assert asked == [2, 2]
+
+    class Unpicklable(Exception):
+        def __reduce__(self):
+            raise TypeError("not to be pickled")
+
+    def fail(indices):
+        raise Unpicklable("the page")
+
+    monkeypatch.setattr(parallel, "_render_chunk", fail)
+    with pytest.raises(SiteError, match="Unpicklable: the page"):
+        build_site(tmp_path / "unpicklable", _copy_fixture(tmp_path), with_sources=False, jobs=2)
+
+
 def test_parallel_build_reports_the_first_error(tmp_path, monkeypatch):
     """A page that fails to render fails a parallel build (workers started with ``spawn``; for
     ``fork`` see :func:`test_parallel_build_with_fork_matches_serial`) with the serial build's
@@ -2596,7 +2631,6 @@ def _install_parallel_site_tests():
     import functools as _ft
     import inspect as _inspect
     import os as _os
-    import traceback as _tb
 
     excluded: set[str] = set()
     bg_funcs: dict[str, tuple[object, tuple[str, ...]]] = {}
@@ -2662,97 +2696,17 @@ def _install_parallel_site_tests():
         ordered = [n for n in heavy if n in selected] + [n for n in selected if n not in heavy]
         base = tmp_path_factory.mktemp("site_par")
 
-        import select as _select
-        import struct as _struct
+        def _run_one(name: str) -> None:
+            fn, params = bg_funcs[name]
+            tdir = base / name
+            tdir.mkdir()
+            with pytest.MonkeyPatch.context() as mp:
+                given = {"tmp_path": tdir, "monkeypatch": mp}
+                fn(*(given[p] for p in params))
 
-        def _read_exact(fd: int, n: int) -> bytes:
-            buf = bytearray()
-            while len(buf) < n:
-                ch = _os.read(fd, n - len(buf))
-                if not ch:
-                    return bytes(buf)
-                buf.extend(ch)
-            return bytes(buf)
-
-        def _write_all(fd: int, data: bytes) -> None:
-            view = memoryview(data)
-            while view:
-                written = _os.write(fd, view)
-                view = view[written:]
-
-        workers: list[tuple[int, int, int]] = []
-        for wi in range(n_workers):
-            in_r, in_w = _os.pipe()
-            out_r, out_w = _os.pipe()
-            pid = _os.fork()
-            if pid == 0:
-                _os.close(in_w)
-                _os.close(out_r)
-                for _, p_in_w, p_out_r in workers:
-                    _os.close(p_in_w)
-                    _os.close(p_out_r)
-                try:
-                    with _cl.one_module_listing():
-                        while True:
-                            hdr = _read_exact(in_r, 4)
-                            if len(hdr) < 4:
-                                break
-                            (idx,) = _struct.unpack("!I", hdr)
-                            name = ordered[idx]
-                            fn, params = bg_funcs[name]
-                            err_b = b""
-                            try:
-                                tdir = base / f"w{wi}_{name}"
-                                tdir.mkdir(parents=True, exist_ok=True)
-                                if params == ("tmp_path",):
-                                    fn(tdir)
-                                elif params == ("tmp_path", "monkeypatch"):
-                                    with pytest.MonkeyPatch.context() as mp:
-                                        fn(tdir, mp)
-                                else:
-                                    with pytest.MonkeyPatch.context() as mp:
-                                        fn(mp, tdir)
-                            except BaseException:
-                                err_b = _tb.format_exc().encode("utf-8", errors="replace")
-                            _write_all(out_w, _struct.pack("!I", len(err_b)) + err_b)
-                finally:
-                    exit_child(out_w, b"")
-            _os.close(in_r)
-            _os.close(out_w)
-            workers.append((pid, in_w, out_r))
-
-        results: dict[str, tuple[bool, str]] = {}
-        in_flight: dict[int, tuple[int, int]] = {}
-        next_idx = 0
-        for wi in range(min(n_workers, len(ordered))):
-            _, in_w, out_r = workers[wi]
-            _write_all(in_w, _struct.pack("!I", next_idx))
-            in_flight[out_r] = (wi, next_idx)
-            next_idx += 1
-        try:
-            while in_flight:
-                ready, _, _ = _select.select(list(in_flight), [], [])
-                for out_r in ready:
-                    wi, t_idx = in_flight.pop(out_r)
-                    name = ordered[t_idx]
-                    hdr = _read_exact(out_r, 4)
-                    if len(hdr) < 4:
-                        results[name] = (False, "worker exited unexpectedly")
-                    else:
-                        (err_len,) = _struct.unpack("!I", hdr)
-                        err = _read_exact(out_r, err_len).decode("utf-8", errors="replace") if err_len else ""
-                        results[name] = (not err, err)
-                    if next_idx < len(ordered):
-                        _, in_w, next_out_r = workers[wi]
-                        _write_all(in_w, _struct.pack("!I", next_idx))
-                        in_flight[next_out_r] = (wi, next_idx)
-                        next_idx += 1
-        finally:
-            for _, in_w, _ in workers:
-                _os.close(in_w)
-            for pid, _, out_r in workers:
-                _os.close(out_r)
-                _os.waitpid(pid, 0)
+        answers = run_pool([_ft.partial(_run_one, name) for name in ordered], n_workers,
+                           _cl.one_module_listing)
+        results = {name: (not error, error) for name, (error, _) in zip(ordered, answers, strict=True)}
         bg_results = results
         try:
             yield
