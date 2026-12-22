@@ -953,6 +953,14 @@ def test_study_in_progress_is_left_out_of_publishing_builds(tmp_path):
     assert res.exclusions.in_progress == ["later"]
 
 
+def test_study_in_progress_keeps_the_columns_of_property_groups(tmp_path):
+    content = _with_study_in_progress(tmp_path)
+    (content / "property-groups.yaml").write_text("- {id: further, name: Further properties, properties: [delta]}\n")
+    res = build_site(tmp_path / "site", content, SiteConfig(strict=True), with_sources=False)
+    assert res.exclusions.in_progress == ["later"]
+    assert "delta" in res.site.c.main_properties
+
+
 def test_study_in_progress_is_in_drafts_builds(tmp_path):
     content = _with_study_in_progress(tmp_path)
     res = build_site(tmp_path / "site", content, SiteConfig(drafts=True), with_sources=False)

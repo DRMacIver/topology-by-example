@@ -92,9 +92,10 @@ POINTS_PER_BIT: int = 3_000
 #: Compatibility alias for the primary scoring rate.
 POINTS_PER_BIT_MAIN: int = POINTS_PER_BIT
 
-#: Row cap for enumerating a study's candidate rows in a bounds snapshot. It must exceed every
-#: study's U: a truncated enumeration drops witnesses and the partial-profile and meta-DAG
-#: counts. Both enumerations in :func:`capture_bounds_snapshot` use it.
+#: Row cap for enumerating a study's candidate rows in a bounds snapshot. It must exceed the U
+#: of every study not marked ``in_progress`` (those are skipped): a truncated enumeration drops
+#: witnesses and the partial-profile and meta-DAG counts. Both enumerations in
+#: :func:`capture_bounds_snapshot` use it.
 STUDY_ROW_CAP: int = 10_000
 
 #: Default repository data paths (relative to repo root).
@@ -697,6 +698,10 @@ def capture_bounds_snapshot(
         if include_studies:
             for sid in sorted(c.slices):
                 s = c.slices[sid]
+                if s.in_progress:
+                    # A draft can still have far more candidates than STUDY_ROW_CAP, and its
+                    # profile DAG would dominate the snapshot. It is tracked once published.
+                    continue
                 dag_rep = build_profile_dag(
                     c,
                     s.properties,

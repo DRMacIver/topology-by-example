@@ -894,11 +894,11 @@ The problem's `axioms` are where examples of its combinations are sought under e
 `base_spaces` (the base library); `top_space` (one of them, with the all-true row);
 `order` (optional integer): the study's position on the site's front page and in the list of
 studies (studies without one follow, by Lean module name, then id);
-`in_progress` (optional, default false; no current study sets it): the slice is work in progress, checked like any other
-but **left out of publishing builds** of the site (its properties that no published slice lists
+`in_progress` (optional, default false): the slice is work in progress, checked like any other
+but **left out of publishing builds** of the site (its properties that no published slice or named property group lists
 are then not columns of the published grid; its Lean-verified spaces and theorems may still
 appear), included in `--drafts` builds, and not covered by `--strict` (which means "every
-*published* slice is fully verified"); `lean_name` (optional): the Lean name of the slice's
+*published* slice is fully verified") and left out of the bounds snapshots; `lean_name` (optional): the Lean name of the slice's
 hand-written module and namespace under `TopologyByExample.Slices` (default from the id, `s1` →
 `S1`; the compactness study uses `S2`); `combine` (optional, `sum` or `product`, default `sum`;
 below); `chains` (optional): chains of implications in the

@@ -458,7 +458,8 @@ def test_study_row_cap_exceeds_every_study_upper_bound(real_content):
     c = real_content
     th = extract_theory_cnf(c)
     # Warm the shared native ModelCounter once before worker threads call count() (which releases the GIL).
-    studies = sorted(c.slices.items())
+    # Studies in progress are left out of the snapshot, so they may exceed the cap.
+    studies = sorted((sid, s) for sid, s in c.slices.items() if not s.in_progress)
     if studies:
         th._get_native_zfc_counter()
     n_workers = min(4, len(studies), os.process_cpu_count() or 1)
@@ -481,6 +482,7 @@ def test_study_row_cap_exceeds_every_study_upper_bound(real_content):
     # Both enumerations in the snapshot must use the cap, not a literal.
     src = inspect.getsource(scoring.capture_bounds_snapshot)
     assert "max_rows=STUDY_ROW_CAP" in src and "limit=STUDY_ROW_CAP" in src
+    assert "if s.in_progress:" in src
 
 
 def _hist_snap(sid: str, u: int, n_props: int = 3) -> BoundsSnapshot:
