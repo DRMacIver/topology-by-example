@@ -3752,16 +3752,20 @@ pub fn evaluate_query(
                 .iter()
                 .map(|_| (vec![0u64; kb.prop_words], vec![0u64; kb.prop_words]))
                 .collect();
+            let mut surj_edges: Vec<(usize, usize, MapQuals)> = Vec::new();
+            let mut emb_edges: Vec<(usize, usize, EmbedQuals)> = Vec::new();
             fn collect_conjuncts(
                 kb: &KbIndex,
                 f: &Formula,
                 vars: &[String],
                 reqs: &mut [(Vec<u64>, Vec<u64>)],
+                surj_edges: &mut Vec<(usize, usize, MapQuals)>,
+                emb_edges: &mut Vec<(usize, usize, EmbedQuals)>,
             ) {
                 match f {
                     Formula::And(items) => {
                         for it in items {
-                            collect_conjuncts(kb, it, vars, reqs);
+                            collect_conjuncts(kb, it, vars, reqs, surj_edges, emb_edges);
                         }
                     }
                     Formula::Atom(Atom::Prop { prop, space: SpaceExpr::Var { name } }) => {
@@ -3770,6 +3774,30 @@ pub fn evaluate_query(
                             kb.prop_idx.get(prop),
                         ) {
                             reqs[vi].0[pi / 64] |= 1u64 << (pi % 64);
+                        }
+                    }
+                    Formula::Atom(Atom::Surjects {
+                        source: SpaceExpr::Var { name: s },
+                        target: SpaceExpr::Var { name: t },
+                        quals,
+                    }) => {
+                        if let (Some(si), Some(ti)) = (
+                            vars.iter().position(|v| v == s),
+                            vars.iter().position(|v| v == t),
+                        ) {
+                            surj_edges.push((si, ti, quals.close()));
+                        }
+                    }
+                    Formula::Atom(Atom::Embeds {
+                        source: SpaceExpr::Var { name: s },
+                        target: SpaceExpr::Var { name: t },
+                        quals,
+                    }) => {
+                        if let (Some(si), Some(ti)) = (
+                            vars.iter().position(|v| v == s),
+                            vars.iter().position(|v| v == t),
+                        ) {
+                            emb_edges.push((si, ti, *quals));
                         }
                     }
                     Formula::Not(inner) => {
@@ -3789,7 +3817,58 @@ pub fn evaluate_query(
                     _ => {}
                 }
             }
-            collect_conjuncts(kb, cur, &vars, &mut reqs);
+            collect_conjuncts(kb, cur, &vars, &mut reqs, &mut surj_edges, &mut emb_edges);
+            // Propagate unconditional ZFC relational property transfers (e.g. continuous surjection
+            // preserves `connected` and `compact`; embedding inherits hereditary properties) so
+            // relational target/source variables inherit sound ZFC property requirements.
+            if !surj_edges.is_empty() || !emb_edges.is_empty() {
+                let mut changed = true;
+                while changed {
+                    changed = false;
+                    for &(u, v, quals) in &surj_edges {
+                        for tr in &kb.kb.relational_transfers {
+                            if tr.relation == "surjects"
+                                && tr.guards.is_empty()
+                                && quals.entails(tr.map_quals.close())
+                            {
+                                if let (Some(&pi), Some(&ci)) = (
+                                    kb.prop_idx.get(&tr.premise_prop),
+                                    kb.prop_idx.get(&tr.conclusion_prop),
+                                ) {
+                                    if (reqs[u].0[pi / 64] & (1u64 << (pi % 64))) != 0 {
+                                        let bit = 1u64 << (ci % 64);
+                                        if (reqs[v].0[ci / 64] & bit) == 0 {
+                                            reqs[v].0[ci / 64] |= bit;
+                                            changed = true;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    for &(u, v, quals) in &emb_edges {
+                        for tr in &kb.kb.relational_transfers {
+                            if tr.relation == "embeds"
+                                && tr.guards.is_empty()
+                                && quals.entails(tr.embed_quals)
+                            {
+                                if let (Some(&pi), Some(&ci)) = (
+                                    kb.prop_idx.get(&tr.premise_prop),
+                                    kb.prop_idx.get(&tr.conclusion_prop),
+                                ) {
+                                    if (reqs[v].0[pi / 64] & (1u64 << (pi % 64))) != 0 {
+                                        let bit = 1u64 << (ci % 64);
+                                        if (reqs[u].0[ci / 64] & bit) == 0 {
+                                            reqs[u].0[ci / 64] |= bit;
+                                            changed = true;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
             // If any existential variable has zero property constraints, any space matches it,
             // so we cannot filter out spaces by property bits.
             if reqs

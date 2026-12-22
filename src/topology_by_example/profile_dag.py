@@ -602,13 +602,14 @@ def extract_theory_cnf(c: Content, *, include_induced: bool = True,
         else:
             zfc_set.add(cl)
 
-    theory = TheoryCNF(
-        all_props=all_props,
-        var=var,
-        zfc_clauses=tuple(sorted(zfc_set)),
-        conditional_clauses={ctx: tuple(sorted(cls)) for ctx, cls in sorted(cond_sets.items())},
-    )
+    cond_sorted = {ctx: tuple(sorted(cls)) for ctx, cls in sorted(cond_sets.items())}
     if not include_reuse:
+        theory = TheoryCNF(
+            all_props=all_props,
+            var=var,
+            zfc_clauses=tuple(sorted(zfc_set)),
+            conditional_clauses=cond_sorted,
+        )
         if cacheable:
             c.__dict__[cache_key] = theory
         return theory
@@ -616,16 +617,32 @@ def extract_theory_cnf(c: Content, *, include_induced: bool = True,
     from .profile_clauses import by_cases, checked_clauses, operator_exclusions
 
     if c.root.resolve() != CONTENT_DIR.resolve():
+        theory = TheoryCNF(
+            all_props=all_props,
+            var=var,
+            zfc_clauses=tuple(sorted(zfc_set)),
+            conditional_clauses=cond_sorted,
+        )
         if cacheable:
             c.__dict__[cache_key] = theory
         return theory
     # Both input and output satisfy the independently checked clauses. Keep
     # the operator queries themselves out of the theory used to verify them.
     zfc_set.update(checked_clauses(c, var))
-    premises = replace(theory, zfc_clauses=tuple(sorted(zfc_set)))
+    premises = TheoryCNF(
+        all_props=all_props,
+        var=var,
+        zfc_clauses=tuple(zfc_set),
+        conditional_clauses=cond_sorted,
+    )
     extra = set(operator_exclusions(c, premises))
-    extra.update(by_cases(c, theory, "ch"))
-    out = replace(theory, zfc_clauses=tuple(sorted(zfc_set | extra)))
+    extra.update(by_cases(c, premises, "ch"))
+    out = TheoryCNF(
+        all_props=all_props,
+        var=var,
+        zfc_clauses=tuple(sorted(zfc_set | extra)),
+        conditional_clauses=cond_sorted,
+    )
     if cacheable:
         c.__dict__[cache_key] = out
     return out

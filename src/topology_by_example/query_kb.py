@@ -1321,15 +1321,21 @@ def _scan_exact_decl_sig(path: Path, full_decl: str) -> str | None:
     return None
 
 
+_COLON_BRACKET_RE = re.compile(r"[()\[\]{}:]")
+
+
 def _split_top_level_colon(sig: str) -> tuple[str, str] | None:
     depth = 0
-    for i, ch in enumerate(sig):
-        if ch in "([{":
+    for m in _COLON_BRACKET_RE.finditer(sig):
+        ch = m.group(0)
+        if ch == ":":
+            if depth == 0:
+                i = m.start()
+                return sig[:i].strip(), sig[i + 1 :].strip()
+        elif ch in "([{":
             depth += 1
-        elif ch in ")]}":
-            depth = max(0, depth - 1)
-        elif ch == ":" and depth == 0:
-            return sig[:i].strip(), sig[i + 1 :].strip()
+        elif depth > 0:
+            depth -= 1
     return None
 
 
@@ -2253,12 +2259,8 @@ def compile_kb(
 
     from .content import STATUS_RANK, prefetch_space_rows
 
-    # Prefetch all ZFC space rows in parallel Rust threads before iterating.
-    zfc_sids = [
-        sid for sid, sp in content.spaces.items()
-        if (not lean_only or sp.lean) and not space_requirements(content, sid)
-    ]
-    prefetch_space_rows(content, zfc_sids)
+    # Prefetch all eligible space rows (including those with axiom requirements) in parallel Rust threads.
+    prefetch_space_rows(content, [sid for sid, sp in content.spaces.items() if not lean_only or sp.lean])
     allowed_mask = 0
     for st in allowed_statuses:
         r = STATUS_RANK.get(st, -1)

@@ -791,6 +791,60 @@ instance instNontrivial : Nontrivial Space :=
 instance instInfinite : Infinite Space :=
   Cardinal.infinite_iff.2 (by rw [card]; exact aleph0_le_continuum.trans (cantor 𝔠).le)
 
+/-- `Space` embeds continuously into `[0, 1]^ℝ` via `exists_sep_SA`, so its weight is at most
+`𝔠`. -/
+theorem weightAtMostContinuum : WeightAtMostContinuum Space := by
+  classical
+  obtain ⟨sep, hsep⟩ := exists_sep_SA
+  obtain ⟨B, hBcnt, -, hBbasis⟩ := exists_countable_basis I
+  let φ : Space → (ℝ → I) := fun x i ↦ sep i x.val
+  have hφ_cont : Continuous φ :=
+    continuous_pi fun i ↦ (sep i).continuous.comp continuous_subtypeVal
+  have hφ_inj : Function.Injective φ := fun x y h ↦ Subtype.ext (hsep h)
+  have hφ_emb : IsEmbedding φ := (hφ_cont.isClosedEmbedding hφ_inj).isEmbedding
+  let cyl : Finset (ℝ × B) → Set Space :=
+    fun F ↦ ⋂ p ∈ F, (fun x : Space ↦ sep p.1 x.val) ⁻¹' p.2.val
+  refine ⟨⟨range cyl, ?_, ?_⟩⟩
+  · refine isTopologicalBasis_of_isOpen_of_nhds ?_ ?_
+    · rintro _ ⟨F, rfl⟩
+      exact isOpen_biInter_finset fun p _ ↦
+        (hBbasis.isOpen p.2.property).preimage ((sep p.1).continuous.comp continuous_subtypeVal)
+    · intro x U hxU hUo
+      obtain ⟨W, hWo, hWU⟩ := hφ_emb.isInducing.isOpen_iff.mp hUo
+      have hxW : φ x ∈ W := by rwa [← mem_preimage, hWU]
+      obtain ⟨s, u, hu, hsW⟩ := isOpen_pi_iff.mp hWo (φ x) hxW
+      have hchoose : ∀ i : s, ∃ b : B, sep i.val x.val ∈ b.val ∧ b.val ⊆ u i.val := by
+        intro i
+        obtain ⟨b, hbB, hxb, hbu⟩ :=
+          hBbasis.mem_nhds_iff.mp ((hu i.val i.property).1.mem_nhds (hu i.val i.property).2)
+        exact ⟨⟨b, hbB⟩, hxb, hbu⟩
+      choose bf hbf_mem hbf_sub using hchoose
+      let F : Finset (ℝ × B) := s.attach.image fun i ↦ (i.val, bf i)
+      refine ⟨cyl F, ⟨F, rfl⟩, ?_, ?_⟩
+      · simp only [cyl, mem_iInter, mem_preimage, F, Finset.mem_image, Finset.mem_attach,
+          true_and, Subtype.exists]
+        rintro _ ⟨i, hi, rfl⟩
+        exact hbf_mem ⟨i, hi⟩
+      · intro y hy
+        rw [← hWU]
+        apply hsW
+        intro i hi
+        have hp : (i, bf ⟨i, hi⟩) ∈ F :=
+          Finset.mem_image.mpr ⟨⟨i, hi⟩, Finset.mem_attach _ _, rfl⟩
+        exact hbf_sub ⟨i, hi⟩ (mem_iInter₂.mp hy (i, bf ⟨i, hi⟩) hp)
+  · have : Nonempty B := by
+      obtain ⟨b, hbB, -, -⟩ := hBbasis.mem_nhds_iff.mp (isOpen_univ.mem_nhds (mem_univ (0 : I)))
+      exact ⟨⟨b, hbB⟩⟩
+    have : Countable B := hBcnt.to_subtype
+    have hRB : #(ℝ × B) ≤ 𝔠 := by
+      rw [mk_prod, lift_id, lift_id, mk_real]
+      exact (mul_le_mul_right (mk_le_aleph0.trans aleph0_le_continuum) 𝔠).trans_eq
+        continuum_mul_self
+    have hfin : #(Finset (ℝ × B)) ≤ 𝔠 := by
+      rw [mk_finset_of_infinite]
+      exact hRB
+    exact mk_range_le.trans hfin
+
 /-! ### 2. `ColimitSpace`: `ColimitPower` of `GatedSlalom.Space` -/
 
 /-- Distinguished base point in `Space`. -/

@@ -1,0 +1,99 @@
+theorem	clause
+hereditarily-connected-scattered-implies-rigid	~hereditarily-connected rigid ~scattered
+hyperconnected-ultraconnected-no-cut-point	~has-cut-point ~hyperconnected ~ultraconnected
+door-not-t1-homeomorphism-fixed-point	~door homeomorphism-fixed-point-property t1
+door-rigid-implies-not-at-least-four-points	~at-least-four-points ~door ~rigid
+artinian-hereditarily-paracompact-implies-noetherian	~artinian ~hereditarily-paracompact noetherian
+artinian-hereditarily-lindelof-implies-second-countable	~artinian ~hereditarily-lindelof second-countable
+artinian-dimension-one-implies-torsion-free-fundamental-group	~artinian ~dim-at-most-one torsion-free-fundamental-group
+artinian-countable-homeomorphism-group-implies-finite-homeomorphism-group	~artinian ~countable-homeomorphism-group finite-homeomorphism-group
+artinian-contractible-implies-h-space	~artinian ~contractible h-space
+artinian-aspherical-implies-torsion-free-fundamental-group	~artinian ~aspherical torsion-free-fundamental-group
+artinian-has-countable-dispersion-set-implies-countable	~artinian countable ~has-countable-dispersion-set
+artinian-countably-metacompact-implies-countably-compact	~artinian countably-compact ~countably-metacompact
+artinian-finite-cantor-bendixson-rank-implies-finite	~artinian finite ~finite-cantor-bendixson-rank
+artinian-infinite-group-point-stabilizers	~artinian finite-homeomorphism-group nontrivial-point-stabilizers
+artinian-semiregular-implies-finitely-many-open-sets	~artinian finitely-many-open-sets ~semiregular
+artinian-finitely-many-orbits-implies-finitely-many-open-sets	~artinian finitely-many-open-sets ~finitely-many-orbits
+artinian-ultraconnected-pointed-contractions	~artinian pointed-contractions ~ultraconnected
+door-abelian-dimension	~abelian-homeomorphism-group dim-at-most-one ~door
+finitely-many-open-sets-abelian-homeomorphism-group-implies-finite	~abelian-homeomorphism-group finite ~finitely-many-open-sets
+door-nonabelian-homeo-implies-nontrivial-point-stabilizers	abelian-homeomorphism-group ~door nontrivial-point-stabilizers
+normal-p-space-implies-aspherical	aspherical ~normal ~p-space
+at-most-three-points-nontrivial-point-stabilizers-implies-homogeneous	at-least-four-points homogeneous ~nontrivial-point-stabilizers
+finitely-many-open-sets-torsion-homeomorphism-group-implies-finite	finite ~finitely-many-open-sets ~torsion-homeomorphism-group
+normal-p-space-implies-finite-fundamental-group	finite-fundamental-group ~normal ~p-space
+hereditarily-connected-locally-finite-t0-implies-toronto	~hereditarily-connected ~locally-finite ~t0 toronto
+quasi-sober-extremally-disconnected-open-components-implies-finite-fundamental-group	~extremally-disconnected finite-fundamental-group ~open-components ~quasi-sober
+t0-countably-metacompact-no-closed-point-implies-pseudonormal	~countably-metacompact has-closed-point pseudonormal ~t0
+p-space-connected-locally-injectively-path-connected	~connected injectively-path-connected ~locally-injectively-path-connected ~p-space
+completely-normal-ultraconnected-cover-dichotomy	~completely-normal countably-compact lindelof ~ultraconnected
+compact-trivial-stabilizer-no-closed-implies-focal	~compact has-closed-point has-focal-point nontrivial-point-stabilizers
+generic-point-collectionwise-hausdorff-fixed	~collectionwise-hausdorff ~has-closed-point ~has-generic-point homeomorphism-fixed-point-property
+artinian-dimension-one-rationally-acyclic-implies-simply-connected	~artinian ~dim-at-most-one ~rationally-acyclic simply-connected
+artinian-dimension-one-fixed-point-implies-simply-connected	~artinian ~dim-at-most-one ~fixed-point-property simply-connected
+artinian-dimension-one-trivial-first-homology-implies-finite-fundamental-group	~artinian ~dim-at-most-one finite-fundamental-group ~trivial-first-homology
+artinian-connected-h-space-implies-contractible	~artinian ~connected contractible ~h-space
+artinian-completely-normal-t0-implies-finite-homeomorphism-group	~artinian ~completely-normal finite-homeomorphism-group ~t0
+artinian-dimension-one-aspherical-implies-torsion-free-homology	~artinian ~aspherical ~dim-at-most-one torsion-free-homology
+artinian-normal-nonempty-implies-h-space	~artinian empty-space-property h-space ~normal
+artinian-trivial-stabilizer-no-isolated-implies-generic	~artinian has-generic-point has-isolated-point nontrivial-point-stabilizers
+alexandrov-r0-closed-point-isolated	~alexandrov ~has-closed-point has-isolated-point ~r0
+alexandrov-weight-at-most-c-torsion-homeomorphism-group-implies-cardinality-at-most-c	~alexandrov cardinality-at-most-c ~torsion-homeomorphism-group ~weight-at-most-c
+alexandrov-countable-network-torsion-homeomorphism-group-implies-countable	~alexandrov countable ~countable-network ~torsion-homeomorphism-group
+alexandrov-pseudonormal-closed-point-implies-h-space	~alexandrov h-space ~has-closed-point ~pseudonormal
+connected-door-four-points-nonabelian	~abelian-homeomorphism-group ~at-least-four-points ~connected ~door
+artinian-completely-normal-abelian-implies-torsion	~abelian-homeomorphism-group ~artinian ~completely-normal torsion-homeomorphism-group
+almost-discrete-extremally-disconnected-abelian-trivial-stabilizer	~abelian-homeomorphism-group ~almost-discrete ~extremally-disconnected ~nontrivial-point-stabilizers
+alexandrov-weight-at-most-c-abelian-homeomorphism-group-implies-cardinality-at-most-c	~abelian-homeomorphism-group ~alexandrov cardinality-at-most-c ~weight-at-most-c
+alexandrov-countable-network-abelian-homeomorphism-group-implies-countable	~abelian-homeomorphism-group ~alexandrov countable ~countable-network
+artinian-completely-normal-trivial-stabilizer-abelian	abelian-homeomorphism-group ~artinian ~completely-normal nontrivial-point-stabilizers
+quasi-sober-extremally-disconnected-open-components-implies-aspherical	aspherical ~extremally-disconnected ~open-components ~quasi-sober
+uncountable-locally-countable-countable-spread-implies-cardinality-aleph-one	cardinality-aleph-one countable ~countable-spread ~locally-countable
+partition-local-injective-paths-homogeneous	~cardinality-at-most-c has-isolated-point homogeneous ~locally-injectively-path-connected ~partition-topology
+artinian-hereditarily-connected-infinite-countable-group-fixed-point	~artinian ~countable-homeomorphism-group finite ~hereditarily-connected homeomorphism-fixed-point-property
+artinian-trivial-stabilizer-fixed-point-free-unit-aspherical	~artinian aspherical ~h-space homeomorphism-fixed-point-property nontrivial-point-stabilizers
+generic-point-dimension-one-closed-kernel	~artinian collectionwise-hausdorff ~dim-at-most-one ~has-generic-point van-douwen-d-space
+artinian-trivial-stabilizer-fixed-point-free-unit-finite-fundamental-group	~artinian finite-fundamental-group ~h-space homeomorphism-fixed-point-property nontrivial-point-stabilizers
+alexandrov-connected-pseudonormal-closed-point-implies-focal-point	~alexandrov ~connected ~has-closed-point has-focal-point ~pseudonormal
+compact-alexandrov-collectionwise-hausdorff-trivial-stabilizer-dimension	~alexandrov ~collectionwise-hausdorff ~compact dim-at-most-one nontrivial-point-stabilizers
+compact-abelian-cut-no-closed	~abelian-homeomorphism-group ~compact has-closed-point ~has-cut-point homeomorphism-fixed-point-property
+artinian-abelian-cut-no-isolated	~abelian-homeomorphism-group ~artinian ~has-cut-point has-isolated-point homeomorphism-fixed-point-property
+alexandrov-r0-abelian-no-fixed	~abelian-homeomorphism-group ~alexandrov ~at-least-four-points ~homeomorphism-fixed-point-property ~r0
+artinian-aspherical-abelian-h-space-implies-not-euler-characteristic-zero	~abelian-fundamental-group ~artinian ~aspherical ~euler-characteristic-zero ~h-space
+partition-homogeneous-ccc-at-least-c-implies-locally-injectively-path-connected	cardinality-less-than-c ~countable-chain-condition ~homogeneous locally-injectively-path-connected ~partition-topology
+hereditarily-connected-scattered-locally-countable-uncountable-implies-toronto	countable ~hereditarily-connected ~locally-countable ~scattered toronto
+quasi-sober-extremally-disconnected-locally-connected-implies-h-space	empty-space-property ~extremally-disconnected h-space ~locally-connected ~quasi-sober
+artinian-trivial-stabilizer-no-endpoints	~artinian ~countably-compact has-closed-point has-isolated-point nontrivial-point-stabilizers pseudonormal
+artinian-forest-trivial-stabilizer-kernel	~artinian ~completely-normal nontrivial-point-stabilizers r0 ~semiregular van-douwen-d-space
+artinian-compact-trivial-stabilizer-closed-implies-van-douwen	~artinian ~compact ~has-closed-point has-isolated-point nontrivial-point-stabilizers van-douwen-d-space
+artinian-countably-compact-coherent-rational-homeomorphism-fixed	~artinian ~coherent ~countably-compact homeomorphism-fixed-point-property ~rationally-acyclic ~t0
+artinian-compact-coherent-t0-rationally-acyclic-fixed-point	~artinian ~coherent ~compact fixed-point-property ~rationally-acyclic ~t0
+alexandrov-pseudonormal-moving-closed-pair	~alexandrov ~has-closed-point homeomorphism-fixed-point-property nontrivial-point-stabilizers ~pseudonormal van-douwen-d-space
+alexandrov-completely-normal-moving-cover	~alexandrov ~completely-normal countably-compact homeomorphism-fixed-point-property lindelof nontrivial-point-stabilizers
+disconnected-trivial-stabilizer-clopen-unit	~alexandrov ~collectionwise-hausdorff ~compact connected h-space nontrivial-point-stabilizers
+compact-extremally-disconnected-abelian-isolated-fixed	~abelian-homeomorphism-group ~compact ~extremally-disconnected has-closed-point ~has-isolated-point homeomorphism-fixed-point-property
+artinian-abelian-semiregular-no-isolated	~abelian-homeomorphism-group ~artinian ~has-closed-point has-isolated-point homeomorphism-fixed-point-property ~semiregular
+artinian-abelian-extremally-disconnected-fixed	~abelian-homeomorphism-group ~artinian ~extremally-disconnected finite-homeomorphism-group homeomorphism-fixed-point-property ~t0
+artinian-forest-abelian-isolated	~abelian-homeomorphism-group ~artinian ~completely-normal has-isolated-point r0 ~semiregular
+artinian-abelian-cwh-no-isolated	~abelian-homeomorphism-group ~artinian ~collectionwise-hausdorff ~has-closed-point has-isolated-point homeomorphism-fixed-point-property
+artinian-dimension-one-aspherical-euler-zero-abelian	abelian-fundamental-group ~artinian ~aspherical ~dim-at-most-one ~euler-characteristic-zero ~path-connected
+artinian-forest-closed-cut	~artinian ~completely-normal ~has-closed-point has-cut-point r0 ~semiregular ~ultraconnected
+artinian-completely-normal-ultraconnected-countable-group-no-focal-fixed-point	~artinian ~completely-normal ~countable-homeomorphism-group empty-space-property has-focal-point homeomorphism-fixed-point-property ~ultraconnected
+artinian-generic-cut-fixed-point	~artinian ~compact ~dim-at-most-one fixed-point-property ~has-cut-point ~has-generic-point ~t0
+alexandrov-conflict-compact-pair	~alexandrov collectionwise-hausdorff compact ~dim-at-most-one ~extremally-disconnected homeomorphism-fixed-point-property nontrivial-point-stabilizers
+alexandrov-generic-focal-no-isolated-no-closed-stabilizers	~alexandrov has-closed-point ~has-focal-point ~has-generic-point has-isolated-point indiscrete nontrivial-point-stabilizers
+artinian-completely-normal-abelian-fixed	~abelian-homeomorphism-group ~artinian ~completely-normal ~countable-homeomorphism-group finite has-isolated-point homeomorphism-fixed-point-property
+artinian-compact-normal-invariant-fixed	~abelian-homeomorphism-group ~artinian ~compact finite-homeomorphism-group homeomorphism-fixed-point-property ~normal ~t0
+artinian-trivial-stabilizer-fixed-point-free-dimension-one-abelian	abelian-fundamental-group ~artinian ~aspherical ~dim-at-most-one ~euler-characteristic-zero homeomorphism-fixed-point-property nontrivial-point-stabilizers
+artinian-omega-components-fixed	~artinian ~completely-normal connected ~extremally-disconnected has-closed-point ~homeomorphism-fixed-point-property ~locally-finite ~t0
+artinian-ultraconnected-coherent-countable-group-fixed	~artinian ~coherent ~countable-homeomorphism-group ~countably-compact empty-space-property has-focal-point homeomorphism-fixed-point-property ~ultraconnected
+artinian-abelian-closed-pair-kernel	~abelian-homeomorphism-group ~artinian ~connected ~dim-at-most-one ~has-closed-point has-isolated-point homeomorphism-fixed-point-property van-douwen-d-space
+trivial-stabilizer-fixed-point-free-abelian-euler	~abelian-fundamental-group ~aspherical euler-characteristic-zero finite-fundamental-group ~finitely-generated-fundamental-group homeomorphism-fixed-point-property nontrivial-point-stabilizers ~open-path-components
+artinian-omega-one-components-fixed	~artinian ~completely-normal connected ~countably-compact ~extremally-disconnected has-closed-point ~homeomorphism-fixed-point-property ~locally-countable ~t0
+artinian-generic-nonpseudonormal-fixed	~artinian ~coherent compact ~countable-homeomorphism-group ~countably-compact ~dim-at-most-one ~has-generic-point homeomorphism-fixed-point-property pseudonormal
+artinian-omega-components-stabilizer	~abelian-homeomorphism-group ~artinian ~completely-normal empty-space-property ~extremally-disconnected has-closed-point ~locally-finite ~nontrivial-point-stabilizers ~t0
+artinian-normal-countable-group-noncompact-fixed	~abelian-homeomorphism-group ~artinian ~coherent compact ~countable-homeomorphism-group ~countably-compact has-isolated-point homeomorphism-fixed-point-property ~normal
+artinian-abelian-aspherical-invariant-fixed	~abelian-homeomorphism-group ~artinian ~aspherical ~coherent ~countably-compact ~finite-fundamental-group finite-homeomorphism-group homeomorphism-fixed-point-property ~t0
+artinian-omega-one-components-stabilizer	~abelian-homeomorphism-group ~artinian ~completely-normal ~countably-compact empty-space-property ~extremally-disconnected has-closed-point ~locally-countable ~nontrivial-point-stabilizers ~t0
+artinian-fixed-from-pseudonormality-failure	~abelian-homeomorphism-group ~artinian ~coherent compact ~connected ~countable-homeomorphism-group ~countably-compact ~dim-at-most-one has-isolated-point homeomorphism-fixed-point-property pseudonormal
