@@ -12,9 +12,9 @@ lean: TopologyByExample.MarkedFibres.Moving.controlled_endpoints
 
 Take a [product with moving marked points](product-moving-marked-points.md)
 $F\times R$, with the marks
-\[
+$$
  M=\{(x,y):x\in P\ \text{or}\ g(y)\ne y\}.
-\]
+$$
 Assume that each fixed point of $g$ is fixed by every homeomorphism
 of $R$, that the homeomorphism group of $R$ is abelian, and that
 the homeomorphisms of $F$ preserving $P$ commute with one another

@@ -100,6 +100,10 @@ open RigidChainProduct
 theorem actions {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [Finite X] [T0Space X] [ArtinianSpace Y] [T0Space Y] [ConnectedSpace Y]
     (h : InitialChains Y (Nat.card X)) :
+    (HomeomorphismFixedPointProperty X → HomeomorphismFixedPointProperty Y →
+      HomeomorphismFixedPointProperty (X × Y)) ∧
+    (RigidSpace X → RigidSpace Y → RigidSpace (X × Y)) ∧
+    (RigidSpace Y → Stabilizers (X × Y) → Stabilizers X) ∧
     (FiniteHomeomorphismGroup X → FiniteHomeomorphismGroup Y →
       FiniteHomeomorphismGroup (X × Y)) ∧
     (PreconnectedSpace X → Stabilizers (X × Y) → Stabilizers X ∨ Stabilizers Y) ∧
@@ -108,7 +112,8 @@ theorem actions {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (TorsionHomeomorphismGroup X → TorsionHomeomorphismGroup Y →
       TorsionHomeomorphismGroup (X × Y)) := by
   have s := preserves h
-  exact ⟨fun _ _ ↦ s.finite, fun _ ↦ s.stabilizers_of_connected,
+  exact ⟨fun _ _ ↦ s.fixed, fun _ _ ↦ s.rigid, fun _ ↦ s.stabilizers,
+    fun _ _ ↦ s.finite, fun _ ↦ s.stabilizers_of_connected,
     fun _ _ ↦ s.abelian, fun _ _ ↦ s.torsion⟩
 
 end TopologyByExample.InitialChains

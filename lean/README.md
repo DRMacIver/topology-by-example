@@ -208,6 +208,17 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianMarkedSums` distinguish summands and control Euler cancellation.
   `ArtinianInvariantPiece` and `ArtinianInvariantFixed` give fixed points
   using an invariant component of an infinite abelian action.
+  `ArtinianCofinalFixed` treats cofinal invariant classes and groups of
+  countable size. `UltraconnectedCovers` gives a cover dichotomy under
+  complete normality. `ArtinianGenericCut` forces fixed points from
+  a cut in a compact T₀ space of dimension at most one with a generic point.
+  `ArtinianGenericRoot`, `ArtinianGenericDimension`, `ArtinianGenericFixed`,
+  `ArtinianGenericActions`, `ArtinianGenericArms`, `ArtinianGenericModels`
+  and `ArtinianArmRetract` analyse two arms above a finite space.
+  `ArtinianCrown`, `ArtinianCrownActions`, `ArtinianCrownCovers`,
+  `ArtinianCrownPointed`, `ArtinianCrownTests`, `ArtinianCrownModels`,
+  `ArtinianCrownPrefix` and `ArtinianCrownIntervals` pair isolated and
+  closed points to build compact incoherent spaces.
   `ArtinianFiniteSymmetry` treats transpositions in finite forests and stars.
   `ArtinianMovingClosed` produces a closed discrete kernel from two
   closed points in a common orbit.
@@ -259,6 +270,10 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianMarkedCutControl` locate the cut points of attachments and
   describe which fibres retain them. `ArtinianMarkedCapLength` and
   `ArtinianMarkedCaps` add a finite chain below every closed point.
+  `ArtinianMarkedQuotients` separates summands using their Kolmogorov
+  quotients. `ArtinianMarkedVertical` chooses singleton fibres by the
+  action on a second factor. `ArtinianFiniteUnitPoleExceptional` doubles
+  one distinguished point of a rigid space.
   `ArtinianFiniteUnitFrame` and `ArtinianFiniteUnitFrameModels` prescribe fibres
   over selected points of finite rigid quotients.
   `ArtinianFiniteUnitMotion` treats an action without fixed points on the
@@ -324,6 +339,14 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianFiniteUnitMaskActions`, `ArtinianFiniteUnitMaskTests` and
   `ArtinianFiniteUnitMasks` check explicit orders with marked subsets
   and actions for finite spaces that need not be T₀.
+  `ArtinianFiniteUnitPoleEuler`, `ArtinianFiniteUnitPoleAcyclic`,
+  `ArtinianFiniteUnitPoleRigid`, `ArtinianFiniteUnitPoleSource` and
+  `ArtinianFiniteUnitPoleData` prepare rigid equators and two poles with
+  prescribed homological invariants. `ArtinianFiniteUnitPoleMotion`,
+  `ArtinianFiniteUnitPoleBody`, `ArtinianFiniteUnitPoleModels`,
+  `ArtinianFiniteUnitPoleSums`, `ArtinianFiniteUnitPoleOmissions`,
+  `ArtinianFiniteUnitPolePair` and `ArtinianFiniteUnitPoleFinish`
+  use them with moving or distinguished fibres.
   `ArtinianContractions` and `ArtinianLongChains` give criteria for pointed contractions.
   `ArtinianFiniteUnit` proves the existence of homotopy units for contractible
   spaces with finitely many opens. `ArtinianFiniteUnitBeat` characterises pointed
