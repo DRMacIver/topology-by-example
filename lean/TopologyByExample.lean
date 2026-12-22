@@ -994,6 +994,8 @@ public import TopologyByExample.Forcing.RandomExtension.Splitting
 public import TopologyByExample.Forcing.RandomGuess.Basic
 public import TopologyByExample.Forcing.RandomGuess.Catching
 public import TopologyByExample.Forcing.RandomGuess.CodeBranch
+public import TopologyByExample.Forcing.RandomGuess.CodeCatch
+public import TopologyByExample.Forcing.RandomGuess.CodeFusion
 public import TopologyByExample.Forcing.RandomGuess.CodeGeneric
 public import TopologyByExample.Forcing.RandomGuess.CodePoset
 public import TopologyByExample.Forcing.RandomGuess.CodeSouslin

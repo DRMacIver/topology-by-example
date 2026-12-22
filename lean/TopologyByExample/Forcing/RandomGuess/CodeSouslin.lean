@@ -7,10 +7,11 @@ module
 
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
 public import TopologyByExample.Forcing.RandomGuess.CodeBranch
-public import TopologyByExample.Forcing.RandomGuess.CodeStep
+public import TopologyByExample.Forcing.RandomGuess.CodeFusion
 import TopologyByExample.Forcing.CreatureQSet.Souslin
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.PartitionForcing.SouslinIterate
+import TopologyByExample.Forcing.TreePoset.Promise
 import all TopologyByExample.Forcing.RandomGuess.CodeBranch
 import all TopologyByExample.Forcing.RandomGuess.MergeTests
 
@@ -207,15 +208,64 @@ theorem isCodes_codePoset (h : IsGround V ι r U) (hVM : V ⊆ M.carrier) (hZ : 
   · obtain ⟨-, rfl | ⟨T, rfl, -⟩⟩ := (mem_codePoset h hVM hZ hc).mp hp
     exacts [natSet_subset _, natSet_subset _]
 
-/-- **Souslin trees remain Souslin after coding a set of ordinals**, if the coding poset is proper
-and has fusion. -/
-theorem preservesSouslin_codePoset_of_hasFusion (h : IsGround V ι r U) (hVM : V ⊆ M.carrier)
+/-- Conditions are the codes of the trees which they give. -/
+private theorem natSet_eq_codeT {P : ZFSet.{u}} (hP : IsCodes V M.carrier x Y P) {G : Set ℕ}
+    (hG : natSet G ∈ P) : natSet.{u} G = codeT (treeOf G) := by
+  refine congrArg natSet (Set.ext fun n ↦ ⟨fun hn ↦ ?_, ?_⟩)
+  · obtain ⟨s, rfl⟩ := ((hP.mem G).mp hG).2.1 n hn
+    exact ⟨s, hn, rfl⟩
+  · rintro ⟨s, hs, rfl⟩
+    exact hs
+
+/-- **The coding poset has fusion.** -/
+theorem hasFusion_codePoset (h : IsGround V ι r U) (hVM : V ⊆ M.carrier) (hZ : Z ∈ M.carrier)
+    (hc : Catching V M.carrier U) : HasFusion M.carrier (codePoset h hVM hZ).P := by
+  intro xs hxs
+  have hP := isCodes_codePoset h hVM hZ hc
+  have hPM := (codePoset h hVM hZ).P_mem
+  have htree (T : Set Seq) : treeOf {n | ∃ s ∈ T, encode s = n} = T := dec_code _
+  obtain ⟨θ, N, hm, hN⟩ := TreePoset.exists_model_list (V := M.carrier) ([primSet, r, aleph1In V,
+    powersetIn V ZFSet.omega, (codePoset h hVM hZ).P] ++ xs) fun y hy ↦ by
+      rcases List.mem_append.mp hy with hy | hy
+      · simp only [List.mem_cons, List.not_mem_nil, or_false] at hy
+        rcases hy with rfl | rfl | rfl | rfl | rfl
+        exacts [primSet_mem, hVM h.mem, hVM aleph1In_mem, hVM (powersetIn_mem omega_mem), hPM]
+      · exact hxs y hy
+  have hN' (y) (hy : y ∈ [primSet, r, aleph1In V, powersetIn V ZFSet.omega,
+    (codePoset h hVM hZ).P]) : y ∈ N := hN y (List.mem_append_left _ hy)
+  have hm' : ArithModel M.carrier θ N := ⟨hm, hN' _ (by simp)⟩
+  refine ⟨θ, N, hm', fun y hy ↦ hN y (List.mem_append_right _ hy), fun R hR hK T₀ hT₀ hTP ↦ ?_⟩
+  obtain ⟨G, -, hG, hGG, hGk⟩ := exists_fusion h hc hm' (hN' _ (by simp)) (hN' _ (by simp))
+    (hN' _ (by simp)) hZ hP (hN' _ (by simp)) (R := fun k F ↦ R (zfNat k) (natSet F))
+    (fun b hb ↦ ar_definable hR hb) (fun k G hG hGP ↦ by
+      have he := natSet_eq_codeT hP hGP
+      have hGN : natSet G ∈ N := hG
+      obtain ⟨K, hKN, hKd, hKR⟩ := hK k (treeOf G) (he ▸ hGN) (he ▸ hGP)
+      refine ⟨K, hKN, fun i t ht ↦ ?_, fun i _ F hF h ↦ ?_⟩
+      · obtain ⟨T', h1, h2, h3⟩ := hKd i t ht
+        exact ⟨{n | ∃ s ∈ T', encode s = n}, h1, (htree T').symm ▸ h2, h3⟩
+      · have he' := natSet_eq_codeT hP hF
+        rw [he'] at hF h ⊢
+        exact hKR i _ hF h) (G₀ := {n | ∃ s ∈ T₀, encode s = n}) hT₀ hTP
+  refine ⟨treeOf G, natSet_eq_codeT hP hG ▸ hG, fun s hs ↦ ?_, fun k ↦ ?_⟩
+  · obtain ⟨s', hs', he⟩ := hGG hs
+    exact encode_injective he ▸ hs'
+  · obtain ⟨n, hn⟩ := hGk k
+    refine ⟨n, fun t ht hl ↦ ?_⟩
+    obtain ⟨F, hF, hFP, hFR, hs⟩ := hn t ht hl
+    have he := natSet_eq_codeT hP hFP
+    have hFN : natSet F ∈ N := hF
+    rw [he] at hFN hFP hFR
+    exact ⟨treeOf F, hFN, hFP, hFR, hs⟩
+
+/-- **Souslin trees remain Souslin after coding a set of ordinals**, if the coding poset is
+proper. -/
+theorem preservesSouslin_codePoset_of_isProper (h : IsGround V ι r U) (hVM : V ⊆ M.carrier)
     (hZ : Z ∈ M.carrier) (hc : Catching V M.carrier U)
-    (hf : HasFusion M.carrier (codePoset h hVM hZ).P)
     (hQ : IsProperIn M.carrier (codePoset h hVM hZ)) :
     PreservesSouslin M (codePoset h hVM hZ) :=
   preservesSouslin_of_hasFusion (isCodes_codePoset h hVM hZ hc)
-    (fun _ _ ↦ codePoset_le h hVM hZ) hf hQ
+    (fun _ _ ↦ codePoset_le h hVM hZ) (hasFusion_codePoset h hVM hZ hc) hQ
 
 end CodePoset
 
