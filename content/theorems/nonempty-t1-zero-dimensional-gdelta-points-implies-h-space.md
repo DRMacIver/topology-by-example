@@ -1,5 +1,5 @@
 ---
-name: Nonempty zero-dimensional T₁ spaces with G_δ points admit H-space structures
+name: Nonempty zero-dimensional T₁ spaces with $G_\delta$ points admit H-space structures
 kind: implication
 hypotheses: [t1, zero-dimensional, gdelta-points]
 conditions: [nonempty]
@@ -13,8 +13,8 @@ Every nonempty [zero-dimensional](../properties/zero-dimensional.md) [T₁](../p
 
 ## Proof
 
-Fix a point $e$. It is a countable intersection of open sets, each of which contains a clopen
-neighbourhood $U_n$ of $e$, so $\bigcap_nU_n=\{e\}$. For $x\ne e$ let $r(x)$ be the first $n$ with
+Fix a point $e$. Write $\{e\}=\bigcap_nV_n$ with each $V_n$ open, and choose a clopen
+neighbourhood $U_n\subseteq V_n$ of $e$ for each $n$, so $\bigcap_nU_n=\{e\}$. For $x\ne e$ let $r(x)$ be the first $n$ with
 $x\notin U_n$, and put $r(e)=\infty$. Define $xy$ to be the argument of smaller rank, choosing $x$
 in a tie. Then $ex=xe=x$. For each finite $n$ the sets on which $r=n$ and $r>n$ are clopen, so at
 every pair other than $(e,e)$ the multiplication agrees on a neighbourhood with a projection. It

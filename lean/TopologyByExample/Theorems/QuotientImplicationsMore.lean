@@ -268,9 +268,10 @@ theorem countablyCompactSpace_of_normal_pseudocompact [NormalSpace X] [Pseudocom
     (countablyCompactSpace_of_limitPointCompact
     (limitPointCompact_of_normalSpace_of_pseudocompactSpace (X := SeparationQuotient X)))
 
-/-- A countably compact perfectly normal `R₀` space is hereditarily collectionwise normal. -/
+/-- A countably compact perfectly normal space is hereditarily collectionwise normal. -/
 theorem hereditarilyCollectionwiseNormalSpace_of_countablyCompact [CountablyCompactSpace X]
-    [PerfectlyNormalSpace X] [R0Space X] : HereditarilyCollectionwiseNormalSpace X := by
+    [PerfectlyNormalSpace X] : HereditarilyCollectionwiseNormalSpace X := by
+  have := r0Space_of_perfectlyNormalSpace (X := X)
   have := quotientT1 (X := X)
   have := (KolmogorovQuotient.countablyCompactSpace_iff (X := X)).2 inferInstance
   have := (KolmogorovQuotient.perfectlyNormalSpace_iff (X := X)).2 inferInstance
@@ -281,9 +282,8 @@ theorem hereditarilyCollectionwiseNormalSpace_of_countablyCompact [CountablyComp
   exact (KolmogorovQuotient.hereditarilyCollectionwiseNormalSpace_iff (X := X)).1
     hereditaryCollectionwiseNormal_of_spread
 
-/-- A completely regular `R₀` F-space is aspherical. -/
-theorem asphericalSpace_of_completelyRegular_fSpace [CompletelyRegularSpace X] [FSpace X]
-    [R0Space X] : AsphericalSpace X := by
+/-- A completely regular F-space is aspherical. -/
+theorem asphericalSpace_of_completelyRegular_fSpace [CompletelyRegularSpace X] [FSpace X] : AsphericalSpace X := by
   have := quotientT1 (X := X)
   have := (KolmogorovQuotient.completelyRegularSpace_iff (X := X)).2 inferInstance
   have := (KolmogorovQuotient.fSpace_iff (X := X)).2 inferInstance
@@ -292,9 +292,9 @@ theorem asphericalSpace_of_completelyRegular_fSpace [CompletelyRegularSpace X] [
   exact (KolmogorovQuotient.asphericalSpace_iff (X := X)).1
     TotallyPathDisconnectedSpace.asphericalSpace
 
-/-- A completely regular `R₀` F-space has finite fundamental groups. -/
+/-- A completely regular F-space has finite fundamental groups. -/
 theorem finiteFundamentalGroupSpace_of_completelyRegular_fSpace [CompletelyRegularSpace X]
-    [FSpace X] [R0Space X] : FiniteFundamentalGroupSpace X := by
+    [FSpace X] : FiniteFundamentalGroupSpace X := by
   have := quotientT1 (X := X)
   have := (KolmogorovQuotient.completelyRegularSpace_iff (X := X)).2 inferInstance
   have := (KolmogorovQuotient.fSpace_iff (X := X)).2 inferInstance
@@ -303,9 +303,9 @@ theorem finiteFundamentalGroupSpace_of_completelyRegular_fSpace [CompletelyRegul
   exact (KolmogorovQuotient.finiteFundamentalGroupSpace_iff (X := X)).1
     TotallyPathDisconnectedSpace.finiteFundamentalGroupSpace
 
-/-- A completely regular `R₀` F-space has torsion-free fundamental groups. -/
+/-- A completely regular F-space has torsion-free fundamental groups. -/
 theorem torsionFreeFundamentalGroupSpace_of_completelyRegular_fSpace [CompletelyRegularSpace X]
-    [FSpace X] [R0Space X] : TorsionFreeFundamentalGroupSpace X := by
+    [FSpace X] : TorsionFreeFundamentalGroupSpace X := by
   have := quotientT1 (X := X)
   have := (KolmogorovQuotient.completelyRegularSpace_iff (X := X)).2 inferInstance
   have := (KolmogorovQuotient.fSpace_iff (X := X)).2 inferInstance
@@ -314,9 +314,9 @@ theorem torsionFreeFundamentalGroupSpace_of_completelyRegular_fSpace [Completely
   exact (KolmogorovQuotient.torsionFreeFundamentalGroupSpace_iff (X := X)).1
     TotallyPathDisconnectedSpace.torsionFreeFundamentalGroupSpace
 
-/-- A `k_ω₁` `R₀` space in which closed sets are `Gδ` has density at most the continuum. -/
-theorem densityAtMostContinuum_of_kOmega_gDelta (h : CompactTests.KOmega false X) [GDeltaSpace X]
-    [R0Space X] : Cardinals.density X ≤ 𝔠 := by
+/-- A `k_ω₁` space in which closed sets are `Gδ` has density at most the continuum. -/
+theorem densityAtMostContinuum_of_kOmega_gDelta (h : CompactTests.KOmega false X) [GDeltaSpace X] : Cardinals.density X ≤ 𝔠 := by
+  have := GDeltaSpace.r0 (X := X)
   have := quotientT1 (X := X)
   have := (KolmogorovQuotient.gDeltaSpace_iff (X := X)).2 inferInstance
   have : CountableSpread (SeparationQuotient X) := by_contra fun hn ↦
@@ -325,10 +325,11 @@ theorem densityAtMostContinuum_of_kOmega_gDelta (h : CompactTests.KOmega false X
   exact (KolmogorovQuotient.densityAtMostContinuum_iff (X := X)).1
     (SmallDensity.of_card (PiBounds.spread GDeltaSpace.points))
 
-/-- A k-Rothberger `R₀` space in which closed sets are `Gδ` has density at most the
+/-- A k-Rothberger space in which closed sets are `Gδ` has density at most the
 continuum. -/
 theorem densityAtMostContinuum_of_kRothberger_gDelta (h : Wins .compact .one .sequence X)
-    [GDeltaSpace X] [R0Space X] : Cardinals.density X ≤ 𝔠 := by
+    [GDeltaSpace X] : Cardinals.density X ≤ 𝔠 := by
+  have := GDeltaSpace.r0 (X := X)
   have := quotientT1 (X := X)
   have := (KolmogorovQuotient.gDeltaSpace_iff (X := X)).2 inferInstance
   have := menger_lindelof ((QuotientCoverTests.wins_iff (X := X)).2 h).finite.point_finite
@@ -347,9 +348,10 @@ theorem countableDimensional_of_markovRothberger (h : Wins .point .one .current 
   exact (KolmogorovQuotient.countableDimensional_iff (X := X)).1
     (countableDimensionalSpace_of_countable)
 
-/-- A compact proximal `R₀` space embeds in a W-group. -/
-theorem embedsInWGroup_of_compact_proximal [CompactSpace X] [ProximalSpace X] [R0Space X]
+/-- A compact proximal space embeds in a W-group. -/
+theorem embedsInWGroup_of_compact_proximal [CompactSpace X] [ProximalSpace X]
     : EmbedsInWGroup X := by
+  have := ProximalSpace.completelyRegular (X := X)
   have := quotientT1 (X := X)
   have := (KolmogorovQuotient.compactSpace_iff (X := X)).2 inferInstance
   have := (KolmogorovQuotient.proximal_iff (X := X)).2 inferInstance
@@ -359,9 +361,10 @@ theorem embedsInWGroup_of_compact_proximal [CompactSpace X] [ProximalSpace X] [R
   have := CorsonGames.proximal (X := SeparationQuotient X)
   exact (KolmogorovQuotient.embedsInWGroup_iff (X := X)).1 PointGames.corson_group
 
-/-- A compact `R₀` space that embeds in a W-group is proximal. -/
-theorem proximalSpace_of_compact_embedsInWGroup [CompactSpace X] [EmbedsInWGroup X] [R0Space X]
+/-- A compact space that embeds in a W-group is proximal. -/
+theorem proximalSpace_of_compact_embedsInWGroup [CompactSpace X] [EmbedsInWGroup X]
     : ProximalSpace X := by
+  have := EmbedsInWGroup.completelyRegular (X := X)
   have := quotientT1 (X := X)
   have := (KolmogorovQuotient.compactSpace_iff (X := X)).2 inferInstance
   have := (KolmogorovQuotient.embedsInWGroup_iff (X := X)).2 inferInstance

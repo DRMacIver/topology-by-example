@@ -14,4 +14,4 @@ Every [compact](../properties/compact.md) [R₁](../properties/r1.md) space with
 
 Let $X_0$ be the [Kolmogorov quotient](../operators/kolmogorov-quotient.md) of $X$. Since $X$ is R₁, [the space $X_0$ is Hausdorff](kolmogorov-quotient-r1.md). Like $X$, the quotient [satisfies the countable chain condition](kolmogorov-quotient-countable-chain-condition.md) and [is compact](kolmogorov-quotient-compact.md).
 
-A copy of $\beta\mathbb N$ in $X_0$ would give one in $X$. The bound [holds for compact Hausdorff spaces of this kind](compact-t2-ccc-not-contains-beta-nat-implies-weight-at-most-c.md), so for $X_0$. Finally the conclusion [passes back from $X_0$ to $X$](kolmogorov-quotient-weight-at-most-c.md). $\blacksquare$
+Since $X$ contains no copy of $\beta\mathbb N$, [neither does $X_0$](kolmogorov-quotient-contains-beta-nat.md). The bound [holds for compact Hausdorff spaces of this kind](compact-t2-ccc-not-contains-beta-nat-implies-weight-at-most-c.md), so for $X_0$. Finally the conclusion [passes back from $X_0$ to $X$](kolmogorov-quotient-weight-at-most-c.md). $\blacksquare$

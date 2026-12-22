@@ -14,4 +14,4 @@ Every [compact](../properties/compact.md) [completely normal](../properties/comp
 
 Let $X_0$ be the [Kolmogorov quotient](../operators/kolmogorov-quotient.md) of $X$. Since $X$ is R₀, [the space $X_0$ is T₁](kolmogorov-quotient-r0.md). Like $X$, the quotient [is compact](kolmogorov-quotient-compact.md), [is completely normal](kolmogorov-quotient-completely-normal.md) and [is sequential](kolmogorov-quotient-sequential.md).
 
-Completely normal spaces are normal, and a normal T₁ space is Hausdorff. So $X_0$ is a compact Hausdorff completely normal sequential space, hence [Fréchet–Urysohn](compact-t2-completely-normal-sequential-implies-frechet-urysohn.md). Finally the conclusion [passes back from $X_0$ to $X$](kolmogorov-quotient-frechet-urysohn.md). $\blacksquare$
+Completely normal spaces are [normal](completely-normal-implies-normal.md), and a normal T₁ space is Hausdorff. So $X_0$ is a compact Hausdorff completely normal sequential space, hence [Fréchet–Urysohn](compact-t2-completely-normal-sequential-implies-frechet-urysohn.md). Finally the conclusion [passes back from $X_0$ to $X$](kolmogorov-quotient-frechet-urysohn.md). $\blacksquare$
