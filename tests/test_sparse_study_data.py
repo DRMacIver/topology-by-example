@@ -19,10 +19,25 @@ def sparse_content(real_content):
     return real_content
 
 
-def _check_sparse_study_replay(sparse_content, theory, study, candidates: frozenset[int] | None = None) -> None:
+def _check_sparse_study_replay(
+    sparse_content,
+    theory,
+    study,
+    candidates: frozenset[int] | None = None,
+    *,
+    prefetched: dict | None = None,
+    base_catalogue=None,
+) -> None:
     table = study.sparse.manifest
     assert not study.lean and table["external_sat"]
-    report = replay(sparse_content, study, theory=theory, candidates=candidates)
+    report = replay(
+        sparse_content,
+        study,
+        theory=theory,
+        candidates=candidates,
+        prefetched=prefetched,
+        base_catalogue=base_catalogue,
+    )
     assert report.candidates == set(study.sparse.candidates)
     assert report.unconditional == set(study.sparse.witnesses)
     assert report.conditional.isdisjoint(report.unconditional)
@@ -32,92 +47,68 @@ def _check_sparse_study_replay(sparse_content, theory, study, candidates: frozen
 
 
 def test_selected_witnesses_match_exact_candidate_projection(sparse_content, real_candidate_theory):
-    import os
+    import threading
+
+    from topology_by_example.catalogue_recipes import solution_ids
+    from topology_by_example.content import _theory_table, prefetch_space_rows
+    from topology_by_example.reconstruction import catalogue_rows
+    from topology_by_example.sparse_studies import (
+        candidate_projector,
+        enumerate_candidates_batch,
+        load_witnesses_config,
+        prefetch_recipes,
+    )
 
     theory = real_candidate_theory  # the same for every study: made once
     sparse_studies = [st for st in sparse_content.slices.values() if st.sparse]
-    n_workers = min(4, len(sparse_studies), os.process_cpu_count() or 1)
-    if (
-        n_workers >= 2
-        and len(sparse_studies) >= 4
-        and hasattr(os, "fork")
-        and not os.environ.get("PYTEST_XDIST_WORKER")
-    ):
-        import json as _json
-        import traceback as _tb
-        from topology_by_example.content import _theory_table, prefetch_space_rows
-        from topology_by_example.reconstruction import catalogue_targets
-        from topology_by_example.sparse_studies import candidate_projector, enumerate_candidates_batch
 
-        # Warm shared caches and batch-enumerate all SAT projections in Rust threads once before
-        # fork so children inherit them copy-on-write instead of duplicating them per worker.
+    # Overlap Rust SAT candidate projections (which release the GIL) with space-row prefetch
+    # and solution-catalogue construction, then run ONE shared multi-threaded Rust recipe batch
+    # across all 10 sparse studies (sharing every subexpression and avoiding 4x fork duplication).
+    cand_box: dict[str, frozenset[int]] = {}
+    cand_err: list[BaseException] = []
+    cand_proj = candidate_projector(theory)
+
+    def _run_cands() -> None:
+        try:
+            raw = enumerate_candidates_batch(
+                sparse_content, sparse_studies, theory=theory, projector=cand_proj
+            )
+            for sid, pats in raw.items():
+                cand_box[sid] = frozenset(map(word, pats))
+        except BaseException as exc:  # noqa: BLE001
+            cand_err.append(exc)
+
+    cand_thread = threading.Thread(target=_run_cands, name="sparse-cands")
+    cand_thread.start()
+    try:
         prefetch_space_rows(sparse_content, sparse_content.spaces)
         _theory_table(sparse_content, True)
-        catalogue_targets(sparse_content)
-        cand_proj = candidate_projector(theory)
-        cand_words = {
-            sid: frozenset(map(word, pats))
-            for sid, pats in enumerate_candidates_batch(
-                sparse_content, sparse_studies, theory=theory, projector=cand_proj
-            ).items()
-        }
+        base_cat = catalogue_rows(sparse_content)
+        all_recipes: list[tuple[str, tuple[str, ...]]] = []
+        for st in sparse_studies:
+            cfg = load_witnesses_config(st.sparse.witnesses_path, st.properties)
+            for w in cfg["witnesses"]:
+                if not solution_ids(w["recipe"]):
+                    all_recipes.append((w["recipe"], ()))
+            for entry in st.sparse.conditional_recipes:
+                all_recipes.append((entry.recipe, entry.axioms))
+    finally:
+        cand_thread.join()
+    if cand_err:
+        raise cand_err[0]
 
-        # LPT-balance studies heaviest-first.
-        def _weight(st) -> int:
-            return len(st.sparse.candidates) * 4 + len(st.sparse.witnesses) * 2
-
-        bins: list[list] = [[] for _ in range(n_workers)]
-        loads = [0] * n_workers
-        for st in sorted(sparse_studies, key=_weight, reverse=True):
-            j = min(range(n_workers), key=loads.__getitem__)
-            bins[j].append(st)
-            loads[j] += _weight(st)
-
-        children = []
-        for bucket in bins:
-            if not bucket:
-                continue
-            r_fd, w_fd = os.pipe()
-            pid = os.fork()
-            if pid == 0:
-                os.close(r_fd)
-                err = ""
-                try:
-                    with no_collection():
-                        for st in bucket:
-                            _check_sparse_study_replay(sparse_content, theory, st, cand_words.get(st.id))
-                except BaseException:
-                    err = _tb.format_exc()
-                payload = _json.dumps(err).encode("utf-8")
-                view = memoryview(payload)
-                while view:
-                    n = os.write(w_fd, view)
-                    view = view[n:]
-                os.close(w_fd)
-                os._exit(1 if err else 0)
-            os.close(w_fd)
-            children.append((pid, r_fd))
-
-        errors: list[str] = []
-        for pid, r_fd in children:
-            parts = []
-            while data := os.read(r_fd, 65536):
-                parts.append(data)
-            os.close(r_fd)
-            _, status = os.waitpid(pid, 0)
-            raw = b"".join(parts).decode("utf-8", errors="replace")
-            if status != 0:
-                try:
-                    msg = _json.loads(raw)
-                except Exception:
-                    msg = raw or f"worker exited with status {status}"
-                errors.append(msg)
-        if errors:
-            raise AssertionError("\n".join(errors))
-    else:
-        with no_collection():  # (the replays keep millions of objects: see its docstring)
-            for study in sparse_studies:
-                _check_sparse_study_replay(sparse_content, theory, study)
+    with no_collection():  # (the replays keep millions of objects: see its docstring)
+        shared_checked = prefetch_recipes(sparse_content, all_recipes)
+        for study in sparse_studies:
+            _check_sparse_study_replay(
+                sparse_content,
+                theory,
+                study,
+                cand_box.get(study.id),
+                prefetched=shared_checked,
+                base_catalogue=base_cat,
+            )
     spec = yaml.safe_load((ROOT / "notes/connectedness-separation-study/study.yaml").read_text())
     assert spec["properties"] == list(sparse_content.slices[STUDY].properties)
 

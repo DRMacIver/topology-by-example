@@ -416,9 +416,11 @@ def _card_seed_pool(request):
 def test_real_content_profiles_agree(monkeypatch, _card_seed_pool, real_content):
     """Every hypothesis context that the content's validation and the site's cardinal tables
     deduce from."""
+    from topology_by_example.content import prefetch_space_rows
     from topology_by_example.site.cardinals import CardinalTables
 
     c = real_content
+    prefetch_space_rows(c, c.spaces)
     contexts: dict[tuple, None] = {}
     profile = cf.profile
 
