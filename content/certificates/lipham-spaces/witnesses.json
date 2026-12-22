@@ -300,6 +300,14 @@
     {
       "recipe": "sharp-uniform-metric-bridge-bouquet(discrete-supercontinuum)",
       "pattern": "1111110010010000001"
+    },
+    {
+      "pattern": "1111110011011100001",
+      "recipe": "cantor-tree-metric-amalgam"
+    },
+    {
+      "pattern": "1111000000110100001",
+      "recipe": "seq-thin-bridge-product-fortissimo-large"
     }
   ]
 }

@@ -181,26 +181,38 @@ class Refutations:
         self.selectors = {}
         self.clauses = {}
         axioms = set(assume)
+        no_axioms = not axioms
         batch = []
-        base_n = len(self.variables)
-        for theorem in list(content.theorems.values()) + induced_implications(content, assume):
-            if (theorem.kind != 'implication' or theorem.status != 'lean'
-                    or not set(theorem.axioms) <= axioms):
+        batch_append = batch.append
+        vars_dict = self.variables
+        selectors = self.selectors
+        clauses = self.clauses
+        cond_vars = {cid: -vars_dict['?' + cid] for cid in content.conditions}
+        next_sel = len(vars_dict) + 1
+        for theorem in (*content.theorems.values(), *induced_implications(content, assume)):
+            if theorem.kind != 'implication' or theorem.status != 'lean':
                 continue
-            clause = [self.literal(p, v) for p, v in theorem.implication_clause()]
-            clause += [-self.variables['?' + cid] for _, cid in theorem.conditions]
-            selector = base_n + len(self.selectors) + 1
-            self.selectors[selector] = {'theorem': theorem.id, 'assumptions': list(theorem.axioms)}
-            self.clauses[selector] = clause
-            batch.append([-selector, *clause])
+            t_axioms = theorem.axioms
+            if t_axioms and (no_axioms or not axioms.issuperset(t_axioms)):
+                continue
+            clause = [vars_dict[p] if v else -vars_dict[p] for p, v in theorem.implication_clause()]
+            if theorem.conditions:
+                for _, cid in theorem.conditions:
+                    clause.append(cond_vars[cid])
+            selector = next_sel
+            next_sel += 1
+            selectors[selector] = {'theorem': theorem.id, 'assumptions': list(t_axioms)}
+            clauses[selector] = clause
+            batch_append([-selector, *clause])
         for cid, condition in content.conditions.items():
             for p, v in condition.implied_by:
                 if p in content.properties:
-                    clause = [-self.literal(p, v), self.variables['?' + cid]]
-                    selector = base_n + len(self.selectors) + 1
-                    self.selectors[selector] = {'condition': cid, 'implied_by': [p, v]}
-                    self.clauses[selector] = clause
-                    batch.append([-selector, *clause])
+                    clause = [-(vars_dict[p] if v else -vars_dict[p]), vars_dict['?' + cid]]
+                    selector = next_sel
+                    next_sel += 1
+                    selectors[selector] = {'condition': cid, 'implied_by': [p, v]}
+                    clauses[selector] = clause
+                    batch_append([-selector, *clause])
         if _NativeSat is not None:
             self.solver = _NativeSat(batch)
         else:
