@@ -4955,6 +4955,7 @@ public import TopologyByExample.Theorems.NetworkMultiplicity
 public import TopologyByExample.Theorems.FibreRecognition
 public import TopologyByExample.Theorems.QuotientLifts
 public import TopologyByExample.Theorems.QuotientCardinality
+public import TopologyByExample.Theorems.RegularOpenOrbitCodes
 public import TopologyByExample.Theorems.QuotientCoherence
 public import TopologyByExample.Theorems.QuotientCoverTests
 public import TopologyByExample.Theorems.QuotientFiniteDimension
