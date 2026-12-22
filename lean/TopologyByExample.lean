@@ -2712,6 +2712,12 @@ public import TopologyByExample.Spaces.CountableActionsTreeGroup
 public import TopologyByExample.Spaces.CountableActionsTreeLong
 public import TopologyByExample.Spaces.CountableActionsTreeMotions
 public import TopologyByExample.Spaces.CofinalRows
+public import TopologyByExample.Spaces.LinedPoset.Basic
+public import TopologyByExample.Spaces.LinedPoset.Collapse
+public import TopologyByExample.Spaces.LinedPoset.Examples
+public import TopologyByExample.Spaces.LinedPoset.Properties
+public import TopologyByExample.Spaces.LinedPoset.Star
+public import TopologyByExample.Spaces.LinedPoset.Wings
 public import TopologyByExample.Spaces.UniformSpikes
 public import TopologyByExample.Spaces.UniformSpikesAction
 public import TopologyByExample.Spaces.UniformSpikesCompression
@@ -2908,6 +2914,7 @@ public import TopologyByExample.Theorems.CompactCircleDetection
 public import TopologyByExample.Theorems.CompactCircleLocal
 public import TopologyByExample.Theorems.CompactCircleSemilocal
 public import TopologyByExample.Theorems.CompactHomologySupport
+public import TopologyByExample.Theorems.CompactOpenBases
 public import TopologyByExample.Theorems.RationalProducts
 public import TopologyByExample.Theorems.SemiregularStabilizers
 public import TopologyByExample.Theorems.StrategicGroupable

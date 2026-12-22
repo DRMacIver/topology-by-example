@@ -111,10 +111,10 @@ theorem exists_accPt {s : Set (LinedStar ι)} (hs : s.Nonempty) :
     ∃ x, AccPt x (Filter.principal s) :=
   LinedPoset.exists_accPt (fun p ↦ ⟨none, mem_below_none p⟩) hs
 
-/-- The space has countable extent. -/
-theorem countableExtent (s : Set (LinedStar ι)) (h : ¬s.Countable) :
+/-- The space is limit point compact. -/
+theorem limitPointCompact (s : Set (LinedStar ι)) (h : s.Infinite) :
     ∃ x, AccPt x (Filter.principal s) :=
-  exists_accPt (ne_empty_iff_nonempty.1 fun h' ↦ h (by simp [h']))
+  exists_accPt h.nonempty
 
 instance countableDimensional : CountableDimensionalSpace (LinedStar ι) :=
   LinedPoset.countableDimensional (fun _ ↦ 0) fun _ _ h ↦ absurd (le_iff.1 h.le) h.ne
