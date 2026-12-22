@@ -287,7 +287,8 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   homotopy models relative to prescribed finite sets. `ArtinianOrderRetract` applies
   this to finite retracts of well-partial-orders and their duals. `ArtinianIsolatedUnit`,
   `ArtinianDeformationUnit` and `ArtinianHomotopyAgreement` apply these models
-  to H-spaces, contractions and dimension.
+  to H-spaces, contractions and dimension. `ArtinianMarkedDeformation` lifts
+  the relative homotopy with all marked points through the Kolmogorov quotient.
   `ArtinianInflation`, `ArtinianInflationSize`, `ArtinianInflationPoints`,
   `ArtinianInflationSeparation`, `ArtinianInflationActions` and
   `ArtinianInflationChange` allow arbitrary indiscrete fibres over a T₀ space.
