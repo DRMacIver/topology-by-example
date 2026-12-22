@@ -273,6 +273,9 @@ public import TopologyByExample.Forcing.FilterMiller.Reals
 public import TopologyByExample.Forcing.FilterMiller.Reaping
 public import TopologyByExample.Forcing.FilterMiller.Skeleton
 public import TopologyByExample.Forcing.FilterMiller.Souslin
+public import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
+public import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
+public import TopologyByExample.Forcing.FilterMiller.SouslinFree.Realised
 public import TopologyByExample.Forcing.FilterMiller.Spec
 public import TopologyByExample.Forcing.FilterMiller.Submodel
 public import TopologyByExample.Forcing.FilterMiller.Windows

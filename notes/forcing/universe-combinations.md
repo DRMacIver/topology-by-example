@@ -6,10 +6,10 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 57 of the 101 occur, and Lean proves this for 56 of them.** The other one is CH with
+**At least 59 of the 101 occur, and Lean proves this for 58 of them.** The other one is CH with
 Souslin's hypothesis, due to Jensen.
-The published [Judah–Shelah model](https://shelah.logic.at/files/95365/336.pdf) gives one more, so **at least 58 occur, and
-57 of them are identified**. What is left mostly involves Souslin's hypothesis without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
+The published [Judah–Shelah model](https://shelah.logic.at/files/95365/336.pdf) gives one more, so **at least 60 occur, and
+59 of them are identified**. What is left mostly involves Souslin's hypothesis without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
 
 Nine of the library models were added for this note. Models 9a to 9e add
 [random reals](#adding-many-random-reals), and 11a, 13a, A1 and B1
@@ -52,7 +52,7 @@ An entry names a model. A dash marks an assignment not settled here.
 | 2 | > | > | > | 1 | > | not Borel | – | – | – | – | – | – |
 | 2B | > | > | > | 1 | > | Borel | Mathias | Mathias/$R$ | Mathias | Mathias/$R$ | – | – |
 | 3 | > | 1 | > | > | > | | FS | – | FS, tree | – | $Q$/Canjar | $Q$/Canjar, trees |
-| 4 | > | 1 | > | 1 | > | | big trees | – | big trees | – | – | – |
+| 4 | > | 1 | > | 1 | > | | big | big/$R$ | big | big/$R$ | – | – |
 | 5 | 1 | > | > | > | > | | Hechler | – | Hechler | Hechler, coherent tree | avoiding | avoiding, trees |
 | 6 | 1 | > | > | 1 | > | not Borel | 9e | r/MA | 9d | r/MA | – | – |
 | 6B | 1 | > | > | 1 | > | Borel | 11a | – | 11 | – | – | – |
@@ -67,9 +67,9 @@ An entry names a model. A dash marks an assignment not settled here.
 
 Here r/MA means many random reals over a model of Martin's axiom, r/rMA the same over a model of the
 restricted axiom described below, FS is the Fischer–Steprāns model, and
-*tree* and *short* refer to the constructions below. The letter b marks a
+*big* is the poset with big families, and *tree* and *short* refer to the constructions below. The letter b marks a
 model which realises **at least one** of the places with that letter. It is not
-counted among the 57.
+counted among the 59.
 
 * **b** is the [Judah–Shelah model](https://shelah.logic.at/files/95365/336.pdf), with a
   $Q$-set, the Sacks property and, by the [earlier note](topological-extremes.md), a Souslin
@@ -540,7 +540,10 @@ Other posets give other cells, and by the collapse below each power row also giv
 * Miller forcing gives **cell 10, power S and plain S**. Here a nonmeagre set of size $\aleph_1$ is preserved, and the Laver property again gives
   $\operatorname{cov}(\mathcal M)=\aleph_1$.
 
-These five are also
+* The poset with big families of the last section gives **cell 4, power S and plain S**. Each $P$-point of the ground model still generates an
+  ultrafilter, since this holds for the poset, holds trivially for $R$, and is preserved by countable supports.
+
+These seven are also
 [proved in Lean](../../lean/TopologyByExample/Forcing/Universe/RealisedSouslinFree.lean).
 
 ### Lowering the power of $\aleph_1$
@@ -553,12 +556,12 @@ Souslin tree. This is [proved in Lean](../../lean/TopologyByExample/Forcing/Powe
 
 ## What remains
 
-Of the 44 assignments not identified, 29 have Souslin's hypothesis and 15 a Souslin tree. By row, 13 are power,
-9 plain and 22 $Q$. Cell 2 is the only one with no model at all.
+Of the 42 assignments not identified, 27 have Souslin's hypothesis and 15 a Souslin tree. By row, 12 are power,
+8 plain and 22 $Q$. Cell 2 is the only one with no model at all.
 
 I found no new implication, so 101 may still be too large. The open places fall into groups.
 
-1. **Souslin's hypothesis by countable supports** (cells 3 to 7 and 11 to 12P). The poset $R$ below should be alternated with a poset for
+1. **Souslin's hypothesis by countable supports** (cells 3, 5, 6B, 7 and 11 to 12P). The poset $R$ below should be alternated with a poset for
    each cell. What is needed each time is a preservation theorem for the small cardinals. In cells 11P and 12P the partition must survive as well.
 2. **CH with Souslin's hypothesis.** This needs a theorem that an iteration of $R$ adds no reals at limit stages.
 3. **$Q$-sets with $\mathfrak d=\aleph_1$** (cells 11 to 12P), by the posets of Judah and Shelah.

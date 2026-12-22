@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Universe.Realised
+import TopologyByExample.Forcing.FilterMiller.SouslinFree.Realised
 import TopologyByExample.Forcing.ProperModels.LaverPropertyModels
 import TopologyByExample.Forcing.ProperModels.MathiasCohenModel
 
@@ -13,7 +14,7 @@ import TopologyByExample.Forcing.ProperModels.MathiasCohenModel
 # Profiles without Souslin trees from countable support iterations
 
 Countable support iterations which alternate a poset destroying all Souslin trees with Mathias,
-Cohen or Miller forcing give profiles with no Souslin trees and no uncountable `Q`-sets. Each occurs
+Cohen or Miller forcing, or with the forcing with big families of finite sets, give profiles with no Souslin trees and no uncountable `Q`-sets. Each occurs
 with `2^ℵ₁ > 𝔠` and with `2^ℵ₁ = 𝔠`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
@@ -52,5 +53,15 @@ theorem realised_miller_noTree_power :
 theorem realised_miller_noTree :
     (withoutTree false true false true false false false false).Realised.{u} :=
   realised_noSouslin_miller false
+
+/-- `𝔰, 𝔡, non(ℳ) > ℵ₁ = 𝔟 = cov(ℳ)`, with `2^ℵ₁ > 𝔠` and no Souslin trees. -/
+theorem realised_filterMiller_noTree_power :
+    (withoutTree true false false true false true false false).Realised.{u} :=
+  realised_noSouslin_filterMiller true
+
+/-- `𝔰, 𝔡, non(ℳ) > ℵ₁ = 𝔟 = cov(ℳ)`, with `2^ℵ₁ = 𝔠` and no Souslin trees. -/
+theorem realised_filterMiller_noTree :
+    (withoutTree false false false true false true false false).Realised.{u} :=
+  realised_noSouslin_filterMiller false
 
 end TopologyByExample.Forcing.UniverseProfile
