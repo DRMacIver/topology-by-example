@@ -204,8 +204,9 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianSumActions` distinguishes summands by their closed points.
   `ArtinianSumCore` and `ArtinianSumDimension` vary a contractible summand
   and the dimension of a rigid space. `ArtinianDoubles` computes properties
-  of the sum of two copies. `ArtinianSumLines`, `ArtinianMixedEuler` and
-  `ArtinianMarkedSums` distinguish summands and control Euler cancellation.
+  of the sum of two copies. `ArtinianSumLines`, `ArtinianMixedEuler`,
+  `ArtinianMarkedSums` and `ArtinianMarkedBalanced` distinguish summands
+  and control Euler cancellation.
   `ArtinianInvariantPiece` and `ArtinianInvariantFixed` give fixed points
   using an invariant component of an infinite abelian action.
   `ArtinianCofinalFixed` treats cofinal invariant classes and groups of
@@ -221,7 +222,23 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   closed points to build compact incoherent spaces.
   `ArtinianFiniteSymmetry` treats transpositions in finite forests and stars.
   `ArtinianMovingClosed` produces a closed discrete kernel from two
-  closed points in a common orbit.
+  closed points in a common orbit. `ArtinianClopenPairs` gives a
+  compactness criterion from closed points that cannot be separated.
+  `ArtinianOrbitIdeals` and `ArtinianOrbitPair` rule out a fixed-point-free
+  action by studying a pair of ultraconnected open sets.
+  `ArtinianClosedTriple`, `ArtinianTripleControl`, `ArtinianTripleMarks`,
+  `ArtinianTripleFinite` and `ArtinianTripleLarge` retain two closed
+  points with a common generisation while enlarging a third fibre.
+  `ArtinianTwinCovers`, `ArtinianTwinActions`, `ArtinianTwinDimension`,
+  `ArtinianTwinMotion`, `ArtinianTwinModels` and `ArtinianSuppressMotion`
+  interchange branches with a choice of cut points. `ArtinianSoloActions`,
+  `ArtinianSoloMotion` and `ArtinianSoloModels` confine the action to
+  one branch.
+  `ArtinianFiniteUnitHidden`, `ArtinianFiniteUnitVertical`,
+  `ArtinianFiniteUnitBranchSites`, `ArtinianFiniteUnitBranchMarks`,
+  `ArtinianFiniteUnitBranchMasks`, `ArtinianFiniteUnitBranchProduct` and
+  `ArtinianFiniteUnitBranchModels` vary the isolated fibres and attach
+  unbounded chains at moving closed points.
   `ArtinianFiniteUnitCuts`, `ArtinianFiniteUnitDoor` and `ArtinianFiniteUnitAlmost`
   restrict cut points and the symmetries of door and almost discrete spaces.
   `ArtinianFiniteUnitMovingCut` shows when commutativity forces a fixed

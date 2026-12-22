@@ -52,6 +52,7 @@ theorem isolated_spurs :
     ∃ (E : Type u) (_ : TopologicalSpace E), Agreement E X ∧ HasClosedPoint E ∧
       HasIsolatedCut E ∧ ¬ExtremallyDisconnected E ∧ ¬CollectionwiseHausdorffSpace E ∧
       (DimAtMostOneSpace E ↔ DimAtMostOneSpace X) ∧
+      (¬CollectionwiseHausdorffSpace X → ClosedTriple E) ∧
       Controlled {x : E | IsClosed ({x} : Set E)} := by
   have : AlexandrovDiscrete X := ArtinianSpace.alexandrov
   have : Finite (closedPoints X) := finite_closed
@@ -73,7 +74,7 @@ theorem isolated_spurs :
   have hc : IsClosed ({old x} : Set E) := old_isClosed.mpr hx
   have ht : IsClosed ({arm i ⊤} : Set E) := arm_isClosed.mpr ⟨rfl, hr.trans hs⟩
   refine ⟨E, inferInstance, agreement hi h₁ h₂, ⟨old x, hc⟩,
-    ⟨preconnected, arm i m, ?_, ?_, puncture_arm i rfl (hr.trans hs)⟩, ?_, ?_, ?_, ?_⟩
+    ⟨preconnected, arm i m, ?_, ?_, puncture_arm i rfl (hr.trans hs)⟩, ?_, ?_, ?_, ?_, ?_⟩
   · simpa [m, show Iic (0 : Fin (n + 2 + 1)) = {0} by ext; simp] using
       open_segment (a := a) (m := m) i 0
   · exact fun h ↦ (hr.trans hs).ne (arm_isClosed.mp h).1
@@ -95,6 +96,12 @@ theorem isolated_spurs :
       infer_instance
     have he := dimension_iff_of_marks (m := m) hd hu (le_refl 1)
     exact ⟨fun h ↦ ⟨he.mp h.out⟩, fun h ↦ ⟨he.mpr h.out⟩⟩
+  · intro h
+    obtain ⟨b, d, hb, hd, hbd⟩ := ClosedTriple.pair h
+    let j : closedPoints X := ⟨b, hb⟩
+    exact ⟨old b, arm j ⊤, old d, arm j m, old_isClosed.mpr hb,
+      arm_isClosed.mpr ⟨rfl, hr.trans hs⟩, old_isClosed.mpr hd, by simp,
+      fun h' ↦ hbd (old.inj h'), by simp, below j le_rfl, arm_spec.mpr ⟨rfl, le_top⟩⟩
   obtain ⟨G, ho, harm⟩ := actions hi h₁ h₂
   rintro (y | ⟨j, k⟩) hy
   · let j : closedPoints X := ⟨y, old_isClosed.mp hy⟩

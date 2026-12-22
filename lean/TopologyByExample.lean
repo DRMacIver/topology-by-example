@@ -1513,7 +1513,9 @@ public import TopologyByExample.Theorems.ArtinianBranchProduct
 public import TopologyByExample.Theorems.ArtinianBranchSeparation
 public import TopologyByExample.Theorems.ArtinianBranches
 public import TopologyByExample.Theorems.ArtinianChains
+public import TopologyByExample.Theorems.ArtinianClopenPairs
 public import TopologyByExample.Theorems.ArtinianClosedProduct
+public import TopologyByExample.Theorems.ArtinianClosedTriple
 public import TopologyByExample.Theorems.ArtinianCofinalFixed
 public import TopologyByExample.Theorems.ArtinianCompactControl
 public import TopologyByExample.Theorems.ArtinianConstructions
@@ -1554,6 +1556,11 @@ public import TopologyByExample.Theorems.ArtinianFiniteUnitAlmost
 public import TopologyByExample.Theorems.ArtinianFiniteUnitAnchor
 public import TopologyByExample.Theorems.ArtinianFiniteUnitBeat
 public import TopologyByExample.Theorems.ArtinianFiniteUnitBounded
+public import TopologyByExample.Theorems.ArtinianFiniteUnitBranchMarks
+public import TopologyByExample.Theorems.ArtinianFiniteUnitBranchMasks
+public import TopologyByExample.Theorems.ArtinianFiniteUnitBranchModels
+public import TopologyByExample.Theorems.ArtinianFiniteUnitBranchProduct
+public import TopologyByExample.Theorems.ArtinianFiniteUnitBranchSites
 public import TopologyByExample.Theorems.ArtinianFiniteUnitComponents
 public import TopologyByExample.Theorems.ArtinianFiniteUnitCuts
 public import TopologyByExample.Theorems.ArtinianFiniteUnitDoor
@@ -1565,6 +1572,7 @@ public import TopologyByExample.Theorems.ArtinianFiniteUnitForest
 public import TopologyByExample.Theorems.ArtinianFiniteUnitForestKernel
 public import TopologyByExample.Theorems.ArtinianFiniteUnitFrame
 public import TopologyByExample.Theorems.ArtinianFiniteUnitFrameModels
+public import TopologyByExample.Theorems.ArtinianFiniteUnitHidden
 public import TopologyByExample.Theorems.ArtinianFiniteUnitMotion
 public import TopologyByExample.Theorems.ArtinianFiniteUnitMovingCut
 public import TopologyByExample.Theorems.ArtinianFiniteUnitMovingMinima
@@ -1574,6 +1582,7 @@ public import TopologyByExample.Theorems.ArtinianFiniteUnitPoleExceptional
 public import TopologyByExample.Theorems.ArtinianFiniteUnitSuspension
 public import TopologyByExample.Theorems.ArtinianFiniteUnitVaried
 public import TopologyByExample.Theorems.ArtinianFiniteUnitVariedFrames
+public import TopologyByExample.Theorems.ArtinianFiniteUnitVertical
 public import TopologyByExample.Theorems.ArtinianFiniteness
 public import TopologyByExample.Theorems.ArtinianForkArms
 public import TopologyByExample.Theorems.ArtinianForkCuts
@@ -1616,6 +1625,7 @@ public import TopologyByExample.Theorems.ArtinianLevels
 public import TopologyByExample.Theorems.ArtinianLineActions
 public import TopologyByExample.Theorems.ArtinianLongChains
 public import TopologyByExample.Theorems.ArtinianMarked
+public import TopologyByExample.Theorems.ArtinianMarkedBalanced
 public import TopologyByExample.Theorems.ArtinianMarkedBounded
 public import TopologyByExample.Theorems.ArtinianMarkedBoundedModels
 public import TopologyByExample.Theorems.ArtinianMarkedBoundedSize
@@ -1695,6 +1705,8 @@ public import TopologyByExample.Theorems.ArtinianModelShrink
 public import TopologyByExample.Theorems.ArtinianModelTests
 public import TopologyByExample.Theorems.ArtinianMovingClosed
 public import TopologyByExample.Theorems.ArtinianNormalEnds
+public import TopologyByExample.Theorems.ArtinianOrbitIdeals
+public import TopologyByExample.Theorems.ArtinianOrbitPair
 public import TopologyByExample.Theorems.ArtinianOrdinal
 public import TopologyByExample.Theorems.ArtinianOrdinalFibres
 public import TopologyByExample.Theorems.ArtinianOrdinalFibresActions
@@ -1721,6 +1733,9 @@ public import TopologyByExample.Theorems.ArtinianProductSeparation
 public import TopologyByExample.Theorems.ArtinianProductUniform
 public import TopologyByExample.Theorems.ArtinianQuotient
 public import TopologyByExample.Theorems.ArtinianSize
+public import TopologyByExample.Theorems.ArtinianSoloActions
+public import TopologyByExample.Theorems.ArtinianSoloModels
+public import TopologyByExample.Theorems.ArtinianSoloMotion
 public import TopologyByExample.Theorems.ArtinianSplitEnd
 public import TopologyByExample.Theorems.ArtinianSplits
 public import TopologyByExample.Theorems.ArtinianStabilizers
@@ -1730,6 +1745,7 @@ public import TopologyByExample.Theorems.ArtinianSumActions
 public import TopologyByExample.Theorems.ArtinianSumCore
 public import TopologyByExample.Theorems.ArtinianSumDimension
 public import TopologyByExample.Theorems.ArtinianSumLines
+public import TopologyByExample.Theorems.ArtinianSuppressMotion
 public import TopologyByExample.Theorems.ArtinianTipCrowns
 public import TopologyByExample.Theorems.ArtinianTipHomotopy
 public import TopologyByExample.Theorems.ArtinianTipMaps
@@ -1743,6 +1759,15 @@ public import TopologyByExample.Theorems.ArtinianTipSplit
 public import TopologyByExample.Theorems.ArtinianTipStems
 public import TopologyByExample.Theorems.ArtinianTipTests
 public import TopologyByExample.Theorems.ArtinianTorsion
+public import TopologyByExample.Theorems.ArtinianTripleControl
+public import TopologyByExample.Theorems.ArtinianTripleFinite
+public import TopologyByExample.Theorems.ArtinianTripleLarge
+public import TopologyByExample.Theorems.ArtinianTripleMarks
+public import TopologyByExample.Theorems.ArtinianTwinActions
+public import TopologyByExample.Theorems.ArtinianTwinCovers
+public import TopologyByExample.Theorems.ArtinianTwinDimension
+public import TopologyByExample.Theorems.ArtinianTwinModels
+public import TopologyByExample.Theorems.ArtinianTwinMotion
 public import TopologyByExample.Theorems.ArtinianUnit
 public import TopologyByExample.Theorems.ArtinianUnitEuler
 public import TopologyByExample.Theorems.ArtinianUnitFixed
