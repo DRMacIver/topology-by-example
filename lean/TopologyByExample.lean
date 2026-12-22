@@ -2737,6 +2737,8 @@ public import TopologyByExample.Spaces.SparseTwin054
 public import TopologyByExample.Spaces.SparseTwin055
 public import TopologyByExample.Spaces.SparseTwin056
 public import TopologyByExample.Spaces.SparseTwin057
+public import TopologyByExample.Spaces.CondensedLuzin
+public import TopologyByExample.Spaces.CondensedLuzinDeletion
 public import TopologyByExample.Spaces.SpecialLuzinMenger
 public import TopologyByExample.Spaces.SpecialLuzinSpace
 public import TopologyByExample.Spaces.Sphere
@@ -4863,6 +4865,7 @@ public import TopologyByExample.Theorems.FilterSubspaces
 public import TopologyByExample.Theorems.FinerHausdorffTopology
 public import TopologyByExample.Theorems.GroupableClosedSubspaces
 public import TopologyByExample.Theorems.GroupableSums
+public import TopologyByExample.Theorems.GroupableHurewicz
 public import TopologyByExample.Theorems.HurewiczGroupable
 public import TopologyByExample.Theorems.IsolatedLayers
 public import TopologyByExample.Theorems.LocallyCompactCoherentProduct

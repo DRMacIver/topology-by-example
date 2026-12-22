@@ -432,6 +432,954 @@ sparse:
     axioms: [ch]
   - recipe: sum(sum(special-luzin-set, sum(opc-rationals, sum(modified-telophase, menger-filter-set-with-isolated-points))), sum(arens-fort-triangle, rigid-line-rows))
     axioms: [ch]
+  - recipe: condensed-generic-luzin-set
+    axioms: [ch]
+  - recipe: closed-extension(generic-luzin-set)
+    axioms: [ch]
+  - recipe: private-extension(generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(generic-luzin-set, gap-grid)
+    axioms: [ch]
+  - recipe: sum(generic-luzin-set, jia-dcpo)
+    axioms: [ch]
+  - recipe: sum(generic-luzin-set, chen-dcpo)
+    axioms: [ch]
+  - recipe: sum(generic-luzin-set, rationals)
+    axioms: [ch]
+  - recipe: sum(generic-luzin-set, opc-rationals)
+    axioms: [ch]
+  - recipe: sum(generic-luzin-set, punctured-rows)
+    axioms: [ch]
+  - recipe: sum(generic-luzin-set, cofinite-naturals)
+    axioms: [ch]
+  - recipe: sum(condensed-generic-luzin-set, cross-fan)
+    axioms: [ch]
+  - recipe: sum(condensed-generic-luzin-set, branch-fan)
+    axioms: [ch]
+  - recipe: sum(condensed-generic-luzin-set, branch-tip)
+    axioms: [ch]
+  - recipe: sum(opc-rationals-square, generic-luzin-set)
+    axioms: [ch]
+  - recipe: product(generic-luzin-set, cofinite-naturals)
+    axioms: [ch]
+  - recipe: sum(condensed-generic-luzin-set, rooted-fork)
+    axioms: [ch]
+  - recipe: sum(countable-ladder-tree, generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(double-rational-wedge, generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(condensed-generic-luzin-set, appert-space)
+    axioms: [ch]
+  - recipe: sum(condensed-generic-luzin-set, split-spokes)
+    axioms: [ch]
+  - recipe: sum(condensed-generic-luzin-set, opc-arens-fort)
+    axioms: [ch]
+  - recipe: cocountable-extension(generic-luzin-set, ray-tip)
+    axioms: [ch]
+  - recipe: sum(condensed-generic-luzin-set, rigid-line-rows)
+    axioms: [ch]
+  - recipe: sum(free-ultrafilter-topology, generic-luzin-set)
+    axioms: [ch]
+  - recipe: cocountable-extension(generic-luzin-set, gap-grid)
+    axioms: [ch]
+  - recipe: cocountable-extension(generic-luzin-set, jia-dcpo)
+    axioms: [ch]
+  - recipe: cocountable-extension(generic-luzin-set, chen-dcpo)
+    axioms: [ch]
+  - recipe: sum(condensed-generic-luzin-set, cocountable-reals)
+    axioms: [ch]
+  - recipe: sum(condensed-generic-luzin-set, ultrafilter-faces)
+    axioms: [ch]
+  - recipe: cocountable-extension(generic-luzin-set, branch-tip)
+    axioms: [ch]
+  - recipe: sum(condensed-generic-luzin-set, cofinite-omega-one)
+    axioms: [ch]
+  - recipe: cocountable-extension(generic-luzin-set, rooted-fork)
+    axioms: [ch]
+  - recipe: sum(condensed-generic-luzin-set, arens-fort-triangle)
+    axioms: [ch]
+  - recipe: sum(condensed-generic-luzin-set, fibred-limit-copies)
+    axioms: [ch]
+  - recipe: cocountable-extension(generic-luzin-set, split-spokes)
+    axioms: [ch]
+  - recipe: cocountable-extension(generic-luzin-set, opc-arens-fort)
+    axioms: [ch]
+  - recipe: cocountable-extension(generic-luzin-set, punctured-rows)
+    axioms: [ch]
+  - recipe: product(condensed-generic-luzin-set, cofinite-omega-one)
+    axioms: [ch]
+  - recipe: cocountable-extension(generic-luzin-set, cocountable-reals)
+    axioms: [ch]
+  - recipe: cocountable-extension(generic-luzin-set, cofinite-naturals)
+    axioms: [ch]
+  - recipe: private-cocountable-extension(generic-luzin-set, cross-fan)
+    axioms: [ch]
+  - recipe: cocountable-extension(gap-grid, condensed-generic-luzin-set)
+    axioms: [ch]
+  - recipe: cocountable-extension(generic-luzin-set, cofinite-omega-one)
+    axioms: [ch]
+  - recipe: cocountable-extension(jia-dcpo, condensed-generic-luzin-set)
+    axioms: [ch]
+  - recipe: private-cocountable-extension(generic-luzin-set, branch-fan)
+    axioms: [ch]
+  - recipe: cocountable-extension(chen-dcpo, condensed-generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(condensed-special-luzin-set, condensed-generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(perfect-set-sequences-limit, condensed-generic-luzin-set)
+    axioms: [ch]
+  - recipe: cocountable-extension(generic-luzin-set, opc-rationals-square)
+    axioms: [ch]
+  - recipe: private-cocountable-extension(generic-luzin-set, split-spokes)
+    axioms: [ch]
+  - recipe: private-cocountable-extension(generic-luzin-set, opc-rationals)
+    axioms: [ch]
+  - recipe: private-cocountable-extension(generic-luzin-set, rigid-line-rows)
+    axioms: [ch]
+  - recipe: private-cocountable-extension(generic-luzin-set, cofinite-omega-one)
+    axioms: [ch]
+  - recipe: private-cocountable-extension(generic-luzin-set, arens-fort-triangle)
+    axioms: [ch]
+  - recipe: sum(cofinite-right-ray-omega-one-plus-one, condensed-generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(compact-coded-cylinder-line-extension, condensed-generic-luzin-set)
+    axioms: [ch]
+  - recipe: product(cofinite-right-ray-omega-one-plus-one, condensed-generic-luzin-set)
+    axioms: [ch]
+  - recipe: private-cocountable-extension(generic-luzin-set, perfect-set-sequences-limit)
+    axioms: [ch]
+  - recipe: cocountable-extension(generic-luzin-set, alexandroff-duplicate-cofinite-naturals)
+    axioms: [ch]
+  - recipe: private-cocountable-extension(generic-luzin-set, compact-coded-cylinder-line-extension)
+    axioms: [ch]
+  - recipe: sum(sum(gap-grid, branch-fan), generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(sum(branch-fan, rationals), generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(sum(chen-dcpo, branch-fan), generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(closed-extension(generic-luzin-set), branch-fan)
+    axioms: [ch]
+  - recipe: sum(closed-extension(generic-luzin-set), branch-tip)
+    axioms: [ch]
+  - recipe: sum(closed-extension(generic-luzin-set), rooted-fork)
+    axioms: [ch]
+  - recipe: sum(private-extension(generic-luzin-set), branch-fan)
+    axioms: [ch]
+  - recipe: sum(sum(punctured-rows, gap-grid), generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(sum(branch-fan, opc-rationals), generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(sum(punctured-rows, chen-dcpo), generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(sum(punctured-rows, branch-fan), generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(closed-extension(generic-luzin-set), opc-arens-fort)
+    axioms: [ch]
+  - recipe: sum(sum(punctured-rows, rooted-fork), generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(private-extension(generic-luzin-set), opc-arens-fort)
+    axioms: [ch]
+  - recipe: sum(sum(opc-rationals, modified-fort), generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(sum(branch-fan, cofinite-naturals), generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(sum(branch-fan, cross-fan), condensed-generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(sum(rigid-line-space, opc-rationals), generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(closed-extension(chen-dcpo), condensed-generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(sum(branch-fan, branch-tip), condensed-generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(sum(opc-rationals-square, branch-fan), generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(sum(branch-fan, rooted-fork), condensed-generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(sum(double-rational-wedge, branch-fan), generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(sum(noetherian-mad, cofinite-naturals), generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(sum(arens-fort-triangle, opc-rationals), generic-luzin-set)
+    axioms: [ch]
+  - recipe: product(sum(cofinite-naturals, appert-space), generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(sum(branch-fan, modified-fort), condensed-generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(sum(opc-rationals-square, modified-fort), generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(sum(branch-fan, cofinite-reals), condensed-generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(sum(opc-arens-fort, branch-fan), condensed-generic-luzin-set)
+    axioms: [ch]
+  - recipe: product(sum(noetherian-mad, cofinite-naturals), generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(sum(free-ultrafilter-topology, branch-fan), generic-luzin-set)
+    axioms: [ch]
+  - recipe: cocountable-extension(generic-luzin-set, sum(gap-grid, branch-fan))
+    axioms: [ch]
+  - recipe: cocountable-extension(generic-luzin-set, sum(branch-fan, either-or))
+    axioms: [ch]
+  - recipe: cocountable-extension(generic-luzin-set, sum(chen-dcpo, branch-fan))
+    axioms: [ch]
+  - recipe: sum(sum(branch-fan, rigid-tree-layer-plus-point), generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(sum(cocountable-reals, branch-fan), condensed-generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(sum(ultrafilter-faces, branch-fan), condensed-generic-luzin-set)
+    axioms: [ch]
+  - recipe: cocountable-extension(chen-dcpo, closed-extension(generic-luzin-set))
+    axioms: [ch]
+  - recipe: cocountable-extension(generic-luzin-set, sum(branch-fan, branch-tip))
+    axioms: [ch]
+  - recipe: sum(closed-extension(generic-luzin-set), closed-extension(chen-dcpo))
+    axioms: [ch]
+  - recipe: sum(closed-extension(generic-luzin-set), condensed-special-luzin-set)
+    axioms: [ch]
+  - recipe: sum(closed-extension(generic-luzin-set), sum(branch-fan, branch-tip))
+    axioms: [ch]
+  - recipe: cocountable-extension(generic-luzin-set, sum(branch-fan, rooted-fork))
+    axioms: [ch]
+  - recipe: sum(closed-extension(generic-luzin-set), sum(branch-fan, rooted-fork))
+    axioms: [ch]
+  - recipe: sum(sum(perfect-set-sequences-limit, opc-rationals), generic-luzin-set)
+    axioms: [ch]
+  - recipe: cocountable-extension(generic-luzin-set, sum(branch-fan, modified-fort))
+    axioms: [ch]
+  - recipe: cocountable-extension(generic-luzin-set, sum(branch-fan, cofinite-reals))
+    axioms: [ch]
+  - recipe: cocountable-extension(generic-luzin-set, sum(opc-arens-fort, branch-fan))
+    axioms: [ch]
+  - recipe: cocountable-extension(generic-luzin-set, sum(punctured-rows, branch-fan))
+    axioms: [ch]
+  - recipe: sum(closed-extension(generic-luzin-set), sum(opc-arens-fort, branch-fan))
+    axioms: [ch]
+  - recipe: sum(sum(opc-arens-fort, two-limit-sequence), condensed-generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(private-extension(generic-luzin-set), sum(opc-arens-fort, branch-fan))
+    axioms: [ch]
+  - recipe: sum(sum(opc-arens-fort, dispersion-tail-nat), condensed-generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(sum(opc-arens-fort, open-long-ray-upper), condensed-generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(sum(two-limit-sequence, free-ultrafilter-topology), generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(sum(arens-fort-triangle, rigid-line-rows), condensed-generic-luzin-set)
+    axioms: [ch]
+  - recipe: cocountable-extension(generic-luzin-set, sum(branch-fan, cofinite-naturals))
+    axioms: [ch]
+  - recipe: cocountable-extension(generic-luzin-set, sum(cocountable-reals, branch-fan))
+    axioms: [ch]
+  - recipe: cocountable-extension(generic-luzin-set, sum(modified-fort, cofinite-reals))
+    axioms: [ch]
+  - recipe: private-cocountable-extension(generic-luzin-set, sum(branch-fan, cross-fan))
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(gap-grid, branch-fan), condensed-generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(sum(arens-fort-triangle, rigid-tree-layer-plus-point), generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(sum(cofinite-reals, opc-arens-fort), closed-extension(generic-luzin-set))
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(chen-dcpo, branch-fan), condensed-generic-luzin-set)
+    axioms: [ch]
+  - recipe: private-cocountable-extension(generic-luzin-set, sum(branch-fan, rooted-fork))
+    axioms: [ch]
+  - recipe: cocountable-extension(generic-luzin-set, sum(opc-rationals-square, branch-fan))
+    axioms: [ch]
+  - recipe: private-cocountable-extension(generic-luzin-set, sum(branch-fan, modified-fort))
+    axioms: [ch]
+  - recipe: private-cocountable-extension(generic-luzin-set, sum(branch-fan, opc-rationals))
+    axioms: [ch]
+  - recipe: private-cocountable-extension(generic-luzin-set, sum(branch-fan, cofinite-reals))
+    axioms: [ch]
+  - recipe: private-cocountable-extension(generic-luzin-set, sum(opc-arens-fort, branch-fan))
+    axioms: [ch]
+  - recipe: sum(sum(opc-arens-fort, two-limit-sequence), closed-extension(generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(torus, menger-filter-set-with-isolated-points), condensed-special-luzin-set)
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(chen-dcpo, branch-fan), closed-extension(generic-luzin-set))
+    axioms: [ch]
+  - recipe: private-cocountable-extension(generic-luzin-set, sum(rigid-line-space, opc-rationals))
+    axioms: [ch]
+  - recipe: sum(sum(perfect-set-sequences-limit, arens-fort-triangle), condensed-generic-luzin-set)
+    axioms: [ch]
+  - recipe: sum(sum(telophase, menger-filter-set-with-isolated-points), condensed-special-luzin-set)
+    axioms: [ch]
+  - recipe: sum(sum(cofinite-right-ray-omega-one-plus-one, rooted-fork), condensed-generic-luzin-set)
+    axioms: [ch]
+  - recipe: private-cocountable-extension(generic-luzin-set, sum(perfect-set-sequences-limit, opc-rationals))
+    axioms: [ch]
+  - recipe: sum(sum(cofinite-right-ray-omega-one-plus-one, rooted-fork), closed-extension(generic-luzin-set))
+    axioms: [ch]
+  - recipe: alexandroff-duplicate(sum(real-direct-sum, trace-fan))
+    axioms: [ch]
+  - recipe: alexandroff-duplicate(sum(weak-hilbert-space, trace-fan))
+    axioms: [ch]
+  - recipe: alexandroff-duplicate(sum(rigid-tree-layer-plus-point, trace-fan))
+    axioms: [ch]
+  - recipe: closed-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: closed-extension(sum(sum(chen-dcpo, branch-fan), generic-luzin-set))
+    axioms: [ch]
+  - recipe: private-extension(sum(sum(chen-dcpo, branch-fan), generic-luzin-set))
+    axioms: [ch]
+  - recipe: alexandroff-duplicate(sum(sum(branch-fan, cofinite-naturals), generic-luzin-set))
+    axioms: [ch]
+  - recipe: closed-extension(sum(sum(torus, menger-filter-set-with-isolated-points), condensed-special-luzin-set))
+    axioms: [ch]
+  - recipe: private-extension(sum(sum(torus, menger-filter-set-with-isolated-points), condensed-special-luzin-set))
+    axioms: [ch]
+  - recipe: closed-extension(sum(sum(telophase, menger-filter-set-with-isolated-points), condensed-special-luzin-set))
+    axioms: [ch]
+  - recipe: private-extension(sum(sum(telophase, menger-filter-set-with-isolated-points), condensed-special-luzin-set))
+    axioms: [ch]
+  - recipe: sum(branch-fan, sum(generic-luzin-set, jia-dcpo))
+    axioms: [ch]
+  - recipe: sum(special-luzin-set, sum(generic-luzin-set, gap-grid))
+    axioms: [ch]
+  - recipe: sum(special-luzin-set, sum(generic-luzin-set, jia-dcpo))
+    axioms: [ch]
+  - recipe: sum(special-luzin-set, sum(generic-luzin-set, chen-dcpo))
+    axioms: [ch]
+  - recipe: sum(special-luzin-set, sum(generic-luzin-set, rationals))
+    axioms: [ch]
+  - recipe: sum(special-luzin-set, sum(generic-luzin-set, opc-rationals))
+    axioms: [ch]
+  - recipe: sum(branch-fan, product(generic-luzin-set, cofinite-naturals))
+    axioms: [ch]
+  - recipe: sum(special-luzin-set, sum(generic-luzin-set, cofinite-naturals))
+    axioms: [ch]
+  - recipe: sum(branch-fan, sum(condensed-generic-luzin-set, rigid-line-rows))
+    axioms: [ch]
+  - recipe: cocountable-extension(branch-fan, sum(generic-luzin-set, jia-dcpo))
+    axioms: [ch]
+  - recipe: sum(special-luzin-set, sum(opc-rationals-square, generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(special-luzin-set, product(generic-luzin-set, cofinite-naturals))
+    axioms: [ch]
+  - recipe: sum(arens-fort-triangle, sum(condensed-generic-luzin-set, branch-fan))
+    axioms: [ch]
+  - recipe: sum(sum(branch-fan, modified-fort), sum(generic-luzin-set, rationals))
+    axioms: [ch]
+  - recipe: sum(sum(gap-grid, branch-fan), sum(generic-luzin-set, punctured-rows))
+    axioms: [ch]
+  - recipe: sum(sum(opc-arens-fort, branch-fan), sum(generic-luzin-set, jia-dcpo))
+    axioms: [ch]
+  - recipe: sum(sum(chen-dcpo, branch-fan), sum(generic-luzin-set, punctured-rows))
+    axioms: [ch]
+  - recipe: sum(special-luzin-set, sum(free-ultrafilter-topology, generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(compact-coded-cylinder-line-extension, sum(generic-luzin-set, rationals))
+    axioms: [ch]
+  - recipe: sum(cross-fan, sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(branch-fan, sum(perfect-set-sequences-limit, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(branch-tip, sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(condensed-special-luzin-set, sum(condensed-generic-luzin-set, rooted-fork))
+    axioms: [ch]
+  - recipe: sum(sum(opc-arens-fort, branch-fan), sum(generic-luzin-set, cofinite-naturals))
+    axioms: [ch]
+  - recipe: cocountable-extension(branch-fan, product(generic-luzin-set, cofinite-naturals))
+    axioms: [ch]
+  - recipe: sum(appert-space, sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(coded-cylinder-line-extension, sum(condensed-generic-luzin-set, branch-fan))
+    axioms: [ch]
+  - recipe: sum(condensed-special-luzin-set, sum(condensed-generic-luzin-set, split-spokes))
+    axioms: [ch]
+  - recipe: sum(sum(arens-fort-triangle, rigid-line-rows), sum(generic-luzin-set, rationals))
+    axioms: [ch]
+  - recipe: sum(sum(branch-fan, modified-fort), sum(opc-rationals-square, generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(branch-fan, private-cocountable-extension(generic-luzin-set, rigid-line-rows))
+    axioms: [ch]
+  - recipe: sum(condensed-special-luzin-set, sum(condensed-generic-luzin-set, opc-arens-fort))
+    axioms: [ch]
+  - recipe: sum(punctured-rows, sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(branch-fan, branch-tip), sum(condensed-generic-luzin-set, opc-arens-fort))
+    axioms: [ch]
+  - recipe: sum(sum(branch-fan, modified-fort), sum(countable-ladder-tree, generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(branch-fan, rationals), sum(condensed-generic-luzin-set, rigid-line-rows))
+    axioms: [ch]
+  - recipe: sum(rigid-line-rows, sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(branch-fan, rooted-fork), sum(condensed-generic-luzin-set, opc-arens-fort))
+    axioms: [ch]
+  - recipe: sum(sum(opc-arens-fort, branch-fan), product(generic-luzin-set, cofinite-naturals))
+    axioms: [ch]
+  - recipe: sum(sum(opc-arens-fort, branch-fan), sum(condensed-generic-luzin-set, split-spokes))
+    axioms: [ch]
+  - recipe: sum(cocountable-reals, sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(condensed-special-luzin-set, sum(condensed-generic-luzin-set, ultrafilter-faces))
+    axioms: [ch]
+  - recipe: sum(arens-fort-triangle, private-cocountable-extension(generic-luzin-set, branch-fan))
+    axioms: [ch]
+  - recipe: sum(cofinite-omega-one, sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(perfect-set-layers, sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(arens-fort-triangle, rationals), sum(condensed-generic-luzin-set, branch-fan))
+    axioms: [ch]
+  - recipe: sum(sum(branch-fan, cofinite-reals), sum(condensed-generic-luzin-set, opc-arens-fort))
+    axioms: [ch]
+  - recipe: bernstein-extension(sum(condensed-generic-luzin-set, cofinite-omega-one), split-spokes)
+    axioms: [ch]
+  - recipe: sum(arens-fort-triangle, sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(fibred-limit-copies, sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: private-cocountable-extension(product(generic-luzin-set, cofinite-naturals), branch-fan)
+    axioms: [ch]
+  - recipe: sum(interval-with-leaves, sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(compact-coded-cylinder-line-extension, sum(countable-ladder-tree, generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(countable-ladder-tree, sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(double-rational-wedge, sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: product(cofinite-omega-one, sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(two-arcs-sharing-a-ray, sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: product(cofinite-right-ray-omega-one-plus-one, sum(condensed-generic-luzin-set, branch-fan))
+    axioms: [ch]
+  - recipe: sum(open-extension(misra-e0), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(arens-fort-triangle, rigid-line-rows), sum(condensed-generic-luzin-set, branch-fan))
+    axioms: [ch]
+  - recipe: sum(sum(branch-fan, cofinite-reals), cocountable-extension(generic-luzin-set, split-spokes))
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set), ray-tip)
+    axioms: [ch]
+  - recipe: sum(sum(perfect-set-sequences-limit, arens-fort-triangle), sum(generic-luzin-set, rationals))
+    axioms: [ch]
+  - recipe: cocountable-extension(gap-grid, sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: cocountable-extension(jia-dcpo, sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set), gap-grid)
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set), jia-dcpo)
+    axioms: [ch]
+  - recipe: sum(branch-fan, private-cocountable-extension(generic-luzin-set, perfect-set-sequences-limit))
+    axioms: [ch]
+  - recipe: sum(cofinite-reals-times-plane, sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(branch-fan, rationals), sum(perfect-set-sequences-limit, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(compact-leaves, plane), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(plane, cofinite-reals), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(plane, opc-arens-fort), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: cocountable-extension(chen-dcpo, sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set), chen-dcpo)
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set), telophase)
+    axioms: [ch]
+  - recipe: sum(closed-extension(chen-dcpo), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(perfect-set-sequences-limit, sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(torus, rigid-line-rows), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set), branch-tip)
+    axioms: [ch]
+  - recipe: sum(coded-cylinder-line-extension, private-cocountable-extension(generic-luzin-set, branch-fan))
+    axioms: [ch]
+  - recipe: sum(sum(appert-space, cross-fan), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(telophase, appert-space), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set), rooted-fork)
+    axioms: [ch]
+  - recipe: sum(arens-fort-triangle, sum(compact-coded-cylinder-line-extension, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(punctured-rows, gap-grid), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(ultrafilter-faces, torus), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set), split-spokes)
+    axioms: [ch]
+  - recipe: sum(sum(branch-fan, rationals), private-cocountable-extension(generic-luzin-set, rigid-line-rows))
+    axioms: [ch]
+  - recipe: sum(sum(opc-arens-fort, telophase), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(punctured-rows, chen-dcpo), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set), opc-arens-fort)
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set), punctured-rows)
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set), wedge-cylinder)
+    axioms: [ch]
+  - recipe: sum(sum(appert-space, modified-fort), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(appert-space, opc-rationals), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(plane, closed-ray-omega-one), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(punctured-rows, rooted-fork), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(appert-space, cofinite-reals), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(opc-rationals, modified-fort), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(ultrafilter-faces, telophase), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(arens-fort-triangle, rationals), private-cocountable-extension(generic-luzin-set, branch-fan))
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set), cocountable-reals)
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set), cofinite-naturals)
+    axioms: [ch]
+  - recipe: sum(sum(cofinite-reals, opc-arens-fort), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(opc-arens-fort, wedge-cylinder), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(rigid-line-rows, cofinal-flips), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set), cofinite-omega-one)
+    axioms: [ch]
+  - recipe: sum(sum(branch-fan, rationals), sum(compact-coded-cylinder-line-extension, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(perfect-set-sequences-limit, arens-fort-triangle), sum(condensed-generic-luzin-set, branch-fan))
+    axioms: [ch]
+  - recipe: sum(sum(rigid-line-space, opc-rationals), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: product(sum(appert-space, cofinite-reals), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(compact-coded-cylinder-line-extension, sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set), opc-rationals-square)
+    axioms: [ch]
+  - recipe: sum(sum(arens-fort-triangle, appert-space), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(branch-fan, rooted-fork), sum(cofinite-right-ray-omega-one-plus-one, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(noetherian-mad, cofinite-naturals), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(chen-dcpo, plane), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(arens-fort-triangle, opc-rationals), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(opc-arens-fort, two-limit-sequence), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(plane, real-scott), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: product(sum(cofinite-naturals, appert-space), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(opc-arens-fort, dispersion-tail-nat), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(opc-arens-fort, open-long-ray-upper), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(opc-rationals-square, modified-fort), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: bernstein-extension(product(condensed-generic-luzin-set, cofinite-omega-one), sum(opc-arens-fort, cross-fan))
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set), sum(rooted-fork, plane))
+    axioms: [ch]
+  - recipe: product(cofinite-right-ray-omega-one-plus-one, sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(arens-fort-triangle, rigid-line-rows), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: product(sum(noetherian-mad, cofinite-naturals), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(branch-fan, rationals), private-cocountable-extension(generic-luzin-set, perfect-set-sequences-limit))
+    axioms: [ch]
+  - recipe: sum(sum(two-arcs-sharing-a-ray, cofinal-flips), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set), cofinite-reals-times-plane)
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set), sum(plane, cofinite-reals))
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set), sum(plane, opc-arens-fort))
+    axioms: [ch]
+  - recipe: private-cocountable-extension(compact-complement, sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: private-cocountable-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set), perfect-set-layers)
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set), closed-extension(chen-dcpo))
+    axioms: [ch]
+  - recipe: sum(product(interval-with-leaves, opc-arens-fort), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(opc-sequential-fan, interval-with-leaves), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(perfect-set-sequences-limit, opc-rationals), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(cantor-cube-face-sequences, wide-set-layers), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(product(circle-two-origins, closed-ray-omega-one), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(arens-fort-triangle, opc-rationals), sum(compact-coded-cylinder-line-extension, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(cofinite-right-ray-omega-one-plus-one, plane), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set), sum(plane, closed-ray-omega-one))
+    axioms: [ch]
+  - recipe: sum(sum(two-limit-sequence, free-ultrafilter-topology), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set), sum(modified-fort, cofinite-reals))
+    axioms: [ch]
+  - recipe: private-cocountable-extension(cofinite-reals-times-plane, sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(branch-fan, rationals), private-cocountable-extension(generic-luzin-set, compact-coded-cylinder-line-extension))
+    axioms: [ch]
+  - recipe: private-cocountable-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set), perfect-set-sequences-limit)
+    axioms: [ch]
+  - recipe: private-cocountable-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set), sum(torus, rigid-line-rows))
+    axioms: [ch]
+  - recipe: product(sum(cofinite-right-ray-omega-one-plus-one, plane), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(arens-fort-triangle, rigid-tree-layer-plus-point), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(perfect-set-sequences-limit, arens-fort-triangle), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(cofinite-right-ray-omega-one-plus-one, rooted-fork), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(compact-coded-cylinder-line-extension, cofinal-flips), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(wedge-cylinder, cofinite-right-ray-omega-one-plus-one), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: private-cocountable-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set), sum(rigid-line-space, opc-rationals))
+    axioms: [ch]
+  - recipe: private-cocountable-extension(sum(cocountable-reals, real-direct-sum), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set), product(circle-two-origins, closed-ray-omega-one))
+    axioms: [ch]
+  - recipe: private-cocountable-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set), sum(perfect-set-sequences-limit, opc-rationals))
+    axioms: [ch]
+  - recipe: sum(branch-tip, sum(closed-extension(generic-luzin-set), sum(opc-arens-fort, branch-fan)))
+    axioms: [ch]
+  - recipe: sum(opc-arens-fort, sum(closed-extension(generic-luzin-set), sum(branch-fan, rooted-fork)))
+    axioms: [ch]
+  - recipe: sum(branch-tip, closed-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set)))
+    axioms: [ch]
+  - recipe: sum(rooted-fork, closed-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set)))
+    axioms: [ch]
+  - recipe: sum(sum(arens-fort-triangle, rigid-line-rows), sum(sum(branch-fan, rationals), generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(opc-arens-fort, closed-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set)))
+    axioms: [ch]
+  - recipe: sum(perfect-set-layers, closed-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set)))
+    axioms: [ch]
+  - recipe: sum(sum(opc-arens-fort, telophase), sum(closed-extension(generic-luzin-set), condensed-special-luzin-set))
+    axioms: [ch]
+  - recipe: sum(closed-extension(chen-dcpo), sum(closed-extension(generic-luzin-set), sum(opc-arens-fort, branch-fan)))
+    axioms: [ch]
+  - recipe: sum(sum(perfect-set-sequences-limit, arens-fort-triangle), sum(sum(branch-fan, rationals), generic-luzin-set))
+    axioms: [ch]
+  - recipe: bernstein-extension(sum(sum(torus, menger-filter-set-with-isolated-points), condensed-special-luzin-set), plane)
+    axioms: [ch]
+  - recipe: sum(cofinite-reals-times-plane, closed-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set)))
+    axioms: [ch]
+  - recipe: sum(sum(plane, cofinite-reals), closed-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set)))
+    axioms: [ch]
+  - recipe: sum(closed-extension(chen-dcpo), closed-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set)))
+    axioms: [ch]
+  - recipe: sum(sum(opc-arens-fort, telophase), closed-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set)))
+    axioms: [ch]
+  - recipe: bernstein-extension(sum(sum(torus, menger-filter-set-with-isolated-points), condensed-special-luzin-set), appert-space)
+    axioms: [ch]
+  - recipe: sum(sum(cofinite-reals, opc-arens-fort), closed-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set)))
+    axioms: [ch]
+  - recipe: sum(sum(rigid-line-rows, sum(torus, arens-fort-triangle)), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(two-arcs-sharing-a-ray, sum(torus, rigid-line-rows)), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: bernstein-extension(sum(sum(torus, menger-filter-set-with-isolated-points), condensed-special-luzin-set), perfect-set-layers)
+    axioms: [ch]
+  - recipe: sum(sum(opc-arens-fort, two-limit-sequence), closed-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set)))
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(sum(torus, menger-filter-set-with-isolated-points), condensed-special-luzin-set), cocountable-reals)
+    axioms: [ch]
+  - recipe: sum(sum(perfect-set-sequences-limit, sum(arens-fort-triangle, rigid-line-rows)), sum(condensed-generic-luzin-set, branch-fan))
+    axioms: [ch]
+  - recipe: sum(sum(sum(plane, opc-arens-fort), closed-extension(chen-dcpo)), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(sum(plane, opc-arens-fort), branch-tip), closed-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set)))
+    axioms: [ch]
+  - recipe: sum(sum(arens-fort-triangle, sum(compact-coded-cylinder-line-extension, rationals)), sum(condensed-generic-luzin-set, branch-fan))
+    axioms: [ch]
+  - recipe: sum(sum(rigid-line-space, sum(arens-fort-triangle, opc-rationals)), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: sum(sum(rigid-line-rows, sum(two-arcs-sharing-a-ray, cofinal-flips)), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: bernstein-extension(sum(sum(torus, menger-filter-set-with-isolated-points), condensed-special-luzin-set), cantor-cube-face-sequences)
+    axioms: [ch]
+  - recipe: bernstein-extension(sum(sum(torus, menger-filter-set-with-isolated-points), condensed-special-luzin-set), sum(plane, cofinite-reals))
+    axioms: [ch]
+  - recipe: bernstein-extension(sum(sum(torus, menger-filter-set-with-isolated-points), condensed-special-luzin-set), sum(plane, opc-arens-fort))
+    axioms: [ch]
+  - recipe: bernstein-extension(sum(sum(torus, menger-filter-set-with-isolated-points), condensed-special-luzin-set), sum(plane, rigid-line-space))
+    axioms: [ch]
+  - recipe: bernstein-extension(sum(sum(torus, menger-filter-set-with-isolated-points), condensed-special-luzin-set), coded-cylinder-line-extension)
+    axioms: [ch]
+  - recipe: sum(sum(telophase, cofinite-right-ray-omega-one-plus-one), closed-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set)))
+    axioms: [ch]
+  - recipe: sum(sum(cofinite-right-ray-omega-one-plus-one, rooted-fork), closed-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set)))
+    axioms: [ch]
+  - recipe: sum(sum(perfect-set-sequences-limit, sum(arens-fort-triangle, opc-rationals)), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: bernstein-extension(sum(sum(torus, menger-filter-set-with-isolated-points), condensed-special-luzin-set), sum(rigid-line-rows, cofinal-flips))
+    axioms: [ch]
+  - recipe: sum(sum(perfect-set-sequences-limit, sum(arens-fort-triangle, rigid-line-rows)), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: bernstein-extension(sum(sum(torus, menger-filter-set-with-isolated-points), condensed-special-luzin-set), sum(arens-fort-triangle, appert-space))
+    axioms: [ch]
+  - recipe: sum(sum(compact-coded-cylinder-line-extension, sum(rigid-line-space, opc-rationals)), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: bernstein-extension(sum(sum(torus, menger-filter-set-with-isolated-points), condensed-special-luzin-set), sum(two-arcs-sharing-a-ray, cofinal-flips))
+    axioms: [ch]
+  - recipe: bernstein-extension(sum(sum(torus, menger-filter-set-with-isolated-points), condensed-special-luzin-set), sum(sum(plane, opc-arens-fort), cofinite-reals))
+    axioms: [ch]
+  - recipe: bernstein-extension(sum(sum(torus, menger-filter-set-with-isolated-points), condensed-special-luzin-set), sum(cantor-cube-face-sequences, wide-set-layers))
+    axioms: [ch]
+  - recipe: bernstein-extension(sum(sum(torus, menger-filter-set-with-isolated-points), condensed-special-luzin-set), sum(compact-coded-cylinder-line-extension, cofinal-flips))
+    axioms: [ch]
+  - recipe: bernstein-extension(sum(sum(torus, menger-filter-set-with-isolated-points), condensed-special-luzin-set), sum(arens-fort-triangle, sum(rigid-line-rows, metric-fan)))
+    axioms: [ch]
+  - recipe: sum(sum(perfect-set-sequences-limit, sum(arens-fort-triangle, rigid-line-rows)), sum(sum(torus, menger-filter-set-with-isolated-points), condensed-special-luzin-set))
+    axioms: [ch]
+  - recipe: private-cocountable-extension(sum(condensed-special-luzin-set, condensed-generic-luzin-set), sum(compact-coded-cylinder-line-extension, sum(rigid-line-space, opc-rationals)))
+    axioms: [ch]
+  - recipe: bernstein-extension(sum(sum(torus, menger-filter-set-with-isolated-points), condensed-special-luzin-set), sum(arens-fort-triangle, sum(compact-coded-cylinder-line-extension, k-topology)))
+    axioms: [ch]
+  - recipe: sum(sum(compact-coded-cylinder-line-extension, sum(rigid-line-space, sum(arens-fort-triangle, opc-rationals))), sum(condensed-special-luzin-set, condensed-generic-luzin-set))
+    axioms: [ch]
+  - recipe: condensed-refined-luzin
+    axioms: [ch]
+  - recipe: closed-extension(refined-generic-luzin)
+    axioms: [ch]
+  - recipe: private-extension(condensed-refined-luzin)
+    axioms: [ch]
+  - recipe: sum(condensed-refined-luzin, plane)
+    axioms: [ch]
+  - recipe: sum(refined-generic-luzin, gap-grid)
+    axioms: [ch]
+  - recipe: sum(refined-generic-luzin, jia-dcpo)
+    axioms: [ch]
+  - recipe: sum(refined-generic-luzin, chen-dcpo)
+    axioms: [ch]
+  - recipe: sum(condensed-refined-luzin, cross-fan)
+    axioms: [ch]
+  - recipe: sum(condensed-refined-luzin, telophase)
+    axioms: [ch]
+  - recipe: sum(condensed-refined-luzin, branch-tip)
+    axioms: [ch]
+  - recipe: sum(condensed-refined-luzin, rooted-fork)
+    axioms: [ch]
+  - recipe: sum(refined-generic-luzin, opc-rationals)
+    axioms: [ch]
+  - recipe: sum(condensed-refined-luzin, split-spokes)
+    axioms: [ch]
+  - recipe: sum(refined-generic-luzin, punctured-rows)
+    axioms: [ch]
+  - recipe: sum(refined-generic-luzin, real-direct-sum)
+    axioms: [ch]
+  - recipe: sum(condensed-refined-luzin, opc-arens-fort)
+    axioms: [ch]
+  - recipe: sum(condensed-refined-luzin, wedge-cylinder)
+    axioms: [ch]
+  - recipe: sum(condensed-refined-luzin, rigid-line-rows)
+    axioms: [ch]
+  - recipe: sum(refined-generic-luzin, cofinite-naturals)
+    axioms: [ch]
+  - recipe: sum(refined-generic-luzin, compact-complement)
+    axioms: [ch]
+  - recipe: sum(condensed-refined-luzin, cocountable-reals)
+    axioms: [ch]
+  - recipe: sum(condensed-refined-luzin, cofinite-omega-one)
+    axioms: [ch]
+  - recipe: sum(condensed-refined-luzin, perfect-set-layers)
+    axioms: [ch]
+  - recipe: sum(refined-generic-luzin, opc-rationals-square)
+    axioms: [ch]
+  - recipe: sum(condensed-refined-luzin, arens-fort-triangle)
+    axioms: [ch]
+  - recipe: sum(condensed-refined-luzin, fibred-limit-copies)
+    axioms: [ch]
+  - recipe: sum(refined-generic-luzin, countable-ladder-tree)
+    axioms: [ch]
+  - recipe: sum(condensed-refined-luzin, interval-with-leaves)
+    axioms: [ch]
+  - recipe: sum(condensed-refined-luzin, two-arcs-sharing-a-ray)
+    axioms: [ch]
+  - recipe: sum(free-ultrafilter-topology, refined-generic-luzin)
+    axioms: [ch]
+  - recipe: cocountable-extension(refined-generic-luzin, telophase)
+    axioms: [ch]
+  - recipe: cocountable-extension(refined-generic-luzin, branch-tip)
+    axioms: [ch]
+  - recipe: sum(cofinite-reals-times-plane, condensed-refined-luzin)
+    axioms: [ch]
+  - recipe: cocountable-extension(chen-dcpo, condensed-refined-luzin)
+    axioms: [ch]
+  - recipe: cocountable-extension(refined-generic-luzin, rooted-fork)
+    axioms: [ch]
+  - recipe: sum(perfect-set-sequences-limit, condensed-refined-luzin)
+    axioms: [ch]
+  - recipe: cocountable-extension(refined-generic-luzin, split-spokes)
+    axioms: [ch]
+  - recipe: cocountable-extension(refined-generic-luzin, opc-arens-fort)
+    axioms: [ch]
+  - recipe: cocountable-extension(refined-generic-luzin, wedge-cylinder)
+    axioms: [ch]
+  - recipe: cocountable-extension(refined-generic-luzin, cocountable-reals)
+    axioms: [ch]
+  - recipe: cocountable-extension(refined-generic-luzin, cofinite-omega-one)
+    axioms: [ch]
+  - recipe: cocountable-extension(refined-generic-luzin, fibred-limit-copies)
+    axioms: [ch]
+  - recipe: sum(compact-coded-cylinder-line-extension, condensed-refined-luzin)
+    axioms: [ch]
+  - recipe: sum(alexandroff-duplicate-cofinite-naturals, condensed-refined-luzin)
+    axioms: [ch]
+  - recipe: cocountable-extension(refined-generic-luzin, cofinite-reals-times-plane)
+    axioms: [ch]
+  - recipe: private-cocountable-extension(compact-complement, condensed-refined-luzin)
+    axioms: [ch]
+  - recipe: sum(sum(plane, real-scott), refined-generic-luzin)
+    axioms: [ch]
+  - recipe: sum(sum(plane, opc-rationals), refined-generic-luzin)
+    axioms: [ch]
+  - recipe: sum(sum(rooted-fork, plane), condensed-refined-luzin)
+    axioms: [ch]
+  - recipe: sum(closed-extension(refined-generic-luzin), telophase)
+    axioms: [ch]
+  - recipe: sum(sum(compact-leaves, plane), condensed-refined-luzin)
+    axioms: [ch]
+  - recipe: sum(sum(plane, opc-arens-fort), condensed-refined-luzin)
+    axioms: [ch]
+  - recipe: sum(sum(real-direct-sum, ray-tip), refined-generic-luzin)
+    axioms: [ch]
+  - recipe: sum(sum(telophase, opc-rationals), refined-generic-luzin)
+    axioms: [ch]
+  - recipe: sum(sum(torus, rigid-line-rows), condensed-refined-luzin)
+    axioms: [ch]
+  - recipe: sum(sum(opc-rationals-square, plane), refined-generic-luzin)
+    axioms: [ch]
+  - recipe: sum(sum(opc-rationals, modified-fort), refined-generic-luzin)
+    axioms: [ch]
+  - recipe: sum(sum(real-direct-sum, rooted-fork), refined-generic-luzin)
+    axioms: [ch]
+  - recipe: sum(sum(plane, closed-ray-omega-one), condensed-refined-luzin)
+    axioms: [ch]
+  - recipe: sum(sum(rigid-line-space, opc-rationals), refined-generic-luzin)
+    axioms: [ch]
+  - recipe: sum(closed-extension(refined-generic-luzin), fibred-limit-copies)
+    axioms: [ch]
+  - recipe: sum(sum(opc-rationals, modified-telophase), refined-generic-luzin)
+    axioms: [ch]
+  - recipe: sum(closed-extension(fibred-limit-copies), condensed-refined-luzin)
+    axioms: [ch]
+  - recipe: sum(sum(arens-fort-triangle, opc-rationals), refined-generic-luzin)
+    axioms: [ch]
+  - recipe: sum(sum(cocountable-reals, real-direct-sum), refined-generic-luzin)
+    axioms: [ch]
+  - recipe: sum(sum(real-direct-sum, perfect-set-layers), refined-generic-luzin)
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(chen-dcpo, plane), condensed-refined-luzin)
+    axioms: [ch]
+  - recipe: sum(sum(cofinite-naturals, two-limit-lattice), refined-generic-luzin)
+    axioms: [ch]
+  - recipe: sum(sum(rigid-line-rows, fibred-limit-copies), condensed-refined-luzin)
+    axioms: [ch]
+  - recipe: cocountable-extension(refined-generic-luzin, sum(plane, cofinite-reals))
+    axioms: [ch]
+  - recipe: cocountable-extension(refined-generic-luzin, sum(plane, opc-arens-fort))
+    axioms: [ch]
+  - recipe: sum(closed-extension(refined-generic-luzin), cofinite-reals-times-plane)
+    axioms: [ch]
+  - recipe: sum(closed-extension(refined-generic-luzin), sum(plane, cofinite-reals))
+    axioms: [ch]
+  - recipe: cocountable-extension(chen-dcpo, closed-extension(refined-generic-luzin))
+    axioms: [ch]
+  - recipe: sum(product(fibred-limit-copies, modified-fort), condensed-refined-luzin)
+    axioms: [ch]
+  - recipe: sum(product(interval-with-leaves, real-direct-sum), refined-generic-luzin)
+    axioms: [ch]
+  - recipe: sum(sum(opc-sequential-fan, interval-with-leaves), condensed-refined-luzin)
+    axioms: [ch]
+  - recipe: sum(sum(perfect-set-sequences-limit, opc-rationals), refined-generic-luzin)
+    axioms: [ch]
+  - recipe: cocountable-extension(refined-generic-luzin, sum(modified-fort, cofinite-reals))
+    axioms: [ch]
+  - recipe: sum(sum(perfect-set-layers, countable-closure-interval), condensed-refined-luzin)
+    axioms: [ch]
+  - recipe: cocountable-extension(refined-generic-luzin, sum(rigid-line-rows, fibred-limit-copies))
+    axioms: [ch]
+  - recipe: sum(sum(rigid-line-rows, fibred-limit-copies), closed-extension(refined-generic-luzin))
+    axioms: [ch]
+  - recipe: cocountable-extension(refined-generic-luzin, product(fibred-limit-copies, modified-fort))
+    axioms: [ch]
+  - recipe: sum(product(fibred-limit-copies, modified-fort), closed-extension(refined-generic-luzin))
+    axioms: [ch]
+  - recipe: sum(private-extension(condensed-refined-luzin), sum(rigid-line-rows, fibred-limit-copies))
+    axioms: [ch]
+  - recipe: sum(product(fibred-limit-copies, modified-fort), private-extension(condensed-refined-luzin))
+    axioms: [ch]
+  - recipe: private-cocountable-extension(sum(cocountable-reals, real-direct-sum), condensed-refined-luzin)
+    axioms: [ch]
+  - recipe: private-extension(sum(sum(rigid-line-rows, fibred-limit-copies), condensed-refined-luzin))
+    axioms: [ch]
+  - recipe: alexandroff-duplicate(sum(sum(rigid-line-rows, fibred-limit-copies), condensed-refined-luzin))
+    axioms: [ch]
+  - recipe: sum(fibred-limit-copies, sum(refined-generic-luzin, gap-grid))
+    axioms: [ch]
+  - recipe: sum(fibred-limit-copies, sum(refined-generic-luzin, jia-dcpo))
+    axioms: [ch]
+  - recipe: sum(fibred-limit-copies, sum(refined-generic-luzin, chen-dcpo))
+    axioms: [ch]
+  - recipe: sum(rigid-line-rows, sum(refined-generic-luzin, real-direct-sum))
+    axioms: [ch]
+  - recipe: sum(branch-mad, sum(condensed-refined-luzin, fibred-limit-copies))
+    axioms: [ch]
+  - recipe: sum(fibred-limit-copies, sum(refined-generic-luzin, opc-rationals))
+    axioms: [ch]
+  - recipe: sum(stationary-limits, sum(refined-generic-luzin, real-direct-sum))
+    axioms: [ch]
+  - recipe: sum(fibred-limit-copies, sum(refined-generic-luzin, punctured-rows))
+    axioms: [ch]
+  - recipe: sum(interval-with-leaves, sum(refined-generic-luzin, opc-rationals))
+    axioms: [ch]
+  - recipe: sum(modified-telophase, sum(condensed-refined-luzin, rigid-line-rows))
+    axioms: [ch]
+  - recipe: sum(interval-with-leaves, sum(condensed-refined-luzin, rigid-line-rows))
+    axioms: [ch]
+  - recipe: sum(modified-telophase, sum(condensed-refined-luzin, interval-with-leaves))
+    axioms: [ch]
+  - recipe: sum(plane, cocountable-extension(refined-generic-luzin, cocountable-reals))
+    axioms: [ch]
+  - recipe: cocountable-extension(sum(refined-generic-luzin, chen-dcpo), fibred-limit-copies)
+    axioms: [ch]
+  - recipe: sum(cofinite-left-ray-rationals, sum(condensed-refined-luzin, fibred-limit-copies))
+    axioms: [ch]
+  - recipe: sum(compact-coded-cylinder-line-extension, sum(refined-generic-luzin, opc-rationals))
+    axioms: [ch]
+  - recipe: sum(sum(opc-rationals, modified-fort), sum(condensed-refined-luzin, fibred-limit-copies))
+    axioms: [ch]
+  - recipe: sum(sum(rigid-line-space, opc-rationals), sum(condensed-refined-luzin, interval-with-leaves))
+    axioms: [ch]
+  - recipe: sum(compact-coded-cylinder-line-extension, sum(condensed-refined-luzin, interval-with-leaves))
+    axioms: [ch]
+  - recipe: sum(sum(opc-rationals, modified-telophase), sum(condensed-refined-luzin, interval-with-leaves))
+    axioms: [ch]
+  - recipe: sum(sum(arens-fort-triangle, opc-rationals), sum(condensed-refined-luzin, interval-with-leaves))
+    axioms: [ch]
+  - recipe: sum(sum(modified-fort, cofinite-reals), cocountable-extension(refined-generic-luzin, fibred-limit-copies))
+    axioms: [ch]
+  - recipe: sum(product(interval-with-leaves, real-direct-sum), sum(compact-coded-cylinder-line-extension, condensed-refined-luzin))
+    axioms: [ch]
 ---
 The Menger and Rothberger properties weaken compactness by choosing finitely many members, or a single
 member, from each of a sequence of open covers. This collection studies them for
@@ -572,9 +1520,22 @@ These statements are for nonempty $X$ and $N$.
 
 Of the 8,278 combinations allowed by the known implications, 3,819 are realised in ZFC by the
 examples below, using individual spaces, [products](../operators/product.md),
-[disjoint sums](../operators/sum.md) and other constructions. A further 199 are realised under
-[diamond](../axioms/diamond.md), and for 42 of these the
-[continuum hypothesis](../axioms/ch.md) suffices. The remaining combinations have no example here.
+[disjoint sums](../operators/sum.md) and other constructions. A further 516 are realised under the
+[continuum hypothesis](../axioms/ch.md), and another 157 under [diamond](../axioms/diamond.md). The remaining
+combinations have no example here.
+
+Luzin sets give most of the examples under the continuum hypothesis. The
+[condensed generic Luzin set](../spaces/condensed-generic-luzin-set/index.md) is an ω-Rothberger Baire space
+[without groupable ω-subcovers](../spaces/condensed-generic-luzin-set/omega-choose-groupable.md). Allowing
+[countable deletions](../spaces/condensed-refined-luzin/index.md) makes it k-Rothberger as well. The
+[condensed special Luzin set](../spaces/condensed-special-luzin-set/index.md) is a Rothberger Baire space which is
+[not ω-Menger](../spaces/condensed-special-luzin-set/omega-menger.md). If ZFC is consistent, it does not
+prove that such examples exist. Indeed, three
+[principles which hold in the Miller model](../axioms/miller-principles.md) imply that
+[ω-Rothberger spaces](../theorems/miller-omega-rothberger-implies-omega-choose-groupable.md) and
+[k-Rothberger spaces](../theorems/miller-k-rothberger-implies-omega-choose-groupable.md) have groupable ω-subcovers and that
+[ω-Lindelöf Menger spaces are ω-Menger](../theorems/miller-menger-omega-lindelof-implies-omega-menger.md).
+
 Most of the combinations without an example in ZFC contain one of these short combinations.
 
 - k-Menger and a $k_1$-space, and not σ-compact. Under diamond the
