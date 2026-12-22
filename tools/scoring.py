@@ -32,7 +32,9 @@ from topology_by_example.scoring import (
     DEFAULT_CATALOGUE_BOUNTIES_REL,
     DEFAULT_ROW_AWARDS_REL,
     DEFAULT_SNAPSHOTS_REL,
+    ORIGINAL_SNAPSHOTS_REL,
     POINTS_PER_BIT,
+    award_history,
     capture_bounds_snapshot,
     compute_unified_leaderboard,
     extract_catalogue_bounties,
@@ -71,14 +73,12 @@ def cmd_check(args: argparse.Namespace) -> int:
 
     snaps = load_bounds_history(DEFAULT_SNAPSHOTS_REL)
     try:
-        tracked, admit, retire = scoring_properties(c, snaps)
+        tracked, admit = scoring_properties(c, snaps)
     except ValueError as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 1
     if admit:
         print("To admit at next snapshot: " + ", ".join(admit))
-    if retire:
-        print("To retire at next snapshot: " + ", ".join(retire))
     if pending := sorted(set(c.counted_properties).difference(tracked, admit)):
         print("Awaiting scoring review: " + ", ".join(pending))
     snap_ids = [s.id for s in snaps]
@@ -117,7 +117,7 @@ def cmd_check(args: argparse.Namespace) -> int:
         f"{sum(b.remaining_points for b in open_b):,} pts pool), "
         f"{len(row_awards)} row award(s)."
     )
-    missing = unclaimed_bounds_steps(snaps, row_awards)
+    missing = unclaimed_bounds_steps(snaps, row_awards, load_bounds_history(ORIGINAL_SNAPSHOTS_REL))
     if missing:
         prefix = "::warning::" if os.environ.get("GITHUB_ACTIONS") else "Warning: "
         print(f"{prefix}Unclaimed bounds gains. Check who contributed before recording credit in data/row-awards/.")
@@ -196,7 +196,8 @@ def cmd_leaderboard(args: argparse.Namespace) -> int:
 
 
 def cmd_diff(args: argparse.Namespace) -> int:
-    history = load_bounds_history(DEFAULT_SNAPSHOTS_REL)
+    history = award_history(load_bounds_history(DEFAULT_SNAPSHOTS_REL),
+                            load_bounds_history(ORIGINAL_SNAPSHOTS_REL), args.head)
     try:
         rep = score_award_interval(
             history, args.base, args.head, scope=args.scope, eval_date=args.date,
@@ -237,7 +238,7 @@ def cmd_snapshot(args: argparse.Namespace) -> int:
         print(f"ERROR: snapshot {args.id!r} already exists", file=sys.stderr)
         return 1
     try:
-        tracked, admit, retire = scoring_properties(c, history)
+        tracked, admit = scoring_properties(c, history)
     except ValueError as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 1
@@ -256,7 +257,6 @@ def cmd_snapshot(args: argparse.Namespace) -> int:
         previous=history[-1] if history else None,
         tracked=tracked if not args.no_all else None,
         admit=admit if not args.no_all else (),
-        retire=retire if not args.no_all else (),
     )
     if args.append:
         history.append(snap)

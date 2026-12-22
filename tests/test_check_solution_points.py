@@ -389,11 +389,37 @@ def test_scoring_set_is_append_only():
     assert "NEW SCORING PROPERTY" in notes[0]
     assert tool._check_property_history(new, old, [])
     assert tool._check_property_history(old, {**old, "initial": ["a", "x"]}, [])
-    retired = {**old, "retirements": [{"properties": ["b"], "review": "why"}]}
-    notes = []
-    assert not tool._check_property_history(old, retired, notes) and "RETIRED" in notes[0]
-    assert tool._check_property_history(retired, old, [])
-    assert tool._check_property_history(retired, {**old, "retirements": [{"properties": ["a"], "review": "why"}]}, [])
+
+
+def test_one_off_rewrite_of_the_bounds_history():
+    cat = _catalogue()
+    old = {s.id: s for s in (_snap("s0", 16), _snap("s1", 4))}
+    # Recomputed, the step is worth one bit rather than two, but it still pays the original two.
+    new = {s.id: s for s in (_snap("s0", 4), _snap("s1", 2), _snap("s2", 1))}
+    award = _award("pr-1", "s0", "s1", 2.0, 6000)
+
+    def errors(snapshots, original, base_original=None, base=old, awards={"pr-1": award}):
+        return tool.check({}, cat, {}, cat, row_awards=awards, snapshots=snapshots, base_snapshots=base,
+                          original=original, base_original=base_original, points_per_bit=3000)[0]
+
+    assert not errors(new, old)
+    later = _award("pr-2", "s1", "s2", 1.0, 3000)
+    assert not errors(new, old, awards={"pr-1": award, "pr-2": later})
+    # It must keep the old measurements exactly, and everything but the global ones in the new.
+    assert any("must hold exactly" in e for e in errors(new, {**old, "s1": _snap("s1", 8)}))
+    assert any("must hold exactly" in e for e in errors(new, {"s0": old["s0"]}, awards={}))
+    from dataclasses import replace
+    moved = {**new, "s1": replace(new["s1"], date="2026-12-01")}
+    assert any("may only change its global" in e for e in errors(moved, old))
+    # Afterwards both files are immutable.
+    assert not errors(new, old, base_original=old, base=new)
+    assert any("immutable" in e for e in errors(new, {}, base_original=old, base=new, awards={}))
+    assert any("s0: changed since the base" in e for e in errors({**new, "s0": _snap("s0", 8)}, old, old, new))
+
+    props, fewer = {"initial": ["a", "b", "c"], "admissions": []}, {"initial": ["a", "c"], "admissions": []}
+    assert tool._check_property_history(props, fewer, [])
+    assert not tool._check_property_history(props, fewer, [], rewriting=True)
+    assert tool._check_property_history(fewer, props, [], rewriting=True)
 
 
 def test_award_verification_uses_previous_projection():

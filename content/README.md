@@ -218,8 +218,9 @@ the counted properties. But:
 
 - the global bounds (`tools/scoring.py snapshot`, `tools/profile_dag.py global`, `tools/bounds_gain.py`) and the
   full-cube results project it away, using `Content.counted_properties`;
-- a property on the scoring list (`data/bounds-history/properties.yaml`) must first be retired there
-  (`data/row-awards/README.md`, "Retiring a property").
+- a property on the scoring list (`data/bounds-history/properties.yaml`) cannot be uncounted. Dropping some
+  from that list was a one-off that recomputed the history (`data/row-awards/README.md`, "Dropping
+  properties from the bounds").
 
 A main property can be uncounted too. It keeps its column of the grid. Slices may list uncounted properties
 under the usual rules for their role.

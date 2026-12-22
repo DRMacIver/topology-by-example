@@ -31,9 +31,12 @@ changing the weights, in the change that pays it gains nothing. It fails if
   new paying one pins other points or bits than its two snapshots give under
   ``scoring.score_award_interval`` (using the old projection at admission), or its
   snapshot interval overlaps that of another paying row award;
-* the original scoring properties or any existing admissions or retirements change;
+* the original scoring properties or any existing admissions change;
 * a bounds snapshot recorded at the base is changed, removed or reordered (new snapshots are
-  reported, since this check does not recompute them).
+  reported, since this check does not recompute them). The one exception, allowed only in the
+  change that introduces ``original-snapshots.yaml``, recomputes the whole history without the
+  properties dropped from ``initial``. That file must then hold every base snapshot unchanged,
+  is itself immutable afterwards, and still decides every award that ends within it.
 
 New bonus events are owner-issued: each is listed prominently in the output. A base award
 without a pin (written before awards were pinned) counts as pinning the base catalogue's rating.
@@ -68,6 +71,7 @@ from topology_by_example.scoring import (  # noqa: E402
     DEFAULT_PROPERTIES_REL,
     POINTS_PER_BIT,
     BoundsSnapshot,
+    award_history,
     award_intervals_overlap,
     load_bounds_history,
     score_award_interval,
@@ -78,6 +82,7 @@ SOLUTIONS = "data/open-problems/solutions"
 BONUSES = "data/open-problems/bonuses"
 ROW_AWARDS = "data/row-awards"
 SNAPSHOTS = "data/bounds-history/snapshots.yaml"
+ORIGINAL_SNAPSHOTS = "data/bounds-history/original-snapshots.yaml"
 CATALOGUE = "notes/open-problems-survey/catalogue.json"
 FORMULA_SOURCE = "src/topology_by_example/open_problems.py"
 SCORING_SOURCE = "src/topology_by_example/scoring.py"
@@ -221,6 +226,8 @@ def check(
     snapshot_ids: set[str] | frozenset[str] | None = None,
     snapshots: Mapping[str, BoundsSnapshot] | None = None,
     base_snapshots: Mapping[str, BoundsSnapshot] | None = None,
+    original: Mapping[str, BoundsSnapshot] | None = None,
+    base_original: Mapping[str, BoundsSnapshot] | None = None,
     points_per_bit: int = POINTS_PER_BIT,
     formula: Formula = problem_points,
 ) -> tuple[list[str], list[str]]:
@@ -230,6 +237,9 @@ def check(
     base_row_awards, row_awards = base_row_awards or {}, row_awards or {}
     if snapshot_ids is None and snapshots is not None:
         snapshot_ids = set(snapshots)
+
+    def measured(head: str) -> list[BoundsSnapshot]:
+        return list(award_history(list((snapshots or {}).values()), list((original or {}).values()), head))
 
     def base_rating(pid: str) -> int | None:
         return rating(pid, base_catalogue, formula)
@@ -349,7 +359,7 @@ def check(
                 errors.append(f"row-award {stem}: shared credit requires snapshot history")
             else:
                 try:
-                    award = parse_shared_award(ra, list(snapshots.values()), expected_id=stem,
+                    award = parse_shared_award(ra, measured(str(ra.get("head_snapshot"))), expected_id=stem,
                                                source=stem, points_per_bit=points_per_bit)
                 except (ValueError, TypeError) as exc:
                     errors.append(f"row-award {stem}: {exc}")
@@ -400,7 +410,7 @@ def check(
         if not waived and snapshots is not None and base_s in snapshots and head_s in snapshots and base_s != head_s:
             try:
                 rep = score_award_interval(
-                    list(snapshots.values()), base_s, head_s, points_per_bit=points_per_bit,
+                    measured(head_s), base_s, head_s, points_per_bit=points_per_bit,
                 )
             except ValueError as e:
                 errors.append(f"row-award {stem}: cannot be scored: {e}")
@@ -426,7 +436,7 @@ def check(
     if snapshots is not None:
         errors += _check_award_overlaps(row_awards, list(snapshots))
         if base_snapshots is not None:
-            errors += _check_snapshot_history(base_snapshots, snapshots, notes)
+            errors += _check_snapshot_history(base_snapshots, snapshots, notes, base_original or {}, original or {})
 
     for (pid, contributor, model), left in sorted(cover.items()):
         if left:
@@ -452,29 +462,51 @@ def _check_award_overlaps(row_awards: Mapping[str, Mapping[str, Any]], order_ids
     return errors
 
 
-def _check_property_history(base: dict, current: dict, notes: list[str]) -> list[str]:
+def _check_property_history(
+    base: dict, current: dict, notes: list[str], *, rewriting: bool = False
+) -> list[str]:
     """Review is explicit and append-only, including reviews awaiting snapshot capture."""
-    if current.get("initial") != base["initial"]:
+    if rewriting:
+        dropped = [p for p in base["initial"] if p not in current.get("initial", [])]
+        if current.get("initial") != [p for p in base["initial"] if p not in dropped]:
+            return ["rewriting the bounds history can only drop initial scoring properties"]
+        notes.append(f"DROPPED FROM THE WHOLE BOUNDS HISTORY: {', '.join(dropped)}")
+    elif current.get("initial") != base["initial"]:
         return ["the initial scoring properties are immutable"]
     old, new = base["admissions"], current.get("admissions")
     if not isinstance(new, list) or new[:len(old)] != old:
         return ["existing property admissions cannot be edited, removed or reordered"]
     for entry in new[len(old):]:
         notes.append(f"NEW SCORING PROPERTY: {entry}")
-    old, new = base.get("retirements", []), current.get("retirements", [])
-    if not isinstance(new, list) or new[:len(old)] != old:
-        return ["existing property retirements cannot be edited, removed or reordered"]
-    for entry in new[len(old):]:
-        notes.append(f"RETIRED SCORING PROPERTIES: {entry}")
     return []
 
 
 def _check_snapshot_history(
-    base_snapshots: Mapping[str, BoundsSnapshot], snapshots: Mapping[str, BoundsSnapshot], notes: list[str]
+    base_snapshots: Mapping[str, BoundsSnapshot], snapshots: Mapping[str, BoundsSnapshot], notes: list[str],
+    base_original: Mapping[str, BoundsSnapshot], original: Mapping[str, BoundsSnapshot],
 ) -> list[str]:
     """Recorded snapshots are immutable and keep their order; new ones are appended and reported."""
     errors = []
     base_ids, ids = list(base_snapshots), list(snapshots)
+
+    def same(a, b) -> bool:
+        return list(a) == list(b) and all(a[k].to_dict() == b[k].to_dict() for k in a)
+
+    if original and not base_original:
+        # The one-off rewrite: the old measurements move, unchanged, to original-snapshots.yaml.
+        if not same(original, base_snapshots):
+            errors.append("bounds snapshots: original-snapshots.yaml must hold exactly the snapshots at the base")
+        for sid, snap in base_snapshots.items():
+            strip = {"main", "all"}
+            if sid in snapshots and (
+                {k: v for k, v in snapshots[sid].to_dict().items() if k not in strip}
+                != {k: v for k, v in snap.to_dict().items() if k not in strip}
+            ):
+                errors.append(f"bounds snapshot {sid}: the rewrite may only change its global measurements")
+        notes.append(f"REWRITTEN BOUNDS HISTORY: {len(base_ids)} snapshots recomputed; not verified by this check")
+        base_snapshots = {}
+    elif not same(original, base_original):
+        errors.append("bounds snapshots: original-snapshots.yaml is immutable")
     if ids[: len(base_ids)] != base_ids:
         errors.append("bounds snapshots: snapshots recorded at the base were removed or reordered")
     for sid, snap in base_snapshots.items():
@@ -566,9 +598,9 @@ def _read_local(directory: str) -> dict[str, dict[str, Any]]:
     }
 
 
-def _read_base_snapshots(ref: str) -> dict[str, BoundsSnapshot] | None:
+def _read_base_snapshots(ref: str, path: str = SNAPSHOTS) -> dict[str, BoundsSnapshot] | None:
     try:
-        text = _git("show", f"{ref}:{SNAPSHOTS}")
+        text = _git("show", f"{ref}:{path}")
     except subprocess.CalledProcessError:
         return None
     raw = yaml.safe_load(text) or {}
@@ -576,8 +608,8 @@ def _read_base_snapshots(ref: str) -> dict[str, BoundsSnapshot] | None:
     return {str(s["id"]): BoundsSnapshot.from_dict(s) for s in snaps}
 
 
-def _read_local_snapshots() -> dict[str, BoundsSnapshot]:
-    p = REPO_ROOT / SNAPSHOTS
+def _read_local_snapshots(path: str = SNAPSHOTS) -> dict[str, BoundsSnapshot]:
+    p = REPO_ROOT / path
     if not p.exists():
         return {}
     return {s.id: s for s in load_bounds_history(p)}
@@ -609,6 +641,8 @@ def main(argv: list[str] | None = None) -> int:
     formula, origin = base_formula(source)
     rate = base_points_per_bit(scoring_source)
     print(f"Rating formula: {origin} (row rate: {rate:,} pts/bit).")
+    original = _read_local_snapshots(ORIGINAL_SNAPSHOTS)
+    base_original = _read_base_snapshots(args.base, ORIGINAL_SNAPSHOTS)
     errors, notes = check(
         base_records,
         base_catalogue,
@@ -620,6 +654,8 @@ def main(argv: list[str] | None = None) -> int:
         row_awards=row_awards,
         snapshots=snapshots,
         base_snapshots=_read_base_snapshots(args.base),
+        original=original,
+        base_original=base_original,
         points_per_bit=rate,
         formula=formula,
     )
@@ -632,7 +668,8 @@ def main(argv: list[str] | None = None) -> int:
         initial = sorted(Path(f).stem for f in paths.splitlines() if f.endswith(".md"))
         base_properties = {"initial": initial, "admissions": []}
     current = yaml.safe_load((REPO_ROOT / path).read_text(encoding="utf-8"))
-    errors += _check_property_history(base_properties, current, notes)
+    errors += _check_property_history(base_properties, current, notes,
+                                      rewriting=bool(original and not base_original))
     for line in notes:
         print(f"note: {line}")
     for line in errors:

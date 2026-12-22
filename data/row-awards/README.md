@@ -89,28 +89,22 @@ properties awaiting review, `scored` stores the projected bounds used for
 awards. Historical count changes without projections cannot be crossed by
 an award. Use `scope: all` for awards. Other scopes are diagnostic.
 
-## Retiring a property
+## Dropping properties from the bounds
 
-A property stops counting when it is not worth telling two combinations apart by, for example
-because it only names a particular class of spaces. It keeps its page, values and theorems, takes
-part in every deduction, and can still be listed by a study.
+In December 2026 the owner dropped 39 properties from the bounds: large cardinality
+thresholds, particular classes of spaces, and technical helpers. They stay in the
+catalogue marked `counted: false`, and theorems about them still narrow the bounds
+through what they imply for other properties.
 
-Append an entry to `retirements` in [properties.yaml](../bounds-history/properties.yaml), and mark
-each property `counted: false`. Leave `initial`, `admissions` and earlier
-entries untouched.
+The whole history was recomputed without them, so the chart follows the same
+properties from the start. This was a one-off exception to the rule that recorded
+snapshots never change (`tools/rewrite_bounds_history.py`). No award changed:
 
-```yaml
-retirements:
-- properties:
-  - door
-  review: Says that a space belongs to a particular class.
-```
-
-The next snapshot records the IDs in `retired` and measures the **same theory twice**, as for an
-admission. The `before_admission` projection closes the old interval on the old set, so work that
-landed in the same step is paid in full. The smaller set starts the next interval. Retiring a
-property therefore earns nothing and costs nothing, whichever way the gap moves. Awards already
-recorded never change. A retired property cannot be admitted again.
+- [original-snapshots.yaml](../bounds-history/original-snapshots.yaml) keeps every
+  measurement as first recorded, and is immutable.
+- An interval that ends in that file is always judged by it, including one that has
+  yet to be claimed.
+- Later intervals use the recomputed history, so dropping the properties earns nothing.
 
 ## How to claim a row award
 
