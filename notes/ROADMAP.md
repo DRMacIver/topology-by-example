@@ -84,6 +84,14 @@ cardinal, of which 13 also require failure of CH. Use
 `uv run python -m notes.partitions.classify` with optional signed
 property identifiers to look up completions and their cardinal conditions.
 
+### The Baire property
+
+[85 candidate theorems](baire/README.md) of the form "these two or three
+properties imply Baire" are resolved: 79 are false in ZFC, 4 are true and 2 depend
+on the axioms of set theory. Most combinations of main properties that do not yet
+decide the Baire property are still open. The next step is to score further candidates
+against these, starting with what the new spaces leave open.
+
 ### Finite spaces study
 
 The new [finite $T_0$ study](finite-spaces-study/initial-search.md) has 32 coordinates.

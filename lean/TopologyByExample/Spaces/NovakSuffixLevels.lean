@@ -450,7 +450,7 @@ instance : SemiregularSpace M.Space where
         fun y hy ↦ h y (hAV hy.1) hy.2⟩
 
 /-- The square of the space is countably compact. -/
-instance : CountablyCompactSpace (M.Space × M.Space) := by
+instance countablyCompactSpace_square : CountablyCompactSpace (M.Space × M.Space) := by
   refine isCountablyCompact_univ_iff.mp <|
     isCountablyCompact_iff_infinite_subset_has_accPt.mpr fun B _ hB ↦ ?_
   let f := hB.natEmbedding
@@ -636,21 +636,21 @@ theorem exists_countable_marks : ∃ M : Marks, Countable M.ι ∧ Nonempty M.ι
 
 /-! ### Sets with one or two points -/
 
-open UltrafilterFiniteSubsets NovakCones
+open FiniteUpper NovakCones
 
 /-- The space given by marks in every set. -/
 abbrev Space : Type := allMarks.Space
 
 /-- The sets with one or two points. -/
-def Twos : Set (Fin Space) := range fun p : Space × Space ↦ two p.1 p.2
+def Twos : Set (FiniteUpper Space) := range fun p : Space × Space ↦ two p.1 p.2
 
-theorem single_mem_twos (x : Space) : single x ∈ Twos :=
-  ⟨(x, x), Subtype.ext (by simp [two, single])⟩
+theorem one_mem_twos (x : Space) : one x ∈ Twos :=
+  ⟨(x, x), FiniteUpper.ext (by simp [two, one])⟩
 
 instance : CountablyCompactSpace Twos := by
   have hc : Continuous fun p : Space × Space ↦ two p.1 p.2 := by
     refine continuous_def.mpr fun W hW ↦ isOpen_iff_forall_mem_open.mpr fun p hp ↦ ?_
-    obtain ⟨U, hU, hpU, hUW⟩ := UltrafilterFiniteSubsets.isOpen_iff.mp hW _ hp
+    obtain ⟨U, hU, hpU, hUW⟩ := hW _ hp
     have h := two_mem_box.mp hpU
     exact ⟨U ×ˢ U, fun q hq ↦ hUW (two_mem_box.mpr ⟨hq.2, hq.1⟩), hU.prod hU, h.2, h.1⟩
   refine isCountablyCompact_iff_countablyCompactSpace.mp ?_
@@ -666,22 +666,22 @@ theorem joinedIn {U : Set Space} {s t : Twos} (hs : s.val ∈ box U) (ht : t.val
     JoinedIn (Subtype.val ⁻¹' box U) s t := by
   have hj {a b : Twos} (h : a.val.val ⊆ b.val.val) (ha : a.val ∈ box U) (hb : b.val ∈ box U) :
       JoinedIn (Subtype.val ⁻¹' box U) a b :=
-    (IsInducing.subtypeVal.specializes_iff.mp (specializes_of_subset h)).joinedIn ha hb
-  obtain ⟨x, hx⟩ := s.val.property
-  obtain ⟨y, hy⟩ := t.val.property
-  let q (z : Space) : Twos := ⟨single z, single_mem_twos z⟩
+    (IsInducing.subtypeVal.specializes_iff.mp (spec h)).joinedIn ha hb
+  obtain ⟨x, hx⟩ := s.val.nonempty
+  obtain ⟨y, hy⟩ := t.val.nonempty
+  let q (z : Space) : Twos := ⟨one z, one_mem_twos z⟩
   let r : Twos := ⟨two x y, mem_range_self (x, y)⟩
   have hx' : x ∈ U := hs hx
   have hy' : y ∈ U := ht hy
   have hr : r.val ∈ box U := two_mem_box.mpr ⟨hy', hx'⟩
   have h₁ : JoinedIn (Subtype.val ⁻¹' box U) (q x) s :=
-    hj (Finset.singleton_subset_iff.mpr hx) (single_mem_box.mpr hx') hs
+    hj (Finset.singleton_subset_iff.mpr hx) (one_mem.mpr hx') hs
   have h₂ : JoinedIn (Subtype.val ⁻¹' box U) (q y) t :=
-    hj (Finset.singleton_subset_iff.mpr hy) (single_mem_box.mpr hy') ht
+    hj (Finset.singleton_subset_iff.mpr hy) (one_mem.mpr hy') ht
   have h₃ : JoinedIn (Subtype.val ⁻¹' box U) (q x) r :=
-    hj (by simp [q, r, two, single]) (single_mem_box.mpr hx') hr
+    hj (by simp [q, r, two, one]) (one_mem.mpr hx') hr
   have h₄ : JoinedIn (Subtype.val ⁻¹' box U) (q y) r :=
-    hj (by simp [q, r, two, single]) (single_mem_box.mpr hy') hr
+    hj (by simp [q, r, two, one]) (one_mem.mpr hy') hr
   exact (h₁.symm.trans h₃).trans (h₄.symm.trans h₂)
 
 instance : LocallyPathConnectedSpace Twos := by
@@ -689,18 +689,25 @@ instance : LocallyPathConnectedSpace Twos := by
   refine isOpen_iff_forall_mem_open.mpr fun t ht ↦ ?_
   have ht : JoinedIn W s t := ht
   obtain ⟨W', hW', rfl⟩ := isOpen_induced_iff.mp hW
-  obtain ⟨U, hU, htU, hUW⟩ := UltrafilterFiniteSubsets.isOpen_iff.mp hW' _ ht.target_mem
-  refine ⟨Subtype.val ⁻¹' box U, fun r hr ↦ ?_, (isOpen_box hU).preimage continuous_subtypeVal, htU⟩
+  obtain ⟨U, hU, htU, hUW⟩ := hW' _ ht.target_mem
+  refine ⟨Subtype.val ⁻¹' box U, fun r hr ↦ ?_, (open_box hU).preimage continuous_subtypeVal, htU⟩
   exact ht.trans ((joinedIn htU hr).mono (preimage_mono hUW))
 
 theorem not_baireSpace_twos : ¬ BaireSpace Twos := fun _ ↦
   Marks.not_baireSpace (M := allMarks) <|
-    baireSpace_of_subspace (P := Twos) (by rintro _ ⟨x, rfl⟩; exact single_mem_twos x)
+    baireSpace_of_subspace (P := Twos) (by rintro _ ⟨x, rfl⟩; exact one_mem_twos x)
+
+/-- The square of the space given by marks in every set is countably compact. -/
+theorem countablyCompactSpace_square : CountablyCompactSpace (Space × Space) :=
+  Marks.countablyCompactSpace_square
 
 instance : Nonempty Space := (inferInstance : Nonempty allMarks.ι).map Marks.ofMark
 
 instance : Nonempty Twos :=
-  (inferInstance : Nonempty Space).map fun x ↦ ⟨single x, single_mem_twos x⟩
+  (inferInstance : Nonempty Space).map fun x ↦ ⟨one x, one_mem_twos x⟩
+
+instance : PathConnectedSpace Twos :=
+  ⟨inferInstance, fun _ _ ↦ (joinedIn (U := univ) (subset_univ _) (subset_univ _)).joined⟩
 
 /-- Countably many marks. -/
 def countableMarks : Marks := exists_countable_marks.choose

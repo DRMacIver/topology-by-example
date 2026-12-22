@@ -23,6 +23,8 @@ nonempty closed sets.
 It follows from the [continuum hypothesis](ch.md), since
 [the one-point sets form such a partition](../theorems/ch-implies-interval-aleph-one-closed-partition.md). It implies that
 [every uncountable cofinite space has a nonconstant path](../theorems/interval-partition-cofinite-uncountable-implies-nonconstant-path.md).
+If the statement fails, then
+[every T₁ space of cardinality $\aleph_1$ has only constant paths](../theorems/not-interval-aleph-one-closed-partition-t1-cardinality-aleph-one-implies-totally-path-disconnected.md).
 On the other hand, [Martin’s axiom for $\sigma$-centred posets](martins-axiom-sigma-centred.md) implies that
-[cofinite spaces with fewer than $\mathfrak c$ points have only constant paths](../theorems/ma-sigma-centred-cofinite-less-than-c-implies-totally-path-disconnected.md).
+[T₁ spaces with fewer than $\mathfrak c$ points have only constant paths](../theorems/ma-sigma-centred-t1-cardinality-less-than-c-implies-totally-path-disconnected.md).
 So the statement fails under this axiom if $\mathfrak c > \aleph_1$.

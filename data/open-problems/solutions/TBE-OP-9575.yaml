@@ -13,6 +13,5 @@ notes: >-
   I of open sets closed under finite unions with no member containing any E(n). The points with
   no neighbourhood in I meet each E(n) ∩ D(n), and by maximality a sequence chosen from these
   intersections converges to all of them. Such a sequence is impossible in a sequentially
-  discrete space. The proof uses no hypothesis beyond ZFC. Not claimed as new. Not checked by a
-  human.
+  discrete space. The proof uses no hypothesis beyond ZFC. Not claimed as new.
 points: 10

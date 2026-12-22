@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.UltrafilterFiniteSubsets
 public import TopologyByExample.Spaces.NovakLevels
 public import TopologyByExample.Theorems.KCSquare
+public import TopologyByExample.Theorems.UpperVietorisFiniteContractible
 import Mathlib.Analysis.Convex.PathConnected
 import TopologyByExample.Theorems.SparseTwin006
 
@@ -143,10 +143,10 @@ theorem baireSpace_of_cone [BaireSpace (Cone E)] : BaireSpace E := by
 
 /-! ### The cone of finite sets -/
 
-open UltrafilterFiniteSubsets
+open FiniteUpper
 
 /-- The set with at most two given elements. -/
-def two (e x : E) : Fin E :=
+def two (e x : E) : FiniteUpper E :=
   open Classical in ⟨{x, e}, Finset.insert_nonempty _ _⟩
 
 omit [TopologicalSpace E] in
@@ -155,26 +155,26 @@ theorem two_mem_box {e x : E} {U : Set E} : two e x ∈ box U ↔ x ∈ U ∧ e 
   change (({x, e} : Finset E) : Set E) ⊆ U ↔ _
   rw [Finset.coe_pair, insert_subset_iff, singleton_subset_iff]
 
-theorem continuous_single : Continuous (single (E := E)) := by
+theorem continuous_one : Continuous (one (X := E)) := by
   refine continuous_def.mpr fun W hW ↦ isOpen_iff_forall_mem_open.mpr fun x hx ↦ ?_
-  obtain ⟨U, hU, hxU, hUW⟩ := isOpen_iff.mp hW _ hx
-  exact ⟨U, fun y hy ↦ hUW (single_mem_box.mpr hy), hU, single_mem_box.mp hxU⟩
+  obtain ⟨U, hU, hxU, hUW⟩ := hW _ hx
+  exact ⟨U, fun y hy ↦ hUW (one_mem.mpr hy), hU, one_mem.mp hxU⟩
 
 theorem continuous_two (e : E) : Continuous (two e) := by
   refine continuous_def.mpr fun W hW ↦ isOpen_iff_forall_mem_open.mpr fun x hx ↦ ?_
-  obtain ⟨U, hU, hxU, hUW⟩ := isOpen_iff.mp hW _ hx
+  obtain ⟨U, hU, hxU, hUW⟩ := hW _ hx
   have h := two_mem_box.mp hxU
   exact ⟨U, fun y hy ↦ hUW (two_mem_box.mpr ⟨hy, h.2⟩), hU, h.1⟩
 
 /-- The sets with one element and the sets containing a given point and at most one other. -/
-def FinCone (e : E) : Set (Fin E) := range single ∪ range (two e)
+def FinCone (e : E) : Set (FiniteUpper E) := range one ∪ range (two e)
 
 theorem countablyCompactSpace_finCone [CountablyCompactSpace E] (e : E) :
     CountablyCompactSpace (FinCone e) := by
   have h := isCountablyCompact_univ_iff.mpr ‹CountablyCompactSpace E›
   refine isCountablyCompact_iff_countablyCompactSpace.mp ?_
   rw [FinCone, ← image_univ, ← image_univ]
-  exact (h.image continuous_single).union (h.image (continuous_two e))
+  exact (h.image continuous_one).union (h.image (continuous_two e))
 
 theorem anticompactSpace_finCone [AnticompactSpace E] (e : E) : AnticompactSpace (FinCone e) where
   finite_of_isCompact _ hK := (AnticompactSpace.finite_of_isCompact _
@@ -184,35 +184,16 @@ theorem stronglyConnectedSpace_finCone (e : E) : StronglyConnectedSpace (FinCone
   classical
   refine ⟨fun f ↦ ?_⟩
   have hs {a b : FinCone e} (h : a.val.val ⊆ b.val.val) : f a = f b :=
-    ((IsInducing.subtypeVal.specializes_iff.mp (specializes_of_subset h)).map f.continuous).eq
+    ((IsInducing.subtypeVal.specializes_iff.mp (spec h)).map f.continuous).eq
   let p (x : E) : FinCone e := ⟨two e x, Or.inr (mem_range_self x)⟩
-  let q (x : E) : FinCone e := ⟨single x, Or.inl (mem_range_self x)⟩
-  have hq (x : E) : f (q x) = f (p x) := hs (by simp [p, q, two, single])
-  have hp (x : E) : f (q e) = f (p x) := hs (by simp [p, q, two, single])
+  let q (x : E) : FinCone e := ⟨one x, Or.inl (mem_range_self x)⟩
+  have hq (x : E) : f (q x) = f (p x) := hs (by simp [p, q, two, one])
+  have hp (x : E) : f (q e) = f (p x) := hs (by simp [p, q, two, one])
   have h (a : FinCone e) : f a = f (q e) := by
     obtain ⟨_, ⟨x, rfl⟩ | ⟨x, rfl⟩⟩ := a
     · exact (hq x).trans (hp x).symm
     · exact (hp x).symm
   exact fun a b ↦ (h a).trans (h b).symm
-
-/-- A subspace of the finite sets that contains the singletons is not a Baire space unless the
-base is. -/
-theorem baireSpace_of_subspace {P : Set (Fin E)} (hP : range single ⊆ P) [BaireSpace P] :
-    BaireSpace E := by
-  refine ⟨fun D hDo hDd ↦ dense_iff_inter_open.mpr fun U hU ⟨x, hx⟩ ↦ ?_⟩
-  let q (x : E) : P := ⟨single x, hP (mem_range_self x)⟩
-  have hd := dense_iInter_of_isOpen_nat
-    (fun n ↦ (isOpen_box (hDo n)).preimage (continuous_subtypeVal (p := (· ∈ P)))) fun n ↦ by
-      refine dense_iff_inter_open.mpr ?_
-      rintro _ ⟨W, hW, rfl⟩ ⟨s, hs⟩
-      obtain ⟨V, hV, hsV, hVW⟩ := isOpen_iff.mp hW _ hs
-      obtain ⟨y, hy⟩ := s.val.property
-      obtain ⟨z, hzV, hzD⟩ := (hDd n).inter_open_nonempty V hV ⟨y, hsV hy⟩
-      exact ⟨q z, hVW (single_mem_box.mpr hzV), single_mem_box.mpr hzD⟩
-  obtain ⟨s, hsU, hsD⟩ := hd.inter_open_nonempty _
-    ((isOpen_box hU).preimage continuous_subtypeVal) ⟨q x, single_mem_box.mpr hx⟩
-  obtain ⟨y, hy⟩ := s.val.property
-  exact ⟨y, hsU hy, mem_iInter.mpr fun n ↦ mem_iInter.mp hsD n hy⟩
 
 /-! ### The examples -/
 
@@ -228,7 +209,7 @@ def apex : NovakLevels.Space := Classical.arbitrary _
 /-- The cone of finite sets over the space of ultrafilters with levels. -/
 abbrev NovakFinCone : Type _ := FinCone apex
 
-instance : Nonempty NovakFinCone := ⟨⟨single apex, Or.inl (mem_range_self _)⟩⟩
+instance : Nonempty NovakFinCone := ⟨⟨one apex, Or.inl (mem_range_self _)⟩⟩
 
 instance : CountablyCompactSpace NovakFinCone := countablyCompactSpace_finCone apex
 

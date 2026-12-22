@@ -58,7 +58,7 @@ theorem totallyPathDisconnected {X : Type*} [TopologicalSpace X] [T1Space X]
 
 /-- If the unit interval does not split into `ℵ₁` disjoint nonempty closed sets, every path in a
 `T₁` space with at most `ℵ₁` points is constant. -/
-theorem totallyPathDisconnected_of_not_partition {X : Type} [TopologicalSpace X] [T1Space X]
+theorem totallyPathDisconnected_of_not_partition {X : Type*} [TopologicalSpace X] [T1Space X]
     (hp : ¬ IntervalAlephOnePartition) (h : #X ≤ ℵ₁) : TotallyPathDisconnectedSpace X := by
   refine ⟨fun x y ⟨γ⟩ ↦ ?_⟩
   by_cases hc : (range γ).Countable
@@ -75,8 +75,9 @@ theorem totallyPathDisconnected_of_not_partition {X : Type} [TopologicalSpace X]
         have hs : s ∈ γ ⁻¹' {γ s} := rfl
         exact Subtype.ext ((Set.ext_iff.mp hz s).mp hs)
       have hle : #(range fun z : range γ ↦ γ ⁻¹' {z.val}) ≤ ℵ₁ := by
-        rw [mk_range_eq _ hi]
-        exact (mk_subtype_le _).trans h
+        have he := mk_range_eq_of_injective hi
+        rw [lift_id'] at he
+        exact lift_le_aleph_one.mp (he ▸ (mk_subtype_le _).trans h)
       refine hle.antisymm ?_
       rw [aleph_one_le_iff, ← not_le, mk_le_aleph0_iff]
       intro hr
@@ -88,5 +89,11 @@ theorem totallyPathDisconnected_of_not_partition {X : Type} [TopologicalSpace X]
       have : z = w := Subtype.ext ((ht : γ t = z.val).symm.trans ht')
       rw [this]
     · exact eq_univ_of_forall fun t ↦ ⟨_, ⟨⟨γ t, mem_range_self t⟩, rfl⟩, rfl⟩
+
+/-- If the unit interval does not split into `ℵ₁` disjoint nonempty closed sets, every path in a
+`T₁` space with exactly `ℵ₁` points is constant. -/
+theorem totallyPathDisconnected_of_mk_eq {X : Type*} [TopologicalSpace X] [T1Space X]
+    (hp : ¬ IntervalAlephOnePartition) (h : #X = ℵ₁) : TotallyPathDisconnectedSpace X :=
+  totallyPathDisconnected_of_not_partition hp h.le
 
 end TopologyByExample.SmallSpaces

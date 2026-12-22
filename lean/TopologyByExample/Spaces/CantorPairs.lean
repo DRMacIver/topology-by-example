@@ -25,7 +25,8 @@ compact, `T₁` and semiregular, but it is not a Baire space.
 * The pairs whose members agree in the first `n` coordinates form a dense open set, and no pair
   belongs to all these sets.
 
-A semiregular `T₁` space is semi-Hausdorff, so the space also settles TBE-OP-11314.
+A semiregular `T₁` space is semi-Hausdorff, and the space shows that it need not be a Baire space
+even if it is compact.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -213,6 +214,10 @@ theorem iInter_close : ⋂ n, close n = ∅ := by
   have h₂ := PiNat.mem_cylinder_iff.mp
     (hz (mem_insert_of_mem x (mem_singleton y))) i (Nat.lt_succ_self i)
   exact h₁.trans h₂.symm
+
+instance : Nonempty Pairs :=
+  let ⟨_, _, hy⟩ := exists_ne_mem isOpen_univ (mem_univ fun _ ↦ false)
+  ⟨pair hy⟩
 
 /-- The space of pairs is not a Baire space. -/
 theorem not_baireSpace : ¬ BaireSpace Pairs := by

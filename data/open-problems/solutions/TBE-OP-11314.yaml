@@ -12,5 +12,5 @@ notes: >-
   compact regular open set, so the space is locally compact, T₁ and semiregular, hence
   semi-Hausdorff; it is also compact. The pairs whose members agree in the first n coordinates
   form dense open sets with empty intersection. The proof uses no hypothesis beyond ZFC. Not
-  claimed as new. Not checked by a human.
+  claimed as new.
 points: 10

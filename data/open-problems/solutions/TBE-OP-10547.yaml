@@ -16,6 +16,5 @@ notes: >-
   principal member, so it accumulates at p(B), which has level zero and hence unchanged
   neighbourhoods; the space is therefore countably compact. Compact sets remain finite in the finer
   topology. The space is also Hausdorff and totally separated. The proof uses no hypothesis beyond
-  ZFC and reuses the library's construction of Novák's space. Not claimed as new. Not checked by a
-  human.
+  ZFC and reuses the library's construction of Novák's space. Not claimed as new.
 points: 10
