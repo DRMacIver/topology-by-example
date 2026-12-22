@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.ArtinianStem
 public import TopologyByExample.Theorems.ArtinianProductActions
+import TopologyByExample.Theorems.ArtinianInitialChainsProduct
 import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Tactic.TypeStar
 
@@ -66,27 +67,6 @@ theorem preserves (s : InitialChain Y (Nat.card X)) : PreservesLines X Y := by
     rcases hall y with hy | hy
     · exact hy
     · exact ⟨i, ((hy i).antisymm h).eq⟩
-  have linear (i) (p q : Y) (hp : p ⤳ f i) (hq : q ⤳ f i) : p ⤳ q ∨ q ⤳ p := by
-    obtain ⟨a, rfl⟩ := small i _ hp
-    obtain ⟨b, rfl⟩ := small i _ hq
-    exact (le_total a b).imp (hf a b).mpr (hf b a).mpr
-  have first (e : X × Y ≃ₜ X × Y) (x : X) (i j) : (e (x, f i)).1 = (e (x, f j)).1 := by
-    have either (a b) :
-        (e (x, f a)).1 = (e (x, f b)).1 ∨ (e (x, f a)).2 = (e (x, f b)).2 := by
-      rcases le_total a b with h | h
-      · exact share_coordinate_of_specializes e x ((hf _ _).mpr h) (linear b)
-      · exact (share_coordinate_of_specializes e x ((hf _ _).mpr h) (linear a)).imp Eq.symm Eq.symm
-    by_contra hne
-    have he := (either i j).resolve_left hne
-    have same (t) : (e (x, f t)).2 = (e (x, f j)).2 := by
-      rcases either t j with h | h
-      · exact ((either t i).resolve_left fun hh ↦ hne (hh.symm.trans h)).trans he
-      · exact h
-    have hi : Injective (fun t ↦ (e (x, f t)).1) := fun u v huv ↦
-      inj (congrArg Prod.snd (e.injective (Prod.ext huv ((same u).trans (same v).symm))))
-    have := Nat.card_le_card_of_injective _ hi
-    rw [Nat.card_fin] at this
-    omega
   apply lines_of_bottom (f 0) hb
   intro e x
   let a := (e (x, f 0)).1
@@ -101,7 +81,7 @@ theorem preserves (s : InitialChain Y (Nat.card X)) : PreservesLines X Y := by
       have hz : i ≠ 0 := fun h ↦ hn (hi.symm.trans (congrArg f h))
       exact (hf _ _).mpr (Fin.one_le_of_ne_zero hz)
     · exact h 1
-  have he := e.symm.injective (Prod.ext (first e.symm a 0 1)
+  have he := e.symm.injective (Prod.ext (InitialChains.vertical f hf small e.symm a 0 1)
     ((aux 0 (hb _)).trans (aux 1 h₁).symm))
   exact zero_ne_one (inj (congrArg Prod.snd he))
 

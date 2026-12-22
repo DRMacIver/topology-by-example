@@ -221,6 +221,19 @@ choices of the marking theorem. The last records commutativity.
 In the finite case take fibre size two for $G=1$ and three for
 $G=0$. In the remaining cases use the cardinal in $K$.
 
+The [moving markings](moving.py) use `canopyWord`, `forkWord` or
+`armsWord` with a rigid finite input, its word, eight bits and a size
+cell. The bits give pointed contractions on the input and semiregularity
+on the new quotient, then isolated points, closed points, collectionwise
+Hausdorffness, the D-space condition, cut points and commutativity
+on the final space. As for `frame`, the finite fibre size is two or
+three according to the last bit. Infinite fibres require the last bit
+to be zero. A [symmetry moving every marked point](../../content/theorems/moving-marked-indiscrete-fibres.md)
+lifts to a fixed-point-free homeomorphism. The proof check uses the
+specific finite word and all eight bits. In the calculation on the
+quotient the commutativity, rigidity and homeomorphism fixed-point
+coordinates are left free.
+
 Over an infinite quotient without a cut point,
 [`middle(X,K,a,b,d)`](../../content/theorems/infinite-marked-indiscrete-fibres.md)
 uses singleton, doubleton or ordinary fibres according as each of
@@ -368,6 +381,52 @@ and gives failure of pseudonormality. When $b=1$ we require that
 all nonempty closed sets of $Y$ be uncountable and obtain
 pseudonormality. We keep this information with the chosen $Y$
 even when several choices give the same product profile.
+
+Three more uses of the fibre constructions depend on the location of
+the cut points. The [first](marked_cuts.py) keeps the product and the
+choice of $Y$ in the witness. If $Y$ has a closed point, the connected
+attachment has [exactly the closed points as cuts](../../content/theorems/artinian-predecessor-cut-tests.md).
+Otherwise every cut is [isolated and nonclosed](../../content/theorems/artinian-terminal-cut-tests.md).
+The [second](marked_open_cuts.py) keeps the isolated points over spaces
+with [cuts but no closed point](../../content/theorems/cuts-without-closed-points.md).
+The [third](marked_caps.py) takes `cap(X)` by
+[attaching a finite chain below each closed point](../../content/theorems/artinian-chains-below-all-closed-points.md).
+It then retains at least one closed point. This last construction only
+needs the implication from closed point to cut point.
+
+## Paired intervals
+
+The [paired interval products](paired.py) have the form
+`product(X,pair(K,a,mode))`. Choose $\kappa$ in $K$. The code $a$ is
+an ordinal $\alpha$ given by $\omega$, $\omega_1$, $\kappa+\omega$,
+$\kappa\cdot\omega$ or $\kappa+\omega_1$ respectively for `omega`,
+`omega1`, `plus-omega`, `times-omega` and `plus-omega1`.
+Use the lower set topology on ordinals and the
+[paired intervals](../../content/theorems/artinian-paired-intervals.md) $I(\alpha)$.
+
+* For `intervals` start with $I(\alpha)$.
+* For `second` start with $I(\omega)\times\alpha$, where
+  $\alpha>\omega$. Only the first factor is locally finite.
+* For `first` start with $I(\alpha)\times\omega$, where
+  $\alpha$ has uncountable cofinality. Only the first factor is
+  countably compact.
+
+In the last two cases the action is unchanged by the
+[retraction obstruction](../../content/theorems/product-action-chain-retraction.md).
+The product is coherent exactly when both factors are, and has a
+[nonempty countable closed set](../../content/theorems/product-countable-closed-subsets.md)
+exactly when both do. The countable factor gives Lindelöfness whenever
+the other is Lindelöf, and the projection to a factor failing countable
+compactness rules out countable compactness of the product.
+
+Finally [extend both minima](../../content/theorems/artinian-minimal-chains.md)
+to chains of length $|X|+2$, with $X$ finite and T₀. The second
+factor in the outer product still has just one nonidentity
+homeomorphism, a free involution. Use the
+[action on vertical lines](../../content/theorems/product-parallel-chain-actions.md)
+and, for disconnected $X$, the
+[clopen construction](../../content/theorems/product-disconnected-stabilizers.md)
+for stabilizers.
 
 ## Constructions and hypotheses
 

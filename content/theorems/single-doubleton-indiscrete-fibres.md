@@ -34,6 +34,10 @@ There are also the following options, taken one at a time.
   an isolated point, is collectionwise Hausdorff and fails the D-space
   condition.
 
+If $X$ has cut points and they are all isolated and nonclosed,
+$Y$ also has a cut point whenever the
+[isolated points are retained](indiscrete-fibres-retain-isolated-cuts.md).
+
 ## Proof
 
 Double a point $d$ and use singleton
