@@ -30,6 +30,7 @@ public import TopologyByExample.Axioms.OCAReduction
 public import TopologyByExample.Axioms.PFAConsequences
 public import TopologyByExample.Axioms.ProperForcingAxiom
 public import TopologyByExample.Axioms.PseudoIntersectionAlephOne
+public import TopologyByExample.Axioms.RothbergerTower
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.BooleanAlgebra.MinimalExtension
@@ -2984,6 +2985,7 @@ public import TopologyByExample.Theorems.PrivateRay
 public import TopologyByExample.Theorems.ProductNonGroup
 public import TopologyByExample.Theorems.PseudoArcExtensionPower
 public import TopologyByExample.Theorems.PseudoArcExtensionSwaps
+public import TopologyByExample.Theorems.PseudoIntersectionCompactness
 public import TopologyByExample.Theorems.PeriodicTranslates
 public import TopologyByExample.Theorems.PfaPseudoradial
 public import TopologyByExample.Theorems.PiExtent
@@ -2994,6 +2996,7 @@ public import TopologyByExample.Theorems.PseudoRelative
 public import TopologyByExample.Theorems.PseudocompactCozeroComponents
 public import TopologyByExample.Theorems.PseudocompactSubmetacompact
 public import TopologyByExample.Theorems.PseudonormalLimitPoints
+public import TopologyByExample.Theorems.QSetExtent
 public import TopologyByExample.Theorems.QuietLadders
 public import TopologyByExample.Theorems.QuotientDimensionOne
 public import TopologyByExample.Theorems.CompactCircleCriteria
@@ -3059,6 +3062,7 @@ public import TopologyByExample.Theorems.SequentialOrbitCodes
 public import TopologyByExample.Theorems.SingleCompactChoices
 public import TopologyByExample.Theorems.SmallCompactSelections
 public import TopologyByExample.Theorems.SmallCoverStrategies
+public import TopologyByExample.Theorems.SplittingCompactness
 public import TopologyByExample.Theorems.SpreadExteriorDensity
 public import TopologyByExample.Theorems.StarFiniteGame
 public import TopologyByExample.Theorems.StarOrbits

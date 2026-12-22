@@ -660,7 +660,7 @@ theorem completelyNormalSpace : CompletelyNormalSpace (Space hMA hNCH) :=
 /-- `ConeMrowkaQSet.Space hMA hNCH` is Fréchet–Urysohn. -/
 instance instFrechetUrysohnSpace : FrechetUrysohnSpace (Space hMA hNCH) := by
   have : FrechetUrysohnSpace (OnePoint (MrowkaQSet cantorQ)) :=
-    MrowkaQSet.frechetUrysohnSpace_onePoint hMA hNCH cantorQ_card.le
+    MrowkaQSet.frechetUrysohnSpace_onePoint
   have : FrechetUrysohnSpace (OnePoint (MrowkaQSet cantorQ × Set.Ioc (0 : ℝ) 1)) :=
     frechetUrysohnSpace_onePoint_prod_Ioc
   exact homeoOnePoint.isInducing.frechetUrysohnSpace
