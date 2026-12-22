@@ -608,6 +608,7 @@ public import TopologyByExample.Forcing.SouslinExtension.Sequences
 public import TopologyByExample.Forcing.SouslinPair.Coherent
 public import TopologyByExample.Forcing.SouslinPair.Diamond
 public import TopologyByExample.Forcing.SouslinPair.Doubling
+public import TopologyByExample.Forcing.Universe.AllLargePower
 public import TopologyByExample.Forcing.Universe.Borel
 public import TopologyByExample.Forcing.Universe.Cell
 public import TopologyByExample.Forcing.Universe.Partition

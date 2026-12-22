@@ -24,7 +24,7 @@ particular random reals preserve a failure of the conjecture. This is applied to
 one of Martin's axiom for σ-centred posets and one given by a finite-support iteration.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver. The proof of `exists_ctm_model7b_not_borelIn` is adapted from
+David R. MacIver. The proof of `exists_ctm_model7b_predicts` is adapted from
 `Forcing/Examples/SigmaCentredModel7b.lean`, written by Gemini (Google's AI model).
 -/
 
@@ -278,8 +278,9 @@ private theorem exists_guess (M : CTM.{u}) {book α s c : ZFSet.{u}} (hb : book 
     pair_apply_mem (isFunction_of_isFunc hcf)
       ((dom_eq_of_isFunc hcf).symm ▸ zfNat_mem_omega (a n)), ZFSet.mem_insert _ _⟩)
 
-/-- Borel's conjecture fails after the finite-support iteration of the stem forcings. -/
-private theorem book7b_not_borelIn (M : CTM.{u}) {book e : ZFSet.{u}} (hb : book ∈ M.carrier)
+/-- After the finite-support iteration of the stem forcings, every family of `ℵ₁` functions is
+predicted along every function. -/
+private theorem book7b_exists_predicts (M : CTM.{u}) {book e : ZFSet.{u}} (hb : book ∈ M.carrier)
     (hbf : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
     (he : e ∈ M.carrier) (hes : IsSurjection (aleph1In M.carrier)
       (ZFSet.prod (ZFSet.prod (b3FinSubsetsIn M.carrier ZFSet.omega) (finSeqs ZFSet.omega))
@@ -289,12 +290,15 @@ private theorem book7b_not_borelIn (M : CTM.{u}) {book e : ZFSet.{u}} (hb : book
         FSStageGood M.carrier γ (fsIterLe M.carrier book γ) (apply book γ)) {G : Set ZFSet.{u}}
     (hG : IsGeneric (fsIterPoset M.carrier book hb hbf (aleph2In M.carrier)
       (ZFSet.mem_insert _ _)) G) :
-    ¬ BorelIn (M.extend _ hG).carrier := by
+    ∀ X ∈ (M.extend _ hG).carrier, X ⊆ omegaFunsIn (M.extend _ hG).carrier →
+      HasInjectionIn (M.extend _ hG).carrier X (aleph1In (M.extend _ hG).carrier) →
+      ∀ f : ℕ → ℕ, BorelIn.code.{u} f ∈ (M.extend _ hG).carrier →
+        ∃ g : ℕ → ℕ, BorelIn.code.{u} g ∈ (M.extend _ hG).carrier ∧ Predicts X f g := by
   have hω2Ins := ZFSet.mem_insert (aleph2In M.carrier) (aleph2In M.carrier)
   let P := fsIterPoset M.carrier book hb hbf (aleph2In M.carrier) hω2Ins
   let K := (M.extend P hG).carrier
   have hMK : M.carrier ⊆ K := subset_genericExtension P hG.one_mem
-  refine not_borelIn_of_exists_predicts fun X hX hXs hXc f hf ↦ ?_
+  intro X hX hXs hXc f hf
   have hW : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hWW : ZFSet.prod ZFSet.omega.{u} ZFSet.omega ∈ M.carrier := prod_mem hW hW
   have hfc : IsCountableIn K {BorelIn.code.{u} f} := isCountableIn_of_isFiniteIn (singleton_mem hf)
@@ -407,11 +411,16 @@ private theorem book7b_not_borelIn (M : CTM.{u}) {book e : ZFSet.{u}} (hb : book
 
 end Iteration
 
-/-- A model of `ℵ₁ < 𝔟 = 𝔠 = ℵ₂ < 2^ℵ₁` with a Souslin tree in which Borel's conjecture fails. -/
-private theorem exists_ctm_model7b_not_borelIn :
-    ∃ M : CTM.{u}, ExistsBinarySouslinTreeIn M.carrier ∧ ¬ BoundingNumberEqAleph1In M.carrier ∧
+/-- A model of `ℵ₁ < 𝔰`, `ℵ₁ < 𝔟` and `𝔠 = ℵ₂ < 2^ℵ₁` with a Souslin tree, in which every family
+of `ℵ₁` functions is predicted along every function. -/
+private theorem exists_ctm_model7b_predicts :
+    ∃ M : CTM.{u}, ExistsBinarySouslinTreeIn M.carrier ∧
+      ¬ SplittingNumberEqAleph1In M.carrier ∧ ¬ BoundingNumberEqAleph1In M.carrier ∧
       ContinuumEqAleph2In M.carrier ∧ ¬ PowerAleph1EqContinuumIn M.carrier ∧
-      ¬ BorelIn M.carrier := by
+      ∀ X ∈ M.carrier, X ⊆ omegaFunsIn M.carrier →
+        HasInjectionIn M.carrier X (aleph1In M.carrier) →
+        ∀ f : ℕ → ℕ, BorelIn.code.{u} f ∈ M.carrier →
+          ∃ g : ℕ → ℕ, BorelIn.code.{u} g ∈ M.carrier ∧ BorelIn.Predicts X f g := by
   -- Step 1: `M₁ = L[Add(ω₁, ℵ₃)]` with `CH`, `ST`, `ℵ₃ ↪ 𝒫(ω₁)`, and `|𝒫(ω₂)| ≤ ℵ₅`.
   obtain ⟨M₀, _, hGCH₀, _, hD₀⟩ := exists_ctm_constructible.{u}
   have : TransitiveModel M₀.carrier := M₀.model
@@ -455,6 +464,9 @@ private theorem exists_ctm_model7b_not_borelIn :
         (b3_fsIter_isSigmaCentred_iff M₁ hBookM hBookFunc (ZFSet.mem_insert_of_mem _ hβ2)
           (apply_mem_codomain hBookFunc hβ2) hGood.1).mp (hBookAll β hβ2).2.2.1 Gβ hGβ)
       hω2Ins hG₂ hS₁M hS₁⟩
+  have hNotS1 : ¬ SplittingNumberEqAleph1In M₂.carrier :=
+    b3_book7b_not_splittingNumberEqAleph1In M₁ hBookM hBookFunc heM heSurj.1
+      (fun α hα2 => ⟨(hBookAll α hα2).1, (hBookAll α hα2).2.2.2⟩) hG₂
   have hNotB1 : ¬ BoundingNumberEqAleph1In M₂.carrier :=
     b3_book7b_not_boundingNumberEqAleph1In M₁ hBookM hBookFunc heM heSurj.1
       (fun α hα2 => ⟨(hBookAll α hα2).1, (hBookAll α hα2).2.2.2⟩) hG₂
@@ -491,16 +503,17 @@ private theorem exists_ctm_model7b_not_borelIn :
           (TransitiveModel.powersetIn_mem TransitiveModel.omega_mem) aleph2In_mem hEq1 hPowWLe2)
     exact (isCardinalIn_alephNatIn (M := M₂.carrier) 3).2 (aleph2In M₂.carrier)
       (alephNatIn_mem_succ 2) h3To2
-  exact ⟨M₂, hST, hNotB1, hC2, hNotPow1, book7b_not_borelIn M₁ hBookM hBookFunc heM heSurj
-    (fun α hα2 ↦ ⟨(hBookAll α hα2).1, (hBookAll α hα2).2.2.2⟩) hG₂⟩
+  exact ⟨M₂, hST, hNotS1, hNotB1, hC2, hNotPow1, book7b_exists_predicts M₁ hBookM hBookFunc heM
+    heSurj (fun α hα2 ↦ ⟨(hBookAll α hα2).1, (hBookAll α hα2).2.2.2⟩) hG₂⟩
 
 /-- Random reals over a model of `ℵ₁ < 𝔟` in which Borel's conjecture fails, with `2^ℵ₁ > 𝔠`. -/
 theorem exists_ctm_random_over_large_bounding_large_power_not_borelIn :
     ∃ N : CTM.{u}, RandomProfile N ∧ ¬ BoundingNumberEqAleph1In N.carrier ∧
       ¬ DominatingNumberEqAleph1In N.carrier ∧ ¬ PowerAleph1EqContinuumIn N.carrier ∧
       ¬ BorelIn N.carrier := by
-  obtain ⟨M, hS, hb, hc, hp, hB⟩ := exists_ctm_model7b_not_borelIn.{u}
-  obtain ⟨N, hN, hBN, hbN, hdN, hpN⟩ := exists_random_extension_not_borelIn M hc.2 hS hB
+  obtain ⟨M, hS, -, hb, hc, hp, hX⟩ := exists_ctm_model7b_predicts.{u}
+  obtain ⟨N, hN, hBN, hbN, hdN, hpN⟩ := exists_random_extension_not_borelIn M hc.2 hS
+    (BorelIn.not_borelIn_of_exists_predicts hX)
   exact ⟨N, hN, fun h ↦ hb (hbN.mp h),
     fun h ↦ hb (dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In (hdN.mp h)),
     fun h ↦ hp ((power_iff_of_continuum hc).mp (hpN.mp h)), hBN⟩
