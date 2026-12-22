@@ -1461,6 +1461,16 @@ class NativeOrder(Order):
     def value(self, key: str) -> Value:
         if self._dirty:
             return Order.value(self, key)
+        closure = self._closure
+        if hasattr(closure, "value_const_pair"):
+            ki = _INDEX[key]
+            floor = _INDEX["zero"] if key == "size" else _INDEX["aleph0"]
+            lo_ci, hi_ci = closure.value_const_pair(ki, len(CONSTANTS), floor)
+            paths = self.paths
+            names = _NAMES
+            lo = Bound(names[lo_ci], *paths[names[lo_ci], key]) if lo_ci is not None else None
+            hi = Bound(names[hi_ci], *paths[key, names[hi_ci]]) if hi_ci is not None else None
+            return Value(lo, hi)
         codes = self._codes
         paths = self.paths
         offsets = _OFFSETS

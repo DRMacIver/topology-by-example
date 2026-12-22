@@ -420,6 +420,31 @@ def test_real_content_rows_agree(real_content, shadow, plain_clause_sets, _prop_
                 same_roles = ("_a0", "_a0")
                 content_mod._python_shared(c, (), op, same_roles, True)
                 content_mod._python_shared(c, ("ch",), op, same_roles, True)
+        # Pre-compute base spaces referenced as arguments of constructed spaces ONCE before
+        # forking so each of the 4 workers inherits their rows copy-on-write instead of all 4
+        # workers independently recomputing the same shared argument spaces.
+        referenced_args: set[str] = set()
+        for sp in c.spaces.values():
+            if sp.operator:
+                for a in sp.args:
+                    if a in c.spaces and not c.spaces[a].operator and not content_mod.space_requirements(c, a):
+                        referenced_args.add(a)
+        pre_plain: list[tuple[int, str]] = []
+        rest_plain: list[tuple[int, str]] = []
+        for item in plain_none:
+            if item[1] in referenced_args:
+                pre_plain.append(item)
+            else:
+                rest_plain.append(item)
+        for i, sid in pre_plain:
+            space_row(c, sid)
+            if i % 5 == 0:
+                space_row(c, sid, ("ch",))
+        plain_none = rest_plain
+        pre_shadow = len(shadow)
+        pre_comp = plain_clause_sets["compared"]
+        pre_abs = plain_clause_sets["absent"]
+
         for req_items in sorted(by_req.values(), key=len, reverse=True):
             target = min(range(n_workers), key=loads.__getitem__)
             chunks[target].extend(req_items)
@@ -450,13 +475,17 @@ def test_real_content_rows_agree(real_content, shadow, plain_clause_sets, _prop_
                     space_row(c, sid)
                     if i % 5 == 0:
                         space_row(c, sid, ("ch",))
-                return f"{len(shadow)}:{plain_clause_sets['compared']}:{plain_clause_sets['absent']}"
+                return (
+                    f"{len(shadow) - pre_shadow}:"
+                    f"{plain_clause_sets['compared'] - pre_comp}:"
+                    f"{plain_clause_sets['absent'] - pre_abs}"
+                )
             return _run
 
         results = _fork_run(n_workers, [_worker(chunk) for chunk in chunks])
-        n_shadow = sum(int(r.split(":")[0]) for r in results)
-        n_comp = sum(int(r.split(":")[1]) for r in results)
-        n_abs = sum(int(r.split(":")[2]) for r in results)
+        n_shadow = pre_shadow + sum(int(r.split(":")[0]) for r in results)
+        n_comp = pre_comp + sum(int(r.split(":")[1]) for r in results)
+        n_abs = pre_abs + sum(int(r.split(":")[2]) for r in results)
         assert n_shadow > 100
         assert n_comp > 3 and n_abs, (n_comp, n_abs)
         return

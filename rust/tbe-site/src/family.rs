@@ -15,7 +15,8 @@ use tbe_kernels::htmlscan::Region;
 
 use crate::cells;
 use crate::direct::{
-    assemble_page, clear_skip_math, take_body_buffer, write_base_footer, write_escaped,
+    assemble_page, clear_skip_math, take_body_buffer, vouch_safe_html, write_base_footer,
+    write_escaped,
 };
 use crate::engine::{
     can_dedup_dir, ensure_parent_dirs_fds, page_dir, recycle, with_dir_dedup,
@@ -345,9 +346,15 @@ impl FamilySite {
             out.push_str(&col.label_html);
             out.push_str("</a></th>");
         }
-        out.push_str("</tr></thead>\n    <tbody>\n");
+        out.push_str("</tr></thead>\n    ");
+        let tbody_start = out.len();
+        out.push_str("<tbody>\n");
         out.push_str(&fam.rows_html);
-        out.push_str("    </tbody>\n  </table>\n  </div>\n</section>\n\n");
+        out.push_str("    </tbody>");
+        if let Some(reg) = vouch_safe_html(&out, tbody_start, out.len()) {
+            regions.push(reg);
+        }
+        out.push_str("\n  </table>\n  </div>\n</section>\n\n");
 
         // Proved for the whole family (value groups; rendered THIRD for excluded-link order)
         if fam.value_count.is_some() {
@@ -367,7 +374,9 @@ impl FamilySite {
                 out.push_str(&g.heading_html);
                 out.push_str("</h3>\n");
                 for x in &g.items {
-                    out.push_str("  <section class=\"cell-detail\" id=\"");
+                    out.push_str("  ");
+                    let cd_start = out.len();
+                    out.push_str("<section class=\"cell-detail\" id=\"");
                     write_escaped(&mut out, &x.anchor);
                     out.push_str("\" aria-labelledby=\"");
                     write_escaped(&mut out, &x.anchor);
@@ -409,7 +418,11 @@ impl FamilySite {
                     out.push_str(&v_body);
                     out.push_str("</div>\n    ");
                     out.push_str(&x.references_html);
-                    out.push_str("\n  </section>\n");
+                    out.push_str("\n  </section>");
+                    if let Some(reg) = vouch_safe_html(&out, cd_start, out.len()) {
+                        regions.push(reg);
+                    }
+                    out.push('\n');
                 }
                 out.push_str("  </section>\n");
             }
@@ -452,13 +465,18 @@ impl FamilySite {
 
         // References
         if !fam.references_html.is_empty() {
+            let refs_start = out.len();
             out.push_str("<section class=\"references\" aria-labelledby=\"refs-h\">\n  <h2 id=\"refs-h\">References</h2>\n  <ul class=\"refs\">");
             for r in &fam.references_html {
                 out.push_str("<li>");
                 out.push_str(r);
                 out.push_str("</li>");
             }
-            out.push_str("</ul>\n</section>\n");
+            out.push_str("</ul>\n</section>");
+            if let Some(reg) = vouch_safe_html(&out, refs_start, out.len()) {
+                regions.push(reg);
+            }
+            out.push('\n');
         }
         out.push('\n');
 

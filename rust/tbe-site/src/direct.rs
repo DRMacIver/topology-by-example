@@ -126,7 +126,8 @@ pub(crate) fn vouch_safe_html(buf: &str, start: usize, end: usize) -> Option<Reg
                 b"p" | b"div" | b"section" | b"ul" | b"ol" | b"li" | b"dl" | b"dt" | b"dd"
                     | b"em" | b"strong" | b"code" | b"span" | b"h2" | b"h3" | b"h4" | b"h5"
                     | b"h6" | b"blockquote" | b"pre" | b"details" | b"summary" | b"a" | b"sub"
-                    | b"sup" | b"b" | b"i" | b"small"
+                    | b"sup" | b"b" | b"i" | b"small" | b"table" | b"thead" | b"tbody"
+                    | b"caption" | b"tr" | b"th" | b"td"
             );
         if !ok_tag {
             return None;
