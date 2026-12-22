@@ -10,6 +10,7 @@ use crate::ast::{
 use crate::cardinal::{ArithLaw, CardReason, CardTerm, CARD_FUNCS};
 use crate::env::{ClauseLabel, Contradiction, PowerEquivKind};
 use crate::kb::{CardinalRuleDef, KbIndex};
+use crate::relation::{EmbedEdge, GivenMap, SurjEdge};
 use crate::parser::{
     subst_card_formula, subst_family_const_formula, subst_nat_formula, subst_space_formula,
 };
@@ -743,6 +744,7 @@ pub fn proof_from_contradiction(
                 transfer_id,
                 premise_prop,
                 conclusion_prop,
+                parts,
                 guards,
                 derive_closed,
                 lean_term,
@@ -781,7 +783,8 @@ pub fn proof_from_contradiction(
                 }
                 let k = step_counter;
                 step_counter += 1;
-                let mut lean_lines = Vec::new();
+                let mut lean_lines =
+                    composite_step(k, relation, parts, *edge_embed_quals, *edge_map_quals, &c.space_exprs, kb);
                 if relation == "embeds" {
                     let edge_pred = embed_quals_lean(*edge_embed_quals);
                     lean_lines.push(format!(
@@ -1481,6 +1484,7 @@ pub fn proof_from_contradiction(
                     req_embed_quals,
                     func,
                     direction,
+                    parts,
                     guards,
                     derive_closed,
                     desc,
@@ -1531,6 +1535,9 @@ pub fn proof_from_contradiction(
                             }
                             let k = step_counter;
                             step_counter += 1;
+                            lean_lines.extend(composite_step(
+                                k, relation, parts, *edge_embed_quals, *edge_map_quals, &c.space_exprs, kb,
+                            ));
                             if relation == "embeds" {
                                 let edge_pred = embed_quals_lean(*edge_embed_quals);
                                 lean_lines.push(format!(
@@ -2841,6 +2848,279 @@ fn derive_closed_map_lines(term: &str) -> Vec<String> {
         );
     }
     lines
+}
+
+/// For a composite of several given maps, a step deriving the composite from them.
+fn composite_step(
+    k: usize,
+    relation: &str,
+    parts: &[GivenMap],
+    embed: EmbedQuals,
+    map: MapQuals,
+    spaces: &[SpaceExpr],
+    kb: &KbIndex,
+) -> Vec<String> {
+    if parts.len() < 2 {
+        return Vec::new();
+    }
+    let exprs = |id: usize| spaces.get(id).map(|e| render_space_lean(e, kb));
+    let term = if relation == "embeds" {
+        composite_embedding_term(parts, embed)
+    } else {
+        composite_surjection_term(parts, map)
+    };
+    let (Some(term), Some(statement)) = (term, composite_statement(relation, parts, embed, map, exprs)) else {
+        return Vec::new();
+    };
+    vec![format!("have _comp{k} : {statement} :="), format!("  {term}")]
+}
+
+/// `(∃ f₁, …) → … → (∃ f, …)`: the given maps yield their composite with the stated qualifiers.
+fn composite_statement(
+    relation: &str,
+    parts: &[GivenMap],
+    embed: EmbedQuals,
+    map: MapQuals,
+    space: impl Fn(usize) -> Option<String>,
+) -> Option<String> {
+    let exists = |source: usize, target: usize, e: EmbedQuals, m: MapQuals| {
+        let pred = if relation == "embeds" { embed_quals_lean(e) } else { map_quals_lean(m) };
+        Some(format!("(∃ f : ({}) → ({}), {pred})", space(source)?, space(target)?))
+    };
+    let mut out = String::new();
+    for p in parts {
+        out.push_str(&exists(p.source, p.target, p.embed_quals, p.map_quals)?);
+        out.push_str(" → ");
+    }
+    out.push_str(&exists(parts.first()?.source, parts.last()?.target, embed, map)?);
+    Some(out)
+}
+
+/// `h_n.comp (… (h₂.comp h₁))`, for facts that compose in the order of `Function.comp`.
+fn comp_chain(facts: impl IntoIterator<Item = String>) -> String {
+    facts
+        .into_iter()
+        .reduce(|acc, h| format!("({h}.comp {acc})"))
+        .unwrap_or_default()
+}
+
+fn composite_function(n: usize) -> String {
+    (1..n).fold("f0".to_string(), |acc, i| format!("(f{i} ∘ {acc})"))
+}
+
+/// A proof of `composite_statement` for embeddings; `None` unless each part has the qualifiers `goal`.
+fn composite_embedding_term(parts: &[GivenMap], goal: EmbedQuals) -> Option<String> {
+    if parts.is_empty() || !parts.iter().all(|p| p.embed_quals.entails(goal)) {
+        return None;
+    }
+    let binders: Vec<String> = parts
+        .iter()
+        .enumerate()
+        .map(|(i, p)| {
+            let q = p.embed_quals;
+            let mut names = vec![format!("f{i}")];
+            if q.closed {
+                names.push(format!("hc{i}"));
+            }
+            if q.open {
+                names.push(format!("ho{i}"));
+            }
+            if !q.closed && !q.open {
+                names.push(format!("he{i}"));
+            }
+            if q.dense {
+                names.push(format!("hd{i}"));
+            }
+            format!("⟨{}⟩", names.join(", "))
+        })
+        .collect();
+    let embedding = |(i, p): (usize, &GivenMap)| {
+        if p.embed_quals.closed {
+            format!("hc{i}.isEmbedding")
+        } else if p.embed_quals.open {
+            format!("ho{i}.isEmbedding")
+        } else {
+            format!("he{i}")
+        }
+    };
+    let n = parts.len();
+    let mut facts = Vec::new();
+    if goal.closed {
+        facts.push(comp_chain((0..n).map(|i| format!("hc{i}"))));
+    }
+    if goal.open {
+        facts.push(comp_chain((0..n).map(|i| format!("ho{i}"))));
+    }
+    if !goal.closed && !goal.open {
+        facts.push(comp_chain(parts.iter().enumerate().map(embedding)));
+    }
+    if goal.dense {
+        let dense = (1..n).fold("hd0".to_string(), |acc, i| {
+            format!("(hd{i}.comp {acc} {}.continuous)", embedding((i, &parts[i])))
+        });
+        facts.push(dense);
+    }
+    Some(format!(
+        "fun {} => ⟨{}, {}⟩",
+        binders.join(" "),
+        composite_function(n),
+        facts.join(", ")
+    ))
+}
+
+/// A proof of `composite_statement` for continuous surjections, where `goal` asks for no more than
+/// open, closed and quotient maps; `None` if the stated forms of the parts do not give it.
+fn composite_surjection_term(parts: &[GivenMap], goal: MapQuals) -> Option<String> {
+    let goal = goal.close();
+    if parts.is_empty()
+        || goal != goal.stated_topological()
+        || !parts.iter().all(|p| p.map_quals.stated_topological().entails(goal))
+    {
+        return None;
+    }
+    let binders: Vec<String> = parts
+        .iter()
+        .enumerate()
+        .map(|(i, p)| {
+            let q = p.map_quals.close();
+            let shown = q.stated_topological();
+            if shown.quotient && !shown.open && !shown.closed {
+                return format!("⟨f{i}, hq{i}⟩");
+            }
+            let mut names = vec![format!("f{i}"), format!("hf{i}")];
+            if shown.open {
+                names.push(format!("ho{i}"));
+            }
+            if shown.closed {
+                names.push(format!("hc{i}"));
+            }
+            names.push(format!("hs{i}"));
+            if q.perfect || q.proper || q.cell_like || q.monotone || q.finite_to_one || q.light {
+                names.push("_".to_string());
+            }
+            format!("⟨{}⟩", names.join(", "))
+        })
+        .collect();
+    let n = parts.len();
+    let shown = |i: usize| parts[i].map_quals.stated_topological();
+    let only_quotient = |i: usize| shown(i).quotient && !shown(i).open && !shown(i).closed;
+    let mut facts = Vec::new();
+    if goal.quotient && !goal.open && !goal.closed {
+        facts.push(comp_chain((0..n).map(|i| {
+            if shown(i).open {
+                format!("(ho{i}.isQuotientMap hf{i} hs{i})")
+            } else if shown(i).closed {
+                format!("(hc{i}.isQuotientMap hf{i} hs{i})")
+            } else {
+                format!("hq{i}")
+            }
+        })));
+    } else {
+        facts.push(comp_chain((0..n).map(|i| {
+            if only_quotient(i) { format!("hq{i}.continuous") } else { format!("hf{i}") }
+        })));
+        if goal.open {
+            facts.push(comp_chain((0..n).map(|i| format!("ho{i}"))));
+        }
+        if goal.closed {
+            facts.push(comp_chain((0..n).map(|i| format!("hc{i}"))));
+        }
+        facts.push(comp_chain((0..n).map(|i| {
+            if only_quotient(i) { format!("hq{i}.surjective") } else { format!("hs{i}") }
+        })));
+    }
+    Some(format!(
+        "fun {} => ⟨{}, {}⟩",
+        binders.join(" "),
+        composite_function(n),
+        facts.join(", ")
+    ))
+}
+
+/// A term proving `∃ f, …` with the qualifiers `goal` from hypotheses that state the given maps of
+/// `edge`, together with compactness of the source and the T₂ property of the target if needed.
+pub fn embedding_goal_term(
+    edge: &EmbedEdge,
+    goal: EmbedQuals,
+    space: impl Fn(usize) -> Option<String>,
+) -> Option<String> {
+    let (stated, derive_closed) = edge.quals_for(goal);
+    let base = if derive_closed { EmbedQuals { closed: false, ..goal } } else { goal };
+    edge.asserted.filter(|_| stated.entails(base))?;
+    let term = composite_embedding_term(&edge.parts, base)?;
+    let (src, tgt) = (space(edge.source)?, space(edge.target)?);
+    let statement = composite_statement("embeds", &edge.parts, base, MapQuals::CONTINUOUS, space)?;
+    let derived = derive_closed.then(|| {
+        let mut names = vec!["f"];
+        let mut facts = vec!["hf.continuous.isClosedEmbedding hf.injective"];
+        if base.open {
+            names.push("ho");
+            facts.push("ho");
+        } else {
+            names.push("hf");
+        }
+        if base.dense {
+            names.push("hd");
+            facts.push("hd");
+        }
+        let hf = if base.open { "have hf := ho.isEmbedding; " } else { "" };
+        (names.join(", "), hf, facts.join(", "))
+    });
+    Some(goal_term(&statement, &term, edge.parts.len(), &src, &tgt, derived))
+}
+
+/// The analogue of `embedding_goal_term` for continuous surjections. A condition on fibres is only
+/// carried over from a single given map.
+pub fn surjection_goal_term(
+    edge: &SurjEdge,
+    goal: MapQuals,
+    space: impl Fn(usize) -> Option<String>,
+) -> Option<String> {
+    let goal = goal.close();
+    let (stated, derive_closed) = edge.quals_for(goal);
+    edge.asserted.filter(|_| derive_closed || stated.entails(goal))?;
+    let (src, tgt) = (space(edge.source)?, space(edge.target)?);
+    if goal != goal.stated_topological() {
+        if derive_closed || edge.parts.len() != 1 {
+            return None;
+        }
+        let pred = map_quals_lean(stated);
+        return Some(format!(
+            "(by have h_map : ∃ f : ({src}) → ({tgt}), {pred} := (by tauto); rcases h_map with ⟨f, hf⟩; exact ⟨f, by tauto⟩)"
+        ));
+    }
+    let base = if derive_closed { MapQuals { open: goal.open, ..MapQuals::CONTINUOUS }.close() } else { goal };
+    let term = composite_surjection_term(&edge.parts, base)?;
+    let statement = composite_statement("surjects", &edge.parts, EmbedQuals::BARE, base, space)?;
+    let derived = derive_closed.then(|| match (goal.open, goal.closed) {
+        (true, _) => ("f, hf, ho, hs".to_string(), "", "hf, ho, hf.isClosedMap, hs".to_string()),
+        (false, true) => ("f, hf, hs".to_string(), "", "hf, hf.isClosedMap, hs".to_string()),
+        (false, false) => {
+            ("f, hf, hs".to_string(), "", "hf.isClosedMap.isQuotientMap hf hs".to_string())
+        }
+    });
+    Some(goal_term(&statement, &term, edge.parts.len(), &src, &tgt, derived))
+}
+
+/// Applies `term : statement` to hypotheses found in the context. With `derived`, given as names
+/// for the resulting map and its properties, a tactic and the final facts, it then uses that the
+/// source is compact and the target T₂.
+fn goal_term(
+    statement: &str,
+    term: &str,
+    parts: usize,
+    src: &str,
+    tgt: &str,
+    derived: Option<(String, &str, String)>,
+) -> String {
+    let args = vec!["(by tauto)"; parts].join(" ");
+    let applied = format!("(show {statement} from {term}) {args}");
+    match derived {
+        None => format!("({applied})"),
+        Some((names, tactic, facts)) => format!(
+            "(by have : CompactSpace ({src}) := (by tauto); have : T2Space ({tgt}) := (by tauto); obtain ⟨{names}⟩ := {applied}; {tactic}exact ⟨f, {facts}⟩)"
+        ),
+    }
 }
 
 fn map_quals_lean(q: MapQuals) -> &'static str {

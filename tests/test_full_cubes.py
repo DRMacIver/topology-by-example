@@ -105,6 +105,11 @@ def _parallel_heavy_cubes(request, real_content) -> dict[str, str] | None:
     # Build the shared OperatorEngine once before forking so workers share its CNF/tables COW.
     with _real_engine(real_content):
         pass
+    selected = {
+        item.originalname
+        for item in request.session.items
+        if item.fspath.basename == "test_full_cubes.py"
+    }
     groups: list[list[tuple[str, object]]] = [
         [("marked_euler", lambda: _check_marked_euler_count(real_content))],
         [
@@ -121,7 +126,26 @@ def _parallel_heavy_cubes(request, real_content) -> dict[str, str] | None:
             ("growth_marker", _check_growth_marker),
         ],
     ]
+    for name, bucket in EXTRA_CUBES.items():
+        if name in selected:
+            fn = _EXTRA_CUBE_ORIGINALS[name]
+            groups[bucket].append((name, lambda f=fn: f(real_content)))
     return _run_forked_cube_checks(groups)
+
+
+#: further tests of the real content alone that the workers run: the group each is added to
+EXTRA_CUBES = {
+    "test_descending_and_fortissimo_intervals": 1,
+    "test_sequential_retraction_excludes_five_additions": 2,
+    "test_private_extension_faces": 3,
+    "test_private_leaves_and_weak_local_compactness": 1,
+    "test_eighteen_direct_group_triples": 2,
+    "test_finite_euler_correction_with_torsion_homeomorphisms": 3,
+    "test_catalogue_cube_replays": 1,
+    "test_group_markers_cover_every_combination": 2,
+    "test_chain_stars_are_not_weakly_lindelof": 3,
+}
+_EXTRA_CUBE_ORIGINALS: dict[str, object] = {}
 
 
 def subsets(items):
@@ -2026,3 +2050,30 @@ def test_forced_triples(real_content, monkeypatch):
     from check_triples import CERTIFICATE, check
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
         assert not check(engine, json.loads(CERTIFICATE.read_text()))
+
+
+def _install_extra_parallel_cubes() -> None:
+    import functools as _ft
+
+    g = globals()
+    for name in EXTRA_CUBES:
+        fn = g[name]
+        _EXTRA_CUBE_ORIGINALS[name] = fn
+
+        def _make_wrapper(_name, _fn):
+            @_ft.wraps(_fn)
+            def _wrapped(real_content, _parallel_heavy_cubes):
+                if _parallel_heavy_cubes is not None and _name in _parallel_heavy_cubes:
+                    _assert_cube_check(_parallel_heavy_cubes, _name, lambda: _fn(real_content))
+                    return
+                _fn(real_content)
+            return _wrapped
+
+        w = _make_wrapper(name, fn)
+        # Ensure pytest sees the extra fixture parameter `_parallel_heavy_cubes` rather than
+        # `_fn`'s original `(real_content)` signature from `@functools.wraps`.
+        delattr(w, "__wrapped__")
+        g[name] = w
+
+
+_install_extra_parallel_cubes()

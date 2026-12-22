@@ -362,6 +362,7 @@ def test_real_content_rows_agree(real_content, shadow, plain_clause_sets, _prop_
     # into the scratch copy (whose `_rows` starts completely empty) so workers never rebuild them.
     content_mod._theory_table(real_content, True)
     c = real_content.scratch_copy()
+    c._combine_cache = dict(real_content._combine_cache)
     c._induced = real_content._induced
     # The reference propagation in Python is what takes the time (30 ms a row): a representative
     # sample is compared across ZFC rows (base, family, and constructed) and rows under an axiom
@@ -694,5 +695,5 @@ def test_real_content_lazy_rows_agree(real_content, monkeypatch):
     try:
         n_expr = _run_slice(zfc_sids, ch_sids, all_recipes, None)
     finally:
-        monkeypatch.setattr(content_mod, "LAZY_ROWS", saved_lazy)
+        content_mod.LAZY_ROWS = saved_lazy
     assert n_expr > 50

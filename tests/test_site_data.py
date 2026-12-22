@@ -341,41 +341,41 @@ def _parallel_site_checks(request, built, content) -> dict[str, str] | None:
         return None
     has_node = node() is not None
     # Balance the 18 read-only checks across 4 workers:
-    # - Group 0 holds `no_lean_identifiers` (Rust multi-threaded reader-text scan).
-    # - Group 1 holds both Node-backed JS checks so they reuse one persistent Node worker instead
-    #   of cold-starting two separate Node processes.
-    # - Group 2 holds `references_sections` + fast Python model checks.
-    # - Group 3 holds `facts_section` + `lean_terms` + fast Python page/cardinal checks.
+    # - Run the two Node-backed JS checks (`browser_decisions` and `grid_data`) in separate
+    #   workers so they overlap instead of serialising (~0.63s vs ~1.07s).
+    # - Stagger the multi-threaded Rust disk scans (`no_lean_identifiers` in Group 2,
+    #   `references_sections` + `lean_terms` + `facts_section` after Python checks in Group 3)
+    #   so they avoid triple-oversubscribing 4-vCPU runners.
     groups: list[list[tuple[str, object]]] = [
         [
-            ("no_lean_identifiers", lambda: _check_no_lean_identifiers(built, content)),
-        ],
-        [
-            ("grid_data", lambda: _check_grid_data(built)),
             *(
                 [("browser_decisions", lambda: _check_browser_decisions(built.site))]
                 if has_node
                 else []
             ),
-        ],
-        [
-            ("references_sections", lambda: _check_references_sections(built, content)),
-            ("implications_page", lambda: _check_implications_page(built, content)),
-            ("every_cell", lambda: _check_every_cell(built, content)),
-            ("every_record", lambda: _check_every_record(built, content)),
             ("every_lean_field", lambda: _check_every_lean_field(built)),
+            ("cardinal_examples", lambda: _check_cardinal_examples(built)),
+            ("front_page_nav", lambda: _check_front_page_nav(built, content)),
             ("bibliography", lambda: _check_bibliography(built)),
+            ("cardinal_questions", lambda: _check_cardinal_questions(built)),
         ],
         [
-            ("facts_section", lambda: _check_facts_section(built)),
-            ("lean_terms", lambda: _check_lean_terms(built)),
+            ("grid_data", lambda: _check_grid_data(built)),
+            ("implications_page", lambda: _check_implications_page(built, content)),
             ("front_page_lists", lambda: _check_front_page_lists(built, content)),
-            ("front_page_nav", lambda: _check_front_page_nav(built, content)),
             ("study_diagrams", lambda: _check_study_diagrams(built, content)),
-            ("cardinal_functions", lambda: _check_cardinal_functions(built)),
-            ("cardinal_examples", lambda: _check_cardinal_examples(built)),
+        ],
+        [
+            ("no_lean_identifiers", lambda: _check_no_lean_identifiers(built, content)),
+            ("every_record", lambda: _check_every_record(built, content)),
             ("cardinal_bridges", lambda: _check_cardinal_bridges(built)),
-            ("cardinal_questions", lambda: _check_cardinal_questions(built)),
+        ],
+        [
+            ("every_cell", lambda: _check_every_cell(built, content)),
+            ("cardinal_functions", lambda: _check_cardinal_functions(built)),
+            ("references_sections", lambda: _check_references_sections(built, content)),
+            ("lean_terms", lambda: _check_lean_terms(built)),
+            ("facts_section", lambda: _check_facts_section(built)),
         ],
     ]
     return _run_forked_named_checks(groups)
