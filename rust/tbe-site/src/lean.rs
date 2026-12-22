@@ -1,6 +1,7 @@
 //! The Lean library's module pages (`lean_module.html`), with the helpers of `Site` that the
 //! template calls (`lean_doc`, `lean_code`, `decl_heading`, ...) ported from Python.
 
+use std::borrow::Cow;
 use std::collections::{BTreeMap, HashMap};
 use std::fmt::Write as _;
 use std::path::Path;
@@ -13,7 +14,7 @@ use tbe_kernels::htmlscan::Region;
 use tbe_kernels::leanhl::{self, CharTable, Highlighter, Resolver, Target};
 use tbe_kernels::leanparse::{ParsedItem, ParsedModule};
 
-use crate::direct::write_base_footer;
+use crate::direct::{vouch_safe_html, write_base_footer};
 use crate::engine::{
     can_dedup_dir, ensure_parent_dirs_fds, escape_into, has_math, page_dir, recycle,
     with_active_dedup, with_active_dedup_dir, with_dir_dedup, write_and_scan_in_dir_fd, MathJax,
@@ -439,9 +440,9 @@ impl Ctx {
         };
         let is_clean_text = |s: &str| !s.bytes().any(|b| matches!(b, b'{' | b'%' | b'\r'));
         let mut can_vouch_decl = d.heading.is_none()
-            && d.doc.is_none()
             && full
             && is_clean_attr(d.anchor);
+        let mut doc_region: Option<Region> = None;
         let sec_start = out.len();
         out.push_str("<section class=\"lean-decl\" id=\"");
         escape_into(out, d.anchor);
@@ -473,6 +474,7 @@ impl Ctx {
             }
         }
         if let Some(doc) = d.doc.filter(|s| !s.is_empty()) {
+            let doc_start = out.len();
             out.push_str("<div class=\"prose decl-doc\">");
             let doc_html = self.lean_doc(doc, root, d.namespace, d.opens, false)?;
             if !*page_has_math && has_math(&doc_html) {
@@ -480,6 +482,14 @@ impl Ctx {
             }
             out.push_str(&doc_html);
             out.push_str("</div>");
+            let doc_end = out.len();
+            if can_vouch_decl {
+                if let Some(reg) = vouch_safe_html(out, doc_start, doc_end) {
+                    doc_region = Some(reg);
+                } else {
+                    can_vouch_decl = false;
+                }
+            }
         }
         let has_proof = d.proof.is_some_and(|p| !p.is_empty());
         let inline = full
@@ -563,10 +573,25 @@ impl Ctx {
 
         let proof_plain = proof_span.as_ref().map_or(true, |(_, _, _, pl)| pl.is_some());
         if can_vouch_decl && stmt_links.is_some() && proof_plain {
-            let mut decl_links = stmt_links.unwrap();
+            let mut decl_links = Vec::new();
+            let mut h3_id = String::with_capacity(d.anchor.len() + 2);
+            h3_id.push_str(d.anchor);
+            h3_id.push_str("-h");
+            let mut decl_ids = vec![(d.anchor.to_owned(), 0), (h3_id, h3_off)];
+            if let Some(mut dreg) = doc_region {
+                let d_delta = (dreg.start - sec_start) as u32;
+                for (h, off) in dreg.links.drain(..) {
+                    decl_links.push((h, off + d_delta));
+                }
+                for (id, off) in dreg.ids.drain(..) {
+                    decl_ids.push((id, off + d_delta));
+                }
+            }
             let stmt_delta = (stmt_start - sec_start) as u32;
-            for (_, off) in &mut decl_links {
-                *off += stmt_delta;
+            let mut sl = stmt_links.unwrap();
+            decl_links.reserve(sl.len());
+            for (h, off) in sl.drain(..) {
+                decl_links.push((h, off + stmt_delta));
             }
             if let Some((_, p_start, _, Some(mut pl))) = proof_span {
                 let p_delta = (p_start - sec_start) as u32;
@@ -578,18 +603,18 @@ impl Ctx {
             if !uses_links.is_empty() {
                 decl_links.extend(uses_links);
             }
-            let mut h3_id = String::with_capacity(d.anchor.len() + 2);
-            h3_id.push_str(d.anchor);
-            h3_id.push_str("-h");
             body_regions.push(Region {
                 start: sec_start,
                 end: sec_end,
                 links: decl_links,
-                ids: vec![(d.anchor.to_owned(), 0), (h3_id, h3_off)],
+                ids: decl_ids,
                 landmarks: Vec::new(),
                 whole: true,
             });
         } else {
+            if let Some(dreg) = doc_region {
+                body_regions.push(dreg);
+            }
             if let Some(mut sl) = stmt_links {
                 let delta = (stmt_start - pre_start) as u32;
                 for (_, off) in &mut sl {
@@ -720,11 +745,15 @@ impl Ctx {
         }
         out.push('\n');
         if let Some(base) = self.source_base_url.as_deref().filter(|s| !s.is_empty()) {
+            let src_start = out.len();
             out.push_str("<p class=\"decl-uses\"><a href=\"");
             escape_into(&mut out, base.trim_end_matches('/'));
             out.push('/');
             escape_into(&mut out, &m.path);
             out.push_str("\">Source file</a></p>");
+            if let Some(reg) = vouch_safe_html(&out, src_start, out.len()) {
+                body_regions.push(reg);
+            }
         }
         if m.compact {
             let raw_page = m.raw_page.as_deref().unwrap_or("");
@@ -773,25 +802,35 @@ impl Ctx {
                 match item {
                     ParsedItem::Doc { text, .. } if !first_done => {
                         first_done = true;
+                        let doc_start = out.len();
                         out.push_str("<div class=\"prose lean-doc\">");
                         let doc_html = self.lean_doc(text, root, "", &[], true)?;
                         if !page_has_math && has_math(&doc_html) {
                             page_has_math = true;
                         }
                         out.push_str(&doc_html);
-                        out.push_str("</div>\n");
+                        out.push_str("</div>");
+                        if let Some(reg) = vouch_safe_html(&out, doc_start, out.len()) {
+                            body_regions.push(reg);
+                        }
+                        out.push('\n');
                         if !m.imports.is_empty() {
                             self.write_imports(&mut out, &mut body_regions, &m.imports, root);
                         }
                     }
                     ParsedItem::Doc { text, .. } => {
+                        let doc_start = out.len();
                         out.push_str("<div class=\"prose lean-doc lean-section\">");
                         let doc_html = self.lean_doc(text, root, "", &[], false)?;
                         if !page_has_math && has_math(&doc_html) {
                             page_has_math = true;
                         }
                         out.push_str(&doc_html);
-                        out.push_str("</div>\n");
+                        out.push_str("</div>");
+                        if let Some(reg) = vouch_safe_html(&out, doc_start, out.len()) {
+                            body_regions.push(reg);
+                        }
+                        out.push('\n');
                     }
                     ParsedItem::Context { text, namespace, opens, .. } => {
                         let ctx_start = out.len();
@@ -846,24 +885,34 @@ impl Ctx {
             for item in &m.items {
                 if item.kind == "doc" && !first_done {
                     first_done = true;
+                    let doc_start = out.len();
                     out.push_str("<div class=\"prose lean-doc\">");
                     let doc_html = self.lean_doc(&item.text, root, "", &[], true)?;
                     if !page_has_math && has_math(&doc_html) {
                         page_has_math = true;
                     }
                     out.push_str(&doc_html);
-                    out.push_str("</div>\n");
+                    out.push_str("</div>");
+                    if let Some(reg) = vouch_safe_html(&out, doc_start, out.len()) {
+                        body_regions.push(reg);
+                    }
+                    out.push('\n');
                     if !m.imports.is_empty() {
                         self.write_imports(&mut out, &mut body_regions, &m.imports, root);
                     }
                 } else if item.kind == "doc" {
+                    let doc_start = out.len();
                     out.push_str("<div class=\"prose lean-doc lean-section\">");
                     let doc_html = self.lean_doc(&item.text, root, &item.namespace, &item.opens, false)?;
                     if !page_has_math && has_math(&doc_html) {
                         page_has_math = true;
                     }
                     out.push_str(&doc_html);
-                    out.push_str("</div>\n");
+                    out.push_str("</div>");
+                    if let Some(reg) = vouch_safe_html(&out, doc_start, out.len()) {
+                        body_regions.push(reg);
+                    }
+                    out.push('\n');
                 } else if item.kind == "context" && !m.certificate_mode {
                     let ctx_start = out.len();
                     out.push_str("<pre class=\"lean lean-context\"><code>");
@@ -1107,26 +1156,36 @@ impl Ctx {
             return Ok(None);
         }
         // [text][bibkey] -> text
-        let mut text = match strip_bibkeys(text) {
+        let text_cow = match strip_bibkeys(text) {
             Some(t) => t,
             None => return Ok(None),
         };
-        if top {
-            text = match strip_title(&text) {
+        let text_ref: &str = if top {
+            match strip_title(&text_cow) {
                 Some(t) => t,
                 None => return Ok(None),
-            };
-        }
-        let place = format!(
-            "Lean docstring ({})",
-            if ns.is_empty() { "root" } else { ns }
-        );
-        let (stripped, spans) = extract_math(&text, &place)?;
-        let html = match tbe_kernels::md::convert(&stripped, 0) {
-            Some(h) => h,
-            None => self.host.markdown(&stripped).map_err(RenderError::Host)?,
+            }
+        } else {
+            &text_cow
         };
-        let mut html = restore_math(&html, &spans, &place, &self.lint, &*self.host)?;
+        let has_dollar = memchr::memchr(b'$', text_ref.as_bytes()).is_some();
+        let mut html = if !has_dollar {
+            match tbe_kernels::md::convert(text_ref, 0) {
+                Some(h) => h,
+                None => self.host.markdown(text_ref).map_err(RenderError::Host)?,
+            }
+        } else {
+            let place = format!(
+                "Lean docstring ({})",
+                if ns.is_empty() { "root" } else { ns }
+            );
+            let (stripped, spans) = extract_math(text_ref, &place)?;
+            let h = match tbe_kernels::md::convert(&stripped, 0) {
+                Some(h) => h,
+                None => self.host.markdown(&stripped).map_err(RenderError::Host)?,
+            };
+            restore_math(&h, &spans, &place, &self.lint, &*self.host)?
+        };
         // (a docstring with no heading has none to move down)
         if memchr::memmem::find(html.as_bytes(), b"<h").is_some() {
             html = html.replace("<h1>", "<h2>").replace("</h1>", "</h2>");
@@ -1307,9 +1366,9 @@ fn unescape_code(s: &str) -> Option<String> {
 
 /// `re.sub(r"\[([^\]\[]+)\]\[[\w-]+\]", r"\1", text)`, or `None` where a key holds a character
 /// outside ASCII (whose `\w` this port does not decide).
-fn strip_bibkeys(text: &str) -> Option<String> {
+fn strip_bibkeys(text: &str) -> Option<Cow<'_, str>> {
     if memchr::memmem::find(text.as_bytes(), b"][").is_none() {
-        return Some(text.to_string());
+        return Some(Cow::Borrowed(text));
     }
     let b = text.as_bytes();
     let mut out = String::with_capacity(text.len());
@@ -1343,21 +1402,24 @@ fn strip_bibkeys(text: &str) -> Option<String> {
         }
         i += 1;
     }
+    if copied == 0 {
+        return Some(Cow::Borrowed(text));
+    }
     out.push_str(&text[copied..]);
-    Some(out)
+    Some(Cow::Owned(out))
 }
 
 /// `re.sub(r"^\s*#\s+.+\n?", "", text, count=1)`, or `None` for a case this port leaves to
 /// Python (white space after the `#` running to the end).
-fn strip_title(text: &str) -> Option<String> {
+fn strip_title(text: &str) -> Option<&str> {
     let lead = text.len() - text.trim_start_matches(py_space).len();
     let rest = &text[lead..];
     let Some(after_hash) = rest.strip_prefix('#') else {
-        return Some(text.to_string());
+        return Some(text);
     };
     let ws = after_hash.len() - after_hash.trim_start_matches(py_space).len();
     if ws == 0 {
-        return Some(text.to_string());
+        return Some(text);
     }
     let line = &after_hash[ws..];
     if line.is_empty() {
@@ -1365,7 +1427,7 @@ fn strip_title(text: &str) -> Option<String> {
     }
     // `.+` runs to the end of the line; then an optional newline
     let end = line.find('\n').map(|k| k + 1).unwrap_or(line.len());
-    Some(line[end..].to_string())
+    Some(&line[end..])
 }
 
 #[derive(Debug)]

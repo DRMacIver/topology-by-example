@@ -3904,8 +3904,8 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
                     cbs.setdefault(sid, []).append(t.id)
         c._char_by_space = {sid: tuple(tids) for sid, tids in cbs.items()}
     excluded = c._char_by_space.get(subject, ()) if induced else ()
-    est_r, est_r_key = _established(c, subject, memo)
     if not args:
+        est_r, est_r_key = _established(c, subject, memo)
         arg_roles_t: tuple[str, ...] = ()
         est_args_key: tuple = ()
         if NATIVE_PROPAGATION:
@@ -3977,13 +3977,48 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
                 for p, d in a.derivations.items():
                     facts.setdefault((tag, p), d)
         if operator is not None:
-            est_by_role = {"_r": est_r}
-            est_keys = {"_r": est_r_key}
+            est_by_role: dict[str, dict[str, str]] = {}
+            est_keys: dict[str, tuple] = {}
             for a, tag in zip(args, arg_roles):
                 if tag not in est_by_role:
                     est_by_role[tag], est_keys[tag] = _established(c, a.subject, memo)
             est_args_key = tuple([est_keys[tag] for tag in arg_roles])
+            hit_r = memo.get(subject)
+            if hit_r is not None:
+                est_r, est_r_key = hit_r
+            elif subject in c.spaces or "#" in subject:
+                est_r, est_r_key = _established(c, subject, memo)
+            else:
+                transfers = _CONDITION_TRANSFERS_BY_OP.get(operator)
+                if not transfers:
+                    est_r, est_r_key = {}, ()
+                    memo[subject] = (est_r, est_r_key)
+                else:
+                    arg_conds = [est_by_role[tag] for tag in arg_roles]
+                    ranks = STATUS_RANK
+                    est_r = {}
+                    for cid, rule in transfers:
+                        if rule == "always":
+                            derived = "lean"
+                        elif rule == "all":
+                            sts = [ac.get(cid) for ac in arg_conds]
+                            if not all(x is not None for x in sts):
+                                continue
+                            derived = weakest(sts)  # type: ignore[arg-type]
+                        elif rule == "any":
+                            sts = [x for ac in arg_conds if (x := ac.get(cid)) is not None]
+                            if not sts:
+                                continue
+                            derived = max(sts, key=ranks.__getitem__)
+                        else:
+                            continue
+                        if cid not in est_r or ranks[derived] > ranks[est_r[cid]]:
+                            est_r[cid] = derived
+                    est_r_key = tuple(sorted(est_r.items())) if est_r else ()
+                    memo[subject] = (est_r, est_r_key)
+            est_by_role["_r"] = est_r
         else:
+            est_r, est_r_key = _established(c, subject, memo)
             est_by_role = {"_r": est_r}
             est_args_key = ()
         if NATIVE_PROPAGATION:
@@ -6152,8 +6187,48 @@ def _evaluation_key(c: Content, e: Expr, axioms: tuple[str, ...], memo: dict) ->
     asked = ("evaluate", e, axioms)
     key = memo.get(asked)
     if key is None:
-        closed = tuple(sorted(axiom_closure(c, set(axioms) | _expr_requirements(c, e))))
-        key = memo[asked] = (expr_str(e), closed, "expression")
+        info_key = ("expr_info", e)
+        info = memo.get(info_key)
+        if info is None:
+            op, args = e
+            parts: list[str] = []
+            reqs: set[str] | None = None
+            for a in args:
+                if isinstance(a, str):
+                    parts.append(a)
+                    sr = space_requirements(c, a)
+                    if sr:
+                        if reqs is None:
+                            reqs = set(sr)
+                        else:
+                            reqs.update(sr)
+                else:
+                    sub_key = ("expr_info", a)
+                    sub = memo.get(sub_key)
+                    if sub is None:
+                        sub = (expr_str(a), frozenset(_expr_requirements(c, a)))
+                        memo[sub_key] = sub
+                    parts.append(sub[0])
+                    if sub[1]:
+                        if reqs is None:
+                            reqs = set(sub[1])
+                        else:
+                            reqs.update(sub[1])
+            info = memo[info_key] = (f"{op}({', '.join(parts)})", frozenset(reqs) if reqs else frozenset())
+        estr, ereqs = info
+        if not axioms and not ereqs:
+            closed: tuple[str, ...] = ()
+        elif not ereqs:
+            closed = memo.get(("axioms", axioms))
+            if closed is None:
+                closed = memo[("axioms", axioms)] = tuple(sorted(axiom_closure(c, axioms)))
+        else:
+            all_ax = frozenset(axioms) | ereqs if axioms else ereqs
+            ck = ("ax_close_fset", all_ax)
+            closed = memo.get(ck)
+            if closed is None:
+                closed = memo[ck] = tuple(sorted(axiom_closure(c, all_ax)))
+        key = memo[asked] = (estr, closed, "expression")
     return key
 
 

@@ -64,6 +64,186 @@ pub(crate) fn is_clean_vouch_html(s: &str) -> bool {
     true
 }
 
+/// Fast single-pass voucher for a balanced HTML block `[start..end]` inside `buf` containing only
+/// standard safe markup tags (`p`, `div`, `section`, `ul`, `ol`, `li`, `dl`, `dt`, `dd`, `em`,
+/// `strong`, `code`, `span`, `h2`..`h6`, `blockquote`, `pre`, `details`, `summary`, `a`, `br`,
+/// `sub`, `sup`, `b`, `i`, `small`), no resources/landmarks/comments, no template-syntax hazards,
+/// and double-quoted ASCII-clean `href="..."` / `id="..."` attributes.
+///
+/// Extracts all `href` links (filtering through `dedup_want_href`) and `id` values with exact
+/// tag-start offsets relative to `start`, and returns `Some(Region { whole: true, .. })` if the
+/// block is completely clean and balanced, or `None` to fall back to the full HTML scanner.
+pub(crate) fn vouch_safe_html(buf: &str, start: usize, end: usize) -> Option<Region> {
+    let s = &buf[start..end];
+    let b = s.as_bytes();
+    if b.len() < 2 || b[0] != b'<' || b[b.len() - 1] != b'>' {
+        return None;
+    }
+    if !is_clean_vouch_html(s) {
+        return None;
+    }
+    // Reject boundary `{`, `%`, `}` outside tags (impossible here since s begins `<` and ends `>`),
+    // and check tags in one linear pass.
+    let mut raw_links: Vec<(&str, u32)> = Vec::new();
+    let mut raw_ids: Vec<(&str, u32)> = Vec::new();
+    let mut stack: Vec<&[u8]> = Vec::with_capacity(8);
+    let mut k = 0usize;
+    let mut in_code = 0u32;
+    while let Some(rel) = memchr::memchr(b'<', &b[k..]) {
+        let p = k + rel;
+        let gt_rel = memchr::memchr(b'>', &b[p + 1..])?;
+        let tag_end = p + 1 + gt_rel;
+        let tag_body = &b[p + 1..tag_end];
+        if tag_body.is_empty() || tag_body[0] == b'!' || tag_body[0] == b'?' {
+            return None;
+        }
+        // Reject any `<` inside the tag body (malformed tag).
+        if memchr::memchr(b'<', tag_body).is_some() {
+            return None;
+        }
+        if let Some(name) = tag_body.strip_prefix(b"/") {
+            if stack.pop() != Some(name) {
+                return None;
+            }
+            if name == b"code" || name == b"pre" {
+                in_code = in_code.saturating_sub(1);
+            }
+            k = tag_end + 1;
+            continue;
+        }
+        if tag_body.ends_with(b"/") {
+            return None;
+        }
+        let name_end = tag_body
+            .iter()
+            .position(|&c| c == b' ' || c == b'\t' || c == b'\n')
+            .unwrap_or(tag_body.len());
+        let name = &tag_body[..name_end];
+        let is_void_br = name == b"br";
+        let ok_tag = is_void_br
+            || matches!(
+                name,
+                b"p" | b"div" | b"section" | b"ul" | b"ol" | b"li" | b"dl" | b"dt" | b"dd"
+                    | b"em" | b"strong" | b"code" | b"span" | b"h2" | b"h3" | b"h4" | b"h5"
+                    | b"h6" | b"blockquote" | b"pre" | b"details" | b"summary" | b"a" | b"sub"
+                    | b"sup" | b"b" | b"i" | b"small"
+            );
+        if !ok_tag {
+            return None;
+        }
+        // Scan attributes if present.
+        if name_end < tag_body.len() {
+            let attr_bytes = &tag_body[name_end..];
+            let mut ai = 0usize;
+            let mut seen_href = false;
+            let mut seen_id = false;
+            while ai < attr_bytes.len() {
+                while ai < attr_bytes.len()
+                    && matches!(attr_bytes[ai], b' ' | b'\t' | b'\n')
+                {
+                    ai += 1;
+                }
+                if ai >= attr_bytes.len() {
+                    break;
+                }
+                let astart = ai;
+                while ai < attr_bytes.len()
+                    && (attr_bytes[ai].is_ascii_lowercase()
+                        || attr_bytes[ai].is_ascii_digit()
+                        || attr_bytes[ai] == b'-')
+                {
+                    ai += 1;
+                }
+                if ai == astart {
+                    return None;
+                }
+                let aname = &attr_bytes[astart..ai];
+                // Reject resource/style/src attributes.
+                if matches!(aname, b"style" | b"src" | b"srcset") {
+                    return None;
+                }
+                if ai < attr_bytes.len() && attr_bytes[ai] == b'=' {
+                    ai += 1;
+                    if ai >= attr_bytes.len() || attr_bytes[ai] != b'"' {
+                        return None;
+                    }
+                    ai += 1;
+                    let vstart = ai;
+                    let qrel = memchr::memchr(b'"', &attr_bytes[vstart..])?;
+                    let vend = vstart + qrel;
+                    let val_bytes = &attr_bytes[vstart..vend];
+                    ai = vend + 1;
+                    if ai < attr_bytes.len() && !matches!(attr_bytes[ai], b' ' | b'\t' | b'\n') {
+                        return None;
+                    }
+                    if aname == b"href" {
+                        if seen_href || memchr::memchr2(b'&', b'\n', val_bytes).is_some() {
+                            return None;
+                        }
+                        seen_href = true;
+                        let href_str = std::str::from_utf8(val_bytes).ok()?;
+                        // `<a href="#main">` is a landmark: leave to full scanner.
+                        if name == b"a" && href_str == "#main" {
+                            return None;
+                        }
+                        raw_links.push((href_str, p as u32));
+                    } else if aname == b"id" {
+                        if seen_id || memchr::memchr2(b'&', b'\n', val_bytes).is_some() {
+                            return None;
+                        }
+                        seen_id = true;
+                        let id_str = std::str::from_utf8(val_bytes).ok()?;
+                        if !id_str.is_empty() {
+                            raw_ids.push((id_str, p as u32));
+                        }
+                    }
+                } else if aname == b"href" || aname == b"id" {
+                    return None;
+                }
+            }
+        }
+        if !is_void_br {
+            if name == b"code" || name == b"pre" {
+                in_code += 1;
+            }
+            stack.push(name);
+        }
+        k = tag_end + 1;
+    }
+    if !stack.is_empty() || in_code != 0 {
+        return None;
+    }
+    let links: Vec<(String, u32)> = if raw_links.is_empty() {
+        Vec::new()
+    } else {
+        crate::engine::with_active_dedup(|mut dedup| {
+            let mut out = Vec::with_capacity(raw_links.len());
+            for (h, off) in raw_links {
+                let keep = match dedup.as_deref_mut() {
+                    Some(d) => d.want_href(h),
+                    None => true,
+                };
+                if keep {
+                    out.push((h.to_string(), off));
+                }
+            }
+            out
+        })
+    };
+    let ids: Vec<(String, u32)> = raw_ids
+        .into_iter()
+        .map(|(id, off)| (id.to_string(), off))
+        .collect();
+    Some(Region {
+        start,
+        end,
+        links,
+        ids,
+        landmarks: Vec::new(),
+        whole: true,
+    })
+}
+
 pub(crate) fn write_escaped(out: &mut String, s: &str) {
     if needs_escape(s) {
         escape_into(out, s);

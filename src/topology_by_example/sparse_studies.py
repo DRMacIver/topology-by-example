@@ -859,15 +859,45 @@ def prefetch_recipes(c, recipes) -> dict:
     """Derive together the rows of these recipes, each ``(recipe, axioms)``, that pass
     :func:`recipe_expression` (``content.prefetch_rows``): :func:`recipe_pattern` then finds
     them. Returns the expressions of those, by ``(recipe, axioms)``, for its ``checked``."""
-    from .content import prefetch_rows
+    from .content import axiom_closure, consistency_covered, parse_expr, prefetch_rows
+    from .recipe_validation import validate_recipe
+
     checked = {}
+    ax_info: dict[tuple[str, ...], tuple[frozenset[str], set[str]] | None] = {}
+    c_axioms = c.axioms
     for recipe, axioms in recipes:
-        key = (recipe, tuple(axioms))
-        if key not in checked:
-            try:
-                checked[key] = recipe_expression(c, recipe, key[1])
-            except (ValueError, KeyError):
-                pass  # (recipe_pattern says what is wrong with it)
+        ax = axioms if type(axioms) is tuple else tuple(axioms)
+        key = (recipe, ax)
+        if key in checked:
+            continue
+        info = ax_info.get(ax)
+        if info is None and ax not in ax_info:
+            ok = True
+            for literal in ax:
+                axiom = c_axioms.get(literal.lstrip("~"))
+                if axiom is None or axiom.lean is None:
+                    ok = False
+                    break
+            if ok:
+                try:
+                    ok = consistency_covered(c, ax)
+                except (ValueError, KeyError):
+                    ok = False
+            if ok:
+                closed = axiom_closure(c, ax) if ax else frozenset()
+                info = (closed, set())
+            else:
+                info = None
+            ax_info[ax] = info
+        if info is None:
+            continue  # (recipe_pattern says what is wrong with it)
+        closed_ax, done_spaces = info
+        try:
+            expression = parse_expr(recipe)
+            validate_recipe(c, expression, ax, _done=done_spaces, _axioms=closed_ax)
+            checked[key] = expression
+        except (ValueError, KeyError):
+            pass  # (recipe_pattern says what is wrong with it)
     prefetch_rows(c, [(expression, key[1]) for key, expression in checked.items()])
     return checked
 

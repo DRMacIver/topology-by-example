@@ -19,7 +19,7 @@ use tbe_kernels::md::{LINK_OPEN, LINK_SEP};
 use crate::cells::{self, Spec as CellSpec};
 use crate::direct::{
     assemble_page, clear_skip_math, is_clean_attr, mark_direct_has_math, push_skip_math,
-    take_body_buffer, write_base_footer, write_escaped,
+    take_body_buffer, vouch_safe_html, write_base_footer, write_escaped,
 };
 use crate::engine::{
     can_dedup_dir, dedup_want_href, ensure_parent_dirs_fds, page_dir, recycle,
@@ -983,9 +983,13 @@ impl TheoremSite {
         out.push_str("\n\n");
 
         if let Some(stmt) = self.statement_html(t) {
+            let st_start = out.len();
             out.push_str("<p class=\"statement\">");
             out.push_str(&stmt);
             out.push_str("</p>");
+            if let Some(reg) = vouch_safe_html(&out, st_start, out.len()) {
+                regions.push(reg);
+            }
         }
         if let Some(href) = &t.see_lean_href {
             let sl_start = out.len();
@@ -1087,7 +1091,11 @@ impl TheoremSite {
             }
             out.push_str("</dd></div>");
         }
-        out.push_str("</dl>\n\n");
+        out.push_str("</dl>");
+        if let Some(reg) = vouch_safe_html(&out, facts_start, out.len()) {
+            regions.push(reg);
+        }
+        out.push_str("\n\n");
         prose_start = out.len();
         out.push_str("<div class=\"prose\">\n");
         }
@@ -1095,72 +1103,20 @@ impl TheoremSite {
         out.push_str(&body_html);
         out.push_str("\n</div>");
         let prose_end = out.len();
-        if !body_html.bytes().any(|b| matches!(b, b'{' | b'%' | b'\r'))
-            && !body_html.contains("<a ")
-            && !body_html.contains("<a>")
-            && !body_html.contains("id=")
-            && !body_html.contains("<nav")
-            && !body_html.contains("<main")
-            && !body_html.contains("<script")
-            && !body_html.contains("<style")
-            && !body_html.contains("<img")
-            && !body_html.contains("<link")
-            && !body_html.contains("src=")
-            && !body_html.contains("<!--")
-        {
-            // Fast path: when body_html came from Markdown without links/ids/landmarks/scripts/raw tags,
-            // verify balanced standard inline/block tags or vouch if no `<` outside clean tags.
-            // Specifically check it contains no raw `<` other than known balanced markdown tags.
-            let mut simple = true;
-            let bytes = body_html.as_bytes();
-            let mut k = 0;
-            let mut depth: Vec<&[u8]> = Vec::new();
-            while let Some(rel) = memchr::memchr(b'<', &bytes[k..]) {
-                let p = k + rel;
-                let Some(gt_rel) = memchr::memchr(b'>', &bytes[p + 1..]) else {
-                    simple = false;
-                    break;
-                };
-                let tag_body = &bytes[p + 1..p + 1 + gt_rel];
-                if let Some(name) = tag_body.strip_prefix(b"/") {
-                    if depth.pop() != Some(name) {
-                        simple = false;
-                        break;
-                    }
-                } else {
-                    let name_end = tag_body.iter().position(|&b| b == b' ').unwrap_or(tag_body.len());
-                    let name = &tag_body[..name_end];
-                    if matches!(
-                        name,
-                        b"p" | b"ul" | b"ol" | b"li" | b"em" | b"strong" | b"code" | b"span"
-                            | b"h2" | b"h3" | b"h4" | b"h5" | b"h6" | b"blockquote" | b"pre"
-                    ) && !tag_body.ends_with(b"/")
-                    {
-                        depth.push(name);
-                    } else {
-                        simple = false;
-                        break;
-                    }
-                }
-                k = p + 2 + gt_rel;
-            }
-            if simple && depth.is_empty() {
-                regions.push(Region {
-                    start: prose_start,
-                    end: prose_end,
-                    links: Vec::new(),
-                    ids: Vec::new(),
-                    landmarks: Vec::new(),
-                    whole: true,
-                });
-            }
+        if let Some(reg) = vouch_safe_html(&out, prose_start, prose_end) {
+            regions.push(reg);
         }
         out.push_str("\n\n");
 
         if let Some(conseq) = &t.consequences_html {
+            let c_start = out.len();
             out.push_str("<section aria-labelledby=\"consequences-h\">\n  <h2 id=\"consequences-h\">Consequences</h2>\n  ");
             out.push_str(conseq);
-            out.push_str("\n</section>\n");
+            out.push_str("\n</section>");
+            if let Some(reg) = vouch_safe_html(&out, c_start, out.len()) {
+                regions.push(reg);
+            }
+            out.push('\n');
         }
         out.push('\n');
 
@@ -1181,15 +1137,27 @@ impl TheoremSite {
         if has_uses {
             out.push_str("<section aria-labelledby=\"uses-h\">\n  <h2 id=\"uses-h\">Where it is used</h2>\n");
             for u in &t.impossible {
-                out.push_str("  <h3>Combinations it rules out</h3>\n  <p>In ");
+                out.push_str("  <h3>Combinations it rules out</h3>\n  ");
+                let p_start = out.len();
+                out.push_str("<p>In ");
                 out.push_str(&u.slice_link);
-                out.push_str(", no space is:</p>\n  <ul>");
+                out.push_str(", no space is:</p>");
+                if let Some(reg) = vouch_safe_html(&out, p_start, out.len()) {
+                    regions.push(reg);
+                }
+                out.push_str("\n  ");
+                let ul_start = out.len();
+                out.push_str("<ul>");
                 for e in &u.entries {
                     out.push_str("<li>");
                     out.push_str(e);
                     out.push_str("</li>");
                 }
-                out.push_str("</ul>\n");
+                out.push_str("</ul>");
+                if let Some(reg) = vouch_safe_html(&out, ul_start, out.len()) {
+                    regions.push(reg);
+                }
+                out.push('\n');
             }
             if let (Some(et_idx), Some(et)) = (t.example_thm_idx, &self.example_table) {
                 for &(study_idx, count) in &witnessed_studies {
@@ -1294,13 +1262,18 @@ impl TheoremSite {
         }
 
         if !t.references.is_empty() {
+            let refs_start = out.len();
             out.push_str("<section class=\"references\" aria-labelledby=\"refs-h\">\n  <h2 id=\"refs-h\">References</h2>\n  <ul class=\"refs\">");
             for r in &t.references {
                 out.push_str("<li>");
                 out.push_str(r);
                 out.push_str("</li>");
             }
-            out.push_str("</ul>\n</section>\n");
+            out.push_str("</ul>\n</section>");
+            if let Some(reg) = vouch_safe_html(&out, refs_start, out.len()) {
+                regions.push(reg);
+            }
+            out.push('\n');
         }
         out.push('\n');
         write_base_footer(&mut out, &mut regions, root);
