@@ -87,7 +87,7 @@ theorem mem_closure_fibre {U : Set X} {y : D.Space} (hU : IsOpen U) (hy : D.forg
   obtain ⟨z, hz, hzp⟩ := (D.dense_fibre p).inter_open_nonempty _ (hV.inter hU) ⟨_, hyV, hy⟩
   exact ⟨D.forget.symm z, hVs _ hz.1 (hp.trans_eq hzp.symm), hz.2, hzp⟩
 
-private theorem mem_of_mem_closure_of_tendsto {A B : Type*} [TopologicalSpace A]
+theorem mem_of_mem_closure_of_tendsto {A B : Type*} [TopologicalSpace A]
     [TopologicalSpace B] {g : A → B} {S : Set A} {M : Set B} {a : A} {b : B}
     (ha : a ∈ closure S) (hg : Tendsto g (𝓝 a) (𝓝 b)) (hM : IsClosed M)
     (hS : ∀ z ∈ S, g z ∈ M) : b ∈ M := by

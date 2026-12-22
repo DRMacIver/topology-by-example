@@ -187,7 +187,9 @@ impl MapQuals {
     /// - `perfect => proper => closed => quotient`
     /// - `open => quotient`
     /// - `cell_like => monotone`
-    /// - `finite_to_one => light`
+    ///
+    /// Finite fibres need not be totally disconnected (two indiscrete points mapped to one point),
+    /// so `finite_to_one` does not give `light`.
     pub fn close(mut self) -> Self {
         if self.perfect {
             self.proper = true;
@@ -201,9 +203,6 @@ impl MapQuals {
         }
         if self.cell_like {
             self.monotone = true;
-        }
-        if self.finite_to_one {
-            self.light = true;
         }
         self
     }
@@ -237,6 +236,48 @@ impl MapQuals {
         .close()
     }
 
+    /// Qualifiers guaranteed for the composite `g ∘ f` of a surjection `f` (`self`) followed by a
+    /// surjection `g` (`next`).
+    ///
+    /// Connected or compact fibres do not compose on their own: the fibre of `g ∘ f` over `z` is
+    /// the `f`-preimage of `g ⁻¹' {z}`, and a merely continuous `f` may pull a connected (compact)
+    /// set back to one that is not.
+    /// - If `f` is open or closed with connected fibres, its restriction over any set is a quotient
+    ///   map with connected fibres, so preimages of connected sets are connected.
+    /// - If `f` is closed with compact fibres, preimages of compact sets are compact.
+    /// - If `g` is injective, the fibres of `g ∘ f` are those of `f`.
+    pub fn then(self, next: Self) -> Self {
+        let (f, g) = (self.close(), next.close());
+        // A fibre that is both connected and totally disconnected is a point.
+        let g_injective = g.monotone && g.light;
+        Self {
+            open: f.open && g.open,
+            closed: f.closed && g.closed,
+            quotient: f.quotient && g.quotient,
+            perfect: f.perfect && g.perfect,
+            proper: f.proper && g.proper,
+            monotone: f.monotone && (g_injective || (g.monotone && (f.open || f.closed))),
+            cell_like: f.cell_like && (g_injective || (g.cell_like && f.closed)),
+            light: f.light && g.light,
+            finite_to_one: f.finite_to_one && g.finite_to_one,
+        }
+        .close()
+    }
+
+    /// The open, closed and quotient qualifiers visible in the emitted Lean form of `self`
+    /// (`proof::map_quals_lean`), which states a condition on fibres in place of the others.
+    pub fn stated_topological(self) -> Self {
+        let q = self.close();
+        let basic = if q.perfect || q.proper {
+            Self { closed: true, ..Self::CONTINUOUS }
+        } else if q.cell_like || q.monotone || q.finite_to_one || q.light {
+            Self::CONTINUOUS
+        } else {
+            Self { open: q.open, closed: q.closed, quotient: q.quotient, ..Self::CONTINUOUS }
+        };
+        basic.close()
+    }
+
     pub fn label(self) -> String {
         let mut parts = Vec::new();
         if self.perfect {
@@ -262,7 +303,8 @@ impl MapQuals {
         }
         if self.finite_to_one {
             parts.push("finite-to-one");
-        } else if self.light {
+        }
+        if self.light {
             parts.push("light");
         }
         if parts.is_empty() {

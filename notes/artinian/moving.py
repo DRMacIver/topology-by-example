@@ -11,7 +11,7 @@ from marked import SIZES, solve_quotients
 from marked_frames import frames
 
 PREFIX = NS + "Extended."
-MODULES = ["TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitMotionArmModels"]
+MODULES = ["TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitMotionLinks"]
 
 
 def inputs(th, decisions):
@@ -40,6 +40,8 @@ def models(th, decisions):
                 yield "canopyWord", name, w, (p, s, a, b, h, d, c, l)
             if h and not d and (not l or a) and (b or (a and c and not l)):
                 yield "armsWord", name, w, (p, s, a, b, h, d, c, l)
+            if dimension and b and not h and not d and (not l or a):
+                yield "linksWord", name, w, (p, s, a, b, h, d, c, l)
             if not dimension and b and not h:
                 if l and not a and (s or c):
                     continue

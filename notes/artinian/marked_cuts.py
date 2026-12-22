@@ -15,6 +15,8 @@ from products import hypotheses
 
 BASE = "MarkedFibres.InfiniteBase."
 PAGES = {
+    "artinian-terminal-arms-several-minima": "MultiMarks.terminal_extension",
+    "artinian-product-two-stage-chains": "ForkArms.properties",
     "artinian-product-closed-cut-points": "ChainAttachment.product_extension",
     "artinian-predecessor-cut-tests": "ChainAttachment.existing_tests",
     "artinian-terminal-cut-tests": "ChainAttachment.terminal_tests",
@@ -60,9 +62,13 @@ def bases(c, th, decisions, case, *, large=False):
         if key & include != include or key & forbid or (case is not None and hyp != case):
             continue
         match = ATTACH.fullmatch(w)
-        if match is None or match[2] not in models:
+        if ((w.startswith("terminal(") and w.endswith(",1)"))
+                or (w.startswith("forkarms(") and w.endswith(",0)"))):
+            closed, control = False, True
+        elif match is not None and match[2] in models:
+            closed, control = models[match[2]]
+        else:
             continue
-        closed, control = models[match[2]]
         sig = key & mask, closed, control and not large, hyp
         if sig in seen:
             continue
