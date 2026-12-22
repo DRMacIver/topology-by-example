@@ -1336,6 +1336,8 @@ public import TopologyByExample.Spaces.FuzzySlalom
 public import TopologyByExample.Spaces.FuzzyTower
 public import TopologyByExample.Spaces.Gao
 public import TopologyByExample.Spaces.GapGrid
+public import TopologyByExample.Spaces.GapSheetGraphs
+public import TopologyByExample.Spaces.GapSheets
 public import TopologyByExample.Spaces.GapSpace
 public import TopologyByExample.Spaces.GapWedge
 public import TopologyByExample.Spaces.GatedAmbient
@@ -3560,6 +3562,7 @@ public import TopologyByExample.Theorems.CompactOpenBases
 public import TopologyByExample.Theorems.RationalProducts
 public import TopologyByExample.Theorems.SemiregularStabilizers
 public import TopologyByExample.Theorems.StrategicGroupable
+public import TopologyByExample.Theorems.StrongFanProducts
 public import TopologyByExample.Theorems.StrongLocalComponents
 public import TopologyByExample.Theorems.StrongLocalCones
 public import TopologyByExample.Theorems.StrongLocalConnected
