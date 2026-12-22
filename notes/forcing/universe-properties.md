@@ -14,7 +14,7 @@ I recommend **27 properties**, in two groups.
 * **Thirteen have exact set-theoretic translations.** For these the first of
   the two planned steps is finished, and the question of which combinations
   occur is already one of pure set theory. The implications I know allow
-  **101 of the 8192** assignments. The 27 library models and the two extra
+  **101 of the 8192** assignments. The 28 library models and the two extra
   models of the earlier note realise at most 22 of them.
 * **Fourteen are known to hold in some universe and fail in another**, with no
   exact translation yet. Here the reduction is the next job.
@@ -187,10 +187,11 @@ from the hypothesis, and the hypothesis is what the forcing library certifies.
 | Al | Every $\alpha_2$ space is $\alpha_1$. | the Laver principles | CH | 11573 |
 | Tr | Every autohomeomorphism of $\beta\mathbb N\setminus\mathbb N$ comes from a bijection between cofinite subsets of $\mathbb N$. | OCA | CH | pages |
 
-The positive sides of A, B and Tr currently use a supercompact cardinal. OCA is
-consistent relative to ZFC alone (Todorčević), but the library obtains the full axiom only
-from PFA. Its ZFC model, Model 8, satisfies OCA for sets of size at most $\aleph_1$, which is
-not enough for the theorems used here. J comes from the [arithmetic](../../content/theorems/not-two-pow-aleph-one-eq-c-compact-t2-separable-completely-normal-implies-countably-tight.md)
+The positive sides of A and B currently use a supercompact cardinal. Full OCA needs no large
+cardinal: [one model built from ZFC](../../lean/TopologyByExample/Forcing/OCAZFC/Model.lean), called
+Model 8a here, satisfies OCA, $\mathrm{MA}(\aleph_1)$ and $\mathfrak c=2^{\aleph_1}=\aleph_2$. So
+[Tr holds there](../../lean/TopologyByExample/OpenProblems/Resolved/RemainderTrivialUnderOCA.lean).
+J comes from the [arithmetic](../../content/theorems/not-two-pow-aleph-one-eq-c-compact-t2-separable-completely-normal-implies-countably-tight.md)
 and [OCA](../../content/theorems/oca-compact-t2-separable-completely-normal-countably-tight.md)
 theorems and the [Nyikos–Soukup–Veličković compactum](../../content/spaces/nsv-gamma-n-compact/index.md).
 For Tr, CH gives an
@@ -243,6 +244,7 @@ imply, not Lean proofs of a sentence inside the model. A blank is unknown here.
 | 7a | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | –\* | – | – | – |  |  | ✓ |  |  |  |  |  | – | – | –\* |  |  |
 | 7b | – | ✓ | – | – | ✓ | ✓ | ✓\* | ✓ | ✓ | –\* | –\* | – | –\* | – |  |  | ✓ |  |  | ✓ |  |  |  |  | –\* |  |  |
 | 8 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | – | –\* |  |  |
+| 8a | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  |  | ✓ |  |  |  | – | –\* |  | ✓ |
 | 9 | – | – | ✓ | – | – | – | – | ✓ | ✓\* | – | –\* | – | ✓\* | – |  | – | – |  |  |  |  | – |  |  | –\* |  |  |
 | 9a | – | ✓ | ✓ | – | – | – | – | ✓ | ✓ | – | –\* | – | ✓\* | – |  | – | ✓ |  |  | ✓ |  | – |  |  | –\* |  |  |
 | 9b | – | – | ✓ | – | – | ✓ | – | ✓ | ✓\* | – | –\* | – | –\* | – |  | – | – |  |  |  |  | – |  |  |  |  |  |
