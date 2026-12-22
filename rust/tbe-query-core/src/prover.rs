@@ -8,6 +8,7 @@ use crate::ast::{
 use crate::env::{close_axioms, negate_lit, DpllEnv, PowerEquivKind};
 use crate::impact::{analyze_impact, OpenProblemImpact};
 use crate::kb::KbIndex;
+use crate::maps::{MapDeriv, MapGoal, MapShape};
 use crate::parser::{
     subst_card_formula, subst_family_const_formula, subst_nat_formula, subst_space_formula,
 };
@@ -2105,22 +2106,53 @@ impl<'a> ProverState<'a> {
             env.space_by_expr.get(left),
             env.space_by_expr.get(right),
         ) {
-            if env.rels.homeos.contains(&(a, b)) {
-                return Some(ProofNode::DirectAtom {
-                    atom: atom.to_string(),
-                    english: format!(
-                        "{} is homeomorphic to {} (by assumption/symmetry).",
-                        render_space_english(left, self.kb),
-                        render_space_english(right, self.kb)
-                    ),
-                    lean_term: "by first | assumption | (obtain ⟨e⟩ := by assumption; exact ⟨e.symm⟩)".to_string(),
-                    imports: Vec::new(),
-                    cited_theorems: Vec::new(),
-                    cited_spaces: Vec::new(),
-                });
+            if let Some(Some(deriv)) = env.rels.homeos.get(&(a, b)) {
+                let english = format!(
+                    "{} is homeomorphic to {} (by assumption/symmetry).",
+                    render_space_english(left, self.kb),
+                    render_space_english(right, self.kb)
+                );
+                return self.prove_from_deriv(env, deriv, MapGoal::Homeo, atom.to_string(), english);
             }
         }
         None
+    }
+
+    /// Prove a goal about a map or homeomorphism from its derivation, with the properties
+    /// and conditions that the derivation relies on proved first.
+    fn prove_from_deriv(
+        &self,
+        env: &DpllEnv,
+        deriv: &MapDeriv,
+        goal: MapGoal,
+        atom: String,
+        english: String,
+    ) -> Option<ProofNode> {
+        let proof = crate::proof::map_goal_proof(deriv, goal, |id| env.space_lean(id, self.kb), self.kb)?;
+        let mut lemmas = Vec::new();
+        for guard in proof.guards {
+            let space = env.spaces.get(guard.space)?.expr.clone();
+            let formula = Formula::Atom(if guard.is_condition {
+                Atom::Cond { cond: guard.name.to_string(), space }
+            } else {
+                Atom::Prop { prop: guard.name.to_string(), space }
+            });
+            let proof = self.prove_qf_by_dpll(env, &formula)?;
+            lemmas.push(LocalLemma { formula, is_class: false, proof });
+        }
+        let body = ProofNode::DirectAtom {
+            atom,
+            english,
+            lean_term: proof.lean_term,
+            imports: proof.modules,
+            cited_theorems: Vec::new(),
+            cited_spaces: Vec::new(),
+        };
+        Some(if lemmas.is_empty() {
+            body
+        } else {
+            ProofNode::WithLemmas { lemmas, body: Box::new(body) }
+        })
     }
 
     /// Prove `forall(x in family, Guard(x)) -> prop(prod(family))` using Mathlib arbitrary-product
@@ -2441,7 +2473,7 @@ impl<'a> ProverState<'a> {
                             format!("By assumption, {source} embeds in {target}."),
                             "by assumption".to_string(),
                         ),
-                        RelProvenance::Structural { desc, lean }
+                        RelProvenance::Structural { desc, lean, .. }
                         | RelProvenance::Upgrade { desc, lean } => (desc.clone(), lean.clone()),
                         RelProvenance::Concrete { lean, .. } => {
                             (format!("{source} embeds in {target}."), lean.clone())
@@ -2455,18 +2487,15 @@ impl<'a> ProverState<'a> {
                             "⟨id, Topology.IsEmbedding.id⟩".to_string(),
                         ),
                     };
-                    let from_given = match &edge.prov {
-                        RelProvenance::QueryAssumption
-                        | RelProvenance::Upgrade { .. }
-                        | RelProvenance::Composed { .. } => {
-                            crate::proof::embedding_goal_term(edge, quals, |id| probe.space_lean(id, self.kb))
-                        }
-                        _ => None,
-                    };
+                    let atom = format!("{source} embeds in {target}");
+                    let goal = MapGoal::Map(MapShape::Embedding(quals));
+                    if let Some(p) = self.prove_from_deriv(&probe, &edge.deriv, goal, atom, eng.clone()) {
+                        return Some(p);
+                    }
                     return Some(ProofNode::DirectAtom {
                         atom: format!("{source} embeds in {target}"),
                         english: eng,
-                        lean_term: from_given.unwrap_or(lean),
+                        lean_term: lean,
                         imports: Vec::new(),
                         cited_theorems: Vec::new(),
                         cited_spaces: Vec::new(),
@@ -2495,7 +2524,7 @@ impl<'a> ProverState<'a> {
                     quals.label(),
                     render_space_english(source, self.kb)
                 ),
-                lean_term: crate::proof::surject_refl_lean(quals).to_string(),
+                lean_term: crate::proof::surject_refl_lean(quals),
                 imports: Vec::new(),
                 cited_theorems: Vec::new(),
                 cited_spaces: Vec::new(),
@@ -2508,24 +2537,19 @@ impl<'a> ProverState<'a> {
             env.space_by_expr.get(target),
         ) {
             if let Some(edge) = env.rels.find_surject(sid, tid, quals) {
-                return Some(ProofNode::DirectAtom {
-                    atom: format!("{target} is {} image of {source}", quals.label()),
-                    english: format!(
-                        "Follows from the assumed {} surjection from {} onto {} (since {} implies {}).",
-                        edge.quals.label(),
-                        render_space_english(source, self.kb),
-                        render_space_english(target, self.kb),
-                        edge.quals.label(),
-                        quals.label()
-                    ),
-                    lean_term: crate::proof::surjection_goal_term(edge, quals, |id| env.space_lean(id, self.kb))
-                        .unwrap_or_else(|| {
-                            "(by rcases h_guard with ⟨f, hf⟩; exact ⟨f, by tauto⟩)".to_string()
-                        }),
-                    imports: Vec::new(),
-                    cited_theorems: Vec::new(),
-                    cited_spaces: Vec::new(),
-                });
+                let english = format!(
+                    "Follows from the assumed {} surjection from {} onto {} (since {} implies {}).",
+                    edge.quals.label(),
+                    render_space_english(source, self.kb),
+                    render_space_english(target, self.kb),
+                    edge.quals.label(),
+                    quals.label()
+                );
+                let atom = format!("{target} is {} image of {source}", quals.label());
+                let goal = MapGoal::Map(MapShape::Surjection(quals));
+                if let Some(p) = self.prove_from_deriv(env, &edge.deriv, goal, atom, english) {
+                    return Some(p);
+                }
             }
         }
 
@@ -2648,20 +2672,15 @@ impl<'a> ProverState<'a> {
             let t_id = probe.intern_space(target, self.kb);
             let _ = probe.rels.close(&[]);
             if let Some(edge) = probe.rels.find_surject(s_id, t_id, quals) {
-                return Some(ProofNode::DirectAtom {
-                    atom: format!("{target} is image of {source}"),
-                    english: format!(
-                        "{} is a {} image of {}.",
-                        render_space_english(target, self.kb),
-                        quals.label(),
-                        render_space_english(source, self.kb)
-                    ),
-                    lean_term: crate::proof::surjection_goal_term(edge, quals, |id| probe.space_lean(id, self.kb))
-                        .unwrap_or_else(|| "by assumption".to_string()),
-                    imports: Vec::new(),
-                    cited_theorems: Vec::new(),
-                    cited_spaces: Vec::new(),
-                });
+                let english = format!(
+                    "{} is a {} image of {}.",
+                    render_space_english(target, self.kb),
+                    quals.label(),
+                    render_space_english(source, self.kb)
+                );
+                let atom = format!("{target} is image of {source}");
+                let goal = MapGoal::Map(MapShape::Surjection(quals));
+                return self.prove_from_deriv(&probe, &edge.deriv, goal, atom, english);
             }
         }
         None

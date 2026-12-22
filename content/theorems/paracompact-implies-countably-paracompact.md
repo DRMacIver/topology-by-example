@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [paracompact]
 conclusion: countably-paracompact
 status: lean
-lean: instance
+lean: TopologyByExample.CountablyParacompactSpace.of_paracompactSpace
 cross_ids:
   pi-base: [T000015]
 ---

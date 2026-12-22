@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [totally-separated]
 conclusion: urysohn
 status: lean
-lean: instance
+lean: TopologyByExample.t25Space_of_functionallyHausdorffSpace
 references:
   - {source: steen-seebach-2e, locator: "p. 32"}
 ---
