@@ -102,6 +102,9 @@ EFF_CORES_PER_RUNNER = 2.95
 WAVE0_BUDGET_S = 20.0
 WAVE0_MAX_DUP_S = 0.0
 SYNC_OVERHEAD_S = 22.0
+# Wave budgets which the auto-tuner tries. The larger ones are needed when the library is too large
+# for the smaller ones to finish within `max_waves`.
+TUNE_BUDGETS_S = (58.0, 62.0, 65.0, 68.0, 71.0, 74.0, 79.0, 84.0)
 MIN_SPEED_RATIO = 0.55
 MAX_SPEED_RATIO = 2.00
 COLD_MAX_DIRECT_FILES = 80
@@ -1570,7 +1573,7 @@ def _plan_remaining_waves(
         base_merge_i = [idx_of[u] for u in base_merge_set]
         k = len(worker_ids)
         avg_s = sum(speeds) / max(k, 1)
-        budgets = [round(b_base * avg_s, 1) for b_base in (58.0, 62.0, 65.0, 68.0, 71.0, 74.0)]
+        budgets = [round(b_base * avg_s, 1) for b_base in TUNE_BUDGETS_S]
         fallback_b = round(90.0 * avg_s, 1)
         rejoin_cands = list(silo_rejoin_candidates or ())
         (
@@ -1628,9 +1631,9 @@ def _plan_remaining_waves(
         leftover = rem0 - wd
         return [(wn, wd)], leftover, {"mode": "single_tail", "budget_s": 0.0, "md1": 45.0, "md": 45.0}
 
-    # Fast 6-combo auto-tune grid (~3.5s total on 3,000 modules).
+    # Fast auto-tune grid, one packing for each budget.
     best: tuple | None = None
-    for b_base in (58.0, 62.0, 65.0, 68.0, 71.0, 74.0):
+    for b_base in TUNE_BUDGETS_S:
         budget = round(b_base * avg_s, 1)
         for md1, md in ((24.0, 36.0),):
             rem = set(rem0)

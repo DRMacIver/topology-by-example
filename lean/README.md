@@ -2296,6 +2296,22 @@ three iterations:
 * `Forcing/FiniteNorm` adds unsplit reals by a forcing with good families of finite sets, which is
   almost bounding. This gives 𝔟 = cov(ℳ) = ℵ₁ < 𝔰 (`realised_qSet_unsplit`).
 
+The number of labels and the notion of a big set are parameters of the poset. `Forcing/MeasuredQSet`
+takes sets of labels which are large for a measure, and proves that the poset keeps certain reals
+random (`keepsValues`). `Forcing/RandomKept` proves this for Laver forcing
+(`exists_oneStepR_laver_base`), and `Forcing/PointKept` proves for the poset that a point of a set
+from an earlier model still avoids narrow sets (`keepsPoints`). `Forcing/LaverAlternation` alternates
+Laver forcing with the poset, `Forcing/SuppliedRates` finds the splitting number of the last model,
+and `Forcing/MeasuredModel` proves Borel's conjecture there. The result is 𝔰 = cov(ℳ) = ℵ₁ with 𝔟
+and non(ℳ) large (`realised_qSet_measured`).
+
+`Forcing/RandomGuess` codes subsets of a set of random reals by trees with few forbidden labels
+(`codePoset`) and alternates this with Miller forcing. A pair consisting of a random real and a
+sequence of small sets is kept at each step (`oneStep_miller` and `exists_oneStep_codePoset`).
+`extendsAt_all` gives the iteration theorem for such relations, and `Relative.extendsAt_all` the
+version for tests from an intermediate stage, which `MeasuredModel` uses. The result is
+𝔰 = 𝔟 = non(ℳ) = ℵ₁ < 𝔡 (`realised_qSet_coding`).
+
 ## Fusion in countable support iterations
 
 `Forcing/TreeIteration/Basic` gives a common interface for the Laver and
