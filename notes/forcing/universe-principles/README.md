@@ -13,7 +13,7 @@ kept here. A manuscript may be older than its report, or contain newer sections 
 | F, Hp | [normality](normality.md) | [first](normality-check.md), [second](normality-check-2.md) |
 | L, N, K | [perfect normality](perfect-normality.md) | [first](perfect-normality-check.md), [second](perfect-normality-check-2.md) |
 | Mp, Al | [Menger and α-spaces](menger-alpha.md) | [first](menger-alpha-check.md) |
-| T, A, B, J, V, I | [compactness and convergence](compact-convergence.md) | [first](compact-convergence-check.md) |
+| T, A, B, J, V, I | [compactness and convergence](compact-convergence.md) | [first](compact-convergence-check.md), [second](compact-convergence-check-2.md) |
 | Tr and the principles | [axioms](axioms.md) | [first](axioms-check.md) |
 
 These notes were written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
