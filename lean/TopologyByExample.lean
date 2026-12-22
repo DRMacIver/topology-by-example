@@ -742,6 +742,7 @@ public import TopologyByExample.Slices.S6.Complete
 public import TopologyByExample.Slices.Sparse
 public import TopologyByExample.Slices.SparseBounds
 public import TopologyByExample.Slices.SparseDecision
+public import TopologyByExample.Spaces.BranchLimits
 public import TopologyByExample.Spaces.CofiniteDescendingCircles
 public import TopologyByExample.Spaces.CrownSheets
 public import TopologyByExample.Spaces.OddThreeSphere
@@ -750,8 +751,10 @@ public import TopologyByExample.Spaces.FiniteSubsetOrder.Stabilizers
 public import TopologyByExample.Spaces.FiniteSubsetOrder.Upper
 public import TopologyByExample.Cardinals.RigidPoset
 public import TopologyByExample.Spaces.RigidPoset
+public import TopologyByExample.Spaces.StrataProducts
 public import TopologyByExample.Spaces.StratifiedStrip
 public import TopologyByExample.Spaces.UncountableStrata
+public import TopologyByExample.Theorems.AttachLimits
 public import TopologyByExample.Theorems.ClosedExtensionStabilizers
 public import TopologyByExample.Theorems.CrownStrata
 public import TopologyByExample.Theorems.DenseStrataCovers
