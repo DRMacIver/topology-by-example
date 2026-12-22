@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.ArtinianAttachmentMarks
 public import TopologyByExample.Theorems.ArtinianAttachmentAgreement
+public import TopologyByExample.Theorems.ArtinianMarkedCutControl
 import TopologyByExample.Theorems.ArtinianEndModels
 
 /-!
@@ -80,6 +81,8 @@ structure ProductExtension (F Y E : Type u) [TopologicalSpace F] [TopologicalSpa
   closed : HasClosedPoint E
   /-- The chosen cut point behaviour in the connected case. -/
   cuts : HasCutPoint E ↔ PreconnectedSpace (F × Y) ∧ cut = true
+  /-- The positions of cuts and the action on isolated and closed points. -/
+  pointTests : PointTests F Y E
   /-- Collectionwise Hausdorffness. -/
   collectionwise : CollectionwiseHausdorffSpace E ↔
     ¬HasClosedPoint Y ∨ CollectionwiseHausdorffSpace (F × Y)
@@ -110,7 +113,7 @@ private theorem product_existing (h : InitialChain Y (Nat.card F)) (hc : HasClos
   obtain ⟨x⟩ := ‹Nonempty (closedPoints (F × Y))›
   refine ⟨E, inferInstance, ha, he.mpr ⟨x.val, x.property⟩,
     ⟨fun h' ↦ ⟨ha.algebraic.connected.mp h'.toPreconnectedSpace, rfl⟩,
-      fun h' ↦ hk h'.1⟩, ?_, ?_, ?_, ?_, ?_⟩
+      fun h' ↦ hk h'.1⟩, existing_tests h hc, ?_, ?_, ?_, ?_, ?_⟩
   · exact hw.trans ⟨Or.inr, fun h' ↦ h'.resolve_left (not_not.mpr hc)⟩
   · exact hp.trans ⟨fun h' ↦ ⟨hc, h'⟩, And.right⟩
   · exact (normal_iff (a := a) (m := (0 : Fin 1)) rfl).trans
@@ -133,7 +136,7 @@ private theorem product_new (h : InitialChain Y (Nat.card F)) (hc : ¬ HasClosed
   let E := ChainAttachment a m
   obtain ⟨he, hw, hp, hi, hk, hn⟩ := terminal (a := a) (product_no_closed hc) hm
   have ha : Agreement E (F × Y) := agreement hi (marks_incomparable b) (marks_permuted h hb)
-  refine ⟨E, inferInstance, ha, he, ?_, iff_of_true hw (Or.inl hc),
+  refine ⟨E, inferInstance, ha, he, ?_, terminal_tests h hc hb hm, iff_of_true hw (Or.inl hc),
     iff_of_false hp (fun h' ↦ hc h'.1),
     iff_of_false (fun _ ↦ hp PseudonormalSpace.of_normal) (fun h' ↦ hc h'.1),
     (ed_mark_iff hb).trans ⟨fun h' ↦ ⟨h', hc⟩, And.left⟩, ?_⟩

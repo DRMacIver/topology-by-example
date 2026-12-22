@@ -25,12 +25,17 @@ import ends
 import finite
 import marked
 import marked_bounded
+import marked_caps
 import marked_commuting
+import marked_cuts
 import marked_frames
 import marked_infinite
 import marked_layers
 import marked_more
+import marked_open_cuts
 import marked_sparse
+import moving
+import paired
 import products
 
 HERE = Path(__file__).resolve().parent
@@ -374,6 +379,7 @@ def main():
     record("chain attachments", attachments.extensions(c, th, initial_products))
     record("branches without closed points", attachments.branches(c, th, initial_products))
     del initial_products
+    record("paired intervals", paired.paired(c, th, decisions))
     if args.t0:
         inputs = {k: v for k, v in decisions.items() if k >> (th.var["t0"] - 1) & 1}
         verify_decisions(th, inputs)
@@ -385,11 +391,16 @@ def main():
         ("other finite quotient markings", marked_more.marked_more),
         ("framed rigid quotients", lambda c, th, d: marked_frames.marked_frames(
             c, th, d, proofs=args.proofs)),
+        ("moving marks on finite quotients", lambda c, th, d: moving.moving(
+            c, th, d, proofs=args.proofs)),
         ("infinite quotient markings", marked_infinite.marked_infinite),
         ("retaining closed points", marked_layers.marked_layers),
         ("bounded finite fibres", marked_bounded.marked_bounded),
         ("finite sets of exceptional fibres", marked_sparse.marked_sparse),
         ("abelian actions with doubletons", marked_commuting.marked_commuting),
+        ("marks on product attachments", marked_cuts.marked_cuts),
+        ("cuts without closed points", marked_open_cuts.marked_open_cuts),
+        ("chains at every closed point", marked_caps.marked_caps),
     ]:
         record(label, fn(c, th, decisions))
     verify_decisions(th, decisions)

@@ -53,6 +53,10 @@ to $X$ satisfying the following conditions.
   [finiteness](../properties/finite-homeomorphism-group.md) and
   [torsion](../properties/torsion-homeomorphism-group.md).
 
+If $X$ has cut points and they are all isolated and nonclosed,
+[retaining the non-closed isolated points](indiscrete-fibres-retain-isolated-cuts.md)
+ensures that $Y$ also has a cut point.
+
 ## Proof
 
 Use [indiscrete fibres](indiscrete-fibres-prescribed-sizes.md) over $X$.

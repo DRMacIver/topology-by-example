@@ -44,6 +44,10 @@ homeomorphism group is nonabelian and not torsion. If $X$ has no
   [homeomorphism fixed-point property](../properties/homeomorphism-fixed-point-property.md).
   Otherwise this property of $Y$ implies the same property of $X$.
 
+If $X$ has cut points and they are all isolated and nonclosed,
+[retaining the non-closed isolated points](indiscrete-fibres-retain-isolated-cuts.md)
+ensures that $Y$ also has a cut point.
+
 ## Proof
 
 As in the [exceptional fibre construction](infinite-marked-indiscrete-fibres.md),

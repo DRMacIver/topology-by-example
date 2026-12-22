@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.ArtinianMarkedCommuting
 public import TopologyByExample.Theorems.ArtinianMarkedCommutingSet
+public import TopologyByExample.Theorems.ArtinianMarkedCutBase
 public import TopologyByExample.Theorems.ArtinianMarkedPeriodic
 
 /-!
@@ -49,6 +50,7 @@ theorem realize_commuting (A B P : Prop)
       (LocallyCountableSpace Y ↔ LocallyCountableSpace X) ∧
       (PseudonormalSpace Y ↔ PseudonormalSpace X) ∧ (¬HasCutPoint X → ¬HasCutPoint Y) ∧
       ¬LocallyInjectivelyPathConnectedSpace Y ∧
+      (A → IsolatedCuts X → HasCutPoint X → HasCutPoint Y) ∧
       (HasIsolatedPoint Y ↔ A ∨ (B ∧ ∃ x, IsClopen ({x} : Set X))) ∧
       (HasClosedPoint Y ↔ (B ∧ HasClosedPoint X) ∨ P) ∧
       (VanDouwenDSpace Y ↔ B ∧ VanDouwenDSpace X) ∧
@@ -90,11 +92,16 @@ theorem realize_commuting (A B P : Prop)
   have hi (f : X ≃ₜ X) (hsize : ∀ x, m x = m (f x)) (x : X) : x ∈ E ↔ f x ∈ E :=
     not_iff_not.mp (by rw [← hs, ← hs, hsize])
   have hX := aleph0_le_mk X
+  have hcut : A → IsolatedCuts X → HasCutPoint X → HasCutPoint Y := by
+    apply keep_isolated_cut h
+    intro x hA hx hn
+    rw [hs, hend _ (fun h' ↦ h'.1 hx)]
+    simp [D, hA, hn]
   refine ⟨Y, t, ⟨h.quotientHomeomorph⟩, h.artinian_iff.mpr inferInstance,
     fun hy ↦ h₂ d hd (h.t0_iff.mp hy d), ?_, ?_, h.second_iff, h.weight_iff,
     h.locallyFinite_iff.trans (and_iff_left hfin),
     h.locallyCountable_iff.trans (and_iff_left (fun x ↦ (hfin x).le)),
-    pseudo_countable h (fun x ↦ (hfin x).le), no_cut h, ?_, ?_, ?_, ?_, ?_, ?_,
+    pseudo_countable h (fun x ↦ (hfin x).le), no_cut h, ?_, hcut, ?_, ?_, ?_, ?_, ?_,
     finite_group_iff h (hE.subset fun x hx ↦ by_contra fun he ↦ hx ((hs x).mpr he)) hfin,
     periodic_iff h hE (κ := 1) (fun x hx ↦ (hs x).mpr hx) (n := 2) (by simpa using hm),
     two_nontrivial h (h₂ _ hd) (h₂ _ he) hed, ?_⟩
