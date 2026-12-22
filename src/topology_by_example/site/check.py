@@ -29,6 +29,7 @@ _UNRENDERED = re.compile(r"\{\{\s*[A-Za-z_]|\{%|%\}")
 # text, line numbers, tag-stack checks, and diagnostics while skipping the vast majority of
 # trivial tags on Lean, space, property, family, monograph, and theorem pages.
 _TRIVIAL_LEAN_SPAN = re.compile(r'<span class="l[cknos]">([^<>\r\n]*)</span>')
+_TRIVIAL_SPAN_CLASS = re.compile(r'<span class="[^<>"\r\n]*">([^<>\r\n]*)</span>')
 _TRIVIAL_TAG = re.compile(
     r'<(span|td|th|p|li|em|strong|b|i|sub|sup|small|dt|dd|h[2-6])'
     r'(?:\s+(?:class|aria-hidden|title|colspan|rowspan|scope|data-[a-z-]+)="[^<>"\r\n]*")*'
@@ -37,6 +38,9 @@ _TRIVIAL_TAG = re.compile(
 # Balanced single-line <code>...</code> without attributes: pushes/pops in_code and discards data
 # (no ids, links, landmarks, resources, or newlines), so removing it preserves every scan field.
 _TRIVIAL_CODE = re.compile(r'<code>[^<>\r\n]*</code>')
+# Inside <pre><code>...</code></pre>, after _TRIVIAL_SPAN_CLASS strips syntax spans, every remaining
+# tag in a Lean code block is typically `<a href="...">ident</a>` or `<a class="ln" href="...">ident</a>`.
+_CODE_A_OR_NL = re.compile(r'(\n)|<a (?:class="[^"<>&\'\r\n]*" )?href="([^"<>&\'\r\n]+)">[^<\r\n]*</a>')
 
 
 def _scripts_free_of_lt(text: str) -> bool:
@@ -158,9 +162,9 @@ def _parse(text: str, parser: type[_Page] | None = None) -> _Page:
         if "<script" not in text or _scripts_free_of_lt(text):
             if "<code>" in text:
                 text = _TRIVIAL_CODE.sub("", text)
-            text, n = _TRIVIAL_TAG.subn(r"\2", text)
-            if n >= 64:
-                text, _ = _TRIVIAL_TAG.subn(r"\2", text)
+            if '<span class="' in text:
+                text = _TRIVIAL_SPAN_CLASS.sub(r"\1", text)
+            text = _TRIVIAL_TAG.sub(r"\2", text)
     elif '<span class="l' in text:
         text = _TRIVIAL_LEAN_SPAN.sub(r"\1", text)
     p.feed(text)
@@ -842,6 +846,34 @@ class _PageAndResources(_Page):
                     if inner == "code" or inner == "pre":
                         self._style = False
                         self._script = False
+                        if inner == "code" and in_code >= 1:
+                            end_code = find("</code>", gt + 1)
+                            if end_code > gt + 1:
+                                block = rawdata[gt + 1 : end_code]
+                                n_lt = block.count("<")
+                                if n_lt == 0:
+                                    if "\n" in block:
+                                        lineno += block.count("\n")
+                                    i = end_code + 7
+                                    continue
+                                if (n_lt & 1) == 0 and "<span" not in block and "<!--" not in block and "<code" not in block:
+                                    cur_line = lineno
+                                    found_links: list[tuple[str, int]] = []
+                                    ok_block = True
+                                    for m in _CODE_A_OR_NL.finditer(block):
+                                        if m.group(1) is not None:
+                                            cur_line += 1
+                                        else:
+                                            href = m.group(2)
+                                            if href == "#main":
+                                                ok_block = False
+                                                break
+                                            found_links.append((href, cur_line))
+                                    if ok_block and len(found_links) * 2 == n_lt:
+                                        self.links.extend(found_links)
+                                        lineno = cur_line
+                                        i = end_code + 7
+                                        continue
                         stack_append((inner, lineno))
                         in_code += 1
                         self.in_code = in_code

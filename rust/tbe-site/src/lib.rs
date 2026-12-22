@@ -15,6 +15,7 @@ pub mod cells;
 pub mod direct;
 pub mod engine;
 pub mod examples;
+pub mod family;
 pub mod lean;
 pub mod mathtext;
 pub mod notation;

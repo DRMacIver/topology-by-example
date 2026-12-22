@@ -200,8 +200,6 @@ class _CardSeedPool:
                                 n = 0
                                 for k in range(150):
                                     facts, direct = _random_context(rng)
-                                    if k % n_workers != idx:
-                                        continue
                                     n += _agree(facts, direct, pickles=(k % 4 == 0))
                                 resp = f"OK:{n}".encode("ascii")
                             else:
@@ -219,14 +217,36 @@ class _CardSeedPool:
             os.close(in_r)
             os.close(out_w)
             self.workers.append((pid, in_w, out_r))
+        self._seed_results: dict[int, tuple[int, str]] = {}
 
-    def run_seed(self, seed: int) -> int:
+    def run_seeds(self, seeds: list[int]) -> None:
         import struct
 
-        msg = struct.pack("!BI", 0, seed)
-        for _, in_w, _ in self.workers:
-            _write_all(in_w, msg)
-        return self._collect()
+        todo = [s for s in seeds if s not in self._seed_results]
+        n = len(self.workers)
+        for off in range(0, len(todo), n):
+            batch = todo[off : off + n]
+            for (_, in_w, _), seed in zip(self.workers, batch):
+                _write_all(in_w, struct.pack("!BI", 0, seed))
+            for (_, _, out_r), seed in zip(self.workers, batch):
+                hdr = _read_exact(out_r, 4)
+                if len(hdr) < 4:
+                    self._seed_results[seed] = (0, "worker exited unexpectedly")
+                    continue
+                (size,) = struct.unpack("!I", hdr)
+                msg_str = _read_exact(out_r, size).decode("utf-8", errors="replace")
+                if msg_str.startswith("OK:"):
+                    self._seed_results[seed] = (int(msg_str[3:]), "")
+                else:
+                    self._seed_results[seed] = (0, msg_str)
+
+    def run_seed(self, seed: int) -> int:
+        if seed not in self._seed_results:
+            self.run_seeds([seed])
+        count, err = self._seed_results[seed]
+        if err:
+            raise AssertionError(err)
+        return count
 
     def run_cases(self, cases: list[tuple[frozenset[str], tuple, bool]]) -> int:
         import struct
@@ -269,7 +289,7 @@ class _CardSeedPool:
 
 
 @pytest.fixture(scope="module")
-def _card_seed_pool():
+def _card_seed_pool(request):
     import os
 
     n_workers = min(4, os.process_cpu_count() or 1)
@@ -277,6 +297,15 @@ def _card_seed_pool():
         yield None
         return
     pool = _CardSeedPool(n_workers)
+    selected_seeds = [
+        item.callspec.params["seed"]
+        for item in request.session.items
+        if item.originalname == "test_random_contexts_agree"
+        and hasattr(item, "callspec")
+        and "seed" in item.callspec.params
+    ]
+    if len(selected_seeds) > 1:
+        pool.run_seeds(selected_seeds)
     try:
         yield pool
     finally:

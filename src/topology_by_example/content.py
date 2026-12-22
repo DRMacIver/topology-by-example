@@ -3149,6 +3149,7 @@ def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses:
                 old = best.get(k)
                 is_def = tid in deferred
                 n_sec = 1 if pp in secondary else 0
+                pos_p = pos_get(pp, n_pos)
                 if old is not None:
                     old_key = old[0]
                     if dp > old_key[0]:
@@ -3159,10 +3160,17 @@ def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses:
                         if is_def == old_key[1]:
                             if n_sec > old_key[2]:
                                 return
-                            if n_sec == old_key[2] and 1 > old_key[3]:
-                                return
+                            if n_sec == old_key[2]:
+                                if 1 > old_key[3]:
+                                    return
+                                if 1 == old_key[3]:
+                                    old_pos0 = old_key[4][0]
+                                    if pos_p > old_pos0:
+                                        return
+                                    if pos_p == old_pos0 and tid > old_key[5]:
+                                        return
                 premises = ((subj_of[ps], pp, pv),) if subj_of is not None else ((ps, pp, pv),)
-                key = (dp, is_def, n_sec, 1, (pos_get(pp, n_pos),), tid, premises)
+                key = (dp, is_def, n_sec, 1, (pos_p,), tid, premises)
                 if old is None or key < old[0] or (key == old[0] and j < old[1]):
                     p_st = known[pk].status
                     st = status if rank_get(status, -1) <= rank_get(p_st, -1) else p_st
@@ -3206,12 +3214,28 @@ def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses:
                         if n_sec == old_key[2] and n_prem > old_key[3]:
                             return
             raw_premises = tuple([(a, b, not w) for a, b, w in lits if (a, b, w) != (target_s, target_p, target_v)])
+            if n_prem == 2:
+                pa = pos_get(raw_premises[0][1], n_pos)
+                pb = pos_get(raw_premises[1][1], n_pos)
+                pos_tup = (pa, pb) if pa <= pb else (pb, pa)
+            elif n_prem == 0:
+                pos_tup = ()
+            elif n_prem == 1:
+                pos_tup = (pos_get(raw_premises[0][1], n_pos),)
+            else:
+                pos_tup = tuple(sorted([pos_get(b, n_pos) for _, b, _ in raw_premises]))
+            if old is not None:
+                old_key = old[0]
+                if dp == old_key[0] and is_def == old_key[1] and n_sec == old_key[2] and n_prem == old_key[3]:
+                    if pos_tup > old_key[4]:
+                        return
+                    if pos_tup == old_key[4] and tid > old_key[5]:
+                        return
             premises = (
                 tuple([(subj_of[a], b, w) for a, b, w in raw_premises])
                 if subj_of is not None else raw_premises
             )
-            key = (dp, is_def, n_sec, n_prem,
-                   tuple(sorted([pos_get(b, n_pos) for _, b, _ in raw_premises])), tid, premises)
+            key = (dp, is_def, n_sec, n_prem, pos_tup, tid, premises)
             if old is None or key < old[0] or (key == old[0] and j < old[1]):
                 st = status
                 st_r = rank_get(st, -1)

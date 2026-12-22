@@ -147,7 +147,7 @@ class _TexPool:
         import struct
 
         self.workers: list[tuple[int, int, int]] = []
-        for _ in range(n_workers):
+        for idx in range(n_workers):
             in_r, in_w = os.pipe()
             out_r, out_w = os.pipe()
             pid = os.fork()
@@ -159,21 +159,31 @@ class _TexPool:
                     os.close(p_out_r)
                 try:
                     while True:
-                        hdr = _read_exact(in_r, 4)
-                        if len(hdr) < 4:
+                        hdr = _read_exact(in_r, 5)
+                        if len(hdr) < 5:
                             break
-                        (size,) = struct.unpack("!I", hdr)
-                        payload = _read_exact(in_r, size)
-                        if len(payload) < size:
-                            break
-                        items = pickle.loads(payload)
+                        tag, size = struct.unpack("!BI", hdr)
                         err = b""
+                        count = 0
                         try:
-                            for latex in items:
-                                assert parses(latex), latex
+                            if tag == 0:
+                                payload = _read_exact(in_r, size)
+                                if len(payload) < size:
+                                    break
+                                items = pickle.loads(payload)
+                                for latex in items:
+                                    assert parses(latex), latex
+                                count = len(items)
+                            else:
+                                formulas = Formulas(size)
+                                for _ in range(2500):
+                                    latex = formulas.sequence()
+                                    if _query.plain_tex(latex):
+                                        assert parses(latex), latex
+                                        count += 1
                         except BaseException as exc:
                             err = f"{type(exc).__name__}: {exc}".encode("utf-8", errors="replace")
-                        _write_all(out_w, struct.pack("!I", len(err)) + err)
+                        _write_all(out_w, struct.pack("!II", count, len(err)) + err)
                 finally:
                     os.close(in_r)
                     os.close(out_w)
@@ -181,6 +191,7 @@ class _TexPool:
             os.close(in_r)
             os.close(out_w)
             self.workers.append((pid, in_w, out_r))
+        self._seed_results: dict[int, tuple[int, str]] = {}
 
     def check(self, items: list[str]) -> None:
         import pickle
@@ -190,18 +201,52 @@ class _TexPool:
         chunks = [items[i::n_workers] for i in range(n_workers)]
         for (_, in_w, _), chunk in zip(self.workers, chunks):
             payload = pickle.dumps(chunk, protocol=pickle.HIGHEST_PROTOCOL)
-            _write_all(in_w, struct.pack("!I", len(payload)) + payload)
+            _write_all(in_w, struct.pack("!BI", 0, len(payload)) + payload)
+        self._collect()
+
+    def run_seeds(self, seeds: list[int]) -> None:
+        import struct
+
+        todo = [s for s in seeds if s not in self._seed_results]
+        n = len(self.workers)
+        for off in range(0, len(todo), n):
+            batch = todo[off : off + n]
+            for (_, in_w, _), seed in zip(self.workers, batch):
+                _write_all(in_w, struct.pack("!BI", 1, seed))
+            for (_, _, out_r), seed in zip(self.workers, batch):
+                hdr = _read_exact(out_r, 8)
+                if len(hdr) < 8:
+                    self._seed_results[seed] = (0, "worker exited unexpectedly")
+                    continue
+                count, size = struct.unpack("!II", hdr)
+                err = _read_exact(out_r, size).decode("utf-8", errors="replace") if size else ""
+                self._seed_results[seed] = (count, err)
+
+    def run_seed(self, seed: int) -> int:
+        if seed not in self._seed_results:
+            self.run_seeds([seed])
+        count, err = self._seed_results[seed]
+        if err:
+            raise AssertionError(err)
+        return count
+
+    def _collect(self) -> int:
+        import struct
+
+        total = 0
         errors: list[str] = []
         for _, _, out_r in self.workers:
-            hdr = _read_exact(out_r, 4)
-            if len(hdr) < 4:
+            hdr = _read_exact(out_r, 8)
+            if len(hdr) < 8:
                 errors.append("worker exited unexpectedly")
                 continue
-            (size,) = struct.unpack("!I", hdr)
+            count, size = struct.unpack("!II", hdr)
+            total += count
             if size:
                 errors.append(_read_exact(out_r, size).decode("utf-8", errors="replace"))
         if errors:
             raise AssertionError("; ".join(errors))
+        return total
 
     def close(self) -> None:
         import os
@@ -215,7 +260,7 @@ class _TexPool:
 
 
 @pytest.fixture(scope="module")
-def _tex_pool():
+def _tex_pool(request):
     import os
 
     n_workers = min(4, os.process_cpu_count() or 1)
@@ -223,6 +268,15 @@ def _tex_pool():
         yield None
         return
     pool = _TexPool(n_workers)
+    selected_seeds = [
+        item.callspec.params["seed"]
+        for item in request.session.items
+        if item.originalname == "test_parser_takes_random_accepted_formulas"
+        and hasattr(item, "callspec")
+        and "seed" in item.callspec.params
+    ]
+    if len(selected_seeds) > 1:
+        pool.run_seeds(selected_seeds)
     try:
         yield pool
     finally:
@@ -283,6 +337,10 @@ def _fork_check_formulas(items: list[str], *, max_workers: int = 4, pool: _TexPo
 
 @pytest.mark.parametrize("seed", range(4))
 def test_parser_takes_random_accepted_formulas(seed, _tex_pool):
+    if _tex_pool is not None:
+        n_accepted = _tex_pool.run_seed(seed)
+        assert n_accepted > 800
+        return
     formulas = Formulas(seed)
     accepted: list[str] = []
     for _ in range(2500):

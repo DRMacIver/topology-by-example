@@ -2241,6 +2241,543 @@ impl PyPropertyPages {
     }
 }
 
+/// Native parallel renderer for family pages (`tbe_site::family::FamilySite`).
+#[pyclass(name = "FamilyPages", module = "topology_by_example._query")]
+pub struct PyFamilyPages {
+    site: Mutex<Option<tbe_site::family::FamilySite>>,
+}
+
+#[pymethods]
+impl PyFamilyPages {
+    #[new]
+    #[allow(clippy::too_many_arguments)]
+    fn new(
+        py: Python<'_>,
+        head: &str,
+        families: &Bound<'_, PyAny>,
+        family_meta: &Bound<'_, PyList>,
+        cardinal_rows: Vec<String>,
+        content_root: &str,
+        cell_table: PyRef<'_, crate::site_cells::PyCellTable>,
+        example_table: Option<PyRef<'_, crate::site_cells::PyExampleTable>>,
+    ) -> PyResult<Self> {
+        use pyo3::exceptions::PyValueError;
+        use pyo3::intern;
+        use rustc_hash::FxHashSet;
+        use tbe_site::family::{
+            FamilyColumn, FamilyHead, FamilyMember, FamilyRecord, FamilyResult, FamilySite,
+            FamilyValueGroup, FamilyValueItem,
+        };
+        use tbe_site::space::{
+            MemberExtra, SpaceCardinals, SpaceHow, SpaceOwnEntry, SpaceRecord, SpaceResult,
+            SpaceUseExample, SpaceUses, SpaceValueBody,
+        };
+
+        let parsed_head: FamilyHead = serde_json::from_str(head)
+            .map_err(|e| PyValueError::new_err(format!("invalid FamilyPages head JSON: {e}")))?;
+
+        let site_title = parsed_head
+            .site
+            .get("config")
+            .and_then(|c| c.get("title"))
+            .and_then(|t| t.as_str())
+            .unwrap_or("")
+            .to_string();
+        let drafts = parsed_head
+            .site
+            .get("drafts")
+            .and_then(|v| v.as_bool())
+            .unwrap_or(false);
+
+        let ct_arc = cell_table.table();
+        let et_arc = example_table.as_ref().map(|e| e.table());
+        let root_prefix = format!("{}/", content_root.trim_end_matches('/'));
+        let rel_paths = |path: &str, fallback_base: &str| -> (String, String) {
+            if let Some(rest) = path.strip_prefix(&root_prefix) {
+                let base = match rest.rfind('/') {
+                    Some(k) => rest[..k].to_string(),
+                    None => String::new(),
+                };
+                (rest.to_string(), base)
+            } else {
+                (path.to_string(), fallback_base.to_string())
+            }
+        };
+
+        let id_attr = intern!(py, "id");
+        let path_attr = intern!(py, "path");
+        let body_attr = intern!(py, "body");
+        let results_attr = intern!(py, "results");
+        let values_attr = intern!(py, "values");
+
+        let count = family_meta.len();
+        let mut records: Vec<FamilyRecord> = Vec::with_capacity(count);
+        let mut warm_specs: Vec<(u32, Vec<u32>)> = Vec::new();
+        let mut sp_val_map: rustc_hash::FxHashMap<u32, SpaceValueBody> = Default::default();
+        let mut sh_map: rustc_hash::FxHashMap<u32, String> = Default::default();
+        let mut vr_map: rustc_hash::FxHashMap<u32, String> = Default::default();
+
+        for (fam_obj, meta_obj) in families.try_iter()?.zip(family_meta.iter()) {
+            let fam = fam_obj?;
+            let meta = meta_obj.cast::<PyTuple>()?;
+
+            let id: String = fam.getattr(id_attr)?.extract()?;
+            let page_path = format!("families/{id}.html");
+
+            let fam_body: String = fam.getattr(body_attr)?.cast::<PyString>()?.to_str()?.to_owned();
+            let (fam_path, fam_body_name, fam_base_rel) = if fam_body.trim().is_empty() {
+                (String::new(), String::new(), String::new())
+            } else {
+                let p: String = fam.getattr(path_attr)?.str()?.extract()?;
+                let (bn, br) = rel_paths(&p, "families");
+                (p, bn, br)
+            };
+
+            let title_text: String = meta.get_item(0)?.extract()?;
+            let name_html: String = meta.get_item(1)?.extract()?;
+            let aliases_html: Vec<String> = meta.get_item(2)?.extract()?;
+            let parameters_html: String = meta.get_item(3)?.extract()?;
+            let see_lean_html: Option<String> = meta.get_item(4)?.extract()?;
+
+            // Family results
+            let fam_results_obj = fam.getattr(results_attr)?;
+            let fam_results_dict = fam_results_obj.cast::<PyDict>()?;
+            let results_meta_obj = meta.get_item(5)?;
+            let results_meta_list = results_meta_obj.cast::<PyList>()?;
+            let mut results: Vec<FamilyResult> = Vec::with_capacity(results_meta_list.len());
+            if !results_meta_list.is_empty() {
+                for ((_rk, rv), rm) in fam_results_dict.iter().zip(results_meta_list.iter()) {
+                    let (anchor, r_name, r_status, r_when, r_axioms, r_lean, r_used, r_refs): (
+                        String,
+                        String,
+                        String,
+                        Option<String>,
+                        Vec<String>,
+                        Option<String>,
+                        String,
+                        String,
+                    ) = rm.extract()?;
+                    let r_body: String = rv.getattr(body_attr)?.cast::<PyString>()?.to_str()?.to_owned();
+                    let (r_path, r_body_name, r_base_rel) = if r_body.trim().is_empty() {
+                        (String::new(), String::new(), String::new())
+                    } else {
+                        let p: String = rv.getattr(path_attr)?.str()?.extract()?;
+                        let (bn, br) = rel_paths(&p, "families");
+                        (p, bn, br)
+                    };
+                    results.push(FamilyResult {
+                        anchor,
+                        name_html: r_name,
+                        status_html: r_status,
+                        when_html: r_when,
+                        axioms: r_axioms,
+                        see_lean_html: r_lean,
+                        body: r_body,
+                        path: r_path,
+                        body_name: r_body_name,
+                        base_rel: r_base_rel,
+                        used_in_html: r_used,
+                        references_html: r_refs,
+                    });
+                }
+            }
+
+            let witness_only: bool = meta.get_item(6)?.is_truthy()?;
+            let cols_raw: Vec<(String, String, String)> = meta.get_item(7)?.extract()?;
+            let columns = cols_raw
+                .into_iter()
+                .map(|(title, anchor, label_html)| FamilyColumn {
+                    title,
+                    anchor,
+                    label_html,
+                })
+                .collect();
+            let rows_html: String = meta.get_item(8)?.extract()?;
+            let value_count: Option<usize> = meta.get_item(9)?.extract()?;
+
+            // Value groups: list[(heading_html, list[(v_obj, anchor, heading_html, status_html, restated, see_lean, refs_html)])]
+            let vg_list_obj = meta.get_item(10)?;
+            let vg_list = vg_list_obj.cast::<PyList>()?;
+            let mut value_groups: Vec<FamilyValueGroup> = Vec::with_capacity(vg_list.len());
+            for g_obj in vg_list.iter() {
+                let g_tup = g_obj.cast::<PyTuple>()?;
+                let g_heading: String = g_tup.get_item(0)?.extract()?;
+                let items_obj = g_tup.get_item(1)?;
+                let items_list = items_obj.cast::<PyList>()?;
+                let mut items = Vec::with_capacity(items_list.len());
+                for item_obj in items_list.iter() {
+                    let it = item_obj.cast::<PyTuple>()?;
+                    let v_obj = it.get_item(0)?;
+                    let anchor: String = it.get_item(1)?.extract()?;
+                    let heading_html: String = it.get_item(2)?.extract()?;
+                    let status_html: String = it.get_item(3)?.extract()?;
+                    let restated_html: Option<String> = it.get_item(4)?.extract()?;
+                    let see_lean_html: Option<String> = it.get_item(5)?.extract()?;
+                    let references_html: String = it.get_item(6)?.extract()?;
+                    let v_body: String = v_obj.getattr(body_attr)?.cast::<PyString>()?.to_str()?.to_owned();
+                    let (v_path, v_body_name, v_base_rel) = if v_body.trim().is_empty() {
+                        (String::new(), String::new(), String::new())
+                    } else {
+                        let p: String = v_obj.getattr(path_attr)?.str()?.extract()?;
+                        let (bn, br) = rel_paths(&p, "families");
+                        (p, bn, br)
+                    };
+                    items.push(FamilyValueItem {
+                        anchor,
+                        heading_html,
+                        status_html,
+                        restated_html,
+                        see_lean_html,
+                        body: v_body,
+                        path: v_path,
+                        body_name: v_body_name,
+                        base_rel: v_base_rel,
+                        references_html,
+                    });
+                }
+                value_groups.push(FamilyValueGroup {
+                    heading_html: g_heading,
+                    items,
+                });
+            }
+
+            // Members: list[(sp_obj, anchor, a_prefix, hypothesis, witness_only, example, contrast, siblings, sp_meta_tuple)]
+            let members_obj = meta.get_item(11)?;
+            let members_list = members_obj.cast::<PyList>()?;
+            let mut members: Vec<FamilyMember> = Vec::with_capacity(members_list.len());
+            for m_obj in members_list.iter() {
+                let mt = m_obj.cast::<PyTuple>()?;
+                let sp = mt.get_item(0)?;
+                let m_anchor: String = mt.get_item(1)?.extract()?;
+                let a_prefix: String = mt.get_item(2)?.extract()?;
+                let hypothesis_html: String = mt.get_item(3)?.extract()?;
+                let m_witness_only: bool = mt.get_item(4)?.is_truthy()?;
+                let example_html: Option<String> = mt.get_item(5)?.extract()?;
+                let contrast: Vec<(String, String)> = mt.get_item(6)?.extract()?;
+                let siblings: bool = mt.get_item(7)?.is_truthy()?;
+                let sp_meta_obj = mt.get_item(8)?;
+                let sp_meta = sp_meta_obj.cast::<PyTuple>()?;
+
+                let sp_id: String = sp.getattr(id_attr)?.extract()?;
+                let space_idx = cell_table
+                    .space_idx(&sp_id)
+                    .ok_or_else(|| PyValueError::new_err(format!("space {sp_id} not in CellTable")))?;
+
+                let sp_body: String = sp.getattr(body_attr)?.cast::<PyString>()?.to_str()?.to_owned();
+                let (sp_path, sp_body_name, sp_base_rel) = if sp_body.trim().is_empty() {
+                    (String::new(), String::new(), String::new())
+                } else {
+                    let p: String = sp.getattr(path_attr)?.str()?.extract()?;
+                    let (bn, br) = rel_paths(&p, "spaces");
+                    (p, bn, br)
+                };
+
+                let sp_title_text: String = sp_meta.get_item(0)?.extract()?;
+                let sp_name_html: String = sp_meta.get_item(1)?.extract()?;
+                let sp_aliases_html: Vec<String> = sp_meta.get_item(2)?.extract()?;
+                let sp_construction_html: Option<String> = sp_meta.get_item(3)?.extract()?;
+                let sp_requirements: Vec<String> = sp_meta.get_item(4)?.extract()?;
+                let sp_see_lean_html: Option<String> = sp_meta.get_item(5)?.extract()?;
+
+                let cardinals: Option<SpaceCardinals> = {
+                    let c_obj = sp_meta.get_item(6)?;
+                    if c_obj.is_none() {
+                        None
+                    } else {
+                        let (raw, row_ids, tail): (bool, Vec<u32>, Option<String>) = c_obj.extract()?;
+                        Some(SpaceCardinals { raw, row_ids, tail })
+                    }
+                };
+                let chars_html: Vec<String> = sp_meta.get_item(7)?.extract()?;
+
+                let sp_results_obj = sp.getattr(results_attr)?;
+                let sp_results_dict = sp_results_obj.cast::<PyDict>()?;
+                let sp_res_meta_obj = sp_meta.get_item(8)?;
+                let sp_res_meta_list = sp_res_meta_obj.cast::<PyList>()?;
+                let mut sp_results: Vec<SpaceResult> = Vec::with_capacity(sp_res_meta_list.len());
+                if !sp_res_meta_list.is_empty() {
+                    for ((_rk, rv), rm) in sp_results_dict.iter().zip(sp_res_meta_list.iter()) {
+                        let (anchor, r_name, r_status, r_axioms, r_lean, r_used, r_refs): (
+                            String,
+                            String,
+                            String,
+                            Vec<String>,
+                            Option<String>,
+                            String,
+                            String,
+                        ) = rm.extract()?;
+                        let r_body: String = rv.getattr(body_attr)?.cast::<PyString>()?.to_str()?.to_owned();
+                        let (r_path, r_body_name, r_base_rel) = if r_body.trim().is_empty() {
+                            (String::new(), String::new(), String::new())
+                        } else {
+                            let p: String = rv.getattr(path_attr)?.str()?.extract()?;
+                            let (bn, br) = rel_paths(&p, "spaces");
+                            (p, bn, br)
+                        };
+                        sp_results.push(SpaceResult {
+                            anchor,
+                            name_html: r_name,
+                            status_html: r_status,
+                            axioms: r_axioms,
+                            see_lean_html: r_lean,
+                            body: r_body,
+                            path: r_path,
+                            body_name: r_body_name,
+                            base_rel: r_base_rel,
+                            used_in_html: r_used,
+                            references_html: r_refs,
+                        });
+                    }
+                }
+
+                // Member own proof sections: custom how map (covers family/witness-only/direct/case) + value bodies
+                sh_map.clear();
+                let hows_obj = sp_meta.get_item(9)?;
+                if !hows_obj.is_none() {
+                    let sh_dict = hows_obj.cast::<PyDict>()?;
+                    for (k, v) in sh_dict.iter() {
+                        let pid = k.cast::<PyString>()?.to_str()?;
+                        if let Some(pidx) = cell_table.property_idx(pid) {
+                            sh_map.insert(pidx, v.cast::<PyString>()?.to_str()?.to_owned());
+                        }
+                    }
+                }
+                vr_map.clear();
+                let vrefs_obj = sp_meta.get_item(10)?;
+                if !vrefs_obj.is_none() {
+                    let vr_dict = vrefs_obj.cast::<PyDict>()?;
+                    for (k, v) in vr_dict.iter() {
+                        let pid = k.cast::<PyString>()?.to_str()?;
+                        if let Some(pidx) = cell_table.property_idx(pid) {
+                            vr_map.insert(pidx, v.cast::<PyString>()?.to_str()?.to_owned());
+                        }
+                    }
+                }
+                sp_val_map.clear();
+                let sp_values_obj = sp.getattr(values_attr)?;
+                let sp_values_dict = sp_values_obj.cast::<PyDict>()?;
+                if !sp_values_dict.is_empty() {
+                    for (vk, v_obj) in sp_values_dict.iter() {
+                        let pid = vk.cast::<PyString>()?.to_str()?;
+                        if let Some(pidx) = cell_table.property_idx(pid) {
+                            let v_body: String = v_obj.getattr(body_attr)?.cast::<PyString>()?.to_str()?.to_owned();
+                            let (v_path, v_body_name, v_base_rel) = if v_body.trim().is_empty() {
+                                (String::new(), String::new(), String::new())
+                            } else {
+                                let p: String = v_obj.getattr(path_attr)?.str()?.extract()?;
+                                let (bn, br) = rel_paths(&p, "spaces");
+                                (p, bn, br)
+                            };
+                            let refs_html = vr_map.remove(&pidx).unwrap_or_default();
+                            sp_val_map.insert(
+                                pidx,
+                                SpaceValueBody {
+                                    body: v_body,
+                                    path: v_path,
+                                    body_name: v_body_name,
+                                    base_rel: v_base_rel,
+                                    refs_html,
+                                },
+                            );
+                        }
+                    }
+                }
+
+                let mut own: Vec<SpaceOwnEntry> = Vec::new();
+                let mut how_places: Vec<u32> = Vec::new();
+                for (place, p) in ct_arc.sections(space_idx).enumerate() {
+                    let how = match sh_map.remove(&p) {
+                        Some(html) => SpaceHow::Custom(html),
+                        None => SpaceHow::None,
+                    };
+                    let value_body = sp_val_map.remove(&p);
+                    if !matches!(how, SpaceHow::None) {
+                        how_places.push(place as u32);
+                    }
+                    if !matches!(how, SpaceHow::None) || value_body.is_some() {
+                        own.push(SpaceOwnEntry {
+                            place: place as u32,
+                            how,
+                            value_body,
+                        });
+                    }
+                }
+                warm_specs.push((space_idx, how_places));
+
+                let uses: Option<SpaceUses> = {
+                    let u_obj = sp_meta.get_item(11)?;
+                    if u_obj.is_none() {
+                        None
+                    } else {
+                        let (slices, built, ex_raw): (
+                            Vec<String>,
+                            Vec<String>,
+                            Vec<(String, usize, String, String, Vec<u32>)>,
+                        ) = u_obj.extract()?;
+                        let mut examples = Vec::with_capacity(ex_raw.len());
+                        for (part_html, cnt, slice_html, study_id, ex_ids) in ex_raw {
+                            let study_idx = example_table
+                                .as_ref()
+                                .and_then(|et| et.study_idx(&study_id))
+                                .ok_or_else(|| {
+                                    PyValueError::new_err(format!("study {study_id} not in ExampleTable"))
+                                })?;
+                            examples.push(SpaceUseExample {
+                                part_html,
+                                count: cnt,
+                                slice_html,
+                                study_idx,
+                                examples: ex_ids,
+                            });
+                        }
+                        Some(SpaceUses {
+                            slices,
+                            built,
+                            examples,
+                        })
+                    }
+                };
+                let similar_html: Vec<String> = sp_meta.get_item(12)?.extract()?;
+                let sp_refs_html: Vec<String> = sp_meta.get_item(13)?.extract()?;
+                let has_facts: bool = sp_meta.get_item(14)?.is_truthy()?;
+
+                let space = SpaceRecord {
+                    id: sp_id,
+                    page_path: page_path.clone(),
+                    space_idx,
+                    title_text: sp_title_text,
+                    name_html: sp_name_html.clone(),
+                    aliases_html: sp_aliases_html,
+                    construction_html: sp_construction_html,
+                    requirements: sp_requirements,
+                    see_lean_html: sp_see_lean_html,
+                    body: sp_body,
+                    path: sp_path,
+                    body_name: sp_body_name,
+                    base_rel: sp_base_rel,
+                    cardinals,
+                    has_facts,
+                    chars_html,
+                    results: sp_results,
+                    own,
+                    uses,
+                    similar_html,
+                    references_html: sp_refs_html,
+                };
+                members.push(FamilyMember {
+                    anchor: m_anchor,
+                    name_html: sp_name_html,
+                    space,
+                    extra: MemberExtra {
+                        a_prefix,
+                        hypothesis_html,
+                        witness_only: m_witness_only,
+                        example_html,
+                        contrast,
+                        siblings,
+                    },
+                });
+            }
+
+            let references_html: Vec<String> = meta.get_item(12)?.extract()?;
+            records.push(FamilyRecord {
+                id,
+                page_path,
+                title_text,
+                name_html,
+                aliases_html,
+                parameters_html,
+                see_lean_html,
+                body: fam_body,
+                path: fam_path,
+                body_name: fam_body_name,
+                base_rel: fam_base_rel,
+                results,
+                witness_only,
+                columns,
+                rows_html,
+                value_count,
+                value_groups,
+                members,
+                references_html,
+            });
+        }
+
+        let ct_root = cell_table.warm_spaces_root(py, "../", &warm_specs)?;
+        let et_root = match example_table.as_ref() {
+            Some(et) => et.warm_root(py, "../")?,
+            None => 0,
+        };
+        let valid_tex: FxHashSet<String> = parsed_head.valid_tex.into_iter().collect();
+
+        let site = FamilySite {
+            site_title,
+            drafts,
+            site_json: parsed_head.site,
+            mathjax: tbe_site::engine::MathJax {
+                config_script: parsed_head.mathjax.config_script,
+                src: parsed_head.mathjax.src,
+                vendored: parsed_head.mathjax.vendored,
+                sri: parsed_head.mathjax.sri,
+            },
+            legend_one_html: parsed_head.legend_one_html,
+            legend_many_html: parsed_head.legend_many_html,
+            default_cardinal_tail: parsed_head.default_cardinal_tail,
+            cardinal_rows,
+            axioms: parsed_head.axioms,
+            content_url: parsed_head.content_url,
+            valid_tex,
+            cell_table: ct_arc,
+            cell_root: ct_root,
+            example_table: et_arc,
+            example_root: et_root,
+            families: records,
+        };
+
+        Ok(PyFamilyPages {
+            site: Mutex::new(Some(site)),
+        })
+    }
+
+    #[pyo3(signature = (templates, out, resources, host, site_error, check_scan=false, compact_links=0, max_threads=0))]
+    #[allow(clippy::too_many_arguments)]
+    fn render(
+        &self,
+        py: Python<'_>,
+        templates: PathBuf,
+        out: PathBuf,
+        resources: bool,
+        host: Py<PyAny>,
+        site_error: Bound<'_, PyAny>,
+        check_scan: bool,
+        compact_links: u8,
+        max_threads: usize,
+    ) -> PyResult<(Vec<(String, Option<PackedScan>)>, Vec<(String, String)>)> {
+        let site = self.site.lock().unwrap().take().ok_or_else(|| {
+            pyo3::exceptions::PyRuntimeError::new_err("the family pages were rendered already")
+        })?;
+        let host = PyHost {
+            obj: host,
+            lock: Mutex::new(()),
+            error: Mutex::new(None),
+        };
+        let result = py.detach(|| {
+            site.render(&templates, &out, resources, &host, check_scan, compact_links, max_threads)
+                .map(|(written, excluded)| {
+                    (compact_and_pack_written(written, compact_links, None, false), excluded)
+                })
+        });
+        if let Some(e) = host.error.lock().unwrap().take() {
+            return Err(e);
+        }
+        match result {
+            Ok((pages, excluded)) => Ok((prepacked_pages_to_py(py, pages)?, excluded)),
+            Err(RenderError::Host(m)) => Err(pyo3::exceptions::PyRuntimeError::new_err(m)),
+            Err(RenderError::Site(m)) => Err(PyErr::from_value(site_error.call1((m,))?)),
+        }
+    }
+}
+
 /// Pages ready for the native renderer (`PageRenderer.prepare`): their views as template values.
 #[pyclass(name = "ViewBatch")]
 pub struct PyViewBatch {

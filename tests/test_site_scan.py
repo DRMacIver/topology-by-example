@@ -117,38 +117,182 @@ def _element(rng: random.Random, depth: int) -> str:
     return f"<{tag}{attrs}>{inner}{close}"
 
 
+def _scan_read_exact(fd: int, n: int) -> bytes:
+    import os
+
+    buf = bytearray()
+    while len(buf) < n:
+        chunk = os.read(fd, n - len(buf))
+        if not chunk:
+            return bytes(buf)
+        buf.extend(chunk)
+    return bytes(buf)
+
+
+def _scan_write_all(fd: int, data: bytes) -> None:
+    import os
+
+    view = memoryview(data)
+    while view:
+        written = os.write(fd, view)
+        view = view[written:]
+
+
+class _ScanPool:
+    """Module-scoped persistent forked workers for random HTML scanner fuzz checks."""
+
+    def __init__(self, n_workers: int) -> None:
+        import os
+        import struct
+
+        self.workers: list[tuple[int, int, int]] = []
+        for idx in range(n_workers):
+            in_r, in_w = os.pipe()
+            out_r, out_w = os.pipe()
+            pid = os.fork()
+            if pid == 0:
+                os.close(in_w)
+                os.close(out_r)
+                for _, p_in_w, p_out_r in self.workers:
+                    os.close(p_in_w)
+                    os.close(p_out_r)
+                try:
+                    while True:
+                        hdr = _scan_read_exact(in_r, 5)
+                        if len(hdr) < 5:
+                            break
+                        tag, seed = struct.unpack("!BI", hdr)
+                        try:
+                            if tag == 0:
+                                rng = random.Random(seed)
+                                handled = total = 0
+                                for k in range(500):
+                                    text = "<!DOCTYPE html>\n" + "".join(_element(rng, 0) for _ in range(rng.randint(1, 6)))
+                                    if k % n_workers != idx:
+                                        continue
+                                    for resources in (False, True):
+                                        total += 1
+                                        got = native(text, resources)
+                                        if got is not None:
+                                            handled += 1
+                                            assert got == reference(text, resources), text
+                                resp = f"OK:{handled}:{total}".encode("ascii")
+                            else:
+                                rng = random.Random(seed)
+                                pieces = ["{", "{{", "%", "}", "_", " ", "\n", "\x1c", "\u2003", "a", "1", "<b>", "</b>",
+                                          "<code>", "</code>", "&#123;", "&amp;", "<i>x</i>"]
+                                compared = left = 0
+                                for k in range(8000):
+                                    text = "".join(rng.choice(pieces) for _ in range(rng.randint(1, 9)))
+                                    if k % n_workers != idx:
+                                        continue
+                                    got = native(text, False)
+                                    if got is not None:
+                                        want = reference(text, False)
+                                        assert got == want, repr(text)
+                                        compared += 1
+                                        left += "unrendered template syntax in the text" in want.problems
+                                resp = f"OK:{compared}:{left}".encode("ascii")
+                        except BaseException as exc:
+                            resp = f"ERR:{type(exc).__name__}: {exc}".encode("utf-8", errors="replace")
+                        _scan_write_all(out_w, struct.pack("!I", len(resp)) + resp)
+                finally:
+                    os.close(in_r)
+                    os.close(out_w)
+                    os._exit(0)
+            os.close(in_r)
+            os.close(out_w)
+            self.workers.append((pid, in_w, out_r))
+
+    def run(self, tag: int, seed: int) -> tuple[int, int]:
+        import struct
+
+        msg = struct.pack("!BI", tag, seed)
+        for _, in_w, _ in self.workers:
+            _scan_write_all(in_w, msg)
+        a_sum = b_sum = 0
+        errors: list[str] = []
+        for _, _, out_r in self.workers:
+            hdr = _scan_read_exact(out_r, 4)
+            if len(hdr) < 4:
+                errors.append("worker exited unexpectedly")
+                continue
+            (size,) = struct.unpack("!I", hdr)
+            msg_str = _scan_read_exact(out_r, size).decode("utf-8", errors="replace")
+            if msg_str.startswith("OK:"):
+                _, x, y = msg_str.split(":")
+                a_sum += int(x)
+                b_sum += int(y)
+            else:
+                errors.append(msg_str)
+        if errors:
+            raise AssertionError("; ".join(errors))
+        return a_sum, b_sum
+
+    def close(self) -> None:
+        import os
+
+        for _, in_w, _ in self.workers:
+            os.close(in_w)
+        for pid, _, out_r in self.workers:
+            os.close(out_r)
+            os.waitpid(pid, 0)
+        self.workers.clear()
+
+
+@pytest.fixture(scope="module")
+def _scan_pool():
+    import os
+
+    n_workers = min(4, os.process_cpu_count() or 1)
+    if n_workers <= 1 or not hasattr(os, "fork") or os.environ.get("PYTEST_XDIST_WORKER"):
+        yield None
+        return
+    pool = _ScanPool(n_workers)
+    try:
+        yield pool
+    finally:
+        pool.close()
+
+
 @pytest.mark.parametrize("seed", range(10))
-def test_random_pages(seed):
-    rng = random.Random(seed)
-    handled = total = 0
-    for _ in range(500):
-        text = "<!DOCTYPE html>\n" + "".join(_element(rng, 0) for _ in range(rng.randint(1, 6)))
-        for resources in (False, True):
-            total += 1
-            got = native(text, resources)
-            if got is not None:
-                handled += 1
-                assert got == reference(text, resources), text
+def test_random_pages(seed, _scan_pool):
+    if _scan_pool is not None:
+        handled, total = _scan_pool.run(0, seed)
+    else:
+        rng = random.Random(seed)
+        handled = total = 0
+        for _ in range(500):
+            text = "<!DOCTYPE html>\n" + "".join(_element(rng, 0) for _ in range(rng.randint(1, 6)))
+            for resources in (False, True):
+                total += 1
+                got = native(text, resources)
+                if got is not None:
+                    handled += 1
+                    assert got == reference(text, resources), text
     # (an unclosed title, style or script swallows the rest of the page: those go to html.parser)
     assert handled > 0.8 * total
 
 
-def test_leftover_template_syntax_random():
+def test_leftover_template_syntax_random(_scan_pool):
     """The Rust scanner looks for template syntax left in a page's text as it reads the text,
     piece by piece; ``html.parser``'s scan searches the joined text with a regular expression.
     They agree where the syntax is split between elements, entities and white space."""
-    rng = random.Random(7)
-    pieces = ["{", "{{", "%", "}", "_", " ", "\n", "\x1c", "\u2003", "a", "1", "<b>", "</b>", "<code>", "</code>",
-              "&#123;", "&amp;", "<i>x</i>"]
-    compared = left = 0
-    for _ in range(8000):
-        text = "".join(rng.choice(pieces) for _ in range(rng.randint(1, 9)))
-        got = native(text, False)
-        if got is not None:
-            want = reference(text, False)
-            assert got == want, repr(text)
-            compared += 1
-            left += "unrendered template syntax in the text" in want.problems
+    if _scan_pool is not None:
+        compared, left = _scan_pool.run(1, 7)
+    else:
+        rng = random.Random(7)
+        pieces = ["{", "{{", "%", "}", "_", " ", "\n", "\x1c", "\u2003", "a", "1", "<b>", "</b>", "<code>", "</code>",
+                  "&#123;", "&amp;", "<i>x</i>"]
+        compared = left = 0
+        for _ in range(8000):
+            text = "".join(rng.choice(pieces) for _ in range(rng.randint(1, 9)))
+            got = native(text, False)
+            if got is not None:
+                want = reference(text, False)
+                assert got == want, repr(text)
+                compared += 1
+                left += "unrendered template syntax in the text" in want.problems
     assert compared > 6000 and 200 < left < compared - 200
 
 

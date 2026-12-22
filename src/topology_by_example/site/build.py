@@ -209,6 +209,8 @@ NATIVE_THEOREM_PAGES = NATIVE_VIEW_PAGES and hasattr(_query, "TheoremPages")
 NATIVE_SPACE_PAGES = NATIVE_VIEW_PAGES and hasattr(_query, "SpacePages")
 #: render property pages natively in Rust (`tbe_site::property`)
 NATIVE_PROPERTY_PAGES = NATIVE_VIEW_PAGES and hasattr(_query, "PropertyPages")
+#: render family pages natively in Rust (`tbe_site::family`)
+NATIVE_FAMILY_PAGES = NATIVE_VIEW_PAGES and hasattr(_query, "FamilyPages")
 #: whether the Rust renderer also renders the templates that read the builder itself, asking it
 #: what Jinja would ask (``native.live_html``): then Jinja renders no page of a build (but those
 #: of ``native.JINJA_TEMPLATES``, where the Lean module pages are not the native renderer's)
@@ -7943,6 +7945,15 @@ class Site:
             and len(self.c.properties) >= 32
         )
 
+    def _use_native_families(self) -> bool:
+        return (
+            NATIVE_VIEW_PAGES
+            and NATIVE_FAMILY_PAGES
+            and views.NATIVE_CELLS
+            and views.NATIVE_EXAMPLES
+            and len(self.c.families) >= 8
+        )
+
     def _has_native_pages(self) -> bool:
         return (
             self.__dict__.get("_native_lean_proofs") is not None
@@ -7950,6 +7961,7 @@ class Site:
             or self._use_native_theorems()
             or self._use_native_spaces()
             or self._use_native_properties()
+            or self._use_native_families()
         )
 
     def python_page_specs(self) -> list[tuple[str, str, Any]]:
@@ -7966,6 +7978,8 @@ class Site:
             skip.add("space.html")
         if self._use_native_properties():
             skip.add("property.html")
+        if self._use_native_families():
+            skip.add("family.html")
         if skip:
             specs = [s for s in specs if s[1] not in skip]
         return specs
@@ -7994,7 +8008,8 @@ class Site:
         include_theorems = self._use_native_theorems()
         include_spaces = self._use_native_spaces()
         include_properties = self._use_native_properties()
-        if not include_lean and not include_catalogue and not include_theorems and not include_spaces and not include_properties:
+        include_families = self._use_native_families()
+        if not include_lean and not include_catalogue and not include_theorems and not include_spaces and not include_properties and not include_families:
             return lambda: None
         rendered = native.start_native_pages(
             self,
@@ -8005,6 +8020,7 @@ class Site:
             include_theorems=include_theorems,
             include_spaces=include_spaces,
             include_properties=include_properties,
+            include_families=include_families,
         )
 
         def finish() -> None:

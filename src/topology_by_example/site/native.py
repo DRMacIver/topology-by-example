@@ -589,6 +589,47 @@ def theorem_pages(site: Site) -> Any:
     )
 
 
+def _legend_html_direct(site: Site, family: bool, members: int, root: str) -> str:
+    """Direct equivalent of ``_macros.html::legend(family, members)`` without instantiating a template engine."""
+    vt = site.value_html("true")
+    vf = site.value_html("false")
+    vi = site.value_html("independent")
+    if family:
+        which = (
+            "the family’s space in the grid inherits those that its condition gives"
+            if members == 1
+            else "each space of the family in the grid inherits those that its own condition gives"
+        )
+        mid = f"Values are proved once for the whole family, each under the conditions it states, and {which}; further values follow from general theorems; other values may remain unknown."
+    else:
+        mid = "Each space page proves a few facts about the space directly; further values follow from general theorems; other values may remain unknown."
+    if site.drafts:
+        tail = " Items labelled “not yet formalised” are not verified in Lean."
+    else:
+        tail = f' Every known value listed is checked in Lean (<a href="{root}about.html#lean">what that means</a>).'
+    return (
+        f'<div class="legend" role="note" aria-label="Legend">\n'
+        f'  <p><strong>Values:</strong> {vt} · {vf} · {vi}.\n'
+        f'{mid}{tail}</p>\n'
+        f'</div>\n'
+    )
+
+
+def _filter_box_html_direct(target: str, what: str) -> str:
+    """Direct equivalent of ``_macros.html::filter_box(target, what)`` without instantiating a template engine."""
+    from markupsafe import escape as html_escape
+
+    t = html_escape(target)
+    w = html_escape(what)
+    return (
+        f'<div class="list-filter js-only" data-filter-target="{t}">\n'
+        f'  <label for="filter-{t}">Filter the {w}</label>\n'
+        f'  <input id="filter-{t}" type="search" autocomplete="off" spellcheck="false" placeholder="Type part of a name">\n'
+        f'  <p class="filter-count" aria-live="polite"></p>\n'
+        f'</div>\n'
+    )
+
+
 def space_pages(site: Site) -> Any:
     """Prepare the native Rust renderer for all standalone space pages (``_query.SpacePages``)."""
     from markupsafe import escape as html_escape
@@ -610,8 +651,8 @@ def space_pages(site: Site) -> Any:
     examples = views.example_table(site)
     assert cells is not None, "SpacePages requires native CellTable"
 
-    general = views.macros(site, "_macros.html", root)
-    legend_html = str(views._legend(site, general, False, 2, root))
+    general: Any = None
+    legend_html = _legend_html_direct(site, False, 2, root)
 
     axiom_keys = set(c.axioms)
     for sp in standalone:
@@ -629,17 +670,6 @@ def space_pages(site: Site) -> Any:
     default_cardinal_tail = ""
     if ct is not None:
         card_macros = None
-        for sp in standalone:
-            sid = sp.id
-            if not (ct.relative[sid] or sid in ct.finite or sid in views._CARDINAL_TAILS or ct.questions.get(sid)):
-                default_cardinal_tail = str(
-                    views._held(
-                        site,
-                        ("cardinal-tail", root),
-                        lambda sid=sid: views.macros(site, "_cardinal_macros.html", root).values_tail(sid, False, "", None),
-                    )
-                )
-                break
 
     # Precompute special _how HTML only for the ~145 independent/case cells
     special_by_space: dict[str, dict[str, str]] = {}
@@ -682,15 +712,13 @@ def space_pages(site: Site) -> Any:
     site_refs = site.references
     site_ref_html = site.reference_html
     proof_refs = views._proof_references
-    similar_map = (
-        cells.similar_spaces_batch(
+    similar_map = site.__dict__.get("_native_similar_batch")
+    if similar_map is None and hasattr(cells, "similar_spaces_batch"):
+        similar_map = site.__dict__["_native_similar_batch"] = cells.similar_spaces_batch(
             [(sid, sp.family) for sid, sp in c.spaces.items()],
             SIMILAR_MAX_DIFF,
             SIMILAR_MAX,
         )
-        if hasattr(cells, "similar_spaces_batch")
-        else None
-    )
     if ct is not None:
         ct_unfloored = ct.unfloored
         ct_used = ct.used
@@ -787,7 +815,12 @@ def space_pages(site: Site) -> Any:
             for r in sp.results.values():
                 r_sl = str(site_see_lean("result", r.key, root)) if lean_links_get(("result", r.key)) is not None else None
                 cits = site.citations("result", r.key)
-                used_html = str(general.used_in(cits, sid)) if cits else ""
+                if cits:
+                    if general is None:
+                        general = views.macros(site, "_macros.html", root)
+                    used_html = str(general.used_in(cits, sid))
+                else:
+                    used_html = ""
                 results_meta.append((
                     site.result_anchor(r.id),
                     _html_s(site.result_name(r)),
@@ -896,11 +929,8 @@ def property_pages(site: Site) -> Any:
     cells = views.cell_table(site)
     assert cells is not None, "PropertyPages requires native CellTable"
 
-    general = views.macros(site, "_macros.html", root)
-    filter_theorems_html = str(views._held(site, ("filter", "prop-theorems", root),
-                                           lambda: general.filter_box("prop-theorems", "theorems")))
-    filter_col_html = str(views._held(site, ("filter", "col-table", root),
-                                      lambda: general.filter_box("col-table", "spaces")))
+    filter_theorems_html = _filter_box_html_direct("prop-theorems", "theorems")
+    filter_col_html = _filter_box_html_direct("col-table", "spaces")
 
     content_url = _native_content_url(site)
 
@@ -1087,11 +1117,342 @@ def property_pages(site: Site) -> Any:
     )
 
 
+def family_pages(site: Site) -> Any:
+    """Prepare the native Rust renderer for all family pages (``_query.FamilyPages``)."""
+    from markupsafe import escape as html_escape
+
+    from . import views
+    from .build import SIMILAR_MAX, SIMILAR_MAX_DIFF, _is_url, mathjax_config
+    from .render import _VALID_TEX
+
+    c = site.c
+    cfg = site.config
+    src, integrity = cfg.mathjax
+    vendored = not _is_url(src)
+    root = "../"
+
+    cells = views.cell_table(site)
+    examples = views.example_table(site)
+    assert cells is not None, "FamilyPages requires native CellTable"
+
+    legend_one_html = _legend_html_direct(site, True, 1, root)
+    legend_many_html = _legend_html_direct(site, True, 2, root)
+
+    fam_objs = list(c.families.values())
+    axiom_keys = set(c.axioms)
+    for fam in fam_objs:
+        for r in fam.results.values():
+            axiom_keys.update(r.axioms)
+        for sid in site.members(fam.id):
+            axiom_keys.update(site.space_requirements(sid))
+            for r in c.spaces[sid].results.values():
+                axiom_keys.update(r.axioms)
+    axioms_map = {a: str(site.axiom_literal_html(a, root)) for a in axiom_keys}
+    content_url = _native_content_url(site)
+
+    ct = site.cardinals
+    cardinal_rows: list[str] = []
+    cardinal_row_map: dict[Any, int] = {}
+    default_cardinal_tail = ""
+    card_macros = None
+    general = None
+
+    def _html_s(x: Any) -> str:
+        return str(x) if isinstance(x, Markup) else str(html_escape(x))
+
+    link, name, inline, draft = site.link, site.name, site.renderer.inline, site.draft_html
+    space_links = {sid: str(link("space", sid, root)) for sid in c.spaces}
+    slice_links = {sid: str(link("slice", sid, root)) for sid in c.slices}
+    prop_links = {pid: str(link("property", pid, root)) for pid in c.properties}
+    ex_holder = site.__dict__.get("_example_table")[1] if examples is not None else None
+    ex_places: dict[str, dict[int, int]] = {}
+    similar_map = site.__dict__.get("_native_similar_batch")
+    if similar_map is None and hasattr(cells, "similar_spaces_batch"):
+        similar_map = site.__dict__["_native_similar_batch"] = cells.similar_spaces_batch(
+            [(sid, sp.family) for sid, sp in c.spaces.items()],
+            SIMILAR_MAX_DIFF,
+            SIMILAR_MAX,
+        )
+
+    family_meta: list[tuple[Any, ...]] = []
+    for fam in fam_objs:
+        rid = fam.id
+        ms = site.members(rid)
+        title_text = site.plain("family", rid)
+        name_html = _html_s(name("family", rid))
+        aliases_html = [_html_s(inline(a, rid)) for a in site.shown_aliases(fam.name, fam.aliases)] if fam.aliases else []
+        parameters_html = _html_s(inline(fam.parameters, f"family {rid}"))
+        sl = views._see_lean(site, "family", rid, root)
+        see_lean_html = str(sl) if sl is not None else None
+
+        res_meta: list[tuple[Any, ...]] = []
+        for r in fam.results.values():
+            r_sl = views._see_lean(site, "result", r.key, root)
+            cits = site.family_page_citations("result", r.key, rid)
+            if cits:
+                if general is None:
+                    general = views.macros(site, "_macros.html", root)
+                r_used = str(general.used_in(cits, rid))
+            else:
+                r_used = ""
+            res_meta.append((
+                site.result_anchor(r.id),
+                _html_s(site.result_name(r)),
+                str(draft(r.status)),
+                _html_s(site.when_html(rid, r.when)) if r.when else None,
+                list(r.axioms),
+                str(r_sl) if r_sl is not None else None,
+                r_used,
+                views._proof_references(site, r, root),
+            ))
+
+        witness_only = bool(site.family_witness_only(rid))
+        columns = [
+            (site.member_title(sid), site.anchor(sid), _html_s(site.member_label(sid)))
+            for sid in ms
+        ]
+        rows_parts: list[str] = []
+        for p, mcells, differs in site.family_members_table(rid):
+            css, mark = (' class="differs"', ' <span class="differs-mark">(differs)</span>') if differs else ("", "")
+            rows_parts.append(f'      <tr{css}><th scope="row">{prop_links[p]}{mark}</th>\n')
+            for cell in mcells:
+                rows_parts.append(
+                    f'<td><a href="#{html_escape(site.anchor(cell.space, "p-" + p))}">{site.value_html(cell.value)}</a>'
+                    f'{site.witness_only_html(cell)}</td>'
+                )
+            rows_parts.append("</tr>\n")
+        rows_html = "".join(rows_parts)
+
+        value_count = len(site.family_values(rid)) if fam.values else None
+        value_groups: list[tuple[str, list[tuple[Any, ...]]]] = []
+        if fam.values:
+            for heading, vs in site.family_values_grouped(rid):
+                v_items: list[tuple[Any, ...]] = []
+                for v in vs:
+                    v_sl = views._see_lean(site, "family-value", v.key, root)
+                    v_items.append((
+                        v,
+                        site.family_value_anchor(v.id),
+                        _html_s(site.family_value_heading(v, root)),
+                        str(draft(v.status)),
+                        _html_s(site.restated_html(v)) if site.restated_condition(v) else None,
+                        str(v_sl) if v_sl is not None else None,
+                        views._proof_references(site, v, root),
+                    ))
+                value_groups.append((_html_s(heading), v_items))
+
+        members_meta: list[tuple[Any, ...]] = []
+        siblings = len(ms) > 1
+        for sid in ms:
+            sp = c.spaces[sid]
+            sc = views._SpaceCells(site, sid, root)
+            a_prefix = sc.a
+            sp_title = site.plain("space", sid)
+            sp_name = _html_s(name("space", sid))
+            sp_aliases = [_html_s(inline(x, sid)) for x in site.shown_aliases(sp.name, sp.aliases)] if sp.aliases else []
+            sp_constr = (
+                _html_s(site.construction_html(sp.operator, sp.args, root, initial=True))
+                if sp.operator
+                else None
+            )
+            sp_reqs = list(site.space_requirements(sid))
+            sp_sl = views._see_lean(site, "space", sid, root)
+            sp_see_lean = str(sp_sl) if sp_sl is not None else None
+
+            card_tuple: tuple[bool, list[int], str | None] | None = None
+            if ct is not None:
+                raw = ct.unfloored.get(sid)
+                t1 = (sid, "t1") in ct.used
+                has_raw = raw is not None
+                raw_vals = raw.values if has_raw else None
+                rids: list[int] = []
+                for k, value in ct.profiles[sid].values.items():
+                    ckey = (
+                        a_prefix,
+                        k,
+                        value,
+                        has_raw,
+                        raw_vals[k] if has_raw else None,
+                        (sid, k) in ct.ch,
+                        (sid, k) in ct.witness,
+                        bool(value.domain) and t1,
+                    )
+                    idx = cardinal_row_map.get(ckey)
+                    if idx is None:
+                        idx = len(cardinal_rows)
+                        cardinal_row_map[ckey] = idx
+                        if views.CARDINAL_ROWS:
+                            cardinal_rows.append(views._cardinal_row(site, sid, a_prefix, k, value, raw, root))
+                        else:
+                            if card_macros is None:
+                                card_macros = views.macros(site, "_cardinal_macros.html", root)
+                            cardinal_rows.append(str(card_macros.value_row(sid, a_prefix, k, value, raw)))
+                    rids.append(idx)
+                if views.CARDINAL_ROWS and not (
+                    ct.relative[sid] or sid in ct.finite or sid in views._CARDINAL_TAILS or ct.questions.get(sid)
+                ):
+                    tail_opt: str | None = None
+                else:
+                    if card_macros is None:
+                        card_macros = views.macros(site, "_cardinal_macros.html", root)
+                    tail_opt = str(card_macros.values_tail(sid, True, a_prefix, raw))
+                card_tuple = (has_raw, rids, tail_opt)
+
+            chars_html = [
+                f'{sentence} ({link("theorem", tid, root, text="theorem")}'
+                + (f'; {site.see_lean("theorem", tid, root)}' if site.lean_href("theorem", tid, root) else "")
+                + ")"
+                for tid, sentence in site.characterisations_of(sid, root)
+            ]
+
+            sp_res_meta: list[tuple[Any, ...]] = []
+            for r in sp.results.values():
+                r_sl = views._see_lean(site, "result", r.key, root)
+                cits = site.citations("result", r.key)
+                if cits:
+                    if general is None:
+                        general = views.macros(site, "_macros.html", root)
+                    r_used = str(general.used_in(cits, sid))
+                else:
+                    r_used = ""
+                sp_res_meta.append((
+                    a_prefix + site.result_anchor(r.id),
+                    _html_s(site.result_name(r)),
+                    str(draft(r.status)),
+                    list(r.axioms),
+                    str(r_sl) if r_sl is not None else None,
+                    r_used,
+                    views._proof_references(site, r, root),
+                ))
+
+            # Own proof sections for member space
+            hows_map: dict[str, str] = {}
+            vrefs_map: dict[str, str] = {}
+            for _place, p in cells.own_sections(sid, list(sp.values)):
+                v = sp.values.get(p)
+                how = sc._how(site.cell[(sid, p)], v)
+                if how is not None:
+                    hows_map[p] = how
+                if v is not None:
+                    vrefs_map[p] = views._proof_references(site, v, root)
+
+            uses_d = site.space_uses(sid)
+            if uses_d["slices"] or uses_d["built"] or uses_d["examples"]:
+                u_slices = [slice_links[s] for s in uses_d["slices"]]
+                u_built = [space_links[b] for b in uses_d["built"]]
+                u_examples: list[tuple[str, int, str, str, list[int]]] = []
+                for x, os_list in uses_d["examples"]:
+                    if ex_holder is not None:
+                        places = ex_places.get(x)
+                        if places is None:
+                            places = ex_places[x] = {o.rv.row: i for i, o in enumerate(site.studies[x].occurring)}
+                        ex_ids = [places[o.rv.row] for o in os_list]
+                    else:
+                        ex_ids = []
+                    u_examples.append((
+                        _html_s(site.combine_words(x)["part"]),
+                        len(os_list),
+                        slice_links[x],
+                        x,
+                        ex_ids,
+                    ))
+                uses_tuple: tuple[list[str], list[str], list[tuple[str, int, str, str, list[int]]]] | None = (
+                    u_slices,
+                    u_built,
+                    u_examples,
+                )
+            else:
+                uses_tuple = None
+
+            if similar_map is not None:
+                sim_list = similar_map.get(sid, ())
+            else:
+                sim_list = site.similar_spaces(sid)
+            similar_html = [
+                f"{space_links[other]}: {site.difference_html(diff, root)}"
+                for other, diff in sim_list
+            ]
+            sp_refs_html = [str(site.reference_html(r, root)) for r in site.references(sp)]
+            has_facts = bool(site.listed_facts[sid])
+
+            sp_meta = (
+                sp_title,
+                sp_name,
+                sp_aliases,
+                sp_constr,
+                sp_reqs,
+                sp_see_lean,
+                card_tuple,
+                chars_html,
+                sp_res_meta,
+                hows_map or None,
+                vrefs_map or None,
+                uses_tuple,
+                similar_html,
+                sp_refs_html,
+                has_facts,
+            )
+            members_meta.append((
+                sp,
+                site.anchor(sid),
+                a_prefix,
+                _html_s(site.hypothesis_html(sid, root)),
+                bool(site.witness_only_count(sid)),
+                _html_s(inline(sp.example, sid)) if sp.example else None,
+                [(_html_s(site.space_subject_link(o, root)), _html_s(pred)) for o, pred in site.member_contrast(sid, root)],
+                siblings,
+                sp_meta,
+            ))
+
+        fam_refs_html = [str(site.reference_html(r, root)) for r in site.references(fam)]
+        family_meta.append((
+            title_text,
+            name_html,
+            aliases_html,
+            parameters_html,
+            see_lean_html,
+            res_meta,
+            witness_only,
+            columns,
+            rows_html,
+            value_count,
+            value_groups,
+            members_meta,
+            fam_refs_html,
+        ))
+
+    head_obj = {
+        "site": _jsonable({"config": {"title": cfg.title}, "drafts": bool(site.drafts),
+                           "nav_groups": site.nav_groups}),
+        "mathjax": {"config_script": mathjax_config(vendored), "src": src, "vendored": vendored,
+                    "sri": f' integrity="{integrity}" crossorigin="anonymous"' if integrity else ""},
+        "legend_one_html": legend_one_html,
+        "legend_many_html": legend_many_html,
+        "default_cardinal_tail": default_cardinal_tail,
+        "axioms": axioms_map,
+        "content_url": content_url,
+        "valid_tex": list(_VALID_TEX),
+    }
+    dumped = _query.json_dumps(head_obj, sort_keys=False, ensure_ascii=False, compact=True) if hasattr(_query, "json_dumps") else None
+    head = dumped if dumped is not None else json.dumps(head_obj)
+
+    return _query.FamilyPages(
+        head,
+        fam_objs,
+        family_meta,
+        cardinal_rows,
+        str(site.full.root),
+        cells,
+        examples,
+    )
+
+
 def start_native_pages(site: Site, out: Path, resources: bool, *,
                        include_lean: bool, include_catalogue: bool,
                        include_theorems: bool = False,
                        include_spaces: bool = False,
-                       include_properties: bool = False) -> Callable[[], tuple[dict[str, PageScan | None], list[tuple[str, str]]]]:
+                       include_properties: bool = False,
+                       include_families: bool = False) -> Callable[[], tuple[dict[str, PageScan | None], list[tuple[str, str]]]]:
     """Start rendering, writing (below ``out``) and scanning native Rust page groups (Lean module
     pages, open-problem catalogue pages, and/or theorem pages) in background threads.
 
@@ -1156,11 +1517,17 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
             sp_obj = space_pages(site)
         sp_wait = [cat_thread] if (paired_pools and cat_thread is not None) else []
         sp_thread = launch("space-pages", sp_obj, sp_wait, has_excluded=True, max_threads=per_pool)
+    prop_thread: threading.Thread | None = None
     if include_properties:
         with HOST_LOCK:
             prop_obj = property_pages(site)
         prop_wait = [sp_thread] if (paired_pools and sp_thread is not None) else ([cat_thread] if (paired_pools and cat_thread is not None) else [])
-        launch("property-pages", prop_obj, prop_wait, has_excluded=True, max_threads=per_pool)
+        prop_thread = launch("property-pages", prop_obj, prop_wait, has_excluded=True, max_threads=per_pool)
+    if include_families:
+        with HOST_LOCK:
+            fam_obj = family_pages(site)
+        fam_wait = [prop_thread] if (paired_pools and prop_thread is not None) else ([sp_thread] if (paired_pools and sp_thread is not None) else [])
+        launch("family-pages", fam_obj, fam_wait, has_excluded=True, max_threads=per_pool)
 
     def finish() -> tuple[dict[str, PageScan | None], list[tuple[str, str]]]:
         for t in threads:

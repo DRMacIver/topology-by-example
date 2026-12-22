@@ -898,6 +898,7 @@ def _python_mod_resolver(decl_to_mods: Any, space_ext: Any):
     extra_memo: dict[tuple[str, tuple[str, ...]], list[str]] = {}
     tbe_findall = _TBE_REF_RE.findall
     dotted_findall = _DOTTED_REF_RE.findall
+    single_dotted_fullmatch = _DOTTED_REF_RE.fullmatch
 
     def resolve(text: str, extra: tuple[str, ...] = ()) -> list[str]:
         if not extra:
@@ -911,18 +912,22 @@ def _python_mod_resolver(decl_to_mods: Any, space_ext: Any):
                 return hit
         selected: set[str] = {m for m in extra if m}
         if text:
-            if "TopologyByExample." in text:
-                for ref in tbe_findall(text):
-                    parts = ref.split(".")
-                    for k in range(len(parts), 1, -1):
-                        pref = ".".join(parts[:k])
-                        if pref in decl_to_mods:
-                            selected.update(decl_to_mods[pref])
-                            break
-            if "." in text:
-                for ref in dotted_findall(text):
-                    if ref in decl_to_mods:
-                        selected.update(decl_to_mods[ref])
+            direct = decl_to_mods.get(text)
+            if direct is not None and single_dotted_fullmatch(text) is not None:
+                selected.update(direct)
+            else:
+                if "TopologyByExample." in text:
+                    for ref in tbe_findall(text):
+                        parts = ref.split(".")
+                        for k in range(len(parts), 1, -1):
+                            pref = ".".join(parts[:k])
+                            if pref in decl_to_mods:
+                                selected.update(decl_to_mods[pref])
+                                break
+                if "." in text:
+                    for ref in dotted_findall(text):
+                        if ref in decl_to_mods:
+                            selected.update(decl_to_mods[ref])
         for mod in list(selected):
             if mod in space_ext:
                 selected.update(space_ext[mod])

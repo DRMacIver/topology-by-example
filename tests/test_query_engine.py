@@ -484,6 +484,20 @@ def test_real_content_kb_queries(real_kb_engine: QueryEngine) -> None:
         ("diamond -> exists(x, compact(x) & t2(x) & ~finite(x) & ~has-nontrivial-convergent-sequence(x) & ~contains-beta-nat(x))", {}),
         ("homogeneous(vietoris(double-arrow))", {}),
         ("lindelof(ck(real-line))", {}),
+        ("exists(x, compact(x) & metrizable(x) & forall(y, (tychonoff-space(y) & second-countable(y)) -> embeds(y, x)))", {}),
+        ("exists(x, compact(x) & t2(x) & zero-dimensional(x) & forall(y, (zero-dimensional(y) & t0(y) & weight(y) <= c) -> embeds(y, x)))", {}),
+        ("exists(x, polish(x) & forall(y, (polish(y) & ~empty-space-property(y)) -> surjects(x, y)))", {}),
+        ("exists(x, weight(x) <= aleph_0 & forall(y, (t0(y) & weight(y) <= aleph_1) -> embeds(y, x)))", {}),
+        ("exists(x, compact(x) & t0(x) & weight(x) <= 2^aleph_0 & forall(y, (t0(y) and weight(y) < 2^aleph_0) -> y is a subspace of x))", {}),
+        ("exists(x, second-countable(x) and forall(y, (t0(y) and weight(y) <= 2^aleph_0) -> y is a subspace of x))", {}),
+        ("exists(x, weight(x) < c & forall(y, (t0(y) & weight(y) <= c) -> embeds(y, x)))", {}),
+        ("exists(x, compact(x) & t2(x) & forall(y, (compact(y) & t2(y) & separable(y) & ~empty-space-property(y)) -> surjects(x, y)))", {}),
+        ("exists(x, forall(y, (t0(y) and weight(y) < 2^aleph_0) -> y is a subspace of x))", {}),
+        ("forall(k : card, ~exists(x, weight(x) < k & forall(y, (t0(y) & weight(y) <= k) -> embeds(y, x))))", {}),
+        ("forall(k : card, exists(x, compact(x) & t2(x) & forall(y, (tychonoff-space(y) & weight(y) <= k) -> embeds(y, x))))", {}),
+        ("forall(k : card, exists(x, forall(y, (|y| <= k & ~empty-space-property(y)) -> surjects(x, y))))", {}),
+        ("|omega_1| < |I|", {}),
+        ("forall(x, exists(y, embeds(closed, x, y) & |y| > |x|))", {}),
     ]
     _prefetched = _run_queries_parallel(_base_engine, _heavy_specs)
 
@@ -1324,6 +1338,7 @@ def test_real_kb_bugfix_regressions(real_kb_engine: QueryEngine) -> None:
         *((f"forall(f : family, forall(x in f, {prop}(x)) -> {prop}(prod(f)))", {"sweep_axioms": False})
           for prop in ("normal", "paracompact", "lindelof", "metrizable", "locally-compact")),
         ("forall(x, exists(y, lindelof(y) & surjects(y, x)))", {"sweep_axioms": False}),
+        ("forall(x, compact(x) & t2(x) & ~empty(x) & density(x) <= 2^c -> exists(y, compact(y) & extremally-disconnected(y) & surjects(y, x)))", {"sweep_axioms": False}),
     ]
     _prefetched = _run_queries_parallel(_base_engine, _batch_specs)
 
