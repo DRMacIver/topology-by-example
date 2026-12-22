@@ -18,6 +18,7 @@ from topology_by_example.profile_dag import (
     OperatorEngine, TheoryCNF, extract_theory_cnf, precompute_space_rows,
 )
 
+import chains
 import finite
 
 HERE = Path(__file__).resolve().parent
@@ -122,12 +123,12 @@ def finite_facts(th, table=None, *, refine=False, proofs=False):
         ext = finite.extensions(words)
         if proofs:
             finite.check(ext)
-        for (v, cut, stab), (rule, w) in ext.items():
-            assert w in words
+        for (v, cut, stab), (rule, inputs) in ext.items():
+            assert all(w in words for w in inputs)
             signs = {th.lit("has-cut-point", cut), th.lit("nontrivial-point-stabilizers", stab)}
             matches = [m for m in words[v] if signs <= m]
-            assert matches, (rule, w, v, cut, stab)
-            label = f"{rule}({w},{v},{int(cut)},{int(stab)})"
+            assert matches, (rule, inputs, v, cut, stab)
+            label = f"{rule}({','.join(map(str, inputs))},{v},{int(cut)},{int(stab)})"
             facts[label] = frozenset.intersection(*matches)
     return facts
 
@@ -239,12 +240,32 @@ def cases(c, th, facts, full):
     return conditional
 
 
+def chain_results(th, path):
+    """Classify every surviving hereditarily connected profile, including cardinal gaps."""
+    chains.validate_pages(HERE.parents[1] / "content/theorems")
+    evidence = chains.classify_bits(th)
+    assert len(evidence) == th.count_zfc(ambient=list(chains.AMBIENT))[0]
+    result = {}
+    if path:
+        path.write_text("".join(json.dumps({"key": f"{k:078x}", **v}, sort_keys=True) + "\n"
+                                for k, v in sorted(evidence.items())))
+    for k, e in evidence.items():
+        assert e["kind"] != "excluded"
+        guard = chains.AXIOM_LITERALS.get(e["condition"], e["condition"])
+        a = e["shape"] or {}
+        params = [e["kind"], e["choice"], a.get("level_count", "-"), a.get("tail", "-"),
+                  e["default"] or "-", *e["sizes"]]
+        result[k] = guard, "chain(" + ",".join(map(str, params)) + ")"
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--table", type=Path, help="JSONL from export_finite_t0_catalogue --profiles")
     parser.add_argument("--at-start", action="store_true", help=f"check both inclusions at {START}")
     parser.add_argument("--proofs", action="store_true", help="recheck the finite refinements in Lean")
     parser.add_argument("--export", type=Path, help="write all complete witnesses by hexadecimal key")
+    parser.add_argument("--chains", type=Path, help="write detailed ordinal witnesses as JSONL")
     args = parser.parse_args()
     c = load_content()
     assert not c.problems, c.problems[:5]
@@ -269,15 +290,22 @@ def main():
     facts.update(compose(c, th, facts))
     rows = full_rows(th, facts)
     conditional = cases(c, th, facts, rows)
-    print(f"{len(rows):,} distinct complete unconditional witnesses after compositions")
-    print(f"{len(conditional):,} witnessed on one side of CH and excluded on the other")
-    print(f"{remaining - len(rows) - len(conditional):,} further candidates")
+    decisions = {packed(k): ("zfc", v) for k, v in rows.items()}
+    for row, v in conditional.items():
+        (entry,) = v.items()
+        decisions[packed(row)] = entry
+    assert len(decisions) == len(rows) + len(conditional)
+    chain = chain_results(th, args.chains)
+    print(f"{len(chain):,} hereditarily connected cases", dict(Counter(g for g, _ in chain.values())))
+    for k, (guard, witness) in chain.items():
+        assert k not in decisions or decisions[k][0] == guard, (guard, witness, decisions.get(k))
+        decisions[k] = guard, witness
+    totals = Counter(g for g, _ in decisions.values())
+    print(f"{totals.pop('zfc'):,} distinct complete unconditional witnesses after compositions")
+    print(f"{sum(totals.values()):,} exact conditional decisions", dict(totals))
+    print(f"{remaining - len(decisions):,} further candidates")
     if args.export:
-        lines = [(packed(k), "zfc", recipe) for k, recipe in rows.items()]
-        lines += [(packed(k), guard, witness) for k, entry in conditional.items()
-                  for guard, witness in entry.items()]
-        assert len(set(k for k, _, _ in lines)) == len(lines)
-        args.export.write_text("".join(f"{k:078x} {guard} {w}\n" for k, guard, w in sorted(lines)))
+        args.export.write_text("".join(f"{k:078x} {g} {w}\n" for k, (g, w) in sorted(decisions.items())))
 
 
 if __name__ == "__main__":

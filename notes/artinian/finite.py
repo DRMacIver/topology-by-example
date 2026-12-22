@@ -1,10 +1,13 @@
 """Finite T₀ witness refinements. Each proposed refinement has a Lean goal."""
 
+from itertools import product
+
 from topology_by_example import catalogue
 from topology_by_example.finite_profiles import COORDINATES
 
 NS = "TopologyByExample.FinitePoset."
-MODULES = ["TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitExtensions"]
+MODULES = ["TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnit" + suffix
+           for suffix in ("Doubles", "Pairs", "Sum")]
 
 
 def bit(word, name):
@@ -15,24 +18,71 @@ def mask(*names):
     return sum(1 << COORDINATES.index(name) for name in names)
 
 
+RIGID = mask("rigid")
+ABELIAN = mask("abelian-homeomorphism-group")
+SEMI = mask("semiregular")
+HFPP = mask("homeomorphism-fixed-point-property")
+EULER = mask("euler-characteristic-zero")
+
+# Coordinate formulas in Compact.double, Compact.pair and Extended.controlWord.
+COMMON = mask(*COORDINATES[8:13], *COORDINATES[23:27], *COORDINATES[29:31])
+EITHER = mask("homeomorphism-fixed-point-property", "h-space")
+KEEP = mask("dim-at-most-one", "connected", *COORDINATES[19:])
+
+
+def decorate(w, rigid, abelian, semi, hfpp):
+    return (w & (KEEP ^ HFPP) | RIGID * rigid | ABELIAN * abelian | SEMI * semi | HFPP * hfpp)
+
+
 def extensions(words):
-    """Map (profile, cut point, stabilizers) to (theorem, certified input word)."""
-    extensions = {}
-    keep = mask("dim-at-most-one", "connected", *COORDINATES[19:])
-    single = keep | mask("rigid", "abelian-homeomorphism-group")
+    """Map (profile, cut point, stabilizers) to (theorem, certified input words)."""
+    results = {}
+
+    def offer(rule, inputs, output, cut, stabilizers):
+        assert output in words, (rule, inputs, output)
+        results.setdefault((output, cut, stabilizers), (rule, inputs))
+
+    rigid = []
     for w in sorted(words):
+        connected = bit(w, "connected")
+        fixed = bool(w & HFPP)
+        if not bit(w, "discrete"):
+            double = (w & (COMMON | mask("h-space") | EULER)) | ABELIAN * bool(w & RIGID)
+            offer("doubleWord", (w,), double, False, not (w & RIGID and connected))
         if bit(w, "normal") or bit(w, "extremally-disconnected"):
             continue
-        connected = bit(w, "connected")
-        twins = (w & keep) | mask("semiregular")
-        if bit(w, "rigid"):
-            twins |= mask("abelian-homeomorphism-group")
-            extensions.setdefault((w & single, connected, False), ("singleRigidWord", w))
+        if w & RIGID:
+            rigid.append(w)
+            assert fixed and w & ABELIAN
+            offer("singleRigidWord", (w,), w & (KEEP | RIGID | ABELIAN), connected, False)
             if not connected:
-                extensions.setdefault((w, False, False), ("rigidDisconnectedWord", w))
-        for v in [twins, twins & single]:
-            extensions.setdefault((v, connected, True), ("twinsWord", w))
-    return extensions
+                offer("rigidDisconnectedWord", (w,), w, False, False)
+        for semi in (False, True):
+            twins = decorate(w, False, bool(w & RIGID), semi, fixed)
+            offer("twinsWord", (w,), twins, connected, True)
+        if not connected:
+            continue
+        for cut, semi in product((False, True), repeat=2):
+            # Vary the stabilizer without changing the prescribed algebraic invariants.
+            augmented = decorate(w, False, bool(w & ABELIAN), semi, fixed)
+            offer("forceStabilizersWord", (w,), augmented, cut, True)
+            if w & RIGID:
+                for g, a in ((False, False), (False, True), (True, True)):
+                    marked = decorate(w, g, a, semi, True)
+                    offer("controlRigidWord", (w,), marked, cut, False)
+
+    # One summand has Euler characteristic zero, so the sign for the sum
+    # equals the conjunction. The first summand can be marked independently.
+    for w, u in product(rigid, repeat=2):
+        if not bit(w, "connected") or not ((w | u) & EULER):
+            continue
+        for a, semi in product((False, True), repeat=2):
+            if semi and not u & SEMI:
+                continue
+            left = decorate(w, False, a, semi, True)
+            output = ((COMMON | RIGID | ABELIAN | EULER) & left & u) | (EITHER & (left | u))
+            offer("sumRigidWord", (w, u), output, False, False)
+    return results
 
 
 def apply(fn, *args):
@@ -42,16 +92,18 @@ def apply(fn, *args):
 
 
 def check(extended):
-    """Check the exact output signs of each construction, given its 32-bit input."""
+    """Check exact output signs with the actual input membership hypotheses."""
     def row(w):
         return apply(NS + "wordRow32", str(w))
 
     checks = []
-    for (v, cut, stab), (rule, w) in extended.items():
-        source = ["mem", row(w), NS + "realisedRows"]
+    for (v, cut, stab), (rule, inputs) in extended.items():
+        hypotheses = [["hyp", f"h{i}", ["mem", row(w), NS + "realisedRows"]]
+                      for i, w in enumerate(inputs)]
+        arguments = " ".join(h[1] for h in hypotheses)
         target = apply(NS + "Extended.Realises", row(v), str(cut).lower(), str(stab).lower())
         checks.append(catalogue.claim(
-            f"artinian/{v}/{int(cut)}/{int(stab)}", [["hyp", "h", source]], target,
-            "by apply " + NS + "Extended." + rule + " h; decide +kernel",
+            f"artinian/{v}/{int(cut)}/{int(stab)}", hypotheses, target,
+            f"by apply {NS}Extended.{rule} {arguments}; decide +kernel",
         ))
     catalogue.run_checks(checks, MODULES)

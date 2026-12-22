@@ -10,7 +10,8 @@ requires a witness.
 From a built checkout run
 
 ```sh
-uv run python notes/artinian/replay.py --proofs --export work/artinian-witnesses.txt
+uv run python notes/artinian/replay.py --proofs --export work/artinian-witnesses.txt \
+    --chains work/artinian-chains.jsonl
 ```
 
 The optional argument `--table PATH` compares every finite word with
@@ -21,9 +22,10 @@ value of the $i$th property in lexicographic order of identifiers. The
 second field gives the hypothesis, with `zfc` for no hypothesis. The
 third gives the witness. In a construction, a name of the form
 `finite-w` means the model for the unsigned decimal word $w$ in the
-finite catalogue. A refinement `rule(w,v,c,s)` gives the input word,
-output word and the bits for existence of a cut point and for all
-point stabilizers being nontrivial.
+finite catalogue. The final three arguments of a refinement are
+the output word and the bits for existence of a cut point and for
+all point stabilizers being nontrivial. The preceding arguments are
+one or two input words.
 
 See [the verification guide](../../docs/verification.md) for the
 checks of the input laws and individual spaces. The replay uses the
@@ -94,14 +96,60 @@ Only signs common to every completion may be used on an arbitrary
 representative of a given word. Even an incomplete profile therefore
 gives a legitimate input to a construction.
 
-[The finite refinements](finite.py) propose new words from attached
-leaves. Their exact conclusions are checked by the fixed catalogue
-verifier against the
-[construction theorems](../../lean/TopologyByExample/Slices/FiniteT0/ArtinianFiniteUnitExtensions.lean).
-Each check has the realisation of the particular input word as its
-hypothesis. That word must occur in the verified finite table. The
+[The finite refinements](finite.py) propose words from attached
+leaves, doubles, marked products and sums. Their exact conclusions
+are checked by the fixed catalogue verifier against the
+[construction theorems](../../lean/TopologyByExample/Slices/FiniteT0/).
+Each check has the realisation of its particular input words as its
+hypotheses. Each word must occur in the verified finite table. The
 same intersection of all completions is then taken with the two new
 signs prescribed.
+
+## Hereditarily connected spaces
+
+[The chain calculation](chains.py) gives an existence criterion for
+each of the 876 remaining profiles in this class. It checks the list
+by blocking every entry and asking for a further model, validates
+the links to the construction theorems and verifies that each set of
+proved signs determines exactly one complete assignment. The optional
+`--chains` output gives the parameters, signs and references for each
+assignment. The check of the signs against the mathematical criteria
+is a separate step from the Boolean computation.
+
+Write $k$ for the size of the space, $c$ for the continuum and
+$P=2^c$. A chain certificate gives the construction, the choice
+of $k$, the number $\lambda$ of levels in the infinite case, a
+tail, a default fibre size and the exceptional sizes. For a finite
+chain the list gives all the fibre sizes in order. For a T₀ space
+all fibres are singletons. In the infinite case start with the
+initial ordinal of size $\lambda$. The tail is either empty
+(`initial`) or an ordinal sum with $1$, $\omega$ or $\omega_1$.
+For the latter three choices the cofinality is respectively one,
+countable infinite or $\aleph_1$. Prescribe the fibres at levels
+$0,1,2$ and the last level if present. The remaining fibres have
+the indicated constant size or, for `growing`, every finite size
+at least two occurs off the prescribed levels. The
+[realisation theorem](../../content/theorems/ordinal-indiscrete-fibres-prescribed-sizes.md)
+computes the actions, paths, sizes and covering properties. In the
+infinite case the index set and every fibre have size at most $k$,
+and one of them has size $k$.
+
+The 303 unconditional examples and 573 equivalences with cardinal
+conditions are counted separately. The continuum hypothesis and
+its negation account for 104 and 178 of the latter. Ordinary gaps
+between $\aleph_1$ and $c$ require $\aleph_2<c$ (74 examples).
+Between $c$ and $P$ the test `gap_c_power` means $c^+<P$ (107).
+In each case a successor cardinal suffices. The two exceptional
+[Toronto cases](../../content/theorems/toronto-artinian-chain-intervals.md)
+require a cardinal of countable cofinality. Their conditions are
+$\aleph_\omega\le c$ and, writing $c=\aleph_i$,
+$\aleph_{i+\omega}<P$ (`singular_gap_c_power`). The remaining
+108 examples require and suffice for the existence of a measurable
+cardinal. [Above the power of the continuum](../../content/theorems/toronto-artinian-chain-above-power.md)
+start at $P$ or at a measurable cardinal $\delta$ as appropriate.
+Take the successor for uncountable cofinality, or the supremum
+of the finite successors for countable cofinality.
+These equivalences make no assertion of consistency.
 
 ## Constructions and hypotheses
 

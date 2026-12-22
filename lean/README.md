@@ -134,6 +134,11 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   and `ArtinianTorsion` use this cover to study fundamental groups.
   `ArtinianDimensionEuler` computes the first Betti number in the aspherical case
   with vanishing Euler characteristic.
+  `ArtinianModel`, `ArtinianModelShrink` and `ArtinianModelTests` construct a finite
+  T₀ retract detected by compact Hausdorff domains. `ArtinianModelHomology` and
+  `ArtinianModelPi` compare homology and homotopy groups. `ArtinianAlgebra`,
+  `ArtinianAlgebraRetraction` and `ArtinianAlgebraFixed` apply the comparisons to
+  covering dimension, H-spaces and fixed points.
   `ArtinianOrdinalModels` constructs lower set topologies of prescribed size.
   `ArtinianOrdinalFibres`, `ArtinianOrdinalFibresPoints` and `ArtinianOrdinalFibresSize`
   describe the hereditarily connected case by ordinals with indiscrete fibres.
@@ -144,12 +149,21 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   compares spaces with homeomorphic Kolmogorov quotients, and `IndiscretePowerBounds`
   treats cardinal bounds for products, sums and replacements of a point.
   `ArtinianOrdinalFibresExceptions` and `ArtinianOrdinalFibresFinite` give
-  explicit size patterns. `ArtinianDimensionRational` and `ArtinianUnitEuler`
+  explicit size patterns. `ArtinianOrdinalFibresCardinals` treats Toronto spaces
+  in cardinal intervals. `ArtinianOrdinalFibresStabilizers` and `ArtinianStabilizers`
+  study the effect of exceptional indistinguishability classes on separation and
+  dimension. `ArtinianDimensionRational` and `ArtinianUnitEuler`
   study rational acyclicity and the Euler characteristic. `ArtinianUnitFixed`
   constructs finite retracts in the compact coherent T₀ case.
   `Spaces/SingleBeat` gives an eight-point contractible space where one point
   cannot be fixed during a contraction. `Slices/FiniteT0/ArtinianFiniteUnitExtensions`
   refines the finite classification by cut points and actions of point stabilizers.
+  In the same directory `ArtinianFiniteUnitDoubles`, `ArtinianFiniteUnitColumns`,
+  `ArtinianFiniteUnitProducts` and `ArtinianFiniteUnitMarkers` extend the examples
+  using doubles and products with finite orders.
+  `ArtinianFiniteUnitCycle`, `ArtinianFiniteUnitLeaves`, `ArtinianFiniteUnitControl`,
+  `ArtinianFiniteUnitPairs` and `ArtinianFiniteUnitSum` vary these actions on
+  connected and disconnected spaces.
   `ArtinianContractions` and `ArtinianLongChains` give criteria for pointed contractions.
   `ArtinianFiniteUnit` proves the existence of homotopy units for contractible
   spaces with finitely many opens. `ArtinianFiniteUnitBeat` characterises pointed

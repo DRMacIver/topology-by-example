@@ -6,15 +6,14 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.IndiscreteBlowUps
-public import TopologyByExample.Theorems.BelowMeasurable
+public import TopologyByExample.Theorems.CardinalBoundTransfers
 
 /-!
 # Cardinal bounds for indiscrete replacements
 
-For a countably complete ultrafilter on a product of two sets below every
-measurable cardinal, there is a large fibre of each projection. Their
-intersection is a singleton. This also treats sums, and one more power
-set above the power set of the continuum.
+Taking one further power set above the power set of the reals
+still gives a set below every measurable cardinal. Apply this bound
+to products and replacements of a point.
 
 This file was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.
@@ -22,47 +21,11 @@ of David R. MacIver.
 
 public section
 
-open Cardinal Filter Set
+open Cardinal
 
 namespace TopologyByExample
 
 namespace BelowMeasurable
-
-variable {X Y : Type*}
-
-/-- A product of two sets below every measurable cardinal is still small. -/
-theorem prod (h : BelowMeasurable X) (k : BelowMeasurable Y) : BelowMeasurable (X × Y) := by
-  constructor
-  intro u hu
-  obtain ⟨x, hx⟩ := fiber u hu h Prod.fst
-  obtain ⟨y, hy⟩ := fiber u hu k Prod.snd
-  exact ⟨(x, y), mem_of_superset (inter_mem hx hy) fun _ hz ↦ Prod.ext hz.1 hz.2⟩
-
-/-- A disjoint sum of two sets below every measurable cardinal is still small. -/
-theorem sum (h : BelowMeasurable X) (k : BelowMeasurable Y) : BelowMeasurable (X ⊕ Y) := by
-  cases isEmpty_or_nonempty X with
-  | inl hx =>
-    refine of_injective (f := Sum.elim (fun x ↦ isEmptyElim x) id) ?_ k
-    rintro (a | a) (b | b) he
-    · exact isEmptyElim a
-    · exact isEmptyElim a
-    · exact isEmptyElim b
-    · exact congrArg Sum.inr he
-  | inr hx =>
-    obtain ⟨x⟩ := hx
-    cases isEmpty_or_nonempty Y with
-    | inl hy =>
-      refine of_injective (f := Sum.elim id (fun y ↦ isEmptyElim y)) ?_ h
-      rintro (a | a) (b | b) he
-      · exact congrArg Sum.inl he
-      · exact isEmptyElim b
-      · exact isEmptyElim a
-      · exact isEmptyElim a
-    | inr hy =>
-      obtain ⟨y⟩ := hy
-      let f : X ⊕ Y → Bool × X × Y := Sum.elim (fun a ↦ (false, a, y)) (fun b ↦ (true, x, b))
-      refine of_injective (f := f) ?_ (prod of_countable (prod h k))
-      rintro (a | a) (b | b) <;> simp [f]
 
 universe u
 
