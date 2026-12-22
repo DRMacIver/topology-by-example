@@ -55,7 +55,7 @@ def StepOn (D : Params M) (V : Set ZFSet.{u}) [TransitiveModel V] (T Y S a n l S
 /-- The two descriptions of steps agree. -/
 theorem stepOn_iff (hv : D.Valid V) (hMV : M ⊆ V) (hS : D.IsTree S) :
     D.StepOn V T Y S a (zfNat n) (zfNat l) S' ↔ S' ∈ V ∧ D.Step T Y S a n l S' := by
-  have hsub {t : ZFSet.{u}} (hS' : S' ⊆ S) (ht : t ∈ S') : lab S' t ⊆ zfNat (Num.N (lh t)) :=
+  have hsub {t : ZFSet.{u}} (hS' : S' ⊆ S) (ht : t ∈ S') : lab S' t ⊆ zfNat (D.N (lh t)) :=
     fun d hd ↦ by
       obtain ⟨k, rfl⟩ := mem_omega_iff.mp (ZFSet.mem_sep.mp hd).1
       exact zfNat_mem_iff.mpr (lt_of_lab (fun _ h ↦ hS.sub (hS' h)) ht hd)
@@ -120,7 +120,7 @@ theorem IsCond.exists_step (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆ V
   obtain ⟨q, hqV, hq, hqp, hql, h⟩ := hp.exists_thin (l := l) (n₀ := n) (𝓗 := fun _ _ ↦ True)
     hv hMV hT hY hpV haV ha haf hd (fun t ht hl' ↦ hk t ht (by omega))
     (fun t _ _ _ O _ _ hne ↦ ⟨O, fun _ h ↦ h, hne, trivial⟩) fun t _ _ _ m _ O _ _ hb ↦
-      ⟨O, fun _ h ↦ h, hb.mono (by have := Num.add_two_le_C (lh t); omega) (by omega), trivial⟩
+      ⟨O, fun _ h ↦ h, hb.mono (by omega), trivial⟩
   exact ⟨q, hqV, hq, hqp, hql, fun t ht hl' hjT ↦ ((h t ht hl').2 hjT).1,
     fun t ht hl' hjT ↦ ((h t ht hl').2 hjT).2⟩
 
@@ -182,7 +182,7 @@ theorem isCond_of_steps {𝒯 : ℕ → ZFSet.{u}} {ℓ : ℕ → ℕ} {b : ℕ 
   · refine ⟨ℓ (n + 1), fun t ht hl hjT ↦ ?_⟩
     obtain ⟨k, hk, hl1, hl2⟩ := hblock hl
     rw [hlab ht hl2]
-    exact ((hs k).big t (hqT _ ht) hl1 hjT).mono (by have := Num.add_two_le_C (lh t); omega) hk
+    exact ((hs k).big t (hqT _ ht) hl1 hjT).mono hk
   · have hfin : ∃ i, ∀ n ≥ i, ∀ t ∈ 𝒯 (n + 1), ℓ (n + 1) ≤ lh t → zfNat (lh t) ∈ T →
         ∃ d ∈ nums (lab (𝒯 (n + 1)) t), D.Right Y α (lh t) d := by
       by_cases hαδ : α ∈ δ

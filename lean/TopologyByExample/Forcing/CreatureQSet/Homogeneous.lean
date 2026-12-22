@@ -164,13 +164,13 @@ theorem IsTree.exists_homogeneous (hp : D.IsTree p) {b : ℕ → ℕ} {β β' : 
         (hO' hsp (by omega) fun s' hs' h ↦ hf s' hs' fun _ hx ↦ h (hts hx))
 
 /-- In a block of levels there is a homogeneous assignment, for each set `c` of indices. -/
-private theorem IsCond.exists_block_assignment (hp : D.IsCond T Y p) (hMV : M ⊆ V) (hY : Y ∈ V)
-    (hpV : p ∈ V) {b : ℕ → ℕ} {β₀ β β' : ℕ} {c : ZFSet.{u}}
+private theorem IsCond.exists_block_assignment (hp : D.IsCond T Y p) (hpV : p ∈ V)
+    {b : ℕ → ℕ} {β₀ β β' : ℕ} {c : ZFSet.{u}}
     (hU : ∀ v i x, ZFSet.pair v (ZFSet.pair (zfNat i) x) ∈ U → x ∈ slice F i)
     (hF : ∀ i, (slice F i).encard ≤ b i) (hF0 : ∀ i, (slice F i).Nonempty)
     (hC : ∀ j, β₀ ≤ j → zfNat j ∈ T → ∏ i ∈ Finset.range j, b i ≤ Num.C j)
     (hbig : ∀ t ∈ p, β₀ ≤ lh t → zfNat (lh t) ∈ T → D.BigAt (lh t) (n₀ + 1) (nums (lab p t)))
-    (hβ : β₀ ≤ β) (hc : c ∈ V) :
+    (hβ : β₀ ≤ β) :
     ∃ E ∈ powersetIn V (ZFSet.prod p ZFSet.omega), ∀ t ∈ p, β ≤ lh t → lh t < β' →
       ThinAt D (fun _ _ ↦ True) T Y p ∅ n₀ c t (sec E t) ∧
       ∀ i < lh t, DecidedAt U p β' i → Constant U F p β' (sec E) t i := by
@@ -181,14 +181,14 @@ private theorem IsCond.exists_block_assignment (hp : D.IsCond T Y p) (hMV : M �
       have hr : D.rightOn Y ∅ (lh t) (nums (lab p t)) = nums (lab p t) :=
         Set.ext fun d ↦ and_iff_left fun α hα ↦ (ZFSet.notMem_empty α hα).elim
       obtain ⟨O, -, h⟩ := exists_thinAt (D := D) (T := T) (n₀ := n₀) (a := ∅) (b := c)
-        (𝓗 := fun _ O ↦ ∀ d ∈ nums O, ∀ d' ∈ nums O, κ d = κ d') hpt hMV hY hpV (empty_mem V) hc ht
-        (fun hjT ↦ hr.symm ▸ hbig t ht (by omega) hjT) (fun _ O _ hO ⟨x, hx⟩ ↦ by
+        (𝓗 := fun _ O ↦ ∀ d ∈ nums O, ∀ d' ∈ nums O, κ d = κ d') hpt hpV ht
+        (fun hjT ↦ hr.symm ▸ (hbig t ht (by omega) hjT).hasBig) (fun _ O _ hO ⟨x, hx⟩ ↦ by
           refine ⟨{x}, fun y hy ↦ ZFSet.mem_singleton.mp hy ▸ hx, ⟨x, ZFSet.mem_singleton.mpr rfl⟩,
             fun d hd d' hd' ↦ ?_⟩
           exact congrArg κ (zfNat_injective
             ((ZFSet.mem_singleton.mp hd).trans (ZFSet.mem_singleton.mp hd').symm)))
         fun hjT m _ O hOV _ hb ↦ by
-          obtain ⟨i, -, O', hO', hb'⟩ := Big.colour hb (fun i ↦ {d | κ d = i})
+          obtain ⟨i, -, O', hO', hb'⟩ := hb.colour (fun i ↦ {d | κ d = i})
             fun d _ ↦ ⟨κ d, (hκ d).trans_le (hC _ (by omega) hjT), rfl⟩
           let O₁ := ZFSet.sep (fun d ↦ ∃ k ∈ O', d = zfNat k) O
           have hO₁ : nums O₁ = O' := Set.ext fun d ↦ ZFSet.mem_sep.trans
@@ -198,11 +198,11 @@ private theorem IsCond.exists_block_assignment (hp : D.IsCond T Y p) (hMV : M �
       obtain ⟨x, hx⟩ := h.ne
       obtain ⟨d, rfl⟩ := mem_omega_iff.mp (ZFSet.mem_sep.mp (h.sub hx)).1
       exact ⟨O, { h with thin := trivial }, ⟨d, hx⟩, h.thin⟩
-  have hfin : {z | ∃ t ∈ p, lh t < β' ∧ ∃ d : ℕ, d < Num.N (lh t) ∧ d ∈ nums (O t) ∧
+  have hfin : {z | ∃ t ∈ p, lh t < β' ∧ ∃ d : ℕ, d < D.N (lh t) ∧ d ∈ nums (O t) ∧
       z = ZFSet.pair t (zfNat d)}.Finite := by
     have h1 : (⋃ j ∈ Set.Iio β', {t | t ∈ D.full ∧ lh t = j}).Finite :=
       (Set.finite_lt_nat β').biUnion fun j _ ↦ D.finite_level j
-    refine (h1.biUnion fun t _ ↦ (Set.finite_lt_nat (Num.N (lh t))).image
+    refine (h1.biUnion fun t _ ↦ (Set.finite_lt_nat (D.N (lh t))).image
       fun d ↦ ZFSet.pair t (zfNat d)).subset ?_
     rintro _ ⟨t, ht, hl, d, hd, -, rfl⟩
     exact Set.mem_iUnion₂.mpr ⟨t, Set.mem_iUnion₂.mpr ⟨lh t, hl, hpt.sub ht, rfl⟩, d, hd, rfl⟩
@@ -303,7 +303,7 @@ theorem IsCond.exists_pass (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆ V
       obtain ⟨⟨O, hO, hOE, hOt⟩, h3⟩ := h c hc _ (zfNat_mem_omega n) rfl _ (zfNat_mem_omega (s n)) _
         (zfNat_mem_omega (s (n + 1))) (hσ.val n) (hσ.val (n + 1)) t ht
         (dom_eq (hpt.seq ht) ▸ zfNat_subset_iff.mpr h1) (dom_eq (hpt.seq ht) ▸ zfNat_mem_iff.mpr h2)
-      refine ⟨hsec ht hO hOE ▸ (thinOn_iff hMV hY hpt hpV h0V ht hcV).mp hOt, fun i hi hd ↦ ?_⟩
+      refine ⟨hsec ht hO hOE ▸ (thinOn_iff hpt ht).mp hOt, fun i hi hd ↦ ?_⟩
       obtain ⟨x, hx, h4⟩ := h3 _ (dom_eq (hpt.seq ht) ▸ zfNat_mem_iff.mpr hi) (hdec.mpr hd)
       exact ⟨x, hx, hcst.mp h4⟩
     · intro h c' _ n' _ he β _ β' _ hβ hβ' t ht h1 h2
@@ -313,7 +313,7 @@ theorem IsCond.exists_pass (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆ V
       rw [dom_eq (hpt.seq ht)] at h1 h2
       obtain ⟨h3, h4⟩ := h t ht (zfNat_subset_iff.mp h1) (zfNat_mem_iff.mp h2)
       refine ⟨⟨_, sec_mem hEV (trans hpV ht), fun _ _ ↦ mem_sec,
-        (thinOn_iff hMV hY hpt hpV h0V ht hcV).mpr h3⟩, fun i hi hd ↦ ?_⟩
+        (thinOn_iff hpt ht).mpr h3⟩, fun i hi hd ↦ ?_⟩
       rw [dom_eq (hpt.seq ht)] at hi
       obtain ⟨i, hi', rfl⟩ := mem_zfNat_nat_iff.mp hi
       obtain ⟨x, hx, h5⟩ := h4 i hi' (hdec.mp hd)
@@ -321,8 +321,8 @@ theorem IsCond.exists_pass (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆ V
   have hex : ∀ z ∈ ZFSet.prod A ZFSet.omega, ∃ E ∈ 𝓔, P z E := fun z hz ↦ by
     obtain ⟨c, hc, n, hn, rfl⟩ := ZFSet.mem_prod.mp hz
     obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
-    obtain ⟨E, hE, h⟩ := hp.exists_block_assignment (n₀ := n₀) hMV hY hpV hU hF hF0 hC hbig
-      (β := s n) (β' := s (n + 1)) (hs.monotone (Nat.zero_le n)) (trans hAV hc)
+    obtain ⟨E, hE, h⟩ := hp.exists_block_assignment (n₀ := n₀) hpV hU hF hF0 hC hbig
+      (β := s n) (β' := s (n + 1)) (hs.monotone (Nat.zero_le n))
     exact ⟨E, hE, (hP hc hE n).mpr fun t ht h1 h2 ↦ (h t ht h1 h2).imp_right fun h i hi hd ↦
       (h i hi hd).imp fun x hx ↦ ⟨hFX i x hx.1, hx.2⟩⟩
   obtain ⟨Λ, hΛ, hΛf, hΛP⟩ := exists_selector_of_definable (prod_mem hAV hω) h𝓔V hPd hex

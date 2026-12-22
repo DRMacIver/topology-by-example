@@ -283,7 +283,7 @@ private theorem exists_slim (hv : D.Valid V) (hMV : M ⊆ V) {hT : T ∈ V} {hY 
     (hsat : Saturated (D.poset hMV hT hY) X E) (hEF : ∀ s a, ZFSet.pair s a ∈ E → a ∈ F)
     (hFX : F ⊆ ZFSet.prod ZFSet.omega X) {b c : ℕ → ℕ} (hF : ∀ i, (slice F i).encard ≤ b i)
     (hC : ∀ᶠ j in Filter.atTop, zfNat j ∈ T → ∏ i ∈ Finset.range j, b i ≤ Num.C j)
-    (hc : ∀ᶠ j in Filter.atTop, Num.W j ≤ c j) (hc1 : ∀ n, 1 ≤ c n) :
+    (hc : ∀ᶠ j in Filter.atTop, D.W j ≤ c j) (hc1 : ∀ n, 1 ≤ c n) :
     ∃ q, (D.poset hMV hT hY).Le q p ∧ ∃ S, Slim V X c S ∧
       ∀ n ∈ ZFSet.omega, Hit (D.poset hMV hT hY) E q S n := by
   have hEV := hE.mem
@@ -335,7 +335,7 @@ private theorem exists_slim (hv : D.Valid V) (hMV : M ⊆ V) {hT : T ∈ V} {hY 
     · refine (Set.encard_le_encard_of_injOn (t := {t | t ∈ D.full ∧ lh t = i + 1})
         (fun x hx ↦ ?_) hinj).trans ((D.encard_level_le (i + 1)).trans ?_)
       · exact ⟨hq.tree.sub (hg x hx).1, by rw [(hg x hx).2.2.1]; omega⟩
-      · exact_mod_cast (Num.prod_le_W i).trans (hm₀ i (by omega))
+      · exact_mod_cast (D.prod_le_W i).trans (hm₀ i (by omega))
   · obtain ⟨i, rfl⟩ := mem_omega_iff.mp hn
     obtain ⟨hsC, -, hsq⟩ := (poset_le hMV hT hY).mp hs
     have hsc := ((mem_conds_of_valid hMV hv).mp hsC).2
@@ -366,7 +366,7 @@ theorem poset_localizes (hMN : M.carrier ⊆ N.carrier) (hT : T ∈ N.carrier) (
   obtain ⟨p, hp, E, hE, hs, hEF, hsat⟩ := exists_saturated_table hH hX hF hf hfun hfF
   have hh := hE.definable_hit
   have hsl := definable_slim hγN hX
-  have hcW : ∀ᶠ j in Filter.atTop, Num.W j ≤ c j := (Wide.W_le hcw).mono fun j hj ↦
+  have hcW : ∀ᶠ j in Filter.atTop, D.W j ≤ c j := (D.W_le hcw).mono fun j hj ↦
     (Nat.le_mul_of_pos_left _ (Nat.succ_pos j)).trans hj
   obtain ⟨q, hq, ⟨S, -, hS, hhit⟩, -⟩ := hH.meets_definable_denseBelow hp
     (Q := fun q ↦ ∃ S ∈ N.carrier, Slim N.carrier X c S ∧

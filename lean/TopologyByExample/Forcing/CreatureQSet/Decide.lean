@@ -146,7 +146,7 @@ private def FrontedOn (D : Params M) (T 𝒟 n s r : ZFSet.{u}) : Prop :=
 
 private theorem frontedOn_iff {r : ZFSet.{u}} (hr : D.IsTree r) (hs : s ∈ r) :
     FrontedOn D T 𝒟 (zfNat n₀) s r ↔ D.Fronted T 𝒟 n₀ s r := by
-  have hsub {v : ZFSet.{u}} (hv : v ∈ r) : lab r v ⊆ zfNat (Num.N (lh v)) := fun d hd ↦ by
+  have hsub {v : ZFSet.{u}} (hv : v ∈ r) : lab r v ⊆ zfNat (D.N (lh v)) := fun d hd ↦ by
     obtain ⟨k, rfl⟩ := mem_omega_iff.mp (ZFSet.mem_sep.mp hd).1
     exact zfNat_mem_iff.mpr (lt_of_lab hr.sub hv hd)
   have h1 : (∀ v ∈ r, s ⊆ v → dom v ∈ T →
@@ -310,7 +310,7 @@ theorem IsCond.exists_bad (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆ V)
       zfdef [definable_snoc]
       exact snoc_mem_model) (fun t ht hl hjT ↦ by
       rw [hn1, lab_cone (hsub ht hl)]
-      exact hb t (cone_sub ht) (hsl.trans hl) hjT) (fun t ht hl hjT O hOV hO hne ↦ by
+      exact (hb t (cone_sub ht) (hsl.trans hl) hjT).hasBig) (fun t ht hl hjT O hOV hO hne ↦ by
       refine ⟨O, fun _ h ↦ h, hne, fun htB d hd ↦ ?_⟩
       obtain ⟨d, rfl⟩ := mem_omega_iff.mp (ZFSet.mem_sep.mp (hO hd)).1
       have hdp := cone_sub (mem_nums_lab.mp (hO hd))
@@ -325,8 +325,8 @@ theorem IsCond.exists_bad (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆ V)
       have hC := Num.add_two_le_C (lh t)
       by_cases htB : t ∈ B
       swap
-      · exact ⟨O, fun _ h ↦ h, hOb.mono (by omega) (by omega), fun h ↦ (htB h).elim⟩
-      obtain ⟨i, hi, O', hO', hOb'⟩ := Big.colour hOb
+      · exact ⟨O, fun _ h ↦ h, hOb.mono (by omega), fun h ↦ (htB h).elim⟩
+      obtain ⟨i, hi, O', hO', hOb'⟩ := hOb.colour
         (fun i ↦ {d | i = 0 ↔ D.Good V T Y 𝒟 p n₀ (snoc t (zfNat d))}) fun d _ ↦ by
           by_cases hg : D.Good V T Y 𝒟 p n₀ (snoc t (zfNat d))
           · exact ⟨0, by omega, iff_of_true rfl hg⟩
@@ -342,13 +342,13 @@ theorem IsCond.exists_bad (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆ V)
       refine hB.mpr ⟨cone_sub (mem_nums_lab.mp (hO (hO₁O hd))), fun hg ↦ (hB.mp htB).2 ?_⟩
       have hi0 : i = 0 := (hO' hdO).2.mpr hg
       have hfin : {x | x ∈ O₁}.Finite := by
-        refine ((Set.finite_lt_nat (Num.N (lh t))).image zfNat).subset fun x hx ↦ ?_
+        refine ((Set.finite_lt_nat (D.N (lh t))).image zfNat).subset fun x hx ↦ ?_
         obtain ⟨k, rfl⟩ := mem_omega_iff.mp (hOω (hO₁O hx))
         exact ⟨k, lt_of_lab hc.sub ht (hO (hO₁O hx)), rfl⟩
       obtain ⟨O₂, hO₂V, hO₂⟩ := finite_mem hfin fun x hx ↦ trans hOV (hO₁O hx)
       have hO₁V : O₁ ∈ V := (ZFSet.ext hO₂ : O₂ = O₁) ▸ hO₂V
       refine hpt.good_of_succs hv hMV hT hY hpV h𝒟 htp hO₁V (fun x hx ↦ ?_) ⟨_, hd⟩
-        (fun _ ↦ hO₁ ▸ hOb'.mono (by omega) hm) fun k hk ↦ ?_
+        (fun _ ↦ hO₁ ▸ hOb'.mono hm) fun k hk ↦ ?_
       · obtain ⟨h1, h2⟩ := ZFSet.mem_sep.mp (hO (hO₁O hx))
         exact ZFSet.mem_sep.mpr ⟨h1, cone_sub h2⟩
       · exact (hO' (hO₁ ▸ hk : k ∈ O')).2.mp hi0

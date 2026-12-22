@@ -230,6 +230,17 @@ theorem mul_s_lt (j : ℕ) : (j + 1) * (s j + 1) < P j := by
   nlinarith [Nat.mul_le_mul h (le_refl (s' j * s' j + 1)), Nat.mul_le_mul h2 h2,
     Nat.mul_le_mul (Nat.mul_le_mul h2 h2) (le_refl (s' j * s' j))]
 
+/-- The number of patterns is small in comparison with the number of points. -/
+theorem two_mul_m_lt_P (j : ℕ) : 2 * m j < P j := by
+  have h1 : 8 * (C j + m j) + 16 < height j (prev j) := by
+    rw [height_eq]
+    exact Nat.lt_two_pow_self
+  have h2 : height j (prev j) < k j := by
+    rw [k_eq]
+    exact Nat.lt_two_pow_self
+  have h3 : k j < P j := Nat.lt_two_pow_self
+  omega
+
 /-- The numbers of points increase. -/
 theorem P_mono : Monotone P := monotone_nat_of_le_succ fun j ↦
   calc P j ≤ C (j + 1) := two_pow_prev_le (j + 1)

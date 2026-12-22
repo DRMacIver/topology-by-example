@@ -33,40 +33,6 @@ namespace TopologyByExample.Forcing.CreatureQSet
 open TransitiveModel PartitionForcing CreatureTower ProperIteration
 open PartitionForcing.Different hiding Shows Contains
 
-/-- The number of patterns is small in comparison with the number of points. -/
-theorem Num.two_mul_m_lt_P (j : ℕ) : 2 * Num.m j < Num.P j := by
-  have h1 : 8 * (Num.C j + Num.m j) + 16 < height j (Num.prev j) := by
-    rw [Num.height_eq]
-    exact Nat.lt_two_pow_self
-  have h2 : height j (Num.prev j) < Num.k j := by
-    rw [Num.k_eq]
-    exact Nat.lt_two_pow_self
-  have h3 : Num.k j < Num.P j := Nat.lt_two_pow_self
-  omega
-
-/-- A label can be removed from a big set of labels. -/
-theorem Big.remove {P C m n : ℕ} {r : ℕ → ℕ → Prop} {O A : Set ℕ} (h : Big P r C m (n + 1) O)
-    (hC : 2 ≤ C) (hP : 2 * m < P) (hA : A.Subsingleton) :
-    ∃ O' ⊆ O, Big P r C m n O' ∧ ∀ d ∈ O', d ∉ A := by
-  classical
-  obtain ⟨i, -, O', hO', hb⟩ := h.colour (fun i ↦ if i = 0 then {d | d ∉ A} else A) fun d _ ↦ by
-    by_cases hd : d ∈ A
-    exacts [⟨1, by omega, by simpa using hd⟩, ⟨0, by omega, by simpa using hd⟩]
-  refine ⟨O', fun d hd ↦ (hO' hd).1, hb, fun d hd hdA ↦ ?_⟩
-  by_cases hi : i = 0
-  · have := (hO' hd).2
-    simp only [hi, ite_true] at this
-    exact this hdA
-  · have hs {d} (hd : d ∈ O') : d ∈ A := by
-      have := (hO' hd).2
-      simpa only [ite_eq_right hi] using this
-    have he : fixed P r O' = Finset.range P := Finset.ext fun p ↦ by
-      rw [mem_fixed, Finset.mem_range, and_iff_left_iff_imp]
-      exact fun _ d hd d' hd' ↦ by rw [hA (hs hd) (hs hd')]
-    have := hb.card_fixed
-    rw [he, Finset.card_range] at this
-    omega
-
 namespace Params
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {V : Set ZFSet.{u}} [TransitiveModel V]
@@ -88,7 +54,7 @@ theorem IsCond.exists_right (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆ 
     (singleton_mem (hMV (trans aleph1In_mem hα))) hs hf (by zfdef) hl
     (fun _ _ _ _ O _ _ hO ↦ ⟨O, fun _ h ↦ h, hO, trivial⟩)
     fun t _ _ _ m _ O _ _ hO ↦ ⟨O, fun _ h ↦ h,
-      Big.mono hO (by have := Num.add_two_le_C (lh t); omega) (Nat.le_succ m), trivial⟩
+      hO.mono (Nat.le_succ m), trivial⟩
   exact ⟨q, hq, hqc, hqp, l, fun t ht hlt hT d hd ↦
     ((h t ht hlt).2 hT).2 d hd α (ZFSet.mem_singleton.mpr rfl)⟩
 
@@ -112,10 +78,9 @@ theorem IsCond.exists_differs (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M �
     (fun t ht _ hnT O _ _ hO ↦ ⟨O, fun _ h ↦ h, hO, fun n hn he ↦
       (hnT (dom_eq (hp.tree.seq ht) ▸ he ▸ hn)).elim⟩)
     fun t ht _ _ m _ O hO hOp hb ↦ by
-      have hlt {d : ℕ} (hd : zfNat d ∈ O) : d < Num.N (lh t) := lt_of_lab hp.sub ht (hOp hd)
-      obtain ⟨O', hO', hb', hd⟩ := Big.remove
-        (A := {d | d < Num.N (lh t) ∧ Shows J D.ν z (zfNat (lh t)) (zfNat d)}) hb
-        (by have := Num.add_two_le_C (lh t); omega) (Num.two_mul_m_lt_P _)
+      have hlt {d : ℕ} (hd : zfNat d ∈ O) : d < D.N (lh t) := lt_of_lab hp.sub ht (hOp hd)
+      obtain ⟨O', hO', hb', hd⟩ := hb.remove
+        (A := {d | d < D.N (lh t) ∧ Shows J D.ν z (zfNat (lh t)) (zfNat d)})
         fun d hd d' hd' ↦ shows_unique hJ D.width_N hd.1 hd.2 hd'.2
       refine ⟨ZFSet.sep (fun x ↦ ∃ d ∈ O', x = zfNat d) O, ZFSet.sep_subset, ?_,
         fun n _ hn x hx ↦ ?_⟩
@@ -196,7 +161,7 @@ theorem IsLabel.exists_node {n : ℕ} (h : IsLabel G (zfNat n) i) (hq : q ∈ G)
     (finSeqs_isFunction (ht.seq hs)).2 _ _ _ hi hd⟩
 
 /-- There is a label at each place. -/
-theorem exists_isLabel (n : ℕ) : ∃ i < Num.N n, IsLabel G (zfNat n) (zfNat i) := by
+theorem exists_isLabel (n : ℕ) : ∃ i < D.N n, IsLabel G (zfNat n) (zfNat i) := by
   have hn : zfNat.{u} n ∈ V := trans omega_mem (zfNat_mem_omega n)
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   obtain ⟨q, hq, i, -, h⟩ := exists_mem hMV hT hY hv hG
@@ -318,7 +283,7 @@ theorem poset_meagre (N : CTM.{u}) (hMN : M ⊆ N.carrier) (hT : T ∈ N.carrier
   obtain ⟨g, hg, hgi⟩ := exists_labels N hMN hT hY hG
   obtain ⟨J, hJN, hJ⟩ := hasInjectionIn_omega_prod_omega (M := N.carrier)
   have hsub : N.carrier ⊆ (N.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have hν : Width (N.extend _ hG).carrier Num.N D.ν :=
+  have hν : Width (N.extend _ hG).carrier D.N D.ν :=
     ⟨hsub (hMN D.width_N.mem), D.width_N.func, D.width_N.val⟩
   obtain ⟨ℱ, hℱ, hc, hn, h⟩ := exists_meagre_of_bounded hJ (hsub hJN) hν hTi (hsub hT) hg fun n ↦ by
     obtain ⟨i, hi, h⟩ := exists_isLabel hMN hT hY hv hG n

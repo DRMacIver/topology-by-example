@@ -460,7 +460,7 @@ theorem exists_fusion_param (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (hY 
     have he : labels (sec KK (zfNat m)) (ℓ (n + 1)) t = nums (lab (𝒯 (n + 1)) t) := by
       rw [hKs]
       exact Set.ext fun d ↦ (mem_stepLabels hMV hv hfn hSC hS' d).trans ⟨fun h ↦ h.2.1,
-        fun h ↦ ⟨ht, h, hbig.mono (by have := Num.add_two_le_C (lh t); omega) (Nat.zero_le _)⟩⟩
+        fun h ↦ ⟨ht, h, hbig.mono (Nat.zero_le _)⟩⟩
     exact he ▸ hi m (hn.trans hm) k hkg (lh t) ((hgm k hkg).trans hl) hjT _ hl t
       ((h𝒯 (n + 1)).sub ht) rfl (he ▸ hbig.nonempty)
   obtain ⟨hqc, hql⟩ := isCond_of_steps (h𝒯 0) hℓ hstep hbα hfree hq

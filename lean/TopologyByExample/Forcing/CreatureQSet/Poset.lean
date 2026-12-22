@@ -90,7 +90,36 @@ def full : ZFSet.{u} :=
     ∃ b ∈ ZFSet.omega.{u}, ZFSet.pair n b ∈ D.ν ∧ v ∈ b) Seqs.{u}
 
 /-- The set of labels is big at the place `j`, with the exponent `n`. -/
-def BigAt (j n : ℕ) (O : Set ℕ) : Prop := Big (Num.P j) (D.r j) (Num.C j) (Num.m j) n O
+def BigAt (j n : ℕ) (O : Set ℕ) : Prop := D.sys.Big j n O
+
+variable {D} in
+/-- Big sets of labels are nonempty. -/
+theorem BigAt.nonempty {j n : ℕ} {O : Set ℕ} (h : D.BigAt j n O) : O.Nonempty := D.sys.nonempty h
+
+variable {D} in
+/-- The exponent may be decreased. -/
+theorem BigAt.mono {j n n' : ℕ} {O : Set ℕ} (h : D.BigAt j n O) (hn : n' ≤ n) : D.BigAt j n' O :=
+  D.sys.mono h hn
+
+variable {D} in
+/-- Big sets of labels have few fixed points. -/
+theorem BigAt.card_fixed {j n : ℕ} {O : Set ℕ} (h : D.BigAt j n O) :
+    (fixed (Num.P j) (D.r j) O).card ≤ D.sys.fix j := D.sys.card_fixed h
+
+variable {D} in
+/-- If a big set of labels is covered by few sets, then one of them contains a big set. -/
+theorem BigAt.colour {j n : ℕ} {O : Set ℕ} (h : D.BigAt j (n + 1) O) (K : ℕ → Set ℕ)
+    (hK : ∀ d ∈ O, ∃ i < Num.C j, d ∈ K i) : ∃ i < Num.C j, ∃ O' ⊆ O ∩ K i, D.BigAt j n O' :=
+  D.sys.colour h K hK
+
+variable {D} in
+/-- A label can be removed from a big set of labels. -/
+theorem BigAt.remove {j n : ℕ} {O A : Set ℕ} (h : D.BigAt j (n + 1) O) (hA : A.Subsingleton) :
+    ∃ O' ⊆ O, D.BigAt j n O' ∧ ∀ d ∈ O', d ∉ A := by
+  rcases A.eq_empty_or_nonempty with rfl | ⟨a, ha⟩
+  · exact ⟨O, subset_rfl, h.mono (Nat.le_succ n), fun _ _ h ↦ h⟩
+  · obtain ⟨O', hO', haO, h'⟩ := D.sys.remove h a
+    exact ⟨O', hO', h', fun d hd hdA ↦ haO (hA hdA ha ▸ hd)⟩
 
 /-- The label `d` is right for the index `l` at the place `j`. -/
 def Right (Y l : ZFSet.{u}) (j d : ℕ) : Prop :=
@@ -158,7 +187,7 @@ theorem empty_mem_full : ∅ ∈ D.full :=
   ZFSet.mem_sep.mpr ⟨empty_mem_finSeqs_omega, fun _ _ _ _ h ↦ (ZFSet.notMem_empty _ h).elim⟩
 
 /-- The immediate successors of a node are given by the labels. -/
-theorem snoc_mem_full (ht : t ∈ D.full) {d : ℕ} : snoc t (zfNat d) ∈ D.full ↔ d < Num.N (lh t) := by
+theorem snoc_mem_full (ht : t ∈ D.full) {d : ℕ} : snoc t (zfNat d) ∈ D.full ↔ d < D.N (lh t) := by
   have ht' := full_sub ht
   constructor
   · intro h
@@ -181,11 +210,7 @@ theorem lh_snoc (ht : t ∈ Seqs.{u}) (d : ℕ) : lh (snoc t (zfNat d)) = lh t +
     (by rw [dom_snoc ht (zfNat_mem_omega d), dom_eq ht]; rfl)
 
 /-- The set of all labels is big. -/
-theorem bigAt_all {j n : ℕ} (h : n ≤ j) : D.BigAt j n {d | d < Num.N j} := by
-  have hC : 0 < Num.C j := by have := Num.add_two_le_C j; omega
-  have hm : Num.C j ^ n ≤ Num.m j := Nat.pow_le_pow_right hC h
-  exact RichOff.big (E := ∅) ((D.rich j).mono (by omega) (le_refl _) (le_refl _)) hC
-    (by simpa using hm) (by simp)
+theorem bigAt_all {j n : ℕ} (h : n ≤ j) : D.BigAt j n {d | d < D.N j} := D.sys.all h
 
 /-- The value of the function with index `l` at the place `j`. -/
 def pt (D : Params M) (l : ZFSet.{u}) (j : ℕ) : ℕ :=
@@ -203,7 +228,7 @@ theorem pt_lt {l : ZFSet.{u}} (hl : l ∈ aleph1In M) (j : ℕ) : D.pt l j < Num
   exact (D.family.val l hl j).choose_spec.1
 
 /-- Right labels, in terms of the sets of points. -/
-theorem right_iff {l : ZFSet.{u}} (hl : l ∈ aleph1In M) {j d : ℕ} (hd : d < Num.N j) :
+theorem right_iff {l : ZFSet.{u}} (hl : l ∈ aleph1In M) {j d : ℕ} (hd : d < D.N j) :
     D.Right Y l j d ↔ (D.r j d (D.pt l j) ↔ l ∈ Y) := by
   rw [Right, D.mem_E]
   refine iff_congr ⟨?_, fun h ↦ ⟨_, (pair_mem_x hl).mpr rfl, hd, h⟩⟩ Iff.rfl
@@ -211,7 +236,7 @@ theorem right_iff {l : ZFSet.{u}} (hl : l ∈ aleph1In M) {j d : ℕ} (hd : d < 
   exact zfNat_injective ((pair_mem_x hl).mp ha) ▸ h
 
 /-- If the value of a function is not fixed in a set of labels, then some label is right. -/
-theorem exists_right {O : Set ℕ} {j : ℕ} (hN : ∀ d ∈ O, d < Num.N j)
+theorem exists_right {O : Set ℕ} {j : ℕ} (hN : ∀ d ∈ O, d < D.N j)
     {l : ZFSet.{u}} (hl : l ∈ aleph1In M) (h : D.pt l j ∉ fixed (Num.P j) (D.r j) O) :
     ∃ d ∈ O, D.Right Y l j d := by
   rw [mem_fixed, and_iff_right (pt_lt hl j)] at h
@@ -227,10 +252,10 @@ theorem exists_right {O : Set ℕ} {j : ℕ} (hN : ∀ d ∈ O, d < Num.N j)
 
 /-- The labels of the successors of a node. -/
 theorem lt_of_lab (hp : p ⊆ D.full) (ht : t ∈ p) {d : ℕ} (hd : d ∈ nums (lab p t)) :
-    d < Num.N (lh t) := (snoc_mem_full (hp ht)).mp (hp (mem_nums_lab.mp hd))
+    d < D.N (lh t) := (snoc_mem_full (hp ht)).mp (hp (mem_nums_lab.mp hd))
 
 /-- The labels of the successors in the set of all nodes. -/
-theorem nums_lab_full (ht : t ∈ D.full) : nums (lab D.full t) = {d | d < Num.N (lh t)} :=
+theorem nums_lab_full (ht : t ∈ D.full) : nums (lab D.full t) = {d | d < D.N (lh t)} :=
   Set.ext fun _ ↦ mem_nums_lab.trans (snoc_mem_full ht)
 
 /-- The set of all nodes is a condition. -/
@@ -238,14 +263,13 @@ theorem isCond_full : D.IsCond T Y D.full where
   sub := fun _ h ↦ h
   ne := empty_mem_full
   down := fun _ ht _ ↦ full_down ht
-  next := fun t ht ↦ ⟨0, (snoc_mem_full ht).mpr (Num.N_pos _)⟩
+  next := fun t ht ↦ ⟨0, (snoc_mem_full ht).mpr (D.N_pos _)⟩
   big := fun n ↦ ⟨n, fun t ht hn _ ↦ nums_lab_full ht ▸ bigAt_all hn⟩
   right := fun l hl ↦ ⟨0, fun t ht _ _ ↦ by
     obtain ⟨d, hd, h⟩ := exists_right (Y := Y) (O := nums (lab D.full t)) (j := lh t)
       (fun d hd ↦ lt_of_lab (fun _ h ↦ h) ht hd) hl (fun hf ↦ by
-        have hr := (bigAt_all (D := D) (Nat.zero_le (lh t))).rich
-        rw [nums_lab_full ht] at hf
-        exact Finset.notMem_empty _ (((D.rich (lh t)).fixed_subset (by omega)) hf))
+        rw [nums_lab_full ht, D.fixed_all] at hf
+        exact Finset.notMem_empty _ hf)
     exact ⟨d, mem_nums_lab.mp hd, h⟩⟩
 
 /-- The formula for domains. -/

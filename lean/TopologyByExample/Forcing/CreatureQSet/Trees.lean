@@ -223,7 +223,7 @@ theorem IsCond.isCond_cone (h : D.IsCond T Y p) (hs : s ∈ p) : D.IsCond T Y (c
 
 /-- There are at most `∏ i < n, N i` nodes of length `n`. -/
 theorem encard_level_le (D : Params M) (n : ℕ) :
-    {t | t ∈ D.full ∧ lh t = n}.encard ≤ (∏ i ∈ Finset.range n, Num.N i : ℕ) := by
+    {t | t ∈ D.full ∧ lh t = n}.encard ≤ (∏ i ∈ Finset.range n, D.N i : ℕ) := by
   induction n with
   | zero =>
     rw [Finset.prod_range_zero, Nat.cast_one, ← Set.encard_singleton (∅ : ZFSet.{u})]
@@ -231,14 +231,14 @@ theorem encard_level_le (D : Params M) (n : ℕ) :
     exact (eq_of_lh empty_mem_finSeqs_omega (full_sub ht) (ZFSet.empty_subset _) (by omega)).symm
   | succ n ih =>
     have hs : {t | t ∈ D.full ∧ lh t = n + 1} ⊆ (fun q : ZFSet.{u} × ℕ ↦ snoc q.1 (zfNat q.2)) ''
-        ({t | t ∈ D.full ∧ lh t = n} ×ˢ {d | d < Num.N n}) := by
+        ({t | t ∈ D.full ∧ lh t = n} ×ˢ {d | d < D.N n}) := by
       rintro t ⟨ht, hl⟩
       obtain ⟨s, hs, d, rfl, hl'⟩ := exists_last (full_sub ht) (by omega)
       have hsf := full_down ht hs (subset_snoc _ _)
       have hn : lh s = n := by omega
       exact ⟨(s, d), ⟨⟨hsf, hn⟩, hn ▸ (snoc_mem_full hsf).mp ht⟩, rfl⟩
-    have hN : {d | d < Num.N n}.encard = Num.N n := by
-      have : {d | d < Num.N n} = (Finset.range (Num.N n) : Set ℕ) := by ext; simp
+    have hN : {d | d < D.N n}.encard = D.N n := by
+      have : {d | d < D.N n} = (Finset.range (D.N n) : Set ℕ) := by ext; simp
       rw [this, Set.encard_coe_eq_coe_finsetCard, Finset.card_range]
     refine (Set.encard_le_encard hs).trans ((Set.encard_image_le _ _).trans ?_)
     rw [Set.encard_prod, hN, Finset.prod_range_succ, Nat.cast_mul]

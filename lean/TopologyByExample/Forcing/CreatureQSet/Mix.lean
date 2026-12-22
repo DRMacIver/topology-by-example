@@ -286,8 +286,7 @@ theorem Mixable.exists_mix (h : D.Mixable T Y p l n₀ H e) (hv : D.Valid V) (hM
     have hmn := block_le hℓ hl hn'
     obtain ⟨n, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
     rw [hlab ht hn hn']
-    exact ((hℓs n).2 t (prune_sub ht) hn hT).1.mono (by have := Num.add_two_le_C (lh t); omega)
-      (by omega)
+    exact ((hℓs n).2 t (prune_sub ht) hn hT).1.mono (by omega)
   · have hlate {k : ℕ} {t : ZFSet.{u}} (hl : ℓ (k + 1) ≤ lh t) :
         ∃ n, k ≤ n ∧ ℓ (n + 1) ≤ lh t ∧ lh t < ℓ (n + 1 + 1) := by
       obtain ⟨n, hn, hn'⟩ := hbl (hln hl)

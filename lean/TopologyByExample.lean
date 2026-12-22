@@ -576,13 +576,18 @@ public import TopologyByExample.Forcing.Mathias.Souslin
 public import TopologyByExample.Forcing.Mathias.SouslinChain
 public import TopologyByExample.Forcing.Mathias.Spec
 public import TopologyByExample.Forcing.Mathias.Tail
+public import TopologyByExample.Forcing.MeasuredQSet.Arith
+public import TopologyByExample.Forcing.MeasuredQSet.Codes
 public import TopologyByExample.Forcing.MeasuredQSet.Creature
 public import TopologyByExample.Forcing.MeasuredQSet.Density
 public import TopologyByExample.Forcing.MeasuredQSet.Family
+public import TopologyByExample.Forcing.MeasuredQSet.InModel
 public import TopologyByExample.Forcing.MeasuredQSet.Instances
 public import TopologyByExample.Forcing.MeasuredQSet.Narrow
 public import TopologyByExample.Forcing.MeasuredQSet.Numbers
+public import TopologyByExample.Forcing.MeasuredQSet.Params
 public import TopologyByExample.Forcing.MeasuredQSet.System
+public import TopologyByExample.Forcing.MeasuredQSet.Tests
 public import TopologyByExample.Forcing.MeasuredQSet.Tree
 public import TopologyByExample.Forcing.Miller.Antichain
 public import TopologyByExample.Forcing.Miller.CH
@@ -1034,6 +1039,7 @@ public import TopologyByExample.Forcing.RandomGuess.Tree
 public import TopologyByExample.Forcing.RandomGuess.Uniformity
 public import TopologyByExample.Forcing.RandomGuess.Walk
 public import TopologyByExample.Forcing.RandomGuess.Weight
+public import TopologyByExample.Forcing.RandomKept.Values
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Axiom
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Bins
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Destroy

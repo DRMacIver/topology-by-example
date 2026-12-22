@@ -53,9 +53,9 @@ def Free (D : Params M) (T K l : ZFSet.{u}) (j : ℕ) : Prop :=
 
 /-- The sets of labels in a sequence of assignments have few fixed points. -/
 structure Tame (D : Params M) (T K : ZFSet.{u}) : Prop where
-  lt : ∀ i, ∀ t ∈ D.full, ∀ d ∈ labels K i t, d < Num.N (lh t)
+  lt : ∀ i, ∀ t ∈ D.full, ∀ d ∈ labels K i t, d < D.N (lh t)
   card : ∀ i, ∀ t ∈ D.full, zfNat (lh t) ∈ T → (labels K i t).Nonempty →
-    (fixed (Num.P (lh t)) (D.r (lh t)) (labels K i t)).card ≤ 2 * Num.m (lh t)
+    (fixed (Num.P (lh t)) (D.r (lh t)) (labels K i t)).card ≤ D.sys.fix (lh t)
 
 /-- The slalom of fixed values. -/
 def fixedValues (D : Params M) (T K : ZFSet.{u}) : ZFSet.{u} :=
@@ -83,7 +83,7 @@ theorem exists_right_of_not_fixes {O : Set ℕ} {j : ℕ} (h : ¬D.Fixes l j O) 
     exacts [⟨d', hd', iff_of_false h.2 hY⟩, ⟨d, hd, iff_of_false h.1 hY⟩]
 
 /-- A function is fixed if its value is a fixed point. -/
-theorem fixes_iff {O : Set ℕ} {j : ℕ} (hO : ∀ d ∈ O, d < Num.N j) (hl : l ∈ aleph1In M) :
+theorem fixes_iff {O : Set ℕ} {j : ℕ} (hO : ∀ d ∈ O, d < D.N j) (hl : l ∈ aleph1In M) :
     D.Fixes l j O ↔ D.pt l j ∈ fixed (Num.P j) (D.r j) O := by
   have key {d : ℕ} (hd : d ∈ O) :
       ZFSet.pair (ZFSet.pair l (zfNat j)) (zfNat d) ∈ D.E ↔ D.r j d (D.pt l j) := by
@@ -137,11 +137,11 @@ theorem fixedValues_sub : D.fixedValues T K ⊆ ZFSet.prod ZFSet.omega ZFSet.ome
 
 /-- The slalom of fixed values is small. -/
 theorem Tame.slim (h : D.Tame T K) (hMV : M ⊆ V) (hT : T ∈ V) (hK : K ∈ V) :
-    Slim V ZFSet.omega Num.W (D.fixedValues T K) := by
+    Slim V ZFSet.omega D.W (D.fixedValues T K) := by
   refine ⟨fixedValues_mem hMV hT hK, fixedValues_sub, fun j ↦ ?_⟩
   classical
   let A := (D.finite_level j).toFinset
-  have hA : A.card ≤ ∏ i ∈ Finset.range j, Num.N i := by
+  have hA : A.card ≤ ∏ i ∈ Finset.range j, D.N i := by
     have := D.encard_level_le j
     rw [(D.finite_level j).encard_eq_coe_toFinset_card] at this
     exact_mod_cast this
@@ -159,7 +159,7 @@ theorem Tame.slim (h : D.Tame T K) (hMV : M ⊆ V) (hT : T ∈ V) (hK : K ∈ V)
   refine (Set.encard_le_encard hsub).trans ((Set.encard_image_le _ _).trans ?_)
   rw [Set.encard_coe_eq_coe_finsetCard]
   refine Nat.cast_le.mpr
-    ((Finset.card_biUnion_le_card_mul _ _ (2 * Num.m j) fun q hq ↦ ?_).trans ?_)
+    ((Finset.card_biUnion_le_card_mul _ _ (D.sys.fix j) fun q hq ↦ ?_).trans ?_)
   · obtain ⟨-, hq⟩ := Finset.mem_product.mp hq
     obtain ⟨ht, htj⟩ := (D.finite_level j).mem_toFinset.mp hq
     unfold F
@@ -167,10 +167,10 @@ theorem Tame.slim (h : D.Tame T K) (hMV : M ⊆ V) (hT : T ∈ V) (hK : K ∈ V)
     · subst htj
       exact h.card _ _ ht h'.2 h'.1
     · exact Nat.zero_le _
-  · rw [Finset.card_product, Finset.card_range, Num.W, Finset.prod_range_succ]
-    calc _ ≤ (j + 1) * (∏ i ∈ Finset.range j, Num.N i) * (2 * Num.m j) := by gcongr
-      _ = (∏ i ∈ Finset.range j, Num.N i) * 1 * (2 * Num.m j) * (j + 1) := by ring
-      _ ≤ _ := by gcongr; exact Num.N_pos j
+  · rw [Finset.card_product, Finset.card_range, Params.W, Finset.prod_range_succ]
+    calc _ ≤ (j + 1) * (∏ i ∈ Finset.range j, D.N i) * (D.sys.fix j) := by gcongr
+      _ = (∏ i ∈ Finset.range j, D.N i) * 1 * (D.sys.fix j) * (j + 1) := by ring
+      _ ≤ _ := by gcongr; exact D.N_pos j
 
 /-- Functions of the family which miss the slalom of fixed values are not fixed. -/
 theorem free_of_misses {j : ℕ} (hl : l ∈ aleph1In M)
@@ -182,8 +182,8 @@ theorem free_of_misses {j : ℕ} (hl : l ∈ aleph1In M)
 theorem Tame.exists_index (h : D.Tame T K) (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V)
     (hK : K ∈ V) : ∃ ξ ∈ aleph1In M, ∀ l ∈ aleph1In M, ξ ⊆ l →
       ∀ᶠ j : ℕ in Filter.atTop, Misses D.x l (D.fixedValues T K) (zfNat j) := by
-  have hs : ∀ j, Num.W j ≤ Num.s' j := fun j ↦
-    (Nat.le_mul_of_pos_left _ (Nat.succ_pos j)).trans (Num.mul_W_le j)
+  have hs : ∀ j, D.W j ≤ Num.s' j := fun j ↦
+    (Nat.le_mul_of_pos_left _ (Nat.succ_pos j)).trans (D.mul_W_le j)
   have := hv.avoiding _ ((h.slim hMV hT hK).mono hs)
   rwa [hv.aleph1] at this
 
@@ -235,7 +235,7 @@ theorem exists_dominating (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (hK : 
     · intro hz
       have hz' : z ∈ ZFSet.prod ZFSet.omega ZFSet.omega := fixedValues_sub hz
       exact ⟨hz', _, zfNat_mem_omega m, _, hz', rfl, _, hsec m, fun y _ ↦ mem_sec, hz⟩
-  obtain ⟨g, hg, hgf, h'⟩ := hv.avoiding.exists_uniform (s' := Num.W) (d := δ) hx hS Num.mul_W_le
+  obtain ⟨g, hg, hgf, h'⟩ := hv.avoiding.exists_uniform (s' := D.W) (d := δ) hx hS D.mul_W_le
     (fun m ↦ hpart m ▸ (hKt m).slim hMV hT (hsec m))
     (fun m l hl hδl ↦ hpart m ▸ h m l (hv.aleph1 ▸ hl) hδl) (hMV (trans aleph1In_mem hδ))
   refine ⟨g, hg, hgf, fun l hl hδl ↦ (h' l (hv.aleph1.symm ▸ hl) hδl).mono fun m hm b hb j hj ↦ ?_⟩

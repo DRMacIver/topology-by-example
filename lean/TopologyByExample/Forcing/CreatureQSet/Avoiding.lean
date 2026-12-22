@@ -68,6 +68,35 @@ theorem Misses.mono {S' j : ZFSet.{u}} (h : Misses x l S j) (hS : S' ⊆ S) : Mi
 theorem Avoiding.mono (h : Avoiding V s x) (hs : ∀ n, s' n ≤ s n) : Avoiding V s' x :=
   fun S hS ↦ h S (hS.mono hs)
 
+/-- Relations which are small at almost all places are avoided. -/
+theorem Avoiding.of_eventually (h : Avoiding V s x) (hS : S ∈ V)
+    (hSs : S ⊆ ZFSet.prod ZFSet.omega ZFSet.omega)
+    (hb : ∀ᶠ j : ℕ in Filter.atTop, (slice S j).encard ≤ s j) :
+    ∃ ξ ∈ aleph1In V, ∀ l ∈ aleph1In V, ξ ⊆ l →
+      ∀ᶠ j : ℕ in Filter.atTop, Misses x l S (zfNat j) := by
+  obtain ⟨k, hk⟩ := Filter.eventually_atTop.mp hb
+  have hω : ZFSet.omega.{u} ∈ V := omega_mem
+  have hkV : zfNat.{u} k ∈ V := trans hω (zfNat_mem_omega k)
+  have hm {j : ℕ} {a : ZFSet.{u}} : ZFSet.pair (zfNat j) a ∈
+      ZFSet.pairSep (fun j a ↦ zfNat k ⊆ j ∧ ZFSet.pair j a ∈ S) ZFSet.omega ZFSet.omega ↔
+        k ≤ j ∧ ZFSet.pair (zfNat j) a ∈ S := by
+    refine ZFSet.mem_pairSep.trans ⟨?_, fun ⟨hj, ha⟩ ↦ ⟨_, zfNat_mem_omega j, a,
+      (ZFSet.pair_mem_prod.mp (hSs ha)).2, rfl, zfNat_subset_iff.mpr hj, ha⟩⟩
+    rintro ⟨_, -, _, -, he, hj, ha⟩
+    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
+    exact ⟨zfNat_subset_iff.mp hj, ha⟩
+  obtain ⟨ξ, hξ, hx⟩ := h _ ⟨pairSep_mem (P := fun j a ↦ zfNat k ⊆ j ∧ ZFSet.pair j a ∈ S)
+    (by zfdef) hω hω, fun z hz ↦ by
+      obtain ⟨j, hj, a, ha, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
+      exact ZFSet.pair_mem_prod.mpr ⟨hj, ha⟩, fun j ↦ by
+      by_cases hj : k ≤ j
+      · exact (Set.encard_le_encard fun a ha ↦ (hm.mp ha).2).trans (hk j hj)
+      · rw [Set.encard_eq_zero.mpr (Set.eq_empty_of_forall_notMem fun a ha ↦ hj (hm.mp ha).1)]
+        exact zero_le⟩
+  refine ⟨ξ, hξ, fun l hl hξl ↦ ?_⟩
+  filter_upwards [hx l hl hξl, Filter.eventually_ge_atTop k] with j hj hkj a ha haS
+  exact hj a ha (hm.mpr ⟨hkj, haS⟩)
+
 /-- The union, at the place `j`, of the first `j + 1` slaloms of a sequence. -/
 private theorem exists_diagonal (hS : S ∈ V) (hs : ∀ j, (j + 1) * s' j ≤ s j)
     (hSs : ∀ m : ℕ, Slim V ZFSet.omega s' (part S (zfNat m))) :

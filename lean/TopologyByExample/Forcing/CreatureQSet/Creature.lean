@@ -206,4 +206,27 @@ theorem Big.prescribe (h : Big P r C m (n + 1) O) (hC : 2 ≤ C) (hs : s ⊆ Fin
     · exact mem_fixed.mpr ⟨Finset.mem_range.mp (hs hp), fun d hd d' hd' ↦
         (hd.2 p hp).trans (hd'.2 p hp).symm⟩
 
+/-- A label can be removed from a big set of labels. -/
+theorem Big.remove {P C m n : ℕ} {r : ℕ → ℕ → Prop} {O A : Set ℕ} (h : Big P r C m (n + 1) O)
+    (hC : 2 ≤ C) (hP : 2 * m < P) (hA : A.Subsingleton) :
+    ∃ O' ⊆ O, Big P r C m n O' ∧ ∀ d ∈ O', d ∉ A := by
+  classical
+  obtain ⟨i, -, O', hO', hb⟩ := h.colour (fun i ↦ if i = 0 then {d | d ∉ A} else A) fun d _ ↦ by
+    by_cases hd : d ∈ A
+    exacts [⟨1, by omega, by simpa using hd⟩, ⟨0, by omega, by simpa using hd⟩]
+  refine ⟨O', fun d hd ↦ (hO' hd).1, hb, fun d hd hdA ↦ ?_⟩
+  by_cases hi : i = 0
+  · have := (hO' hd).2
+    simp only [hi, ite_true] at this
+    exact this hdA
+  · have hs {d} (hd : d ∈ O') : d ∈ A := by
+      have := (hO' hd).2
+      simpa only [ite_eq_right hi] using this
+    have he : fixed P r O' = Finset.range P := Finset.ext fun p ↦ by
+      rw [mem_fixed, Finset.mem_range, and_iff_left_iff_imp]
+      exact fun _ d hd d' hd' ↦ by rw [hA (hs hd) (hs hd')]
+    have := hb.card_fixed
+    rw [he, Finset.card_range] at this
+    omega
+
 end TopologyByExample.Forcing.CreatureQSet

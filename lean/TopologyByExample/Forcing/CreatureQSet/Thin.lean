@@ -94,10 +94,17 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {D : Params M} {T Y p a b t : Z
 def rightOn (D : Params M) (Y b : ZFSet.{u}) (j : ℕ) (O : Set ℕ) : Set ℕ :=
   {d | d ∈ O ∧ ∀ α ∈ b, D.Right Y α j d}
 
+/-- The set of labels contains a big set at the place `j`, with the exponent `n`. -/
+def HasBig (D : Params M) (j n : ℕ) (O : Set ℕ) : Prop := ∃ O' ⊆ O, D.BigAt j n O'
+
+/-- Big sets of labels contain big sets. -/
+theorem BigAt.hasBig {j n : ℕ} {O : Set ℕ} (h : D.BigAt j n O) : D.HasBig j n O :=
+  ⟨O, subset_rfl, h⟩
+
 /-- Prescribing the behaviour for finitely many functions leaves big sets of labels. -/
 theorem IsCond.big_right (hp : D.IsCond T Y p) (hb : b ⊆ aleph1In M) (hf : {z | z ∈ b}.Finite)
     (m : ℕ) : ∃ k, ∀ t ∈ p, k ≤ lh t → zfNat (lh t) ∈ T →
-      D.BigAt (lh t) m (D.rightOn Y b (lh t) (nums (lab p t))) := by
+      D.HasBig (lh t) m (D.rightOn Y b (lh t) (nums (lab p t))) := by
   classical
   obtain ⟨B, hB⟩ := hf.exists_finset_coe
   have hBb {α : ZFSet.{u}} : α ∈ B ↔ α ∈ b := by rw [← Finset.mem_coe, hB]; rfl
@@ -127,8 +134,7 @@ theorem IsCond.big_right (hp : D.IsCond T Y p) (hb : b ⊆ aleph1In M) (hf : {z 
     obtain ⟨k, hk⟩ := Filter.eventually_atTop.mp this
     exact ⟨k, fun α hα α' hα' j hj ↦ hk j hj α hα α' hα'⟩
   obtain ⟨k₃, hk₃⟩ := hd
-  refine ⟨max (max k₁ k₂) (max k₃ (max B.card m)), fun t ht hl hT ↦ ?_⟩
-  have hC := Num.add_two_le_C (lh t)
+  refine ⟨max (max k₁ k₂) (max k₃ (2 * B.card)), fun t ht hl hT ↦ ?_⟩
   have hbig := hk₁ t ht (by omega) hT
   let S := B.image fun α ↦ D.pt α (lh t)
   have hlt {d : ℕ} (hd : d ∈ nums (lab p t)) := lt_of_lab hp.sub ht hd
@@ -138,37 +144,20 @@ theorem IsCond.big_right (hp : D.IsCond T Y p) (hb : b ⊆ aleph1In M) (hf : {z 
   let σ (q : ℕ) : Prop := ∃ α ∈ B, D.pt α (lh t) = q ∧ α ∈ Y
   have hσ {α} (hα : α ∈ B) : σ (D.pt α (lh t)) ↔ α ∈ Y :=
     ⟨fun ⟨α', hα', he, hY⟩ ↦ hk₃ α' hα' α hα (lh t) (by omega) he ▸ hY, fun h ↦ ⟨α, hα, rfl, h⟩⟩
-  by_cases hB0 : B = ∅
-  · have : D.rightOn Y b (lh t) (nums (lab p t)) = nums (lab p t) :=
-      Set.ext fun d ↦ and_iff_left fun α hα ↦
-        absurd (hBb.mpr hα) (hB0 ▸ Finset.notMem_empty α)
-    rw [this]
-    exact hbig.mono (by omega) (by omega)
-  have hc : S.card ≤ Num.C (lh t) ^ (m + 1) := by
-    refine Finset.card_image_le.trans ?_
-    calc B.card ≤ Num.C (lh t) := by omega
-      _ = Num.C (lh t) ^ 1 := (pow_one _).symm
-      _ ≤ _ := Nat.pow_le_pow_right (by omega) (by omega)
-  have := Big.mono (n' := m) (Big.prescribe hbig (by omega) hSr hc σ fun d hd q hq ↦ by
+  have hc : 2 * S.card ≤ lh t := by
+    have : S.card ≤ B.card := Finset.card_image_le
+    omega
+  obtain ⟨O, hO, hOb⟩ := D.sys.prescribe hbig S hSr hc σ fun d hd q hq ↦ by
     obtain ⟨hq, hqf⟩ := Finset.mem_inter.mp hq
     obtain ⟨α, hα, rfl⟩ := Finset.mem_image.mp hq
     obtain ⟨d', hd', hr⟩ := hk₂ α hα t ht (by omega) hT
     have hd'' := mem_nums_lab.mpr hd'
     rw [right_iff (hb (hBb.mp hα)) (hlt hd'')] at hr
-    rw [(mem_fixed.mp hqf).2 d hd d' hd'', hr, hσ hα]) (by omega) (by omega)
-  refine cast (congrArg _ (Set.ext fun d ↦ and_congr_right fun hd ↦ ⟨fun h α hα ↦ ?_,
-    fun h q hq ↦ ?_⟩)) this
-  · have hα' := hBb.mpr hα
-    exact (right_iff (hb hα) (hlt hd)).mpr
-      ((h _ (Finset.mem_image_of_mem _ hα')).trans (hσ hα'))
-  · obtain ⟨α, hα, rfl⟩ := Finset.mem_image.mp hq
-    exact ((right_iff (hb (hBb.mp hα)) (hlt hd)).mp (h α (hBb.mp hα))).trans (hσ hα).symm
-
-/-- Exponents of big sets are bounded. -/
-theorem BigAt.le {j n : ℕ} {O : Set ℕ} (h : D.BigAt j n O) : n ≤ Num.m j := by
-  have h1 := h.card
-  have h2 : n < Num.C j ^ n := Nat.lt_pow_self (by have := Num.add_two_le_C j; omega)
-  omega
+    rw [(mem_fixed.mp hqf).2 d hd d' hd'', hr, hσ hα]
+  refine ⟨O, fun d hd ↦ ⟨(hO hd).1, fun α hα ↦ ?_⟩, hOb⟩
+  have hα' := hBb.mpr hα
+  exact (right_iff (hb hα) (hlt (hO hd).1)).mpr
+    (((hO hd).2 _ (Finset.mem_image_of_mem _ hα')).trans (hσ hα'))
 
 /-- One thinner set of labels serves for all exponents. -/
 private theorem exists_uniform {𝓗 : ZFSet.{u} → Prop} {O : ZFSet.{u}} {j : ℕ} {τ : Prop}
@@ -181,16 +170,16 @@ private theorem exists_uniform {𝓗 : ZFSet.{u} → Prop} {O : ZFSet.{u}} {j : 
   by_cases hτ : τ
   · have hm := le_refl n₀
     have hb := h0 hτ
-    have hC := Num.add_two_le_C j
+    obtain ⟨B, hB⟩ := D.sys.bounded j
     let Q (m : ℕ) : Prop := n₀ ≤ m ∧ D.BigAt j (m + 1) (nums O)
-    have hle {m : ℕ} (hb : D.BigAt j (m + 1) (nums O)) : m ≤ Num.m j := by
-      have := BigAt.le hb
+    have hle {m : ℕ} (hb : D.BigAt j (m + 1) (nums O)) : m ≤ B := by
+      have := hB _ _ hb
       omega
     obtain ⟨hm', hb'⟩ := Nat.findGreatest_spec (P := Q) (hle hb) ⟨hm, hb⟩
     obtain ⟨O', hO, hO', hH⟩ := h2 hτ _ hm' hb'
     obtain ⟨d, hd⟩ := hO'.nonempty
     exact ⟨O', hO, ⟨_, hd⟩, hH, fun _ k hk hb ↦
-      hO'.mono (by omega) (Nat.le_findGreatest (P := Q) (hle hb) ⟨hk, hb⟩)⟩
+      hO'.mono (Nat.le_findGreatest (P := Q) (hle hb) ⟨hk, hb⟩)⟩
   · obtain ⟨O', hO, hne, hH⟩ := h1 hτ
     exact ⟨O', hO, hne, hH, fun h ↦ (hτ h).elim⟩
 
@@ -203,7 +192,7 @@ structure ThinAt (D : Params M) (𝓗 : ZFSet.{u} → ZFSet.{u} → Prop) (T Y p
   big : zfNat (lh t) ∈ T → D.BigAt (lh t) n₀ (nums O)
   right : zfNat (lh t) ∈ T → ∀ d ∈ nums O, ∀ α ∈ a, D.Right Y α (lh t) d
   all : zfNat (lh t) ∈ T → ∀ m ≥ n₀,
-    D.BigAt (lh t) (m + 1) (D.rightOn Y (a ∪ b) (lh t) (nums (lab p t))) →
+    D.HasBig (lh t) (m + 1) (D.rightOn Y (a ∪ b) (lh t) (nums (lab p t))) →
       D.BigAt (lh t) m (nums O) ∧ ∀ d ∈ nums O, ∀ α ∈ b, D.Right Y α (lh t) d
 
 /-- The definition of thinner sets of labels in the model. -/
@@ -214,27 +203,27 @@ def ThinOn (D : Params M) (V : Set ZFSet.{u}) (𝓗 : ZFSet.{u} → ZFSet.{u} �
     (∀ d ∈ O, ∀ α ∈ a, (ZFSet.pair (ZFSet.pair α (dom t)) d ∈ D.E ↔ α ∈ Y)) ∧
     ∀ m ∈ ZFSet.omega.{u}, n ⊆ m → ∀ R ∈ V,
       ZFSet.pair (dom t) (ZFSet.pair (insert m m) R) ∈ D.β →
-      (∀ d ∈ ZFSet.omega.{u}, d ∈ R ↔ d ∈ lab p t ∧
+      (∀ d ∈ ZFSet.omega.{u}, d ∈ R → d ∈ lab p t ∧
         (∀ α ∈ a, (ZFSet.pair (ZFSet.pair α (dom t)) d ∈ D.E ↔ α ∈ Y)) ∧
         ∀ α ∈ b, (ZFSet.pair (ZFSet.pair α (dom t)) d ∈ D.E ↔ α ∈ Y)) →
       ZFSet.pair (dom t) (ZFSet.pair m O) ∈ D.β ∧
         ∀ d ∈ O, ∀ α ∈ b, (ZFSet.pair (ZFSet.pair α (dom t)) d ∈ D.E ↔ α ∈ Y))
 
-/-- The set of right labels, as an element of the model. -/
-private theorem exists_rightOn (hMV : M ⊆ V) (hY : Y ∈ V) (hpV : p ∈ V) (ht : t ∈ p) (hb : b ∈ V) :
-    ∃ R ∈ V, R ⊆ lab p t ∧ nums R = D.rightOn Y b (lh t) (nums (lab p t)) := by
-  have hE := hMV D.E_mem
-  have htV := trans hpV ht
-  have hj := nat_mem (V := V) (lh t)
-  exact ⟨ZFSet.sep (fun d ↦ ∀ α ∈ b, (ZFSet.pair (ZFSet.pair α (zfNat (lh t))) d ∈ D.E ↔ α ∈ Y))
-    (lab p t), sep_mem_of_definable (by zfdef) (lab_mem hpV htV), ZFSet.sep_subset,
-    Set.ext fun _ ↦ ZFSet.mem_sep⟩
+/-- Sets of labels are given by elements of the model. -/
+private theorem exists_nums (hp : D.IsTree p) (ht : t ∈ p) {A : Set ℕ} (hA : A ⊆ nums (lab p t)) :
+    ∃ R ∈ V, R ⊆ lab p t ∧ nums R = A := by
+  obtain ⟨R, hRV, hR⟩ := finite_mem (V := V) (((Set.finite_lt_nat (D.N (lh t))).subset
+    fun d hd ↦ lt_of_lab hp.sub ht (hA hd)).image zfNat.{u}) (Set.image_subset_iff.mpr
+      fun n _ ↦ nat_mem n)
+  refine ⟨R, hRV, fun x hx ↦ ?_, Set.ext fun d ↦ (hR _).trans zfNat_injective.mem_set_image⟩
+  obtain ⟨d, hd, rfl⟩ := (hR x).mp hx
+  exact hA hd
 
 /-- The two descriptions of thinner sets of labels agree. -/
-theorem thinOn_iff {𝓗 : ZFSet.{u} → ZFSet.{u} → Prop} {O : ZFSet.{u}} (hMV : M ⊆ V)
-    (hY : Y ∈ V) (hp : D.IsTree p) (hpV : p ∈ V) (ha : a ∈ V) (ht : t ∈ p) (hb : b ∈ V) :
+theorem thinOn_iff {𝓗 : ZFSet.{u} → ZFSet.{u} → Prop} {O : ZFSet.{u}} (hp : D.IsTree p)
+    (ht : t ∈ p) :
     ThinOn D V 𝓗 T Y p a (zfNat n₀) b t O ↔ ThinAt D 𝓗 T Y p a n₀ b t O := by
-  have hlab {R : ZFSet.{u}} (hR : R ⊆ lab p t) : R ⊆ ZFSet.omega ∧ R ⊆ zfNat (Num.N (lh t)) := by
+  have hlab {R : ZFSet.{u}} (hR : R ⊆ lab p t) : R ⊆ ZFSet.omega ∧ R ⊆ zfNat (D.N (lh t)) := by
     have h1 : R ⊆ ZFSet.omega := fun d hd ↦ (ZFSet.mem_sep.mp (hR hd)).1
     refine ⟨h1, fun d hd ↦ ?_⟩
     obtain ⟨k, rfl⟩ := mem_omega_iff.mp (h1 hd)
@@ -251,15 +240,14 @@ theorem thinOn_iff {𝓗 : ZFSet.{u} → ZFSet.{u} → Prop} {O : ZFSet.{u}} (hM
     have hO := (hlab h1).1
     refine ⟨h1, ⟨x, hx⟩, h3, fun hT ↦ ((D.mem_β _ _ _).mp (h4 hT).1).2,
       fun hT ↦ (hr hO).mp (h4 hT).2.1, fun hT m hm hbig ↦ ?_⟩
-    obtain ⟨R, hRV, hR, hRn⟩ := exists_rightOn (D := D) hMV hY hpV ht (union_mem ha hb)
+    obtain ⟨A, hA, hAb⟩ := hbig
+    obtain ⟨R, hRV, hR, hRn⟩ := exists_nums (V := V) hp ht fun d hd ↦ (hA hd).1
     obtain ⟨h5, h6⟩ := (h4 hT).2.2 _ (zfNat_mem_omega m) (zfNat_subset_iff.mpr hm) R hRV
-      ((D.mem_β _ (m + 1) _).mpr ⟨(hlab hR).2, hRn ▸ hbig⟩) fun d hd ↦ by
+      ((D.mem_β _ (m + 1) _).mpr ⟨(hlab hR).2, hRn ▸ hAb⟩) fun d hd hdR ↦ by
         obtain ⟨d, rfl⟩ := mem_omega_iff.mp hd
-        change d ∈ nums R ↔ _
-        rw [hRn]
-        refine and_congr_right fun _ ↦ ?_
-        simp only [ZFSet.mem_union, or_imp, forall_and]
-        rfl
+        obtain ⟨h7, h8⟩ := hA (hRn ▸ hdR : d ∈ A)
+        exact ⟨h7, fun α hα ↦ h8 α (ZFSet.mem_union.mpr (.inl hα)),
+          fun α hα ↦ h8 α (ZFSet.mem_union.mpr (.inr hα))⟩
     exact ⟨((D.mem_β _ _ _).mp h5).2, (hr hO).mp h6⟩
   · intro h
     have hO := hlab h.sub
@@ -267,12 +255,10 @@ theorem thinOn_iff {𝓗 : ZFSet.{u} → ZFSet.{u} → Prop} {O : ZFSet.{u}} (hM
     refine ⟨h.sub, ⟨x, hx, hO.1 hx⟩, h.thin, fun hT ↦ ⟨(D.mem_β _ _ _).mpr ⟨hO.2, h.big hT⟩,
       (hr hO.1).mpr (h.right hT), fun m hm hnm R hRV hbig hR ↦ ?_⟩⟩
     obtain ⟨m, rfl⟩ := mem_omega_iff.mp hm
-    have hRn : nums R = D.rightOn Y (a ∪ b) (lh t) (nums (lab p t)) := Set.ext fun d ↦ by
-      refine (hR _ (zfNat_mem_omega d)).trans (and_congr_right fun _ ↦ ?_)
-      simp only [ZFSet.mem_union, or_imp, forall_and]
-      rfl
-    obtain ⟨h5, h6⟩ := h.all hT m (zfNat_subset_iff.mp hnm)
-      (hRn ▸ ((D.mem_β _ (m + 1) _).mp hbig).2)
+    obtain ⟨h5, h6⟩ := h.all hT m (zfNat_subset_iff.mp hnm) ⟨nums R, fun d hd ↦ by
+      obtain ⟨h7, h8, h9⟩ := hR _ (zfNat_mem_omega d) hd
+      exact ⟨h7, fun α hα ↦ (ZFSet.mem_union.mp hα).elim (h8 α) (h9 α)⟩,
+        ((D.mem_β _ (m + 1) _).mp hbig).2⟩
     exact ⟨(D.mem_β _ _ _).mpr ⟨hO.2, h5⟩, (hr hO.1).mpr h6⟩
 
 /-- Thinner sets of labels are definable. -/
@@ -288,10 +274,10 @@ theorem definable_thinOn {𝓗 : ZFSet.{u} → ZFSet.{u} → Prop} (h𝓗 : Defi
   all_goals exact .lab (.const hpV) (.var _)
 
 /-- Thinner sets of labels exist. -/
-theorem exists_thinAt (hp : D.IsTree p) (hMV : M ⊆ V) (hY : Y ∈ V) (hpV : p ∈ V)
-    (haV : a ∈ V) {𝓗 : ZFSet.{u} → ZFSet.{u} → Prop} (hb : b ∈ V) (ht : t ∈ p)
+theorem exists_thinAt (hp : D.IsTree p) (hpV : p ∈ V)
+    {𝓗 : ZFSet.{u} → ZFSet.{u} → Prop} (ht : t ∈ p)
     (hbig : zfNat (lh t) ∈ T →
-      D.BigAt (lh t) (n₀ + 1) (D.rightOn Y a (lh t) (nums (lab p t))))
+      D.HasBig (lh t) (n₀ + 1) (D.rightOn Y a (lh t) (nums (lab p t))))
     (h1 : zfNat (lh t) ∉ T → ∀ O ∈ V, O ⊆ lab p t → (∃ x, x ∈ O) → ∃ O' ⊆ O, (∃ x, x ∈ O') ∧ 𝓗 t O')
     (h2 : zfNat (lh t) ∈ T → ∀ m ≥ n₀, ∀ O ∈ V, O ⊆ lab p t →
       D.BigAt (lh t) (m + 1) (nums O) → ∃ O' ⊆ O, D.BigAt (lh t) m (nums O') ∧ 𝓗 t O') :
@@ -301,23 +287,32 @@ theorem exists_thinAt (hp : D.IsTree p) (hMV : M ⊆ V) (hY : Y ∈ V) (hpV : p 
   -- A right set of labels to be thinned out.
   have hbase : ∃ R ∈ V, R ⊆ lab p t ∧ (∃ x, x ∈ R) ∧ (zfNat (lh t) ∈ T →
       D.BigAt (lh t) (n₀ + 1) (nums R) ∧ (∀ d ∈ nums R, ∀ α ∈ a, D.Right Y α (lh t) d) ∧
-      ∀ m ≥ n₀, D.BigAt (lh t) (m + 1) (D.rightOn Y (a ∪ b) (lh t) (nums (lab p t))) →
+      ∀ m ≥ n₀, D.HasBig (lh t) (m + 1) (D.rightOn Y (a ∪ b) (lh t) (nums (lab p t))) →
         D.BigAt (lh t) (m + 1) (nums R) ∧ ∀ d ∈ nums R, ∀ α ∈ b, D.Right Y α (lh t) d) := by
-    have hC := Num.add_two_le_C (lh t)
     by_cases hjT : zfNat (lh t) ∈ T
-    · obtain ⟨R₀, hR₀V, hR₀, hRn₀⟩ := exists_rightOn (D := D) hMV hY hpV ht haV
-      obtain ⟨R₁, hR₁V, hR₁, hRn₁⟩ := exists_rightOn (D := D) hMV hY hpV ht (union_mem haV hb)
-      by_cases hg : D.BigAt (lh t) (n₀ + 1) (nums R₁)
-      · obtain ⟨d, hd⟩ := hg.nonempty
-        refine ⟨R₁, hR₁V, hR₁, ⟨_, hd⟩, fun _ ↦ ⟨hg, fun d hd α hα ↦ ?_, fun m _ hm ↦
-          ⟨hRn₁ ▸ hm, fun d hd α hα ↦ ?_⟩⟩⟩
-        · exact (hRn₁ ▸ hd : d ∈ D.rightOn _ _ _ _).2 α (ZFSet.mem_union.mpr (.inl hα))
-        · exact (hRn₁ ▸ hd : d ∈ D.rightOn _ _ _ _).2 α (ZFSet.mem_union.mpr (.inr hα))
-      · have h0 := hbig hjT
-        obtain ⟨d, hd⟩ := h0.nonempty
-        refine ⟨R₀, hR₀V, hR₀, ⟨_, (hRn₀ ▸ hd : d ∈ nums R₀)⟩, fun _ ↦ ⟨hRn₀ ▸ h0,
-          fun d hd α hα ↦ (hRn₀ ▸ hd : d ∈ D.rightOn _ _ _ _).2 α hα, fun m hnm hm ↦ ?_⟩⟩
-        exact (hg (hRn₁ ▸ hm.mono (by omega) (by omega))).elim
+    · by_cases hg : D.HasBig (lh t) (n₀ + 1) (D.rightOn Y (a ∪ b) (lh t) (nums (lab p t)))
+      · obtain ⟨B, hB⟩ := D.sys.bounded (lh t)
+        classical
+        let Q (m : ℕ) : Prop :=
+          n₀ ≤ m ∧ D.HasBig (lh t) (m + 1) (D.rightOn Y (a ∪ b) (lh t) (nums (lab p t)))
+        have hle {m : ℕ} (h : Q m) : m ≤ B := by
+          obtain ⟨-, A, -, hA⟩ := h
+          have := hB _ _ hA
+          omega
+        have hQ : Q n₀ := ⟨le_rfl, hg⟩
+        obtain ⟨hm, A, hA, hAb⟩ := Nat.findGreatest_spec (P := Q) (hle hQ) hQ
+        obtain ⟨R, hRV, hR, rfl⟩ := exists_nums (V := V) hp ht fun d hd ↦ (hA hd).1
+        obtain ⟨d, hd⟩ := hAb.nonempty
+        refine ⟨R, hRV, hR, ⟨_, hd⟩, fun _ ↦ ⟨hAb.mono (by omega), fun d hd α hα ↦
+          (hA hd).2 α (ZFSet.mem_union.mpr (.inl hα)), fun m hnm hm ↦ ⟨hAb.mono ?_, fun d hd α hα ↦
+            (hA hd).2 α (ZFSet.mem_union.mpr (.inr hα))⟩⟩⟩
+        exact Nat.succ_le_succ (Nat.le_findGreatest (P := Q) (hle ⟨hnm, hm⟩) ⟨hnm, hm⟩)
+      · obtain ⟨A, hA, hAb⟩ := hbig hjT
+        obtain ⟨R, hRV, hR, rfl⟩ := exists_nums (V := V) hp ht fun d hd ↦ (hA hd).1
+        obtain ⟨d, hd⟩ := hAb.nonempty
+        refine ⟨R, hRV, hR, ⟨_, hd⟩, fun _ ↦ ⟨hAb, fun d hd ↦ (hA hd).2, fun m hnm hm ↦ ?_⟩⟩
+        obtain ⟨A, hA, hAb⟩ := hm
+        exact (hg ⟨A, hA, hAb.mono (by omega)⟩).elim
     · obtain ⟨d, hd⟩ := hp.next t ht
       exact ⟨lab p t, lab_mem hpV htV, fun _ h ↦ h, ⟨_, mem_nums_lab.mpr hd⟩,
         fun h ↦ (hjT h).elim⟩
@@ -330,7 +325,7 @@ theorem exists_thinAt (hp : D.IsTree p) (hMV : M ⊆ V) (hY : Y ∈ V) (hpV : p 
   have hOω : O ⊆ ZFSet.omega := fun _ hx ↦ (ZFSet.mem_sep.mp (hOp hx)).1
   have hOV : O ∈ V := by
     have hfin : {x | x ∈ O}.Finite := by
-      refine ((Set.finite_lt_nat (Num.N (lh t))).image zfNat).subset fun x hx ↦ ?_
+      refine ((Set.finite_lt_nat (D.N (lh t))).image zfNat).subset fun x hx ↦ ?_
       obtain ⟨d, rfl⟩ := mem_omega_iff.mp (hOω hx)
       exact ⟨d, lt_of_lab hp.sub ht (hOp hx), rfl⟩
     obtain ⟨O', hO'V, hO'⟩ := finite_mem hfin fun x hx ↦ trans hω (hOω hx)
@@ -495,9 +490,8 @@ theorem IsCond.exists_mixture (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M �
     have hl' : l ≤ lh t := by omega
     obtain ⟨h3, h4⟩ := (hmem ht hl').all hjT (max m n₀) (le_max_right _ _)
       (hk t ht (by omega) hjT)
-    have hC := Num.add_two_le_C (lh t)
     rw [hHe n ht hl']
-    exact ⟨h3.mono (by omega) (le_max_left _ _), h4⟩
+    exact ⟨h3.mono (le_max_left _ _), h4⟩
   have hmix : D.Mixable T Y p l n₀ H e := by
     refine {
       node := fun n t ⟨d, hd⟩ ↦ ⟨((hHl n t d).mp hd).1, ((hHl n t d).mp hd).2.1⟩
@@ -536,7 +530,7 @@ theorem IsCond.exists_thin (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆ V
     (hY : Y ∈ V) (hpV : p ∈ V) (haV : a ∈ V) (ha : a ⊆ aleph1In M) (haf : {z | z ∈ a}.Finite)
     {𝓗 : ZFSet.{u} → ZFSet.{u} → Prop} (h𝓗 : Definable2 V 𝓗)
     (hbig : ∀ t ∈ p, l ≤ lh t → zfNat (lh t) ∈ T →
-      D.BigAt (lh t) (n₀ + 1) (D.rightOn Y a (lh t) (nums (lab p t))))
+      D.HasBig (lh t) (n₀ + 1) (D.rightOn Y a (lh t) (nums (lab p t))))
     (h1 : ∀ t ∈ p, l ≤ lh t → zfNat (lh t) ∉ T → ∀ O ∈ V, O ⊆ lab p t → (∃ x, x ∈ O) →
       ∃ O' ⊆ O, (∃ x, x ∈ O') ∧ 𝓗 t O')
     (h2 : ∀ t ∈ p, l ≤ lh t → zfNat (lh t) ∈ T → ∀ m ≥ n₀, ∀ O ∈ V, O ⊆ lab p t →
@@ -558,11 +552,11 @@ theorem IsCond.exists_thin (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆ V
       ThinOn D V 𝓗 T Y p a (zfNat n₀) b t O) (by zfdef [hthin]) fun z hz ↦ by
       obtain ⟨b, hb, t, ht, rfl⟩ := ZFSet.mem_prod.mp hz
       by_cases hl : l ≤ lh t
-      · obtain ⟨O, hO, h⟩ := exists_thinAt (n₀ := n₀) (T := T) (𝓗 := 𝓗) hpt hMV hY hpV
-          haV (trans hAV hb) ht (hbig t ht hl) (h1 t ht hl) (h2 t ht hl)
+      · obtain ⟨O, hO, h⟩ := exists_thinAt (n₀ := n₀) (T := T) (𝓗 := 𝓗) hpt hpV ht
+          (b := b) (hbig t ht hl) (h1 t ht hl) (h2 t ht hl)
         refine ⟨O, hO, fun b' hb' t' ht' he _ ↦ ?_⟩
         obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-        exact (thinOn_iff hMV hY hpt hpV haV ht (trans hAV hb)).mpr h
+        exact (thinOn_iff hpt ht).mpr h
       · refine ⟨∅, (mem_powersetIn hω).mpr ⟨empty_mem V, ZFSet.empty_subset _⟩,
           fun b' hb' t' ht' he hl' ↦ (hl ?_).elim⟩
         obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
@@ -589,7 +583,7 @@ theorem IsCond.exists_thin (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV : M ⊆ V
     exact ⟨hb, ht, hl, hd, (hOP hb ht).mp h⟩
   have hO {b t : ZFSet.{u}} (hb : b ∈ A) (ht : t ∈ p) (hl : l ≤ lh t) :
       ThinAt D 𝓗 T Y p a n₀ b t (sec (sec Ψ b) t) := by
-    have h := (thinOn_iff hMV hY hpt hpV haV ht (trans hAV hb)).mp
+    have h := (thinOn_iff hpt ht).mp
       (hΦs _ (ZFSet.pair_mem_prod.mpr ⟨hb, ht⟩) b hb t ht rfl
         (dom_eq (hpt.seq ht) ▸ zfNat_subset_iff.mpr hl))
     have he : sec (sec Ψ b) t = apply Φ (ZFSet.pair b t) := ZFSet.ext fun d ↦

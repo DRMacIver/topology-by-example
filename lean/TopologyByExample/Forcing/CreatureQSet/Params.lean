@@ -8,9 +8,11 @@ module
 public import TopologyByExample.Forcing.CreatureQSet.AvoidingFamily
 public import TopologyByExample.Forcing.CreatureQSet.Creature
 public import TopologyByExample.Forcing.CreatureQSet.Numbers
+public import TopologyByExample.Forcing.MeasuredQSet.System
 import TopologyByExample.Forcing.CreatureQSet.Family
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.Internal.Selector
+import TopologyByExample.Forcing.MeasuredQSet.Instances
 import Mathlib.Computability.Primrec.List
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
@@ -19,9 +21,9 @@ import Mathlib.Tactic.Linarith
 # The parameters in the ground model
 
 We collect the data in the ground model which define the poset: at each place a family of finite
-sets of points realising many patterns, the relation of being a big set of labels, and a sequence
-of functions which avoids small slaloms. They exist under CH. We also define the class of bounds
-and the class of widths for which the poset localizes functions.
+sets of points, a notion of big sets of labels, and a sequence of functions which avoids small
+slaloms. Under CH they exist for the big sets of labels which realise many patterns. We also define
+the class of bounds and the class of widths for which the poset localizes functions.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -44,15 +46,22 @@ variable {M : Set ZFSet.{u}} [TransitiveModel M]
 structure Params (M : Set ZFSet.{u}) [TransitiveModel M] where
   /-- The point `p` belongs to the set with label `d` at the place `j`. -/
   r : ℕ → ℕ → ℕ → Prop
-  rich : ∀ j, RichOff (Num.P j) (r j) (Num.m j + 1) ∅ {d | d < Num.N j}
-  /-- The number of labels. -/
-  ν : ZFSet.{u}
-  width_N : Width M Num.N ν
+  /-- The number of labels at the place `j`. -/
+  N : ℕ → ℕ
   /-- The big sets of labels. -/
+  sys : MeasuredQSet.System Num.P N Num.C r
+  fixed_all : ∀ j, fixed (Num.P j) (r j) {d | d < N j} = ∅
+  fix_pos : ∀ j, 0 < sys.fix j
+  pow_le : ∀ j, ((j + 1) * ((∏ i ∈ Finset.range (j + 1), N i) * sys.fix j * (j + 1))) ^ (j + 2) ≤
+    Num.s' j
+  /-- The number of labels, as an element of the model. -/
+  ν : ZFSet.{u}
+  width_N : Width M N ν
+  /-- The big sets of labels, as an element of the model. -/
   β : ZFSet.{u}
   β_mem : β ∈ M
   mem_β : ∀ (j n : ℕ) (O : ZFSet.{u}), ZFSet.pair (zfNat j) (ZFSet.pair (zfNat n) O) ∈ β ↔
-    O ⊆ zfNat (Num.N j) ∧ Big (Num.P j) (r j) (Num.C j) (Num.m j) n (nums O)
+    O ⊆ zfNat (N j) ∧ sys.Big j n (nums O)
   /-- The sequence of functions. -/
   x : ZFSet.{u}
   family : IsFamily M Num.P x
@@ -61,7 +70,7 @@ structure Params (M : Set ZFSet.{u}) [TransitiveModel M] where
   E : ZFSet.{u}
   E_mem : E ∈ M
   mem_E : ∀ (l : ZFSet.{u}) (j d : ℕ), ZFSet.pair (ZFSet.pair l (zfNat j)) (zfNat d) ∈ E ↔
-    ∃ a, ZFSet.pair l (ZFSet.pair (zfNat j) (zfNat a)) ∈ x ∧ d < Num.N j ∧ r j d a
+    ∃ a, ZFSet.pair l (ZFSet.pair (zfNat j) (zfNat a)) ∈ x ∧ d < N j ∧ r j d a
 
 /-- The bounds in the model below towers of a fixed height over the numbers of points. -/
 @[expose] def Bound (M : Set ZFSet.{u}) (b : ℕ → ℕ) : Prop :=
@@ -100,22 +109,49 @@ theorem wide_s' : Wide Num.s' := ⟨4, .of_forall fun j ↦ (Num.s'_pow j).ge⟩
 /-- The width of the slaloms avoided in larger models tends to infinity. -/
 theorem grows_s' : Grows Num.s' := fun k ↦ ⟨k, fun n hn ↦ by have := Num.lt_s' n; omega⟩
 
+namespace Params
+
+variable (D : Params M)
+
+/-- The number of nodes of length `j + 1`, multiplied by a bound for the number of fixed points
+and by `j + 1`. -/
+@[expose] def W (j : ℕ) : ℕ := (∏ i ∈ Finset.range (j + 1), D.N i) * D.sys.fix j * (j + 1)
+
+/-- The number of nodes has a power below the width of the slaloms avoided in larger models. -/
+theorem pow_W_le (j : ℕ) : ((j + 1) * D.W j) ^ (j + 2) ≤ Num.s' j := D.pow_le j
+
+/-- The number of nodes is small in comparison with the slaloms avoided in larger models. -/
+theorem mul_W_le (j : ℕ) : (j + 1) * D.W j ≤ Num.s' j :=
+  (Nat.le_self_pow (by omega) _).trans (D.pow_W_le j)
+
+/-- There are labels at every place. -/
+theorem N_pos (j : ℕ) : 0 < D.N j := by
+  obtain ⟨d, hd⟩ := D.sys.nonempty (D.sys.all (Nat.zero_le j))
+  exact (Nat.zero_le d).trans_lt hd
+
+/-- The number of nodes of length `j + 1`. -/
+theorem prod_le_W (j : ℕ) : ∏ i ∈ Finset.range (j + 1), D.N i ≤ D.W j := by
+  rw [W, mul_assoc]
+  exact Nat.le_mul_of_pos_right _ (Nat.mul_pos (D.fix_pos j) j.succ_pos)
+
 /-- The numbers of nodes are smaller than all widths in the class. -/
-theorem Wide.W_le {c : ℕ → ℕ} (h : Wide c) : ∀ᶠ j in Filter.atTop, (j + 1) * Num.W j ≤ c j := by
+theorem W_le {c : ℕ → ℕ} (h : Wide c) : ∀ᶠ j in Filter.atTop, (j + 1) * D.W j ≤ c j := by
   obtain ⟨i, hi⟩ := h
   filter_upwards [hi, Filter.eventually_ge_atTop (4 * i + 1)] with j hj hij
   by_contra hc
-  have h1 : 1 ≤ (j + 1) * Num.W j := Nat.mul_pos (by omega) (Num.one_le_W j)
+  have h1 : 1 ≤ (j + 1) * D.W j := by omega
   rcases Nat.eq_zero_or_pos i with rfl | h0
   · have := Num.mul_s_lt j
     have : 1 * 1 ≤ (j + 1) * (Num.s j + 1) := Nat.mul_le_mul (by omega) (by omega)
     rw [pow_zero] at hj
     omega
   · have h2 := Nat.pow_lt_pow_left (not_le.mp hc) h0.ne'
-    have h3 : ((j + 1) * Num.W j) ^ i ≤ Num.s' j :=
-      (Nat.pow_le_pow_right h1 (by omega)).trans (Num.pow_W_le j)
+    have h3 : ((j + 1) * D.W j) ^ i ≤ Num.s' j :=
+      (Nat.pow_le_pow_right h1 (by omega)).trans (D.pow_W_le j)
     have h4 : Num.s' j ≤ Num.P j := Num.s'_pow j ▸ Nat.le_self_pow (by omega) _
     omega
+
+end Params
 
 /-- The class of widths, closed under roots. -/
 def widths (M : Set ZFSet.{u}) [TransitiveModel M] : WidthClass M where
@@ -400,11 +436,17 @@ private theorem exists_big {ρ : ZFSet.{u}} (hρ : ρ ∈ M) {r : ℕ → ℕ �
     exact ⟨_, zfNat_mem_omega j, _, ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega n, hO⟩, rfl, _,
       zfNat_mem_omega n, _, hO, rfl, (key hO').mpr h⟩
 
-/-- **Existence of the parameters.** -/
-theorem exists_params (hCH : CHIn M) : Nonempty (Params M) := by
-  obtain ⟨ρ, hρ, r, hr, hrich⟩ := exists_rich (M := M)
-  obtain ⟨β, hβ, hβi⟩ := exists_big hρ hr
-  obtain ⟨ν, hν⟩ := exists_width_of_primrec (V := M) Num.primrec_N
+/-- Parameters are given by a notion of big sets of labels in the model, under CH. -/
+theorem exists_params_of (hCH : CHIn M) {r : ℕ → ℕ → ℕ → Prop} {N : ℕ → ℕ}
+    (sys : MeasuredQSet.System Num.P N Num.C r)
+    (hfix : ∀ j, fixed (Num.P j) (r j) {d | d < N j} = ∅) (hpos : ∀ j, 0 < sys.fix j)
+    (hle : ∀ j, ((j + 1) * ((∏ i ∈ Finset.range (j + 1), N i) * sys.fix j * (j + 1))) ^ (j + 2) ≤
+      Num.s' j) {ν ρ β : ZFSet.{u}} (hν : Width M N ν) (hρ : ρ ∈ M)
+    (hr : ∀ j d a : ℕ, ZFSet.pair (zfNat j) (ZFSet.pair (zfNat d) (zfNat a)) ∈ ρ ↔ r j d a)
+    (hβ : β ∈ M) (hβi : ∀ (j n : ℕ) (O : ZFSet.{u}),
+      ZFSet.pair (zfNat j) (ZFSet.pair (zfNat n) O) ∈ β ↔
+        O ⊆ zfNat (N j) ∧ sys.Big j n (nums O)) :
+    ∃ D : Params M, D.r = r ∧ D.N = N ∧ D.sys ≍ sys := by
   obtain ⟨π, hπ⟩ := exists_width_of_primrec (V := M) Num.primrec_P
   obtain ⟨σ, hσ⟩ := exists_width_of_primrec (V := M) Num.primrec_s
   obtain ⟨x, hx, hxa⟩ := exists_avoiding hCH hσ hπ Num.mul_s_lt
@@ -412,14 +454,15 @@ theorem exists_params (hCH : CHIn M) : Nonempty (Params M) := by
   have h1 := aleph1In_mem (M := M)
   have hxM := hx.mem
   have hνM := hν.mem
-  refine ⟨⟨r, hrich, ν, hν, β, hβ, hβi, x, hx, hxa, _, pairSep_mem (P := fun q d ↦
+  refine ⟨⟨r, N, sys, hfix, hpos, hle, ν, hν, β, hβ, hβi, x, hx, hxa, _, pairSep_mem (P := fun q d ↦
     ∃ l ∈ aleph1In M, ∃ j ∈ ZFSet.omega.{u}, q = ZFSet.pair l j ∧ ∃ a ∈ ZFSet.omega.{u},
       ZFSet.pair l (ZFSet.pair j a) ∈ x ∧ (∃ n ∈ ZFSet.omega.{u}, ZFSet.pair j n ∈ ν ∧ d ∈ n) ∧
-        ZFSet.pair j (ZFSet.pair d a) ∈ ρ) (by zfdef) (prod_mem h1 hω) hω, fun l j d ↦ ?_⟩⟩
+        ZFSet.pair j (ZFSet.pair d a) ∈ ρ) (by zfdef) (prod_mem h1 hω) hω, fun l j d ↦ ?_⟩,
+    rfl, rfl, HEq.rfl⟩
   have key : (∃ a ∈ ZFSet.omega.{u}, ZFSet.pair l (ZFSet.pair (zfNat j) a) ∈ x ∧
       (∃ n ∈ ZFSet.omega.{u}, ZFSet.pair (zfNat j) n ∈ ν ∧ zfNat d ∈ n) ∧
         ZFSet.pair (zfNat j) (ZFSet.pair (zfNat d) a) ∈ ρ) ↔
-      ∃ a, ZFSet.pair l (ZFSet.pair (zfNat j) (zfNat a)) ∈ x ∧ d < Num.N j ∧ r j d a := by
+      ∃ a, ZFSet.pair l (ZFSet.pair (zfNat j) (zfNat a)) ∈ x ∧ d < N j ∧ r j d a := by
     simp only [exists_nat, Width.pair_iff hν, hr, exists_eq_left, zfNat_mem_iff]
   rw [← key, ZFSet.mem_pairSep]
   constructor
@@ -431,6 +474,18 @@ theorem exists_params (hCH : CHIn M) : Nonempty (Params M) := by
     have hl := (ZFSet.pair_mem_prod.mp (hx.sub hax)).1
     exact ⟨_, ZFSet.pair_mem_prod.mpr ⟨hl, zfNat_mem_omega j⟩, _, zfNat_mem_omega d, rfl, l, hl, _,
       zfNat_mem_omega j, rfl, a, ha, hax, h⟩
+
+/-- **Existence of the parameters.** -/
+theorem exists_params (hCH : CHIn M) : Nonempty (Params M) := by
+  obtain ⟨ρ, hρ, r, hr, hrich⟩ := exists_rich (M := M)
+  obtain ⟨β, hβ, hβi⟩ := exists_big hρ hr
+  obtain ⟨ν, hν⟩ := exists_width_of_primrec (V := M) Num.primrec_N
+  obtain ⟨D, -⟩ := exists_params_of hCH (MeasuredQSet.plainSystem hrich)
+    (fun j ↦ Finset.subset_empty.mp ((hrich j).fixed_subset (by omega)))
+    (fun j ↦ Nat.mul_pos two_pos (Num.one_le_m j)) Num.pow_W_le hν hρ hr hβ
+    fun j n O ↦ (hβi j n O).trans <| and_congr_right fun h ↦
+      (and_iff_right fun _ hd ↦ zfNat_mem_iff.mp (h hd)).symm
+  exact ⟨D⟩
 
 end Existence
 
