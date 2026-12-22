@@ -3,7 +3,7 @@
 These are leads for improving the upper bound. The [original bound search](projection-bound.md) was exact for the theorems at its recorded revision. An implication that holds in a single model of ZFC is enough, since ZFC then
 cannot supply the missing space.
 
-The five surviving samples below still pass the catalogue, including its [conditional implications](exclusions/README.md). The 21 properties common to all
+Twelve of the thirteen saved samples now fail. The last selection still passes the recorded implications. The 21 properties common to all
 42-sets [form a full cube in ZFC](core-cube.md), on paper. So a useful exclusion must involve other properties, and
 different 42-sets may need different exclusions.
 
@@ -25,8 +25,20 @@ Each zero-dimensional piece is then regular Hausdorff and has no uncountable
 free sequence. The Dow–Juhász theorem bounds each piece by $\mathfrak c$,
 contradicting the required size. The [replay](../../tests/test_spread_projections.py)
 checks the eight rows against the catalogue under PFA. This uses the consistency
-of PFA to rule out ZFC witnesses. The five sets of B remain candidates.
-The thirteen sets are only samples, so this does not lower the global bound.
+of PFA to rule out ZFC witnesses.
+
+### Four exclusions from strong fan tightness
+
+For the first four sets of B require semi-Hausdorffness and countable strong fan
+tightness, and deny the Reznichenko property. The first condition gives $T_1$.
+Under the [Miller principles](../../content/axioms/miller-principles.md)
+the [fan tightness theorem](../../content/theorems/miller-strong-fan-tightness-implies-reznichenko.md)
+then rules out this pattern. The [replay](../../tests/test_spread_projections.py)
+checks these four sets in that model independently of the PFA argument.
+
+The last set of B, which has the Pytkeev property as a coordinate, passes
+the recorded implications. The upper bound is still 42. Even eliminating
+this last sample would require a new search to decide the bound.
 
 ### Other possible exclusions
 
@@ -62,4 +74,4 @@ been looked up. As we recall, his usual model has $\mathfrak c=2^{\aleph_1}=\ale
 not be enough as it stands.
 
 This note was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
-The laminar complements argument and the eight exclusions were added by Codex (OpenAI GPT-6) working under the direction of Evgenii Pavlov.
+The laminar complements argument and the twelve exclusions were added by Codex (OpenAI GPT-6) working under the direction of Evgenii Pavlov.
