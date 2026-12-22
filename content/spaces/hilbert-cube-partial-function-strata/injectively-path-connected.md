@@ -1,0 +1,9 @@
+---
+value: true
+status: lean
+lean: instance
+---
+The interval $[0,1]$ is path connected. For each $p\in P$ there is a sequence such that $r(x)=p$ whenever $x$ eventually agrees with it, namely $\hat y$ for $p=p_y$ and $a$ for $p=\emptyset$. By the theorem on
+[paths in the refinement of a countable power](../../theorems/dense-stratification-of-power-paths.md)
+the space is path connected. It is also Hausdorff, and
+[path connected Hausdorff spaces are injectively path connected](../../theorems/hausdorff-path-connected-implies-injectively-path-connected.md). $\blacksquare$

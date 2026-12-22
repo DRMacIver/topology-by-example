@@ -749,12 +749,15 @@ public import TopologyByExample.Slices.Sparse
 public import TopologyByExample.Slices.SparseBounds
 public import TopologyByExample.Slices.SparseDecision
 public import TopologyByExample.Spaces.AnticompactCorkscrew
+public import TopologyByExample.Spaces.ArensStrata
+public import TopologyByExample.Spaces.BranchLimits
 public import TopologyByExample.Spaces.Clouds
 public import TopologyByExample.Spaces.CofiniteDescendingCircles
 public import TopologyByExample.Spaces.ColumnRefinementExamples
 public import TopologyByExample.Spaces.CompactSheets
 public import TopologyByExample.Spaces.ConvexThickening
 public import TopologyByExample.Spaces.CountableClosureLineProductReals
+public import TopologyByExample.Spaces.CrownSheets
 public import TopologyByExample.Spaces.Dijkstra
 public import TopologyByExample.Spaces.DiscreteSupportExamples
 public import TopologyByExample.Spaces.EvenTails
@@ -774,6 +777,10 @@ public import TopologyByExample.Spaces.RationalRealScattered
 public import TopologyByExample.Spaces.RationalUpperSets
 public import TopologyByExample.Spaces.Rectangles
 public import TopologyByExample.Spaces.RigidPoset
+public import TopologyByExample.Spaces.StrataProducts
+public import TopologyByExample.Spaces.StratifiedStrip
+public import TopologyByExample.Spaces.UncountableStrata
+public import TopologyByExample.Theorems.AttachLimits
 public import TopologyByExample.Theorems.BiconnectedLimitPointCompactCountablyCompact
 public import TopologyByExample.Theorems.BiconnectedLimitPointCompactPseudocompact
 public import TopologyByExample.Theorems.BiconnectedNonT0Hyperconnected
@@ -783,6 +790,8 @@ public import TopologyByExample.Theorems.ClosedExtensionStabilizers
 public import TopologyByExample.Theorems.CompactLayers
 public import TopologyByExample.Theorems.CompactRefinements
 public import TopologyByExample.Theorems.CompletelyNormalHyperconnected
+public import TopologyByExample.Theorems.CrownStrata
+public import TopologyByExample.Theorems.DenseStrataCovers
 public import TopologyByExample.Theorems.ExtremallyDisconnectedSeqCompactChain
 public import TopologyByExample.Theorems.ExtremallyDisconnectedSequential
 public import TopologyByExample.Theorems.PairedPlaneCompact
@@ -1614,6 +1623,9 @@ public import TopologyByExample.Theorems.CountableBoxes
 public import TopologyByExample.Theorems.OrbitCcc
 public import TopologyByExample.Theorems.CozeroProducts
 public import TopologyByExample.Theorems.PytkeevSubsequences
+public import TopologyByExample.Theorems.SheetStrata
+public import TopologyByExample.Theorems.SigmaCompactTotallySeparated
+public import TopologyByExample.Theorems.SpaceStrata
 public import TopologyByExample.Theorems.StabilizerEvaluation
 public import TopologyByExample.Theorems.StabilizerTransfers
 public import TopologyByExample.Theorems.AlphaSelection
@@ -3120,6 +3132,7 @@ public import TopologyByExample.Theorems.Crossing.PathAvoidance
 public import TopologyByExample.Theorems.Crossing.Projection
 public import TopologyByExample.Theorems.Crossing.ResidualHeight
 public import TopologyByExample.Theorems.Crossing.Suslinian
+public import TopologyByExample.Theorems.TailStrata
 public import TopologyByExample.Theorems.ThreeSphereProduct
 public import TopologyByExample.Theorems.TwistedPathCover
 public import TopologyByExample.Theorems.TwistedPathLight
