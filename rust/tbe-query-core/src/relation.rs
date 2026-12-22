@@ -14,6 +14,7 @@ pub enum RelProvenance {
     Composed { via: usize },
 }
 
+/// One embedding `source ↪ target`: `quals` all hold of a single map.
 #[derive(Debug, Clone)]
 pub struct EmbedEdge {
     pub source: usize,
@@ -22,6 +23,7 @@ pub struct EmbedEdge {
     pub prov: RelProvenance,
 }
 
+/// One continuous surjection `source ↠ target`: `quals` all hold of a single map.
 #[derive(Debug, Clone)]
 pub struct SurjEdge {
     pub source: usize,
@@ -30,11 +32,27 @@ pub struct SurjEdge {
     pub prov: RelProvenance,
 }
 
+/// Relations between spaces, keyed by `(source, target)`.
+///
+/// `embeds` and `surjects` are existential, so two relations on one pair may be witnessed by
+/// different maps. Each pair therefore holds a list of edges, one per known qualifier set, and
+/// qualifiers of different edges are never combined: a rule needing several qualifiers must find
+/// them on one edge (`find_embed` / `find_surject`). An upgrade that applies to every map adds a
+/// strengthened edge after the one it came from, so the first edge entailing a requirement is the
+/// one closest to the original assertions.
 #[derive(Clone, Default)]
 pub struct RelationGraph {
-    pub embeds: HashMap<(usize, usize), EmbedEdge>,
-    pub surjects: HashMap<(usize, usize), SurjEdge>,
+    pub embeds: HashMap<(usize, usize), Vec<EmbedEdge>>,
+    pub surjects: HashMap<(usize, usize), Vec<SurjEdge>>,
     pub homeos: HashSet<(usize, usize)>,
+}
+
+fn first_embed(edges: &[EmbedEdge], quals: EmbedQuals) -> Option<&EmbedEdge> {
+    edges.iter().find(|e| e.quals.entails(quals))
+}
+
+fn first_surject(edges: &[SurjEdge], quals: MapQuals) -> Option<&SurjEdge> {
+    edges.iter().find(|e| e.quals.entails(quals))
 }
 
 impl RelationGraph {
@@ -42,47 +60,55 @@ impl RelationGraph {
         Self::default()
     }
 
+    /// Record that some single embedding `source ↪ target` has all of `quals`.
+    /// Returns `false` if one known map already entails them.
     pub fn add_embed(&mut self, source: usize, target: usize, quals: EmbedQuals, prov: RelProvenance) -> bool {
-        if let Some(existing) = self.embeds.get_mut(&(source, target)) {
-            let merged = existing.quals.union(quals);
-            if merged == existing.quals {
-                return false;
-            }
-            existing.quals = merged;
-            return true;
+        if self.find_embed(source, target, quals).is_some() {
+            return false;
         }
-        self.embeds.insert(
-            (source, target),
-            EmbedEdge {
-                source,
-                target,
-                quals,
-                prov,
-            },
-        );
+        self.embeds.entry((source, target)).or_default().push(EmbedEdge {
+            source,
+            target,
+            quals,
+            prov,
+        });
         true
     }
 
+    /// Record that some single continuous surjection `source ↠ target` has all of `quals`.
+    /// Returns `false` if one known map already entails them.
     pub fn add_surject(&mut self, source: usize, target: usize, quals: MapQuals, prov: RelProvenance) -> bool {
         let quals = quals.close();
-        if let Some(existing) = self.surjects.get_mut(&(source, target)) {
-            let merged = existing.quals.union(quals);
-            if merged == existing.quals {
-                return false;
-            }
-            existing.quals = merged;
-            return true;
+        if self.find_surject(source, target, quals).is_some() {
+            return false;
         }
-        self.surjects.insert(
-            (source, target),
-            SurjEdge {
-                source,
-                target,
-                quals,
-                prov,
-            },
-        );
+        self.surjects.entry((source, target)).or_default().push(SurjEdge {
+            source,
+            target,
+            quals,
+            prov,
+        });
         true
+    }
+
+    /// The first known embedding `source ↪ target` that by itself entails `quals`.
+    pub fn find_embed(&self, source: usize, target: usize, quals: EmbedQuals) -> Option<&EmbedEdge> {
+        first_embed(self.embeds.get(&(source, target))?, quals)
+    }
+
+    /// The first known surjection `source ↠ target` that by itself entails `quals`.
+    pub fn find_surject(&self, source: usize, target: usize, quals: MapQuals) -> Option<&SurjEdge> {
+        first_surject(self.surjects.get(&(source, target))?, quals)
+    }
+
+    /// For each pair with a single embedding entailing `quals`, the first such edge.
+    pub fn embeds_with(&self, quals: EmbedQuals) -> impl Iterator<Item = &EmbedEdge> {
+        self.embeds.values().filter_map(move |edges| first_embed(edges, quals))
+    }
+
+    /// For each pair with a single surjection entailing `quals`, the first such edge.
+    pub fn surjects_with(&self, quals: MapQuals) -> impl Iterator<Item = &SurjEdge> {
+        self.surjects.values().filter_map(move |edges| first_surject(edges, quals))
     }
 
     pub fn add_homeo(&mut self, a: usize, b: usize, prov: RelProvenance) -> bool {
@@ -143,7 +169,7 @@ impl RelationGraph {
             let mut changed = false;
 
             if !self.embeds.is_empty() {
-                let embed_list: Vec<EmbedEdge> = self.embeds.values().cloned().collect();
+                let embed_list: Vec<EmbedEdge> = self.embeds.values().flatten().cloned().collect();
                 for e in &embed_list {
                     if !e.quals.closed
                         && has_opt(known_props, e.source, compact_pi)
@@ -173,7 +199,7 @@ impl RelationGraph {
             }
 
             if !self.surjects.is_empty() {
-                let surj_list: Vec<SurjEdge> = self.surjects.values().cloned().collect();
+                let surj_list: Vec<SurjEdge> = self.surjects.values().flatten().cloned().collect();
                 for e in &surj_list {
                     if has_opt(known_props, e.source, compact_pi)
                         && has_opt(known_props, e.target, t2_pi)
@@ -197,7 +223,7 @@ impl RelationGraph {
             }
 
             if self.embeds.len() >= 2 {
-                let embeds_now: Vec<EmbedEdge> = self.embeds.values().cloned().collect();
+                let embeds_now: Vec<EmbedEdge> = self.embeds.values().flatten().cloned().collect();
                 for e1 in &embeds_now {
                     for e2 in &embeds_now {
                         if e1.target == e2.source && e1.source != e2.target {
@@ -214,7 +240,7 @@ impl RelationGraph {
             }
 
             if self.surjects.len() >= 2 {
-                let surjs_now: Vec<SurjEdge> = self.surjects.values().cloned().collect();
+                let surjs_now: Vec<SurjEdge> = self.surjects.values().flatten().cloned().collect();
                 for e1 in &surjs_now {
                     for e2 in &surjs_now {
                         if e1.target == e2.source && e1.source != e2.target {
@@ -282,8 +308,8 @@ impl RelationGraph {
             for (li, law) in kb.kb.relational_cardinal_laws.iter().enumerate() {
                 let cl = &kb.compiled_rel_card_laws[li];
                 if law.relation == "embeds" && !self.embeds.is_empty() {
-                    for e in self.embeds.values() {
-                        if !e.quals.entails(law.embed_quals) || !check_guards(known_props, e.source, e.target, cl) {
+                    for e in self.embeds_with(law.embed_quals) {
+                        if !check_guards(known_props, e.source, e.target, cl) {
                             continue;
                         }
                         let u = cards.intern(CardKey::Func(e.source, law.func.clone()));
@@ -325,8 +351,8 @@ impl RelationGraph {
                         }
                     }
                 } else if law.relation == "surjects" && !self.surjects.is_empty() {
-                    for e in self.surjects.values() {
-                        if !e.quals.entails(law.map_quals) || !check_guards(known_props, e.source, e.target, cl) {
+                    for e in self.surjects_with(law.map_quals) {
+                        if !check_guards(known_props, e.source, e.target, cl) {
                             continue;
                         }
                         let u = cards.intern(CardKey::Func(e.source, law.func.clone()));
@@ -380,7 +406,7 @@ impl RelationGraph {
             let mut changed = false;
 
             // Property-driven upgrades on embeddings
-            let embed_list: Vec<EmbedEdge> = self.embeds.values().cloned().collect();
+            let embed_list: Vec<EmbedEdge> = self.embeds.values().flatten().cloned().collect();
             for e in &embed_list {
                 let s_props = known_props.get(e.source);
                 let t_props = known_props.get(e.target);
@@ -411,7 +437,7 @@ impl RelationGraph {
             }
 
             // Property-driven upgrades on surjections
-            let surj_list: Vec<SurjEdge> = self.surjects.values().cloned().collect();
+            let surj_list: Vec<SurjEdge> = self.surjects.values().flatten().cloned().collect();
             for e in &surj_list {
                 let s_props = known_props.get(e.source);
                 let t_props = known_props.get(e.target);
@@ -436,7 +462,7 @@ impl RelationGraph {
             }
 
             // Transitive composition of embeddings
-            let embeds_now: Vec<EmbedEdge> = self.embeds.values().cloned().collect();
+            let embeds_now: Vec<EmbedEdge> = self.embeds.values().flatten().cloned().collect();
             for e1 in &embeds_now {
                 for e2 in &embeds_now {
                     if e1.target == e2.source && e1.source != e2.target {
@@ -452,7 +478,7 @@ impl RelationGraph {
             }
 
             // Transitive composition of surjections
-            let surjs_now: Vec<SurjEdge> = self.surjects.values().cloned().collect();
+            let surjs_now: Vec<SurjEdge> = self.surjects.values().flatten().cloned().collect();
             for e1 in &surjs_now {
                 for e2 in &surjs_now {
                     if e1.target == e2.source && e1.source != e2.target {
@@ -509,10 +535,7 @@ impl RelationGraph {
 
             for law in &kb.kb.relational_cardinal_laws {
                 if law.relation == "embeds" {
-                    for e in self.embeds.values() {
-                        if !e.quals.entails(law.embed_quals) {
-                            continue;
-                        }
+                    for e in self.embeds_with(law.embed_quals) {
                         if !check_guards(e.source, e.target, &law.guards) {
                             continue;
                         }
@@ -547,10 +570,7 @@ impl RelationGraph {
                         }
                     }
                 } else if law.relation == "surjects" {
-                    for e in self.surjects.values() {
-                        if !e.quals.entails(law.map_quals) {
-                            continue;
-                        }
+                    for e in self.surjects_with(law.map_quals) {
                         if !check_guards(e.source, e.target, &law.guards) {
                             continue;
                         }
@@ -590,7 +610,7 @@ impl RelationGraph {
         }
 
         // Minimal fallback for synthetic unit-test KBs without `relational_cardinal_laws`.
-        for e in self.embeds.values() {
+        for e in self.embeds_with(EmbedQuals::BARE) {
             for &(func, lean, lean_module) in &[
                 ("size", "Cardinal.mk_le_of_injective hf.injective", ""),
                 ("card", "TopologyByExample.Cardinals.card_le_of_injective hf.injective", ""),
@@ -629,7 +649,7 @@ impl RelationGraph {
                 )?;
             }
         }
-        for e in self.surjects.values() {
+        for e in self.surjects_with(MapQuals::CONTINUOUS) {
             for &(func, lean) in &[
                 ("size", "Cardinal.mk_le_of_surjective hsurj"),
                 ("card", "TopologyByExample.Cardinals.card_le_of_surjective hsurj"),

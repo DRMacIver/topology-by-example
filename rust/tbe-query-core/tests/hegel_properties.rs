@@ -819,3 +819,44 @@ fn universal_power_candidates_filtered_and_ranked_compile() {
         verify_result_lean(&result, query);
     }
 }
+
+/// `embeds` and `surjects` are existential, so qualifiers asserted by separate relations on one
+/// pair may hold of different maps and must not be combined.
+#[test]
+fn separate_relations_are_not_assumed_to_share_a_map() {
+    let engine = load_engine();
+    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
+
+    // Satisfied by a one-point space and an infinite particular-point space: the particular point
+    // is dense, every other point is closed, and the target is not compact.
+    let query = "exists(x, exists(y, closed_embeds(x, y) & dense_embeds(x, y) & compact(x) & ~compact(y)))";
+    let result = engine.run(query, budget, false).unwrap();
+    assert!(!matches!(result, QueryResult::No { .. }), "{query}\n{result:?}");
+
+    for query in [
+        "forall(x, forall(y, (closed_embeds(x, y) & dense_embeds(x, y)) -> embeds(closed dense, x, y)))",
+        "forall(x, forall(y, (open_surjects(x, y) & closed_surjects(x, y)) -> surjects(open closed, x, y)))",
+    ] {
+        let result = engine.run(query, budget, false).unwrap();
+        assert!(!matches!(result, QueryResult::Yes { .. }), "{query}\n{result:?}");
+    }
+}
+
+/// Qualifiers of one map still combine, including those gained by an upgrade that applies to every
+/// map (compact source and Hausdorff target), and separate maps can each contribute a transfer.
+#[test]
+fn qualifiers_of_one_map_still_combine() {
+    let engine = load_engine();
+    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
+    for query in [
+        "exists(x, exists(y, embeds(closed dense, x, y) & compact(x) & ~compact(y)))",
+        "exists(x, exists(y, dense_embeds(x, y) & compact(x) & t2(y) & ~compact(y)))",
+        "exists(x, exists(y, closed_embeds(x, y) & open_embeds(x, y) & compact(y) & ~compact(x)))",
+    ] {
+        let result = engine.run(query, budget, false).unwrap();
+        assert!(matches!(result, QueryResult::No { .. }), "{query}\n{result:?}");
+    }
+    let query = "forall(x, forall(y, (open_surjects(x, y) & compact(x) & t2(y)) -> surjects(open closed, x, y)))";
+    let result = engine.run(query, budget, false).unwrap();
+    assert!(matches!(result, QueryResult::Yes { .. }), "{query}\n{result:?}");
+}
