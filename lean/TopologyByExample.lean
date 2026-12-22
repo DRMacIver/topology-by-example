@@ -3253,7 +3253,9 @@ public import TopologyByExample.Theorems.IncidenceNeighbours
 public import TopologyByExample.Theorems.IncidenceRealisation
 public import TopologyByExample.Theorems.IndecomposableHomogeneity
 public import TopologyByExample.Theorems.Indiscrete
+public import TopologyByExample.Theorems.IndiscreteHomotopy
 public import TopologyByExample.Theorems.IndiscretePointActions
+public import TopologyByExample.Theorems.IndiscretePowerBounds
 public import TopologyByExample.Theorems.IndiscreteProductTransfers
 public import TopologyByExample.Theorems.InseparableActions
 public import TopologyByExample.Theorems.InseparableStabilizers

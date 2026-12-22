@@ -140,7 +140,9 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianOrdinalFibresActions` and `ArtinianOrdinalFibresGroups` compute the
   automorphisms of these spaces. `ArtinianOrdinalFibresModels` gives existence for
   prescribed fibre cardinalities. `IndiscretePointActions` characterises commutativity
-  for the indiscrete double and studies point stabilizers.
+  for the indiscrete double and studies point stabilizers. `IndiscreteHomotopy`
+  compares spaces with homeomorphic Kolmogorov quotients, and `IndiscretePowerBounds`
+  treats cardinal bounds for products, sums and replacements of a point.
   `ArtinianContractions` and `ArtinianLongChains` give criteria for pointed contractions.
   `ArtinianFiniteUnit` proves the existence of homotopy units for contractible
   spaces with finitely many opens. `ArtinianFiniteUnitBeat` characterises pointed
