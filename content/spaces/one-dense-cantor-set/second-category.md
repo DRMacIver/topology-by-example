@@ -2,6 +2,7 @@
 value: false
 status: lean
 lean: TopologyByExample.OneDenseCantor.isMeagre_univ
+lean_proof: "fun h => h TopologyByExample.OneDenseCantor.isMeagre_univ"
 ---
 The set $R$ is closed, and every nonempty open set meets $D$, so $R$ is nowhere dense.
 For $n\in\mathbb N$ let $F_n$ be the set of $x\in C$ with $x_k=1$ for all $k\geq n$. It is closed in $C$. Every
