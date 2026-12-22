@@ -4154,3 +4154,12 @@ public import TopologyByExample.Theorems.ZeroDimAndScatteredChar
 public import TopologyByExample.Theorems.ZeroDimensionalUnions
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Vendor.TallIdealPart01
+public import TopologyByExample.Spaces.RationalCurve.Baire
+public import TopologyByExample.Spaces.RationalCurve.Basic
+public import TopologyByExample.Spaces.RationalCurve.Convergence
+public import TopologyByExample.Spaces.RationalCurve.Homeomorphisms
+public import TopologyByExample.Spaces.TaggedRationalCurve
+public import TopologyByExample.Spaces.TaggedSpace.Basic
+public import TopologyByExample.Spaces.TaggedSpace.Homeomorphisms
+public import TopologyByExample.Spaces.TaggedSpace.Properties
+public import TopologyByExample.Theorems.AlphaFiniteFactor

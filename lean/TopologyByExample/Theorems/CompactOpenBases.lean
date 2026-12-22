@@ -74,9 +74,9 @@ theorem CoherentSpace.of_prespectral {X : Type*} [TopologicalSpace X] [WellFilte
       exact h' (hx _ ⟨A, B, hA, hA', hB, hB', hKA, h, rfl⟩).2
 
 /-- Suppose that every neighbourhood of a point contains an open neighbourhood `B` with a finite
-set of isolated points such that a homeomorphism fixing these points preserves `B`. In a locally
-compact space this makes the compact-open topology on the homeomorphism group a group topology. -/
-theorem CompactOpenHomeoGroup.of_isolated {X : Type*} [TopologicalSpace X] [LocallyCompactSpace X]
+set of isolated points such that a homeomorphism fixing these points preserves `B`. Then the
+compact-open topology on the homeomorphism group is a group topology. -/
+theorem CompactOpenHomeoGroup.of_isolated {X : Type*} [TopologicalSpace X]
     (h : ∀ x : X, ∀ U : Set X, IsOpen U → x ∈ U → ∃ B : Set X, IsOpen B ∧ x ∈ B ∧ B ⊆ U ∧
       ∃ F : Set X, F.Finite ∧ (∀ y ∈ F, IsOpen {y}) ∧
         ∀ f : X ≃ₜ X, (∀ y ∈ F, f y = y) → ∀ y ∈ B, f y ∈ B) :
@@ -84,9 +84,38 @@ theorem CompactOpenHomeoGroup.of_isolated {X : Type*} [TopologicalSpace X] [Loca
   let := compactOpenHomeoTopology X
   have emb : Continuous (Homeomorph.toContinuousMap : (X ≃ₜ X) → C(X, X)) :=
     continuous_induced_dom
+  have near (f : X ≃ₜ X) {F : Set X} (hF : F.Finite) (hFo : ∀ y ∈ F, IsOpen {y}) :
+      ∀ᶠ g : X ≃ₜ X in 𝓝 f, ∀ y ∈ F, g y = f y := by
+    refine (Filter.eventually_all_finite hF).2 fun y hy ↦ ?_
+    have ho : IsOpen ({f y} : Set X) := by
+      simpa using f.isOpenMap _ (hFo y hy)
+    have hc := (ContinuousMap.isOpen_setOfPred_mapsTo
+      (isCompact_singleton (x := y)) ho).preimage emb
+    filter_upwards [hc.mem_nhds (by simp [MapsTo])] with g hg
+    simpa [MapsTo] using hg
   refine ⟨continuous_induced_rng.2 ?_, continuous_induced_rng.2 ?_⟩
-  · exact ContinuousMap.continuous_comp'.comp
-      ((emb.comp continuous_fst).prodMk (emb.comp continuous_snd))
+  · refine ContinuousMap.continuous_compactOpen.2 fun K hK U hU ↦
+      isOpen_iff_mem_nhds.2 fun ⟨f, g⟩ hf ↦ ?_
+    replace hf : MapsTo (f.trans g) K U := hf
+    have key (x : X) (hx : x ∈ K) : ∃ W : Set X, IsOpen W ∧ x ∈ W ∧
+        ∀ᶠ p : (X ≃ₜ X) × (X ≃ₜ X) in 𝓝 (f, g), MapsTo (p.1.trans p.2) W U := by
+      obtain ⟨B, hB, hxB, hBU, F, hF, hFo, hFB⟩ := h x _ (hU.preimage (f.trans g).continuous)
+        (hf hx)
+      refine ⟨B, hB, hxB, ?_⟩
+      have h2 := near g (hF.image f) (by
+        rintro _ ⟨y, hy, rfl⟩
+        simpa using f.isOpenMap _ (hFo y hy))
+      rw [nhds_prod_eq]
+      filter_upwards [(near f hF hFo).prod_mk h2] with p hp y hy
+      have := hBU (hFB ((p.1.trans p.2).trans (f.trans g).symm) (fun z hz ↦ by
+        simp [hp.1 z hz, hp.2 _ (mem_image_of_mem f hz)]) y hy)
+      simpa using this
+    choose! W hW hxW hev using key
+    obtain ⟨t, htK, ht⟩ := hK.elim_nhds_subcover W fun x hx ↦ (hW x hx).mem_nhds (hxW x hx)
+    filter_upwards [(Filter.eventually_all_finset t).2 fun x hx ↦ hev x (htK x hx)] with g hg
+    intro x hx
+    obtain ⟨y, hy, hxy⟩ := mem_iUnion₂.1 (ht hx)
+    exact hg y hy hxy
   · refine ContinuousMap.continuous_compactOpen.2 fun K hK U hU ↦
       isOpen_iff_mem_nhds.2 fun f hf ↦ ?_
     replace hf : MapsTo f.symm K U := hf
@@ -94,15 +123,7 @@ theorem CompactOpenHomeoGroup.of_isolated {X : Type*} [TopologicalSpace X] [Loca
         ∀ᶠ g : X ≃ₜ X in 𝓝 f, MapsTo g.symm W U := by
       obtain ⟨B, hB, hxB, hBU, F, hF, hFo, hFB⟩ := h (f.symm x) U hU (hf hx)
       refine ⟨f '' B, f.isOpenMap _ hB, ⟨_, hxB, by simp⟩, ?_⟩
-      have hev : ∀ᶠ g : X ≃ₜ X in 𝓝 f, ∀ y ∈ F, g y = f y := by
-        refine (Filter.eventually_all_finite hF).2 fun y hy ↦ ?_
-        have ho : IsOpen ({f y} : Set X) := by
-          simpa using f.isOpenMap _ (hFo y hy)
-        have hc := (ContinuousMap.isOpen_setOfPred_mapsTo
-          (isCompact_singleton (x := y)) ho).preimage emb
-        filter_upwards [hc.mem_nhds (by simp [MapsTo])] with g hg
-        simpa [MapsTo] using hg
-      filter_upwards [hev] with g hg
+      filter_upwards [near f hF hFo] with g hg
       rintro _ ⟨y, hy, rfl⟩
       refine hBU ?_
       have := hFB (f.trans g.symm) (fun z hz ↦ by simp [← hg z hz]) y hy
