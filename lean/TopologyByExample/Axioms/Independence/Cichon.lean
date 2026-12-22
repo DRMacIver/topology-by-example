@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Forcing.Bridge.CichonBridge
 public import TopologyByExample.Forcing.Bridge.CichonSyntax
+import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import TopologyByExample.Forcing.Sacks.Model
 
 /-!
@@ -21,6 +22,8 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 -/
 
 @[expose] public noncomputable section
+
+universe u
 
 namespace TopologyByExample.Forcing
 
@@ -50,6 +53,17 @@ theorem satisfies_meagreUniformityEqAleph1Sentence_iff :
 theorem satisfies_existsLuzinSetSentence_iff :
     Satisfies M existsLuzinSetSentence ↔ ExistsLuzinSetIn M :=
   ExistsLuzinSetIn.exists_sentence.choose_spec.2 M
+
+/-- The category covering argument also applies to the models of Martin's axiom
+for σ-centred posets with more than ℵ₁ reals, including those with a Souslin tree. -/
+theorem martinAxiomSigmaCentredIn_not_chIn_implies_not_meagreCoveringEqAleph1In
+    {N : Set ZFSet.{u}} [TransitiveModel N] (h : MartinAxiomSigmaCentredIn N) (hn : ¬CHIn N) :
+    ¬MeagreCoveringEqAleph1In N := by
+  apply not_meagreCoveringEqAleph1In_of_countable_forcing
+  intro P hp D hd hi
+  exact h P (isSigmaCentredIn_of_isCountableIn P hp) D hd fun he ↦
+    hn (hasInjectionIn_trans (TransitiveModel.powersetIn_mem TransitiveModel.omega_mem)
+      hd aleph1In_mem he hi)
 
 /-- The sentence for cov(ℳ) = ℵ₁ is independent of ZFC. -/
 def meagreCoveringEqAleph1IndependentOfZFC :

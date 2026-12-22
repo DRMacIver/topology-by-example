@@ -126,6 +126,73 @@ def test_query_joint_consistency_van_douwen_and_oca():
     assert not res_contra.certified_with_lc
 
 
+@pytest.mark.parametrize(
+    ("covering", "uniformity", "model_id"),
+    [
+        (False, True, "model2-cohen-aleph2"),
+        (True, False, "model9-random-aleph2"),
+        (False, False, "modelA-fs-random"),
+        (True, True, "modelB-sacks"),
+    ],
+)
+def test_category_models_at_fixed_arithmetic(covering, uniformity, model_id):
+    common = [
+        "continuum-aleph-two",
+        "continuum-power-aleph-one",
+        "bounding-number-aleph-one",
+        "splitting-number-aleph-one",
+        "tower-number-aleph-one",
+        "binary-souslin-tree",
+    ]
+    # The two equalities separate the four models. The extra literals check
+    # the hypotheses for the topological counterexamples in the same model.
+    categories = [
+        ("" if covering else "~") + "meagre-covering-aleph-one",
+        ("" if uniformity else "~") + "meagre-uniformity-aleph-one",
+    ]
+    extra = [
+        ("" if covering else "~") + "dominating-number-aleph-one",
+        ("" if uniformity else "~") + "exists-luzin-set",
+    ]
+    for more in ([], extra):
+        res = query_joint_consistency(common + categories + more)
+        assert not res.unbridged_axioms
+        assert [m.id for m in res.pure_zfc_models] == [model_id]
+
+
+def test_category_bridges_and_model_mentions():
+    bridges = scan_axiom_bridges()
+    for aid, declaration in [
+        ("meagre-covering-aleph-one", "meagreCoveringEqAleph1IndependentOfZFC"),
+        ("meagre-uniformity-aleph-one", "meagreUniformityEqAleph1IndependentOfZFC"),
+        ("exists-luzin-set", "existsLuzinSetIndependentOfZFC"),
+    ]:
+        assert bridges[aid].declaration == f"TopologyByExample.Forcing.{declaration}"
+    hits = detect_axioms_in_text(r"cov(\mathcal{M}), non(ℳ), and a Luzin set")
+    assert set(hits) == {
+        "meagre-covering-aleph-one", "meagre-uniformity-aleph-one", "exists-luzin-set"
+    }
+    assert "exists-luzin-set" in detect_axioms_in_text("Lusin sets")
+    assert "exists-luzin-set" not in detect_axioms_in_text("Luzin gaps")
+    assert not detect_missing_models_in_text("Sacks model, cov(M), non(ℳ)")
+    assert "cichon-measure-category" in detect_missing_models_in_text("cov(𝒩) and non(M)")
+    assert "cichon-measure-category" in detect_missing_models_in_text("add(ℳ)")
+    assert not detect_axioms_in_text(r"non(\mathcal{N}) = cov(N)")
+
+
+def test_category_constraints_and_unknown_cells():
+    for hypotheses in [
+        ["exists-luzin-set", "~meagre-uniformity-aleph-one"],
+        ["dominating-number-aleph-one", "~meagre-covering-aleph-one"],
+        ["meagre-covering-aleph-one", "martins-axiom-sigma-centred", "~ch"],
+    ]:
+        assert not query_joint_consistency(hypotheses).certified_with_lc
+    # The present Miller certificate leaves the category columns open.
+    res = query_joint_consistency(["miller-principles", "meagre-uniformity-aleph-one"])
+    assert not res.certified_with_lc
+    assert "model13-miller" in {m.id for m in res.compatible_uncertain_models}
+
+
 def test_query_joint_consistency_unknown_axiom_raises():
     with pytest.raises(ValueError, match="Unknown forcing axiom"):
         query_joint_consistency(["not-a-real-axiom"])

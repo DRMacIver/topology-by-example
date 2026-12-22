@@ -444,6 +444,44 @@ FORCING_AXIOMS: tuple[ForcingAxiomSpec, ...] = (
         zfc_independent_in_forcing=True,
         patterns=(r"\bLaverPrinciples\b", r"\bLaver(?:['’]s)?\s+model\b"),
     ),
+    ForcingAxiomSpec(
+        id="meagre-covering-aleph-one",
+        symbol="cov(ℳ)=ℵ₁",
+        name="Covering number of category equals ℵ₁",
+        group="B: Cardinal characteristics",
+        forcing_sentence="meagreCoveringEqAleph1Sentence",
+        forcing_module="TopologyByExample.Axioms.Independence.Cichon",
+        lean_prop="TopologyByExample.CardinalCharacteristics.meagreCoveringNumber = Cardinal.aleph 1",
+        patterns=(
+            r"\bcov\s*\(\s*(?:[Mℳ]|\\mathcal\s*\{M\})\s*\)",
+            r"\bmeagreCoveringNumber\b",
+            r"\bcovering number of (?:the )?(?:category|mea(?:gre|ger) ideal)\b",
+        ),
+    ),
+    ForcingAxiomSpec(
+        id="meagre-uniformity-aleph-one",
+        symbol="non(ℳ)=ℵ₁",
+        name="Uniformity number of category equals ℵ₁",
+        group="B: Cardinal characteristics",
+        forcing_sentence="meagreUniformityEqAleph1Sentence",
+        forcing_module="TopologyByExample.Axioms.Independence.Cichon",
+        lean_prop="TopologyByExample.CardinalCharacteristics.meagreUniformityNumber = Cardinal.aleph 1",
+        patterns=(
+            r"\bnon\s*\(\s*(?:[Mℳ]|\\mathcal\s*\{M\})\s*\)",
+            r"\bmeagreUniformityNumber\b",
+            r"\buniformity number of (?:the )?(?:category|mea(?:gre|ger) ideal)\b",
+        ),
+    ),
+    ForcingAxiomSpec(
+        id="exists-luzin-set",
+        symbol="Luzin",
+        name="Existence of a Luzin set",
+        group="D: Combinatorial principles",
+        forcing_sentence="existsLuzinSetSentence",
+        forcing_module="TopologyByExample.Axioms.Independence.Cichon",
+        lean_prop="TopologyByExample.SetTheory.ExistsLuzinSet",
+        patterns=(r"\b(?:Exists|Is)LuzinSet\b", r"\bLu[sz]in[- ]sets?\b"),
+    ),
 )
 
 AXIOM_BY_ID: dict[str, ForcingAxiomSpec] = {a.id: a for a in FORCING_AXIOMS}
@@ -457,7 +495,14 @@ def _model_values(row: Sequence[str]) -> dict[str, str]:
 
 # Columns follow AXIOM_ORDER:
 # [ch, c=ℵ₂, ℵ₂<c, ℵ_ω≤c, ℵ_ω≤2^c, 2^{ℵ₁}=c, b=ℵ₁, t=ℵ₁, t=c, s=ℵ₁, p=c, d=ℵ₁,
-#  MA(σ-c), MA(ℵ₁), OCA, PFA, ◊, ◊(S), ST, ♣*, NSV, NSV_σ, D₂+coding, BC, Miller, Laver]
+#  MA(σ-c), MA(ℵ₁), OCA, PFA, ◊, ◊(S), ST, ♣*, NSV, NSV_σ, D₂+coding, BC, Miller, Laver,
+#  cov(ℳ)=ℵ₁, non(ℳ)=ℵ₁, Luzin]
+# See four_models_diagonal_regrouping for Models 2, 9, A, B. The Cohen proofs
+# cohenPoset_not_meagreCoveringEqAleph1In and cohenPoset_existsLuzinSetIn
+# also apply to the last forcing in 3 and 5b. CH gives all three positive
+# answers. MA(ℵ₁), or MA(σ-centred) with ¬CH, gives large cov(ℳ). For the
+# other negative answers use Luzin → small non(ℳ) → small b → small t in
+# CichonInternal and FSRandom.Bounding.
 # In each model MillerReapingIn implies b=ℵ₁ and rules out MA(ℵ₁).
 # MillerApproximationIn rules out CH and d=ℵ₁. For the negative entries
 # see Forcing.Miller.CardinalsReaping and Forcing.Miller.Cardinals.
@@ -474,6 +519,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "T", "F", "F", "F", "F", "F", "T", "T", "T", "T", "T", "T",
             "T", "F", "?", "F", "T", "T", "T", "T", "?", "?", "?", "?", "F", "F",
+            "T", "T", "T",
         ]),
     ),
     ForcingModelSpec(
@@ -488,6 +534,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "T", "T", "F", "T", "F", "F",
             "F", "F", "?", "F", "F", "?", "T", "T", "T", "?", "T", "?", "?", "F",
+            "F", "T", "T",
         ]),
     ),
     ForcingModelSpec(
@@ -501,6 +548,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "F", "T", "T", "T", "T", "T", "T", "F", "T", "F", "F",
             "F", "F", "?", "F", "F", "?", "T", "T", "T", "?", "?", "?", "?", "F",
+            "F", "T", "T",
         ]),
     ),
     ForcingModelSpec(
@@ -514,6 +562,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
             "T", "T", "?", "?", "F", "?", "F", "F", "?", "?", "?", "?", "F", "?",
+            "F", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -527,6 +576,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "T", "F", "F", "F", "T", "F", "T", "T", "T", "T", "T", "T",
             "T", "F", "?", "F", "T", "?", "T", "?", "?", "?", "?", "?", "F", "F",
+            "T", "T", "T",
         ]),
     ),
     ForcingModelSpec(
@@ -540,6 +590,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "F", "F", "T", "T", "F", "T", "F", "F",
             "F", "F", "?", "F", "F", "?", "T", "?", "T", "?", "?", "?", "?", "F",
+            "F", "T", "T",
         ]),
     ),
     ForcingModelSpec(
@@ -553,6 +604,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
             "T", "T", "F", "F", "F", "?", "F", "F", "T", "?", "?", "?", "F", "?",
+            "F", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -564,8 +616,9 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         lean_theorem="exists_ctm_model6b_st_ma_sigma_centred_nsv",
         large_cardinal_assumption="",
         values=_model_values([
-            "F", "T", "F", "F", "?", "T", "?", "F", "T", "F", "T", "F",
-            "T", "F", "?", "F", "F", "?", "T", "?", "T", "T", "?", "?", "?", "?",
+            "F", "T", "F", "F", "?", "T", "F", "F", "T", "F", "T", "F",
+            "T", "F", "?", "F", "F", "?", "T", "?", "T", "T", "?", "?", "F", "?",
+            "F", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -579,6 +632,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
             "T", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?", "F", "?",
+            "F", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -592,6 +646,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "F", "F", "F", "?", "?", "F", "F", "F",
             "F", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?", "F", "?",
+            "?", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -605,6 +660,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
             "T", "T", "T", "?", "F", "?", "F", "F", "F", "F", "?", "?", "F", "?",
+            "F", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -612,12 +668,13 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         number="9",
         name="Random real model L[Random(ω₂)]",
         short_name="Random(ω₂)",
-        lean_module="TopologyByExample.Forcing.Examples.RandomAndLargeMA",
-        lean_theorem="exists_ctm_model9_random_aleph2",
+        lean_module="TopologyByExample.Forcing.Examples.CohenAndRandomTheory",
+        lean_theorem="exists_ctm_model9_random_cichon_profile",
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "T", "T", "F", "T", "F", "T",
-            "F", "F", "?", "F", "F", "?", "?", "?", "?", "?", "?", "?", "F", "F",
+            "F", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?", "F", "F",
+            "T", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -631,6 +688,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "F", "T", "T", "T", "?", "F", "F", "?", "F", "?", "F",
             "?", "T", "?", "?", "F", "?", "F", "F", "?", "?", "?", "?", "F", "?",
+            "F", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -645,6 +703,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "?", "?", "?", "?", "F",
             "?", "?", "?", "?", "F", "?", "?", "?", "?", "?", "?", "T", "F", "T",
+            "?", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -658,6 +717,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
             "T", "T", "T", "T", "F", "?", "F", "F", "F", "F", "?", "?", "F", "?",
+            "F", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -669,19 +729,43 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         lean_theorem="exists_ctm_model13_miller",
         large_cardinal_assumption="",
         values=_model_values([
-            "F", "?", "?", "?", "?", "?", "T", "?", "?", "?", "?", "F",
-            "?", "F", "?", "?", "?", "?", "?", "?", "?", "?", "?", "?", "T", "F",
+            "F", "?", "?", "?", "?", "?", "T", "T", "F", "?", "F", "F",
+            "F", "F", "?", "F", "?", "?", "?", "?", "?", "?", "?", "?", "T", "F",
+            "?", "?", "?",
+        ]),
+    ),
+    ForcingModelSpec(
+        id="modelA-fs-random",
+        number="A",
+        name="Finite-support iteration of random forcing over L",
+        short_name="FS random",
+        lean_module="TopologyByExample.Forcing.FSRandom.Model",
+        lean_theorem="exists_ctm_modelA_fsRandom",
+        large_cardinal_assumption="",
+        values=_model_values([
+            "F", "T", "F", "F", "F", "T", "T", "T", "F", "T", "F", "F",
+            "F", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?", "?", "F",
+            "F", "F", "F",
+        ]),
+    ),
+    ForcingModelSpec(
+        id="modelB-sacks",
+        number="B",
+        name="Countable-support iteration of Sacks forcing over L",
+        short_name="Sacks",
+        lean_module="TopologyByExample.Forcing.Sacks.Model",
+        lean_theorem="exists_ctm_modelB_sacks",
+        large_cardinal_assumption="",
+        values=_model_values([
+            "F", "T", "F", "F", "F", "T", "T", "T", "F", "T", "F", "T",
+            "F", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?", "F", "F",
+            "T", "T", "T",
         ]),
     ),
 )
 
 # Forcing / large-cardinal extensions NOT yet in the library
 MISSING_MODEL_PATTERNS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
-    (
-        "sacks-model",
-        "Sacks model (minimal degree, d = ℵ₁, u = ℵ₁, no P-points variant)",
-        (r"\bSacks\b",),
-    ),
     (
         "no-q-points",
         "A model with no Q-points",
@@ -709,8 +793,11 @@ MISSING_MODEL_PATTERNS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     ),
     (
         "cichon-measure-category",
-        "Cichoń diagram models (add(N), cov(N), non(M), cov(M), cof(N))",
-        (r"\b(?:add|cov|non|cof)\s*\(\s*[NMℳ𝒩]\s*\)", r"Cicho[nń]"),
+        "Untracked Cichoń diagram invariants (null ideal, add(M), cof(M))",
+        (
+            r"\b(?:add|cov|non|cof)\s*\(\s*(?:[N𝒩]|\\mathcal\s*\{N\})\s*\)",
+            r"\b(?:add|cof)\s*\(\s*(?:[Mℳ]|\\mathcal\s*\{M\})\s*\)",
+        ),
     ),
     (
         "suslin-free-ch",
@@ -1083,6 +1170,9 @@ _AXIOM_ANCHORS: dict[str, tuple[str, ...]] = {
     "borel-conjecture": ("borel",),
     "miller-principles": ("miller",),
     "laver-principles": ("laver",),
+    "meagre-covering-aleph-one": ("cov",),
+    "meagre-uniformity-aleph-one": ("non", "uniformity"),
+    "exists-luzin-set": ("luzin", "lusin"),
 }
 
 _MISSING_CS_ANCHORS: dict[str, tuple[str, ...]] = {
@@ -1091,7 +1181,6 @@ _MISSING_CS_ANCHORS: dict[str, tuple[str, ...]] = {
 }
 
 _MISSING_ANCHORS: dict[str, tuple[str, ...]] = {
-    "sacks-model": ("sacks",),
     "no-q-points": ("no q",),
     "mathias-model": ("mathias",),
     "hechler-model": ("hechler",),

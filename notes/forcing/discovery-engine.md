@@ -5,6 +5,27 @@ Recorded 9 December 2026. This note documents the **Forcing × Open-Problems Dis
 set-theoretic axioms and joint forcing models under `lean/TopologyByExample/Axioms/Independence/`,
 and the open-problem certificates discovered and verified in Lean 4 during its inaugural run.
 
+**Update on 22 December.** The matrix now covers 18 models and 29 hypotheses.
+Models A and B are the finite-support random iteration and the countable-support
+Sacks iteration respectively. [Three new bridges](../../lean/TopologyByExample/Axioms/Independence/Cichon.lean)
+cover $\operatorname{cov}(\mathcal M)=\aleph_1$,
+$\operatorname{non}(\mathcal M)=\aleph_1$ and the existence of a Luzin set.
+At the same two powers and with a Souslin tree, the four combinations of the
+category equations distinguish Models 2, 9, A and B. The
+[joint certificates](../../lean/TopologyByExample/Axioms/Independence/TopologicalAlternatives.lean)
+give the hypotheses for the [topological comparison](topological-extremes.md).
+
+For example, these queries pick out A and B respectively.
+
+```sh
+uv run tools/forcing_discovery.py consistent '~meagre-covering-aleph-one' '~meagre-uniformity-aleph-one' binary-souslin-tree splitting-number-aleph-one continuum-power-aleph-one
+uv run tools/forcing_discovery.py consistent dominating-number-aleph-one exists-luzin-set binary-souslin-tree continuum-power-aleph-one
+```
+
+The matrix reports the formal evidence available for the models. For example,
+the Miller model has a separate mathematical analysis in the comparison,
+and an unknown cell does not imply that the mathematical question is open.
+
 **Update on 19 December.** The live matrix adds the
 [two-column principle with coding](../../content/axioms/cohen-two-columns.md)
 to the companion's 22 columns. [The Cohen extension](../../content/theorems/cohen-two-columns-extension.md)
