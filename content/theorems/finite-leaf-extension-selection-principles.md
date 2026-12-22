@@ -31,7 +31,10 @@ For each of the following properties, the [private sequence extension](../operat
 
 ## Proof
 
-The space $X$ is a retract of $L(X)$ under the projection, and all four properties pass to retracts.
+The space $X$ is a retract of $L(X)$ under the projection $\pi$, and all four properties pass to retracts. Indeed, let
+$r\colon Z\to A$ be a retraction. The preimages under $r$ of the members of an open cover or ω-cover of $A$ form a cover of
+$Z$ of the same kind. As $r^{-1}(U)\cap A=U$ for each $U\subseteq A$, the sets selected from the preimages, or the blocks of a
+groupable subcover, give what is required for $A$.
 
 Let $I$ be a countably infinite indiscrete space with points $0,1,2,\dots$, and let $Y=X\times I$. Write $D(Y)$ for the
 [Alexandroff duplicate](../operators/alexandroff-duplicate.md) of $Y$, with points $(y,0)$ and isolated points $(y,1)$.

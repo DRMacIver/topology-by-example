@@ -14,5 +14,5 @@ If [every retract](../properties/closed-retracts.md) of the [Alexandroff duplica
 ## Proof
 
 A retract $A$ of $X$ is closed. Indeed, let $f:X\to A$ be a continuous retraction and let $\pi$ be the projection onto $X$.
-Then $f\circ\pi$ is a retraction of the larger space onto the copy of $A$ in it. So this copy is closed, and its trace
+Then $z\mapsto(f(\pi(z)),0)$ is a continuous retraction of $D(X)$ onto the copy $A\times\{0\}$ of $A$. So this copy is closed, and its trace
 $A$ on $X$ is closed in $X$. $\blacksquare$

@@ -13,7 +13,7 @@ Every [K-analytic](../properties/k-analytic.md) space has the
 
 ## Proof
 
-Let $\mathcal U$ be an ω-cover of a K-analytic space $X$. Every finite power of $X$ is
+Let $\mathcal U$ be an ω-cover of a K-analytic space $X$. Its members are proper subsets, so $X$ is nonempty. Every finite power of $X$ is
 [K-analytic](product-k-analytic.md) and so [Lindelöf](k-analytic-implies-lindelof.md). Covering $X^d$ by countably many of the sets $U^d$ with
 $U\in\mathcal U$, for every $d$, gives a countable ω-subcover. Finite deletions leave it an ω-cover, so it is infinite. Enumerate it
 without repetitions as $(U_i)$. Let $Z$ be the disjoint union of the powers $X^d$ for $d\ge0$, and let $T_i\subseteq Z$ be the open

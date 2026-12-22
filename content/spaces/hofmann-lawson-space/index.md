@@ -24,6 +24,6 @@ points $x\in[c,d]$ for them recursively, and decide at each chosen point whether
 
 This space is [T₀](t0.md), [second-countable](second-countable.md),
 [core-compact](core-compact.md) and [coherent](coherent.md), yet [not locally compact](locally-compact.md):
-every compact subset has empty interior. It is also [not compact](compact.md),
+[every compact subset has empty interior](nowhere-locally-compact.md). It is also [not compact](compact.md),
 [not countable](countable.md), [not a d-space](d-space.md), [not $T_D$](t-d.md),
 [not a Scott topology](scott.md) and [not Baire](baire.md).

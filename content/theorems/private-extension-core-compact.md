@@ -13,7 +13,10 @@ The [private extension](../operators/private-extension.md) $P(X)$ is [core-compa
 
 ## Proof
 
-The space $X$ is a retract of $P(X)$ under the projection $\pi$, and retracts of core-compact spaces are core-compact.
+Let $\pi$ be the projection. Suppose $P(X)$ is core-compact, and let $U\subseteq X$ be an open neighbourhood of $x$. Choose
+an open $V\ni x$ in $P(X)$ such that every open cover of $\pi^{-1}(U)$ has a finite subfamily covering $V$. The preimages
+under $\pi$ of the members of an open cover of $U$ cover $\pi^{-1}(U)$, so finitely many of them cover $V$. As $\pi$ fixes the
+points of $X$, the corresponding members cover the open neighbourhood $V\cap X$ of $x$ in $X$.
 
 Conversely, suppose $X$ is core-compact, and let $U\subseteq P(X)$ be an open neighbourhood of $y$. If $y$ is a leaf, the
 open set $\{y\}$ lies in one member of every open cover of $U$. If $y\in X$, choose an open $V$ with

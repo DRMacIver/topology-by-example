@@ -20,7 +20,7 @@ The space is the [product](../../operators/product.md) $X\times\mathbb Q$ of the
 ## Description
 
 The first factor is [locally compact](../cofinite-right-ray-omega-one-plus-one/locally-compact.md). The second is
-[metrizable](../rationals/metrizable.md), hence a [$k_2$-space](../../theorems/sequential-implies-k2-space.md) and a
+[metrizable](../rationals/metrizable.md), hence [sequential](../../properties/sequential.md), a [$k_2$-space](../../theorems/sequential-implies-k2-space.md) and a
 [$k_1$-space](../../theorems/k2-space-implies-k1-space.md). So the product is a $k_1$-space, by the theorem that
 [a product of a locally compact space and a $k_1$-space is a $k_1$-space](../../theorems/product-locally-compact-k1-space.md).
 It is [not a $k_2$-space](../../theorems/product-k2-space-reflection.md), because $X$ is

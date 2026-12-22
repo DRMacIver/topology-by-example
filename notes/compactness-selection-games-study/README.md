@@ -21,49 +21,42 @@ changed no count.
 
 | | |
 | --- | ---: |
-| Candidates allowed by the ZFC theorems | 29,998 |
-| Realised in ZFC, with a replayed recipe | 1,978 |
-| Undecided | 28,020 |
-| Gap | 3.92 bits |
+| Candidates allowed by the ZFC theorems | 29,896 |
+| Realised in ZFC, with a replayed recipe | 10,014 |
+| Undecided | 19,882 |
+| Gap | 1.58 bits |
 
-The recipes come from named and compound spaces and their finite sums, and from a bounded operator
-search (about 293,000 evaluations at the first draft), which contributed only four profiles. More recipe search is unlikely to
-help much. The study needs values, theorems and new spaces.
+The recipes are sums, products and other constructions on named spaces. Repeated recipe search on fixed values
+soon gives nothing more. The count grew from 1,978 through new values and spaces, then through transfer laws for the
+isolated-point extensions and the Alexandroff duplicate, and lastly through two binary operators,
+`cocountable-extension` and `bernstein-extension`. `private-cocountable-extension` has laws but is not used in a recipe yet.
 
 ## Obligations
 
 `obligations.py` lists short combinations that no recorded space or finite sum realises. Each asks for
 a theorem or an example, and nothing here says which. The first count excludes candidates covered by
-an earlier line, the second does not. Together these 25 lines cover all but 2,400 of the undecided
-candidates.
+an earlier line, the second does not. The list below is for the 10,014 realised candidates.
 
 ```text
-  8500   8500  omega-menger, not kc-space, not strategically-menger
-  5024   5024  strategically-menger, k-menger, not strategically-k-menger
-  2448   5440  omega-choose-groupable, not strategically-menger, not strongly-choquet
-  1788   3268  nowhere-locally-compact, menger, not k-lindelof
-  1742   3714  k-lindelof, not omega-rothberger, not omega-choose-groupable
-  1290   3420  closed-retracts, baire, not well-filtered
-   760   2084  sigma-compact, k-menger, not k-rothberger
-   648   3600  menger, not nowhere-locally-compact, not omega-choose-groupable
-   592   2148  semiregular, strongly-choquet, not well-filtered
-   549   4032  closed-retracts, rothberger, not kc-space
-   363   1958  omega-choose-groupable, not k2-space, not omega-menger
-   336   1056  core-compact, k-lindelof, not k1-space
-   276   3848  closed-retracts, nowhere-locally-compact, not kc-space
-   264    792  lindelof, core-compact, not k-lindelof
-   224   3972  closed-retracts, omega-menger, not strategically-menger
-   115   3492  rothberger, k-menger, not k-rothberger
-   114    598  kc-space, k1-space, not k2-space
-   112   2381  closed-retracts, not kc-space, not omega-choose-groupable
-    82   2296  k1-space, menger, not omega-menger
-    76   2676  closed-retracts, strongly-choquet, not kc-space
-    72    840  core-compact, rothberger, not sigma-compact
-    66   3026  semiregular, k-menger, not k-rothberger
-    61   2650  coherent, closed-retracts, not well-filtered
-    60    108  core-compact, nowhere-locally-compact, not lindelof
-    58     70  well-filtered, locally-compact, not strongly-choquet
-2400 without any unrealised pair or triple left
+  4468   4468  k1-space, k-menger, not sigma-compact
+  2244   3066  rothberger, omega-menger, not omega-choose-groupable
+  1916   2190  rothberger, omega-choose-groupable, not omega-rothberger
+  1692   2348  closed-retracts, nowhere-locally-compact, not well-filtered
+  1296   1836  menger, k-lindelof, not omega-menger
+  1208   3836  k1-space, k-menger, not k-rothberger
+   896   1056  core-compact, k-lindelof, not k1-space
+   672    792  lindelof, core-compact, not k-lindelof
+   444   1836  menger, omega-choose-groupable, not omega-menger
+   272    597  kc-space, k1-space, not k2-space
+   256    964  closed-retracts, core-compact, not strongly-choquet
+   192   1584  core-compact, k-menger, not strategically-k-menger
+   168    918  k-rothberger, not omega-choose-groupable
+    88    840  core-compact, rothberger, not sigma-compact
+    72    108  core-compact, nowhere-locally-compact, not lindelof
+    66    954  closed-retracts, core-compact, not k2-space
+    60    906  closed-retracts, k-menger, not omega-choose-groupable
+    20     30  well-filtered, locally-compact, not k2-space
+3852 without any unrealised pair or triple left
 ```
 
 ## First batch of examples, formalised
@@ -92,28 +85,20 @@ games and the strong Choquet property hold for an Alexandroff duplicate exactly 
 
 ## Leads, not yet proved
 
-* **Hausdorff, ω-Menger, not strategically Menger.** The set of `hurewicz-finite-power-real-example`
-  should do, as all its finite powers are Menger. It has no space page.
-* **Semiregular, strongly Choquet, not well-filtered.** Given a T0 space $Y$, add isolated points
-  $Y\times\mathbb N$, with basic neighbourhoods $U\cup((U\times\mathbb N)\setminus F)$ for $U$ open in $Y$ and $F$
-  finite. With $Y$ = `cofinite-reals` this should be an example. The Alexandroff duplicate is not semiregular
-  here, since the closure of a cofinite cylinder contains neighbourhoods of the omitted points.
-* **`menger-non-sigma-compact-real-set-size-d`** has no recorded value for ω-Menger, Rothberger,
-  ω-Rothberger, groupable ω-subcovers, Baire or nowhere locally compact. Replacing the set $A$ by
-  $A\times\mathbb Q$ makes it nowhere locally compact and not Baire.
-* **Sums.** ω-Menger, ω-Rothberger, groupable ω-subcovers, k-Lindelöf, k-Menger and k-Rothberger are not
-  known here to pass to finite sums. An early estimate assuming that all six do had 2,602 realised
-  candidates. The general statements may well fail. For the three k-properties a compact summand should be
-  harmless, and for ω-Menger a σ-compact one. The rationals show that a σ-compact summand can destroy
-  k-Menger.
+* **A separable variant of the Bernstein extension.** Attach private copies only over a countable dense set of $X$.
+  This should make the extension k-Lindelöf when $X$ and $N$ are hemicompact or have countable k-networks. An
+  estimate made at 9,699 realised candidates gave about 300 more.
+* **k-Menger $k_1$-spaces that are not σ-compact** are the longest obligation.
+* **Not well-filtered, σ-compact or k-Menger, strongly Choquet and nowhere locally compact spaces.** The
+  cube constructions are sober, so another idea is needed.
+* **Closed retracts.** The co-countable extension of $X$ does not have closed retracts if $X$ is a $T_1$ space with an
+  isolated point and another point. Without the free copies, countable $T_1$ spaces with closed retracts should work.
 
 ## Order of work
 
-1. Settle the missing values of `menger-filter` and `paired-moore`, formalise the remaining leads and
-   rerun the search.
-2. Work through the remaining obligations, looking for a literature answer first.
-3. Rerun `obligations.py` after each batch, since the greedy order changes.
-4. Remove `in_progress` once there are fewer than 10,000 candidates (`STUDY_ROW_CAP` in
+1. Work through the remaining obligations, looking for a literature answer first.
+2. Rerun `obligations.py` after each batch, since the greedy order changes.
+3. Remove `in_progress` once there are fewer than 10,000 candidates (`STUDY_ROW_CAP` in
    `scoring.py`) and a draft in `monographs/wip/`. The site expects a monograph for each published study,
    and the bounds snapshot starts to track the study at that point.
 

@@ -13,7 +13,7 @@ The [private extension](../operators/private-extension.md) $P(X)$ has [groupable
 
 ## Proof
 
-The property passes to continuous images, and the projection $\pi:P(X)\to X$ is continuous and onto.
+The property [passes to continuous images](omega-choose-groupable-continuous-images.md), and the projection $\pi:P(X)\to X$ is continuous and onto.
 
 Suppose $X$ has the property, and let $\mathcal U$ be an open ω-cover of $P(X)$. The sets $U\cap X$ with
 $U\in\mathcal U$ form an ω-cover of $X$, because $X\subseteq U$ would give $U=P(X)$. Choose an ω-subcover $\mathcal V$ of it

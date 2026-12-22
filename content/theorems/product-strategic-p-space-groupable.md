@@ -43,7 +43,7 @@ $(x,y)\in\bigcup_{i\le b(m)}U_{m,i}$ for all sufficiently large $m\ge l$.
 
 *Finite powers.* Let $k\in\mathbb N$. The space $(X\times Y)^k$ is homeomorphic to $X^k\times Y^k$. Here $X^k$ is
 [strategically Menger](product-strategically-menger.md), hence Lindelöf, and $Y^k$ is a
-[Lindelöf](p-space-lindelof-finite-products.md) P-space. So $(X\times Y)^k$ is bounded, and
+[Lindelöf](p-space-lindelof-finite-products.md) [P-space](p-space-finite-products.md). So $(X\times Y)^k$ is bounded, and
 [it is Lindelöf](p-space-lindelof-product.md). Thus $X\times Y$ is [ω-Lindelöf](omega-lindelof-finite-powers.md).
 
 *Grouping.* Let $\mathcal U$ be an open ω-cover of $Z=X\times Y$ and let $\{V_0,V_1,\dots\}$ be a countable ω-subcover, listed

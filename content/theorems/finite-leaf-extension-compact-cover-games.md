@@ -44,7 +44,10 @@ For each of the following properties, the [private sequence extension](../operat
 
 ## Proof
 
-The space $X$ is a retract of $L(X)$ under the projection, and all these properties pass to retracts.
+All these properties pass to retracts. Indeed, let $r:Z\to R$ be a retraction. If $\mathcal U$ is a $k$-cover of $R$, then
+the sets $r^{-1}(U)$ with $U\in\mathcal U$ form a $k$-cover of $Z$. If $r^{-1}(U)$ contains a compact set $K\subseteq R$, then
+so does $U$, and selections from the covers of $Z$ give selections from the covers of $R$. The space $X$ is a retract of
+$L(X)$ under the projection.
 
 Let $I$ be a countably infinite indiscrete space with points $0,1,2,\dots$, and let $Y=X\times I$. Write $D(Y)$ for the
 [Alexandroff duplicate](../operators/alexandroff-duplicate.md) of $Y$, with points $(y,0)$ and isolated points $(y,1)$.

@@ -10,7 +10,7 @@ sequence.
 Suppose that $S$ is uncountable, and let $t=(0)$. The uncountable closed set $\overline{r(S)}$ contains a point $z\in P_t$.
 Choose $\alpha_n\in S$ with $r(\alpha_n)\to z$. The space is [sequential](sequential.md) and
 [has unique sequential limits](unique-sequential-limits.md), so $K$ is closed and
-sequentially compact, and we may assume that $(q_{\alpha_n})$ converges to some $x\in X$. If $x$ is isolated, then the
+[sequentially compact](k-lindelof.md), and we may assume that $(q_{\alpha_n})$ converges to some $x\in X$. If $x$ is isolated, then the
 sequence is eventually constant and $z=r(\alpha_n)$ for large $n$, which is impossible as $z\in P_t$. So $x$ is a node.
 By the [description of sequences converging to a node](results/convergent-sequences.md), a subsequence of
 $(q_{\alpha_n})$ has its terms in sets $[x\beta_n]$, where $r(\beta_n)$ converges to a point of $P_x$. As $q_{\alpha_n}$ is

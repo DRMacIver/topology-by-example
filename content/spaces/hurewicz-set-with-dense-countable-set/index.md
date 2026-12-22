@@ -12,7 +12,7 @@ forms:
 ## Definition
 
 Let $A\subseteq\mathbb R$ be a set which is not [$\sigma$-compact](../../properties/sigma-compact.md) and all of
-whose finite powers are Hurewicz. Such [sets exist](../../theorems/hurewicz-finite-power-real-example.md). Let $Q$ be a countable dense subset of $\mathbb R$ and let $R$ be a countable dense subset of $(0,\infty)$. The space is the
+whose finite powers are [Hurewicz](../../theorems/selection-principles.md). Such [sets exist](../../theorems/hurewicz-finite-power-real-example.md). Let $Q$ be a countable dense subset of $\mathbb R$ and let $R$ be a countable dense subset of $(0,\infty)$. The space is the
 subspace
 $$
 X=(A\times\{0\})\cup(Q\times R)

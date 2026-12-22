@@ -24,8 +24,11 @@ misses $D$. Then the following hold.
 
 ## Proof
 
-For $m\in\mathbb N$ and finite $F\subseteq Z$ let $$ T(m,F)=\{p\}\cup\{(s,n):n<m\}\cup\{(j(z),n):z\in F,\ n\in\mathbb
-N\}. $$ This set is compact, because $S$ is compact and the points $(j(z),n)$ converge to $p$ as $n\to\infty$. Every
+For $m\in\mathbb N$ and finite $F\subseteq Z$ let
+$$
+T(m,F)=\{p\}\cup\{(s,n):n<m\}\cup\{(j(z),n):z\in F,\ n\in\mathbb N\}.
+$$
+This set is compact, because $S$ is compact and the points $(j(z),n)$ converge to $p$ as $n\to\infty$. Every
 compact subset of $X$ [is contained in some $T(m,F)$](copies-with-limit-compact-sets.md).
 
 *Parts 1 and 2.* For an open $U\subseteq X$ containing $p$ let $U^*=\{z\in Z:(j(z),n)\in U\text{ for all }n\}$. This

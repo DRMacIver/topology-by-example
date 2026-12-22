@@ -50,5 +50,5 @@ the points of $F\setminus A$. If $n\ge l$ and $E\subseteq A_n$, let $\mathcal T$
 and $l$. As $C\subseteq A$, we have $x_i\notin C$, and if $s(\pi(x_i))\in C$, then $s(\pi(x_i))\in E$. So
 $E\cup\{x_1,\dots,x_l\}\supseteq F$ lies in a member of $\mathcal T$, which was selected in round $n$.
 
-*Part 2.* A $k$-cover of $Z$ is a family of open sets such that every finite set lies in a member. So the second player
-can use the strategy from part 1. As compact sets are finite, the selected sets form a $k$-cover. $\blacksquare$
+*Part 2.* A $k$-cover of $Z$ is a family of proper open sets, and every finite set lies in one of them. So the second player
+can use the strategy from part 1. As the compact sets are finite, each of them lies in a selected set, and the selected sets form a $k$-cover. $\blacksquare$

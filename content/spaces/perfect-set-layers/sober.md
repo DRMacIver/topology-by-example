@@ -3,6 +3,6 @@ value: true
 status: lean
 lean: instance
 ---
-Let $F$ be an irreducible closed set. If $F$ had two points, then by (3) in the description any two different points of $F$ would be of the form
-$q_d$ and $x$ with $x\in P_d$. Since the sets $P_d$ are disjoint, $F$ would be a set $\{q_d,x\}$ with two points. But a finite
-[T₁](t1.md) space with two points is discrete, so it is not irreducible. $\blacksquare$
+Let $F$ be an irreducible closed set. Two different points of $F$ have no disjoint neighbourhoods. So by (3) in the description one of them is some
+$q_d$ and the other one belongs to $C$. Among three points there would be two of the same kind, so $F$ has at most two points. But a
+[T₁](t1.md) space with two points is discrete, so it is not irreducible. Hence $F$ is a singleton $\{x\}$, and $x$ is its only generic point. $\blacksquare$

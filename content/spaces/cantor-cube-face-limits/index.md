@@ -32,7 +32,7 @@ open if the following hold.
 
 1. The set $U\cap C$ is open in $C$.
 2. If $d_n\in U$, then $z_{n,m}\in U$ for all but finitely many $m$.
-3. If $z_{n,m}\in U$, then $U$ is dense in $F_{n,m}$.
+3. If $z_{n,m}\in U$, then $U\cap C$ is dense in $F_{n,m}$.
 
 The intersection of two open sets satisfies (3), because the intersection of two dense open subsets of $F_{n,m}$ is
 dense. So these sets form a topology. For every open $O\subseteq C$ the set $O\cup\{z_{n,m}:F_{n,m}\subseteq O\}$ is

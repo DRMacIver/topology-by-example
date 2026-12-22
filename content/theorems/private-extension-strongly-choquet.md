@@ -13,8 +13,11 @@ The [private extension](../operators/private-extension.md) $P(X)$ is [strongly C
 
 ## Proof
 
-The space $X$ is a retract of $P(X)$ under the projection $\pi$, and a retract of a strongly Choquet space is strongly
-Choquet.
+Let $\pi$ be the projection. Fix a winning strategy on $P(X)$ for the player who answers. When $x$ is played in an open set
+$U$ of $X$, this player considers the move that plays $x$ in $\pi^{-1}(U)\cap W$ on $P(X)$, where $W$ is the last reply of the
+strategy (and $W=P(X)$ in the first round). If the strategy replies with $W'$, the answer on $X$ is $W'\cap X$. It is contained in
+$U$, because $\pi$ fixes the points of $X$. The next point played lies in $W'$, so the next move on $P(X)$ is legal. Some
+point $y$ lies in all the sets played on $P(X)$, and then $\pi(y)$ lies in all the sets played on $X$.
 
 Conversely, fix a winning strategy on $X$ for the player who answers. On $P(X)$ this player uses two rules. If the point
 played is a leaf, the answer is its singleton, and that leaf stays in all later sets. If the point played is

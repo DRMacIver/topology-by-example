@@ -145,7 +145,7 @@ this hypothesis.
 
 A [locally compact well-filtered space is strongly Choquet](../theorems/well-filtered-locally-compact-implies-strongly-choquet.md).
 Compact subsets may also fail to have compact intersections when every retract is closed. In two examples a
-compact Hausdorff space is enlarged by limits of new sequences, and closed retracts are kept.
+compact Hausdorff space is enlarged by new limits of sequences, and all retracts remain closed.
 
 - The [limit of sequences meeting all perfect sets](../spaces/perfect-set-sequences-limit/index.md) is
   [compact](../spaces/perfect-set-sequences-limit/compact.md),
@@ -159,16 +159,35 @@ compact Hausdorff space is enlarged by limits of new sequences, and closed retra
   [nowhere locally compact](../spaces/cantor-cube-face-sequences/nowhere-locally-compact.md) and
   [not coherent](../spaces/cantor-cube-face-sequences/coherent.md).
 
+## Attaching copies of a space
+
+Two operators change the compact subsets of a space $X$ while many copies of a second space $N$ control its local
+properties. In both cases the result is [semiregular](../properties/semiregular.md) or
+[strongly Choquet](../properties/strongly-choquet.md) exactly when $N$ is.
+
+- In the [co-countable extension](../operators/cocountable-extension.md) an open set containing points of $X$
+  contains all but countably many of the nearby copies. A compact subset meets only
+  finitely many copies, and the extension is
+  [neither a $k_1$-space, core-compact nor σ-compact](../theorems/cocountable-extension-not-compact.md). It is
+  Menger [exactly when $X$ and $N$ are](../theorems/cocountable-extension-cover-games.md).
+- The [Bernstein extension](../operators/bernstein-extension.md) of a $T_1$ space $X$ is a $k_1$-space
+  [exactly when $X$ and $N$ are](../theorems/bernstein-extension-k-spaces.md). It is
+  [never k-Menger](../theorems/bernstein-extension-covering-failures.md), and it is
+  [not k-Lindelöf](../theorems/bernstein-extension-k-lindelof.md) if $X$ is uncountable and σ-compact and $N$ is a
+  $T_1$ space that is not countably compact.
+
+These statements are for nonempty $X$ and $N$.
+
 ## Status of the classification
 
-Of the 29,998 combinations allowed by the known implications, 1,978 are realised in ZFC by the
+Of the 29,896 combinations allowed by the known implications, 10,014 are realised in ZFC by the
 examples below, using individual spaces, [products](../operators/product.md),
 [disjoint sums](../operators/sum.md) and other constructions. The remaining combinations have no
 example in ZFC here. Most of them contain one of these short combinations.
 
-- ω-Menger, not KC and not strategically Menger.
-- Strategically Menger and k-Menger, and not strategically k-Menger.
-- With groupable ω-subcovers, neither strategically Menger nor strongly Choquet.
-- Nowhere locally compact and Menger, and not k-Lindelöf.
-- k-Lindelöf, not ω-Rothberger and without groupable ω-subcovers.
-- Baire with closed retracts, and not well-filtered.
+- k-Menger and a $k_1$-space, and not σ-compact.
+- Rothberger and ω-Menger, without groupable ω-subcovers.
+- Rothberger with groupable ω-subcovers, and not ω-Rothberger.
+- Nowhere locally compact with closed retracts, and not well-filtered.
+- Menger and k-Lindelöf, and not ω-Menger.
+- k-Menger and a $k_1$-space, and not k-Rothberger.

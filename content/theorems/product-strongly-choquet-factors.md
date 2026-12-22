@@ -19,8 +19,8 @@ If $X$ and $Y$ are nonempty and the [product](../operators/product.md) $X\times 
 
 ## Proof
 
-By symmetry it suffices to consider $X$. Fix $y\in Y$ and a winning strategy for the second player on $X\times Y$. The second
-player plays on $X$ as follows. When the first player marks $x$ in an open set $U$, consider the move on $X\times Y$ that
+By symmetry it suffices to consider $X$. As $Y$ is nonempty, we can fix $y\in Y$. Fix also a winning strategy for the second
+player on $X\times Y$. The second player plays on $X$ as follows. When the first player marks $x$ in an open set $U$, consider the move on $X\times Y$ that
 marks $(x,y)$ in $(U\times Y)\cap W$, where $W$ is the last reply of the strategy (and $W=X\times Y$ in the first round). If the
 strategy replies with $W'$, the second player answers on $X$ with $\{x':(x',y)\in W'\}$. This is an open neighbourhood of $x$
 contained in $U$. The next point marked by the first player lies in it, so the next move on $X\times Y$ is legal.

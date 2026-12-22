@@ -62,7 +62,8 @@ $\mathcal G_n$, and $W=\bigcap_{n,V}W_{n,V}$ is open because $Y$ is a P-space.
 
 *Capturing the targets in $Y$.* Suppose that for each finite $T\subseteq Y$ an open $W_T\supseteq T$ is given. The space $Y$ is
 [ω-Lindelöf](omega-lindelof-finite-powers.md), as its [finite powers are Lindelöf](p-space-lindelof-finite-products.md). So there
-are finite sets $T_0,T_1,\dots$ such that every finite subset of $Y$ lies in some $W_{T_j}$. Every compact $C\subseteq Y$ also
+are finite sets $T_0,T_1,\dots$ such that every finite subset of $Y$ lies in some $W_{T_j}$ (if some $W_T$ equals $Y$, let
+every $T_j$ be this $T$). Every compact $C\subseteq Y$ also
 lies in some $W_{T_j}$. Indeed, each $y\in Y$ has the open neighbourhood $B_y=\bigcap\{W_{T_j}:y\in W_{T_j}\}$. Finitely many
 sets $B_{y_1},\dots,B_{y_m}$ cover $C$, and if $\{y_1,\dots,y_m\}\subseteq W_{T_j}$, then $C\subseteq W_{T_j}$.
 
