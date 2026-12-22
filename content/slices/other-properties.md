@@ -833,7 +833,7 @@ Implications among these twenty-six properties restrict every topological space 
 
 ## Examples in ZFC and conditional examples
 
-In ZFC, 4,027 of the 5,226 candidate combinations are realised by the examples listed below,
+In ZFC, 4,039 of the 5,226 candidate combinations are realised by the examples listed below,
 built from individual spaces using [disjoint sums](../operators/sum.md),
 [products](../operators/product.md), [closed-point wedge sums](../operators/wedge.md),
 [uniform-height cones](../operators/uniform-cone.md),
@@ -873,6 +873,6 @@ of the [dense segment fan](../spaces/dense-segment-fan/index.md) and the
 connected and $\sigma$-compact. It fails local path connectedness and weak
 local compactness.
 
-Of the 5,226 candidate combinations, 887 have no example here, including
+Of the 5,226 candidate combinations, 875 have no example here, including
 508 that require countable compactness without compactness. A gap in this
 classification may have a known answer in the literature.

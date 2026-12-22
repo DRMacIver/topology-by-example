@@ -27,9 +27,9 @@ vertices are pulled back along this map. This is all that is needed here.
 ## Main statements
 
 * `TopologyByExample.EdgeGraph.metacompactSpace`, `countablyMetacompactSpace`,
-  `countablyParacompactSpace`, `lindelofSpace`, `secondCountableTopology`.
+  `countablyParacompactSpace`, `paracompactSpace`, `lindelofSpace`, `secondCountableTopology`.
 * `TopologyByExample.EdgeGraph.t2Space`, `t25Space`, `functionallyHausdorffSpace`,
-  `completelyRegularSpace`, `semiregularSpace`.
+  `completelyRegularSpace`, `semiregularSpace`, `normalSpace`, `completelyNormalSpace`.
 * `TopologyByExample.EdgeGraph.not_pseudocompactSpace`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
@@ -263,18 +263,13 @@ theorem countablyMetacompactSpace [ParacompactSpace E] [CountablyMetacompactSpac
     obtain ⟨_, ⟨u, hu, rfl⟩, h⟩ := hVC a ha
     exact ⟨u, hu, h⟩
 
-/-- The graph is countably paracompact if the space of vertices is. -/
-theorem countablyParacompactSpace [ParacompactSpace E] [CountablyParacompactSpace X] :
-    CountablyParacompactSpace G := by
-  refine ⟨fun C hc hC hCc ↦ ?_⟩
-  obtain ⟨V, hV, hVc, hVf, hVC⟩ := CountablyParacompactSpace.locallyFinite_refinement
-    (preimage O.v '' C) (hc.image _)
-    (forall_mem_image.mpr fun u hu ↦ (hC u hu).preimage O.isClosedEmbedding_v.continuous)
-    (O.sUnion_preimage hCc)
-  have hVC' : ∀ a ∈ V, ∃ u ∈ C, a ⊆ O.v ⁻¹' u := fun a ha ↦ by
-    obtain ⟨_, ⟨u, hu, rfl⟩, h⟩ := hVC a ha
-    exact ⟨u, hu, h⟩
-  choose! f hf hVf' using hVC'
+/-- A locally finite refinement on the vertices extends to one on the graph. -/
+theorem exists_locallyFinite [ParacompactSpace E] {C : Set (Set G)} (hC : ∀ u ∈ C, IsOpen u)
+    (hCc : ⋃₀ C = univ) {V : Set (Set X)} (hV : ∀ a ∈ V, IsOpen a) (hVc : ⋃₀ V = univ)
+    (hVf : LocallyFinite fun a : V ↦ (a : Set X)) (hVC : ∀ a ∈ V, ∃ u ∈ C, a ⊆ O.v ⁻¹' u) :
+    ∃ W : Set (Set G), (∀ w ∈ W, IsOpen w) ∧ ⋃₀ W = univ ∧
+      (LocallyFinite fun w : W ↦ (w : Set G)) ∧ ∀ w ∈ W, ∃ u ∈ C, w ⊆ u := by
+  choose! f hf hVf' using hVC
   have hP (i : DenseGraphEdge S) := paracompactSpace_iff_sets.1 ‹ParacompactSpace E›
     ((fun u ↦ O.e i ⁻¹' u) '' C)
     (forall_mem_image.mpr fun u hu ↦ (hC u hu).preimage (O.isOpenEmbedding_e i).continuous)
@@ -368,6 +363,29 @@ theorem countablyParacompactSpace [ParacompactSpace E] [CountablyParacompactSpac
     · obtain ⟨i, p, hp, rfl⟩ := mem_iUnion.mp h
       obtain ⟨_, ⟨u, hu, rfl⟩, h⟩ := hPC i p hp
       exact ⟨u, hu, image_subset_iff.mpr (inter_subset_left.trans h)⟩
+
+/-- The graph is countably paracompact if the space of vertices is. -/
+theorem countablyParacompactSpace [ParacompactSpace E] [CountablyParacompactSpace X] :
+    CountablyParacompactSpace G := by
+  refine ⟨fun C hc hC hCc ↦ ?_⟩
+  obtain ⟨V, hV, hVc, hVf, hVC⟩ := CountablyParacompactSpace.locallyFinite_refinement
+    (preimage O.v '' C) (hc.image _)
+    (forall_mem_image.mpr fun u hu ↦ (hC u hu).preimage O.isClosedEmbedding_v.continuous)
+    (O.sUnion_preimage hCc)
+  exact O.exists_locallyFinite hC hCc hV hVc hVf fun a ha ↦ by
+    obtain ⟨_, ⟨u, hu, rfl⟩, h⟩ := hVC a ha
+    exact ⟨u, hu, h⟩
+
+/-- The graph is paracompact if the space of vertices is. -/
+theorem paracompactSpace [ParacompactSpace E] [ParacompactSpace X] : ParacompactSpace G := by
+  refine paracompactSpace_iff_sets.2 fun C hC hCc ↦ ?_
+  obtain ⟨V, hV, hVc, hVf, hVC⟩ := paracompactSpace_iff_sets.1 ‹ParacompactSpace X›
+    (preimage O.v '' C)
+    (forall_mem_image.mpr fun u hu ↦ (hC u hu).preimage O.isClosedEmbedding_v.continuous)
+    (O.sUnion_preimage hCc)
+  exact O.exists_locallyFinite hC hCc hV hVc hVf fun a ha ↦ by
+    obtain ⟨_, ⟨u, hu, rfl⟩, h⟩ := hVC a ha
+    exact ⟨u, hu, h⟩
 
 /-- With countably many edges the graph is Lindelöf if the space of vertices is. -/
 theorem lindelofSpace [Countable S] [LindelofSpace E] [LindelofSpace X] : LindelofSpace G := by
@@ -761,6 +779,160 @@ theorem semiregularSpace [T1Space X] [SemiregularSpace X] [RegularSpace E] :
       mem_image_of_mem _ (mem_interior_iff_mem_nhds.mpr hK), interior_subset.trans
         ((closure_minimal (image_mono interior_subset) hc).trans
           (image_subset_iff.mpr fun s hs ↦ (hKW hs).1))⟩
+
+/-! ### Normality -/
+
+/-- The points of an edge near which the edge lies in the tube over `U` and misses `B`. -/
+def safe (U : Set X) (B : Set G) (i : DenseGraphEdge S) : Set E :=
+  {t | ∀ s, |O.h s - O.h t| < 1 → O.e i s ∈ O.tube U 0 ∧ O.e i s ∉ B}
+
+theorem isClosed_safe (U : Set X) (B : Set G) (i : DenseGraphEdge S) :
+    IsClosed (O.safe U B i) := by
+  have h : O.safe U B i = ⋂ s : E, ⋂ _ : ¬(O.e i s ∈ O.tube U 0 ∧ O.e i s ∉ B),
+      {t | 1 ≤ |O.h s - O.h t|} := by
+    ext t
+    simp only [safe, mem_iInter]
+    exact forall_congr' fun s ↦ ⟨fun h k ↦ not_lt.mp fun h' ↦ k (h h'),
+      fun h h' ↦ by_contra fun k ↦ not_le.mpr h' (h k)⟩
+  rw [h]
+  exact isClosed_iInter fun s ↦ isClosed_iInter fun _ ↦ isClosed_le continuous_const
+    (continuous_const.sub O.continuous_h).abs
+
+theorem isOpen_assemble {U : Set X} {B : Set G} (hu : IsOpen U) (hb : IsClosed B)
+    (hd : ∀ x ∈ U, O.v x ∉ B) {P : DenseGraphEdge S → Set E} (hp : ∀ i, IsOpen (P i))
+    (hs : ∀ i, O.safe U B i ⊆ P i) : IsOpen (O.v '' U ∪ ⋃ i, O.e i '' P i) := by
+  refine isOpen_iff_mem_nhds.mpr ?_
+  rintro _ (⟨x, hx, rfl⟩ | hz)
+  · obtain ⟨W, hw, hxw, r, hr, h⟩ := O.exists_tube (hb.isOpen_compl.mem_nhds (hd x hx))
+    refine mem_of_superset ((O.isOpen_tube (hu.inter hw) (show 0 < r + 1 by linarith)).mem_nhds
+      (O.v_mem_tube.mpr ⟨hx, hxw⟩)) fun z hz ↦ ?_
+    rcases O.cover z with ⟨y, rfl⟩ | ⟨i, t, rfl⟩
+    · exact Or.inl (mem_image_of_mem _ (O.v_mem_tube.mp hz).1)
+    · refine Or.inr (mem_iUnion.mpr ⟨i, mem_image_of_mem _ (hs i fun s hst ↦ ?_)⟩)
+      rw [abs_lt] at hst
+      have hs' : O.e i s ∈ O.tube (U ∩ W) r := by
+        refine O.e_mem_tube.mpr ?_
+        rcases O.e_mem_tube.mp hz with h | h | h
+        · exact Or.inl h
+        · exact Or.inr (Or.inl ⟨h.1, by linarith [h.2]⟩)
+        · exact Or.inr (Or.inr ⟨h.1, by linarith [h.2]⟩)
+      exact ⟨preimage_mono (DenseGraph.tube_mono inter_subset_left hr.le) hs',
+        h (preimage_mono (DenseGraph.tube_mono inter_subset_right le_rfl) hs')⟩
+  · obtain ⟨i, hz⟩ := mem_iUnion.mp hz
+    exact mem_of_superset (((O.isOpenEmbedding_e i).isOpenMap _ (hp i)).mem_nhds hz)
+      ((subset_iUnion (fun i ↦ O.e i '' P i) i).trans subset_union_right)
+
+/-- Separated sets have disjoint neighbourhoods if their traces on the vertices do. -/
+theorem separatedNhds [CompletelyNormalSpace E] {A B : Set G} (hAB : Disjoint (closure A) B)
+    (hBA : Disjoint A (closure B)) (h : SeparatedNhds (O.v ⁻¹' A) (O.v ⁻¹' B)) :
+    SeparatedNhds A B := by
+  obtain ⟨U₀, V₀, hU₀, hV₀, hau, hbv, huv⟩ := h
+  have hv := O.isClosedEmbedding_v.continuous
+  let U := U₀ ∩ O.v ⁻¹' (closure B)ᶜ
+  let V := V₀ ∩ O.v ⁻¹' (closure A)ᶜ
+  have hU : IsOpen U := hU₀.inter (isClosed_closure.isOpen_compl.preimage hv)
+  have hV : IsOpen V := hV₀.inter (isClosed_closure.isOpen_compl.preimage hv)
+  have hUV {x} (h : x ∈ U) (h' : x ∈ V) : False := disjoint_left.mp huv h.1 h'.1
+  have sep (i : DenseGraphEdge S) : SeparatedNhds (O.e i ⁻¹' A ∪ O.safe U (closure B) i)
+      (O.e i ⁻¹' B ∪ O.safe V (closure A) i) := by
+    have he := (O.isOpenEmbedding_e i).continuous
+    have self (W : Set X) (C : Set G) {t : E} (h : t ∈ O.safe W C i) :
+        O.e i t ∈ O.tube W 0 ∧ O.e i t ∉ C := h t (by simp)
+    have key (t : E) (h : t ∈ O.safe U (closure B) i) (k : t ∈ O.safe V (closure A) i) :
+        False := by
+      have h1 := O.e_mem_tube.mp (self _ _ h).1
+      have h2 := O.e_mem_tube.mp (self _ _ k).1
+      have hl : i.a.val ∈ U → i.a.val ∈ V → False := hUV
+      have hr : i.b.val ∈ U → i.b.val ∈ V → False := hUV
+      rcases h1 with h1 | h1 | h1 <;> rcases h2 with h2 | h2 | h2 <;> grind
+    refine separatedNhds_iff_disjoint.mpr (CompletelyNormalSpace.completely_normal ?_ ?_)
+    · rw [closure_union, (O.isClosed_safe _ _ _).closure_eq]
+      refine disjoint_left.mpr fun t ht ht' ↦ ?_
+      rcases ht with h | h
+      · have h := he.closure_preimage_subset A h
+        exact ht'.elim (disjoint_left.mp hAB h) fun k ↦ (self _ _ k).2 h
+      · exact ht'.elim (fun k ↦ (self _ _ h).2 (subset_closure k)) (key t h)
+    · rw [closure_union, (O.isClosed_safe _ _ _).closure_eq]
+      refine disjoint_left.mpr fun t ht ht' ↦ ?_
+      rcases ht' with h | h
+      · have h := he.closure_preimage_subset B h
+        exact ht.elim (fun k ↦ disjoint_left.mp hBA k h) fun k ↦ (self _ _ k).2 h
+      · exact ht.elim (fun k ↦ (self _ _ h).2 (subset_closure k)) fun k ↦ key t k h
+  choose P Q hp hq hap hbq hd using sep
+  refine ⟨_, _, O.isOpen_assemble hU isClosed_closure (fun _ h ↦ h.2) hp
+    fun i ↦ subset_union_right.trans (hap i), O.isOpen_assemble hV isClosed_closure
+    (fun _ h ↦ h.2) hq fun i ↦ subset_union_right.trans (hbq i), fun z hz ↦ ?_, fun z hz ↦ ?_,
+    disjoint_left.mpr ?_⟩
+  · rcases O.cover z with ⟨x, rfl⟩ | ⟨i, t, rfl⟩
+    · exact Or.inl (mem_image_of_mem _ ⟨hau hz, disjoint_left.mp hBA hz⟩)
+    · exact Or.inr (mem_iUnion.mpr ⟨i, mem_image_of_mem _ (hap i (Or.inl hz))⟩)
+  · rcases O.cover z with ⟨x, rfl⟩ | ⟨i, t, rfl⟩
+    · exact Or.inl (mem_image_of_mem _ ⟨hbv hz, fun h ↦ disjoint_left.mp hAB h hz⟩)
+    · exact Or.inr (mem_iUnion.mpr ⟨i, mem_image_of_mem _ (hbq i (Or.inl hz))⟩)
+  · rintro _ (⟨x, hx, rfl⟩ | hz) (⟨y, hy, hxy⟩ | hz')
+    · exact hUV hx (O.isClosedEmbedding_v.injective hxy ▸ hy)
+    · obtain ⟨i, hz'⟩ := mem_iUnion.mp hz'
+      exact O.v_notMem_image hz'
+    · obtain ⟨i, hz⟩ := mem_iUnion.mp hz
+      exact O.v_notMem_image (hxy ▸ hz)
+    · obtain ⟨i, t, ht, rfl⟩ := mem_iUnion.mp hz
+      obtain ⟨j, hz'⟩ := mem_iUnion.mp hz'
+      obtain ⟨rfl, ht'⟩ := O.e_mem_image.mp hz'
+      exact disjoint_left.mp (hd j) ht ht'
+
+/-- The graph over a normal space is normal. -/
+theorem normalSpace [CompletelyNormalSpace E] [NormalSpace X] : NormalSpace G := by
+  have hv := O.isClosedEmbedding_v.continuous
+  refine ⟨fun A B hA hB hd ↦ O.separatedNhds (hA.closure_eq.symm ▸ hd) (hB.closure_eq.symm ▸ hd) ?_⟩
+  exact normal_separation (hA.preimage hv) (hB.preimage hv) (hd.preimage _)
+
+/-- The graph over a completely normal space is completely normal. -/
+theorem completelyNormalSpace [CompletelyNormalSpace E] [CompletelyNormalSpace X] :
+    CompletelyNormalSpace G := by
+  have hv := O.isClosedEmbedding_v.continuous
+  refine ⟨fun A B hA hB ↦ separatedNhds_iff_disjoint.mp (O.separatedNhds hA hB ?_)⟩
+  exact separatedNhds_iff_disjoint.mpr (CompletelyNormalSpace.completely_normal
+    ((hA.preimage _).mono_left (hv.closure_preimage_subset A))
+    ((hB.preimage _).mono_right (hv.closure_preimage_subset B)))
+
+/-- With countably many edges the graph over a perfectly normal T₁ space is perfectly normal. -/
+theorem perfectlyNormalSpace [Countable S] [T1Space X] [CompletelyNormalSpace E]
+    [PerfectlyNormalSpace E] [PerfectlyNormalSpace X] : PerfectlyNormalSpace G where
+  toNormalSpace := O.normalSpace
+  closed_gdelta C hC := by
+    obtain ⟨U, hU, hCU⟩ := isGδ_iff_eq_iInter_nat.mp
+      (PerfectlyNormalSpace.closed_gdelta (hC.preimage O.isClosedEmbedding_v.continuous))
+    have hE (i : DenseGraphEdge S) := isGδ_iff_eq_iInter_nat.mp
+      (PerfectlyNormalSpace.closed_gdelta (hC.preimage (O.isOpenEmbedding_e i).continuous))
+    choose P hP hCP using hE
+    let K (i : DenseGraphEdge S) (n m : ℕ) : Set E := (P i n)ᶜ ∩ O.h ⁻¹' Icc (-(m : ℝ)) m
+    have hK (i n m) : IsClosed (O.e i '' K i n m) :=
+      O.isClosed_image i ((hP i n).isClosed_compl.inter (isClosed_Icc.preimage O.continuous_h))
+        inter_subset_right
+    have h : C = (⋂ n, (O.v '' (U n)ᶜ)ᶜ) ∩
+        ⋂ i : DenseGraphEdge S, ⋂ n : ℕ, ⋂ m : ℕ, (O.e i '' K i n m)ᶜ := by
+      ext z
+      simp only [mem_inter_iff, mem_iInter, mem_compl_iff]
+      rcases O.cover z with ⟨x, rfl⟩ | ⟨i, t, rfl⟩
+      · have hx : O.v x ∈ C ↔ ∀ n, x ∈ U n := by
+          rw [← mem_preimage, hCU, mem_iInter]
+        simp only [O.isClosedEmbedding_v.injective.mem_set_image, mem_compl_iff, not_not, hx,
+          O.v_notMem_image, not_false_eq_true, implies_true, and_true]
+      · have ht : O.e i t ∈ C ↔ ∀ n, t ∈ P i n := by
+          rw [← mem_preimage, hCP, mem_iInter]
+        rw [ht]
+        constructor
+        · refine fun h ↦ ⟨fun n ⟨x, _, hx⟩ ↦ O.e_ne_v hx.symm, fun j n m hz ↦ ?_⟩
+          obtain ⟨rfl, hz'⟩ := O.e_mem_image.mp hz
+          exact hz'.1 (h n)
+        · intro h n
+          by_contra hn
+          obtain ⟨m, hm⟩ := exists_nat_ge |O.h t|
+          exact h.2 i n m (mem_image_of_mem _ ⟨hn, abs_le.mp hm⟩)
+    rw [h]
+    refine (IsGδ.iInter_of_isOpen fun n ↦ (O.isClosedEmbedding_v.isClosedMap _
+      (hU n).isClosed_compl).isOpen_compl).inter (IsGδ.iInter fun i ↦ IsGδ.iInter fun n ↦
+        IsGδ.iInter_of_isOpen fun m ↦ (hK i n m).isOpen_compl)
 
 /-! ### Unbounded functions -/
 

@@ -17,4 +17,6 @@ Let $X$ be the [upper half of the Jones chain of Vaughan's space](../half-vaugha
 
 ## Description
 
-The space $X$ is [regular](../half-vaughan-chain/regular.md) and [first countable](../half-vaughan-chain/first-countable.md), but not [completely regular](../half-vaughan-chain/completely-regular.md). The same holds for $G_B(X)$, by the results on [separation](../../theorems/bernstein-graph-separation.md), [convergence](../../theorems/bernstein-graph-sequences.md) and [regularity](../../theorems/bernstein-graph-regularity.md) in such graphs. The space $G_B(X)$ is [connected and locally connected](../../theorems/bernstein-graph-connected.md). It is [not pseudocompact](../../theorems/bernstein-graph-unbounded-functions.md).
+The space $X$ is [$T_1$](../half-vaughan-chain/t1.md), [regular](../half-vaughan-chain/regular.md) and [first countable](../half-vaughan-chain/first-countable.md), but it is not [completely regular](../half-vaughan-chain/completely-regular.md). So $G_B(X)$ is [regular](../../theorems/bernstein-graph-separation.md) and [first countable](../../theorems/bernstein-graph-sequences.md), but not [completely regular](../../theorems/bernstein-graph-regularity.md).
+
+The space $G_B(X)$ is [connected and locally connected](../../theorems/bernstein-graph-connected.md). It is [not pseudocompact](../../theorems/bernstein-graph-unbounded-functions.md).

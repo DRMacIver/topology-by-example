@@ -1,5 +1,5 @@
 ---
-name: Graph with Bernstein edges over the Michael line times the irrationals
+name: Graph with Bernstein edges over the product of the Michael line and the irrationals
 construction:
   operator: bernstein-graph
   args: [michael-line-times-irrationals]
@@ -9,7 +9,7 @@ lean:
   type: "TopologyByExample.DenseBernsteinGraph.onDense (TopologyByExample.MichaelLine × (ℕ → ℕ))"
   module: TopologyByExample.Spaces.DenseGraphs
 forms:
-  subject: the graph with Bernstein edges over the Michael line times the irrationals
+  subject: the graph with Bernstein edges over the product of the Michael line and the irrationals
 ---
 ## Definition
 
@@ -17,4 +17,6 @@ Let $X$ be the product of the [Michael line and the irrationals](../michael-line
 
 ## Description
 
-The space $X$ is [metacompact](../michael-line-times-irrationals/metacompact.md), but not [normal](../michael-line-times-irrationals/normal.md) or [countably paracompact](../michael-line-times-irrationals/countably-paracompact.md). The same holds for $G_B(X)$, by the results on [refinements](../../theorems/bernstein-graph-refinements.md) and [normality](../../theorems/bernstein-graph-normal.md) in such graphs. The space $G_B(X)$ is [connected and locally connected](../../theorems/bernstein-graph-connected.md). It is [not pseudocompact](../../theorems/bernstein-graph-unbounded-functions.md).
+The space $X$ is [Hausdorff](../../theorems/product-t2.md), because the [Michael line is totally separated](../michael-line/totally-separated.md) and [metacompact](../michael-line-times-irrationals/metacompact.md), but it is not [normal](../michael-line-times-irrationals/normal.md) and not [countably paracompact](../michael-line-times-irrationals/countably-paracompact.md). So $G_B(X)$ is [Hausdorff](../../theorems/bernstein-graph-hausdorff-separation.md) and [metacompact](../../theorems/bernstein-graph-refinements.md), but not [normal](../../theorems/bernstein-graph-normality.md) or [countably paracompact](../../theorems/bernstein-graph-refinements.md).
+
+The space $G_B(X)$ is [connected and locally connected](../../theorems/bernstein-graph-connected.md). It is [not pseudocompact](../../theorems/bernstein-graph-unbounded-functions.md).

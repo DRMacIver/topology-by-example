@@ -17,4 +17,6 @@ Let $X$ be the [stratified product of the Cantor set and an interval](../stratif
 
 ## Description
 
-The space $X$ is [second countable](../stratified-strip/second-countable.md), [functionally Hausdorff](../stratified-strip/functionally-hausdorff.md) and [metacompact](../stratified-strip/metacompact.md), but not [regular](../../properties/regular.md). The same holds for $G_B(X)$, by the results on [countable bases](../../theorems/bernstein-graph-countable-base.md), [separation of points](../../theorems/bernstein-graph-hausdorff-separation.md), [refinements](../../theorems/bernstein-graph-refinements.md) and [regularity](../../theorems/bernstein-graph-regularity.md) in such graphs. The space $G_B(X)$ is [connected and locally connected](../../theorems/bernstein-graph-connected.md). It is [not pseudocompact](../../theorems/bernstein-graph-unbounded-functions.md).
+The space $X$ is [functionally Hausdorff](../stratified-strip/functionally-hausdorff.md), [second countable](../stratified-strip/second-countable.md) and [metacompact](../stratified-strip/metacompact.md). So $G_B(X)$ is [functionally Hausdorff](../../theorems/bernstein-graph-hausdorff-separation.md), [second countable](../../theorems/bernstein-graph-countable-base.md) and [metacompact](../../theorems/bernstein-graph-refinements.md).
+
+The space $G_B(X)$ is [connected and locally connected](../../theorems/bernstein-graph-connected.md). It is [not pseudocompact](../../theorems/bernstein-graph-unbounded-functions.md).

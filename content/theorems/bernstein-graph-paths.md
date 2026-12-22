@@ -4,15 +4,18 @@ kind: transfer
 operator: bernstein-graph
 clauses:
   - [~arg1.t1, ~arg1.totally-path-disconnected, result.totally-path-disconnected]
+  - [~result.totally-path-disconnected, arg1.totally-path-disconnected]
 status: lean
 lean: TopologyByExample.DenseBernsteinGraph.isOpenEmbedding_edge
-lean_proof: "fun _ _ ↦ inferInstance"
+lean_proof: "⟨fun _ _ ↦ inferInstance, fun h ↦ (TopologyByExample.DenseBernsteinGraph.edgeGraph (S := TopologyByExample.DenseGraph.selected X)).totallyPathDisconnectedSpace_vertices⟩"
 ---
 ## Statement
 
-The [graph with Bernstein edges](../operators/bernstein-graph.md) over a totally path disconnected T₁ space is totally path disconnected.
+The [graph with Bernstein edges](../operators/bernstein-graph.md) over a totally path disconnected T₁ space is totally path disconnected. Conversely, if the graph is totally path disconnected, then so is $X$.
 
 ## Proof
+
+The space $X$ is a subspace of the graph, so the converse is clear.
 
 If a path meets an open edge, the inverse image of the point reached
 there is closed by the [T₁ property](bernstein-graph-separation.md).

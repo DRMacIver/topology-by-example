@@ -17,4 +17,6 @@ Let $X$ be [Mysior's space](../mysior-space/index.md). The space is the [graph o
 
 ## Description
 
-The space $X$ is [regular](../mysior-space/regular.md), but not [completely regular](../mysior-space/completely-regular.md). The same holds for $G(X)$, by the results on [separation](../../theorems/dense-graph-separation.md) and [regularity](../../theorems/dense-graph-regularity.md) in such graphs. The space $G(X)$ is [connected and locally connected](../../theorems/dense-graph-connected.md). It is [not pseudocompact](../../theorems/dense-graph-unbounded-functions.md).
+The space $X$ is [$T_1$](../mysior-space/t1.md) and [regular](../mysior-space/regular.md), but it is not [completely regular](../mysior-space/completely-regular.md). So $G(X)$ is [regular](../../theorems/dense-graph-separation.md), but not [completely regular](../../theorems/dense-graph-regularity.md).
+
+The space $G(X)$ is [connected and locally connected](../../theorems/dense-graph-connected.md). It is [not pseudocompact](../../theorems/dense-graph-unbounded-functions.md).

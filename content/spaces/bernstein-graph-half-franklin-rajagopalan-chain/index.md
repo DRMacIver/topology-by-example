@@ -17,4 +17,6 @@ Let $X$ be the [upper half of the Jones chain of the Franklin–Rajagopalan plan
 
 ## Description
 
-The space $X$ is [regular](../half-franklin-rajagopalan-chain/regular.md), but not [completely regular](../half-franklin-rajagopalan-chain/completely-regular.md). The same holds for $G_B(X)$, by the results on [separation](../../theorems/bernstein-graph-separation.md) and [regularity](../../theorems/bernstein-graph-regularity.md) in such graphs. The space $G_B(X)$ is [connected and locally connected](../../theorems/bernstein-graph-connected.md). It is [not pseudocompact](../../theorems/bernstein-graph-unbounded-functions.md).
+The space $X$ is [$T_1$](../half-franklin-rajagopalan-chain/t1.md) and [regular](../half-franklin-rajagopalan-chain/regular.md), but it is not [completely regular](../half-franklin-rajagopalan-chain/completely-regular.md). So $G_B(X)$ is [regular](../../theorems/bernstein-graph-separation.md), but not [completely regular](../../theorems/bernstein-graph-regularity.md).
+
+The space $G_B(X)$ is [connected and locally connected](../../theorems/bernstein-graph-connected.md). It is [not pseudocompact](../../theorems/bernstein-graph-unbounded-functions.md).

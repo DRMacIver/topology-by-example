@@ -17,4 +17,6 @@ Let $X$ be the [upper half of the Jones chain of the Franklin–Rajagopalan plan
 
 ## Description
 
-The space $X$ is [regular](../half-franklin-rajagopalan-chain/regular.md), but not [completely regular](../half-franklin-rajagopalan-chain/completely-regular.md). The same holds for $G(X)$, by the results on [separation](../../theorems/dense-graph-separation.md) and [regularity](../../theorems/dense-graph-regularity.md) in such graphs. The space $G(X)$ is [connected and locally connected](../../theorems/dense-graph-connected.md). It is [not pseudocompact](../../theorems/dense-graph-unbounded-functions.md).
+The space $X$ is [$T_1$](../half-franklin-rajagopalan-chain/t1.md) and [regular](../half-franklin-rajagopalan-chain/regular.md), but it is not [completely regular](../half-franklin-rajagopalan-chain/completely-regular.md). So $G(X)$ is [regular](../../theorems/dense-graph-separation.md), but not [completely regular](../../theorems/dense-graph-regularity.md).
+
+The space $G(X)$ is [connected and locally connected](../../theorems/dense-graph-connected.md). It is [not pseudocompact](../../theorems/dense-graph-unbounded-functions.md).

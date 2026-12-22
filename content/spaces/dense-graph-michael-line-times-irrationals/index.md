@@ -1,5 +1,5 @@
 ---
-name: Graph on a dense set in the Michael line times the irrationals
+name: Graph on a dense set in the product of the Michael line and the irrationals
 construction:
   operator: dense-graph
   args: [michael-line-times-irrationals]
@@ -9,7 +9,7 @@ lean:
   type: "TopologyByExample.DenseGraph.onDense (TopologyByExample.MichaelLine × (ℕ → ℕ))"
   module: TopologyByExample.Spaces.DenseGraphs
 forms:
-  subject: the graph on a dense set in the Michael line times the irrationals
+  subject: the graph on a dense set in the product of the Michael line and the irrationals
 ---
 ## Definition
 
@@ -17,4 +17,6 @@ Let $X$ be the product of the [Michael line and the irrationals](../michael-line
 
 ## Description
 
-The space $X$ is [metacompact](../michael-line-times-irrationals/metacompact.md), but not [normal](../michael-line-times-irrationals/normal.md) or [countably paracompact](../michael-line-times-irrationals/countably-paracompact.md). The same holds for $G(X)$, by the results on [refinements](../../theorems/dense-graph-refinements.md) and [normality](../../theorems/dense-graph-normal.md) in such graphs. The space $G(X)$ is [connected and locally connected](../../theorems/dense-graph-connected.md). It is [not pseudocompact](../../theorems/dense-graph-unbounded-functions.md).
+The space $X$ is [Hausdorff](../../theorems/product-t2.md), because the [Michael line is totally separated](../michael-line/totally-separated.md) and [metacompact](../michael-line-times-irrationals/metacompact.md), but it is not [normal](../michael-line-times-irrationals/normal.md) and not [countably paracompact](../michael-line-times-irrationals/countably-paracompact.md). So $G(X)$ is [Hausdorff](../../theorems/dense-graph-hausdorff-separation.md) and [metacompact](../../theorems/dense-graph-refinements.md), but not [normal](../../theorems/dense-graph-normal.md) or [countably paracompact](../../theorems/dense-graph-refinements.md).
+
+The space $G(X)$ is [connected and locally connected](../../theorems/dense-graph-connected.md). It is [not pseudocompact](../../theorems/dense-graph-unbounded-functions.md).

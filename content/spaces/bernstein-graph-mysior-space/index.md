@@ -17,4 +17,6 @@ Let $X$ be [Mysior's space](../mysior-space/index.md). The space is the [graph w
 
 ## Description
 
-The space $X$ is [regular](../mysior-space/regular.md), but not [completely regular](../mysior-space/completely-regular.md). The same holds for $G_B(X)$, by the results on [separation](../../theorems/bernstein-graph-separation.md) and [regularity](../../theorems/bernstein-graph-regularity.md) in such graphs. The space $G_B(X)$ is [connected and locally connected](../../theorems/bernstein-graph-connected.md). It is [not pseudocompact](../../theorems/bernstein-graph-unbounded-functions.md).
+The space $X$ is [$T_1$](../mysior-space/t1.md) and [regular](../mysior-space/regular.md), but it is not [completely regular](../mysior-space/completely-regular.md). So $G_B(X)$ is [regular](../../theorems/bernstein-graph-separation.md), but not [completely regular](../../theorems/bernstein-graph-regularity.md).
+
+The space $G_B(X)$ is [connected and locally connected](../../theorems/bernstein-graph-connected.md). It is [not pseudocompact](../../theorems/bernstein-graph-unbounded-functions.md).

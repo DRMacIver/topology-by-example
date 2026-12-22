@@ -7,6 +7,7 @@ cross_ids:
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨⟨TopologyByExample.ArensPlane.mk 0 0, TopologyByExample.ArensSquare.isArensSet.left_mem⟩⟩"}
+  - {condition: nontrivial, status: lean, lean: instance, lean_proof: "by nontrivial_of_literal (TopologyByExample.ArensSquare.not_t25Space)"}
 lean:
   type: TopologyByExample.ArensSquare
   module: TopologyByExample.Spaces.SparseTwin007

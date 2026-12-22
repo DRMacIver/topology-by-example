@@ -3,6 +3,7 @@ name: Countable space with two dense sets declared open
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance, lean_proof: "by nontrivial_of_literal (TopologyByExample.TwinCantor.countable_not_regularSpace)"}
 lean:
   type: TopologyByExample.TwinCantor.CountableSpace
   module: TopologyByExample.Spaces.TwinCantor

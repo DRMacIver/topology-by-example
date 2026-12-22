@@ -17,4 +17,6 @@ Let $X$ be the [deleted sequence of intervals topology](../deleted-sequence-of-i
 
 ## Description
 
-The space $X$ is [second countable](../deleted-sequence-of-intervals/second-countable.md), but not [regular](../../properties/regular.md). The same holds for $G(X)$, by the results on [countable bases](../../theorems/dense-graph-countable-base.md) and [regularity](../../theorems/dense-graph-regularity.md) in such graphs. The space $G(X)$ is [connected and locally connected](../../theorems/dense-graph-connected.md). It is [not pseudocompact](../../theorems/dense-graph-unbounded-functions.md).
+The space $X$ is [submetrizable](../deleted-sequence-of-intervals/submetrizable.md) and hence [functionally Hausdorff](../../theorems/submetrizable-implies-functionally-hausdorff.md). It is [second countable](../deleted-sequence-of-intervals/second-countable.md), but it is [not regular](../deleted-sequence-of-intervals/index.md). So $G(X)$ is [functionally Hausdorff](../../theorems/dense-graph-hausdorff-separation.md) and [second countable](../../theorems/dense-graph-countable-base.md), but not [regular](../../theorems/dense-graph-regularity.md).
+
+The space $G(X)$ is [connected and locally connected](../../theorems/dense-graph-connected.md). It is [not pseudocompact](../../theorems/dense-graph-unbounded-functions.md).

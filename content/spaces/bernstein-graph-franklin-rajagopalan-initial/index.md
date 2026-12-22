@@ -17,4 +17,6 @@ Let $X$ be the [initial part of the Franklin–Rajagopalan space](../franklin-ra
 
 ## Description
 
-The space $X$ is [completely regular](../../properties/completely-regular.md) and [first countable](../franklin-rajagopalan-initial/first-countable.md), but not [Lindelöf](../franklin-rajagopalan-initial/lindelof.md). The same holds for $G_B(X)$, by the results on [regularity](../../theorems/bernstein-graph-regularity.md), [convergence](../../theorems/bernstein-graph-sequences.md) and [countable bases](../../theorems/bernstein-graph-countable-base.md) in such graphs. The space $G_B(X)$ is [connected and locally connected](../../theorems/bernstein-graph-connected.md). It is [not pseudocompact](../../theorems/bernstein-graph-unbounded-functions.md).
+The space $X$ is [Hausdorff](../franklin-rajagopalan-initial/t2.md), [normal](../franklin-rajagopalan-initial/normal.md) and [first countable](../franklin-rajagopalan-initial/first-countable.md), but it is not [Lindelöf](../franklin-rajagopalan-initial/lindelof.md). So $G_B(X)$ is [Hausdorff](../../theorems/bernstein-graph-hausdorff-separation.md), [normal](../../theorems/bernstein-graph-normality.md) and [first countable](../../theorems/bernstein-graph-sequences.md), but not [Lindelöf](../../theorems/bernstein-graph-countable-base.md).
+
+The space $G_B(X)$ is [connected and locally connected](../../theorems/bernstein-graph-connected.md). It is [not pseudocompact](../../theorems/bernstein-graph-unbounded-functions.md).

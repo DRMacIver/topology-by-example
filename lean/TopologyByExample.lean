@@ -843,6 +843,7 @@ public import TopologyByExample.Theorems.CompactRefinements
 public import TopologyByExample.Theorems.CompletelyNormalHyperconnected
 public import TopologyByExample.Theorems.CrownStrata
 public import TopologyByExample.Theorems.DenseGraphLaws
+public import TopologyByExample.Theorems.DenseGraphSizeLaws
 public import TopologyByExample.Theorems.DenseStrataCovers
 public import TopologyByExample.Theorems.ExtremallyDisconnectedSeqCompactChain
 public import TopologyByExample.Theorems.ExtremallyDisconnectedSequential
@@ -1845,6 +1846,7 @@ public import TopologyByExample.Theorems.CoreCompactFan
 public import TopologyByExample.Theorems.AlephOneCoherence
 public import TopologyByExample.Theorems.CoherentArcSplice
 public import TopologyByExample.Theorems.CompactRemainders
+public import TopologyByExample.Theorems.PathlessGraphLaws
 public import TopologyByExample.Theorems.ProductCovering
 public import TopologyByExample.Theorems.ProductFactors
 public import TopologyByExample.Theorems.PseudonormalClosedPoints

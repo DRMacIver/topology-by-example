@@ -16108,6 +16108,54 @@
     {
       "pattern": "11111111011110001000000110",
       "recipe": "wedge(long-ray, long-ray-chain)"
+    },
+    {
+      "pattern": "00001110010100000010000000",
+      "recipe": "wedge(indiscrete-loop-blowup(product(bernstein-connected-set, continuum-cube)), pathless-graph-franklin-rajagopalan-initial)"
+    },
+    {
+      "pattern": "11111110010100000010000000",
+      "recipe": "wedge(gated-baire-subspace, pathless-graph-franklin-rajagopalan-initial)"
+    },
+    {
+      "pattern": "00001110011100000010000000",
+      "recipe": "wedge(indiscrete-loop-blowup(uniform-cone(product(bernstein-connected-set, continuum-cube))), dense-graph-franklin-rajagopalan-initial)"
+    },
+    {
+      "pattern": "11111110011100000010000000",
+      "recipe": "wedge(uniform-cone(product(bernstein-connected-set, continuum-cube)), dense-graph-franklin-rajagopalan-initial)"
+    },
+    {
+      "pattern": "00001110011110000010000000",
+      "recipe": "wedge(indiscrete-loop-blowup(product(continuum-cube, irrational-coordinate-plane)), dense-graph-franklin-rajagopalan-initial)"
+    },
+    {
+      "pattern": "11111110011110000010000000",
+      "recipe": "wedge(product(continuum-cube, irrational-coordinate-plane), dense-graph-franklin-rajagopalan-initial)"
+    },
+    {
+      "pattern": "00001110010100001010000000",
+      "recipe": "wedge(indiscrete-loop-blowup(product(bernstein-connected-set, helly-space)), pathless-graph-franklin-rajagopalan-initial)"
+    },
+    {
+      "pattern": "11111110010100001010000000",
+      "recipe": "wedge(bernstein-graph-double-arrow, pathless-graph-franklin-rajagopalan-initial)"
+    },
+    {
+      "pattern": "00001110011100001010000000",
+      "recipe": "wedge(indiscrete-loop-blowup(uniform-cone(product(bernstein-connected-set, helly-space))), dense-graph-franklin-rajagopalan-initial)"
+    },
+    {
+      "pattern": "11111110011100001010000000",
+      "recipe": "wedge(uniform-cone(product(bernstein-connected-set, helly-space)), dense-graph-franklin-rajagopalan-initial)"
+    },
+    {
+      "pattern": "00001110011110001010000000",
+      "recipe": "wedge(indiscrete-loop-blowup(product(helly-space, irrational-coordinate-plane)), dense-graph-franklin-rajagopalan-initial)"
+    },
+    {
+      "pattern": "11111110011110001010000000",
+      "recipe": "wedge(dense-graph-franklin-rajagopalan-initial, product(helly-space, irrational-coordinate-plane))"
     }
   ]
 }

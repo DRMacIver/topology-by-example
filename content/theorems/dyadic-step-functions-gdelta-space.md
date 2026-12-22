@@ -14,7 +14,7 @@ If $X$ is a [second countable](../properties/second-countable.md) [$G_\delta$ sp
 
 ## Proof
 
-*Reduction to a subbase.* Let $Z$ be a second countable space with a subbase whose members are countable unions of closed sets. Then every open set of $Z$ is such a union, so $Z$ is a $G_\delta$ space. Indeed, a finite intersection of countable unions of closed sets is a countable union of closed sets. So the members of the base given by the subbase have the property. Every open set of the second countable space $Z$ is the union of countably many members of this base.
+By the [criterion for subbases](gdelta-space-subbase.md) it is enough to find a subbase whose members are countable unions of closed sets.
 
 The space $S(X)$ is [second countable](dyadic-step-functions-second-countable.md), and the sets $M(C,U,r)$ form a subbase. Write $U=\bigcup_nF_n$ with closed sets $F_1\subseteq F_2\subseteq\cdots$. Every $g\in S(X)$ has finitely many values, so $g^{-1}(U)=g^{-1}(F_n)$ for all large $n$. Hence
 $$M(C,U,r)=\bigcup_{n,k\ge1}\{g:\lambda(C\cap g^{-1}(F_n))\ge r+\tfrac1k\}.$$

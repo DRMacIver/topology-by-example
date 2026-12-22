@@ -4,6 +4,7 @@ aliases: ['first $\omega_1$ levels of the Franklin–Rajagopalan space']
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨TopologyByExample.FranklinRajagopalanInitial.natPoint 0⟩"}
+  - {condition: nontrivial, status: lean, lean: instance, lean_proof: "by nontrivial_of_literal (TopologyByExample.FranklinRajagopalanInitial.not_lindelofSpace)"}
 lean:
   type: TopologyByExample.FranklinRajagopalanInitial
   module: TopologyByExample.Spaces.FranklinRajagopalanInitial

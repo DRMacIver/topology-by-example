@@ -17,4 +17,6 @@ Let $X$ be the space of [two sheets of the Cantor set stratified by the crown wi
 
 ## Description
 
-The space $X$ is [second countable](../cantor-set-crown-twelve/second-countable.md), [Urysohn](../cantor-set-crown-twelve/urysohn.md) and [semiregular](../cantor-set-crown-twelve/semiregular.md), but not [functionally Hausdorff](../cantor-set-crown-twelve/functionally-hausdorff.md). The same holds for $G(X)$, by the results on [countable bases](../../theorems/dense-graph-countable-base.md), [separation of points](../../theorems/dense-graph-hausdorff-separation.md) and [regularity](../../theorems/dense-graph-regularity.md) in such graphs. The space $G(X)$ is [connected and locally connected](../../theorems/dense-graph-connected.md). It is [not pseudocompact](../../theorems/dense-graph-unbounded-functions.md).
+The space $X$ is [Urysohn](../cantor-set-crown-twelve/urysohn.md), [second countable](../cantor-set-crown-twelve/second-countable.md) and [semiregular](../cantor-set-crown-twelve/semiregular.md), but it is not [functionally Hausdorff](../cantor-set-crown-twelve/functionally-hausdorff.md). So $G(X)$ is [Urysohn](../../theorems/dense-graph-hausdorff-separation.md), [second countable](../../theorems/dense-graph-countable-base.md) and [semiregular](../../theorems/dense-graph-regularity.md), but not [functionally Hausdorff](../../theorems/dense-graph-hausdorff-separation.md).
+
+The space $G(X)$ is [connected and locally connected](../../theorems/dense-graph-connected.md). It is [not pseudocompact](../../theorems/dense-graph-unbounded-functions.md).

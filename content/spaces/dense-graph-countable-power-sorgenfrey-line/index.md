@@ -17,4 +17,6 @@ Let $X$ be the [countable power of the Sorgenfrey line](../countable-power-sorge
 
 ## Description
 
-The space $X$ is [completely regular](../../properties/completely-regular.md), but not [countably paracompact](../countable-power-sorgenfrey-line/countably-paracompact.md). The same holds for $G(X)$, by the results on [regularity](../../theorems/dense-graph-regularity.md) and [refinements](../../theorems/dense-graph-refinements.md) in such graphs. The space $G(X)$ is [connected and locally connected](../../theorems/dense-graph-connected.md). It is [not pseudocompact](../../theorems/dense-graph-unbounded-functions.md).
+The space $X$ is [zero-dimensional](../../theorems/countable-power-zero-dimensional.md), because the [Sorgenfrey line is](../sorgenfrey-line/zero-dimensional.md). So it is [completely regular](../../theorems/zero-dimensional-implies-completely-regular.md). It is also [Hausdorff](../../theorems/countable-power-t2.md), but it is [not countably paracompact](../countable-power-sorgenfrey-line/countably-paracompact.md). So $G(X)$ is [completely regular](../../theorems/dense-graph-regularity.md), but not [countably paracompact](../../theorems/dense-graph-refinements.md).
+
+The space $G(X)$ is [connected and locally connected](../../theorems/dense-graph-connected.md). It is [not pseudocompact](../../theorems/dense-graph-unbounded-functions.md).

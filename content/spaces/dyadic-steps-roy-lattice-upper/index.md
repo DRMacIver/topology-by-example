@@ -5,6 +5,7 @@ construction:
   args: [roy-lattice-upper]
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance, lean_proof: "by nontrivial_of_literal (TopologyByExample.DyadicSteps.not_sequentiallyDiscreteSpace)"}
 lean:
   type: TopologyByExample.DyadicSteps TopologyByExample.RoyLattice.Upper
   module: TopologyByExample.Operators.DyadicStepFunctionsProperties
