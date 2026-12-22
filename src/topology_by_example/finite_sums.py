@@ -524,13 +524,15 @@ class SumLayout:
         ))
 
 
-#: Independent shares of the matrices. Only "ch" needs the inputs guarded by CH.
-SUM_PARTS = ("zfc", "ch", "rest")
+#: Independent shares of the matrices, of similar cost. The "ch" parts have one matrix each,
+#: without and with the marker, and are the only ones to need the inputs guarded by CH.
+SUM_PARTS = ("zfc", "ch-0", "ch-1", "rest")
 
 
 def _part_of(name: str) -> str:
-    kind = name.split(":")[0]
-    return kind if kind in SUM_PARTS else "rest"
+    kind, index = name.split(":")
+    part = f"ch-{index}" if kind == "ch" else kind
+    return part if part in SUM_PARTS else "rest"
 
 
 #: The pending call of _build_matrices, inherited by its forked workers.
@@ -667,7 +669,7 @@ def _sum_cases(engine, target, rows, *, partners=(), extra_keep_sets=(), trial_r
             raise ValueError("conditional counting requires verified sum rules")
         theory = _context_theory(engine, CH_CONTEXT)
         if theory is not None:
-            if part in (None, "ch"):
+            if part is None or part.startswith("ch-"):
                 guarded = [rows.copy() for rows, _ in cases[:branches]]
                 inputs = guarded_rows(engine, named, eligible, theory)
                 _build_matrices(
