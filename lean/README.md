@@ -3161,6 +3161,10 @@ prescribed gaps and a single selection property under CH.
 finite selections when the bounding and dominating numbers agree.
 `Theorems/GapFilterScale` treats strict inequality and deduces the
 finite selection result in ZFC.
+`Spaces/CompactSelectionExample` uses diamond to realise the filter
+by labels on the countable ordinals. Converging ladders give compact
+tests for openness. The space is compactly coherent and k-Rothberger
+but has an ω-cover without a groupable subcover.
 
 `Spaces/RigidSixPointOrder` computes the Euler characteristic of a
 rigid six-point space by counting the vertices and edges of its
