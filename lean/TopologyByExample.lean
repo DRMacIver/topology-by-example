@@ -2809,6 +2809,7 @@ public import TopologyByExample.Theorems.CountableTorus
 public import TopologyByExample.Theorems.CountablyCompactPerfectlyNormalWeight
 public import TopologyByExample.Theorems.CountablyParacompactCwh
 public import TopologyByExample.Theorems.CountablyParacompactRelative
+public import TopologyByExample.Theorems.CountablyParacompactFirstCountable
 public import TopologyByExample.Theorems.CountablyParacompactSubmetrizable
 public import TopologyByExample.Theorems.CoverMore
 public import TopologyByExample.Theorems.CoverMorePara
