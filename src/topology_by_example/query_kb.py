@@ -267,9 +267,35 @@ def _resolved_solution_ids(sol_dir: Path) -> frozenset[str]:
     if not sol_dir.is_dir():
         return frozenset()
     directory = os.path.abspath(str(sol_dir))
-    from .open_problems import _NATIVE_STAT_FP, _SOLUTION_TEXTS, load_solutions, solution_closes
+    from .open_problems import (
+        _NATIVE_STAT_FP,
+        _SOLUTION_DIR_FP_CACHE,
+        _SOLUTION_TEXTS,
+        load_solutions,
+        solution_closes,
+    )
 
     if _NATIVE_STAT_FP is not None:
+        cached_dir_fp = _SOLUTION_DIR_FP_CACHE.get(directory)
+        if cached_dir_fp is None:
+            # Cold path: avoid a redundant full-directory stat scan before `load_solutions`,
+            # because `_LOAD_SOLUTIONS_DIR` stats, parses, and computes the exact same fingerprint
+            # in a single parallel Rust pass and stores it in `_SOLUTION_DIR_FP_CACHE`.
+            try:
+                load_solutions(sol_dir)
+            except ValueError:
+                pass
+            else:
+                seen = _SOLUTION_TEXTS.get(directory)
+                cached_dir_fp = _SOLUTION_DIR_FP_CACHE.get(directory)
+                if seen is not None and cached_dir_fp is not None:
+                    result = frozenset(
+                        name[:-len(".yaml")]
+                        for name, (_mt, _sz, closes) in seen.items()
+                        if name.endswith(".yaml") and closes
+                    )
+                    _READ["solutions"] = (("fp", directory, cached_dir_fp[0]), result)
+                    return result
         try:
             fp = _NATIVE_STAT_FP("solutions-dir", [directory])
         except OSError:
@@ -279,7 +305,18 @@ def _resolved_solution_ids(sol_dir: Path) -> frozenset[str]:
             known = _READ.get("solutions")
             if known is not None and known[0] == sig:
                 return known[1]
-            # Try loading via Rust parallel YAML reader (also warms _SOLUTION_TEXTS and _SOLUTION_DIR_FP_CACHE).
+            # If `load_solutions` already loaded this exact directory snapshot, read directly
+            # from `_SOLUTION_TEXTS` without re-statting the directory a second time.
+            if cached_dir_fp is not None and cached_dir_fp[0] == fp:
+                seen = _SOLUTION_TEXTS.get(directory)
+                if seen is not None:
+                    result = frozenset(
+                        name[:-len(".yaml")]
+                        for name, (_mt, _sz, closes) in seen.items()
+                        if name.endswith(".yaml") and closes
+                    )
+                    _READ["solutions"] = (sig, result)
+                    return result
             try:
                 load_solutions(sol_dir)
             except ValueError:
@@ -995,6 +1032,7 @@ def _make_mod_resolver():
     ``_hand_written_index`` are read by the reference above. Initialized lazily on first use."""
     state: list[Any] = []
     fast_plain: list[dict[str, list[str]]] = []
+    fast_extra: list[dict[tuple[str, tuple[str, ...]], list[str]]] = []
 
     def _init():
         if state:
@@ -1008,6 +1046,7 @@ def _make_mod_resolver():
             plain_memo: dict[str, list[str]] = {}
             extra_memo: dict[tuple[str, tuple[str, ...]], list[str]] = {}
             fast_plain.append(plain_memo)
+            fast_extra.append(extra_memo)
 
             def _resolve_py(text: str, extra: tuple[str, ...] = ()) -> list[str]:
                 if extra and not any(extra):
@@ -1041,6 +1080,7 @@ def _make_mod_resolver():
                 plain_memo, extra_memo = {}, {}
                 _NATIVE_RESOLVE_MEMO[idx_key] = (index, plain_memo, extra_memo)
             fast_plain.append(plain_memo)
+            fast_extra.append(extra_memo)
 
             def _resolve_native(text: str, extra: tuple[str, ...] = ()) -> list[str]:
                 if extra and not any(extra):
@@ -1078,8 +1118,12 @@ def _make_mod_resolver():
         if not text and not extra:
             return []
         if fast_plain:
-            if not extra or not any(extra):
+            if not extra:
                 hit = fast_plain[0].get(text)
+                if hit is not None:
+                    return hit
+            else:
+                hit = fast_extra[0].get((text, extra))
                 if hit is not None:
                     return hit
             return state[0][0](text, extra)
@@ -2478,6 +2522,7 @@ def compile_kb(
             "left": r.left,
             "right": r.right,
             "lean": card_mod.NS + r.theorem,
+            "lean_modules": _mods_for(card_mod.NS + r.theorem),
             "guards": list(r.guards),
             "needs": [[a, b] for a, b in r.needs],
         })

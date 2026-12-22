@@ -1,0 +1,57 @@
+---
+name: "Ordered sums of the type of $\\omega+\\mathbb{Z}$"
+family: finite-ordered-sums-of-blocks
+hypothesis: [reduced, infinite, least, no-greatest, no-later-least, translations, one-translation, rays]
+order: 6
+witness:
+  A: "([TopologyByExample.OrderBlock.up, TopologyByExample.OrderBlock.int] : List TopologyByExample.OrderBlock)"
+witness_proofs:
+  reduced: "by decide"
+  infinite: "by decide"
+  least: "by decide"
+  no-greatest: "by decide"
+  no-later-least: "by decide"
+  translations: "by decide"
+  one-translation: "by decide"
+  rays: "by decide"
+example: "the ordered sum $\\omega+\\mathbb{Z}$"
+example_name: "the ordered sum $\\omega+\\mathbb{Z}$"
+construction: base
+lean:
+  module: TopologyByExample.Theorems.BlockSumWords
+forms:
+  subject: "an ordered sum of the type of $\\omega+\\mathbb{Z}$"
+---
+## Definition
+
+These are the [finite ordered sums of blocks](../../families/finite-ordered-sums-of-blocks/index.md) of words $A$ for which
+
+* no block with a greatest element is immediately followed by a block with a least element,
+* some block is infinite,
+* there is a first block, and it has a least element,
+* there is no last block, or the last block has no greatest element,
+* no block other than the first has a least element,
+* some block is $\mathbb{Z}$,
+* exactly one block is $\mathbb{Z}$, and
+* some block is $\omega$ or $\omega^*$.
+
+The example is $\omega+\mathbb{Z}$, given by $A=(\omega, \mathbb{Z})$.
+
+## Description
+
+The order has a least element, so the space is
+[compact](../../families/finite-ordered-sums-of-blocks/values/compact.md). There is no greatest
+element, so the space has [no generic
+point](../../families/finite-ordered-sums-of-blocks/values/not-has-generic-point.md). Every element
+other than a least one has an immediate predecessor, so the topology is the [Scott
+topology](../../families/finite-ordered-sums-of-blocks/values/scott.md).
+
+By the [description of the
+homeomorphisms](../../families/ordered-sums-of-blocks/results/homeomorphisms.md) and the result on
+[translations](../../families/ordered-sums-of-blocks/results/translations.md), the homeomorphisms
+of the example are the translations of the block $\mathbb{Z}$, extended by the identity. The space
+is [not rigid](../../families/finite-ordered-sums-of-blocks/values/not-rigid.md); some point has
+[trivial
+stabiliser](../../families/finite-ordered-sums-of-blocks/values/not-nontrivial-point-stabilizers.md);
+and there are [infinitely many
+orbits](../../families/finite-ordered-sums-of-blocks/values/not-finitely-many-orbits.md).

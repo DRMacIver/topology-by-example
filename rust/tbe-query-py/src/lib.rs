@@ -1,6 +1,7 @@
 //! PyO3 Python bindings (`topology_by_example._query`) for `tbe-query-core`.
 
 mod cardinals;
+mod discover;
 mod grid;
 mod kbdata;
 mod kernels;
@@ -17,8 +18,8 @@ use pyo3::prelude::*;
 use tbe_query_core::{HypotheticalTransferSpec, QueryEngine, Recipe, SearchBudget};
 
 #[pyclass(name = "Engine", frozen)]
-struct PyEngine {
-    inner: QueryEngine,
+pub(crate) struct PyEngine {
+    pub(crate) inner: QueryEngine,
 }
 
 #[pymethods]
@@ -460,6 +461,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kbdata::json_dumps, m)?)?;
     m.add_function(wrap_pyfunction!(kbdata::json_sha256, m)?)?;
     m.add_function(wrap_pyfunction!(kbdata::json_dumps_fingerprinted, m)?)?;
+    m.add_class::<site::PyContentUrlMap>()?;
     m.add_class::<site::PyLeanPages>()?;
     m.add_class::<site::PyCataloguePages>()?;
     m.add_class::<site::PyTheoremPages>()?;
@@ -479,5 +481,6 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kernels::blake3_hex, m)?)?;
     m.add("KB_VERSION", tbe_query_core::KB_VERSION)?;
     rows::register(m)?;
+    discover::register(m)?;
     Ok(())
 }

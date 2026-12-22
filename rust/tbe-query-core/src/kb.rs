@@ -326,9 +326,10 @@ pub struct CardinalBridgeDef {
     pub op: String,
     pub right: String,
     pub lean: String,
-    pub domain: Option<String>,
+    /// Modules to import for `lean`.
     #[serde(default)]
     pub lean_modules: Vec<String>,
+    pub domain: Option<String>,
 }
 
 /// General ZFC cardinal inequality rule for any space.
@@ -337,6 +338,9 @@ pub struct CardinalRuleDef {
     pub left: String,
     pub right: String,
     pub lean: String,
+    /// Modules to import for `lean`.
+    #[serde(default)]
+    pub lean_modules: Vec<String>,
     #[serde(default)]
     pub guards: Vec<String>,
     /// Additional weak inequalities `(a, b)` meaning `a <= b` required to fire this rule.

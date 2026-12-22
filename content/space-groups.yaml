@@ -46,7 +46,9 @@
            lexicographic-square, lexicographic-hilbert-cube, lexicographic-integer-omega-one, double-arrow, strong-parallel-line, omega-one-times-successor,
            omega-one-power, finite-support-ordinal-power, omega-one-closed-extension, omega-one-power-closed-extension,
            cone-lexicographic-square, left-ray-omega-one, cofinite-left-ray-omega-one, cofinite-right-ray-omega-one-plus-one,
-           right-order-topologies, right-order-integers, closed-ray-topologies, right-order-reals-times-discrete-reals,
+           right-order-topologies, right-order-integers, finite-ordered-sums-of-blocks, omega-ordered-sums-of-blocks, ordered-sums-of-blocks,
+           rational-upper-sets,
+           closed-ray-topologies, right-order-reals-times-discrete-reals,
            upper-set-supercontinuum-ordinal, lower-set-supercontinuum-ordinal,
            nested-interval, nested-interval-continuum, poset-two-zeros, suslin-line,
            countable-subsets-omega-one-times-omega-one, countable-subsets-omega-one, lex-finitely-supported-integer-functions]

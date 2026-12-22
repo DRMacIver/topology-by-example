@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.DoorRecognitionGroups
+public import TopologyByExample.Theorems.DoorSymmetry
 public import TopologyByExample.Theorems.TinyBundle048
 import TopologyByExample.Spaces.OrbitPairs
 import TopologyByExample.Theorems.FiniteT0
@@ -31,11 +31,6 @@ open Set Topology
 namespace TopologyByExample.DoorSpace
 
 variable {X : Type*} [TopologicalSpace X] [DoorSpace X] {a b c : X}
-
-/-- The two singleton tests which govern transpositions. -/
-def SameKind (a b : X) : Prop :=
-  (IsOpen ({a} : Set X) ↔ IsOpen ({b} : Set X)) ∧
-  (IsClosed ({a} : Set X) ↔ IsClosed ({b} : Set X))
 
 omit [DoorSpace X] in
 private theorem same_image (e : X ≃ₜ X) (x : X) : SameKind x (e x) := by

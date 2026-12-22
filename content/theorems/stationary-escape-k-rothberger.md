@@ -34,6 +34,8 @@ Menger strategy. $\blacksquare$
 
 The [Cohen model](cohen-finite-tests.md) supplies the covering inequality
 together with a condition [implying stationary escape](finite-tests-stationary-escape.md).
+Both also hold in a [model where the two category invariants are
+large](iterated-random-finite-tests.md).
 Martin's axiom at $\aleph_1$ also
 [raises the covering number](martins-axiom-aleph-one-implies-not-meagre-covering-aleph-one.md),
 but it [raises the bounding number](martins-axiom-aleph-one-implies-not-bounding-number-aleph-one.md)

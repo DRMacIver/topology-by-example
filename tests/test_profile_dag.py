@@ -1,9 +1,13 @@
 """Unit and integration tests for profile reachability DAG, SCC condensation, and meta-#SAT."""
 from __future__ import annotations
 
+import json
 import math
+import os
+import traceback
 
 import pytest
+from forked import exit_child
 
 from topology_by_example.profile_dag import (
     OperatorEngine,
@@ -209,8 +213,75 @@ def real(real_content):
         yield c, theory, engine
 
 
+def _run_forked_dag_checks(groups: list[list[tuple[str, object]]]) -> dict[str, str]:
+    children: list[tuple[int, int]] = []
+    for group in groups:
+        if not group:
+            continue
+        r_fd, w_fd = os.pipe()
+        pid = os.fork()
+        if pid == 0:
+            os.close(r_fd)
+            res: dict[str, str] = {}
+            for name, fn in group:
+                try:
+                    fn()
+                    res[name] = ""
+                except BaseException:
+                    res[name] = traceback.format_exc()
+            exit_child(w_fd, json.dumps(res).encode("utf-8"))
+        os.close(w_fd)
+        children.append((pid, r_fd))
+    out: dict[str, str] = {}
+    for pid, r_fd in children:
+        parts = []
+        while data := os.read(r_fd, 65536):
+            parts.append(data)
+        os.close(r_fd)
+        _, status = os.waitpid(pid, 0)
+        if status != 0 or not parts:
+            raise AssertionError(f"forked dag worker exited with status {status}")
+        out.update(json.loads(b"".join(parts).decode("utf-8")))
+    return out
+
+
+def _assert_dag_check(results: dict[str, str] | None, name: str, fn) -> None:
+    if results is None:
+        fn()
+        return
+    err = results[name]
+    if err:
+        raise AssertionError(err)
+
+
+@pytest.fixture(scope="module")
+def _parallel_dag_checks(request, real) -> dict[str, str] | None:
+    """Run the 3 independent heavy read-only DAG checks concurrently across 3 forked workers."""
+    n_workers = min(4, os.process_cpu_count() or 1)
+    if (
+        n_workers <= 1
+        or not hasattr(os, "fork")
+        or os.environ.get("PYTEST_XDIST_WORKER")
+        or len(request.session.items) < 4
+    ):
+        return None
+    from topology_by_example import profile_dag
+
+    has_native = profile_dag._NATIVE_UNIT is not None
+    groups: list[list[tuple[str, object]]] = [
+        [("weak_sep", lambda: _check_weak_sep(real))],
+        [("main_68", lambda: _check_main_68(real))],
+        *([[("native_edge", lambda: _check_native_edge(real))]] if has_native else []),
+    ]
+    return _run_forked_dag_checks(groups)
+
+
 @pytest.mark.integration
-def test_profile_dag_on_real_weak_separation_slice(real):
+def test_profile_dag_on_real_weak_separation_slice(real, _parallel_dag_checks):
+    _assert_dag_check(_parallel_dag_checks, "weak_sep", lambda: _check_weak_sep(real))
+
+
+def _check_weak_sep(real):
     c, theory, engine = real
     s = c.slices["weak-separation"]
     rep = build_profile_dag(
@@ -234,7 +305,11 @@ def test_profile_dag_on_real_weak_separation_slice(real):
 
 
 @pytest.mark.integration
-def test_compile_bitwise_sum_and_symbolic_reductions_on_main_68(real):
+def test_compile_bitwise_sum_and_symbolic_reductions_on_main_68(real, _parallel_dag_checks):
+    _assert_dag_check(_parallel_dag_checks, "main_68", lambda: _check_main_68(real))
+
+
+def _check_main_68(real):
     c, theory, engine = real
     main_props = tuple(sorted(pid for pid, p in c.properties.items() if p.main))
     compiled = compile_bitwise_sum(engine, main_props)
@@ -313,17 +388,23 @@ def _without_solvers(engine: OperatorEngine) -> OperatorEngine:
 
 
 @pytest.mark.integration
-def test_native_edge_evaluation_is_the_reference(real, monkeypatch):
+def test_native_edge_evaluation_is_the_reference(real, _parallel_dag_checks):
     """``OperatorEngine.evaluate_edge_literals`` with the shared Rust propagator against the
     reference (a solver of the operator's own clauses, which has solved nothing yet), for a
     sample of operators and rows; and ``evaluate_edge_literals_each`` against the single calls."""
+    from topology_by_example import profile_dag
+
+    if profile_dag._NATIVE_UNIT is None:
+        pytest.skip("the extension lacks the unit propagation kernel")
+    _assert_dag_check(_parallel_dag_checks, "native_edge", lambda: _check_native_edge(real))
+
+
+def _check_native_edge(real):
     import random
 
     from topology_by_example import profile_dag
     from topology_by_example.content import space_row
 
-    if profile_dag._NATIVE_UNIT is None:
-        pytest.skip("the extension lacks the unit propagation kernel")
     c, theory, engine = real
     rng = random.Random(5)
     s = c.slices["weak-separation"]
@@ -364,15 +445,17 @@ def test_native_edge_evaluation_is_the_reference(real, monkeypatch):
         assert answers > 20
         assert not native._solvers and not reference._propagators
         # an operator that has a solver is answered by it
-        lits = engine.arg_literals(rows[0])
-        answer = native.evaluate_edge_literals(unary[0], lits, plans[1])
-        solver = native._solver(unary[0])
-        monkeypatch.setattr(solver, "propagate", lambda assumptions: (False, []))
-        assert native.evaluate_edge_literals(unary[0], lits, plans[1]) is None
-        assert native.evaluate_edge_literals_each(unary[0], lits, [[]], plans[1]) == [None]
+        with pytest.MonkeyPatch.context() as monkeypatch:
+            lits = engine.arg_literals(rows[0])
+            answer = native.evaluate_edge_literals(unary[0], lits, plans[1])
+            solver = native._solver(unary[0])
+            monkeypatch.setattr(solver, "propagate", lambda assumptions: (False, []))
+            assert native.evaluate_edge_literals(unary[0], lits, plans[1]) is None
+            assert native.evaluate_edge_literals_each(unary[0], lits, [[]], plans[1]) == [None]
     # and so is every operator when the extension lacks the kernel
-    monkeypatch.setattr(profile_dag, "_NATIVE_UNIT", None)
-    with _without_solvers(engine) as plain:
-        assert plain.evaluate_edge_literals(unary[0], lits, plans[1]) == answer
-        assert plain.evaluate_edge_literals_each(unary[0], lits, [[]], plans[1]) == [answer]
-        assert not plain._propagators and unary[0] in plain._solvers
+    with pytest.MonkeyPatch.context() as monkeypatch:
+        monkeypatch.setattr(profile_dag, "_NATIVE_UNIT", None)
+        with _without_solvers(engine) as plain:
+            assert plain.evaluate_edge_literals(unary[0], lits, plans[1]) == answer
+            assert plain.evaluate_edge_literals_each(unary[0], lits, [[]], plans[1]) == [answer]
+            assert not plain._propagators and unary[0] in plain._solvers

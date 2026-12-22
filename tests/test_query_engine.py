@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import pytest
 
+from forked import exit_child
 from topology_by_example.query import QueryEngine
 from topology_by_example.query_kb import KB_VERSION, compile_kb_json
 
@@ -431,7 +432,81 @@ def test_describe_and_search(synth_engine: QueryEngine) -> None:
 
 
 @pytest.fixture(scope="module")
-def real_kb_engine(real_content) -> QueryEngine:
+def _bg_kb_reference_check(request, real_content):
+    """Overlap ``test_query_data_kernels_match_reference`` (reference + native ``compile_kb_json``
+    in forked children) with ``real_kb_engine`` and the KB query tests during serial module runs."""
+    import hashlib
+    import os
+    import signal
+    import traceback
+    from topology_by_example import content_lean, query_kb
+
+    if (
+        not hasattr(os, "fork")
+        or os.environ.get("PYTEST_XDIST_WORKER")
+        or (os.process_cpu_count() or 1) < 2
+        or len(request.session.items) < 8
+    ):
+        yield None
+        return
+    # Warm shared solution YAML cache once before fork so parent and children share it COW.
+    from topology_by_example.open_problems import DEFAULT_SOLUTIONS_PATH, load_solutions
+    if DEFAULT_SOLUTIONS_PATH.is_dir():
+        load_solutions(DEFAULT_SOLUTIONS_PATH)
+
+    def _spawn(is_ref: bool) -> tuple[int, int]:
+        r_fd, w_fd = os.pipe()
+        pid = os.fork()
+        if pid == 0:
+            os.close(r_fd)
+            try:
+                if is_ref:
+                    os.environ["TBX_KB_REFERENCE"] = "1"
+                    content_lean._DECL_INDEX_CACHE = {}
+                    content_lean._DECL_SIGS_CACHE = {}
+                    query_kb._READ = {}
+                    query_kb._SIG_SCANS = {}
+                out = compile_kb_json(real_content, lean_only=False, use_cache=False)
+                b = out.encode("utf-8")
+                digest = hashlib.sha256(b).hexdigest()
+                n_spaces = len(json.loads(out)["spaces"]) if not is_ref else 0
+                payload, status = f"OK:{digest}:{len(b)}:{n_spaces}", 0
+            except BaseException:
+                payload, status = f"ERR:{traceback.format_exc()}", 1
+            exit_child(w_fd, payload.encode("utf-8", errors="replace"), status)
+        os.close(w_fd)
+        return pid, r_fd
+
+    running: list[tuple[int, int]] = []  # (the children not waited for yet)
+
+    def _collect() -> tuple[str, str]:
+        msgs: list[str] = []
+        while running:
+            pid, r_fd = running[0]
+            parts = []
+            while data := os.read(r_fd, 65536):
+                parts.append(data)
+            del running[0]
+            os.close(r_fd)
+            _, status = os.waitpid(pid, 0)
+            msg = b"".join(parts).decode("utf-8", errors="replace")
+            assert status == 0 and msg.startswith("OK:"), msg
+            msgs.append(msg)
+        return msgs[0], msgs[1]
+
+    try:
+        running.append(_spawn(True))
+        running.append(_spawn(False))
+        yield _collect
+    finally:
+        for pid, r_fd in running:  # (their result is not wanted: do not wait for it)
+            os.close(r_fd)
+            os.kill(pid, signal.SIGKILL)
+            os.waitpid(pid, 0)
+
+
+@pytest.fixture(scope="module")
+def real_kb_engine(real_content, _bg_kb_reference_check) -> QueryEngine:
     return QueryEngine(compile_kb_json(real_content, lean_only=True, include_open_problems=True))
 
 
@@ -459,47 +534,98 @@ def _run_queries_parallel(engine: QueryEngine, specs: list[tuple[str, dict]]) ->
         return {(q, kw_key): fut.result() for q, kw_key, fut in futs}
 
 
-def test_real_content_kb_queries(real_kb_engine: QueryEngine) -> None:
+@pytest.fixture(scope="module")
+def _real_kb_prefetched(request, real_kb_engine: QueryEngine) -> dict[tuple[str, tuple], dict]:
+    """Run independent read-only real-KB queries across all real-KB integration tests in one
+    4-thread batch (Rust releases the GIL), overlapping shorter queries with the heaviest one."""
+    names = {item.originalname for item in request.session.items}
+    specs: list[tuple[str, dict]] = []
+    if "test_real_content_kb_queries" in names:
+        specs.extend([
+            ("forall(f : family, forall(x in f, sequentially-compact(x)) -> countably-compact(prod(f)))", {"sweep_axioms": True}),
+            ("exists(x, y, connected(x) & compact(x) & weight(x) < weight(y) and x surjects onto y)", {"sweep_axioms": True}),
+            ("assuming ch : forall(x, compact(x) & t2(x) & countable-tightness(x) -> sequential(x))", {"sweep_axioms": True, "timeout_ms": 3000}),
+            ("forall(x, ~finite(x) & compact(x) & t2(x) -> has-nontrivial-convergent-sequence(x) | contains-beta-nat(x))", {"sweep_axioms": True, "timeout_ms": 3000}),
+            ("forall(y, compact(y) & metrizable(y) & surjects(cell-like, cantor-set, y) -> dim(y) <= 1)", {"sweep_axioms": True}),
+            ("exists(x, compact(x) & t2(x) & ~metrizable(x) & compact(vietoris(x)))", {"sweep_axioms": True}),
+            ("exists(x, aleph_1 < |x|)", {"max_witnesses": 20, "include_partial": True}),
+            ("exists(x, size(x) >= aleph_0 & compact(x) & t2(x) & not has-nontrivial-convergent-sequence(x) & not contains-beta-nat(x))", {"sweep_axioms": True, "max_witnesses": 200, "include_partial": True}),
+            ("exists(x, ~finite(x) & compact(x) & t2(x) & not has-nontrivial-convergent-sequence(x) & not contains-beta-nat(x))", {"sweep_axioms": True, "max_witnesses": 200, "include_partial": True}),
+            ("exists(x, compact(x) & t2(x) & ~finite(x) & ~has-nontrivial-convergent-sequence(x) & ~contains-beta-nat(x))", {"sweep_axioms": True}),
+            ("forall(x, forall(y, compact(x) & metrizable(x) & compact(y) & metrizable(y) & finite-dimensional(x) & surjects(cell-like, x, y) -> finite-dimensional(y)))", {"sweep_axioms": True}),
+            ("normal(countable-box-product-reals)", {"sweep_axioms": True}),
+            ("ch & exists(x, compact(x) & t2(x) & ~sequential(x) & countable-tightness(x))", {}),
+            ("diamond -> exists(x, compact(x) & t2(x) & ~finite(x) & ~has-nontrivial-convergent-sequence(x) & ~contains-beta-nat(x))", {}),
+            ("homogeneous(vietoris(double-arrow))", {}),
+            ("lindelof(ck(real-line))", {}),
+            ("exists(x, compact(x) & metrizable(x) & forall(y, (tychonoff-space(y) & second-countable(y)) -> embeds(y, x)))", {}),
+            ("exists(x, compact(x) & t2(x) & zero-dimensional(x) & forall(y, (zero-dimensional(y) & t0(y) & weight(y) <= c) -> embeds(y, x)))", {}),
+            ("exists(x, polish(x) & forall(y, (polish(y) & ~empty-space-property(y)) -> surjects(x, y)))", {}),
+            ("exists(x, weight(x) <= aleph_0 & forall(y, (t0(y) & weight(y) <= aleph_1) -> embeds(y, x)))", {}),
+            ("exists(x, compact(x) & t0(x) & weight(x) <= 2^aleph_0 & forall(y, (t0(y) and weight(y) < 2^aleph_0) -> y is a subspace of x))", {}),
+            ("exists(x, second-countable(x) and forall(y, (t0(y) and weight(y) <= 2^aleph_0) -> y is a subspace of x))", {}),
+            ("exists(x, weight(x) < c & forall(y, (t0(y) & weight(y) <= c) -> embeds(y, x)))", {}),
+            ("exists(x, compact(x) & t2(x) & forall(y, (compact(y) & t2(y) & separable(y) & ~empty-space-property(y)) -> surjects(x, y)))", {}),
+            ("exists(x, forall(y, (t0(y) and weight(y) < 2^aleph_0) -> y is a subspace of x))", {}),
+            ("forall(k : card, ~exists(x, weight(x) < k & forall(y, (t0(y) & weight(y) <= k) -> embeds(y, x))))", {}),
+            ("forall(k : card, exists(x, compact(x) & t2(x) & forall(y, (tychonoff-space(y) & weight(y) <= k) -> embeds(y, x))))", {}),
+            ("forall(k : card, exists(x, forall(y, (|y| <= k & ~empty-space-property(y)) -> surjects(x, y))))", {}),
+            ("|omega_1| < |I|", {}),
+            ("forall(x, exists(y, embeds(closed, x, y) & |y| > |x|))", {}),
+        ])
+    if "test_real_kb_bugfix_regressions" in names:
+        formerly_slow = [
+            "exists(x, (~(anticompact(x)) & ~(contains-beta-nat(x)) & ~(has-nontrivial-convergent-sequence(x))))",
+            "exists(x, (compact(x) & ~(contains-beta-nat(x)) & ~(sequentially-compact(x))))",
+            "exists(x, (~(coherent(x)) & ~(contains-beta-nat(x)) & ~(has-nontrivial-convergent-sequence(x))))",
+            "exists(x, (~(contains-beta-nat(x)) & ~(has-nontrivial-convergent-sequence(x)) & ~(well-filtered(x))))",
+            "exists(x, (completely-normal(x) & ~(perfectly-normal(x)) & regular(x) & separable(x)))",
+            "exists(x, (core-compact(x) & unique-sequential-limits(x) & ~(locally-compact(x))))",
+            "forall(x, forall(y, (((completely-regular(x) & t1(x)) & (completely-regular(y) & t1(y)) & discrete(y) & homeo(cp(cp(x)), cp(cp(y)))) -> discrete(x))))",
+        ]
+        specs.extend([
+            ("exists(x, noetherian(x) & rigid(x) & ~locally-path-connected(x))", {"sweep_axioms": False, "timeout_ms": 3000}),
+            *((q, {"sweep_axioms": True, "timeout_ms": 1000}) for q in formerly_slow),
+            *((f"forall(f : family, forall(x in f, {prop}(x)) -> {prop}(prod(f)))", {"sweep_axioms": False})
+              for prop in ("normal", "paracompact", "lindelof", "metrizable", "locally-compact")),
+            ("forall(x, exists(y, lindelof(y) & surjects(y, x)))", {"sweep_axioms": False}),
+            ("forall(x, compact(x) & t2(x) & ~empty(x) & density(x) <= 2^c -> exists(y, compact(y) & extremally-disconnected(y) & surjects(y, x)))", {"sweep_axioms": False}),
+            ("exists(x, compact(x) & t2(x) & first-countable(x) & ~(density(x) = cellularity(x)))", {"sweep_axioms": True, "timeout_ms": 1000}),
+            ("forall(x, ((regular(x) & t1(x) & (separable(x) & countable-dense-homogeneous(x))) -> (completely-regular(x) & t1(x))))", {"sweep_axioms": True, "timeout_ms": 1000}),
+            ("forall(x, forall(y, (((completely-regular(x) & t1(x)) & compact(x) & t2(x) & dyadic(x) & (completely-regular(y) & t1(y)) & eberlein-compact(y) & embeds(cp(x), cp(y))) -> metrizable(x))))", {"sweep_axioms": True, "timeout_ms": 1000}),
+        ])
+    if "test_real_kb_research_workflows" in names:
+        specs.extend([
+            (q, {"sweep_axioms": False})
+            for q in (
+                "exists(x, y, k : card, y homeomorphic to x^k)",
+                "exists(x, y, exists(k : card, y homeomorphic to x^k))",
+                "exists(x, y, k : card, normal(x) & ~normal(y) & y homeomorphic to x^k)",
+                "exists(x, y, exists(k : card, y ~= x^k) & normal(x) & ~normal(y))",
+                "exists(x, y, k : card, ~compact(x) & compact(y) & y homeomorphic to x^k)",
+                "exists(x, y, k : card, k >= 1 & ~compact(x) & compact(y) & y homeomorphic to x^k)",
+                "exists(x, y, k : card, compact(x) & ~compact(y) & y homeomorphic to x^k)",
+                "forall(x, y, k : card, compact(x) & y homeomorphic to x^k -> compact(y))",
+                "forall(x, y, k : card, k >= 1 & compact(y) & y homeomorphic to x^k -> compact(x))",
+            )
+        ])
+    if not specs:
+        return {}
+    # Submit sweep_axioms=True queries first (LPT) so the heaviest Rust queries start immediately
+    # on worker 0/1 instead of straggling at the tail.
+    specs.sort(key=lambda item: (0 if item[1].get("sweep_axioms") else 1, -len(item[0])))
+    return _run_queries_parallel(real_kb_engine, specs)
+
+
+@pytest.mark.integration
+def test_real_content_kb_queries(real_kb_engine: QueryEngine, _real_kb_prefetched) -> None:
     _base_engine = real_kb_engine
     stats = _base_engine.stats()
     assert stats["spaces"] > 500
     assert stats["properties"] > 200
     assert stats["implications"] > 1000
 
-    # Pre-run the heaviest independent read-only queries concurrently (Rust releases the GIL).
-    _heavy_specs = [
-        ("forall(f : family, forall(x in f, sequentially-compact(x)) -> countably-compact(prod(f)))", {"sweep_axioms": True}),
-        ("exists(x, y, connected(x) & compact(x) & weight(x) < weight(y) and x surjects onto y)", {"sweep_axioms": True}),
-        ("assuming ch : forall(x, compact(x) & t2(x) & countable-tightness(x) -> sequential(x))", {"sweep_axioms": True, "timeout_ms": 3000}),
-        ("forall(x, ~finite(x) & compact(x) & t2(x) -> has-nontrivial-convergent-sequence(x) | contains-beta-nat(x))", {"sweep_axioms": True, "timeout_ms": 3000}),
-        ("forall(y, compact(y) & metrizable(y) & surjects(cell-like, cantor-set, y) -> dim(y) <= 1)", {"sweep_axioms": True}),
-        ("exists(x, compact(x) & t2(x) & ~metrizable(x) & compact(vietoris(x)))", {"sweep_axioms": True}),
-        ("exists(x, aleph_1 < |x|)", {"max_witnesses": 20, "include_partial": True}),
-        ("exists(x, size(x) >= aleph_0 & compact(x) & t2(x) & not has-nontrivial-convergent-sequence(x) & not contains-beta-nat(x))", {"sweep_axioms": True, "max_witnesses": 200, "include_partial": True}),
-        ("exists(x, ~finite(x) & compact(x) & t2(x) & not has-nontrivial-convergent-sequence(x) & not contains-beta-nat(x))", {"sweep_axioms": True, "max_witnesses": 200, "include_partial": True}),
-        ("exists(x, compact(x) & t2(x) & ~finite(x) & ~has-nontrivial-convergent-sequence(x) & ~contains-beta-nat(x))", {"sweep_axioms": True}),
-        ("forall(x, forall(y, compact(x) & metrizable(x) & compact(y) & metrizable(y) & finite-dimensional(x) & surjects(cell-like, x, y) -> finite-dimensional(y)))", {"sweep_axioms": True}),
-        ("normal(countable-box-product-reals)", {"sweep_axioms": True}),
-        ("ch & exists(x, compact(x) & t2(x) & ~sequential(x) & countable-tightness(x))", {}),
-        ("diamond -> exists(x, compact(x) & t2(x) & ~finite(x) & ~has-nontrivial-convergent-sequence(x) & ~contains-beta-nat(x))", {}),
-        ("homogeneous(vietoris(double-arrow))", {}),
-        ("lindelof(ck(real-line))", {}),
-        ("exists(x, compact(x) & metrizable(x) & forall(y, (tychonoff-space(y) & second-countable(y)) -> embeds(y, x)))", {}),
-        ("exists(x, compact(x) & t2(x) & zero-dimensional(x) & forall(y, (zero-dimensional(y) & t0(y) & weight(y) <= c) -> embeds(y, x)))", {}),
-        ("exists(x, polish(x) & forall(y, (polish(y) & ~empty-space-property(y)) -> surjects(x, y)))", {}),
-        ("exists(x, weight(x) <= aleph_0 & forall(y, (t0(y) & weight(y) <= aleph_1) -> embeds(y, x)))", {}),
-        ("exists(x, compact(x) & t0(x) & weight(x) <= 2^aleph_0 & forall(y, (t0(y) and weight(y) < 2^aleph_0) -> y is a subspace of x))", {}),
-        ("exists(x, second-countable(x) and forall(y, (t0(y) and weight(y) <= 2^aleph_0) -> y is a subspace of x))", {}),
-        ("exists(x, weight(x) < c & forall(y, (t0(y) & weight(y) <= c) -> embeds(y, x)))", {}),
-        ("exists(x, compact(x) & t2(x) & forall(y, (compact(y) & t2(y) & separable(y) & ~empty-space-property(y)) -> surjects(x, y)))", {}),
-        ("exists(x, forall(y, (t0(y) and weight(y) < 2^aleph_0) -> y is a subspace of x))", {}),
-        ("forall(k : card, ~exists(x, weight(x) < k & forall(y, (t0(y) & weight(y) <= k) -> embeds(y, x))))", {}),
-        ("forall(k : card, exists(x, compact(x) & t2(x) & forall(y, (tychonoff-space(y) & weight(y) <= k) -> embeds(y, x))))", {}),
-        ("forall(k : card, exists(x, forall(y, (|y| <= k & ~empty-space-property(y)) -> surjects(x, y))))", {}),
-        ("|omega_1| < |I|", {}),
-        ("forall(x, exists(y, embeds(closed, x, y) & |y| > |x|))", {}),
-    ]
-    _prefetched = _run_queries_parallel(_base_engine, _heavy_specs)
+    _prefetched = _real_kb_prefetched
 
     class _EngineProxy:
         parse = _base_engine.parse
@@ -1144,9 +1270,25 @@ def test_desideratum2_and_5_profiles_batch_and_hypothetical_separation() -> None
 
 
 @pytest.mark.integration
-def test_real_kb_research_workflows(real_kb_engine: QueryEngine) -> None:
+def test_real_kb_research_workflows(real_kb_engine: QueryEngine, _real_kb_prefetched) -> None:
     """End-to-end verification of all 5 desiderata on the full real Knowledge Base."""
-    engine = real_kb_engine
+    _base_engine = real_kb_engine
+    _prefetched = _real_kb_prefetched
+
+    class _EngineProxy:
+        properties = _base_engine.properties
+        operators = _base_engine.operators
+        enumerate_profiles = _base_engine.enumerate_profiles
+        sufficient_conditions = _base_engine.sufficient_conditions
+        partial_matches = _base_engine.partial_matches
+        eval_recipes_batch = _base_engine.eval_recipes_batch
+
+        def run(self, q: str, **kw):
+            key = (q, tuple(sorted(kw.items())))
+            hit = _prefetched.get(key)
+            return hit if hit is not None else _base_engine.run(q, **kw)
+
+    engine = _EngineProxy()
     main_props = engine.properties(role="main")
     assert len(main_props) >= 60
     ops = engine.operators()
@@ -1318,7 +1460,7 @@ def test_binary_transfer_lean_binders_and_cp_shorthand() -> None:
 
 
 @pytest.mark.integration
-def test_real_kb_bugfix_regressions(real_kb_engine: QueryEngine) -> None:
+def test_real_kb_bugfix_regressions(real_kb_engine: QueryEngine, _real_kb_prefetched) -> None:
     """Regression suite for open-problem refresh fixes: binary transfer binders, timeouts,
     product-family refutations, surjection refutations, `cp(x)` shorthand, and β(2^c) universality."""
     _base_engine = real_kb_engine
@@ -1332,15 +1474,7 @@ def test_real_kb_bugfix_regressions(real_kb_engine: QueryEngine) -> None:
         "exists(x, (core-compact(x) & unique-sequential-limits(x) & ~(locally-compact(x))))",
         "forall(x, forall(y, (((completely-regular(x) & t1(x)) & (completely-regular(y) & t1(y)) & discrete(y) & homeo(cp(cp(x)), cp(cp(y)))) -> discrete(x))))",
     ]
-    _batch_specs = [
-        ("exists(x, noetherian(x) & rigid(x) & ~locally-path-connected(x))", {"sweep_axioms": False, "timeout_ms": 3000}),
-        *((q, {"sweep_axioms": True, "timeout_ms": 1000}) for q in formerly_slow),
-        *((f"forall(f : family, forall(x in f, {prop}(x)) -> {prop}(prod(f)))", {"sweep_axioms": False})
-          for prop in ("normal", "paracompact", "lindelof", "metrizable", "locally-compact")),
-        ("forall(x, exists(y, lindelof(y) & surjects(y, x)))", {"sweep_axioms": False}),
-        ("forall(x, compact(x) & t2(x) & ~empty(x) & density(x) <= 2^c -> exists(y, compact(y) & extremally-disconnected(y) & surjects(y, x)))", {"sweep_axioms": False}),
-    ]
-    _prefetched = _run_queries_parallel(_base_engine, _batch_specs)
+    _prefetched = _real_kb_prefetched
 
     class _EngineProxy:
         parse = _base_engine.parse
@@ -1694,13 +1828,21 @@ def test_site_data_kernels_match_reference(tmp_path, monkeypatch) -> None:
 
 
 @pytest.mark.integration
-def test_query_data_kernels_match_reference(real_content, monkeypatch) -> None:
+def test_query_data_kernels_match_reference(real_content, monkeypatch, _bg_kb_reference_check) -> None:
     """The query data of the real content, compiled with the Rust kernels (the index of the Lean
     library, the loop over each row, the writer of the JSON, the kept shapes of the catalogue's
     statements), is byte for byte what the Python reference compiles."""
     import hashlib
     import os
     from topology_by_example import content_lean, query_kb
+
+    if _bg_kb_reference_check is not None:
+        ref_msg, nat_msg = _bg_kb_reference_check()
+        _, ref_digest, ref_len, _ = ref_msg.split(":")
+        _, nat_digest, nat_len, nat_spaces = nat_msg.split(":")
+        assert (int(ref_len), ref_digest) == (int(nat_len), nat_digest)
+        assert int(nat_spaces) > 1000
+        return
 
     if hasattr(os, "fork") and not os.environ.get("PYTEST_XDIST_WORKER") and (os.process_cpu_count() or 1) > 1:
         # Warm shared solution YAML cache once before fork so parent and child share it copy-on-write.

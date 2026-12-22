@@ -19,10 +19,32 @@ from topology_by_example.profile_dag import (
     OperatorEngine, TheoryCNF, extract_theory_cnf, precompute_space_rows,
 )
 
+import attachments
 import chains
+import ends
 import finite
 import marked
+import marked_bounded
+import marked_branches
+import marked_caps
+import marked_commuting
+import marked_cuts
+import marked_frames
+import marked_infinite
+import marked_layers
+import marked_more
+import marked_motion
+import marked_open_cuts
+import marked_sparse
+import marked_sums
+import marked_support
+import masks
+import mixed
+import moving
+import normal
+import paired
 import products
+import sums
 
 HERE = Path(__file__).resolve().parent
 START = "37b6da041b75f9dd77461b9b5ca03848955ac97c"
@@ -82,6 +104,7 @@ def frozen(th):
     assert out.nvars == 312
     assert out.count_zfc()[0] == count(312, clauses) == 146_618_411
     assert out.count_zfc(ambient=["finite"])[0] == 30_857
+    assert out.count_zfc(ambient=["finite", "t0"])[0] == 5_623
     return out
 
 
@@ -140,6 +163,7 @@ def finite_facts(th, table=None, *, refine=False, proofs=False):
             assert matches, (v, cut, stab, pointed)
             label = f"unitWord({v},{int(cut)},{int(stab)},{int(pointed)})"
             facts[label] = frozenset.intersection(*matches)
+        facts.update(finite.order_facts(th, words))
     return facts
 
 
@@ -294,6 +318,13 @@ def verify_decisions(th, decisions):
             assert valid == all_set, (clause, keys[(valid ^ all_set).bit_length() // 8])
 
 
+def export(path, decisions):
+    with path.open("w") as out:
+        for k in sorted(decisions):
+            g, w = decisions[k]
+            print(f"{k:078x} {g} {w}", file=out)
+
+
 def main():
     if not __debug__:
         raise RuntimeError("The replay requires assertions to be enabled")
@@ -302,6 +333,7 @@ def main():
     parser.add_argument("--at-start", action="store_true", help=f"check both inclusions at {START}")
     parser.add_argument("--proofs", action="store_true", help="recheck the finite refinements in Lean")
     parser.add_argument("--export", type=Path, help="write all complete witnesses by hexadecimal key")
+    parser.add_argument("--t0", type=Path, help="also write the T₀ inputs before marking fibres")
     parser.add_argument("--chains", type=Path, help="write detailed ordinal witnesses as JSONL")
     args = parser.parse_args()
     c = load_content()
@@ -332,32 +364,71 @@ def main():
         (entry,) = v.items()
         decisions[packed(row)] = entry
     assert len(decisions) == len(rows) + len(conditional)
+    mask = sum(1 << (th.var[p] - 1) for p in ("finite", "t0"))
+    finite_t0 = sum(k & mask == mask for k, (g, _) in decisions.items() if g == "zfc")
+    assert finite_t0 == th.count_zfc(ambient=["artinian", "finite", "t0"])[0]
+    print(f"{finite_t0:,} finite T₀ profiles, all realised")
     chain, evidence = chain_results(th, args.chains)
     print(f"{len(chain):,} hereditarily connected cases", dict(Counter(g for g, _ in chain.values())))
     for k, (guard, witness) in chain.items():
         assert k not in decisions or decisions[k][0] == guard, (guard, witness, decisions.get(k))
         decisions[k] = guard, witness
-    prod = products.products(c, th, decisions, evidence)
-    print(f"{len(prod):,} product results including {len(prod.keys() - decisions.keys()):,} further cases")
-    for k, v in prod.items():
-        old = decisions.setdefault(k, v)
-        assert old[0] == v[0]
-    for label, fn in [("uniform products", products.uniform), ("marked fibres", marked.marked)]:
-        extra = fn(c, th, decisions)
-        print(f"{len(extra.keys() - decisions.keys()):,} further cases from {label}")
+
+    def record(label, extra):
+        before = len(decisions)
         for k, v in extra.items():
             old = decisions.setdefault(k, v)
             assert old[0] == v[0]
+        print(f"{len(decisions) - before:,} further cases from {label}")
+
+    record("ordinal products", products.products(c, th, decisions, evidence))
+    initial_products = {}
+    record("products with initial chains", ends.end_products(c, th, decisions, initial_products))
+    record("chain attachments", attachments.extensions(c, th, initial_products))
+    record("branches without closed points", attachments.branches(c, th, initial_products))
+    record("two-stage chains", attachments.forks(c, th, initial_products))
+    del initial_products
+    record("paired intervals, rotating levels and arms", paired.extend(c, th, decisions))
+    record("changing and doubling components", sums.sums(c, th, decisions))
+    record("mixed doubles", mixed.mixed(c, th, decisions))
+    record("finite prefixes and changes to cuts", normal.normal(c, th, decisions))
+    if args.t0:
+        inputs = {k: v for k, v in decisions.items() if k >> (th.var["t0"] - 1) & 1}
+        verify_decisions(th, inputs)
+        export(args.t0, inputs)
+        del inputs
+    for label, fn in [
+        ("finite fibre masks", lambda c, th, d: masks.masks(c, th, proofs=args.proofs)),
+        ("uniform products", products.uniform),
+        ("marked fibres", marked.marked),
+        ("other finite quotient markings", marked_more.marked_more),
+        ("framed rigid quotients", lambda c, th, d: marked_frames.marked_frames(
+            c, th, d, proofs=args.proofs)),
+        ("moving marks on finite quotients", lambda c, th, d: moving.moving(
+            c, th, d, proofs=args.proofs)),
+        ("moving marks on products", marked_motion.marked_motion),
+        ("motions with prescribed support", marked_support.marked_support),
+        ("moving marks on unbounded branches", marked_branches.marked_branches),
+        ("moving marks on terminal arms", lambda c, th, d: marked_branches.marked_branches(
+            c, th, d, arms=True)),
+        ("infinite quotient markings", marked_infinite.marked_infinite),
+        ("retaining closed points", marked_layers.marked_layers),
+        ("bounded finite fibres", marked_bounded.marked_bounded),
+        ("finite sets of exceptional fibres", marked_sparse.marked_sparse),
+        ("abelian actions with doubletons", marked_commuting.marked_commuting),
+        ("marks on product attachments", marked_cuts.marked_cuts),
+        ("cuts without closed points", marked_open_cuts.marked_open_cuts),
+        ("chains at every closed point", marked_caps.marked_caps),
+        ("sums with finite invariant summands", marked_sums.marked_sums),
+    ]:
+        record(label, fn(c, th, decisions))
     verify_decisions(th, decisions)
     totals = Counter(g for g, _ in decisions.values())
     print(f"{totals.pop('zfc'):,} distinct complete unconditional witnesses after compositions")
     print(f"{sum(totals.values()):,} exact conditional decisions", dict(totals))
     print(f"{remaining - len(decisions):,} further candidates")
     if args.export:
-        with args.export.open("w") as out:
-            for k in sorted(decisions):
-                g, w = decisions[k]
-                print(f"{k:078x} {g} {w}", file=out)
+        export(args.export, decisions)
 
 
 if __name__ == "__main__":

@@ -15,7 +15,7 @@ use crate::proof::{
     power_equiv_lean_lines, proof_from_contradiction, property_phrase, render_proof,
     render_space_english, render_space_lean, space_subject, LocalLemma, ProofNode, RenderedProof,
 };
-use crate::relation::{RelEdge, RelProvenance};
+use crate::relation::{HomeoOrigin, RelProvenance};
 use crate::search::{
     extract_card_eq_hints, extract_var_hints, generate_card_candidates, generate_space_candidates,
     Deadline, SearchBudget,
@@ -2105,7 +2105,8 @@ impl<'a> ProverState<'a> {
             env.space_by_expr.get(left),
             env.space_by_expr.get(right),
         ) {
-            if env.rels.homeos.contains_key(&(a, b)) {
+            if let Some(origin) = env.rels.homeos.get(&(a, b)) {
+                let derived = crate::proof::homeo_goal_term(origin, &|id| env.space_lean(id, self.kb), self.kb);
                 return Some(ProofNode::DirectAtom {
                     atom: atom.to_string(),
                     english: format!(
@@ -2113,8 +2114,16 @@ impl<'a> ProverState<'a> {
                         render_space_english(left, self.kb),
                         render_space_english(right, self.kb)
                     ),
-                    lean_term: "by first | assumption | (obtain ⟨e⟩ := by assumption; exact ⟨e.symm⟩)".to_string(),
-                    imports: Vec::new(),
+                    lean_term: match derived {
+                        Some(term) => format!(
+                            "by first | exact {term} | exact Nonempty.map Homeomorph.symm {term}"
+                        ),
+                        None => "by first | assumption | exact Nonempty.map Homeomorph.symm (by assumption)".to_string(),
+                    },
+                    imports: match origin {
+                        HomeoOrigin::ClosedDense(edge) => crate::proof::map_modules(&edge.parts),
+                        _ => Vec::new(),
+                    },
                     cited_theorems: Vec::new(),
                     cited_spaces: Vec::new(),
                 });
@@ -2429,34 +2438,46 @@ impl<'a> ProverState<'a> {
                 .spaces
                 .iter()
                 .any(|s| s.op.as_ref().is_some_and(|(o, _)| o == "product"));
-            probe.rels.close_bits(&[], None, None);
-            if !has_product && probe.rels.embeds.find(s_id, t_id, EmbedQuals::BARE).is_none() {
+            let empty_known = vec![HashSet::new(); probe.spaces.len()];
+            probe.rels.close(&empty_known);
+            if !has_product && !probe.rels.embeds.contains_key(&(s_id, t_id)) {
                 return None;
             }
             if probe.check_consistency_ok(self.kb).is_ok() {
-                if let Some(edge) = probe.rels.embeds.find(s_id, t_id, quals) {
-                    let english = match &edge.prov {
-                        RelProvenance::QueryAssumption => {
-                            format!("By assumption, {source} embeds in {target}.")
+                if let Some(edge) = probe.rels.find_embed(s_id, t_id, quals) {
+                    let (eng, lean) = match &edge.prov {
+                        RelProvenance::QueryAssumption => (
+                            format!("By assumption, {source} embeds in {target}."),
+                            "by assumption".to_string(),
+                        ),
+                        RelProvenance::Structural { desc, lean, .. }
+                        | RelProvenance::Upgrade { desc, lean } => (desc.clone(), lean.clone()),
+                        RelProvenance::Concrete { lean, .. } => {
+                            (format!("{source} embeds in {target}."), lean.clone())
                         }
-                        RelProvenance::Homeo { .. } => {
-                            format!("{source} is homeomorphic to {target}.")
-                        }
-                        RelProvenance::Structural(map) => map.desc.clone(),
-                        RelProvenance::CompactToT2 { .. } => {
-                            "An embedding of a compact space into a Hausdorff space is closed.".to_string()
-                        }
-                        RelProvenance::Composed { .. } => {
-                            format!("{source} embeds in {target} by composition of embeddings.")
-                        }
+                        RelProvenance::Composed { .. } => (
+                            format!("{source} embeds in {target} by composition of embeddings."),
+                            "Topology.IsEmbedding.comp".to_string(),
+                        ),
+                        RelProvenance::Reflexive => (
+                            format!("{source} embeds in itself."),
+                            "⟨id, Topology.IsEmbedding.id⟩".to_string(),
+                        ),
                     };
-                    let (lean_term, imports) =
-                        self.edge_atom_term(&probe, &RelEdge::Embeds { edge: edge.clone(), req: quals });
+                    let from_given = match &edge.prov {
+                        RelProvenance::Concrete { .. } | RelProvenance::Reflexive => None,
+                        _ => crate::proof::embedding_goal_term(
+                            edge,
+                            quals,
+                            &|id| probe.space_lean(id, self.kb),
+                            self.kb,
+                        ),
+                    };
                     return Some(ProofNode::DirectAtom {
                         atom: format!("{source} embeds in {target}"),
-                        english,
-                        lean_term,
-                        imports,
+                        english: eng,
+                        lean_term: from_given.unwrap_or(lean),
+                        imports: crate::proof::map_modules(&edge.parts),
                         cited_theorems: Vec::new(),
                         cited_spaces: Vec::new(),
                     });
@@ -2464,17 +2485,6 @@ impl<'a> ProverState<'a> {
             }
         }
         None
-    }
-
-    /// Derive the existential statement of a requested relation from the edge that gives it and the
-    /// hypotheses in context.
-    fn edge_atom_term(&self, env: &DpllEnv, edge: &RelEdge) -> (String, Vec<String>) {
-        let mut imports = std::collections::BTreeSet::new();
-        let space = |sid: usize| crate::proof::render_space_lean(&env.spaces[sid].expr, self.kb);
-        let mut lines =
-            crate::edge_proof::edge_lean_lines(edge, &space, self.kb, &mut 0, &mut imports);
-        lines.push("first | assumption | tauto | grind".to_string());
-        (format!("(by {})", lines.join("; ")), imports.into_iter().collect())
     }
 
     fn prove_surjects(
@@ -2507,9 +2517,7 @@ impl<'a> ProverState<'a> {
             env.space_by_expr.get(source),
             env.space_by_expr.get(target),
         ) {
-            if let Some(edge) = env.rels.surjects.find(sid, tid, quals) {
-                let (lean_term, imports) =
-                    self.edge_atom_term(env, &RelEdge::Surjects { edge: edge.clone(), req: quals });
+            if let Some(edge) = env.rels.find_surject(sid, tid, quals) {
                 return Some(ProofNode::DirectAtom {
                     atom: format!("{target} is {} image of {source}", quals.label()),
                     english: format!(
@@ -2520,8 +2528,11 @@ impl<'a> ProverState<'a> {
                         edge.quals.label(),
                         quals.label()
                     ),
-                    lean_term,
-                    imports,
+                    lean_term: crate::proof::surjection_goal_term(edge, quals, &|id| env.space_lean(id, self.kb), self.kb)
+                        .unwrap_or_else(|| {
+                            "(by rcases h_guard with ⟨f, hf⟩; exact ⟨f, by tauto⟩)".to_string()
+                        }),
+                    imports: crate::proof::map_modules(&edge.parts),
                     cited_theorems: Vec::new(),
                     cited_spaces: Vec::new(),
                 });
@@ -2645,10 +2656,8 @@ impl<'a> ProverState<'a> {
             let mut probe = env.clone();
             let s_id = probe.intern_space(source, self.kb);
             let t_id = probe.intern_space(target, self.kb);
-            probe.rels.close_bits(&[], None, None);
-            if let Some(edge) = probe.rels.surjects.find(s_id, t_id, quals) {
-                let (lean_term, imports) =
-                    self.edge_atom_term(&probe, &RelEdge::Surjects { edge: edge.clone(), req: quals });
+            let _ = probe.rels.close(&[]);
+            if let Some(edge) = probe.rels.find_surject(s_id, t_id, quals) {
                 return Some(ProofNode::DirectAtom {
                     atom: format!("{target} is image of {source}"),
                     english: format!(
@@ -2657,8 +2666,9 @@ impl<'a> ProverState<'a> {
                         quals.label(),
                         render_space_english(source, self.kb)
                     ),
-                    lean_term,
-                    imports,
+                    lean_term: crate::proof::surjection_goal_term(edge, quals, &|id| probe.space_lean(id, self.kb), self.kb)
+                        .unwrap_or_else(|| "by assumption".to_string()),
+                    imports: crate::proof::map_modules(&edge.parts),
                     cited_theorems: Vec::new(),
                     cited_spaces: Vec::new(),
                 });

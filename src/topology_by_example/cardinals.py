@@ -670,7 +670,17 @@ class Trail:
             a = tuple(dict.fromkeys(sa + oa))
         if f is sf and r is sr and a is sa:
             return self
-        return Trail(f, r, a)
+        out = _TRAIL_NEW(Trail)
+        _TRAIL_SET_F(out, f)
+        _TRAIL_SET_R(out, r)
+        _TRAIL_SET_A(out, a)
+        return out
+
+
+_TRAIL_NEW = object.__new__
+_TRAIL_SET_F = Trail.facts.__set__
+_TRAIL_SET_R = Trail.results.__set__
+_TRAIL_SET_A = Trail.axioms.__set__
 
 
 @compact
@@ -1577,7 +1587,18 @@ def _deduce_native(facts: frozenset[str], direct: tuple[tuple[str, str, str, str
     job = _prepare_native_job(facts, direct)
     if job is None:
         return None
-    closure = _calculus().close(job[0], job[1], job[2], _FUNCTION_KEYS)
+    calc = _calculus()
+    if hasattr(calc, "close_or_err"):
+        closure, err = calc.close_or_err(job[0], job[1], job[2], _FUNCTION_KEYS)
+        if err is not None:
+            ai, bi, (pf, pr, pa), rev_strict, (rf, rr, ra) = err
+            proof = Trail(tuple(pf), tuple(pr), tuple(pa))
+            rev = (rev_strict, Trail(tuple(rf), tuple(rr), tuple(ra)))
+            raise ValueError(f"inconsistent cardinal bounds: {_NAMES[ai]}, {_NAMES[bi]}, {proof}, {rev}")
+        if closure is None:
+            return None
+        return _profile_from_closure(facts, closure)
+    closure = calc.close(job[0], job[1], job[2], _FUNCTION_KEYS)
     if closure is None:
         return None
     return _profile_from_closure(facts, closure)
