@@ -2,7 +2,9 @@
 
 ## Status
 
-This is an informal argument for extending the prediction result to
+The [finite-change proof](../model-a/research.md) now establishes the
+joint conclusion in Lean. This note records the alternative informal
+argument using subiterations for extending the prediction result to
 [Model A](../../../content/theorems/fs-iterated-random-model.md).
 The Cohen proof is checked in Lean. The argument here additionally uses
 complete embeddings of subiterations and preservation of unboundedness
@@ -12,7 +14,7 @@ A [second approach by changes of coordinates](../model-a/research.md) avoids
 subiterations. Its symmetry step is checked in Lean, and the rest is informal.
 
 The aim is the [finite observation condition](../../../content/theorems/cohen-finite-tests.md).
-It would supply stationary escape together with both category invariants
+It supplies stationary escape together with both category invariants
 above ℵ₁ and hence without a Luzin set.
 
 ## Omitting a block
