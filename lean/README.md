@@ -2174,6 +2174,13 @@ Q-set), `Universe/Rows` (which makes 2^ℵ₁ = 𝔠), `Universe/Partition` (clo
 Cantor space, CH and 𝔡), `Universe/Borel` (Borel's conjecture, 𝔟 and cov(ℳ)) and
 `Universe/Splitting` (𝔰 ≤ non(ℳ)).
 
+`Forcing/Universe/OpenCells` proves theorems about the assignments still undecided. If
+cov(ℳ) < 𝔟, a strong measure zero set with fewer than 𝔟 points has no fat subset, up to a countable
+closed cover (`IsStrongMeasureZero.isSigmaScattered`). Such a set satisfies a joint condition with
+every set of fewer than 𝔟 reals (`measure_limsup_strongMeasureZero_eq_zero`). There is no uncountable
+Q-set when the reals are an increasing union of ℵ₁ proper subsets with a closure property
+(`not_isQSet_of_increasing_union`).
+
 `Forcing/SouslinExtension` computes the effect of forcing with a Souslin tree. It adds no
 reals, keeps the cardinal invariants and leaves no uncountable Q-set. `Forcing/SouslinPair`
 uses diamond to construct two Souslin trees with ccc product, coded by one Souslin tree.

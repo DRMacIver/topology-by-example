@@ -692,9 +692,10 @@ I found no new implication, so 101 may still be too large. There are two questio
 
 ### Constraints on the open cells
 
-The following are paper arguments, not Lean proofs.
+The theorems marked *Lean* are proved in [`OpenCells.lean`](../../lean/TopologyByExample/Forcing/Universe/OpenCells.lean). The rest of this
+section describes attempts at forcing constructions. It rests on paper arguments, which a second reader has checked, but not on Lean proofs.
 
-Suppose the reals are an increasing union of proper subsets $R_\xi$, $\xi<\omega_1$, each closed under finite joins and arithmetical definability. Then **there is no uncountable $Q$-set**. For let $x_\alpha$,
+**Unions of small sets of reals** (*Lean*: `not_isQSet_of_increasing_union`). Suppose the reals are an increasing union of proper subsets $R_\xi$, $\xi<\omega_1$, each closed under finite joins and arithmetical definability. Then **there is no uncountable $Q$-set**. For let $x_\alpha$,
 $\alpha<\omega_1$, be distinct reals, and let $b_\xi$ code the sequence of the $x_{\omega\xi+n}$. Choose $\zeta(\xi)\geq\xi$ with $b_\xi\in R_{\zeta(\xi)}$ and a real
 $r_\xi\notin R_{\zeta(\xi)}$, and let $Y$ contain $x_{\omega\xi+n}$ if and only if $r_\xi(n)=1$. If $d$ codes an $F_\sigma$ set whose trace is $Y$, take $\xi$ with $d\in R_\xi$. Then $r_\xi$ is arithmetical in
 $d$ and $b_\xi$, so it is in $R_{\zeta(\xi)}$, a contradiction. So $\aleph_1$ random reals over a model of Martin's axiom, which give the other rows of cell 6, cannot give the $Q$ rows of cells 2 and 6.
@@ -707,14 +708,14 @@ $\operatorname{cov}(\mathcal M)>\aleph_1$. Random reals do not help either, beca
 In the rest of this section $\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak b$, and $X'$ is an uncountable set of strong measure zero. A *guess* of $X'$ is a sequence of strings $s_i$ such that every point of $X'$ extends infinitely
 many of them, and $X'$ is *captured* along $f$ if there are sets $S_n$ of at most $n$ strings of length $f(n)$ such that for every $u\in X'$ we have $u\restriction f(n)\in S_n$ for almost all $n$.
 
-**Such sets are thin.** Let $f$ be increasing. Call a set $Y$ *fat* if some initial segment $v$ of a member of $Y$ has this property: every initial segment $w\supseteq v$ of a member of $Y$ has two extensions of length
+**Such sets are thin** (*Lean*: `IsStrongMeasureZero.isSigmaScattered`). Let $f$ be increasing. Call a set $Y$ *fat* if some initial segment $v$ of a member of $Y$ has this property: every initial segment $w\supseteq v$ of a member of $Y$ has two extensions of length
 $f(|w|)$ which are initial segments of members of $Y$. If $\operatorname{cov}(\mathcal M)<\mathfrak b$ and $|X'|<\mathfrak b$, then $X'$ is covered by countably many closed sets $K_n$ such that no
 $X'\cap K_n$ has a fat subset. Otherwise, counting how often a member of $X'$ meets a fast guess gives a function which agrees infinitely often with every member of a family that witnesses $\operatorname{cov}(\mathcal M)$. This does not refute
 the cells: in the model with $\aleph_1$ random reals over Martin's axiom, the old sets of size $\aleph_1$ are captured along every function.
 
-**A joint condition.** Let $Z$ be a set of fewer than $\mathfrak b$ reals, and for every $u$ let $C_j(u)$ be clopen of measure at most $2^{-j}$ and depend on finitely many bits of $u$. Then the set of $z\in Z$ which, for some $u\in X'$, lie in $C_j(u)$ for
+**A joint condition** (*Lean*: `measure_limsup_strongMeasureZero_eq_zero`). Let $Z$ be a set of fewer than $\mathfrak b$ reals, and for every $u$ let $C_j(u)$ be clopen of measure at most $2^{-j}$ and depend on finitely many bits of $u$. Then the set of $z\in Z$ which, for some $u\in X'$, lie in $C_j(u)$ for
 infinitely many $j$ is null. For each such $z$ choose $u_z$ and the infinite set $D_z$ of these $j$. There is an interval partition $(I_i)$ such that each $D_z$ meets almost all $I_i$. Let $f(i)$ bits of $u$ determine $C_j(u)$ for $j\in I_i$, and take a guess with $|s_i|=f(i)$. Then each $z$ is
-in infinitely many of the sets $\bigcup_{j\in I_i}C_j(s_i)$, whose measures have a finite sum. There is a similar statement for the narrow sets used in the coding of $Q$-sets. So if the $Q$-set $X$ comes from the coding forcings used for the other cells, $X$ has to be generic over $X'$, and not conversely.
+in infinitely many of the sets $\bigcup_{j\in I_i}C_j(s_i)$, whose measures have a finite sum. There is a similar statement for the narrow sets used in the coding of $Q$-sets. Both follow from `exists_diagonal_guess` in the same file. So if the $Q$-set $X$ comes from the coding forcings used for the other cells, $X$ has to be generic over $X'$, and not conversely.
 
 **Iterations.** Consider an iteration which adds dominating reals and codes all subsets of a set $X$ of size $\aleph_1$ with the coding forcing of cells 2B and 9.
 
@@ -729,8 +730,6 @@ in infinitely many of the sets $\bigcup_{j\in I_i}C_j(s_i)$, whose measures have
 **The missing lemma** for such an iteration over models of CH is the following. The model contains $X'$, captured along every function, the set $X$, which avoids narrow sets, and the reals coding subsets of $X$. Find a proper forcing which adds a dominating real, captures
 $X'$ along every function of the extension, and leaves $X$ avoiding narrow sets, and show that this persists at limits with countable supports. I know no proof of this and no refutation. It would concern the $Q$ rows of cell 6. For cell 2 one also needs $\mathfrak s>\aleph_1$,
 and I know no approach to that. I also know no proof in ZFC that either cell is empty.
-
-A second reader has checked the statements of this section, but none is formalised.
 
 ## How far each source was checked
 

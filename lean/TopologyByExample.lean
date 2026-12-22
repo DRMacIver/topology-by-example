@@ -1308,6 +1308,7 @@ public import TopologyByExample.Forcing.TreePoset.Stage
 public import TopologyByExample.Forcing.Universe.AllLargePower
 public import TopologyByExample.Forcing.Universe.Borel
 public import TopologyByExample.Forcing.Universe.Cell
+public import TopologyByExample.Forcing.Universe.OpenCells
 public import TopologyByExample.Forcing.Universe.Partition
 public import TopologyByExample.Forcing.Universe.Properties
 public import TopologyByExample.Forcing.Universe.QSet
