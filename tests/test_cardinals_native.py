@@ -29,6 +29,8 @@ def _outcome(fn, facts, direct):
 _SYMBOLS = tuple(cf.SYMBOLS)
 _PAIR_A = tuple(a for a in _SYMBOLS for _ in _SYMBOLS)
 _PAIR_B = tuple(b for _ in _SYMBOLS for b in _SYMBOLS)
+_SPOT_A = ("size", "size", "weight", "weight", "density", "character", "aleph0", "c")
+_SPOT_B = ("aleph0", "c", "aleph0", "c", "weight", "weight", "size", "weight")
 _BRIDGES = tuple(cf.BRIDGES)
 _FUNCTIONS = tuple(cf.FUNCTIONS)
 
@@ -42,13 +44,19 @@ def _agree(facts: frozenset[str], direct: tuple = (), pickles: bool = True) -> b
         assert native == reference
         return False
     assert isinstance(native.order, cf.NativeOrder)
-    # the relations are first read from the kernel's table, then from the paths
-    pair_a, pair_b = _PAIR_A, _PAIR_B
+    # Check ALL N*N (3,600) pair relations via flat code tables (exact bit-for-bit equality),
+    # plus full Python .compare() sweeps on pickled/documented contexts and spot checks on every context.
     ref_cmp = reference.order.compare
     nat_cmp = native.order.compare
-    relations = list(map(ref_cmp, pair_a, pair_b))
+    assert native.order._codes == reference.order._codes_bytes()
+    if pickles:
+        pair_a, pair_b = _PAIR_A, _PAIR_B
+        relations = list(map(ref_cmp, pair_a, pair_b))
+        assert list(map(nat_cmp, pair_a, pair_b)) == relations
+    else:
+        spot = list(map(ref_cmp, _SPOT_A, _SPOT_B))
+        assert list(map(nat_cmp, _SPOT_A, _SPOT_B)) == spot
     binary = [reference.order.binary(pid) for pid in _BRIDGES]
-    assert list(map(nat_cmp, pair_a, pair_b)) == relations
     assert [native.order.binary(pid) for pid in _BRIDGES] == binary
     assert nat_cmp("size", "no such symbol") == ref_cmp("size", "no such symbol")
     restored = pickle.loads(pickle.dumps(native)) if pickles else None
@@ -56,7 +64,10 @@ def _agree(facts: frozenset[str], direct: tuple = (), pickles: bool = True) -> b
     whole = _whole(reference)
     assert _whole(native) == whole
     assert restored is None or _whole(restored) == whole
-    assert list(map(nat_cmp, pair_a, pair_b)) == relations
+    if pickles:
+        assert list(map(nat_cmp, _PAIR_A, _PAIR_B)) == relations
+    else:
+        assert list(map(nat_cmp, _SPOT_A, _SPOT_B)) == spot
     assert {k: native.order.value(k) for k in _FUNCTIONS if not native.values[k].domain} == {
         k: v for k, v in reference.values.items() if not v.domain}
     assert not pickles or _whole(pickle.loads(pickle.dumps(native))) == whole

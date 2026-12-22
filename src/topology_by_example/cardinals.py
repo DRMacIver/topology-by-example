@@ -980,6 +980,38 @@ class Order:
             return ">" if (self._strict_arr[bi] & am) else "≥"
         return "?"
 
+    def _codes_bytes(self) -> bytes:
+        """Flat N*N relation code table matching ``NativeOrder._codes`` (0='?', 1='<', 2='≤', 3='>', 4='≥', 5='=')."""
+        reach = self._reach_arr
+        if reach is None:
+            self._init_arrays()
+            reach = self._reach_arr
+        strict_m = self._strict_arr
+        n = _N
+        bits = _BITS
+        bit_idx = _BIT_IDX
+        offsets = _OFFSETS
+        out = bytearray(n * n)
+        for ai in range(n):
+            ra = reach[ai]
+            sa = strict_m[ai]
+            am = bits[ai]
+            a_off = offsets[ai]
+            m = ra
+            while m:
+                lsb = m & -m
+                m ^= lsb
+                bi = bit_idx[lsb]
+                if reach[bi] & am:
+                    out[a_off + bi] = 5
+                elif sa & lsb:
+                    out[a_off + bi] = 1
+                    out[offsets[bi] + ai] = 3
+                else:
+                    out[a_off + bi] = 2
+                    out[offsets[bi] + ai] = 4
+        return bytes(out)
+
     def value(self, key: str) -> Value:
         reach = self._reach_arr
         if reach is None:
