@@ -181,6 +181,17 @@ quotient, applies the conclusions of the construction, then accepts an
 output only if it has a completion and blocking that completion makes
 the constraints unsatisfiable.
 
+The [additional choices](marked_more.py) use the same test. In
+[`strict(X,K,A,B)`](../../content/theorems/strict-marked-indiscrete-fibres.md)
+the two candidate points are comparable and the quotient may be disconnected.
+[`closed(X,K)`](../../content/theorems/closed-marked-indiscrete-fibres.md)
+keeps all closed points and one further isolated point.
+[`ends(X,K,A)`](../../content/theorems/endpoint-marked-indiscrete-fibres.md)
+keeps all isolated points for $A=1$ and all closed points for $A=0$.
+When two inputs agree on the hypotheses and on the signs used in all
+mixed clauses, it suffices to try one of them. Each test uses the
+complete profile of its chosen quotient.
+
 ## Constructions and hypotheses
 
 The replay applies unconditional transfer rules to the known signs

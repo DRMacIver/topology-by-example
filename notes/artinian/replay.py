@@ -22,6 +22,7 @@ from topology_by_example.profile_dag import (
 import chains
 import finite
 import marked
+import marked_more
 import products
 
 HERE = Path(__file__).resolve().parent
@@ -342,7 +343,11 @@ def main():
     for k, v in prod.items():
         old = decisions.setdefault(k, v)
         assert old[0] == v[0]
-    for label, fn in [("uniform products", products.uniform), ("marked fibres", marked.marked)]:
+    for label, fn in [
+        ("uniform products", products.uniform),
+        ("marked fibres", marked.marked),
+        ("other finite quotient markings", marked_more.marked_more),
+    ]:
         extra = fn(c, th, decisions)
         print(f"{len(extra.keys() - decisions.keys()):,} further cases from {label}")
         for k, v in extra.items():
