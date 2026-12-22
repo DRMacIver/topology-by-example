@@ -378,3 +378,6 @@ limits (`universe-combinations.md`, "Constraints on the open cells"). The open v
 
 Searches made (web): Moore-Mrowka with Cohen, random, Laver and Miller models; Efimov spaces and pi-character; hereditarily normal and sequentially compact compacta; Minami on Suslin forcing and parametrized diamonds (not obtained);
 Dow-Fremlin on the random real model; Tall on PFA(S)[S] (arXiv 1607.04370, read pp. 2-8).
+
+This file was written by Claude (Anthropic's AI model) working under the direction of
+David R. MacIver.
