@@ -848,6 +848,118 @@ homeomorphism fixed-point property use a connected summand with that
 property. Distinguish it by a closed point absent on the other side
 or by absence of closed points opposite a D-space.
 
+## Completely normal components
+
+In an extremally disconnected, completely normal Artinian T₀
+space, the [components are lower ordinals](../../content/theorems/artinian-forest-components-ordinals.md).
+In the absence of closed points, local finiteness forces the order
+type of each to be $\omega$. Local countability together with
+countable compactness forces $\omega_1$. This explains why some
+requested actions are impossible. For example, a disconnected
+sum of [homeomorphic components](../../content/theorems/equal-components-homeomorphism-fixed.md)
+admits a homeomorphism without fixed points.
+
+The [component constructions](forest.py) start with a lower ordinal
+$Y$ without a greatest element. Where locality permits, use the
+[ordinal sum](../../content/theorems/ordinal-lower-repeated-component.md)
+`repeat-order(Y)` of two copies of $Y$ and repeat this operation
+once more to get three different rigid connected spaces. A second
+choice is to [prepend a finite order](../../content/theorems/artinian-infinite-chain-above-finite-space.md)
+without a generic point to $Y$. This destroys extremal disconnectedness
+and makes the new component distinguishable from $Y$. Choose a
+completely normal prefix, rigid or nonrigid with abelian group.
+In either case all homeomorphisms fix the chain above it pointwise.
+
+In the [disjoint sum](../../content/theorems/sum-invariant-disjoint-components.md)
+homeomorphisms can permute copies of the same component arbitrarily.
+For example, take two copies of each of two distinct rigid types.
+Their two exchanges commute, every point has a nonidentity stabiliser
+and exchanging both pairs leaves no fixed point. A further single
+component of a third rigid type restores the fixed-point property
+for homeomorphisms. For uncountable $Y$ the pairs can instead have
+types $\omega$ and $\omega+\omega$, with $Y$ the single component.
+This last sum fails countable compactness.
+
+## Additional choices of singleton fibres
+
+For an infinite connected Artinian T₀ quotient there are two useful
+ways to force a fixed point while varying the isolated fibres.
+
+* With a generic or focal point, [keep one closed point](generic_marks.py)
+  as a singleton fibre and no other closed point. The unique closed
+  point upstairs must be fixed. It gives a closed discrete kernel for
+  every neighbourhood assignment precisely in the focal case.
+  `keep-closed` and `focal` use the
+  [endpoint tests](../../content/theorems/indiscrete-fibres-retain-one-closed-point.md).
+  Alternatively `double-unique-closed` doubles just the
+  [sole closed point](../../content/theorems/artinian-generic-unique-closed.md)
+  of a rigid collectionwise Hausdorff quotient with a generic point.
+* [Keep a single nonisolated point](middle_marks.py) that is not
+  closed, retaining either all isolated points or none. This
+  [distinguished point](../../content/theorems/indiscrete-fibres-retain-middle.md)
+  is fixed and no closed singleton remains. For `unbounded-middle`
+  use finite fibres attaining every size from two onwards. This
+  preserves local finiteness while permitting a permutation of
+  infinite order. For `keep-middle` use an infinite cardinal bound
+  attained by a fibre.
+
+For the opposite fixed-point sign, [`equator`](marked_equators.py)
+uses 18 checked choices of finite rigid equator. Replace the poles
+of the suspension by [two copies of an end](../../content/theorems/artinian-moving-equators.md)
+with every nonempty closed set uncountable. Exchanging the ends
+moves all marked points and fixes every omitted point. There are
+only finitely many omissions. The three choices of isolated and cut
+marks allow neither, both, or isolated marks alone.
+
+[`erase`](marked_erase.py) starts with moving marks in a product.
+Remove all closed marks, optionally after
+[attaching spurs](../../content/theorems/moving-omit-closed-spurs.md)
+to keep an isolated cut. With no spur, isolated marks can also be
+removed. In the compact case, uncountable fibres at all unmarked
+points force pseudonormality since every point
+[specialises to an omitted point](../../content/theorems/moving-compact-unmarked-endpoints.md).
+The variant `double-closed` instead gives closed points doubletons
+when two such points have a common generisation. Their fibres
+witness failure of pseudonormality. The same fibre choices apply
+to [interchangeable branches](../../content/theorems/moving-twin-omissions.md)
+over a finite rigid space, with cuts either kept or suppressed.
+
+## Extending selected closed points
+
+[`upper-tails(F,T,b)`](marked_tails.py) uses disconnected finite
+quotients with a motion interchanging the marked poles. The chain
+$T$ is an uncountable initial ordinal or ends in $\omega_1$, so
+every nonempty [closed tail](../../content/theorems/ordinal-lower-closed-tails.md)
+is uncountable. Extend [all closed points](../../content/theorems/artinian-moving-all-closed.md)
+when $b=0$, or [leave two marked closed points](../../content/theorems/artinian-moving-some-closed.md)
+with a common generisation when $b=1$. The
+[upper chains](../../content/theorems/artinian-moving-upper-tails.md)
+preserve the algebraic and dimension tests. Double the unmarked
+points. Only finitely many points are doubled and the group is
+finite abelian with a fixed-point-free element.
+
+A third version, `retainedWord`, leaves an entire rigid
+noncontractible second component unmarked and extends the poles of
+the first. A pair of closed points of the second component have a
+common generisation. Doubling unmarked points removes every closed
+singleton while retaining this obstruction to pseudonormality.
+
+In [`cancel-two`](marked_cancel.py) choose suspensions of Euler
+characteristics $-3$ and $1$ and extend every closed point. The
+homotopy equivalences through the extensions and the indiscrete
+fibres preserve the sum $-2$. A discrete pair then gives Euler
+characteristic zero. The seven finite inputs use `negativeTwoWord`
+and the cancellation uses `Poles.cancelTwo`. Absence of closed points
+in one summand and the D-space property in the other ensure
+[invariance](../../content/theorems/sum-invariant-closed-point.md).
+
+Finally [`sum-partner`](marked_partner.py) adds a connected finite
+non-T₀ summand to an infinite T₀ space. Both have abelian group
+and a fixed-point-free homeomorphism. The summands are
+[invariant](../../content/theorems/sum-invariant-non-t0.md) and
+the action in either one fixes the other pointwise. Here the
+replay uses only sums whose Euler sign is determined.
+
 ## Constructions and hypotheses
 
 The replay applies unconditional transfer rules to the known signs
