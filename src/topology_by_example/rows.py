@@ -823,6 +823,60 @@ class RowSet:
         """Return detailed row records (pattern, true/diff props, status, provenance, optional nearest witness)."""
         return self._rs.list_rows(limit=limit, offset=offset, nearest_status=nearest_status)
 
+    def discover(
+        self,
+        qe: Any,
+        *,
+        operators: Sequence[str] | None = None,
+        axioms: Sequence[str] | None = None,
+        seed_study_witnesses: bool = True,
+        expand_unary_seeds: bool = True,
+        run_unary: bool = True,
+        run_binary: bool = True,
+        rounds: int = 2,
+        backward_limit: int = 12,
+        max_depth: int = 2,
+        timeout_ms: int = 5000,
+    ) -> dict[str, Any]:
+        """Rust parallel multi-round witness discovery, strictly bounded by `timeout_ms`."""
+        raw_qe = qe._engine if hasattr(qe, "_engine") else qe
+        return _rows_rs.discover_study_witnesses(
+            raw_qe,
+            self._rs,
+            operators=None if operators is None else list(operators),
+            axioms=None if axioms is None else list(axioms),
+            seed_study_witnesses=seed_study_witnesses,
+            expand_unary_seeds=expand_unary_seeds,
+            run_unary=run_unary,
+            run_binary=run_binary,
+            rounds=rounds,
+            backward_limit=backward_limit,
+            max_depth=max_depth,
+            timeout_ms=timeout_ms,
+        )
+
+    def near_misses(
+        self,
+        qe: Any,
+        *,
+        max_unknown: int = 2,
+        max_rows: int = 0,
+        per_row_limit: int = 5,
+        include_constructions: bool = False,
+        timeout_ms: int = 5000,
+    ) -> dict[str, Any]:
+        """Find 0-contradiction partial matches aggregated by missing Lean facts, bounded by `timeout_ms`."""
+        raw_qe = qe._engine if hasattr(qe, "_engine") else qe
+        return _rows_rs.near_misses_study(
+            raw_qe,
+            self._rs,
+            max_unknown=max_unknown,
+            max_rows=max_rows,
+            per_row_limit=per_row_limit,
+            include_constructions=include_constructions,
+            timeout_ms=timeout_ms,
+        )
+
     def patterns(self, *, limit: int | None = None, offset: int = 0) -> list[str]:
         return self._rs.patterns(limit=limit, offset=offset)
 
@@ -906,6 +960,25 @@ class Study:
     def axioms(self, *, status: str = "candidates") -> list[dict[str, Any]]:
         """Exact per-axiom-context conditional witness and refutation breakdown."""
         return self.rows(status).axioms()
+
+    def eval_recipe(
+        self,
+        qe: Any,
+        recipe: str,
+        *,
+        target: RowSet | None = None,
+        axioms: Sequence[str] = (),
+    ) -> dict[str, Any]:
+        """Evaluate a construction recipe against this study and diff it against `target` (default: unresolved)."""
+        raw_qe = qe._engine if hasattr(qe, "_engine") else qe
+        tgt = target if target is not None else self.unresolved()
+        return _rows_rs.eval_recipe_for_study(
+            raw_qe,
+            self._rs,
+            tgt._rs,
+            recipe,
+            axioms=list(axioms),
+        )
 
 
 class RowEngine:
@@ -1089,6 +1162,28 @@ def open_engine(
             return RowEngine(rs, cache_hit=False)
         finally:
             fcntl.flock(lf.fileno(), fcntl.LOCK_UN)
+
+
+def open_query_engine(
+    *,
+    content_dir: Path = CONTENT_DIR,
+    cache_dir: Path | None = DEFAULT_CACHE_PATH.parent,
+    refresh: bool = False,
+    use_cache: bool = True,
+) -> Any:
+    """Open the Rust `tbe-query-core` `Engine` (lean-only), using `query_kb`'s own cache so
+    edits to `content/certificates/*/witnesses.json` do not force a KB rebuild."""
+    from .query_kb import compile_kb_json
+
+    content_dir = Path(content_dir)
+    c_kb = None if content_dir == CONTENT_DIR else load_content(content_dir)
+    kb_json = compile_kb_json(
+        c_kb,
+        lean_only=True,
+        include_open_problems=False,
+        use_cache=use_cache and not refresh and content_dir == CONTENT_DIR,
+    )
+    return _rows_rs.Engine.from_json(kb_json)
 
 
 # ---------------------------------------------------------------------------
@@ -1383,6 +1478,49 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("--bits", action="store_true", help="Include raw binary pattern column.")
     _add_common_filter_args(p)
 
+    p = sub.add_parser(
+        "discover",
+        help="Timeout-bounded parallel Rust witness discovery (named + unary + binary + backward search).",
+    )
+    p.add_argument("study", nargs="?", default=None, help="Study ID (omit or pass --all for all sparse studies).")
+    p.add_argument("--all", dest="all_studies", action="store_true", help="Scan across all sparse studies.")
+    p.add_argument("--operators", default=None, help="Comma-separated operator IDs (default: all Lean unary + binary).")
+    p.add_argument("--axioms", default="", help="Comma-separated active axiom IDs for conditional witness discovery.")
+    p.add_argument("--no-study-seeds", action="store_true", help="Do not seed from existing study witnesses.")
+    p.add_argument("--no-expand-unary-seeds", action="store_true", help="Do not retain non-hit depth-1 unary images as binary seeds.")
+    p.add_argument("--no-unary", action="store_true", help="Skip unary operator pass.")
+    p.add_argument("--no-binary", action="store_true", help="Skip binary operator pass.")
+    p.add_argument("--rounds", type=int, default=2, help="Multi-round closure iterations (default: 2).")
+    p.add_argument("--backward-limit", type=int, default=12, help="Max target rows for backward search (default: 12).")
+    p.add_argument("--max-depth", type=int, default=2, help="Max depth for backward search (default: 2).")
+    p.add_argument("--timeout-ms", type=int, default=5000, help="Hard wall-clock timeout per study in ms (default: 5000).")
+    p.add_argument("--exclude-open-problems", action="store_true", help="Exclude rows tagged with an open problem.")
+    p.add_argument("--apply", action="store_true", help="Verify and write discovered witnesses (ZFC to witnesses.json; with --axioms to slice conditional_recipes).")
+    _add_common_filter_args(p)
+
+    p = sub.add_parser(
+        "near-misses",
+        help="Timeout-bounded Rust scan for 0-contradiction near-misses aggregated by missing Lean facts.",
+    )
+    p.add_argument("study", nargs="?", default=None, help="Study ID (omit or pass --all for all sparse studies).")
+    p.add_argument("--all", dest="all_studies", action="store_true", help="Scan across all sparse studies.")
+    p.add_argument("--max-unknown", type=int, default=2, help="Max unknown properties allowed (default: 2).")
+    p.add_argument("--max-rows", type=int, default=0, help="Max selected rows to scan per study (0 = all up to timeout).")
+    p.add_argument("--include-constructions", action="store_true", help="Also try unary constructions.")
+    p.add_argument("--exclude-open-problems", action="store_true", help="Exclude rows tagged with an open problem.")
+    p.add_argument("--timeout-ms", type=int, default=5000, help="Hard wall-clock timeout per study in ms (default: 5000).")
+    p.add_argument("--top", type=int, default=25, help="Max aggregated obligations to display (default: 25).")
+    _add_common_filter_args(p)
+
+    p = sub.add_parser(
+        "eval",
+        help="Evaluate a candidate recipe against a study and diff against the nearest target row.",
+    )
+    p.add_argument("study")
+    p.add_argument("recipe", help="Recipe string, e.g. 'product(circle-two-origins, compact-uncountable-star)'.")
+    p.add_argument("--axioms", default="", help="Comma-separated active axiom IDs.")
+    _add_common_filter_args(p)
+
     p = sub.add_parser("project", help="Ad-hoc Rust SAT projection or exact #SAT count over arbitrary properties.")
     p.add_argument("--properties", required=True, help="Comma-separated canonical property IDs.")
     p.add_argument("--ambient", default="", help="Comma-separated ambient property IDs.")
@@ -1635,6 +1773,283 @@ def main(argv: Sequence[str] | None = None) -> int:
                 notes.append("pass --show-aliases to inspect equivalent pockets")
             if notes:
                 print(f"({'; '.join(notes)})")
+        return 0
+
+    if args.cmd == "discover":
+        scan_all = args.all_studies or args.study is None
+        if scan_all and args.where:
+            ap.error("discover --all does not accept --where")
+        qe = open_query_engine(
+            content_dir=args.content,
+            cache_dir=None if args.no_cache else args.cache.parent,
+            refresh=args.refresh,
+            use_cache=not args.no_cache,
+        )
+        ops = _parse_csv_list(args.operators) if args.operators else None
+        target_studies = (
+            [st for st in eng.studies(sparse_only=True) if st.rows(args.status).count() > 0]
+            if scan_all
+            else [eng.study(args.study)]
+        )
+        raw_axioms = _parse_csv_list(args.axioms) if args.axioms else []
+        closed_axioms: list[str] | None = None
+        if raw_axioms:
+            from .content import axiom_closure, consistency_covered
+            c_ax = load_content(args.content)
+            if args.apply and not consistency_covered(c_ax, raw_axioms):
+                ap.error(f"discover --apply: axioms {raw_axioms!r} have no recorded joint consistency")
+            closed_axioms = sorted(axiom_closure(c_ax, raw_axioms))
+        reports = []
+        for st in target_studies:
+            rs_d = _select_rowset(st, args.status, args.where)
+            if args.exclude_open_problems:
+                rs_d = rs_d.where("~open_problem")
+            if rs_d.count() == 0:
+                continue
+            rep = rs_d.discover(
+                qe,
+                operators=ops,
+                axioms=closed_axioms,
+                seed_study_witnesses=not args.no_study_seeds,
+                expand_unary_seeds=not args.no_expand_unary_seeds,
+                run_unary=not args.no_unary,
+                run_binary=not args.no_binary,
+                rounds=args.rounds,
+                backward_limit=args.backward_limit,
+                max_depth=args.max_depth,
+                timeout_ms=args.timeout_ms,
+            )
+            reports.append(rep)
+
+        applied_counts: dict[str, int] = {}
+        rejected_notes: dict[str, list[str]] = {}
+        if args.apply and not raw_axioms:
+            from .sparse_studies import (
+                WITNESSES_FORMAT,
+                check_witness,
+                load_witnesses_config,
+                solution_catalogue,
+                write_witnesses_config,
+            )
+            c_apply = load_content(args.content)
+            for rep in reports:
+                if not rep["hits"]:
+                    continue
+                sid = rep["study"]
+                sl = c_apply.slices[sid]
+                if sl.sparse is None:
+                    continue
+                existing = load_witnesses_config(sl.sparse.path, sl.properties)["witnesses"]
+                seen_pats = {w["pattern"] for w in existing}
+                cat = solution_catalogue(c_apply, existing)
+                added = 0
+                for h in rep["hits"]:
+                    if h["pattern"] in seen_pats:
+                        continue
+                    row_entry = {"pattern": h["pattern"], "recipe": h["recipe"]}
+                    try:
+                        check_witness(c_apply, sl, row_entry, catalogue=cat)
+                    except (ValueError, KeyError) as exc:
+                        rejected_notes.setdefault(sid, []).append(f"{h['recipe']}: {exc}")
+                        continue
+                    existing.append(row_entry)
+                    seen_pats.add(h["pattern"])
+                    added += 1
+                    from .slices import row_problems
+                    from .sparse_studies import word as sparse_word
+                    settled = row_problems(c_apply, sl, sparse_word(h["pattern"]))
+                    if settled:
+                        pids = ", ".join(sorted({pid for pid, _ in settled}))
+                        rejected_notes.setdefault(sid, []).append(
+                            f"NOTE: {h['recipe']} settles open problem(s) [{pids}] — update content/problems/!"
+                        )
+                if added > 0:
+                    write_witnesses_config(
+                        sl.sparse.path, {"format": WITNESSES_FORMAT, "witnesses": existing}
+                    )
+                applied_counts[sid] = added
+        elif args.apply and raw_axioms:
+            from .sparse_studies import conditional_witnesses, recipe_pattern, word as sparse_word
+            c_apply = load_content(args.content)
+            ax_tuple = tuple(raw_axioms)
+            ax_yaml = "[" + ", ".join(raw_axioms) + "]"
+            for rep in reports:
+                if not rep["hits"]:
+                    continue
+                sid = rep["study"]
+                sl = c_apply.slices[sid]
+                if sl.sparse is None:
+                    continue
+                existing_cond_rows = set(conditional_witnesses(c_apply, sl).keys())
+                existing_recipes = {(e.recipe, e.axioms) for e in sl.sparse.conditional_recipes}
+                new_entries: list[str] = []
+                for h in rep["hits"]:
+                    w = sparse_word(h["pattern"])
+                    if w in existing_cond_rows or (h["recipe"], ax_tuple) in existing_recipes:
+                        continue
+                    try:
+                        bits, _ = recipe_pattern(c_apply, sl.properties, h["recipe"], ax_tuple, sl.ambient)
+                    except (ValueError, KeyError) as exc:
+                        rejected_notes.setdefault(sid, []).append(f"{h['recipe']}: {exc}")
+                        continue
+                    if bits != w:
+                        rejected_notes.setdefault(sid, []).append(
+                            f"{h['recipe']}: pattern mismatch against recipe_pattern"
+                        )
+                        continue
+                    existing_cond_rows.add(w)
+                    existing_recipes.add((h["recipe"], ax_tuple))
+                    new_entries.append(f"  - recipe: {h['recipe']}\n    axioms: {ax_yaml}\n")
+                if new_entries:
+                    slice_md = args.content / "slices" / f"{sid}.md"
+                    text = slice_md.read_text(encoding="utf-8")
+                    # Insert right before the closing YAML front-matter delimiter `---`.
+                    end_idx = text.find("\n---\n", 4)
+                    if end_idx == -1:
+                        rejected_notes.setdefault(sid, []).append(
+                            f"could not locate YAML front-matter end in {slice_md}"
+                        )
+                    else:
+                        insertion = "".join(new_entries)
+                        if "conditional_recipes:" not in text[:end_idx]:
+                            insertion = "  conditional_recipes:\n" + insertion
+                        updated = text[: end_idx + 1] + insertion + text[end_idx + 1 :]
+                        slice_md.write_text(updated, encoding="utf-8")
+                        applied_counts[sid] = len(new_entries)
+                else:
+                    applied_counts[sid] = 0
+
+        if args.format == "json":
+            out_json: Any = reports if scan_all else (reports[0] if reports else {})
+            if args.apply:
+                out_json = {"applied": applied_counts, "rejected": rejected_notes, "reports": reports}
+            sys.stdout.write(json.dumps(out_json, indent=2, ensure_ascii=False) + "\n")
+            return 0
+
+        all_rows = []
+        for rep in reports:
+            if args.format == "table":
+                to_s = " [TIMED OUT]" if rep["timed_out"] else ""
+                sid = rep["study"]
+                app_s = f", applied={applied_counts.get(sid, 0)}" if args.apply else ""
+                rej_list = rejected_notes.get(sid, [])
+                rej_s = f", rejected={len(rej_list)}" if rej_list else ""
+                print(
+                    f"[{sid}] hits={len(rep['hits'])}/{rep['initial_targets']} "
+                    f"(eval={rep['evaluated']}, seeds={rep['seeds']}, {rep['elapsed_ms']} ms{to_s}{app_s}{rej_s})"
+                )
+                for note in rej_list[:5]:
+                    print(f"  skipped by check_witness: {note}")
+            for h in rep["hits"]:
+                r_out = [rep["study"], h["source"], h["depth"], h["pattern"], h["recipe"]] if scan_all else [
+                    h["source"], h["depth"], h["pattern"], h["recipe"]
+                ]
+                all_rows.append(r_out)
+        if all_rows:
+            headers = (["study"] if scan_all else []) + ["source", "depth", "pattern", "recipe"]
+            ra = {2} if scan_all else {1}
+            _emit_tabular(args.format, headers, all_rows, reports, ra)
+        elif args.format != "table":
+            headers = (["study"] if scan_all else []) + ["source", "depth", "pattern", "recipe"]
+            _emit_tabular(args.format, headers, [], reports, set())
+        return 0
+
+    if args.cmd == "near-misses":
+        scan_all = args.all_studies or args.study is None
+        if scan_all and args.where:
+            ap.error("near-misses --all does not accept --where")
+        qe = open_query_engine(
+            content_dir=args.content,
+            cache_dir=None if args.no_cache else args.cache.parent,
+            refresh=args.refresh,
+            use_cache=not args.no_cache,
+        )
+        target_studies = (
+            [st for st in eng.studies(sparse_only=True) if st.rows(args.status).count() > 0]
+            if scan_all
+            else [eng.study(args.study)]
+        )
+        reports = []
+        merged_obligs: list[dict[str, Any]] = []
+        for st in target_studies:
+            rs_nm = _select_rowset(st, args.status, args.where)
+            if args.exclude_open_problems:
+                rs_nm = rs_nm.where("~open_problem")
+            if rs_nm.count() == 0:
+                continue
+            rep = rs_nm.near_misses(
+                qe,
+                max_unknown=args.max_unknown,
+                max_rows=args.max_rows,
+                include_constructions=args.include_constructions,
+                timeout_ms=args.timeout_ms,
+            )
+            reports.append(rep)
+            for o in rep["obligations"]:
+                merged_obligs.append({"study": st.id, **o})
+        merged_obligs.sort(
+            key=lambda o: (-o["unlock_count"], len(o["missing_facts"]), len(o["requires"]), o["study"], o["recipe"])
+        )
+        shown = merged_obligs[: args.top] if args.top > 0 else merged_obligs
+        if args.format == "table":
+            for rep in reports:
+                to_s = " [TIMED OUT]" if rep["timed_out"] else ""
+                print(
+                    f"[{rep['study']}] scanned {rep['scanned']}/{rep['total_targets']} rows in "
+                    f"{rep['elapsed_ms']} ms{to_s}; found {len(rep['obligations'])} unique obligations"
+                )
+            if not shown:
+                print("No 0-contradiction near-misses found within limits.")
+                return 0
+        headers = (["study"] if scan_all else []) + ["unlocks", "missing", "recipe", "missing_facts", "requires"]
+        ra = {1, 2} if scan_all else {0, 1}
+        rows = [
+            (
+                ([o["study"]] if scan_all else [])
+                + [
+                    o["unlock_count"],
+                    len(o["missing_facts"]),
+                    o["recipe"],
+                    ", ".join(o["missing_facts"]),
+                    ", ".join(o["requires"]),
+                ]
+            )
+            for o in shown
+        ]
+        raw_out = reports if scan_all else (reports[0] if reports else {})
+        _emit_tabular(args.format, headers, rows, raw_out, ra)
+        return 0
+
+    if args.cmd == "eval":
+        qe = open_query_engine(
+            content_dir=args.content,
+            cache_dir=None if args.no_cache else args.cache.parent,
+            refresh=args.refresh,
+            use_cache=not args.no_cache,
+        )
+        st = eng.study(args.study)
+        tgt = _select_rowset(st, args.status, args.where)
+        rep = st.eval_recipe(qe, args.recipe, target=tgt, axioms=_parse_csv_list(args.axioms))
+        if args.format == "json":
+            sys.stdout.write(json.dumps(rep, indent=2, ensure_ascii=False) + "\n")
+            return 0
+        headers = ["study", "status", "hits_sel", "complete", "unknown", "nearest_dist", "nearest_flips"]
+        flips_s = ", ".join(f"{p}({d})" for p, d in rep["nearest_target_flips"])
+        row = [[
+            rep["study"],
+            rep["study_status"],
+            rep["hits_selection"],
+            rep["complete"],
+            ", ".join(rep["unknown_props"]),
+            "" if rep["nearest_target_dist"] is None else rep["nearest_target_dist"],
+            flips_s,
+        ]]
+        _emit_tabular(args.format, headers, row, rep, {5})
+        if args.format == "table":
+            if rep["ambient_failed"]:
+                print(f"Fails ambient: {', '.join(rep['ambient_failed'])}")
+            if rep["ambient_unknown"]:
+                print(f"Unknown ambient: {', '.join(rep['ambient_unknown'])}")
         return 0
 
     study = eng.study(args.study)

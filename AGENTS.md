@@ -212,7 +212,7 @@ uv run pytest --no-test-cache                          # ... including the tests
 uv run pytest -m 'not integration'                     # broad synthetic development checks
 uv run python -m topology_by_example.content check     # validate content/, grid, slices, source differences
 uv run python -m topology_by_example.rows summary      # fast Rust-backed unresolved-row counts (with independence) across studies; see docs/rows-query-engine.md
-uv run python -m topology_by_example.rows marginals|pairs|group-by|splits|gaps|implications|pockets|check|axioms|neighbors|witness-targets|generators|project <study>  # slice & query unresolved rows
+uv run python -m topology_by_example.rows marginals|pairs|group-by|splits|gaps|implications|pockets|check|axioms|neighbors|witness-targets|generators|discover|near-misses|eval|project <study>  # slice, query & discover unresolved rows
 uv run python -m topology_by_example.remaining <space-id>      # what remains for a space (--all: progress report)
 uv run python -m topology_by_example.catalogue          # check claims against the compiled library
 uv run python -m topology_by_example.study_replay       # compare SAT projections and replay recipes

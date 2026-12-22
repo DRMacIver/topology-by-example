@@ -145,3 +145,32 @@ def test_real_data_ergonomic_queries(engine):
     op_u = engine.study("other-properties").unresolved()
     op_min = op_u.pairs(sort="min_cell", max_cell_count=10, top=10)
     assert op_min and all(0 < p["min_nonzero_count"] <= 10 for p in op_min)
+
+
+def test_real_data_discover_near_misses_and_eval(engine):
+    """Smoke-test timeout-bounded Rust discovery, near-misses, and recipe evaluation on live data."""
+    from topology_by_example.rows import open_query_engine
+
+    qe = open_query_engine(content_dir=CONTENT_DIR, use_cache=True)
+
+    # eval_recipe on a known ZFC witness evaluates instantaneously and matches study status.
+    s1 = engine.study("s1")
+    ev = s1.eval_recipe(qe, "real-line", target=s1.candidates())
+    assert ev["consistent"] is True and ev["complete"] is True
+    assert ev["study_status"] == "zfc_witness" and ev["hits_selection"] is True
+
+    # near_misses respects timeout and returns structured obligations.
+    hg_nm = engine.study("homeomorphism-groups").unresolved().near_misses(
+        qe, max_unknown=1, max_rows=40, timeout_ms=1500
+    )
+    assert hg_nm["study"] == "homeomorphism-groups"
+    assert hg_nm["scanned"] > 0
+
+    # discover strictly honors timeout_ms without hanging.
+    cc_disc = engine.study("compact-connected-cw-complexes").unresolved().discover(
+        qe, rounds=1, backward_limit=0, timeout_ms=500
+    )
+    assert cc_disc["study"] == "compact-connected-cw-complexes"
+    assert cc_disc["evaluated"] > 0
+    assert cc_disc["elapsed_ms"] < 4000
+

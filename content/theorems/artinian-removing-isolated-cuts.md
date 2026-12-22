@@ -57,9 +57,9 @@ set is its open trace on $X$ together with some isolated points.
 Each fibre has a least point. Thus for every open $U\subseteq E$,
 $p^{-1}(p(U))\subseteq\overline U$, as a fibre meeting $U$ has
 its least point in $U$. Consequently
-\[
+$$
  \overline U = p^{-1}(\overline{p(U)}).
-\]
+$$
 This gives extremal disconnectedness in $E$ if it holds in $X$.
 For the converse apply the formula to $U=p^{-1}(V)$ for an open
 $V\subseteq X$ and take the trace on $X$.
