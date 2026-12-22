@@ -2300,6 +2300,7 @@ public import TopologyByExample.Spaces.TreeIncidence
 public import TopologyByExample.Spaces.TreeOverBeta
 public import TopologyByExample.Spaces.TripledUltrafilter
 public import TopologyByExample.Spaces.TsabanDSpace
+public import TopologyByExample.Spaces.TwinCantor
 public import TopologyByExample.Spaces.TwinCone
 public import TopologyByExample.Spaces.TwistedDisk
 public import TopologyByExample.Spaces.TwoEndedQuadrant
@@ -4138,6 +4139,7 @@ public import TopologyByExample.Theorems.TriageBatch4Theorems
 public import TopologyByExample.Theorems.TriageBatch7Theorems
 public import TopologyByExample.Theorems.TripleCW
 public import TopologyByExample.Theorems.TrivialStabilizers
+public import TopologyByExample.Theorems.TwinDenseExpansion
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.TwoDiscreteLayers
 public import TopologyByExample.Theorems.TwoLayerGroup
