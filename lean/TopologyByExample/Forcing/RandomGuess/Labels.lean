@@ -57,7 +57,7 @@ structure InM (M : CTM.{u}) (s c W D Z F E : ZFSet.{u}) : Prop where
   E : E ∈ M.carrier
 
 theorem sup_iff (hw : ZFSet.IsFunc ZFSet.omega B w) (hi : stage w i ∈ insert κ κ)
-    (h : InM M s c W D Z F E) : Sup S hβ T w (zfNat i) (lab s c W D Z F E) t ↔
+    (h : InM M s c W D Z F E) : Sup S hβ T w (zfNat i) (labelSet s c W D Z F E) t ↔
       Table (P S hi) grid T.A W E ∧
         Reads T.A (P S hi) (P S hβ) (stage w i) E D (restrict s (stage w i)) s ∧
         FreeOn (P S hβ) T.bad E Z t := by
@@ -71,9 +71,9 @@ theorem sup_iff (hw : ZFSet.IsFunc ZFSet.omega B w) (hi : stage w i ∈ insert �
       (P S hi).P_mem, _, (P S hi).le_mem, atS_stage hw hi, tableR_iff.mpr h1, h2⟩,
       (freeV_iff h.E).mpr h3⟩
 
-theorem pre_iff (hw : ZFSet.IsFunc ZFSet.omega B w) (hi : stage w i ∈ insert κ κ)
+theorem preAt_iff (hw : ZFSet.IsFunc ZFSet.omega B w) (hi : stage w i ∈ insert κ κ)
     (hi' : stage w (i + 1) ∈ insert κ κ) (h : InM M s c W D Z F E) :
-    Pre S hβ T w (zfNat i) (lab s c W D Z F E) t ↔
+    PreAt S hβ T w (zfNat i) (labelSet s c W D Z F E) t ↔
       Table (P S hi) grid T.A W F ∧ Table (P S hi') grid T.A W E ∧
         Reads T.A (P S hi') (P S hβ) (stage w (i + 1)) E D (restrict s (stage w (i + 1))) s ∧
         Reads T.A (P S hi) (P S hi') (stage w i) F E (restrict s (stage w i))
@@ -95,7 +95,7 @@ theorem pre_iff (hw : ZFSet.IsFunc ZFSet.omega B w) (hi : stage w i ∈ insert �
 
 theorem ref_iff (hN : N ∈ M.carrier) (h : InM M s c W D Z F E)
     (h' : InM M s' c' W' D' Z' F' E') :
-    Ref S hβ T R N e (zfNat i) (lab s' c' W' D' Z' F' E') (lab s c W D Z F E) ↔
+    Ref S hβ T R N e (zfNat i) (labelSet s' c' W' D' Z' F' E') (labelSet s c W D Z F E) ↔
       c' = insert c c ∧ Z ⊆ Z' ∧ SameRows c D D' ∧ Safe T.bad D' Z (zfNat i) s' ∧
       ∃ t ∈ N, (∃ j ∈ ZFSet.omega, ZFSet.pair (zfNat i) (ZFSet.pair t j) ∈ e) ∧
         Done T R (P S hβ) t (zfNat i) c D' s' := by
@@ -136,7 +136,7 @@ theorem ref_iff (hN : N ∈ M.carrier) (h : InM M s c W D Z F E)
 /-- Labels are determined by a condition, a table and demands in the submodel. -/
 theorem exists_of_mem_labels (hN : N ∈ M.carrier) (h : x ∈ labels S hβ T R N) :
     ∃ s ∈ N, ∃ c : ℕ, ∃ W ∈ N, ∃ D ∈ N, ∃ Z ∈ N, ∃ F ∈ N, ∃ E ∈ N,
-      x = lab s (zfNat c) W D Z F E ∧ s ∈ (P S hβ).P ∧ Rated R W ∧
+      x = labelSet s (zfNat c) W D Z F E ∧ s ∈ (P S hβ).P ∧ Rated R W ∧
       Table (P S hβ) grid T.A W D ∧ Demand (zfNat c) Z := by
   obtain ⟨-, s, hs, c, hc, W, hW, D, hD, Z, hZ, F, hF, E, hE, rfl, h1, h2, h3, h4⟩ :=
     ZFSet.mem_sep.mp h
@@ -152,7 +152,7 @@ theorem exists_of_mem_labels (hN : N ∈ M.carrier) (h : x ∈ labels S hβ T R 
 theorem mem_labels (hm : Model M.carrier θ N) (hs : s ∈ N) (hsP : s ∈ (P S hβ).P) (hW : W ∈ N)
     (hR : Rated R W) (hD : D ∈ N) (ht : Table (P S hβ) grid T.A W D) (hZ : Z ∈ N)
     (hd : Demand (zfNat i) Z) (hF : F ∈ N) (hE : E ∈ N) :
-    lab s (zfNat i) W D Z F E ∈ labels S hβ T R N := by
+    labelSet s (zfNat i) W D Z F E ∈ labels S hβ T R N := by
   have pr {a b : ZFSet.{u}} (ha : a ∈ N) (hb : b ∈ N) : ZFSet.pair a b ∈ N :=
     elemSubmodel_pair_mem hm.mem hm.regular hm.omega hm.elem.2.2 ha hb
   have hi : zfNat.{u} i ∈ N := elemSubmodel_omega_subset hm.mem hm.regular hm.omega hm.elem.2.2

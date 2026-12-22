@@ -118,7 +118,7 @@ theorem rules (H : Ctx S hβ T R O J z θ N) (hI : T.IsIn M.carrier) (hw : w ∈
     (hen : IsSurjection ZFSet.omega (ZFSet.prod N ZFSet.omega) e)
     (ih : ∀ l (hl : l ∈ insert κ κ), l ∈ β → ExtendsAt S T R O J z hl) :
     Rules S hβ θ N w (labels S hβ T R N) (GoodS S T (wides M.carrier T.A R) N w)
-      (Sup S hβ T w) (Pre S hβ T w) (Ref S hβ T R N e) := by
+      (Sup S hβ T w) (PreAt S hβ T w) (Ref S hβ T R N e) := by
   have hm := H.model
   have hN := hm.elem.1
   have hRM := hm.trans H.rates
@@ -158,7 +158,7 @@ theorem rules (H : Ctx S hβ T R O J z θ N) (hI : T.IsIn M.carrier) (hw : w ∈
     obtain ⟨s, hsN, c, W, hWN, D, hDN, Z, hZN, F, hFN, E, hEN, heq, hsP, hRW, hDt, hZd⟩ :=
       exists_of_mem_labels hN hx
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp heq
-    change Sup S hβ T w (zfNat i) (lab s (zfNat c) W D Z F E) a at hsup
+    change Sup S hβ T w (zfNat i) (labelSet s (zfNat c) W D Z F E) a at hsup
     obtain ⟨h1, h2, h3⟩ := (sup_iff hwf hi (inM hsN hWN hDN hZN hFN hEN rfl)).mp hsup
     have H1 := H.stage hi (sub i) (info i).1
     have H2 := H.stage hi' (sub (i + 1)) (info (i + 1)).1
@@ -176,7 +176,7 @@ theorem rules (H : Ctx S hβ T R O J z θ N) (hI : T.IsIn M.carrier) (hw : w ∈
       H.sys.A hW' h6 hD' h7 hE' h4.mem_left hp' (hm.restrict_mem hp' (info i).1)
       (hm.restrict_mem hp' (info (i + 1)).1) h9
     refine ⟨a', p', _, ha', mem_labels hm hp' h4.mem_left hW' h5 hD' h6 hZ' h8 hE' hE₁, h4, h10,
-      (pre_iff hwf hi hi' (inM hp' hW' hD' hZ' hE' hE₁ rfl)).mpr ⟨h7, h16, h17, h18,
+      (preAt_iff hwf hi hi' (inM hp' hW' hD' hZ' hE' hE₁ rfl)).mpr ⟨h7, h16, h17, h18,
         (freeOn_iff hi (sub i) h7 ha'.mem_left).mpr h11⟩,
       (ref_iff hN (inM hsN hWN hDN hZN hFN hEN rfl) (inM hp' hW' hD' hZ' hE' hE₁ rfl)).mpr
         ⟨rfl, h12, h13, h14, t, htN, ⟨j, hj, hte⟩, h15⟩⟩
@@ -185,8 +185,8 @@ theorem rules (H : Ctx S hβ T R O J z θ N) (hI : T.IsIn M.carrier) (hw : w ∈
       exists_of_mem_labels hN hx
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp heq
     have hin := inM hsN hWN hDN hZN hFN hEN (rfl : zfNat c = zfNat c)
-    change Pre S hβ T w (zfNat i) (lab s (zfNat c) W D Z F E) a at hpre
-    obtain ⟨h1, h2, h3, h4, -⟩ := (pre_iff hwf hi hi' hin).mp hpre
+    change PreAt S hβ T w (zfNat i) (labelSet s (zfNat c) W D Z F E) a at hpre
+    obtain ⟨h1, h2, h3, h4, -⟩ := (preAt_iff hwf hi hi' hin).mp hpre
     have hrr : restrict (restrict s (stage w (i + 1))) (stage w i) = restrict s (stage w i) :=
       restrict_restrict_of_subset (grow i)
     obtain ⟨r, hr, hrG, hrf⟩ := ih _ hi' (info (i + 1)).2
@@ -196,7 +196,7 @@ theorem rules (H : Ctx S hβ T R O J z θ N) (hI : T.IsIn M.carrier) (hw : w ∈
         hrr.symm ▸ h4⟩
     refine ⟨r, hr, (goodS_iff hI.A hRM hwf hi').mpr hrG, fun v hv hvr hvs hvp ↦
       (sup_iff hwf hi' hin).mpr ⟨h2, h3, ?_⟩⟩
-    obtain ⟨-, -, -, -, h5⟩ := (pre_iff hwf hi hi' hin).mp hvp
+    obtain ⟨-, -, -, -, h5⟩ := (preAt_iff hwf hi hi' hin).mp hvp
     refine (freeOn_iff hi' (sub (i + 1)) h2 hv).mpr (hrf v hvr (hrr.symm ▸ hvs) ?_)
     exact (freeOn_iff hi (sub i) h1 hvs.mem_left).mp h5
 
@@ -205,7 +205,7 @@ theorem exists_thread {G : Set ZFSet.{u}} {x : ℕ → ZFSet.{u}} (hN : N ∈ M.
     (hx : ∀ i, x i ∈ labels S hβ T R N) (hG : ∀ i s y, x i = ZFSet.pair s y → s ∈ G)
     (hr : ∀ i, Ref S hβ T R N e (zfNat i) (x (i + 1)) (x i)) :
     ∃ s W D Z F E t : ℕ → ZFSet.{u}, ∃ d : ℕ → ℕ, Thread T R (P S hβ) G s W D Z t d ∧
-      (∀ i, s i ∈ N) ∧ (∀ i, x i = lab (s i) (zfNat (d i)) (W i) (D i) (Z i) (F i) (E i)) ∧
+      (∀ i, s i ∈ N) ∧ (∀ i, x i = labelSet (s i) (zfNat (d i)) (W i) (D i) (Z i) (F i) (E i)) ∧
       ∀ i, ∃ j ∈ ZFSet.omega, ZFSet.pair (zfNat i) (ZFSet.pair (t i) j) ∈ e := by
   choose s hs d W hW D hD Z hZ F hF E hE hl h1 h2 h3 h4 using
     fun i ↦ exists_of_mem_labels hN (hx i)

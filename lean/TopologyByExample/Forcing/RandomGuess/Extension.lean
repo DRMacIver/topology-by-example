@@ -91,14 +91,14 @@ end Stage
 
 /-- A label consists of a condition `s`, the number `c` of rows in use, the set `W` of small pairs,
 the table `D`, the demands `Z`, and two interpretations of the table. -/
-noncomputable def lab (s c W D Z F E : ZFSet.{u}) : ZFSet.{u} :=
+noncomputable def labelSet (s c W D Z F E : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.pair s (ZFSet.pair c (ZFSet.pair W (ZFSet.pair D (ZFSet.pair Z (ZFSet.pair F E)))))
 
 /-- The components of a label are determined by the label. -/
 theorem lab_inj {s c W D Z F E s' c' W' D' Z' F' E' : ZFSet.{u}} :
-    lab s c W D Z F E = lab s' c' W' D' Z' F' E' ↔
+    labelSet s c W D Z F E = labelSet s' c' W' D' Z' F' E' ↔
       s = s' ∧ c = c' ∧ W = W' ∧ D = D' ∧ Z = Z' ∧ F = F' ∧ E = E' := by
-  simp only [lab, ZFSet.pair_inj]
+  simp only [labelSet, ZFSet.pair_inj]
 
 section Labels
 
@@ -112,16 +112,16 @@ def FreeV (bad E Z u : ZFSet.{u}) : Prop := ∀ w ∈ (P S hβ).P, (P S hβ).Le 
 /-- The condition `t` meets the demands of the label in the interpretation at the stage `i`. -/
 def Sup (i x t : ZFSet.{u}) : Prop :=
   ∃ s ∈ M.carrier, ∃ c ∈ M.carrier, ∃ W ∈ M.carrier, ∃ D ∈ M.carrier, ∃ Z ∈ M.carrier,
-    ∃ F ∈ M.carrier, ∃ E ∈ M.carrier, x = lab s c W D Z F E ∧
+    ∃ F ∈ M.carrier, ∃ E ∈ M.carrier, x = labelSet s c W D Z F E ∧
     (∃ k ∈ M.carrier, ∃ A ∈ M.carrier, ∃ L ∈ M.carrier, AtS S w i k A L ∧
       TableR A L grid T.A W E ∧
       ReadsR T.A A L (P S hβ).P (P S hβ).le k E D (restrict s k) s) ∧ FreeV S hβ T.bad E Z t
 
 /-- The condition `t` meets the demands of the label in the first interpretation at the stage `i`,
 and the second interpretation lies between this one and the table. -/
-def Pre (i x t : ZFSet.{u}) : Prop :=
+def PreAt (i x t : ZFSet.{u}) : Prop :=
   ∃ s ∈ M.carrier, ∃ c ∈ M.carrier, ∃ W ∈ M.carrier, ∃ D ∈ M.carrier, ∃ Z ∈ M.carrier,
-    ∃ F ∈ M.carrier, ∃ E ∈ M.carrier, x = lab s c W D Z F E ∧
+    ∃ F ∈ M.carrier, ∃ E ∈ M.carrier, x = labelSet s c W D Z F E ∧
     (∃ k ∈ M.carrier, ∃ A ∈ M.carrier, ∃ L ∈ M.carrier, ∃ k' ∈ M.carrier, ∃ A' ∈ M.carrier,
       ∃ L' ∈ M.carrier, AtS S w i k A L ∧ AtS S w (insert i i) k' A' L' ∧
       TableR A L grid T.A W F ∧ TableR A' L' grid T.A W E ∧
@@ -131,9 +131,9 @@ def Pre (i x t : ZFSet.{u}) : Prop :=
 /-- The label `x'` refines `x` and fulfils the task with number `i`. -/
 def Ref (i x' x : ZFSet.{u}) : Prop :=
   ∃ s ∈ M.carrier, ∃ c ∈ M.carrier, ∃ W ∈ M.carrier, ∃ D ∈ M.carrier, ∃ Z ∈ M.carrier,
-    ∃ F ∈ M.carrier, ∃ E ∈ M.carrier, x = lab s c W D Z F E ∧
+    ∃ F ∈ M.carrier, ∃ E ∈ M.carrier, x = labelSet s c W D Z F E ∧
   ∃ s' ∈ M.carrier, ∃ W' ∈ M.carrier, ∃ D' ∈ M.carrier, ∃ Z' ∈ M.carrier,
-    ∃ F' ∈ M.carrier, ∃ E' ∈ M.carrier, x' = lab s' (insert c c) W' D' Z' F' E' ∧
+    ∃ F' ∈ M.carrier, ∃ E' ∈ M.carrier, x' = labelSet s' (insert c c) W' D' Z' F' E' ∧
     (∀ z ∈ Z, z ∈ Z') ∧
     (∀ r ∈ M.carrier, ∀ e ∈ c, ∀ m ∈ M.carrier, ∀ a ∈ M.carrier,
       (ZFSet.pair r (ZFSet.pair (ZFSet.pair e m) a) ∈ D ↔
@@ -151,7 +151,7 @@ def Ref (i x' x : ZFSet.{u}) : Prop :=
 
 /-- The set of labels. -/
 noncomputable def labels : ZFSet.{u} := ZFSet.sep (fun x ↦ ∃ s ∈ N, ∃ c ∈ ZFSet.omega, ∃ W ∈ N,
-  ∃ D ∈ N, ∃ Z ∈ N, ∃ F ∈ N, ∃ E ∈ N, x = lab s c W D Z F E ∧ s ∈ (P S hβ).P ∧
+  ∃ D ∈ N, ∃ Z ∈ N, ∃ F ∈ N, ∃ E ∈ N, x = labelSet s c W D Z F E ∧ s ∈ (P S hβ).P ∧
     (∀ e ∈ ZFSet.omega, ∃ ρ ∈ R, ∀ m ∈ M.carrier, ∀ a ∈ M.carrier,
       ZFSet.pair (ZFSet.pair e m) a ∈ W → ZFSet.pair m a ∈ ρ) ∧
     TableR (P S hβ).P (P S hβ).le grid T.A W D ∧ (∀ z ∈ Z, ∃ e ∈ ZFSet.omega, ∃ m ∈ ZFSet.omega,
@@ -167,7 +167,7 @@ theorem labels_mem (hT : T.IsIn M.carrier) (hR : R ∈ M.carrier) (hN : N ∈ M.
   have hg : grid ∈ M.carrier := prod_mem omega_mem omega_mem
   have hP := (P S hβ).P_mem
   have hL := (P S hβ).le_mem
-  unfold labels TableR lab
+  unfold labels TableR labelSet
   exact sep_mem_of_definable (by zfdef) hN
 
 theorem definable_sup (hT : T.IsIn M.carrier) (hw : w ∈ M.carrier) :
@@ -178,18 +178,18 @@ theorem definable_sup (hT : T.IsIn M.carrier) (hw : w ∈ M.carrier) :
   have hL := (P S hβ).le_mem
   have hle := definable_le (P S hβ)
   have hG := csIterGraph_mem S
-  unfold Sup FreeV AtS TableR ReadsR lab
+  unfold Sup FreeV AtS TableR ReadsR labelSet
   zfdef [hle]
 
 theorem definable_pre (hT : T.IsIn M.carrier) (hw : w ∈ M.carrier) :
-    Definable3 M.carrier (Pre S hβ T w) := by
+    Definable3 M.carrier (PreAt S hβ T w) := by
   obtain ⟨hA, -, hbad, -⟩ := hT
   have hg : grid ∈ M.carrier := prod_mem omega_mem omega_mem
   have hP := (P S hβ).P_mem
   have hL := (P S hβ).le_mem
   have hle := definable_le (P S hβ)
   have hG := csIterGraph_mem S
-  unfold Pre FreeV AtS TableR ReadsR lab
+  unfold PreAt FreeV AtS TableR ReadsR labelSet
   zfdef [hle]
 
 theorem definable_ref (hT : T.IsIn M.carrier) (hR : R ∈ M.carrier) (hN : N ∈ M.carrier)
@@ -198,7 +198,7 @@ theorem definable_ref (hT : T.IsIn M.carrier) (hR : R ∈ M.carrier) (hN : N ∈
   have hP := (P S hβ).P_mem
   have hL := (P S hβ).le_mem
   have hle := definable_le (P S hβ)
-  unfold Ref TableR lab
+  unfold Ref TableR labelSet
   zfdef [hle]
 
 end Labels
