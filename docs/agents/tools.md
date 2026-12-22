@@ -13,6 +13,11 @@ Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
   once. The output is a search result relative to known hypotheses and witnesses.
   `--format json` includes the SAT cores, source pages, all matching spaces and bounds on
   the number of examples needed. See [the comparison](../../notes/forcing/topological-extremes.md).
+- `universe_properties.py` handles the candidate topological properties of universes. `check` compares
+  the [classification](../../notes/forcing/universe-properties.yaml) with the undecided ledger entries that
+  have a consistency result, `table` evaluates the properties in the forcing models, and `count` gives the
+  assignments to the exactly translated ones that the recorded implications allow. See
+  [the note](../../notes/forcing/universe-properties.md).
 - `full_cubes.py --expanded --marked --frontier` searches for full ZFC projections by
   growing small finite-sum certificates. Use `--replay notes/full-cubes/ray24.json`
   to check a saved construction and add `--frontier --pairs` to bound its extensions.
