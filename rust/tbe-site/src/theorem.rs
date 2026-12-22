@@ -1016,6 +1016,7 @@ impl TheoremSite {
             && t.axioms.is_empty()
             && t.kind != ThmKind::Transfer
             && !(t.kind == ThmKind::General && (!t.concerns_props.is_empty() || t.has_concerns_ops_raw));
+        let prose_start;
         if plain_zfc_facts {
             out.push_str("<dl class=\"facts\">\n  <div><dt>Axioms</dt><dd>ZFC only</dd></div>\n</dl>");
             regions.push(Region {
@@ -1027,7 +1028,9 @@ impl TheoremSite {
                 whole: true,
             });
             push_skip_math(facts_start, out.len());
-            out.push_str("\n\n<div class=\"prose\">\n");
+            out.push_str("\n\n");
+            prose_start = out.len();
+            out.push_str("<div class=\"prose\">\n");
         } else {
         out.push_str("<dl class=\"facts\">\n");
         if t.status != "lean" {
@@ -1084,11 +1087,75 @@ impl TheoremSite {
             }
             out.push_str("</dd></div>");
         }
-        out.push_str("</dl>\n\n<div class=\"prose\">\n");
+        out.push_str("</dl>\n\n");
+        prose_start = out.len();
+        out.push_str("<div class=\"prose\">\n");
         }
         let (body_html, excluded) = self.render_body(t, root, tex_lint, host)?;
         out.push_str(&body_html);
-        out.push_str("\n</div>\n\n");
+        out.push_str("\n</div>");
+        let prose_end = out.len();
+        if !body_html.bytes().any(|b| matches!(b, b'{' | b'%' | b'\r'))
+            && !body_html.contains("<a ")
+            && !body_html.contains("<a>")
+            && !body_html.contains("id=")
+            && !body_html.contains("<nav")
+            && !body_html.contains("<main")
+            && !body_html.contains("<script")
+            && !body_html.contains("<style")
+            && !body_html.contains("<img")
+            && !body_html.contains("<link")
+            && !body_html.contains("src=")
+            && !body_html.contains("<!--")
+        {
+            // Fast path: when body_html came from Markdown without links/ids/landmarks/scripts/raw tags,
+            // verify balanced standard inline/block tags or vouch if no `<` outside clean tags.
+            // Specifically check it contains no raw `<` other than known balanced markdown tags.
+            let mut simple = true;
+            let bytes = body_html.as_bytes();
+            let mut k = 0;
+            let mut depth: Vec<&[u8]> = Vec::new();
+            while let Some(rel) = memchr::memchr(b'<', &bytes[k..]) {
+                let p = k + rel;
+                let Some(gt_rel) = memchr::memchr(b'>', &bytes[p + 1..]) else {
+                    simple = false;
+                    break;
+                };
+                let tag_body = &bytes[p + 1..p + 1 + gt_rel];
+                if let Some(name) = tag_body.strip_prefix(b"/") {
+                    if depth.pop() != Some(name) {
+                        simple = false;
+                        break;
+                    }
+                } else {
+                    let name_end = tag_body.iter().position(|&b| b == b' ').unwrap_or(tag_body.len());
+                    let name = &tag_body[..name_end];
+                    if matches!(
+                        name,
+                        b"p" | b"ul" | b"ol" | b"li" | b"em" | b"strong" | b"code" | b"span"
+                            | b"h2" | b"h3" | b"h4" | b"h5" | b"h6" | b"blockquote" | b"pre"
+                    ) && !tag_body.ends_with(b"/")
+                    {
+                        depth.push(name);
+                    } else {
+                        simple = false;
+                        break;
+                    }
+                }
+                k = p + 2 + gt_rel;
+            }
+            if simple && depth.is_empty() {
+                regions.push(Region {
+                    start: prose_start,
+                    end: prose_end,
+                    links: Vec::new(),
+                    ids: Vec::new(),
+                    landmarks: Vec::new(),
+                    whole: true,
+                });
+            }
+        }
+        out.push_str("\n\n");
 
         if let Some(conseq) = &t.consequences_html {
             out.push_str("<section aria-labelledby=\"consequences-h\">\n  <h2 id=\"consequences-h\">Consequences</h2>\n  ");
@@ -1179,18 +1246,49 @@ impl TheoremSite {
             }
             out.push_str("  ");
             for g in &t.cited {
+                let cit_start = out.len();
                 out.push_str("<h3>");
                 write_escaped(&mut out, &g.heading);
                 out.push_str("</h3>\n<ul class=\"citations\">");
+                let mut cit_clean = is_clean_attr(root)
+                    && !g.heading.bytes().any(|b| matches!(b, b'{' | b'%' | b'\r'));
+                let mut cit_links: Vec<(String, u32)> = Vec::with_capacity(g.places.len());
                 for (href, label) in &g.places {
-                    out.push_str("<li><a href=\"");
+                    out.push_str("<li>");
+                    let a_off = (out.len() - cit_start) as u32;
+                    out.push_str("<a href=\"");
                     out.push_str(root);
                     out.push_str(href);
                     out.push_str("\">");
                     out.push_str(label);
                     out.push_str("</a></li>");
+                    if cit_clean {
+                        if is_clean_attr(href)
+                            && !label.bytes().any(|b| matches!(b, b'<' | b'>' | b'{' | b'%' | b'\r'))
+                        {
+                            let mut full = String::with_capacity(root.len() + href.len());
+                            full.push_str(root);
+                            full.push_str(href);
+                            if dedup_want_href(&full) {
+                                cit_links.push((full, a_off));
+                            }
+                        } else {
+                            cit_clean = false;
+                        }
+                    }
                 }
-                out.push_str("</ul>\n");
+                out.push_str("</ul>");
+                if cit_clean {
+                    regions.push(Region {
+                        start: cit_start,
+                        end: out.len(),
+                        links: cit_links,
+                        ids: Vec::new(),
+                        landmarks: Vec::new(),
+                        whole: true,
+                    });
+                }
+                out.push('\n');
             }
             out.push_str("\n</section>\n");
         }
