@@ -152,6 +152,10 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianEndActions` and `ArtinianEndModels` control separation, covers and
   symmetry groups of ordinal sums. `ArtinianEndGrid` constructs the ordinal
   grid and `ArtinianEndSplit` treats sums of unequal cardinalities.
+  `ArtinianSplitEnd` computes separation, dimension and fixed point
+  obstructions for an upper summand with two components.
+  `ArtinianClosedProduct` treats collectionwise Hausdorffness and
+  dimension at most one in Alexandrov products.
   `ArtinianProductClosed` and `ArtinianProductDimension` give tests for
   separation and bounds on covering dimension. `ArtinianPoles` characterises
   fixed points in the two-pole extension.
@@ -166,10 +170,63 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianAttachmentSeparation` and `ArtinianAttachmentModels` attach
   chains at specified points, controlling the closed points, cut points,
   symmetry groups and covering properties.
+  `ArtinianAttachmentFixed`, `ArtinianAttachmentPointed`,
+  `ArtinianAttachmentAgreement`, `ArtinianAttachmentMarks` and
+  `ArtinianAttachmentProduct` identify the homotopy and fixed point
+  invariants and give simultaneous choices of marks on products.
+  `ArtinianBranches`, `ArtinianBranchActions`, `ArtinianBranchCovers`,
+  `ArtinianBranchCuts`, `ArtinianBranchPointed`, `ArtinianBranchDimension`
+  and `ArtinianBranchSeparation` attach branches without closed points.
+  `ArtinianBranchProduct` and `ArtinianBranchChoice` apply this construction
+  to products, with a choice of pseudonormality.
+  `ArtinianInitialChains`, `ArtinianInitialChainsProduct` and
+  `ArtinianParallelActions` identify the vertical lines of a product using
+  the initial chains at all minimal points and describe its symmetries.
+  `ArtinianIntervals`, `ArtinianIntervalsActions`, `ArtinianIntervalsCovers`,
+  `ArtinianIntervalsCoherence` and `ArtinianIntervalsModels` give two copies
+  of the intervals of an ordinal with a free action of the two-element group.
+  `ArtinianMinChains`, `ArtinianMinActions` and `ArtinianMinIntervals`
+  lengthen the initial chains of these examples while retaining the action.
+  `ArtinianMinCuts`, `ArtinianMinNormal` and `ArtinianMinSuppression` use this
+  operation to remove isolated cuts and compare complete normality.
+  `ArtinianNormalEnds` puts a finite space below an infinite well-order.
+  `ArtinianMinProducts` separates product factors by an obstruction
+  to retractions.
+  `ArtinianMinSums`, `ArtinianMinLevels` and `ArtinianMinRotations`
+  add infinite groups with a fixed-point-free element. `ArtinianMinMarks`,
+  `ArtinianMinDimension`, `ArtinianMinTerminals`, `ArtinianMinBranches` and
+  `ArtinianMinChoices` attach chains to several minima of a vertical line.
+  `ArtinianForkArms`, `ArtinianForkCuts`, `ArtinianForkTests` and
+  `ArtinianForkProducts` introduce pairs of inseparable closed points
+  without losing the dimension bound. `ArtinianForkDisconnected` treats
+  disconnected finite factors and tests the dimension in the presence
+  of a generic point.
+  `ArtinianSumActions` distinguishes summands by their closed points.
+  `ArtinianSumCore` and `ArtinianSumDimension` vary a contractible summand
+  and the dimension of a rigid space. `ArtinianDoubles` computes properties
+  of the sum of two copies. `ArtinianSumLines`, `ArtinianMixedEuler` and
+  `ArtinianMarkedSums` distinguish summands and control Euler cancellation.
+  `ArtinianInvariantPiece` and `ArtinianInvariantFixed` give fixed points
+  using an invariant component of an infinite abelian action.
+  `ArtinianFiniteSymmetry` treats transpositions in finite forests and stars.
+  `ArtinianMovingClosed` produces a closed discrete kernel from two
+  closed points in a common orbit.
   `ArtinianFiniteUnitCuts`, `ArtinianFiniteUnitDoor` and `ArtinianFiniteUnitAlmost`
   restrict cut points and the symmetries of door and almost discrete spaces.
   `ArtinianFiniteUnitMovingCut` shows when commutativity forces a fixed
   point in the absence of isolated or closed points.
+  `ArtinianFiniteUnitSuspension` computes fundamental groups for two poles
+  above a finite space. `Slices/FiniteT0/ArtinianFiniteUnitPoleCore`
+  characterises contractibility of the extension via the finite core.
+  `ArtinianFiniteUnitBounded`, `ArtinianFiniteUnitExceptional`,
+  `ArtinianFiniteUnitForest`, `ArtinianFiniteUnitForestKernel` and
+  `ArtinianFiniteUnitPartition` use stabilizers and closed points to restrict
+  D-spaces, H-spaces and completely normal semiregular spaces.
+  `ArtinianFiniteUnitMovingMinima` treats moving closed points when
+  no isolated points are present.
+  `ArtinianCountableFixed` uses least upper bounds of sequences to
+  obtain the homeomorphism fixed-point property under countable
+  compactness, coherence and rational acyclicity in the T₀ case.
   `ArtinianFence`, `ArtinianFenceFamily` and `ArtinianDeformation` construct finite
   homotopy models relative to prescribed finite sets. `ArtinianIsolatedUnit`,
   `ArtinianDeformationUnit` and `ArtinianHomotopyAgreement` apply these models
@@ -190,6 +247,31 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianMarkedLayers`, `ArtinianMarkedLayersModels`, `ArtinianMarkedBounded`,
   `ArtinianMarkedBoundedSize` and `ArtinianMarkedBoundedModels` control the
   isolated and closed points and the effect of bounded finite fibres.
+  `ArtinianMarkedSparse`, `ArtinianMarkedSparseSize`, `ArtinianMarkedSparseOrbit`,
+  `ArtinianMarkedSparseModels` and `ArtinianMarkedSparseDouble` arrange a finite
+  set of exceptional fibres over infinite quotients with finite group.
+  `ArtinianMarkedPeriodic` compares periodicity and finiteness across
+  nearly constant fibre assignments. `ArtinianMarkedCommuting`,
+  `ArtinianMarkedCommutingSet`, `ArtinianMarkedCommutingModels` and
+  `ArtinianMarkedCommutingProduct` arrange doubletons invariant under all
+  size-preserving homeomorphisms of a quotient with abelian group.
+  `ArtinianMarkedCutBase`, `ArtinianMarkedCutAttachment` and
+  `ArtinianMarkedCutControl` locate the cut points of attachments and
+  describe which fibres retain them. `ArtinianMarkedCapLength` and
+  `ArtinianMarkedCaps` add a finite chain below every closed point.
+  `ArtinianFiniteUnitFrame` and `ArtinianFiniteUnitFrameModels` prescribe fibres
+  over selected points of finite rigid quotients.
+  `ArtinianFiniteUnitMotion` treats an action without fixed points on the
+  marked subset of a finite quotient.
+  `ArtinianMarkedMotion`, `ArtinianMarkedMotionProduct`,
+  `ArtinianMarkedMotionControl`, `ArtinianMarkedMotionExtension`,
+  `ArtinianMarkedMotionCap` and `ArtinianMarkedMotionModels` transport
+  such actions to infinite quotients. `ArtinianMarkedMotionComponents`,
+  `ArtinianMarkedSupport` and `ArtinianMarkedSupportDouble` control the
+  fixed points in products and ordinal sums.
+  `ArtinianMarkedMotionBranch`, `ArtinianMarkedMotionBranches`,
+  `ArtinianMarkedMotionTerminal`, `ArtinianMarkedMotionFork` and
+  `ArtinianMarkedMotionArms` extend the markings to branches and terminal arms.
   `ArtinianOrdinalFibres`, `ArtinianOrdinalFibresPoints` and `ArtinianOrdinalFibresSize`
   describe the hereditarily connected case by ordinals with indiscrete fibres.
   `ArtinianOrdinalFibresActions` and `ArtinianOrdinalFibresGroups` compute the
@@ -225,6 +307,23 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianFiniteUnitMaps`, `ArtinianFiniteUnitPunctures` and `ArtinianFiniteUnitCodes`
   verify explicit orders with prescribed group actions, cut points, the door
   property and the four-point bound alongside the 32 finite coordinates.
+  `ArtinianFiniteUnitFrameProduct` gives rigid products with short branches
+  for use as quotients.
+  `ArtinianFiniteUnitFrameLower`, `ArtinianFiniteUnitFrameBranch`,
+  `ArtinianFiniteUnitFrameSites`, `ArtinianFiniteUnitFrameExistence` and
+  `ArtinianFiniteUnitFrameFinish` prepare such quotients with prescribed
+  isolated and closed points for fibre markings.
+  `ArtinianFiniteUnitMotionBase`, `ArtinianFiniteUnitMotionTests`,
+  `ArtinianFiniteUnitMotionProduct` and `ArtinianFiniteUnitMotionLeaves`
+  prepare finite quotients with moving marks. `ArtinianFiniteUnitMotionFork`,
+  `ArtinianFiniteUnitMotionForkModels`, `ArtinianFiniteUnitMotionCanopy`,
+  `ArtinianFiniteUnitMotionCanopyModels`, `ArtinianFiniteUnitMotionArms`,
+  `ArtinianFiniteUnitMotionArmModels` and `ArtinianFiniteUnitMotionLinks`
+  realise combinations of the
+  cut point, stabilizer and separation conditions.
+  `ArtinianFiniteUnitMaskActions`, `ArtinianFiniteUnitMaskTests` and
+  `ArtinianFiniteUnitMasks` check explicit orders with marked subsets
+  and actions for finite spaces that need not be T₀.
   `ArtinianContractions` and `ArtinianLongChains` give criteria for pointed contractions.
   `ArtinianFiniteUnit` proves the existence of homotopy units for contractible
   spaces with finitely many opens. `ArtinianFiniteUnitBeat` characterises pointed
@@ -2044,6 +2143,32 @@ covering number on Baire space and give its first-order expression.
 cov(ℳ) > ℵ₁. `Spaces/PoolRothberger` proves the two
 implications about a k-Rothberger example of compact cofinality ℵ₁.
 As in `Forcing/Bridge/Basic`, the consistency claims concern the hypotheses.
+
+## Changing one coordinate of the random iteration
+
+`Forcing/RandomEscape` builds a symmetry of the finite-support iteration of
+random forcing that complements the bits of the random real at one stage.
+`Strings` complements binary strings, `Relation` matches the conditions
+of the iteration, `Names` translates tree names, and `Total` shows that
+every condition has a match. `Book` bundles the stage enumerations.
+`Evaluation`, `Order` and `Transfer` show that the matching preserves the
+order and transports generic filters. `Support` puts any countable family of
+conditions in a countable closed one, `Fixed` shows that conditions avoiding
+the changed stage are fixed, `Bits` follows the first-bit conditions, and
+`Columns` reserves stages outside the supports of ℵ₁ many families.
+`Axioms/Independence/RandomSymmetry` combines these in
+`exists_exchange_support`. This is a theorem about generic filters and gives
+no independence result by itself.
+
+## Escape in the iterated random extension
+
+This uses the symmetry of the previous section. `Forcing/RandomEscape/Induction` proves density for invariant relations,
+`Extension` applies it to the finite observation principle of
+`CohenEscape/Statement`, and `Model` assembles the result with all the
+conclusions about Model A. `Forcing/Bridge/MeagreUniformity` and its
+syntax companion supply the uniformity part of the joint certificate in
+`Axioms/Independence/RandomEscape`. Both comparison models satisfy
+cov(ℳ) > ℵ₁ and non(ℳ) > ℵ₁.
 
 ## The Stone–Čech remainder
 

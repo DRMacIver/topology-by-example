@@ -20,10 +20,10 @@ A module's tier starts at ``code`` and is raised by what an audit hook sees Pyth
 module is collected and its tests run, and it stays raised: reading a file of the repository
 outside its ``code`` inputs adds all the code; reading a data directory adds the data, as does
 the ``integration`` marker on a test; starting another program (which may read anything) makes
-it ``all``. A module seen reading ``work/`` or ``references/`` (untracked files) is never
-cached: what its tests depend on is not known. Only passes are remembered, for at most
-:data:`MAX_AGE_DAYS` days: the last :data:`DIGESTS_KEPT` input states a test passed with, so that
-undoing an edit does not run it again.
+it ``all``, and so does forking a process (what the child reads is not seen here). A module seen
+reading ``work/`` or ``references/`` (untracked files) is never cached: what its tests depend on
+is not known. Only passes are remembered, for at most :data:`MAX_AGE_DAYS` days: the last
+:data:`DIGESTS_KEPT` input states a test passed with, so that undoing an edit does not run it again.
 
 The cache is local (``work/test-cache/``, never committed) and is not used when ``CI`` is set,
 with ``--no-test-cache`` or with ``TBX_TEST_CACHE=0``: continuous integration always runs every
@@ -46,7 +46,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 CACHE_DIR = ROOT / "work" / "test-cache"
 STATE_FILE = CACHE_DIR / "results.json"
-VERSION = 3
+VERSION = 4
 MAX_AGE_DAYS = 7
 DIGESTS_KEPT = 4
 
@@ -67,12 +67,13 @@ _IGNORED = ("_site", "node_modules", ".venv", ".git", ".pytest_cache", ".ruff_ca
 TIERS = ("code", "full", "data", "all")
 
 _ROOT_PREFIX = str(ROOT) + os.sep
-_PROCESS_EVENTS = frozenset({"subprocess.Popen", "os.system", "os.exec", "os.posix_spawn", "os.spawn"})
+_PROCESS_EVENTS = frozenset({"subprocess.Popen", "os.system", "os.exec", "os.posix_spawn", "os.spawn",
+                             "os.fork", "os.forkpty"})
 _PATH_EVENTS = frozenset({"open", "os.scandir", "os.listdir", "glob.glob"})
 _PYC = re.compile(r"__pycache__/([^/.]+)\.[^/]*\.pyc$")
 
 #: per test file (relative to the repository): the repository paths it was seen to open, and
-#: whether it started a program
+#: whether it started a program or forked
 _opened: dict[str, set[str]] = {}
 _process: set[str] = set()
 _current: list[str | None] = [None]

@@ -90,8 +90,9 @@ def applications(c, th, decisions):
         mask = sum(1 << j for j in {abs(i) - n - 1 for cl in cnf if any(abs(l) <= n for l in cl)
                                     for i in cl if abs(i) > n})
     seen = set()
+    required = sum(1 << (th.var[p] - 1) for p in ("finite", "t0"))
     for key, (hyp, witness) in sorted(decisions.items()):
-        if hyp != "zfc":
+        if hyp != "zfc" or key & required != required:
             continue
         r = decode_profile(key, th.all_props)
         if not (r["finite"] and r["t0"]):

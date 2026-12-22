@@ -17,7 +17,8 @@ Let `K i` be a sequence of compact open sets of a space `Y` for each `i : I`. We
 elements of `I` to `Y` as new points, so that the tails of the sequence `K i` form the punctured
 neighbourhoods of `i`. If each sequence is locally finite and distinct sequences have disjoint
 tails then the new space inherits from `Y` the Hausdorff property and the existence of bases of
-compact open sets. It also inherits first countability, scatteredness and separability.
+compact open sets. It also inherits first countability and scatteredness, and separability if all
+tails are nonempty.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.

@@ -4,7 +4,7 @@ from itertools import product
 import chains
 from marked import solve_quotients
 from marked_infinite import bases
-from marked_layers import PAGES, no_clopen
+from marked_layers import PAGES, connected_factor, no_clopen
 
 
 def applications(c, th, decisions):
@@ -12,8 +12,9 @@ def applications(c, th, decisions):
     props = (*chains.SIZE, "rigid", "homeomorphism-fixed-point-property",
              "van-douwen-d-space", "has-closed-point", "connected",
              "locally-finite", "torsion-homeomorphism-group")
-    for key, r, w, total, k in bases(c, th, decisions, None, extra_properties=props):
-        if k != total or not r["torsion-homeomorphism-group"]:
+    for key, r, w, total, k in bases(c, th, decisions, None, extra_properties=props,
+                                      evidence=connected_factor):
+        if k != total:
             continue
         if any(r[p] != v for p, v in total.facts().items()):
             continue
@@ -48,14 +49,15 @@ def applications(c, th, decisions):
                 "locally-finite": r["locally-finite"],
                 "pseudonormal": r["pseudonormal"],
                 "abelian-homeomorphism-group": n == 2,
-                "torsion-homeomorphism-group": True,
+                "torsion-homeomorphism-group": r["torsion-homeomorphism-group"],
                 "countable-homeomorphism-group": False,
             }
             yield key, k, f, f"bounded({w},{n},{int(a)},{b},{int(d)})"
 
 
 def marked_bounded(c, th, decisions):
-    pages = {**PAGES, "bounded-marked-indiscrete-fibres": "realize_bounded"}
+    pages = {**PAGES, "bounded-marked-indiscrete-fibres": "realize_bounded",
+             "indiscrete-fibres-periodicity": "periodic_iff"}
     for page, name in pages.items():
         t = c.theorems[page]
         if (t.status != "lean" or t.kind != "general" or t.axioms

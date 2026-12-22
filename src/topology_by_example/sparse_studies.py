@@ -355,6 +355,65 @@ def enumerate_candidates(content, properties, *, ambient=(), candidate_limit=100
     return patterns
 
 
+def enumerate_candidates_batch(
+    content,
+    studies,
+    *,
+    candidate_limit: int = 100000,
+    theory=None,
+    projector=None,
+) -> dict[str, list[str]]:
+    """Batch-enumerate canonical SAT-projected candidate patterns across ``studies`` in parallel
+    using Rust ``Projector.project_many`` when available, falling back per study to
+    :func:`enumerate_candidates`."""
+    study_list = list(studies)
+    if not study_list:
+        return {}
+    if theory is None:
+        theory = candidate_theory(content)
+    if projector is None:
+        projector = candidate_projector(theory)
+    out: dict[str, list[str]] = {}
+    if (
+        projector is not None
+        and hasattr(projector, "project_many")
+        and type(candidate_limit) is int
+        and 0 <= candidate_limit < 2**62
+    ):
+        var = theory[0]
+        jobs = []
+        job_studies = []
+        for s in study_list:
+            if all(p in var for p in s.properties) and all(p in var for p in s.ambient):
+                coords = [var[p] for p in s.properties]
+                amb = [var[p] for p in s.ambient]
+                jobs.append((coords, amb, candidate_limit, _PROJECTION_BUDGET))
+                job_studies.append(s)
+        if jobs:
+            try:
+                results = projector.project_many(jobs)
+            except (TypeError, ValueError, OverflowError):
+                results = None
+            if results is not None:
+                for s, found in zip(job_studies, results, strict=True):
+                    if found == "limit":
+                        raise ValueError("candidate limit exceeded; projection is not sparse enough")
+                    if isinstance(found, list):
+                        found.sort()
+                        out[s.id] = found
+    for s in study_list:
+        if s.id not in out:
+            out[s.id] = enumerate_candidates(
+                content,
+                s.properties,
+                ambient=s.ambient,
+                candidate_limit=candidate_limit,
+                theory=theory,
+                projector=projector,
+            )
+    return out
+
+
 def build_manifest(content, properties, config: dict, *, ambient=(), lean_dir: Path | None = None,
                    digest: str | None = None, theory=None, projector=None) -> dict:
     """Build a complete sparse study manifest on demand from witnesses.json and current content."""

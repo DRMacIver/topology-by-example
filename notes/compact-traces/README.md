@@ -29,6 +29,8 @@ The two examples illustrate different obstructions.
   gives the [finite observation hypothesis](../../content/theorems/cohen-finite-tests.md)
   together with cov(ℳ) > ℵ₁. It supplies the assumptions for the
   [single-selection example at ℵ₁](../../content/theorems/stationary-escape-k-rothberger.md).
+  The [iterated random model](model-a/research.md) supplies the same
+  hypotheses together with non(ℳ) > ℵ₁ and the absence of Luzin sets.
 
 Requiring each compact set to be caught at all sufficiently late rounds
 makes a difference. This [gives groupability](../../content/theorems/eventual-compact-groupable.md)
@@ -52,7 +54,13 @@ shows sharpness for groupability.
 
 The unconditional existence of a compactly coherent k-Menger example
 without groupable ω-subcovers remains unsettled here, as does existence
-from 𝔟 < 𝔡 alone. A construction valid in the presence of the P-ideal
+from 𝔟 < 𝔡 alone. The [scale filter investigation](thinning/research.md)
+gives common lower labels for prescribed approximations, with a sharp
+simultaneous bound. When membership of each coordinate in the label is
+an open condition, requiring all such injective sequences to converge
+would contradict k-Menger, even if the requirement applied only within
+each class of a partition into fewer than 𝔟 pieces.
+A construction valid in the presence of the P-ideal
 dichotomy would have to combine the global failure of groupability with
 a failure of the P-ideal property for compact-finite sets. It would have
 to have a countable subset whose compact traces need at least 𝔟 cofinal

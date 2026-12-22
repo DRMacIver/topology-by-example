@@ -192,6 +192,19 @@ theorem weaklyLocallyCompactSpace : WeaklyLocallyCompactSpace PositiveDispersion
       (CompactDispersionCantor.continuous_height.comp continuous_subtypeVal)).mem_nhds
       (half_lt_self q.property)) fun r hr ↦ le_of_lt hr⟩⟩
 
+/-- Every point has an open neighbourhood whose closure lies in a compact slab, so the space
+is locally relatively compact. -/
+theorem locallyRelativelyCompactSpace :
+    LocallyRelativelyCompactSpace PositiveDispersionCantor := by
+  refine ⟨fun q ↦ ⟨{r : PositiveDispersionCantor | height q.val / 2 < height r.val},
+    isOpen_lt continuous_const
+      (CompactDispersionCantor.continuous_height.comp continuous_subtypeVal),
+    half_lt_self q.property,
+    (isCompactSlab (half_pos q.property)).of_isClosed_subset isClosed_closure
+      (closure_minimal (fun r (hr : height q.val / 2 < height r.val) ↦ le_of_lt hr)
+        (isClosed_le continuous_const
+          (CompactDispersionCantor.continuous_height.comp continuous_subtypeVal)))⟩⟩
+
 /-- The reciprocal of the height is an unbounded continuous function. -/
 theorem notPseudocompactSpace : ¬ PseudocompactSpace PositiveDispersionCantor := by
   rintro ⟨h⟩

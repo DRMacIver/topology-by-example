@@ -579,8 +579,8 @@ def test_notation_text_matches_python():
     """The native plain-text form of the catalogue's notation (``_query.NotationText``) against
     ``render._notation_text``, on the catalogue's strings, mutations of them and random pieces;
     where the reference raises (an empty superscript), the native form hands the text back."""
-    import json
     from pathlib import Path
+    from topology_by_example.open_problems import read_catalogue_json
     from topology_by_example.site import render
 
     native = render._NATIVE_NOTATION_TEXT
@@ -606,7 +606,7 @@ def test_notation_text_matches_python():
                 yield from strings(value)
 
     root = Path(__file__).resolve().parents[1]
-    catalogue = json.loads((root / "notes/open-problems-survey/catalogue.json").read_text(encoding="utf-8"))
+    catalogue = read_catalogue_json(root / "notes/open-problems-survey/catalogue.json")
     real = sorted(set(strings(catalogue)))
     rng = random.Random(0)
     samples: list[str] = [
@@ -805,12 +805,13 @@ def _view_pages_both_drafts(request, tmp_path_factory, _view_pages_contents):
                 out_root, dr, fixture, big, conditional, fix_loaded, big_loaded, cond_loaded
             )
             comparers[dr] = cmp_dirs
-            work.append((dr, lambda cn=cn: cn("big", big, big_loaded)))
+            # Balance work evenly across 4 workers: big native + fixture (~0.45s) vs big jinja + conditional (~0.45s).
+            work.append((dr, lambda cn=cn, co=co: cn("big", big, big_loaded) | co("fixture", fixture, fix_loaded)))
             work.append((
                 dr,
                 lambda bj=bj, co=co: (
                     bj("big", big, big_loaded),
-                    co("fixture", fixture, fix_loaded) | co("conditional", conditional, cond_loaded),
+                    co("conditional", conditional, cond_loaded),
                 )[1],
             ))
         live_by_draft = _fork_view_tasks(work)
@@ -979,7 +980,10 @@ def _assert_cell_markup_matches(site, spaces, properties, theorems):
 
         space_bins = _lpt_bins(spaces, lambda sid: len(site.listed_facts[sid]) + 1)
         prop_bins = _lpt_bins(properties, lambda pid: (1000 if site.c.properties[pid].main else 100))
-        thm_bins = _lpt_bins(theorems, lambda tid: len(site.theorem_uses(tid)["derived"]) + 1)
+        if hasattr(table, "derived_count"):
+            thm_bins = _lpt_bins(theorems, lambda tid: table.derived_count(tid) + 1)
+        else:
+            thm_bins = _lpt_bins(theorems, lambda tid: len(site.theorem_uses(tid)["derived"]) + 1)
         study_bins = _lpt_bins(study_ids, lambda sid: len(site.studies[sid].occurring) + 1)
         # Partition cells by space index across workers so no extra list of 750k pairs is copied.
         space_chunks = [set(space_ids[i::n_workers]) for i in range(n_workers)]
@@ -1018,36 +1022,7 @@ def _assert_reasons_match(site, table, *, only_spaces=None, listed=None, threads
         cell_map = site.cell
         cap_cache = host._reason_cap_cache
         cap_html = host._cap_html
-        if hasattr(site, "_check_reasons_batch"):
-            return site._check_reasons_batch(entries, unique, cell_map, cap_cache, cap_html)
-        # Memoize validated (r_id, ridx) pairs keeping a strong reference to `r` so ids stay unique;
-        # still resolves every single derived cell via `site._reasons_batch` / `site._reason_of`.
-        cap_by_id: dict[int, tuple[object, tuple[str, str]]] = {}
-        ok_pairs: set[tuple[int, int]] = set()
-        reasons_iter = (
-            site._reasons_batch(entries, cell_map)
-            if hasattr(site, "_reasons_batch")
-            else (site._reason_of(cell_map[(sid, pid)]) for sid, pid, _ in entries)
-        )
-        for (sid, pid, ridx), r in zip(entries, reasons_iter):
-            rid = id(r)
-            pair = (rid, ridx)
-            if pair in ok_pairs:
-                hit = cap_by_id.get(rid)
-                if hit is not None and hit[0] is r:
-                    continue
-            hit = cap_by_id.get(rid)
-            if hit is not None and hit[0] is r:
-                want = hit[1]
-            else:
-                s = str(r)
-                want = cap_cache.get(s)
-                if want is None:
-                    want = cap_cache[s] = (s, str(cap_html(r)))
-                cap_by_id[rid] = (r, want)
-            assert unique[ridx] == want, (sid, pid)
-            ok_pairs.add(pair)
-        return len(entries)
+        return site._check_reasons_batch(entries, unique, cell_map, cap_cache, cap_html)
     worded = 0
     for (sid, pid), cell in site.cell.items():
         if sid not in allowed_spaces or pid not in listed:
