@@ -724,7 +724,10 @@ public import TopologyByExample.Spaces.DescendingTree
 public import TopologyByExample.Spaces.FiniteSubsetOrder.Stabilizers
 public import TopologyByExample.Spaces.FiniteSubsetOrder.Upper
 public import TopologyByExample.Cardinals.RigidPoset
+public import TopologyByExample.Spaces.RationalUpperSets
 public import TopologyByExample.Spaces.RigidPoset
+public import TopologyByExample.Theorems.BlockSums
+public import TopologyByExample.Theorems.BlockSumWords
 public import TopologyByExample.Theorems.ClosedExtensionStabilizers
 public import TopologyByExample.Theorems.PairedPlaneCompact
 public import TopologyByExample.Spaces.OrdinalChainStar

@@ -1,0 +1,56 @@
+---
+name: "Ordered sums of the type of $\\mathbf{1}+\\omega^*\\cdot\\omega$"
+family: omega-ordered-sums-of-blocks
+hypothesis: [reduced, infinite, least, no-greatest, no-later-least, not-well-ordered, no-translations]
+order: 9
+witness:
+  A: "([TopologyByExample.OrderBlock.point] : List TopologyByExample.OrderBlock)"
+  N: "([TopologyByExample.OrderBlock.down] : List TopologyByExample.OrderBlock)"
+  B: "([] : List TopologyByExample.OrderBlock)"
+witness_proofs:
+  reduced: "by decide"
+  infinite: "by decide"
+  least: "by decide"
+  no-greatest: "by decide"
+  no-later-least: "by decide"
+  not-well-ordered: "by decide"
+  no-translations: "by decide"
+example: "the ordered sum $\\mathbf{1}+\\omega^*\\cdot\\omega$"
+example_name: "the ordered sum $\\mathbf{1}+\\omega^*\\cdot\\omega$"
+construction: base
+lean:
+  module: TopologyByExample.Theorems.BlockSumWords
+forms:
+  subject: "an ordered sum of the type of $\\mathbf{1}+\\omega^*\\cdot\\omega$"
+---
+## Definition
+
+These are the [ordered sums of blocks](../../families/omega-ordered-sums-of-blocks/index.md) for which
+
+* no block with a greatest element is immediately followed by a block with a least element, and $B$
+  is empty if $N$ is,
+* $N$ is nonempty, or some block is infinite,
+* $A$ or $N$ is nonempty, and the first block has a least element,
+* no last block with a greatest element exists,
+* no block other than the first letter of $A$ has a least element,
+* some block has no least element, and
+* no block is $\mathbb{Z}$.
+
+The example is $\mathbf{1}+\omega^*\cdot\omega$, given by $A=(\mathbf{1})$, $N=(\omega^*)$, with
+$B$ empty.
+
+## Description
+
+The order has a least element, so the space is
+[compact](../../families/omega-ordered-sums-of-blocks/values/compact.md). There is no greatest
+element, so the space has [no generic
+point](../../families/omega-ordered-sums-of-blocks/values/not-has-generic-point.md). Every element
+other than a least one has an immediate predecessor, so the topology is the [Scott
+topology](../../families/omega-ordered-sums-of-blocks/values/scott.md). The order is not a
+well-order, so the space is [not
+Noetherian](../../families/omega-ordered-sums-of-blocks/values/not-noetherian.md).
+
+By the [description of the
+homeomorphisms](../../families/ordered-sums-of-blocks/results/homeomorphisms.md), the identity is
+the only homeomorphism of the example. The space is
+[rigid](../../families/omega-ordered-sums-of-blocks/values/rigid.md).

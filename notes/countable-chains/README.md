@@ -1,7 +1,7 @@
 # Countable hereditarily connected Alexandrov T₀ spaces
 
-Status: the exclusions are proved in Lean and recorded in `content/theorems/` (22 December 2026). The
-realisation half is open work: 10 of the 85 remaining profiles are realised by recorded spaces, 75 are not.
+Status: complete. The exclusions are proved in Lean and recorded in `content/theorems/`, and each of the 85 remaining
+profiles is realised by a recorded space whose values are proved in Lean (22 December 2026).
 
 ## Why this assignment
 
@@ -37,20 +37,23 @@ The Lean is in `CountableChainOrbits`, `CountableChainOrders` and `CountableChai
 automorphisms, only finitely many points of an orbit lie between two of its points. Consequently each orbit is a
 point or a copy of the integers, and the group is abelian.
 
-## What remains: witnesses
+## Witnesses
 
-A classification by hand gives an order for each of the 85 profiles. **It is expected, not verified**: each witness needs its
-own check. The shape of that classification, for infinite orders that are neither well-ordered, reversely
-well-ordered nor homogeneous:
+Earlier spaces realise 10 profiles. The other 75 have one new space each:
 
-- With HF, by endpoints and S: 60 profiles. Without HF: 11.
-- Within each group the profiles differ by the automorphism group: rigid; countable; uncountable abelian;
-  nonabelian; each with finitely or infinitely many orbits, and with or without a point of trivial stabiliser.
-- The remaining 14 are 5 finite, 3 well-ordered, 3 reversely well-ordered and 3 homogeneous (ℤ, ℚ and ℤ·ℚ).
+- 74 are ordered sums `A + N·ω + Z·ℤ + B`, given by four finite words in the blocks `1`, `ω`, `ω*`, `ℤ`. Their
+  homeomorphisms are known explicitly, so each property is a condition on the words that Lean settles by `decide`. They
+  are divided into three families: `finite-ordered-sums-of-blocks` (33 members), `omega-ordered-sums-of-blocks`
+  (16, with `Z` empty) and `ordered-sums-of-blocks` (25, the general family, which has the full proofs). A single family
+  of 74 members would give a page of 21 MB on the site.
+- The other is `rational-upper-sets`. Its profile (homogeneous, without the Scott topology) is not that of any such sum.
 
-Building blocks that should cover them: finite sums of `ℤ`, `ℚ`, `ℤ·ℚ`, `ω`, `ω*` and finite orders, and the products
-`(ℤ+1)·ω`, `1+(ℤ+1)·ℤ+1`, `ω·ℤ`, `(ω+ω*)·ℤ`, `ℤ·ω`. The efficient route is a family of ordered sums with lemmas
-for each property of a sum, not a separate space for each profile.
+A space's id spells its words with `1` = point, `w` = `ω`, `r` = `ω*`, `z` = `ℤ`: `ordered-sum-1-1z-times-integers-1r` is
+`1 + (1+ℤ)·ℤ + 1 + ω*`. The Lean is in `BlockSums` and `BlockSumWords` under `lean/TopologyByExample/Theorems/` and in
+`lean/TopologyByExample/Spaces/RationalUpperSets.lean`.
+
+The uncountable case (17,375 rows) is untouched. `BlockSums` allows any linearly ordered index set, but its description of
+the homeomorphisms says nothing about dense blocks.
 
 ## The 85 profiles
 
@@ -59,89 +62,89 @@ min = `compact`; max = `has-generic-point`; S = `scott`; WO = `noetherian`; RWO 
 | finite | min | max | S | WO | RWO | FPP | HF | H | FO | ST | R | AB | CG | TOR | realised by |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | · | 1 | 1 | 1 | 1 | `one-point-space` |
-| 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | · | 1 | · | 1 | 1 | 1 | 1 | `right-order-reverse-well-ordered` |
-| 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | · | 1 | · | 1 | 1 | 1 | 1 | `one-point-open-extension`, `sierpinski-space` |
 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | · | 1 | · | 1 | 1 | 1 | 1 | `four-point-chain` |
+| 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | · | 1 | · | 1 | 1 | 1 | 1 | `one-point-open-extension`, `sierpinski-space` |
+| 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | · | 1 | · | 1 | 1 | 1 | 1 | `right-order-reverse-well-ordered` |
 | 1 | 1 | · | 1 | 1 | 1 | · | · | 1 | 1 | 1 | 1 | 1 | 1 | 1 | `empty-space` |
-| · | 1 | 1 | 1 | · | 1 | 1 | 1 | · | · | · | 1 | 1 | 1 | · | `left-ray-omega-plus-one`, `open-extension(right-order-reverse-naturals)` |
-| · | 1 | 1 | 1 | · | · | · | 1 | · | · | 1 | · | 1 | 1 | · |  |
-| · | 1 | 1 | 1 | · | · | · | 1 | · | · | 1 | · | 1 | · | · |  |
-| · | 1 | 1 | 1 | · | · | · | 1 | · | · | 1 | · | · | · | · |  |
-| · | 1 | 1 | 1 | · | · | · | 1 | · | · | · | 1 | 1 | 1 | · |  |
-| · | 1 | 1 | 1 | · | · | · | 1 | · | · | · | · | 1 | 1 | · |  |
+| · | 1 | 1 | 1 | · | 1 | 1 | 1 | · | · | · | 1 | 1 | 1 | · | `left-ray-omega-plus-one` |
+| · | 1 | 1 | 1 | · | · | · | 1 | · | · | 1 | · | 1 | 1 | · | `ordered-sum-1zzr` |
+| · | 1 | 1 | 1 | · | · | · | 1 | · | · | 1 | · | 1 | · | · | `ordered-sum-1-z-times-omega-r` |
+| · | 1 | 1 | 1 | · | · | · | 1 | · | · | 1 | · | · | · | · | `ordered-sum-1-z-times-integers-r` |
+| · | 1 | 1 | 1 | · | · | · | 1 | · | · | · | 1 | 1 | 1 | · | `ordered-sum-wr` |
+| · | 1 | 1 | 1 | · | · | · | 1 | · | · | · | · | 1 | 1 | · | `ordered-sum-1zr` |
 | · | 1 | 1 | · | 1 | · | 1 | 1 | · | · | · | 1 | 1 | 1 | · | `nat-upper-closed-extension` |
-| · | 1 | 1 | · | · | · | 1 | 1 | · | 1 | 1 | · | 1 | 1 | · |  |
-| · | 1 | 1 | · | · | · | 1 | 1 | · | 1 | 1 | · | · | · | · |  |
-| · | 1 | 1 | · | · | · | 1 | 1 | · | 1 | · | · | 1 | 1 | · |  |
-| · | 1 | 1 | · | · | · | 1 | 1 | · | · | 1 | · | 1 | 1 | · |  |
-| · | 1 | 1 | · | · | · | 1 | 1 | · | · | 1 | · | 1 | · | · |  |
-| · | 1 | 1 | · | · | · | 1 | 1 | · | · | 1 | · | · | · | · |  |
-| · | 1 | 1 | · | · | · | 1 | 1 | · | · | · | 1 | 1 | 1 | · |  |
-| · | 1 | 1 | · | · | · | 1 | 1 | · | · | · | · | 1 | 1 | · |  |
-| · | 1 | 1 | · | · | · | · | 1 | · | 1 | 1 | · | 1 | 1 | · |  |
-| · | 1 | 1 | · | · | · | · | 1 | · | 1 | 1 | · | · | · | · |  |
-| · | 1 | 1 | · | · | · | · | 1 | · | · | 1 | · | 1 | 1 | · |  |
-| · | 1 | 1 | · | · | · | · | 1 | · | · | 1 | · | 1 | · | · |  |
-| · | 1 | 1 | · | · | · | · | 1 | · | · | 1 | · | · | · | · |  |
-| · | 1 | 1 | · | · | · | · | 1 | · | · | · | 1 | 1 | 1 | · |  |
-| · | 1 | 1 | · | · | · | · | 1 | · | · | · | · | 1 | 1 | · |  |
+| · | 1 | 1 | · | · | · | 1 | 1 | · | 1 | 1 | · | 1 | 1 | · | `ordered-sum-1z1z1` |
+| · | 1 | 1 | · | · | · | 1 | 1 | · | 1 | 1 | · | · | · | · | `ordered-sum-1-1z-times-integers-1` |
+| · | 1 | 1 | · | · | · | 1 | 1 | · | 1 | · | · | 1 | 1 | · | `ordered-sum-1z1` |
+| · | 1 | 1 | · | · | · | 1 | 1 | · | · | 1 | · | 1 | 1 | · | `ordered-sum-1z1zw1` |
+| · | 1 | 1 | · | · | · | 1 | 1 | · | · | 1 | · | 1 | · | · | `ordered-sum-1z-times-omega-1` |
+| · | 1 | 1 | · | · | · | 1 | 1 | · | · | 1 | · | · | · | · | `ordered-sum-1-1z-times-integers-1r` |
+| · | 1 | 1 | · | · | · | 1 | 1 | · | · | · | 1 | 1 | 1 | · | `ordered-sum-w1r` |
+| · | 1 | 1 | · | · | · | 1 | 1 | · | · | · | · | 1 | 1 | · | `ordered-sum-1rz1` |
+| · | 1 | 1 | · | · | · | · | 1 | · | 1 | 1 | · | 1 | 1 | · | `ordered-sum-1zz1` |
+| · | 1 | 1 | · | · | · | · | 1 | · | 1 | 1 | · | · | · | · | `ordered-sum-1-z-times-integers-1` |
+| · | 1 | 1 | · | · | · | · | 1 | · | · | 1 | · | 1 | 1 | · | `ordered-sum-wzz1` |
+| · | 1 | 1 | · | · | · | · | 1 | · | · | 1 | · | 1 | · | · | `ordered-sum-wz-times-omega-1` |
+| · | 1 | 1 | · | · | · | · | 1 | · | · | 1 | · | · | · | · | `ordered-sum-w-z-times-integers-1` |
+| · | 1 | 1 | · | · | · | · | 1 | · | · | · | 1 | 1 | 1 | · | `ordered-sum-wwr` |
+| · | 1 | 1 | · | · | · | · | 1 | · | · | · | · | 1 | 1 | · | `ordered-sum-wz1` |
 | · | 1 | · | 1 | 1 | · | · | 1 | · | · | · | 1 | 1 | 1 | 1 | `nat-upper-alexandrov`, `right-order-naturals` |
-| · | 1 | · | 1 | · | · | · | 1 | · | 1 | 1 | · | 1 | 1 | · |  |
-| · | 1 | · | 1 | · | · | · | 1 | · | 1 | 1 | · | · | · | · |  |
-| · | 1 | · | 1 | · | · | · | 1 | · | 1 | · | · | 1 | 1 | · |  |
-| · | 1 | · | 1 | · | · | · | 1 | · | · | 1 | · | 1 | 1 | · |  |
-| · | 1 | · | 1 | · | · | · | 1 | · | · | 1 | · | 1 | · | · |  |
-| · | 1 | · | 1 | · | · | · | 1 | · | · | 1 | · | · | · | · |  |
-| · | 1 | · | 1 | · | · | · | 1 | · | · | · | 1 | 1 | 1 | · |  |
-| · | 1 | · | 1 | · | · | · | 1 | · | · | · | · | 1 | 1 | · |  |
-| · | 1 | · | · | 1 | · | · | 1 | · | · | · | 1 | 1 | 1 | · |  |
-| · | 1 | · | · | · | · | · | 1 | · | 1 | 1 | · | 1 | 1 | · |  |
-| · | 1 | · | · | · | · | · | 1 | · | 1 | 1 | · | · | · | · |  |
-| · | 1 | · | · | · | · | · | 1 | · | · | 1 | · | 1 | 1 | · |  |
-| · | 1 | · | · | · | · | · | 1 | · | · | 1 | · | 1 | · | · |  |
-| · | 1 | · | · | · | · | · | 1 | · | · | 1 | · | · | · | · |  |
-| · | 1 | · | · | · | · | · | 1 | · | · | · | 1 | 1 | 1 | · |  |
-| · | 1 | · | · | · | · | · | 1 | · | · | · | · | 1 | 1 | · |  |
+| · | 1 | · | 1 | · | · | · | 1 | · | 1 | 1 | · | 1 | 1 | · | `ordered-sum-1zz` |
+| · | 1 | · | 1 | · | · | · | 1 | · | 1 | 1 | · | · | · | · | `ordered-sum-1-z-times-integers` |
+| · | 1 | · | 1 | · | · | · | 1 | · | 1 | · | · | 1 | 1 | · | `ordered-sum-1z` |
+| · | 1 | · | 1 | · | · | · | 1 | · | · | 1 | · | 1 | 1 | · | `ordered-sum-wzz` |
+| · | 1 | · | 1 | · | · | · | 1 | · | · | 1 | · | 1 | · | · | `ordered-sum-1-z-times-omega` |
+| · | 1 | · | 1 | · | · | · | 1 | · | · | 1 | · | · | · | · | `ordered-sum-w-z-times-integers` |
+| · | 1 | · | 1 | · | · | · | 1 | · | · | · | 1 | 1 | 1 | · | `ordered-sum-1-r-times-omega` |
+| · | 1 | · | 1 | · | · | · | 1 | · | · | · | · | 1 | 1 | · | `ordered-sum-wz` |
+| · | 1 | · | · | 1 | · | · | 1 | · | · | · | 1 | 1 | 1 | · | `ordered-sum-ww` |
+| · | 1 | · | · | · | · | · | 1 | · | 1 | 1 | · | 1 | 1 | · | `ordered-sum-1z1z` |
+| · | 1 | · | · | · | · | · | 1 | · | 1 | 1 | · | · | · | · | `ordered-sum-1-1z-times-integers` |
+| · | 1 | · | · | · | · | · | 1 | · | · | 1 | · | 1 | 1 | · | `ordered-sum-1zwz` |
+| · | 1 | · | · | · | · | · | 1 | · | · | 1 | · | 1 | · | · | `ordered-sum-1z-times-omega` |
+| · | 1 | · | · | · | · | · | 1 | · | · | 1 | · | · | · | · | `ordered-sum-w-times-omega-z-times-integers` |
+| · | 1 | · | · | · | · | · | 1 | · | · | · | 1 | 1 | 1 | · | `ordered-sum-1-r-times-omega-w` |
+| · | 1 | · | · | · | · | · | 1 | · | · | · | · | 1 | 1 | · | `ordered-sum-1zw` |
 | · | · | 1 | 1 | · | 1 | · | 1 | · | · | · | 1 | 1 | 1 | 1 | `right-order-reverse-naturals` |
-| · | · | 1 | 1 | · | 1 | · | 1 | · | · | · | 1 | 1 | 1 | · |  |
-| · | · | 1 | 1 | · | · | · | 1 | · | · | 1 | · | 1 | 1 | · |  |
-| · | · | 1 | 1 | · | · | · | 1 | · | · | 1 | · | 1 | · | · |  |
-| · | · | 1 | 1 | · | · | · | 1 | · | · | 1 | · | · | · | · |  |
-| · | · | 1 | 1 | · | · | · | 1 | · | · | · | 1 | 1 | 1 | · |  |
-| · | · | 1 | 1 | · | · | · | 1 | · | · | · | · | 1 | 1 | · |  |
-| · | · | 1 | · | · | · | · | 1 | · | 1 | 1 | · | 1 | 1 | · |  |
-| · | · | 1 | · | · | · | · | 1 | · | 1 | 1 | · | · | · | · |  |
-| · | · | 1 | · | · | · | · | 1 | · | 1 | · | · | 1 | 1 | · |  |
-| · | · | 1 | · | · | · | · | 1 | · | · | 1 | · | 1 | 1 | · |  |
-| · | · | 1 | · | · | · | · | 1 | · | · | 1 | · | 1 | · | · |  |
-| · | · | 1 | · | · | · | · | 1 | · | · | 1 | · | · | · | · |  |
-| · | · | 1 | · | · | · | · | 1 | · | · | · | 1 | 1 | 1 | · |  |
-| · | · | 1 | · | · | · | · | 1 | · | · | · | · | 1 | 1 | · |  |
-| · | · | · | 1 | · | · | · | 1 | · | · | 1 | · | 1 | 1 | · |  |
-| · | · | · | 1 | · | · | · | 1 | · | · | 1 | · | 1 | · | · |  |
-| · | · | · | 1 | · | · | · | 1 | · | · | 1 | · | · | · | · |  |
-| · | · | · | 1 | · | · | · | 1 | · | · | · | 1 | 1 | 1 | · |  |
-| · | · | · | 1 | · | · | · | 1 | · | · | · | · | 1 | 1 | · |  |
-| · | · | · | 1 | · | · | · | · | 1 | 1 | 1 | · | · | · | · |  |
+| · | · | 1 | 1 | · | 1 | · | 1 | · | · | · | 1 | 1 | 1 | · | `ordered-sum-rr` |
+| · | · | 1 | 1 | · | · | · | 1 | · | · | 1 | · | 1 | 1 | · | `ordered-sum-zzr` |
+| · | · | 1 | 1 | · | · | · | 1 | · | · | 1 | · | 1 | · | · | `ordered-sum-z-times-omega-r` |
+| · | · | 1 | 1 | · | · | · | 1 | · | · | 1 | · | · | · | · | `ordered-sum-z-times-integers-r` |
+| · | · | 1 | 1 | · | · | · | 1 | · | · | · | 1 | 1 | 1 | · | `ordered-sum-r-times-omega-r` |
+| · | · | 1 | 1 | · | · | · | 1 | · | · | · | · | 1 | 1 | · | `ordered-sum-zr` |
+| · | · | 1 | · | · | · | · | 1 | · | 1 | 1 | · | 1 | 1 | · | `ordered-sum-zz1` |
+| · | · | 1 | · | · | · | · | 1 | · | 1 | 1 | · | · | · | · | `ordered-sum-z-times-integers-1` |
+| · | · | 1 | · | · | · | · | 1 | · | 1 | · | · | 1 | 1 | · | `ordered-sum-z1` |
+| · | · | 1 | · | · | · | · | 1 | · | · | 1 | · | 1 | 1 | · | `ordered-sum-rzz1` |
+| · | · | 1 | · | · | · | · | 1 | · | · | 1 | · | 1 | · | · | `ordered-sum-z-times-omega-1` |
+| · | · | 1 | · | · | · | · | 1 | · | · | 1 | · | · | · | · | `ordered-sum-z-times-integers-1r` |
+| · | · | 1 | · | · | · | · | 1 | · | · | · | 1 | 1 | 1 | · | `ordered-sum-r-times-omega-1` |
+| · | · | 1 | · | · | · | · | 1 | · | · | · | · | 1 | 1 | · | `ordered-sum-rz1` |
+| · | · | · | 1 | · | · | · | 1 | · | · | 1 | · | 1 | 1 | · | `ordered-sum-rzz` |
+| · | · | · | 1 | · | · | · | 1 | · | · | 1 | · | 1 | · | · | `ordered-sum-rz-times-omega` |
+| · | · | · | 1 | · | · | · | 1 | · | · | 1 | · | · | · | · | `ordered-sum-r-z-times-integers` |
+| · | · | · | 1 | · | · | · | 1 | · | · | · | 1 | 1 | 1 | · | `ordered-sum-r-times-omega` |
+| · | · | · | 1 | · | · | · | 1 | · | · | · | · | 1 | 1 | · | `ordered-sum-rz` |
+| · | · | · | 1 | · | · | · | · | 1 | 1 | 1 | · | · | · | · | `ordered-sum-z-times-integers` |
 | · | · | · | 1 | · | · | · | · | 1 | 1 | · | · | 1 | 1 | · | `right-order-integers` |
-| · | · | · | 1 | · | · | · | · | · | 1 | 1 | · | 1 | 1 | · |  |
-| · | · | · | 1 | · | · | · | · | · | 1 | 1 | · | · | · | · |  |
-| · | · | · | 1 | · | · | · | · | · | · | 1 | · | 1 | 1 | · |  |
-| · | · | · | 1 | · | · | · | · | · | · | 1 | · | 1 | · | · |  |
-| · | · | · | 1 | · | · | · | · | · | · | 1 | · | · | · | · |  |
-| · | · | · | 1 | · | · | · | · | · | · | · | · | 1 | 1 | · |  |
-| · | · | · | · | · | · | · | 1 | · | 1 | 1 | · | 1 | 1 | · |  |
-| · | · | · | · | · | · | · | 1 | · | 1 | 1 | · | · | · | · |  |
-| · | · | · | · | · | · | · | 1 | · | · | 1 | · | 1 | 1 | · |  |
-| · | · | · | · | · | · | · | 1 | · | · | 1 | · | 1 | · | · |  |
-| · | · | · | · | · | · | · | 1 | · | · | 1 | · | · | · | · |  |
-| · | · | · | · | · | · | · | 1 | · | · | · | 1 | 1 | 1 | · |  |
-| · | · | · | · | · | · | · | 1 | · | · | · | · | 1 | 1 | · |  |
-| · | · | · | · | · | · | · | · | 1 | 1 | 1 | · | · | · | · |  |
-| · | · | · | · | · | · | · | · | · | 1 | 1 | · | · | · | · |  |
-| · | · | · | · | · | · | · | · | · | · | 1 | · | 1 | 1 | · |  |
-| · | · | · | · | · | · | · | · | · | · | 1 | · | 1 | · | · |  |
-| · | · | · | · | · | · | · | · | · | · | 1 | · | · | · | · |  |
-| · | · | · | · | · | · | · | · | · | · | · | · | 1 | 1 | · |  |
+| · | · | · | 1 | · | · | · | · | · | 1 | 1 | · | 1 | 1 | · | `ordered-sum-zz` |
+| · | · | · | 1 | · | · | · | · | · | 1 | 1 | · | · | · | · | `ordered-sum-z-times-integers-z` |
+| · | · | · | 1 | · | · | · | · | · | · | 1 | · | 1 | 1 | · | `ordered-sum-r-times-integers-z` |
+| · | · | · | 1 | · | · | · | · | · | · | 1 | · | 1 | · | · | `ordered-sum-z-times-omega` |
+| · | · | · | 1 | · | · | · | · | · | · | 1 | · | · | · | · | `ordered-sum-rz-times-integers` |
+| · | · | · | 1 | · | · | · | · | · | · | · | · | 1 | 1 | · | `ordered-sum-r-times-integers` |
+| · | · | · | · | · | · | · | 1 | · | 1 | 1 | · | 1 | 1 | · | `ordered-sum-z1z` |
+| · | · | · | · | · | · | · | 1 | · | 1 | 1 | · | · | · | · | `ordered-sum-z-times-integers-1z` |
+| · | · | · | · | · | · | · | 1 | · | · | 1 | · | 1 | 1 | · | `ordered-sum-zwz` |
+| · | · | · | · | · | · | · | 1 | · | · | 1 | · | 1 | · | · | `ordered-sum-z-times-omega-w` |
+| · | · | · | · | · | · | · | 1 | · | · | 1 | · | · | · | · | `ordered-sum-z-times-integers-w` |
+| · | · | · | · | · | · | · | 1 | · | · | · | 1 | 1 | 1 | · | `ordered-sum-r-times-omega-w` |
+| · | · | · | · | · | · | · | 1 | · | · | · | · | 1 | 1 | · | `ordered-sum-zw` |
+| · | · | · | · | · | · | · | · | 1 | 1 | 1 | · | · | · | · | `rational-upper-sets` |
+| · | · | · | · | · | · | · | · | · | 1 | 1 | · | · | · | · | `ordered-sum-1z-times-integers` |
+| · | · | · | · | · | · | · | · | · | · | 1 | · | 1 | 1 | · | `ordered-sum-w-times-integers-z` |
+| · | · | · | · | · | · | · | · | · | · | 1 | · | 1 | · | · | `ordered-sum-z-times-omega-w-times-integers` |
+| · | · | · | · | · | · | · | · | · | · | 1 | · | · | · | · | `ordered-sum-wz-times-integers` |
+| · | · | · | · | · | · | · | · | · | · | · | · | 1 | 1 | · | `ordered-sum-w-times-integers` |
 
 This note was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

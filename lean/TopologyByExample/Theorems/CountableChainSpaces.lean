@@ -200,23 +200,27 @@ section
 variable [LinearOrder X] (hX : ∀ s : Set X, IsOpen s ↔ IsUpperSet s)
 include hX
 
-private theorem specializes_iff {x y : X} : x ⤳ y ↔ y ≤ x := by
+/-- Specialisation is the reverse order. -/
+theorem specializes_iff {x y : X} : x ⤳ y ↔ y ≤ x := by
   rw [specializes_iff_forall_open]
   refine ⟨fun h ↦ h (Ici y) ((hX _).2 (IsUpperSet.Ici y)) self_mem_Ici, fun h U hU hy ↦ ?_⟩
   exact (hX U).1 hU h hy
 
-private theorem continuous_iff {f : X → X} : Continuous f ↔ Monotone f := by
+/-- Continuous self-maps are the monotone maps. -/
+theorem continuous_iff {f : X → X} : Continuous f ↔ Monotone f := by
   refine ⟨fun h x y hxy ↦ ?_, fun h ↦ ⟨fun U hU ↦ ?_⟩⟩
   · exact (specializes_iff hX).1 (((specializes_iff hX).2 hxy).map h)
   · rw [hX] at hU ⊢
     exact fun x y hxy hx ↦ hU (h hxy) hx
 
-private theorem exists_homeo (g : X ≃o X) : ∃ h : X ≃ₜ X, ∀ x, h x = g x :=
+/-- An order automorphism is a homeomorphism. -/
+theorem exists_homeo (g : X ≃o X) : ∃ h : X ≃ₜ X, ∀ x, h x = g x :=
   ⟨{ g.toEquiv with
       continuous_toFun := (continuous_iff hX).2 g.monotone
       continuous_invFun := (continuous_iff hX).2 g.symm.monotone }, fun _ ↦ rfl⟩
 
-private theorem exists_iso (h : X ≃ₜ X) : ∃ g : X ≃o X, ∀ x, g x = h x :=
+/-- A homeomorphism is an order automorphism. -/
+theorem exists_iso (h : X ≃ₜ X) : ∃ g : X ≃o X, ∀ x, g x = h x :=
   ⟨{ h.toEquiv with
       map_rel_iff' := fun {a b} ↦ by
         refine ⟨fun hab ↦ ?_, fun hab ↦ (continuous_iff hX).1 h.continuous hab⟩
@@ -246,7 +250,8 @@ private theorem exists_free (h : ¬HomeomorphismFixedPointProperty X) :
   obtain ⟨x, hx⟩ := h' g
   exact ⟨x, by rw [← hg, hx]⟩
 
-private theorem not_fixedPoint {g : X ≃o X} (hg : ∀ x, g x ≠ x) :
+/-- An automorphism without fixed points refutes the homeomorphism fixed-point property. -/
+theorem not_fixedPoint {g : X ≃o X} (hg : ∀ x, g x ≠ x) :
     ¬HomeomorphismFixedPointProperty X := fun h ↦ by
   obtain ⟨k, hk⟩ := exists_homeo hX g
   obtain ⟨x, hx⟩ := h.out k
@@ -261,15 +266,18 @@ private theorem exists_trivial (h : ¬∀ x : X, ∃ e : X ≃ₜ X, e x = x ∧
   rw [← hk, hz k (by rw [hk, hg])]
   rfl
 
-private theorem hasGenericPoint_iff : HasGenericPoint X ↔ ∃ m : X, IsTop m :=
+/-- A generic point is a greatest element. -/
+theorem hasGenericPoint_iff : HasGenericPoint X ↔ ∃ m : X, IsTop m :=
   ⟨fun ⟨p, hp⟩ ↦ ⟨p, fun x ↦ (specializes_iff hX).1 (hp x)⟩,
     fun ⟨p, hp⟩ ↦ ⟨p, fun x ↦ (specializes_iff hX).2 (hp x)⟩⟩
 
-private theorem compactSpace_of_isBot {m : X} (hm : IsBot m) : CompactSpace X :=
+/-- A least element makes the space compact. -/
+theorem compactSpace_of_isBot {m : X} (hm : IsBot m) : CompactSpace X :=
   have : HasFocalPoint X := ⟨m, fun x ↦ (specializes_iff hX).2 (hm x)⟩
   HasFocalPoint.compact
 
-private theorem exists_isBot [Nonempty X] [CompactSpace X] : ∃ m : X, IsBot m := by
+/-- A nonempty compact linear order has a least element. -/
+theorem exists_isBot [Nonempty X] [CompactSpace X] : ∃ m : X, IsBot m := by
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover (fun x : X ↦ Ici x)
     (fun x ↦ (hX _).2 (IsUpperSet.Ici x)) fun x _ ↦ mem_iUnion.2 ⟨x, self_mem_Ici⟩
   have ht' : t.Nonempty := by
@@ -338,32 +346,85 @@ private theorem toronto_of_iso (h : ∀ s : Set X, s.Infinite → Nonempty (X �
       continuous_invFun := ⟨fun U hU ↦ (hs _).2 fun x y hxy hx ↦
         (hX U).1 hU (g.symm.monotone hxy) hx⟩ }⟩
 
-private theorem quasiSober_of_fixedPoint [FixedPointProperty X] [ScottTopologySpace X] :
-    QuasiSober X := by
-  classical
+/-- The open sets of a linear order with the upper-set topology form a chain, so every subset is
+connected. -/
+theorem hereditarilyConnected : HereditarilyConnectedSpace X := by
+  refine ⟨fun s U V hU hV hs ⟨x, hx, hxU⟩ ⟨y, hy, hyV⟩ ↦ ?_⟩
+  rcases ((hX U).1 hU).total ((hX V).1 hV) with h | h
+  · exact ⟨x, hx, hxU, h hxU⟩
+  · exact ⟨y, hy, h hyV, hyV⟩
+
+/-- A linear order with the upper-set topology is `T₀`. -/
+theorem t0Space : T0Space X :=
+  ⟨fun _ _ h ↦ le_antisymm ((specializes_iff hX).1 h.specializes')
+    ((specializes_iff hX).1 h.specializes)⟩
+
+/-- A linear order with the upper-set topology is an Alexandrov space. -/
+theorem alexandrovDiscrete : AlexandrovDiscrete X :=
+  ⟨fun _ hS ↦ (hX _).2 (isUpperSet_sInter fun s hs ↦ (hX s).1 (hS s hs))⟩
+
+/-- A set with a least element is compact. -/
+theorem isCompact_of_isLeast {s : Set X} {m : X} (hm : IsLeast s m) : IsCompact s := by
+  refine isCompact_of_finite_subcover fun {ι} U hU hs ↦ ?_
+  obtain ⟨i, hi⟩ := mem_iUnion.1 (hs hm.1)
+  refine ⟨{i}, fun x hx ↦ ?_⟩
+  simpa using (hX _).1 (hU i) (hm.2 hx) hi
+
+/-- A well-ordered set with the upper-set topology is Noetherian. -/
+theorem noetherianSpace [WellFoundedLT X] : TopologicalSpace.NoetherianSpace X := by
+  refine (TopologicalSpace.noetherianSpace_iff_opens X).2 fun s ↦ ?_
+  rcases (s : Set X).eq_empty_or_nonempty with h | h
+  · rw [h]
+    exact isCompact_empty
+  · refine isCompact_of_isLeast hX (m := wellFounded_lt.min _ h) ⟨wellFounded_lt.min_mem _ h, ?_⟩
+    exact fun x hx ↦ not_lt.1 (wellFounded_lt.not_lt_min _ hx)
+
+/-- A linear order whose upper-set topology is Noetherian is well-ordered. -/
+theorem wellFoundedLT (h : TopologicalSpace.NoetherianSpace X) : WellFoundedLT X := by
+  refine ⟨(RelEmbedding.wellFounded_iff_isEmpty.2 ⟨fun f ↦ ?_⟩).apply⟩
+  have hf : ∀ n, f (n + 1) < f n := fun n ↦ f.map_rel_iff.2 (Nat.lt_succ_self n)
+  have hanti : StrictAnti f := strictAnti_nat_of_succ_lt hf
+  obtain ⟨n, hn⟩ := ((TopologicalSpace.noetherianSpace_iff_opens X).1 h
+    ⟨⋃ n, Ici (f n), isOpen_iUnion fun n ↦ (hX _).2 (IsUpperSet.Ici _)⟩).elim_directed_cover
+      (fun n ↦ Ici (f n)) (fun n ↦ (hX _).2 (IsUpperSet.Ici _)) (fun _ hx ↦ hx)
+      (directed_of_isDirected_le fun m n hmn ↦ Ici_subset_Ici.2 (hanti.antitone hmn))
+  exact (hf n).not_ge (hn (mem_iUnion.2 ⟨n + 1, self_mem_Ici⟩))
+
+/-- If every nonempty subset has a greatest element, the upper-set topology is quasi-sober. -/
+theorem quasiSober_of_wellFoundedGT [WellFoundedGT X] : QuasiSober X := by
   refine ⟨fun {C} hC hCc ↦ ?_⟩
-  have low : IsLowerSet C := by
-    have := (hX _).1 hCc.isOpen_compl
-    simpa using this.compl
-  by_cases hmax : ∃ m ∈ C, ∀ x ∈ C, x ≤ m
-  · obtain ⟨m, hm, hmx⟩ := hmax
-    refine ⟨m, Subset.antisymm (closure_minimal (singleton_subset_iff.2 hm) hCc) fun x hx ↦ ?_⟩
-    exact ((specializes_iff hX).2 (hmx x hx)).mem_closure
-  exfalso
-  push Not at hmax
-  have hmin : ∀ x ∉ C, ∃ y ∉ C, y < x := by
-    by_contra! h
-    obtain ⟨x, hx, hxm⟩ := h
-    obtain ⟨c, hc⟩ := hC.nonempty
-    have lt (d : X) (hd : d ∈ C) : d < x := by
-      by_contra! h
-      exact hx (low h hd)
-    obtain ⟨p, hp⟩ := exists_covBy hX (not_isMin_iff.2 ⟨c, lt c hc⟩)
-    have hpC : p ∈ C := by
-      by_contra h
-      exact (hxm p h).not_gt hp.lt
-    obtain ⟨d, hd, hpd⟩ := hmax p hpC
-    exact (hp.le_of_lt (lt d hd)).not_gt hpd
+  refine ⟨wellFounded_gt.min C hC.nonempty, Subset.antisymm (closure_minimal
+    (singleton_subset_iff.2 (wellFounded_gt.min_mem _ _)) hCc) fun x hx ↦ ?_⟩
+  exact ((specializes_iff hX).2 (not_lt.1 (wellFounded_gt.not_lt_min _ hx))).mem_closure
+
+/-- If the upper-set topology of a linear order is quasi-sober, every nonempty subset has a
+greatest element. -/
+theorem wellFoundedGT (h : QuasiSober X) : WellFoundedGT X := by
+  refine ⟨(RelEmbedding.wellFounded_iff_isEmpty.2 ⟨fun f ↦ ?_⟩).apply⟩
+  have hf : ∀ n, f n < f (n + 1) := fun n ↦ f.map_rel_iff.2 (Nat.lt_succ_self n)
+  let C : Set X := {x | ∃ n, x ≤ f n}
+  have hC : IsClosed C := by
+    refine ⟨(hX _).2 fun x y hxy hx ⟨n, hn⟩ ↦ hx ⟨n, hxy.trans hn⟩⟩
+  have hi : IsIrreducible C := by
+    refine ⟨⟨f 0, 0, le_rfl⟩, fun U V hU hV ⟨x, hx, hxU⟩ ⟨y, hy, hyV⟩ ↦ ?_⟩
+    rcases le_total x y with h | h
+    · exact ⟨y, hy, (hX U).1 hU h hxU, hyV⟩
+    · exact ⟨x, hx, hxU, (hX V).1 hV h hyV⟩
+  obtain ⟨m, hm⟩ := h.sober hi hC
+  obtain ⟨n, hn⟩ : m ∈ C := hm.mem
+  have : f (n + 1) ∈ closure {m} := by
+    rw [hm.def]
+    exact ⟨n + 1, le_rfl⟩
+  have := (specializes_iff hX).1 (specializes_iff_mem_closure.2 this)
+  exact ((hf n).trans_le this).not_ge hn
+
+/-- A gap in a linear order, an initial segment without a greatest element whose
+complement has no least element, gives a monotone self-map without fixed points. -/
+theorem not_fixedPointProperty_of_gap {C : Set X} (low : IsLowerSet C)
+    (hmax : ∀ x ∈ C, ∃ y ∈ C, x < y) (hmin : ∀ x ∉ C, ∃ y ∉ C, y < x) :
+    ¬FixedPointProperty X := by
+  classical
+  intro _
   have : NoMaxOrder C := ⟨fun x ↦ by
     obtain ⟨y, hy, hxy⟩ := hmax x x.property
     exact ⟨⟨y, hy⟩, hxy⟩⟩
@@ -394,6 +455,34 @@ private theorem quasiSober_of_fixedPoint [FixedPointProperty X] [ScottTopologySp
     exact (hxf ⟨x, h⟩).ne (Subtype.ext hx.symm)
   · rw [F₂ x h] at hx
     exact (hxg (OrderDual.toDual ⟨x, h⟩)).ne (congrArg OrderDual.toDual (Subtype.ext hx.symm))
+
+private theorem quasiSober_of_fixedPoint [FixedPointProperty X] [ScottTopologySpace X] :
+    QuasiSober X := by
+  classical
+  refine ⟨fun {C} hC hCc ↦ ?_⟩
+  have low : IsLowerSet C := by
+    have := (hX _).1 hCc.isOpen_compl
+    simpa using this.compl
+  by_cases hmax : ∃ m ∈ C, ∀ x ∈ C, x ≤ m
+  · obtain ⟨m, hm, hmx⟩ := hmax
+    refine ⟨m, Subset.antisymm (closure_minimal (singleton_subset_iff.2 hm) hCc) fun x hx ↦ ?_⟩
+    exact ((specializes_iff hX).2 (hmx x hx)).mem_closure
+  exfalso
+  push Not at hmax
+  have hmin : ∀ x ∉ C, ∃ y ∉ C, y < x := by
+    by_contra! h
+    obtain ⟨x, hx, hxm⟩ := h
+    obtain ⟨c, hc⟩ := hC.nonempty
+    have lt (d : X) (hd : d ∈ C) : d < x := by
+      by_contra! h
+      exact hx (low h hd)
+    obtain ⟨p, hp⟩ := exists_covBy hX (not_isMin_iff.2 ⟨c, lt c hc⟩)
+    have hpC : p ∈ C := by
+      by_contra h
+      exact (hxm p h).not_gt hp.lt
+    obtain ⟨d, hd, hpd⟩ := hmax p hpC
+    exact (hp.le_of_lt (lt d hd)).not_gt hpd
+  exact not_fixedPointProperty_of_gap hX low hmax hmin inferInstance
 
 end
 
