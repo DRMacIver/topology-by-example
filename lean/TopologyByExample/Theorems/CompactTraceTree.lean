@@ -25,7 +25,7 @@ open Set Filter Topology TallIdeal
 namespace TopologyByExample.CoverGames.Ideals
 
 /-- Cofinality by inclusion, with the bounds required to belong to the given family. -/
-def CountablyGenerated (I : Set (Set ℕ)) : Prop :=
+@[expose] def CountablyGenerated (I : Set (Set ℕ)) : Prop :=
   ∃ A : ℕ → Set ℕ, (∀ n, A n ∈ I) ∧ ∀ s ∈ I, ∃ n, s ⊆ A n
 
 variable {I : Set (Set ℕ)} (p : Param I)
