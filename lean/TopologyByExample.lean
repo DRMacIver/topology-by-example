@@ -240,6 +240,13 @@ public import TopologyByExample.Forcing.CoherentTree.Twist
 public import TopologyByExample.Forcing.Constructible.Axioms
 public import TopologyByExample.Forcing.Constructible.Condensation
 public import TopologyByExample.Forcing.Constructible.DiamondStat
+public import TopologyByExample.Forcing.CreatureModel.Covering
+public import TopologyByExample.Forcing.CreatureModel.Interface
+public import TopologyByExample.Forcing.CreatureModel.Iteration
+public import TopologyByExample.Forcing.CreatureModel.LocalTests
+public import TopologyByExample.Forcing.CreatureModel.MillerSouslin
+public import TopologyByExample.Forcing.CreatureModel.Model
+public import TopologyByExample.Forcing.CreatureModel.QSet
 public import TopologyByExample.Forcing.CreatureQSet.Avoiding
 public import TopologyByExample.Forcing.CreatureQSet.AvoidingFamily
 public import TopologyByExample.Forcing.CreatureQSet.BoundName
