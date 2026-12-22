@@ -4182,10 +4182,7 @@ pub fn count_finite_sums(
     adaptive: bool,
 ) -> PyResult<Vec<Option<u64>>> {
     py.detach(|| {
-        cases
-            .iter()
-            .map(|(rows, mandatory)| tbe_kernels::finitesums::count_matrix(rows, *mandatory, adaptive))
-            .collect::<Result<Vec<_>, _>>()
+        tbe_kernels::finitesums::count_matrices(&cases, adaptive, 0)
     })
     .map_err(PyValueError::new_err)
 }
@@ -4201,6 +4198,26 @@ pub fn count_finite_sums_projected(
 ) -> PyResult<Option<u64>> {
     py.detach(|| tbe_kernels::finitesums::count_matrix_projected(&rows, mandatory, &project))
         .map_err(PyValueError::new_err)
+}
+
+/// Close complete profiles under sums with fixed generators
+/// (`src/topology_by_example/profile_dag.py::fast_global_closure`). The rules are the constant,
+/// AND and OR masks and the `(bit, deps, values)` tables of `CompiledBitwiseSum`.
+#[pyfunction]
+pub fn sum_closure(
+    py: Python<'_>,
+    pool: Vec<u128>,
+    frontier: Vec<u128>,
+    generators: Vec<u128>,
+    masks: (u128, u128, u128),
+    tables: Vec<(u32, Vec<u32>, Vec<bool>)>,
+    rounds: usize,
+    cap: usize,
+) -> PyResult<Vec<u128>> {
+    use tbe_kernels::sumclosure::{sum_closure, SumRules, TableRule};
+    let tables = tables.into_iter().map(|(bit, deps, values)| TableRule { bit, deps, values }).collect();
+    let rules = SumRules { ones: masks.0, and: masks.1, or: masks.2, tables };
+    py.detach(|| sum_closure(pool, frontier, &generators, &rules, rounds, cap)).map_err(PyValueError::new_err)
 }
 
 /// Exact two-phase rational simplex (`tools/finite_t0_rules_groups.py::lp_feasible`).
