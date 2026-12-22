@@ -147,12 +147,13 @@ private theorem isTreeOf_iff {K b T : ZFSet.{u}} (hK : ∀ (s : Str) (n : ℕ),
     obtain ⟨s, rfl⟩ := exists_toSet ht
     exact (h s).trans (key s).symm
 
-/-- **From lines to a partition.** If every positive tree in the model meets a covering line, then
-the family is a partition of the Cantor space of the model into closed sets. -/
-theorem closedPartitionIn_of_meets (hC : C ∈ W) (hΩ : Ω ∈ W) (hd : IsDisjoint C Ω)
+/-- **From covering to a partition.** If each point of the Cantor space of the model belongs to a
+member of the family, then the family is a partition of the Cantor space of the model into closed
+sets. -/
+theorem closedPartitionIn_of_covered (hC : C ∈ W) (hΩ : Ω ∈ W) (hd : IsDisjoint C Ω)
     (hΩ1 : HasInjectionIn W Ω (aleph1In W))
-    (h : ∀ S : Set Node, Ar (reals W) (· ∈ S) → Positive C Ω S [] →
-      ∃ ℓ w₀, Line.Covers C Ω ℓ ∧ Meets C ℓ S w₀) : ClosedPartitionIn W := by
+    (h : ∀ y : ℕ → Bool, {i | y i = true} ∈ reals W → ∃ b ∈ Ω, InBody (sec C b) y) :
+    ClosedPartitionIn W := by
   have hω := omega_mem (M := W)
   have hB := rndBinSeqs_mem (M := W)
   have hR := cantorRealsIn_mem (M := W)
@@ -196,11 +197,7 @@ theorem closedPartitionIn_of_meets (hC : C ∈ W) (hΩ : Ω ∈ W) (hd : IsDisjo
   have hcov : ∀ x ∈ cantorRealsIn W, ∃ T ∈ 𝒦, InTreeBody x T := by
     intro x hx
     obtain ⟨y, hyW, hy⟩ := exists_real hx
-    obtain ⟨b, hb, hby⟩ : ∃ b ∈ Ω, InBody (sec C b) y := by
-      by_contra! hno
-      obtain ⟨ℓ, w₀, hℓ, hm⟩ := h _ (ar_nodesOf hyW) (positive_nodesOf hno)
-      obtain ⟨b, hb, h'⟩ := hm.covered hℓ
-      exact hno b hb h'
+    obtain ⟨b, hb, hby⟩ := h y hyW
     obtain ⟨T, hT, hTb⟩ := htree b hb
     have hxT := (hbody hTb hy).mpr hby
     exact ⟨T, ZFSet.mem_sep.mpr ⟨hT, ⟨b, hb, hTb⟩, x, hx, hxT⟩, hxT⟩
@@ -241,6 +238,18 @@ theorem closedPartitionIn_of_meets (hC : C ∈ W) (hΩ : Ω ∈ W) (hd : IsDisjo
     obtain ⟨hTP', ⟨b', hb', hTb'⟩, -⟩ := ZFSet.mem_sep.mp hT'
     exact hext hTP' hTP hTb' hTb (hd.disjoint b' hb' b hb y ((hbody hTb' hy).mp hxT')
       ((hbody hTb hy).mp hxT))
+
+/-- **From lines to a partition.** If every positive tree in the model meets a covering line, then
+the family is a partition of the Cantor space of the model into closed sets. -/
+theorem closedPartitionIn_of_meets (hC : C ∈ W) (hΩ : Ω ∈ W) (hd : IsDisjoint C Ω)
+    (hΩ1 : HasInjectionIn W Ω (aleph1In W))
+    (h : ∀ S : Set Node, Ar (reals W) (· ∈ S) → Positive C Ω S [] →
+      ∃ ℓ w₀, Line.Covers C Ω ℓ ∧ Meets C ℓ S w₀) : ClosedPartitionIn W := by
+  refine closedPartitionIn_of_covered hC hΩ hd hΩ1 fun y hy ↦ ?_
+  by_contra! hno
+  obtain ⟨ℓ, w₀, hℓ, hm⟩ := h _ (ar_nodesOf hy) (positive_nodesOf hno)
+  obtain ⟨b, hb, h'⟩ := hm.covered hℓ
+  exact hno b hb h'
 
 /-- There are at most `ℵ₁` indices. -/
 theorem hasInjectionIn_index : HasInjectionIn W (Index W) (aleph1In W) :=

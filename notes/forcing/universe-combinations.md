@@ -6,7 +6,7 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 79 of the 101 occur, and Lean proves this for all of them.**
+**At least 81 of the 101 occur, and Lean proves this for all of them.**
 What is left mostly involves Souslin's hypothesis
 without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
 
@@ -62,11 +62,11 @@ An entry names a model. A dash marks an assignment not settled here.
 | 11 | 1 | 1 | 1 | 1 | > | no partition | all partitions, wide trees | the same/$R$ | wide trees | all partitions, wide trees/$R$ | coding, wide trees | the same, trees |
 | 11P | 1 | 1 | 1 | 1 | > | partition | 9a | – | 9 | – | – | – |
 | 12 | 1 | 1 | 1 | 1 | 1 | no partition | all partitions | all partitions/$R$ | partition posets | all partitions/$R$ | coding | coding, trees |
-| 12P | 1 | 1 | 1 | 1 | 1 | partition | B1, short | – | B, short | – | – | – |
+| 12P | 1 | 1 | 1 | 1 | 1 | partition | B1, short | – | B, short | – | coding, lines | the same, trees |
 
 Here r/MA means many random reals over a model of Martin's axiom, r/rMA the same over a model of the
 restricted axiom described below, FS is the Fischer–Steprāns model, and
-*big* is the poset with big families, *creature* is the poset of trees with large norms, and *tree* and *short* refer to the constructions below.
+*big* is the poset with big families, *creature* is the poset of trees with large norms, *lines* is the partition built with a sequence $B_i$, and *tree* and *short* refer to the constructions below.
 
 ## Changing one thing at a time
 
@@ -507,6 +507,21 @@ keeps its property, as every new function is dominated by an old one. This gives
 Souslin trees can also be used as posets at some of the stages, one at a time. They add no reals, and each is destroyed by its own generic branch. This gives
 **cells 11 and 12, $Q$ S**, [proved in Lean](../../lean/TopologyByExample/Forcing/BoundedQSet/SouslinFree.lean).
 
+### A partition which survives the coding
+
+For cell 12P the $Q$-set posets have to be iterated without destroying some partition of $2^\omega$ into $\aleph_1$ closed sets. Assume $\diamondsuit$ in the first model, and
+build the partition together with the sequence $B_i$. At a limit $\delta<\omega_1$ let $b(1),b(2),\dots$ enumerate $\delta$. The model guessed at $\delta$ provides
+countably many functions $\Phi$ on finite sequences of pairs. Choose $h_1<z_1<h_2<z_2<\cdots$ so that each of these functions is at most $h_{n+1}$ at the sequence
+$(b(1),z_0),\dots,(b(n+1),z_n)$, for almost all $n$. Put $B_\delta=\{z_n:n<\omega\}$.
+
+Let $e_n(x)$ be the least $l$ for which $x\restriction l$ shows that $x$ is not in the closed set numbered $b(n+1)$. The new closed sets describe the points $x$ in none
+of the earlier sets with $e_n(x)\leq h_{n+1}$ for almost all $n$, one for each list of finitely many exceptions with their values. They are pairwise disjoint, and disjoint from the earlier ones. If a real $x$ of an extension is in none of the
+earlier sets, then the function $\Phi$ which gives $e(x,\cdot)$ is bounded in this way at some $\delta$, provided the extension preserves the guessing. So $x$ is in a new set.
+
+The property preserved is that every function $\Phi$ computed from a new real is bounded at $\delta$ for suitable countable models. The coding posets preserve it, because the numbers $z_n$ are chosen after the bounds
+$h_n$, so they can be kept outside the domain of the condition. Posets which add no reals, such as Souslin trees, preserve it too, and so do countable supports. This gives
+**cell 12P with a $Q$-set**, with and without a Souslin tree, [proved in Lean](../../lean/TopologyByExample/Forcing/PartitionQSet/Realised.lean).
+
 ### Trees with large norms
 
 For a $Q$-set with $\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak d$ the coding must add no Cohen real. In a model $M$ of GCH choose a fast sequence $k_j$ and finite
@@ -617,14 +632,14 @@ old reals become meagre and $\mathfrak d$ is still $\aleph_1$. This gives **cell
 
 ## What remains
 
-Of the 22 assignments not identified, 13 have Souslin's hypothesis and 9 a Souslin tree. By row, 4 are power,
-4 plain and 14 $Q$. Cell 2 is the only one with no model at all.
+Of the 20 assignments not identified, 12 have Souslin's hypothesis and 8 a Souslin tree. By row, 4 are power,
+4 plain and 12 $Q$. Cell 2 is the only one with no model at all.
 
 I found no new implication, so 101 may still be too large. The open places fall into groups.
 
 1. **Souslin's hypothesis by countable supports** (cells 11P and 12P). The poset $R$ should be alternated with a poset which adds reals.
    What is needed is a theorem that a partition of the ground model survives.
-2. **$Q$-sets with $\mathfrak d=\aleph_1$ and a partition** (cells 11P and 12P). The partition must survive the posets of Judah and Shelah.
+2. **A $Q$-set with $\mathfrak d=\aleph_1<\operatorname{non}(\mathcal M)$ and a partition** (cell 11P). The partition of cell 12P must survive the wide trees too.
 3. **$Q$-sets with $\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak d$** (cells 2, 4, 6, 6B and 10).
 4. **Can Borel's conjecture fail with $\operatorname{cov}(\mathcal M)=\aleph_1$ and large $\mathfrak b$ and $\mathfrak s$?** This is cell 2. Random reals over a
    model of Martin's axiom make $\mathfrak s=\aleph_1$, iterations with finite supports add Cohen reals, and the Mathias model satisfies Borel's conjecture.
