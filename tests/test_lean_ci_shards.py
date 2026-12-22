@@ -925,6 +925,63 @@ def test_lean_worker_job_never_uses_venv():
     assert "silo_rejoin" in {s.get("id") for s in worker_steps}
 
 
+@pytest.mark.parametrize(
+    ("build", "proofs", "cached", "decided", "cold"),
+    [
+        ("false", "true", "BASE", False, "false"),  # main saved the base commit's build
+        ("false", "true", "OLD", True, "true"),  # only an older build: decide as for a build
+        ("false", "true", "", False, "true"),  # no build at all
+        ("false", "false", "OLD", False, "false"),  # nothing needs our library
+        ("true", "true", "BASE", True, "true"),  # a Lean change always decides
+    ],
+)
+def test_plan_decides_when_base_build_is_not_cached(
+    tmp_path: Path, build: str, proofs: str, cached: str, decided: bool, cold: str
+):
+    """An engine-only pull request may skip building only if main saved the base commit's build."""
+    import yaml
+
+    wf = yaml.safe_load((REPO_ROOT / ".github/workflows/checks.yml").read_text(encoding="utf-8"))
+    script = next(s["run"] for s in wf["jobs"]["lean-plan"]["steps"] if s.get("id") == "mode")
+    prefix, base, old = "lean-build-v1-x-", "b" * 40, "a" * 40
+    key = {"BASE": f"{prefix}{base}-1", "OLD": f"{prefix}{old}-1", "": ""}[cached]
+    # Stand-ins: `gh` applies the API's prefix match, and `python3` is the `decide-cold` call.
+    stubs = {
+        "gh": 'q=${2#*key=}; q=${q%%&*}; [ -z "$KEY" ] || [ "${KEY#"$q"}" = "$KEY" ] || echo "$KEY"',
+        "git": "exit 0",
+        "python3": 'touch "$DECIDED"; echo cold=true >> "$GITHUB_OUTPUT"',
+    }
+    for name, body in stubs.items():
+        stub = tmp_path / name
+        stub.write_text(f"#!/bin/bash\n{body}\n", encoding="utf-8")
+        stub.chmod(0o755)
+    env = {
+        "PATH": f"{tmp_path}:{os.environ['PATH']}", "GITHUB_OUTPUT": str(tmp_path / "out"),
+        "DECIDED": str(tmp_path / "decided"), "KEY": key, "GH_REPO": "o/r", "CLEAN": "false",
+        "BUILD": build, "PROOFS": proofs, "BASE": base, "PREFIX": prefix,
+        "CACHE_BASE": f"{prefix}{base}-",
+    }
+    subprocess.run(["bash", "-e", "-c", script], env=env, check=True, capture_output=True)
+    assert (tmp_path / "out").read_text(encoding="utf-8").split() == [f"cold={cold}"]
+    assert (tmp_path / "decided").exists() == decided
+
+
+def test_emitted_proofs_never_use_another_commits_build_as_restored():
+    import yaml
+
+    wf = yaml.safe_load((REPO_ROOT / ".github/workflows/checks.yml").read_text(encoding="utf-8"))
+    steps = wf["jobs"]["lean"]["steps"]
+    names = [s.get("name") for s in steps]
+    update = names.index("Bring another commit's build up to date for the emitted proofs")
+    assert names.index("Restore our build") < update
+    assert update < names.index("Compile the query engine's emitted proofs")
+    condition = steps[update]["if"]
+    assert "env.PROOFS == 'true' && env.BUILD != 'true'" in condition
+    assert "!startsWith(steps.build-cache.outputs.cache-matched-key, env.CACHE_BASE)" in condition
+    run = steps[update]["run"]
+    assert run.index("prune_lean_cache.py") < run.index("lake build --wfail")
+
+
 def test_sync_wave_polls_and_unpacks(tmp_path: Path, monkeypatch):
     shards = _load_shards_module()
     plan_path = tmp_path / "plan.json"
