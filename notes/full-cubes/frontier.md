@@ -46,7 +46,7 @@ coordinate, identifying the same face across parents.
 | 1 | 1 | 1 | 0 | 0 |
 | 2 | 40 | 40 | 0 | 0 |
 | 3 | 768 | 768 | 0 | 0 |
-| 4 | 9,444 | 8,036 | 1,408 | 0 |
+| 4 | 9,444 | 8,788 | 656 | 0 |
 
 The [private leaves and chains](growth.md#private-leaves-and-rigid-extensions)
 and [five-point correction](growth.md#a-five-point-euler-correction) together
@@ -56,8 +56,10 @@ reduced the number of missing triple assignments from 98 to 42. The
 nine that required the failure of an H-space structure, and the two
 [finite-subset-order spaces](finite-subset-orders.md) supplied all twelve with
 finitely many orbits. The [stars of chains](growth.md#stars-of-chains) supplied
-the last three, so every triple is now full. The 1,408 incomplete quadruples
-lack 2,127 assignments.
+the last three, so every triple is now full. Products with a
+[finite three-sphere](growth.md#products-with-a-finite-three-sphere) and further
+recipes then supplied 1,359 of the 2,127 assignments missing at size four. The
+656 incomplete quadruples lack 768 assignments.
 
 A separate test starts with 704 cubes of dimension 33 and joins pairs
 of compatible additions. It excludes 120 of 140 joins. The other 20
@@ -76,13 +78,13 @@ for each sign it contains.
 
 | Sign | Assignments |
 | --- | ---: |
-| `+euler-characteristic-zero` | 871 |
-| `+finitely-many-orbits` | 448 |
-| `+semiregular` | 336 |
-| `-euler-characteristic-zero` | 274 |
-| `-finitely-generated-fundamental-group` | 217 |
-| `-torsion-free-fundamental-group` | 191 |
-| `-weakly-lindelof` | 164 |
+| `+finitely-many-orbits` | 364 |
+| `-weakly-lindelof` | 153 |
+| `-finitely-generated-fundamental-group` | 151 |
+| `+euler-characteristic-zero` | 134 |
+| `+finite-dimensional` | 100 |
+| `-countable-extent` | 72 |
+| `+cardinality-at-most-2-to-c` | 67 |
 
 All entries are gaps in the construction search. None has been used as
 a forbidden assignment. The commands below print the full list.
@@ -100,7 +102,8 @@ even when the list of properties is unchanged.
 
 | Run | Revision | Input fingerprint |
 | --- | --- | --- |
-| Torsion faces (all constructions) | `16d67ddf` | `f2c897dc26faf07bb70e07fca5748eeb3cacf3a11e92c5d674679fa5eb98d8dd` |
+| Torsion faces (finite three-sphere) | `ed840e63a` | `fda230f9da2a6fe1d08fc6935b802aff042a0d4cb793f7abc58e6df9d1ad5f1d` |
+| Torsion faces (stars of chains) | `16d67ddf` | `f2c897dc26faf07bb70e07fca5748eeb3cacf3a11e92c5d674679fa5eb98d8dd` |
 | Torsion faces (chain extension) | `f6e21ded` | `d4afbfe612d0e91bc6467f399fc0ffdba145fccc90ab05e711d23702f872ad59` |
 | Torsion faces (rigid Higman products) | `5e9b8aeae` | `195f1f2ec2c5ce83ff6543050529b80e30b65edffbe2fc31e55c3c9a93372906` |
 | Global bound | `e60217fab` | `42f5288c6ea7929dc5ea513ae944f58f4094200e9bd94fd86931f89601790c77` |

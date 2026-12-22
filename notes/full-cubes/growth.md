@@ -2915,11 +2915,9 @@ structure, so the gaps requiring one remain.
 
 The supplier list in `tools/grow_cubes.py` includes 98 recipes, chosen greedily from
 these products and from sums, products and extensions of earlier spaces.
-Replaying the torsion search from the empty cube with them validates **765 of 768** triples and
-**8,515 of 9,444** quadruples. Of the other quadruples, 818 lack witnesses for
-945 assignments and 111 await one of the three incomplete triples. The same
-search without these spaces and recipes, but with witnesses for the last three triples,
-validated 8,036 quadruples.
+At `ed840e63a` the torsion search from the empty cube with them validates all **768** triples and
+**8,788 of 9,444** quadruples. The other 656 lack witnesses for 768 assignments.
+Before these additions 1,408 quadruples lacked 2,127 assignments.
 
 ### Counting the marked sums on 101 properties
 
