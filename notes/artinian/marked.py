@@ -50,6 +50,14 @@ def seeds(th, decisions):
                 yield key, k, f, label
 
 
+def quotient_literals(key, n):
+    """Fix a complete quotient or exactly the signs known for a partial quotient."""
+    if isinstance(key, int):
+        return [n + i + 1 if key >> i & 1 else -(n + i + 1) for i in range(n)]
+    assert isinstance(key, tuple) and all(1 <= abs(i) <= n for i in key)
+    return [n + i if i > 0 else i - n for i in key]
+
+
 def solve_quotients(c, th, applications):
     """Infer all source signs by propagation, with a SAT fallback for incomplete probes.
 
@@ -90,7 +98,7 @@ def solve_quotients(c, th, applications):
         inputs = []
         for key, k, facts, witness in batch:
             if key != previous:
-                base = [n + i + 1 if key >> i & 1 else -(n + i + 1) for i in range(n)]
+                base = quotient_literals(key, n)
                 previous = key
             inputs.append(base + [th.lit(p, v) for p, v in facts.items()])
         matrix = unit.edge_bits_matrix_indexed([], inputs, [[]], 0, [], targets)
@@ -134,7 +142,7 @@ def _solve_quotients_sat(c, th, applications):
         previous, base = None, None
         for count, (key, k, facts, witness) in enumerate(applications):
             if key != previous:
-                base = [n + i + 1 if key >> i & 1 else -(n + i + 1) for i in range(n)]
+                base = quotient_literals(key, n)
                 previous = key
             seed = base + [th.lit(p, v) for p, v in facts.items()]
             if not solver.solve(assumptions=seed):

@@ -25,13 +25,22 @@ import ends
 import finite
 import marked
 import marked_bounded
+import marked_caps
 import marked_commuting
+import marked_cuts
 import marked_frames
 import marked_infinite
 import marked_layers
 import marked_more
+import marked_motion
+import marked_open_cuts
 import marked_sparse
+import marked_support
+import masks
+import moving
+import paired
 import products
+import sums
 
 HERE = Path(__file__).resolve().parent
 START = "37b6da041b75f9dd77461b9b5ca03848955ac97c"
@@ -373,23 +382,34 @@ def main():
     record("products with initial chains", ends.end_products(c, th, decisions, initial_products))
     record("chain attachments", attachments.extensions(c, th, initial_products))
     record("branches without closed points", attachments.branches(c, th, initial_products))
+    record("two-stage chains", attachments.forks(c, th, initial_products))
     del initial_products
+    record("paired intervals, rotating levels and arms", paired.extend(c, th, decisions))
+    record("changing and doubling components", sums.sums(c, th, decisions))
     if args.t0:
         inputs = {k: v for k, v in decisions.items() if k >> (th.var["t0"] - 1) & 1}
         verify_decisions(th, inputs)
         export(args.t0, inputs)
         del inputs
     for label, fn in [
+        ("finite fibre masks", lambda c, th, d: masks.masks(c, th, proofs=args.proofs)),
         ("uniform products", products.uniform),
         ("marked fibres", marked.marked),
         ("other finite quotient markings", marked_more.marked_more),
         ("framed rigid quotients", lambda c, th, d: marked_frames.marked_frames(
             c, th, d, proofs=args.proofs)),
+        ("moving marks on finite quotients", lambda c, th, d: moving.moving(
+            c, th, d, proofs=args.proofs)),
+        ("moving marks on products", marked_motion.marked_motion),
+        ("motions with prescribed support", marked_support.marked_support),
         ("infinite quotient markings", marked_infinite.marked_infinite),
         ("retaining closed points", marked_layers.marked_layers),
         ("bounded finite fibres", marked_bounded.marked_bounded),
         ("finite sets of exceptional fibres", marked_sparse.marked_sparse),
         ("abelian actions with doubletons", marked_commuting.marked_commuting),
+        ("marks on product attachments", marked_cuts.marked_cuts),
+        ("cuts without closed points", marked_open_cuts.marked_open_cuts),
+        ("chains at every closed point", marked_caps.marked_caps),
     ]:
         record(label, fn(c, th, decisions))
     verify_decisions(th, decisions)

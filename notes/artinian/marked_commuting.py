@@ -29,6 +29,8 @@ def product_controls(w):
     of length |X|+2 ≥ 3 for X the finite nontrivial first factor, and is collectionwise
     Hausdorff except for the fork. See ends.models and products.products.
     """
+    if w.startswith(("terminal(", "unbounded(", "forkarms(")):
+        return True, True
     if w.startswith("product(") and w.endswith(")"):
         body = w[len("product("):-1]
         depth = 0

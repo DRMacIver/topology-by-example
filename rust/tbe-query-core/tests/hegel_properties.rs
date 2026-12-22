@@ -303,6 +303,43 @@ fn derived_power_monotonicity_lean_compiles() {
     verify_result_lean(&res, query);
 }
 
+/// Every general cardinal rule is emitted with its guards and required bounds discharged.
+#[test]
+fn cardinal_rules_lean_compiles() {
+    let source = tbe_query_core::proof::cardinal_rule_examples(&load_engine().index);
+    verify_lean(&source, "cardinal rules");
+}
+
+/// Both witnesses need `card ≤ cellularity`, which holds because the space is almost discrete.
+#[test]
+fn guarded_cardinal_rules_are_stated_with_their_guards() {
+    let rule = "TopologyByExample.Cardinals.Standard.card_le_cellularity_of_almostDiscrete";
+    for query in [
+        "forall(x, compact(x) & density(x) > 2^aleph_1 -> weight(x) <= c)",
+        "forall(x, compact(x) & cellularity(x) >= 2^aleph_1 -> weight(x) <= c)",
+    ] {
+        let res = load_engine().run(query, SearchBudget::default(), false).unwrap();
+        let QueryResult::No { proof, .. } = &res else { panic!("{query}: {res:?}") };
+        assert!(proof.lean.contains(&format!("  apply {rule}")), "{}", proof.lean);
+        verify_result_lean(&res, query);
+    }
+}
+
+/// These proofs pass between properties and comparisons of cardinals: a failed property gives
+/// a strict bound, which gives the next step of the cardinal argument.
+#[test]
+fn mixed_propositional_and_cardinal_steps_lean_compiles() {
+    let query = "forall(x, density(x) != aleph_1)";
+    let res = load_engine().run(query, SearchBudget::default(), false).unwrap();
+    assert!(matches!(res, QueryResult::No { .. }), "{query}: {res:?}");
+    verify_result_lean(&res, query);
+
+    let query = "forall(x, compact(x) & |x| < max(density(x), aleph_1) -> weight(x) <= c)";
+    let res = load_engine().run(query, SearchBudget::default(), false).unwrap();
+    assert!(matches!(res, QueryResult::Yes { .. }), "{query}: {res:?}");
+    verify_result_lean(&res, query);
+}
+
 /// Test 1: Generate arbitrary well-typed queries in the language.
 /// Assert parsing succeeds, evaluation completes cleanly, and any emitted Lean 4 compiles!
 #[hegel::test(test_cases = 15, suppress_health_check = [hegel::HealthCheck::TooSlow])]
@@ -841,8 +878,9 @@ fn universal_power_candidates_filtered_and_ranked_compile() {
 /// The first query also needs the step showing that the one-point space has nonzero size.
 #[test]
 fn upgraded_surjection_steps_use_the_asserted_qualifiers() {
+    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
     let query = "exists(x, exists(y, ((sigma-compact(x) | t0(x)) -> ~(surjects(open, y, x)))))";
-    let result = load_engine().run(query, SearchBudget::default(), false).unwrap();
+    let result = load_engine().run(query, budget, false).unwrap();
     let QueryResult::Yes { proof, .. } = result else {
         panic!("Expected a witness for {query}");
     };
@@ -850,7 +888,7 @@ fn upgraded_surjection_steps_use_the_asserted_qualifiers() {
     for relation in ["surjects(x, y)", "surjects(open, x, y)"] {
         let query =
             format!("exists(x, exists(y, compact(x) & t2(x) & t2(y) & {relation} & density(y) > density(x)))");
-        let result = load_engine().run(&query, SearchBudget::default(), false).unwrap();
+        let result = load_engine().run(&query, budget, false).unwrap();
         let QueryResult::No { proof, .. } = result else {
             panic!("Expected a refutation of {query}");
         };
@@ -863,6 +901,7 @@ fn upgraded_surjection_steps_use_the_asserted_qualifiers() {
 /// step takes compactness and the Hausdorff property as hypotheses and derives closedness.
 #[test]
 fn rules_for_closed_maps_derive_closedness_from_compactness() {
+    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
     let engine = load_engine();
     for body in [
         "surjects(x, y) & tightness(y) > tightness(x)",
@@ -872,7 +911,7 @@ fn rules_for_closed_maps_derive_closedness_from_compactness() {
         "open_embeds(x, y) & sequential(y) & ~sequential(x)",
     ] {
         let query = format!("exists(x, exists(y, compact(x) & t2(y) & {body}))");
-        let result = engine.run(&query, SearchBudget::default(), false).unwrap();
+        let result = engine.run(&query, budget, false).unwrap();
         assert!(matches!(result, QueryResult::No { .. }), "Query: {query}\nResult: {result:?}");
         verify_result_lean(&result, &query);
     }

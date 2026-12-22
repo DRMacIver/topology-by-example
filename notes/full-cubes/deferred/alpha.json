@@ -1,10 +1,10 @@
 [
   {
     "row": {"alpha-4": true, "contains-beta-nat": true, "pseudoradial": true},
-    "reason": "TBE-OP-11337 asks for this assignment in ZFC. Its catalogue note gives only an informal candidate under CH."
+    "reason": "TBE-OP-11337 asks for this assignment. BetaNatPseudoradial.op11337 proves it in ZFC, but the space is not recorded in content/, so the search has no recipe for it."
   },
   {
     "row": {"alpha-3": true, "contains-beta-nat": true, "pseudoradial": true},
-    "reason": "A witness would resolve TBE-OP-11337 by Alpha.three_four. The ordinal forest proofs give no diagonalization of convergent sets at infinite labels."
+    "reason": "The ZFC space of BetaNatPseudoradial.op11337 is only known to satisfy α₄. The ordinal forest proofs give no diagonalization of convergent sets at infinite labels."
   }
 ]

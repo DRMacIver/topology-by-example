@@ -995,6 +995,7 @@ def _make_mod_resolver():
     ``_hand_written_index`` are read by the reference above. Initialized lazily on first use."""
     state: list[Any] = []
     fast_plain: list[dict[str, list[str]]] = []
+    fast_extra: list[dict[tuple[str, tuple[str, ...]], list[str]]] = []
 
     def _init():
         if state:
@@ -1008,6 +1009,7 @@ def _make_mod_resolver():
             plain_memo: dict[str, list[str]] = {}
             extra_memo: dict[tuple[str, tuple[str, ...]], list[str]] = {}
             fast_plain.append(plain_memo)
+            fast_extra.append(extra_memo)
 
             def _resolve_py(text: str, extra: tuple[str, ...] = ()) -> list[str]:
                 if extra and not any(extra):
@@ -1041,6 +1043,7 @@ def _make_mod_resolver():
                 plain_memo, extra_memo = {}, {}
                 _NATIVE_RESOLVE_MEMO[idx_key] = (index, plain_memo, extra_memo)
             fast_plain.append(plain_memo)
+            fast_extra.append(extra_memo)
 
             def _resolve_native(text: str, extra: tuple[str, ...] = ()) -> list[str]:
                 if extra and not any(extra):
@@ -1078,8 +1081,12 @@ def _make_mod_resolver():
         if not text and not extra:
             return []
         if fast_plain:
-            if not extra or not any(extra):
+            if not extra:
                 hit = fast_plain[0].get(text)
+                if hit is not None:
+                    return hit
+            else:
+                hit = fast_extra[0].get((text, extra))
                 if hit is not None:
                     return hit
             return state[0][0](text, extra)
@@ -2466,6 +2473,7 @@ def compile_kb(
             "op": "<=" if b.op == "≤" else b.op,
             "right": b.right,
             "lean": b.proof,
+            "lean_modules": _mods_for(b.proof),
             "domain": b.domain or None,
         })
 
@@ -2477,6 +2485,7 @@ def compile_kb(
             "left": r.left,
             "right": r.right,
             "lean": card_mod.NS + r.theorem,
+            "lean_modules": _mods_for(card_mod.NS + r.theorem),
             "guards": list(r.guards),
             "needs": [[a, b] for a, b in r.needs],
         })

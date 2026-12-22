@@ -4,8 +4,10 @@ from __future__ import annotations
 import json
 import math
 import os
+import traceback
 
 import pytest
+from forked import exit_child
 
 from topology_by_example.profile_dag import (
     OperatorEngine,
@@ -225,13 +227,9 @@ def _run_forked_dag_checks(groups: list[list[tuple[str, object]]]) -> dict[str, 
                 try:
                     fn()
                     res[name] = ""
-                except BaseException as exc:
-                    res[name] = f"{type(exc).__name__}: {exc}"
-            try:
-                os.write(w_fd, json.dumps(res).encode("utf-8"))
-            finally:
-                os.close(w_fd)
-                os._exit(0)
+                except BaseException:
+                    res[name] = traceback.format_exc()
+            exit_child(w_fd, json.dumps(res).encode("utf-8"))
         os.close(w_fd)
         children.append((pid, r_fd))
     out: dict[str, str] = {}

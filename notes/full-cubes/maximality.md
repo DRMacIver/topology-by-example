@@ -28,8 +28,8 @@ Pavlov, who also draws this conclusion about torsion in the [torsion notes](tors
 
 ## Two exclusions that use CH
 
-Twenty of the cubes observe countable extent or limit point compactness, and for these no
-set-theoretic axiom is needed. The other ten observe a closed discrete subset of size
+Twenty of the cubes observe countable extent or limit point compactness, and for these the
+certificate uses no extra set-theoretic axiom. The other ten observe a closed discrete subset of size
 continuum instead. For them, two of the 278 exclusions use the
 [continuum hypothesis](../../content/axioms/ch.md). Under CH, a space without such a subset
 [has countable extent](../../content/theorems/ch-uncountable-extent-implies-closed-discrete-continuum.md).
@@ -55,7 +55,7 @@ exchange quasi-sober for well-filtered, and countable extent for limit point com
 discrete subset of size continuum. This gives six cubes, none among the thirty.
 
 The [second certificate](tight-maximality.json) excludes all of the other 278 properties for each of
-them. It has 362 sign patterns using 481 theorems. As before, CH is needed only for pseudonormal and
+them. It has 362 sign patterns using 481 theorems. As before, CH is used only for pseudonormal and
 D-spaces, on the cubes observing a closed discrete subset of size continuum.
 
 One property, [pseudoradial](../../content/properties/pseudoradial.md), needs a different axiom. All
@@ -64,16 +64,29 @@ Forcing Axiom](../../content/axioms/pfa.md) and [$\mathfrak
 c=\aleph_2$](../../content/axioms/continuum-aleph-two.md), a space with these three properties [is
 pseudoradial](../../content/theorems/pfa-continuum-aleph-two-k2-countably-tight-countable-dimensional-implies-pseudoradial.md).
 These axioms are consistent with ZFC if a supercompact cardinal is consistent, and then ZFC alone
-cannot give the missing witness. So the maximality of these six cubes, unlike that of the thirty,
-depends on this assumption. The checker never combines this theorem with one that uses CH.
+cannot give the missing witness. So our proof that these six cubes are maximal, unlike the one for the
+thirty, uses this assumption. The checker never combines this theorem with one that uses CH.
 
 ## What is proved in Lean and what is computed
 
 * **Lean:** each of the 523 and 481 implications, and the theorems and spaces used by the witnesses.
-* **Quoted:** the consistency of the axioms, with references on their pages and in
+  [`realise_marked_euler_of_basis`](../../lean/TopologyByExample/Theorems/MarkedEuler.lean) states that
+  one neutral space and one connected space for each coordinate give every assignment.
+* **Quoted:** the consistency of the axioms with ZFC, with references on their pages and in
   [the list of consistent sets](../../content/consistency.yaml).
 * **Computed:** combining the implications into the 443 and 362 exclusions, using a SAT solver; checking that
   they cover every property for every cube; and replaying the witnesses that the cubes are full.
+
+## From Lean to ZFC
+
+Lean's logic is stronger than ZFC: it also has universes, which correspond to inaccessible cardinals.
+So a Lean proof is not by itself a proof in ZFC. This affects both halves of the argument. A witness
+is a ZFC witness only if its proofs can be carried out in ZFC. An implication from CH or the Proper
+Forcing Axiom shows that ZFC cannot supply an example if its proof can be carried out in ZFC, or if
+the axiom is consistent with ZFC and enough inaccessible cardinals. We expect all these proofs to
+work in ZFC, since they are ordinary mathematical arguments, but this has not been checked mechanically.
+
+## Running the checks
 
 The checker gives the solver only the theorems named for each pattern. The replay
 is a separate test.

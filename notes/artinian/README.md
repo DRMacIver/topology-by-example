@@ -124,6 +124,16 @@ number of distinct unconditional witnesses after combining all methods.
 Of 5,623 initial finite T₀ assignments, 245 are excluded and all
 5,378 others have unconditional witnesses.
 
+For finite spaces that are not T₀, the [mask table](masks.tsv) gives
+principal ideals of the quotient order, the marked subset, a candidate
+partition after deleting a point and, where needed, a permutation.
+The [replay](masks.py) packs each list in blocks of $n$ bits for an
+order of size $n$. The theorem `Masks.from_bits` checks these data
+against nine signs on the quotient and eight on the total space, and
+certifies the quotient map, finiteness, size at least four and failure
+of T₀. Only those conclusions enter the calculation of the remaining
+signs.
+
 ## Hereditarily connected spaces
 
 [The chain calculation](chains.py) gives an existence criterion for
@@ -220,6 +230,44 @@ finite input. The first five bits in the final argument are the
 choices of the marking theorem. The last records commutativity.
 In the finite case take fibre size two for $G=1$ and three for
 $G=0$. In the remaining cases use the cardinal in $K$.
+
+The [moving markings](moving.py) use `canopyWord`, `forkWord`,
+`linksWord` or `armsWord` with a rigid finite input, its word, eight bits and a size
+cell. The bits give pointed contractions on the input and semiregularity
+on the new quotient, then isolated points, closed points, collectionwise
+Hausdorffness, the D-space condition, cut points and commutativity
+on the final space. As for `frame`, the finite fibre size is two or
+three according to the last bit. Infinite fibres require the last bit
+to be zero. A [symmetry moving every marked point](../../content/theorems/moving-marked-indiscrete-fibres.md)
+lifts to a fixed-point-free homeomorphism. The proof check uses the
+specific finite word and all eight bits. In the calculation on the
+quotient the commutativity, rigidity and homeomorphism fixed-point
+coordinates are left free.
+
+For `stripes(M,Y,c,K)` take the [product](marked_motion.py)
+of the actual finite marked model $M$ with a space $Y$ beginning
+with a sufficiently long chain. The [motion on the
+product](../../content/theorems/product-moving-marked-points.md)
+combines the marked action with a chosen symmetry of $Y$. The bit
+$c$ requests [one further predecessor](../../content/theorems/product-moving-marked-closed-cuts.md)
+at every closed point of a connected product. Use the
+[infinite marking theorem](../../content/theorems/infinite-moving-marked-indiscrete-fibres.md)
+with ordinary fibre size in $K$. For a rigid $Y$ the chosen symmetry
+is the identity. There are infinitely many unmarked points, since an
+omission in $M$ gives an entire vertical line.
+
+The [second choice](marked_support.py) uses a symmetry with finitely
+many fixed points, or one of infinite order. In `stem(Y,mode)` the
+tail has the free exchange of paired intervals or of two copies of a
+connected rigid end, written `twins`. For `open` use this tail alone,
+for `top` add a last point, and for `split` add a separate point.
+In the split case first give twins a common predecessor, so that
+the infinite connected part cannot be exchanged with the point.
+Prepend a finite chain in all three cases. Only the added points are
+fixed by the chosen exchange. The infinite-order alternative uses
+[rotations](../../content/theorems/artinian-rotating-levels.md)
+on the countable levels of an end. For doubletons also check the
+[endpoint condition](../../content/theorems/product-unmarked-endpoints.md).
 
 Over an infinite quotient without a cut point,
 [`middle(X,K,a,b,d)`](../../content/theorems/infinite-marked-indiscrete-fibres.md)
@@ -368,6 +416,102 @@ and gives failure of pseudonormality. When $b=1$ we require that
 all nonempty closed sets of $Y$ be uncountable and obtain
 pseudonormality. We keep this information with the chosen $Y$
 even when several choices give the same product profile.
+
+Three more uses of the fibre constructions depend on the location of
+the cut points. The [first](marked_cuts.py) keeps the product and the
+choice of $Y$ in the witness. If $Y$ has a closed point, the connected
+attachment has [exactly the closed points as cuts](../../content/theorems/artinian-predecessor-cut-tests.md).
+Otherwise every cut is [isolated and nonclosed](../../content/theorems/artinian-terminal-cut-tests.md).
+The [second](marked_open_cuts.py) keeps the isolated points over spaces
+with [cuts but no closed point](../../content/theorems/cuts-without-closed-points.md).
+The [third](marked_caps.py) takes `cap(X)` by
+[attaching a finite chain below each closed point](../../content/theorems/artinian-chains-below-all-closed-points.md).
+It then retains at least one closed point. This last construction only
+needs the implication from closed point to cut point.
+
+## Paired intervals
+
+The [paired interval products](paired.py) have the form
+`product(X,pair(K,a,mode))`. Choose $\kappa$ in $K$. The code $a$ is
+an ordinal $\alpha$ given by $\omega$, $\omega_1$, $\kappa+\omega$,
+$\kappa\cdot\omega$ or $\kappa+\omega_1$ respectively for `omega`,
+`omega1`, `plus-omega`, `times-omega` and `plus-omega1`.
+Use the lower set topology on ordinals and the
+[paired intervals](../../content/theorems/artinian-paired-intervals.md) $I(\alpha)$.
+
+* For `intervals` start with $I(\alpha)$.
+* For `second` start with $I(\omega)\times\alpha$, where
+  $\alpha>\omega$. Only the first factor is locally finite.
+* For `first` start with $I(\alpha)\times\omega$, where
+  $\alpha$ has uncountable cofinality. Only the first factor is
+  countably compact.
+
+In the last two cases the action is unchanged by the
+[retraction obstruction](../../content/theorems/product-action-chain-retraction.md).
+The product is coherent exactly when both factors are, and has a
+[nonempty countable closed set](../../content/theorems/product-countable-closed-subsets.md)
+exactly when both do. The countable factor gives Lindelöfness whenever
+the other is Lindelöf, and the projection to a factor failing countable
+compactness rules out countable compactness of the product.
+
+Finally [extend both minima](../../content/theorems/artinian-minimal-chains.md)
+to chains of length $|X|+2$, with $X$ finite and T₀. The second
+factor in the outer product still has just one nonidentity
+homeomorphism, a free involution. Use the
+[action on vertical lines](../../content/theorems/product-parallel-chain-actions.md)
+and, for disconnected $X$, the
+[clopen construction](../../content/theorems/product-disconnected-stabilizers.md)
+for stabilizers.
+
+In `levels(pair(K,a,mode),b,t)` replace $I(\omega)$ by
+[locally finite levels](../../content/theorems/artinian-rotating-level-actions.md)
+and $I(\alpha)$ for $\alpha>\omega$ by
+[levels followed by paired intervals](../../content/theorems/artinian-rotating-levels-paired-intervals.md).
+The infinite group is abelian exactly for $b=1$ and torsion exactly
+for $t=1$. All stabilizers are nontrivial. For a product with an
+ordinal, make this replacement before the final lengthening of
+the initial chains. The retraction obstruction still applies.
+
+Use `terminal(W,c)` and `unbounded(W,p)` for the
+[terminal](../../content/theorems/artinian-terminal-arms-several-minima.md)
+and [unbounded](../../content/theorems/artinian-unbounded-arms-several-minima.md)
+attachments on these products, with $c$ choosing cuts in a connected
+space and $p$ choosing pseudonormality. For a connected product with
+an ultraconnected second factor without closed points, `forkarms(W,m)`
+uses [two stages](../../content/theorems/artinian-product-two-stage-chains.md)
+to make a pair of closed points with a common generalisation. This
+works for a single initial chain as well as several. There is a cut
+point exactly when $m=0$.
+
+## Disconnected spaces
+
+The [sum calculation](sums.py) starts from a finite disconnected
+rigid T₀ H-space $F$. Write $F=S\sqcup P$ by
+[splitting off a contractible component](../../content/theorems/finite-rigid-split-unit.md).
+The label `complement(F)` denotes $S$. Deduce nonnormality and
+failure of extremal disconnectedness of $S$ from the sum laws
+whenever possible, using only the conclusions of the splitting
+theorem. A dimension bound of one passes to $S$. To force larger
+dimension, `raise(S,M)` uses a
+[contractible factor](../../content/theorems/finite-rigid-high-factor.md)
+constructed from $M$. Write $S'$ for the resulting finite rigid space.
+
+Take $W=S'\times Y$, where $Y$ is an ultraconnected end with every
+nonempty closed set uncountable, beginning with a chain of length
+$|S'|+2$. Thus $W$ is pseudonormal and has no closed point.
+For `sum(W,B)` take a finite contractible normal T₀ space $B$.
+The [replacement theorem](../../content/theorems/artinian-replace-component.md)
+retains the algebraic invariants of $F$, since all the extra factors
+are contractible. In particular the Euler characteristic comparison
+uses the whole original sum. For two contractible pieces one can
+instead begin directly with a finite contractible nonnormal $S'$.
+
+The summands are [invariant](../../content/theorems/sum-invariant-closed-point.md)
+because $B$ is a D-space. Compute the [action on their
+sum](../../content/theorems/sum-invariant-action-tests.md). Finally
+`copies(V)` takes the sum of two copies of the result, using the
+[exchange](../../content/theorems/sum-double-action-tests.md)
+to remove the homeomorphism fixed-point property.
 
 ## Constructions and hypotheses
 

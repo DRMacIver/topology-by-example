@@ -192,61 +192,127 @@ class _TexPool:
             os.close(out_w)
             self.workers.append((pid, in_w, out_r))
         self._seed_results: dict[int, tuple[int, str]] = {}
+        self._bg_seeds: list[int] | None = None
+        self._bg_in_flight: dict[int, tuple[int, int]] = {}
+        self._bg_next: int = 0
 
-    def check(self, items: list[str]) -> None:
-        import pickle
-        import struct
-
-        n_workers = len(self.workers)
-        chunks = [items[i::n_workers] for i in range(n_workers)]
-        for (_, in_w, _), chunk in zip(self.workers, chunks):
-            payload = pickle.dumps(chunk, protocol=pickle.HIGHEST_PROTOCOL)
-            _write_all(in_w, struct.pack("!BI", 0, len(payload)) + payload)
-        self._collect()
-
-    def run_seeds(self, seeds: list[int]) -> None:
+    def start_seeds(self, seeds: list[int]) -> None:
         import struct
 
         todo = [s for s in seeds if s not in self._seed_results]
-        n = len(self.workers)
-        for off in range(0, len(todo), n):
-            batch = todo[off : off + n]
-            for (_, in_w, _), seed in zip(self.workers, batch):
-                _write_all(in_w, struct.pack("!BI", 1, seed))
-            for (_, _, out_r), seed in zip(self.workers, batch):
+        if not todo:
+            return
+        self._bg_seeds = todo
+        self._bg_next = 0
+        self._bg_in_flight = {}
+        for w_idx in range(min(len(self.workers), len(todo))):
+            seed = todo[self._bg_next]
+            self._bg_next += 1
+            _, in_w, out_r = self.workers[w_idx]
+            _write_all(in_w, struct.pack("!BI", 1, seed))
+            self._bg_in_flight[out_r] = (w_idx, seed)
+
+    def finish_seeds(self) -> None:
+        import select
+        import struct
+
+        if not self._bg_in_flight:
+            self._bg_seeds = None
+            return
+        todo = self._bg_seeds or []
+        while self._bg_in_flight:
+            ready, _, _ = select.select(list(self._bg_in_flight), [], [])
+            for out_r in ready:
+                w_idx, seed = self._bg_in_flight.pop(out_r)
                 hdr = _read_exact(out_r, 8)
                 if len(hdr) < 8:
                     self._seed_results[seed] = (0, "worker exited unexpectedly")
-                    continue
-                count, size = struct.unpack("!II", hdr)
-                err = _read_exact(out_r, size).decode("utf-8", errors="replace") if size else ""
-                self._seed_results[seed] = (count, err)
+                else:
+                    count, size = struct.unpack("!II", hdr)
+                    err = _read_exact(out_r, size).decode("utf-8", errors="replace") if size else ""
+                    self._seed_results[seed] = (count, err)
+                if self._bg_next < len(todo):
+                    next_seed = todo[self._bg_next]
+                    self._bg_next += 1
+                    _, in_w, next_out_r = self.workers[w_idx]
+                    _write_all(in_w, struct.pack("!BI", 1, next_seed))
+                    self._bg_in_flight[next_out_r] = (w_idx, next_seed)
+        self._bg_seeds = None
+
+    def check(self, items: list[str]) -> None:
+        import pickle
+        import select
+        import struct
+
+        # Stream formula chunks into workers as soon as each worker finishes its background seed
+        # so zero cores sit idle at a seed/real-formula barrier.
+        n_workers = len(self.workers)
+        n_chunks = max(n_workers * 2, 8)
+        work_queue = [
+            pickle.dumps(items[i::n_chunks], protocol=pickle.HIGHEST_PROTOCOL)
+            for i in range(n_chunks)
+            if i < len(items)
+        ]
+        seed_todo = self._bg_seeds or []
+        in_flight: dict[int, tuple[int, str, int]] = {
+            out_r: (w_idx, "seed", seed)
+            for out_r, (w_idx, seed) in self._bg_in_flight.items()
+        }
+        self._bg_in_flight = {}
+        self._bg_seeds = None
+
+        def dispatch(w_idx: int) -> None:
+            _, in_w, out_r = self.workers[w_idx]
+            if self._bg_next < len(seed_todo):
+                seed = seed_todo[self._bg_next]
+                self._bg_next += 1
+                _write_all(in_w, struct.pack("!BI", 1, seed))
+                in_flight[out_r] = (w_idx, "seed", seed)
+            elif work_queue:
+                payload = work_queue.pop()
+                _write_all(in_w, struct.pack("!BI", 0, len(payload)) + payload)
+                in_flight[out_r] = (w_idx, "check", 0)
+
+        busy = {w_idx for w_idx, _, _ in in_flight.values()}
+        for w_idx in range(n_workers):
+            if w_idx not in busy:
+                dispatch(w_idx)
+
+        errors: list[str] = []
+        while in_flight:
+            ready, _, _ = select.select(list(in_flight), [], [])
+            for out_r in ready:
+                w_idx, kind, seed = in_flight.pop(out_r)
+                hdr = _read_exact(out_r, 8)
+                if len(hdr) < 8:
+                    if kind == "seed":
+                        self._seed_results[seed] = (0, "worker exited unexpectedly")
+                    else:
+                        errors.append("worker exited unexpectedly")
+                else:
+                    count, size = struct.unpack("!II", hdr)
+                    err = _read_exact(out_r, size).decode("utf-8", errors="replace") if size else ""
+                    if kind == "seed":
+                        self._seed_results[seed] = (count, err)
+                    elif err:
+                        errors.append(err)
+                dispatch(w_idx)
+        if errors:
+            raise AssertionError("; ".join(errors))
+
+    def run_seeds(self, seeds: list[int]) -> None:
+        self.start_seeds(seeds)
+        self.finish_seeds()
 
     def run_seed(self, seed: int) -> int:
+        if self._bg_in_flight:
+            self.finish_seeds()
         if seed not in self._seed_results:
             self.run_seeds([seed])
         count, err = self._seed_results[seed]
         if err:
             raise AssertionError(err)
         return count
-
-    def _collect(self) -> int:
-        import struct
-
-        total = 0
-        errors: list[str] = []
-        for _, _, out_r in self.workers:
-            hdr = _read_exact(out_r, 8)
-            if len(hdr) < 8:
-                errors.append("worker exited unexpectedly")
-                continue
-            count, size = struct.unpack("!II", hdr)
-            total += count
-            if size:
-                errors.append(_read_exact(out_r, size).decode("utf-8", errors="replace"))
-        if errors:
-            raise AssertionError("; ".join(errors))
-        return total
 
     def close(self) -> None:
         import os
@@ -276,10 +342,11 @@ def _tex_pool(request):
         and "seed" in item.callspec.params
     ]
     if len(selected_seeds) > 1:
-        pool.run_seeds(selected_seeds)
+        pool.start_seeds(selected_seeds)
     try:
         yield pool
     finally:
+        pool.finish_seeds()
         pool.close()
 
 
@@ -335,22 +402,6 @@ def _fork_check_formulas(items: list[str], *, max_workers: int = 4, pool: _TexPo
         raise AssertionError("; ".join(errors))
 
 
-@pytest.mark.parametrize("seed", range(4))
-def test_parser_takes_random_accepted_formulas(seed, _tex_pool):
-    if _tex_pool is not None:
-        n_accepted = _tex_pool.run_seed(seed)
-        assert n_accepted > 800
-        return
-    formulas = Formulas(seed)
-    accepted: list[str] = []
-    for _ in range(2500):
-        latex = formulas.sequence()
-        if _query.plain_tex(latex):
-            accepted.append(latex)
-    assert len(accepted) > 800  # (the random formulas are mostly of the grammar)
-    _fork_check_formulas(accepted, pool=_tex_pool)
-
-
 @pytest.mark.integration
 def test_parser_takes_accepted_real_formulas_and_their_mutations(real_content, _tex_pool):
     from topology_by_example.content import iter_records
@@ -382,3 +433,19 @@ def test_parser_takes_accepted_real_formulas_and_their_mutations(real_content, _
             to_check.append(mutated)
     assert taken > 1000
     _fork_check_formulas(to_check, pool=_tex_pool)
+
+
+@pytest.mark.parametrize("seed", range(4))
+def test_parser_takes_random_accepted_formulas(seed, _tex_pool):
+    if _tex_pool is not None:
+        n_accepted = _tex_pool.run_seed(seed)
+        assert n_accepted > 800
+        return
+    formulas = Formulas(seed)
+    accepted: list[str] = []
+    for _ in range(2500):
+        latex = formulas.sequence()
+        if _query.plain_tex(latex):
+            accepted.append(latex)
+    assert len(accepted) > 800  # (the random formulas are mostly of the grammar)
+    _fork_check_formulas(accepted, pool=_tex_pool)

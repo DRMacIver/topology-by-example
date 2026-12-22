@@ -117,6 +117,8 @@ pub enum CardReason {
     /// General ZFC cardinal inequality rule (`RULES`).
     GeneralRule {
         space_id: usize,
+        /// Index in `cardinal_rules`; `None` for the bounds every space gets when interned.
+        rule: Option<usize>,
         lean: String,
         guards: Vec<String>,
         desc: String,
@@ -1434,6 +1436,7 @@ impl CardinalGraph {
             false,
             CardReason::GeneralRule {
                 space_id: sid,
+                rule: None,
                 desc: "|X| ≤ max(ℵ₀, |X|)".to_string(),
                 lean: "TopologyByExample.Cardinals.mk_le_card".to_string(),
                 guards: Vec::new(),
@@ -1464,6 +1467,7 @@ impl CardinalGraph {
                 false,
                 CardReason::GeneralRule {
                     space_id: sid,
+                    rule: None,
                     desc: format!("ℵ₀ ≤ {f}"),
                     lean: format!("TopologyByExample.Cardinals.aleph0_le_{f}"),
                     guards: Vec::new(),
@@ -1592,6 +1596,7 @@ impl CardinalGraph {
                     false,
                     CardReason::GeneralRule {
                         space_id: sid,
+                        rule: Some(ri),
                         lean: rule.lean.clone(),
                         guards: rule.guards.clone(),
                         desc: format!("{} ≤ {}", rule.left, rule.right),
@@ -1672,7 +1677,7 @@ impl CardinalGraph {
         let is_t1 = known_true_props.contains("t1");
         loop {
             let mut changed = false;
-            for rule in &kb.kb.cardinal_rules {
+            for (ri, rule) in kb.kb.cardinal_rules.iter().enumerate() {
                 if (rule.left == "pseudocharacter" || rule.right == "pseudocharacter") && !is_t1 {
                     continue;
                 }
@@ -1699,6 +1704,7 @@ impl CardinalGraph {
                     false,
                     CardReason::GeneralRule {
                         space_id: sid,
+                        rule: Some(ri),
                         lean: rule.lean.clone(),
                         guards: rule.guards.clone(),
                         desc: format!("{} ≤ {}", rule.left, rule.right),
