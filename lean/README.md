@@ -1870,6 +1870,30 @@ using a model of CH for the negative side. The topological applications
 use implications from the certified hypotheses. Four pairs of such
 implications are in `OpenProblems/Resolved/MillerSolutionsSplit`.
 
+## The Laver model and convergent sets
+
+`Theorems/HittingPrinciples` states the two assumptions used in
+`Theorems/AlphaHitting`. An ω-hitting subfamily of size at most ℵ₁
+and a bound on its cutoff functions suffice to amalgamate the original
+rows. Passing to their countable union with the limit point makes
+the result independent of the size of the space.
+
+In `Forcing/LaverHitting`, `Reflect` finds an earlier stage at which
+a trace of the given family is already ω-hitting. The single-step proof
+in `Master` combines pure decisions with fusion on supported trees.
+`Successor` passes the tests to the quotient at the last coordinate.
+`Limit` mixes the extensions for countably many labels and takes the
+union of the resulting coherent prefixes. The comparison at a coordinate
+uses `Forcing/PPoint/LimitFollow` and `LimitCompare`. The extension theorem
+then gives preservation of ω-hitting families from each initial stage.
+`Model` combines reflection and preservation with the calculation of
+the bounding number in the same extension.
+
+`Forcing/Bridge/LaverPrinciplesSentence` gives the joint sentence and
+`Axioms/Independence/LaverPrinciples` certifies both it and its negation.
+`OpenProblems/Resolved/AlphaImplicationsLaver` combines these results
+with the CH counterexample for the two universal implications.
+
 ## Symmetries of Cohen names
 
 `Forcing/CohenSymmetry/` develops nice names for subsets of countable
