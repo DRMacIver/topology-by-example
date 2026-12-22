@@ -94,16 +94,16 @@ open TopologyByExample.Wallace TopologyByExample.Wallace.TriangularPreprocess
 
 /-- The free abelian group underlying the space, with its topology. -/
 noncomputable local instance topo : TopologicalSpace ContinuumFreeGroup :=
-  continuumFullSeparationPackage.initialTopology
+  continuumCyclicPackage.initialTopology
 
 private theorem topGroup : IsTopologicalAddGroup ContinuumFreeGroup :=
-  continuumFullSeparationPackage.initial_isTopologicalAddGroup
+  continuumCyclicPackage.initial_isTopologicalAddGroup
 
 private theorem hausdorff : T2Space ContinuumFreeGroup :=
-  continuumFullSeparationPackage.initial_t2Space
+  continuumCyclicPackage.initial_t2Space
 
 private theorem cc : CountablyCompactSpace ContinuumFreeGroup :=
-  continuumFullSeparationPackage.initial_countablyCompactSpace
+  continuumCyclicPackage.initial_countablyCompactSpace
 
 private theorem not_isCompact_univ : ¬ IsCompact (univ : Set ContinuumFreeGroup) :=
   fun h ↦ group_not_omegaBounded fun _ _ ↦ h.of_isClosed_subset isClosed_closure (subset_univ _)
@@ -180,11 +180,11 @@ theorem wallace_not_weaklyLocallyCompactSpace :
     isDenseInducing_wallaceToGroup hK hKn
   have hc : IsCompact (wallaceToGroup '' K : Set ContinuumFreeGroup) :=
     hK.image isDenseInducing_wallaceToGroup.continuous
-  let u : UniformSpace ContinuumFreeGroup := continuumFullSeparationPackage.initialUniformSpace
+  let u : UniformSpace ContinuumFreeGroup := continuumCyclicPackage.initialUniformSpace
   have : IsUniformAddGroup ContinuumFreeGroup :=
-    continuumFullSeparationPackage.initial_isUniformAddGroup
+    continuumCyclicPackage.initial_isUniformAddGroup
   obtain ⟨t, ht, htU⟩ := totallyBounded_iff_subset_finite_iUnion_nhds_zero.mp
-    continuumFullSeparationPackage.initial_totallyBounded _ hn
+    continuumCyclicPackage.initial_totallyBounded _ hn
   refine not_isCompact_univ ((ht.isCompact_biUnion fun y _ ↦ ?_).of_isClosed_subset isClosed_univ
     htU)
   exact hc.image (f := fun x ↦ y +ᵥ x) (continuous_const.add continuous_id)

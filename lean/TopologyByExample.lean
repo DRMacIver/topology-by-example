@@ -825,7 +825,9 @@ public import TopologyByExample.Spaces.Fedorchuk77NotLocallyConnected
 public import TopologyByExample.Spaces.FedorchukCardinalities
 public import TopologyByExample.Spaces.FedorchukNotLocallyConnected
 public import TopologyByExample.Spaces.FoldedLines
+public import TopologyByExample.Spaces.FragaRodriguesConnected
 public import TopologyByExample.Spaces.FranklinRajagopalanChainValues
+public import TopologyByExample.Spaces.FranklinRajagopalanGraphPaths
 public import TopologyByExample.Spaces.GolombFanValues
 public import TopologyByExample.Spaces.HausdorffBranchSpaceValues
 public import TopologyByExample.Spaces.IteratedBingValues
@@ -855,6 +857,7 @@ public import TopologyByExample.Spaces.RationalUpperSets
 public import TopologyByExample.Spaces.Rectangles
 public import TopologyByExample.Spaces.RigidPoset
 public import TopologyByExample.Spaces.RudinManifoldValues
+public import TopologyByExample.Spaces.ScatteredRankCountableSets
 public import TopologyByExample.Spaces.ScatteredRankValues
 public import TopologyByExample.Spaces.SharpBouquetModels
 public import TopologyByExample.Spaces.SplitCompactum.Convergence
@@ -863,6 +866,7 @@ public import TopologyByExample.Spaces.StratifiedStrip
 public import TopologyByExample.Spaces.SwingleValues
 public import TopologyByExample.Spaces.UncountableStrata
 public import TopologyByExample.Spaces.VaughanChainValues
+public import TopologyByExample.Spaces.Wallace.CyclicPackage
 public import TopologyByExample.Spaces.WindowCone.NotCountablyParacompact
 public import TopologyByExample.Spaces.WinningPointGraphs
 public import TopologyByExample.Spaces.WordSpaceValues
@@ -875,6 +879,7 @@ public import TopologyByExample.Theorems.BlockSumWords
 public import TopologyByExample.Theorems.BlockSums
 public import TopologyByExample.Theorems.BlockWordsConnected
 public import TopologyByExample.Theorems.CantorFanProperties
+public import TopologyByExample.Theorems.CirclePowerSubspaces
 public import TopologyByExample.Theorems.ClosedCollapse
 public import TopologyByExample.Theorems.ClosedExtensionStabilizers
 public import TopologyByExample.Theorems.CompactLayers
