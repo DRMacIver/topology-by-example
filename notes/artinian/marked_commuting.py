@@ -28,6 +28,8 @@ CONTROLS = {
     "artinian-unbounded-arms-several-minima": "MultiMarks.branch_choice",
     "artinian-product-two-stage-chains": "ForkArms.properties",
     "artinian-disconnected-two-stage-chains": "ForkArms.disconnected",
+    "artinian-generic-arms": "GenericRoot.properties",
+    "sum-closed-point-controls": "GenericRoot.arm_control",
 }
 
 
@@ -39,7 +41,7 @@ def product_controls(w):
     Hausdorff except for the fork. In a paired interval product all points
     are controlled, as they are after the indicated chain attachments.
     """
-    if w.startswith(("terminal(", "unbounded(", "forkarms(", "suppress(")):
+    if w.startswith(("terminal(", "unbounded(", "forkarms(", "suppress(", "arms(")):
         return True, True
     if w.startswith("product(") and w.endswith(")"):
         body = w[len("product("):-1]
