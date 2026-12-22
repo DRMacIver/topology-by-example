@@ -284,12 +284,14 @@ impl PyTheoryTable {
         if established.len() != grounding.n_roles {
             return Err(PyValueError::new_err("one set of established conditions is needed per role"));
         }
-        let clauses = self
+        let (n, present) = self
             .inner
-            .present(&grounding.inner, &PresentRequest { axioms: &axioms, established: &established, base: base.as_deref() })
+            .present_fast(
+                &grounding.inner,
+                &PresentRequest { axioms: &axioms, established: &established, base: base.as_deref() },
+            )
             .map_err(|e| PyKeyError::new_err(format!("theorem {} has a status outside content.STATUSES", e.0)))?;
-        let present = grounding.inner.clause_set.present(&clauses);
-        Ok(PyPresent { n: clauses.len(), present, grounding: grounding.id })
+        Ok(PyPresent { n, present, grounding: grounding.id })
     }
 }
 
@@ -2184,5 +2186,72 @@ impl PyQuietClauses {
 
     fn __bool__(&self) -> bool {
         self.starts.len() > 1
+    }
+}
+
+/// Pre-compiled flat transfer clause list for `_plain_branch`: each literal is `(role_idx, prop_idx, value)`,
+/// where `role_idx == 0` is `result`, `1..=k` is `arg1..argk`, and `u8::MAX` is an unknown role.
+#[pyclass(name = "QuietTransferClauses", module = "topology_by_example._query", frozen)]
+pub struct PyQuietTransferClauses {
+    starts: Vec<u32>,
+    lits: Vec<(u8, u32, bool)>,
+}
+
+#[pymethods]
+impl PyQuietTransferClauses {
+    #[new]
+    fn new(clauses: Vec<Vec<(u8, usize, bool)>>) -> Self {
+        let mut starts = Vec::with_capacity(clauses.len() + 1);
+        let mut lits = Vec::new();
+        starts.push(0);
+        for cl in clauses {
+            for (r, p, v) in cl {
+                lits.push((r, p as u32, v));
+            }
+            starts.push(lits.len() as u32);
+        }
+        PyQuietTransferClauses { starts, lits }
+    }
+
+    fn __bool__(&self) -> bool {
+        self.starts.len() > 1
+    }
+
+    /// Return True iff every transfer clause is satisfied or has at least two distinct undecided
+    /// `(subject_id, prop_idx, value)` literals across `rows` (indexed by `role_idx`).
+    fn is_quiet(&self, rows: Vec<PyRef<'_, PyRowResult>>, subj_ids: Vec<u32>) -> bool {
+        let n_rows = rows.len();
+        if subj_ids.len() != n_rows {
+            return false;
+        }
+        for w in self.starts.windows(2) {
+            let mut first_open: Option<(u32, u32, bool)> = None;
+            let mut sat = false;
+            for &(role, p, v) in &self.lits[w[0] as usize..w[1] as usize] {
+                let r_idx = role as usize;
+                if r_idx >= n_rows {
+                    return false;
+                }
+                let tv = rows[r_idx].truth_at(p as usize);
+                if tv < 0 {
+                    let item = (subj_ids[r_idx], p, v);
+                    if let Some(first) = first_open {
+                        if first != item {
+                            sat = true;
+                            break;
+                        }
+                    } else {
+                        first_open = Some(item);
+                    }
+                } else if tv == v as i8 {
+                    sat = true;
+                    break;
+                }
+            }
+            if !sat {
+                return false;
+            }
+        }
+        true
     }
 }

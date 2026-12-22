@@ -886,6 +886,8 @@ impl PyLeanPages {
         let site = self.site.lock().unwrap().take().ok_or_else(|| {
             pyo3::exceptions::PyRuntimeError::new_err("the Lean pages were rendered already")
         })?;
+        let prof = tbe_site::engine::rust_profile_enabled();
+        let tp0 = std::time::Instant::now();
         let chars = if let Some((_, ref shared_chars)) = site.shared_highlighter {
             let missing_chars: String = py.detach(|| tbe_site::lean::non_ascii_chars(&site).into_iter().collect());
             learn_chars(py, shared_chars, [missing_chars.as_str()])?;
@@ -896,14 +898,21 @@ impl PyLeanPages {
             learn_chars(py, &table, [chars.as_str()])?;
             table.into_inner().unwrap()
         };
+        let tp1 = std::time::Instant::now();
+        if prof {
+            let _ = tbe_site::engine::take_io_scan_profile_ns();
+        }
         let host = Arc::new(PyHost {
             obj: host,
             lock: Mutex::new(()),
             error: Mutex::new(None),
         });
         let h: Arc<dyn Host> = host.clone();
+        let mut t_render = 0.0f64;
+        let mut t_compact = 0.0f64;
         let result = py.detach(|| {
-            tbe_site::lean::render_with_opts(
+            let tr0 = std::time::Instant::now();
+            let written = tbe_site::lean::render_with_opts(
                 site,
                 &templates,
                 &out,
@@ -913,17 +922,30 @@ impl PyLeanPages {
                 check_scan,
                 compact_links,
                 max_threads,
-            )
-            .map(|written| compact_and_pack_written(written, compact_links, None, false))
+            )?;
+            let tr1 = std::time::Instant::now();
+            t_render = (tr1 - tr0).as_secs_f64();
+            let packed = compact_and_pack_written(written, compact_links, None, false);
+            t_compact = tr1.elapsed().as_secs_f64();
+            Ok::<_, RenderError>(packed)
         });
         if let Some(e) = host.error.lock().unwrap().take() {
             return Err(e);
         }
-        match result {
+        let tp2 = std::time::Instant::now();
+        let res = match result {
             Ok(pages) => prepacked_pages_to_scans(py, pages, scan_factory.as_ref()),
             Err(RenderError::Host(m)) => Err(pyo3::exceptions::PyRuntimeError::new_err(m)),
             Err(RenderError::Site(m)) => Err(PyErr::from_value(site_error.call1((m,))?)),
+        };
+        if prof {
+            let (w_ns, s_ns) = tbe_site::engine::take_io_scan_profile_ns();
+            eprintln!(
+                "[rust-prof] lean: chars={:.3}s render_wall={:.3}s (write_cpu={:.3}s scan_cpu={:.3}s) compact={:.3}s py_scans={:.3}s",
+                (tp1 - tp0).as_secs_f64(), t_render, w_ns as f64 / 1e9, s_ns as f64 / 1e9, t_compact, tp2.elapsed().as_secs_f64()
+            );
         }
+        res
     }
 }
 
@@ -1414,23 +1436,43 @@ impl PyCataloguePages {
         let site = self.site.lock().unwrap().take().ok_or_else(|| {
             pyo3::exceptions::PyRuntimeError::new_err("the catalogue pages were rendered already")
         })?;
+        let prof = tbe_site::engine::rust_profile_enabled();
+        if prof {
+            let _ = tbe_site::engine::take_io_scan_profile_ns();
+        }
         let host = PyHost {
             obj: host,
             lock: Mutex::new(()),
             error: Mutex::new(None),
         };
+        let mut t_render = 0.0f64;
+        let mut t_compact = 0.0f64;
         let result = py.detach(|| {
-            site.render(&templates, &out, resources, &host, check_scan, compact_links, max_threads)
-                .map(|written| compact_and_pack_written(written, compact_links, None, false))
+            let tr0 = std::time::Instant::now();
+            let written = site.render(&templates, &out, resources, &host, check_scan, compact_links, max_threads)?;
+            let tr1 = std::time::Instant::now();
+            t_render = (tr1 - tr0).as_secs_f64();
+            let packed = compact_and_pack_written(written, compact_links, None, false);
+            t_compact = tr1.elapsed().as_secs_f64();
+            Ok::<_, RenderError>(packed)
         });
         if let Some(e) = host.error.lock().unwrap().take() {
             return Err(e);
         }
-        match result {
+        let tp2 = std::time::Instant::now();
+        let res = match result {
             Ok(pages) => prepacked_pages_to_scans(py, pages, scan_factory.as_ref()),
             Err(RenderError::Host(m)) => Err(pyo3::exceptions::PyRuntimeError::new_err(m)),
             Err(RenderError::Site(m)) => Err(PyErr::from_value(site_error.call1((m,))?)),
+        };
+        if prof {
+            let (w_ns, s_ns) = tbe_site::engine::take_io_scan_profile_ns();
+            eprintln!(
+                "[rust-prof] catalogue: render_wall={:.3}s (write_cpu={:.3}s scan_cpu={:.3}s) compact={:.3}s py_scans={:.3}s",
+                t_render, w_ns as f64 / 1e9, s_ns as f64 / 1e9, t_compact, tp2.elapsed().as_secs_f64()
+            );
         }
+        res
     }
 }
 
@@ -1864,28 +1906,43 @@ impl PyTheoremPages {
         let site = self.site.lock().unwrap().take().ok_or_else(|| {
             pyo3::exceptions::PyRuntimeError::new_err("the theorem pages were rendered already")
         })?;
+        let prof = tbe_site::engine::rust_profile_enabled();
+        if prof {
+            let _ = tbe_site::engine::take_io_scan_profile_ns();
+        }
         let host = PyHost {
             obj: host,
             lock: Mutex::new(()),
             error: Mutex::new(None),
         };
+        let mut t_render = 0.0f64;
+        let mut t_compact = 0.0f64;
         let result = py.detach(|| {
-            site.render(&templates, &out, resources, &host, check_scan, compact_links, max_threads)
-                .map(|(written, excluded)| {
-                    (
-                        compact_and_pack_written(written, compact_links, None, compact_links == 2 && !check_scan),
-                        excluded,
-                    )
-                })
+            let tr0 = std::time::Instant::now();
+            let (written, excluded) = site.render(&templates, &out, resources, &host, check_scan, compact_links, max_threads)?;
+            let tr1 = std::time::Instant::now();
+            t_render = (tr1 - tr0).as_secs_f64();
+            let packed = compact_and_pack_written(written, compact_links, None, compact_links == 2 && !check_scan);
+            t_compact = tr1.elapsed().as_secs_f64();
+            Ok::<_, RenderError>((packed, excluded))
         });
         if let Some(e) = host.error.lock().unwrap().take() {
             return Err(e);
         }
-        match result {
+        let tp2 = std::time::Instant::now();
+        let res = match result {
             Ok((pages, excluded)) => Ok((prepacked_pages_to_scans(py, pages, scan_factory.as_ref())?, excluded)),
             Err(RenderError::Host(m)) => Err(pyo3::exceptions::PyRuntimeError::new_err(m)),
             Err(RenderError::Site(m)) => Err(PyErr::from_value(site_error.call1((m,))?)),
+        };
+        if prof {
+            let (w_ns, s_ns) = tbe_site::engine::take_io_scan_profile_ns();
+            eprintln!(
+                "[rust-prof] theorem: render_wall={:.3}s (write_cpu={:.3}s scan_cpu={:.3}s) compact={:.3}s py_scans={:.3}s",
+                t_render, w_ns as f64 / 1e9, s_ns as f64 / 1e9, t_compact, tp2.elapsed().as_secs_f64()
+            );
         }
+        res
     }
 }
 
@@ -3631,6 +3688,37 @@ pub fn extract_math(
         Ok(r) => Ok(r),
         Err(e) => Err(PyErr::from_value(site_error.call1((e.to_string(),))?)),
     }
+}
+
+/// Extract all unique valid TeX math formulas across `bodies` in parallel (skipping bodies with
+/// unterminated/empty math spans), returning `(sorted_unique_formulas, plain_tex_accepted)`.
+#[pyfunction]
+pub fn extract_real_formulas(py: Python<'_>, bodies: Vec<String>) -> (Vec<String>, Vec<String>) {
+    py.detach(|| {
+        let per_body: Vec<Vec<String>> = tbe_kernels::par::map_indexed(&bodies, 0, 64, |body| {
+            if !body.contains('$') {
+                return Vec::new();
+            }
+            match tbe_site::mathtext::extract_math(body, "test") {
+                Ok((_, spans)) => spans.into_iter().map(|(latex, _)| latex).collect(),
+                Err(_) => Vec::new(),
+            }
+        });
+        let mut set: rustc_hash::FxHashSet<String> = rustc_hash::FxHashSet::default();
+        for v in per_body {
+            for s in v {
+                set.insert(s);
+            }
+        }
+        let mut all: Vec<String> = set.into_iter().collect();
+        all.sort();
+        let plain: Vec<String> = all
+            .iter()
+            .filter(|f| tbe_kernels::texlint::plain_tex(f))
+            .cloned()
+            .collect();
+        (all, plain)
+    })
 }
 
 /// `Renderer.body` for a text in the subset of `tbe_kernels::md`: the mathematics cut out, the
