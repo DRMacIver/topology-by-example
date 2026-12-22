@@ -71,6 +71,7 @@ realised:
 - {cell: '10', row: plain, souslin: true, by: ['13'], lean: realised_miller}
 - {cell: '11P', row: power, souslin: true, by: [9a], lean: realised_random_power}
 - {cell: '11P', row: plain, souslin: true, by: ['9'], lean: realised_random}
+- {cell: '12', row: plain, souslin: true, by: [partition posets and a Souslin tree], lean: realised_noPartition}
 - {cell: '12P', row: power, souslin: true, by: [B1, short partition iteration], lean: realised_sacks_power}
 - {cell: '12P', row: plain, souslin: true, by: [B, short partition iteration], lean: realised_sacks}
 # Published models whose exact assignment is not settled here. At least one of the
@@ -78,12 +79,6 @@ realised:
 undetermined:
 - by: Judah-Shelah
   one_of: [{cell: '12', row: qset, souslin: true}, {cell: '12P', row: qset, souslin: true}]
-- by: Miller partition model
-  one_of:
-  - {cell: '12', row: plain, souslin: true}
-  - {cell: '12', row: plain, souslin: false}
-  - {cell: '12', row: qset, souslin: true}
-  - {cell: '12', row: qset, souslin: false}
 - by: small ultrafilter number and large splitting number, over a large power of aleph_1
   one_of: [{cell: '4', row: power, souslin: true}, {cell: '4', row: power, souslin: false}]
 - by: small ultrafilter number and large splitting number, over GCH

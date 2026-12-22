@@ -6,10 +6,10 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 41 of the 101 occur, and Lean proves this for 40 of them.** The other one is CH with
+**At least 42 of the 101 occur, and Lean proves this for 41 of them.** The other one is CH with
 Souslin's hypothesis, due to Jensen.
-Five more published models are placed only up to a short list of possibilities, and they add at least four
-further combinations. So **at least 45 occur, and 41 of them are identified**. What is left mostly
+Four more published models are placed only up to a short list of possibilities, and they add at least four
+further combinations. So **at least 46 occur, and 42 of them are identified**. What is left mostly
 involves Souslin's hypothesis without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
 
 Nine of the library models were added for this note. Models 9a to 9e add
@@ -63,19 +63,17 @@ An entry names a model. A dash marks an assignment not settled here.
 | 10 | 1 | 1 | > | 1 | 1 | | 13a | – | 13 | – | – | – |
 | 11 | 1 | 1 | 1 | 1 | > | no partition | – | – | f | f | f | f |
 | 11P | 1 | 1 | 1 | 1 | > | partition | 9a | – | 9 | – | – | – |
-| 12 | 1 | 1 | 1 | 1 | 1 | no partition | – | – | c | c | b, c | c |
+| 12 | 1 | 1 | 1 | 1 | 1 | no partition | – | – | partition posets | – | b | – |
 | 12P | 1 | 1 | 1 | 1 | 1 | partition | B1, short | – | B, short | – | b | – |
 
 Here r/MA means many random reals over a model of Martin's axiom, FS is the Fischer–Steprāns model, and
-*tree* and *short* refer to the constructions below. The letters b to f each mark a
+*tree* and *short* refer to the constructions below. The letters b, d, e and f each mark a
 model which realises **at least one** of the places with that letter. They are not
-counted among the 41.
+counted among the 42.
 
 * **b** is the [Judah–Shelah model](https://shelah.logic.at/files/95365/336.pdf), with a
   $Q$-set, the Sacks property and, by the [earlier note](topological-extremes.md), a Souslin
   tree. What is missing is whether $[0,1]$ has the partition.
-* **c** is [Miller's partition model](https://doi.org/10.1017/jsl.2022.68). It has the Sacks property
-  and no partition.
 * **d** and **e** are the model of $\mathfrak u=\aleph_1<\mathfrak s=\aleph_2$, due to Blass and Shelah, in the form given
   by [Guzmán and Kalajdzievski, Section 5](https://arxiv.org/abs/2012.02306). As $\mathfrak b$ and
   $\operatorname{cov}(\mathcal M)$ are at most $\mathfrak r\le\mathfrak u$, both are $\aleph_1$. Also
@@ -452,6 +450,20 @@ size $\aleph_1$ has been treated. This gives **cell 5, $Q$ T**. A Souslin tree h
 trees also preserve the sets $a_\xi$, and adding them gives **cell 5, $Q$ S**. Both are
 [proved in Lean](../../lean/TopologyByExample/Forcing/HechlerQSet/Realised.lean).
 
+### Destroying partitions
+
+[Miller's posets](https://doi.org/10.1017/jsl.2022.68) destroy a partition of $2^\omega$ into $\aleph_1$ closed sets. A
+condition is a perfect set in which every piece is nowhere dense. The new real is in no piece. The posets have the Sacks property and
+keep Souslin trees, so over a model of diamond a countable-support iteration of length $\omega_2$ gives $\mathfrak d=\operatorname{non}(\mathcal M)=\aleph_1$, no
+partition, and two Souslin trees with ccc product.
+
+To remove uncountable $Q$-sets we force with one of the trees $S$. This might add a partition, so the iteration must do more. Call a family of
+$\aleph_1$ closed sets *point-countable* if every point is in only countably many. The same posets treat any point-countable family whose members are
+all nowhere dense in some perfect set $F$: they add a point of $F$ outside all of them. Let $S$ add a partition. The sets which some $s\in S$ forces to be
+a piece form a point-countable family, since $S$ is ccc. Remove from $2^\omega$ all basic open sets which are covered by countably many of
+them. In what is left, each of them is nowhere dense. So some old point is in none of them, which is a contradiction. This gives **cell 12, plain T**, and it is
+[proved in Lean](../../lean/TopologyByExample/Forcing/PartitionForcing/Model.lean).
+
 ### Lowering the power of $\aleph_1$
 
 Suppose that $\mathfrak c=\aleph_2<2^{\aleph_1}$. Force with the partial functions of size at most $\aleph_1$ from $\omega_2$ to the power
@@ -462,16 +474,15 @@ Souslin tree. This is [proved in Lean](../../lean/TopologyByExample/Forcing/Powe
 
 ## What remains
 
-Of the 60 assignments not identified, 39 have Souslin's hypothesis and 21 a Souslin tree. By row, 19 are power,
-15 plain and 26 $Q$. Cell 2 is the only one with no model at all.
+Of the 59 assignments not identified, 39 have Souslin's hypothesis and 20 a Souslin tree. By row, 19 are power,
+14 plain and 26 $Q$. Cell 2 is the only one with no model at all.
 
 I found no new implication, so 101 may still be too large. These steps seem most useful.
 
 1. **Settle the partial results.** For d and e the likely answer is that a ground Souslin tree survives. One would adapt the
    Laver argument of the [earlier note](topological-extremes.md) to Miller forcing guided by a filter, ranking its
    splitting nodes by positive sets of successors. That would fill the power T place in cell 4. Over diamond the pair of trees above would
-   then survive too, and forcing with one of them would fill plain T. Similar arguments may decide the tree in c
-   and f. It also remains to decide whether the Judah–Shelah model has the
+   then survive too, and forcing with one of them would fill plain T. Similar arguments may decide the tree in f. It also remains to decide whether the Judah–Shelah model has the
    partition, and what $\mathfrak s$ is in the models of Dow and Brendle.
 2. **Destroy Souslin trees inside the iterations.** A Souslin tree which appears at an intermediate stage can be
    destroyed by forcing with it. This is ccc and adds no reals, so it does not disturb the preservation theorems at that
@@ -494,7 +505,7 @@ products, which the library already has.
   Cruz-Chapital, Fischer, Guzmán and Šupina on partition forcing (introduction), Judah–Shelah on $Q$-sets
   (introduction), Miller on MAD $Q$-sets, Moore–Hrušák–Džamonja, and Switzer. Switzer also
   states Laver's theorem on random reals with a sketch of the proof. I could not access
-  Laver's paper. Brian's theorem and Miller's partition model are quoted from the papers above.
+  Laver's paper. Brian's theorem and Miller's partition posets are quoted from the papers above.
 * **Used as standard, not looked up**: Jensen's model of CH with Souslin's hypothesis, Baumgartner–Dordal,
   Judah–Shelah on Suslin forcing, and Miyamoto's
   iteration theorem for the Mathias model.
