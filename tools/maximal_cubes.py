@@ -3,9 +3,10 @@
 Each entry of the certificate forbids signs on at most one property outside
 a cube and names the theorems that exclude them. The checker reads these
 theorems from their pages and uses no other clauses. Every theorem must be
-proved in Lean for all spaces without side conditions. The only set-theoretic
-axiom allowed is CH, which is consistent with ZFC, so signs excluded under CH
-have no ZFC witness.
+proved in Lean for all spaces without side conditions. The theorems of one entry
+may use CH, or else PFA with a continuum of size aleph_2. Each of these is
+consistent with ZFC (for PFA, if there are suitable large cardinals), so the
+excluded signs have no ZFC witness. The two are never combined in one entry.
 """
 
 import argparse
@@ -20,17 +21,35 @@ from topology_by_example.torsion_faces import variants
 
 DIRECTORY = Path(__file__).resolve().parents[1] / "notes/full-cubes"
 CERTIFICATE = DIRECTORY / "maximality.json"
+TIGHT_CERTIFICATE = DIRECTORY / "tight-maximality.json"
+SWITCHES = frozenset({"homeomorphism-fixed-point-property", "euler-characteristic-zero"})
 CH = frozenset({"ch"})
+PFA = frozenset({"pfa", "continuum-aleph-two"})
 
 
 def cubes():
     """The thirty sets of coordinates observed on the orbit construction."""
     seed = json.loads((DIRECTORY / "orbit-h34.json").read_text())
-    switches = {"homeomorphism-fixed-point-property", "euler-characteristic-zero"}
-    out = [frozenset(v["changes"]) | switches for v in variants(seed)]
+    out = [frozenset(v["changes"]) | SWITCHES for v in variants(seed)]
     if len(set(out)) != 30 or any(len(q) != 34 for q in out):
         raise ValueError("expected thirty distinct sets of 34 coordinates")
     return out
+
+
+def tight_certificates():
+    """The six choices of coordinates for the cube with countable tightness.
+
+    The witnesses are only known to have the weakest diagonal property, so
+    unlike in the orbit construction that coordinate is fixed.
+    """
+    seed = json.loads((DIRECTORY / "tight-h34.json").read_text())
+    changes = seed["changes"].copy()
+    changes["alpha-1"] = changes.pop("alpha-4")
+    return [v for v in variants(dict(seed, changes=changes)) if "alpha-4" in v["changes"]]
+
+
+def tight_cubes():
+    return [frozenset(v["changes"]) | SWITCHES for v in tight_certificates()]
 
 
 def theorems(content, axioms=frozenset()):
@@ -55,17 +74,17 @@ def refuted(clauses, row):
         return not sat.solve(assumptions=[lit(p, v) for p, v in row.items()])
 
 
-def check(content, certificate):
+def check(content, certificate, family=None):
     """Return the additions, indexed by cube and property, left by the certificate."""
-    known = theorems(content, CH)
+    contexts = [theorems(content, axioms) for axioms in (CH, PFA)]
     for entry in certificate:
-        missing = [t for t in entry["theorems"] if t not in known]
-        if missing:
-            raise ValueError(f"not a Lean implication from CH: {missing}")
+        known = next((c for c in contexts if c.keys() >= set(entry["theorems"])), None)
+        if known is None:
+            raise ValueError(f"not a Lean implication from CH or from PFA: {entry['theorems']}")
         if not refuted([known[t] for t in entry["theorems"]], entry["forbidden"]):
             raise ValueError(f"signs not excluded: {entry['forbidden']}")
     left = []
-    for q in cubes():
+    for q in cubes() if family is None else family:
         done = set()
         for entry in certificate:
             outside = entry["forbidden"].keys() - q
