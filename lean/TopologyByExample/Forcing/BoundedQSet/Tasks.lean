@@ -50,6 +50,18 @@ def UsesTasks (S : CSIterSpec M (aleph2In M.carrier)) : Prop :=
     (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hβ)) K),
       (csIterStageQ M S hβ).eval hK = stagePoset M D _ hK hb (trans aleph2In_mem hβ)
 
+/-- The iteration uses the coding forcing at all stages where the bookkeeping gives a set with the
+element `∅` and without the element `{∅}`. -/
+def UsesCodes (S : CSIterSpec M (aleph2In M.carrier)) : Prop :=
+  ∀ β (hβ : β ∈ aleph2In M.carrier), ∀ c, ZFSet.pair β c ∈ b → ∅ ∈ c → tag ∉ c → ∀ K
+    (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hβ)) K),
+      (csIterStageQ M S hβ).eval hK = stagePoset M D _ hK hb (trans aleph2In_mem hβ)
+
+/-- An iteration which uses the forcing for every task uses the coding forcing. -/
+theorem UsesTasks.usesCodes {D : Ground M.carrier} {hb : b ∈ M.carrier} (h : UsesTasks D hb S) :
+    UsesCodes D hb S :=
+  fun β hβ c hc h0 h1 ↦ h β hβ c hc (fun he ↦ ZFSet.notMem_empty _ (he ▸ h0)) h1
+
 /-- A small set of the last model has a small name consisting of pairs. -/
 private theorem exists_taskName
     (hcc : HasAleph2CC M.carrier (csIterPoset M S (ZFSet.mem_insert _ _)))
@@ -180,14 +192,14 @@ theorem avoiding_of_tasks (hprop : CSIterAllProper M S)
 
 /-- If the bookkeeping takes all small values arbitrarily late and new functions are dominated by
 old ones, then all sets of indices can be separated in the last model. -/
-theorem separates_of_tasks (hD : Setting M.carrier D.B D.A D.e ∅)
+theorem separates_of_codes (hD : Setting M.carrier D.B D.A D.e ∅)
     (hdom : ∀ β (hβ : β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)) K
       (hK : IsGeneric (csIterPoset M S hβ) K), ∀ f ∈ omegaFunsIn (M.extend _ hK).carrier,
         ∃ g ∈ omegaFunsIn M.carrier, ∀ n ∈ ZFSet.omega, apply f n ∈ apply g n)
     (hprop : CSIterAllProper M S)
     (hcc : HasAleph2CC M.carrier (csIterPoset M S (ZFSet.mem_insert _ _)))
     (hPs : (csIterPoset M S (ZFSet.mem_insert _ _)).P ⊆ PartitionForcing.Small M.carrier)
-    (hst : UsesTasks D hb S)
+    (hst : UsesCodes D hb S)
     (hbf : ZFSet.IsFunc (aleph2In M.carrier) (PartitionForcing.Small M.carrier) b)
     (hbs : ∀ x ∈ PartitionForcing.Small M.carrier, ∀ α ∈ aleph2In M.carrier,
       ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ ZFSet.pair β x ∈ b)
@@ -241,7 +253,7 @@ theorem separates_of_tasks (hD : Setting M.carrier D.B D.A D.e ∅)
     refine exists_congr fun p ↦ and_congr hgK ?_
     exact ZFSet.mem_insert_iff.trans (or_iff_right hpair)
   obtain ⟨H, hH, hsubW⟩ := exists_step hG hβ
-  have hev := (hst β hβ _ hbβ (fun h ↦ ZFSet.notMem_empty _ (h ▸ ZFSet.mem_insert ∅ E))
+  have hev := (hst β hβ _ hbβ (ZFSet.mem_insert ∅ E)
     (fun h ↦ (ZFSet.mem_insert_iff.mp h).elim tag_ne_empty hE1) K hK).trans
     (mixPoset_code (hen.symm ▸ ZFSet.mem_insert ∅ E))
   have hSN : ∀ Z ∈ N, Setting N D.B D.A D.e Z := fun Z hZ ↦ ⟨hMN D.memB, hMN D.memA, hMN D.meme, hZ,
@@ -255,14 +267,14 @@ theorem separates_of_tasks (hD : Setting M.carrier D.B D.A D.e ∅)
 
 /-- If the bookkeeping takes all small values arbitrarily late and new functions are dominated by
 old ones, then there is an uncountable `Q`-set in the last model. -/
-theorem existsQSetIn_of_tasks (hD : Setting M.carrier D.B D.A D.e ∅)
+theorem existsQSetIn_of_codes (hD : Setting M.carrier D.B D.A D.e ∅)
     (hdom : ∀ β (hβ : β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)) K
       (hK : IsGeneric (csIterPoset M S hβ) K), ∀ f ∈ omegaFunsIn (M.extend _ hK).carrier,
         ∃ g ∈ omegaFunsIn M.carrier, ∀ n ∈ ZFSet.omega, apply f n ∈ apply g n)
     (hprop : CSIterAllProper M S)
     (hcc : HasAleph2CC M.carrier (csIterPoset M S (ZFSet.mem_insert _ _)))
     (hPs : (csIterPoset M S (ZFSet.mem_insert _ _)).P ⊆ PartitionForcing.Small M.carrier)
-    (hst : UsesTasks D hb S)
+    (hst : UsesCodes D hb S)
     (hbf : ZFSet.IsFunc (aleph2In M.carrier) (PartitionForcing.Small M.carrier) b)
     (hbs : ∀ x ∈ PartitionForcing.Small M.carrier, ∀ α ∈ aleph2In M.carrier,
       ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ ZFSet.pair β x ∈ b)
@@ -275,6 +287,24 @@ theorem existsQSetIn_of_tasks (hD : Setting M.carrier D.B D.A D.e ∅)
     empty_mem _, hD.code, h1.symm ▸ hD.tower.extend_of_dominated (hdom _ _ G hG)⟩
   refine C.existsQSetIn fun Z hZ _ ↦ ?_
   rw [h1]
-  exact separates_of_tasks D hb hD hdom hprop hcc hPs hst hbf hbs hG hZ
+  exact separates_of_codes D hb hD hdom hprop hcc hPs hst hbf hbs hG hZ
+
+/-- The previous theorem for iterations which use the forcing for every task: if the
+bookkeeping takes all small values arbitrarily late and new functions are dominated by
+old ones, then there is an uncountable `Q`-set in the last model. -/
+theorem existsQSetIn_of_tasks (hD : Setting M.carrier D.B D.A D.e ∅)
+    (hdom : ∀ β (hβ : β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)) K
+      (hK : IsGeneric (csIterPoset M S hβ) K), ∀ f ∈ omegaFunsIn (M.extend _ hK).carrier,
+        ∃ g ∈ omegaFunsIn M.carrier, ∀ n ∈ ZFSet.omega, apply f n ∈ apply g n)
+    (hprop : CSIterAllProper M S)
+    (hcc : HasAleph2CC M.carrier (csIterPoset M S (ZFSet.mem_insert _ _)))
+    (hPs : (csIterPoset M S (ZFSet.mem_insert _ _)).P ⊆ PartitionForcing.Small M.carrier)
+    (hst : UsesTasks D hb S)
+    (hbf : ZFSet.IsFunc (aleph2In M.carrier) (PartitionForcing.Small M.carrier) b)
+    (hbs : ∀ x ∈ PartitionForcing.Small M.carrier, ∀ α ∈ aleph2In M.carrier,
+      ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ ZFSet.pair β x ∈ b)
+    (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
+    ExistsQSetIn (M.extend _ hG).carrier :=
+  existsQSetIn_of_codes D hb hD hdom hprop hcc hPs hst.usesCodes hbf hbs hG
 
 end TopologyByExample.Forcing.BoundedQSet

@@ -114,11 +114,17 @@ theorem ar_num (hℓ : IsLine V C Ω B N ℓ) (hB : B ∈ V) (hN : N ∈ V) :
 /-- The next stage after treating a task. -/
 structure Next (C Ω P A e N : ZFSet.{u}) (ℓ : Line.{u}) (D T l p : ZFSet.{u}) (w : Node)
     (U H p' : ZFSet.{u}) (w' : Node) (U' g' H' : ZFSet.{u}) (F' : List ℕ) : Prop where
+  /-- The new data form a stage. -/
   stage : Stage C Ω P e N ℓ p' w' U' g' (famOf H')
+  /-- The states on the line contain the finite set and the marks. -/
   marks : Marks C ℓ w' F' (famOf H')
+  /-- The new condition extends the old one. -/
   sub : p' ⊆ p
+  /-- The new table is contained in the old one. -/
   table : U' ⊆ U
+  /-- The new condition and the new table treat the task. -/
   treat : Treat P A e D T l p' F' w' U'
+  /-- The line leads from the old node to the new one. -/
   leads : Leads C ℓ w (famOf H) w' F'
 
 /-- The stages are definable. -/
@@ -258,12 +264,19 @@ theorem code_inj (h : code p w U g H = code p' w' U' g' H') :
 /-- A task consists of a dense open set, a positive table and an index of a row. -/
 structure IsTask (V : Set ZFSet.{u}) [TransitiveModel V] (C Ω B A e Y N D T l : ZFSet.{u}) :
     Prop where
+  /-- The dense set belongs to the submodel. -/
   memD : D ∈ N
+  /-- The set `D` is open and dense. -/
   dense : BoundedQSet.Open (Cnd V B A e Y) rndBinSeqs D
+  /-- The table belongs to the submodel. -/
   memT : T ∈ N
+  /-- The table is positive. -/
   table : PosTable C Ω (Cnd V B A e Y) (codeLe V (aleph1In V) B A e Y) T rndBinSeqs []
+  /-- Each condition has an extension which is paired with the root. -/
   root : ∀ s ∈ Cnd V B A e Y, ∃ s' ∈ Cnd V B A e Y, s' ⊆ s ∧ ZFSet.pair s' (nd []) ∈ T
+  /-- The index belongs to the submodel. -/
   meml : l ∈ N
+  /-- The index is a countable ordinal. -/
   index : l ∈ aleph1In V
 
 /-- One transition as a relation between codes of stages. -/

@@ -34,10 +34,13 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {B A e Y C Ω P le T T' p r s b
 /-- A positive table below `p` which is closed under replacing the labels from level `n` on by
 larger ones. -/
 structure Tab (C Ω P T : ZFSet.{u}) (n : ℕ) (p : ZFSet.{u}) : Prop where
+  /-- The table is closed under extensions of conditions. -/
   down : ∀ s ∈ P, s ⊆ p → ∀ s' ∈ P, s' ⊆ s → ∀ u,
     ZFSet.pair s (nd u) ∈ T → ZFSet.pair s' (nd u) ∈ T
+  /-- Labels from level `n` on can be replaced by larger ones. -/
   mono : ∀ s ∈ P, ∀ u v, Under n u v → u.take n = v.take n → ZFSet.pair s (nd u) ∈ T →
     ZFSet.pair s (nd v) ∈ T
+  /-- Each requirement can be treated below each condition by a further label. -/
   ext : ∀ s ∈ P, s ⊆ p → ∀ u, n ≤ u.length → ZFSet.pair s (nd u) ∈ T → ∀ b ∈ Ω, ∀ m,
     ∃ s' ∈ P, s' ⊆ s ∧ ∃ x, Good C b m x ∧ ZFSet.pair s' (nd (u ++ [x])) ∈ T
 

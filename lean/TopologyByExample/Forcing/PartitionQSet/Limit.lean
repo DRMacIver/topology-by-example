@@ -83,11 +83,16 @@ theorem limit_mem (S : Setting V B A e Y) {δ : ZFSet.{u}} (hδ : δ ∈ aleph1I
 structure Run (V : Set ZFSet.{u}) [TransitiveModel V] (C Ω B A e Y N : ZFSet.{u}) (ℓ : Line.{u})
     (D T l r : ℕ → ZFSet.{u}) (v : ℕ → Node) (K a G : ℕ → ZFSet.{u}) (E : ℕ → List ℕ)
     (q : ZFSet.{u}) : Prop where
+  /-- Each step has a task. -/
   task : ∀ n, IsTask V C Ω B A e Y N (D n) (T n) (l n)
+  /-- Each step gives a stage of the fusion. -/
   stage : ∀ n, Stage C Ω (Cnd V B A e Y) e N ℓ (r n) (v n) (K n) (a n) (famOf (G n))
+  /-- Each stage treats the task of the preceding step. -/
   next : ∀ n, Next C Ω (Cnd V B A e Y) A e N ℓ (D n) (T n) (l n) (r n) (v n) (K n) (G n)
     (r (n + 1)) (v (n + 1)) (K (n + 1)) (a (n + 1)) (G (n + 1)) (E (n + 1))
+  /-- The limit belongs to the model. -/
   mem : q ∈ V
+  /-- The limit is the intersection of the conditions. -/
   limit : ∀ s, s ∈ q ↔ s ∈ rndBinSeqs.{u} ∧ ∀ n, s ∈ r n
 
 namespace Run

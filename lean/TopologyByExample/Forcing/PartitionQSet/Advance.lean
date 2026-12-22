@@ -31,8 +31,11 @@ variable {C Ω : ZFSet.{u}} {ℓ : Line.{u}} {𝒩 : Set (Set ℕ)} {O : Set Nod
 
 /-- The relations of a system are arithmetical. -/
 structure Sys.Arith (𝒩 : Set (Set ℕ)) (Q : Sys) : Prop where
+  /-- The extension relation is arithmetical. -/
   le : Ar 𝒩 fun p : ℕ × ℕ ↦ Q.le p.1 p.2
+  /-- The domains are arithmetical. -/
   dom : Ar 𝒩 fun p : ℕ × ℕ ↦ Q.dom p.1 p.2
+  /-- The set of numbers is arithmetical. -/
   row : Ar 𝒩 Q.row
 
 section Substitution
@@ -112,9 +115,13 @@ end Substitution
 stays in the tree `O`, and records a state which may be entered from there. -/
 structure Entry (O : Set Node) (Q : Sys) (ent : Node → St → ℕ → Prop) (w : Node) (x y : ℕ) :
     Prop where
+  /-- The node with the label `x` belongs to the tree. -/
   mem : w ++ [x] ∈ O
+  /-- The label `y` contains the label `x`. -/
   part : Part x y
+  /-- The state recorded by `y` may be entered. -/
   ent : ent (w ++ [x]) (st y) y
+  /-- The part of the domain in the set of numbers is bounded by `y`. -/
   bound : ∀ k, Q.dom (st y).1 k → Q.row k → k ≤ y
 
 /-- The tree of all walks entered from the node `w`. -/

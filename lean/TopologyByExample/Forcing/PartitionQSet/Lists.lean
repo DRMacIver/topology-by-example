@@ -84,15 +84,22 @@ def both (P U T : ZFSet.{u}) (n c : ℕ) : ZFSet.{u} := U ∩ shade P T [] n c
 it is defined almost everywhere on a row. -/
 structure Reach (P A e U T l r : ZFSet.{u}) (F : List ℕ) (u : Node) (n c : ℕ) (r' : ZFSet.{u}) :
     Prop where
+  /-- The condition `r'` extends `r`. -/
   sub : r' ⊆ r
+  /-- The condition `r'` has no values on `F`. -/
   off : Off e r' F
+  /-- The condition `r'` decides that `u` belongs to the table. -/
   dcd : Dcd e P (both P U T n c) r' F u
+  /-- The condition `r'` is defined almost everywhere on the row `l`. -/
   alm : Alm A e l r'
 
 /-- The sequence `g` of conditions contains the sequence `g₀` and is closed under extensions. -/
 structure Closed (P A e U T l g₀ g : ZFSet.{u}) : Prop where
+  /-- All members of the sequence are conditions. -/
   mem : ∀ a, cond g a ∈ P
+  /-- The sequence contains `g₀`. -/
   old : ∀ a, ∃ a', cond g a' = cond g₀ a
+  /-- If a member of the sequence has a suitable extension, then there is one in the sequence. -/
   ext : ∀ a F u n c, (∃ r ∈ P, Reach P A e U T l (cond g a) F u n c r) →
     ∃ a', Reach P A e U T l (cond g a) F u n c (cond g a')
 
@@ -144,10 +151,15 @@ variable {P A e U T l g g₀ r r' s : ZFSet.{u}}
 
 /-- The submodel contains the parameters. -/
 structure Params (N P A e : ZFSet.{u}) : Prop where
+  /-- The set of conditions belongs to the submodel. -/
   carrier : P ∈ N
+  /-- The almost disjoint family belongs to the submodel. -/
   rows : A ∈ N
+  /-- The code for pairs belongs to the submodel. -/
   code : e ∈ N
+  /-- The set of finite sequences belongs to the submodel. -/
   seqs : rndBinSeqs ∈ N
+  /-- The conditions are sets of finite sequences. -/
   sub : ∀ r ∈ P, r ⊆ rndBinSeqs
 
 /-- The set `r` is the member of `g` with number `a`. -/

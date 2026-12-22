@@ -103,6 +103,10 @@ realised:
 - {cell: '11', row: qset, souslin: false, by: ['Judah-Shelah coding, partition posets, wide trees and all Souslin trees'], lean: realised_qSet_noPartition_noSouslin_uniformity}
 - {cell: '11P', row: power, souslin: true, by: [9a], lean: realised_random_power}
 - {cell: '11P', row: plain, souslin: true, by: ['9'], lean: realised_random}
+- {cell: '11P', row: power, souslin: false, by: [wide trees alternating with the tree poset], lean: realised_partition_uniformity_noTree_power}
+- {cell: '11P', row: plain, souslin: false, by: ['the same, collapsed'], lean: realised_partition_uniformity_noTree}
+- {cell: '11P', row: qset, souslin: true, by: ['Q-set coding, a partition built with it, and wide trees'], lean: realised_qSet_partition_uniformity}
+- {cell: '11P', row: qset, souslin: false, by: ['Q-set coding, a partition built with it, wide trees and Souslin trees'], lean: realised_qSet_partition_noSouslin_uniformity}
 - {cell: '10', row: power, souslin: false, by: [Miller reals alternating with the tree poset], lean: realised_miller_noTree_power}
 - {cell: '10', row: plain, souslin: false, by: ['the same, collapsed'], lean: realised_miller_noTree}
 - {cell: '12', row: power, souslin: true, by: ['one poset for all partitions, and a Souslin tree'], lean: realised_noPartition_power}
@@ -115,4 +119,6 @@ realised:
 - {cell: '12P', row: plain, souslin: true, by: [B, short partition iteration], lean: realised_sacks}
 - {cell: '12P', row: qset, souslin: true, by: [Q-set coding and a partition built with it], lean: realised_qSet_partition}
 - {cell: '12P', row: qset, souslin: false, by: ['Q-set coding, a partition built with it, and trees'], lean: realised_qSet_partition_noSouslin}
+- {cell: '12P', row: power, souslin: false, by: [Sacks reals alternating with the tree poset], lean: realised_sacks_noTree_power}
+- {cell: '12P', row: plain, souslin: false, by: ['the same, collapsed'], lean: realised_sacks_noTree}
 undetermined: []

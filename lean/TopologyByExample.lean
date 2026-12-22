@@ -858,6 +858,8 @@ public import TopologyByExample.Forcing.PartitionTight.Cover
 public import TopologyByExample.Forcing.PartitionTight.Extension
 public import TopologyByExample.Forcing.PartitionTight.Force
 public import TopologyByExample.Forcing.PartitionTight.ForceMix
+public import TopologyByExample.Forcing.PartitionTight.Forced
+public import TopologyByExample.Forcing.PartitionTight.Fusion
 public import TopologyByExample.Forcing.PartitionTight.Ground
 public import TopologyByExample.Forcing.PartitionTight.Iterate
 public import TopologyByExample.Forcing.PartitionTight.Join
@@ -870,8 +872,13 @@ public import TopologyByExample.Forcing.PartitionTight.Plan
 public import TopologyByExample.Forcing.PartitionTight.Quotient
 public import TopologyByExample.Forcing.PartitionTight.Reading
 public import TopologyByExample.Forcing.PartitionTight.Relations
+public import TopologyByExample.Forcing.PartitionTight.Reorder
 public import TopologyByExample.Forcing.PartitionTight.Row
+public import TopologyByExample.Forcing.PartitionTight.Sacks
+public import TopologyByExample.Forcing.PartitionTight.SacksRows
 public import TopologyByExample.Forcing.PartitionTight.Sets
+public import TopologyByExample.Forcing.PartitionTight.SouslinFree
+public import TopologyByExample.Forcing.PartitionTight.SouslinFreeWide
 public import TopologyByExample.Forcing.PartitionTight.Stage
 public import TopologyByExample.Forcing.PartitionTight.Strings
 public import TopologyByExample.Forcing.PartitionTight.Submodel
@@ -882,6 +889,8 @@ public import TopologyByExample.Forcing.PartitionTight.Tail
 public import TopologyByExample.Forcing.PartitionTight.TotallyProper
 public import TopologyByExample.Forcing.PartitionTight.Transition
 public import TopologyByExample.Forcing.PartitionTight.Uniform
+public import TopologyByExample.Forcing.PartitionTight.Wide
+public import TopologyByExample.Forcing.PartitionTight.WideOrder
 public import TopologyByExample.Forcing.PowerCollapse.Collapse
 public import TopologyByExample.Forcing.PowerCollapse.Realised
 public import TopologyByExample.Forcing.PowerCollapse.Sequences

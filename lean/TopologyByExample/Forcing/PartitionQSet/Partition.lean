@@ -36,12 +36,18 @@ open BoundedQSet (Setting)
 the model `V`, there is a good line for each suitable submodel with the element `X`, and each such
 submodel contains the tower. -/
 structure Lines (V : Set ZFSet.{u}) [TransitiveModel V] (C B A e X : ZFSet.{u}) : Prop where
+  /-- The family belongs to the model. -/
   memC : C ∈ V
+  /-- The parameter belongs to the model. -/
   memX : X ∈ V
+  /-- The sets of the family are pairwise disjoint or equal. -/
   disjoint : IsDisjoint C (Index V)
+  /-- The sets `B`, `A` and `e` form a tower with a code. -/
   setting : Setting V B A e ∅
+  /-- There is a good line for each suitable submodel. -/
   line : ∀ θ N, Model V θ N → X ∈ N → ArithModel V θ N ∧ C ∈ N ∧ Index V ∈ N ∧ B ∈ N ∧
     ∃ ℓ, IsLine V C (Index V) B N ℓ ∧ Fast C (Index V) ℓ (reals N) ∧ ℓ.Covers C (Index V)
+  /-- Each suitable submodel, also of another model, contains the tower. -/
   params : ∀ (W : Set ZFSet.{u}) [TransitiveModel W], ∀ θ N, ArithModel W θ N → X ∈ N →
     A ∈ N ∧ e ∈ N ∧ rndBinSeqs.{u} ∈ N
 
@@ -59,6 +65,17 @@ theorem exists_lines {V : Set ZFSet.{u}} [TransitiveModel V] (hCH : CHIn V) :
       hℓ.fast, hℓ.covers⟩
   · obtain ⟨hA, h1⟩ := hp W hm.model (hp W hm.model hN).2
     exact ⟨hA, hp W hm.model h1⟩
+
+/-- A further element of the model can be made available in all submodels with the parameter. -/
+theorem Lines.withParam {V : Set ZFSet.{u}} [TransitiveModel V] {C B A e X J : ZFSet.{u}}
+    (h : Lines V C B A e X) (hJ : J ∈ V) : ∃ Y, Lines V C B A e Y ∧
+      ∀ (W : Set ZFSet.{u}) [TransitiveModel W], ∀ θ N, ArithModel W θ N → Y ∈ N → J ∈ N := by
+  have hp (W : Set ZFSet.{u}) [TransitiveModel W] {θ N : ZFSet.{u}} (hm : Model W θ N)
+      (h : ZFSet.pair J X ∈ N) := elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 h
+  exact ⟨ZFSet.pair J X, ⟨h.memC, pair_mem hJ h.memX, h.disjoint, h.setting,
+    fun θ N hm hN ↦ h.line θ N hm (hp V hm hN).2,
+    fun W _ θ N hm hN ↦ h.params W θ N hm (hp W hm.model hN).2⟩,
+    fun W _ θ N hm hN ↦ (hp W hm.model hN).1⟩
 
 /-- **Preservation of a partition.** After a countable support iteration of length `ω₂` of proper
 forcings with the one-step preservation property for lines, the Cantor space is a union of `ℵ₁`

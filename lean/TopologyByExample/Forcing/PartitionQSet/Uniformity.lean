@@ -6,12 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PartitionForcing.Different.Wide
-public import TopologyByExample.Forcing.PartitionTight.OneStep
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.BoundedQSet.Uniformity
 import TopologyByExample.Forcing.PartitionQSet.Codes
 import TopologyByExample.Forcing.PartitionQSet.Partition
 import TopologyByExample.Forcing.PartitionQSet.Trees
+import TopologyByExample.Forcing.PartitionTight.Wide
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Universe.Borel
 
@@ -19,11 +19,10 @@ import TopologyByExample.Forcing.Universe.Borel
 # An uncountable `Q`-set and a partition with `𝔡 = ℵ₁ < non(ℳ)`
 
 In the iteration of the forcings which code sets of countable ordinals we use the forcing with wide
-trees at the remaining stages, which makes the reals of the preceding model meagre. We assume that
-this forcing also has the one-step preservation property for lines. Then in the last model
+trees at the remaining stages, which makes the reals of the preceding model meagre. This forcing
+also has the one-step preservation property for lines. So in the last model
 `𝔡 = ℵ₁ < non(ℳ) = 𝔠 = 2^ℵ₁`, there is an uncountable `Q`-set, and the Cantor space is a union of
-`ℵ₁` disjoint nonempty closed sets. We obtain such models with and without a Souslin tree. The
-assumption is an explicit hypothesis of all theorems in this file.
+`ℵ₁` disjoint nonempty closed sets. We obtain such models with and without a Souslin tree.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -41,16 +40,9 @@ open TransitiveModel BoundedQSet PartitionTight ProperIteration
 open PartitionForcing hiding stagePoset
 open PartitionForcing.Different
 
-/-- The forcing with wide trees has the one-step preservation property for lines at all stages of
-iterations of length `ω₂`. -/
-@[expose] def WidePreservesLines : Prop :=
-  ∀ (M : CTM.{u}) (C Ω B X : ZFSet.{u}), Supplies (wideSpec M aleph2In_mem isOrdinal_aleph2In)
-    fun N Q ↦ PreservesLines N.carrier Q C Ω B X
-
 /-- A model with an uncountable `Q`-set and a Souslin tree in which the Cantor space is a union of
-`ℵ₁` disjoint nonempty closed sets, with `𝔡 = ℵ₁ < non(ℳ)` and `𝔠 = 2^ℵ₁ = ℵ₂`, if wide
-trees preserve lines. -/
-theorem exists_ctm_souslinTree_uniformity (hw : WidePreservesLines.{u}) :
+`ℵ₁` disjoint nonempty closed sets, with `𝔡 = ℵ₁ < non(ℳ)` and `𝔠 = 2^ℵ₁ = ℵ₂`. -/
+theorem exists_ctm_souslinTree_uniformity :
     ∃ N : CTM.{u}, ExistsQSetIn N.carrier ∧ ExistsBinarySouslinTreeIn N.carrier ∧
       ClosedPartitionIn N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
       PowerAleph1EqContinuumIn N.carrier ∧ DominatingNumberEqAleph1In N.carrier ∧
@@ -59,11 +51,13 @@ theorem exists_ctm_souslinTree_uniformity (hw : WidePreservesLines.{u}) :
   have hCH := gchIn_implies_chIn hGCH
   obtain ⟨b, hb, hbf, hbs⟩ := exists_book hGCH
   have hf := isFunction_of_isFunc hbf
-  obtain ⟨C, B, A, e, X, L⟩ := exists_lines hCH
+  obtain ⟨C, B, A, e, _, L⟩ := exists_lines hCH
+  obtain ⟨X, L, hX⟩ := L.withParam (nodeCode_mem M)
   let D : Ground M.carrier := ⟨B, A, e, L.setting.memB, L.setting.memA, L.setting.meme⟩
   let R := wideSpec M aleph2In_mem isOrdinal_aleph2In
   have hR : IsBackdrop R := isBackdrop_wide M
-  have hRL := hw M C (Index M.carrier) B X
+  have hRL := supplies_wide_preservesLines M (C := C) (Ω := Index M.carrier) (B := B)
+    aleph2In_mem isOrdinal_aleph2In hX
   obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (withCodes D hb R)
     (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
   obtain ⟨hQ, hc, hp, hd⟩ := withCodes_last_model D hb hR L.setting hGCH hbf hbs hG
@@ -84,9 +78,8 @@ theorem exists_ctm_souslinTree_uniformity (hw : WidePreservesLines.{u}) :
   exact mix_of_notMem _ (supplies_wide_makesMeagre M _ _) hβ hs hK
 
 /-- A model with an uncountable `Q`-set and without Souslin trees in which the Cantor space is a
-union of `ℵ₁` disjoint nonempty closed sets, with `𝔡 = ℵ₁ < non(ℳ)` and `𝔠 = 2^ℵ₁ = ℵ₂`, if wide
-trees preserve lines. -/
-theorem exists_ctm_noSouslin_uniformity (hw : WidePreservesLines.{u}) :
+union of `ℵ₁` disjoint nonempty closed sets, with `𝔡 = ℵ₁ < non(ℳ)` and `𝔠 = 2^ℵ₁ = ℵ₂`. -/
+theorem exists_ctm_noSouslin_uniformity :
     ∃ N : CTM.{u}, ExistsQSetIn N.carrier ∧ ¬ExistsBinarySouslinTreeIn N.carrier ∧
       ClosedPartitionIn N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
       PowerAleph1EqContinuumIn N.carrier ∧ DominatingNumberEqAleph1In N.carrier ∧
@@ -95,12 +88,14 @@ theorem exists_ctm_noSouslin_uniformity (hw : WidePreservesLines.{u}) :
   have hCH := gchIn_implies_chIn hGCH
   obtain ⟨b, hb, hbf, hbs⟩ := exists_book hGCH
   have hf := isFunction_of_isFunc hbf
-  obtain ⟨C, B, A, e, X, L⟩ := exists_lines hCH
+  obtain ⟨C, B, A, e, _, L⟩ := exists_lines hCH
+  obtain ⟨X, L, hX⟩ := L.withParam (nodeCode_mem M)
   obtain ⟨k, hk, hkf⟩ := exists_digitCode M.carrier
   let D : Ground M.carrier := ⟨B, A, e, L.setting.memB, L.setting.memA, L.setting.meme⟩
   let R := wideSpec M aleph2In_mem isOrdinal_aleph2In
   have hR : IsBackdrop R := isBackdrop_wide M
-  have hRL := hw M C (Index M.carrier) B X
+  have hRL := supplies_wide_preservesLines M (C := C) (Ω := Index M.carrier) (B := B)
+    aleph2In_mem isOrdinal_aleph2In hX
   have hT := hR.withTrees hb hk
   have hTL := supplies_withTrees hb hk
     (supplies_tree_preservesLines M hk hb C (Index M.carrier) B X) hRL
@@ -132,12 +127,10 @@ end PartitionQSet
 namespace UniverseProfile
 
 /-- `𝔰 = 𝔟 = 𝔡 = cov(ℳ) = ℵ₁ < non(ℳ)` with `2^ℵ₁ = 𝔠`, there are an uncountable `Q`-set and a
-Souslin tree, and Cantor space is a union of `ℵ₁` disjoint nonempty closed sets,
-if wide trees preserve lines. -/
-theorem realised_qSet_partition_uniformity_of_wide
-    (hw : PartitionQSet.WidePreservesLines.{u}) :
+Souslin tree, and Cantor space is a union of `ℵ₁` disjoint nonempty closed sets. -/
+theorem realised_qSet_partition_uniformity :
     (withQSet true false false false true false true false).Realised.{u} := by
-  obtain ⟨M, hQ, hT, hP, hc, hp, hd, hn⟩ := PartitionQSet.exists_ctm_souslinTree_uniformity.{u} hw
+  obtain ⟨M, hQ, hT, hP, hc, hp, hd, hn⟩ := PartitionQSet.exists_ctm_souslinTree_uniformity.{u}
   have h0 := continuumEqAleph2In_implies_not_chIn hc
   have hb := dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hd
   have hs := dominatingNumberEqAleph1In_implies_splittingNumberEqAleph1In hd
@@ -148,12 +141,10 @@ theorem realised_qSet_partition_uniformity_of_wide
   constructor <;> simp [withQSet, withTree, *]
 
 /-- `𝔰 = 𝔟 = 𝔡 = cov(ℳ) = ℵ₁ < non(ℳ)` with `2^ℵ₁ = 𝔠`, there is an uncountable `Q`-set, there are
-no Souslin trees, and Cantor space is a union of `ℵ₁` disjoint nonempty closed sets,
-if wide trees preserve lines. -/
-theorem realised_qSet_partition_noSouslin_uniformity_of_wide
-    (hw : PartitionQSet.WidePreservesLines.{u}) :
+no Souslin trees, and Cantor space is a union of `ℵ₁` disjoint nonempty closed sets. -/
+theorem realised_qSet_partition_noSouslin_uniformity :
     (withQSet true false false false true false true true).Realised.{u} := by
-  obtain ⟨M, hQ, hT, hP, hc, hp, hd, hn⟩ := PartitionQSet.exists_ctm_noSouslin_uniformity.{u} hw
+  obtain ⟨M, hQ, hT, hP, hc, hp, hd, hn⟩ := PartitionQSet.exists_ctm_noSouslin_uniformity.{u}
   have h0 := continuumEqAleph2In_implies_not_chIn hc
   have hb := dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hd
   have hs := dominatingNumberEqAleph1In_implies_splittingNumberEqAleph1In hd

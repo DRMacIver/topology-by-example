@@ -6,7 +6,7 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 83 of the 101 occur, and Lean proves this for all of them.**
+**At least 89 of the 101 occur, and Lean proves this for all of them.**
 What is left mostly involves Souslin's hypothesis
 without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
 
@@ -60,9 +60,9 @@ An entry names a model. A dash marks an assignment not settled here.
 | 9 | 1 | 1 | > | 1 | > | | 9c | r/rMA | 9b | r/rMA | creature, Miller | the same, trees |
 | 10 | 1 | 1 | > | 1 | 1 | | 13a | Miller/$R$ | 13 | Miller/$R$ | – | – |
 | 11 | 1 | 1 | 1 | 1 | > | no partition | all partitions, wide trees | the same/$R$ | wide trees | all partitions, wide trees/$R$ | coding, wide trees | the same, trees |
-| 11P | 1 | 1 | 1 | 1 | > | partition | 9a | – | 9 | – | – | – |
+| 11P | 1 | 1 | 1 | 1 | > | partition | 9a | wide trees/$R$ | 9 | wide trees/$R$ | coding, lines, wide trees | the same, trees |
 | 12 | 1 | 1 | 1 | 1 | 1 | no partition | all partitions | all partitions/$R$ | partition posets | all partitions/$R$ | coding | coding, trees |
-| 12P | 1 | 1 | 1 | 1 | 1 | partition | B1, short | – | B, short | – | coding, lines | the same, trees |
+| 12P | 1 | 1 | 1 | 1 | 1 | partition | B1, short | Sacks/$R$ | B, short | Sacks/$R$ | coding, lines | the same, trees |
 
 Here r/MA means many random reals over a model of Martin's axiom, r/rMA the same over a model of the
 restricted axiom described below, FS is the Fischer–Steprāns model, and
@@ -522,6 +522,13 @@ The property preserved is that every function $\Phi$ computed from a new real is
 $h_n$, so they can be kept outside the domain of the condition. Posets which add no reals, such as Souslin trees, preserve it too, and so do countable supports. This gives
 **cell 12P with a $Q$-set**, with and without a Souslin tree, [proved in Lean](../../lean/TopologyByExample/Forcing/PartitionQSet/Realised.lean).
 
+Posets with a suitable fusion, such as Sacks forcing and the wide trees, also preserve the property. If wide trees are used at some of the stages, then $\operatorname{non}(\mathcal M)>\aleph_1$.
+This gives **cell 11P with a $Q$-set**, with and without a Souslin tree, [proved in Lean](../../lean/TopologyByExample/Forcing/PartitionQSet/Uniformity.lean).
+
+The same partition can be used without a $Q$-set. The poset $R$ adds no reals, so it preserves the property. Alternating $R$ with Sacks forcing gives **cell 12P, power S and plain S**,
+[proved in Lean](../../lean/TopologyByExample/Forcing/PartitionTight/SouslinFree.lean), and alternating it with the wide trees gives **cell 11P, power S and plain S**,
+[proved in Lean](../../lean/TopologyByExample/Forcing/PartitionTight/SouslinFreeWide.lean).
+
 ### Trees with large norms
 
 For a $Q$-set with $\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak d$ the coding must add no Cohen real. In a model $M$ of GCH choose a fast sequence $k_j$ and finite
@@ -616,7 +623,7 @@ Other posets give other cells, and by the collapse below each power row also giv
 * The poset with big families of finite sets, alternated with Cohen forcing, gives **cell 3, power S and plain S**. It does not preserve
   every table of the ground model, but it preserves the regions below the graphs of functions. So the old functions remain unbounded, and $\mathfrak b=\aleph_1$.
 
-These thirteen are also
+These are also
 [proved in Lean](../../lean/TopologyByExample/Forcing/Universe/RealisedSouslinFree.lean).
 
 ### Lowering the power of $\aleph_1$
@@ -644,17 +651,27 @@ old reals become meagre and $\mathfrak d$ is still $\aleph_1$. This gives **cell
 
 ## What remains
 
-Of the 18 assignments not identified, 11 have Souslin's hypothesis and 7 a Souslin tree. By row, 4 are power,
-4 plain and 10 $Q$. Cell 2 is the only one with no model at all.
+Of the 12 assignments not identified, 6 have Souslin's hypothesis and 6 a Souslin tree. By row, 2 are power,
+2 plain and 8 $Q$. Cell 2 is the only one with no model at all.
 
-I found no new implication, so 101 may still be too large. The open places fall into groups.
+I found no new implication, so 101 may still be too large. The open places fall into two groups.
 
-1. **Souslin's hypothesis by countable supports** (cells 11P and 12P). The poset $R$ should be alternated with a poset which adds reals.
-   What is needed is a theorem that a partition of the ground model survives.
-2. **A $Q$-set with $\mathfrak d=\aleph_1<\operatorname{non}(\mathcal M)$ and a partition** (cell 11P). The partition of cell 12P must survive the wide trees too.
-3. **$Q$-sets with $\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak d$** (cells 2, 6, 6B and 10).
-4. **Can Borel's conjecture fail with $\operatorname{cov}(\mathcal M)=\aleph_1$ and large $\mathfrak b$ and $\mathfrak s$?** This is cell 2. Random reals over a
+1. **$Q$-sets with $\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak d$** (cells 2, 6, 6B and 10).
+2. **Can Borel's conjecture fail with $\operatorname{cov}(\mathcal M)=\aleph_1$ and large $\mathfrak b$ and $\mathfrak s$?** This is cell 2. Random reals over a
    model of Martin's axiom make $\mathfrak s=\aleph_1$, iterations with finite supports add Cohen reals, and the Mathias model satisfies Borel's conjecture.
+
+### Constraints on the open cells
+
+The following are paper arguments, not Lean proofs.
+
+Suppose the reals are an increasing union of proper subsets $R_\xi$, $\xi<\omega_1$, each closed under finite joins and arithmetical definability. Then **there is no uncountable $Q$-set**. For let $x_\alpha$,
+$\alpha<\omega_1$, be distinct reals, and let $b_\xi$ code the sequence of the $x_{\omega\xi+n}$. Choose $\zeta(\xi)\geq\xi$ with $b_\xi\in R_{\zeta(\xi)}$ and a real
+$r_\xi\notin R_{\zeta(\xi)}$, and let $Y$ contain $x_{\omega\xi+n}$ if and only if $r_\xi(n)=1$. If $d$ codes an $F_\sigma$ set whose trace is $Y$, take $\xi$ with $d\in R_\xi$. Then $r_\xi$ is arithmetical in
+$d$ and $b_\xi$, so it is in $R_{\zeta(\xi)}$, a contradiction. So $\aleph_1$ random reals over a model of Martin's axiom, which give the other rows of cell 6, cannot give the $Q$ rows of cells 2 and 6.
+
+For cell 2 one may try to extend a model of $\mathfrak b,\mathfrak s>\aleph_1$ by $\aleph_1$ reals $x_\xi$ which make $\operatorname{cov}(\mathcal M)=\aleph_1$ but split no more than the old reals. If the last forcing is built together
+with an iteration, and does not change at a stage which adds a Cohen real $z$, then $z$ is still Cohen over the model with all the $x_\xi$. If this happens cofinally often, then
+$\operatorname{cov}(\mathcal M)>\aleph_1$.
 
 ## How far each source was checked
 

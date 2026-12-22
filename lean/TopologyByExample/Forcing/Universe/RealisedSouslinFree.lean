@@ -9,6 +9,8 @@ public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Realised
 import TopologyByExample.Forcing.PartitionPromise.SouslinFree
 import TopologyByExample.Forcing.PartitionPromise.Uniformity
+import TopologyByExample.Forcing.PartitionTight.SouslinFree
+import TopologyByExample.Forcing.PartitionTight.SouslinFreeWide
 import TopologyByExample.Forcing.ProperModels.BigFamilyModel
 import TopologyByExample.Forcing.ProperModels.LaverPropertyModels
 import TopologyByExample.Forcing.ProperModels.MathiasCohenModel
@@ -20,8 +22,8 @@ import TopologyByExample.Forcing.ProperModels.SplittingModels
 Countable support iterations which alternate a poset destroying all Souslin trees with a poset
 adding reals give profiles with no Souslin trees and no uncountable `Q`-sets. The second poset is
 Mathias, Cohen, Miller, Laver or Hechler forcing, or the forcing with big families of finite sets,
-with narrow sets, or with perfect trees and promises to avoid closed sets. Each profile occurs with
-`2^ℵ₁ > 𝔠` and with `2^ℵ₁ = 𝔠`.
+with narrow sets, with perfect or wide trees, or with perfect trees and promises to avoid closed
+sets. Each profile occurs with `2^ℵ₁ > 𝔠` and with `2^ℵ₁ = 𝔠`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -125,5 +127,29 @@ theorem realised_bigFamilies_cohen_noTree_power :
 theorem realised_bigFamilies_cohen_noTree :
     (withoutTree false false false true true true false false).Realised.{u} :=
   realised_noSouslin_bigFamilies_cohen false
+
+/-- All five cardinals are `ℵ₁` and `[0, 1]` has a partition into `ℵ₁` closed sets, with
+`2^ℵ₁ > 𝔠` and no Souslin trees. -/
+theorem realised_sacks_noTree_power :
+    (withoutTree true true false false false false false true).Realised.{u} :=
+  realised_noSouslin_sacks true
+
+/-- All five cardinals are `ℵ₁` and `[0, 1]` has a partition into `ℵ₁` closed sets, with
+`2^ℵ₁ = 𝔠` and no Souslin trees. -/
+theorem realised_sacks_noTree :
+    (withoutTree false true false false false false false true).Realised.{u} :=
+  realised_noSouslin_sacks false
+
+/-- Only `non(ℳ)` is greater than `ℵ₁` and `[0, 1]` has a partition into `ℵ₁` closed sets, with
+`2^ℵ₁ > 𝔠` and no Souslin trees. -/
+theorem realised_partition_uniformity_noTree_power :
+    (withoutTree true true false false false true false true).Realised.{u} :=
+  realised_noSouslin_partition_uniformity true
+
+/-- Only `non(ℳ)` is greater than `ℵ₁` and `[0, 1]` has a partition into `ℵ₁` closed sets, with
+`2^ℵ₁ = 𝔠` and no Souslin trees. -/
+theorem realised_partition_uniformity_noTree :
+    (withoutTree false true false false false true false true).Realised.{u} :=
+  realised_noSouslin_partition_uniformity false
 
 end TopologyByExample.Forcing.UniverseProfile

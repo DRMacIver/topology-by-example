@@ -11,8 +11,6 @@ import TopologyByExample.Forcing.PartitionQSet.Preserve
 import TopologyByExample.Forcing.ProperIteration.Iterands
 import TopologyByExample.Forcing.Universe.Rows
 import TopologyByExample.Forcing.Examples.ModelProfiles
-import all TopologyByExample.Forcing.BoundedQSet.Separate
-import all TopologyByExample.Forcing.BoundedQSet.Tasks
 
 /-!
 # The iteration with codes and another iterand
@@ -40,120 +38,6 @@ open ProperIteration hiding upTo generic_upTo iter_aleph1 exists_step
 open PartitionForcing.Different
 
 variable {M : CTM.{u}} (D : Ground M.carrier) {b : ZFSet.{u}} (hb : b ∈ M.carrier)
-
-/-! ### Separation in the last model -/
-
-section Separation
-
-variable {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
-
-/-- The iteration uses the coding forcing at all stages where the bookkeeping gives a set with the
-element `∅` and without the element `{∅}`. -/
-@[expose] def UsesCodes (S : CSIterSpec M (aleph2In M.carrier)) : Prop :=
-  ∀ β (hβ : β ∈ aleph2In M.carrier), ∀ c, ZFSet.pair β c ∈ b → ∅ ∈ c → tag ∉ c → ∀ K
-    (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hβ)) K),
-      (csIterStageQ M S hβ).eval hK = stagePoset M D _ hK hb (trans aleph2In_mem hβ)
-
-/-- If the bookkeeping takes all small values arbitrarily late and new functions are dominated by
-old ones, then all sets of indices can be separated in the last model. -/
-theorem separates_of_codes (hD : Setting M.carrier D.B D.A D.e ∅)
-    (hdom : ∀ β (hβ : β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)) K
-      (hK : IsGeneric (csIterPoset M S hβ) K), ∀ f ∈ omegaFunsIn (M.extend _ hK).carrier,
-        ∃ g ∈ omegaFunsIn M.carrier, ∀ n ∈ ZFSet.omega, apply f n ∈ apply g n)
-    (hprop : CSIterAllProper M S)
-    (hcc : HasAleph2CC M.carrier (csIterPoset M S (ZFSet.mem_insert _ _)))
-    (hPs : (csIterPoset M S (ZFSet.mem_insert _ _)).P ⊆ PartitionForcing.Small M.carrier)
-    (hst : UsesCodes D hb S)
-    (hbf : ZFSet.IsFunc (aleph2In M.carrier) (PartitionForcing.Small M.carrier) b)
-    (hbs : ∀ x ∈ PartitionForcing.Small M.carrier, ∀ α ∈ aleph2In M.carrier,
-      ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ ZFSet.pair β x ∈ b)
-    (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) {Y : ZFSet.{u}}
-    (hY : Y ∈ (M.extend _ hG).carrier) :
-    ∃ P ∈ (M.extend _ hG).carrier, Separates (aleph1In M.carrier) D.A Y P := by
-  have h1 := aleph1In_mem (M := M.carrier)
-  have h2 := aleph2In_mem (M := M.carrier)
-  have h0 := empty_mem M.carrier
-  have hs0 : ({∅} : ZFSet.{u}) ∈ M.carrier := singleton_mem h0
-  have hp0 := prod_mem h1 hs0
-  let W := (M.extend _ hG).carrier
-  have hsub : M.carrier ⊆ W := subset_genericExtension _ hG.one_mem
-  have hsm {i} (hi : i ∈ aleph1In M.carrier) : i ∈ PartitionForcing.Small M.carrier :=
-    ordinal_mem_heredCardLtIn h2 isCardinalIn_aleph2In
-      (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In hi)
-  have hX : ZFSet.prod (ZFSet.sep (· ∈ Y) (aleph1In M.carrier)) {∅} ∈ W :=
-    prod_mem (sep_mem_of_definable (by zfdef) (hsub h1)) (hsub hs0)
-  have hinj : HasInjectionIn M.carrier (ZFSet.prod (aleph1In M.carrier) {∅})
-      (aleph1In M.carrier) := by
-    refine hasInjectionIn_trans hp0 (prod_mem h1 h1) h1 (hasInjectionIn_of_subset hp0 ?_)
-      (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In (omega_subset_alephNatIn 1))
-    intro z hz
-    obtain ⟨i, hi, x, hx, rfl⟩ := ZFSet.mem_prod.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨hi, ZFSet.mem_singleton.mp hx ▸
-      omega_subset_alephNatIn 1 ZFSet.omega_zero⟩
-  obtain ⟨E, hE, ⟨-, hE1⟩, α, hα, hEY⟩ := exists_taskName hcc hPs hG hp0 (fun z hz ↦ by
-    obtain ⟨i, hi, x, hx, rfl⟩ := ZFSet.mem_prod.mp hz
-    exact small_pair (hsm hi) (ZFSet.mem_singleton.mp hx ▸ small_empty)) hinj hX
-  have hEs : insert ∅ E ∈ PartitionForcing.Small M.carrier := small_insert small_empty hE
-  obtain ⟨β, hβ, hαβ, hbβ⟩ := hbs _ hEs α hα
-  have hK := generic_upTo hG hβ
-  let P := csIterPoset M (S) (ZFSet.mem_insert_of_mem _ hβ)
-  let K := upTo (S := S) β G
-  let N := (M.extend P hK).carrier
-  have hMN : M.carrier ⊆ N := subset_genericExtension _ hK.one_mem
-  have h1N : aleph1In N = aleph1In M.carrier := iter_aleph1 hprop _ hK
-  have hen : entry b β = insert ∅ E := entry_eq (isFunction_of_isFunc hbf) hbβ
-  have hgK {p} : p ∈ genericSet P K ↔ p ∈ K := mem_genericSet hK.subset
-  have hpair {p i : ZFSet.{u}} : ZFSet.pair p (ZFSet.pair i ∅) ≠ ∅ := fun h ↦ by
-    have : ({p} : ZFSet.{u}) ∈ ZFSet.pair p (ZFSet.pair i ∅) := ZFSet.mem_pair.mpr (.inl rfl)
-    exact ZFSet.notMem_empty _ (h ▸ this)
-  have ht {i} (hi : i ∈ aleph1In M.carrier) :
-      i ∈ target (aleph1In M.carrier) (entry b β) (genericSet P K) ↔ i ∈ Y := by
-    refine (ZFSet.mem_sep.trans (and_iff_right hi)).trans ?_
-    have := hEY β hβ hαβ (ZFSet.pair i ∅)
-      (ZFSet.pair_mem_prod.mpr ⟨hi, ZFSet.mem_singleton.mpr rfl⟩)
-    rw [ZFSet.pair_mem_prod, ZFSet.mem_sep] at this
-    simp only [ZFSet.mem_singleton, and_true, hi, true_and] at this
-    rw [this, hen]
-    refine exists_congr fun p ↦ and_congr hgK ?_
-    exact ZFSet.mem_insert_iff.trans (or_iff_right hpair)
-  obtain ⟨H, hH, hsubW⟩ := exists_step hG hβ
-  have hev := (hst β hβ _ hbβ (ZFSet.mem_insert ∅ E)
-    (fun h ↦ (ZFSet.mem_insert_iff.mp h).elim tag_ne_empty hE1) K hK).trans
-    (mixPoset_code (hen.symm ▸ ZFSet.mem_insert ∅ E))
-  have hSN : ∀ Z ∈ N, Setting N D.B D.A D.e Z := fun Z hZ ↦ ⟨hMN D.memB, hMN D.memA, hMN D.meme, hZ,
-    hD.code, h1N.symm ▸ hD.tower.extend_of_dominated (hdom β _ K hK)⟩
-  revert hH
-  rw [hev]
-  intro hH hsubW
-  obtain ⟨P', hP', hs⟩ := (hSN _ (target_mem (hMN h1) (hen.symm ▸ hMN (trans small_mem hEs))
-    (genericSet_mem_genericExtension _ hK.toIsFilter))).exists_separates (M.extend P hK) h1N.symm hH
-  exact ⟨P', hsubW hP', fun i hi ↦ (hs i hi).mono fun k hk hkA ↦ (hk hkA).trans (ht hi)⟩
-
-/-- If the bookkeeping takes all small values arbitrarily late and new functions are dominated by
-old ones, then there is an uncountable `Q`-set in the last model. -/
-theorem existsQSetIn_of_codes (hD : Setting M.carrier D.B D.A D.e ∅)
-    (hdom : ∀ β (hβ : β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)) K
-      (hK : IsGeneric (csIterPoset M S hβ) K), ∀ f ∈ omegaFunsIn (M.extend _ hK).carrier,
-        ∃ g ∈ omegaFunsIn M.carrier, ∀ n ∈ ZFSet.omega, apply f n ∈ apply g n)
-    (hprop : CSIterAllProper M S)
-    (hcc : HasAleph2CC M.carrier (csIterPoset M S (ZFSet.mem_insert _ _)))
-    (hPs : (csIterPoset M S (ZFSet.mem_insert _ _)).P ⊆ PartitionForcing.Small M.carrier)
-    (hst : UsesCodes D hb S)
-    (hbf : ZFSet.IsFunc (aleph2In M.carrier) (PartitionForcing.Small M.carrier) b)
-    (hbs : ∀ x ∈ PartitionForcing.Small M.carrier, ∀ α ∈ aleph2In M.carrier,
-      ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ ZFSet.pair β x ∈ b)
-    (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
-    ExistsQSetIn (M.extend _ hG).carrier := by
-  have hsub := subset_genericExtension _ hG.one_mem
-  have h1 : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
-    iter_aleph1 hprop (ZFSet.mem_insert _ _) hG
-  have C : Setting (M.extend _ hG).carrier D.B D.A D.e ∅ := ⟨hsub D.memB, hsub D.memA, hsub D.meme,
-    empty_mem _, hD.code, h1.symm ▸ hD.tower.extend_of_dominated (hdom _ _ G hG)⟩
-  refine C.existsQSetIn fun Z hZ _ ↦ ?_
-  rw [h1]
-  exact separates_of_codes D hb hD hdom hprop hcc hPs hst hbf hbs hG hZ
-
-end Separation
 
 /-! ### The stages with a code -/
 

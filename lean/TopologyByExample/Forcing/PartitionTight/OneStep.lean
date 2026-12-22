@@ -34,11 +34,17 @@ on it is arithmetical in `V`, each bound is less than the next mark, and its mar
 and form the row of `B` whose index is the height of `N`. -/
 structure IsLine (V : Set ZFSet.{u}) [TransitiveModel V] (C Ω B N : ZFSet.{u}) (ℓ : Line.{u}) :
     Prop where
+  /-- The indices belong to `Ω`. -/
   idx : ∀ j, ℓ.idx j ∈ Ω
+  /-- The line is steep. -/
   steep : ℓ.Steep C
+  /-- Lying on the line is arithmetical. -/
   arith : Ar (reals V) fun p : ℕ × Node ↦ On C ℓ p.1 p.2
+  /-- The marks are increasing. -/
   mono : StrictMono ℓ.num
+  /-- Each bound is less than the next mark. -/
   bound : ∀ j, ℓ.bd j < ℓ.num (j + 1)
+  /-- The marks form the row of `B` at the height of the submodel. -/
   marks : ∀ k : ℕ, ZFSet.pair (N ∩ aleph1In V) (zfNat k) ∈ B ↔ ∃ j, ℓ.num j = k
 
 /-- The tree of all nodes which are paired in `T` with a condition in the generic set `G`. -/

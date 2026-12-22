@@ -74,11 +74,17 @@ variable {Q : Sys} {dec : St → Node → Prop}
 
 /-- The label `x` at the end of `u` leads from the state `s` to its state. -/
 structure Move (Q : Sys) (dec : St → Node → Prop) (s : St) (x : ℕ) (u : Node) : Prop where
+  /-- The new function extends the old one. -/
   le : Q.le (st x).1 s.1
+  /-- The finite set grows. -/
   sub : s.2 ⊆ (st x).2
+  /-- The new function is not defined on the new finite set. -/
   free : ∀ k ∈ (st x).2, ¬ Q.dom (st x).1 k
+  /-- The mark is in the finite set, or in the old domain, or not in the set of numbers. -/
   mark : mark x ∈ (st x).2 ∨ Q.dom s.1 (mark x) ∨ ¬ Q.row (mark x)
+  /-- The part of the new domain in the set of numbers is bounded by the label. -/
   bound : ∀ k, Q.dom (st x).1 k → Q.row k → k ≤ x
+  /-- The new state decides the node. -/
   dec : dec (st x) u
 
 /-- The tree of walks above `w₀` which start in the state `s`. -/
@@ -145,10 +151,13 @@ variable {C Ω : ZFSet.{u}} {ℓ : Line.{u}}
 /-- The conditions under which trees of walks are positive: every state has an extension which
 treats a given requirement, and the domains meet the set of numbers in bounded sets. -/
 structure Rich (C Ω : ZFSet.{u}) (Q : Sys) (dec : St → Node → Prop) (n : ℕ) : Prop where
+  /-- Each requirement can be treated by extending the function outside a finite set. -/
   ext : ∀ s u, n ≤ u.length → dec s u → (∀ k ∈ s.2, ¬ Q.dom s.1 k) → ∀ F, s.2 ⊆ F →
     (∀ k ∈ F, ¬ Q.dom s.1 k) → ∀ b ∈ Ω, ∀ m, ∃ a x, Good C b m x ∧ Q.le a s.1 ∧
       (∀ k ∈ F, ¬ Q.dom a k) ∧ dec (a, F) (u ++ [x])
+  /-- The domains meet the set of numbers in bounded sets. -/
   bound : ∀ a, ∃ K, ∀ k, Q.dom a k → Q.row k → k ≤ K
+  /-- Labels can be replaced by larger ones. -/
   mono : ∀ s u x y, n ≤ u.length → Part x y → dec s (u ++ [x]) → dec s (u ++ [y])
 
 /-- A label with a given mark above finitely many labels which records a given state. -/

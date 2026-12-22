@@ -43,11 +43,16 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {C Ω E ι B θ N α : ZFSet.{u
 /-- The closed sets given by `C` are pairwise disjoint or equal, and all eventually vanishing points
 occur as singletons. -/
 structure IsDisjoint (C Ω : ZFSet.{u}) : Prop where
+  /-- The set `C` consists of pairs of an index and a number. -/
   sub : C ⊆ ZFSet.prod Ω ZFSet.omega
+  /-- The numbers are codes of strings. -/
   code : ∀ b, ∀ n : ℕ, ZFSet.pair b (zfNat n) ∈ C → ∃ s : Str, encode s = n
+  /-- The sets of strings are closed under initial segments. -/
   closed : ∀ b ∈ Ω, ∀ s t : Str, s ∈ sec C b → t <+: s → t ∈ sec C b
+  /-- Sets with a common point are equal. -/
   disjoint : ∀ b ∈ Ω, ∀ b' ∈ Ω, ∀ x, InBody (sec C b) x → InBody (sec C b') x →
     sec C b = sec C b'
+  /-- Each eventually vanishing point occurs as a singleton. -/
   point : ∀ σ : Str, ∃ b ∈ Ω, sec C b = PointTree σ
 
 /-- Every point which almost always avoids the sets on the line within the bounds belongs to a
@@ -58,12 +63,19 @@ member of the family. -/
 /-- The line is met by all positive trees in the submodel `N`, and every point which almost always
 avoids the sets on the line within the bounds is covered. -/
 structure IsGoodLine (V : Set ZFSet.{u}) (C Ω N : ZFSet.{u}) (ℓ : Line.{u}) : Prop where
+  /-- The indices belong to `Ω`. -/
   idx : ∀ j, ℓ.idx j ∈ Ω
+  /-- The positive trees of the submodel meet the line. -/
   fast : Fast C Ω ℓ (reals N)
+  /-- The line is steep. -/
   steep : ℓ.Steep C
+  /-- Lying on the line is arithmetical. -/
   arith : Ar (reals V) fun p : ℕ × Node ↦ On C ℓ p.1 p.2
+  /-- The marks are increasing. -/
   mono : StrictMono ℓ.num
+  /-- Marks and bounds alternate. -/
   bound : ∀ j, ℓ.num j < ℓ.bd j ∧ ℓ.bd j < ℓ.num (j + 1)
+  /-- The line covers. -/
   covers : ℓ.Covers C Ω
 
 /-- A point in a set of a stage lies in the tree of an eventually vanishing point or in a new

@@ -38,18 +38,29 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {θ N C Ω B A e Y P D T l p p'
 /-- A stage of the fusion below the condition `p` above the node `w`. -/
 structure Stage (C Ω P e N : ZFSet.{u}) (ℓ : Line.{u}) (p : ZFSet.{u}) (w : Node) (U g : ZFSet.{u})
     (G : Set (Node × St)) : Prop where
+  /-- The condition belongs to the submodel. -/
   mem : p ∈ N
+  /-- The set `p` is a condition. -/
   cnd : p ∈ P
+  /-- The table belongs to the submodel. -/
   table : U ∈ N
+  /-- The sequence of conditions belongs to the submodel. -/
   list : g ∈ N
+  /-- The family of nodes with states is arithmetical in the submodel. -/
   family : Ar (reals N) (· ∈ G)
+  /-- The table is positive below the condition. -/
   tab : Tab C Ω P U w.length p
+  /-- All members of the sequence are conditions. -/
   conds : ∀ a, cond g a ∈ P
+  /-- A state extends `p`, has no values on its finite set, and decides its node. -/
   att : ∀ u s, (u, s) ∈ G → w <+: u →
     cond g s.1 ⊆ p ∧ Off e (cond g s.1) s.2 ∧
       Dcd e P U (cond g s.1) s.2 u
+  /-- Each requirement can be treated by a further label. -/
   ext : ∀ u s, (u, s) ∈ G → w <+: u → ∀ b ∈ Ω, ∀ m, ∃ x, Good C b m x ∧ ∃ s', (u ++ [x], s') ∈ G
+  /-- The nodes above `w` can be shortened. -/
   pre : ∀ u x s, (u ++ [x], s) ∈ G → w <+: u → ∃ s', (u, s') ∈ G
+  /-- The tree of the nodes in the family meets the line. -/
   meets : Meets C ℓ {u | ∃ s, (u, s) ∈ G} w
 
 /-- The states of the nodes on the line contain the finite set `F` and all marks on the line. -/
@@ -61,10 +72,15 @@ def Marks (C : ZFSet.{u}) (ℓ : Line.{u}) (w : Node) (F : List ℕ) (G : Set (N
 `D`, the table `T` and the row `l`. -/
 structure Treat (P A e D T l : ZFSet.{u}) (p' : ZFSet.{u}) (F : List ℕ) (w' : Node)
     (U' : ZFSet.{u}) : Prop where
+  /-- The condition has no values on `F`. -/
   off : Off e p' F
+  /-- The condition is defined almost everywhere on the row `l`. -/
   alm : Alm A e l p'
+  /-- The condition decides that `w'` belongs to the table. -/
   dcd : Dcd e P U' p' F w'
+  /-- All conditions in the table belong to `D`. -/
   dense : ∀ s ∈ P, ∀ u, ZFSet.pair s (nd u) ∈ U' → s ∈ D
+  /-- The nodes of the new table lie above nodes of `T` with finitely many initial segments. -/
   root : ∃ c, ∀ s ∈ P, ∀ u, ZFSet.pair s (nd u) ∈ U' → ∃ v, Under w'.length v u ∧
     encode (v.take w'.length) ≤ c ∧ ZFSet.pair s (nd v) ∈ T
 
@@ -72,9 +88,13 @@ structure Treat (P A e D T l : ZFSet.{u}) (p' : ZFSet.{u}) (F : List ℕ) (w' : 
 family `G` at a node which has the length of `w'`. -/
 structure Leads (C : ZFSet.{u}) (ℓ : Line.{u}) (w : Node) (G : Set (Node × St)) (w' : Node)
     (F : List ℕ) : Prop where
+  /-- The node `w'` extends `w`. -/
   above : w <+: w'
+  /-- The node `w'` is longer than `w`. -/
   lt : w.length < w'.length
+  /-- The node `w'` lies on the line from the length of `w` on. -/
   on : On C ℓ w.length w'
+  /-- The family has a node of this length on the line with the finite set `F`. -/
   state : ∃ v s, (v, s) ∈ G ∧ w <+: v ∧ On C ℓ w.length v ∧ v.length = w'.length ∧ s.2 = F
 
 /-- Restricting a table to an open set of conditions keeps it positive. -/
