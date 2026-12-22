@@ -6,6 +6,7 @@ from __future__ import annotations
 import importlib.util
 import hashlib
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -508,10 +509,11 @@ def test_bounds_tooltips_keep_every_digit_of_large_counts(tmp_path, monkeypatch)
     upper, conditional = 2**62 + 17, 2**60 + 3
     scope = scoring.ScopeBounds(
         n_props=64, u_zfc=upper + 5, u_cons=conditional + 7, l_zfc_named=1,
-        u_zfc_reduced=upper, u_cons_reduced=conditional,
+        u_zfc_reduced=upper, u_cons_reduced=conditional, pending_rows=5,
     )
     snapshot = scoring.BoundsSnapshot(
         id="large", date="2026-12-20", commit="abc", label="Large", main=scope, all_props=scope,
+        studies={"toy": scoring.ScopeBounds(3, 8, 8, 2, pending_rows=3)},
     )
     monkeypatch.setattr(scoring, "load_row_awards", lambda path: [])
     monkeypatch.setattr(scoring, "load_bounds_history", lambda path: [snapshot])
@@ -521,6 +523,8 @@ def test_bounds_tooltips_keep_every_digit_of_large_counts(tmp_path, monkeypatch)
     ), with_sources=False)
     page = (out / "problems" / "bounds.html").read_text()
     assert f'title="{upper:,} combinations"' in page
+    assert '<strong title="5 combinations">5</strong>' in page
+    assert re.search(r'<td class="num">2</td>\s*<td class="num">3</td>', page)
     assert f"U_ZFC = {upper + 5:,} " in page
     assert f"U_eff = {upper:,} " in page
     assert f"U_cons,eff = {conditional:,} " in page
