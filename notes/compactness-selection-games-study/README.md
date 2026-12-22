@@ -23,7 +23,8 @@ changed no count.
 | --- | ---: |
 | Candidates allowed by the ZFC theorems | 8,278 |
 | Realised in ZFC, with a replayed recipe | 3,819 |
-| Undecided | 4,459 |
+| Without an example in ZFC | 4,459 |
+| of these, realised under ◇ (42 of them already under CH) | 199 |
 | Gap | 1.12 bits |
 
 The recipes are sums, products and other constructions on named spaces. Repeated recipe search on fixed values
@@ -86,9 +87,28 @@ games and the strong Choquet property hold for an Alexandroff duplicate exactly 
 * **A separable variant of the Bernstein extension.** Attach private copies only over a countable dense set of $X$.
   This should make the extension k-Lindelöf when $X$ and $N$ are hemicompact or have countable k-networks. An
   estimate made at 9,699 realised candidates of the original study gave about 300 more.
-* **k-Menger $k_1$-spaces that are not σ-compact** are the longest obligation.
 * **Closed retracts.** The co-countable extension of $X$ does not have closed retracts if $X$ is a $T_1$ space with an
   isolated point and another point. Without the free copies, countable $T_1$ spaces with closed retracts should work.
+
+## Is every k-Menger $k_1$-space σ-compact?
+
+ZFC does not prove it. Under ◇ the catalogue has six Lean-verified counterexamples among T₀ spaces: `ladder-fan`,
+`tower-fan`, `coloured-ladder-fan`, `single-selection-fan`, `labelled-ladders` and `escaping-strip`. The first two
+are zero-dimensional and Hausdorff. So the 1,194 candidates of the longest obligation cannot all be excluded by
+one theorem. These spaces and sums with them realise 146 under ◇. The other 1,048 have no recorded example, even
+under ◇. Some may follow from unknown values: ten for `labelled-ladders`, coherent and $k_2$ for `escaping-strip`,
+and k-Rothberger for `coloured-ladder-fan`. The rest need further examples.
+
+Whether ZFC proves that a counterexample exists is not settled here. What is known, all in `content/`:
+
+* A counterexample is not strategically k-Menger, not first countable and has no σ-locally finite network.
+* Assume the $P$-ideal dichotomy on the space. Then some sequence in a counterexample has compact traces that are not
+  analytic (`compact-traces-analytic-dichotomy`), hence not countably generated.
+
+So a model of the dichotomy in which all such traces are analytic would make the statement independent. No such model
+is recorded, and none is claimed. All six examples assume ◇. Informally, ◇ contradicts the dichotomy on $\omega_1$: the argument of
+`stationary-escape-dichotomy` applies to the sets $R_\alpha$ of `ladder-fan`. That remark is not a recorded theorem.
+A construction in ZFC would have to work where the dichotomy holds.
 
 ## Pruning, 22 December 2026
 
@@ -106,7 +126,9 @@ every selection property and the joint study of the two kinds of game. The proje
 | the four $k$-cover properties, coherent (point games) | 22 | 5,576 | 2,912 | 2,664 |
 | the six point-cover properties ($k$-games) | 21 | 8,134 | 3,544 | 4,590 |
 
-If every combination listed under "Obligations" were excluded by a theorem, 4,185 candidates would remain.
+If every combination listed under "Obligations" were excluded by a theorem, 4,185 candidates would remain. This
+is no longer possible in ZFC, since ◇ realises 199 of the undecided candidates. At least 4,018 candidates
+(3,819 + 199) stay whatever theorems of ZFC are found.
 
 ## Order of work
 

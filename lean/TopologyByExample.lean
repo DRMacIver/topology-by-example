@@ -728,6 +728,7 @@ public import TopologyByExample.Slices.Sparse
 public import TopologyByExample.Slices.SparseBounds
 public import TopologyByExample.Slices.SparseDecision
 public import TopologyByExample.Spaces.CofiniteDescendingCircles
+public import TopologyByExample.Spaces.DiamondFanProperties
 public import TopologyByExample.Spaces.OddThreeSphere
 public import TopologyByExample.Spaces.DescendingTree
 public import TopologyByExample.Spaces.FiniteSubsetOrder.Stabilizers
@@ -886,6 +887,7 @@ public import TopologyByExample.Spaces.CofiniteTrace
 public import TopologyByExample.Spaces.CofiniteWithDiscreteTail
 public import TopologyByExample.Spaces.CohenModifiedPlank
 public import TopologyByExample.Spaces.CoherentFan
+public import TopologyByExample.Spaces.EscapingStripProfile
 public import TopologyByExample.Spaces.CollapsedBernstein
 public import TopologyByExample.Spaces.CollapsedBernsteinProducts
 public import TopologyByExample.Spaces.CollapsedErdosInfinity

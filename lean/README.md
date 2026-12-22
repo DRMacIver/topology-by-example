@@ -3265,6 +3265,8 @@ construction or its results.
 - `Spaces/CountableLadderTree`: the ladder tree with countable exceptional sets.
 - `Spaces/CountableLineFamily`: countable lines through every point.
 - `Spaces/CubeFaceSpaces`: limit points for faces of the Cantor cube.
+- `Spaces/DiamondFanProperties`: isolated points and limits in ladder fans.
+- `Spaces/EscapingStripProfile`: separation, covering and category in the descending strip.
 - `Spaces/FibredLimitCopies`: copies of a compact space with a fibre over each point of the interval.
 - `Spaces/IntervalLeaves`: an interval with uncountably many isolated points attached to each point.
 - `Spaces/IntervalTree`: a tree of countable ordinals with limits of the immediate successors.
