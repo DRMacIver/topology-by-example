@@ -4679,6 +4679,7 @@ public import TopologyByExample.Theorems.HairyDendrite
 public import TopologyByExample.Theorems.HalfLineCharts
 public import TopologyByExample.Theorems.HarvestedImplications
 public import TopologyByExample.Theorems.HasClosedPoint
+public import TopologyByExample.Theorems.HereditarilyLindelofDiagonal
 public import TopologyByExample.Theorems.HereditarilyParacompactSober
 public import TopologyByExample.Theorems.HereditaryCardinality
 public import TopologyByExample.Theorems.HereditaryCovering
