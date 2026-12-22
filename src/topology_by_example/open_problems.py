@@ -1027,6 +1027,7 @@ def load_solutions(path: Path | None) -> list[SolutionRecord]:
                     fast_entries = None
             if fast_entries is not None:
                 out = []
+                seen.clear()  # (a file read before may be gone)
                 for name, mtime_ns, size, digest, closes, cached, recs_tuples, fallback, raw_text in fast_entries:
                     seen[name] = (mtime_ns, size, closes)
                     if cached:
@@ -1069,6 +1070,7 @@ def load_solutions(path: Path | None) -> list[SolutionRecord]:
             entries = None
         if entries is not None:
             out = []
+            seen.clear()
             for name, mtime_ns, size, digest, closes, cached, parsed, raw_text in entries:
                 seen[name] = (mtime_ns, size, closes)
                 if cached:
@@ -1097,6 +1099,7 @@ def load_solutions(path: Path | None) -> list[SolutionRecord]:
     with os.scandir(path) as entries:
         names = sorted(e.name for e in entries
                        if os.path.splitext(e.name)[1] in (".yaml", ".yml") and e.is_file())
+    seen.clear()
     for name in names:
         with open(os.path.join(directory, name), encoding="utf-8") as handle:
             text = handle.read()
