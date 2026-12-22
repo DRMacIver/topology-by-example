@@ -105,6 +105,69 @@ pub fn stat_fingerprint(prefix: &str, roots: &[String]) -> Result<String, String
     Ok(format!("{h1:016x}{h2:016x}"))
 }
 
+/// Exact same digest as [`stat_fingerprint(prefix, &[dir])`], reusing already-stat'd direct
+/// children `(filename, mtime_ns, size)` so callers that already read the directory's files do
+/// not `stat()` thousands of files a second time.
+pub fn stat_fingerprint_dir_with_known(
+    prefix: &str,
+    dir: &Path,
+    known: &rustc_hash::FxHashMap<&str, (u128, u64)>,
+) -> Result<String, String> {
+    let mut entries_out: Vec<(PathBuf, u128, u64)> = Vec::with_capacity(known.len() + 8);
+    let mut extra_files: Vec<PathBuf> = Vec::new();
+    let mut subdirs: Vec<PathBuf> = Vec::new();
+    let rd = fs::read_dir(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
+    for entry in rd {
+        let entry = entry.map_err(|e| format!("{}: {e}", dir.display()))?;
+        let path = entry.path();
+        let ft = entry
+            .file_type()
+            .map_err(|e| format!("{}: {e}", path.display()))?;
+        if ft.is_dir() {
+            subdirs.push(path);
+        } else if ft.is_file() {
+            if let Some(name) = entry.file_name().to_str() {
+                if let Some(&(mtime_ns, len)) = known.get(name) {
+                    entries_out.push((path, mtime_ns, len));
+                    continue;
+                }
+            }
+            extra_files.push(path);
+        }
+    }
+    for d in &subdirs {
+        collect_files(d, &mut extra_files)?;
+    }
+    for p in extra_files {
+        let meta = fs::metadata(&p).map_err(|e| format!("{}: {e}", p.display()))?;
+        let mtime_ns = meta
+            .modified()
+            .ok()
+            .and_then(|t| t.duration_since(UNIX_EPOCH).ok())
+            .map_or(0u128, |d| d.as_nanos());
+        entries_out.push((p, mtime_ns, meta.len()));
+    }
+    entries_out.sort_unstable_by(|a, b| {
+        a.0.as_os_str()
+            .as_encoded_bytes()
+            .cmp(b.0.as_os_str().as_encoded_bytes())
+    });
+    let mut h1 = 0xcbf2_9ce4_8422_2325u64;
+    let mut h2 = 0x8422_2325_cbf2_9ce4u64;
+    fnv1a_update(&mut h1, prefix.as_bytes());
+    fnv1a_update(&mut h2, prefix.as_bytes());
+    for (p, mtime_ns, len) in &entries_out {
+        let path_bytes = p.as_os_str().as_encoded_bytes();
+        fnv1a_update(&mut h1, path_bytes);
+        fnv1a_update(&mut h1, &mtime_ns.to_le_bytes());
+        fnv1a_update(&mut h1, &len.to_le_bytes());
+        fnv1a_update(&mut h2, &len.to_le_bytes());
+        fnv1a_update(&mut h2, path_bytes);
+        fnv1a_update(&mut h2, &mtime_ns.to_le_bytes());
+    }
+    Ok(format!("{h1:016x}{h2:016x}"))
+}
+
 fn is_ident_char(b: u8) -> bool {
     b.is_ascii_alphanumeric() || b == b'_' || b == b'.' || b == b'\''
 }

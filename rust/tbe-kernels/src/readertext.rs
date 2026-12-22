@@ -1264,42 +1264,75 @@ fn read_and_inspect_references(
     html_buf: &mut Vec<u8>,
 ) -> Result<(Option<Vec<String>>, Vec<Option<usize>>), String> {
     use std::io::{Read, Seek, SeekFrom};
+    const FAST_TAIL: usize = 4096;
     const TAIL_LEN: u64 = 16384;
     html_buf.clear();
     let mut f = std::fs::File::open(p).map_err(|e| format!("{p}: {e}"))?;
+    let file_len = f.metadata().ok().map(|m| m.len());
     if openings.is_empty() {
-        if let Ok(meta) = f.metadata() {
-            let len = meta.len();
-            if len > TAIL_LEN {
-                f.seek(SeekFrom::End(-(TAIL_LEN as i64)))
+        if let Some(len) = file_len {
+            if len > FAST_TAIL as u64 {
+                let mut stack_buf = [0u8; FAST_TAIL];
+                f.seek(SeekFrom::End(-(FAST_TAIL as i64)))
                     .map_err(|e| format!("{p}: {e}"))?;
-                f.read_to_end(html_buf).map_err(|e| format!("{p}: {e}"))?;
-                if rf.refs_open_rev.rfind(html_buf.as_slice()).is_some() {
-                    return references_inspect_bytes(html_buf.as_slice(), p, openings, rf);
+                f.read_exact(&mut stack_buf)
+                    .map_err(|e| format!("{p}: {e}"))?;
+                if rf.refs_open_rev.rfind(&stack_buf).is_some() {
+                    return references_inspect_bytes(&stack_buf, p, openings, rf);
                 }
-                let tail = html_buf.as_slice();
-                if rf.refs_h.find(tail).is_none() {
-                    let ul_pos = rf.ul_end_sec.find(tail);
+                if rf.refs_h.find(&stack_buf).is_none() {
+                    let ul_pos = rf.ul_end_sec.find(&stack_buf);
                     let no_refs = match ul_pos {
                         None => true,
                         Some(pos) => {
-                            // If a non-references `<section ` opens before `</ul>\n</section>`,
-                            // or `</details>` closes the last section, the references section
-                            // cannot be spanning the tail.
-                            memchr::memmem::find(&tail[..pos], b"<section ").is_some()
-                                || memchr::memmem::rfind(tail, b"</details>\n</section>").is_some()
+                            memchr::memmem::find(&stack_buf[..pos], b"<section ").is_some()
+                                || memchr::memmem::rfind(&stack_buf, b"</details>\n</section>")
+                                    .is_some()
                         }
                     };
                     if no_refs {
                         return Ok((None, Vec::new()));
                     }
                 }
-                html_buf.clear();
+                if len > TAIL_LEN {
+                    f.seek(SeekFrom::End(-(TAIL_LEN as i64)))
+                        .map_err(|e| format!("{p}: {e}"))?;
+                    html_buf.resize(TAIL_LEN as usize, 0);
+                    f.read_exact(html_buf).map_err(|e| format!("{p}: {e}"))?;
+                    if rf.refs_open_rev.rfind(html_buf.as_slice()).is_some() {
+                        return references_inspect_bytes(html_buf.as_slice(), p, openings, rf);
+                    }
+                    let tail = html_buf.as_slice();
+                    if rf.refs_h.find(tail).is_none() {
+                        let ul_pos = rf.ul_end_sec.find(tail);
+                        let no_refs = match ul_pos {
+                            None => true,
+                            Some(pos) => {
+                                memchr::memmem::find(&tail[..pos], b"<section ").is_some()
+                                    || memchr::memmem::rfind(tail, b"</details>\n</section>")
+                                        .is_some()
+                            }
+                        };
+                        if no_refs {
+                            return Ok((None, Vec::new()));
+                        }
+                    }
+                }
                 f.seek(SeekFrom::Start(0)).map_err(|e| format!("{p}: {e}"))?;
             }
         }
     }
-    f.read_to_end(html_buf).map_err(|e| format!("{p}: {e}"))?;
+    if let Some(len) = file_len {
+        let len_usize = len as usize;
+        html_buf.resize(len_usize, 0);
+        if f.read_exact(html_buf).is_err() {
+            html_buf.clear();
+            f.seek(SeekFrom::Start(0)).map_err(|e| format!("{p}: {e}"))?;
+            f.read_to_end(html_buf).map_err(|e| format!("{p}: {e}"))?;
+        }
+    } else {
+        f.read_to_end(html_buf).map_err(|e| format!("{p}: {e}"))?;
+    }
     references_inspect_bytes(html_buf, p, openings, rf)
 }
 

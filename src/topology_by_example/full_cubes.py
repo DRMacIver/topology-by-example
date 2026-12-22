@@ -25,6 +25,12 @@ from .content import axiom_closure, consistency_covered
 from .finite_sums import HFPP
 from .profile_dag import TheoryCNF
 
+try:
+    from . import _query as _native_query
+    _NATIVE_CUBE_POOL_GROW = getattr(_native_query, "cube_pool_grow", None)
+except ImportError:
+    _NATIVE_CUBE_POOL_GROW = None
+
 
 @dataclass(frozen=True)
 class Cube:
@@ -218,6 +224,31 @@ class Pool:
             common &= self.neutral[p]
         neutral = [self.neutral[p] for p in axes]
         changes = [self.changed[p] & common for p in axes]
+        if nodes is None and type(self) is Pool and _NATIVE_CUBE_POOL_GROW is not None:
+            n_rows = self.suppliers.bit_length()
+            n_bytes = max(1, (n_rows + 7) // 8)
+            rw_bytes = [w.to_bytes(n_bytes, "little") for w in root.witnesses]
+            nu_bytes = [m.to_bytes(n_bytes, "little") for m in neutral]
+            ch_bytes = [m.to_bytes(n_bytes, "little") for m in changes]
+            init_best_extra = len(best.properties) - len(required)
+            layer_extra = None if layer is None else layer - len(required)
+            best_idx, ties_idx, visited = _NATIVE_CUBE_POOL_GROW(
+                n_rows,
+                rw_bytes,
+                nu_bytes,
+                ch_bytes,
+                init_best_extra,
+                layer_extra,
+                ties is not None,
+            )
+            if best_idx is not None:
+                best = self.build((*required, *(axes[i] for i in best_idx)))
+                if ties is not None:
+                    ties.clear()
+            if ties is not None:
+                for idxs in ties_idx:
+                    ties.add(tuple(sorted((*required, *(axes[i] for i in idxs)))))
+            return self.build(sorted(best.properties)), visited, True
         visited = 0
         with Solver(name="cadical195") as sat:
             # Layer one is axes. Only try triples with three validated pairs.
@@ -257,6 +288,7 @@ class Pool:
                     sat.add_clause([-i - 1 for i in cut])
 
             fast_pool = type(self) is Pool
+            all_axis_indices = frozenset(range(len(axes)))
 
             def visit(cube, chosen, remaining, chosen_neutral):
                 nonlocal visited, best
@@ -285,14 +317,18 @@ class Pool:
                         ni = neutral[i]
                         chg = changes[i] & chosen_neutral
                         if chg:
-                            nw = tuple(w & ni for w in witnesses)
+                            nw = [w & ni for w in witnesses]
                             if all(nw):
                                 children.append(i)
-                                child_cubes[i] = (*nw, chg)
+                                nw.append(chg)
+                                child_cubes[i] = tuple(nw)
                                 continue
-                            learn((*chosen, i), (*nw, chg))
+                            nw.append(chg)
+                            learn((*chosen, i), tuple(nw))
                         else:
-                            learn((*chosen, i), (*(w & ni for w in witnesses), 0))
+                            nw = [w & ni for w in witnesses]
+                            nw.append(0)
+                            learn((*chosen, i), tuple(nw))
                 else:
                     for i in remaining:
                         child = self.append(cube, axes[i])
@@ -304,7 +340,7 @@ class Pool:
                 # Every descendant must use a subset of these validated
                 # children. Never read a model or expand an unverified set.
                 assumptions = [i + 1 for i in chosen]
-                assumptions.extend(-i - 1 for i in set(range(len(axes))).difference(chosen, children))
+                assumptions.extend(-i - 1 for i in all_axis_indices.difference(chosen, children))
                 while children and size + len(children) >= target():
                     if not sat.solve(assumptions=assumptions):
                         break

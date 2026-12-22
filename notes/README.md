@@ -30,6 +30,7 @@ differ. Each note opens with a one-line status. Keep them for the record; do not
 | `ROADMAP.md` | The state of the project and every outstanding plan. | **Maintained**: the one file here kept current. |
 | `grid-completion/` | The plan for completing the grid (`plan.md`, with per-space and per-cell tables and its script), and per phase or batch (`properties/`, `batch-1/` to `batch-3/`) the research note, parcel briefs and hand-backs. | Batches 1–3 and the property phase integrated; batch 4 next (`ROADMAP.md`). |
 | `pi-base-gaps/` | What our content has that the pinned π-Base snapshot lacks (`report.md`), with the scripts that produced it. | One-off, stale: regenerate before use. |
+| `property-clamping.md` | Which properties, fixed as true or false, leave at most 1000 full profiles, and how each of those was settled. | First pass finished; rerun `property_clamp` when properties are added. |
 | `space-results-inventory.md` | Inventory of the Lean results about single spaces, for the pass that wrote `content/spaces/<id>/results/`. | Finished. |
 
 The scripts here are one-off analysis aids, not part of the tooling (`src/`, `tools/`), and are

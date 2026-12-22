@@ -36,7 +36,7 @@ theorem compactlyCoherentSpace : CompactlyCoherentSpace (Space h) := inferInstan
 
 /-- One member can be selected from each compact cover. -/
 theorem kRothberger_of_diamond : Wins .compact .one .sequence (Space h) :=
-  kRothberger (exists_system h).choose_spec.2.2
+  kRothberger (exists_system h).choose_spec.2.2.1
 
 /-- Finite selections from compact covers suffice. -/
 theorem kMenger_of_diamond : Wins .compact .fin .sequence (Space h) :=

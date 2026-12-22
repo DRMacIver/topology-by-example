@@ -12,6 +12,11 @@
   - {source: jensen-1972-fine-structure, locator: 'Lemma 6.5, pp. 293–294'}
   - {source: vidnyanszky-2014, locator: 'Theorem 1.3'}
   note: 'All three principles hold in the constructible universe.'
+- axioms: [gch, diamond-for-stationary-systems]
+  references:
+  - {source: godel-1940, locator: 'consistency of GCH in the constructible universe'}
+  - {source: handbook-set-theoretic-topology, locator: 'Chapter 15 (Tall), Section 2, pp. 694–700'}
+  note: 'Both principles hold in the constructible universe.'
 - axioms: [continuum-at-least-aleph-omega, power-continuum-at-least-aleph-omega]
   references:
   - {source: friedman-honzik-2008, locator: 'Definition 3.1 and Theorem 3.8'}
@@ -26,6 +31,16 @@
   - {source: friedman-honzik-2008, locator: 'Definition 3.1 and Theorem 3.8'}
   - {source: godel-1940, locator: 'consistency of GCH'}
   note: 'Set $F(\aleph_0)=\aleph_1$ and $F(\kappa)=\max(\kappa^+,\aleph_{\omega+1})$ for every uncountable regular $\kappa$. This preserves CH while making the power set of the continuum have cardinality $\aleph_{\omega+1}$.'
+- axioms: ['~ch', '~continuum-at-least-aleph-omega', power-continuum-at-least-aleph-omega]
+  references:
+  - {source: friedman-honzik-2008, locator: 'Definition 3.1 and Theorem 3.8'}
+  - {source: godel-1940, locator: 'consistency of GCH'}
+  note: 'Set $F(\aleph_0)=\aleph_2$ and $F(\kappa)=\max(\kappa^+,\aleph_{\omega+1})$ for every uncountable regular $\kappa$. The continuum is then $\aleph_2$, and its power set has cardinality $\aleph_{\omega+1}$.'
+- axioms: [ch, power-continuum-at-least-aleph-omega]
+  references:
+  - {source: friedman-honzik-2008, locator: 'Definition 3.1 and Theorem 3.8'}
+  - {source: godel-1940, locator: 'consistency of GCH'}
+  note: 'Set $F(\aleph_0)=\aleph_1$ and $F(\kappa)=\max(\kappa^+,\aleph_{\omega+1})$ for every uncountable regular $\kappa$. The continuum is then $\aleph_1$, and its power set has cardinality $\aleph_{\omega+1}$.'
 - axioms:
   - bounding-number-aleph-one
   - ~ch
@@ -133,8 +148,26 @@
   references:
   - {source: handbook-set-theoretic-topology, locator: 'Chapter 21 (Baumgartner), Section 3, Theorem 3.1'}
   note: 'Relative to a supercompact cardinal, the proper forcing iteration gives PFA with $\mathfrak c=\aleph_2$. Martin’s axiom for $\aleph_1$ dense sets then gives $\aleph_1<\mathfrak p\le\mathfrak t\le\mathfrak c$.'
+- axioms: [pfa, continuum-aleph-two]
+  references:
+  - {source: handbook-set-theoretic-topology, locator: 'Chapter 21 (Baumgartner), Section 3, Theorem 3.1'}
+  note: 'Relative to a supercompact cardinal, the proper forcing iteration gives PFA with $\mathfrak c=\aleph_2$.'
 - axioms: [bounding-number-aleph-one, '~meagre-covering-aleph-one']
   references:
   - {source: kunen-1980-independence-proofs, locator: 'Chapter VII, §5–§6'}
   - {source: blass-2003-combinatorial-cardinal, locator: '§5 and §11'}
   note: 'Adding $\aleph_2$ Cohen reals to a model of CH preserves an unbounded ground-model family of size $\aleph_1$ while raising the covering number of category to $\aleph_2$, giving $\mathfrak{b} = \aleph_1 < \mathrm{cov}(\mathcal{M})$.'
+- axioms: [interval-aleph-one-closed-partition, '~ch']
+  references:
+  - {source: miller-1980-disjoint-closed-sets, locator: abstract}
+  - {source: blass-2003-combinatorial-cardinal, locator: §11}
+  note: 'Add at least $\aleph_2$ random reals to a model of CH. A partition of $[0,1]$ into closed nowhere dense sets built in the ground model so as to exhaust every Borel probability measure still covers $[0,1]$ in the extension.'
+- axioms: [interval-aleph-one-closed-partition, continuum-above-aleph-two]
+  references:
+  - {source: blass-2003-combinatorial-cardinal, locator: §11}
+  - {source: godel-1940, locator: 'consistency of GCH'}
+  note: 'Add $\aleph_3$ random reals to a model of GCH. The continuum becomes $\aleph_3$, and a partition of $[0,1]$ into closed nowhere dense sets built in the ground model so as to exhaust every Borel probability measure still covers $[0,1]$ in the extension.'
+- axioms: [martins-axiom-sigma-centred, continuum-above-aleph-two]
+  references:
+  - {source: kunen-1980-independence-proofs, locator: 'Chapter VIII, §6'}
+  note: "Over a model of GCH the finite-support iteration of ccc posets of length $\\omega_3$ gives Martin's axiom together with $\\mathfrak c=\\aleph_3$."

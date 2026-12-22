@@ -1164,6 +1164,16 @@
   notes: arXiv preprint arXiv:1208.5424v2 (version dated 28 Mar 2015); the title page prints the author
     line as 'M. MALLIARIS AND S. SHELAH AND S. SHELAH'.
 
+- id: miller-1980-disjoint-closed-sets
+  kind: reference
+  authors:
+    - Arnold W. Miller
+  title: 'Covering $2^\omega$ with $\omega_1$ disjoint closed sets'
+  year: 1980
+  notes: >-
+    In The Kleene Symposium (J. Barwise, H. J. Keisler and K. Kunen, eds.), Studies in Logic and the
+    Foundations of Mathematics 101, North-Holland, pp. 415-421.
+
 - id: miller-1995-descriptive-set-theory-forcing
   kind: reference
   authors:
@@ -3404,3 +3414,9 @@
   edition: arXiv version 0910.4063v2
   year: 2010
   url: https://arxiv.org/abs/0910.4063v2
+- id: mira-tall-analytic-ideals
+  kind: reference
+  authors: [Mira]
+  title: No tall analytic ideal is Ramsey
+  url: https://github.com/Mira-Cult/math/tree/f2954b0fe94cafe25e3cf38589cd565d60e69d44/notes/set-theory/tall-analytic-ideals/lean
+  licence: MIT

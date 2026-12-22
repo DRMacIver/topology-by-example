@@ -41,10 +41,10 @@ private theorem select_row (h : GapFilter.Rothberger d.F) (U : ℕ → Set (Set 
   let P (n : ℕ) := {t : Finset ℕ | ∃ V ∈ U n, K ⊆ V ∧
     {i | mk i ∉ V ∧ (t : Set ℕ) ⊆ d.label i}.Countable}
   have hp (n) (A) (ha : A ∈ d.F) : ∃ t ∈ P n, (t : Set ℕ) ⊆ A := by
-    obtain ⟨i, rfl⟩ := d.onto A ha
+    obtain ⟨i, hi⟩ := d.base A ha
     obtain ⟨V, hv, hs⟩ := (hu n).2.2.2 _ (hk.insert (mk i))
     obtain ⟨t, ht, hc⟩ := test_of_open ((hu n).2.1 V hv) (hs (mem_insert _ _))
-    exact ⟨t, ⟨V, hv, (subset_insert _ _).trans hs, hc⟩, ht⟩
+    exact ⟨t, ⟨V, hv, (subset_insert _ _).trans hs, hc⟩, ht.trans hi⟩
   obtain ⟨t, ht, hit⟩ := h P hp
   choose W hw hsub hc using ht
   refine ⟨W, _, countable_iUnion hc, fun n ↦ ⟨hw n, ?_⟩, fun A ha ↦ ?_⟩

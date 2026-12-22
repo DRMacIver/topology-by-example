@@ -907,8 +907,13 @@ where
             .ok()
             .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
             .map_or(0, |d| d.as_nanos() as i128);
-        buf.clear();
-        file.read_to_end(buf).map_err(|e| format!("{}: {e}", path.display()))?;
+        buf.resize(size as usize, 0);
+        if file.read_exact(buf).is_err() {
+            use std::io::{Seek, SeekFrom};
+            buf.clear();
+            let _ = file.seek(SeekFrom::Start(0));
+            file.read_to_end(buf).map_err(|e| format!("{}: {e}", path.display()))?;
+        }
         let text = std::str::from_utf8(buf)
             .map_err(|e| format!("{}: invalid UTF-8: {e}", path.display()))?;
         let hash = *blake3::hash(text.as_bytes()).as_bytes();
