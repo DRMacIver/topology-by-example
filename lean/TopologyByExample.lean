@@ -2658,6 +2658,7 @@ public import TopologyByExample.Theorems.CompactSplitting
 public import TopologyByExample.Theorems.CompactTestRetraction
 public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.CompactUltrafilterNotSober
+public import TopologyByExample.Theorems.CompactUltrafilterSelection
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.CompleteArcSpace
@@ -4255,6 +4256,7 @@ public import TopologyByExample.Theorems.TorontoTraces
 public import TopologyByExample.Theorems.TorsionLocalOrbits
 public import TopologyByExample.Theorems.TotallyDisconnectedConeFixedPoint
 public import TopologyByExample.Theorems.TotallySeparatedInversion
+public import TopologyByExample.Theorems.TopologicalAlternatives
 public import TopologyByExample.Theorems.TowerUltrafilterPoints
 public import TopologyByExample.Theorems.TreeIncidenceRealisation
 public import TopologyByExample.Theorems.TriageBatch10Theorems

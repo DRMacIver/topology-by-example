@@ -1,0 +1,190 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Theorems.CohenAndRandomTopology
+public import TopologyByExample.Theorems.QSetExtent
+public import TopologyByExample.Theorems.SplittingCompactness
+import TopologyByExample.Spaces.SuslinLine
+import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
+import TopologyByExample.Theorems.CompactHausdorffBatch7LitTheorems
+
+/-!
+# Simultaneous topological implications of set-theoretic hypotheses
+
+Three pairs of familiar universal statements have incompatible conclusions. The
+remaining four statements concern compacta of size at most the continuum, compact
+S-spaces, ordered spaces and category. Martin's axiom at ℵ₁ with continuum ℵ₂ gives
+seven successes. In the other direction a small dominating family, a Luzin set,
+a Souslin tree and a cardinal arithmetic equality give eight failures. An uncountable
+Q-set decides whether a ninth statement fails.
+
+These are implications of the stated hypotheses. The construction of models of
+set theory is separate from the implications proved here.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+-/
+
+public section
+
+open Cardinal Set TopologicalSpace
+
+namespace TopologyByExample.TopologicalAlternatives
+
+open CardinalCharacteristics CohenAndRandomTopology SetTheory
+
+/-- Countably compact spaces of weight at most ℵ₁ are sequentially compact. -/
+def SmallWeightSequences : Prop :=
+  ∀ (X : Type) [TopologicalSpace X] [CountablyCompactSpace X],
+    (∃ B : Set (Set X), IsTopologicalBasis B ∧ #B ≤ aleph 1) → SeqCompactSpace X
+
+/-- Sequentially compact dyadic compacta are metrizable. -/
+def DyadicMetrizability : Prop :=
+  ∀ (X : Type) [TopologicalSpace X] [DyadicSpace X], SeqCompactSpace X → MetrizableSpace X
+
+/-- Lindelöf spaces of size at most ℵ₁ are Rothberger. -/
+def SmallLindelofRothberger : Prop :=
+  ∀ (X : Type) [TopologicalSpace X] [LindelofSpace X],
+    #X ≤ aleph 1 → CoverGames.Wins .point .one .sequence X
+
+/-- Metrizable Rothberger spaces are countable. -/
+def MetrizableRothbergerCountable : Prop :=
+  ∀ (X : Type) [TopologicalSpace X] [MetrizableSpace X],
+    CoverGames.Wins .point .one .sequence X → Countable X
+
+/-- Compact Hausdorff spaces of size at most the continuum are sequentially compact. -/
+def ContinuumSizeSequences : Prop :=
+  ∀ (X : Type) [TopologicalSpace X] [CompactSpace X] [T2Space X],
+    CardinalityAtMostContinuum X → SeqCompactSpace X
+
+/-- Hereditarily separable compact Hausdorff spaces are perfectly normal. -/
+def HereditarilySeparablePerfectlyNormal : Prop :=
+  ∀ (X : Type) [TopologicalSpace X] [CompactSpace X] [T2Space X]
+    [HereditarilySeparableSpace X], PerfectlyNormalSpace X
+
+/-- Every linearly orderable space with the countable chain condition is separable. -/
+def OrderedSeparable : Prop :=
+  ∀ (X : Type) [TopologicalSpace X], (∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) →
+    (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
+      S.Countable) → SeparableSpace X
+
+/-- Crowded separable metrizable spaces of size at most ℵ₁ are meagre in themselves. -/
+def SmallCrowdedMeagre : Prop :=
+  ∀ (X : Type) [TopologicalSpace X] [MetrizableSpace X] [SeparableSpace X],
+    ¬HasIsolatedPoint X → #X ≤ aleph 1 → IsMeagre (univ : Set X)
+
+/-- The first three pairs force at least one success and at least three failures. -/
+theorem restrictions :
+    (SmallWeightSequences ↔ ¬DyadicMetrizability) ∧
+    (SmallNormalCompactness → ¬SmallNormalExtent) ∧
+    (SmallLindelofRothberger → ¬MetrizableRothbergerCountable) := by
+  refine ⟨smallWeight_seqCompact_iff_not_dyadic_metrizable,
+    SmallNormalCompactness.not_smallNormalExtent, fun h hmetr ↦ ?_⟩
+  open MrowkaQSetConstruction in
+    exact cantorQ_uncountable (countable_coe_iff.mp
+      (hmetr cantorQ (h cantorQ cantorQ_card.le)))
+
+/-- The small-weight law is equivalent to a large splitting number. -/
+theorem smallWeightSequences_iff : SmallWeightSequences ↔ aleph 1 < splittingNumber := by
+  constructor
+  · intro h
+    have : CountablyCompactSpace CantorCubeOmegaOne.Space :=
+      ⟨CantorCubeOmegaOne.compactSpace.isCompact_univ.isCountablyCompact⟩
+    exact CantorCubeOmegaOne.seqCompactSpace_iff_aleph_one_lt_splittingNumber.mp
+      (h _ CantorCubeOmegaOne.exists_basis_card_le_aleph_one)
+  · rintro hs X _ _ ⟨B, hb, hc⟩
+    exact seqCompactSpace_of_basis_lt_splittingNumber hb (hc.trans_lt hs)
+
+/-- A further implication between the two compactness assertions. -/
+theorem smallWeightSequences_of_smallNormalCompactness (h : SmallNormalCompactness) :
+    SmallWeightSequences :=
+  smallWeightSequences_iff.mpr ((smallNormalCompactness_iff.mp h).trans_le
+    towerNumber_le_splittingNumber)
+
+/-- Martin's axiom at ℵ₁ gives six assertions together. -/
+theorem of_maAlephOne (h : MartinsAxiomKappa (aleph 1)) :
+    SmallWeightSequences ∧ SmallNormalCompactness ∧ SmallLindelofRothberger ∧
+      HereditarilySeparablePerfectlyNormal ∧ OrderedSeparable ∧ SmallCrowdedMeagre := by
+  have ht := (aleph_one_lt_pseudoIntersectionNumber_of_maAlephOne h).trans_le
+    pseudoIntersectionNumber_le_towerNumber
+  have hc := smallNormalCompactness_iff.mpr ht
+  refine ⟨smallWeightSequences_of_smallNormalCompactness hc, hc, ?_, ?_, ?_, ?_⟩
+  · intro X _ _ hx
+    exact lindelof_rothberger_of_mk_lt_meagreCoveringNumber (by
+      rw [lift_id]
+      exact hx.trans_lt (aleph_one_le_meagreCoveringNumber.lt_of_ne
+        (maAlephOne_implies_not_meagreCoveringNumber_eq_aleph_one h).symm))
+  · intro X _ _ _ _
+    exact CompactHausdorff.maAlephOne_compact_t2_hereditarilySeparable_perfectlyNormal h
+  · intro X _ ho hccc
+    exact CompactHausdorff.maAlephOne_compact_t2_linearlyOrderable_ccc_separable h ho hccc
+  · intro X _ _ _ hno hx
+    exact not_secondCategory_of_separable_metrizable_noIsolated_mk_lt_nonMeagre hno (by
+      rw [lift_id]
+      exact hx.trans_lt (aleph_one_le_meagreUniformityNumber.lt_of_ne
+        (maAlephOne_implies_not_meagreUniformityNumber_eq_aleph_one h).symm))
+
+/-- With continuum ℵ₂ the seven compatible conclusions hold together. -/
+theorem of_maAlephOne_continuum (h : MartinsAxiomKappa (aleph 1))
+    (hc : continuum.{0} = aleph 2) :
+    SmallWeightSequences ∧ SmallNormalCompactness ∧ SmallLindelofRothberger ∧
+      HereditarilySeparablePerfectlyNormal ∧ OrderedSeparable ∧ SmallCrowdedMeagre ∧
+      ContinuumSizeSequences := by
+  obtain ⟨w, c, r, k, o, m⟩ := of_maAlephOne h
+  refine ⟨w, c, r, k, o, m, fun X _ _ _ hx ↦ ?_⟩
+  have ht : towerNumber = 𝔠 := by
+    refine le_antisymm TopologyByExample.towerNumber_le_continuum ?_
+    rw [hc, show (2 : Ordinal) = 1 + 1 by norm_num, ← succ_aleph]
+    exact Order.succ_le_of_lt (smallNormalCompactness_iff.mp c)
+  exact CompactHausdorff.towerNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact ht hx
+
+/-- A small bounding family permits a compact S-space. -/
+theorem not_perfectlyNormal_of_boundingNumber_eq (hb : boundingNumber = aleph 1) :
+    ¬HereditarilySeparablePerfectlyNormal := by
+  intro h
+  have : T2Space TodorcevicStrongSSpace := TodorcevicStrongSSpace.t2Space hb
+  have : LocallyCompactSpace TodorcevicStrongSSpace := TodorcevicStrongSSpace.locallyCompactSpace hb
+  have := onePoint_todorcevicStrongS_hereditarilySeparable hb
+  have := h OnePointTodorcevicStrongS
+  exact onePoint_todorcevicStrongS_not_firstCountable hb
+    firstCountableTopology_of_countablyCompactSpace_of_perfectlyNormalSpace
+
+/-- The hypotheses common to the four category models already imply five failures. -/
+theorem of_small_characteristics (hb : boundingNumber = aleph 1)
+    (hs : splittingNumber = aleph 1) (hc : (2 : Cardinal.{0}) ^ aleph 1 = 𝔠)
+    (ht : SuslinLine.ExistsBinarySouslinTree) :
+    DyadicMetrizability ∧ ¬SmallWeightSequences ∧ ¬SmallNormalCompactness ∧
+      ¬HereditarilySeparablePerfectlyNormal ∧ ¬OrderedSeparable ∧ ¬ContinuumSizeSequences := by
+  have hw : ¬SmallWeightSequences := fun h ↦ (smallWeightSequences_iff.mp h).ne' hs
+  refine ⟨of_not_not (fun h ↦ hw (restrictions.1.mpr h)), hw,
+    fun h ↦ hw (smallWeightSequences_of_smallNormalCompactness h),
+    not_perfectlyNormal_of_boundingNumber_eq hb, ?_, ?_⟩
+  · exact fun h ↦ SuslinLine.not_separableSpace ht
+      (h _ (SuslinLine.exists_linearOrder_orderTopology ht) (SuslinLine.countableChainCondition ht))
+  · have := CantorCubeOmegaOne.compactSpace
+    have := CantorCubeOmegaOne.t2Space
+    exact fun h ↦ CantorCubeOmegaOne.not_seqCompactSpace_of_splittingNumber_eq_aleph_one hs
+      (h _ (CantorCubeOmegaOne.cardinalityAtMostContinuum_of_two_pow_aleph_one hc))
+
+/-- Eight failures together. Countable extent is the only question left by this conclusion. -/
+theorem of_dominatingNumber_eq_luzin (hd : dominatingNumber = aleph 1)
+    (hl : ExistsLuzinSet) (hc : (2 : Cardinal.{0}) ^ aleph 1 = 𝔠)
+    (ht : SuslinLine.ExistsBinarySouslinTree) :
+    DyadicMetrizability ∧ ¬SmallWeightSequences ∧ ¬SmallNormalCompactness ∧
+      ¬SmallLindelofRothberger ∧ ¬HereditarilySeparablePerfectlyNormal ∧ ¬OrderedSeparable ∧
+      ¬SmallCrowdedMeagre ∧ ¬ContinuumSizeSequences ∧ ¬MetrizableRothbergerCountable := by
+  obtain ⟨d, w, c, k, o, t⟩ := of_small_characteristics
+    (dominatingNumber_eq_aleph_one_implies_boundingNumber_eq_aleph_one hd)
+    (dominatingNumber_eq_aleph_one_implies_splittingNumber_eq_aleph_one hd) hc ht
+  obtain ⟨A, ha, hnm⟩ := dominatingNumber_eq_aleph_one_exists_not_menger_baire_aleph_one hd
+  obtain ⟨B, hb, hno, hr, hm, -⟩ :=
+    existsLuzinSet_exists_crowded_rothberger_secondCategory_not_hurewicz hl
+  refine ⟨d, w, c, fun h ↦ hnm (h A ha.le).finite, k, o, fun h ↦ hm (h B hno hb.le), t, ?_⟩
+  intro h
+  have := h B hr
+  exact aleph0_lt_aleph_one.not_ge (hb.ge.trans mk_le_aleph0)
+
+end TopologyByExample.TopologicalAlternatives
