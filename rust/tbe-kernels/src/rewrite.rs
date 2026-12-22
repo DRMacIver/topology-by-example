@@ -578,27 +578,87 @@ pub fn kb_complete(
         }
         matches.sort_unstable();
 
-        for &(oid, dir, ov) in &matches {
-            if dir == 0 {
-                // lhs then other
-                let x = &slots[new_id].lhs[..lhs_len - ov];
-                let z = &slots[oid].lhs[ov..];
-                let r_lhs = &slots[new_id].rhs;
-                let r_other = &slots[oid].rhs;
-                trie.normal_form_unchecked(z, r_lhs, &mut out1, &mut todo);
-                trie.normal_form_unchecked(r_other, x, &mut out2, &mut todo);
-            } else {
-                // other then lhs
-                let other_len = slots[oid].lhs.len();
-                let x = &slots[oid].lhs[..other_len - ov];
-                let z = &slots[new_id].lhs[ov..];
-                let r_other = &slots[oid].rhs;
-                let r_lhs = &slots[new_id].rhs;
-                trie.normal_form_unchecked(z, r_other, &mut out1, &mut todo);
-                trie.normal_form_unchecked(r_lhs, x, &mut out2, &mut todo);
+        let n_matches = matches.len();
+        let n_threads = if n_matches >= 256 {
+            std::thread::available_parallelism()
+                .map_or(1, |k| k.get())
+                .min(4)
+                .min(n_matches / 128)
+                .max(1)
+        } else {
+            1
+        };
+        if n_threads <= 1 {
+            for &(oid, dir, ov) in &matches {
+                if dir == 0 {
+                    // lhs then other
+                    let x = &slots[new_id].lhs[..lhs_len - ov];
+                    let z = &slots[oid].lhs[ov..];
+                    let r_lhs = &slots[new_id].rhs;
+                    let r_other = &slots[oid].rhs;
+                    trie.normal_form_unchecked(z, r_lhs, &mut out1, &mut todo);
+                    trie.normal_form_unchecked(r_other, x, &mut out2, &mut todo);
+                } else {
+                    // other then lhs
+                    let other_len = slots[oid].lhs.len();
+                    let x = &slots[oid].lhs[..other_len - ov];
+                    let z = &slots[new_id].lhs[ov..];
+                    let r_other = &slots[oid].rhs;
+                    let r_lhs = &slots[new_id].rhs;
+                    trie.normal_form_unchecked(z, r_other, &mut out1, &mut todo);
+                    trie.normal_form_unchecked(r_lhs, x, &mut out2, &mut todo);
+                }
+                if out1 != out2 {
+                    push_eq(&out1, &out2, false, &mut arena, &mut seen_pairs, &mut pending, &mut seq);
+                }
             }
-            if out1 != out2 {
-                push_eq(&out1, &out2, false, &mut arena, &mut seen_pairs, &mut pending, &mut seq);
+        } else {
+            let trie_ref = &trie;
+            let slots_ref = &slots;
+            let chunk = n_matches.div_ceil(n_threads);
+            let parts: Vec<Vec<(Vec<u32>, Vec<u32>)>> = std::thread::scope(|s| {
+                let handles: Vec<_> = matches
+                    .chunks(chunk)
+                    .map(|slice| {
+                        s.spawn(move || {
+                            let mut o1: Vec<u32> = Vec::with_capacity(64);
+                            let mut o2: Vec<u32> = Vec::with_capacity(64);
+                            let mut td: Vec<u32> = Vec::with_capacity(64);
+                            let mut local: Vec<(Vec<u32>, Vec<u32>)> = Vec::new();
+                            let new_lhs = &slots_ref[new_id].lhs;
+                            let new_rhs = &slots_ref[new_id].rhs;
+                            for &(oid, dir, ov) in slice {
+                                if dir == 0 {
+                                    let x = &new_lhs[..lhs_len - ov];
+                                    let z = &slots_ref[oid].lhs[ov..];
+                                    let r_other = &slots_ref[oid].rhs;
+                                    trie_ref.normal_form_unchecked(z, new_rhs, &mut o1, &mut td);
+                                    trie_ref.normal_form_unchecked(r_other, x, &mut o2, &mut td);
+                                } else {
+                                    let other_lhs = &slots_ref[oid].lhs;
+                                    let x = &other_lhs[..other_lhs.len() - ov];
+                                    let z = &new_lhs[ov..];
+                                    let r_other = &slots_ref[oid].rhs;
+                                    trie_ref.normal_form_unchecked(z, r_other, &mut o1, &mut td);
+                                    trie_ref.normal_form_unchecked(new_rhs, x, &mut o2, &mut td);
+                                }
+                                if o1 != o2 {
+                                    local.push((o1.clone(), o2.clone()));
+                                }
+                            }
+                            local
+                        })
+                    })
+                    .collect();
+                handles
+                    .into_iter()
+                    .map(|h| h.join().expect("kb_complete worker does not panic"))
+                    .collect()
+            });
+            for part in parts {
+                for (u, v) in part {
+                    push_eq(&u, &v, false, &mut arena, &mut seen_pairs, &mut pending, &mut seq);
+                }
             }
         }
     }

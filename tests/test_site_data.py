@@ -265,6 +265,8 @@ def test_native_pages_match_python(built, monkeypatch):
     sample = specs[::80] + [s for s in specs if s[1] == "lean_module.html"][::50]
     assert len(sample) > 200
     out = built.out
+    # Sort descending by rendered file size so strided worker chunks balance heavy pages evenly.
+    sample.sort(key=lambda s: os.path.getsize(out / s[0]), reverse=True)
 
     def _check_page(spec):
         path, template, args = spec

@@ -305,9 +305,12 @@ def test_real_content_rows_agree(real_content, shadow, plain_clause_sets):
     indexed = list(enumerate(c.spaces))
     n_workers = _can_fork_parallel()
     if n_workers > 1:
-        # Warm the compiled native TheoryTable once before fork so workers share it copy-on-write.
+        # Warm the compiled native TheoryTable and shared Python reference structures once before
+        # fork so all workers share them copy-on-write instead of rebuilding them per worker.
         content_mod._theory_table(c, True)
         content_mod._theory_table(c, False)
+        content_mod._python_shared(c, (), None, (), True)
+        content_mod._python_shared(c, ("ch",), None, (), True)
 
         def _worker(chunk):
             def _run():
@@ -430,11 +433,16 @@ def test_real_content_lazy_rows_agree(real_content, monkeypatch):
                        if "(" in w["recipe"] and not solution_ids(w["recipe"])]
             all_recipes += recipes[::25]
 
-    def _run_slice(s_zfc, s_ch, s_rec, properties):
+    def _run_slice(s_zfc, s_ch, s_rec, properties, *, share_theory: bool = False):
         out = []
         for lazy in (True, False):
             content_mod.LAZY_ROWS = lazy
             c = real_content.scratch_copy()
+            if share_theory:
+                # Read-only row derivation: reuse immutable compiled TheoryTable & induced clauses
+                # while keeping c._rows completely empty so every row is derived fresh.
+                c._combine_cache = real_content._combine_cache
+                c._induced = real_content._induced
             rows = [space_row(c, sid) for sid in s_zfc]
             for sid in s_ch:
                 rows += [space_row(c, sid, ("ch",)), space_row(c, sid, ("~ch",))]
@@ -448,14 +456,19 @@ def test_real_content_lazy_rows_agree(real_content, monkeypatch):
 
     n_workers = _can_fork_parallel()
     if n_workers > 1:
-        # Compute the shared property sample once from the first 20 ZFC spaces before forking.
+        # Warm immutable TheoryTable & induced clauses once before fork, and compute the shared
+        # property sample from the first 20 ZFC spaces.
+        content_mod._theory_table(real_content, True)
+        content_mod._theory_table(real_content, False)
         c0 = real_content.scratch_copy()
+        c0._combine_cache = real_content._combine_cache
+        c0._induced = real_content._induced
         properties = list(dict.fromkeys(p for sid in zfc_sids[:20] for p in space_row(c0, sid).derivations))
         saved_lazy = content_mod.LAZY_ROWS
         try:
             def _worker(k):
                 return lambda: _run_slice(zfc_sids[k::n_workers], ch_sids[k::n_workers],
-                                          all_recipes[k::n_workers], properties)
+                                          all_recipes[k::n_workers], properties, share_theory=True)
             counts = _fork_run(n_workers, [_worker(k) for k in range(n_workers)])
         finally:
             content_mod.LAZY_ROWS = saved_lazy

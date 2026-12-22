@@ -1134,7 +1134,7 @@ class Site:
         state = dict(self.__dict__)
         for k in ("renderer", "env", "_theorem_uses_index", "_theorem_witnessed_index",
                   "_theorem_impossible_index", "_example_table", "_space_examples_index", "_axiom_derived_values",
-                  "_expr_text_cache", "_lean_lookup_cache", "_lean_resolvers", "_witnessed_li_cache",
+                  "_expr_text_cache", "_lean_lookup_cache", "_lean_lookup_pa_cache", "_lean_prefix_cache", "_lean_resolvers", "_witnessed_li_cache",
                   "_native_lean_proofs", "_native_highlighter", "_cleanup", "_view_renderer", "_live", "_memos", "_lean_decl_hrefs",
                   "_view_strings", "_view_strings_sent", "_view_macros", "_view_legends", "_view_held", "_cell_table",
                   "_proofs_aside", "_conditional_proofs", "_links_aside", "_links_thread"):
@@ -4407,18 +4407,72 @@ class Site:
         res = resolvers.get(root)
         if res is not None:
             return res
-        lookup = self._lean_lookup
         frag_cache: dict[str, str] = {}
+        decls = self.lean_decl
+        if isinstance(decls, _LazyDeclMap):
+            pa_cache = self.__dict__.setdefault("_lean_lookup_pa_cache", {})
+            prefix_cache = self.__dict__.setdefault("_lean_prefix_cache", {})
+            lookup_pa = decls.lookup_page_anchor
+            mathlib_get = self.mathlib_decls.get
+            mathlib_url = self.mathlib_module_url
+            _miss = object()
 
-        def resolve(ident: str, namespace: str, opens: tuple[str, ...]) -> str | None:
-            target = lookup(ident, namespace, opens)
-            if isinstance(target, tuple):
-                m, d = target
-                f = frag_cache.get(d.anchor)
-                if f is None:
-                    f = frag_cache[d.anchor] = fragment(d.anchor)
-                return root + m.page + "#" + f
-            return target
+            def resolve(ident: str, namespace: str, opens: tuple[str, ...]) -> str | None:
+                key = (ident, namespace, opens)
+                target = pa_cache.get(key, _miss)
+                if target is _miss:
+                    if ident.startswith("_root_."):
+                        bare = ident[7:]
+                        target = lookup_pa(bare)
+                        if target is None:
+                            hit = mathlib_get(bare)
+                            if hit is not None:
+                                target = mathlib_url(hit.module) or None
+                    else:
+                        pkey = (namespace, opens)
+                        prefixes = prefix_cache.get(pkey)
+                        if prefixes is None:
+                            ns = namespace.split(".") if namespace else []
+                            prefixes = tuple(
+                                [".".join(ns[:k]) + "." for k in range(len(ns), 0, -1)]
+                                + [f"{o}." for o in reversed(opens)]
+                                + [""]
+                            )
+                            prefix_cache[pkey] = prefixes
+                        target = None
+                        for pre in prefixes:
+                            hit = lookup_pa(pre + ident if pre else ident)
+                            if hit is not None:
+                                target = hit
+                                break
+                        if target is None:
+                            for pre in prefixes:
+                                hit = mathlib_get(pre + ident if pre else ident)
+                                if hit is not None:
+                                    url = mathlib_url(hit.module)
+                                    if url:
+                                        target = url
+                                        break
+                    pa_cache[key] = target
+                if isinstance(target, tuple):
+                    page, anchor = target
+                    f = frag_cache.get(anchor)
+                    if f is None:
+                        f = frag_cache[anchor] = fragment(anchor)
+                    return root + page + "#" + f
+                return target
+        else:
+            lookup = self._lean_lookup
+
+            def resolve(ident: str, namespace: str, opens: tuple[str, ...]) -> str | None:
+                target = lookup(ident, namespace, opens)
+                if isinstance(target, tuple):
+                    m, d = target
+                    f = frag_cache.get(d.anchor)
+                    if f is None:
+                        f = frag_cache[d.anchor] = fragment(d.anchor)
+                    return root + m.page + "#" + f
+                return target
 
         resolvers[root] = resolve
         return resolve
