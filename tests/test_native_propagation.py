@@ -695,5 +695,5 @@ def test_real_content_lazy_rows_agree(real_content, monkeypatch):
     try:
         n_expr = _run_slice(zfc_sids, ch_sids, all_recipes, None)
     finally:
-        monkeypatch.setattr(content_mod, "LAZY_ROWS", saved_lazy)
+        content_mod.LAZY_ROWS = saved_lazy
     assert n_expr > 50
