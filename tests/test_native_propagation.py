@@ -408,14 +408,18 @@ def test_real_content_rows_agree(real_content, shadow, plain_clause_sets, _prop_
         chunks: list[list[tuple[int, str]]] = [[] for _ in range(n_workers)]
         loads = [0] * n_workers
         plain_none = plain_by_op.pop(None, [])
-        large_ops = [op for op, items in plain_by_op.items() if len(items) >= 20]
+        large_ops = [op for op, items in plain_by_op.items() if len(items) >= 4]
         # Pre-warm shared Python reference structures for split large operators before forking so
         # all 4 workers share them copy-on-write instead of rebuilding each operator 4 times.
         for op in large_ops:
             arity = c.operators[op].arity
-            roles = tuple(f"arg{k}" for k in range(1, arity + 1))
+            roles = tuple(f"_a{k}" for k in range(arity))
             content_mod._python_shared(c, (), op, roles, True)
             content_mod._python_shared(c, ("ch",), op, roles, True)
+            if arity == 2:
+                same_roles = ("_a0", "_a0")
+                content_mod._python_shared(c, (), op, same_roles, True)
+                content_mod._python_shared(c, ("ch",), op, same_roles, True)
         for req_items in sorted(by_req.values(), key=len, reverse=True):
             target = min(range(n_workers), key=loads.__getitem__)
             chunks[target].extend(req_items)
@@ -680,6 +684,8 @@ def test_real_content_lazy_rows_agree(real_content, monkeypatch):
             for sid in s_ch:
                 rows += [space_row(c, sid, ("ch",)), space_row(c, sid, ("~ch",))]
             parsed_recs = [parse_expr(r) for r in s_rec]
+            if parsed_recs:
+                content_mod.prefetch_rows(c, [(expr, ()) for expr in parsed_recs])
             rows += [evaluate(c, expr) for expr in parsed_recs]
             out.append(rows)
         lazy_rows, eager_rows = out

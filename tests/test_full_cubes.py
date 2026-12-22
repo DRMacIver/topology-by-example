@@ -43,39 +43,91 @@ def _real_engine(real_content):
     return nullcontext(_SHARED_REAL_ENGINE[1])
 
 
-def _run_forked_cube_checks(groups: list[list[tuple[str, object]]]) -> dict[str, str]:
-    children: list[tuple[int, int]] = []
-    for group in groups:
-        if not group:
-            continue
-        r_fd, w_fd = os.pipe()
+def _run_forked_cube_checks(tasks: list[tuple[str, object]], n_workers: int = 4) -> dict[str, str]:
+    import select
+    import struct
+
+    if not tasks:
+        return {}
+    n_workers = min(n_workers, len(tasks))
+
+    def _read_exact(fd: int, n: int) -> bytes:
+        buf = bytearray()
+        while len(buf) < n:
+            ch = os.read(fd, n - len(buf))
+            if not ch:
+                return bytes(buf)
+            buf.extend(ch)
+        return bytes(buf)
+
+    def _write_all(fd: int, data: bytes) -> None:
+        view = memoryview(data)
+        while view:
+            written = os.write(fd, view)
+            view = view[written:]
+
+    workers: list[tuple[int, int, int]] = []
+    for _ in range(n_workers):
+        in_r, in_w = os.pipe()
+        out_r, out_w = os.pipe()
         pid = os.fork()
         if pid == 0:
-            os.close(r_fd)
-            res: dict[str, str] = {}
-            for name, fn in group:
-                try:
-                    fn()
-                    res[name] = ""
-                except BaseException as exc:
-                    res[name] = f"{type(exc).__name__}: {exc}"
+            os.close(in_w)
+            os.close(out_r)
+            for _, p_in_w, p_out_r in workers:
+                os.close(p_in_w)
+                os.close(p_out_r)
             try:
-                os.write(w_fd, json.dumps(res).encode("utf-8"))
+                while True:
+                    hdr = _read_exact(in_r, 4)
+                    if len(hdr) < 4:
+                        break
+                    (idx,) = struct.unpack("!I", hdr)
+                    _, fn = tasks[idx]
+                    err_b = b""
+                    try:
+                        fn()
+                    except BaseException as exc:
+                        err_b = f"{type(exc).__name__}: {exc}".encode("utf-8", errors="replace")
+                    _write_all(out_w, struct.pack("!I", len(err_b)) + err_b)
             finally:
-                os.close(w_fd)
+                os.close(in_r)
+                os.close(out_w)
                 os._exit(0)
-        os.close(w_fd)
-        children.append((pid, r_fd))
+        os.close(in_r)
+        os.close(out_w)
+        workers.append((pid, in_w, out_r))
+
     out: dict[str, str] = {}
-    for pid, r_fd in children:
-        parts = []
-        while data := os.read(r_fd, 65536):
-            parts.append(data)
-        os.close(r_fd)
-        _, status = os.waitpid(pid, 0)
-        if status != 0 or not parts:
-            raise AssertionError(f"forked cube worker exited with status {status}")
-        out.update(json.loads(b"".join(parts).decode("utf-8")))
+    in_flight: dict[int, tuple[int, int]] = {}
+    next_idx = 0
+    for wi in range(n_workers):
+        _, in_w, out_r = workers[wi]
+        _write_all(in_w, struct.pack("!I", next_idx))
+        in_flight[out_r] = (wi, next_idx)
+        next_idx += 1
+    try:
+        while in_flight:
+            ready, _, _ = select.select(list(in_flight), [], [])
+            for out_r in ready:
+                wi, t_idx = in_flight.pop(out_r)
+                name = tasks[t_idx][0]
+                hdr = _read_exact(out_r, 4)
+                if len(hdr) < 4:
+                    raise AssertionError(f"forked cube worker exited unexpectedly on {name}")
+                (err_len,) = struct.unpack("!I", hdr)
+                out[name] = _read_exact(out_r, err_len).decode("utf-8", errors="replace") if err_len else ""
+                if next_idx < len(tasks):
+                    _, in_w, next_out_r = workers[wi]
+                    _write_all(in_w, struct.pack("!I", next_idx))
+                    in_flight[next_out_r] = (wi, next_idx)
+                    next_idx += 1
+    finally:
+        for _, in_w, _ in workers:
+            os.close(in_w)
+        for pid, _, out_r in workers:
+            os.close(out_r)
+            os.waitpid(pid, 0)
     return out
 
 
@@ -111,39 +163,37 @@ def _parallel_heavy_cubes(request, real_content) -> dict[str, str] | None:
         for item in request.session.items
         if item.fspath.basename == "test_full_cubes.py"
     }
-    extra_defs = [
-        ("test_sequential_retraction_excludes_five_additions", 2),
-        ("test_catalogue_cube_replays", 3),
-        ("test_group_markers_cover_every_combination", 3),
-        ("test_eighteen_direct_group_triples", 3),
-        ("test_private_leaves_and_weak_local_compactness", 2),
-        ("test_finite_euler_correction_with_torsion_homeomorphisms", 2),
-        ("test_private_extension_faces", 3),
-        ("test_chain_stars_are_not_weakly_lindelof", 2),
-        ("test_descending_and_fortissimo_intervals", 3),
+    # Dynamic LPT queue (heaviest tasks first) across 4 forked workers so no worker sits idle.
+    tasks: list[tuple[str, object]] = [
+        ("marked_euler_split", lambda: _check_marked_euler_split(real_content)),
+        ("doubled_star", lambda: _check_doubled_star_refinements(real_content)),
+        ("aspherical_4", lambda: _check_aspherical_faces(real_content, 4, "quadruples", 9444)),
+        ("orbit_4", lambda: _check_orbit_faces(real_content, 4, "orbit-quadruples", 7405)),
+        ("search_and_bound", _check_search_and_bound),
+        ("growth_marker", _check_growth_marker),
+        ("aspherical_3", lambda: _check_aspherical_faces(real_content, 3, "triples", 768)),
+        ("orbit_3", lambda: _check_orbit_faces(real_content, 3, "orbit-triples", 655)),
+        ("marked_euler_matrix", lambda: _check_marked_euler_matrix(real_content)),
     ]
-    groups: list[list[tuple[str, object]]] = [
-        [("marked_euler_split", lambda: _check_marked_euler_split(real_content))],
-        [
-            ("marked_euler_matrix", lambda: _check_marked_euler_matrix(real_content)),
-            ("aspherical_3", lambda: _check_aspherical_faces(real_content, 3, "triples", 768)),
-            ("orbit_3", lambda: _check_orbit_faces(real_content, 3, "orbit-triples", 655)),
-        ],
-        [
-            ("aspherical_4", lambda: _check_aspherical_faces(real_content, 4, "quadruples", 9444)),
-            ("search_and_bound", _check_search_and_bound),
-        ],
-        [
-            ("doubled_star", lambda: _check_doubled_star_refinements(real_content)),
-            ("orbit_4", lambda: _check_orbit_faces(real_content, 4, "orbit-quadruples", 7405)),
-            ("growth_marker", _check_growth_marker),
-        ],
-    ]
-    for name, bucket in extra_defs:
+    extra_order = (
+        "test_sequential_retraction_excludes_five_additions",
+        "test_catalogue_cube_replays",
+        "test_group_markers_cover_every_combination",
+        "test_eighteen_direct_group_triples",
+        "test_private_leaves_and_weak_local_compactness",
+        "test_finite_euler_correction_with_torsion_homeomorphisms",
+        "test_private_extension_faces",
+        "test_chain_stars_are_not_weakly_lindelof",
+        "test_descending_and_fortissimo_intervals",
+    )
+    # Insert heavy extra tests near the top of the LPT queue.
+    extra_tasks: list[tuple[str, object]] = []
+    for name in extra_order:
         if name in selected and name in _EXTRA_CUBE_ORIGINALS:
             fn = _EXTRA_CUBE_ORIGINALS[name]
-            groups[bucket].append((name, lambda f=fn: f(real_content)))
-    return _run_forked_cube_checks(groups)
+            extra_tasks.append((name, lambda f=fn: f(real_content)))
+    all_tasks = tasks[:3] + extra_tasks[:1] + tasks[3:4] + extra_tasks[1:3] + tasks[4:] + extra_tasks[3:]
+    return _run_forked_cube_checks(all_tasks, n_workers=n_workers)
 
 
 _EXTRA_CUBE_ORIGINALS: dict[str, object] = {}
