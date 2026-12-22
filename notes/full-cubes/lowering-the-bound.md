@@ -3,7 +3,7 @@
 These are leads for improving the upper bound. The [original bound search](projection-bound.md) was exact for the theorems at its recorded revision. An implication that holds in a single model of ZFC is enough, since ZFC then
 cannot supply the missing space.
 
-Twelve of the thirteen saved samples now fail. The last selection still passes the recorded implications. The 21 properties common to all
+The two arguments below rule out twelve of the thirteen saved samples. The 21 properties common to all
 42-sets [form a full cube in ZFC](core-cube.md), on paper. So a useful exclusion must involve other properties, and
 different 42-sets may need different exclusions.
 
@@ -36,9 +36,10 @@ the [fan tightness theorem](../../content/theorems/miller-strong-fan-tightness-i
 then rules out this pattern. The [replay](../../tests/test_spread_projections.py)
 checks these four sets in that model independently of the PFA argument.
 
-The last set of B, which has the Pytkeev property as a coordinate, passes
-the recorded implications. The upper bound is still 42. Even eliminating
-this last sample would require a new search to decide the bound.
+The last set of B has the Pytkeev property as a coordinate. Neither of the
+two arguments above decides it. Even excluding every saved sample would
+leave the [global bound search](projection-bound.md#replay) to rerun,
+since the file lists only a sample of the sets of size 42.
 
 ### Other possible exclusions
 
