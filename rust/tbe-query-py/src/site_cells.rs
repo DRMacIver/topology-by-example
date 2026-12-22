@@ -947,12 +947,13 @@ impl PyCellTable {
     /// Compute native reasons for every derived cell of `spaces` (filtered to `properties` when
     /// provided) in one batch call, returning `(unique_reasons, [(space, property, reason_idx)])`.
     /// Each cell is worded directly by `native_reason_locked` with zero shortcutting.
-    #[pyo3(signature = (spaces, properties=None))]
+    #[pyo3(signature = (spaces, properties=None, threads=None))]
     fn native_reasons_for_spaces(
         &self,
         py: Python<'_>,
         spaces: Vec<String>,
         properties: Option<Vec<String>>,
+        threads: Option<usize>,
     ) -> PyResult<Py<PyAny>> {
         let Some(held) = self.reasons.get() else {
             let empty_u = pyo3::types::PyList::empty(py);
@@ -1046,10 +1047,19 @@ impl PyCellTable {
             }
         }
         let lex_ref: &Lexicon = &lexicon;
+        let max_threads = threads.unwrap_or(0);
         let rendered_plains: Vec<String> = py.detach(|| {
-            tbe_kernels::par::map_indexed(&jobs, 0, 256, |(space, theorem, groups)| {
-                reasons::reason(groups, *space, &lex_ref.theorems[theorem], lex_ref)
-            })
+            if max_threads == 1 {
+                jobs.iter()
+                    .map(|(space, theorem, groups)| {
+                        reasons::reason(groups, *space, &lex_ref.theorems[theorem], lex_ref)
+                    })
+                    .collect()
+            } else {
+                tbe_kernels::par::map_indexed(&jobs, max_threads, 256, |(space, theorem, groups)| {
+                    reasons::reason(groups, *space, &lex_ref.theorems[theorem], lex_ref)
+                })
+            }
         });
         drop(lexicon);
         let mut unique: Vec<(String, String)> = Vec::new();

@@ -2316,7 +2316,7 @@ class Site:
                             lst = citations.get(key)
                             if lst is None:
                                 citations[key] = [place]
-                            elif lst[-1] == place:
+                            elif lst[-1] is place or lst[-1] == place:
                                 continue
                             else:
                                 seen = listed.get(key)
@@ -3349,11 +3349,28 @@ class Site:
         """Literals about several subjects, as clauses joined by "and": ``groups`` is a list of
         (subject, items). Subjects with the same literals share a plural clause ("$X$ and $Y$ are
         nonempty")."""
-        if len(groups) == 1:
+        n_groups = len(groups)
+        if n_groups == 1:
             subj, items = groups[0]
             word = subject_html(subj) if subject_html else subj
             pred = self.predicates(items, False, root)
             return Markup(f"{word} {pred}" if isinstance(word, Markup) else f"{escape(word)} {pred}")
+        if n_groups == 2:
+            s0, it0 = groups[0]
+            s1, it1 = groups[1]
+            if len(it0) == len(it1) and all(a[2] == b[2] and a[3] == b[3] and a[1] == b[1] for a, b in zip(it0, it1)):
+                w0 = subject_html(s0) if subject_html else s0
+                w1 = subject_html(s1) if subject_html else s1
+                pred = self.predicates(it0, True, root)
+                lhs = _and_list([w0, w1])
+                return Markup(f"{lhs} {pred}" if isinstance(lhs, Markup) else f"{escape(lhs)} {pred}")
+            w0 = subject_html(s0) if subject_html else s0
+            w1 = subject_html(s1) if subject_html else s1
+            p0 = self.predicates(it0, False, root)
+            p1 = self.predicates(it1, False, root)
+            c0 = Markup(f"{w0} {p0}" if isinstance(w0, Markup) else f"{escape(w0)} {p0}")
+            c1 = Markup(f"{w1} {p1}" if isinstance(w1, Markup) else f"{escape(w1)} {p1}")
+            return Markup(f"{c0} and {c1}")
         merged: list[tuple[list, list]] = []
         merged_keys: list[list] = []
         for subj, items in groups:
@@ -3391,25 +3408,38 @@ class Site:
         the full derivation (:meth:`step_conditions`) still lists it."""
         d = cell.derivation
         t = self.full.theorems[d.theorem]
+        premises = d.premises
         if not t.conditions:
+            if len(premises) == 1:
+                subj, q, val = premises[0]
+                return [(subj, [self._item("property", q, val)])]
             prem: dict[str, list] = {}
-            for subj, q, val in dict.fromkeys(d.premises):
+            for subj, q, val in dict.fromkeys(premises):
                 prem.setdefault(subj, []).append(self._item("property", q, val))
             return list(prem.items())
         sp = self.full.spaces[cell.space]
         prem = {}
         lits: dict[str, set] = {}
-        for subj, q, val in dict.fromkeys(d.premises):
+        for subj, q, val in (premises if len(premises) <= 1 else dict.fromkeys(premises)):
             prem.setdefault(subj, []).append(self._item("property", q, val))
             lits.setdefault(subj, set()).add((q, val))
+        cond_implied = self.__dict__.get("_cond_implied_by")
+        if cond_implied is None:
+            cond_implied = self._cond_implied_by = {
+                cid: frozenset(cond.implied_by) for cid, cond in self.full.conditions.items()
+            }
         conds: dict[str, list] = {}
         for role, cid in self._step_theorem_conditions(cell):
             subj = cell.space if role in (None, "result") else sp.args[int(role[3:]) - 1]
-            if lits.get(subj, set()) & set(self.full.conditions[cid].implied_by):
+            subj_lits = lits.get(subj)
+            if subj_lits is not None and not subj_lits.isdisjoint(cond_implied[cid]):
                 continue
             item = self._item("condition", cid, True)
-            if item not in conds.setdefault(subj, []):
-                conds[subj].append(item)
+            lst = conds.get(subj)
+            if lst is None:
+                conds[subj] = [item]
+            elif item not in lst:
+                lst.append(item)
         order = list(prem) + [s for s in conds if s not in prem]
         return [(s, conds.get(s, []) + prem.get(s, [])) for s in order]
 
@@ -3597,7 +3627,19 @@ class Site:
                         hit = reasons[key] = compute(cell)
                     append(hit)
                 else:
-                    append(compute(cell))
+                    t = theorems[tid]
+                    if t.forward_lean is None or t.rule != "iff-all":
+                        sp_args = self.full.spaces[sid].args
+                        ckey = (tid, "c", (p0,), tuple(
+                            (None if r in (None, "result") else sp_args[int(r[3:]) - 1], cid)
+                            for r, cid in t.conditions
+                        ))
+                        hit = r_get(ckey)
+                        if hit is None:
+                            hit = reasons[ckey] = compute(cell)
+                        append(hit)
+                    else:
+                        append(compute(cell))
                 continue
             if n_prem == 0:
                 all_own = True
@@ -3632,7 +3674,24 @@ class Site:
                         hit = reasons[key] = compute(cell)
                     append(hit)
                 else:
-                    append(compute(cell))
+                    t = theorems[tid]
+                    if t.forward_lean is None or t.rule != "iff-all":
+                        sp_args = self.full.spaces[sid].args
+                        ckey = (
+                            tid,
+                            "c",
+                            tuple((None if s == sid else s, q, v) for s, q, v in premises),
+                            tuple(
+                                (None if r in (None, "result") else sp_args[int(r[3:]) - 1], cid)
+                                for r, cid in t.conditions
+                            ),
+                        )
+                        hit = r_get(ckey)
+                        if hit is None:
+                            hit = reasons[ckey] = compute(cell)
+                        append(hit)
+                    else:
+                        append(compute(cell))
         return out
 
     def _reason(self, cell: Cell) -> Markup:
@@ -4389,6 +4448,7 @@ class Site:
 
         lazy_decl = self.lean_decl if isinstance(self.lean_decl, _LazyDeclMap) else None
         pred_phrase = self._predicate_phrase
+        pred_cache: dict[tuple[str, bool], str] = {}
         lean_target = self._lean_target
         decl_uses = self.decl_uses
         lean_links = self.lean_links
@@ -4398,13 +4458,30 @@ class Site:
                 return
             lean_links[key] = target
             pair = (label, href)
+            lst = decl_uses.get(target)
+            if lst is None:
+                decl_uses[target] = [pair]
+                return
             seen = seen_uses.get(target)
             if seen is None:
-                seen_uses[target] = {pair}
-                decl_uses[target] = [pair]
+                if len(lst) < 4:
+                    if pair not in lst:
+                        lst.append(pair)
+                else:
+                    seen = seen_uses[target] = set(lst)
+                    if pair not in seen:
+                        seen.add(pair)
+                        lst.append(pair)
             elif pair not in seen:
                 seen.add(pair)
-                decl_uses[target].append(pair)
+                lst.append(pair)
+
+        def cached_pred(pid: str, pos: bool) -> str:
+            pk = (pid, pos)
+            hit = pred_cache.get(pk)
+            if hit is None:
+                hit = pred_cache[pk] = pred_phrase(pid, pos, None, "singular", True)
+            return hit
 
         for tid, t in c.theorems.items():
             if t.status == "lean":
@@ -4433,7 +4510,7 @@ class Site:
                                 sp_prop_prefix = (f"{self.href('space', sid)}-p-" if sp.family is not None
                                                   else f"{self.href('space', sid)}#p-")
                             key = f"{sid}/{pid}/{k}"
-                            pred = f"{sp_subj_esc} {pred_phrase(pid, cs.value, None, 'singular', True)}"
+                            pred = f"{sp_subj_esc} {cached_pred(pid, bool(cs.value))}"
                             axs = ", ".join(str(self.axiom_literal_markup(a)) for a in cs.axioms)
                             add(("case", key), lean_target(cs.lean, ("case", key), f"spaces/{sid}/{pid} case {k}"),
                                 Markup(f"{pred} (assuming {axs})"),
@@ -4443,7 +4520,7 @@ class Site:
                         sp_subj_esc = escape(self.space_subject(sid, initial=True))
                         sp_prop_prefix = (f"{self.href('space', sid)}-p-" if sp.family is not None
                                           else f"{self.href('space', sid)}#p-")
-                    phrase = pred_phrase(pid, v.bool_value is not False, None, "singular", True)
+                    phrase = cached_pred(pid, v.bool_value is not False)
                     add(("value", f"{sid}/{pid}"),
                         lean_target(v.lean, ("value", f"{sid}/{pid}"), f"spaces/{sid}/{pid}"),
                         Markup(f"{sp_subj_esc} {phrase}"),

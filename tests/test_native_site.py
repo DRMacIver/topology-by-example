@@ -739,18 +739,32 @@ def _assert_cell_markup_matches(site, spaces, properties, theorems):
                     ex_table.items(sid, root, list(range(n_occ)))
         space_ids = list(site.c.spaces)
         listed = set(site.property_order) | set(site.c.secondary_properties)
+
+        def _lpt_bins(items, weight_fn):
+            bins = [[] for _ in range(n_workers)]
+            loads = [0] * n_workers
+            for item in sorted(items, key=weight_fn, reverse=True):
+                j = min(range(n_workers), key=loads.__getitem__)
+                bins[j].append(item)
+                loads[j] += weight_fn(item)
+            return bins
+
+        space_bins = _lpt_bins(spaces, lambda sid: len(site.listed_facts[sid]) + 1)
+        prop_bins = _lpt_bins(properties, lambda pid: (1000 if site.c.properties[pid].main else 100))
+        thm_bins = _lpt_bins(theorems, lambda tid: len(site.theorem_uses(tid)["derived"]) + 1)
+        study_bins = _lpt_bins(study_ids, lambda sid: len(site.studies[sid].occurring) + 1)
         # Partition cells by space index across workers so no extra list of 750k pairs is copied.
         space_chunks = [set(space_ids[i::n_workers]) for i in range(n_workers)]
 
         def _worker(idx):
             def _run():
                 c_part = 0
-                c_part += _check_spaces(spaces[idx::n_workers])
-                c_part += _check_props(properties[idx::n_workers])
-                c_part += _check_theorems(theorems[idx::n_workers])
-                c_part += _assert_examples_match(site, theorems[idx::n_workers], root,
-                                                 include_studies=study_ids[idx::n_workers], table=ex_table)
-                c_part += _assert_reasons_match(site, table, only_spaces=space_chunks[idx], listed=listed)
+                c_part += _check_spaces(space_bins[idx])
+                c_part += _check_props(prop_bins[idx])
+                c_part += _check_theorems(thm_bins[idx])
+                c_part += _assert_examples_match(site, thm_bins[idx], root,
+                                                 include_studies=study_bins[idx], table=ex_table)
+                c_part += _assert_reasons_match(site, table, only_spaces=space_chunks[idx], listed=listed, threads=1)
                 return c_part
             return _run
 
@@ -760,7 +774,7 @@ def _assert_cell_markup_matches(site, spaces, properties, theorems):
     return compared + _assert_examples_match(site, theorems, root) + _assert_reasons_match(site, table)
 
 
-def _assert_reasons_match(site, table, *, only_spaces=None, listed=None):
+def _assert_reasons_match(site, table, *, only_spaces=None, listed=None, threads=None):
     """The reason of every derived value, as the native table words it of its own grammar
     (``tbe_site::reasons``), is what ``Site.reason`` words; returns how many it worded."""
     from topology_by_example.site import views
@@ -772,7 +786,7 @@ def _assert_reasons_match(site, table, *, only_spaces=None, listed=None):
         listed = set(site.property_order) | set(site.c.secondary_properties)
     allowed_spaces = site.c.spaces if only_spaces is None else only_spaces
     if hasattr(table, "native_reasons_for_spaces"):
-        unique, entries = table.native_reasons_for_spaces(list(allowed_spaces), list(listed))
+        unique, entries = table.native_reasons_for_spaces(list(allowed_spaces), list(listed), threads)
         cell_map = site.cell
         cap_cache = host._reason_cap_cache
         cap_html = host._cap_html

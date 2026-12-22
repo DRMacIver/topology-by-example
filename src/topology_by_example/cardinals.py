@@ -604,6 +604,8 @@ class Trail:
     axioms: tuple[str, ...] = ()
 
     def __add__(self, other: Trail) -> Trail:
+        if self is other:
+            return self
         # most sums have an empty side (the path from a symbol to itself)
         of, or_, oa = other.facts, other.results, other.axioms
         if not (of or or_ or oa):
@@ -611,9 +613,32 @@ class Trail:
         sf, sr, sa = self.facts, self.results, self.axioms
         if not (sf or sr or sa):
             return other
-        f = of if not sf else (sf if not of or sf == of else tuple(dict.fromkeys(sf + of)))
-        r = or_ if not sr else (sr if not or_ or sr == or_ else tuple(dict.fromkeys(sr + or_)))
-        a = oa if not sa else (sa if not oa or sa == oa else tuple(dict.fromkeys(sa + oa)))
+        if not sf:
+            f = of
+        elif not of or sf == of:
+            f = sf
+        elif len(of) == 1:
+            f = sf if of[0] in sf else sf + of
+        else:
+            f = tuple(dict.fromkeys(sf + of))
+        if not sr:
+            r = or_
+        elif not or_ or sr == or_:
+            r = sr
+        elif len(or_) == 1:
+            r = sr if or_[0] in sr else sr + or_
+        else:
+            r = tuple(dict.fromkeys(sr + or_))
+        if not sa:
+            a = oa
+        elif not oa or sa == oa:
+            a = sa
+        elif len(oa) == 1:
+            a = sa if oa[0] in sa else sa + oa
+        else:
+            a = tuple(dict.fromkeys(sa + oa))
+        if f is sf and r is sr and a is sa:
+            return self
         return Trail(f, r, a)
 
 
@@ -740,8 +765,13 @@ class Order:
         after = self.after
         after_b_mask = reach[b]
         after_b_strict = strict_m[b]
-        after_b_items = [(y, bit[y], *paths[b, y]) for y in after[b]]
+        after_b_items = [
+            (y, bit[y], sy, py, not (py.facts or py.results or py.axioms))
+            for y in after[b]
+            for sy, py in (paths[b, y],)
+        ]
         added_strict = 0
+        proof_empty = not (proof.facts or proof.results or proof.axioms)
         for x in tuple(before[a]):
             rx = reach[x]
             stx = strict_m[x]
@@ -750,9 +780,11 @@ class Order:
                 need = after_b_mask & ~stx
                 if not need:
                     continue
-                px_proof = paths[x, a][1] + proof
+                px = paths[x, a][1]
+                px_proof = px if proof_empty else (proof if not (px.facts or px.results or px.axioms) else px + proof)
+                px_empty = not (px_proof.facts or px_proof.results or px_proof.axioms)
                 after_x = after[x]
-                for y, y_bit, _sy, py in after_b_items:
+                for y, y_bit, _sy, py, py_empty in after_b_items:
                     if not (need & y_bit):
                         continue
                     if not (rx & y_bit):
@@ -761,16 +793,18 @@ class Order:
                         rx |= y_bit
                     stx |= y_bit
                     added_strict += 1
-                    paths[x, y] = (True, px_proof + py)
+                    paths[x, y] = (True, px_proof if py_empty else (py if px_empty else px_proof + py))
                 reach[x] = rx
                 strict_m[x] = stx
             else:
                 need = (after_b_mask & ~rx) | (after_b_strict & ~stx)
                 if not need:
                     continue
-                px_proof = paths[x, a][1] + proof
+                px = paths[x, a][1]
+                px_proof = px if proof_empty else (proof if not (px.facts or px.results or px.axioms) else px + proof)
+                px_empty = not (px_proof.facts or px_proof.results or px_proof.axioms)
                 after_x = after[x]
-                for y, y_bit, sy, py in after_b_items:
+                for y, y_bit, sy, py, py_empty in after_b_items:
                     if not (need & y_bit):
                         continue
                     if not (rx & y_bit):
@@ -780,7 +814,7 @@ class Order:
                     if sy:
                         stx |= y_bit
                         added_strict += 1
-                    paths[x, y] = (sy, px_proof + py)
+                    paths[x, y] = (sy, px_proof if py_empty else (py if px_empty else px_proof + py))
                 reach[x] = rx
                 strict_m[x] = stx
         if added_strict:
