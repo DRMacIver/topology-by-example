@@ -9,13 +9,15 @@ public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Realised
 import TopologyByExample.Forcing.ProperModels.LaverPropertyModels
 import TopologyByExample.Forcing.ProperModels.MathiasCohenModel
+import TopologyByExample.Forcing.ProperModels.SplittingModels
 
 /-!
 # Profiles without Souslin trees from countable support iterations
 
-Countable support iterations which alternate a poset destroying all Souslin trees with Mathias,
-Cohen or Miller forcing, or with the forcing with big families of finite sets, give profiles with
-no Souslin trees and no uncountable `Q`-sets. Each occurs with `2^ℵ₁ > 𝔠` and with `2^ℵ₁ = 𝔠`.
+Countable support iterations which alternate a poset destroying all Souslin trees with a poset
+adding reals give profiles with no Souslin trees and no uncountable `Q`-sets. The second poset is
+Mathias, Cohen, Miller, Laver or Hechler forcing, or the forcing with big families of finite sets or
+with narrow sets. Each profile occurs with `2^ℵ₁ > 𝔠` and with `2^ℵ₁ = 𝔠`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -63,5 +65,27 @@ theorem realised_filterMiller_noTree_power :
 theorem realised_filterMiller_noTree :
     (withoutTree false false false true false true false false).Realised.{u} :=
   realised_noSouslin_filterMiller false
+
+/-- `𝔟, 𝔡, non(ℳ) > ℵ₁ = 𝔰 = cov(ℳ)`, with Borel's conjecture, `2^ℵ₁ > 𝔠` and no Souslin
+trees. -/
+theorem realised_laver_noTree_power :
+    (withoutTree true true true true false true true false).Realised.{u} :=
+  realised_noSouslin_laver true
+
+/-- `𝔟, 𝔡, non(ℳ) > ℵ₁ = 𝔰 = cov(ℳ)`, with Borel's conjecture, `2^ℵ₁ = 𝔠` and no Souslin
+trees. -/
+theorem realised_laver_noTree :
+    (withoutTree false true true true false true true false).Realised.{u} :=
+  realised_noSouslin_laver false
+
+/-- `𝔟, 𝔡, cov(ℳ), non(ℳ) > ℵ₁ = 𝔰`, with `2^ℵ₁ > 𝔠` and no Souslin trees. -/
+theorem realised_hechler_noTree_power :
+    (withoutTree true true true true true true false false).Realised.{u} :=
+  realised_noSouslin_hechler true
+
+/-- `𝔡, cov(ℳ), non(ℳ) > ℵ₁ = 𝔰 = 𝔟`, with `2^ℵ₁ > 𝔠` and no Souslin trees. -/
+theorem realised_narrow_noTree_power :
+    (withoutTree true true false true true true false false).Realised.{u} :=
+  realised_noSouslin_narrowSets true
 
 end TopologyByExample.Forcing.UniverseProfile

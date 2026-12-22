@@ -6,7 +6,7 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 60 of the 101 occur, and Lean proves this for 59 of them.** The other one is CH with
+**At least 64 of the 101 occur, and Lean proves this for 63 of them.** The other one is CH with
 Souslin's hypothesis, due to Jensen.
 What is left mostly involves Souslin's hypothesis
 without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
@@ -53,10 +53,10 @@ An entry names a model. A dash marks an assignment not settled here.
 | 2B | > | > | > | 1 | > | Borel | Mathias | Mathias/$R$ | Mathias | Mathias/$R$ | – | – |
 | 3 | > | 1 | > | > | > | | FS | – | FS, tree | – | $Q$/Canjar | $Q$/Canjar, trees |
 | 4 | > | 1 | > | 1 | > | | big | big/$R$ | big | big/$R$ | – | – |
-| 5 | 1 | > | > | > | > | | Hechler | – | Hechler | Hechler, coherent tree | avoiding | avoiding, trees |
+| 5 | 1 | > | > | > | > | | Hechler | Hechler/$R$ | Hechler | Hechler, coherent tree | avoiding | avoiding, trees |
 | 6 | 1 | > | > | 1 | > | not Borel | 9e | r/MA | 9d | r/MA | – | – |
-| 6B | 1 | > | > | 1 | > | Borel | 11a | – | 11 | – | – | – |
-| 7 | 1 | 1 | > | > | > | | A1 | – | A | narrow, trees | narrow/$Q$ | narrow/$Q$, trees |
+| 6B | 1 | > | > | 1 | > | Borel | 11a | Laver/$R$ | 11 | Laver/$R$ | – | – |
+| 7 | 1 | 1 | > | > | > | | A1 | narrow/$R$ | A | narrow, trees | narrow/$Q$ | narrow/$Q$, trees |
 | 8 | 1 | 1 | > | > | 1 | | 5b | Cohen/$R$ | 2, 3 | Cohen, trees | Cohen/$Q$ | Cohen/$Q$, trees |
 | 9 | 1 | 1 | > | 1 | > | | 9c | r/rMA | 9b | r/rMA | – | – |
 | 10 | 1 | 1 | > | 1 | 1 | | 13a | Miller/$R$ | 13 | Miller/$R$ | – | – |
@@ -547,7 +547,13 @@ Other posets give other cells, and by the collapse below each power row also giv
 * The poset with big families of the last section gives **cell 4, power S and plain S**. Each $P$-point of the ground model still generates an
   ultrafilter, since this holds for the poset, holds trivially for $R$, and is preserved by countable supports.
 
-These seven are also
+* Laver forcing gives **cell 6B, power S and plain S**, and Hechler forcing gives **cell 5, power S**. Here $\mathfrak s=\aleph_1$: a
+  sequence of $\aleph_1$ sets of the ground model, whose late members split any given set, keeps this property at each step and at limits.
+* The poset with narrow sets gives **cell 7, power S**. The preservation argument must be changed: for a new set $H$ of numbers, the poset may
+  force the generic sequence to avoid $H$, even if $H$ meets every infinite set of the ground model. So we use only sets $H$ of intervals on which a given old set is
+  constant, which are closed under shrinking the intervals.
+
+These eleven are also
 [proved in Lean](../../lean/TopologyByExample/Forcing/Universe/RealisedSouslinFree.lean).
 
 ### Lowering the power of $\aleph_1$
@@ -560,12 +566,12 @@ Souslin tree. This is [proved in Lean](../../lean/TopologyByExample/Forcing/Powe
 
 ## What remains
 
-Of the 41 assignments not identified, 27 have Souslin's hypothesis and 14 a Souslin tree. By row, 12 are power,
-8 plain and 21 $Q$. Cell 2 is the only one with no model at all.
+Of the 37 assignments not identified, 23 have Souslin's hypothesis and 14 a Souslin tree. By row, 9 are power,
+7 plain and 21 $Q$. Cell 2 is the only one with no model at all.
 
 I found no new implication, so 101 may still be too large. The open places fall into groups.
 
-1. **Souslin's hypothesis by countable supports** (cells 3, 5, 6B, 7 and 11 to 12P). The poset $R$ below should be alternated with a poset for
+1. **Souslin's hypothesis by countable supports** (cells 3 and 11 to 12P). The poset $R$ below should be alternated with a poset for
    each cell. What is needed each time is a preservation theorem for the small cardinals. In cells 11P and 12P the partition must survive as well.
 2. **CH with Souslin's hypothesis.** This needs a theorem that an iteration of $R$ adds no reals at limit stages.
 3. **$Q$-sets with $\mathfrak d=\aleph_1$** (cells 11 to 12P), by the posets of Judah and Shelah.

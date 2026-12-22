@@ -60,17 +60,21 @@ realised:
 - {cell: '5', row: plain, souslin: false, by: [Hechler and coherent tree], lean: realised_hechler_noTree}
 - {cell: '5', row: qset, souslin: true, by: [Hechler and avoiding posets], lean: realised_hechler_qset_tree}
 - {cell: '5', row: qset, souslin: false, by: ['Hechler, avoiding posets and Souslin trees'], lean: realised_hechler_qset_noTree}
+- {cell: '5', row: power, souslin: false, by: [Hechler reals alternating with the tree poset], lean: realised_hechler_noTree_power}
 - {cell: '6', row: power, souslin: true, by: [9e], lean: realised_random_bounding_power}
 - {cell: '6', row: plain, souslin: true, by: [9d], lean: realised_random_bounding}
 - {cell: '6', row: power, souslin: false, by: [random over MA], lean: realised_random_martin_power}
 - {cell: '6', row: plain, souslin: false, by: [random over MA], lean: realised_random_martin}
 - {cell: '6B', row: power, souslin: true, by: [11a], lean: realised_laver_power}
 - {cell: '6B', row: plain, souslin: true, by: ['11'], lean: realised_laver}
+- {cell: '6B', row: power, souslin: false, by: [Laver reals alternating with the tree poset], lean: realised_laver_noTree_power}
+- {cell: '6B', row: plain, souslin: false, by: ['the same, collapsed'], lean: realised_laver_noTree}
 - {cell: '7', row: power, souslin: true, by: [A1], lean: realised_fsRandom_power}
 - {cell: '7', row: plain, souslin: true, by: [A], lean: realised_fsRandom}
 - {cell: '7', row: plain, souslin: false, by: [narrow posets and Souslin trees], lean: realised_noSouslin_narrow}
 - {cell: '7', row: qset, souslin: true, by: [narrow posets and Q-set iteration], lean: realised_qset_narrow_tree}
 - {cell: '7', row: qset, souslin: false, by: ['narrow posets, Q-set iteration and Souslin trees'], lean: realised_qset_narrow_noTree}
+- {cell: '7', row: power, souslin: false, by: [narrow sets alternating with the tree poset], lean: realised_narrow_noTree_power}
 - {cell: '8', row: power, souslin: false, by: [Cohen reals alternating with the tree poset], lean: realised_noSouslin_cohen_power}
 - {cell: '8', row: power, souslin: true, by: [5b], lean: realised_cohen_power}
 - {cell: '8', row: plain, souslin: true, by: ['2', '3'], lean: realised_cohen}
