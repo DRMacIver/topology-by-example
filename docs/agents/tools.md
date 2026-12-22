@@ -10,6 +10,10 @@ Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
   growing small finite-sum certificates. Use `--replay notes/full-cubes/ray24.json`
   to check a saved construction and add `--frontier --pairs` to bound its extensions.
   See the [search and counting notes](../../notes/full-cubes/README.md).
+- `cube_bound.py --below 44 --warm 60 --common` finds the largest projection on which every sign
+  pattern is consistent with the recorded theorems, an upper bound for full cubes. Pass `--state` with
+  a `grow_cubes.py` checkpoint to bound its untried prefixes.
+  See the [method and results](../../notes/full-cubes/projection-bound.md).
 - `solution_witness_search.py --all-pairs --deeper 90 --exclude-ids FILE` checks every ordered
   pair of profiles (including self-pairs) under sum, product and wedge, and every
   implemented unary operator on each profile. The fingerprint contains signed property facts and
