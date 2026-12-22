@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Spaces.CompactHausdorffBatch8QSetCompacta
 public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.PseudoIntersectionCompactness
+import Mathlib.Topology.Separation.NotNormal
 
 /-!
 # Q-sets and closed discrete subspaces of separable normal spaces
@@ -169,6 +170,15 @@ def SmallNormalExtent : Prop :=
   ∀ (X : Type) [TopologicalSpace X] [T2Space X] [NormalSpace X] [SeparableSpace X]
     [FirstCountableTopology X] [LocallyCompactSpace X],
     #X ≤ aleph 1 → ∀ D : Set X, IsClosed D → IsDiscrete D → D.Countable
+
+/-- Jones's inequality gives countable extent when there are more subsets of ω₁ than reals. -/
+theorem smallNormalExtent_of_continuum_lt_two_pow_aleph_one
+    (hc : 𝔠 < (2 : Cardinal.{0}) ^ aleph 1) : SmallNormalExtent := by
+  intro X _ _ _ _ _ _ _ D hcl hd
+  have : DiscreteTopology D := isDiscrete_iff_discreteTopology.mp hd
+  by_contra hu
+  have hle := aleph_one_le_iff.mpr (lt_of_not_ge (mt le_aleph0_iff_set_countable.mp hu))
+  exact hc.not_ge ((power_le_power_left two_ne_zero hle).trans hcl.two_pow_mk_lt_continuum)
 
 /-- Small separable first countable locally compact normal Hausdorff spaces have countable
 extent exactly when Cantor space has no uncountable Q-set. -/

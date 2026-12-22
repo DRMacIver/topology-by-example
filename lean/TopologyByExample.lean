@@ -2562,6 +2562,7 @@ public import TopologyByExample.Theorems.CWSums
 public import TopologyByExample.Theorems.CWTorsion
 public import TopologyByExample.Theorems.CWTorus
 public import TopologyByExample.Theorems.CantorBendixsonRank
+public import TopologyByExample.Theorems.CantorCubeSequences
 public import TopologyByExample.Theorems.CardinalBoundTransfers
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.Category

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.CantorCubeSequences
 public import TopologyByExample.Theorems.DyadicCardinalCriteria
 
 /-!
@@ -34,21 +35,14 @@ theorem seqCompactSpace_of_basis_lt_splittingNumber {X : Type} [TopologicalSpace
   classical
   refine ⟨fun u _ ↦ ?_⟩
   let trace (U : B) : Set ℕ := u ⁻¹' (U : Set X)
-  have hsmall : #(range trace) < splittingNumber := mk_range_le.trans_lt hcard
-  obtain ⟨A, ha, hs⟩ := exists_unsplit_of_cardinal_lt hsmall
-  let φ := Nat.nth (· ∈ A)
-  have hφ : StrictMono φ := Nat.nth_strictMono ha
-  have hev {S : Set ℕ} (h : A ⊆* S) : ∀ᶠ n in atTop, φ n ∈ S := by
-    have he := almostSubset_iff_eventuallyLE.mp h
-    rw [Nat.cofinite_eq_atTop] at he
-    exact (hφ.tendsto_atTop.eventually he).mono fun n hn ↦ hn (Nat.nth_mem_of_infinite ha n)
+  obtain ⟨φ, hφ, hs⟩ := exists_subsequence_of_lt_splittingNumber trace hcard
   obtain ⟨x, hx, hc⟩ := (CountablyCompactSpace.isCountablyCompact_univ (E := X)).seq_clusterPt
     (u ∘ φ) (Eventually.of_forall fun _ ↦ mem_univ _)
   refine ⟨x, hx, φ, hφ, tendsto_def.mpr fun V hv ↦ ?_⟩
   obtain ⟨U, hu, hxu, huv⟩ := hb.mem_nhds_iff.mp hv
-  rcases hs _ (mem_range_self (f := trace) ⟨U, hu⟩) with h | h
-  · exact (hev h).mono fun _ hn ↦ huv hn
-  · exact (hc.frequently ((hb.isOpen hu).mem_nhds hxu) (hev h)).elim
+  rcases hs ⟨U, hu⟩ with h | h
+  · exact h.mono fun _ hn ↦ huv hn
+  · exact (hc.frequently ((hb.isOpen hu).mem_nhds hxu) h).elim
 
 /-- Every countably compact space of weight at most ℵ₁ is sequentially compact if and only
 if some sequentially compact dyadic compactum is nonmetrizable. -/

@@ -98,6 +98,39 @@ theorem smallWeightSequences_iff : SmallWeightSequences ↔ aleph 1 < splittingN
   · rintro hs X _ _ ⟨B, hb, hc⟩
     exact seqCompactSpace_of_basis_lt_splittingNumber hb (hc.trans_lt hs)
 
+/-- The tower bound is sufficient for the continuum-size law. -/
+theorem continuumSizeSequences_of_lt_two_pow_towerNumber (h : 𝔠 < 2 ^ towerNumber) :
+    ContinuumSizeSequences := by
+  intro X _ _ _ hx
+  by_contra hn
+  have hle := CompactHausdorff.two_pow_towerNumber_le_mk_of_compact_t2_not_seqCompact hn
+  rw [lift_id] at hle
+  exact h.not_ge (hle.trans hx)
+
+/-- The cube with 𝔰 coordinates forces a necessary cardinal inequality. -/
+theorem ContinuumSizeSequences.lt_two_pow_splittingNumber (h : ContinuumSizeSequences) :
+    𝔠 < 2 ^ splittingNumber := by
+  by_contra! hle
+  let I := splittingNumber.ord.ToType
+  have hi : #I = splittingNumber := by simp [I]
+  have hc : CardinalityAtMostContinuum (I → Bool) := by
+    change #(I → Bool) ≤ 𝔠
+    rwa [mk_arrow, lift_id, lift_id, mk_bool, hi]
+  exact hi.not_lt ((seqCompactSpace_cantorCube_iff I).mp (h _ hc))
+
+/-- If the two thresholds agree, the cardinal inequality is exact. -/
+theorem continuumSizeSequences_iff_of_tower_eq_splitting (h : towerNumber = splittingNumber) :
+    ContinuumSizeSequences ↔ 𝔠 < 2 ^ splittingNumber :=
+  ⟨ContinuumSizeSequences.lt_two_pow_splittingNumber, fun hc ↦
+    continuumSizeSequences_of_lt_two_pow_towerNumber (h.symm ▸ hc)⟩
+
+/-- The strict power inequality gives the extent and continuum-size laws together. -/
+theorem of_continuum_lt_two_pow_aleph_one (hc : 𝔠 < (2 : Cardinal.{0}) ^ aleph 1) :
+    SmallNormalExtent ∧ ContinuumSizeSequences :=
+  ⟨smallNormalExtent_of_continuum_lt_two_pow_aleph_one hc,
+    continuumSizeSequences_of_lt_two_pow_towerNumber
+      (hc.trans_le (power_le_power_left two_ne_zero aleph_one_le_towerNumber))⟩
+
 /-- A further implication between the two compactness assertions. -/
 theorem smallWeightSequences_of_smallNormalCompactness (h : SmallNormalCompactness) :
     SmallWeightSequences :=
