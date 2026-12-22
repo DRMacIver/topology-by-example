@@ -173,18 +173,18 @@ from the hypothesis, and the hypothesis is what the forcing library certifies.
 | | Property | Holds under | Fails under | Ledger |
 |---|---|---|---|---|
 | L | Every perfectly normal compact Hausdorff space is separable. | $\mathrm{MA}(\aleph_1)$ | a Souslin tree | 4829 |
-| N | Every perfectly normal countably compact space is compact. | $\mathrm{MA}(\aleph_1)$ | $\diamondsuit$ | 4864 |
+| N | Every perfectly normal countably compact space is compact. | [$\mathfrak t>\aleph_1$](../../lean/TopologyByExample/Theorems/TowerPerfectlyNormal.lean) | $\diamondsuit$ | 4864 |
 | K | Every hereditarily separable compact Hausdorff space is perfectly normal. | $\mathrm{MA}(\aleph_1)$ | $\mathfrak b=\aleph_1$ | 4997 |
 | T | Every compact Hausdorff space of size at most $\mathfrak c$ is sequentially compact. | $2^{\aleph_1}>\mathfrak c$, or $\mathfrak t=\mathfrak c$ | $\mathfrak s=\aleph_1$ and $2^{\aleph_1}=\mathfrak c$ | 4944 |
 | A | Every countably tight compact Hausdorff space is sequential. | PFA with $\mathfrak t=\mathfrak c$ | $\diamondsuit$ | 1340 |
 | B | Every completely normal compact Hausdorff space is sequentially compact. | PFA with $\mathfrak t=\mathfrak c$ | $\diamondsuit$ | 1343 |
-| J | Every separable completely normal compact Hausdorff space is countably tight. | $2^{\aleph_1}>\mathfrak c$, or OCA | $\mathrm{MA}(\aleph_1)$ with an NSV tower | pages |
-| V | Every separable sequentially compact Hausdorff compactum has size at most $\mathfrak c$. | the two-column principle | $\diamondsuit$ | 4999 |
+| J | Every separable completely normal compact Hausdorff space is countably tight. | [no uncountable $Q$-set, or OCA for sets of size $\aleph_1$](../../lean/TopologyByExample/Theorems/CompletelyNormalTightness.lean) | $\mathrm{MA}(\aleph_1)$ with an NSV tower | pages |
+| V | Every separable sequentially compact Hausdorff compactum has size at most $\mathfrak c$. | the two-column principle | [$2^{\mathfrak t}>\mathfrak c$](../../lean/TopologyByExample/Theorems/TowerTreeCompactum.lean) | 4999 |
 | I | Every infinite compact Hausdorff space contains $\beta\mathbb N$, a point of countable $\pi$-character or a nontrivial convergent sequence. | CH | $\mathfrak s=\aleph_1$ without CH | 0562 |
 | Hp | Every completely normal Corson compactum is hereditarily paracompact. | $\diamondsuit$ for stationary systems | [a Souslin tree and an uncountable $Q$-set](../../lean/TopologyByExample/OpenProblems/Resolved/CorsonSouslinQ/Answers.lean) | 4813 |
 | F | Every normal first countable $T_1$ space is $\aleph_1$-collectionwise Hausdorff. | $\diamondsuit$ for stationary systems | $\sigma$-centred axiom without CH | 3688 |
 | Mp | The product of two Menger subspaces of $\mathbb R$ is Menger. | the Miller principles | CH | 0145 |
-| Al | Every $\alpha_2$ space is $\alpha_1$. | the Laver principles | CH | 11573 |
+| Al | Every $\alpha_2$ space is $\alpha_1$. | the Laver principles | [$\mathfrak t=\mathfrak b$](../../lean/TopologyByExample/Theorems/TowerAlpha.lean) | 11573 |
 | Tr | Every autohomeomorphism of $\beta\mathbb N\setminus\mathbb N$ comes from a bijection between cofinite subsets of $\mathbb N$. | OCA | CH | pages |
 
 The positive sides of A and B currently use a supercompact cardinal. Full OCA needs no large
@@ -202,6 +202,10 @@ fixes a neighbourhood of each of its fixed points.
 
 Further implications link these to the first group.
 
+* C implies N, E implies J, X implies the failure of V, and the failure of Hu implies the failure
+  of Al. If $\mathfrak t=\mathfrak c$ then V fails.
+* T implies [$\mathfrak c<2^{\mathfrak h}$](../../lean/TopologyByExample/Theorems/DistributivityCompactum.lean).
+* [The first Miller principle is $\mathfrak r=\aleph_1$, and the second is $\mathfrak g>\aleph_1$](../../lean/TopologyByExample/Theorems/MillerCardinals.lean).
 * BN implies I and the failure of L, Mp, Al and Tr. X implies T and J.
 * If D holds, then [I is equivalent to CH](../../lean/TopologyByExample/OpenProblems/Resolved/MultiCatLayer045.lean),
   and so to BN.
@@ -234,33 +238,33 @@ imply, not Lean proofs of a sentence inside the model. A blank is unknown here.
 | Model | BN | X | D | C | Hu | Me | R | M | E | Z | Co | O | Pa | L | N | K | T | A | B | J | V | I | Hp | F | Mp | Al | Tr |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | 1 | ✓ | ✓ | ✓ | – | – | – | – | – | ✓ | – | – | – | ✓ | – | – | – | ✓ | – | – | ✓ | – | ✓ | ✓ | ✓ | – | – | – |
-| 2 | – | – | ✓ | – | – | ✓ | ✓ | – | ✓\* | – | –\* | – | –\* | – |  | – | – |  |  |  | ✓ | – |  |  | –\* |  |  |
-| 3 | – | – | ✓ | – | – | ✓ | ✓ | – | ✓\* | – | –\* | – | –\* | – |  | – | – |  |  |  |  | – |  |  |  |  |  |
-| 4 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | – | –\* |  |  |
+| 2 | – | – | ✓ | – | – | ✓ | ✓ | – | ✓\* | – | –\* | – | –\* | – |  | – | – |  |  | ✓\* | ✓ | – |  |  | –\* | – |  |
+| 3 | – | – | ✓ | – | – | ✓ | ✓ | – | ✓\* | – | –\* | – | –\* | – |  | – | – |  |  | ✓\* |  | – |  |  |  | – |  |
+| 4 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  |  |  | – |  |  | – | –\* |  |  |
 | 5a | ✓ | ✓ | ✓ | – | – | – | – | – | ✓ | – | – | – | ✓ | – | – | – | ✓ | – | – | ✓ | – | ✓ |  |  | – | – | – |
-| 5b | – | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | – | –\* | – | –\* | – |  | – | ✓ |  |  | ✓ |  | – |  |  | –\* |  |  |
-| 6 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  |  | – |  |  |  | – | –\* |  |  |
-| 6b | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | –\* | – | – | – |  |  | ✓ |  |  | – |  |  | – | – | –\* |  |  |
-| 7a | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | –\* | – | – | – |  |  | ✓ |  |  |  |  |  | – | – | –\* |  |  |
-| 7b | – | ✓ | – | – | ✓ | ✓ | ✓\* | ✓ | ✓ | –\* | –\* | – | –\* | – |  |  | ✓ |  |  | ✓ |  |  |  |  | –\* |  |  |
-| 8 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | – | –\* |  |  |
-| 8a | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  |  | ✓ |  |  |  | – | –\* |  | ✓ |
-| 9 | – | – | ✓ | – | – | – | – | ✓ | ✓\* | – | –\* | – | ✓\* | – |  | – | – |  |  |  |  | – |  |  | –\* |  |  |
-| 9a | – | ✓ | ✓ | – | – | – | – | ✓ | ✓ | – | –\* | – | ✓\* | – |  | – | ✓ |  |  | ✓ |  | – |  |  | –\* |  |  |
-| 9b | – | – | ✓ | – | – | ✓ | – | ✓ | ✓\* | – | –\* | – | –\* | – |  | – | – |  |  |  |  | – |  |  |  |  |  |
-| 9c | – | ✓ | ✓ | – | – | ✓ | – | ✓ | ✓ | – | –\* | – | –\* | – |  | – | ✓ |  |  | ✓ |  | – |  |  |  |  |  |
-| 9d | – | – | ✓ | – | ✓ | ✓ | – | ✓ | ✓\* | –\* | –\* | – | –\* | – |  |  | – |  |  |  |  | – |  |  | –\* |  |  |
-| 9e | – | ✓ | ✓ | – | ✓ | ✓ | – | ✓ | ✓ | –\* | –\* | – | –\* | – |  |  | ✓ |  |  | ✓ |  | – |  |  | –\* |  |  |
+| 5b | – | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | – | –\* | – | –\* | – |  | – | ✓ |  |  | ✓ | – | – |  |  | –\* | – |  |
+| 6 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  |  | – | – |  |  | – | –\* |  |  |
+| 6b | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | –\* | – | – | – | ✓ |  | ✓ |  |  | – | – |  | – | – | –\* |  |  |
+| 7a | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | –\* | – | – | – | ✓ |  | ✓ |  |  |  | – |  | – | – | –\* |  |  |
+| 7b | – | ✓ | – | – | ✓ | ✓ | ✓\* | ✓ | ✓ | –\* | –\* | – | –\* | – |  |  | ✓ |  |  | ✓ | – |  |  |  | –\* |  |  |
+| 8 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  |  | ✓\* | – |  |  | – | –\* |  |  |
+| 8a | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  |  | ✓ | – |  |  | – | –\* |  | ✓ |
+| 9 | – | – | ✓ | – | – | – | – | ✓ | ✓\* | – | –\* | – | ✓\* | – |  | – | – |  |  | ✓\* |  | – |  |  | –\* | – |  |
+| 9a | – | ✓ | ✓ | – | – | – | – | ✓ | ✓ | – | –\* | – | ✓\* | – |  | – | ✓ |  |  | ✓ | – | – |  |  | –\* | – |  |
+| 9b | – | – | ✓ | – | – | ✓ | – | ✓ | ✓\* | – | –\* | – | –\* | – |  | – | – |  |  | ✓\* |  | – |  |  |  | – |  |
+| 9c | – | ✓ | ✓ | – | – | ✓ | – | ✓ | ✓ | – | –\* | – | –\* | – |  | – | ✓ |  |  | ✓ | – | – |  |  |  | – |  |
+| 9d | – | – | ✓ | – | ✓ | ✓ | – | ✓ | ✓\* | –\* | –\* | – | –\* | – |  |  | – |  |  | ✓\* |  | – |  |  | –\* |  |  |
+| 9e | – | ✓ | ✓ | – | ✓ | ✓ | – | ✓ | ✓ | –\* | –\* | – | –\* | – |  |  | ✓ |  |  | ✓ | – | – |  |  | –\* |  |  |
 | 10 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | –\* | ✓ | ✓ | ✓ | –\* |  |  |  |  |  |  | –\* |  |  |  |
-| 11 | – | – | ✓\* | – | ✓ | ✓ | – | ✓ | ✓\* | ✓ | –\* | – | –\* | – |  |  | –\* |  |  |  |  | –\* |  |  | –\* | ✓ |  |
-| 11a | – | ✓ | ✓\* | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | –\* | – | –\* | – |  |  | ✓ |  |  | ✓ |  | –\* |  |  | –\* | ✓ |  |
-| 12 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |  |  | – | –\* |  | ✓ |
-| 13 | – | – | ✓\* | – | – | ✓ | – | –\* | ✓\* | – | –\* | – | –\* | – |  | – | –\* |  |  |  |  | –\* |  |  | ✓ |  |  |
-| 13a | – | ✓ | ✓\* | – | – | ✓ | – | –\* | ✓ | – | –\* | – | –\* | – |  | – | ✓ |  |  | ✓ |  | –\* |  |  | ✓ |  |  |
-| A | – | – | ✓ | – | – | ✓ | ✓ | ✓ | ✓\* | – | –\* | – | –\* | – |  | – | – |  |  |  |  | – |  |  | –\* |  |  |
-| A1 | – | ✓ | ✓ | – | – | ✓ | ✓ | ✓ | ✓ | – | –\* | – | –\* | – |  | – | ✓ |  |  | ✓ |  | – |  |  | –\* |  |  |
-| B | – | – | ✓ | – | – | – | – | – | ✓\* | – | –\* | – | ✓\* | – | –\* | – | – |  |  |  |  | – |  |  | –\* |  |  |
-| B1 | – | ✓ | ✓ | – | – | – | – | – | ✓ | – | –\* | – | ✓\* | – |  | – | ✓ |  |  | ✓ |  | – |  |  | –\* |  |  |
+| 11 | – | – | ✓\* | – | ✓ | ✓ | – | ✓ | ✓\* | ✓ | –\* | – | –\* | – |  |  | –\* |  |  | ✓\* |  | –\* |  |  | –\* | ✓ |  |
+| 11a | – | ✓ | ✓\* | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | –\* | – | –\* | – |  |  | ✓ |  |  | ✓ | – | –\* |  |  | –\* | ✓ |  |
+| 12 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – |  |  | – | –\* |  | ✓ |
+| 13 | – | – | ✓\* | – | – | ✓ | – | –\* | ✓\* | – | –\* | – | –\* | – |  | – | –\* |  |  | ✓\* |  | –\* |  |  | ✓ | – |  |
+| 13a | – | ✓ | ✓\* | – | – | ✓ | – | –\* | ✓ | – | –\* | – | –\* | – |  | – | ✓ |  |  | ✓ | – | –\* |  |  | ✓ | – |  |
+| A | – | – | ✓ | – | – | ✓ | ✓ | ✓ | ✓\* | – | –\* | – | –\* | – |  | – | – |  |  | ✓\* |  | – |  |  | –\* | – |  |
+| A1 | – | ✓ | ✓ | – | – | ✓ | ✓ | ✓ | ✓ | – | –\* | – | –\* | – |  | – | ✓ |  |  | ✓ | – | – |  |  | –\* | – |  |
+| B | – | – | ✓ | – | – | – | – | – | ✓\* | – | –\* | – | ✓\* | – | –\* | – | – |  |  | ✓\* |  | – |  |  | –\* | – |  |
+| B1 | – | ✓ | ✓ | – | – | – | – | – | ✓ | – | –\* | – | ✓\* | – |  | – | ✓ |  |  | ✓ | – | – |  |  | –\* | – |  |
 
 Every blank is something this note does not settle, and some may be answered in the literature.
 The columns A, B, V, Hp, F, Al and Tr are nearly empty because each has been tested only at two
