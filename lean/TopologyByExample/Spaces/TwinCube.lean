@@ -76,7 +76,7 @@ theorem powerTail_subset (p : TwinDense.Fork) :
 
 instance : Nonempty Space := ⟨data.forget.symm fun _ ↦ 0⟩
 
-instance : SemiregularSpace (ℕ → I) := semiregularSpace_of_regularSpace
+local instance : SemiregularSpace (ℕ → I) := semiregularSpace_of_regularSpace
 
 theorem semiregularSpace : SemiregularSpace Space := inferInstance
 

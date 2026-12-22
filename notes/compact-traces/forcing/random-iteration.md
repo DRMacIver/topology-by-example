@@ -8,6 +8,9 @@ The Cohen proof is checked in Lean. The argument here additionally uses
 complete embeddings of subiterations and preservation of unboundedness
 over the smaller extension. Those steps have no Lean certificate here.
 
+A [second approach by changes of coordinates](../model-a/research.md) avoids
+subiterations. Its symmetry step is checked in Lean, and the rest is informal.
+
 The aim is the [finite observation condition](../../../content/theorems/cohen-finite-tests.md).
 It would supply stationary escape together with both category invariants
 above ℵ₁ and hence without a Luzin set.

@@ -78,7 +78,7 @@ theorem mem_nhds_iff {x : D.Space} {s : Set D.Space} : s ∈ 𝓝 x ↔ ∃ U : 
 theorem continuous_forget : Continuous D.forget :=
   continuous_def.2 fun U hU ↦ D.isOpen_iff.2 fun _ hx ↦ ⟨U, hU, hx, fun _ hy _ ↦ hy⟩
 
-/-- An open set of `X` meets every fibre near each of its points. -/
+/-- Near each of its points `y`, an open set of `X` meets every fibre above the stratum of `y`. -/
 theorem mem_closure_fibre {U : Set X} {y : D.Space} (hU : IsOpen U) (hy : D.forget y ∈ U)
     {p : P} (hp : D.rank (D.forget y) ≤ p) :
     y ∈ closure {z : D.Space | D.forget z ∈ U ∧ D.rank (D.forget z) = p} := by
