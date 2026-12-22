@@ -27,6 +27,8 @@ The following are different searches.
 * The [triples on 21 properties](forced-triples.md) which every 42-set must
   contain give no obstruction so far. Recipes realise 366 of the 389 assignments
   that had no known example.
+  An [informal search for new obstructions](obstruction-search.md) found
+  none, and rules out the local contractibility lead.
 * The tests of extensions below start with specific parents. Even exhausting
   those tests would leave the possibility of a larger cube elsewhere.
 
