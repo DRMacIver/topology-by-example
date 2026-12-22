@@ -138,11 +138,11 @@ def forced_rows(theory: TheoryCNF, rows: Iterable[Mapping[str, bool]]):
     all_props = theory.all_props
     var = theory.var
     nvars = theory.nvars
-    cache: dict[frozenset[int], dict[str, bool]] = theory.__dict__.setdefault("_forced_rows_cache", {})
-    ordered_keys: list[frozenset[int]] = []
-    pending: list[tuple[frozenset[int], Mapping[str, bool]]] = []
+    cache: dict[frozenset[tuple[str, bool]], dict[str, bool]] = theory.__dict__.setdefault("_forced_rows_cache", {})
+    ordered_keys: list[frozenset[tuple[str, bool]]] = []
+    pending: list[tuple[frozenset[tuple[str, bool]], Mapping[str, bool]]] = []
     for row in rows:
-        key = frozenset([var[p] if v else -var[p] for p, v in row.items()])
+        key = frozenset(row.items())
         if key in seen:
             continue
         seen.add(key)
@@ -154,7 +154,8 @@ def forced_rows(theory: TheoryCNF, rows: Iterable[Mapping[str, bool]]):
         if base_sat is not None and hasattr(base_sat, "forced_literals"):
             probe_vars = list(range(1, nvars + 1))
             if len(pending) >= 4 and hasattr(base_sat, "forced_literals_batch"):
-                batch_res = base_sat.forced_literals_batch([sorted(key) for key, _ in pending], probe_vars)
+                batch_known = [sorted([var[p] if v else -var[p] for p, v in row.items()]) for _, row in pending]
+                batch_res = base_sat.forced_literals_batch(batch_known, probe_vars)
                 for (key, row), res in zip(pending, batch_res, strict=True):
                     if res is None:
                         raise ValueError(f"inconsistent sum input: {row}")
@@ -167,7 +168,7 @@ def forced_rows(theory: TheoryCNF, rows: Iterable[Mapping[str, bool]]):
                     cache[key] = result
             else:
                 for key, row in pending:
-                    known = sorted(key)
+                    known = sorted([var[p] if v else -var[p] for p, v in row.items()])
                     res = base_sat.forced_literals(known, probe_vars)
                     if res is None:
                         raise ValueError(f"inconsistent sum input: {row}")
@@ -188,7 +189,7 @@ def forced_rows(theory: TheoryCNF, rows: Iterable[Mapping[str, bool]]):
                 theory.__dict__["_forced_rows_solver"] = solver
                 weakref.finalize(theory, solver.delete)
             for key, row in pending:
-                known = sorted(key)
+                known = sorted([var[p] if v else -var[p] for p, v in row.items()])
                 ok, prop_lits = solver.propagate(assumptions=known)
                 if not ok:
                     raise ValueError(f"inconsistent sum input: {row}")
