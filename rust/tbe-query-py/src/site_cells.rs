@@ -972,9 +972,12 @@ impl PyCellTable {
             .filter_map(|s| self.space_index.get(s).copied())
             .collect();
         let mut lexicon = self.lexicon.lock().unwrap();
-        let mut unique: Vec<(String, String)> = Vec::new();
-        let mut unique_map: FxHashMap<String, u32> = FxHashMap::default();
-        let mut raw_entries: Vec<(u32, u32, u32)> = Vec::new();
+        // Deduplicate by `reason_key(cell)` first so ~330k own-space duplicates skip group
+        // construction and string formatting entirely; warm lexicon entries under the GIL, then
+        // render all remaining unique jobs in parallel outside the GIL.
+        let mut key_to_job: FxHashMap<Box<[u32]>, usize> = FxHashMap::default();
+        let mut jobs: Vec<(u32, u32, Vec<(u32, Vec<reasons::Item>)>)> = Vec::new();
+        let mut cell_jobs: Vec<(u32, u32, usize)> = Vec::new();
         for &s in &space_indices {
             for &p in &prop_indices {
                 let cell = self.table.cell_index(s, p);
@@ -985,6 +988,13 @@ impl PyCellTable {
                     || c.value == cells::INDEPENDENT
                 {
                     continue;
+                }
+                let rkey = self.table.reason_key(cell);
+                if let Some(ref k) = rkey {
+                    if let Some(&jidx) = key_to_job.get(k) {
+                        cell_jobs.push((s, p, jidx));
+                        continue;
+                    }
                 }
                 let Some(groups) = held.model.groups(&self.table, cell) else {
                     continue;
@@ -1027,21 +1037,37 @@ impl PyCellTable {
                         );
                     }
                 }
-                let plain = reasons::reason(&groups, s, &lexicon.theorems[&theorem], &*lexicon);
-                let idx = match unique_map.get(&plain) {
-                    Some(&i) => i,
-                    None => {
-                        let capital = reasons::cap_html(&plain);
-                        let i = unique.len() as u32;
-                        unique.push((plain.clone(), capital));
-                        unique_map.insert(plain, i);
-                        i
-                    }
-                };
-                raw_entries.push((s, p, idx));
+                let jidx = jobs.len();
+                jobs.push((s, theorem, groups));
+                if let Some(k) = rkey {
+                    key_to_job.insert(k, jidx);
+                }
+                cell_jobs.push((s, p, jidx));
             }
         }
+        let lex_ref: &Lexicon = &lexicon;
+        let rendered_plains: Vec<String> = py.detach(|| {
+            tbe_kernels::par::map_indexed(&jobs, 0, 256, |(space, theorem, groups)| {
+                reasons::reason(groups, *space, &lex_ref.theorems[theorem], lex_ref)
+            })
+        });
         drop(lexicon);
+        let mut unique: Vec<(String, String)> = Vec::new();
+        let mut unique_map: FxHashMap<String, u32> = FxHashMap::default();
+        let mut job_to_unique: Vec<u32> = Vec::with_capacity(rendered_plains.len());
+        for plain in rendered_plains {
+            let idx = match unique_map.get(&plain) {
+                Some(&i) => i,
+                None => {
+                    let capital = reasons::cap_html(&plain);
+                    let i = unique.len() as u32;
+                    unique.push((plain.clone(), capital));
+                    unique_map.insert(plain, i);
+                    i
+                }
+            };
+            job_to_unique.push(idx);
+        }
         let py_unique = pyo3::types::PyList::empty(py);
         for (plain, capital) in &unique {
             let tup = PyTuple::new(py, [PyString::new(py, plain), PyString::new(py, capital)])?;
@@ -1057,11 +1083,12 @@ impl PyCellTable {
         }
         // Build entries list directly via CPython C-API to reuse interned space/property PyStrings.
         let py_entries = unsafe {
-            let list_ptr = pyo3::ffi::PyList_New(raw_entries.len() as pyo3::ffi::Py_ssize_t);
+            let list_ptr = pyo3::ffi::PyList_New(cell_jobs.len() as pyo3::ffi::Py_ssize_t);
             if list_ptr.is_null() {
                 return Err(PyErr::fetch(py));
             }
-            for (k, &(s, p, idx)) in raw_entries.iter().enumerate() {
+            for (k, &(s, p, jidx)) in cell_jobs.iter().enumerate() {
+                let idx = job_to_unique[jidx];
                 let tup = pyo3::ffi::PyTuple_New(3);
                 if tup.is_null() {
                     pyo3::ffi::Py_DECREF(list_ptr);

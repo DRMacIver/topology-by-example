@@ -3546,6 +3546,95 @@ class Site:
             self._reasons[key] = out
         return out
 
+    def _reasons_batch(self, entries, cell_map) -> list[Markup]:
+        """Same as ``[self._reason_of(cell_map[(sid, pid)]) for sid, pid, _ in entries]``,
+        hoisting memo-table lookups out of the 400k-cell loop."""
+        own = self._memo_table("own_conditions")
+        self._own_conditions = own
+        reasons_1 = self._memo_table("reasons_1")
+        self._reasons_1 = reasons_1
+        no_cond = self._memo_table("no_conditions")
+        self._no_conditions = no_cond
+        reasons = self._reasons
+        theorems = self.full.theorems
+        compute = self._reason
+        own_get = own.get
+        r1_get = reasons_1.get
+        nc_get = no_cond.get
+        r_get = reasons.get
+        out: list[Markup] = []
+        append = out.append
+        for sid, pid, _ in entries:
+            cell = cell_map[(sid, pid)]
+            d = cell.derivation
+            premises = d.premises
+            n_prem = len(premises)
+            tid = d.theorem
+            if n_prem == 1:
+                p0 = premises[0]
+                if p0[0] == sid:
+                    ok = own_get(tid)
+                    if ok is None:
+                        t = theorems[tid]
+                        ok = own[tid] = (t.kind != "transfer"
+                                         and all(role in (None, "result") for role, _ in t.conditions))
+                    if ok:
+                        k1 = (tid, p0[1], p0[2])
+                        hit = r1_get(k1)
+                        if hit is None:
+                            hit = reasons_1[k1] = compute(cell)
+                        append(hit)
+                    else:
+                        append(compute(cell))
+                    continue
+                has_nc = nc_get(tid)
+                if has_nc is None:
+                    has_nc = no_cond[tid] = not theorems[tid].conditions
+                if has_nc:
+                    key = (tid, None, (p0,))
+                    hit = r_get(key)
+                    if hit is None:
+                        hit = reasons[key] = compute(cell)
+                    append(hit)
+                else:
+                    append(compute(cell))
+                continue
+            if n_prem == 0:
+                all_own = True
+            else:
+                all_own = True
+                for x in premises:
+                    if x[0] != sid:
+                        all_own = False
+                        break
+            if all_own:
+                ok = own_get(tid)
+                if ok is None:
+                    t = theorems[tid]
+                    ok = own[tid] = (t.kind != "transfer"
+                                     and all(role in (None, "result") for role, _ in t.conditions))
+                if ok:
+                    key = (tid, ()) if n_prem == 0 else (tid, tuple((q, v) for _, q, v in premises))
+                    hit = r_get(key)
+                    if hit is None:
+                        hit = reasons[key] = compute(cell)
+                    append(hit)
+                else:
+                    append(compute(cell))
+            else:
+                has_nc = nc_get(tid)
+                if has_nc is None:
+                    has_nc = no_cond[tid] = not theorems[tid].conditions
+                if has_nc:
+                    key = (tid, None, tuple((None if s == sid else s, q, v) for s, q, v in premises))
+                    hit = r_get(key)
+                    if hit is None:
+                        hit = reasons[key] = compute(cell)
+                    append(hit)
+                else:
+                    append(compute(cell))
+        return out
+
     def _reason(self, cell: Cell) -> Markup:
         d = cell.derivation
         premises = d.premises

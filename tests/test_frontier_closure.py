@@ -33,9 +33,41 @@ def test_reachable_conditions_are_closed_and_keep_legacy_codes() -> None:
                             [(2, tuple((c, "any") for c in "abcde"))])
 
 
+@pytest.fixture(scope="module")
+def _compiled_engines(tmp_path_factory):
+    """Compile both test C engines concurrently in background threads so the two cc invocations
+    overlap instead of running serially across tests."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    if shutil.which("cc") is None:
+        yield None
+        return
+    cache_dir = tmp_path_factory.mktemp("frontier-c-engines")
+    props_dir = REPO_ROOT / "content" / "properties"
+    est_n_props = sum(1 for p in props_dir.glob("*.md") if p.name != "README.md")
+    default_cw = 512
+    pool = ThreadPoolExecutor(max_workers=2)
+    fut_small = pool.submit(fc.compile_engine, n_props=1, cache_dir=cache_dir, opt_level="-O0")
+    fut_real = (
+        pool.submit(
+            fc.compile_engine,
+            n_props=est_n_props,
+            max_clause_words=default_cw,
+            cache_dir=cache_dir,
+            opt_level="-O1",
+        )
+        if est_n_props > 0
+        else None
+    )
+    try:
+        yield (cache_dir, est_n_props, default_cw, fut_small, fut_real)
+    finally:
+        pool.shutdown(wait=True)
+
+
 @pytest.mark.skipif(shutil.which("cc") is None, reason="C compiler not available")
-def test_c_engine_dominance_uses_condition_sets(tmp_path: Path) -> None:
-    engine = fc.compile_engine(n_props=1, cache_dir=tmp_path, opt_level="-O0")
+def test_c_engine_dominance_uses_condition_sets(tmp_path: Path, _compiled_engines) -> None:
+    engine = _compiled_engines[3].result() if _compiled_engines is not None else fc.compile_engine(n_props=1, cache_dir=tmp_path, opt_level="-O0")
     # One property, five conditions, no operators. Code 4 represents {a,b},
     # which dominates codes 1 and 2 but is incomparable with code 3 ({c}).
     data = tmp_path / "closure_data.bin"
@@ -107,9 +139,7 @@ def test_normalize_nontrivial_replaces_subsingleton_excluder() -> None:
 
 @pytest.mark.integration
 @pytest.mark.skipif(shutil.which("cc") is None, reason="C compiler not available")
-def test_c_engine_export_compile_and_verify(tmp_path: Path, real_content) -> None:
-    from concurrent.futures import ThreadPoolExecutor
-
+def test_c_engine_export_compile_and_verify(tmp_path: Path, real_content, _compiled_engines) -> None:
     content = real_content
     # A few operators of each arity exercise every code path of the engine; exporting all of
     # them writes several gigabytes.
@@ -118,28 +148,23 @@ def test_c_engine_export_compile_and_verify(tmp_path: Path, real_content) -> Non
     binary = [o for o in ops if content.operators[o].arity == 2][:2]
     n_props = len(content.properties)
     default_cw = 512
-    # Overlap C compilation with data export (recompiling only if max_cw exceeds default_cw).
-    with ThreadPoolExecutor(max_workers=1) as pool:
-        compile_fut = pool.submit(
-            fc.compile_engine,
-            n_props=n_props,
-            max_clause_words=default_cw,
+    data_path, meta_path = fc.export_closure_data(content, tmp_path, operators={*unary, *binary, "product"})
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    assert any("odd-class-sizes" in cs for cs in meta["condition_sets"])
+    if (
+        _compiled_engines is not None
+        and _compiled_engines[4] is not None
+        and int(meta["n_props"]) == _compiled_engines[1]
+        and int(meta["max_cw"]) <= _compiled_engines[2]
+    ):
+        engine_path = _compiled_engines[4].result()
+    else:
+        engine_path = fc.compile_engine(
+            n_props=int(meta["n_props"]),
+            max_clause_words=int(meta["max_cw"]),
             cache_dir=tmp_path / "bin",
             opt_level="-O1",
         )
-        data_path, meta_path = fc.export_closure_data(content, tmp_path, operators={*unary, *binary, "product"})
-        meta = json.loads(meta_path.read_text(encoding="utf-8"))
-        assert any("odd-class-sizes" in cs for cs in meta["condition_sets"])
-        if int(meta["n_props"]) == n_props and int(meta["max_cw"]) <= default_cw:
-            engine_path = compile_fut.result()
-        else:
-            compile_fut.result()
-            engine_path = fc.compile_engine(
-                n_props=int(meta["n_props"]),
-                max_clause_words=int(meta["max_cw"]),
-                cache_dir=tmp_path / "bin",
-                opt_level="-O1",
-            )
     n_verified = fc.verify_engine(engine_path, data_path, meta)
     assert n_verified == len(meta["samples"])
     assert n_verified > 0

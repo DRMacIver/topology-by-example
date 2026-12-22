@@ -261,10 +261,122 @@ def _linked(text: str, native: bool, shift: int):
         render.NATIVE_MARKDOWN = old
 
 
+def _md_read_exact(fd: int, n: int) -> bytes:
+    import os
+
+    buf = bytearray()
+    while len(buf) < n:
+        chunk = os.read(fd, n - len(buf))
+        if not chunk:
+            return bytes(buf)
+        buf.extend(chunk)
+    return bytes(buf)
+
+
+def _md_write_all(fd: int, data: bytes) -> None:
+    import os
+
+    view = memoryview(data)
+    while view:
+        written = os.write(fd, view)
+        view = view[written:]
+
+
+class _MdLinksPool:
+    """Persistent 4-worker fork pool for test_markdown_links_random[0..9] (4 forks total)."""
+
+    def __init__(self, n_workers: int) -> None:
+        import os
+        import struct
+
+        self.workers: list[tuple[int, int, int]] = []
+        for idx in range(n_workers):
+            in_r, in_w = os.pipe()
+            out_r, out_w = os.pipe()
+            pid = os.fork()
+            if pid == 0:
+                os.close(in_w)
+                os.close(out_r)
+                for _, p_in_w, p_out_r in self.workers:
+                    os.close(p_in_w)
+                    os.close(p_out_r)
+                try:
+                    while True:
+                        hdr = _md_read_exact(in_r, 4)
+                        if len(hdr) < 4:
+                            break
+                        (seed,) = struct.unpack("!I", hdr)
+                        err = b""
+                        try:
+                            rnd = random.Random(seed)
+                            for k in range(300):
+                                text = "".join(rnd.choice(_MD_LINKS) for _ in range(rnd.randint(0, 12)))
+                                shift = rnd.choice([0, 1])
+                                if k % n_workers != idx:
+                                    continue
+                                assert _linked(text, True, shift) == _linked(text, False, shift), text
+                        except BaseException as exc:
+                            err = f"{type(exc).__name__}: {exc}".encode("utf-8", errors="replace")
+                        _md_write_all(out_w, struct.pack("!I", len(err)) + err)
+                finally:
+                    os.close(in_r)
+                    os.close(out_w)
+                    os._exit(0)
+            os.close(in_r)
+            os.close(out_w)
+            self.workers.append((pid, in_w, out_r))
+
+    def run_seed(self, seed: int) -> None:
+        import struct
+
+        msg = struct.pack("!I", seed)
+        for _, in_w, _ in self.workers:
+            _md_write_all(in_w, msg)
+        errors: list[str] = []
+        for _, _, out_r in self.workers:
+            hdr = _md_read_exact(out_r, 4)
+            if len(hdr) < 4:
+                errors.append("worker exited unexpectedly")
+                continue
+            (size,) = struct.unpack("!I", hdr)
+            if size:
+                errors.append(_md_read_exact(out_r, size).decode("utf-8", errors="replace"))
+        if errors:
+            raise AssertionError("; ".join(errors))
+
+    def close(self) -> None:
+        import os
+
+        for _, in_w, _ in self.workers:
+            os.close(in_w)
+        for pid, _, out_r in self.workers:
+            os.close(out_r)
+            os.waitpid(pid, 0)
+        self.workers.clear()
+
+
+@pytest.fixture(scope="module")
+def _md_links_pool():
+    import os
+
+    n_workers = min(4, os.process_cpu_count() or 1)
+    if n_workers <= 1 or not hasattr(os, "fork") or os.environ.get("PYTEST_XDIST_WORKER"):
+        yield None
+        return
+    pool = _MdLinksPool(n_workers)
+    try:
+        yield pool
+    finally:
+        pool.close()
+
+
 @pytest.mark.parametrize("seed", range(10))
-def test_markdown_links_random(seed):
+def test_markdown_links_random(seed, _md_links_pool):
     """Bodies with links and mathematics: the native conversion with the Python resolver gives
     Python-Markdown's page (or its error), finding the same unlisted links in the same order."""
+    if _md_links_pool is not None:
+        _md_links_pool.run_seed(seed)
+        return
     rnd = random.Random(seed)
     for _ in range(300):
         text = "".join(rnd.choice(_MD_LINKS) for _ in range(rnd.randint(0, 12)))
@@ -662,15 +774,18 @@ def _assert_reasons_match(site, table, *, only_spaces=None, listed=None):
     if hasattr(table, "native_reasons_for_spaces"):
         unique, entries = table.native_reasons_for_spaces(list(allowed_spaces), list(listed))
         cell_map = site.cell
-        reason_of = site._reason_of
         cap_cache = host._reason_cap_cache
         cap_html = host._cap_html
         # Memoize validated (r_id, ridx) pairs keeping a strong reference to `r` so ids stay unique;
-        # still calls `reason_of(cell)` for every single derived cell.
+        # still resolves every single derived cell via `site._reasons_batch` / `site._reason_of`.
         cap_by_id: dict[int, tuple[object, tuple[str, str]]] = {}
         ok_pairs: set[tuple[int, int]] = set()
-        for sid, pid, ridx in entries:
-            r = reason_of(cell_map[(sid, pid)])
+        reasons_iter = (
+            site._reasons_batch(entries, cell_map)
+            if hasattr(site, "_reasons_batch")
+            else (site._reason_of(cell_map[(sid, pid)]) for sid, pid, _ in entries)
+        )
+        for (sid, pid, ridx), r in zip(entries, reasons_iter):
             rid = id(r)
             pair = (rid, ridx)
             if pair in ok_pairs:
