@@ -48,12 +48,15 @@ def extra (x : ℕ) : ℕ := x.unpair.2.unpair.2
 /-- The label with given parts. -/
 def label (m : ℕ) (l : List ℕ) (e : ℕ) : ℕ := Nat.pair m (Nat.pair (Encodable.encode l) e)
 
+/-- The mark of a label with given parts. -/
 @[simp] theorem mark_label (m : ℕ) (l : List ℕ) (e : ℕ) : mark (label m l e) = m := by
   simp [mark, label]
 
+/-- The list of strings of a label with given parts. -/
 @[simp] theorem strs_label (m : ℕ) (l : List ℕ) (e : ℕ) : strs (label m l e) = l := by
   simp [strs, label]
 
+/-- The extra number of a label with given parts. -/
 @[simp] theorem extra_label (m : ℕ) (l : List ℕ) (e : ℕ) : extra (label m l e) = e := by
   simp [extra, label]
 
@@ -191,6 +194,7 @@ def Line.Steep (C : ZFSet.{u}) (ℓ : Line.{u}) : Prop :=
 /-- The subset of `ω` with the given numbers. -/
 def natSet (S : Set ℕ) : ZFSet.{u} := ZFSet.sep (fun x ↦ ∃ n ∈ S, x = zfNat n) ZFSet.omega
 
+/-- The numbers in the subset of `ω` given by `S` are the elements of `S`. -/
 @[simp] theorem zfNat_mem_natSet {S : Set ℕ} : zfNat.{u} n ∈ natSet S ↔ n ∈ S := by
   rw [natSet, ZFSet.mem_sep, and_iff_right (zfNat_mem_omega n)]
   exact ⟨fun ⟨_, h, e⟩ ↦ zfNat_injective e ▸ h, fun h ↦ ⟨_, h, rfl⟩⟩

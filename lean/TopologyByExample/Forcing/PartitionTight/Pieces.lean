@@ -36,6 +36,7 @@ def seg (x : ℕ → Bool) (k : ℕ) : Str := (List.range k).map x
 /-- All initial segments of the point belong to the set. -/
 def InBody (T : Set Str) (x : ℕ → Bool) : Prop := ∀ k, seg x k ∈ T
 
+/-- The initial segment with index `k` has length `k`. -/
 @[simp] theorem length_seg (x : ℕ → Bool) (k : ℕ) : (seg x k).length = k := by simp [seg]
 
 /-- Initial segments of a point are increasing. -/

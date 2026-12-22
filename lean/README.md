@@ -2018,6 +2018,123 @@ reals, keeps the cardinal invariants and leaves no uncountable Q-set. `Forcing/S
 uses diamond to construct two Souslin trees with ccc product, coded by one Souslin tree.
 Then forcing with one of them keeps the other.
 
+In all models below, unless something else is said, 𝔱 = ℵ₁ < 𝔠 = ℵ₂. A theorem with an argument
+`power` covers both 2^ℵ₁ > 𝔠 and 2^ℵ₁ = 𝔠, and one with an argument `sh` covers a universe with a
+Souslin tree and one without. `Universe/RealisedSouslinFree` lists the results on Souslin's
+hypothesis with one theorem for each value of `power`.
+
+### Finite support iterations
+
+`Forcing/FSRandom` iterates random forcing with finite supports. It keeps 𝔟 = ℵ₁ and makes
+cov(ℳ) and non(ℳ) large (`exists_ctm_modelA_fsRandom`). `Forcing/HechlerIteration` iterates
+Hechler forcing and gets 𝔰 = ℵ₁ with 𝔟 and cov(ℳ) large; the profiles are in
+`Universe/RealisedHechler`. `Forcing/CanjarIteration` uses posets given by ultrafilters which keep
+a family of functions unbounded, and gets 𝔟 = ℵ₁ with 𝔰 and cov(ℳ) large (`realised_canjar` and
+`realised_canjar_power`). All of these keep Souslin trees.
+
+`Forcing/MixedIteration` destroys all Souslin trees and gives Martin's axiom for σ-centred posets,
+while MA(ℵ₁) fails (`exists_ctm_martinAxiomSigmaCentred_noSouslin_notMartinAxiom`). Here 𝔱 > ℵ₁.
+`Forcing/CoherentTree` proves Martin's axiom for the posets whose product with a coherent Souslin
+tree is ccc, and then forces with the tree. Souslin's hypothesis holds afterwards, no uncountable
+Q-set exists, and 𝔰, 𝔟 and cov(ℳ) are large (`exists_ctm_noSouslin_noQSet`).
+`Forcing/HechlerSouslin` combines this with Hechler forcing to make 𝔰 = ℵ₁
+(`realised_hechler_noTree`).
+
+`Forcing/SouslinFree` gives Souslin's hypothesis with non(ℳ) = ℵ₁ < cov(ℳ) and no uncountable
+Q-set (`realised_noSouslin_cohen`). Its subdirectory `Countable` contains the property
+`RowPreserving` of a poset. Countable support iterations of posets with this property keep
+non(ℳ) = ℵ₁. `Forcing/RandomTreeIteration` makes cov(ℳ) and non(ℳ) large and keeps 𝔰 = 𝔟 = ℵ₁. It
+proves Souslin's hypothesis without uncountable Q-sets (`realised_noSouslin_narrow`), and both
+cases with one (`realised_qset_narrow`).
+
+`Forcing/RandomSouslin` adds ℵ₂ random reals to a model of Martin's axiom, or of a restricted
+form of it with 𝔟 = ℵ₁ < 𝔡. Souslin's hypothesis holds in the extension. The profiles are
+`realised_random_martin` in `Universe/RealisedRandomMartin` and `realised_random_keeping` in
+`RandomSouslin/Bounding/Realised`, each with a version for 2^ℵ₁ > 𝔠.
+
+### Countable support iterations and Souslin's hypothesis
+
+`Forcing/TreePoset` defines a poset of countable trees which gives every Souslin tree of the
+ground model an uncountable antichain. It is totally proper and satisfies the isomorphism
+condition for countable elementary submodels (`isPicIn_treePoset`). `Forcing/NoNewReals` proves
+that its countable support iteration adds no reals. This is Jensen's theorem that CH is consistent
+with Souslin's hypothesis (`exists_ctm_ch_souslinHypothesis`).
+
+`Forcing/ProperIteration` alternates two kinds of iterands (`alternate`) and proves the ℵ₂-chain
+condition from the isomorphism condition (`csIter_hasAleph2CC`). If the poset of trees is used
+cofinally often, then no Souslin tree is left. `Forcing/ProperPreservation` proves that countable
+support iterations preserve the Laver property (`laver_iteration`), and gives tests for keeping
+𝔟 = ℵ₁, 𝔰 = ℵ₁ and Borel's conjecture.
+
+`Forcing/ProperModels` alternates the poset of trees with a second iterand.
+`realised_souslinFree` reduces a profile with Souslin's hypothesis to the values of the cardinals
+in this iteration. The results are `realised_noSouslin_miller`, `realised_noSouslin_mathias`,
+`realised_noSouslin_laver`, `realised_noSouslin_hechler`, `realised_noSouslin_narrowSets`,
+`realised_noSouslin_cohen_power`, `realised_noSouslin_mathias_cohen` and
+`realised_noSouslin_bigFamilies_cohen`.
+
+`Forcing/PowerCollapse` collapses the power set of ω₁ to ω₂ with conditions of size ℵ₁. If a
+profile with 𝔠 = ℵ₂ < 2^ℵ₁ occurs, then so does the profile which differs only in 2^ℵ₁ = 𝔠
+(`realised_of_collapse`).
+
+`Forcing/FilterMiller` forces with big families of finite sets. The generic real is not split by
+the old reals, and P-points survive, so 𝔟 = cov(ℳ) = ℵ₁ < 𝔰 (`realised_filterMiller`,
+`realised_filterMiller_power` and `realised_noSouslin_filterMiller`).
+
+### Partitions of Cantor space into closed sets
+
+`Forcing/ShortIteration` shows that Cantor space is a union of ℵ₁ disjoint nonempty closed sets
+after iterating Sacks forcing over a model of diamond (`sacksIter_closedPartitionIn`).
+
+`Forcing/PartitionForcing` destroys such partitions by adding points outside point-countable
+families of closed sets. The result has 𝔡 = non(ℳ) = ℵ₁ and no partition
+(`realised_noPartition`). Its subdirectory `Different` adds the forcing with wide trees, which
+makes the old reals meagre, and so gets 𝔡 = ℵ₁ < non(ℳ) (`realised_noPartition_uniformity`).
+`Forcing/PartitionPromise` uses one definable poset of perfect trees with promises in place of
+bookkeeping. This allows 2^ℵ₁ > 𝔠 (`realised_noPartition_power` and
+`realised_noPartition_uniformity_power`) and Souslin's hypothesis
+(`realised_noSouslin_noPartition` and `realised_noSouslin_noPartition_uniformity`).
+
+`Forcing/PartitionTight` builds a partition under CH which survives many iterations. A line is a
+sequence of requirements on the closed sets, and `PreservesLines` says that a poset keeps the
+property that certain trees meet a line. `preservesLines_iterate` proves this property for
+countable support iterations, and `preservesLines_of_fusing` for posets with suitable fusion
+orders, such as Sacks forcing and the forcing with wide trees. With Souslin's hypothesis this gives
+a partition with non(ℳ) = ℵ₁ (`realised_noSouslin_sacks`) and with non(ℳ) > ℵ₁
+(`realised_noSouslin_partition_uniformity`). In both, 𝔡 = ℵ₁.
+
+### Uncountable Q-sets
+
+In these models 2^ℵ₁ = 𝔠, and each of them is constructed with a Souslin tree and without one.
+
+`Forcing/HechlerQSet` makes a set of ℵ₁ reals a Q-set while 𝔰 = ℵ₁ and 𝔟 and cov(ℳ) are large
+(`realised_hechler_qset`). `Forcing/TowerQSet` keeps a tower of length ω₁ while 𝔰, 𝔟 and cov(ℳ) are
+large (`realised_tower_qset`). `Forcing/CanjarQSet` keeps 𝔟 = ℵ₁ while 𝔰 and cov(ℳ) are large
+(`realised_qset_largeSplitting`). `Forcing/QSetIteration` gets non(ℳ) = ℵ₁ < cov(ℳ)
+(`exists_ctm_qset_souslinTree` and `exists_ctm_qset_not_souslinTree`).
+
+`Forcing/BoundedQSet` codes subsets of ω₁ by a proper forcing which localizes functions
+(`codePoset_slalom`), so that 𝔡 = ℵ₁. In the same iteration partitions into ℵ₁ closed sets are
+destroyed. The results are `realised_qSet_noPartition` for non(ℳ) = ℵ₁ and
+`realised_qSet_noPartition_uniformity` for non(ℳ) > ℵ₁, each with a version for Souslin's
+hypothesis. `Forcing/PartitionQSet` proves that the coding forcing preserves lines
+(`preservesLines_codePoset`). So the partition of `PartitionTight` survives, and the results are
+`realised_qSet_partition` and `realised_qSet_partition_uniformity`, with the same versions.
+
+`Forcing/CreatureQSet` studies a poset of finitely branching trees whose sets of labels are big at
+certain levels. The generic branch splits the graphs of a family of functions as prescribed
+(`poset_splits`). The poset localizes functions with suitable bounds (`poset_localizes`), keeps
+Souslin trees (`poset_souslin`) and makes the old reals meagre (`poset_meagre`). It is used in
+three iterations:
+
+* `Forcing/CreatureModel` alternates it with Miller forcing and gets 𝔰 = 𝔟 = cov(ℳ) = ℵ₁ with 𝔡
+  and non(ℳ) large (`realised_qSet_splitting`).
+* `Forcing/CreatureTower` adds a tower by Mathias forcing relative to selective coideals, and
+  splits graphs along its sets. This gives Borel's conjecture and cov(ℳ) = ℵ₁ with 𝔰 and 𝔟 large
+  (`realised_qSet_borel`).
+* `Forcing/FiniteNorm` adds unsplit reals by a forcing with good families of finite sets, which is
+  almost bounding. This gives 𝔟 = cov(ℳ) = ℵ₁ < 𝔰 (`realised_qSet_unsplit`).
+
 ## Fusion in countable support iterations
 
 `Forcing/TreeIteration/Basic` gives a common interface for the Laver and
