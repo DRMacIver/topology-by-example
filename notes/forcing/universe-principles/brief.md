@@ -14,8 +14,11 @@ This stage is mathematics, not Lean. For your properties:
    Look for exact equivalences P <=> H; next best is a pair H+ => P, H- => not P with as small a gap as possible.
 3. Then say what your hypotheses give over the 101 rows (sixteen cells, `notes/forcing/universe-combinations.md`):
    which rows decide P in ZFC, and in which both values remain possible.
-4. Leave a value open only if it looks at least as hard as cell 2 (see the cell 2 sections of
-   `universe-combinations.md`). Say precisely what is missing and what you tried.
+4. Nothing is a candidate for the open-problem list until there has been a concerted effort to resolve it. That
+   means several substantially different attempts at a proof and at a counterexample or model, by more than one
+   worker, with the point where each fails written down, and a literature search. A published open question needs
+   this too. An unsuccessful first pass leaves an item as unfinished work. For it, say precisely what is missing
+   and what you tried, and what you would try next.
 
 ## Models
 `notes/forcing/universe-combinations.md`, `notes/forcing/topological-extremes.md`,
