@@ -430,7 +430,15 @@ size $\aleph_1$ [admits no nonconstant path](../../content/theorems/not-ch-cardi
 This has many consequences for its fundamental group and homology. Under
 CH the perfectly ordinary product of the Klein bottle and the real
 projective plane counts against PFA's conclusions **thirteen times**.
-In contrast, if we restrict to pairs with the same recorded
+In fact **all 19** questions mentioning the property “cardinality
+$\aleph_1$” contribute to the 46 disagreements. Drop them and PFA versus
+$L$ still leads, with 27 disagreements on 60 questions. Drop every
+question mentioning a property whose ID begins with `cardinality-` and the
+same pair still leads. Among the remaining 49 questions, 13 go the way
+of PFA and 8 the way of $L$. This filter applies to the questions only.
+It leaves all proofs and witnesses available.
+
+We can also restrict the *models*. Among pairs with the same recorded
 $2^{\aleph_0}=2^{\aleph_1}=\aleph_2$, the largest split the search sees
 is eight. Sixteen of those 55 pairs attain it. For PFA and B, the compact
 Souslin interval accounts for six of the eight, the Cantor cube for one
