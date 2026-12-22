@@ -264,20 +264,6 @@ impl MapQuals {
         .close()
     }
 
-    /// The open, closed and quotient qualifiers visible in the emitted Lean form of `self`
-    /// (`proof::map_quals_lean`), which states a condition on fibres in place of the others.
-    pub fn stated_topological(self) -> Self {
-        let q = self.close();
-        let basic = if q.perfect || q.proper {
-            Self { closed: true, ..Self::CONTINUOUS }
-        } else if q.cell_like || q.monotone || q.finite_to_one || q.light {
-            Self::CONTINUOUS
-        } else {
-            Self { open: q.open, closed: q.closed, quotient: q.quotient, ..Self::CONTINUOUS }
-        };
-        basic.close()
-    }
-
     pub fn label(self) -> String {
         let mut parts = Vec::new();
         if self.perfect {

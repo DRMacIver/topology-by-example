@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [scattered, t1]
 conclusion: totally-disconnected
 status: lean
-lean: instance
+lean: TopologyByExample.ScatteredSpace.totallyDisconnectedSpace
 cross_ids:
   pi-base: [T000043]
 ---
