@@ -24,6 +24,8 @@ The following are different searches.
   This is an external SAT calculation on unconditional implications.
   The solver can rule out a dimension this way but cannot certify fullness.
   This run still had six untried prefixes.
+  An [informal search for new obstructions](obstruction-search.md) found
+  none, and rules out the local contractibility lead.
 * The tests of extensions below start with specific parents. Even exhausting
   those tests would leave the possibility of a larger cube elsewhere.
 
