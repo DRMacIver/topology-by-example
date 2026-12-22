@@ -52,5 +52,23 @@ other first-bit tag and every condition in the original family. The
 [column construction](../../../lean/TopologyByExample/Forcing/RandomEscape/Columns.lean)
 applies these support bounds simultaneously to the records and branch bits.
 
+## Checked conclusions
+
+The [induction](../../../lean/TopologyByExample/Forcing/RandomEscape/Induction.lean)
+applies to arbitrary invariant predense relations. Countable thinning
+is used to prove predensity of the successor projection. Keeping every
+finite witness in the projection is what lets the symmetry argument work.
+The [extension theorem](../../../lean/TopologyByExample/Forcing/RandomEscape/Extension.lean)
+then gives finite observation escape for every such random iteration.
+The [joint model](../../../content/theorems/iterated-random-finite-tests.md)
+retains all twelve assertions of the iterated random forcing theorem.
+
+The [first-order certificate](../../../lean/TopologyByExample/Axioms/Independence/RandomEscape.lean)
+uses a single conjunction of escape, cov(ℳ) > ℵ₁ and non(ℳ) > ℵ₁.
+In the comparison model of MA(ℵ₁), both inequalities still hold but
+the bounding number is too large for escape. The implication from
+the joint hypothesis to the single-selection example and the absence
+of Luzin sets is a separate Lean theorem.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
