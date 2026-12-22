@@ -451,7 +451,10 @@ struct Scanner<'s, 'r, U, A> {
     // _Page state
     /// the open elements, each with the offset of its tag
     stack: Vec<(Cow<'s, str>, usize)>,
-    seen_ids: rustc_hash::FxHashSet<String>,
+    /// Zero-clone duplicate-id index: `hash(id) -> first index in self.scan.ids`, plus rare
+    /// hash-collision overflow `(hash, index)`.
+    seen_ids: rustc_hash::FxHashMap<u64, u32>,
+    seen_ids_overflow: Vec<(u64, u32)>,
     in_script: bool,
     in_code: u32,
     // _Resources state
@@ -460,6 +463,37 @@ struct Scanner<'s, 'r, U, A> {
 }
 
 impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, '_, U, A> {
+    /// Record `id` in `self.seen_ids`, returning `true` if newly inserted or `false` if already
+    /// present. Avoids cloning `id` by indexing into `self.scan.ids` (the caller must push `id`
+    /// onto `self.scan.ids` immediately afterwards).
+    #[inline]
+    fn note_seen_id(&mut self, id: &str) -> bool {
+        use std::hash::{Hash, Hasher};
+        let mut h = rustc_hash::FxHasher::default();
+        id.hash(&mut h);
+        let hash = h.finish();
+        let next_idx = self.scan.ids.len() as u32;
+        match self.seen_ids.entry(hash) {
+            std::collections::hash_map::Entry::Vacant(e) => {
+                e.insert(next_idx);
+                true
+            }
+            std::collections::hash_map::Entry::Occupied(e) => {
+                let first = *e.get() as usize;
+                if self.scan.ids[first] == id {
+                    return false;
+                }
+                for &(oh, oidx) in &self.seen_ids_overflow {
+                    if oh == hash && self.scan.ids[oidx as usize] == id {
+                        return false;
+                    }
+                }
+                self.seen_ids_overflow.push((hash, next_idx));
+                true
+            }
+        }
+    }
+
     /// The line of byte offset `i` (offsets only move forward).
     fn line_at(&mut self, i: usize) -> u32 {
         debug_assert!(i >= self.pos_line_at);
@@ -666,15 +700,13 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, '_, U, 
                 ));
             }
             if let Some(id) = id_val {
-                if !selfclosing && !self.seen_ids.insert(id.clone()) {
+                let inserted = self.note_seen_id(&id);
+                if !selfclosing && !inserted {
                     let line = self.line_at(at);
                     self.scan.problems.push(Problem::DuplicateId {
                         line,
                         id: id.clone(),
                     });
-                }
-                if selfclosing {
-                    self.seen_ids.insert(id.clone());
                 }
                 self.scan.ids.push(id);
             }
@@ -838,8 +870,12 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, '_, U, 
                 if ((unread && !self.regions[k].whole) || whole) && end > i && end <= n && src.is_char_boundary(end) {
                     // its ids, landmarks and links, each at its line; lines are counted lazily
                     if !self.regions[k].ids.is_empty() {
-                        for (id, offset) in self.regions[k].ids.drain(..) {
-                            if !self.seen_ids.insert(id.clone()) {
+                        let reg_ids = std::mem::take(&mut self.regions[k].ids);
+                        let extra = reg_ids.len();
+                        self.scan.ids.reserve(extra);
+                        self.seen_ids.reserve(extra);
+                        for (id, offset) in reg_ids {
+                            if !self.note_seen_id(&id) {
                                 let id_line = 1 + memchr::memchr_iter(b'\n', &b[..i + offset as usize]).count() as u32;
                                 self.scan.problems.push(Problem::DuplicateId {
                                     line: id_line,
@@ -1071,6 +1107,7 @@ pub fn scan_with_no_cr<U: FnMut(&str) -> String, A: FnMut(&str) -> String>(
         text_open: false,
         stack: Vec::new(),
         seen_ids: Default::default(),
+        seen_ids_overflow: Vec::new(),
         in_script: false,
         in_code: 0,
         res_style: false,

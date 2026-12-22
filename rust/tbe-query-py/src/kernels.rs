@@ -830,6 +830,7 @@ fn yaml_node_interned<'a, 'py>(
     py: Python<'py>,
     node: &'a tbe_kernels::yamlsubset::Node,
     keys: &mut rustc_hash::FxHashMap<&'a str, Py<pyo3::types::PyString>>,
+    vals: &mut rustc_hash::FxHashMap<&'a str, Py<pyo3::types::PyString>>,
     common_vals: &rustc_hash::FxHashMap<&'static str, Py<pyo3::types::PyString>>,
     is_key: bool,
 ) -> PyResult<Bound<'py, PyAny>> {
@@ -858,6 +859,16 @@ fn yaml_node_interned<'a, 'py>(
                     return Ok(cached.bind(py).clone().into_any());
                 }
             }
+            if slice.len() <= 40 && slice.is_ascii() {
+                if let Some(cached) = vals.get(slice) {
+                    return Ok(cached.bind(py).clone().into_any());
+                }
+                let ps = pyo3::types::PyString::new(py, slice);
+                if vals.len() < 4096 {
+                    vals.insert(slice, ps.clone().unbind());
+                }
+                return Ok(ps.into_any());
+            }
             pyo3::types::PyString::new(py, slice).into_any()
         }
         Node::Seq(items) => unsafe {
@@ -867,7 +878,7 @@ fn yaml_node_interned<'a, 'py>(
             }
             let list = Bound::from_owned_ptr(py, ptr);
             for (i, item) in items.iter().enumerate() {
-                let obj = yaml_node_interned(py, item, keys, common_vals, false)?;
+                let obj = yaml_node_interned(py, item, keys, vals, common_vals, false)?;
                 pyo3::ffi::PyList_SET_ITEM(ptr, i as pyo3::ffi::Py_ssize_t, obj.into_ptr());
             }
             list
@@ -876,8 +887,8 @@ fn yaml_node_interned<'a, 'py>(
             let dict = pyo3::types::PyDict::new(py);
             let dptr = dict.as_ptr();
             for (k, v) in entries {
-                let pk = yaml_node_interned(py, k, keys, common_vals, true)?;
-                let pv = yaml_node_interned(py, v, keys, common_vals, false)?;
+                let pk = yaml_node_interned(py, k, keys, vals, common_vals, true)?;
+                let pv = yaml_node_interned(py, v, keys, vals, common_vals, false)?;
                 let rc = unsafe { pyo3::ffi::PyDict_SetItem(dptr, pk.as_ptr(), pv.as_ptr()) };
                 if rc < 0 {
                     return Err(PyErr::fetch(py));
@@ -888,23 +899,82 @@ fn yaml_node_interned<'a, 'py>(
     })
 }
 
-fn make_common_yaml_vals(py: Python<'_>) -> rustc_hash::FxHashMap<&'static str, Py<pyo3::types::PyString>> {
-    const COMMON: &[&str] = &[
-        "", "lean", "proved", "claimed", "implication", "transfer", "general",
-        "characterisation", "true", "false", "unknown", "independent", "result",
-        "main", "secondary", "base", "arg1", "arg2", "nonempty", "product", "sum",
-    ];
-    let mut m = rustc_hash::FxHashMap::with_capacity_and_hasher(COMMON.len(), Default::default());
-    for &s in COMMON {
-        m.insert(s, pyo3::types::PyString::intern(py, s).unbind());
-    }
-    m
+fn common_yaml_vals(py: Python<'_>) -> &'static rustc_hash::FxHashMap<&'static str, Py<pyo3::types::PyString>> {
+    use pyo3::sync::PyOnceLock;
+    static COMMON_MAP: PyOnceLock<rustc_hash::FxHashMap<&'static str, Py<pyo3::types::PyString>>> =
+        PyOnceLock::new();
+    COMMON_MAP.get_or_init(py, || {
+        const COMMON: &[&str] = &[
+            "", "lean", "proved", "claimed", "implication", "transfer", "general",
+            "characterisation", "true", "false", "unknown", "independent", "result",
+            "main", "secondary", "base", "arg1", "arg2", "nonempty", "product", "sum",
+        ];
+        let mut m = rustc_hash::FxHashMap::with_capacity_and_hasher(COMMON.len(), Default::default());
+        for &s in COMMON {
+            m.insert(s, pyo3::types::PyString::intern(py, s).unbind());
+        }
+        m
+    })
+}
+
+fn yaml_node_simple<'py>(
+    py: Python<'py>,
+    node: &tbe_kernels::yamlsubset::Node,
+    common_vals: &rustc_hash::FxHashMap<&'static str, Py<pyo3::types::PyString>>,
+    is_key: bool,
+) -> PyResult<Bound<'py, PyAny>> {
+    use tbe_kernels::yamlsubset::Node;
+    Ok(match node {
+        Node::Null => py.None().into_bound(py),
+        Node::Bool(b) => pyo3::types::PyBool::new(py, *b).to_owned().into_any(),
+        Node::Int(n) => n.into_pyobject(py)?.into_any(),
+        Node::BigInt(s) => {
+            let int_ty = py.get_type::<pyo3::types::PyInt>();
+            int_ty.call1((s.as_str(),))?
+        }
+        Node::Float(f) => f.into_pyobject(py)?.into_any(),
+        Node::Str(s) => {
+            let slice = s.as_str();
+            if is_key {
+                return Ok(pyo3::types::PyString::intern(py, slice).into_any());
+            }
+            if slice.len() <= 20 {
+                if let Some(cached) = common_vals.get(slice) {
+                    return Ok(cached.bind(py).clone().into_any());
+                }
+            }
+            pyo3::types::PyString::new(py, slice).into_any()
+        }
+        Node::Seq(items) => unsafe {
+            let ptr = pyo3::ffi::PyList_New(items.len() as pyo3::ffi::Py_ssize_t);
+            if ptr.is_null() {
+                return Err(PyErr::fetch(py));
+            }
+            let list = Bound::from_owned_ptr(py, ptr);
+            for (i, item) in items.iter().enumerate() {
+                let obj = yaml_node_simple(py, item, common_vals, false)?;
+                pyo3::ffi::PyList_SET_ITEM(ptr, i as pyo3::ffi::Py_ssize_t, obj.into_ptr());
+            }
+            list
+        },
+        Node::Map(entries) => {
+            let dict = pyo3::types::PyDict::new(py);
+            let dptr = dict.as_ptr();
+            for (k, v) in entries {
+                let pk = yaml_node_simple(py, k, common_vals, true)?;
+                let pv = yaml_node_simple(py, v, common_vals, false)?;
+                let rc = unsafe { pyo3::ffi::PyDict_SetItem(dptr, pk.as_ptr(), pv.as_ptr()) };
+                if rc < 0 {
+                    return Err(PyErr::fetch(py));
+                }
+            }
+            dict.into_any()
+        }
+    })
 }
 
 fn yaml_node<'py>(py: Python<'py>, node: &tbe_kernels::yamlsubset::Node) -> PyResult<Bound<'py, PyAny>> {
-    let mut keys = rustc_hash::FxHashMap::default();
-    let common_vals = make_common_yaml_vals(py);
-    yaml_node_interned(py, node, &mut keys, &common_vals, false)
+    yaml_node_simple(py, node, common_yaml_vals(py), false)
 }
 
 /// The value of a YAML document written in the plain subset `tbe_kernels::yamlsubset` reads
@@ -936,9 +1006,10 @@ fn build_front_matter_dict<'py>(
     let empty_body = pyo3::types::PyString::intern(py, "\n");
     let blank_body = pyo3::types::PyString::intern(py, "");
     let mut keys = rustc_hash::FxHashMap::with_capacity_and_hasher(64, Default::default());
-    let common_vals = make_common_yaml_vals(py);
+    let mut vals = rustc_hash::FxHashMap::with_capacity_and_hasher(2048, Default::default());
+    let common_vals = common_yaml_vals(py);
     for (path, node, body) in files {
-        let py_node = yaml_node_interned(py, node, &mut keys, &common_vals, false)?;
+        let py_node = yaml_node_interned(py, node, &mut keys, &mut vals, &common_vals, false)?;
         let py_body = if body == "\n" {
             empty_body.clone()
         } else if body.is_empty() {
@@ -2450,6 +2521,37 @@ pub fn parse_lean_files(
     Ok(out)
 }
 
+/// Map each wanted Lean declaration name to the module(s) declaring it under ``lean_dir/roots``
+/// (parallel Rust port of ``tools/check_awards.py::resolve_modules``).
+#[pyfunction]
+#[pyo3(signature = (lean_dir, roots, wanted, exclude_dir=None))]
+pub fn resolve_lean_decl_modules<'py>(
+    py: Python<'py>,
+    lean_dir: &str,
+    roots: Vec<String>,
+    wanted: Vec<String>,
+    exclude_dir: Option<&str>,
+) -> PyResult<Bound<'py, pyo3::types::PyDict>> {
+    let wanted_set: rustc_hash::FxHashSet<String> = wanted.into_iter().collect();
+    let lean_path = std::path::PathBuf::from(lean_dir);
+    let exclude_path = exclude_dir.map(std::path::PathBuf::from);
+    let pairs = py
+        .detach(|| {
+            tbe_kernels::leanparse::resolve_decl_modules(
+                &lean_path,
+                &roots,
+                exclude_path.as_deref(),
+                &wanted_set,
+            )
+        })
+        .map_err(PyValueError::new_err)?;
+    let out = pyo3::types::PyDict::new(py);
+    for (name, mods) in pairs {
+        out.set_item(name, mods)?;
+    }
+    Ok(out)
+}
+
 /// Parallel Lean header scanner (`tools/lean_ci_shards.py::_build_graph`).
 #[pyfunction]
 #[pyo3(signature = (paths, need_lines=None))]
@@ -2659,11 +2761,12 @@ pub fn read_yaml_dir<'py>(
         .map_err(PyValueError::new_err)?;
     let mut out = Vec::with_capacity(entries.len());
     let mut keys = rustc_hash::FxHashMap::default();
-    let common_vals = make_common_yaml_vals(py);
+    let mut vals = rustc_hash::FxHashMap::default();
+    let common_vals = common_yaml_vals(py);
     for e in &entries {
         let hash_py = PyBytes::new(py, &e.hash);
         let obj: Py<PyAny> = match &e.node {
-            Some(n) => yaml_node_interned(py, n, &mut keys, &common_vals, false)?.unbind(),
+            Some(n) => yaml_node_interned(py, n, &mut keys, &mut vals, common_vals, false)?.unbind(),
             None => py.None(),
         };
         let tup = (
@@ -2869,13 +2972,16 @@ fn extract_solution_file(
 /// files directly in Rust without creating intermediate Python dicts.
 /// Returns a list of `(name, mtime_ns, size, hash_bytes, closes, cached, records_tuples, fallback_obj, raw_text)`.
 #[pyfunction]
-#[pyo3(signature = (dir, known=None))]
+#[pyo3(signature = (dir, known=None, record_cls=None, record_fields=None, fp_prefix=None))]
 pub fn load_solutions_dir<'py>(
     py: Python<'py>,
     dir: &str,
     known: Option<Bound<'py, pyo3::types::PyDict>>,
-) -> PyResult<Py<pyo3::types::PyList>> {
-    use pyo3::types::{PyBytes, PyString};
+    record_cls: Option<Bound<'py, PyAny>>,
+    record_fields: Option<Vec<Bound<'py, pyo3::types::PyString>>>,
+    fp_prefix: Option<&str>,
+) -> PyResult<Py<PyAny>> {
+    use pyo3::types::{PyBytes, PyString, PyTuple};
     let mut known_map = rustc_hash::FxHashMap::default();
     if let Some(d) = known {
         for (k, v) in d.iter() {
@@ -2889,20 +2995,37 @@ pub fn load_solutions_dir<'py>(
         }
     }
     let dir_path = std::path::PathBuf::from(dir);
-    let processed = py
+    let fp_prefix_owned = fp_prefix.map(str::to_owned);
+    let (processed, dir_fp) = py
         .detach(|| {
-            tbe_kernels::yamlsubset::read_yaml_dir_mapped(&dir_path, &known_map, |n, stem| {
+            let res = tbe_kernels::yamlsubset::read_yaml_dir_mapped(&dir_path, &known_map, |n, stem| {
                 extract_solution_file(n, stem)
-            })
+            })?;
+            let fp = if let Some(ref pfx) = fp_prefix_owned {
+                let mut known_stats: rustc_hash::FxHashMap<&str, (u128, u64)> =
+                    rustc_hash::FxHashMap::with_capacity_and_hasher(res.len(), Default::default());
+                for (e, _) in &res {
+                    known_stats.insert(e.name.as_str(), (e.mtime_ns.max(0) as u128, e.size));
+                }
+                tbe_kernels::leanscan::stat_fingerprint_dir_with_known(pfx, &dir_path, &known_stats).ok()
+            } else {
+                None
+            };
+            Ok::<_, String>((res, fp))
         })
         .map_err(PyValueError::new_err)?;
 
+    let slots = match (&record_cls, &record_fields) {
+        (Some(cls), Some(fields)) if fields.len() == 16 => crate::theory::Slots::of(cls, fields),
+        _ => None,
+    };
+
     let mut interned: rustc_hash::FxHashMap<String, Py<PyString>> = rustc_hash::FxHashMap::default();
     let mut keys = rustc_hash::FxHashMap::default();
+    let mut vals = rustc_hash::FxHashMap::default();
     let empty_str = PyString::intern(py, "").unbind();
     let py_true = pyo3::types::PyBool::new(py, true).to_owned().into_any().unbind();
     let py_false = pyo3::types::PyBool::new(py, false).to_owned().into_any().unbind();
-    let mut common_vals_opt = None;
     let intern = |py: Python<'py>, map: &mut rustc_hash::FxHashMap<String, Py<PyString>>, s: &str| -> Py<PyString> {
         if s.is_empty() {
             return empty_str.clone_ref(py);
@@ -2936,16 +3059,11 @@ pub fn load_solutions_dir<'py>(
         let (recs_py, fallback_py): (Py<PyAny>, Py<PyAny>) = if e.cached {
             (py.None(), py.None())
         } else if let Some(recs) = parsed {
-            let rlist_ptr = unsafe { pyo3::ffi::PyList_New(recs.len() as pyo3::ffi::Py_ssize_t) };
+            let rlist_ptr = unsafe { pyo3::ffi::PyTuple_New(recs.len() as pyo3::ffi::Py_ssize_t) };
             if rlist_ptr.is_null() {
                 return Err(PyErr::fetch(py));
             }
             for (ri, r) in recs.iter().enumerate() {
-                let tptr = unsafe { pyo3::ffi::PyTuple_New(16) };
-                if tptr.is_null() {
-                    unsafe { pyo3::ffi::Py_DECREF(rlist_ptr) };
-                    return Err(PyErr::fetch(py));
-                }
                 let pts_obj: Py<PyAny> = match r.points {
                     Some(v) => v.into_pyobject(py)?.into_any().unbind(),
                     None => py.None(),
@@ -2968,19 +3086,38 @@ pub fn load_solutions_dir<'py>(
                     str_or_empty(py, &r.equivalent_to),
                     if r.negated { py_true.clone_ref(py) } else { py_false.clone_ref(py) },
                 ];
-                unsafe {
-                    for (ei, elem) in elems.into_iter().enumerate() {
-                        pyo3::ffi::PyTuple_SET_ITEM(tptr, ei as pyo3::ffi::Py_ssize_t, elem.into_ptr());
+                let item_ptr = if let Some(ref s) = slots {
+                    let bound_elems: [Bound<'py, PyAny>; 16] = elems.map(|e| e.into_bound(py));
+                    match s.make(py, bound_elems.iter()) {
+                        Ok(obj) => obj.unbind().into_ptr(),
+                        Err(err) => {
+                            unsafe { pyo3::ffi::Py_DECREF(rlist_ptr) };
+                            return Err(err);
+                        }
                     }
-                    pyo3::ffi::PyList_SET_ITEM(rlist_ptr, ri as pyo3::ffi::Py_ssize_t, tptr);
+                } else {
+                    let tptr = unsafe { pyo3::ffi::PyTuple_New(16) };
+                    if tptr.is_null() {
+                        unsafe { pyo3::ffi::Py_DECREF(rlist_ptr) };
+                        return Err(PyErr::fetch(py));
+                    }
+                    unsafe {
+                        for (ei, elem) in elems.into_iter().enumerate() {
+                            pyo3::ffi::PyTuple_SET_ITEM(tptr, ei as pyo3::ffi::Py_ssize_t, elem.into_ptr());
+                        }
+                    }
+                    tptr
+                };
+                unsafe {
+                    pyo3::ffi::PyTuple_SET_ITEM(rlist_ptr, ri as pyo3::ffi::Py_ssize_t, item_ptr);
                 }
             }
             let rlist_obj = unsafe { Bound::from_owned_ptr(py, rlist_ptr).unbind() };
             (rlist_obj, py.None())
         } else {
-            let common_vals = common_vals_opt.get_or_insert_with(|| make_common_yaml_vals(py));
+            let common_vals = common_yaml_vals(py);
             let fb = match &e.node {
-                Some(n) => yaml_node_interned(py, n, &mut keys, common_vals, false)?.unbind(),
+                Some(n) => yaml_node_interned(py, n, &mut keys, &mut vals, common_vals, false)?.unbind(),
                 None => py.None(),
             };
             (py.None(), fb)
@@ -3011,7 +3148,67 @@ pub fn load_solutions_dir<'py>(
             pyo3::ffi::PyList_SET_ITEM(out_list.as_ptr(), idx as pyo3::ffi::Py_ssize_t, tptr);
         }
     }
-    Ok(out_list.unbind())
+    if fp_prefix.is_some() {
+        let fp_obj: Py<PyAny> = match dir_fp {
+            Some(s) => PyString::new(py, &s).into_any().unbind(),
+            None => py.None(),
+        };
+        Ok(PyTuple::new(py, [out_list.into_any().unbind(), fp_obj])?.into_any().unbind())
+    } else {
+        Ok(out_list.into_any().unbind())
+    }
+}
+
+/// Convert a ``{prop: bool}`` mapping and ``{prop: var_idx}`` dict into signed SAT literals
+/// ``[(offset + idx) if v else -(offset + idx) for p, v in vals.items() if p in var_map]``.
+#[pyfunction]
+pub fn arg_literals<'py>(
+    py: Python<'py>,
+    vals: Bound<'py, pyo3::types::PyDict>,
+    var_map: Bound<'py, pyo3::types::PyDict>,
+    offset: i64,
+) -> PyResult<Bound<'py, pyo3::types::PyList>> {
+    let vals_ptr = vals.as_ptr();
+    let map_ptr = var_map.as_ptr();
+    let mut lits: Vec<i64> = Vec::with_capacity(vals.len());
+    unsafe {
+        let mut pos: pyo3::ffi::Py_ssize_t = 0;
+        let mut key: *mut pyo3::ffi::PyObject = std::ptr::null_mut();
+        let mut val: *mut pyo3::ffi::PyObject = std::ptr::null_mut();
+        while pyo3::ffi::PyDict_Next(vals_ptr, &mut pos, &mut key, &mut val) != 0 {
+            let idx_obj = pyo3::ffi::PyDict_GetItemWithError(map_ptr, key);
+            if idx_obj.is_null() {
+                if !pyo3::ffi::PyErr_Occurred().is_null() {
+                    return Err(PyErr::fetch(py));
+                }
+                continue;
+            }
+            let idx = pyo3::ffi::PyLong_AsLongLong(idx_obj);
+            if idx == -1 && !pyo3::ffi::PyErr_Occurred().is_null() {
+                return Err(PyErr::fetch(py));
+            }
+            let truth = pyo3::ffi::PyObject_IsTrue(val);
+            if truth < 0 {
+                return Err(PyErr::fetch(py));
+            }
+            let mag = offset + idx;
+            lits.push(if truth != 0 { mag } else { -mag });
+        }
+        let lptr = pyo3::ffi::PyList_New(lits.len() as pyo3::ffi::Py_ssize_t);
+        if lptr.is_null() {
+            return Err(PyErr::fetch(py));
+        }
+        let list: Bound<'py, pyo3::types::PyList> =
+            Bound::from_owned_ptr(py, lptr).cast_into_unchecked();
+        for (i, &lit) in lits.iter().enumerate() {
+            let obj = pyo3::ffi::PyLong_FromLongLong(lit);
+            if obj.is_null() {
+                return Err(PyErr::fetch(py));
+            }
+            pyo3::ffi::PyList_SET_ITEM(lptr, i as pyo3::ffi::Py_ssize_t, obj);
+        }
+        Ok(list)
+    }
 }
 
 /// Shift every literal in `clauses` by `offset` for each copy `1..=copies`, returning the
@@ -3765,6 +3962,19 @@ pub fn count_finite_sums(
     .map_err(PyValueError::new_err)
 }
 
+/// Projected certified finite-sum counter (`src/topology_by_example/finite_sums.py::count_cnf`).
+/// Returns `None` if the count overflows `u64` (caller falls back to exact CNF).
+#[pyfunction]
+pub fn count_finite_sums_projected(
+    py: Python<'_>,
+    rows: Vec<String>,
+    mandatory: usize,
+    project: Vec<usize>,
+) -> PyResult<Option<u64>> {
+    py.detach(|| tbe_kernels::finitesums::count_matrix_projected(&rows, mandatory, &project))
+        .map_err(PyValueError::new_err)
+}
+
 /// Exact two-phase rational simplex (`tools/finite_t0_rules_groups.py::lp_feasible`).
 /// Returns `"overflow"` on `i128` overflow, `None` if infeasible, or `list[(num, den)]` if feasible.
 #[pyfunction]
@@ -3871,6 +4081,56 @@ pub fn compile_frontier_closure<'py>(
 }
 
 /// Compiled native bitset propagation program for `frontier._CandidateEvaluator`.
+/// Pre-stored shared implication prefix for `FrontierProgram`, avoiding repeated Python-to-Rust
+/// extraction of 20k+ shared edges across operator programs.
+#[pyclass(name = "FrontierPrefix", module = "topology_by_example._query", frozen)]
+pub struct PyFrontierPrefix {
+    inner: tbe_kernels::unitprop::FrontierPrefix,
+}
+
+#[pymethods]
+impl PyFrontierPrefix {
+    #[new]
+    fn new(
+        unit_lits: Vec<u32>,
+        bin_edges: Vec<(u32, u32)>,
+        long_starts: Vec<u32>,
+        long_lits: Vec<u32>,
+    ) -> Self {
+        Self {
+            inner: tbe_kernels::unitprop::FrontierPrefix {
+                unit_lits,
+                bin_edges,
+                long_starts,
+                long_lits,
+            },
+        }
+    }
+
+    fn compile(
+        &self,
+        py: Python<'_>,
+        n_lits: usize,
+        extra_units: Vec<u32>,
+        extra_bin_edges: Vec<(u32, u32)>,
+        extra_long_starts: Vec<u32>,
+        extra_long_lits: Vec<u32>,
+    ) -> PyFrontierProgram {
+        let prefix = &self.inner;
+        let inner = py.detach(|| {
+            tbe_kernels::unitprop::FrontierProgram::compile_with_prefix(
+                n_lits,
+                prefix,
+                &extra_units,
+                &extra_bin_edges,
+                &extra_long_starts,
+                &extra_long_lits,
+            )
+        });
+        PyFrontierProgram { inner }
+    }
+}
+
 #[pyclass(name = "FrontierProgram", module = "topology_by_example._query", frozen)]
 pub struct PyFrontierProgram {
     inner: tbe_kernels::unitprop::FrontierProgram,
@@ -3906,10 +4166,12 @@ impl PyFrontierProgram {
         width: usize,
         args: Vec<Vec<u8>>,
     ) -> Option<Bound<'py, pyo3::types::PyBytes>> {
-        let refs: Vec<&[u8]> = args.iter().map(Vec::as_slice).collect();
-        self.inner
-            .apply(width, &refs)
-            .map(|out| pyo3::types::PyBytes::new(py, &out))
+        let inner = &self.inner;
+        let out = py.detach(|| {
+            let refs: Vec<&[u8]> = args.iter().map(Vec::as_slice).collect();
+            inner.apply(width, &refs)
+        });
+        out.map(|o| pyo3::types::PyBytes::new(py, &o))
     }
 
     #[getter]
@@ -4149,6 +4411,97 @@ impl PySatSolver {
                     .collect(),
             ),
             Err(_) => None,
+        })
+    }
+
+    /// Compute exact SAT backbones for a batch of assumption lists over the same `probe_vars`,
+    /// running across up to 4 threads via scoped solver clones for larger batches.
+    fn forced_literals_batch(
+        &mut self,
+        py: Python<'_>,
+        assumptions_list: Vec<Vec<i32>>,
+        probe_vars: Vec<i32>,
+    ) -> Vec<Option<Vec<i32>>> {
+        let vars: Vec<usize> = probe_vars.into_iter().map(|v| (v - 1) as usize).collect();
+        let inner = &mut self.inner;
+        py.detach(|| {
+            let n = assumptions_list.len();
+            let threads = if n < 4 {
+                1
+            } else {
+                std::thread::available_parallelism()
+                    .map_or(1, |k| k.get())
+                    .min(4)
+                    .min(n / 2)
+                    .max(1)
+            };
+            if threads <= 1 {
+                return assumptions_list
+                    .into_iter()
+                    .map(|a| {
+                        let assumps: Vec<_> = a.into_iter().map(dimacs_to_lit).collect();
+                        match inner.forced_literals(&assumps, &vars) {
+                            Ok(forced) => Some(
+                                forced
+                                    .into_iter()
+                                    .map(|(v, pos)| {
+                                        let d = (v + 1) as i32;
+                                        if pos { d } else { -d }
+                                    })
+                                    .collect(),
+                            ),
+                            Err(_) => None,
+                        }
+                    })
+                    .collect();
+            }
+            let base: &tbe_query_core::sat::SatSolver = inner;
+            let vars_ref = &vars;
+            let list_ref = &assumptions_list;
+            let next_idx = std::sync::atomic::AtomicUsize::new(0);
+            let parts: Vec<Vec<(usize, Option<Vec<i32>>)>> = std::thread::scope(|s| {
+                let next_ref = &next_idx;
+                let handles: Vec<_> = (0..threads)
+                    .map(|_| {
+                        s.spawn(move || {
+                            let mut local_solver = base.clone();
+                            let mut local_out: Vec<(usize, Option<Vec<i32>>)> = Vec::new();
+                            loop {
+                                let i = next_ref.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                                if i >= n {
+                                    break;
+                                }
+                                let assumps: Vec<_> = list_ref[i].iter().copied().map(dimacs_to_lit).collect();
+                                let res = match local_solver.forced_literals(&assumps, vars_ref) {
+                                    Ok(forced) => Some(
+                                        forced
+                                            .into_iter()
+                                            .map(|(v, pos)| {
+                                                let d = (v + 1) as i32;
+                                                if pos { d } else { -d }
+                                            })
+                                            .collect(),
+                                    ),
+                                    Err(_) => None,
+                                };
+                                local_out.push((i, res));
+                            }
+                            local_out
+                        })
+                    })
+                    .collect();
+                handles
+                    .into_iter()
+                    .map(|h| h.join().expect("sat batch worker does not panic"))
+                    .collect()
+            });
+            let mut out: Vec<Option<Vec<i32>>> = vec![None; n];
+            for part in parts {
+                for (i, res) in part {
+                    out[i] = res;
+                }
+            }
+            out
         })
     }
 

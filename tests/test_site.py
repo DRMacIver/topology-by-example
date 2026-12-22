@@ -2172,8 +2172,72 @@ def test_parallel_build_with_fork_matches_serial(tmp_path):
     """Workers started with ``fork``, as from the command line: in a fresh single-threaded process
     (a pytest-xdist worker has another thread, so it would not fork). The output, and the first
     error of a failing build, are those of the serial build."""
+    import os
     import subprocess
     import sys
+    import threading
+
+    if "fork" not in __import__("multiprocessing").get_all_start_methods():
+        pytest.skip("no fork on this platform")
+
+    # When running serially in a single-threaded process, avoid spawning a fresh Python interpreter
+    # (which re-imports the whole package) and run the 3 independent fork checks concurrently.
+    from topology_by_example.site import parallel
+
+    single_threaded = False
+    if not os.environ.get("PYTEST_XDIST_WORKER") and threading.active_count() == 1:
+        try:
+            import _thread
+            single_threaded = _thread._count() == 0
+        except (ImportError, AttributeError):
+            pass
+
+    if single_threaded:
+        saved_fork = os.environ.pop("TBX_SITE_FORK", None)
+        try:
+            assert parallel.start_method() == "fork", parallel.start_method()
+            tasks = [
+                (tmp_path / "False", lambda d: _check_parallel_matches_serial(d, False)),
+                (tmp_path / "True", lambda d: _check_parallel_matches_serial(d, True)),
+                (tmp_path / "error", _check_first_error),
+            ]
+            children: list[tuple[int, int]] = []
+            for d, fn in tasks:
+                d.mkdir()
+                r_fd, w_fd = os.pipe()
+                pid = os.fork()
+                if pid == 0:
+                    os.close(r_fd)
+                    err = ""
+                    try:
+                        assert parallel.start_method() == "fork", parallel.start_method()
+                        fn(d)
+                    except BaseException as exc:
+                        err = f"{type(exc).__name__}: {exc}"
+                    try:
+                        if err:
+                            os.write(w_fd, err.encode("utf-8", errors="replace"))
+                    finally:
+                        os.close(w_fd)
+                        os._exit(1 if err else 0)
+                os.close(w_fd)
+                children.append((pid, r_fd))
+            errors: list[str] = []
+            for pid, r_fd in children:
+                parts = []
+                while data := os.read(r_fd, 65536):
+                    parts.append(data)
+                os.close(r_fd)
+                _, status = os.waitpid(pid, 0)
+                if status != 0:
+                    msg = b"".join(parts).decode("utf-8", errors="replace")
+                    errors.append(msg or f"worker exited with status {status}")
+            if errors:
+                raise AssertionError("; ".join(errors))
+            return
+        finally:
+            if saved_fork is not None:
+                os.environ["TBX_SITE_FORK"] = saved_fork
 
     script = (
         "import sys; from pathlib import Path\n"
@@ -2189,8 +2253,6 @@ def test_parallel_build_with_fork_matches_serial(tmp_path):
         "d.mkdir()\n"
         "test_site._check_first_error(d)\n"
     )
-    if "fork" not in __import__("multiprocessing").get_all_start_methods():
-        pytest.skip("no fork on this platform")
     subprocess.run([sys.executable, "-c", script], check=True, timeout=600)
 
 
