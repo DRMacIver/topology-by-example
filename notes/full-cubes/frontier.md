@@ -1,5 +1,9 @@
 # Where to resume the full-cube search
 
+For a cube larger than 34, first read the
+[sign patterns that ZFC cannot supply](exclusions/README.md). They rule out the
+two most promising sets of 35 properties, and no set of 35 is recommended now.
+
 The [34-cube](orbit-h34.json) gives $2^{34}=17{,}179{,}869{,}184$
 assignments. There are [twenty choices](growth.md#the-h-space-extension-to-34)
 of the coordinates. Some of their rows can be realised by the same space.
@@ -25,11 +29,16 @@ The following are different searches.
   The solver can rule out a dimension this way but cannot certify fullness.
   This run still had six untried prefixes. Their
   [outcomes](projection-bound.md#the-six-untried-prefixes) are now recorded.
+* The [triples on 21 properties](forced-triples.md) which every 42-set must
+  contain give no obstruction so far. Recipes realise all 389 assignments
+  that had no known example.
   An [informal search for new obstructions](obstruction-search.md) found
   none, and rules out the local contractibility lead.
 * The bound 42 is [exact for the recorded theorems](projection-bound.md).
   Lowering it needs a new theorem. Excluding any one sign pattern on
-  the 21 properties listed there would give 41.
+  the 21 properties listed there would give 41, but an informal argument
+  finds a [space for every such pattern](core-cube.md) in ZFC, so a lower
+  bound has to come from other properties.
 * The tests of extensions below start with specific parents. Even exhausting
   those tests would leave the possibility of a larger cube elsewhere.
 
@@ -42,8 +51,9 @@ are excluded. The [two obstructions at size six](growth.md#two-obstructions-at-s
 account for all twenty attempts to add asphericity, even though
 every one of their 83,700 five-property faces containing asphericity is full.
 
-The remaining twenty extensions all add a **torsion homeomorphism
-group**. A space has this property when each of its self-homeomorphisms
+The other twenty extensions all add a **torsion homeomorphism
+group**. They are now [excluded as well](maximality.md), so the counts below
+are a record of the search and not a list of work to do. A space has this property when each of its self-homeomorphisms
 has finite order. The following counts are for faces containing this
 coordinate, identifying the same face across parents.
 

@@ -27,11 +27,11 @@ namespace TopologyByExample.ArclessAttachment
 
 variable {X T : Type*} [TopologicalSpace X] [TopologicalSpace T] (d : ℕ → X) (r : ℕ → T)
 
-/-- Attaching copies admitting contractions relative to their roots preserves and
-reflects contractibility. -/
-public theorem contractible_iff
+/-- If the attached copies admit contractions relative to their roots, the attachment is homotopy
+equivalent to its core. -/
+public theorem nonempty_homotopyEquiv
     (h : ∀ t : T, (ContinuousMap.id T).HomotopicRel (ContinuousMap.const T t) {t}) :
-    ContractibleSpace (Space d r) ↔ ContractibleSpace X := by
+    Nonempty (Space d r ≃ₕ X) := by
   let F (n : ℕ) : (ContinuousMap.id T).HomotopyRel (ContinuousMap.const T (r n)) {r n} :=
     Classical.choice (h (r n))
   let H (p : unitInterval × Space d r) :=
@@ -59,9 +59,14 @@ public theorem contractible_iff
          (funext fun n ↦ (F n).apply_zero (z.val.2 n)))
        map_one_left := fun z ↦ Subtype.ext (Prod.ext rfl
          (funext fun n ↦ (F n).apply_one (z.val.2 n))) }⟩
-  let e : HomotopyEquiv (Space d r) X :=
-    ⟨proj, incl, hmove.symm, Homotopic.refl (ContinuousMap.id X)⟩
-  exact e.contractibleSpace_iff
+  exact ⟨⟨proj, incl, hmove.symm, Homotopic.refl (ContinuousMap.id X)⟩⟩
+
+/-- Attaching copies admitting contractions relative to their roots preserves and
+reflects contractibility. -/
+public theorem contractible_iff
+    (h : ∀ t : T, (ContinuousMap.id T).HomotopicRel (ContinuousMap.const T t) {t}) :
+    ContractibleSpace (Space d r) ↔ ContractibleSpace X :=
+  (nonempty_homotopyEquiv d r h).elim fun e ↦ e.contractibleSpace_iff
 
 /-- Attaching path-connected copies preserves and reflects path preconnectedness. -/
 public theorem pathPreconnected_iff [PathConnectedSpace T] :
