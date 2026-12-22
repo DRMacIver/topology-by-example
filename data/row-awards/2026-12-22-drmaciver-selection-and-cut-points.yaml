@@ -1,0 +1,18 @@
+id: 2026-12-22-drmaciver-selection-and-cut-points
+date: "2026-12-22"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-22-0104-fad689890
+head_snapshot: 2026-12-22-0257-d4b18bbb5
+delta_bits_mature: 0.34692854596813305
+points: 1040
+commit: d4b18bbb5
+notes: >-
+  David R. MacIver directed the Miller selection theorem in #1535,
+  the strongly connected cut point implications and reciprocal line in #1537,
+  the labelled ladders under diamond in #1538, and the Laver model
+  amalgamation theorem in #1540. These supplied all changes to the counting
+  inputs between the two measurements. The two α problem awards are separate.
