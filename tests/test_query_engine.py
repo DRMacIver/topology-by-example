@@ -431,6 +431,65 @@ def test_cli_output_says_when_the_impact_is_incomplete(synth_engine: QueryEngine
     assert "The time limit was reached before every open problem was checked" in _format_human(empty)
 
 
+def test_cli_output_says_when_the_sweep_or_the_examples_are_incomplete(synth_engine: QueryEngine) -> None:
+    from topology_by_example.query import _format_human
+
+    sweep = "The time limit was reached before every consistent set of axioms was tried"
+    examples = "The time limit was reached before every example was checked"
+    statuses = {
+        "exists(x, compact(x) & connected(x))": "yes",
+        "forall(x, compact(x) -> metrizable(x) | ~metrizable(x))": "yes",
+        "forall(x, compact(x))": "no",
+        "|omega_1| < |I|": "independent",
+        "exists(x, compact(x) & t2(x) & efimov(x))": "unknown",
+    }
+    for query, status in statuses.items():
+        res = synth_engine.run(query, timeout_ms=0, max_witnesses=20, include_partial=True)
+        assert res["status"] == status
+        assert res["matches_incomplete"] is False
+        assert "time limit" not in _format_human(res)
+        cut = _format_human({**res, "matches_incomplete": True})
+        assert examples in cut and sweep not in cut
+        # Only an unknown answer can have lost a conditional one.
+        if status == "unknown":
+            assert res["conditional_incomplete"] is False
+            cut = _format_human({**res, "conditional": [], "conditional_incomplete": True})
+            assert sweep in cut and examples not in cut
+        else:
+            assert "conditional_incomplete" not in res
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize(("query", "limits"), [
+    ("|omega_1| < |I|", range(1, 40, 2)),
+    ("exists(x, aleph_1 < |x|)", range(2, 160, 8)),
+    ("exists(x, compact(x) & t2(x) & aleph_1 < |x| & |x| < c)", range(5, 400, 20)),
+    ("exists(x, y, ~connected(x) & compact(y) & embeds(x, y))", range(2, 160, 8)),
+])
+def test_short_time_limits_never_cut_the_answer_silently(
+    real_kb_engine: QueryEngine, query: str, limits: range,
+) -> None:
+    lists = ("matches", "conditional_matches", "partial_matches", "yes_matches", "no_matches")
+
+    def run(timeout_ms: int) -> dict:
+        return real_kb_engine.run(query, timeout_ms=timeout_ms, max_witnesses=200, include_partial=True)
+
+    full = run(0)
+    assert not full["matches_incomplete"] and not full.get("conditional_incomplete")
+    # As above: check what holds whichever limits cut the answer. The Rust unit tests stop the
+    # work at every check in turn, without a clock.
+    for timeout_ms in limits:
+        try:
+            res = run(timeout_ms)
+        except TimeoutError:
+            continue
+        if not res.get("conditional_incomplete"):
+            assert res["status"] == full["status"]
+            assert res.get("conditional") == full.get("conditional")
+        if res["status"] == full["status"] and not res["matches_incomplete"]:
+            assert [res.get(k) for k in lists] == [full.get(k) for k in lists]
+
+
 @pytest.mark.integration
 def test_short_time_limits_never_cut_the_impact_silently(real_kb_engine: QueryEngine) -> None:
     query = (

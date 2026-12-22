@@ -57,6 +57,10 @@ pub enum QueryResult {
         conditional_matches: Vec<WitnessMatch>,
         #[serde(default, skip_serializing_if = "Vec::is_empty")]
         partial_matches: Vec<WitnessMatch>,
+        /// Whether the time limit stopped the collection of examples, so that the match lists may be
+        /// missing entries. Never set by the limits on the number of examples or checks.
+        #[serde(default)]
+        matches_incomplete: bool,
     },
     No {
         canonical_query: String,
@@ -68,6 +72,10 @@ pub enum QueryResult {
         conditional_matches: Vec<WitnessMatch>,
         #[serde(default, skip_serializing_if = "Vec::is_empty")]
         partial_matches: Vec<WitnessMatch>,
+        /// Whether the time limit stopped the collection of examples, so that the match lists may be
+        /// missing entries. Never set by the limits on the number of examples or checks.
+        #[serde(default)]
+        matches_incomplete: bool,
     },
     Independent {
         canonical_query: String,
@@ -78,17 +86,30 @@ pub enum QueryResult {
         yes_matches: Vec<WitnessMatch>,
         #[serde(default, skip_serializing_if = "Vec::is_empty")]
         no_matches: Vec<WitnessMatch>,
+        /// Whether the time limit stopped the collection of examples, so that the match lists may be
+        /// missing entries. Never set by the limits on the number of examples or checks.
+        #[serde(default)]
+        matches_incomplete: bool,
     },
     Unknown {
         canonical_query: String,
         base_axioms: Vec<String>,
         conditional: Vec<ConditionalAnswer>,
+        /// Whether the time limit stopped the sweep of consistent axiom extensions before both
+        /// sides were settled. A conditional answer may then be missing, and with more time the
+        /// answer might be `Independent`.
+        #[serde(default)]
+        conditional_incomplete: bool,
         impact: OpenProblemImpact,
         note: String,
         #[serde(default, skip_serializing_if = "Vec::is_empty")]
         conditional_matches: Vec<WitnessMatch>,
         #[serde(default, skip_serializing_if = "Vec::is_empty")]
         partial_matches: Vec<WitnessMatch>,
+        /// Whether the time limit stopped the collection of examples, so that the match lists may be
+        /// missing entries. Never set by the limits on the number of examples or checks.
+        #[serde(default)]
+        matches_incomplete: bool,
     },
 }
 
@@ -189,6 +210,8 @@ struct ProverState<'a> {
         &'a [CompiledDeltaImp],
         &'a HashSet<usize>,
     )>,
+    /// Set when the deadline dropped candidates without `prove` returning an error.
+    dropped_by_deadline: bool,
 }
 
 impl<'a> ProverState<'a> {
@@ -205,6 +228,17 @@ impl<'a> ProverState<'a> {
             allowed_named_spaces: None,
             record_forced: None,
             delta_prune: None,
+            dropped_by_deadline: false,
+        }
+    }
+
+    /// [`Self::prove`] for best-effort work: `Err(())` if the deadline stopped the search before
+    /// it found a proof (the deadline is the only source of errors in `prove`).
+    fn prove_or_time_out(&mut self, env: &DpllEnv, goal: &Formula) -> Result<Option<ProofNode>, ()> {
+        match self.prove(env, goal, &[], &[]) {
+            Ok(None) if self.dropped_by_deadline => Err(()),
+            Ok(found) => Ok(found),
+            Err(_) => Err(()),
         }
     }
 
@@ -984,7 +1018,7 @@ impl<'a> ProverState<'a> {
                     let mut c_budget = self.budget;
                     c_budget.max_candidates_per_var = c_budget.max_candidates_per_var.min(6);
                     c_budget.max_construction_depth = 0;
-                    if let Ok(found) = generate_space_candidates(
+                    match generate_space_candidates(
                         env,
                         mem_var,
                         mem_body,
@@ -995,13 +1029,16 @@ impl<'a> ProverState<'a> {
                         self.deadline,
                         self.allowed_named_spaces.as_ref(),
                     ) {
-                        for c in found {
-                            if let SpaceExpr::Named { ref id } = c {
-                                if seen.insert(id.clone()) {
-                                    cands.push(c);
+                        Ok(found) => {
+                            for c in found {
+                                if let SpaceExpr::Named { ref id } = c {
+                                    if seen.insert(id.clone()) {
+                                        cands.push(c);
+                                    }
                                 }
                             }
                         }
+                        Err(_) => self.dropped_by_deadline = true,
                     }
                 } else {
                     for seed in priority_seeds {
@@ -3515,7 +3552,17 @@ pub fn evaluate_query(
     budget: SearchBudget,
     sweep_axioms: bool,
 ) -> Result<QueryResult, String> {
-    let deadline = Deadline::from_ms(budget.timeout_ms);
+    evaluate_query_within(query, kb, budget, sweep_axioms, Deadline::from_ms(budget.timeout_ms))
+}
+
+/// [`evaluate_query`] with the deadline given by the caller.
+pub(crate) fn evaluate_query_within(
+    query: &Query,
+    kb: &KbIndex,
+    budget: SearchBudget,
+    sweep_axioms: bool,
+    deadline: Deadline,
+) -> Result<QueryResult, String> {
     let base_lits: Vec<String> = query.axioms.iter().map(|a| a.to_string()).collect();
     let base_closed = close_axioms(kb, &base_lits)?;
     let canonical_query = query.to_string();
@@ -3577,6 +3624,7 @@ pub fn evaluate_query(
         } else {
             CollectedMatches::default()
         };
+        let matches_incomplete = collected.matches_cut || collected.extra_matches_cut;
         return Ok(if is_yes {
             QueryResult::Yes {
                 canonical_query,
@@ -3585,6 +3633,7 @@ pub fn evaluate_query(
                 matches: collected.matches,
                 conditional_matches: collected.conditional_matches,
                 partial_matches: collected.partial_matches,
+                matches_incomplete,
             }
         } else {
             QueryResult::No {
@@ -3594,6 +3643,7 @@ pub fn evaluate_query(
                 matches: collected.matches,
                 conditional_matches: collected.conditional_matches,
                 partial_matches: collected.partial_matches,
+                matches_incomplete,
             }
         });
     }
@@ -3602,6 +3652,7 @@ pub fn evaluate_query(
     let mut yes_branch: Option<ConditionalAnswer> = None;
     let mut no_branch: Option<ConditionalAnswer> = None;
     let mut conditional: Vec<ConditionalAnswer> = Vec::new();
+    let mut conditional_incomplete = false;
 
     let mut query_axioms = HashSet::new();
     collect_formula_axioms(&query.formula, &mut query_axioms);
@@ -4208,29 +4259,45 @@ pub fn evaluate_query(
             });
         }
 
-        let eval_job = |job: &SweepJob, need_yes: bool, need_no: bool| -> Option<(bool, ProofNode)> {
-            if sweep_deadline.is_expired() {
-                return None;
-            }
+        /// What one sweep job found, and the sides that the deadline left undecided.
+        #[derive(Default)]
+        struct SweepOutcome {
+            found: Option<(bool, ProofNode)>,
+            yes_cut: bool,
+            no_cut: bool,
+        }
+
+        let eval_job = |job: &SweepJob, need_yes: bool, need_no: bool| -> SweepOutcome {
+            let mut out = SweepOutcome::default();
             let try_pos = need_yes && job.try_pos;
             let try_neg = need_no && job.try_neg;
             if !try_pos && !try_neg {
-                return None;
+                return out;
+            }
+            if sweep_deadline.is_expired() {
+                out.yes_cut = try_pos;
+                out.no_cut = try_neg;
+                return out;
             }
             let mut base_env = DpllEnv::new(kb, job.ext_closed.clone());
             if base_env
                 .assert_card_assumptions(&query.card_assumptions, kb)
                 .is_err()
             {
-                return None;
+                return out;
             }
             if try_neg && !neg_has_exists {
                 let mut p_neg = ProverState::new(kb, sweep_budget, sweep_deadline);
                 if let Some(ref di) = job.delta_imps {
                     p_neg = p_neg.with_delta_prune(&base_forced_models, di, &job.changed_spaces);
                 }
-                if let Ok(Some(proof)) = p_neg.prove(&base_env, &neg_nnf, &[], &[]) {
-                    return Some((false, proof));
+                match p_neg.prove_or_time_out(&base_env, &neg_nnf) {
+                    Ok(Some(proof)) => {
+                        out.found = Some((false, proof));
+                        return out;
+                    }
+                    Ok(None) => {}
+                    Err(()) => out.no_cut = true,
                 }
             }
             if try_pos {
@@ -4243,8 +4310,13 @@ pub fn evaluate_query(
                 if let Some(ref di) = job.delta_imps {
                     p_pos = p_pos.with_delta_prune(&base_forced_models, di, &job.changed_spaces);
                 }
-                if let Ok(Some(proof)) = p_pos.prove(&base_env, &pos_nnf, &[], &[]) {
-                    return Some((true, proof));
+                match p_pos.prove_or_time_out(&base_env, &pos_nnf) {
+                    Ok(Some(proof)) => {
+                        out.found = Some((true, proof));
+                        return out;
+                    }
+                    Ok(None) => {}
+                    Err(()) => out.yes_cut = true,
                 }
             }
             if try_neg && neg_has_exists {
@@ -4257,15 +4329,21 @@ pub fn evaluate_query(
                 if let Some(ref di) = job.delta_imps {
                     p_neg = p_neg.with_delta_prune(&base_forced_models, di, &job.changed_spaces);
                 }
-                if let Ok(Some(proof)) = p_neg.prove(&base_env, &neg_nnf, &[], &[]) {
-                    return Some((false, proof));
+                match p_neg.prove_or_time_out(&base_env, &neg_nnf) {
+                    Ok(Some(proof)) => {
+                        out.found = Some((false, proof));
+                        return out;
+                    }
+                    Ok(None) => {}
+                    Err(()) => out.no_cut = true,
                 }
             }
-            None
+            out
         };
 
         #[cfg(not(target_arch = "wasm32"))]
-        let job_results: Vec<Option<(bool, ProofNode)>> = {
+        // `None` for a job that was never started.
+        let job_results: Vec<Option<SweepOutcome>> = {
             use std::sync::atomic::{AtomicUsize, Ordering};
             static ACTIVE_SWEEPS: AtomicUsize = AtomicUsize::new(0);
             struct SweepCallerGuard;
@@ -4293,14 +4371,14 @@ pub fn evaluate_query(
                         continue;
                     }
                     let res = eval_job(job, !has_yes, !has_no);
-                    if let Some((is_yes, _)) = &res {
+                    if let Some((is_yes, _)) = &res.found {
                         if *is_yes {
                             has_yes = true;
                         } else {
                             has_no = true;
                         }
                     }
-                    out.push(res);
+                    out.push(Some(res));
                 }
                 out
             } else {
@@ -4308,7 +4386,7 @@ pub fn evaluate_query(
                 // Track earliest job index that already proved yes / no so later jobs skip that side.
                 let best_yes = AtomicUsize::new(usize::MAX);
                 let best_no = AtomicUsize::new(usize::MAX);
-                let parts: Vec<Vec<(usize, Option<(bool, ProofNode)>)>> =
+                let parts: Vec<Vec<(usize, SweepOutcome)>> =
                     std::thread::scope(|scope| {
                         let jobs_ref = &jobs;
                         let eval_ref = &eval_job;
@@ -4331,7 +4409,7 @@ pub fn evaluate_query(
                                                 break;
                                             }
                                             let res = eval_ref(&jobs_ref[i], need_yes, need_no);
-                                            if let Some((is_yes, _)) = &res {
+                                            if let Some((is_yes, _)) = &res.found {
                                                 if *is_yes {
                                                     by_ref.fetch_min(i, Ordering::Relaxed);
                                                 } else {
@@ -4350,10 +4428,10 @@ pub fn evaluate_query(
                             .map(|h| h.join().expect("sweep worker panicked"))
                             .collect()
                     });
-                let mut slots: Vec<Option<(bool, ProofNode)>> = (0..n).map(|_| None).collect();
+                let mut slots: Vec<Option<SweepOutcome>> = (0..n).map(|_| None).collect();
                 for part in parts {
                     for (i, r) in part {
-                        slots[i] = r;
+                        slots[i] = Some(r);
                     }
                 }
                 slots
@@ -4361,7 +4439,8 @@ pub fn evaluate_query(
         };
 
         #[cfg(target_arch = "wasm32")]
-        let job_results: Vec<Option<(bool, ProofNode)>> = {
+        // `None` for a job that was never started.
+        let job_results: Vec<Option<SweepOutcome>> = {
             let mut out = Vec::with_capacity(jobs.len());
             let mut has_yes = false;
             let mut has_no = false;
@@ -4371,23 +4450,38 @@ pub fn evaluate_query(
                     continue;
                 }
                 let res = eval_job(job, !has_yes, !has_no);
-                if let Some((is_yes, _)) = &res {
+                if let Some((is_yes, _)) = &res.found {
                     if *is_yes {
                         has_yes = true;
                     } else {
                         has_no = true;
                     }
                 }
-                out.push(res);
+                out.push(Some(res));
             }
             out
         };
 
-        for (job, found) in jobs.into_iter().zip(job_results.into_iter()) {
+        // Only the first job that settles a side is reported, so later jobs are skipped on purpose.
+        // A job before that one which never started was dropped by the deadline.
+        let first_settling = |side: bool| {
+            job_results
+                .iter()
+                .position(|r| matches!(r, Some(SweepOutcome { found: Some((s, _)), .. }) if *s == side))
+                .unwrap_or(jobs.len())
+        };
+        let (first_yes, first_no) = (first_settling(true), first_settling(false));
+        conditional_incomplete = jobs.iter().zip(&job_results).enumerate().any(|(i, (job, res))| {
+            let (yes_cut, no_cut) =
+                res.as_ref().map_or((job.try_pos, job.try_neg), |r| (r.yes_cut, r.no_cut));
+            (yes_cut && i < first_yes) || (no_cut && i < first_no)
+        });
+
+        for (job, outcome) in jobs.into_iter().zip(job_results) {
             if yes_branch.is_some() && no_branch.is_some() {
                 break;
             }
-            if let Some((is_yes, proof_node)) = found {
+            if let Some((is_yes, proof_node)) = outcome.and_then(|r| r.found) {
                 if (is_yes && yes_branch.is_some()) || (!is_yes && no_branch.is_some()) {
                     continue;
                 }
@@ -4427,7 +4521,7 @@ pub fn evaluate_query(
     }
 
     if let (Some(yb), Some(nb)) = (yes_branch, no_branch) {
-        let (yes_matches, no_matches) = if budget.max_witnesses.is_some() {
+        let (yes, no) = if budget.max_witnesses.is_some() {
             let ym = if !yb.proof.witness_assignments.is_empty() {
                 collect_matches_for_formula(
                     &query.formula.to_nnf(),
@@ -4443,9 +4537,8 @@ pub fn evaluate_query(
                     },
                     deadline,
                 )
-                .conditional_matches
             } else {
-                Vec::new()
+                CollectedMatches::default()
             };
             let nm = if !nb.proof.witness_assignments.is_empty() {
                 collect_matches_for_formula(
@@ -4462,21 +4555,21 @@ pub fn evaluate_query(
                     },
                     deadline,
                 )
-                .conditional_matches
             } else {
-                Vec::new()
+                CollectedMatches::default()
             };
             (ym, nm)
         } else {
-            (Vec::new(), Vec::new())
+            (CollectedMatches::default(), CollectedMatches::default())
         };
         return Ok(QueryResult::Independent {
             canonical_query,
             base_axioms: base_display,
             yes_branch: yb,
             no_branch: nb,
-            yes_matches,
-            no_matches,
+            yes_matches: yes.conditional_matches,
+            no_matches: no.conditional_matches,
+            matches_incomplete: yes.extra_matches_cut || no.extra_matches_cut,
         });
     }
 
@@ -4539,10 +4632,12 @@ pub fn evaluate_query(
         canonical_query,
         base_axioms: base_display,
         conditional,
+        conditional_incomplete,
         impact,
         note,
         conditional_matches: collected.conditional_matches,
         partial_matches: collected.partial_matches,
+        matches_incomplete: collected.extra_matches_cut,
     })
 }
 
@@ -4551,6 +4646,10 @@ struct CollectedMatches {
     matches: Vec<WitnessMatch>,
     conditional_matches: Vec<WitnessMatch>,
     partial_matches: Vec<WitnessMatch>,
+    /// The deadline stopped the collection, so `matches` may be missing entries.
+    matches_cut: bool,
+    /// Likewise for `conditional_matches` or `partial_matches`, where these were asked for.
+    extra_matches_cut: bool,
 }
 
 fn flatten_and_conjuncts<'a>(f: &'a Formula, out: &mut Vec<&'a Formula>) {
@@ -4704,6 +4803,7 @@ fn collect_matches_for_formula(
     }
 
     let mut extra_evals = 0usize;
+    let mut cut = false;
     let mut base_sp_env: Option<Result<DpllEnv, ()>> = None;
 
     struct ExtraCand {
@@ -4715,8 +4815,14 @@ fn collect_matches_for_formula(
     let mut extra_cands: Vec<ExtraCand> = Vec::new();
 
     for si in space_order {
-        if !extra_conjuncts.is_empty() && (soft_deadline.is_expired() || extra_evals >= 120) {
-            break;
+        if !extra_conjuncts.is_empty() {
+            if extra_evals >= 120 {
+                break;
+            }
+            if soft_deadline.is_expired() {
+                cut = true;
+                break;
+            }
         }
         let sp = &kb.kb.spaces[si];
         let mut extra_axioms: Vec<String> = sp
@@ -4919,13 +5025,17 @@ fn collect_matches_for_formula(
             }
         });
         let base_env_ref: Option<&DpllEnv> = base_ok.as_ref().ok();
-        let eval_cand = |cand: &ExtraCand| -> Option<Vec<String>> {
+        // The unknown conjuncts of a candidate, `None` if it is ruled out, or `Err(())` out of time.
+        let eval_cand = |cand: &ExtraCand| -> Result<Option<Vec<String>>, ()> {
             if soft_deadline.is_expired() {
-                return None;
+                return Err(());
             }
             let owned_env: DpllEnv;
             let sp_env: &DpllEnv = if cand.extra_axioms.is_empty() {
-                base_env_ref?
+                let Some(base_env) = base_env_ref else {
+                    return Ok(None);
+                };
+                base_env
             } else {
                 let mut e = DpllEnv::new(
                     kb,
@@ -4935,7 +5045,7 @@ fn collect_matches_for_formula(
                         .clone(),
                 );
                 if e.assert_card_assumptions(card_assumptions, kb).is_err() {
-                    return None;
+                    return Ok(None);
                 }
                 owned_env = e;
                 &owned_env
@@ -4946,28 +5056,21 @@ fn collect_matches_for_formula(
             let mut unknown_labels = cand.unknown_labels.clone();
             for (conj, label) in &extra_conjuncts {
                 let sub = subst_space_formula(conj, var, &sp_expr);
-                match p.prove(sp_env, &sub, &[], &[]) {
-                    Ok(Some(_)) => {}
-                    Ok(None) => {
-                        let neg_sub = sub.negate_nnf();
-                        match p.prove(sp_env, &neg_sub, &[], &[]) {
-                            Ok(Some(_)) => return None,
-                            Ok(None) => {
-                                if !unknown_labels.contains(label) {
-                                    unknown_labels.push(label.clone());
-                                }
-                            }
-                            Err(_) => return None,
-                        }
-                    }
-                    Err(_) => return None,
+                if p.prove_or_time_out(sp_env, &sub)?.is_some() {
+                    continue;
+                }
+                if p.prove_or_time_out(sp_env, &sub.negate_nnf())?.is_some() {
+                    return Ok(None);
+                }
+                if !unknown_labels.contains(label) {
+                    unknown_labels.push(label.clone());
                 }
             }
-            Some(unknown_labels)
+            Ok(Some(unknown_labels))
         };
 
         #[cfg(not(target_arch = "wasm32"))]
-        let outcomes: Vec<Option<Vec<String>>> = {
+        let outcomes: Vec<Result<Option<Vec<String>>, ()>> = {
             let n = extra_cands.len();
             let threads = if n >= 4 {
                 std::thread::available_parallelism()
@@ -4997,11 +5100,16 @@ fn collect_matches_for_formula(
         };
 
         #[cfg(target_arch = "wasm32")]
-        let outcomes: Vec<Option<Vec<String>>> = extra_cands.iter().map(eval_cand).collect();
+        let outcomes: Vec<Result<Option<Vec<String>>, ()>> = extra_cands.iter().map(eval_cand).collect();
 
         for (mut cand, outcome) in extra_cands.into_iter().zip(outcomes) {
-            let Some(unknown_labels) = outcome else {
-                continue;
+            let unknown_labels = match outcome {
+                Ok(Some(labels)) => labels,
+                Ok(None) => continue,
+                Err(()) => {
+                    cut = true;
+                    continue;
+                }
             };
             let sp = &kb.kb.spaces[cand.si];
             if unknown_labels.is_empty() {
@@ -5055,6 +5163,8 @@ fn collect_matches_for_formula(
         .map(|(_, _, _, m)| m)
         .collect();
 
+    out.matches_cut = cut;
+    out.extra_matches_cut = cut && (sweep_axioms || budget.include_partial);
     out
 }
 
@@ -5132,11 +5242,16 @@ fn collect_multi_var_matches(
         soft_deadline,
         None,
     ) else {
+        out.matches_cut = true;
         return out;
     };
     let mut prover = ProverState::new(kb, sub_budget, soft_deadline);
     for c1 in cands1.into_iter().take(12) {
-        if out.matches.len() >= limit || soft_deadline.is_expired() {
+        if out.matches.len() >= limit {
+            break;
+        }
+        if soft_deadline.is_expired() {
+            out.matches_cut = true;
             break;
         }
         let s1 = c1.to_string();
@@ -5152,10 +5267,15 @@ fn collect_multi_var_matches(
             soft_deadline,
             None,
         ) else {
+            out.matches_cut = true;
             break;
         };
         for c2 in cands2.into_iter().take(12) {
-            if out.matches.len() >= limit || soft_deadline.is_expired() {
+            if out.matches.len() >= limit {
+                break;
+            }
+            if soft_deadline.is_expired() {
+                out.matches_cut = true;
                 break;
             }
             let s2 = c2.to_string();
@@ -5164,7 +5284,7 @@ fn collect_multi_var_matches(
                 continue;
             }
             let sub2 = subst_space_formula(&sub1, v2, &c2);
-            match prover.prove(&base_env, &sub2, &[], &[]) {
+            match prover.prove_or_time_out(&base_env, &sub2) {
                 Ok(Some(_)) => {
                     seen.insert(tup.clone());
                     out.matches.push(WitnessMatch {
@@ -5174,7 +5294,10 @@ fn collect_multi_var_matches(
                     });
                 }
                 Ok(None) => {}
-                Err(_) => return out,
+                Err(()) => {
+                    out.matches_cut = true;
+                    return out;
+                }
             }
         }
     }
@@ -5230,5 +5353,43 @@ fn split_exists_disjunction(body: &Formula) -> Option<Vec<Formula>> {
             Some(branches)
         }
         _ => None,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_search_that_dropped_candidates_counts_as_timed_out() {
+        // No seed space is noncompact, so every member comes from the candidate search, whose
+        // time-out `prove` does not return.
+        let engine = crate::QueryEngine::from_kb(crate::tests::sample_kb());
+        let query = engine
+            .parse("exists(f : family, forall(x in f, ~compact(x) & t2(x)) & ~metrizable(prod(f)))")
+            .unwrap();
+        let goal = query.formula.to_nnf();
+        let env = DpllEnv::new(&engine.index, HashSet::new());
+        let budget = SearchBudget::default();
+        let ample = 1_000_000;
+        let deadline = Deadline::after_checks(ample);
+        let mut prover = ProverState::new(&engine.index, budget, deadline);
+        let full = prover.prove(&env, &goal, &[], &[]).unwrap();
+        assert!(!prover.dropped_by_deadline);
+
+        let mut dropped = false;
+        for checks in 0..ample - deadline.checks_left() {
+            let deadline = Deadline::after_checks(checks);
+            let mut prover = ProverState::new(&engine.index, budget, deadline);
+            let result = prover.prove_or_time_out(&env, &goal);
+            if let Ok(found) = &result {
+                assert_eq!(found.is_some(), full.is_some(), "stopped after {checks} checks");
+            }
+            if prover.dropped_by_deadline {
+                assert!(!matches!(result, Ok(None)), "stopped after {checks} checks");
+                dropped = true;
+            }
+        }
+        assert!(dropped);
     }
 }
