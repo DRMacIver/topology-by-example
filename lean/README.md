@@ -1962,6 +1962,28 @@ combines its first-order sentence and faithfulness proof with this model.
 The conditional topological application is `CompactHausdorff.Cohen.containsBetaNat`
 in `Theorems/Consolidated/GeneralLayer025.lean`.
 
+## Escape in the Cohen extension
+
+`Forcing/CohenEscape/Statement.lean` formulates escape for partial rules
+using finite positive observations. `Records` and `Support` bound the
+coordinates needed by a rule and by individual branch bits. `Gaps` uses
+`Forcing/Examples/CohenGaps` to put the family of functions in the extension.
+`Meeting`, `Witnesses` and `Density` handle definability, finite common
+extensions and escape at a stage. `Model` proves the joint result with
+cov(ℳ) > ℵ₁. `Syntax` supplies the closed sentence. `Bounding` derives
+𝔟 = ℵ₁ internally from singleton observations, and `Bridge` proves the
+implication to stationary escape for tables.
+
+`Forcing/Bridge/MeagreCovering` and `MeagreCoveringSyntax` relate the
+internal cover of Cantor space by nowhere dense trees to the usual
+covering number on Baire space and give its first-order expression.
+`Axioms/Independence/MeagreCovering` checks independence of cov(ℳ) = ℵ₁.
+`Axioms/Independence/CohenEscape` gives the joint certificate. Its
+`escapeIndependent` separates escape itself in two models with
+cov(ℳ) > ℵ₁. `Spaces/PoolRothberger` proves the two
+implications about a k-Rothberger example of compact cofinality ℵ₁.
+As in `Forcing/Bridge/Basic`, the consistency claims concern the hypotheses.
+
 ## The Stone–Čech remainder
 
 `Spaces/StoneCechRemainder.lean` defines the free-ultrafilter subspace of βℕ, proves its clopen classification and finite-difference inclusion criterion, compactness and separation properties, failure of ccc and extremal disconnectedness, absence of isolated points and nontrivial convergent sequences, exact cardinality, and a closed embedding of βℕ yielding failure of complete normality.
