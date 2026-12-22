@@ -841,6 +841,29 @@ pub fn findings(html: &str, names: &FxHashSet<String>) -> Option<Findings> {
     findings_with_buf(html, names, all_triggered, &naf, min_len, &finders, &mut buf)
 }
 
+/// Pre-compiled name table for [`findings_of_files_prepared`], so multiple forked workers or
+/// batches can reuse the `FxHashSet` and `NonAsciiFilter` without rebuilding them per call.
+pub struct PreparedNames {
+    names: FxHashSet<String>,
+    all_triggered: bool,
+    naf: NonAsciiFilter,
+    min_len: usize,
+}
+
+impl PreparedNames {
+    pub fn new(names: FxHashSet<String>) -> Self {
+        let all_triggered = names.iter().all(|n| has_ident_trigger(n));
+        let naf = NonAsciiFilter::from_names(&names);
+        let min_len = names.iter().map(String::len).min().unwrap_or(1).max(1);
+        Self {
+            names,
+            all_triggered,
+            naf,
+            min_len,
+        }
+    }
+}
+
 /// [`findings`] of each file, read in parallel (fork-safe scoped threads with dynamic
 /// work-stealing so large space pages balance evenly with small theorem pages).
 pub fn findings_of_files(paths: &[String], names: &FxHashSet<String>) -> Result<Vec<Option<Findings>>, String> {
@@ -855,6 +878,32 @@ pub fn findings_of_files_with_threads(
     let all_triggered = names.iter().all(|n| has_ident_trigger(n));
     let naf = NonAsciiFilter::from_names(names);
     let min_len = names.iter().map(String::len).min().unwrap_or(1).max(1);
+    findings_of_files_inner(paths, names, all_triggered, &naf, min_len, max_threads)
+}
+
+pub fn findings_of_files_prepared(
+    paths: &[String],
+    prepared: &PreparedNames,
+    max_threads: usize,
+) -> Result<Vec<Option<Findings>>, String> {
+    findings_of_files_inner(
+        paths,
+        &prepared.names,
+        prepared.all_triggered,
+        &prepared.naf,
+        prepared.min_len,
+        max_threads,
+    )
+}
+
+fn findings_of_files_inner(
+    paths: &[String],
+    names: &FxHashSet<String>,
+    all_triggered: bool,
+    naf: &NonAsciiFilter,
+    min_len: usize,
+    max_threads: usize,
+) -> Result<Vec<Option<Findings>>, String> {
     let finders = Finders::new();
     let nthreads = crate::par::thread_count(paths.len(), max_threads, 16);
     if nthreads <= 1 {
@@ -866,7 +915,7 @@ pub fn findings_of_files_with_threads(
             let mut f = std::fs::File::open(p).map_err(|e| format!("{p}: {e}"))?;
             std::io::Read::read_to_end(&mut f, &mut html_buf).map_err(|e| format!("{p}: {e}"))?;
             out.push(findings_bytes_with_buf(
-                &html_buf, p, names, all_triggered, &naf, min_len, &finders, &mut buf,
+                &html_buf, p, names, all_triggered, naf, min_len, &finders, &mut buf,
             )?);
         }
         return Ok(out);
@@ -874,7 +923,7 @@ pub fn findings_of_files_with_threads(
     let next = std::sync::atomic::AtomicUsize::new(0);
     let batch = 8usize;
     let finders_ref = &finders;
-    let naf_ref = &naf;
+    let naf_ref = naf;
     let per_thread: Vec<Result<Vec<(usize, Option<Findings>)>, String>> = std::thread::scope(|scope| {
         let next_ref = &next;
         let handles: Vec<_> = (0..nthreads)
