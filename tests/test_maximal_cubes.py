@@ -1,4 +1,4 @@
-"""The certificate that no recorded property extends the thirty 34-cubes."""
+"""The certificates that no recorded property extends the sixty orbit 34-cubes."""
 
 import json
 from pathlib import Path
@@ -23,6 +23,16 @@ def test_no_property_extends_the_cubes(real_content, certificate):
 
 
 @pytest.mark.integration
+def test_weight_exclusions(real_content, certificate):
+    family = maximal_cubes.weight_cubes()
+    assert not set(family) & set(maximal_cubes.cubes() + maximal_cubes.tight_cubes())
+    more = json.loads(maximal_cubes.WEIGHT_SUPPLEMENT.read_text())
+    known = maximal_cubes.theorems(real_content)
+    assert all(known.keys() >= set(e["theorems"]) for e in more)
+    assert maximal_cubes.check(real_content, certificate + more, family) == []
+
+
+@pytest.mark.integration
 def test_the_orbit_bound_is_needed(real_content, certificate):
     rest = [e for e in certificate if TORSION not in e["forbidden"]]
     left = maximal_cubes.check(real_content, rest)
@@ -30,10 +40,15 @@ def test_the_orbit_bound_is_needed(real_content, certificate):
 
 
 @pytest.mark.integration
-def test_ch_is_used_for_two_properties_of_ten_cubes(real_content, certificate):
+@pytest.mark.parametrize("weight", [False, True])
+def test_ch_is_used_for_two_properties_of_ten_cubes(real_content, certificate, weight):
+    family = maximal_cubes.cubes()
+    if weight:
+        family = maximal_cubes.weight_cubes()
+        certificate = certificate + json.loads(maximal_cubes.WEIGHT_SUPPLEMENT.read_text())
     known = maximal_cubes.theorems(real_content)
     free = [e for e in certificate if known.keys() >= set(e["theorems"])]
-    left = maximal_cubes.check(real_content, free)
+    left = maximal_cubes.check(real_content, free, family)
     assert len(left) == 20
     assert {p for _, p in left} == {"pseudonormal", "van-douwen-d-space"}
     assert all("closed-discrete-continuum" in q for q, _ in left)

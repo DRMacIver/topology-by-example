@@ -1,0 +1,183 @@
+[
+ {
+  "forbidden": {
+   "abelian-homeomorphism-group": true,
+   "cardinality-at-most-2-to-c": false,
+   "weight-at-most-c": true
+  },
+  "theorems": [
+   "weight-at-most-c-abelian-homeomorphism-group-implies-cardinality-at-most-2-to-c"
+  ]
+ },
+ {
+  "forbidden": {
+   "artinian": true,
+   "compact-open-homeo-group": false
+  },
+  "theorems": [
+   "artinian-implies-compact-open-homeo-group"
+  ]
+ },
+ {
+  "forbidden": {
+   "cardinality-aleph-one": true,
+   "cardinality-at-most-2-to-c": false
+  },
+  "theorems": [
+   "cardinality-aleph-one-implies-cardinality-at-most-c",
+   "cardinality-at-most-c-implies-cardinality-at-most-2-to-c"
+  ]
+ },
+ {
+  "forbidden": {
+   "cardinality-at-most-2-to-c": false,
+   "cardinality-less-than-c": true
+  },
+  "theorems": [
+   "cardinality-less-than-c-implies-cardinality-at-most-2-to-c"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-dense-homogeneous": false,
+   "semiregular": true,
+   "weight-at-most-c": false
+  },
+  "theorems": [
+   "not-separable-implies-countable-dense-homogeneous",
+   "semiregular-separable-implies-weight-at-most-c"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-k-network": true,
+   "meta-lindelof": false
+  },
+  "theorems": [
+   "countable-k-network-implies-countable-network",
+   "countable-network-implies-hereditarily-lindelof",
+   "hereditarily-lindelof-implies-lindelof",
+   "lindelof-implies-para-lindelof",
+   "para-lindelof-implies-meta-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-network": true,
+   "meta-lindelof": false
+  },
+  "theorems": [
+   "countable-network-implies-hereditarily-lindelof",
+   "hereditarily-lindelof-implies-lindelof",
+   "lindelof-implies-para-lindelof",
+   "para-lindelof-implies-meta-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "countable-pi-weight": true,
+   "weakly-lindelof": false
+  },
+  "theorems": [
+   "countable-chain-condition-implies-weakly-lindelof",
+   "countable-pi-weight-implies-separable",
+   "separable-implies-countable-chain-condition"
+  ]
+ },
+ {
+  "forbidden": {
+   "cardinality-at-most-2-to-c": false,
+   "has-countable-dispersion-set": true,
+   "weight-at-most-c": true
+  },
+  "theorems": [
+   "weight-at-most-c-has-countable-dispersion-set-implies-cardinality-at-most-2-to-c"
+  ]
+ },
+ {
+  "forbidden": {
+   "closed-discrete-continuum": true,
+   "collectionwise-hausdorff": true,
+   "has-generic-point": true
+  },
+  "theorems": [
+   "closed-discrete-continuum-implies-not-countable-extent",
+   "collectionwise-hausdorff-countable-chain-condition-implies-countable-extent",
+   "has-generic-point-implies-hyperconnected",
+   "hyperconnected-implies-countable-chain-condition"
+  ]
+ },
+ {
+  "forbidden": {
+   "baire": false,
+   "has-generic-point": true
+  },
+  "theorems": [
+   "has-generic-point-implies-strongly-choquet",
+   "strongly-choquet-implies-baire"
+  ]
+ },
+ {
+  "forbidden": {
+   "hereditarily-lindelof": true,
+   "meta-lindelof": false
+  },
+  "theorems": [
+   "hereditarily-lindelof-implies-lindelof",
+   "lindelof-implies-para-lindelof",
+   "para-lindelof-implies-meta-lindelof"
+  ]
+ },
+ {
+  "forbidden": {
+   "hereditarily-separable": true,
+   "weakly-lindelof": false
+  },
+  "theorems": [
+   "countable-chain-condition-implies-weakly-lindelof",
+   "countable-spread-implies-countable-chain-condition",
+   "hereditarily-separable-implies-countable-spread"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "kc-space": true
+  },
+  "theorems": [
+   "kc-implies-coherent"
+  ]
+ },
+ {
+  "forbidden": {
+   "separable": true,
+   "weakly-lindelof": false
+  },
+  "theorems": [
+   "countable-chain-condition-implies-weakly-lindelof",
+   "separable-implies-countable-chain-condition"
+  ]
+ },
+ {
+  "forbidden": {
+   "cardinality-at-most-2-to-c": false,
+   "torsion-homeomorphism-group": true,
+   "weight-at-most-c": true
+  },
+  "theorems": [
+   "weight-at-most-c-torsion-homeomorphism-group-implies-cardinality-at-most-2-to-c"
+  ]
+ },
+ {
+  "forbidden": {
+   "coherent": false,
+   "totally-separated": true
+  },
+  "theorems": [
+   "k1-hausdorff-implies-kc-space",
+   "kc-implies-coherent",
+   "t2-implies-k1-hausdorff",
+   "totally-separated-implies-t2"
+  ]
+ }
+]
