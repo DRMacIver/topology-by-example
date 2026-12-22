@@ -3373,15 +3373,16 @@ class Site:
             return None
         # (a value's reason is asked for wherever the value is a premise: remembered by the cell,
         # which the memo holds so that its identity stays its own)
-        try:
-            cells = self.__dict__["_memos"]["cell_reason"]
-        except KeyError:
+        memos = self.__dict__.get("_memos")
+        cells = memos.get("cell_reason") if memos is not None else None
+        if cells is None:
             cells = self._cell_reasons
-        hit = cells.get(id(cell))
+        cid = id(cell)
+        hit = cells.get(cid)
         if hit is not None and hit[0] is cell:
             return hit[1]
         out = self._reason_of(cell)
-        cells[id(cell)] = (cell, out)
+        cells[cid] = (cell, out)
         return out
 
     def _reason_of(self, cell: Cell) -> Markup:
@@ -3390,20 +3391,37 @@ class Site:
         # reads the same for every space ("because it is separable"): by its theorem and premises.
         key = None
         space, premises = cell.space, d.premises
-        for x in premises:
-            if x[0] != space:
-                break
+        n_prem = len(premises)
+        all_own = False
+        if n_prem == 1:
+            p0 = premises[0]
+            all_own = p0[0] == space
+        elif n_prem == 0:
+            all_own = True
         else:
-            own = self._memo_table("own_conditions")  # whether a theorem's side conditions are the space's
-            ok = own.get(d.theorem)
+            all_own = True
+            for x in premises:
+                if x[0] != space:
+                    all_own = False
+                    break
+        if all_own:
+            own = self.__dict__.get("_own_conditions")
+            if own is None:
+                own = self._own_conditions = self._memo_table("own_conditions")
+            tid = d.theorem
+            ok = own.get(tid)
             if ok is None:
-                t = self.full.theorems[d.theorem]
-                ok = own[d.theorem] = (t.kind != "transfer"
-                                       and all(role in (None, "result") for role, _ in t.conditions))
+                t = self.full.theorems[tid]
+                ok = own[tid] = (t.kind != "transfer"
+                                 and all(role in (None, "result") for role, _ in t.conditions))
             if ok:
-                key = (d.theorem, tuple([(q, v) for _, q, v in premises]))
-                reasons = self._reasons
-                hit = reasons.get(key)
+                if n_prem == 1:
+                    key = (tid, ((p0[1], p0[2]),))
+                elif n_prem == 0:
+                    key = (tid, ())
+                else:
+                    key = (tid, tuple((q, v) for _, q, v in premises))
+                hit = self._reasons.get(key)
                 if hit is not None:
                     return hit
         out = self._reason(cell)

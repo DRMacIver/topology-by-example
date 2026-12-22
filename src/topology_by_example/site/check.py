@@ -47,6 +47,7 @@ class _Page(HTMLParser):
         self.landmarks: list[tuple[str, str | None, str | None, str | None]] = []
 
     def handle_starttag(self, tag, attrs):
+        lineno = self.lineno
         if attrs:
             id_val = href_val = src_val = aria_label = cls_val = None
             for k, v in attrs:
@@ -64,16 +65,16 @@ class _Page(HTMLParser):
                 self.landmarks.append((tag, id_val, aria_label, cls_val))
             if id_val:
                 if id_val in self.ids:
-                    self.problems.append(f"line {self.getpos()[0]}: duplicate id {id_val!r}")
+                    self.problems.append(f"line {lineno}: duplicate id {id_val!r}")
                 self.ids.add(id_val)
             if href_val is not None:
-                self.links.append((href_val, self.getpos()[0]))
+                self.links.append((href_val, lineno))
             if src_val is not None:
-                self.links.append((src_val, self.getpos()[0]))
+                self.links.append((src_val, lineno))
         elif tag in ("nav", "main"):
             self.landmarks.append((tag, None, None, None))
         if tag not in VOID:
-            self.stack.append((tag, self.getpos()[0]))
+            self.stack.append((tag, lineno))
         if tag == "script":
             self.in_script = True
         elif tag in ("pre", "code"):
@@ -82,6 +83,7 @@ class _Page(HTMLParser):
     def handle_startendtag(self, tag, attrs):
         # <x/>: self-closing (MathML may use it); record ids and links but push nothing
         if attrs:
+            lineno = self.lineno
             id_val = href_val = src_val = None
             for k, v in attrs:
                 if k == "id":
@@ -93,9 +95,9 @@ class _Page(HTMLParser):
             if id_val:
                 self.ids.add(id_val)
             if href_val is not None:
-                self.links.append((href_val, self.getpos()[0]))
+                self.links.append((href_val, lineno))
             if src_val is not None:
-                self.links.append((src_val, self.getpos()[0]))
+                self.links.append((src_val, lineno))
 
     def handle_endtag(self, tag):
         if tag in ("pre", "code") and self.in_code:
@@ -105,11 +107,11 @@ class _Page(HTMLParser):
         if tag in VOID:
             return
         if not self.stack:
-            self.problems.append(f"line {self.getpos()[0]}: </{tag}> with nothing open")
+            self.problems.append(f"line {self.lineno}: </{tag}> with nothing open")
             return
         top, line = self.stack[-1]
         if top != tag:
-            self.problems.append(f"line {self.getpos()[0]}: </{tag}> closes <{top}> opened at line {line}")
+            self.problems.append(f"line {self.lineno}: </{tag}> closes <{top}> opened at line {line}")
             # recover: pop to the matching tag if there is one
             for i in range(len(self.stack) - 1, -1, -1):
                 if self.stack[i][0] == tag:
@@ -682,20 +684,130 @@ class _PageAndResources(_Page):
         _Resources._init_resources(self)
 
     def handle_starttag(self, tag, attrs):
-        _Page.handle_starttag(self, tag, attrs)
-        _Resources.handle_starttag(self, tag, attrs)
+        lineno = self.lineno
+        if attrs:
+            id_val = href_val = src_val = aria_label = cls_val = style_val = None
+            for k, v in attrs:
+                if k == "id":
+                    id_val = v
+                elif k == "href":
+                    href_val = v
+                elif k == "src":
+                    src_val = v
+                elif k == "aria-label":
+                    aria_label = v
+                elif k == "class":
+                    cls_val = v
+                elif k == "style":
+                    style_val = v
+            if tag in ("nav", "main") or (tag == "a" and href_val == "#main"):
+                self.landmarks.append((tag, id_val, aria_label, cls_val))
+            if id_val:
+                if id_val in self.ids:
+                    self.problems.append(f"line {lineno}: duplicate id {id_val!r}")
+                self.ids.add(id_val)
+            if href_val is not None:
+                self.links.append((href_val, lineno))
+            if src_val is not None:
+                self.links.append((src_val, lineno))
+            res_keys = _RESOURCE_ATTRS.get(tag)
+            if res_keys is not None:
+                a = dict(attrs)
+                rels = set((a.get("rel") or "").lower().split()) if tag == "link" else None
+                for k in res_keys:
+                    if a.get(k) and not (rels and rels <= _LINK_RELS_NOT_LOADED):
+                        self._url(a[k], f"<{tag} {k}>")
+                if style_val:
+                    for m in _CSS_URL.finditer(style_val):
+                        self._url(m.group(1) or m.group(2), f"<{tag} style>")
+                self._style = False
+                self._script = tag == "script" and not a.get("src") and a.get("type") in (None, "", "text/javascript", "module")
+            else:
+                if style_val:
+                    for m in _CSS_URL.finditer(style_val):
+                        self._url(m.group(1) or m.group(2), f"<{tag} style>")
+                self._style = tag == "style"
+                self._script = False
+        else:
+            if tag in ("nav", "main"):
+                self.landmarks.append((tag, None, None, None))
+            self._style = tag == "style"
+            self._script = tag == "script"
+        if tag not in VOID:
+            self.stack.append((tag, lineno))
+        if tag == "script":
+            self.in_script = True
+        elif tag in ("pre", "code"):
+            self.in_code += 1
 
     def handle_startendtag(self, tag, attrs):
-        _Page.handle_startendtag(self, tag, attrs)
-        _Resources.handle_startendtag(self, tag, attrs)
+        if attrs:
+            lineno = self.lineno
+            id_val = href_val = src_val = style_val = None
+            for k, v in attrs:
+                if k == "id":
+                    id_val = v
+                elif k == "href":
+                    href_val = v
+                elif k == "src":
+                    src_val = v
+                elif k == "style":
+                    style_val = v
+            if id_val:
+                self.ids.add(id_val)
+            if href_val is not None:
+                self.links.append((href_val, lineno))
+            if src_val is not None:
+                self.links.append((src_val, lineno))
+            res_keys = _RESOURCE_ATTRS.get(tag)
+            if res_keys is not None:
+                a = dict(attrs)
+                rels = set((a.get("rel") or "").lower().split()) if tag == "link" else None
+                for k in res_keys:
+                    if a.get(k) and not (rels and rels <= _LINK_RELS_NOT_LOADED):
+                        self._url(a[k], f"<{tag} {k}>")
+                if style_val:
+                    for m in _CSS_URL.finditer(style_val):
+                        self._url(m.group(1) or m.group(2), f"<{tag} style>")
+                self._style = False
+                self._script = tag == "script" and not a.get("src") and a.get("type") in (None, "", "text/javascript", "module")
+                return
+            if style_val:
+                for m in _CSS_URL.finditer(style_val):
+                    self._url(m.group(1) or m.group(2), f"<{tag} style>")
+        self._style = tag == "style"
+        self._script = tag == "script"
 
     def handle_endtag(self, tag):
-        _Page.handle_endtag(self, tag)
-        _Resources.handle_endtag(self, tag)
+        self._style = self._script = False
+        if tag in ("pre", "code") and self.in_code:
+            self.in_code -= 1
+        if tag == "script":
+            self.in_script = False
+        if tag in VOID:
+            return
+        if not self.stack:
+            self.problems.append(f"line {self.lineno}: </{tag}> with nothing open")
+            return
+        top, line = self.stack[-1]
+        if top != tag:
+            self.problems.append(f"line {self.lineno}: </{tag}> closes <{top}> opened at line {line}")
+            for i in range(len(self.stack) - 1, -1, -1):
+                if self.stack[i][0] == tag:
+                    del self.stack[i:]
+                    break
+            return
+        self.stack.pop()
 
     def handle_data(self, data):
-        _Page.handle_data(self, data)
-        _Resources.handle_data(self, data)
+        if not self.in_script and not self.in_code:
+            self.text.append(data)
+        if self._style:
+            for m in _CSS_URL.finditer(data):
+                self._url(m.group(1) or m.group(2), "<style>")
+        elif self._script:
+            for m in _SCRIPT_URL.finditer(data):
+                self.found.append((self.lineno, f"URL in an inline script {m.group(0)!r}"))
 
 
 def internal_links(out: Path) -> dict[Path, list[str]]:

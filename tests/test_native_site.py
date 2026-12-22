@@ -453,42 +453,125 @@ def test_view_pages_match_jinja(tmp_path, drafts, monkeypatch):
             assert (out / page).read_bytes() == (res.out / page).read_bytes(), page
 
 
+def _fork_sum(n_workers: int, work_fns: list) -> int:
+    """Run independent check callables in forked children and return the sum of their counts."""
+    import os
+
+    children: list[tuple[int, int]] = []
+    for fn in work_fns:
+        r_fd, w_fd = os.pipe()
+        pid = os.fork()
+        if pid == 0:
+            os.close(r_fd)
+            try:
+                count = fn()
+                os.write(w_fd, f"OK:{count}".encode("ascii"))
+                os.close(w_fd)
+                os._exit(0)
+            except BaseException as exc:
+                os.write(w_fd, f"ERR:{type(exc).__name__}: {exc}".encode("utf-8", errors="replace"))
+                os.close(w_fd)
+                os._exit(1)
+        os.close(w_fd)
+        children.append((pid, r_fd))
+    total = 0
+    errors: list[str] = []
+    for pid, r_fd in children:
+        parts = []
+        while data := os.read(r_fd, 65536):
+            parts.append(data)
+        os.close(r_fd)
+        _, status = os.waitpid(pid, 0)
+        msg = b"".join(parts).decode("utf-8", errors="replace")
+        if status != 0 or not msg.startswith("OK:"):
+            errors.append(msg or f"worker exited with status {status}")
+        else:
+            total += int(msg[3:])
+    if errors:
+        raise AssertionError("; ".join(errors))
+    return total
+
+
 def _assert_cell_markup_matches(site, spaces, properties, theorems):
     """The native cell table's markup of the given records' pages is what the builders of
     ``views.py`` (its reference) join; returns how many parts were compared."""
+    import os
     from topology_by_example.site import views
 
     table = views.cell_table(site)
     assert table is not None
     root = "../"
-    compared = 0
-    for sid in spaces:
-        cells = views._SpaceCells(site, sid, root)
-        assert table.rows(sid, root).__html__() == cells.rows().__html__(), sid
-        facts = site.listed_facts[sid]
-        assert table.facts(sid, root).__html__() == (cells.facts(facts).__html__() if facts else ""), sid
-        assert table.proofs(sid, root, cells.own(table)).__html__() == cells.proofs().__html__(), sid
-        compared += 3
-    for pid in properties:
-        if site.c.properties[pid].main:
-            assert table.column(pid, root).__html__() == views._column_rows(site, pid, root).__html__(), pid
-            compared += 1
-        else:
-            for value in (True, False):
-                got, want = table.fact_spaces(pid, value, root), views._fact_spaces(site, pid, root, value)
-                assert (got is None) == (want is None), (pid, value)
-                assert got is None or got.__html__() == want.__html__(), (pid, value)
-                compared += got is not None
-    reference = site.derived_uses_html  # (the list as the template made it before the views)
-    for tid in theorems:
-        got, cells = table.derived(tid, root), site.theorem_uses(tid)["derived"]
-        assert (got is None) == (not cells), tid
-        assert got is None or got.__html__() == str(reference(cells, root)), tid
-        compared += got is not None
+
+    def _check_spaces(sids):
+        n = 0
+        for sid in sids:
+            cells = views._SpaceCells(site, sid, root)
+            assert table.rows(sid, root).__html__() == cells.rows().__html__(), sid
+            facts = site.listed_facts[sid]
+            assert table.facts(sid, root).__html__() == (cells.facts(facts).__html__() if facts else ""), sid
+            assert table.proofs(sid, root, cells.own(table)).__html__() == cells.proofs().__html__(), sid
+            n += 3
+        return n
+
+    def _check_props(pids):
+        n = 0
+        for pid in pids:
+            if site.c.properties[pid].main:
+                assert table.column(pid, root).__html__() == views._column_rows(site, pid, root).__html__(), pid
+                n += 1
+            else:
+                for value in (True, False):
+                    got, want = table.fact_spaces(pid, value, root), views._fact_spaces(site, pid, root, value)
+                    assert (got is None) == (want is None), (pid, value)
+                    assert got is None or got.__html__() == want.__html__(), (pid, value)
+                    n += got is not None
+        return n
+
+    def _check_theorems(tids):
+        n = 0
+        reference = site.derived_uses_html
+        for tid in tids:
+            got, cells = table.derived(tid, root), site.theorem_uses(tid)["derived"]
+            assert (got is None) == (not cells), tid
+            assert got is None or got.__html__() == str(reference(cells, root)), tid
+            n += got is not None
+        return n
+
+    n_workers = min(4, os.process_cpu_count() or 1)
+    if (
+        n_workers > 1
+        and len(site.cell) > 10_000
+        and hasattr(os, "fork")
+        and not os.environ.get("PYTEST_XDIST_WORKER")
+    ):
+        # Warm shared tables once before fork so children share them copy-on-write.
+        ex_table = views.example_table(site)
+        _ = site._reasons
+        # Pre-populate site.reason memos for distinct own-space steps? No, children share read-only site.
+        space_ids = list(site.c.spaces)
+        listed = set(site.property_order) | set(site.c.secondary_properties)
+        # Partition cells by space index across workers so no extra list of 750k pairs is copied.
+        space_chunks = [set(space_ids[i::n_workers]) for i in range(n_workers)]
+
+        def _worker(idx):
+            def _run():
+                c_part = 0
+                c_part += _check_spaces(spaces[idx::n_workers])
+                c_part += _check_props(properties[idx::n_workers])
+                c_part += _check_theorems(theorems[idx::n_workers])
+                c_part += _assert_examples_match(site, theorems[idx::n_workers], root,
+                                                 include_studies=(idx == 0), table=ex_table)
+                c_part += _assert_reasons_match(site, table, only_spaces=space_chunks[idx], listed=listed)
+                return c_part
+            return _run
+
+        return _fork_sum(n_workers, [_worker(i) for i in range(n_workers)])
+
+    compared = _check_spaces(spaces) + _check_props(properties) + _check_theorems(theorems)
     return compared + _assert_examples_match(site, theorems, root) + _assert_reasons_match(site, table)
 
 
-def _assert_reasons_match(site, table):
+def _assert_reasons_match(site, table, *, only_spaces=None, listed=None):
     """The reason of every derived value, as the native table words it of its own grammar
     (``tbe_site::reasons``), is what ``Site.reason`` words; returns how many it worded."""
     from topology_by_example.site import views
@@ -496,11 +579,15 @@ def _assert_reasons_match(site, table):
     if not views.NATIVE_REASONS or not hasattr(table, "native_reason_of"):
         return 0
     host = views._CellHost(site)
-    listed = set(site.property_order) | set(site.c.secondary_properties)
+    if listed is None:
+        listed = set(site.property_order) | set(site.c.secondary_properties)
+    allowed_spaces = site.c.spaces if only_spaces is None else only_spaces
     worded = 0
     for (sid, pid), cell in site.cell.items():
+        if sid not in allowed_spaces or pid not in listed:
+            continue
         d = cell.derivation
-        if sid not in site.c.spaces or pid not in listed or d is None or d.asserted or cell.value == "independent":
+        if d is None or d.asserted or cell.value == "independent":
             continue
         got = table.native_reason_of(sid, pid)
         if got is not None:
@@ -509,12 +596,13 @@ def _assert_reasons_match(site, table):
     return worded
 
 
-def _assert_examples_match(site, theorems, root):
+def _assert_examples_match(site, theorems, root, *, include_studies=True, table=None):
     """The lists of the studies' examples the native table makes (a theorem's, and a list of the
     builder's own choosing) are what ``views._example_pieces`` joins; returns how many."""
     from topology_by_example.site import views
 
-    table = views.example_table(site)
+    if table is None:
+        table = views.example_table(site)
     if table is None:
         return 0
     compared = 0
@@ -525,14 +613,15 @@ def _assert_examples_match(site, theorems, root):
         assert got == want, tid
         assert all(bool(items) for _, _, items in table.witnessed(tid, root)), tid
         compared += len(got)
-    for sid, study in site.studies.items():
-        # a list of the builder's own: every other example, last first, one of them twice
-        own = list(study.occurring)[::-2]
-        own += own[:1]
-        got = views._examples(site, sid, root, own)
-        assert bool(got) == bool(own), sid
-        assert got.__html__() == views._example_pieces(site, sid, root, own).__html__(), sid
-        compared += 1
+    if include_studies:
+        for sid, study in site.studies.items():
+            # a list of the builder's own: every other example, last first, one of them twice
+            own = list(study.occurring)[::-2]
+            own += own[:1]
+            got = views._examples(site, sid, root, own)
+            assert bool(got) == bool(own), sid
+            assert got.__html__() == views._example_pieces(site, sid, root, own).__html__(), sid
+            compared += 1
     return compared
 
 

@@ -534,7 +534,11 @@ class _CellHost:
     where a view is made: the model's words, each the first time a page needs it."""
 
     def __init__(self, site: Site) -> None:
+        from .build import _cap_html
+
         self.site = site
+        self._cap_html = _cap_html
+        self._reason_cap_cache: dict[str, tuple[str, str]] = {}
 
     def supply(self, kind: int, a: str, b: str, flag: bool, root: str) -> str:
         return str(_SLOTS[kind](self.site, a, b, flag, root))
@@ -546,10 +550,12 @@ class _CellHost:
 
     def reason(self, sid: str, pid: str) -> tuple[str, str]:
         """Why a derived value holds: inside a sentence, and with a capital."""
-        from .build import _cap_html
-
         r = self.site.reason(self.site.cell[(sid, pid)])
-        return str(r), str(_cap_html(r))
+        s = str(r)
+        hit = self._reason_cap_cache.get(s)
+        if hit is None:
+            hit = self._reason_cap_cache[s] = (s, str(self._cap_html(r)))
+        return hit
 
     # the words the table makes the reasons of itself (``tbe_site::reasons``, whose reference
     # is ``Site.reason``): the forms of a property or side condition, as ``Site.predicates``
