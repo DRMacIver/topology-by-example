@@ -158,6 +158,7 @@ class _TexPool:
                     os.close(p_in_w)
                     os.close(p_out_r)
                 try:
+                    seen_ok: set[str] = set()
                     while True:
                         hdr = _read_exact(in_r, 5)
                         if len(hdr) < 5:
@@ -172,14 +173,18 @@ class _TexPool:
                                     break
                                 items = pickle.loads(payload)
                                 for latex in items:
-                                    assert parses(latex), latex
+                                    if latex not in seen_ok:
+                                        assert parses(latex), latex
+                                        seen_ok.add(latex)
                                 count = len(items)
                             else:
                                 formulas = Formulas(size)
                                 for _ in range(2500):
                                     latex = formulas.sequence()
                                     if _query.plain_tex(latex):
-                                        assert parses(latex), latex
+                                        if latex not in seen_ok:
+                                            assert parses(latex), latex
+                                            seen_ok.add(latex)
                                         count += 1
                         except BaseException as exc:
                             err = f"{type(exc).__name__}: {exc}".encode("utf-8", errors="replace")
@@ -432,7 +437,7 @@ def test_parser_takes_accepted_real_formulas_and_their_mutations(real_content, _
             taken += 1
             to_check.append(mutated)
     assert taken > 1000
-    _fork_check_formulas(to_check, pool=_tex_pool)
+    _fork_check_formulas(list(dict.fromkeys(to_check)), pool=_tex_pool)
 
 
 @pytest.mark.parametrize("seed", range(4))
