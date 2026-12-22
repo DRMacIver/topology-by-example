@@ -68,7 +68,7 @@ theorem Near.le (h : Near M E m X w e x) (hp : (laverPoset M).Le p X) : Near M E
   ⟨fun q hq ↦ h.lower q (hq.trans hp), fun q hq ↦ h.upper q (hq.trans hp)⟩
 
 /-- The node `t` belongs to the tree and extends its stem. -/
-def IsNode (M : Set ZFSet.{u}) [TransitiveModel M] (S t : ZFSet.{u}) : Prop :=
+def IsNode (M : Set ZFSet.{u}) (S t : ZFSet.{u}) : Prop :=
   IsLaverTree M S ∧ ∃ s, IsLaverStem S s ∧ t ∈ S ∧ s ⊆ t
 
 /-- There are subtrees at arbitrarily large successors. -/
