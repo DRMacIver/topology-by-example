@@ -1,19 +1,18 @@
-"""Additional finite chains below the closed points of a connected space."""
+"""Attach chains at closed points and retain closed or isolated cut points."""
 
 import attachments
 import ends
-from itertools import product
 import chains
 from marked_commuting import product_controls
-from marked_cuts import ATTACH, finite_apps, endpoints, PAGES
-from marked_infinite import SIZES, BY_SIG, collect, large_facts
+from marked_cuts import ATTACH, PAGES, finite_apps, large_apps
+from marked_infinite import SIZES, BY_SIG, collect
 from marked import guard, solve_quotients, KQ
 from products import hypotheses
 from topology_by_example.profile_dag import decode_profile, OperatorEngine
 
 
-def applications(th, decisions):
-    """Apply the all-closed-cuts extension theorem and propagate the new quotient."""
+def applications(th, decisions, closed):
+    """Make every closed point a cut, or put an isolated cut beside each closed point."""
 
     names = set(attachments.PRESERVED) | {
         "collectionwise-hausdorff",
@@ -24,16 +23,9 @@ def applications(th, decisions):
     bits = {p: 1 << (th.var[p] - 1) for p in names}
     include = sum(
         1 << (th.var[p] - 1)
-        for p in (
-            "artinian",
-            "connected",
-            "t0",
-            "has-closed-point",
-            "has-cut-point",
-            "collectionwise-hausdorff",
-        )
+        for p in ("artinian", "connected", "t0", "has-closed-point")
     )
-    forbid = sum(1 << (th.var[p] - 1) for p in ("finite", "pseudonormal"))
+    forbid = 1 << (th.var["finite"] - 1)
     mask = sum(bits.values())
     seen = set()
     for key, (hyp, w) in decisions.items():
@@ -47,7 +39,11 @@ def applications(th, decisions):
         f.update(
             {"has-closed-point": True, "has-cut-point": True, "extremally-disconnected": False}
         )
-        yield f, hyp, f"cap({w})"
+        if closed:
+            yield f, hyp, f"cap({w})"
+        else:
+            f.update({"normal": False, "pseudonormal": False, "collectionwise-hausdorff": False})
+            yield f, hyp, f"spur({w})"
 
 
 def sources(th, caps, case):
@@ -57,6 +53,11 @@ def sources(th, caps, case):
             continue
         r = decode_profile(key, th.all_props)
         lo = BY_SIG[tuple(r[p] for p in chains.SIZE)]
+        if w.startswith("spur("):
+            # Only the closed points need be controlled since all isolated
+            # points will be retained. This is supplied by isolated_spurs.
+            yield key, hyp, r, w, lo, True
+            continue
         assert w.startswith("cap(") and w.endswith(")")
         orig = w[4:-1]
         match = ATTACH.fullmatch(orig)
@@ -65,14 +66,15 @@ def sources(th, caps, case):
 
 
 def finite(c, th, caps):
-    """Retain a closed point so the assertion of a cut follows upstairs."""
+    """Keep a closed point for cap, all nonclosed isolated points for spur."""
 
     for key, hyp, r, w, lo, control in sources(th, caps, None):
         k = SIZES[lo]
         if guard(k) != hyp:
             continue
-        for f, label in finite_apps(r, w, k, True, control):
-            if f["has-closed-point"]:
+        closed = w.startswith("cap(")
+        for f, label in finite_apps(r, w, k, closed, control):
+            if f["has-closed-point" if closed else "has-isolated-point"]:
                 yield key, k, f, label
 
 
@@ -113,23 +115,18 @@ def large(c, th, caps, case):
             if state in seen:
                 continue
             seen.add(state)
-            for a, d in product((1, 2, 3), (False, True)):
-                if not d and r["homeomorphism-fixed-point-property"]:
-                    continue
-                if a == 2 and k.c_cmp < 0:
-                    continue
-                f = {
-                    **large_facts(r, total, k),
-                    **endpoints(r, True, a == 1, 2, d),
-                    "locally-injectively-path-connected": a == 3 and k.c_cmp >= 0,
-                }
-                if k.countable or r["pseudonormal"] or not r["collectionwise-hausdorff"]:
-                    f["pseudonormal"] = r["pseudonormal"]
-                yield key, total, f, f"layers({w},{k.name},{a},1,{int(d)})"
+            closed = w.startswith("cap(")
+            for f, label in large_apps(r, w, total, k, closed):
+                if f["has-closed-point" if closed else "has-isolated-point"]:
+                    yield key, total, f, label
 
 
 def marked_caps(c, th, decisions):
-    pages = {**PAGES, "artinian-chains-below-all-closed-points": "ChainAttachment.all_closed_cuts"}
+    pages = {
+        **PAGES,
+        "artinian-chains-below-all-closed-points": "ChainAttachment.all_closed_cuts",
+        "artinian-isolated-cut-beside-closed-point": "ChainAttachment.isolated_spurs",
+    }
     for page, name in pages.items():
         t = c.theorems[page]
         if (
@@ -139,9 +136,11 @@ def marked_caps(c, th, decisions):
             or t.lean != "TopologyByExample." + name
         ):
             raise ValueError("unexpected theorem linkage", page)
-    caps = attachments.close(th, applications(th, decisions))
-    result = solve_quotients(c, th, finite(c, th, caps))
-    for key, choice in collect(c, th, caps, large).items():
-        if result.setdefault(key, choice)[0] != choice[0]:
-            raise ValueError("conflicting guards", key)
+    result = {}
+    for closed in (True, False):
+        caps = attachments.close(th, applications(th, decisions, closed))
+        for part in (solve_quotients(c, th, finite(c, th, caps)), collect(c, th, caps, large)):
+            for key, choice in part.items():
+                if result.setdefault(key, choice)[0] != choice[0]:
+                    raise ValueError("conflicting guards", key)
     return result

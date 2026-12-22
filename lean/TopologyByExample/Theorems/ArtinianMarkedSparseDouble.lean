@@ -65,7 +65,7 @@ all closed points and all isolated points except for the chosen deletion. -/
 theorem realize_double [RigidSpace X] (G F : Prop) (hg : G → HasGenericPoint X)
     (hf : F → HasFocalPoint X) (hn : ¬(G ∧ F)) :
     ∃ (Y : Type u) (_ : TopologicalSpace Y), Sparse X Y 2 ∧
-      (¬G → IsolatedCuts X → HasCutPoint X → HasCutPoint Y) ∧
+      (¬G → HasIsolatedCut X → HasCutPoint Y) ∧
       (HasIsolatedPoint Y ↔ ¬G) ∧
       (HasClosedPoint Y ↔ ¬F ∧ HasClosedPoint X) ∧
       (VanDouwenDSpace Y ↔ ¬F ∧ VanDouwenDSpace X) ∧

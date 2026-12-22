@@ -270,6 +270,27 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianMarkedCutControl` locate the cut points of attachments and
   describe which fibres retain them. `ArtinianMarkedCapLength` and
   `ArtinianMarkedCaps` add a finite chain below every closed point.
+  `ArtinianIsolatedSpurs` makes an isolated cut beside each closed
+  point. `ArtinianDoubledEnds` allows these cuts to survive doubling
+  all closed points. `ArtinianMarkedSingle`, `ArtinianMarkedSingleFork`
+  and `ArtinianMarkedSingleTerminal` give a single doubleton on a
+  rigid quotient. `ArtinianMarkedDistinguished`,
+  `ArtinianMarkedDistinguishedGeneric`, `ArtinianMarkedDistinguishedCuts`
+  and `ArtinianMarkedDistinguishedSum` locate the closed point to double.
+  `ArtinianMarkedFiniteGroup`, `ArtinianMarkedMixed` and
+  `ArtinianMarkedLift` treat finite groups on quotients and invariant
+  subsums in spaces with different types of fibre.
+  `ArtinianTipProduct`, `ArtinianTipMaps` and `ArtinianTipHomotopy`
+  replace each nonclosed point by a copy of a finite space.
+  `ArtinianTipMotion`, `ArtinianTipSections`, `ArtinianTipStems`,
+  `ArtinianTipOverlap`, `ArtinianTipSplit` and `ArtinianTipTests`
+  calculate the action. `ArtinianTipProperties`, `ArtinianTipCrowns`
+  and `ArtinianTipModels` apply this to the paired extensions.
+  `ArtinianFiniteUnitVaried` and `ArtinianFiniteUnitVariedFrames`
+  distinguish three fibre sizes. `ArtinianFiniteUnitAnchor` protects
+  a single closed point, and `ArtinianFiniteUnitPartitionContinuum`
+  gives the continuum threshold for homogeneity of partition spaces
+  with local injective paths and no isolated points.
   `ArtinianMarkedQuotients` separates summands using their Kolmogorov
   quotients. `ArtinianMarkedVertical` chooses singleton fibres by the
   action on a second factor. `ArtinianFiniteUnitPoleExceptional` doubles
@@ -339,6 +360,14 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianFiniteUnitMaskActions`, `ArtinianFiniteUnitMaskTests` and
   `ArtinianFiniteUnitMasks` check explicit orders with marked subsets
   and actions for finite spaces that need not be T₀.
+  `ArtinianFiniteUnitLargeMask` and `ArtinianFiniteUnitLargeMaskTests`
+  test infinite fibres on these orders. `ArtinianFiniteUnitVariedLayout`,
+  `ArtinianFiniteUnitVariedModels` and `ArtinianFiniteUnitVariedCertificates`
+  adapt moving marks to a choice of three sizes.
+  `ArtinianFiniteUnitAnchorSum`, `ArtinianFiniteUnitAnchorGeometry`
+  and `ArtinianFiniteUnitAnchorCertificates` prepare the distinguished
+  summand for disconnected spaces. `ArtinianTipSource` supplies the
+  equators for thickening the paired extensions.
   `ArtinianFiniteUnitPoleEuler`, `ArtinianFiniteUnitPoleAcyclic`,
   `ArtinianFiniteUnitPoleRigid`, `ArtinianFiniteUnitPoleSource` and
   `ArtinianFiniteUnitPoleData` prepare rigid equators and two poles with
