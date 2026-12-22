@@ -143,6 +143,13 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   for the indiscrete double and studies point stabilizers. `IndiscreteHomotopy`
   compares spaces with homeomorphic Kolmogorov quotients, and `IndiscretePowerBounds`
   treats cardinal bounds for products, sums and replacements of a point.
+  `ArtinianOrdinalFibresExceptions` and `ArtinianOrdinalFibresFinite` give
+  explicit size patterns. `ArtinianDimensionRational` and `ArtinianUnitEuler`
+  study rational acyclicity and the Euler characteristic. `ArtinianUnitFixed`
+  constructs finite retracts in the compact coherent T₀ case.
+  `Spaces/SingleBeat` gives an eight-point contractible space where one point
+  cannot be fixed during a contraction. `Slices/FiniteT0/ArtinianFiniteUnitExtensions`
+  refines the finite classification by cut points and actions of point stabilizers.
   `ArtinianContractions` and `ArtinianLongChains` give criteria for pointed contractions.
   `ArtinianFiniteUnit` proves the existence of homotopy units for contractible
   spaces with finitely many opens. `ArtinianFiniteUnitBeat` characterises pointed

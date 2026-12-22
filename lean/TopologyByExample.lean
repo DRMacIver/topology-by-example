@@ -654,6 +654,7 @@ public import TopologyByExample.Sanity
 public import TopologyByExample.Slices.Basic
 public import TopologyByExample.Slices.Dispersion
 public import TopologyByExample.Slices.FiniteT0.Acyclic84Homology
+public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitExtensions
 public import TopologyByExample.Slices.FiniteT0.Audit
 public import TopologyByExample.Slices.FiniteT0.BundlePart01
 public import TopologyByExample.Slices.FiniteT0.BundlePart02
@@ -1358,6 +1359,7 @@ public import TopologyByExample.Theorems.ArtinianCovers
 public import TopologyByExample.Theorems.ArtinianCoversBase
 public import TopologyByExample.Theorems.ArtinianDimension
 public import TopologyByExample.Theorems.ArtinianDimensionEuler
+public import TopologyByExample.Theorems.ArtinianDimensionRational
 public import TopologyByExample.Theorems.ArtinianExtensions
 public import TopologyByExample.Theorems.ArtinianFibres
 public import TopologyByExample.Theorems.ArtinianFiniteUnit
@@ -1371,6 +1373,8 @@ public import TopologyByExample.Theorems.ArtinianLongChains
 public import TopologyByExample.Theorems.ArtinianOrdinal
 public import TopologyByExample.Theorems.ArtinianOrdinalFibres
 public import TopologyByExample.Theorems.ArtinianOrdinalFibresActions
+public import TopologyByExample.Theorems.ArtinianOrdinalFibresExceptions
+public import TopologyByExample.Theorems.ArtinianOrdinalFibresFinite
 public import TopologyByExample.Theorems.ArtinianOrdinalFibresGroups
 public import TopologyByExample.Theorems.ArtinianOrdinalFibresModels
 public import TopologyByExample.Theorems.ArtinianOrdinalFibresPoints
@@ -1382,6 +1386,8 @@ public import TopologyByExample.Theorems.ArtinianSize
 public import TopologyByExample.Theorems.ArtinianSplits
 public import TopologyByExample.Theorems.ArtinianTorsion
 public import TopologyByExample.Theorems.ArtinianUnit
+public import TopologyByExample.Theorems.ArtinianUnitEuler
+public import TopologyByExample.Theorems.ArtinianUnitFixed
 public import TopologyByExample.Theorems.ContactWeight
 public import TopologyByExample.Theorems.CoreCompactWeight
 public import TopologyByExample.Theorems.CutStabilizers
@@ -2182,6 +2188,7 @@ public import TopologyByExample.Spaces.SigmaProductCantorCube
 public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SimpleTails
 public import TopologyByExample.Spaces.SineContinuumNetwork
+public import TopologyByExample.Spaces.SingleBeat
 public import TopologyByExample.Spaces.SingleChoice
 public import TopologyByExample.Spaces.SingleFan
 public import TopologyByExample.Spaces.SingleFusion
