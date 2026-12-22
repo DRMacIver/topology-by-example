@@ -484,6 +484,8 @@ public import TopologyByExample.Forcing.Laver.TailLocalization
 public import TopologyByExample.Forcing.Laver.TailRead
 public import TopologyByExample.Forcing.Laver.TailSuccess
 public import TopologyByExample.Forcing.Laver.TailValues
+public import TopologyByExample.Forcing.LaverAlternation.Iteration
+public import TopologyByExample.Forcing.LaverAlternation.Souslin
 public import TopologyByExample.Forcing.Layer001
 public import TopologyByExample.Forcing.Layer002
 public import TopologyByExample.Forcing.Layer003

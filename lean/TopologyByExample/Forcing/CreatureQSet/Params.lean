@@ -436,8 +436,10 @@ private theorem exists_big {ρ : ZFSet.{u}} (hρ : ρ ∈ M) {r : ℕ → ℕ �
     exact ⟨_, zfNat_mem_omega j, _, ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega n, hO⟩, rfl, _,
       zfNat_mem_omega n, _, hO, rfl, (key hO').mpr h⟩
 
-/-- Parameters are given by a notion of big sets of labels in the model, under CH. -/
-theorem exists_params_of (hCH : CHIn M) {r : ℕ → ℕ → ℕ → Prop} {N : ℕ → ℕ}
+/-- Parameters are given by a notion of big sets of labels in the model and a family of functions
+which avoids slaloms. -/
+theorem exists_params_of_family {x : ZFSet.{u}} (hx : IsFamily M Num.P x)
+    (hxa : Avoiding M Num.s x) {r : ℕ → ℕ → ℕ → Prop} {N : ℕ → ℕ}
     (sys : MeasuredQSet.System Num.P N Num.C r)
     (hfix : ∀ j, fixed (Num.P j) (r j) {d | d < N j} = ∅) (hpos : ∀ j, 0 < sys.fix j)
     (hle : ∀ j, ((j + 1) * ((∏ i ∈ Finset.range (j + 1), N i) * sys.fix j * (j + 1))) ^ (j + 2) ≤
@@ -446,10 +448,7 @@ theorem exists_params_of (hCH : CHIn M) {r : ℕ → ℕ → ℕ → Prop} {N : 
     (hβ : β ∈ M) (hβi : ∀ (j n : ℕ) (O : ZFSet.{u}),
       ZFSet.pair (zfNat j) (ZFSet.pair (zfNat n) O) ∈ β ↔
         O ⊆ zfNat (N j) ∧ sys.Big j n (nums O)) :
-    ∃ D : Params M, D.r = r ∧ D.N = N ∧ D.sys ≍ sys := by
-  obtain ⟨π, hπ⟩ := exists_width_of_primrec (V := M) Num.primrec_P
-  obtain ⟨σ, hσ⟩ := exists_width_of_primrec (V := M) Num.primrec_s
-  obtain ⟨x, hx, hxa⟩ := exists_avoiding hCH hσ hπ Num.mul_s_lt
+    ∃ D : Params M, D.r = r ∧ D.N = N ∧ D.sys ≍ sys ∧ D.x = x := by
   have hω : ZFSet.omega.{u} ∈ M := omega_mem
   have h1 := aleph1In_mem (M := M)
   have hxM := hx.mem
@@ -458,7 +457,7 @@ theorem exists_params_of (hCH : CHIn M) {r : ℕ → ℕ → ℕ → Prop} {N : 
     ∃ l ∈ aleph1In M, ∃ j ∈ ZFSet.omega.{u}, q = ZFSet.pair l j ∧ ∃ a ∈ ZFSet.omega.{u},
       ZFSet.pair l (ZFSet.pair j a) ∈ x ∧ (∃ n ∈ ZFSet.omega.{u}, ZFSet.pair j n ∈ ν ∧ d ∈ n) ∧
         ZFSet.pair j (ZFSet.pair d a) ∈ ρ) (by zfdef) (prod_mem h1 hω) hω, fun l j d ↦ ?_⟩,
-    rfl, rfl, HEq.rfl⟩
+    rfl, rfl, HEq.rfl, rfl⟩
   have key : (∃ a ∈ ZFSet.omega.{u}, ZFSet.pair l (ZFSet.pair (zfNat j) a) ∈ x ∧
       (∃ n ∈ ZFSet.omega.{u}, ZFSet.pair (zfNat j) n ∈ ν ∧ zfNat d ∈ n) ∧
         ZFSet.pair (zfNat j) (ZFSet.pair (zfNat d) a) ∈ ρ) ↔
@@ -474,6 +473,23 @@ theorem exists_params_of (hCH : CHIn M) {r : ℕ → ℕ → ℕ → Prop} {N : 
     have hl := (ZFSet.pair_mem_prod.mp (hx.sub hax)).1
     exact ⟨_, ZFSet.pair_mem_prod.mpr ⟨hl, zfNat_mem_omega j⟩, _, zfNat_mem_omega d, rfl, l, hl, _,
       zfNat_mem_omega j, rfl, a, ha, hax, h⟩
+
+/-- Parameters are given by a notion of big sets of labels in the model, under CH. -/
+theorem exists_params_of (hCH : CHIn M) {r : ℕ → ℕ → ℕ → Prop} {N : ℕ → ℕ}
+    (sys : MeasuredQSet.System Num.P N Num.C r)
+    (hfix : ∀ j, fixed (Num.P j) (r j) {d | d < N j} = ∅) (hpos : ∀ j, 0 < sys.fix j)
+    (hle : ∀ j, ((j + 1) * ((∏ i ∈ Finset.range (j + 1), N i) * sys.fix j * (j + 1))) ^ (j + 2) ≤
+      Num.s' j) {ν ρ β : ZFSet.{u}} (hν : Width M N ν) (hρ : ρ ∈ M)
+    (hr : ∀ j d a : ℕ, ZFSet.pair (zfNat j) (ZFSet.pair (zfNat d) (zfNat a)) ∈ ρ ↔ r j d a)
+    (hβ : β ∈ M) (hβi : ∀ (j n : ℕ) (O : ZFSet.{u}),
+      ZFSet.pair (zfNat j) (ZFSet.pair (zfNat n) O) ∈ β ↔
+        O ⊆ zfNat (N j) ∧ sys.Big j n (nums O)) :
+    ∃ D : Params M, D.r = r ∧ D.N = N ∧ D.sys ≍ sys := by
+  obtain ⟨π, hπ⟩ := exists_width_of_primrec (V := M) Num.primrec_P
+  obtain ⟨σ, hσ⟩ := exists_width_of_primrec (V := M) Num.primrec_s
+  obtain ⟨x, hx, hxa⟩ := exists_avoiding hCH hσ hπ Num.mul_s_lt
+  obtain ⟨D, h1, h2, h3, -⟩ := exists_params_of_family hx hxa sys hfix hpos hle hν hρ hr hβ hβi
+  exact ⟨D, h1, h2, h3⟩
 
 /-- **Existence of the parameters.** -/
 theorem exists_params (hCH : CHIn M) : Nonempty (Params M) := by
