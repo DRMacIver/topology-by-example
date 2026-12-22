@@ -221,6 +221,10 @@ pub struct LeanSite {
     /// module title -> its plain text (`Site.lean_doc_plain`)
     pub title_plain: HashMap<String, String>,
     pub modules: Vec<ModuleData>,
+    /// Optional pre-built shared `Highlighter` (reusing `Site._native_highlighter` instead of
+    /// cloning all ~150k declarations and recomputing `tails`).
+    #[serde(skip)]
+    pub shared_highlighter: Option<crate::pages::SharedHighlighter>,
 }
 
 fn opt_ref(s: &Option<String>) -> Value {
@@ -241,7 +245,7 @@ pub struct Ctx {
     mathlib_commit: Option<String>,
     module_pages: HashMap<String, String>,
     title_plain: HashMap<String, String>,
-    highlighter: Highlighter,
+    highlighter: Arc<Highlighter>,
     pub chars: CharTable,
     lint: TexLint,
     host: Arc<dyn Host>,
@@ -1394,11 +1398,16 @@ pub fn render_with_opts(
     compact_links: u8,
     max_threads: usize,
 ) -> Result<Vec<Written>, RenderError> {
-    let resolver = Resolver {
-        decls: site.decls.into_iter().collect(),
-        mathlib: site.mathlib_decls.into_iter().collect(),
+    let highlighter = match site.shared_highlighter {
+        Some((hl, _)) => hl,
+        None => {
+            let resolver = Resolver {
+                decls: site.decls.into_iter().collect(),
+                mathlib: site.mathlib_decls.into_iter().collect(),
+            };
+            Arc::new(Highlighter::new(site.word_kws, site.err_kws, site.ops, resolver))
+        }
     };
-    let highlighter = Highlighter::new(site.word_kws, site.err_kws, site.ops, resolver);
     let nav_cache = NavCache::from_items(site.nav_groups.iter().flat_map(|(_, items)| {
         items.iter().map(|x| {
             let children: Vec<&str> = x.children.iter().map(|(h, _)| h.as_str()).collect();

@@ -21,8 +21,10 @@ from topology_by_example.profile_dag import (
 
 import attachments
 import chains
+import crowns
 import ends
 import finite
+import generic
 import marked
 import marked_bounded
 import marked_branches
@@ -35,14 +37,17 @@ import marked_layers
 import marked_more
 import marked_motion
 import marked_open_cuts
+import marked_replace
 import marked_sparse
 import marked_sums
 import marked_support
+import marked_vertical
 import masks
 import mixed
 import moving
 import normal
 import paired
+import poles
 import products
 import sums
 
@@ -389,6 +394,8 @@ def main():
     record("two-stage chains", attachments.forks(c, th, initial_products))
     del initial_products
     record("paired intervals, rotating levels and arms", paired.extend(c, th, decisions))
+    record("paired isolated and closed points", crowns.crowns(c, th, decisions))
+    record("two arms over a generic point", generic.generic(c, th, decisions))
     record("changing and doubling components", sums.sums(c, th, decisions))
     record("mixed doubles", mixed.mixed(c, th, decisions))
     record("finite prefixes and changes to cuts", normal.normal(c, th, decisions))
@@ -406,6 +413,7 @@ def main():
             c, th, d, proofs=args.proofs)),
         ("moving marks on finite quotients", lambda c, th, d: moving.moving(
             c, th, d, proofs=args.proofs)),
+        ("moving and distinguished poles", lambda c, th, d: poles.poles(c, th, proofs=args.proofs)),
         ("moving marks on products", marked_motion.marked_motion),
         ("motions with prescribed support", marked_support.marked_support),
         ("moving marks on unbounded branches", marked_branches.marked_branches),
@@ -419,10 +427,16 @@ def main():
         ("marks on product attachments", marked_cuts.marked_cuts),
         ("cuts without closed points", marked_open_cuts.marked_open_cuts),
         ("chains at every closed point", marked_caps.marked_caps),
-        ("sums with finite invariant summands", marked_sums.marked_sums),
+        ("vertical actions and doubletons", marked_vertical.marked_vertical),
+        ("contractible summands with finite quotient", marked_replace.marked_replace),
+        ("invariant summands", marked_sums.marked_sums),
     ]:
         record(label, fn(c, th, decisions))
     verify_decisions(th, decisions)
+    finite_mask = 1 << (th.var["finite"] - 1)
+    realized = sum(bool(k & finite_mask) and g == "zfc" for k, (g, _) in decisions.items())
+    assert realized == th.count_zfc(ambient=["artinian", "finite"])[0]
+    print(f"{realized:,} finite profiles, all realised")
     totals = Counter(g for g, _ in decisions.values())
     print(f"{totals.pop('zfc'):,} distinct complete unconditional witnesses after compositions")
     print(f"{sum(totals.values()):,} exact conditional decisions", dict(totals))

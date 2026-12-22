@@ -708,7 +708,19 @@ public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitMotionProduct
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitMotionTests
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitPairs
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitPointed
+public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitPoleAcyclic
+public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitPoleBody
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitPoleCore
+public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitPoleData
+public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitPoleEuler
+public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitPoleFinish
+public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitPoleModels
+public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitPoleMotion
+public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitPoleOmissions
+public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitPolePair
+public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitPoleRigid
+public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitPoleSource
+public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitPoleSums
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitProducts
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitPunctures
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitRigidSeed
@@ -810,6 +822,7 @@ public import TopologyByExample.Theorems.CrownStrata
 public import TopologyByExample.Theorems.DenseStrataCovers
 public import TopologyByExample.Theorems.ExtremallyDisconnectedSeqCompactChain
 public import TopologyByExample.Theorems.ExtremallyDisconnectedSequential
+public import TopologyByExample.Theorems.DuplicateLocallyConnected
 public import TopologyByExample.Theorems.PairedPlaneCompact
 public import TopologyByExample.Spaces.OrdinalChainStar
 public import TopologyByExample.Spaces.CountableMetrizableWitnesses
@@ -1470,6 +1483,7 @@ public import TopologyByExample.Theorems.ArtinianActionsFibres
 public import TopologyByExample.Theorems.ArtinianAlgebra
 public import TopologyByExample.Theorems.ArtinianAlgebraFixed
 public import TopologyByExample.Theorems.ArtinianAlgebraRetraction
+public import TopologyByExample.Theorems.ArtinianArmRetract
 public import TopologyByExample.Theorems.ArtinianAttachment
 public import TopologyByExample.Theorems.ArtinianAttachmentActions
 public import TopologyByExample.Theorems.ArtinianAttachmentAgreement
@@ -1493,12 +1507,21 @@ public import TopologyByExample.Theorems.ArtinianBranchSeparation
 public import TopologyByExample.Theorems.ArtinianBranches
 public import TopologyByExample.Theorems.ArtinianChains
 public import TopologyByExample.Theorems.ArtinianClosedProduct
+public import TopologyByExample.Theorems.ArtinianCofinalFixed
 public import TopologyByExample.Theorems.ArtinianCompactControl
 public import TopologyByExample.Theorems.ArtinianConstructions
 public import TopologyByExample.Theorems.ArtinianContractions
 public import TopologyByExample.Theorems.ArtinianCountableFixed
 public import TopologyByExample.Theorems.ArtinianCovers
 public import TopologyByExample.Theorems.ArtinianCoversBase
+public import TopologyByExample.Theorems.ArtinianCrown
+public import TopologyByExample.Theorems.ArtinianCrownActions
+public import TopologyByExample.Theorems.ArtinianCrownCovers
+public import TopologyByExample.Theorems.ArtinianCrownIntervals
+public import TopologyByExample.Theorems.ArtinianCrownModels
+public import TopologyByExample.Theorems.ArtinianCrownPointed
+public import TopologyByExample.Theorems.ArtinianCrownPrefix
+public import TopologyByExample.Theorems.ArtinianCrownTests
 public import TopologyByExample.Theorems.ArtinianCyclicOrder
 public import TopologyByExample.Theorems.ArtinianDeformation
 public import TopologyByExample.Theorems.ArtinianDeformationUnit
@@ -1537,6 +1560,7 @@ public import TopologyByExample.Theorems.ArtinianFiniteUnitMotion
 public import TopologyByExample.Theorems.ArtinianFiniteUnitMovingCut
 public import TopologyByExample.Theorems.ArtinianFiniteUnitMovingMinima
 public import TopologyByExample.Theorems.ArtinianFiniteUnitPartition
+public import TopologyByExample.Theorems.ArtinianFiniteUnitPoleExceptional
 public import TopologyByExample.Theorems.ArtinianFiniteUnitSuspension
 public import TopologyByExample.Theorems.ArtinianFiniteness
 public import TopologyByExample.Theorems.ArtinianForkArms
@@ -1544,6 +1568,13 @@ public import TopologyByExample.Theorems.ArtinianForkCuts
 public import TopologyByExample.Theorems.ArtinianForkDisconnected
 public import TopologyByExample.Theorems.ArtinianForkProducts
 public import TopologyByExample.Theorems.ArtinianForkTests
+public import TopologyByExample.Theorems.ArtinianGenericActions
+public import TopologyByExample.Theorems.ArtinianGenericArms
+public import TopologyByExample.Theorems.ArtinianGenericCut
+public import TopologyByExample.Theorems.ArtinianGenericDimension
+public import TopologyByExample.Theorems.ArtinianGenericFixed
+public import TopologyByExample.Theorems.ArtinianGenericModels
+public import TopologyByExample.Theorems.ArtinianGenericRoot
 public import TopologyByExample.Theorems.ArtinianHSpace
 public import TopologyByExample.Theorems.ArtinianHomotopy
 public import TopologyByExample.Theorems.ArtinianHomotopyAgreement
@@ -1608,6 +1639,7 @@ public import TopologyByExample.Theorems.ArtinianMarkedMotionModels
 public import TopologyByExample.Theorems.ArtinianMarkedMotionProduct
 public import TopologyByExample.Theorems.ArtinianMarkedMotionTerminal
 public import TopologyByExample.Theorems.ArtinianMarkedPeriodic
+public import TopologyByExample.Theorems.ArtinianMarkedQuotients
 public import TopologyByExample.Theorems.ArtinianMarkedSparse
 public import TopologyByExample.Theorems.ArtinianMarkedSparseDouble
 public import TopologyByExample.Theorems.ArtinianMarkedSparseModels
@@ -1616,6 +1648,7 @@ public import TopologyByExample.Theorems.ArtinianMarkedSparseSize
 public import TopologyByExample.Theorems.ArtinianMarkedSums
 public import TopologyByExample.Theorems.ArtinianMarkedSupport
 public import TopologyByExample.Theorems.ArtinianMarkedSupportDouble
+public import TopologyByExample.Theorems.ArtinianMarkedVertical
 public import TopologyByExample.Theorems.ArtinianMinActions
 public import TopologyByExample.Theorems.ArtinianMinBranches
 public import TopologyByExample.Theorems.ArtinianMinChains
@@ -1694,6 +1727,8 @@ public import TopologyByExample.Theorems.CoreCompactFan
 public import TopologyByExample.Theorems.AlephOneCoherence
 public import TopologyByExample.Theorems.CoherentArcSplice
 public import TopologyByExample.Theorems.CompactRemainders
+public import TopologyByExample.Theorems.ProductCovering
+public import TopologyByExample.Theorems.ProductFactors
 public import TopologyByExample.Theorems.PseudonormalClosedPoints
 public import TopologyByExample.Theorems.PaintedLeaves
 public import TopologyByExample.Theorems.DoorSymmetry
@@ -1705,6 +1740,7 @@ public import TopologyByExample.Theorems.CountableBoxes
 public import TopologyByExample.Theorems.OrbitCcc
 public import TopologyByExample.Theorems.CozeroProducts
 public import TopologyByExample.Theorems.PytkeevSubsequences
+public import TopologyByExample.Theorems.SharpBouquetCovering
 public import TopologyByExample.Theorems.SheetStrata
 public import TopologyByExample.Theorems.SigmaCompactTotallySeparated
 public import TopologyByExample.Theorems.SpaceStrata
@@ -3394,6 +3430,7 @@ public import TopologyByExample.Theorems.DiagonalStrategies
 public import TopologyByExample.Theorems.SubparacompactPaths
 public import TopologyByExample.Theorems.TwoShrinkings
 public import TopologyByExample.Theorems.UniformUltrafilterDoubledExtra
+public import TopologyByExample.Theorems.UniformConeReflections
 public import TopologyByExample.Theorems.UnitCommutativity
 public import TopologyByExample.Theorems.WCompactCovers
 public import TopologyByExample.Theorems.WFiltered
@@ -4534,6 +4571,7 @@ public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.TwoDiscreteLayers
 public import TopologyByExample.Theorems.TwoLayerGroup
 public import TopologyByExample.Theorems.UltraHomotopy
+public import TopologyByExample.Theorems.UltraconnectedCovers
 public import TopologyByExample.Theorems.UltraconnectedDispersion
 public import TopologyByExample.Theorems.UltraconnectedFixedPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
@@ -4588,6 +4626,7 @@ public import TopologyByExample.Theorems.WeakSphere
 public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WedgeAndTailProperties
 public import TopologyByExample.Theorems.WedgeCategory
+public import TopologyByExample.Theorems.WedgeCovering
 public import TopologyByExample.Theorems.WedgeDimension
 public import TopologyByExample.Theorems.WedgeGames
 public import TopologyByExample.Theorems.WedgeGroups

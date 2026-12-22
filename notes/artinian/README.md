@@ -134,6 +134,26 @@ certifies the quotient map, finiteness, size at least four and failure
 of T₀. Only those conclusions enter the calculation of the remaining
 signs.
 
+The [two-pole calculation](poles.py) uses a finite quotient with
+prescribed algebraic properties. The connected templates are
+contractible (`unit`, with a choice of pointed contractions),
+weakly contractible but noncontractible (`weak`), rationally
+acyclic with torsion (`torsion`), aspherical with free fundamental
+group of rank $n+1$ (`circles n`), or nonaspherical with free
+fundamental group of rank $n$ (`higher n z t`). The last template
+uses an [equator with prescribed Euler characteristic and torsion](../../content/theorems/finite-prescribed-euler-and-torsion.md)
+to attain Euler characteristic $z$ and torsion-freeness sign $t$.
+
+The labels `connectedWord`, `apartWord` and `omittedWord` specify
+the [moving marks](../../content/theorems/moving-marked-indiscrete-fibres.md)
+on one or two templates. The labels `singleWord` and `extraWord`
+instead use a [distinguished closed point](../../content/theorems/double-distinguished-closed-point.md)
+with a doubleton fibre. The replay checks all 602 applications
+against the requested word and additional signs in `Output` or
+`Distinguished`. It leaves the fixed-point property of the quotient
+unspecified. In total, 8,175 of the original 30,857 finite assignments
+are excluded and each of the remaining 22,682 has a ZFC witness.
+
 ## Hereditarily connected spaces
 
 [The chain calculation](chains.py) gives an existence criterion for
@@ -342,6 +362,15 @@ It also holds on the terminal arms, unbounded arms and two-stage
 attachments described below. When choosing representatives, retain
 the information about the construction on which the control proof depends.
 
+In [`vertical(F,R)`](marked_vertical.py) the first factor is finite,
+rigid, T₀ and nontrivial. The second has a nonidentity homeomorphism
+whose fixed points are fixed by its full group. Take
+[singleton fibres](../../content/theorems/product-second-coordinate-marks.md)
+where the second coordinate moves and doubletons elsewhere.
+An isolated or closed second coordinate is fixed in these models.
+For a finite group the set of omissions is finite. In the nonperiodic
+case the marking still admits a nonperiodic homeomorphism.
+
 ## Products with longer initial chains
 
 The expression `product(X,end(K,G,L,H,T))` in the [calculation](ends.py)
@@ -510,6 +539,39 @@ connected space with no closed point to
 For `cap(W)` the [closed-point construction](../../content/theorems/artinian-chains-below-all-closed-points.md)
 also preserves complete normality.
 
+## Compact incoherent factors and generic points
+
+In [`crown(K,mode)`](crowns.py) use the
+[paired extension](../../content/theorems/artinian-paired-endpoints.md)
+with two isolated points, then lengthen the initial chains to
+$|F|+2$ for the finite first factor $F$. For `free` use
+[paired intervals](../../content/theorems/artinian-paired-endpoints-intervals.md)
+on a limit ordinal of size $K$. For the other choices use
+[a finite prefix](../../content/theorems/artinian-paired-endpoints-finite-prefix.md).
+For `unequal` and `equal` put two disjoint chains below the ordinal
+itself, of lengths one and two or both of length one respectively.
+For `pair,f` put two incomparable points below the paired intervals.
+For `levels,a,t,f` replace the interval model by the rotating variant
+with the indicated commutativity and torsion signs. In the last two
+cases insert a singleton between the prefix and the model if $f=1$.
+This supplies a fixed point without altering the group.
+
+The [generic-point construction](generic.py) uses
+`arms(product(F,Y),V,c)`. Put $U=F\times Y$ for a nonempty connected
+finite T₀ space $F$ without a generic point and an ultraconnected
+end $Y$ with a generic point. Require $F$ ultraconnected if $Y$ has
+a closed point. The second arm $V$ is rigid with a generic point.
+Use a singleton, a finite example failing collectionwise Hausdorffness
+with the fixed-point property, or a rigid end. The two arms are
+[invariant](../../content/theorems/sum-invariant-generic-point.md).
+Place a [finite chain below their sum](../../content/theorems/artinian-generic-arms.md),
+of length one for $c=1$ and two otherwise. For compact examples
+the fixed-point property follows from
+[the arm tests](../../content/theorems/artinian-generic-arms-fixed.md)
+when it holds on both arms. It fails when $V$ is the countable
+incoherent end with a fixed-point-free map, by
+[retraction](../../content/theorems/artinian-generic-arm-retract.md).
+
 ## Disconnected spaces
 
 The [sum calculation](sums.py) starts from a finite disconnected
@@ -573,6 +635,28 @@ rule out cancellation, `once-or-twice(X,Y)` uses
 [one or two copies](../../content/theorems/sum-avoid-euler-cancellation.md)
 of $Y$ to avoid it. We use this choice only after checking that both
 sums have the same other signs, including the group action.
+
+Two extensions allow $Y$ to be infinite. First take $X$ connected
+and uncountable with $Y$ countably infinite. Second, allow $Y$ to
+have any infinite size but only finitely many open sets when $X$
+is connected and has infinitely many open sets. Apply the
+[quotient test](../../content/theorems/sum-invariant-infinite-quotient-lines.md)
+in the second case. Here one may again use absence of closed points
+in $X$ and the D-space property of $Y$ instead of connectedness.
+Compute the cardinal signs by the sum laws on each compatible pair
+of input sizes, retaining both hypotheses.
+
+In [`substitute(F,R,M,B)`](marked_replace.py) take $F=S'$ as in the
+replacement construction above. Let $R$ be a collectionwise Hausdorff
+end with a generic point and an initial chain of length $|F|+2$.
+Use $W=F\times R$ if $M$ is `id`. Otherwise apply the indicated
+fibre construction $M$ to this product to obtain $W$. Take $B$
+contractible with only finitely many open sets. The
+[quotient of the sum](../../content/theorems/sum-kolmogorov-quotients.md)
+$W\sqcup B$ is $(F\times R)\sqcup QB$, where $Q$ denotes the
+Kolmogorov quotient. Thus the replacement theorem still supplies
+the algebraic signs of the original sum, including the Euler test.
+The infinite connected copies of $R$ distinguish the summands.
 
 ## Constructions and hypotheses
 
