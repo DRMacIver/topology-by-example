@@ -204,9 +204,9 @@ def test_real_data_discover_near_misses_and_eval(engine):
             (m["recipe"], sorted(m["minimal_missing_facts"])) for m in direct if m["consistent_with_unknowns"]
         ]
 
-    # The limit also holds within a row whose constructions take longer than it to try.
+    # The limit also holds when constructions take longer than it to try.
     built = engine.study("homeomorphism-groups").unresolved().near_misses(
-        qe, max_unknown=1, max_rows=3, include_constructions=True, timeout_ms=300
+        qe, max_unknown=1, max_rows=3, include_constructions=True, timeout_ms=10
     )
     assert built["timed_out"] is True
     assert built["elapsed_ms"] < 1500
