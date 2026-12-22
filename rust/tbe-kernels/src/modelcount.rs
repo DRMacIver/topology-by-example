@@ -6,8 +6,9 @@
 //! * arbitrary-precision unsigned integers (`BigUint`, base 2^64) so counts like 2^312 never
 //!   overflow;
 //! * unit propagation to fixed point;
-//! * pure-literal elimination on **non-projected** variables (iterated to fixed point), which is
-//!   exact for existential projection `∃y. F(x, y)` and collapses irrelevant implication sub-DAGs;
+//! * elimination of autarkies of **non-projected** variables (pure literals and their
+//!   generalisation to sets), which is exact for existential projection `∃y. F(x, y)` and
+//!   collapses irrelevant implication sub-DAGs;
 //! * connected-component decomposition with exact canonical component caching;
 //! * an embedded 2-watched-literal CDCL SAT solver (with O(n) all-false / all-true fast paths)
 //!   for components that contain no projected variables.
@@ -631,52 +632,95 @@ impl CounterState {
         self.propagate_from(mark, mark)
     }
 
-    /// Pure-literal elimination on non-projected variables within `scope_clauses` (iterated to
-    /// fixed point). All assignments are appended to `self.trail` and undone by the caller's
+    /// Remove clauses that non-projected variables can satisfy without any other choice.
+    ///
+    /// If giving one value to a whole set of non-projected variables satisfies every open clause
+    /// mentioning one of them (an *autarky*), then every projected assignment that extends to the
+    /// other clauses extends to these too, so the assignment preserves the projected count. Take
+    /// the largest such set for each value until none is left. A pure literal is the case of a
+    /// single variable. All assignments are appended to `self.trail` and undone by the caller's
     /// `undo_to(mark)`.
-    fn eliminate_pure_non_proj(&mut self, scope_clauses: &[u32]) {
+    fn eliminate_autarkies(&mut self, scope_clauses: &[u32]) {
+        // Which value last found nothing. Stop once the other one finds nothing either.
+        let mut settled = false;
+        let mut sign = 1;
         loop {
-            self.touched.clear();
-            for &cid in scope_clauses {
-                if self.sat_count[cid as usize] != 0 {
-                    continue;
-                }
-                let cs = self.c_start[cid as usize] as usize;
-                let ce = self.c_start[cid as usize + 1] as usize;
-                for j in cs..ce {
-                    let lit = self.lits[j];
-                    let v = lit_var(lit);
-                    if self.assign[v] == 0 && !self.is_proj[v] {
-                        let prev = self.seen[v];
-                        if prev == 0 {
-                            self.touched.push(v as u32);
-                        }
-                        self.seen[v] = prev | if lit_is_neg(lit) { 2 } else { 1 };
-                    }
-                }
+            let found = self.assign_autarky(scope_clauses, sign);
+            if !found && settled {
+                return;
             }
-            let prev_trail = self.trail.len();
-            for idx in 0..self.touched.len() {
-                let v = self.touched[idx] as usize;
-                let s = self.seen[v];
-                self.seen[v] = 0;
-                if s == 1 {
-                    let lit = (v as u32) << 1;
-                    self.assign[v] = 1;
-                    self.trail.push(lit);
-                } else if s == 2 {
-                    let lit = ((v as u32) << 1) | 1;
-                    self.assign[v] = -1;
-                    self.trail.push(lit);
-                }
-            }
-            if self.trail.len() == prev_trail {
-                break;
-            }
-            // Pure literals only satisfy active clauses; propagation cannot conflict.
-            let ok = self.propagate_from(prev_trail, prev_trail);
-            debug_assert!(ok);
+            settled = !found;
+            sign ^= 1;
         }
+    }
+
+    /// Give the largest possible set of non-projected variables the value true (`sign` 0) or
+    /// false (`sign` 1), as described above. Returns whether there was any.
+    fn assign_autarky(&mut self, scope_clauses: &[u32], sign: u32) -> bool {
+        // Start from all of them. `seen` marks the variables still in the set.
+        self.touched.clear();
+        for &cid in scope_clauses {
+            if self.sat_count[cid as usize] != 0 {
+                continue;
+            }
+            let (cs, ce) = self.clause_range(cid);
+            for j in cs..ce {
+                let v = lit_var(self.lits[j]);
+                if self.assign[v] == 0 && !self.is_proj[v] && self.seen[v] == 0 {
+                    self.seen[v] = 1;
+                    self.touched.push(v as u32);
+                }
+            }
+        }
+        // Drop the variables of each clause that the set mentions but does not satisfy. This can
+        // leave other clauses unsatisfied, namely those that a dropped variable satisfied.
+        self.bfs_queue.clear();
+        for &cid in scope_clauses {
+            self.drop_if_unsatisfied(cid, sign);
+            while let Some(v) = self.bfs_queue.pop() {
+                let lit = ((v << 1) | sign) as usize;
+                for i in self.occ_start[lit]..self.occ_start[lit + 1] {
+                    self.drop_if_unsatisfied(self.occ_cids[i as usize], sign);
+                }
+            }
+        }
+        let mark = self.trail.len();
+        for idx in 0..self.touched.len() {
+            let v = self.touched[idx] as usize;
+            if self.seen[v] != 0 {
+                self.seen[v] = 0;
+                self.assign[v] = if sign == 0 { 1 } else { -1 };
+                self.trail.push(((v as u32) << 1) | sign);
+            }
+        }
+        // The assignment satisfies every open clause it touches, so nothing else follows.
+        let end = self.trail.len();
+        let ok = self.propagate_from(mark, mark);
+        debug_assert!(ok && self.trail.len() == end);
+        end > mark
+    }
+
+    #[inline]
+    fn drop_if_unsatisfied(&mut self, cid: u32, sign: u32) {
+        if self.sat_count[cid as usize] != 0 {
+            return;
+        }
+        let (cs, ce) = self.clause_range(cid);
+        if self.lits[cs..ce].iter().any(|&l| (l & 1) == sign && self.seen[lit_var(l)] != 0) {
+            return;
+        }
+        for j in cs..ce {
+            let v = lit_var(self.lits[j]);
+            if self.seen[v] != 0 {
+                self.seen[v] = 0;
+                self.bfs_queue.push(v as u32);
+            }
+        }
+    }
+
+    #[inline(always)]
+    fn clause_range(&self, cid: u32) -> (usize, usize) {
+        (self.c_start[cid as usize] as usize, self.c_start[cid as usize + 1] as usize)
     }
 
     fn next_var_epoch(&mut self) -> u32 {
@@ -697,10 +741,10 @@ impl CounterState {
         self.cls_epoch
     }
 
-    /// Simplify (pure non-projected literals), decompose into connected components, and count.
+    /// Simplify (autarkies of non-projected variables), decompose into connected components, and count.
     fn simplify_and_count(&mut self, scope_vars: &[u32], scope_clauses: &[u32]) -> BigUint {
         if self.has_projection {
-            self.eliminate_pure_non_proj(scope_clauses);
+            self.eliminate_autarkies(scope_clauses);
         }
 
         let ve = self.next_var_epoch();
@@ -1385,17 +1429,19 @@ mod tests {
             seed ^= seed << 17;
             seed
         };
-        for _ in 0..200 {
+        for round in 0..2000 {
             let nvars = 4 + (next_u64() % 6) as usize; // 4..=9
             let nclauses = (next_u64() % 18) as usize;
+            // Mostly implications in half of the cases: they have autarkies of several variables.
+            let implications = round % 2 == 1;
             let mut clauses = Vec::new();
             for _ in 0..nclauses {
-                let len = 1 + (next_u64() % 3) as usize;
+                let len = if implications { 2 } else { 1 } + (next_u64() % 3) as usize;
                 let mut c = Vec::new();
                 for _ in 0..len {
                     let v = 1 + (next_u64() % nvars as u64) as i32;
-                    let lit = if next_u64() & 1 == 0 { v } else { -v };
-                    c.push(lit);
+                    let positive = if implications { c.is_empty() } else { next_u64() & 1 == 0 };
+                    c.push(if positive { v } else { -v });
                 }
                 clauses.push(c);
             }

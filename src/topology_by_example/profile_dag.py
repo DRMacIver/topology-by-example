@@ -129,6 +129,25 @@ def _ganak_count(nvars: int, clauses: Sequence[Clause], sampling_set: Sequence[i
     return int(cnt.count())
 
 
+def _strongest_contexts(base: Sequence[Clause], contexts: Sequence[Sequence[Clause]]) -> list[Sequence[Clause]]:
+    """Omit contexts whose clauses all follow from ``base`` and another context that is kept.
+
+    An assignment that extends to a model of the stronger context extends to one of the weaker.
+    """
+    kept = list(range(len(contexts)))
+    solvers = [Solver(name="g4", bootstrap_with=[*base, *clauses]) for clauses in contexts]
+    try:
+        for weak in sorted(kept, key=lambda i: len(contexts[i])):
+            negations = [[-lit for lit in cl] for cl in contexts[weak]]
+            if any(strong != weak and not any(solvers[strong].solve(assumptions=neg) for neg in negations)
+                   for strong in kept):
+                kept.remove(weak)
+    finally:
+        for solver in solvers:
+            solver.delete()
+    return [contexts[i] for i in kept]
+
+
 def split_cubes(nvars: int, clauses: Sequence[Clause], counted: Sequence[int],
                 max_open: int = SPLIT_COUNT_OPEN) -> list[list[int]]:
     """Cover the models by disjoint cubes, each with at most ``max_open`` counted variables open.
@@ -473,6 +492,8 @@ class TheoryCNF:
                                     if not solver.solve(assumptions=assumps):
                                         excluded.add(bits)
                 return len(rows) - len(excluded), "exact-enum"
+
+        active_ctxs = _strongest_contexts(base_clauses, active_ctxs)
 
         # A pure auxiliary can be set to satisfy all its occurrences. Recompute
         # purity in each context, including that context's clauses from the
