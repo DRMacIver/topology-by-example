@@ -186,6 +186,11 @@ theorem not_baireSpace : ¬ BaireSpace Space := by
   rw [iInter_tail] at hd
   exact not_nonempty_empty (hd.nonempty_iff.mpr ⟨x⟩)
 
+/-- The space has cardinality `2 ^ 𝔠`. -/
+theorem mk_space : #Space = 2 ^ continuum := by
+  rw [← mk_range_eq point point_injective]
+  exact cardinal_selected
+
 /-- TBE-OP-10547: some anticompact countably compact space is not a Baire space. -/
 theorem curated100Frontier10547 : FrontierMined.Curated100Frontier10547 :=
   ⟨Space, inferInstance, inferInstance, inferInstance, not_baireSpace⟩

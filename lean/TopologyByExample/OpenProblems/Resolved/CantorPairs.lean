@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.OpenProblems.FrontierMined.RankedTriples01
+public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.SeparationMore
 
 /-!
@@ -20,6 +21,8 @@ compact, `T₁` and semiregular, but it is not a Baire space.
   compactness of the set of pairs contained in a clopen set, and hence local compactness.
 * The set of pairs contained in a clopen set is regular open, because the Cantor set has no
   isolated points.
+* Every path is constant: the pairs that do not agree in the first `n` coordinates form a closed
+  totally disconnected set, and these sets cover the space.
 * The pairs whose members agree in the first `n` coordinates form a dense open set, and no pair
   belongs to all these sets.
 
@@ -231,6 +234,141 @@ theorem exists_weaklyLocallyCompact_semiregular_t1_not_baire :
     ∃ (X : Type) (_ : TopologicalSpace X),
       WeaklyLocallyCompactSpace X ∧ SemiregularSpace X ∧ T1Space X ∧ ¬ BaireSpace X :=
   ⟨Pairs, inferInstance, inferInstance, inferInstance, inferInstance, not_baireSpace⟩
+
+instance : SeqCompactSpace Pairs where
+  isSeqCompact_univ := by
+    intro s _
+    choose p q hpq he using fun n ↦ (s n).property
+    obtain ⟨x, φ, hφ, hx⟩ := SeqCompactSpace.tendsto_subseq p
+    obtain ⟨y, ψ, hψ, hy⟩ := SeqCompactSpace.tendsto_subseq (q ∘ φ)
+    obtain ⟨z, hxz, hyz⟩ : ∃ z, x ≠ z ∧ (y = x ∨ y = z) := by
+      by_cases h : y = x
+      · obtain ⟨z, -, hxz⟩ := exists_ne_mem isOpen_univ (mem_univ x)
+        exact ⟨z, hxz, Or.inl h⟩
+      · exact ⟨y, Ne.symm h, Or.inr rfl⟩
+    refine ⟨pair hxz, mem_univ _, φ ∘ ψ, hφ.comp hψ, tendsto_nhds.mpr fun W hW hs ↦ ?_⟩
+    obtain ⟨V, hV, hsV, h⟩ := isOpen_iff.mp hW _ hs
+    obtain ⟨hxV, hzV⟩ := (pair_mem_box hxz).mp hsV
+    have hyV : y ∈ V := by rcases hyz with rfl | rfl <;> assumption
+    filter_upwards [(hx.comp hψ.tendsto_atTop).eventually (hV.mem_nhds hxV),
+      hy.eventually (hV.mem_nhds hyV)] with n h₁ h₂
+    refine h ?_
+    change (s (φ (ψ n))).val ⊆ V
+    rw [he (φ (ψ n))]
+    exact pair_subset h₁ h₂
+
+/-- Each set of pairs that do not agree to a given length is totally disconnected. -/
+theorem isTotallyDisconnected_compl_close (n : ℕ) : IsTotallyDisconnected (close n)ᶜ := by
+  intro K hK hKc s hs t ht
+  by_contra hst
+  obtain ⟨V, hV, hsV, htV⟩ := t1Space_iff_exists_open.mp inferInstance hst
+  obtain ⟨U, hU, hsU, hUV⟩ := isOpen_iff.mp hV s hsV
+  obtain ⟨z, hzt, hzU⟩ := not_subset.mp fun h : t.val ⊆ U ↦ htV (hUV h)
+  have hzs : s.val ⊆ {z}ᶜ := fun w hw h ↦ hzU (mem_singleton_iff.mp h ▸ hsU hw)
+  have hfin : s.val.Finite := by
+    obtain ⟨_, x, y, -, rfl⟩ := s
+    exact toFinite _
+  obtain ⟨C, hC, hzC, hCs⟩ := exists_isClopen_mem_of_isOpen
+    (hfin.isClosed.isOpen_compl.inter (PiNat.isOpen_cylinder (fun _ : ℕ ↦ Bool) z n))
+    ⟨fun h ↦ hzs h rfl, PiNat.self_mem_cylinder z n⟩
+  have hO : IsOpen {r : Pairs | r ∉ close n → ∃ w ∈ r.val, w ∈ C} := by
+    refine isOpen_iff.mpr fun r hr ↦ ?_
+    by_cases hrn : r ∈ close n
+    · obtain ⟨O, hO, hrO, h⟩ := isOpen_iff.mp (isOpen_close n) r hrn
+      exact ⟨O, hO, hrO, fun w hw hwn ↦ (hwn (h hw)).elim⟩
+    · obtain ⟨c, hcr, hcC⟩ := hr hrn
+      obtain ⟨d, hd⟩ : ∃ d, r.val ⊆ C ∪ PiNat.cylinder d n := by
+        obtain ⟨x, y, -, hxy⟩ := r.property
+        rw [hxy] at hcr ⊢
+        rcases hcr with rfl | hcy
+        · exact ⟨y, pair_subset (Or.inl hcC) (Or.inr (PiNat.self_mem_cylinder y n))⟩
+        · rw [mem_singleton_iff] at hcy
+          subst hcy
+          exact ⟨x, pair_subset (Or.inr (PiNat.self_mem_cylinder x n)) (Or.inl hcC)⟩
+      refine ⟨_, hC.isOpen.union (PiNat.isOpen_cylinder (fun _ : ℕ ↦ Bool) d n), hd,
+        fun w hw hwn ↦ ?_⟩
+      by_contra! h
+      exact hwn ⟨d, fun v hv ↦ (hw hv).resolve_left (h v hv)⟩
+  obtain ⟨r, hrK, hr₁, hr₂⟩ := hKc (box Cᶜ) _ (isOpen_box hC.compl.isOpen) hO
+    (fun r hr ↦ by
+      by_cases h : ∃ w ∈ r.val, w ∈ C
+      · exact Or.inr fun _ ↦ h
+      · exact Or.inl fun w hw hwC ↦ h ⟨w, hw, hwC⟩)
+    ⟨s, hs, fun w hw hwC ↦ (hCs hwC).1 hw⟩ ⟨t, ht, fun _ ↦ ⟨z, hzt, hzC⟩⟩
+  obtain ⟨w, hwr, hwC⟩ := hr₂ (hK hrK)
+  exact hr₁ hwr hwC
+
+/-- Every path in the space of pairs is constant. -/
+instance : TotallyPathDisconnectedSpace Pairs := by
+  refine ⟨fun x y ⟨γ⟩ ↦ ?_⟩
+  suffices h : IsLocallyConstant γ by
+    simpa using h.apply_eq_of_preconnectedSpace 0 1
+  let G : Set unitInterval := {t | ∀ᶠ u in 𝓝 t, γ u = γ t}
+  have hfib (t : unitInterval) : IsClosed {u | γ u = γ t} :=
+    isClosed_singleton.preimage γ.continuous
+  have hG : IsOpen G := by
+    refine isOpen_iff_mem_nhds.mpr fun t ht ↦ ?_
+    filter_upwards [eventually_eventually_nhds.mpr ht, ht] with u hu hut
+    filter_upwards [hu] with v hv
+    rw [hv, hut]
+  suffices h : G = univ by
+    refine (IsLocallyConstant.iff_eventually_eq γ).mpr fun t ↦ ?_
+    exact (h ▸ mem_univ t : t ∈ G)
+  by_contra hne
+  have hPne : (Gᶜ).Nonempty := nonempty_compl.mpr hne
+  have : Nonempty ↥(Gᶜ) := hPne.to_subtype
+  have : CompactSpace ↥(Gᶜ) := isCompact_iff_compactSpace.mp hG.isClosed_compl.isCompact
+  obtain ⟨n, ⟨p, hp⟩, hpn⟩ := nonempty_interior_of_iUnion_of_closed
+    (f := fun n ↦ {t : ↥(Gᶜ) | γ t ∈ (close n)ᶜ})
+    (fun n ↦ (isOpen_close n).isClosed_compl.preimage (γ.continuous.comp continuous_subtypeVal))
+    (by
+      refine eq_univ_of_forall fun t ↦ ?_
+      by_contra h
+      have h' : γ t ∈ ⋂ n, close n := by simpa using h
+      rwa [iInter_close] at h')
+  obtain ⟨O, hO, hpO⟩ := mem_nhds_subtype _ _ _ |>.mp (mem_interior_iff_mem_nhds.mp hpn)
+  have : LocallyConnectedSpace unitInterval := locallyConnectedSpace_of_orderTopology
+  obtain ⟨J, ⟨hJn, hJc⟩, hJO⟩ :=
+    (locallyConnectedSpace_iff_connected_basis.mp inferInstance p).mem_iff.mp hO
+  have hJ' : OrdConnected J := hJc.ordConnected
+  -- A point off `Gᶜ` has the value of the nearest point of `Gᶜ` on the way to `p`.
+  have hval : ∀ t ∈ J, γ t ∈ (close n)ᶜ := by
+    intro t ht
+    by_cases htG : t ∈ G
+    · by_contra hbad
+      have hS : IsClopen {u : uIcc p t | γ u = γ t} := by
+        refine ⟨(hfib t).preimage continuous_subtypeVal, isOpen_iff_mem_nhds.mpr fun u hu ↦ ?_⟩
+        have huG : u.val ∈ G := by
+          by_contra huG
+          have h := @hpO ⟨u.val, huG⟩ (hJO (hJ'.uIcc_subset (mem_of_mem_nhds hJn) ht u.property))
+          exact hbad ((show γ u = γ t from hu) ▸ h)
+        filter_upwards [continuous_subtypeVal.continuousAt.preimage_mem_nhds huG] with v hv
+        exact (show γ v = γ u from hv).trans hu
+      have : PreconnectedSpace (uIcc p t) := isPreconnected_iff_preconnectedSpace.mp
+        isPreconnected_uIcc
+      have h := hS.eq_univ ⟨⟨t, right_mem_uIcc⟩, rfl⟩
+      have hpt : γ p = γ t :=
+        (h.symm ▸ mem_univ (⟨p, left_mem_uIcc⟩ : uIcc p t) :
+          (⟨p, left_mem_uIcc⟩ : uIcc p t) ∈ {u : uIcc p t | γ u = γ t})
+      exact hbad (hpt ▸ @hpO ⟨p, hp⟩ (show p ∈ O from mem_of_mem_nhds hO))
+    · exact @hpO ⟨t, htG⟩ (hJO ht)
+  refine hp ?_
+  change ∀ᶠ u in 𝓝 p, γ u = γ p
+  filter_upwards [hJn] with u hu
+  exact isTotallyDisconnected_compl_close n (γ '' J) (image_subset_iff.mpr hval)
+    (hJc.image γ γ.continuous.continuousOn) (mem_image_of_mem γ hu)
+    (mem_image_of_mem γ (mem_of_mem_nhds hJn))
+
+/-- A semiregular space that is compact, sequentially compact and locally compact, and in which
+every path is constant, need not be a Baire space. -/
+theorem exists_semiregular_totallyPathDisconnected_not_baire :
+    ∃ (X : Type) (_ : TopologicalSpace X), CompactSpace X ∧ CountablyCompactSpace X ∧
+      SeqCompactSpace X ∧ LocallyCompactSpace X ∧ WeaklyLocallyCompactSpace X ∧
+      LocallyRelativelyCompactSpace X ∧ SemiregularSpace X ∧ TotallyPathDisconnectedSpace X ∧
+      ¬ BaireSpace X :=
+  ⟨Pairs, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
+    ⟨fun _ ↦ ⟨univ, isOpen_univ, mem_univ _, isClosed_closure.isCompact⟩⟩, inferInstance,
+    inferInstance, not_baireSpace⟩
 
 /-- TBE-OP-11314: some locally compact semi-Hausdorff space is not a Baire space. -/
 theorem rankedTriple0251 : FrontierMined.RankedTriple0251 :=
