@@ -37,6 +37,7 @@ pub struct PropertyHead {
     pub mathjax: MathJaxData,
     pub filter_theorems_html: String,
     pub filter_col_html: String,
+    #[serde(default)]
     pub content_url: FxHashMap<String, Option<String>>,
     pub valid_tex: Vec<String>,
 }
@@ -96,7 +97,7 @@ pub struct PropertySite {
     pub filter_theorems_html: String,
     pub filter_col_html: String,
     pub theorem_items: Vec<String>,
-    pub content_url: FxHashMap<String, Option<String>>,
+    pub content_url: Arc<FxHashMap<String, Option<String>>>,
     pub valid_tex: FxHashSet<String>,
     pub cell_table: Arc<cells::Table>,
     pub cell_root: u8,

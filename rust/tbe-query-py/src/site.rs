@@ -597,6 +597,56 @@ fn prepacked_pages_to_py(
         .collect()
 }
 
+/// Shared immutable `content_url` map (`content-relative .md path -> output page URL or None`)
+/// passed across `TheoremPages`, `SpacePages`, `PropertyPages`, and `FamilyPages` without
+/// serializing or parsing the 4 MB mapping four times.
+#[pyclass(name = "ContentUrlMap", module = "topology_by_example._query", frozen)]
+pub struct PyContentUrlMap {
+    map: Arc<rustc_hash::FxHashMap<String, Option<String>>>,
+}
+
+#[pymethods]
+impl PyContentUrlMap {
+    #[new]
+    fn new(py: Python<'_>, mapping: &Bound<'_, PyDict>) -> PyResult<Self> {
+        let mut map: rustc_hash::FxHashMap<String, Option<String>> =
+            rustc_hash::FxHashMap::with_capacity_and_hasher(mapping.len(), Default::default());
+        let py_none = unsafe { pyo3::ffi::Py_None() };
+        let mut pos: pyo3::ffi::Py_ssize_t = 0;
+        let mut kptr: *mut pyo3::ffi::PyObject = std::ptr::null_mut();
+        let mut vptr: *mut pyo3::ffi::PyObject = std::ptr::null_mut();
+        unsafe {
+            while pyo3::ffi::PyDict_Next(mapping.as_ptr(), &mut pos, &mut kptr, &mut vptr) != 0 {
+                let mut klen: pyo3::ffi::Py_ssize_t = 0;
+                let ks = pyo3::ffi::PyUnicode_AsUTF8AndSize(kptr, &mut klen);
+                if ks.is_null() {
+                    return Err(PyErr::fetch(py));
+                }
+                let kstr = std::str::from_utf8_unchecked(std::slice::from_raw_parts(
+                    ks as *const u8,
+                    klen as usize,
+                ));
+                let val = if vptr == py_none {
+                    None
+                } else {
+                    let mut vlen: pyo3::ffi::Py_ssize_t = 0;
+                    let vs = pyo3::ffi::PyUnicode_AsUTF8AndSize(vptr, &mut vlen);
+                    if vs.is_null() {
+                        return Err(PyErr::fetch(py));
+                    }
+                    let vstr = std::str::from_utf8_unchecked(std::slice::from_raw_parts(
+                        vs as *const u8,
+                        vlen as usize,
+                    ));
+                    Some(vstr.to_owned())
+                };
+                map.insert(kstr.to_owned(), val);
+            }
+        }
+        Ok(Self { map: Arc::new(map) })
+    }
+}
+
 /// The Lean module pages' data (`LeanPages(data, modules, proofs, decls, heading)`): the
 /// builder's JSON of the small parts, and the large ones read from its objects (each module's
 /// declarations and items, with `proofs` the declarations' proofs, module by module; `decls`,
@@ -622,6 +672,8 @@ fn strings(x: &Bound<'_, PyAny>) -> PyResult<Vec<String>> {
 #[pymethods]
 impl PyLeanPages {
     #[new]
+    #[pyo3(signature = (data, modules, proofs, decls, heading, uses=None, markup_cls=None))]
+    #[allow(clippy::too_many_arguments)]
     fn new(
         py: Python<'_>,
         data: &str,
@@ -629,11 +681,76 @@ impl PyLeanPages {
         proofs: Option<&Bound<'_, PyList>>,
         decls: &Bound<'_, PyAny>,
         heading: &Bound<'_, PyAny>,
+        uses: Option<&Bound<'_, PyDict>>,
+        markup_cls: Option<&Bound<'_, PyAny>>,
     ) -> PyResult<Self> {
         use pyo3::intern;
         use tbe_kernels::leanparse::ParsedItem;
         let mut site: tbe_site::lean::LeanSite = serde_json::from_str(data)
             .map_err(|e| pyo3::exceptions::PyValueError::new_err(format!("Lean page data: {e}")))?;
+        if let Some(uses_dict) = uses {
+            let markup_ptr = markup_cls.map(|m| m.as_ptr());
+            let mut out_uses: Vec<((String, String), Vec<(tbe_site::lean::Text, String)>)> =
+                Vec::with_capacity(uses_dict.len());
+            let mut pos: pyo3::ffi::Py_ssize_t = 0;
+            let mut kptr: *mut pyo3::ffi::PyObject = std::ptr::null_mut();
+            let mut vptr: *mut pyo3::ffi::PyObject = std::ptr::null_mut();
+            unsafe {
+                while pyo3::ffi::PyDict_Next(uses_dict.as_ptr(), &mut pos, &mut kptr, &mut vptr) != 0 {
+                    if pyo3::ffi::PyTuple_Check(kptr) == 0 || pyo3::ffi::PyTuple_GET_SIZE(kptr) != 2 {
+                        return Err(pyo3::exceptions::PyValueError::new_err("decl_uses key must be a 2-tuple"));
+                    }
+                    let mut p_len: pyo3::ffi::Py_ssize_t = 0;
+                    let p_s = pyo3::ffi::PyUnicode_AsUTF8AndSize(pyo3::ffi::PyTuple_GET_ITEM(kptr, 0), &mut p_len);
+                    let mut a_len: pyo3::ffi::Py_ssize_t = 0;
+                    let a_s = pyo3::ffi::PyUnicode_AsUTF8AndSize(pyo3::ffi::PyTuple_GET_ITEM(kptr, 1), &mut a_len);
+                    if p_s.is_null() || a_s.is_null() {
+                        return Err(PyErr::fetch(py));
+                    }
+                    let page = std::str::from_utf8_unchecked(std::slice::from_raw_parts(p_s as *const u8, p_len as usize)).to_owned();
+                    let anchor = std::str::from_utf8_unchecked(std::slice::from_raw_parts(a_s as *const u8, a_len as usize)).to_owned();
+                    let list_bound = Bound::from_borrowed_ptr(py, vptr);
+                    let list_seq = list_bound.cast::<PyList>()?;
+                    let n_items = list_seq.len();
+                    let mut items = Vec::with_capacity(n_items);
+                    for i in 0..n_items {
+                        let pair_ptr = pyo3::ffi::PyList_GET_ITEM(list_seq.as_ptr(), i as pyo3::ffi::Py_ssize_t);
+                        if pyo3::ffi::PyTuple_Check(pair_ptr) == 0 || pyo3::ffi::PyTuple_GET_SIZE(pair_ptr) != 2 {
+                            return Err(pyo3::exceptions::PyValueError::new_err("decl_uses entry must be a 2-tuple"));
+                        }
+                        let lbl_ptr = pyo3::ffi::PyTuple_GET_ITEM(pair_ptr, 0);
+                        let href_ptr = pyo3::ffi::PyTuple_GET_ITEM(pair_ptr, 1);
+                        let mut l_len: pyo3::ffi::Py_ssize_t = 0;
+                        let l_s = pyo3::ffi::PyUnicode_AsUTF8AndSize(lbl_ptr, &mut l_len);
+                        let mut h_len: pyo3::ffi::Py_ssize_t = 0;
+                        let h_s = pyo3::ffi::PyUnicode_AsUTF8AndSize(href_ptr, &mut h_len);
+                        if l_s.is_null() || h_s.is_null() {
+                            return Err(PyErr::fetch(py));
+                        }
+                        let lbl_str = std::str::from_utf8_unchecked(std::slice::from_raw_parts(l_s as *const u8, l_len as usize)).to_owned();
+                        let href_str = std::str::from_utf8_unchecked(std::slice::from_raw_parts(h_s as *const u8, h_len as usize)).to_owned();
+                        let is_html = match markup_ptr {
+                            Some(mp) => {
+                                let rc = pyo3::ffi::PyObject_IsInstance(lbl_ptr, mp);
+                                if rc < 0 {
+                                    return Err(PyErr::fetch(py));
+                                }
+                                rc != 0
+                            }
+                            None => false,
+                        };
+                        let text = if is_html {
+                            tbe_site::lean::Text::Html(lbl_str)
+                        } else {
+                            tbe_site::lean::Text::Plain(lbl_str)
+                        };
+                        items.push((text, href_str));
+                    }
+                    out_uses.push(((page, anchor), items));
+                }
+            }
+            site.uses = out_uses;
+        }
         site.decls = if let Ok((lib_obj, pages)) =
             decls.extract::<(Py<crate::kernels::PyLeanLibrary>, Vec<String>)>()
         {
@@ -758,7 +875,7 @@ impl PyLeanPages {
             pyo3::exceptions::PyRuntimeError::new_err("the Lean pages were rendered already")
         })?;
         let table = std::sync::RwLock::new(tbe_kernels::leanhl::CharTable::default());
-        let chars: String = tbe_site::lean::non_ascii_chars(&site).into_iter().collect();
+        let chars: String = py.detach(|| tbe_site::lean::non_ascii_chars(&site).into_iter().collect());
         learn_chars(py, &table, [chars.as_str()])?;
         let chars = table.into_inner().unwrap();
         let host = Arc::new(PyHost {
@@ -1308,6 +1425,7 @@ pub struct PyTheoremPages {
 #[pymethods]
 impl PyTheoremPages {
     #[new]
+    #[pyo3(signature = (head, theorems, content_root, listed_ops, see_lean_hrefs, title_overrides, statement_overrides, consequences_by_id, impossible_by_id, cited_by_id, references_by_id, cell_table, example_table, content_url_map=None))]
     #[allow(clippy::too_many_arguments)]
     fn new(
         py: Python<'_>,
@@ -1324,6 +1442,7 @@ impl PyTheoremPages {
         references_by_id: &Bound<'_, PyDict>,
         cell_table: Option<PyRef<'_, crate::site_cells::PyCellTable>>,
         example_table: Option<PyRef<'_, crate::site_cells::PyExampleTable>>,
+        content_url_map: Option<PyRef<'_, PyContentUrlMap>>,
     ) -> PyResult<Self> {
         use pyo3::exceptions::PyValueError;
         use pyo3::intern;
@@ -1393,7 +1512,10 @@ impl PyTheoremPages {
 
         let root_prefix = format!("{}/", content_root.trim_end_matches('/'));
         let mut records: Vec<ThmRecord> = Vec::with_capacity(theorems.len().unwrap_or(0));
-        let content_url = parsed_head.content_url;
+        let content_url = match content_url_map {
+            Some(m) => m.map.clone(),
+            None => Arc::new(parsed_head.content_url),
+        };
 
         let id_attr = intern!(py, "id");
         let kind_attr = intern!(py, "kind");
@@ -1758,6 +1880,7 @@ pub struct PySpacePages {
 #[pymethods]
 impl PySpacePages {
     #[new]
+    #[pyo3(signature = (head, spaces, space_meta, cardinal_rows, value_lean_hrefs, content_root, cell_table, example_table, content_url_map=None))]
     #[allow(clippy::too_many_arguments)]
     fn new(
         py: Python<'_>,
@@ -1769,6 +1892,7 @@ impl PySpacePages {
         content_root: &str,
         cell_table: PyRef<'_, crate::site_cells::PyCellTable>,
         example_table: Option<PyRef<'_, crate::site_cells::PyExampleTable>>,
+        content_url_map: Option<PyRef<'_, PyContentUrlMap>>,
     ) -> PyResult<Self> {
         use pyo3::exceptions::PyValueError;
         use pyo3::intern;
@@ -1817,7 +1941,10 @@ impl PySpacePages {
             }
         };
 
-        let content_url = parsed_head.content_url;
+        let content_url = match content_url_map {
+            Some(m) => m.map.clone(),
+            None => Arc::new(parsed_head.content_url),
+        };
         let count = space_meta.len();
         let mut records: Vec<SpaceRecord> = Vec::with_capacity(count);
         let mut warm_specs: Vec<(u32, Vec<u32>)> = Vec::with_capacity(count);
@@ -2209,6 +2336,7 @@ pub struct PyPropertyPages {
 #[pymethods]
 impl PyPropertyPages {
     #[new]
+    #[pyo3(signature = (head, props, prop_meta, theorem_items, content_root, cell_table, content_url_map=None))]
     #[allow(clippy::too_many_arguments)]
     fn new(
         py: Python<'_>,
@@ -2218,6 +2346,7 @@ impl PyPropertyPages {
         theorem_items: Vec<String>,
         content_root: &str,
         cell_table: PyRef<'_, crate::site_cells::PyCellTable>,
+        content_url_map: Option<PyRef<'_, PyContentUrlMap>>,
     ) -> PyResult<Self> {
         use pyo3::exceptions::PyValueError;
         use pyo3::intern;
@@ -2389,7 +2518,10 @@ impl PyPropertyPages {
             filter_theorems_html: parsed_head.filter_theorems_html,
             filter_col_html: parsed_head.filter_col_html,
             theorem_items,
-            content_url: parsed_head.content_url,
+            content_url: match content_url_map {
+                Some(m) => m.map.clone(),
+                None => Arc::new(parsed_head.content_url),
+            },
             valid_tex,
             cell_table: ct_arc,
             cell_root: ct_root,
@@ -2450,6 +2582,7 @@ pub struct PyFamilyPages {
 #[pymethods]
 impl PyFamilyPages {
     #[new]
+    #[pyo3(signature = (head, families, family_meta, cardinal_rows, content_root, cell_table, example_table, content_url_map=None))]
     #[allow(clippy::too_many_arguments)]
     fn new(
         py: Python<'_>,
@@ -2460,6 +2593,7 @@ impl PyFamilyPages {
         content_root: &str,
         cell_table: PyRef<'_, crate::site_cells::PyCellTable>,
         example_table: Option<PyRef<'_, crate::site_cells::PyExampleTable>>,
+        content_url_map: Option<PyRef<'_, PyContentUrlMap>>,
     ) -> PyResult<Self> {
         use pyo3::exceptions::PyValueError;
         use pyo3::intern;
@@ -2925,7 +3059,10 @@ impl PyFamilyPages {
             default_cardinal_tail: parsed_head.default_cardinal_tail,
             cardinal_rows,
             axioms: parsed_head.axioms,
-            content_url: parsed_head.content_url,
+            content_url: match content_url_map {
+                Some(m) => m.map.clone(),
+                None => Arc::new(parsed_head.content_url),
+            },
             valid_tex,
             cell_table: ct_arc,
             cell_root: ct_root,

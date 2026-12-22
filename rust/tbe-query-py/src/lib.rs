@@ -459,6 +459,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kbdata::json_dumps, m)?)?;
     m.add_function(wrap_pyfunction!(kbdata::json_sha256, m)?)?;
     m.add_function(wrap_pyfunction!(kbdata::json_dumps_fingerprinted, m)?)?;
+    m.add_class::<site::PyContentUrlMap>()?;
     m.add_class::<site::PyLeanPages>()?;
     m.add_class::<site::PyCataloguePages>()?;
     m.add_class::<site::PyTheoremPages>()?;
