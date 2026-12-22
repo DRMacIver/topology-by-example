@@ -652,6 +652,7 @@ public import TopologyByExample.Slices.Sparse
 public import TopologyByExample.Slices.SparseBounds
 public import TopologyByExample.Slices.SparseDecision
 public import TopologyByExample.Spaces.CofiniteDescendingCircles
+public import TopologyByExample.Spaces.OrdinalChainStar
 public import TopologyByExample.Spaces.ParticularFour
 public import TopologyByExample.Spaces.CocompactOrdinal
 public import TopologyByExample.Spaces.CornerCube
