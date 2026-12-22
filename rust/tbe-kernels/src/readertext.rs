@@ -844,11 +844,19 @@ pub fn findings(html: &str, names: &FxHashSet<String>) -> Option<Findings> {
 /// [`findings`] of each file, read in parallel (fork-safe scoped threads with dynamic
 /// work-stealing so large space pages balance evenly with small theorem pages).
 pub fn findings_of_files(paths: &[String], names: &FxHashSet<String>) -> Result<Vec<Option<Findings>>, String> {
+    findings_of_files_with_threads(paths, names, 0)
+}
+
+pub fn findings_of_files_with_threads(
+    paths: &[String],
+    names: &FxHashSet<String>,
+    max_threads: usize,
+) -> Result<Vec<Option<Findings>>, String> {
     let all_triggered = names.iter().all(|n| has_ident_trigger(n));
     let naf = NonAsciiFilter::from_names(names);
     let min_len = names.iter().map(String::len).min().unwrap_or(1).max(1);
     let finders = Finders::new();
-    let nthreads = crate::par::thread_count(paths.len(), 0, 16);
+    let nthreads = crate::par::thread_count(paths.len(), max_threads, 16);
     if nthreads <= 1 {
         let mut buf = String::new();
         let mut html_buf = Vec::new();
@@ -1417,8 +1425,15 @@ fn read_and_inspect_references(
 pub fn references_of_files(
     jobs: &[(String, Vec<String>)],
 ) -> Result<Vec<(Option<Vec<String>>, Vec<Option<usize>>)>, String> {
+    references_of_files_with_threads(jobs, 0)
+}
+
+pub fn references_of_files_with_threads(
+    jobs: &[(String, Vec<String>)],
+    max_threads: usize,
+) -> Result<Vec<(Option<Vec<String>>, Vec<Option<usize>>)>, String> {
     let rf = RefFinders::new();
-    let nthreads = crate::par::thread_count(jobs.len(), 0, 16);
+    let nthreads = crate::par::thread_count(jobs.len(), max_threads, 16);
     if nthreads <= 1 {
         let mut html_buf = Vec::new();
         let mut out = Vec::with_capacity(jobs.len());
@@ -1474,25 +1489,72 @@ pub fn references_of_files(
 pub fn check_pages_contain_terms(
     items: &[(String, Vec<String>)],
 ) -> Result<Vec<(usize, Vec<String>)>, String> {
-    let per_item: Vec<Option<Vec<String>>> = crate::par::try_map_indexed(
-        items,
-        0,
-        32,
-        |(path, terms)| -> Result<Option<Vec<String>>, String> {
-        let raw = std::fs::read(path).map_err(|e| format!("{path}: {e}"))?;
+    check_pages_contain_terms_with_threads(items, 0)
+}
+
+pub fn check_pages_contain_terms_with_threads(
+    items: &[(String, Vec<String>)],
+    max_threads: usize,
+) -> Result<Vec<(usize, Vec<String>)>, String> {
+    let nthreads = crate::par::thread_count(items.len(), max_threads, 32);
+    let check_one = |(path, terms): &(String, Vec<String>), raw: &mut Vec<u8>| -> Result<Option<Vec<String>>, String> {
+        raw.clear();
+        let mut f = std::fs::File::open(path).map_err(|e| format!("{path}: {e}"))?;
+        std::io::Read::read_to_end(&mut f, raw).map_err(|e| format!("{path}: {e}"))?;
         let mut missing = Vec::new();
         for term in terms {
-            if memchr::memmem::find(&raw, term.as_bytes()).is_none() {
+            if memchr::memmem::find(raw, term.as_bytes()).is_none() {
                 missing.push(term.clone());
             }
         }
         Ok(if missing.is_empty() { None } else { Some(missing) })
-    })?;
-    Ok(per_item
-        .into_iter()
-        .enumerate()
-        .filter_map(|(i, m)| m.map(|miss| (i, miss)))
-        .collect())
+    };
+    if nthreads <= 1 {
+        let mut raw = Vec::new();
+        let mut out = Vec::new();
+        for (idx, item) in items.iter().enumerate() {
+            if let Some(miss) = check_one(item, &mut raw)? {
+                out.push((idx, miss));
+            }
+        }
+        return Ok(out);
+    }
+    let next = std::sync::atomic::AtomicUsize::new(0);
+    let batch = 8usize;
+    let parts: Vec<Result<Vec<(usize, Vec<String>)>, String>> = std::thread::scope(|scope| {
+        let next_ref = &next;
+        let handles: Vec<_> = (0..nthreads)
+            .map(|_| {
+                scope.spawn(move || {
+                    let mut raw = Vec::new();
+                    let mut local = Vec::new();
+                    loop {
+                        let start = next_ref.fetch_add(batch, std::sync::atomic::Ordering::Relaxed);
+                        if start >= items.len() {
+                            break;
+                        }
+                        let end = (start + batch).min(items.len());
+                        for (off, item) in items[start..end].iter().enumerate() {
+                            if let Some(miss) = check_one(item, &mut raw)? {
+                                local.push((start + off, miss));
+                            }
+                        }
+                    }
+                    Ok(local)
+                })
+            })
+            .collect();
+        handles
+            .into_iter()
+            .map(|h| h.join().expect("check_pages_contain_terms worker panicked"))
+            .collect()
+    });
+    let mut out = Vec::new();
+    for part in parts {
+        out.extend(part?);
+    }
+    out.sort_unstable_by_key(|(i, _)| *i);
+    Ok(out)
 }
 
 #[cfg(test)]
