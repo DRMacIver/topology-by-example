@@ -15,19 +15,23 @@ A snapshot is measured in a checkout of its own commit, by that commit's own
 dropped, and the result should equal the original record. The first 24 snapshots predate that
 function. As in the original reconstruction, they use the code of ``RECONSTRUCTION``, its fixed
 roster of properties, and the Lean-verified pi-Base implications; the script for that
-reconstruction was not kept, and controls come within 0.12 bits of it on the upper bound rather
-than matching it exactly.
+reconstruction was not kept, and controls match it exactly at the last of them and are
+within 0.12 bits on the upper bound at the others tried.
 
 Each measurement takes several minutes and is independent of the others: run them in parallel, for
 example with ``plan | xargs -P 3 -I{} ... measure {} --work DIR``. Finished ones are skipped.
+Exact counts are shared between runs: a count is reused when a SAT solver proves that the two
+formulas are equivalent, so taking neighbouring snapshots in order saves most of the work.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import inspect
 import json
 import os
+import pickle
 import shutil
 import subprocess
 import sys
@@ -41,7 +45,7 @@ HISTORY = ROOT / "data/bounds-history"
 ORIGINAL = HISTORY / "original-snapshots.yaml"
 RECONSTRUCTION = "4ecafee92"
 RECONSTRUCTED = 24
-CHECKOUT = ("content", "src", "data", "tools", "rust", "notes/open-problems-survey")
+CHECKOUT = ("content", "src", "data", "tools", "rust", "notes", "lean")
 
 
 def _load(path: Path) -> dict:
@@ -90,7 +94,7 @@ def measure(sid: str, work: Path, control: bool) -> None:
             subprocess.run(["tar", "x", "-C", str(content.parent)], input=tar, check=True)
             shutil.rmtree(content / "properties")
             shutil.copytree(tree / "content/properties", content / "properties")
-    job = {"record": snaps[index], "previous": snaps[index - 1] if index else None, "early": early,
+    job = {"record": snaps[index], "previous": snaps[index - 1] if index else None, "early": early, "counts": str(work / "counts"),
            "content": str(content), "dropped": [] if control else dropped_properties(), "out": str(out)}
     env = {k: v for k, v in os.environ.items() if k != "VIRTUAL_ENV"}
     env["CARGO_TARGET_DIR"] = str(work / "target")
@@ -120,6 +124,7 @@ def worker() -> None:
         patch("c.properties.items() if p.main", "c.properties.items() if p.main and pid not in DROPPED")
         patch("None, extra_clauses=all_blocks", "all_props_list, extra_clauses=all_blocks")
     scoring.DROPPED = dropped
+    _share_counts(Path(job["counts"]))
     exec(source, scoring.__dict__)
     if job["early"]:
         extract = scoring.extract_theory_cnf
@@ -137,6 +142,39 @@ def worker() -> None:
     partial = out.with_suffix(".tmp")
     partial.write_text(json.dumps({"id": rec["id"], "main": snap["main"], "all": snap["all"]}, indent=1))
     partial.rename(out)
+
+
+def _share_counts(cache: Path) -> None:
+    from pysat.solvers import Solver
+    from topology_by_example import profile_dag
+
+    cache.mkdir(exist_ok=True)
+    real, seen = profile_dag.exact_model_count, {}
+
+    def entails(formula, clauses) -> bool:
+        with Solver(name="cadical153", bootstrap_with=[list(c) for c in formula]) as solver:
+            return all(not solver.solve(assumptions=[-x for x in c]) for c in clauses)
+
+    def count(nvars, clauses, sampling_set=None, *, prefer_pyganak=True):
+        formula = frozenset(tuple(sorted(set(c), key=abs)) for c in clauses)
+        if len(formula) < 500:
+            return real(nvars, clauses, sampling_set, prefer_pyganak=prefer_pyganak)
+        projection = None if sampling_set is None else tuple(sorted(set(sampling_set)))
+        kind = hashlib.sha256(repr((nvars, projection)).encode()).hexdigest()[:20]
+        for path in sorted(cache.glob(f"{kind}-*.pickle")):
+            if path not in seen:
+                seen[path] = pickle.loads(path.read_bytes())
+            old, result = seen[path]
+            if entails(formula, old - formula) and entails(old, formula - old):
+                return result
+        result = real(nvars, clauses, sampling_set, prefer_pyganak=prefer_pyganak)
+        name = hashlib.sha256(repr(sorted(formula)).encode()).hexdigest()[:20]
+        partial = cache / f"{name}.{os.getpid()}"
+        partial.write_bytes(pickle.dumps((formula, result)))
+        partial.rename(cache / f"{kind}-{name}.pickle")
+        return result
+
+    profile_dag.exact_model_count = count
 
 
 def _with_pi_base(theory, c):
