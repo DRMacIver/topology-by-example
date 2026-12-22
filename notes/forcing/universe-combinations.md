@@ -6,7 +6,7 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 66 of the 101 occur, and Lean proves this for 65 of them.** The other one is CH with
+**At least 68 of the 101 occur, and Lean proves this for 67 of them.** The other one is CH with
 Souslin's hypothesis, due to Jensen.
 What is left mostly involves Souslin's hypothesis
 without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
@@ -62,7 +62,7 @@ An entry names a model. A dash marks an assignment not settled here.
 | 10 | 1 | 1 | > | 1 | 1 | | 13a | Miller/$R$ | 13 | Miller/$R$ | – | – |
 | 11 | 1 | 1 | 1 | 1 | > | no partition | – | – | wide trees | – | coding, wide trees | – |
 | 11P | 1 | 1 | 1 | 1 | > | partition | 9a | – | 9 | – | – | – |
-| 12 | 1 | 1 | 1 | 1 | 1 | no partition | all partitions | – | partition posets | – | coding | – |
+| 12 | 1 | 1 | 1 | 1 | 1 | no partition | all partitions | all partitions/$R$ | partition posets | all partitions/$R$ | coding | – |
 | 12P | 1 | 1 | 1 | 1 | 1 | partition | B1, short | – | B, short | – | – | – |
 
 Here r/MA means many random reals over a model of Martin's axiom, r/rMA the same over a model of the
@@ -570,8 +570,8 @@ Souslin tree. This is [proved in Lean](../../lean/TopologyByExample/Forcing/Powe
 
 ## What remains
 
-Of the 35 assignments not identified, 23 have Souslin's hypothesis and 12 a Souslin tree. By row, 8 are power,
-7 plain and 20 $Q$. Cell 2 is the only one with no model at all.
+Of the 33 assignments not identified, 21 have Souslin's hypothesis and 12 a Souslin tree. By row, 7 are power,
+6 plain and 20 $Q$. Cell 2 is the only one with no model at all.
 
 I found no new implication, so 101 may still be too large. The open places fall into groups.
 
@@ -583,10 +583,10 @@ I found no new implication, so 101 may still be too large. The open places fall 
 5. **Can Borel's conjecture fail with $\operatorname{cov}(\mathcal M)=\aleph_1$ and large $\mathfrak b$ and $\mathfrak s$?** This is cell 2. Random reals over a
    model of Martin's axiom make $\mathfrak s=\aleph_1$, iterations with finite supports add Cohen reals, and the Mathias model satisfies Borel's conjecture.
 6. **Can $[0,1]$ fail to split into $\aleph_1$ closed sets when $\mathfrak d=\aleph_1$ and $2^{\aleph_1}>\mathfrak c$?** These are the power places of cells 11 and 12.
-   There are $2^{\aleph_1}$ partitions to destroy in an iteration of length $\omega_2$. For cell 12 with a Souslin tree the answer is yes: one poset
+   There are $2^{\aleph_1}$ partitions to destroy in an iteration of length $\omega_2$. For cell 12 the answer is yes: one poset
    deals with all partitions at once. Its conditions are pairs $(T,F)$ of a tree and a set of closed sets which the new point must avoid, so
-   no list of the partitions is needed. This is [proved in Lean](../../lean/TopologyByExample/Forcing/PartitionPromise/Model.lean). Cell 11, and
-   both cells with Souslin's hypothesis, remain.
+   no list of the partitions is needed. This is [proved in Lean](../../lean/TopologyByExample/Forcing/PartitionPromise/Model.lean)
+   with a Souslin tree and, alternating with $R$, [without one](../../lean/TopologyByExample/Forcing/PartitionPromise/SouslinFree.lean). Cell 11 remains.
 
 ## How far each source was checked
 

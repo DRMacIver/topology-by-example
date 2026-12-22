@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Realised
+import TopologyByExample.Forcing.PartitionPromise.SouslinFree
 import TopologyByExample.Forcing.ProperModels.LaverPropertyModels
 import TopologyByExample.Forcing.ProperModels.MathiasCohenModel
 import TopologyByExample.Forcing.ProperModels.SplittingModels
@@ -16,8 +17,9 @@ import TopologyByExample.Forcing.ProperModels.SplittingModels
 
 Countable support iterations which alternate a poset destroying all Souslin trees with a poset
 adding reals give profiles with no Souslin trees and no uncountable `Q`-sets. The second poset is
-Mathias, Cohen, Miller, Laver or Hechler forcing, or the forcing with big families of finite sets or
-with narrow sets. Each profile occurs with `2^ℵ₁ > 𝔠` and with `2^ℵ₁ = 𝔠`.
+Mathias, Cohen, Miller, Laver or Hechler forcing, or the forcing with big families of finite sets,
+with narrow sets, or with perfect trees and promises to avoid closed sets. Each profile occurs with
+`2^ℵ₁ > 𝔠` and with `2^ℵ₁ = 𝔠`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -87,5 +89,17 @@ theorem realised_hechler_noTree_power :
 theorem realised_narrow_noTree_power :
     (withoutTree true true false true true true false false).Realised.{u} :=
   realised_noSouslin_narrowSets true
+
+/-- All five cardinals are `ℵ₁`, there is no partition of `[0, 1]` into `ℵ₁` closed sets, and there
+are no Souslin trees, with `2^ℵ₁ > 𝔠`. -/
+theorem realised_noPartition_noTree_power :
+    (withoutTree true true false false false false false false).Realised.{u} :=
+  realised_noSouslin_noPartition true
+
+/-- All five cardinals are `ℵ₁`, there is no partition of `[0, 1]` into `ℵ₁` closed sets, and there
+are no Souslin trees, with `2^ℵ₁ = 𝔠`. -/
+theorem realised_noPartition_noTree :
+    (withoutTree false true false false false false false false).Realised.{u} :=
+  realised_noSouslin_noPartition false
 
 end TopologyByExample.Forcing.UniverseProfile

@@ -708,7 +708,10 @@ public import TopologyByExample.Forcing.PartitionPromise.Model
 public import TopologyByExample.Forcing.PartitionPromise.NewPoint
 public import TopologyByExample.Forcing.PartitionPromise.Poset
 public import TopologyByExample.Forcing.PartitionPromise.Ray
+public import TopologyByExample.Forcing.PartitionPromise.Rows
+public import TopologyByExample.Forcing.PartitionPromise.SouslinFree
 public import TopologyByExample.Forcing.PartitionPromise.State
+public import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
 public import TopologyByExample.Forcing.PowerCollapse.Collapse
 public import TopologyByExample.Forcing.PowerCollapse.Realised
 public import TopologyByExample.Forcing.PowerCollapse.Sequences

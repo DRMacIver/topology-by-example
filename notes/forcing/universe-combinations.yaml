@@ -96,6 +96,8 @@ realised:
 - {cell: '12', row: power, souslin: true, by: ['one poset for all partitions, and a Souslin tree'], lean: realised_noPartition_power}
 - {cell: '12', row: plain, souslin: true, by: [partition posets and a Souslin tree], lean: realised_noPartition}
 - {cell: '12', row: qset, souslin: true, by: ['Judah-Shelah coding, partition posets and a Souslin tree'], lean: realised_qSet_noPartition}
+- {cell: '12', row: power, souslin: false, by: [one poset for all partitions alternating with the tree poset], lean: realised_noPartition_noTree_power}
+- {cell: '12', row: plain, souslin: false, by: ['the same, collapsed'], lean: realised_noPartition_noTree}
 - {cell: '12P', row: power, souslin: true, by: [B1, short partition iteration], lean: realised_sacks_power}
 - {cell: '12P', row: plain, souslin: true, by: [B, short partition iteration], lean: realised_sacks}
 undetermined: []
