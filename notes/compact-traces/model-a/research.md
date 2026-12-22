@@ -50,7 +50,8 @@ it finds a common countable support. At any other stage it transports a
 generic filter, exchanging the two first-bit tags and preserving every
 other first-bit tag and every condition in the original family. The
 [column construction](../../../lean/TopologyByExample/Forcing/RandomEscape/Columns.lean)
-applies these support bounds simultaneously to the records and branch bits.
+provides the support bounds needed simultaneously for the records and branch
+bits. The induction on δ has not been checked in Lean.
 
 ## Checked conclusions
 

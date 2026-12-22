@@ -1,0 +1,18 @@
+id: 2026-12-22-drmaciver-artinian-rows-and-exclusions
+date: "2026-12-22"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity / Codex
+model: Gemini 4 Neon / GPT-6
+scope: all
+base_snapshot: 2026-12-22-1001-23f6d890c
+head_snapshot: 2026-12-22-1053-96dcd4327
+delta_bits_mature: 0.069856
+points: 209
+commit: 96dcd4327
+notes: >-
+  David R. MacIver directed the Artinian spaces and theorems in #1582 and #1589,
+  written by Codex, and #1590, written by Gemini, which made nineteen verified
+  exclusions about compact Hausdorff spaces available as implications. These
+  supplied all changes to the counting inputs between the two measurements.
+  #1587 in the same interval added general theorems only.

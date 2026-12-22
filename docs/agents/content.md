@@ -154,5 +154,7 @@ argument of a construction, and it heads the member's column on the family page)
   including that field under `algorithm`. A slice may be `in_progress` (checked like any other, left
   out of publishing builds; no current study sets it), may give its Lean module name (`lean_name`, e.g. `S2`) and its position
   on the front page (`order`). A space's results may carry an `order` (their position on its page).
+- When a property's `lean` expression is itself a negation (`second-category` is `¬ IsMeagre univ`), a false value
+  needs a proof of the double negation, usually `lean_proof: "fun h => h <declaration>"`.
 - Run `uv run python -m topology_by_example.catalogue` after the library build.
   [Verification](../verification.md) describes the proof and data checks.

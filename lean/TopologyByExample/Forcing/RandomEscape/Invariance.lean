@@ -87,24 +87,4 @@ theorem exists_uniform_columns (b : Book M)
   obtain ⟨Y, hy, hY, h⟩ := hbits i (isOrdinal_aleph1In.isTransitive _ ha hi')
   exact c.fixes_support hy hY (hc.symm ▸ h a ha (havoid i hi') n hn l hl) hr
 
-/-- For a given pair of record and branch maps, choose columns and bounds
-so that the answers are invariant at every ordinal avoiding the earlier bounds. -/
-theorem exists_invariant_columns (b : Book M)
-    (hF : F ∈ funsIn M.carrier (CohenEscape.records M.carrier)
-      (cntSubsetsIn M.carrier (fsDomain M.carrier (aleph2In M.carrier))))
-    (hH : H ∈ funsIn M.carrier (aleph1In M.carrier)
-      (cntSubsetsIn M.carrier (fsDomain M.carrier (aleph2In M.carrier)))) :
-    ∃ j ∈ M.carrier, IsInjection
-      (ZFSet.prod (aleph1In M.carrier) (ZFSet.prod ZFSet.omega ZFSet.omega))
-      (aleph2In M.carrier) j ∧
-    ∃ f ∈ M.carrier, ZFSet.IsFunc (aleph1In M.carrier) (aleph1In M.carrier) f ∧
-    ∀ a ∈ aleph1In M.carrier, (∀ i ∈ a, a ∉ apply f i) →
-    ∀ n ∈ ZFSet.omega, ∀ l ∈ ZFSet.omega, ∀ c : Change M, c.toBook = b →
-      c.atStage = apply j (ZFSet.pair a (ZFSet.pair n l)) →
-    ∀ m ∈ ZFSet.omega, ∀ k ∈ ZFSet.omega, ∀ p q, c.Links p q →
-      Answer (b.poset (ZFSet.mem_insert _ _)) F H a m k p →
-      Answer (b.poset (ZFSet.mem_insert _ _)) F H a m k q := by
-  obtain ⟨j, hj, hi, h⟩ := exists_uniform_columns b hF
-  exact ⟨j, hj, hi, h H hH⟩
-
 end TopologyByExample.Forcing.RandomEscape

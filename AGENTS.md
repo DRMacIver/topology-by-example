@@ -73,6 +73,7 @@ derived from them (`docs/agents/design.md`).
   for code, CC BY 4.0 for prose, Apache-2.0 or CC BY 4.0 for structured data) with honest AI
   disclosure where applicable. Design changes so that any addition (a space, a property, a theorem,
   a settled open problem) is a self-contained, checkable change.
+- **Never merge a pull request**, your own included, unless the owner explicitly asks (details under "Git").
 - **Never commit** anything under `work/` or `references/` (both gitignored), secrets, or the local file names of
   the reference copies.
 
@@ -272,9 +273,19 @@ Details, the worker's conditions and the hand-back format: [`docs/agents/working
 
 ## Git
 
-- Work normally lands on `main` via a branch and pull request (`gh pr create`), waiting for the Checks jobs
+- **Never merge a pull request unless the owner explicitly asks you to**, including one you opened yourself.
+  Green Checks, a finished task, or being asked to open, fix or watch a pull request is not a request to merge
+  it. Get it ready, report its link and status, and leave it open. Never get round this by pushing the work to
+  `main` directly. A request to merge covers only the pull requests it names. A request to run the
+  [merge playbook](docs/agents/merge-open-prs.md) covers the batches that playbook describes.
+- **Before opening or updating a pull request, read [`docs/agents/pull-requests.md`](docs/agents/pull-requests.md).**
+  In short: open it as a draft, watch its Checks, fix what fails, and mark it ready yourself once they are green.
+  Your task is not finished while the pull request is still a draft. After that push only fixes, and put further
+  work in a new pull request.
+- Work normally lands on `main` via a branch and pull request (`gh pr create --draft`). When the owner has asked for a
+  merge, wait for the Checks jobs
   ("Python (tests, content, generated Lean up to date)" and "Lean (lake build --wfail, lake lint)") to go
-  green and then merging manually (`gh pr merge <PR> --merge` to preserve commit ancestry for stacked PRs,
+  green and then merge manually (`gh pr merge <PR> --merge` to preserve commit ancestry for stacked PRs,
   or `--squash` / `--rebase`). Because the repository ruleset / branch protection on `main` is disabled (so
   automated workflows such as `.github/workflows/bounds-snapshot.yml` and explicitly requested direct fixes
   can push to `main`), **do not** use `gh pr merge --auto` — without branch protection it merges immediately
@@ -287,7 +298,7 @@ Details, the worker's conditions and the hand-back format: [`docs/agents/working
 - **CI never blocks further goal work after local verification.** After opening the pull request, release the
   integration freeze and continue the next ready parcel. Check Checks/Pages at natural
   checkpoints (handbacks, later pushes, final handoff) without a blocking watch or idle polling
-  loop, and merge manually with `gh pr merge` once Checks are green. Investigate failures and pause only work that depends on the failed result; unrelated
+  loop. When Checks are green, mark the pull request ready and leave it open, unless the owner asked you to merge it. Investigate failures and pause only work that depends on the failed result; unrelated
   work continues. Record the commit/run links and last observed status honestly, including
   pending at handoff. Batch plan-only follow-ups into the next substantial pull request rather than
   triggering fresh full CI for each instruction edit.
@@ -322,6 +333,7 @@ Read the ones your task touches.
 | [`docs/agents/design.md`](docs/agents/design.md) | before proposing a change of direction or design: the owner's decisions and conventions |
 | [`docs/agents/state.md`](docs/agents/state.md) | to know what each study, phase and batch built (counts, spaces, Lean files) |
 | [`docs/agents/working-method.md`](docs/agents/working-method.md) | before running or joining a batch of work: pipeline, worker conditions, lessons |
+| [`docs/agents/pull-requests.md`](docs/agents/pull-requests.md) | before opening a pull request or pushing to one: from draft to ready, checks that catch batch failures, what the description says |
 | [`docs/agents/merge-open-prs.md`](docs/agents/merge-open-prs.md) | when reviewing, fixing, adjudicating priority for, and unifying open pull requests onto `main` |
 | [`docs/agents/content.md`](docs/agents/content.md) | before editing `content/` (with `content/README.md` and `content/STYLE.md`) |
 | [`docs/agents/data.md`](docs/agents/data.md) | before touching `data/`: source layers, crosswalks, chart transcription, schemas |

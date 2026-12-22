@@ -80,8 +80,9 @@ it extends a witness for a record $(\alpha,n,k,s)$ with $s\subseteq\alpha$
 and a witness for each $\eta\in s$ belonging to $X$. Also allow the
 dummy answer zero when no extension can make such an offer. The
 resulting ground-model relation is invariant under each of our changes.
-At each input the answering conditions are predense, meaning that
-every condition is compatible with one of them.
+A set of conditions is *predense* if every condition is compatible
+with one of its members. At each input the answering conditions are
+predense.
 
 *The density assertion.* At each $\delta$ consider any ground-model
 relation of answers on $P_\delta$ predense at every input and invariant

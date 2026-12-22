@@ -87,9 +87,11 @@ of compatible additions. It excludes 120 of 140 joins. The other 20
 all add pseudoradiality and a copy of $\beta\mathbb N$. Each would
 require a space with both properties and $\alpha_4$.
 [Deklan Webster's construction under CH](../../data/open-problems/solutions/TBE-OP-11337.yaml)
-settles the consistency direction of TBE-OP-11337. A ZFC construction
-is still needed here. Neither the consistency result nor the lack of
-a ZFC witness excludes these joins from the global search.
+settled the consistency direction of TBE-OP-11337, and
+[a space built from chains of ultrafilters](../../lean/TopologyByExample/OpenProblems/Resolved/BetaNatPseudoradial.lean)
+now has all three properties in ZFC. The joins remain open. Each also
+needs witnesses that keep the other properties of its cube, and this
+space is not known to have them.
 
 ## The missing assignments of size four
 

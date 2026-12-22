@@ -37,6 +37,7 @@ pub struct FamilyHead {
     pub legend_many_html: String,
     pub default_cardinal_tail: String,
     pub axioms: FxHashMap<String, String>,
+    #[serde(default)]
     pub content_url: FxHashMap<String, Option<String>>,
     pub valid_tex: Vec<String>,
 }
@@ -119,7 +120,7 @@ pub struct FamilySite {
     pub default_cardinal_tail: String,
     pub cardinal_rows: Vec<String>,
     pub axioms: FxHashMap<String, String>,
-    pub content_url: FxHashMap<String, Option<String>>,
+    pub content_url: Arc<FxHashMap<String, Option<String>>>,
     pub valid_tex: FxHashSet<String>,
     pub cell_table: Arc<cells::Table>,
     pub cell_root: u8,
