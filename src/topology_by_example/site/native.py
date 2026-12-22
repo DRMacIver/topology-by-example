@@ -1538,8 +1538,8 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
     """Start rendering, writing (below ``out``) and scanning native Rust page groups (Lean module
     pages, open-problem catalogue pages, and/or theorem pages) in background threads.
 
-    Overlaps Python preparation of group N+1 with Rust rendering of group N, while ensuring at
-    most one Rust thread pool renders at a time (avoiding 12+ thread oversubscription on 4-vCPU CI)."""
+    Overlaps Python preparation of group N+1 with Rust rendering of group N, in two
+    lanes of one Rust thread pool at a time, each with at most half the processors."""
     host = _Host(site)
     compact = getattr(site, "_compact_links_mode", 0)
     threads: list[threading.Thread] = []
@@ -1572,13 +1572,12 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
         threads.append(t)
         return t
 
-    # Run 2 balanced independent lanes across distinct directories (`lean -> space -> family`
-    # and `catalogue -> theorem -> property`). Launch EACH group immediately after its own prep
-    # finishes so neither lane stalls while later groups prep (and cap threads per pool so the
-    # main Python thread isn't starved during theorem/space prep).
+    # Run 2 balanced independent lanes across distinct directories (`lean -> space -> property`
+    # and `catalogue -> theorem -> family`). Launch `catalogue-pages` (pure Rust, zero GIL) and
+    # `lean-pages` (chars pre-learned in `PyLeanPages::new`, ~141 markdown fallbacks total)
+    # immediately on half the cores each so neither lane sits idle while the remaining groups prep.
     cpus = os.cpu_count() or 4
-    paired_pools = cpus <= 6
-    per_pool = max(1, cpus // 2) if paired_pools else min(6, max(2, cpus // 2))
+    per_pool = min(6, max(1, cpus // 2))
     cat_thread: threading.Thread | None = None
     if include_catalogue:
         cat_obj = catalogue_pages(site)
@@ -1605,23 +1604,23 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
     if include_theorems:
         with HOST_LOCK:
             thm_obj = theorem_pages(site, content_url_map=content_url_map)
-        thm_wait = [cat_thread] if (paired_pools and cat_thread is not None) else []
+        thm_wait = [cat_thread] if cat_thread is not None else []
         thm_thread = launch("theorem-pages", thm_obj, thm_wait, has_excluded=True, max_threads=per_pool)
     sp_thread: threading.Thread | None = None
     if include_spaces:
         with HOST_LOCK:
             sp_obj = space_pages(site, content_url_map=content_url_map)
-        sp_wait = [lean_thread] if (paired_pools and lean_thread is not None) else []
+        sp_wait = [lean_thread] if lean_thread is not None else []
         sp_thread = launch("space-pages", sp_obj, sp_wait, has_excluded=True, max_threads=per_pool)
     if include_properties:
         with HOST_LOCK:
             prop_obj = property_pages(site, content_url_map=content_url_map)
-        prop_wait = [thm_thread] if (paired_pools and thm_thread is not None) else ([cat_thread] if (paired_pools and cat_thread is not None) else [])
+        prop_wait = [sp_thread] if sp_thread is not None else ([lean_thread] if lean_thread is not None else [])
         launch("property-pages", prop_obj, prop_wait, has_excluded=True, max_threads=per_pool)
     if include_families:
         with HOST_LOCK:
             fam_obj = family_pages(site, content_url_map=content_url_map)
-        fam_wait = [sp_thread] if (paired_pools and sp_thread is not None) else ([lean_thread] if (paired_pools and lean_thread is not None) else [])
+        fam_wait = [thm_thread] if thm_thread is not None else ([cat_thread] if cat_thread is not None else [])
         launch("family-pages", fam_obj, fam_wait, has_excluded=True, max_threads=per_pool)
 
     def finish() -> tuple[dict[str, PageScan | None], list[tuple[str, str]]]:

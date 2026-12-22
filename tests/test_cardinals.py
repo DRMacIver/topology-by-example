@@ -1,8 +1,13 @@
 """Order inference, verification boundaries, and finite cardinal conventions."""
+import re
+from pathlib import Path
+
 import pytest
 
-from topology_by_example.cardinals import NS, deduce, read_computations
+from topology_by_example.cardinals import BRIDGES, NS, RELATIONAL_CARDINAL_LAWS, deduce, read_computations
 from topology_by_example.content import Content
+
+LEAN = Path(__file__).resolve().parents[1] / "lean"
 
 
 def test_finite_sizes_are_not_floored():
@@ -230,3 +235,72 @@ def test_finite_calculator():
         assert.equal(f(6,5,5,5,5,5).possible, false);
         assert.equal(f(NaN,0,0,0,0,0).possible, undefined);
     """, str(source)], check=True)
+
+
+def test_cited_theorems_are_declared_in_the_module_given():
+    """An emitted proof imports just the given modules, so each must declare the theorem cited."""
+    from topology_by_example.query_kb import _make_mod_resolver
+
+    modules_for, _ = _make_mod_resolver()
+    cited = [(law.id, law.lean, [law.lean_module]) for law in RELATIONAL_CARDINAL_LAWS]
+    cited += [(prop, bridge.proof, modules_for(bridge.proof)) for prop, bridge in BRIDGES.items()]
+    missing = []
+    for source, text, modules in cited:
+        for theorem in re.findall(r"TopologyByExample\.[\w.]*\w", text):
+            name = re.sub(r"\.(mpr?|symm|trans|le|ge)$", "", theorem).rsplit(".", 1)[1]
+            declaration = re.compile(rf"^(?:protected )?(?:theorem|lemma) (?:\w+\.)*{re.escape(name)}\b", re.M)
+            files = [LEAN / (module.replace(".", "/") + ".lean") for module in modules if module]
+            if not any(declaration.search(f.read_text(encoding="utf-8")) for f in files):
+                missing.append((source, theorem, modules))
+    assert not missing
+
+
+def test_order_is_the_closure_of_what_was_added():
+    """Each comparison an order holds has the proof that joining its parts one by one gives, also
+    where it is added after others were read, with the same proof object, or closes a cycle."""
+    import random
+
+    from topology_by_example.cardinals import Order, Trail
+
+    def joined(*trails):
+        return Trail(*(tuple(dict.fromkeys(x for t in trails for x in getattr(t, part)))
+                       for part in ("facts", "results", "axioms")))
+
+    class Plain:
+        def __init__(self, order):
+            self.paths = dict(order.paths)
+
+        def add(self, a, b, proof, strict):
+            paths = self.paths
+            if (a, b) in paths and (paths[a, b][0] or not strict):
+                return
+            if (b, a) in paths and (strict or paths[b, a][0]):
+                raise ValueError
+            for x, px in [(x, p) for (x, y), p in paths.items() if y == a]:
+                for y, py in [(y, p) for (x_, y), p in paths.items() if x_ == b]:
+                    is_strict = strict or px[0] or py[0]
+                    if (x, y) not in paths or (is_strict and not paths[x, y][0]):
+                        paths[x, y] = is_strict, joined(px[1], proof, py[1])
+
+    rng = random.Random(20261222)
+    refused = 0
+    for _ in range(150):
+        order = Order()
+        plain = Plain(order)
+        names = rng.sample(sorted({a for a, _ in order.paths}), 7)
+        proofs = [Trail()] + [Trail(tuple(rng.sample("pqrstu", rng.randint(0, 3))), tuple(rng.sample("RST", rng.randint(0, 3))),
+                                    tuple(rng.sample("AB", rng.randint(0, 2)))) for _ in range(5)]
+        for _ in range(rng.randint(1, 25)):
+            (a, b), proof, strict = rng.sample(names, 2), rng.choice(proofs), rng.random() < 0.3
+            errors = []
+            for which in (order, plain):
+                try:
+                    which.add(a, b, proof, strict)
+                except ValueError:
+                    errors.append(which)
+            assert errors in ([], [order, plain])
+            refused += bool(errors)
+            if rng.random() < 0.5:
+                assert order.paths == plain.paths
+        assert order.paths == plain.paths
+    assert refused > 50

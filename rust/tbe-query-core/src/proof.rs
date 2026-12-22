@@ -9,13 +9,13 @@ use crate::ast::{
 };
 use crate::cardinal::{ArithLaw, CardReason, CardTerm, CARD_FUNCS};
 use crate::env::{ClauseLabel, Contradiction, PowerEquivKind};
-use crate::kb::{CardinalRuleDef, KbIndex};
-use crate::relation::{EmbedEdge, GivenMap, SurjEdge};
+use crate::kb::{CardinalRuleDef, ImplicationDef, KbIndex};
+use crate::maps::{MapDeriv, MapGoal, MapShape, ReplayedMap, SpaceGuard};
 use crate::parser::{
     subst_card_formula, subst_family_const_formula, subst_nat_formula, subst_space_formula,
 };
 use serde::{Deserialize, Serialize};
-use std::collections::{BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 /// A structured proof tree for either `Φ` (Yes) or `¬Φ` (No).
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -250,6 +250,413 @@ fn standard_bound_module(lean: &str) -> Option<&'static str> {
     })
 }
 
+/// Renders the steps of cardinal arguments, each of them once.
+struct CardinalSteps<'a> {
+    space_exprs: &'a [SpaceExpr],
+    kb: &'a KbIndex,
+    rendered: HashSet<&'a CardReason>,
+    /// The facts `(space, property, value)` of named spaces already stated for a bridge.
+    bridge_facts: BTreeSet<(String, String, bool)>,
+}
+
+impl<'a> CardinalSteps<'a> {
+    fn new(space_exprs: &'a [SpaceExpr], kb: &'a KbIndex) -> Self {
+        Self { space_exprs, kb, rendered: HashSet::new(), bridge_facts: BTreeSet::new() }
+    }
+
+    /// The proof step for `reason`, or `None` if it has already been rendered.
+    fn render(
+        &mut self,
+        reason: &'a CardReason,
+        step_counter: &mut usize,
+        imports: &mut BTreeSet<String>,
+        cited_spaces: &mut BTreeSet<String>,
+    ) -> Option<ProofStep> {
+        if !self.rendered.insert(reason) {
+            return None;
+        }
+        let kb = self.kb;
+        let step = match reason {
+            CardReason::BuiltinOrder { desc, lean } => {
+                if lean.contains("CardinalCharacteristics") || lean.contains("towerNumber") {
+                    imports.insert("TopologyByExample.Axioms.SetTheoryFoundation".to_string());
+                }
+                if let Some(module) = standard_bound_module(lean) {
+                    imports.insert(format!("TopologyByExample.Cardinals.{module}"));
+                }
+                let lean_lines = if !lean.contains(" _")
+                    && !lean.starts_with("by ")
+                    && !lean.contains("Ordinal.cof_ord_le")
+                {
+                    let k = *step_counter;
+                    *step_counter += 1;
+                    vec![format!("have _ord{k} := {lean}")]
+                } else {
+                    vec![format!("-- {lean}")]
+                };
+                ProofStep {
+                    english: format!("Cardinal order: {desc}."),
+                    lean_lines,
+                    theorem_id: None,
+                    space_id: None,
+                }
+            }
+            CardReason::Arithmetic { desc, law, args } => {
+                let terms: Option<Vec<String>> = args
+                    .iter()
+                    .map(|t| card_term_lean(t, self.space_exprs, kb, imports))
+                    .collect();
+                let lean_lines = match terms {
+                    Some(terms) => {
+                        let k = *step_counter;
+                        *step_counter += 1;
+                        arithmetic_lean_lines(*law, &terms, k)
+                    }
+                    None => vec![format!("-- {law:?}")],
+                };
+                ProofStep {
+                    english: format!("Cardinal order: {desc}."),
+                    lean_lines,
+                    theorem_id: None,
+                    space_id: None,
+                }
+            }
+            CardReason::FamilySize {
+                space_id,
+                arg,
+                desc,
+            } => {
+                let mut lean_lines = Vec::new();
+                if let Some(sp_expr) = self.space_exprs.get(*space_id) {
+                    collect_space_imports(sp_expr, kb, imports);
+                    let sp_lean = render_space_lean(sp_expr, kb);
+                    let arg_lean = render_card_lean(arg, kb);
+                    let proof_term = family_size_proof_term(sp_expr, arg, kb);
+                    let k = *step_counter;
+                    *step_counter += 1;
+                    lean_lines.push(format!(
+                        "have _ord{k} : Cardinal.mk ({sp_lean}) = ({arg_lean}) := {proof_term}"
+                    ));
+                }
+                ProofStep {
+                    english: format!("Cardinal order: {desc}."),
+                    lean_lines,
+                    theorem_id: None,
+                    space_id: None,
+                }
+            }
+            CardReason::UncountableCardEqSize { space_id } => {
+                let mut lean_lines = Vec::new();
+                if let Some(sp_expr) = self.space_exprs.get(*space_id) {
+                    collect_space_imports(sp_expr, kb, imports);
+                    let sp_lean = render_space_lean(sp_expr, kb);
+                    let k = *step_counter;
+                    *step_counter += 1;
+                    lean_lines.push(format!(
+                        "have _ord{k} : (Cardinal.aleph0 : Cardinal.{{0}}) < TopologyByExample.Cardinals.card ({sp_lean}) → TopologyByExample.Cardinals.card ({sp_lean}) ≤ Cardinal.mk ({sp_lean}) := fun h ↦ (le_total (Cardinal.aleph0 : Cardinal.{{0}}) (Cardinal.mk ({sp_lean}))).elim (fun hle ↦ max_le hle le_rfl) (fun hle ↦ False.elim (lt_irrefl _ (by rw [TopologyByExample.Cardinals.card, max_eq_left hle] at h; exact h)))"
+                    ));
+                    let k2 = *step_counter;
+                    *step_counter += 1;
+                    lean_lines.push(format!(
+                        "have _ord{k2} := TopologyByExample.Cardinals.mk_le_card ({sp_lean})"
+                    ));
+                    let k3 = *step_counter;
+                    *step_counter += 1;
+                    lean_lines.push(format!("have _ord{k3} := Cardinal.aleph0_lt_aleph_one.{{0}}"));
+                    for other_expr in self.space_exprs {
+                        let o_lean = render_space_lean(other_expr, kb);
+                        let ko = *step_counter;
+                        *step_counter += 1;
+                        lean_lines.push(format!(
+                            "have _ord{ko} := TopologyByExample.Cardinals.aleph0_le_weight ({o_lean})"
+                        ));
+                    }
+                }
+                ProofStep {
+                    english: "Cardinal order: uncountable card equals |X|.".to_string(),
+                    lean_lines,
+                    theorem_id: None,
+                    space_id: None,
+                }
+            }
+            CardReason::AxiomOrder { axiom, desc, lean } => {
+                let mut lean_lines = vec![format!("-- {lean}")];
+                if axiom == "~ch" {
+                    let k = *step_counter;
+                    *step_counter += 1;
+                    lean_lines.push(format!("have _ord{k} := Cardinal.aleph_one_le_continuum.{{0}}"));
+                    let k2 = *step_counter;
+                    *step_counter += 1;
+                    lean_lines.push(format!(
+                        "have _ord{k2} : Cardinal.aleph.{{0}} 1 < Cardinal.aleph.{{0}} 2 := Cardinal.aleph_lt_aleph.mpr (by norm_num)"
+                    ));
+                }
+                ProofStep {
+                    english: format!("Under active axioms: {desc}."),
+                    lean_lines,
+                    theorem_id: None,
+                    space_id: None,
+                }
+            }
+            CardReason::SpaceComputation {
+                space_id,
+                desc,
+                lean,
+            } => {
+                cited_spaces.insert(space_id.clone());
+                // A cardinal computation can live outside the space's defining module.
+                if let Some(&si) = kb.space_idx.get(space_id) {
+                    let facts = &kb.kb.spaces[si].cardinals;
+                    if let Some(fact) = facts.iter().find(|f| &f.lean == lean) {
+                        imports.extend(fact.lean_modules.iter().cloned());
+                    }
+                }
+                let k = *step_counter;
+                *step_counter += 1;
+                ProofStep {
+                    english: format!("For {}: {desc}.", space_subject(kb, space_id)),
+                    lean_lines: vec![format!("have _card{k} := {lean}")],
+                    theorem_id: None,
+                    space_id: Some(space_id.clone()),
+                }
+            }
+            CardReason::Bridge {
+                space_id,
+                space_name,
+                property,
+                positive,
+                lean,
+                ..
+            } => {
+                let mut lean_lines = Vec::new();
+                if let Some(sp_expr) = self.space_exprs.get(*space_id) {
+                    collect_space_imports(sp_expr, kb, imports);
+                    let sp_lean = render_space_lean(sp_expr, kb);
+                    lean_lines.extend(cardinal_bridge_lean_lines(
+                        lean,
+                        &sp_lean,
+                        kb,
+                        step_counter,
+                        imports,
+                    ));
+                }
+                if let Some(sid) = space_name {
+                    if self.bridge_facts.insert((sid.clone(), property.clone(), *positive)) {
+                        if let Some(&si) = kb.space_idx.get(sid) {
+                            let sp = &kb.kb.spaces[si];
+                            if let Some(fact) = sp
+                                .facts
+                                .iter()
+                                .find(|f| f.property == *property && f.value == *positive)
+                            {
+                                if let Some(raw) = fact
+                                    .lean_expr
+                                    .as_ref()
+                                    .or(fact.lean_proof.as_ref())
+                                    .or(fact.lean.as_ref())
+                                {
+                                    cited_spaces.insert(sid.clone());
+                                    imports.extend(sp.lean_modules.iter().cloned());
+                                    imports.extend(fact.lean_modules.iter().cloned());
+                                    if let Some(&pi) = kb.prop_idx.get(property) {
+                                        imports.extend(kb.kb.properties[pi].lean_modules.iter().cloned());
+                                    }
+                                    let sp_lean =
+                                        render_space_lean(&SpaceExpr::Named { id: sid.clone() }, kb);
+                                    let goal_ty =
+                                        prop_lean_at(kb, property, &sp_lean, *positive);
+                                    let expr = if raw == "instance" {
+                                        "inferInstance".to_string()
+                                    } else {
+                                        raw.clone()
+                                    };
+                                    let k = *step_counter;
+                                    *step_counter += 1;
+                                    lean_lines.push(format!(
+                                        "have _cardbr{k} : {goal_ty} := {expr}"
+                                    ));
+                                }
+                            }
+                        }
+                    }
+                }
+                if let Some(sp_expr) = self.space_exprs.get(*space_id) {
+                    if let Some(cmp) =
+                        bridge_comparison_lean(property, *positive, sp_expr, kb, imports)
+                    {
+                        let k = *step_counter;
+                        *step_counter += 1;
+                        lean_lines.push(format!("try have _cmp{k} : {cmp} := by first | grind | tauto"));
+                    }
+                }
+                ProofStep {
+                    english: format!(
+                        "Cardinal equivalence for `{}{property}` ({lean}).",
+                        if *positive { "" } else { "~" }
+                    ),
+                    lean_lines,
+                    theorem_id: None,
+                    space_id: None,
+                }
+            }
+            CardReason::GeneralRule {
+                space_id,
+                desc,
+                lean,
+                rule,
+                ..
+            } => {
+                let mut lean_lines = Vec::new();
+                if let Some(sp_expr) = self.space_exprs.get(*space_id) {
+                    collect_space_imports(sp_expr, kb, imports);
+                    let sp_lean = render_space_lean(sp_expr, kb);
+                    lean_lines.extend(cardinal_general_rule_lean_lines(
+                        lean,
+                        rule.map(|ri| &kb.kb.cardinal_rules[ri]),
+                        &sp_lean,
+                        kb,
+                        step_counter,
+                        imports,
+                    ));
+                }
+                ProofStep {
+                    english: format!("Cardinal inequality: {desc} ({lean})."),
+                    lean_lines,
+                    theorem_id: None,
+                    space_id: None,
+                }
+            }
+            CardReason::RelationalRule {
+                source,
+                target,
+                relation,
+                edge_embed_quals,
+                edge_map_quals,
+                req_embed_quals,
+                func,
+                direction,
+                deriv,
+                guards,
+                desc,
+                lean,
+                lean_module,
+            } => {
+                if !lean_module.is_empty() {
+                    imports.insert(lean_module.clone());
+                }
+                let mut lean_lines = Vec::new();
+                if let (Some(src_expr), Some(tgt_expr)) =
+                    (self.space_exprs.get(*source), self.space_exprs.get(*target))
+                {
+                    collect_space_imports(src_expr, kb, imports);
+                    collect_space_imports(tgt_expr, kb, imports);
+                    let s_lean = render_space_lean(src_expr, kb);
+                    let t_lean = render_space_lean(tgt_expr, kb);
+                    let card_fn = |sp: &str| {
+                        if func == "size" {
+                            format!("Cardinal.mk ({sp})")
+                        } else {
+                            format!("TopologyByExample.Cardinals.{func} ({sp})")
+                        }
+                    };
+                    let concl = match direction.as_str() {
+                        "source_le_target" => format!("{} ≤ {}", card_fn(&s_lean), card_fn(&t_lean)),
+                        "target_le_source" => format!("{} ≤ {}", card_fn(&t_lean), card_fn(&s_lean)),
+                        "eq" => format!("{} = {}", card_fn(&s_lean), card_fn(&t_lean)),
+                        _ => String::new(),
+                    };
+                    if !concl.is_empty() {
+                        let mut guard_sig = String::new();
+                        let mut guard_binders = String::new();
+                        let mut guard_lets = Vec::new();
+                        for (gi, (role, gp, gpos)) in guards.iter().enumerate() {
+                            if let Some(&pi) = kb.prop_idx.get(gp) {
+                                imports.extend(kb.kb.properties[pi].lean_modules.iter().cloned());
+                            }
+                            let sp_l = if role == "source" { &s_lean } else { &t_lean };
+                            guard_sig.push_str(&format!(
+                                "({}) → ",
+                                prop_lean_at(kb, gp, sp_l, *gpos)
+                            ));
+                            guard_binders.push_str(&format!(" hg{gi}"));
+                            if is_prop_class(kb, gp, *gpos) {
+                                guard_lets.push(format!("  let := hg{gi}"));
+                            }
+                        }
+                        let k = *step_counter;
+                        *step_counter += 1;
+                        let shape = match relation.as_str() {
+                            "embeds" => MapShape::Embedding(*edge_embed_quals),
+                            _ => MapShape::Surjection(*edge_map_quals),
+                        };
+                        lean_lines.extend(derived_map_step(
+                            k, deriv, MapGoal::Map(shape), self.space_exprs, kb, imports,
+                        ));
+                        lean_lines.push(format!(
+                            "have _rc{k} : (∃ f : ({s_lean}) → ({t_lean}), {}) → {guard_sig}({concl}) := by",
+                            shape.predicate()
+                        ));
+                        lean_lines.extend(shape.intro_lines(*req_embed_quals, lean, &guard_binders));
+                        lean_lines.extend(guard_lets);
+                        lean_lines.push(format!("  exact {lean}"));
+                    }
+                }
+                ProofStep {
+                    english: format!("Cardinal inequality: {desc} ({lean})."),
+                    lean_lines,
+                    theorem_id: None,
+                    space_id: None,
+                }
+            }
+            CardReason::QueryAssumption { desc } => {
+                ProofStep {
+                    english: format!("By assumption: {desc}."),
+                    lean_lines: Vec::new(),
+                    theorem_id: None,
+                    space_id: None,
+                }
+            }
+            CardReason::NeqUpgrade { desc } => {
+                ProofStep {
+                    english: format!("{desc}."),
+                    lean_lines: Vec::new(),
+                    theorem_id: None,
+                    space_id: None,
+                }
+            }
+            CardReason::ConstructionBound {
+                desc,
+                lean_lines,
+                lean_module,
+                ..
+            } => {
+                if !lean_module.is_empty() {
+                    imports.insert(lean_module.clone());
+                }
+                let mut rendered = Vec::new();
+                for line in lean_lines {
+                    let k = *step_counter;
+                    *step_counter += 1;
+                    let unique = line
+                        .replacen("have _cb_a0", &format!("have _cb_a0_{k}"), 1)
+                        .replacen("have _cb_nz", &format!("have _cb_nz_{k}"), 1)
+                        .replacen("have _cb_ge1", &format!("have _cb_ge1_{k}"), 1)
+                        .replacen("have _cb ", &format!("have _cb{k} "), 1)
+                        .replacen("have _cb:", &format!("have _cb{k}:"), 1);
+                    rendered.push(unique);
+                }
+                ProofStep {
+                    english: format!("Cardinal bound: {desc}."),
+                    lean_lines: rendered,
+                    theorem_id: None,
+                    space_id: None,
+                }
+            }
+        };
+        Some(step)
+    }
+}
+
 /// Build a `ProofNode::ByContradiction` from a DPLL(T) `Contradiction`.
 pub fn proof_from_contradiction(
     goal_desc: String,
@@ -261,6 +668,7 @@ pub fn proof_from_contradiction(
     let mut cited_spaces = BTreeSet::new();
     let mut imports = BTreeSet::new();
     let mut step_counter = 0usize;
+    let mut card_steps = CardinalSteps::new(&c.space_exprs, kb);
 
     let tr_by_id: HashMap<&str, usize> = kb
         .kb
@@ -284,80 +692,11 @@ pub fn proof_from_contradiction(
                 let sp_lean = render_space_lean(space_expr, kb);
                 collect_space_imports(space_expr, kb, &mut imports);
 
-                let mut lean_lines = Vec::new();
-                {
-                    for m in &th.lean_modules {
-                        imports.insert(m.clone());
-                    }
-                    for (p, _) in &th.hypotheses {
-                        if let Some(&pi) = kb.prop_idx.get(p) {
-                            imports.extend(kb.kb.properties[pi].lean_modules.iter().cloned());
-                        }
-                    }
-                    if let Some((cp, _)) = &th.conclusion {
-                        if let Some(&pi) = kb.prop_idx.get(cp) {
-                            imports.extend(kb.kb.properties[pi].lean_modules.iter().cloned());
-                        }
-                    }
-                    for cid in &th.conditions {
-                        if let Some(&ci) = kb.cond_idx.get(cid) {
-                            imports.extend(kb.kb.conditions[ci].lean_modules.iter().cloned());
-                        }
-                    }
-
-                    let mut arrow_parts = Vec::new();
-                    let mut intro_names = Vec::new();
-                    let mut let_insts = Vec::new();
-
-                    for (i, ax) in th.axioms.iter().enumerate() {
-                        let an = format!("a{}", i + 1);
-                        arrow_parts.push(format!("({})", render_axiom_lit_lean(ax, kb)));
-                        intro_names.push(an);
-                    }
-                    for (i, (p, pos)) in th.hypotheses.iter().enumerate() {
-                        let hn = format!("h{}", i + 1);
-                        arrow_parts.push(format!("({})", prop_lean_at(kb, p, "X", *pos)));
-                        intro_names.push(hn.clone());
-                        if is_prop_class(kb, p, *pos) {
-                            let_insts.push(hn);
-                        }
-                    }
-                    for (i, cid) in th.conditions.iter().enumerate() {
-                        let cn = format!("c{}", i + 1);
-                        arrow_parts.push(format!("({})", cond_lean_at(kb, cid, "X")));
-                        intro_names.push(cn.clone());
-                        if is_cond_class(kb, cid) {
-                            let_insts.push(cn);
-                        }
-                    }
-                    let concl_x = match &th.conclusion {
-                        Some((cp, cpos)) => prop_lean_at(kb, cp, "X", *cpos),
-                        None => "False".to_string(),
-                    };
-                    arrow_parts.push(format!("({concl_x})"));
-
-                    let expr = th
-                        .lean_expr
-                        .as_deref()
-                        .or(th.lean.as_deref())
-                        .unwrap_or("inferInstance");
-                    let expr = if expr == "instance" { "inferInstance" } else { expr };
-
-                    let k = step_counter;
-                    step_counter += 1;
-                    lean_lines.push(format!(
-                        "have _imp_gen{k} : ∀ (X : Type _) [TopologicalSpace X], {} := by",
-                        arrow_parts.join(" → ")
-                    ));
-                    // Catalogue proof terms can name the topology explicitly as `t`.
-                    lean_lines.push(format!("  intro X t {}", intro_names.join(" ")));
-                    for li in &let_insts {
-                        lean_lines.push(format!("  let := {li}"));
-                    }
-                    lean_lines.push(format!("  exact ({expr} : {concl_x})"));
-                    lean_lines.push(format!("have _imp{k} := @_imp_gen{k} ({sp_lean}) inferInstance"));
-                    lean_lines.push(format!("clear _imp_gen{k}"));
-                }
+                let k = step_counter;
+                step_counter += 1;
+                let mut lean_lines = implication_lean_lines(th, &format!("_imp_gen{k}"), kb, &mut imports);
+                lean_lines.push(format!("have _imp{k} := @_imp_gen{k} ({sp_lean}) inferInstance"));
+                lean_lines.push(format!("clear _imp_gen{k}"));
 
                 steps.push(ProofStep {
                     english: format!("By theorem \"{name}\" (`{theorem_id}`)."),
@@ -662,6 +1001,34 @@ pub fn proof_from_contradiction(
                     space_id: Some(space_id.clone()),
                 });
             }
+            ClauseLabel::OperatorNonempty { result_expr, arg_exprs, product } => {
+                collect_space_imports(result_expr, kb, &mut imports);
+                let args = arg_exprs.each_ref().map(|a| {
+                    collect_space_imports(a, kb, &mut imports);
+                    format!("Nonempty ({})", render_space_lean(a, kb))
+                });
+                let (op, word, lemma) = if *product {
+                    ("∧", "both factors are", "nonempty_prod")
+                } else {
+                    ("∨", "a summand is", "nonempty_sum")
+                };
+                let line = format!(
+                    "Nonempty ({}) ↔ {} {op} {} := {lemma}",
+                    render_space_lean(result_expr, kb),
+                    args[0],
+                    args[1]
+                );
+                // The clauses of one operator share this step.
+                if !steps.iter().any(|st| st.lean_lines.iter().any(|l| l.ends_with(&line))) {
+                    steps.push(ProofStep {
+                        english: format!("`{result_expr}` is nonempty exactly when {word}."),
+                        lean_lines: vec![format!("have _ne{step_counter} : {line}")],
+                        theorem_id: None,
+                        space_id: None,
+                    });
+                    step_counter += 1;
+                }
+            }
             ClauseLabel::ConditionImpliedBy {
                 space_expr,
                 cond_id,
@@ -744,9 +1111,8 @@ pub fn proof_from_contradiction(
                 transfer_id,
                 premise_prop,
                 conclusion_prop,
-                parts,
+                deriv,
                 guards,
-                derive_closed,
                 lean_term,
                 lean_module,
                 ..
@@ -783,136 +1149,30 @@ pub fn proof_from_contradiction(
                 }
                 let k = step_counter;
                 step_counter += 1;
+                let shape = match relation.as_str() {
+                    "embeds" => MapShape::Embedding(*edge_embed_quals),
+                    _ => MapShape::Surjection(*edge_map_quals),
+                };
                 let mut lean_lines =
-                    composite_step(k, relation, parts, *edge_embed_quals, *edge_map_quals, &c.space_exprs, kb);
-                if relation == "embeds" {
-                    let edge_pred = embed_quals_lean(*edge_embed_quals);
-                    lean_lines.push(format!(
-                        "have _rel{k} : (∃ f : ({s_lean}) → ({t_lean}), {edge_pred}) → ({}) → {guard_sig}({}) := by",
-                        prop_lean_at(kb, premise_prop, &t_lean, true),
-                        prop_lean_at(kb, conclusion_prop, &s_lean, true)
-                    ));
-                    match (edge_embed_quals.closed, edge_embed_quals.open, edge_embed_quals.dense) {
-                        (true, true, false) => {
-                            lean_lines.push(format!("  rintro ⟨f, hf_c, hf_o⟩ hp{guard_binders}"));
-                            if req_embed_quals.closed {
-                                lean_lines.push("  have hf := hf_c".to_string());
-                            } else if req_embed_quals.open {
-                                lean_lines.push("  have hf := hf_o".to_string());
-                            } else {
-                                lean_lines.push("  have hf := hf_c.isEmbedding".to_string());
-                            }
-                        }
-                        (true, true, true) => {
-                            lean_lines.push(format!(
-                                "  rintro ⟨f, hf_c, hf_o, hdense⟩ hp{guard_binders}"
-                            ));
-                            if req_embed_quals.closed {
-                                lean_lines.push("  have hf := hf_c".to_string());
-                            } else if req_embed_quals.open {
-                                lean_lines.push("  have hf := hf_o".to_string());
-                            } else {
-                                lean_lines.push("  have hf := hf_c.isEmbedding".to_string());
-                            }
-                        }
-                        (false, true, true) => {
-                            lean_lines.push(format!("  rintro ⟨f, hf_o, hdense⟩ hp{guard_binders}"));
-                            if req_embed_quals.open {
-                                lean_lines.push("  have hf := hf_o".to_string());
-                            } else {
-                                lean_lines.push("  have hf := hf_o.isEmbedding".to_string());
-                            }
-                        }
-                        (true, false, true) => {
-                            lean_lines.push(format!("  rintro ⟨f, hf_c, hdense⟩ hp{guard_binders}"));
-                            if req_embed_quals.closed {
-                                lean_lines.push("  have hf := hf_c".to_string());
-                            } else {
-                                lean_lines.push("  have hf := hf_c.isEmbedding".to_string());
-                            }
-                        }
-                        (false, false, true) => {
-                            lean_lines.push(format!("  rintro ⟨f, hf, hdense⟩ hp{guard_binders}"));
-                        }
-                        _ => {
-                            lean_lines.push(format!("  rintro ⟨f, hf⟩ hp{guard_binders}"));
-                            if (edge_embed_quals.closed || edge_embed_quals.open)
-                                && req_embed_quals.is_bare()
-                            {
-                                lean_lines.push("  have hf := hf.isEmbedding".to_string());
-                            }
-                        }
-                    }
-                    if is_prop_class(kb, premise_prop, true) {
-                        lean_lines.push("  let := hp".to_string());
-                    }
-                    lean_lines.extend(guard_lets);
-                    if *derive_closed {
-                        lean_lines.push(DERIVE_CLOSED_EMBEDDING.to_string());
-                    }
-                    lean_lines.push(format!("  exact {lean_term}"));
-                } else {
-                    let edge_pred = map_quals_lean(*edge_map_quals);
-                    lean_lines.push(format!(
-                        "have _rel{k} : (∃ f : ({s_lean}) → ({t_lean}), {edge_pred}) → ({}) → {guard_sig}({}) := by",
-                        prop_lean_at(kb, premise_prop, &s_lean, true),
-                        prop_lean_at(kb, conclusion_prop, &t_lean, true)
-                    ));
-                    let mq = edge_map_quals.close();
-                    if mq.perfect || mq.proper {
-                        lean_lines
-                            .push(format!("  rintro ⟨f, hf, hclosed, hsurj, _⟩ hp{guard_binders}"));
-                        if lean_term.contains("hq") {
-                            lean_lines.push(
-                                "  have hq : Topology.IsQuotientMap f := hclosed.isQuotientMap hf hsurj"
-                                    .to_string(),
-                            );
-                        }
-                    } else if mq.cell_like || mq.monotone || mq.finite_to_one || mq.light {
-                        lean_lines.push(format!("  rintro ⟨f, hf, hsurj, _⟩ hp{guard_binders}"));
-                    } else if mq.open && mq.closed {
-                        lean_lines.push(format!(
-                            "  rintro ⟨f, hf, hopen, hclosed, hsurj⟩ hp{guard_binders}"
-                        ));
-                        if lean_term.contains("hq") {
-                            lean_lines.push(
-                                "  have hq : Topology.IsQuotientMap f := hopen.isQuotientMap hf hsurj"
-                                    .to_string(),
-                            );
-                        }
-                    } else if mq.open {
-                        lean_lines.push(format!("  rintro ⟨f, hf, hopen, hsurj⟩ hp{guard_binders}"));
-                        if lean_term.contains("hq") {
-                            lean_lines.push(
-                                "  have hq : Topology.IsQuotientMap f := hopen.isQuotientMap hf hsurj"
-                                    .to_string(),
-                            );
-                        }
-                    } else if mq.closed {
-                        lean_lines
-                            .push(format!("  rintro ⟨f, hf, hclosed, hsurj⟩ hp{guard_binders}"));
-                        if lean_term.contains("hq") {
-                            lean_lines.push(
-                                "  have hq : Topology.IsQuotientMap f := hclosed.isQuotientMap hf hsurj"
-                                    .to_string(),
-                            );
-                        }
-                    } else if mq.quotient {
-                        lean_lines.push(format!("  rintro ⟨f, hq⟩ hp{guard_binders}"));
-                        lean_lines.push("  have hf := hq.continuous".to_string());
-                        lean_lines.push("  have hsurj := hq.surjective".to_string());
-                    } else {
-                        lean_lines.push(format!("  rintro ⟨f, hf, hsurj⟩ hp{guard_binders}"));
-                    }
-                    if is_prop_class(kb, premise_prop, true) {
-                        lean_lines.push("  let := hp".to_string());
-                    }
-                    lean_lines.extend(guard_lets);
-                    if *derive_closed {
-                        lean_lines.extend(derive_closed_map_lines(lean_term));
-                    }
-                    lean_lines.push(format!("  exact {lean_term}"));
+                    derived_map_step(k, deriv, MapGoal::Map(shape), &c.space_exprs, kb, &mut imports);
+                let (premise_at, conclusion_at) =
+                    if relation == "embeds" { (&t_lean, &s_lean) } else { (&s_lean, &t_lean) };
+                lean_lines.push(format!(
+                    "have _rel{k} : (∃ f : ({s_lean}) → ({t_lean}), {}) → ({}) → {guard_sig}({}) := by",
+                    shape.predicate(),
+                    prop_lean_at(kb, premise_prop, premise_at, true),
+                    prop_lean_at(kb, conclusion_prop, conclusion_at, true)
+                ));
+                lean_lines.extend(shape.intro_lines(
+                    *req_embed_quals,
+                    lean_term,
+                    &format!(" hp{guard_binders}"),
+                ));
+                if is_prop_class(kb, premise_prop, true) {
+                    lean_lines.push("  let := hp".to_string());
                 }
+                lean_lines.extend(guard_lets);
+                lean_lines.push(format!("  exact {lean_term}"));
                 steps.push(ProofStep {
                     english: format!(
                         "By relational transfer `{transfer_id}` (`{premise_prop}` transfers to `{conclusion_prop}`)."
@@ -927,6 +1187,7 @@ pub fn proof_from_contradiction(
                 right_expr,
                 prop_id,
                 lean_invariant,
+                deriv,
                 ..
             } => {
                 collect_space_imports(left_expr, kb, &mut imports);
@@ -938,7 +1199,10 @@ pub fn proof_from_contradiction(
                 let r_lean = render_space_lean(right_expr, kb);
                 let k = step_counter;
                 step_counter += 1;
-                let lean_lines = vec![
+                let mut lean_lines = deriv.as_ref().map_or_else(Vec::new, |d| {
+                    derived_map_step(k, d, MapGoal::Homeo, &c.space_exprs, kb, &mut imports)
+                });
+                lean_lines.extend([
                     format!(
                         "have _inv{k} : Nonempty (({l_lean}) ≃ₜ ({r_lean})) → ({}) → ({}) := by",
                         prop_lean_at(kb, prop_id, &l_lean, true),
@@ -951,7 +1215,7 @@ pub fn proof_from_contradiction(
                         prop_lean_at(kb, prop_id, &r_lean, true)
                     ),
                     format!("  rintro ⟨e⟩ hp; exact ({lean_invariant} e.symm).mp hp"),
-                ];
+                ]);
                 steps.push(ProofStep {
                     english: format!("Property `{prop_id}` is invariant under homeomorphism."),
                     lean_lines,
@@ -1162,16 +1426,16 @@ pub fn proof_from_contradiction(
                             "The identity embeds {} into itself.",
                             render_space_english(space_expr, kb)
                         ),
-                        format!("∃ f : ({sp_lean}) → ({sp_lean}), {}", embed_quals_lean(*embed_quals)),
-                        embed_refl_lean(*embed_quals).to_string(),
+                        format!("∃ f : ({sp_lean}) → ({sp_lean}), {}", MapShape::Embedding(*embed_quals).predicate()),
+                        embed_refl_lean(*embed_quals),
                     ),
                     "surjects" => (
                         format!(
                             "The identity surjects {} onto itself.",
                             render_space_english(space_expr, kb)
                         ),
-                        format!("∃ f : ({sp_lean}) → ({sp_lean}), {}", map_quals_lean(*map_quals)),
-                        surject_refl_lean(*map_quals).to_string(),
+                        format!("∃ f : ({sp_lean}) → ({sp_lean}), {}", MapShape::Surjection(*map_quals).predicate()),
+                        surject_refl_lean(*map_quals),
                     ),
                     _ => (
                         format!(
@@ -1194,12 +1458,33 @@ pub fn proof_from_contradiction(
                 prop_id,
                 value,
                 lean,
+                steps: bounds,
                 ..
             } => {
+                for reason in bounds {
+                    steps.extend(card_steps.render(
+                        reason, &mut step_counter, &mut imports, &mut cited_spaces,
+                    ));
+                }
                 collect_space_imports(space_expr, kb, &mut imports);
+                if let Some(&pi) = kb.prop_idx.get(prop_id) {
+                    imports.extend(kb.kb.properties[pi].lean_modules.iter().cloned());
+                }
                 let sp_lean = render_space_lean(space_expr, kb);
-                let lean_lines =
+                let mut lean_lines =
                     cardinal_bridge_lean_lines(lean, &sp_lean, kb, &mut step_counter, &mut imports);
+                // State the comparison, which `order` deduces from the bounds, and then the property.
+                let k = step_counter;
+                step_counter += 1;
+                if let Some(cmp) = bridge_comparison_lean(prop_id, *value, space_expr, kb, &mut imports) {
+                    lean_lines.push(format!(
+                        "try have _cmp{k} : {cmp} := by first | order | grind | tauto"
+                    ));
+                }
+                lean_lines.push(format!(
+                    "try have _prop{k} : {} := by first | grind | tauto | order",
+                    prop_lean_at(kb, prop_id, &sp_lean, *value)
+                ));
                 let pred = property_phrase(kb, prop_id, *value);
                 steps.push(ProofStep {
                     english: format!("Cardinal bounds imply the space {pred} ({lean})."),
@@ -1220,495 +1505,15 @@ pub fn proof_from_contradiction(
         }
     }
 
-    let has_cardinal = c.cardinal_conflict.is_some();
-    if let Some(ref cc) = c.cardinal_conflict {
+    let has_cardinal = c.cardinal_conflict.is_some()
+        || c.labels.iter().any(|l| matches!(l, ClauseLabel::CardinalBridge { .. }));
+    if has_cardinal {
         imports.insert("Mathlib.Tactic.Order".to_string());
         imports.insert("TopologyByExample.Cardinals.Basic".to_string());
-        let mut emitted_bridge_facts: BTreeSet<(String, String, bool)> = BTreeSet::new();
+    }
+    if let Some(ref cc) = c.cardinal_conflict {
         for reason in &cc.steps {
-            match reason {
-                CardReason::BuiltinOrder { desc, lean } => {
-                    if lean.contains("CardinalCharacteristics") || lean.contains("towerNumber") {
-                        imports.insert("TopologyByExample.Axioms.SetTheoryFoundation".to_string());
-                    }
-                    if let Some(module) = standard_bound_module(lean) {
-                        imports.insert(format!("TopologyByExample.Cardinals.{module}"));
-                    }
-                    let lean_lines = if !lean.contains(" _")
-                        && !lean.starts_with("by ")
-                        && !lean.contains("Ordinal.cof_ord_le")
-                    {
-                        let k = step_counter;
-                        step_counter += 1;
-                        vec![format!("have _ord{k} := {lean}")]
-                    } else {
-                        vec![format!("-- {lean}")]
-                    };
-                    steps.push(ProofStep {
-                        english: format!("Cardinal order: {desc}."),
-                        lean_lines,
-                        theorem_id: None,
-                        space_id: None,
-                    });
-                }
-                CardReason::Arithmetic { desc, law, args } => {
-                    let terms: Option<Vec<String>> = args
-                        .iter()
-                        .map(|t| card_term_lean(t, &c.space_exprs, kb, &mut imports))
-                        .collect();
-                    let lean_lines = match terms {
-                        Some(terms) => {
-                            let k = step_counter;
-                            step_counter += 1;
-                            arithmetic_lean_lines(*law, &terms, k)
-                        }
-                        None => vec![format!("-- {law:?}")],
-                    };
-                    steps.push(ProofStep {
-                        english: format!("Cardinal order: {desc}."),
-                        lean_lines,
-                        theorem_id: None,
-                        space_id: None,
-                    });
-                }
-                CardReason::FamilySize {
-                    space_id,
-                    arg,
-                    desc,
-                } => {
-                    let mut lean_lines = Vec::new();
-                    if let Some(sp_expr) = c.space_exprs.get(*space_id) {
-                        collect_space_imports(sp_expr, kb, &mut imports);
-                        let sp_lean = render_space_lean(sp_expr, kb);
-                        let arg_lean = render_card_lean(arg, kb);
-                        let proof_term = family_size_proof_term(sp_expr, arg, kb);
-                        let k = step_counter;
-                        step_counter += 1;
-                        lean_lines.push(format!(
-                            "have _ord{k} : Cardinal.mk ({sp_lean}) = ({arg_lean}) := {proof_term}"
-                        ));
-                    }
-                    steps.push(ProofStep {
-                        english: format!("Cardinal order: {desc}."),
-                        lean_lines,
-                        theorem_id: None,
-                        space_id: None,
-                    });
-                }
-                CardReason::UncountableCardEqSize { space_id } => {
-                    let mut lean_lines = Vec::new();
-                    if let Some(sp_expr) = c.space_exprs.get(*space_id) {
-                        collect_space_imports(sp_expr, kb, &mut imports);
-                        let sp_lean = render_space_lean(sp_expr, kb);
-                        let k = step_counter;
-                        step_counter += 1;
-                        lean_lines.push(format!(
-                            "have _ord{k} : (Cardinal.aleph0 : Cardinal.{{0}}) < TopologyByExample.Cardinals.card ({sp_lean}) → TopologyByExample.Cardinals.card ({sp_lean}) ≤ Cardinal.mk ({sp_lean}) := fun h ↦ (le_total (Cardinal.aleph0 : Cardinal.{{0}}) (Cardinal.mk ({sp_lean}))).elim (fun hle ↦ max_le hle le_rfl) (fun hle ↦ False.elim (lt_irrefl _ (by rw [TopologyByExample.Cardinals.card, max_eq_left hle] at h; exact h)))"
-                        ));
-                        let k2 = step_counter;
-                        step_counter += 1;
-                        lean_lines.push(format!(
-                            "have _ord{k2} := TopologyByExample.Cardinals.mk_le_card ({sp_lean})"
-                        ));
-                        let k3 = step_counter;
-                        step_counter += 1;
-                        lean_lines.push(format!("have _ord{k3} := Cardinal.aleph0_lt_aleph_one.{{0}}"));
-                        for other_expr in &c.space_exprs {
-                            let o_lean = render_space_lean(other_expr, kb);
-                            let ko = step_counter;
-                            step_counter += 1;
-                            lean_lines.push(format!(
-                                "have _ord{ko} := TopologyByExample.Cardinals.aleph0_le_weight ({o_lean})"
-                            ));
-                        }
-                    }
-                    steps.push(ProofStep {
-                        english: "Cardinal order: uncountable card equals |X|.".to_string(),
-                        lean_lines,
-                        theorem_id: None,
-                        space_id: None,
-                    });
-                }
-                CardReason::AxiomOrder { axiom, desc, lean } => {
-                    let mut lean_lines = vec![format!("-- {lean}")];
-                    if axiom == "~ch" {
-                        let k = step_counter;
-                        step_counter += 1;
-                        lean_lines.push(format!("have _ord{k} := Cardinal.aleph_one_le_continuum.{{0}}"));
-                        let k2 = step_counter;
-                        step_counter += 1;
-                        lean_lines.push(format!(
-                            "have _ord{k2} : Cardinal.aleph.{{0}} 1 < Cardinal.aleph.{{0}} 2 := Cardinal.aleph_lt_aleph.mpr (by norm_num)"
-                        ));
-                    }
-                    steps.push(ProofStep {
-                        english: format!("Under active axioms: {desc}."),
-                        lean_lines,
-                        theorem_id: None,
-                        space_id: None,
-                    });
-                }
-                CardReason::SpaceComputation {
-                    space_id,
-                    desc,
-                    lean,
-                } => {
-                    cited_spaces.insert(space_id.clone());
-                    // A cardinal computation can live outside the space's defining module.
-                    if let Some(&si) = kb.space_idx.get(space_id) {
-                        let facts = &kb.kb.spaces[si].cardinals;
-                        if let Some(fact) = facts.iter().find(|f| &f.lean == lean) {
-                            imports.extend(fact.lean_modules.iter().cloned());
-                        }
-                    }
-                    let k = step_counter;
-                    step_counter += 1;
-                    steps.push(ProofStep {
-                        english: format!("For {}: {desc}.", space_subject(kb, space_id)),
-                        lean_lines: vec![format!("have _card{k} := {lean}")],
-                        theorem_id: None,
-                        space_id: Some(space_id.clone()),
-                    });
-                }
-                CardReason::Bridge {
-                    space_id,
-                    space_name,
-                    property,
-                    positive,
-                    lean,
-                } => {
-                    let mut lean_lines = Vec::new();
-                    if let Some(sp_expr) = c.space_exprs.get(*space_id) {
-                        collect_space_imports(sp_expr, kb, &mut imports);
-                        let sp_lean = render_space_lean(sp_expr, kb);
-                        lean_lines.extend(cardinal_bridge_lean_lines(
-                            lean,
-                            &sp_lean,
-                            kb,
-                            &mut step_counter,
-                            &mut imports,
-                        ));
-                    }
-                    if let Some(sid) = space_name {
-                        if emitted_bridge_facts.insert((sid.clone(), property.clone(), *positive)) {
-                            if let Some(&si) = kb.space_idx.get(sid) {
-                                let sp = &kb.kb.spaces[si];
-                                if let Some(fact) = sp
-                                    .facts
-                                    .iter()
-                                    .find(|f| f.property == *property && f.value == *positive)
-                                {
-                                    if let Some(raw) = fact
-                                        .lean_expr
-                                        .as_ref()
-                                        .or(fact.lean_proof.as_ref())
-                                        .or(fact.lean.as_ref())
-                                    {
-                                        cited_spaces.insert(sid.clone());
-                                        imports.extend(sp.lean_modules.iter().cloned());
-                                        imports.extend(fact.lean_modules.iter().cloned());
-                                        if let Some(&pi) = kb.prop_idx.get(property) {
-                                            imports.extend(kb.kb.properties[pi].lean_modules.iter().cloned());
-                                        }
-                                        let sp_lean =
-                                            render_space_lean(&SpaceExpr::Named { id: sid.clone() }, kb);
-                                        let goal_ty =
-                                            prop_lean_at(kb, property, &sp_lean, *positive);
-                                        let expr = if raw == "instance" {
-                                            "inferInstance".to_string()
-                                        } else {
-                                            raw.clone()
-                                        };
-                                        let k = step_counter;
-                                        step_counter += 1;
-                                        lean_lines.push(format!(
-                                            "have _cardbr{k} : {goal_ty} := {expr}"
-                                        ));
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    if let Some(sp_expr) = c.space_exprs.get(*space_id) {
-                        if let Some(cmp) =
-                            bridge_comparison_lean(property, *positive, sp_expr, kb, &mut imports)
-                        {
-                            let k = step_counter;
-                            step_counter += 1;
-                            lean_lines.push(format!("try have _cmp{k} : {cmp} := by first | grind | tauto"));
-                        }
-                    }
-                    steps.push(ProofStep {
-                        english: format!(
-                            "Cardinal equivalence for `{}{property}` ({lean}).",
-                            if *positive { "" } else { "~" }
-                        ),
-                        lean_lines,
-                        theorem_id: None,
-                        space_id: None,
-                    });
-                }
-                CardReason::GeneralRule {
-                    space_id,
-                    desc,
-                    lean,
-                    rule,
-                    ..
-                } => {
-                    let mut lean_lines = Vec::new();
-                    if let Some(sp_expr) = c.space_exprs.get(*space_id) {
-                        collect_space_imports(sp_expr, kb, &mut imports);
-                        let sp_lean = render_space_lean(sp_expr, kb);
-                        lean_lines.extend(cardinal_general_rule_lean_lines(
-                            lean,
-                            rule.map(|ri| &kb.kb.cardinal_rules[ri]),
-                            &sp_lean,
-                            kb,
-                            &mut step_counter,
-                            &mut imports,
-                        ));
-                    }
-                    steps.push(ProofStep {
-                        english: format!("Cardinal inequality: {desc} ({lean})."),
-                        lean_lines,
-                        theorem_id: None,
-                        space_id: None,
-                    });
-                }
-                CardReason::RelationalRule {
-                    source,
-                    target,
-                    relation,
-                    edge_embed_quals,
-                    edge_map_quals,
-                    req_embed_quals,
-                    func,
-                    direction,
-                    parts,
-                    guards,
-                    derive_closed,
-                    desc,
-                    lean,
-                    lean_module,
-                } => {
-                    if !lean_module.is_empty() {
-                        imports.insert(lean_module.clone());
-                    }
-                    let mut lean_lines = Vec::new();
-                    if let (Some(src_expr), Some(tgt_expr)) =
-                        (c.space_exprs.get(*source), c.space_exprs.get(*target))
-                    {
-                        collect_space_imports(src_expr, kb, &mut imports);
-                        collect_space_imports(tgt_expr, kb, &mut imports);
-                        let s_lean = render_space_lean(src_expr, kb);
-                        let t_lean = render_space_lean(tgt_expr, kb);
-                        let card_fn = |sp: &str| {
-                            if func == "size" {
-                                format!("Cardinal.mk ({sp})")
-                            } else {
-                                format!("TopologyByExample.Cardinals.{func} ({sp})")
-                            }
-                        };
-                        let concl = match direction.as_str() {
-                            "source_le_target" => format!("{} ≤ {}", card_fn(&s_lean), card_fn(&t_lean)),
-                            "target_le_source" => format!("{} ≤ {}", card_fn(&t_lean), card_fn(&s_lean)),
-                            "eq" => format!("{} = {}", card_fn(&s_lean), card_fn(&t_lean)),
-                            _ => String::new(),
-                        };
-                        if !concl.is_empty() {
-                            let mut guard_sig = String::new();
-                            let mut guard_binders = String::new();
-                            let mut guard_lets = Vec::new();
-                            for (gi, (role, gp, gpos)) in guards.iter().enumerate() {
-                                if let Some(&pi) = kb.prop_idx.get(gp) {
-                                    imports.extend(kb.kb.properties[pi].lean_modules.iter().cloned());
-                                }
-                                let sp_l = if role == "source" { &s_lean } else { &t_lean };
-                                guard_sig.push_str(&format!(
-                                    "({}) → ",
-                                    prop_lean_at(kb, gp, sp_l, *gpos)
-                                ));
-                                guard_binders.push_str(&format!(" hg{gi}"));
-                                if is_prop_class(kb, gp, *gpos) {
-                                    guard_lets.push(format!("  let := hg{gi}"));
-                                }
-                            }
-                            let k = step_counter;
-                            step_counter += 1;
-                            lean_lines.extend(composite_step(
-                                k, relation, parts, *edge_embed_quals, *edge_map_quals, &c.space_exprs, kb,
-                            ));
-                            if relation == "embeds" {
-                                let edge_pred = embed_quals_lean(*edge_embed_quals);
-                                lean_lines.push(format!(
-                                    "have _rc{k} : (∃ f : ({s_lean}) → ({t_lean}), {edge_pred}) → {guard_sig}({concl}) := by"
-                                ));
-                                match (
-                                    edge_embed_quals.closed,
-                                    edge_embed_quals.open,
-                                    edge_embed_quals.dense,
-                                ) {
-                                    (true, true, false) => {
-                                        lean_lines.push(format!(
-                                            "  rintro ⟨f, hf_c, hf_o⟩{guard_binders}"
-                                        ));
-                                        if req_embed_quals.closed {
-                                            lean_lines.push("  have hf := hf_c".to_string());
-                                        } else if req_embed_quals.open {
-                                            lean_lines.push("  have hf := hf_o".to_string());
-                                        } else {
-                                            lean_lines
-                                                .push("  have hf := hf_c.isEmbedding".to_string());
-                                        }
-                                    }
-                                    (true, true, true) => {
-                                        lean_lines.push(format!(
-                                            "  rintro ⟨f, hf_c, hf_o, hdense⟩{guard_binders}"
-                                        ));
-                                        if req_embed_quals.closed {
-                                            lean_lines.push("  have hf := hf_c".to_string());
-                                        } else if req_embed_quals.open {
-                                            lean_lines.push("  have hf := hf_o".to_string());
-                                        } else {
-                                            lean_lines
-                                                .push("  have hf := hf_c.isEmbedding".to_string());
-                                        }
-                                    }
-                                    (false, true, true) => {
-                                        lean_lines.push(format!(
-                                            "  rintro ⟨f, hf_o, hdense⟩{guard_binders}"
-                                        ));
-                                        if req_embed_quals.open {
-                                            lean_lines.push("  have hf := hf_o".to_string());
-                                        } else {
-                                            lean_lines
-                                                .push("  have hf := hf_o.isEmbedding".to_string());
-                                        }
-                                    }
-                                    (true, false, true) => {
-                                        lean_lines.push(format!(
-                                            "  rintro ⟨f, hf_c, hdense⟩{guard_binders}"
-                                        ));
-                                        if req_embed_quals.closed {
-                                            lean_lines.push("  have hf := hf_c".to_string());
-                                        } else {
-                                            lean_lines
-                                                .push("  have hf := hf_c.isEmbedding".to_string());
-                                        }
-                                    }
-                                    (false, false, true) => {
-                                        lean_lines.push(format!(
-                                            "  rintro ⟨f, hf, hdense⟩{guard_binders}"
-                                        ));
-                                    }
-                                    _ => {
-                                        lean_lines.push(format!("  rintro ⟨f, hf⟩{guard_binders}"));
-                                        if (edge_embed_quals.closed || edge_embed_quals.open)
-                                            && req_embed_quals.is_bare()
-                                        {
-                                            lean_lines
-                                                .push("  have hf := hf.isEmbedding".to_string());
-                                        }
-                                    }
-                                }
-                                lean_lines.extend(guard_lets);
-                                if *derive_closed {
-                                    lean_lines.push(DERIVE_CLOSED_EMBEDDING.to_string());
-                                }
-                                lean_lines.push(format!("  exact {lean}"));
-                            } else {
-                                let edge_pred = map_quals_lean(*edge_map_quals);
-                                lean_lines.push(format!(
-                                    "have _rc{k} : (∃ f : ({s_lean}) → ({t_lean}), {edge_pred}) → {guard_sig}({concl}) := by"
-                                ));
-                                let mq = edge_map_quals.close();
-                                if mq.perfect || mq.proper {
-                                    lean_lines.push(format!(
-                                        "  rintro ⟨f, hf, hclosed, hsurj, _⟩{guard_binders}"
-                                    ));
-                                } else if mq.cell_like || mq.monotone || mq.finite_to_one || mq.light
-                                {
-                                    lean_lines
-                                        .push(format!("  rintro ⟨f, hf, hsurj, _⟩{guard_binders}"));
-                                } else if mq.open && mq.closed {
-                                    lean_lines.push(format!(
-                                        "  rintro ⟨f, hf, hopen, hclosed, hsurj⟩{guard_binders}"
-                                    ));
-                                } else if mq.open {
-                                    lean_lines.push(format!(
-                                        "  rintro ⟨f, hf, hopen, hsurj⟩{guard_binders}"
-                                    ));
-                                } else if mq.closed {
-                                    lean_lines.push(format!(
-                                        "  rintro ⟨f, hf, hclosed, hsurj⟩{guard_binders}"
-                                    ));
-                                } else if mq.quotient {
-                                    lean_lines.push(format!("  rintro ⟨f, hq⟩{guard_binders}"));
-                                    lean_lines.push("  have hf := hq.continuous".to_string());
-                                    lean_lines.push("  have hsurj := hq.surjective".to_string());
-                                } else {
-                                    lean_lines
-                                        .push(format!("  rintro ⟨f, hf, hsurj⟩{guard_binders}"));
-                                }
-                                lean_lines.extend(guard_lets);
-                                if *derive_closed {
-                                    lean_lines.extend(derive_closed_map_lines(lean));
-                                }
-                                lean_lines.push(format!("  exact {lean}"));
-                            }
-                        }
-                    }
-                    steps.push(ProofStep {
-                        english: format!("Cardinal inequality: {desc} ({lean})."),
-                        lean_lines,
-                        theorem_id: None,
-                        space_id: None,
-                    });
-                }
-                CardReason::QueryAssumption { desc } => {
-                    steps.push(ProofStep {
-                        english: format!("By assumption: {desc}."),
-                        lean_lines: Vec::new(),
-                        theorem_id: None,
-                        space_id: None,
-                    });
-                }
-                CardReason::NeqUpgrade { desc } => {
-                    steps.push(ProofStep {
-                        english: format!("{desc}."),
-                        lean_lines: Vec::new(),
-                        theorem_id: None,
-                        space_id: None,
-                    });
-                }
-                CardReason::ConstructionBound {
-                    desc,
-                    lean_lines,
-                    lean_module,
-                } => {
-                    if !lean_module.is_empty() {
-                        imports.insert(lean_module.clone());
-                    }
-                    let mut rendered = Vec::new();
-                    for line in lean_lines {
-                        let k = step_counter;
-                        step_counter += 1;
-                        let unique = line
-                            .replacen("have _cb_a0", &format!("have _cb_a0_{k}"), 1)
-                            .replacen("have _cb_nz", &format!("have _cb_nz_{k}"), 1)
-                            .replacen("have _cb_ge1", &format!("have _cb_ge1_{k}"), 1)
-                            .replacen("have _cb ", &format!("have _cb{k} "), 1)
-                            .replacen("have _cb:", &format!("have _cb{k}:"), 1);
-                        rendered.push(unique);
-                    }
-                    steps.push(ProofStep {
-                        english: format!("Cardinal bound: {desc}."),
-                        lean_lines: rendered,
-                        theorem_id: None,
-                        space_id: None,
-                    });
-                }
-            }
+            steps.extend(card_steps.render(reason, &mut step_counter, &mut imports, &mut cited_spaces));
         }
     }
 
@@ -2342,6 +2147,107 @@ pub fn cardinal_rule_examples(kb: &KbIndex) -> String {
     format!("{imports}\nopen Set Filter Topology Cardinal\n\n{body}")
 }
 
+/// Lean lines stating and proving an implication of the catalogue for every space.
+fn implication_lean_lines(
+    th: &ImplicationDef,
+    name: &str,
+    kb: &KbIndex,
+    imports: &mut BTreeSet<String>,
+) -> Vec<String> {
+    for m in &th.lean_modules {
+        imports.insert(m.clone());
+    }
+    for (p, _) in &th.hypotheses {
+        if let Some(&pi) = kb.prop_idx.get(p) {
+            imports.extend(kb.kb.properties[pi].lean_modules.iter().cloned());
+        }
+    }
+    if let Some((cp, _)) = &th.conclusion {
+        if let Some(&pi) = kb.prop_idx.get(cp) {
+            imports.extend(kb.kb.properties[pi].lean_modules.iter().cloned());
+        }
+    }
+    for cid in &th.conditions {
+        if let Some(&ci) = kb.cond_idx.get(cid) {
+            imports.extend(kb.kb.conditions[ci].lean_modules.iter().cloned());
+        }
+    }
+
+    let mut arrow_parts = Vec::new();
+    let mut intro_names = Vec::new();
+    let mut let_insts = Vec::new();
+
+    for (i, ax) in th.axioms.iter().enumerate() {
+        let an = format!("a{}", i + 1);
+        arrow_parts.push(format!("({})", render_axiom_lit_lean(ax, kb)));
+        intro_names.push(an);
+    }
+    for (i, (p, pos)) in th.hypotheses.iter().enumerate() {
+        let hn = format!("h{}", i + 1);
+        arrow_parts.push(format!("({})", prop_lean_at(kb, p, "X", *pos)));
+        intro_names.push(hn.clone());
+        if is_prop_class(kb, p, *pos) {
+            let_insts.push(hn);
+        }
+    }
+    for (i, cid) in th.conditions.iter().enumerate() {
+        let cn = format!("c{}", i + 1);
+        arrow_parts.push(format!("({})", cond_lean_at(kb, cid, "X")));
+        intro_names.push(cn.clone());
+        if is_cond_class(kb, cid) {
+            let_insts.push(cn);
+        }
+    }
+    let concl_x = match &th.conclusion {
+        Some((cp, cpos)) => prop_lean_at(kb, cp, "X", *cpos),
+        None => "False".to_string(),
+    };
+    arrow_parts.push(format!("({concl_x})"));
+
+    let expr = th
+        .lean_expr
+        .as_deref()
+        .or(th.lean.as_deref())
+        .unwrap_or("inferInstance");
+    let expr = if expr == "instance" { "inferInstance" } else { expr };
+
+    let mut lean_lines = vec![
+        format!("have {name} : ∀ (X : Type _) [TopologicalSpace X], {} := by", arrow_parts.join(" → ")),
+        // Catalogue proof terms can name the topology explicitly as `t`.
+        format!("  intro X t {}", intro_names.join(" ")),
+    ];
+    lean_lines.extend(let_insts.iter().map(|li| format!("  let := {li}")));
+    lean_lines.push(format!("  exact ({expr} : {concl_x})"));
+    lean_lines
+}
+
+/// The implications that instance search proves, as they are emitted. There is one source for each
+/// set of imports, so that a missing import is not supplied by another implication.
+pub fn instance_implication_examples(kb: &KbIndex) -> Vec<String> {
+    let mut sources: BTreeMap<BTreeSet<String>, String> = BTreeMap::new();
+    for th in &kb.kb.implications {
+        if th.lean_expr.as_deref() != Some("inferInstance") {
+            continue;
+        }
+        let mut imports = BTreeSet::from(["TopologyByExample.Prelude".to_string()]);
+        let lines = implication_lean_lines(th, "_imp", kb, &mut imports);
+        let body = sources.entry(imports).or_default();
+        body.push_str(&format!("-- {}\nexample : True := by\n", th.id));
+        for line in lines {
+            // A refutation applies the statement to a space, which fixes the universe.
+            body.push_str(&format!("  {}\n", line.replace("(X : Type _)", "(X : Type)")));
+        }
+        body.push_str("  trivial\n");
+    }
+    sources
+        .into_iter()
+        .map(|(imports, body)| {
+            let imports: String = imports.iter().map(|m| format!("import {m}\n")).collect();
+            format!("{imports}\nopen Set Filter Topology Cardinal\n\n{body}")
+        })
+        .collect()
+}
+
 /// Lean lines proving the bound of a general cardinal rule on the space `sp_lean`. `rule` is its
 /// entry in the knowledge base, or `None` for the bounds every space gets when it is interned.
 fn cardinal_general_rule_lean_lines(
@@ -2658,7 +2564,7 @@ pub fn render_atom_lean(atom: &Atom, kb: &KbIndex) -> String {
         } => {
             let s = render_space_lean(source, kb);
             let t = render_space_lean(target, kb);
-            let pred = embed_quals_lean(*quals);
+            let pred = MapShape::Embedding(*quals).predicate();
             format!("∃ f : ({s}) → ({t}), {pred}")
         }
         Atom::Surjects {
@@ -2668,7 +2574,7 @@ pub fn render_atom_lean(atom: &Atom, kb: &KbIndex) -> String {
         } => {
             let s = render_space_lean(source, kb);
             let t = render_space_lean(target, kb);
-            let pred = map_quals_lean(*quals);
+            let pred = MapShape::Surjection(*quals).predicate();
             format!("∃ f : ({s}) → ({t}), {pred}")
         }
         Atom::Homeo { left, right } => {
@@ -2779,373 +2685,87 @@ fn render_nat_cmp_lean(left: &NatExpr, op: CmpOp, right: &NatExpr, kb: &KbIndex)
     format!("True /- {left} {sym} {right} -/")
 }
 
-pub fn embed_refl_lean(q: EmbedQuals) -> &'static str {
-    match (q.closed, q.open, q.dense) {
-        (false, false, false) => "⟨id, Topology.IsEmbedding.id⟩",
-        (true, false, false) => "⟨id, Topology.IsClosedEmbedding.id⟩",
-        (false, true, false) => "⟨id, Topology.IsOpenEmbedding.id⟩",
-        (false, false, true) => "⟨id, Topology.IsEmbedding.id, denseRange_id⟩",
-        (true, true, false) => "⟨id, Topology.IsClosedEmbedding.id, Topology.IsOpenEmbedding.id⟩",
-        (false, true, true) => "⟨id, Topology.IsOpenEmbedding.id, denseRange_id⟩",
-        (true, false, true) => "⟨id, Topology.IsClosedEmbedding.id, denseRange_id⟩",
-        (true, true, true) => {
-            "⟨id, Topology.IsClosedEmbedding.id, Topology.IsOpenEmbedding.id, denseRange_id⟩"
-        }
-    }
+pub fn embed_refl_lean(q: EmbedQuals) -> String {
+    MapShape::Embedding(q).identity_term()
 }
 
-pub fn surject_refl_lean(q: MapQuals) -> &'static str {
-    let q = q.close();
-    if q.perfect || q.proper {
-        "⟨id, continuous_id, IsClosedMap.id, Function.surjective_id, fun _ => by simpa using isCompact_singleton⟩"
-    } else if q.cell_like {
-        "⟨id, continuous_id, Function.surjective_id, fun _ => ⟨by simpa using isCompact_singleton, by simpa using isConnected_singleton⟩⟩"
-    } else if q.monotone {
-        "⟨id, continuous_id, Function.surjective_id, fun _ => by simpa using isConnected_singleton⟩"
-    } else if q.finite_to_one {
-        "⟨id, continuous_id, Function.surjective_id, fun _ => by simpa using Set.finite_singleton _⟩"
-    } else if q.light {
-        "⟨id, continuous_id, Function.surjective_id, fun _ => by simpa using isTotallyDisconnected_singleton⟩"
-    } else if q.open && q.closed {
-        "⟨id, continuous_id, IsOpenMap.id, IsClosedMap.id, Function.surjective_id⟩"
-    } else if q.open {
-        "⟨id, continuous_id, IsOpenMap.id, Function.surjective_id⟩"
-    } else if q.closed {
-        "⟨id, continuous_id, IsClosedMap.id, Function.surjective_id⟩"
-    } else if q.quotient {
-        "⟨id, Topology.IsQuotientMap.id⟩"
+pub fn surject_refl_lean(q: MapQuals) -> String {
+    MapShape::Surjection(q).identity_term()
+}
+
+/// Lean statement that `guard` holds of the space `space`.
+fn guard_lean(kb: &KbIndex, guard: &SpaceGuard, space: &str) -> String {
+    if guard.is_condition {
+        cond_lean_at(kb, guard.name, space)
     } else {
-        "⟨id, continuous_id, Function.surjective_id⟩"
+        prop_lean_at(kb, guard.name, space, true)
     }
 }
 
-fn embed_quals_lean(q: EmbedQuals) -> &'static str {
-    match (q.closed, q.open, q.dense) {
-        (false, false, false) => "Topology.IsEmbedding f",
-        (true, false, false) => "Topology.IsClosedEmbedding f",
-        (false, true, false) => "Topology.IsOpenEmbedding f",
-        (false, false, true) => "Topology.IsEmbedding f ∧ DenseRange f",
-        (true, true, false) => "Topology.IsClosedEmbedding f ∧ Topology.IsOpenEmbedding f",
-        (false, true, true) => "Topology.IsOpenEmbedding f ∧ DenseRange f",
-        (true, false, true) => "Topology.IsClosedEmbedding f ∧ DenseRange f",
-        (true, true, true) => {
-            "Topology.IsClosedEmbedding f ∧ Topology.IsOpenEmbedding f ∧ DenseRange f"
-        }
+/// The modules that a replayed derivation and the statements of its guards need.
+fn replayed_modules(replayed: &ReplayedMap, kb: &KbIndex) -> Vec<String> {
+    let mut modules = replayed.modules.clone();
+    for guard in &replayed.guards {
+        let stated = if guard.is_condition {
+            kb.cond_idx.get(guard.name).map(|&i| &kb.kb.conditions[i].lean_modules)
+        } else {
+            kb.prop_idx.get(guard.name).map(|&i| &kb.kb.properties[i].lean_modules)
+        };
+        modules.extend(stated.into_iter().flatten().cloned());
     }
+    modules
 }
 
-/// Strengthen `hf` once the source is known compact and the target Hausdorff.
-const DERIVE_CLOSED_EMBEDDING: &str =
-    "  have hf := Continuous.isClosedEmbedding hf.continuous hf.injective";
-
-/// Derive `hclosed` (and `hq` when `term` uses it) for a continuous surjection from a compact
-/// space onto a Hausdorff space.
-fn derive_closed_map_lines(term: &str) -> Vec<String> {
-    let mut lines = vec!["  have hclosed : IsClosedMap f := hf.isClosedMap".to_string()];
-    if term.contains("hq") {
-        lines.push(
-            "  have hq : Topology.IsQuotientMap f := hclosed.isQuotientMap hf hsurj".to_string(),
-        );
+/// For a map that is not itself given in the form that a rule uses, a step deriving that form
+/// from the given relations. The step takes the properties that the derivation relies on as
+/// hypotheses.
+fn derived_map_step(
+    k: usize,
+    deriv: &MapDeriv,
+    goal: MapGoal,
+    spaces: &[SpaceExpr],
+    kb: &KbIndex,
+    imports: &mut BTreeSet<String>,
+) -> Vec<String> {
+    let as_given = match (deriv, goal) {
+        (MapDeriv::Given { shape, .. }, MapGoal::Map(wanted)) => *shape == wanted,
+        (MapDeriv::Homeo { .. }, MapGoal::Homeo) => true,
+        _ => false,
+    };
+    if as_given {
+        return Vec::new();
     }
+    let space = |id: usize| spaces.get(id).map(|e| render_space_lean(e, kb));
+    let Some(replayed) = deriv.replay(goal, space, |guard, sp| guard_lean(kb, guard, sp)) else {
+        return Vec::new();
+    };
+    imports.extend(replayed_modules(&replayed, kb));
+    let mut lines = vec![format!("have _comp{k} : {} := by", replayed.statement)];
+    lines.extend(replayed.tactics.into_iter().map(|t| format!("  {t}")));
     lines
 }
 
-/// For a composite of several given maps, a step deriving the composite from them.
-fn composite_step(
-    k: usize,
-    relation: &str,
-    parts: &[GivenMap],
-    embed: EmbedQuals,
-    map: MapQuals,
-    spaces: &[SpaceExpr],
+/// A proof of a goal about one map from the relations in the context.
+pub struct MapGoalProof {
+    pub lean_term: String,
+    /// Properties of spaces that the context must state for `lean_term` to compile.
+    pub guards: Vec<SpaceGuard>,
+    pub modules: Vec<String>,
+}
+
+/// Prove `goal` of the map (or homeomorphism) derived by `deriv`.
+pub fn map_goal_proof(
+    deriv: &MapDeriv,
+    goal: MapGoal,
+    space: impl Fn(usize) -> Option<String>,
     kb: &KbIndex,
-) -> Vec<String> {
-    if parts.len() < 2 {
-        return Vec::new();
-    }
-    let exprs = |id: usize| spaces.get(id).map(|e| render_space_lean(e, kb));
-    let term = if relation == "embeds" {
-        composite_embedding_term(parts, embed)
-    } else {
-        composite_surjection_term(parts, map)
-    };
-    let (Some(term), Some(statement)) = (term, composite_statement(relation, parts, embed, map, exprs)) else {
-        return Vec::new();
-    };
-    vec![format!("have _comp{k} : {statement} :="), format!("  {term}")]
-}
-
-/// `(∃ f₁, …) → … → (∃ f, …)`: the given maps yield their composite with the stated qualifiers.
-fn composite_statement(
-    relation: &str,
-    parts: &[GivenMap],
-    embed: EmbedQuals,
-    map: MapQuals,
-    space: impl Fn(usize) -> Option<String>,
-) -> Option<String> {
-    let exists = |source: usize, target: usize, e: EmbedQuals, m: MapQuals| {
-        let pred = if relation == "embeds" { embed_quals_lean(e) } else { map_quals_lean(m) };
-        Some(format!("(∃ f : ({}) → ({}), {pred})", space(source)?, space(target)?))
-    };
-    let mut out = String::new();
-    for p in parts {
-        out.push_str(&exists(p.source, p.target, p.embed_quals, p.map_quals)?);
-        out.push_str(" → ");
-    }
-    out.push_str(&exists(parts.first()?.source, parts.last()?.target, embed, map)?);
-    Some(out)
-}
-
-/// `h_n.comp (… (h₂.comp h₁))`, for facts that compose in the order of `Function.comp`.
-fn comp_chain(facts: impl IntoIterator<Item = String>) -> String {
-    facts
-        .into_iter()
-        .reduce(|acc, h| format!("({h}.comp {acc})"))
-        .unwrap_or_default()
-}
-
-fn composite_function(n: usize) -> String {
-    (1..n).fold("f0".to_string(), |acc, i| format!("(f{i} ∘ {acc})"))
-}
-
-/// A proof of `composite_statement` for embeddings; `None` unless each part has the qualifiers `goal`.
-fn composite_embedding_term(parts: &[GivenMap], goal: EmbedQuals) -> Option<String> {
-    if parts.is_empty() || !parts.iter().all(|p| p.embed_quals.entails(goal)) {
-        return None;
-    }
-    let binders: Vec<String> = parts
-        .iter()
-        .enumerate()
-        .map(|(i, p)| {
-            let q = p.embed_quals;
-            let mut names = vec![format!("f{i}")];
-            if q.closed {
-                names.push(format!("hc{i}"));
-            }
-            if q.open {
-                names.push(format!("ho{i}"));
-            }
-            if !q.closed && !q.open {
-                names.push(format!("he{i}"));
-            }
-            if q.dense {
-                names.push(format!("hd{i}"));
-            }
-            format!("⟨{}⟩", names.join(", "))
-        })
-        .collect();
-    let embedding = |(i, p): (usize, &GivenMap)| {
-        if p.embed_quals.closed {
-            format!("hc{i}.isEmbedding")
-        } else if p.embed_quals.open {
-            format!("ho{i}.isEmbedding")
-        } else {
-            format!("he{i}")
-        }
-    };
-    let n = parts.len();
-    let mut facts = Vec::new();
-    if goal.closed {
-        facts.push(comp_chain((0..n).map(|i| format!("hc{i}"))));
-    }
-    if goal.open {
-        facts.push(comp_chain((0..n).map(|i| format!("ho{i}"))));
-    }
-    if !goal.closed && !goal.open {
-        facts.push(comp_chain(parts.iter().enumerate().map(embedding)));
-    }
-    if goal.dense {
-        let dense = (1..n).fold("hd0".to_string(), |acc, i| {
-            format!("(hd{i}.comp {acc} {}.continuous)", embedding((i, &parts[i])))
-        });
-        facts.push(dense);
-    }
-    Some(format!(
-        "fun {} => ⟨{}, {}⟩",
-        binders.join(" "),
-        composite_function(n),
-        facts.join(", ")
-    ))
-}
-
-/// A proof of `composite_statement` for continuous surjections, where `goal` asks for no more than
-/// open, closed and quotient maps; `None` if the stated forms of the parts do not give it.
-fn composite_surjection_term(parts: &[GivenMap], goal: MapQuals) -> Option<String> {
-    let goal = goal.close();
-    if parts.is_empty()
-        || goal != goal.stated_topological()
-        || !parts.iter().all(|p| p.map_quals.stated_topological().entails(goal))
-    {
-        return None;
-    }
-    let binders: Vec<String> = parts
-        .iter()
-        .enumerate()
-        .map(|(i, p)| {
-            let q = p.map_quals.close();
-            let shown = q.stated_topological();
-            if shown.quotient && !shown.open && !shown.closed {
-                return format!("⟨f{i}, hq{i}⟩");
-            }
-            let mut names = vec![format!("f{i}"), format!("hf{i}")];
-            if shown.open {
-                names.push(format!("ho{i}"));
-            }
-            if shown.closed {
-                names.push(format!("hc{i}"));
-            }
-            names.push(format!("hs{i}"));
-            if q.perfect || q.proper || q.cell_like || q.monotone || q.finite_to_one || q.light {
-                names.push("_".to_string());
-            }
-            format!("⟨{}⟩", names.join(", "))
-        })
-        .collect();
-    let n = parts.len();
-    let shown = |i: usize| parts[i].map_quals.stated_topological();
-    let only_quotient = |i: usize| shown(i).quotient && !shown(i).open && !shown(i).closed;
-    let mut facts = Vec::new();
-    if goal.quotient && !goal.open && !goal.closed {
-        facts.push(comp_chain((0..n).map(|i| {
-            if shown(i).open {
-                format!("(ho{i}.isQuotientMap hf{i} hs{i})")
-            } else if shown(i).closed {
-                format!("(hc{i}.isQuotientMap hf{i} hs{i})")
-            } else {
-                format!("hq{i}")
-            }
-        })));
-    } else {
-        facts.push(comp_chain((0..n).map(|i| {
-            if only_quotient(i) { format!("hq{i}.continuous") } else { format!("hf{i}") }
-        })));
-        if goal.open {
-            facts.push(comp_chain((0..n).map(|i| format!("ho{i}"))));
-        }
-        if goal.closed {
-            facts.push(comp_chain((0..n).map(|i| format!("hc{i}"))));
-        }
-        facts.push(comp_chain((0..n).map(|i| {
-            if only_quotient(i) { format!("hq{i}.surjective") } else { format!("hs{i}") }
-        })));
-    }
-    Some(format!(
-        "fun {} => ⟨{}, {}⟩",
-        binders.join(" "),
-        composite_function(n),
-        facts.join(", ")
-    ))
-}
-
-/// A term proving `∃ f, …` with the qualifiers `goal` from hypotheses that state the given maps of
-/// `edge`, together with compactness of the source and the T₂ property of the target if needed.
-pub fn embedding_goal_term(
-    edge: &EmbedEdge,
-    goal: EmbedQuals,
-    space: impl Fn(usize) -> Option<String>,
-) -> Option<String> {
-    let (stated, derive_closed) = edge.quals_for(goal);
-    let base = if derive_closed { EmbedQuals { closed: false, ..goal } } else { goal };
-    edge.asserted.filter(|_| stated.entails(base))?;
-    let term = composite_embedding_term(&edge.parts, base)?;
-    let (src, tgt) = (space(edge.source)?, space(edge.target)?);
-    let statement = composite_statement("embeds", &edge.parts, base, MapQuals::CONTINUOUS, space)?;
-    let derived = derive_closed.then(|| {
-        let mut names = vec!["f"];
-        let mut facts = vec!["hf.continuous.isClosedEmbedding hf.injective"];
-        if base.open {
-            names.push("ho");
-            facts.push("ho");
-        } else {
-            names.push("hf");
-        }
-        if base.dense {
-            names.push("hd");
-            facts.push("hd");
-        }
-        let hf = if base.open { "have hf := ho.isEmbedding; " } else { "" };
-        (names.join(", "), hf, facts.join(", "))
-    });
-    Some(goal_term(&statement, &term, edge.parts.len(), &src, &tgt, derived))
-}
-
-/// The analogue of `embedding_goal_term` for continuous surjections. A condition on fibres is only
-/// carried over from a single given map.
-pub fn surjection_goal_term(
-    edge: &SurjEdge,
-    goal: MapQuals,
-    space: impl Fn(usize) -> Option<String>,
-) -> Option<String> {
-    let goal = goal.close();
-    let (stated, derive_closed) = edge.quals_for(goal);
-    edge.asserted.filter(|_| derive_closed || stated.entails(goal))?;
-    let (src, tgt) = (space(edge.source)?, space(edge.target)?);
-    if goal != goal.stated_topological() {
-        if derive_closed || edge.parts.len() != 1 {
-            return None;
-        }
-        let pred = map_quals_lean(stated);
-        return Some(format!(
-            "(by have h_map : ∃ f : ({src}) → ({tgt}), {pred} := (by tauto); rcases h_map with ⟨f, hf⟩; exact ⟨f, by tauto⟩)"
-        ));
-    }
-    let base = if derive_closed { MapQuals { open: goal.open, ..MapQuals::CONTINUOUS }.close() } else { goal };
-    let term = composite_surjection_term(&edge.parts, base)?;
-    let statement = composite_statement("surjects", &edge.parts, EmbedQuals::BARE, base, space)?;
-    let derived = derive_closed.then(|| match (goal.open, goal.closed) {
-        (true, _) => ("f, hf, ho, hs".to_string(), "", "hf, ho, hf.isClosedMap, hs".to_string()),
-        (false, true) => ("f, hf, hs".to_string(), "", "hf, hf.isClosedMap, hs".to_string()),
-        (false, false) => {
-            ("f, hf, hs".to_string(), "", "hf.isClosedMap.isQuotientMap hf hs".to_string())
-        }
-    });
-    Some(goal_term(&statement, &term, edge.parts.len(), &src, &tgt, derived))
-}
-
-/// Applies `term : statement` to hypotheses found in the context. With `derived`, given as names
-/// for the resulting map and its properties, a tactic and the final facts, it then uses that the
-/// source is compact and the target T₂.
-fn goal_term(
-    statement: &str,
-    term: &str,
-    parts: usize,
-    src: &str,
-    tgt: &str,
-    derived: Option<(String, &str, String)>,
-) -> String {
-    let args = vec!["(by tauto)"; parts].join(" ");
-    let applied = format!("(show {statement} from {term}) {args}");
-    match derived {
-        None => format!("({applied})"),
-        Some((names, tactic, facts)) => format!(
-            "(by have : CompactSpace ({src}) := (by tauto); have : T2Space ({tgt}) := (by tauto); obtain ⟨{names}⟩ := {applied}; {tactic}exact ⟨f, {facts}⟩)"
-        ),
-    }
-}
-
-fn map_quals_lean(q: MapQuals) -> &'static str {
-    let q = q.close();
-    if q.perfect || q.proper {
-        "Continuous f ∧ IsClosedMap f ∧ Function.Surjective f ∧ ∀ y, IsCompact (f ⁻¹' {y})"
-    } else if q.cell_like {
-        "Continuous f ∧ Function.Surjective f ∧ ∀ y, IsCompact (f ⁻¹' {y}) ∧ IsConnected (f ⁻¹' {y})"
-    } else if q.monotone {
-        "Continuous f ∧ Function.Surjective f ∧ ∀ y, IsConnected (f ⁻¹' {y})"
-    } else if q.finite_to_one {
-        "Continuous f ∧ Function.Surjective f ∧ ∀ y, (f ⁻¹' {y}).Finite"
-    } else if q.light {
-        "Continuous f ∧ Function.Surjective f ∧ ∀ y, IsTotallyDisconnected (f ⁻¹' {y})"
-    } else if q.open && q.closed {
-        "Continuous f ∧ IsOpenMap f ∧ IsClosedMap f ∧ Function.Surjective f"
-    } else if q.open {
-        "Continuous f ∧ IsOpenMap f ∧ Function.Surjective f"
-    } else if q.closed {
-        "Continuous f ∧ IsClosedMap f ∧ Function.Surjective f"
-    } else if q.quotient {
-        "Topology.IsQuotientMap f"
-    } else {
-        "Continuous f ∧ Function.Surjective f"
-    }
+) -> Option<MapGoalProof> {
+    let replayed = deriv.replay(goal, space, |guard, sp| guard_lean(kb, guard, sp))?;
+    Some(MapGoalProof {
+        lean_term: replayed.goal_tactics(),
+        modules: replayed_modules(&replayed, kb),
+        guards: replayed.guards,
+    })
 }
 
 fn subst_x_lean(template: &str, space: &str) -> String {
@@ -3724,6 +3344,22 @@ fn emit_proof(
                     lean.push(format!("{pad}classical"));
                     lean.push(format!("{pad}rw [not_and']; intro h_guard"));
                     (None, fs[0].clone(), true)
+                }
+                (false, Formula::Implies(a, b)) if *total == 2 && *branch == 0 => {
+                    // Prove `A → B` as `¬B → ¬A`.
+                    lean.push(format!("{pad}classical"));
+                    lean.push(format!("{pad}rw [← not_imp_not]; intro h_guard"));
+                    (None, (**a).clone(), true)
+                }
+                (true, Formula::Iff(a, b)) if *total == 2 => {
+                    // `¬(A ↔ B)` is `¬(A → B) ∨ ¬(B → A)`.
+                    let side = if *branch == 0 { "right" } else { "left" };
+                    lean.push(format!("{pad}classical"));
+                    lean.push(format!(
+                        "{pad}rw [iff_iff_implies_and_implies, not_and_or, or_iff_not_imp_{side}]; intro h_guard"
+                    ));
+                    let (hyp, concl) = if *branch == 0 { (a, b) } else { (b, a) };
+                    (None, Formula::Implies(hyp.clone(), concl.clone()), true)
                 }
                 _ => (None, surface.clone(), negated),
             };

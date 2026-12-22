@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [hyperconnected]
 conclusion: strongly-connected
 status: lean
-lean: instance
+lean: TopologyByExample.PreirreducibleSpace.stronglyConnectedSpace
 cross_ids:
   pi-base: [T000071]
 ---

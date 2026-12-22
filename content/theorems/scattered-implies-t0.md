@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [scattered]
 conclusion: t0
 status: lean
-lean: instance
+lean: TopologyByExample.ScatteredSpace.t0Space
 cross_ids:
   pi-base: [T000169]
 ---

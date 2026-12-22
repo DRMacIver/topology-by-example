@@ -73,8 +73,32 @@ have a fixed point.
 The two further questions split these profiles by that property. Deleting
 the fixed-point requirement in either case leaves exactly TBE-OP-11560.
 For the other deletions the existing complete examples suffice. The list
-now has 59 numbered questions and 14 unnumbered refinements covering the
+then had 59 numbered questions and 14 unnumbered refinements covering the
 same 882 profiles.
+
+## Refresh for version 0.26.0
+
+The product of the free ultrafilter topology with the long line supplies one
+additional complete profile (`00000011001110101001000`), bringing the count of
+verified ZFC witnesses from 2,090 to 2,091 and the remaining profiles among the
+2,960 candidates from 870 to 869. That profile also satisfies the six
+conditions of TBE-OP-11509.
+
+Twenty-five previously listed questions (21 in `obstructions.json` and 4 in
+`refinements.json`) now have verified Lean solutions in
+`data/open-problems/solutions/`. Retiring all twenty-five leaves 37 questions in
+`obstructions.json` (36 open plus TBE-OP-5793, equivalent to open TBE-OP-1777)
+and 8 funded follow-up questions in `refinements.json`, covering 635 of the 869
+remaining profiles. Twenty-seven new inclusion-minimal study refinements in
+`refinements.json` cover the other 234 profiles, with every refinement disjoint
+from all 2,091 complete witnesses and from the partial ZFC witnesses in the
+library and solved catalogue. Of the latter, 26 are not contained in another
+partial or complete witness: `van-mill-remainder`, `continuum-cube` and the
+solutions of the retired questions other than TBE-OP-11509, whose conclusions
+all hold in the new product. Each of the 385 deletions across the 72
+active questions is verified by a complete witness in the certificate or by an
+explicit ZFC recipe (17 recipe deletions using the solved subproblems and
+`van-mill-remainder`).
 
 ## Refinement after products with recognisable fibres
 
@@ -86,17 +110,24 @@ The products of the pseudo-arc with the long line, the open long ray and the
 integer-punctured plane are such spaces. The cube with $2^{\mathfrak c}$
 coordinates is bihomogeneous, has the fixed-point property and has a
 homeomorphism of infinite order. Its products with the pseudo-arc and with
-earlier homogeneous examples supply three more profiles, and the products of the
-free ultrafilter topology with the long line and the open long ray another two.
-With the other laws added at the same time, 2,960 candidates remain, with 2,098
-complete examples and 862 profiles without one.
+two earlier homogeneous examples supply three more profiles, and the product of
+the free ultrafilter topology with the open long ray another. There are now 2,098
+complete examples and 862 remaining profiles.
 
-These examples have the combinations of TBE-OP-11509, TBE-OP-11523, TBE-OP-11537
-and TBE-OP-11539, which had already been answered. Without those four questions
-twenty profiles were not covered. The seven questions TBE-OP-11739 to TBE-OP-11745
-cover them. For five of the seven the
-catalogue names an example that is expected to give a positive answer. None of
-these five answers has been formalised. The list now has 73 questions.
+These seven examples answer five of the study refinements. Seven refinements
+replace them. As before, each is minimal and is disjoint from the complete
+examples and from the partial lists of properties of the library and of the
+solved catalogue. We also tested the products of the solutions with the six
+spaces just mentioned. The list has 74 questions with 392 deletions, 16 of
+them verified by recipes.
+
+Informal arguments answer two of the new refinements positively. In the
+cocountable refinement of the real projective plane, inversion of
+homeomorphisms appears to be discontinuous, which would answer the question about
+connected Hausdorff homogeneous spaces with discontinuous operations. With its
+countable closed sets as the proper closed sets, the plane appears to be a compact
+nonmetrizable space that is homogeneous and strongly locally homogeneous and
+has the homeomorphism fixed-point property. Neither argument has been formalised.
 
 ## What was tried
 
@@ -151,12 +182,12 @@ deletion witnesses, all on a single page. A
 question mark leaves the corresponding property free. The entries of
 `deletions` follow the specified positions in order. A binary word
 points to a full example in the [certificate](../../content/certificates/homeomorphism-groups/witnesses.json).
-Four deletions use recipes directly because only the shorter list is
-needed. Two of these use the same solution of TBE-OP-11560, once for
-each fixed-point requirement. These recipes have no bearing on the
+Sixteen deletions use recipes directly because only the shorter list is
+needed. Fifteen of these use solutions of retired questions, one each, and
+the other uses `van-mill-remainder`. These recipes have no bearing on the
 count of complete profiles.
 The test in [test_sparse_study_data.py](../../tests/test_sparse_study_data.py)
-checks all 369 deletions, the match with the problem pages, the catalogue
+checks all 392 deletions, the match with the problem pages, the catalogue
 statements for numbered questions, and equality of the union with the complement of the witnesses
 inside the projection. The ordinary study replay checks the projection
 and complete recipes. No exception allowing unassigned profiles is needed.
@@ -183,4 +214,5 @@ The SHA-256 digests are
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 The update for version 0.23.0 was written by Codex under the direction of Deklan Webster.
 The refinement after TBE-OP-11560 was written by Codex under the direction of Deklan Webster.
+The refresh for version 0.26.0 was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
 The refinement after products with recognisable fibres was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.

@@ -481,6 +481,7 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
                           embed_quals=_eq_quals()),
     RelationalCardinalLaw("embed-card", "embeds", "card", "source_le_target",
                           "card is monotone under embedding", "TopologyByExample.Cardinals.card_le_of_injective hf.injective",
+                          lean_module="TopologyByExample.Cardinals.MapMonotonicity",
                           embed_quals=_eq_quals()),
     RelationalCardinalLaw("embed-weight", "embeds", "weight", "source_le_target",
                           "weight is monotone under embedding",
@@ -494,7 +495,8 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
                           embed_quals=_eq_quals()),
     RelationalCardinalLaw("embed-character", "embeds", "character", "source_le_target",
                           "character is monotone under embedding",
-                          "TopologyByExample.Cardinals.character_le_of_isEmbedding hf",
+                          "TopologyByExample.Cardinals.Standard.character_le_inducing hf.isInducing",
+                          lean_module="TopologyByExample.Cardinals.StandardSequentialFan",
                           embed_quals=_eq_quals()),
     *(
         RelationalCardinalLaw(
@@ -509,6 +511,7 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
     RelationalCardinalLaw("embed-pseudocharacter-t1", "embeds", "pseudocharacter", "source_le_target",
                           "pseudocharacter is monotone under embedding into T₁ space",
                           "TopologyByExample.Cardinals.pseudocharacter_le_of_isEmbedding hf",
+                          lean_module="TopologyByExample.Cardinals.MapMonotonicity",
                           embed_quals=_eq_quals(), guards=(("target", "t1", True),)),
     # Closed embeddings
     RelationalCardinalLaw("closed-embed-extent", "embeds", "extent", "source_le_target",
@@ -518,7 +521,8 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
                           embed_quals=_eq_quals(closed=True)),
     RelationalCardinalLaw("closed-embed-lindelofDegree", "embeds", "lindelofDegree", "source_le_target",
                           "lindelofDegree is monotone under closed embedding",
-                          "TopologyByExample.Cardinals.lindelofDegree_le_of_isClosedEmbedding hf",
+                          "TopologyByExample.Cardinals.Standard.lindelofDegree_le_closedEmbedding hf",
+                          lean_module="TopologyByExample.Cardinals.LeafBundle001",
                           embed_quals=_eq_quals(closed=True)),
     # Open embeddings
     RelationalCardinalLaw("open-embed-cellularity", "embeds", "cellularity", "source_le_target",
@@ -529,6 +533,7 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
     RelationalCardinalLaw("open-embed-piWeight", "embeds", "piWeight", "source_le_target",
                           "piWeight is monotone under open embedding",
                           "TopologyByExample.Cardinals.piWeight_le_of_isOpenEmbedding hf",
+                          lean_module="TopologyByExample.Cardinals.MapMonotonicity",
                           embed_quals=_eq_quals(open_=True)),
     RelationalCardinalLaw("open-embed-piCharacter", "embeds", "piCharacter", "source_le_target",
                           "piCharacter is monotone under open embedding",
@@ -538,11 +543,13 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
     # Dense embeddings
     RelationalCardinalLaw("dense-embed-density", "embeds", "density", "target_le_source",
                           "dense subspace has density ≥ ambient density",
-                          "TopologyByExample.Cardinals.density_le_of_denseRange hf",
+                          "TopologyByExample.Cardinals.density_le_of_denseRange hf.continuous hdense",
+                          lean_module="TopologyByExample.Cardinals.MapMonotonicity",
                           embed_quals=_eq_quals(dense=True)),
     RelationalCardinalLaw("dense-embed-cellularity", "embeds", "cellularity", "eq",
                           "dense subspace has same cellularity",
-                          "TopologyByExample.Cardinals.cellularity_eq_of_isDenseEmbedding hf",
+                          "TopologyByExample.Cardinals.cellularity_eq_of_isDenseEmbedding hf hdense",
+                          lean_module="TopologyByExample.Cardinals.MapMonotonicity",
                           embed_quals=_eq_quals(dense=True)),
     # Continuous surjections: f(Y) ≤ f(X)
     RelationalCardinalLaw("surj-size", "surjects", "size", "target_le_source",
@@ -552,6 +559,7 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
     RelationalCardinalLaw("surj-card", "surjects", "card", "target_le_source",
                           "card does not increase under continuous surjection",
                           "TopologyByExample.Cardinals.card_le_of_surjective hsurj",
+                          lean_module="TopologyByExample.Cardinals.MapMonotonicity",
                           map_quals=_mq_quals()),
     RelationalCardinalLaw("surj-density", "surjects", "density", "target_le_source",
                           "density does not increase under continuous surjection",
@@ -578,9 +586,14 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
             f"surj-{func}", "surjects", func, "target_le_source",
             f"{func} does not increase under continuous surjection",
             f"TopologyByExample.Cardinals.{func}_le_of_continuous_surjective hf hsurj",
+            lean_module=f"TopologyByExample.Cardinals.{module}",
             map_quals=_mq_quals(),
         )
-        for func in ("lindelofDegree", "hereditaryDensity", "hereditaryLindelof")
+        for func, module in (
+            ("lindelofDegree", "Operators"),
+            ("hereditaryDensity", "MapMonotonicity"),
+            ("hereditaryLindelof", "MapMonotonicity"),
+        )
     ),
     RelationalCardinalLaw("surj-extent-t1", "surjects", "extent", "target_le_source",
                           "extent does not increase under continuous surjection from T₁ space",
@@ -861,7 +874,9 @@ class Order:
         if proof is not empty_t and not (proof.facts or proof.results or proof.axioms):
             proof = empty_t
         proof_empty = proof is empty_t
-        after_b_items: list[tuple[int, int, bool, Trail]] | None = None
+        after_b_items: list[tuple[int, int, bool, Trail, tuple[bool, Trail], tuple[bool, Trail]]] | None = None
+        pair_cache: dict[tuple[int, int], Trail] = {}
+        pair_get = pair_cache.get
         for x in before_a:
             rx = reach[x]
             stx = strict_m[x]
@@ -872,7 +887,7 @@ class Order:
                     continue
                 x_off = offsets[x]
                 px = paths[x_off + ai][1]
-                px_proof = px if proof_empty else (proof if px is empty_t else px + proof)
+                px_proof = px if proof_empty else (proof if px is empty_t else (px if px is proof else px + proof))
                 px_empty = px_proof is empty_t
                 after_x = after[x]
                 if need & (need - 1) == 0:
@@ -886,26 +901,58 @@ class Order:
                     strict_m[x] = stx | need
                     added_strict += 1
                     py = paths[b_off + y][1]
-                    paths[idx] = (True, px_proof if py is empty_t else (py if px_empty else px_proof + py))
+                    if py is empty_t or py is px_proof:
+                        paths[idx] = (True, px_proof)
+                    elif px_empty:
+                        paths[idx] = (True, py)
+                    else:
+                        ck = (id(px_proof), id(py))
+                        res = pair_get(ck)
+                        if res is None:
+                            res = pair_cache[ck] = px_proof + py
+                        paths[idx] = (True, res)
                     continue
                 if after_b_items is None:
                     after_b_items = [
-                        (y, bits[y], sy, py)
+                        (y, bits[y], pair[0], pair[1], pair, pair if pair[0] else (True, pair[1]))
                         for y in after_b
-                        for sy, py in (paths[b_off + y],)
+                        for pair in (paths[b_off + y],)
                     ]
-                for y, y_bit, _sy, py in after_b_items:
-                    if not (need & y_bit):
-                        continue
-                    idx = x_off + y
-                    if not (rx & y_bit):
-                        before[y].append(x)
-                        after_x.append(y)
-                        rx |= y_bit
-                        path_order_append(idx)
-                    stx |= y_bit
-                    added_strict += 1
-                    paths[idx] = (True, px_proof if py is empty_t else (py if px_empty else px_proof + py))
+                if px_empty:
+                    for y, y_bit, _sy, _py, _pair, true_pair in after_b_items:
+                        if not (need & y_bit):
+                            continue
+                        idx = x_off + y
+                        if not (rx & y_bit):
+                            before[y].append(x)
+                            after_x.append(y)
+                            rx |= y_bit
+                            path_order_append(idx)
+                        stx |= y_bit
+                        added_strict += 1
+                        paths[idx] = true_pair
+                else:
+                    px_id = id(px_proof)
+                    px_true_pair = (True, px_proof)
+                    for y, y_bit, _sy, py, _pair, _true_pair in after_b_items:
+                        if not (need & y_bit):
+                            continue
+                        idx = x_off + y
+                        if not (rx & y_bit):
+                            before[y].append(x)
+                            after_x.append(y)
+                            rx |= y_bit
+                            path_order_append(idx)
+                        stx |= y_bit
+                        added_strict += 1
+                        if py is empty_t or py is px_proof:
+                            paths[idx] = px_true_pair
+                        else:
+                            ck = (px_id, id(py))
+                            res = pair_get(ck)
+                            if res is None:
+                                res = pair_cache[ck] = px_proof + py
+                            paths[idx] = (True, res)
                 reach[x] = rx
                 strict_m[x] = stx
             else:
@@ -914,12 +961,13 @@ class Order:
                     continue
                 x_off = offsets[x]
                 px = paths[x_off + ai][1]
-                px_proof = px if proof_empty else (proof if px is empty_t else px + proof)
+                px_proof = px if proof_empty else (proof if px is empty_t else (px if px is proof else px + proof))
                 px_empty = px_proof is empty_t
                 after_x = after[x]
                 if need & (need - 1) == 0:
                     y = bit_idx[need]
-                    sy, py = paths[b_off + y]
+                    pair = paths[b_off + y]
+                    sy, py = pair
                     idx = x_off + y
                     if not (rx & need):
                         before[y].append(x)
@@ -929,27 +977,61 @@ class Order:
                     if sy:
                         strict_m[x] = stx | need
                         added_strict += 1
-                    paths[idx] = (sy, px_proof if py is empty_t else (py if px_empty else px_proof + py))
+                    if px_empty:
+                        paths[idx] = pair
+                    elif py is empty_t or py is px_proof:
+                        paths[idx] = (sy, px_proof)
+                    else:
+                        ck = (id(px_proof), id(py))
+                        res = pair_get(ck)
+                        if res is None:
+                            res = pair_cache[ck] = px_proof + py
+                        paths[idx] = (sy, res)
                     continue
                 if after_b_items is None:
                     after_b_items = [
-                        (y, bits[y], sy, py)
+                        (y, bits[y], pair[0], pair[1], pair, pair if pair[0] else (True, pair[1]))
                         for y in after_b
-                        for sy, py in (paths[b_off + y],)
+                        for pair in (paths[b_off + y],)
                     ]
-                for y, y_bit, sy, py in after_b_items:
-                    if not (need & y_bit):
-                        continue
-                    idx = x_off + y
-                    if not (rx & y_bit):
-                        before[y].append(x)
-                        after_x.append(y)
-                        rx |= y_bit
-                        path_order_append(idx)
-                    if sy:
-                        stx |= y_bit
-                        added_strict += 1
-                    paths[idx] = (sy, px_proof if py is empty_t else (py if px_empty else px_proof + py))
+                if px_empty:
+                    for y, y_bit, sy, _py, pair, _true_pair in after_b_items:
+                        if not (need & y_bit):
+                            continue
+                        idx = x_off + y
+                        if not (rx & y_bit):
+                            before[y].append(x)
+                            after_x.append(y)
+                            rx |= y_bit
+                            path_order_append(idx)
+                        if sy:
+                            stx |= y_bit
+                            added_strict += 1
+                        paths[idx] = pair
+                else:
+                    px_id = id(px_proof)
+                    px_false_pair = (False, px_proof)
+                    px_true_pair = (True, px_proof)
+                    for y, y_bit, sy, py, _pair, _true_pair in after_b_items:
+                        if not (need & y_bit):
+                            continue
+                        idx = x_off + y
+                        if not (rx & y_bit):
+                            before[y].append(x)
+                            after_x.append(y)
+                            rx |= y_bit
+                            path_order_append(idx)
+                        if sy:
+                            stx |= y_bit
+                            added_strict += 1
+                        if py is empty_t or py is px_proof:
+                            paths[idx] = px_true_pair if sy else px_false_pair
+                        else:
+                            ck = (px_id, id(py))
+                            res = pair_get(ck)
+                            if res is None:
+                                res = pair_cache[ck] = px_proof + py
+                            paths[idx] = (sy, res)
                 reach[x] = rx
                 strict_m[x] = stx
         if added_strict:
@@ -1461,6 +1543,16 @@ class NativeOrder(Order):
     def value(self, key: str) -> Value:
         if self._dirty:
             return Order.value(self, key)
+        closure = self._closure
+        if hasattr(closure, "value_const_pair"):
+            ki = _INDEX[key]
+            floor = _INDEX["zero"] if key == "size" else _INDEX["aleph0"]
+            lo_ci, hi_ci = closure.value_const_pair(ki, len(CONSTANTS), floor)
+            paths = self.paths
+            names = _NAMES
+            lo = Bound(names[lo_ci], *paths[names[lo_ci], key]) if lo_ci is not None else None
+            hi = Bound(names[hi_ci], *paths[key, names[hi_ci]]) if hi_ci is not None else None
+            return Value(lo, hi)
         codes = self._codes
         paths = self.paths
         offsets = _OFFSETS

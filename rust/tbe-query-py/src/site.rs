@@ -661,7 +661,7 @@ impl PyContentUrlMap {
 /// of a declaration of the generated content check). Rendered by `render`, once.
 #[pyclass(name = "LeanPages")]
 pub struct PyLeanPages {
-    site: Mutex<Option<tbe_site::lean::LeanSite>>,
+    site: Mutex<Option<(tbe_site::lean::LeanSite, Option<tbe_kernels::leanhl::CharTable>)>>,
 }
 
 fn opt_string(x: &Bound<'_, PyAny>) -> PyResult<Option<String>> {
@@ -777,12 +777,20 @@ impl PyLeanPages {
         };
         // Fast path: attach `Arc<Vec<ParsedModule>>` zero-copy for modules whose data already
         // lives in Rust (`PyLeanLibrary`) and is unmodified by compact/certificate mode.
+        let mut seen_libs: rustc_hash::FxHashSet<usize> = rustc_hash::FxHashSet::default();
+        let mut pre_chars = String::new();
+        let mut all_chars_known = true;
         for (site_idx, (out, m)) in site.modules.iter_mut().zip(modules.iter()).enumerate() {
             let certificate = out.certificate_mode;
             if !certificate && !out.compact {
                 if let Ok(nref) = m.getattr(intern!(py, "_native_lib")) {
                     if let Ok((lib_obj, mod_idx)) = nref.extract::<(Py<crate::kernels::PyLeanLibrary>, usize)>() {
-                        let arc = lib_obj.borrow(py).modules.clone();
+                        let lib_ref = lib_obj.borrow(py);
+                        if seen_libs.insert(lib_obj.as_ptr() as usize) {
+                            pre_chars.push_str(&lib_ref.non_ascii_chars);
+                        }
+                        let arc = lib_ref.modules.clone();
+                        drop(lib_ref);
                         let pm = &arc[mod_idx];
                         let mut headings = Vec::new();
                         let mut decl_idx = 0usize;
@@ -813,6 +821,7 @@ impl PyLeanPages {
                     }
                 }
             }
+            all_chars_known = false;
             let mproofs = proofs
                 .ok_or_else(|| pyo3::exceptions::PyValueError::new_err("missing proofs for non-native module"))?
                 .get_item(site_idx)?;
@@ -859,8 +868,50 @@ impl PyLeanPages {
                 });
             }
         }
+        // Pre-learn all non-ASCII characters on the calling thread (while we already hold the GIL
+        // with zero contention) so `render()` does not scan ~80 MB of Lean text or contend for the
+        // GIL while other native page groups prepare.
+        let prelearned_chars = if all_chars_known {
+            if let Some((_, ref shared_chars)) = site.shared_highlighter {
+                learn_chars(py, shared_chars, [pre_chars.as_str()])?;
+                Some(shared_chars.read().unwrap().clone())
+            } else {
+                let table = std::sync::RwLock::new(tbe_kernels::leanhl::CharTable::default());
+                learn_chars(py, &table, [pre_chars.as_str()])?;
+                Some(table.into_inner().unwrap())
+            }
+        } else {
+            // Also scan any small non-native modules (e.g. compact/certificate modules) here.
+            for out in &site.modules {
+                if out.native.is_none() {
+                    for i in &out.items {
+                        if !i.text.is_ascii() {
+                            pre_chars.push_str(&i.text);
+                        }
+                    }
+                    for d in &out.decls {
+                        if !d.statement.is_ascii() {
+                            pre_chars.push_str(&d.statement);
+                        }
+                        if let Some(p) = d.proof.as_deref() {
+                            if !p.is_ascii() {
+                                pre_chars.push_str(p);
+                            }
+                        }
+                    }
+                }
+            }
+            if let Some((_, ref shared_chars)) = site.shared_highlighter {
+                learn_chars(py, shared_chars, [pre_chars.as_str()])?;
+                Some(shared_chars.read().unwrap().clone())
+            } else {
+                let table = std::sync::RwLock::new(tbe_kernels::leanhl::CharTable::default());
+                learn_chars(py, &table, [pre_chars.as_str()])?;
+                Some(table.into_inner().unwrap())
+            }
+        };
         Ok(PyLeanPages {
-            site: Mutex::new(Some(site)),
+            site: Mutex::new(Some((site, prelearned_chars))),
         })
     }
 
@@ -883,12 +934,14 @@ impl PyLeanPages {
         max_threads: usize,
         scan_factory: Option<ScanFactory>,
     ) -> PyResult<Py<PyAny>> {
-        let site = self.site.lock().unwrap().take().ok_or_else(|| {
+        let (site, prelearned_chars) = self.site.lock().unwrap().take().ok_or_else(|| {
             pyo3::exceptions::PyRuntimeError::new_err("the Lean pages were rendered already")
         })?;
         let prof = tbe_site::engine::rust_profile_enabled();
         let tp0 = std::time::Instant::now();
-        let chars = if let Some((_, ref shared_chars)) = site.shared_highlighter {
+        let chars = if let Some(c) = prelearned_chars {
+            c
+        } else if let Some((_, ref shared_chars)) = site.shared_highlighter {
             let missing_chars: String = py.detach(|| tbe_site::lean::non_ascii_chars(&site).into_iter().collect());
             learn_chars(py, shared_chars, [missing_chars.as_str()])?;
             shared_chars.read().unwrap().clone()

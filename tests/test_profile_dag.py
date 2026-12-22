@@ -221,6 +221,8 @@ def _run_forked_dag_checks(groups: list[list[tuple[str, object]]]) -> dict[str, 
         r_fd, w_fd = os.pipe()
         pid = os.fork()
         if pid == 0:
+            import gc
+            gc.disable()
             os.close(r_fd)
             res: dict[str, str] = {}
             for name, fn in group:

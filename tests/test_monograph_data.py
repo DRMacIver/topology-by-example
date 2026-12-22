@@ -13,13 +13,16 @@ monographs/wip/<id>/):
 from __future__ import annotations
 
 import datetime as dt
+import functools
 import importlib.util
+import os
 import re
 from collections import Counter
 from pathlib import Path
 
 import pytest
 
+from forked import run_pool, run_test_beside
 from topology_by_example import REPO_ROOT
 from topology_by_example.monograph_bib import bib_keys as bib_keys_of, cited_keys
 from topology_by_example.yaml_load import safe_load_yaml
@@ -80,7 +83,6 @@ def test_monograph_manifests_valid():
 
 @pytest.mark.integration
 def test_monograph_generated_files_up_to_date(real_content):
-    import os
 
     def shared():
         """The generators' ``load_content()``: they only read the content, so the session's
@@ -111,40 +113,9 @@ def test_monograph_generated_files_up_to_date(real_content):
     # Warm derived ZFC rows once before fork so children share them copy-on-write.
     from topology_by_example.content import prefetch_space_rows
     prefetch_space_rows(real_content, real_content.spaces)
-    # Put the heaviest monographs on distinct workers.
-    chunks = [mdirs[i::n_workers] for i in range(n_workers)]
-    children: list[tuple[int, int]] = []
-    for chunk in chunks:
-        r_fd, w_fd = os.pipe()
-        pid = os.fork()
-        if pid == 0:
-            os.close(r_fd)
-            err = ""
-            try:
-                for mdir in chunk:
-                    _check_one(mdir)
-            except BaseException as exc:
-                err = f"{type(exc).__name__}: {exc}"
-            try:
-                if err:
-                    os.write(w_fd, err.encode("utf-8", errors="replace"))
-            finally:
-                os.close(w_fd)
-                os._exit(1 if err else 0)
-        os.close(w_fd)
-        children.append((pid, r_fd))
-    errors: list[str] = []
-    for pid, r_fd in children:
-        parts = []
-        while data := os.read(r_fd, 65536):
-            parts.append(data)
-        os.close(r_fd)
-        _, status = os.waitpid(pid, 0)
-        if status != 0:
-            msg = b"".join(parts).decode("utf-8", errors="replace")
-            errors.append(msg or f"worker exited with status {status}")
-    if errors:
-        raise AssertionError("; ".join(errors))
+    results = run_pool([functools.partial(_check_one, mdir) for mdir in mdirs], n_workers)
+    errors = [error for error, _ in results if error]
+    assert not errors, "\n".join(errors)
 
 
 def test_monograph_sources_are_pure_ascii():
@@ -197,7 +168,6 @@ def test_monograph_labels_and_citations_complete():
 
 def test_check_monograph_versions(tmp_path):
     """Any change to an existing monograph requires a strictly greater SemVer version."""
-    import os
     import subprocess
 
     build_mod = _load_generator(MONOGRAPHS_DIR / "build.py")
@@ -259,3 +229,7 @@ def test_check_monograph_versions(tmp_path):
     git("add", ".")
     git("commit", "-m", "patch bump")
     assert build_mod.check_monograph_versions(base, root=tmp_path) == []
+
+
+# (it runs git many times)
+run_test_beside(globals(), "test_check_monograph_versions")

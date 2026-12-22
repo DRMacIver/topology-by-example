@@ -4,7 +4,7 @@ origin: here
 status: open
 literature_search: "We checked the study examples, the monograph bibliography and the catalogue of existence questions. This was not a systematic search of the wider literature."
 studies: [homeomorphism-groups]
-properties: [t0, countable-homeomorphism-group, torsion-homeomorphism-group, compact-open-homeo-group, homogeneous, bihomogeneous, strongly-2-homogeneous, homeomorphism-fixed-point-property, strongly-locally-homogeneous, countable-dense-homogeneous, t1, t2, compact, connected, metrizable]
+properties: [t0, compact-open-homeo-group, homogeneous, bihomogeneous, homeomorphism-fixed-point-property, countable-dense-homogeneous, connected, metrizable]
 combinations:
   - [compact-open-homeo-group, homogeneous, homeomorphism-fixed-point-property, ~connected]
   - [~compact-open-homeo-group, homogeneous, ~bihomogeneous, homeomorphism-fixed-point-property, ~countable-dense-homogeneous]

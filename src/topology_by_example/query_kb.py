@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
@@ -194,27 +195,48 @@ def _implication_lean_expr(content: Content, th) -> str | None:
 
 
 def _member_inherited_proof(content: Content, sid: str, fv, _cache: dict[str, Any] | None = None) -> str | None:
-    """Build a self-contained Lean tactic/term proving an inherited family value at a member's witness."""
+    """Build a self-contained Lean tactic/term proving an inherited family value at a member's witness.
+
+    Each proof is stated as the catalogue check states it: the family's own proofs about its
+    parameters, as local lemmas, and a member's proofs with its data bound by ``let``. A tactic
+    proof need not survive replacing a parameter by its value. Every proof is bracketed, because
+    a tactic proof would otherwise take in the steps joined after it by ``;``."""
     sp = content.spaces[sid]
     if not sp.family or sp.family not in content.families:
         return None
     fam = content.families[sp.family]
     if not fam.lean or not sp.witness:
         return None
+    binders = re.sub(r"\bType u\b", "Type", fam.lean["binders"])
+    at_witness = " ".join(f"({k} := {v})" for k, v in sp.witness.items())
+
+    def is_class(cid: str) -> bool:
+        return bool(FAMILY_CLASS_RE.match(fam.conditions[cid].lean))
+
+    def given(cid: str, proof: str) -> list[str]:
+        name = _cond_name(cid)
+        out = [f"have {name} : {substitute(fam.conditions[cid].lean, sp.witness)} := {proof}"]
+        return [*out, f"let := {name}"] if is_class(cid) else out
+
+    def general(name: str, premises: Iterable[str], goal: str, proof: str) -> tuple[str, str]:
+        """A local lemma about the family's parameters, and its value at the witness."""
+        premises = list(premises)
+        hyps = " ".join(
+            ("[{} : {}]" if is_class(x) else "({} : {})").format(_cond_name(x), fam.conditions[x].lean)
+            for x in premises)
+        explicit = " ".join(_cond_name(x) for x in premises if not is_class(x))
+        return (f"have {name} {binders} {hyps} : {goal} := ({proof})",
+                f"{name} {at_witness} {explicit}".rstrip())
+
     cached = None if _cache is None else _cache.get(sid)
     if cached is None:
         closure = condition_closure(fam, sp.hypothesis)
         base_lines: list[str] = []
-        # Bind member's witness conditions
         for cid in sp.hypothesis:
-            cond_expr = substitute(fam.conditions[cid].lean, sp.witness)
-            wproof = sp.witness_proofs.get(cid, "inferInstance")
-            cname = _cond_name(cid)
-            if FAMILY_CLASS_RE.match(fam.conditions[cid].lean):
-                base_lines.append(f"have {cname} : {cond_expr} := {wproof}")
-                base_lines.append(f"let := {cname}")
-            else:
-                base_lines.append(f"have {cname} : {cond_expr} := {wproof}")
+            goal = fam.conditions[cid].lean
+            for k, v in sp.witness.items():
+                goal = f"let {k} := {v}; {goal}"
+            base_lines += given(cid, f"(show ({goal}) from {sp.witness_proofs.get(cid, 'inferInstance')})")
         step_lines: dict[str, list[str]] = {}
         cached = (closure, base_lines, step_lines)
         if _cache is not None:
@@ -237,21 +259,18 @@ def _member_inherited_proof(content: Content, sid: str, fv, _cache: dict[str, An
     for x in need:
         sl = step_lines.get(x)
         if sl is None:
-            parent = fam.conditions[closure[x]]
-            cond_expr = substitute(fam.conditions[x].lean, sp.witness)
-            imp_p = substitute(parent.implies_proof or "inferInstance", sp.witness)
-            cname = _cond_name(x)
-            sl = [f"have {cname} : {cond_expr} := {imp_p}"]
-            if FAMILY_CLASS_RE.match(fam.conditions[x].lean):
-                sl.append(f"let := {cname}")
-            step_lines[x] = sl
+            parent = closure[x]
+            lemma, value = general(f"_from_{_cond_name(x)}", [parent], fam.conditions[x].lean,
+                                   fam.conditions[parent].implies_proof or "inferInstance")
+            sl = step_lines[x] = [lemma, *given(x, value)]
         lines.extend(sl)
 
-    body_proof = substitute(_family_value_proof(fam, fv), sp.witness)
-    if not lines:
-        return body_proof
-    joined = "; ".join(lines)
-    return f"(by {joined}; exact {body_proof})"
+    stated = content.properties[fv.property].lean if fv.property else content.conditions[fv.condition].lean
+    goal = substitute(stated, {"X": fam.lean["space"]})
+    if fv.property and not fv.value:
+        goal = f"¬({goal})"
+    lemma, value = general("_family", fv.when, goal, _family_value_proof(fam, fv))
+    return f"(by {'; '.join([*lines, lemma])}; exact {value})"
 
 
 #: what the two readers below last read, with the signature of the files it was read from: a
@@ -487,7 +506,27 @@ def _catalogue_shapes(meta_by_id: dict[str, dict[str, Any]]) -> list[tuple]:
         except (OSError, ValueError, KeyError, TypeError):
             shapes = None
     if shapes is None:
-        shapes = _problem_shapes(meta_by_id, _catalogue_bodies(meta_by_id))
+        raw_shapes = None
+        if _problem_shapes is _DEFAULT_PROBLEM_SHAPES and not kb_reference():
+            try:
+                from . import _query as _q
+                extract_catalogue_shapes = getattr(_q, "extract_catalogue_shapes", None)
+            except ImportError:
+                extract_catalogue_shapes = None
+            if extract_catalogue_shapes is not None:
+                by_file: dict[str, list[tuple[str, int]]] = {}
+                for qid, meta in meta_by_id.items():
+                    lf = meta.get("lean_file")
+                    if lf:
+                        by_file.setdefault(lf, []).append((qid, int(meta.get("lean_line", 1))))
+                if not by_file:
+                    raw_shapes = []
+                else:
+                    raw_shapes = extract_catalogue_shapes(str(REPO_ROOT), list(by_file.items()))
+        if raw_shapes is not None:
+            shapes = [(qid, meta_by_id[qid], *rest) for qid, *rest in raw_shapes]
+        else:
+            shapes = _problem_shapes(meta_by_id, _catalogue_bodies(meta_by_id))
         # (kept under the digest only if the files read were those the digest is of)
         if store is not None and kept is not None and store.name == f"shapes_{_shapes_key(kept[1], names)}.json":
             try:
@@ -506,10 +545,19 @@ def _catalogue_shapes(meta_by_id: dict[str, dict[str, Any]]) -> list[tuple]:
 
 def _shapes_key(catalogue_digest: bytes, names: list[str]) -> str:
     """A digest of everything the shapes of the catalogue's statements are made from: the
-    catalogue's bytes (by their digest), each Lean file named and its bytes, and this module."""
+    catalogue's bytes (by their digest), each Lean file named and its bytes, this module, and the
+    extension that takes the statements apart (its time and size)."""
     global _OWN_SOURCE_DIGEST
     if _OWN_SOURCE_DIGEST is None:
-        _OWN_SOURCE_DIGEST = hashlib.blake2b(Path(__file__).read_bytes(), digest_size=20).digest()
+        own = hashlib.blake2b(Path(__file__).read_bytes(), digest_size=20)
+        try:
+            from . import _query
+
+            st = Path(_query.__file__).stat()
+            own.update(f"\0{st.st_mtime_ns}\0{st.st_size}".encode())
+        except (ImportError, OSError):
+            pass
+        _OWN_SOURCE_DIGEST = own.digest()
     h = hashlib.blake2b(digest_size=20)
     h.update(_OWN_SOURCE_DIGEST)
     h.update(catalogue_digest)
@@ -695,6 +743,9 @@ def _problem_shapes(meta_by_id: dict[str, dict[str, Any]], bodies: dict[str, str
             if len(parts) == 2:
                 shapes.append((qid, meta, "cell", neg, parts[0], parts[1].strip("() ")))
     return shapes
+
+
+_DEFAULT_PROBLEM_SHAPES = _problem_shapes
 
 
 def _extract_profiles(
@@ -1682,10 +1733,10 @@ def _discover_operator_relations(
         "arg_index": 0,
         "embed_quals": {"closed": True, "open": False, "dense": False},
         "map_quals": {},
-        "lean_embed_expr": "TopologyByExample.AlexandroffDuplicate.isClosedEmbedding_base",
-        "lean_closed_proof": "TopologyByExample.AlexandroffDuplicate.exists_isClosedEmbedding",
-        "lean_bare_proof": "let ⟨f, hf⟩ := TopologyByExample.AlexandroffDuplicate.exists_isClosedEmbedding; ⟨f, hf.isEmbedding⟩",
-        "lean_module": "TopologyByExample.Spaces.ConcentricCircles",
+        "lean_embed_expr": "TopologyByExample.AlexandroffDuplicate.closedInnerEmbedding",
+        "lean_closed_proof": "⟨_, TopologyByExample.AlexandroffDuplicate.closedInnerEmbedding⟩",
+        "lean_bare_proof": "⟨_, TopologyByExample.AlexandroffDuplicate.closedInnerEmbedding.isEmbedding⟩",
+        "lean_module": "TopologyByExample.Operators.DuplicateTransfers",
         "desc": "closed embedding into its Alexandroff duplicate",
     })
     add({
@@ -1695,8 +1746,8 @@ def _discover_operator_relations(
         "arg_index": 0,
         "embed_quals": {"closed": False, "open": False, "dense": False},
         "map_quals": {"open": False, "closed": False, "quotient": False, "perfect": False},
-        "lean_embed_expr": "TopologyByExample.AlexandroffDuplicate.continuous_proj",
-        "lean_bare_proof": "⟨TopologyByExample.AlexandroffDuplicate.proj, TopologyByExample.AlexandroffDuplicate.continuous_proj, TopologyByExample.AlexandroffDuplicate.surjective_proj⟩",
+        "lean_embed_expr": "TopologyByExample.AlexandroffDuplicate.continuous_fst",
+        "lean_bare_proof": "⟨TopologyByExample.AlexandroffDuplicate.fst, TopologyByExample.AlexandroffDuplicate.continuous_fst, fun y ↦ ⟨TopologyByExample.AlexandroffDuplicate.inner y, rfl⟩⟩",
         "lean_module": "TopologyByExample.Spaces.ConcentricCircles",
         "desc": "continuous projection from its Alexandroff duplicate",
     })
@@ -2090,7 +2141,11 @@ def compile_kb(
             "lean": c.lean,
             "is_class": bool(CLASS_EXPR_RE.match(c.lean or "")),
             "forms": _forms_dict(c.forms),
-            "implied_by": [[prop, val] for prop, val in c.implied_by],
+            "implied_by": [
+                # Being nonempty is itself a property; the engine proves this link directly.
+                *([["empty-space-property", False]] if c.id == "nonempty" else []),
+                *([prop, val] for prop, val in c.implied_by if prop != "empty-space-property"),
+            ],
             "implied_by_proof": c.implied_by_proof,
             "lean_modules": _mods_for((c.lean or "") + " " + (c.implied_by_proof or "")),
         }

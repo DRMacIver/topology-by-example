@@ -234,6 +234,8 @@ def _fork_verify(items: list, check_fn, *, max_workers: int = 4) -> None:
         r_fd, w_fd = os.pipe()
         pid = os.fork()
         if pid == 0:
+            import gc
+            gc.disable()
             os.close(r_fd)
             err = ""
             try:
@@ -377,12 +379,25 @@ def _parallel_site_checks(request, built, content) -> dict[str, str] | None:
     has_node = node() is not None
     tasks: list[tuple[str, object]] = []
 
-    # Launch the two single-threaded Node JS checks and the heaviest Rust scan first so they
-    # immediately occupy 3 workers while Worker 3 starts burning through HTML/cell chunks.
+    # Run both Node.js checks sequentially in one worker task so only ONE persistent Node
+    # process is spawned instead of two cold Node startups.
     if has_node:
-        tasks.append(("browser_decisions", lambda: _check_browser_decisions(built.site)))
-    tasks.append(("grid_data", lambda: _check_grid_data(built)))
-    tasks.append(("no_lean_identifiers", lambda: _check_no_lean_identifiers(built, content)))
+        def _run_node_checks():
+            _check_browser_decisions(built.site)
+            _check_grid_data(built)
+        tasks.append(("__node_both", _run_node_checks))
+    else:
+        tasks.append(("grid_data", lambda: _check_grid_data(built)))
+    # Cap internal Rust threads inside the 4-worker fork pool so disk scans don't oversubscribe 4-vCPU CI.
+    # Pre-compile Lean identifier names ONCE before fork and split reader pages into 4 size-balanced chunks.
+    nli_keys: list[str] = []
+    if "test_no_lean_identifiers_on_reader_pages" in session_names:
+        nli_names, nli_pages = _prepare_no_lean_identifiers(built, content)
+        for idx in range(4):
+            ch = nli_pages[idx::4]
+            k = f"__nli_{idx}"
+            nli_keys.append(k)
+            tasks.append((k, lambda ch=ch, nli_names=nli_names: _check_no_lean_identifiers_chunk(built, ch, nli_names, threads=1)))
 
     n_chunks = 8
     scan_keys: list[str] = []
@@ -421,16 +436,24 @@ def _parallel_site_checks(request, built, content) -> dict[str, str] | None:
             pages_keys.append(k)
             tasks.append((k, lambda ch=ch: _check_native_pages_chunk(built, ch)))
 
-    # Warm theorem subset indexes and Lean resolver tails ONCE in parent before fork so all 4
-    # workers share them via copy-on-write instead of rebuilding 3.7M-entry indexes per worker.
+    # Warm theorem subset indexes, single-property predicates, arg_subject strings, and Lean
+    # resolver tails ONCE in parent before fork so all 4 workers share them copy-on-write.
     if warm_tids and hasattr(built.site, "_warm_theorem_subset"):
         built.site._warm_theorem_subset(warm_tids)
+    if markup_keys:
+        site = built.site
+        for pid in site.c.properties:
+            site.predicates((site._item("property", pid, True),), False, None)
+            site.predicates((site._item("property", pid, False),), False, None)
+        for sid in {a for sp in site.c.spaces.values() if sp.args for a in sp.args}:
+            site.arg_subject(sid)
     if pages_keys:
         built.site.lean_resolver("../")
+        _ = built.site._near_spaces
 
-    # Schedule remaining Rust disk scans after initial wave to avoid oversubscribing 4-vCPU CI.
-    tasks.append(("references_sections", lambda: _check_references_sections(built, content)))
-    tasks.append(("lean_terms", lambda: _check_lean_terms(built)))
+    # Schedule remaining Rust disk scans with threads=1 inside the 4-worker fork pool.
+    tasks.append(("references_sections", lambda: _check_references_sections(built, content, threads=1)))
+    tasks.append(("lean_terms", lambda: _check_lean_terms(built, threads=1)))
     tasks.append(("facts_section", lambda: _check_facts_section(built)))
     tasks.append(("implications_page", lambda: _check_implications_page(built, content)))
     tasks.append(("front_page_lists", lambda: _check_front_page_lists(built, content)))
@@ -447,6 +470,13 @@ def _parallel_site_checks(request, built, content) -> dict[str, str] | None:
 
     raw = dict(zip((name for name, _ in tasks), run_pool([fn for _, fn in tasks], n_workers), strict=True))
     out: dict[str, str] = {k: err for k, (err, _) in raw.items() if not k.startswith("__")}
+    if nli_keys:
+        nli_errs = [raw[k][0] for k in nli_keys if k in raw and raw[k][0]]
+        out["no_lean_identifiers"] = "; ".join(nli_errs)
+    if "__node_both" in raw:
+        err = raw["__node_both"][0]  # (a failure of the first check leaves the second unrun: both fail)
+        out["browser_decisions"] = err
+        out["grid_data"] = err
     if pages_keys:
         errs = [raw[k][0] for k in pages_keys if raw[k][0]]
         out["native_pages_match"] = "; ".join(errs)
@@ -867,7 +897,7 @@ def test_references_sections_match_record_references(built, content, _parallel_s
     _assert_parallel_check(_parallel_site_checks, "references_sections", lambda: _check_references_sections(built, content))
 
 
-def _check_references_sections(built, content):
+def _check_references_sections(built, content, *, threads: int = 0):
     ctx = load_reference_context()
     kinds = {"Property": "properties", "Space": "spaces", "Theorem": "theorems", "Operator": "constructions",
              "Axiom": "axioms", "Slice": "studies", "Problem": "problems", "Family": "families",
@@ -900,7 +930,7 @@ def _check_references_sections(built, content):
         records.append((rec, kind))
         jobs.append((path, openings))
 
-    inspected = _query.site_references_inspect(jobs)
+    inspected = _query.site_references_inspect(jobs, threads)
     for (rec, kind), (items, counts) in zip(records, inspected, strict=True):
         if kind == "Space":
             idx = 0
@@ -1008,7 +1038,9 @@ def test_no_lean_identifiers_on_reader_pages(built, content, _parallel_site_chec
     )
 
 
-def _check_no_lean_identifiers(built, content):
+def _prepare_no_lean_identifiers(built, content):
+    """Build the filtered identifier set (pre-compiled into Rust ReaderNames when available) and
+    size-sorted reader-page list once before forking."""
     site = built.site
     lean_names = site.lean_decl.non_tbe_names() if hasattr(site.lean_decl, "non_tbe_names") else site.lean_decl
     names = set(lean_names) | set(site.mathlib_decls)
@@ -1017,22 +1049,38 @@ def _check_no_lean_identifiers(built, content):
     names |= {sp.lean["type"] for sp in content.spaces.values() if sp.lean}
     # identifiers, not English words ("Countable", "Finite"): qualified or camel-case names.
     # Anything starting with "TopologyByExample." is already flagged by the namespace rule.
-    names = {n for n in names if not n.startswith("TopologyByExample.") and ("." in n or _IDENT_TRIGGER.search(n))}
+    sorted_names = sorted(
+        n for n in names if not n.startswith("TopologyByExample.") and ("." in n or _IDENT_TRIGGER.search(n))
+    )
+    reader_names_cls = getattr(_query, "ReaderNames", None)
+    prepared = reader_names_cls(sorted_names) if reader_names_cls is not None else sorted_names
     out_str = str(built.out)
     pages = [rel for rel in site.scans
              if not (rel.startswith("lean/") or rel.rsplit("/", 1)[-1] in _EXEMPT
                      or _is_open_problems_desk_page(Path(rel)))]
-    # the Rust kernel reads the pages in parallel: the visible text of each one's main content
-    # (as _reader_text), its words among the names, and the library's namespaces
-    found = _query.reader_page_findings([f"{out_str}/{rel}" for rel in pages], sorted(names))
-    for rel, hit in zip(pages, found):
+    assert len(pages) > 50
+    pages.sort(key=lambda rel: os.path.getsize(f"{out_str}/{rel}"), reverse=True)
+    return prepared, pages
+
+
+def _check_no_lean_identifiers_chunk(built, pages: list[str], prepared, *, threads: int = 0):
+    out_str = str(built.out)
+    paths = [f"{out_str}/{rel}" for rel in pages]
+    if hasattr(prepared, "findings_of_files"):
+        found = prepared.findings_of_files(paths, threads)
+    else:
+        found = _query.reader_page_findings(paths, prepared, threads)
+    for rel, hit in zip(pages, found, strict=True):
         assert hit is not None, rel
         code, rule, words = hit
         assert not code or _is_query_tool_page(Path(rel)), rel
         assert rule is None, (rel, rule)
         assert not words, (rel, words)
-    checked = len(pages)
-    assert checked > 50
+
+
+def _check_no_lean_identifiers(built, content):
+    prepared, pages = _prepare_no_lean_identifiers(built, content)
+    _check_no_lean_identifiers_chunk(built, pages, prepared)
 
 
 @pytest.mark.integration
@@ -1078,7 +1126,8 @@ def test_grid_data_and_browser_deduction(built, _parallel_site_checks):
 
 
 def _check_grid_data(built):
-    gdata = json.loads((built.out / "static" / "grid-data.js").read_text(encoding="utf-8")[len("window.TBX_GRID = "):-2])
+    gdata_path = built.out / "static" / "grid-data.js"
+    gdata = json.loads(gdata_path.read_text(encoding="utf-8")[len("window.TBX_GRID = "):-2])
     assert len(gdata["props"]) == len(built.site.grid_all_properties)
     assert sum(1 for p in gdata["props"] if p["m"] == 1) == len(built.site.property_order)
     assert len(gdata["spaces"]) == len(built.site.space_order)
@@ -1086,7 +1135,7 @@ def _check_grid_data(built):
     if node():
         prop_idx = {p["i"]: i for i, p in enumerate(gdata["props"])}
         det, sugs_all = grid_determined_and_suggestions_in_node(
-            gdata,
+            None,
             [
                 [[prop_idx["compact"], True], [prop_idx["t2"], True]],
                 [[prop_idx["t2"], False]],
@@ -1099,6 +1148,7 @@ def _check_grid_data(built):
                 },
                 "limit": 5,
             }],
+            data_js_path=gdata_path,
         )
         assert det[0]["contradiction"] is False
         assert det[0]["values"][str(prop_idx["normal"])] == 1
@@ -1170,7 +1220,7 @@ def test_lean_pages_link_to_original_terms(built, _parallel_site_checks):
     _assert_parallel_check(_parallel_site_checks, "lean_terms", lambda: _check_lean_terms(built))
 
 
-def _check_lean_terms(built):
+def _check_lean_terms(built, *, threads: int = 0):
     site = built.site
     assert not any(m.name.startswith("TopologyByExample.Generated.") for m in site.lean_modules)
     out_str = str(built.out)
@@ -1183,7 +1233,7 @@ def _check_lean_terms(built):
         check_items.append((f"{out_str}/{page}", [term for _, term in terms.values()]))
     native_check = getattr(_query, "check_pages_contain_terms", None)
     if native_check is not None:
-        misses = native_check(check_items)
+        misses = native_check(check_items, threads)
         for idx, missing in misses:
             raw = (built.out / pages[idx]).read_text(encoding="utf-8")
             still = [term for term in missing if html_lib.escape(term) not in raw]

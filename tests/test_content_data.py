@@ -258,7 +258,7 @@ def _check_skipped_branches(content):
                 assert _row_values(branch) == b_vals, (sid, literal)
 
 
-def _check_native_kernels(content, digest, *, allow_fork=True):
+def _check_native_kernels(content, digest):
     from topology_by_example import sparse_studies
 
     if sparse_studies._NATIVE_PROJECTOR is None or sparse_studies._NATIVE_JSON is None:
@@ -269,7 +269,7 @@ def _check_native_kernels(content, digest, *, allow_fork=True):
         mp.setattr(sparse_studies, "_NATIVE_PROJECTOR", None)
         mp.setattr(sparse_studies, "_NATIVE_JSON", None)
         n_workers = min(4, os.process_cpu_count() or 1)
-        if allow_fork and n_workers > 1 and len(studies) >= n_workers and hasattr(os, "fork") and not os.environ.get("PYTEST_XDIST_WORKER"):
+        if n_workers > 1 and len(studies) >= n_workers and hasattr(os, "fork") and not os.environ.get("PYTEST_XDIST_WORKER"):
             theory = sparse_studies.candidate_theory(content)
             children = []
             for k in range(n_workers):
@@ -277,6 +277,8 @@ def _check_native_kernels(content, digest, *, allow_fork=True):
                 r_fd, w_fd = os.pipe()
                 pid = os.fork()
                 if pid == 0:
+                    import gc
+                    gc.disable()
                     os.close(r_fd)
                     try:
                         for s in chunk:
@@ -353,6 +355,25 @@ class _BgContentChecks:
         self._collect_for(None)
 
 
+def _check_native_kernels_part(content, digest, *, parity: int, check_digest: bool) -> None:
+    from topology_by_example import sparse_studies
+
+    if sparse_studies._NATIVE_PROJECTOR is None or sparse_studies._NATIVE_JSON is None:
+        pytest.skip("the extension is not built")
+    studies = [s for s in content.slices.values() if s.sparse is not None]
+    assert studies and all(s.sparse.manifest["input_sha256"] == digest for s in studies)
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(sparse_studies, "_NATIVE_PROJECTOR", None)
+        mp.setattr(sparse_studies, "_NATIVE_JSON", None)
+        if check_digest:
+            assert sparse_studies.input_digest(content) == digest
+        theory = sparse_studies.candidate_theory(content)
+        for s in studies[parity::2]:
+            assert sparse_studies.enumerate_candidates(
+                content, s.properties, ambient=s.ambient, theory=theory
+            ) == s.sparse.manifest["candidate_patterns"], s.id
+
+
 @pytest.fixture(scope="module")
 def _bg_content_checks(request, content, refs, digest):
     if (
@@ -376,24 +397,30 @@ def _bg_content_checks(request, content, refs, digest):
 
     has_native = sparse_studies._NATIVE_PROJECTOR is not None and sparse_studies._NATIVE_JSON is not None
     # Keep `cells` and `test_slice_check` on the main thread so `real_content._rows` stays warm.
-    # Run the other independent read-only checks concurrently across 3 forked workers.
+    # Balance the independent read-only checks evenly across 3 forked workers (~0.62s each instead
+    # of a 0.91s straggler that would contend with `_parallel_slice_checks`).
     buckets = [
         [
             ("content_valid", lambda: _check_content_valid(content, refs)),
-            ("pibase_theory", lambda: _check_pibase_theory(content, refs)),
             ("references_render", lambda: _check_references_render(content)),
         ],
         [
             ("skipped_branches", lambda: _check_skipped_branches(content)),
-            ("families_and_members", lambda: _check_families_and_members(content)),
-            ("dispersion_profiles", lambda: _check_dispersion_profiles(content)),
-        ],
-        [
             *(
-                [("native_kernels", lambda: _check_native_kernels(content, digest, allow_fork=False))]
+                [("native_kernels_0", lambda: _check_native_kernels_part(content, digest, parity=0, check_digest=False))]
                 if has_native
                 else []
             ),
+            ("families_and_members", lambda: _check_families_and_members(content)),
+        ],
+        [
+            *(
+                [("native_kernels_1", lambda: _check_native_kernels_part(content, digest, parity=1, check_digest=True))]
+                if has_native
+                else []
+            ),
+            ("pibase_theory", lambda: _check_pibase_theory(content, refs)),
+            ("dispersion_profiles", lambda: _check_dispersion_profiles(content)),
             ("catalogue_inputs", lambda: _check_catalogue_inputs(content)),
         ],
     ]
@@ -405,6 +432,8 @@ def _bg_content_checks(request, content, refs, digest):
         r_fd, w_fd = os.pipe()
         pid = os.fork()
         if pid == 0:
+            import gc
+            gc.disable()
             os.close(r_fd)
             out = {}
             for name, fn in bucket:
@@ -617,6 +646,8 @@ def _parallel_slice_checks(request, content, refs, digest, real_candidate_theory
         r_fd, w_fd = os.pipe()
         pid = os.fork()
         if pid == 0:
+            import gc
+            gc.disable()
             os.close(r_fd)
             _cmod.ROW_THREADS = 1
             out = {}
@@ -792,6 +823,7 @@ def test_skipped_branches_decide_nothing_new(content, _bg_content_checks):
 def test_native_kernels_of_the_loader_agree_with_their_references(content, digest, _bg_content_checks):
     """The candidates of every sparse study and the digest of the mathematical records, by the
     Rust kernels (as the content was loaded) and by the SAT solver and ``json``."""
-    if _assert_bg(_bg_content_checks, "native_kernels"):
+    if _assert_bg(_bg_content_checks, "native_kernels_0"):
+        assert _assert_bg(_bg_content_checks, "native_kernels_1")
         return
     _check_native_kernels(content, digest)

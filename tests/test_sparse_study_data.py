@@ -170,7 +170,9 @@ def test_homeomorphism_questions_are_minimal_and_cover_the_gap(sparse_content):
     questions = set(slice_problems(sparse_content, study))
     catalogue = read_catalogue_json(ROOT / "notes/open-problems-survey/catalogue.json")
     problems = {p["id"]: p for p in catalogue["problems"]}
-    assert len({q["id"] for q in records}) == len(records)
+    ids = [q["id"] for q in records + followups if "id" in q]
+    assert len(set(ids)) == len(ids)
+    assert all("id" in q for q in records)
     smaller = [d for q in records + followups for d in q["deletions"] if isinstance(d, dict)]
     batch = solution_catalogue(sparse_content, smaller)
     rows, settled = batch.catalogue if batch else catalogue_rows(sparse_content)
@@ -180,7 +182,7 @@ def test_homeomorphism_questions_are_minimal_and_cover_the_gap(sparse_content):
         value = sum(1 << study.properties.index(p) for p, v in literals if v)
         return {r for r in sp.candidates if r & mask == value}
 
-    # Follow-up questions share a single study page but have individual bounties.
+    # Follow-up questions share a single study page. Those in the catalogue have individual bounties.
     # Check their minimality and coverage against the same verified examples.
     covered = set()
 
@@ -193,7 +195,7 @@ def test_homeomorphism_questions_are_minimal_and_cover_the_gap(sparse_content):
         assert hit and hit.isdisjoint(sp.witnesses), (page, pattern)
         # A witness for a subproblem can leave the full profiles undecided.
         # Replay its signed conditions without counting it as a full witness.
-        if q["id"] in settled:
+        if q.get("id") in settled:
             check_solution(sparse_content, q["id"], [p for p, _ in signed],
                            pattern.replace("?", ""), study.ambient, catalogue=(rows, settled))
         covered.update(hit)
@@ -226,9 +228,13 @@ def test_homeomorphism_questions_are_minimal_and_cover_the_gap(sparse_content):
 
     for q in followups:
         signed = check_combination(q, "homeomorphism-groups-after-punctures")
-        pid = q["id"]
-        assert problems[pid]["bounty"] > 0
-        assert set(rows[pid]) == {("t0", True), *signed}
+        row = {("t0", True), *signed}
+        if pid := q.get("id"):
+            assert problems[pid]["bounty"] > 0
+            assert set(rows[pid]) == row
+        else:
+            # A question of the catalogue must be listed with its identifier, so that it is checked above.
+            assert [pid for pid, r in rows.items() if set(r) == row] == [], q["pattern"]
 
     assert not questions
     assert covered == sp.candidates.keys() - sp.witnesses.keys()

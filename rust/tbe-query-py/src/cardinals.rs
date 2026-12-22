@@ -183,6 +183,11 @@ impl PyCardinalClosure {
         self.inner.values.clone()
     }
 
+    /// Best constant indices ``(lo, hi)`` bounding symbol ``key`` (`NativeOrder.value`).
+    fn value_const_pair(&self, key: u16, n_constants: u16, floor: u16) -> (Option<u16>, Option<u16>) {
+        self.inner.value_const_pair(key, n_constants, floor)
+    }
+
     /// Every path as ``(a, b, strict, trail)``, in the order the pairs were first related.
     fn paths(&self) -> Vec<(u16, u16, bool, u32)> {
         let c = &self.inner;

@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [ultraconnected]
 conclusion: strongly-connected
 status: lean
-lean: instance
+lean: TopologyByExample.UltraconnectedSpace.stronglyConnectedSpace
 cross_ids:
   pi-base: [T000038, T000040, T000087, T000400, T000763]
 ---

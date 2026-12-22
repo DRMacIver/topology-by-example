@@ -48,6 +48,16 @@ def native():
     return _query.LeanHighlighter(sorted(_FAST_WORD_KWS), sorted(_FAST_ERR_KWS), list(FAST_OPS), DECLS, MATHLIB)
 
 
+_RESOLVER_CACHE: dict[str, Any] = {}
+
+
+def _cached_resolver(root: str):
+    fn = _RESOLVER_CACHE.get(root)
+    if fn is None:
+        fn = _RESOLVER_CACHE[root] = resolver(root)
+    return fn
+
+
 def check(native, code: str, root: str = "../", namespace: str = "", opens: tuple[str, ...] = (),
           self_href: str | None = None) -> bool:
     """The native fast path agrees with Python's (or hands the code back where Python's falls back
@@ -55,7 +65,7 @@ def check(native, code: str, root: str = "../", namespace: str = "", opens: tupl
     got = native.highlight(code, root, namespace, list(opens), self_href)
     if got is None:
         return False
-    assert got == str(highlight(code, resolver(root), namespace, opens, self_href)), code
+    assert got == str(highlight(code, _cached_resolver(root), namespace, opens, self_href)), code
     return True
 
 
@@ -1411,3 +1421,50 @@ def test_threaded_link_check_reads_packed_ids(seed, tmp_path, monkeypatch):
     monkeypatch.setattr(check, "NATIVE_CHECK", True)
     assert check._check_site(out, packed) == expected
     assert check._check_site(out, plain) == expected
+
+
+@pytest.mark.parametrize("seed", range(5))
+def test_near_spaces_are_those_that_differ_in_few_values(seed):
+    """Against the values compared one by one, also of kinds the numbering does not know."""
+    from types import SimpleNamespace
+
+    from topology_by_example.site import build
+
+    rng = random.Random(seed)
+    order = [f"s{i}" for i in rng.sample(range(100), 40)]
+    props = [f"p{i}" for i in range(12)]
+    common = {p: rng.choice(["true", "false"]) for p in props}
+    values = {(s, p): common[p] if rng.random() < 0.8 else
+              rng.choice(["true", "false", "independent", "inapplicable", "odd", "new"] + ["unknown"] * (rng.random() < 0.3))
+              for s in order for p in props}
+    site = SimpleNamespace(space_order=order, property_order=props,
+                           cell={k: SimpleNamespace(value=v) for k, v in values.items()})
+    known = [s for s in order if all(values[s, p] != "unknown" for p in props)]
+    want = {}
+    for s in order:
+        near = [(sum(values[s, p] != values[t, p] for p in props), order.index(t), t) for t in known if t != s]
+        want[s] = sorted(x for x in near if x[0] <= build.SIMILAR_MAX_DIFF) if s in known else []
+    assert 0 < len(known) < len(order) and any(want.values())
+    got = build.Site._near_spaces.func(site)
+    assert {s: list(got.get(s, [])) for s in order} == want
+
+
+def test_prepared_reader_names_find_the_same(tmp_path):
+    """``ReaderNames`` finds in pages what ``reader_page_findings`` does with the same names."""
+    names = ["Foo.bar", "camelCase", "α.β", "T2Space"]
+    paths = []
+    for i, body in enumerate(["plain words", "a camelCase and Foo.bar here", "<code>x</code> α.β", "TopologyByExample.Foo",
+                              "<p>T2</p>Space T2Space", ""]):
+        path = tmp_path / f"{i}.html"
+        path.write_text(f'<html><body>Foo.bar<main id="main" tabindex="-1">{body}</main></body></html>', encoding="utf-8")
+        paths.append(str(path))
+    (tmp_path / "none.html").write_text("<p>x</p>", encoding="utf-8")
+    paths.append(str(tmp_path / "none.html"))
+    for chosen in (names, []):
+        found = _query.reader_page_findings(paths, chosen)
+        prepared = _query.ReaderNames(chosen)
+        assert prepared.findings_of_files(paths) == prepared.findings_of_files(paths, 1) == found
+        assert found[-1] is None and found[3][1] and found[2][0]
+        assert [sorted(f[2]) for f in found[:3]] == ([[], ["Foo.bar", "camelCase"], ["α.β"]] if chosen else [[], [], []])
+    with pytest.raises(ValueError):
+        _query.ReaderNames(names).findings_of_files([str(tmp_path / "missing.html")])

@@ -2370,6 +2370,19 @@ theorem locallyConnectedSpace : LocallyConnectedSpace PCompactConvex := by
   refine ⟨U, ⟨hopen U hUB, fun r _ ↦ ⟨ha r, hb r⟩, hconn U hUB⟩, fun y hy ↦
     hVW (hFt fun r hr ↦ hab r (y.val r) (hy r hr).1 (hy r hr).2)⟩
 
+/-- `PCompactConvex` has at most `𝔠` points. -/
+theorem cardinalMk_le : Cardinal.mk PCompactConvex ≤ Cardinal.continuum := by
+  have h1 : Cardinal.mk PCompactConvex = Cardinal.mk (⋃ α : OmegaOne, pStage α) :=
+    Cardinal.mk_congr (Equiv.subtypeEquivRight fun _ ↦ Set.mem_iUnion.symm)
+  rw [h1]
+  refine (Cardinal.mk_iUnion_le _).trans ?_
+  have hO : Cardinal.mk OmegaOne ≤ Cardinal.continuum := by
+    change Cardinal.mk (Ordinal.omega 1 : Ordinal.{0}).ToType ≤ Cardinal.continuum
+    rw [Cardinal.mk_toType, Ordinal.card_omega]
+    exact Cardinal.aleph_one_le_continuum
+  exact (mul_le_mul' hO (ciSup_le' mk_pStage_le)).trans
+    (by rw [Cardinal.mul_eq_self Cardinal.aleph0_lt_continuum.le])
+
 /-- `PCompactConvex` is not compact: it is dense in `ContinuumCube`, yet has cardinality at most
 `𝔠 < 2 ^ 𝔠 = #ContinuumCube`. -/
 theorem not_compactSpace : ¬CompactSpace PCompactConvex := by
@@ -2382,17 +2395,7 @@ theorem not_compactSpace : ¬CompactSpace PCompactConvex := by
     dense_baseDense.mono fun f hf ↦ ⟨⟨f, baseDense_subset f hf⟩, rfl⟩
   have hsurj : Set.range (Subtype.val : PCompactConvex → ContinuumCube) = Set.univ := by
     rw [← hcl.closure_eq, hdense.closure_eq]
-  have hcard : Cardinal.mk PCompactConvex ≤ Cardinal.continuum := by
-    have h1 : Cardinal.mk PCompactConvex = Cardinal.mk (⋃ α : OmegaOne, pStage α) :=
-      Cardinal.mk_congr (Equiv.subtypeEquivRight fun _ ↦ Set.mem_iUnion.symm)
-    rw [h1]
-    refine (Cardinal.mk_iUnion_le _).trans ?_
-    have hO : Cardinal.mk OmegaOne ≤ Cardinal.continuum := by
-      change Cardinal.mk (Ordinal.omega 1 : Ordinal.{0}).ToType ≤ Cardinal.continuum
-      rw [Cardinal.mk_toType, Ordinal.card_omega]
-      exact Cardinal.aleph_one_le_continuum
-    exact (mul_le_mul' hO (ciSup_le' mk_pStage_le)).trans
-      (by rw [Cardinal.mul_eq_self Cardinal.aleph0_lt_continuum.le])
+  have hcard := cardinalMk_le
   have hge : Cardinal.mk ContinuumCube ≤ Cardinal.mk PCompactConvex := by
     have hsurj' : Function.Surjective (Subtype.val : PCompactConvex → ContinuumCube) :=
       Set.range_eq_univ.1 hsurj
