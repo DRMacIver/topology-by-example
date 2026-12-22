@@ -4270,6 +4270,7 @@ public import TopologyByExample.Theorems.CountablePowerLocalMetrizable
 public import TopologyByExample.Theorems.CountableProduct
 public import TopologyByExample.Theorems.CountableSpread
 public import TopologyByExample.Theorems.CountableSpreadGDelta
+public import TopologyByExample.Theorems.SpreadLindelofPFA
 public import TopologyByExample.Theorems.CountableSupportCoarse
 public import TopologyByExample.Theorems.CountableTargets
 public import TopologyByExample.Theorems.CountableTorus
@@ -4970,6 +4971,7 @@ public import TopologyByExample.Theorems.Networks
 public import TopologyByExample.Theorems.NewHelperBaseMainClosures
 public import TopologyByExample.Theorems.NoSGame
 public import TopologyByExample.Theorems.NoSModels
+public import TopologyByExample.Theorems.NoSTopology
 public import TopologyByExample.Theorems.NoSTrees
 public import TopologyByExample.Theorems.NoetherianCountability
 public import TopologyByExample.Theorems.NoetherianDispersion
