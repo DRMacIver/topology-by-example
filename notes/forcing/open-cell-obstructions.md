@@ -390,5 +390,131 @@ $D$. This proves the claim. In particular, requiring even single strings
 to be freely available at all late levels of a finitely branching capture
 forcing after a Mathias step is too strong for this iteration.
 
+## Sparse predictions after a Mathias or Laver step
+
+There is a different obstruction when a condition may leave only a sparse
+set of levels undecided, and may forbid almost every string at a live
+level. In this case even a subsequent attempt to restore strong measure
+zero can destroy the proposed witness to the covering number.
+
+Let $d$ be the increasing enumeration of a Mathias real or an increasing
+Laver real over $V$. Put $W=V[d]$ and let $U$ be any uncountable set in
+$W$ consisting of reals from $V$. For this argument a prediction at
+level $n$ is a finite list of binary words of length $d(n)$, with size at
+most $r(n)$ for a function $r$ in $V$. Suppose a forcing in $W$ adds
+predictions $Z_n$ under the following rules.
+
+* Each condition has infinitely many live levels. At the other levels it
+  fixes the prediction. At each live level there is a collection of
+  permitted predictions. For each $u$ from some uncountable subset of
+  $U$ depending on the condition, at every sufficiently late live level
+  some permitted prediction contains the prefix of $u$.
+* Given prescribed permitted predictions on any infinite set of live
+  levels, a strengthening fixes the prescribed predictions on infinitely
+  many of those levels.
+
+For example, one can use single words, with an infinite set of free
+positions and nonempty sets of allowed words there, containing the
+prefix of each $u\in U$ at all sufficiently late free positions.
+Order by coordinatewise inclusion, allowing arbitrary positions to be
+fixed as long as infinitely many remain free.
+
+Let $H\in V$ be a sequence of positive integers, regarded as finite
+ordinals. In **any** further extension in which $U$ has strong measure
+zero, every family of size less than $\mathfrak b$ of members of
+$\prod_j H(j)$ from $W$ has a common infinite match. That is, a single
+function agrees infinitely often with each member. The family itself
+can be new.
+
+### Lists in the intermediate model
+
+For any sequence in $W$ of lists of strings of length $d(i+1)$ and
+width bounded by an old function of $d(0),\ldots,d(i)$, only countably
+many reals from $V$ have their prefixes on infinitely many lists. Work
+with a name truncated to the given bound. For both forcings we use
+the usual pure decision lemma for finite alternatives, deciding a value
+without extending the stem.
+
+For Mathias forcing, first force with $[\omega]^\omega$ modulo finite
+sets, adding a selective ultrafilter $F$, then use Mathias forcing
+with reservoirs in $F$. The first step adds no reals. For each preceding
+stem $t$ of length $i+1$ and each $m>\max t$, pure decision gives the
+list at stem $t^\frown m$, uniquely since conditions with the same stem
+are compatible. Pad the lists to the given bound, extend the strings by
+zeros and take the coordinatewise $F$-limits as $m$ varies. The limits
+over all stems form a countable set.
+
+For each old point outside this set and each $t$, an $F$-large set of
+$m$ gives lists missing the corresponding prefix of the point. By
+selectivity, from any stem and reservoir one can thin the reservoir to
+respect all these choices and all the pure decisions at extensions
+of that stem. Indeed, at each possible last entry intersect the finitely
+many requirements on the next entry, then take a diagonal set in $F$,
+also meeting the requirement at the starting stem. This proves the
+assertion by density.
+
+For Laver forcing, begin with any tree. At each node $t$ above or at
+its stem, decide the list purely at each child $t^\frown m$. Thin the
+children to make the padded tuples of zero-extended words converge, by
+compactness. Work down the tree one level at a time, keeping the earlier
+levels. Again the limit entries over all nodes form a countable set.
+For each old point outside this set, prune any stronger tree at and
+above its stem, removing at each node the finitely many children whose
+lists hit the point. This proves the assertion in this case too.
+
+### Decoding a value
+
+Choose in $V$ strictly increasing $a_j$ with $a_j\ge j+1+H(j)$.
+For a point $x$ take the **first** $n$ in $[a_j,a_{j+1})$ such that a
+word in $Z_n$ agrees with $x$ to length $d(j+1)$. Output $k$ if some word
+in that prediction agrees to length $d(j+1+k)$ but none agrees to length
+$d(j+2+k)$, where $0\le k<H(j)$. Use zero if the search or decoding
+fails. This function $f_j(x)$ uses at most $d(a_j)$ bits of $x$.
+
+Fix $v\in\prod_j H(j)$ in $W$. We claim that the forcing gives some
+$x\in U$ with $f_j(x)=v(j)$ infinitely often. Begin with any condition.
+On an uncountable $Y\subseteq U$ there is a common threshold for the
+availability of prefixes at live levels. Ignore blocks beginning before
+it. In each block take all words of the fixed predictions and truncate
+them to length $d(j+1)$. Their number is at most
+$\sum_{n<a_{j+1}}r(n)$.
+
+At the first live level $n$ of each remaining block with such a level,
+put $i=j+1+v(j)$. For each prefix $t$ of length $d(i)$ occurring in $Y$,
+choose one point of $Y$ extending it and a permitted prediction containing
+the prefix of that point of length $d(n)$. Collect **all** the words
+of all these chosen predictions, truncated to length $d(i+1)$. For each
+$i$ the number collected, even over all blocks giving this $i$, is at most
+
+$$
+   2^{d(i)}\sum_{j\le i}\sum_{n<a_{j+1}}r(n).
+$$
+
+Both bounds are old functions of the permitted kind, even if $v$ is new
+over $V$. By the list assertion choose $x\in Y$ eventually avoiding both
+collections. At each sufficiently late first live level prescribe the
+prediction chosen for $t=x\restriction d(i)$. The earlier, fixed levels
+miss $x$ at the test length. The prescribed prediction has an agreement
+to length $d(i)$ and none to length $d(i+1)$. A strengthening realizes
+infinitely many of these prescriptions, proving the claim.
+
+Finally take the proposed family in the further extension. For each
+member $v$ some $x\in U$ gives infinitely many matches. Apply
+[`exists_diagonal_guess`](../../lean/TopologyByExample/Forcing/Universe/OpenCells.lean)
+to the clopen tests $f_j(x)=v(j)$. It supplies one point per block of
+a new interval partition. Using its outputs throughout that block gives
+infinitely many matches for every $v$.
+
+Consequently, in an iteration with bounded appearance of families of
+$\aleph_1$ reals, cofinally repeating these two steps for the same $U$
+precludes strong measure zero of $U$ together with
+$\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak b$. Indeed, eventually
+bound a family witnessing the covering number by a single positive
+$H$ and truncate to this bound. Take a stage containing the functions and
+the bound before the two steps. An infinite match for each truncated
+function gives a match for each original function, a contradiction.
+The argument leaves open forcings that restrict which predictions can
+be fixed together at infinitely many levels.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

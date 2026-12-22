@@ -696,7 +696,9 @@ See also [Strong measure zero in cells 2 and 6](open-cell-obstructions.md).
 The union of the countable sections of a closed relation over a strong measure zero
 set of size $\aleph_1$ can meet a $Q$-set only countably in these cells. The note
 gives the Lean results and explains why one forcing that preserves capture and adds
-an unsplit real also adds a Cohen real.
+an unsplit real also adds a Cohen real. A separate argument rules out
+[sparse predictions](open-cell-obstructions.md#sparse-predictions-after-a-mathias-or-laver-step)
+with freely chosen lists at infinitely many levels after a Mathias or Laver step.
 
 The theorems marked *Lean* are proved in [`OpenCells.lean`](../../lean/TopologyByExample/Forcing/Universe/OpenCells.lean). The rest of this
 section describes attempts at forcing constructions. It rests on paper arguments, which a second reader has checked, but not on Lean proofs.
