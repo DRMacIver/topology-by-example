@@ -276,7 +276,7 @@ def laws(c):
         ax = [["hyp", f"a{i}", axiom(c, lit)] for i, lit in enumerate(t.axioms, 1)]
         args = [a[1] for a in ax]
         op = c.operators[t.operator] if t.kind == "transfer" else None
-        base = spaces(op.arity if op else 1) + ax
+        base = spaces(op.arity if op else 1, "Type" if t.type_universe else "Type u") + ax
         terms = {
             None: "X",
             "arg1": "X",

@@ -721,6 +721,9 @@ countable").
   `lean_universe: shared` keeps all input carriers of a transfer in the same Lean universe
   when generating conditional rules. Use this for proofs whose arguments share a universe
   parameter. By default conditional rules allow independent universes.
+  On an implication that assumes an axiom, `lean_universe: zero` says that its proof is about
+  spaces in `Type`, the universe in which the axioms are stated. Every space of the content is
+  one, so the implication still rules out combinations under the axiom.
 
   `forward_lean` (optional; only with `rule: iff-all`, side conditions and `status: lean`) records
   that the forward direction, "if every argument has the property, so does the result", holds with
@@ -883,8 +886,8 @@ and that the slice's clauses and basic examples leave undecided `open` rather th
 `unresolved` (see "Slices"). A combination not over a slice's properties has no effect there (it
 may concern only the combination of several studies). The slice check fails if the problem is in
 fact settled for the slice: a row with the combination is realised (by a sum of base spaces, by
-one of the conditional spaces, or by any space of the content in ZFC) or independent, or the
-slice's clauses rule the combination out; then the record must be updated (status, `settled_by`).
+one of the conditional spaces, or by any space of the content in ZFC), or the
+slice's clauses rule the combination out (a row found independent settles only that row); then the record must be updated (status, `settled_by`).
 The problem's `axioms` are where examples of its combinations are sought under extra axioms
 (the slice's `conditional_spaces`). A solved problem sets nothing aside.
 

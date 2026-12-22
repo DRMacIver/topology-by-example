@@ -1,11 +1,12 @@
 ---
 name: 'Under $\diamondsuit_{\mathrm{stat}}$, completely normal Corson compacta are hereditarily paracompact'
-kind: general
+kind: implication
+hypotheses: [corson-compact, completely-normal]
+conclusion: hereditarily-paracompact
+lean_universe: zero
 status: lean
 axioms: [diamond-for-stationary-systems]
 lean: TopologyByExample.CompactHausdorff.diamondStat_corsonCompact_completelyNormal_hereditarilyParacompact
-concerns:
-  properties: [corson-compact, completely-normal, hereditarily-paracompact]
 references:
 - source: handbook-set-theoretic-topology
   locator: Chapter 15 (Tall), Section 2, pp. 694–700

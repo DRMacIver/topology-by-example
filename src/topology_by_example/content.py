@@ -729,6 +729,8 @@ class Theorem:
     #: ``id``); None for a theorem of the content
     induced_by: str | None = None
     shared_universe: bool = False
+    #: the Lean proof is about spaces in `Type`, the universe in which the axioms are stated
+    type_universe: bool = False
 
     @property
     def zfc(self) -> bool:
@@ -1502,9 +1504,13 @@ def _load_content(c: Content, root: Path, study_manifests: bool) -> None:
             references=_references(meta),
         )
         if "lean_universe" in meta:
-            if kind != "transfer" or meta["lean_universe"] != "shared":
-                raise _Bad("'lean_universe' must be 'shared' on a transfer theorem")
-            t.shared_universe = True
+            if kind == "transfer" and meta["lean_universe"] == "shared":
+                t.shared_universe = True
+            elif kind == "implication" and meta["lean_universe"] == "zero" and t.axioms:
+                t.type_universe = True
+            else:
+                raise _Bad("'lean_universe' must be 'shared' on a transfer theorem, or 'zero' on an "
+                           "implication that assumes an axiom")
         raw_conds = meta.get("conditions") or []
         if not isinstance(raw_conds, list) or not all(isinstance(x, str) and x for x in raw_conds):
             raise _Bad("'conditions' must be a list of condition ids (argN.<id> or result.<id> for a transfer)")

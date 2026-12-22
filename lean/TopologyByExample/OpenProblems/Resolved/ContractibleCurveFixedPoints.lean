@@ -110,10 +110,21 @@ private theorem fixed : FixedPointProperty X := by
     exact hn.1 he
   exact hi.2 ⟨hi.1, A, B, ha, ⟨hneA, hA⟩, hn.1, hb, ⟨hneB, hB⟩, hn.2, he⟩
 
+/-- Contractible compact metrizable spaces of dimension at most one have the fixed-point
+property. -/
+public theorem fixedPointProperty_of_contractible_dimAtMostOne {Y : Type*} [TopologicalSpace Y]
+    [CompactSpace Y] [MetrizableSpace Y] [ContractibleSpace Y] [DimAtMostOneSpace Y] :
+    FixedPointProperty Y := by
+  obtain ⟨g, hg⟩ := exists_embedding_l_infty Y
+  let e : Y ≃ₜ range g := hg.toHomeomorph
+  have : CompactSpace (range g) := e.compactSpace
+  have : ContractibleSpace (range g) := (Homeomorph.contractibleSpace_iff e).mp ‹_›
+  have : DimAtMostOneSpace (range g) := (Homeomorph.dimAtMostOneSpace_iff e).mp ‹_›
+  exact (Homeomorph.fixedPointProperty_iff e).mpr fixed
+
 /-- No contractible compact Polish space of dimension at most one lacks fixed points. -/
 public theorem disproved : ¬ FrontierMined.PolishObstructionRowMUA11622 := by
   rintro ⟨Y, _, _, _, _, _, hn, _⟩
-  let _ := metrizableSpaceMetric Y
-  exact hn fixed
+  exact hn fixedPointProperty_of_contractible_dimAtMostOne
 
 end TopologyByExample.OpenProblems.Resolved.ContractibleCurveFixedPoints

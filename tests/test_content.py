@@ -410,6 +410,19 @@ def test_joint_consistency(copy):
     assert any("jointly consistent" in x for x in validate_content(load_content(copy)))
 
 
+def test_type_universe(copy):
+    """`lean_universe: zero` belongs to implications that assume an axiom."""
+    d = copy / "theorems"
+    write(copy / "axioms" / "ax-u.md", _axiom("ax-u"))
+    for tid, extra in (("zero-with", "axioms: [ax-u]\n"), ("zero-without", "")):
+        write(d / f"{tid}.md", "---\nname: z\nkind: implication\nhypotheses: [gamma]\nconclusion: beta\n"
+              f"{extra}lean_universe: zero\nstatus: proved\n---\nx\n")
+    c = load_content(copy)
+    assert c.theorems["zero-with"].type_universe
+    assert not any(t.type_universe for tid, t in c.theorems.items() if tid != "zero-with")
+    assert any("zero-without" in p and "'lean_universe' must be" in p for p in c.problems)
+
+
 def test_side_conditions(copy):
     write(copy / "conditions.yaml", "- {id: nonempty, lean: Nonempty X, forms: {adjective: nonempty, predicate: is nonempty, "
                                     "negation: is empty, plural: are nonempty, plural_negation: are empty}}\n")
