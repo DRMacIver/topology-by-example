@@ -266,6 +266,11 @@ theorem exists_pairwiseDisjoint : ¬∀ S : Set (Set Space),
     (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
   data.exists_pairwiseDisjoint Flat.not_countable_range_tip Flat.incompatible
 
+theorem not_regularSpace : ¬RegularSpace Space := by
+  obtain ⟨p, hp⟩ := exists_ne (⊥ : Flat)
+  obtain ⟨x, hx⟩ := (data.dense_fibre p).nonempty
+  exact data.not_regularSpace (x := x) (Eq.trans_ne hx hp)
+
 end FlatCantor
 
 namespace CohenCantor
@@ -305,6 +310,11 @@ theorem countable_of_pairwiseDisjoint : ∀ S : Set (Set Space),
     (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
   let ⟨c, hc⟩ := Cond.exists_countable_code
   data.countable_of_pairwiseDisjoint c hc
+
+theorem not_regularSpace : ¬RegularSpace Space := by
+  obtain ⟨p, hp⟩ := exists_ne (⊥ : Cond)
+  obtain ⟨x, hx⟩ := (data.dense_fibre p).nonempty
+  exact data.not_regularSpace (x := x) (Eq.trans_ne hx hp)
 
 end CohenCantor
 
@@ -360,6 +370,11 @@ instance : LocallyInjectivelyPathConnectedSpace Space :=
 theorem not_hasCountableDispersionSet : ¬HasCountableDispersionSet Space :=
   DenseStrata.not_hasCountableDispersionSet (TailStrata.powerTail_subset _ _)
 
+theorem not_regularSpace : ¬RegularSpace Space := by
+  obtain ⟨p, hp⟩ := exists_ne (⊥ : Flat)
+  obtain ⟨x, hx⟩ := (data.dense_fibre p).nonempty
+  exact data.not_regularSpace (x := x) (Eq.trans_ne hx hp)
+
 end FlatCube
 
 namespace CohenCube
@@ -408,6 +423,11 @@ instance : LocallyInjectivelyPathConnectedSpace Space :=
 
 theorem not_hasCountableDispersionSet : ¬HasCountableDispersionSet Space :=
   DenseStrata.not_hasCountableDispersionSet (TailStrata.powerTail_subset _ _)
+
+theorem not_regularSpace : ¬RegularSpace Space := by
+  obtain ⟨p, hp⟩ := exists_ne (⊥ : Cond)
+  obtain ⟨x, hx⟩ := (data.dense_fibre p).nonempty
+  exact data.not_regularSpace (x := x) (Eq.trans_ne hx hp)
 
 end CohenCube
 
