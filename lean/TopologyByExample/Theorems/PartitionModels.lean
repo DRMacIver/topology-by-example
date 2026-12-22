@@ -82,12 +82,19 @@ private theorem singletons {A B : Type} {m : A ⊕ B → Cardinal.{0}}
     · exact (h (hl a)).elim
     · exact ⟨b, rfl⟩
 
+/-- The quotient has one index for each singleton and `b` indices for
+each term of the sequence of sizes. -/
+def Blocks (Y : Type) [TopologicalSpace Y] (s b : Cardinal.{0}) (f : ℕ → Cardinal.{0}) : Prop :=
+  let X := s.out ⊕ (ℕ × b.out)
+  ∃ (_ : TopologicalSpace X) (p : Y → X), DiscreteTopology X ∧
+    IndiscreteFibres (Sum.elim (fun _ ↦ 1) (fun a ↦ f a.1)) p
+
 /-- Repeat each size in `f` with infinite multiplicity `b` and add `s` isolated points. -/
 theorem repeat_blocks (k s b : Cardinal.{0}) (f : ℕ → Cardinal.{0})
     (hb : ℵ₀ ≤ b) (hs : s ≤ k) (hk : b ≤ k) (hf : ∀ n, 1 < f n)
     (hu : ∀ n, f n ≤ k) (ha : max s b = k ∨ ∃ n, f n = k)
     (hm : s ≠ 0 ∨ ∃ i j, f i ≠ f j) :
-    ∃ (Y : Type) (_ : TopologicalSpace Y), Profile Y k s b
+    ∃ (Y : Type) (_ : TopologicalSpace Y), Blocks Y s b f ∧ Profile Y k s b
       (∀ n, f n < ℵ₀) (∀ n, f n ≤ ℵ₀) (∀ n, 𝔠 ≤ f n) (range f).Finite := by
   let X := s.out ⊕ (ℕ × b.out)
   let m : X → Cardinal.{0} := Sum.elim (fun _ ↦ 1) (fun a ↦ f a.1)
@@ -117,7 +124,7 @@ theorem repeat_blocks (k s b : Cardinal.{0}) (f : ℕ → Cardinal.{0})
     · exact hP
     · exact he v.1
   have hcnt : (∀ x, m x ≤ ℵ₀) ↔ ∀ n, f n ≤ ℵ₀ := hall (· ≤ ℵ₀) one_le_aleph0
-  refine ⟨Y, t, PartitionTopologySpace.of_inducing h.inducing,
+  refine ⟨Y, t, ⟨_, p, inferInstance, h⟩, PartitionTopologySpace.of_inducing h.inducing,
     fun ho ↦ (h.finiteOpens_iff.mp ho).false, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
     ?_, ?_, ?_, ?_, ?_⟩
   · intro hh

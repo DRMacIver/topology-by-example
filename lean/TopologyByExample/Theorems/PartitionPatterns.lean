@@ -71,7 +71,7 @@ theorem without_paths (x : Cardinal.{0}) (few : Prop) (hx : 2 < x)
   obtain ⟨f, hf, hn, hr⟩ := finite_tail few
   have ha' : max s b = k ∨ ∃ n, sizes x f n = k := ha.imp_right fun h ↦ ⟨0, h⟩
   have hm : sizes x f 1 ≠ sizes x f 0 := show f 0 ≠ x by rw [hf]; exact hx.ne
-  have he := repeat_blocks k s b (sizes x f) hb hs hk
+  obtain ⟨Y, t, -, he⟩ := repeat_blocks k s b (sizes x f) hb hs hk
     (all_sizes.mpr ⟨Cardinal.one_lt_two.trans hx, fun n ↦ (hn n).1⟩)
     (all_sizes.mpr ⟨hu, fun n ↦ (hn n).2.le.trans (hb.trans hk)⟩) ha' (.inr ⟨1, 0, hm⟩)
   have hp : ¬ ∀ n, 𝔠 ≤ sizes x f n := by
@@ -80,7 +80,7 @@ theorem without_paths (x : Cardinal.{0}) (few : Prop) (hx : 2 < x)
   rw [propext (iff_false_intro hp), finite_sizes, hr,
     all_sizes (P := (· < ℵ₀)), and_iff_left (fun n ↦ (hn n).2),
     all_sizes (P := (· ≤ ℵ₀)), and_iff_left (fun n ↦ (hn n).2.le)] at he
-  exact he
+  exact ⟨Y, t, he⟩
 
 /-- With local injective paths, use blocks of size `k` and sizes supplied by
 `f`. The tail decides finiteness of the orbit set. -/
@@ -88,7 +88,7 @@ theorem with_paths (hc : 𝔠 ≤ k) (f : ℕ → Cardinal.{0})
     (hf : ∀ n, 𝔠 ≤ f n ∧ f n ≤ k) (hm : s ≠ 0 ∨ ∃ n, f n ≠ k) :
     ∃ (Y : Type) (_ : TopologicalSpace Y), Profile Y k s b False False True (range f).Finite := by
   have hp : ∀ n, 𝔠 ≤ sizes k f n := all_sizes.mpr ⟨hc, fun n ↦ (hf n).1⟩
-  have he := repeat_blocks k s b (sizes k f) hb hs hk
+  obtain ⟨Y, t, -, he⟩ := repeat_blocks k s b (sizes k f) hb hs hk
     (fun n ↦ one_lt_aleph0.trans_le (aleph0_le_continuum.trans (hp n)))
     (all_sizes (P := (· ≤ k)) |>.mpr ⟨le_rfl, fun n ↦ (hf n).2⟩) (.inr ⟨0, rfl⟩)
     (hm.imp_right fun ⟨n, h⟩ ↦ ⟨n + 1, 0, h⟩)
@@ -96,7 +96,7 @@ theorem with_paths (hc : 𝔠 ≤ k) (f : ℕ → Cardinal.{0})
   have hl : ¬ ∀ n, sizes k f n < ℵ₀ := fun h ↦ hn (fun n ↦ (h n).le)
   rw [propext (iff_false_intro hl), propext (iff_false_intro hn), propext (iff_true_intro hp),
     finite_sizes] at he
-  exact he
+  exact ⟨Y, t, he⟩
 
 /-- Two large sizes suffice when only finitely many orbits are wanted.
 They may coincide if there are singleton blocks. -/

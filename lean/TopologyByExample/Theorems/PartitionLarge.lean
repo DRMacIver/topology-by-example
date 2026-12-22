@@ -24,12 +24,14 @@ open scoped Ordinal
 
 namespace TopologyByExample.PartitionModels
 
+universe u
+
 /-- There are infinitely many cardinalities from the continuum through `k`. -/
-def Room (k : Cardinal.{0}) : Prop :=
-  ∃ f : ℕ → Cardinal.{0}, Function.Injective f ∧ ∀ n, 𝔠 ≤ f n ∧ f n ≤ k
+def Room (k : Cardinal.{u}) : Prop :=
+  ∃ f : ℕ → Cardinal.{u}, Function.Injective f ∧ ∀ n, 𝔠 ≤ f n ∧ f n ≤ k
 
 /-- Any larger upper bound admits the same block sizes. -/
-theorem Room.mono {k l : Cardinal.{0}} (h : Room k) (hkl : k ≤ l) : Room l := by
+theorem Room.mono {k l : Cardinal.{u}} (h : Room k) (hkl : k ≤ l) : Room l := by
   obtain ⟨f, hf, hb⟩ := h
   exact ⟨f, hf, fun n ↦ ⟨(hb n).1, (hb n).2.trans hkl⟩⟩
 
@@ -87,7 +89,7 @@ theorem room_gap (h : 𝔠 < aleph.{0} ω) (hp : aleph.{0} ω ≤ 2 ^ 𝔠) :
   exact (aleph_lt_aleph.mpr (Ordinal.natCast_lt_omega0 _)).le
 
 /-- The same sequence fits at the power set of the continuum. -/
-theorem room_power (h : 𝔠 < aleph.{0} ω) (hp : aleph.{0} ω ≤ 2 ^ 𝔠) : Room (2 ^ 𝔠) := by
+theorem room_power (h : 𝔠 < aleph.{0} ω) (hp : aleph.{0} ω ≤ 2 ^ 𝔠) : Room.{0} (2 ^ 𝔠) := by
   obtain ⟨k, -, hk, hr⟩ := room_gap h hp
   exact hr.mono hk.le
 
