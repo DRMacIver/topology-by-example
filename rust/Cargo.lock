@@ -609,6 +609,7 @@ name = "tbe-query-py"
 version = "0.1.0"
 dependencies = [
  "pyo3",
+ "rayon",
  "rustc-hash",
  "serde",
  "serde_json",
