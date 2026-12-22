@@ -111,6 +111,8 @@ impl PyEngine {
     }
 
     /// Execute a query and return the structured `QueryResult` serialized as JSON.
+    /// For an `unknown` answer, `impact.incomplete` is true when `timeout_ms` cut the list of
+    /// affected open problems short.
     #[pyo3(signature = (query, *, max_depth=2, max_nodes=256, max_candidates=120, max_prover_nodes=2000, timeout_ms=1000, sweep_axioms=true, max_witnesses=None, include_partial=false))]
     #[allow(clippy::too_many_arguments)]
     fn run_json(
