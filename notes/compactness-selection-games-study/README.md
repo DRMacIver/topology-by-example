@@ -135,6 +135,22 @@ the generic Luzin set needs ω-Menger, so it does not decide it. Whether a Menge
 uv run python -m topology_by_example.rows gaps compactness-selection-games --status cond_refuted_only
 ```
 
+## Core-compact Lindelöf spaces outside $k_1$
+
+There are 360 candidates that are core-compact and Lindelöf but not $k_1$, and none has an example. `lift-hull` has these three
+properties in ZFC. It is also neither σ-compact nor Rothberger. Its values for `closed-retracts` and `k-lindelof` are
+unknown. In a simulation, recording any choice of these two values realised 7 candidates, and recording only the
+σ-compact and Rothberger values realised none. So this space settles little of the group.
+
+- A σ-compact or Rothberger example has to be a different space. In `lift-hull` the hull of a
+  first-kind generator is closed and maps onto the Cantor space, so changing the maximal family does not help.
+- `countable-branch-space` is countable and core-compact. Its $k_1$ value is unknown, and may
+  depend on the choice of branches. A sequence of points at one height, with odd last coordinates, meets each branch in a finite set, so
+  it converges to every point above that height.
+- The proof that strategically k-Menger $k_1$-spaces are σ-compact does not directly give hemicompactness. With compact
+  sets $K_\alpha$ in place of the points $x_\alpha$, a compact set still contains only finitely many $K_\alpha$, but the $k_1$ property
+  no longer gives closed unions. The 150 candidates that are $k_1$ and strategically k-Menger but not k-Rothberger remain open.
+
 ## Pruning, 22 December 2026
 
 The study first had 27 properties, with nowhere locally compact and semiregular. At 10,014 realised combinations in
