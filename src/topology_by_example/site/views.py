@@ -546,7 +546,37 @@ class _CellHost:
     def supply_batch(self, items: list[tuple[int, str, str, bool]], root: str) -> list[str]:
         site = self.site
         slots = _SLOTS
-        return [str(slots[kind](site, a, b, flag, root)) for kind, a, b, flag in items]
+        sd = site.__dict__
+        no_conds = sd.get("_view_no_cond_thms")
+        if no_conds is None:
+            no_conds = sd["_view_no_cond_thms"] = {
+                tid for tid, th in site.full.theorems.items()
+                if not th.conditions and (th.kind != "transfer" or th.forward_lean is None)
+            }
+        thm_cache = sd.get("_view_cond_thm")
+        if thm_cache is None:
+            thm_cache = sd["_view_cond_thm"] = {}
+        cells = site.cell
+        out: list[str] = []
+        append = out.append
+        for kind, a, b, flag in items:
+            if kind == 14:
+                d = cells[(a, b)].derivation
+                if d is None or d.asserted:
+                    append("")
+                    continue
+                tid = d.theorem
+                if tid in no_conds:
+                    append("")
+                    continue
+                hit = thm_cache.get((a, tid, root))
+                if hit is not None:
+                    append(hit)
+                    continue
+                append(_conditions_html(site, a, b, root))
+            else:
+                append(str(slots[kind](site, a, b, flag, root)))
+        return out
 
     def reason(self, sid: str, pid: str) -> tuple[str, str]:
         """Why a derived value holds: inside a sentence, and with a capital."""

@@ -59,9 +59,11 @@ from .modelcount import count_models as _fallback_count_models
 try:  # the Rust unit propagation of ``OperatorEngine.evaluate_edge_literals``
     from ._query import UnitPropagator as _NATIVE_UNIT
     from ._query import shift_clauses as _NATIVE_SHIFT_CLAUSES
+    from ._query import arg_literals as _NATIVE_ARG_LITS
 except ImportError:  # no extension, or one built before the kernel
     _NATIVE_UNIT = None
     _NATIVE_SHIFT_CLAUSES = None
+    _NATIVE_ARG_LITS = None
 
 try:
     from ._query import ModelCounter as _NATIVE_MODEL_COUNTER
@@ -944,6 +946,8 @@ class OperatorEngine:
         ``offset`` (0 for the first argument, ``theory.nvars`` for the second of a binary
         operator). They depend on the offset only, not on the operator, so a caller applying
         many operators to one row makes them once (:meth:`evaluate_edge_literals`)."""
+        if _NATIVE_ARG_LITS is not None and type(vals) is dict:
+            return _NATIVE_ARG_LITS(vals, self.theory.var, offset)
         var_get = self.theory.var.get
         if offset == 0:
             return [idx if v else -idx for p, v in vals.items() if (idx := var_get(p)) is not None]

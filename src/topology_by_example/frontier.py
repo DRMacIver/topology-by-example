@@ -481,6 +481,26 @@ class _CandidateEvaluator:
                 prog = (*core[:9], cond_mask, {})
             self.programs[key] = prog
             return prog
+        compact_cache = self.__dict__.get("_compiled_compact")
+        if compact_cache is not None and core_key in compact_cache:
+            compact = compact_cache[core_key]
+            if compact is None:
+                self.programs[key] = None
+                self._compiled_core[core_key] = None
+                return None
+            try:
+                from . import _query as _q
+                _native_prog = getattr(_q, "FrontierProgram", None)
+            except Exception:
+                _native_prog = None
+            if _native_prog is not None:
+                n_lits, unit_lits, bin_edges, long_starts, long_lits = compact
+                native = _native_prog(n_lits, unit_lits, bin_edges, long_starts, long_lits)
+                cond_mask = sum(1 << self.bits.cond[cid] for cid in conditions[0] if cid in self.bits.cond)
+                prog = ("native", native, cond_mask, None, n_lits)
+                self.programs[key] = prog
+                self._compiled_core[core_key] = prog
+                return prog
         roles = {None: 0, "result": 0, **{f"arg{i}": i for i in range(1, len(conditions))}}
         # The implications' clauses are about the constructed space alone, so (where their
         # conditions are too) they are the same for every operator and arguments' conditions.
@@ -496,13 +516,127 @@ class _CandidateEvaluator:
         self._compiled_core[core_key] = prog
         return prog
 
+    def _encoded_transfers(self, op: str, n_conds: int, roles):
+        """Pre-encode each transfer theorem of ``op`` once for ``n_conds`` roles."""
+        ecache = self.__dict__.setdefault("_encoded_transfers_cache", {})
+        ekey = (op, n_conds)
+        hit = ecache.get(ekey)
+        if hit is not None:
+            return hit
+        prop_get = self.bits.prop.get
+        roles_get = roles.get
+        width = self.width
+        min_rank = STATUS_RANK[self.min_status]
+        rank_get = STATUS_RANK.get
+        encoded = []
+        for i, t in enumerate(self._transfers(op)):
+            bit = (1 << i) if t.conditions else 0
+            t_ok = rank_get(t.status, -1) >= min_rank
+            uncond_lits: list[tuple[int, ...]] | None = []
+            cond_lits: list[tuple[int, ...]] | None = []
+            for clause in t.clauses:
+                is_c = bool(t.clause_conditions(clause))
+                if not t_ok:
+                    if is_c:
+                        cond_lits = None
+                    else:
+                        uncond_lits = None
+                    continue
+                target = cond_lits if is_c else uncond_lits
+                if target is None:
+                    continue
+                n_cl = len(clause)
+                if n_cl == 2:
+                    r0, p0, v0 = clause[0]
+                    r1, p1, v1 = clause[1]
+                    ri0 = roles_get(r0)
+                    pi0 = prop_get(p0)
+                    ri1 = roles_get(r1)
+                    pi1 = prop_get(p1)
+                    if ri0 is None or pi0 is None or ri1 is None or pi1 is None:
+                        if is_c:
+                            cond_lits = None
+                        else:
+                            uncond_lits = None
+                        continue
+                    l0 = ri0 * width + 2 * pi0 + (not v0)
+                    l1 = ri1 * width + 2 * pi1 + (not v1)
+                    if l0 == l1:
+                        if is_c:
+                            cond_lits = None
+                        else:
+                            uncond_lits = None
+                        continue
+                    target.append((l0, l1) if l0 < l1 else (l1, l0))
+                elif n_cl == 1:
+                    r0, p0, v0 = clause[0]
+                    ri0 = roles_get(r0)
+                    pi0 = prop_get(p0)
+                    if ri0 is None or pi0 is None:
+                        if is_c:
+                            cond_lits = None
+                        else:
+                            uncond_lits = None
+                        continue
+                    target.append((ri0 * width + 2 * pi0 + (not v0),))
+                else:
+                    lits: list[int] = []
+                    bad = False
+                    for role, p, v in clause:
+                        r_idx = roles_get(role)
+                        p_idx = prop_get(p)
+                        if r_idx is None or p_idx is None:
+                            bad = True
+                            break
+                        lit = r_idx * width + 2 * p_idx + (not v)
+                        if lit in lits:
+                            bad = True
+                            break
+                        lits.append(lit)
+                    if bad:
+                        if is_c:
+                            cond_lits = None
+                        else:
+                            uncond_lits = None
+                        continue
+                    lits.sort()
+                    target.append(tuple(lits))
+            encoded.append((bit, uncond_lits, cond_lits))
+        # Pre-flatten all unconditional clauses once.
+        base_clauses: list[tuple[int, ...]] | None = []
+        cond_entries: list[tuple[int, list[tuple[int, ...]] | None]] = []
+        for bit, ul, cl in encoded:
+            if ul is None:
+                base_clauses = None
+                break
+            if ul:
+                base_clauses.extend(ul)
+            if cl is None or cl:
+                cond_entries.append((bit, cl))
+        res = (base_clauses, cond_entries)
+        ecache[ekey] = res
+        return res
+
     def _transfer_clause_bits(self, op: str, conditions: tuple[frozenset[str], ...], roles, act_mask: int):
         cache = self.__dict__.setdefault("_transfer_bits_cache", {})
         tkey = (op, act_mask)
         hit = cache.get(tkey, _MISSING)
         if hit is not _MISSING:
             return hit
-        res = self._clause_bits(self._transfers(op), conditions, roles)
+        base_clauses, cond_entries = self._encoded_transfers(op, len(conditions), roles)
+        if base_clauses is None:
+            cache[tkey] = None
+            return None
+        if not cond_entries:
+            cache[tkey] = base_clauses
+            return base_clauses
+        res = list(base_clauses)
+        for bit, cl in cond_entries:
+            if bit == 0 or (act_mask & bit):
+                if cl is None:
+                    cache[tkey] = None
+                    return None
+                res.extend(cl)
         cache[tkey] = res
         return res
 

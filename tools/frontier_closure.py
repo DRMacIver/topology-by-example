@@ -243,6 +243,7 @@ def export_closure_data(content: Content, out_dir: Path, *,
     op_meta = []
     max_lw = 0
     max_cw = 0
+    prefix_pack_cache: dict[int, tuple] = {}
     for o in ops:
         rules = ev._cond_rules(o.id)
         if rules is None:
@@ -267,19 +268,49 @@ def export_closure_data(content: Content, out_dir: Path, *,
                     if packed is None:
                         import array
                         n_lits_c, u_lits, b_edges, l_starts, l_lits = compact
-                        u_arr = array.array("H", u_lits)
-                        b_flat = array.array("H")
-                        for u_e, v_e in b_edges:
-                            b_flat.append(u_e)
-                            b_flat.append(v_e)
-                        ls_arr = array.array("I", l_starts)
-                        ll_arr = array.array("H", l_lits)
-                        if sys.byteorder != "little":
-                            u_arr.byteswap(); b_flat.byteswap(); ls_arr.byteswap(); ll_arr.byteswap()
+                        # Reuse packed bytes for the shared implication prefix across programs.
+                        pref = ev._implication_prefixes.get(own)
+                        if pref is not None:
+                            pref_id = id(pref)
+                            pp = prefix_pack_cache.get(pref_id)
+                            if pp is None:
+                                _, _, _, pu, pb, pls, pll = pref
+                                pu_a = array.array("H", pu)
+                                pb_a = array.array("H", itertools.chain.from_iterable(pb))
+                                pls_a = array.array("I", pls)
+                                pll_a = array.array("H", pll)
+                                if sys.byteorder != "little":
+                                    pu_a.byteswap(); pb_a.byteswap(); pls_a.byteswap(); pll_a.byteswap()
+                                pp = prefix_pack_cache[pref_id] = (
+                                    len(pu), len(pb), len(pls), len(pll),
+                                    pu_a.tobytes(), pb_a.tobytes(), pls_a.tobytes(), pll_a.tobytes(),
+                                )
+                            nu_p, nb_p, nls_p, nll_p, pu_b, pb_b, pls_b, pll_b = pp
+                            u_tail = array.array("H", u_lits[nu_p:])
+                            b_tail = array.array("H", itertools.chain.from_iterable(b_edges[nb_p:]))
+                            ls_tail = array.array("I", l_starts[nls_p:])
+                            ll_tail = array.array("H", l_lits[nll_p:])
+                            if sys.byteorder != "little":
+                                u_tail.byteswap(); b_tail.byteswap(); ls_tail.byteswap(); ll_tail.byteswap()
+                            u_bytes = pu_b + u_tail.tobytes() if u_tail else pu_b
+                            b_bytes = pb_b + b_tail.tobytes() if b_tail else pb_b
+                            ls_bytes = pls_b + ls_tail.tobytes() if ls_tail else pls_b
+                            ll_bytes = pll_b + ll_tail.tobytes() if ll_tail else pll_b
+                        else:
+                            u_arr = array.array("H", u_lits)
+                            b_flat = array.array("H", itertools.chain.from_iterable(b_edges))
+                            ls_arr = array.array("I", l_starts)
+                            ll_arr = array.array("H", l_lits)
+                            if sys.byteorder != "little":
+                                u_arr.byteswap(); b_flat.byteswap(); ls_arr.byteswap(); ll_arr.byteswap()
+                            u_bytes = u_arr.tobytes()
+                            b_bytes = b_flat.tobytes()
+                            ls_bytes = ls_arr.tobytes()
+                            ll_bytes = ll_arr.tobytes()
                         packed = compact_pack_cache[cid_obj] = (
                             n_lits_c, len(l_starts) - 1,
                             len(u_lits), len(b_edges), len(l_lits),
-                            u_arr.tobytes(), b_flat.tobytes(), ls_arr.tobytes(), ll_arr.tobytes(),
+                            u_bytes, b_bytes, ls_bytes, ll_bytes,
                         )
                     seen[dedup_key] = len(programs)
                     programs.append((o.id, o.arity, code[result], "compact", packed))

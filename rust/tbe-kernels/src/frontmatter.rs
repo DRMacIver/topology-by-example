@@ -283,7 +283,37 @@ pub fn read_tree_with_dirs(root: &str) -> TreeRead {
             collect_with_dirs(&d, dkey, &pfx, &mut paths, &mut dirs_out, &mut has_symlinks);
         }
     }
-    let files = if threads < 2 || paths.len() < FILES_FOR_THREADS {
+    let files = read_paths(paths, threads);
+    TreeRead {
+        files,
+        dirs: dirs_out,
+        has_symlinks,
+    }
+}
+
+fn collect_files_only(dir: &Path, prefix: &str, out: &mut Vec<String>) {
+    let Ok(entries) = fs::read_dir(dir) else { return };
+    for entry in entries.flatten() {
+        let name = entry.file_name();
+        let Some(name) = name.to_str() else { continue };
+        let Ok(ty) = entry.file_type() else { continue };
+        if ty.is_dir() {
+            let mut sub_prefix = String::with_capacity(prefix.len() + name.len() + 1);
+            sub_prefix.push_str(prefix);
+            sub_prefix.push_str(name);
+            sub_prefix.push('/');
+            collect_files_only(&entry.path(), &sub_prefix, out);
+        } else if name.ends_with(".md") && !(ty.is_symlink() && entry.path().is_dir()) {
+            let mut path = String::with_capacity(prefix.len() + name.len());
+            path.push_str(prefix);
+            path.push_str(name);
+            out.push(path);
+        }
+    }
+}
+
+fn read_paths(paths: Vec<String>, threads: usize) -> Vec<(String, Node, String)> {
+    if threads < 2 || paths.len() < FILES_FOR_THREADS {
         let mut buf = Vec::with_capacity(4096);
         paths.into_iter().filter_map(|p| read_with_buf(p, &mut buf)).collect()
     } else {
@@ -313,11 +343,6 @@ pub fn read_tree_with_dirs(root: &str) -> TreeRead {
                 .collect();
             workers.into_iter().flat_map(|w| w.join().expect("a reader does not panic")).collect()
         })
-    };
-    TreeRead {
-        files,
-        dirs: dirs_out,
-        has_symlinks,
     }
 }
 
@@ -328,7 +353,80 @@ pub fn read_tree_with_dirs(root: &str) -> TreeRead {
 /// A large tree is read by a few threads that live only for the call (not a thread pool: the
 /// Python process may fork afterwards, and a forked process has none of a pool's threads).
 pub fn read_tree(root: &str) -> Vec<(String, Node, String)> {
-    read_tree_with_dirs(root).files
+    let prefix = match root {
+        "" | "." => String::new(),
+        r if r.ends_with('/') => r.to_string(),
+        r => format!("{r}/"),
+    };
+    let root_path = Path::new(if root.is_empty() { "." } else { root });
+    let threads = std::thread::available_parallelism().map_or(1, |n| n.get()).min(THREADS);
+    let mut top_dirs: Vec<(std::path::PathBuf, String)> = Vec::new();
+    let mut paths = Vec::new();
+    if let Ok(entries) = fs::read_dir(root_path) {
+        for entry in entries.flatten() {
+            let name = entry.file_name();
+            let Some(name) = name.to_str() else { continue };
+            let Ok(ty) = entry.file_type() else { continue };
+            if ty.is_dir() {
+                top_dirs.push((entry.path(), format!("{prefix}{name}/")));
+            } else if name.ends_with(".md") && !(ty.is_symlink() && entry.path().is_dir()) {
+                paths.push(format!("{prefix}{name}"));
+            }
+        }
+    }
+    if threads >= 2 && !top_dirs.is_empty() {
+        let mut sub_dirs: Vec<(std::path::PathBuf, String)> = Vec::new();
+        for (d, pfx) in top_dirs {
+            if let Ok(entries) = fs::read_dir(&d) {
+                for entry in entries.flatten() {
+                    let name = entry.file_name();
+                    let Some(name) = name.to_str() else { continue };
+                    let Ok(ty) = entry.file_type() else { continue };
+                    if ty.is_dir() {
+                        sub_dirs.push((entry.path(), format!("{pfx}{name}/")));
+                    } else if name.ends_with(".md") && !(ty.is_symlink() && entry.path().is_dir()) {
+                        paths.push(format!("{pfx}{name}"));
+                    }
+                }
+            }
+        }
+        if sub_dirs.len() >= 64 {
+            let next_d = AtomicUsize::new(0);
+            let sub_ref = &sub_dirs;
+            let extra: Vec<Vec<String>> = std::thread::scope(|scope| {
+                let handles: Vec<_> = (0..threads)
+                    .map(|_| {
+                        scope.spawn(|| {
+                            let mut local_paths = Vec::new();
+                            loop {
+                                let from = next_d.fetch_add(32, Ordering::Relaxed);
+                                if from >= sub_ref.len() {
+                                    return local_paths;
+                                }
+                                let to = (from + 32).min(sub_ref.len());
+                                for (d, pfx) in &sub_ref[from..to] {
+                                    collect_files_only(d, pfx, &mut local_paths);
+                                }
+                            }
+                        })
+                    })
+                    .collect();
+                handles.into_iter().map(|h| h.join().expect("dir walk does not panic")).collect()
+            });
+            for v in extra {
+                paths.extend(v);
+            }
+        } else {
+            for (d, pfx) in sub_dirs {
+                collect_files_only(&d, &pfx, &mut paths);
+            }
+        }
+    } else {
+        for (d, pfx) in top_dirs {
+            collect_files_only(&d, &pfx, &mut paths);
+        }
+    }
+    read_paths(paths, threads)
 }
 
 #[cfg(test)]

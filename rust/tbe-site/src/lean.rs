@@ -1222,8 +1222,10 @@ pub fn render_with_opts(
         }
     }
     let lean_nav_ref = &lean_nav_by_depth;
+    let total = site.modules.len();
     let max_t = if max_threads == 0 { 8 } else { max_threads };
-    tbe_kernels::par::try_map_owned(site.modules, 0, max_t, |m| {
+    let threads = tbe_kernels::par::thread_count(total, max_t, 2);
+    let render_one = |m: ModuleData| -> Result<Written, RenderError> {
         let page = &m.page;
         let dedup_dir = can_dedup_dir(page, compact_links, check_scan).then(|| page_dir(page));
         with_dir_dedup(dedup_dir, || {
@@ -1259,5 +1261,78 @@ pub fn render_with_opts(
             recycle(html);
             written
         })
-    })
+    };
+    if threads <= 1 {
+        return site.modules.into_iter().map(render_one).collect();
+    }
+    // Schedule heaviest Lean modules first with chunk=1 so large modules never stall the tail.
+    let mut order: Vec<usize> = (0..total).collect();
+    order.sort_unstable_by_key(|&i| {
+        let m = &site.modules[i];
+        let item_bytes: usize = m.items.iter().map(|it| it.text.len()).sum();
+        let decl_bytes: usize = m
+            .decls
+            .iter()
+            .map(|d| d.statement.len() + d.proof.as_deref().map_or(0, str::len))
+            .sum();
+        std::cmp::Reverse(item_bytes + decl_bytes + m.decls.len() * 64)
+    });
+    let wrapped: Vec<std::sync::Mutex<Option<ModuleData>>> = site
+        .modules
+        .into_iter()
+        .map(|m| std::sync::Mutex::new(Some(m)))
+        .collect();
+    let wrapped_ref = &wrapped;
+    let order_ref = &order;
+    let next = std::sync::atomic::AtomicUsize::new(0);
+    let error: std::sync::Mutex<Option<RenderError>> = std::sync::Mutex::new(None);
+    let parts: Vec<Vec<(usize, Written)>> = std::thread::scope(|s| {
+        let handles: Vec<_> = (0..threads)
+            .map(|_| {
+                s.spawn(|| {
+                    let mut local = Vec::new();
+                    loop {
+                        if error.lock().unwrap().is_some() {
+                            return local;
+                        }
+                        let cur = next.load(std::sync::atomic::Ordering::Relaxed);
+                        let chunk = if cur < 64 { 1usize } else { 8usize };
+                        let start = next.fetch_add(chunk, std::sync::atomic::Ordering::Relaxed);
+                        if start >= total {
+                            return local;
+                        }
+                        let end = (start + chunk).min(total);
+                        for pos in start..end {
+                            if error.lock().unwrap().is_some() {
+                                return local;
+                            }
+                            let idx = order_ref[pos];
+                            let m = wrapped_ref[idx].lock().unwrap().take().unwrap();
+                            match render_one(m) {
+                                Ok(w) => local.push((idx, w)),
+                                Err(e) => {
+                                    error.lock().unwrap().get_or_insert(e);
+                                    return local;
+                                }
+                            }
+                        }
+                    }
+                })
+            })
+            .collect();
+        handles
+            .into_iter()
+            .map(|h| h.join().expect("lean worker does not panic"))
+            .collect()
+    });
+    if let Some(e) = error.into_inner().unwrap() {
+        return Err(e);
+    }
+    let mut slots: Vec<Option<Written>> = (0..total).map(|_| None).collect();
+    for part in parts {
+        for (idx, w) in part {
+            slots[idx] = Some(w);
+        }
+    }
+    Ok(slots.into_iter().map(Option::unwrap).collect())
 }

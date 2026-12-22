@@ -1260,7 +1260,7 @@ impl PyTheoremPages {
 
         let root_prefix = format!("{}/", content_root.trim_end_matches('/'));
         let mut records: Vec<ThmRecord> = Vec::with_capacity(theorems.len().unwrap_or(0));
-        let mut content_url = parsed_head.content_url;
+        let content_url = parsed_head.content_url;
 
         let id_attr = intern!(py, "id");
         let kind_attr = intern!(py, "kind");
@@ -1301,7 +1301,6 @@ impl PyTheoremPages {
                 _ => ThmKind::General,
             };
             let page_path = format!("theorems/{id}.html");
-            content_url.insert(format!("theorems/{id}.md"), Some(page_path.clone()));
 
             let path_obj = t.getattr(path_attr)?;
             let path: String = path_obj.str()?.extract()?;
@@ -1681,7 +1680,7 @@ impl PySpacePages {
             }
         };
 
-        let mut content_url = parsed_head.content_url;
+        let content_url = parsed_head.content_url;
         let count = space_meta.len();
         let mut records: Vec<SpaceRecord> = Vec::with_capacity(count);
         let mut warm_specs: Vec<(u32, Vec<u32>)> = Vec::with_capacity(count);
@@ -1727,15 +1726,19 @@ impl PySpacePages {
 
             let id: String = sp.getattr(id_attr)?.extract()?;
             let page_path = format!("spaces/{id}.html");
-            content_url.insert(format!("spaces/{id}/index.md"), Some(page_path.clone()));
 
             let space_idx = cell_table
                 .space_idx(&id)
                 .ok_or_else(|| PyValueError::new_err(format!("space {id} not in CellTable")))?;
 
-            let sp_path: String = sp.getattr(path_attr)?.str()?.extract()?;
-            let (sp_body_name, sp_base_rel) = rel_paths(&sp_path, "spaces");
-            let sp_body: String = sp.getattr(body_attr)?.extract()?;
+            let sp_body: String = sp.getattr(body_attr)?.cast::<PyString>()?.to_str()?.to_owned();
+            let (sp_path, sp_body_name, sp_base_rel) = if sp_body.trim().is_empty() {
+                (String::new(), String::new(), String::new())
+            } else {
+                let p: String = sp.getattr(path_attr)?.str()?.extract()?;
+                let (bn, br) = rel_paths(&p, "spaces");
+                (p, bn, br)
+            };
 
             let title_text: String = meta.get_item(0)?.extract()?;
             let name_html: String = meta.get_item(1)?.extract()?;
@@ -1763,8 +1766,7 @@ impl PySpacePages {
             let results_meta_list = results_meta_obj.cast::<PyList>()?;
             let mut results: Vec<SpaceResult> = Vec::with_capacity(results_meta_list.len());
             if !results_meta_list.is_empty() {
-                for ((rk, rv), rm) in sp_results_dict.iter().zip(results_meta_list.iter()) {
-                    let rid: String = rk.extract()?;
+                for ((_rk, rv), rm) in sp_results_dict.iter().zip(results_meta_list.iter()) {
                     let (anchor, r_name, r_status, r_axioms, r_lean, r_used, r_refs): (
                         String,
                         String,
@@ -1774,13 +1776,14 @@ impl PySpacePages {
                         String,
                         String,
                     ) = rm.extract()?;
-                    content_url.insert(
-                        format!("spaces/{id}/results/{rid}.md"),
-                        Some(format!("{page_path}#{anchor}")),
-                    );
-                    let r_path: String = rv.getattr(path_attr)?.str()?.extract()?;
-                    let (r_body_name, r_base_rel) = rel_paths(&r_path, "spaces");
-                    let r_body: String = rv.getattr(body_attr)?.extract()?;
+                    let r_body: String = rv.getattr(body_attr)?.cast::<PyString>()?.to_str()?.to_owned();
+                    let (r_path, r_body_name, r_base_rel) = if r_body.trim().is_empty() {
+                        (String::new(), String::new(), String::new())
+                    } else {
+                        let p: String = rv.getattr(path_attr)?.str()?.extract()?;
+                        let (bn, br) = rel_paths(&p, "spaces");
+                        (p, bn, br)
+                    };
                     results.push(SpaceResult {
                         anchor,
                         name_html: r_name,
@@ -1854,14 +1857,15 @@ impl PySpacePages {
             if !sp_values_dict.is_empty() {
                 for (vk, v_obj) in sp_values_dict.iter() {
                     let pid = vk.cast::<PyString>()?.to_str()?;
-                    content_url.insert(
-                        format!("spaces/{id}/{pid}.md"),
-                        Some(format!("{page_path}#p-{pid}")),
-                    );
                     if let Some(pidx) = cell_table.property_idx(pid) {
-                        let v_path: String = v_obj.getattr(path_attr)?.str()?.extract()?;
-                        let (v_body_name, v_base_rel) = rel_paths(&v_path, "spaces");
                         let v_body: String = v_obj.getattr(body_attr)?.cast::<PyString>()?.to_str()?.to_owned();
+                        let (v_path, v_body_name, v_base_rel) = if v_body.trim().is_empty() {
+                            (String::new(), String::new(), String::new())
+                        } else {
+                            let p: String = v_obj.getattr(path_attr)?.str()?.extract()?;
+                            let (bn, br) = rel_paths(&p, "spaces");
+                            (p, bn, br)
+                        };
                         let refs_html = vr_map.remove(&pidx).unwrap_or_default();
                         sp_val_map.insert(
                             pidx,

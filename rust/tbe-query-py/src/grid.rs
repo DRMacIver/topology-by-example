@@ -25,7 +25,7 @@ type ValueNames<'py> = (Bound<'py, PyAny>, Bound<'py, PyAny>, Bound<'py, PyAny>,
 /// empty ``sources`` and ``flags``. With ``facts``: as `content.facts`, the properties with
 /// something to show only, the true ones first, then the false, the independent and the unknown.
 #[pyfunction]
-#[pyo3(signature = (cell, fields, space, pids, values, derivations, cases, only, member, facts, names))]
+#[pyo3(signature = (cell, fields, space, pids, values, derivations, cases, only, member, facts, names, shared_empty=false))]
 #[allow(clippy::too_many_arguments)]
 pub fn row_cells<'py>(
     py: Python<'py>,
@@ -40,6 +40,7 @@ pub fn row_cells<'py>(
     member: bool,
     facts: bool,
     names: ValueNames<'py>,
+    shared_empty: bool,
 ) -> PyResult<Bound<'py, PyList>> {
     if fields.len() != 11 {
         return Err(PyValueError::new_err("a cell has eleven fields"));
@@ -51,6 +52,8 @@ pub fn row_cells<'py>(
     let none = py.None().into_bound(py);
     let no_cases = PyTuple::empty(py).into_any();
     let (yes, no) = (PyBool::new(py, true).to_owned().into_any(), PyBool::new(py, false).to_owned().into_any());
+    let shared_sources = if shared_empty { Some(PyDict::new(py).into_any()) } else { None };
+    let shared_flags = if shared_empty { Some(PyList::empty(py).into_any()) } else { None };
     let any_values = !values.is_empty();
     let any_only = only.len()? != 0;
     let any_cases = !cases.is_empty();
@@ -81,32 +84,63 @@ pub fn row_cells<'py>(
         };
         let in_only = |pid: &Bound<'py, PyAny>| -> PyResult<bool> { Ok(any_only && only.contains(pid)?) };
         let d_any = d.as_ref().unwrap_or(&none);
-        let empty_sources = PyDict::new(py).into_any();
-        let empty_flags = PyList::empty(py).into_any();
         if facts {
+            if !independent && d.is_none() && derived.is_none() && !recorded_unknown {
+                continue;
+            }
+            let owned_sources;
+            let empty_sources = match &shared_sources {
+                Some(s) => s,
+                None => {
+                    owned_sources = PyDict::new(py).into_any();
+                    &owned_sources
+                }
+            };
+            let owned_flags;
+            let empty_flags = match &shared_flags {
+                Some(f) => f,
+                None => {
+                    owned_flags = PyList::empty(py).into_any();
+                    &owned_flags
+                }
+            };
             let (group, made) = if independent {
                 let status = v.as_ref().unwrap().getattr(status_attr)?;
-                (2, make([&space, &pid, name_independent, &status, d_any, &no, &empty_sources, &empty_flags, &none,
+                (2, make([&space, &pid, name_independent, &status, d_any, &no, empty_sources, empty_flags, &none,
                           flag(member), &no_cases])?)
             } else if let Some(d) = &d {
                 let truth = d.getattr(value_attr)?.is_truthy()?;
                 let status = d.getattr(status_attr)?;
                 (if truth { 0 } else { 1 },
-                 make([&space, &pid, if truth { name_true } else { name_false }, &status, d, &no, &empty_sources,
-                       &empty_flags, &none, flag(in_only(&pid)?), &no_cases])?)
+                 make([&space, &pid, if truth { name_true } else { name_false }, &status, d, &no, empty_sources,
+                       empty_flags, &none, flag(in_only(&pid)?), &no_cases])?)
             } else if let Some((derived, status)) = &derived {
-                (2, make([&space, &pid, name_independent, status, &none, &no, &empty_sources, &empty_flags, &none,
+                (2, make([&space, &pid, name_independent, status, &none, &no, empty_sources, empty_flags, &none,
                           flag(member), derived])?)
-            } else if recorded_unknown {
-                let problem = v.as_ref().unwrap().getattr(problem_attr)?;
-                (3, make([&space, &pid, name_unknown, &none, &none, &yes, &empty_sources, &empty_flags, &problem, &no,
-                          &no_cases])?)
             } else {
-                continue;
+                let problem = v.as_ref().unwrap().getattr(problem_attr)?;
+                (3, make([&space, &pid, name_unknown, &none, &none, &yes, empty_sources, empty_flags, &problem, &no,
+                          &no_cases])?)
             };
             groups[group].push(made);
             continue;
         }
+        let owned_sources;
+        let empty_sources = match &shared_sources {
+            Some(s) => s,
+            None => {
+                owned_sources = PyDict::new(py).into_any();
+                &owned_sources
+            }
+        };
+        let owned_flags;
+        let empty_flags = match &shared_flags {
+            Some(f) => f,
+            None => {
+                owned_flags = PyList::empty(py).into_any();
+                &owned_flags
+            }
+        };
         let (value, status, known) = if independent {
             (name_independent, v.as_ref().unwrap().getattr(status_attr)?, true)
         } else if let Some((_, status)) = &derived {
@@ -120,7 +154,7 @@ pub fn row_cells<'py>(
         let problem = if recorded_unknown { v.as_ref().unwrap().getattr(problem_attr)? } else { none.clone() };
         let witness_only = member && known && (d.is_none() || in_only(&pid)?);
         let derived = derived.as_ref().map_or(&no_cases, |x| &x.0);
-        out.push(make([&space, &pid, value, &status, d_any, flag(recorded_unknown), &empty_sources, &empty_flags,
+        out.push(make([&space, &pid, value, &status, d_any, flag(recorded_unknown), empty_sources, empty_flags,
                        &problem, flag(witness_only), derived])?);
     }
     if facts {

@@ -24,16 +24,31 @@ from .. import _query
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 #: elements whose end tag HTML lets you omit; we always close them, so treat them like the rest
 _UNRENDERED = re.compile(r"\{\{\s*[A-Za-z_]|\{%|%\}")
-# Balanced single-line spans carrying only a CSS class (no ids, links, landmarks, resources,
-# or newlines) and balanced single-line plain `<td>...</td>` cells; unwrapping them outside
-# scripts/styles/comments preserves exact text, line numbers, tag-stack checks, and diagnostics
-# while skipping the vast majority of trivial tags on Lean, space, property, and theorem pages.
+# Balanced single-line inert elements (carrying no ids, links, landmarks, resources, styles,
+# nested tags, or newlines); unwrapping them outside scripts/styles/comments preserves exact
+# text, line numbers, tag-stack checks, and diagnostics while skipping the vast majority of
+# trivial tags on Lean, space, property, family, monograph, and theorem pages.
 _TRIVIAL_LEAN_SPAN = re.compile(r'<span class="l[cknos]">([^<>\r\n]*)</span>')
-_TRIVIAL_CLASS_SPAN = re.compile(
-    r'<span class="(?:l[cknos]|muted|val-[a-z-]+|math|draft|req|group-count|crumb-sep)">([^<>\r\n]*)</span>'
+_TRIVIAL_TAG = re.compile(
+    r'<(span|td|th|p|li|em|strong|b|i|sub|sup|small|dt|dd|h[2-6])'
+    r'(?:\s+(?:class|aria-hidden|title|colspan|rowspan|scope|data-[a-z-]+)="[^<>"\r\n]*")*'
+    r'>([^<>\r\n]*)</\1>'
 )
-_TRIVIAL_TD = re.compile(r'(?<=      )<td>([^<>\r\n]*)</td>')
-_SCRIPT_SPAN_OR_TD = re.compile(r"<script\b[^>]*>[^<]*(?:<(?!\/script>)[^<]*)*</script>", re.I)
+
+
+def _scripts_free_of_lt(text: str) -> bool:
+    """True iff every ``<script...>...</script>`` block is balanced and contains no ``<`` inside."""
+    pos = 0
+    while True:
+        start = text.find("<script", pos)
+        if start < 0:
+            return text.find("</script>", pos) < 0
+        end = text.find("</script>", start + 7)
+        if end < 0:
+            return False
+        if "<" in text[start + 1 : end]:
+            return False
+        pos = end + 9
 
 
 class _Page(HTMLParser):
@@ -136,14 +151,11 @@ def parse_page(path: Path, parser: type[_Page] | None = None) -> _Page:
 
 def _parse(text: str, parser: type[_Page] | None = None) -> _Page:
     p = (parser or _Page)()
-    if "<!--" not in text and "<style" not in text:
-        if "<script" not in text or not any(
-            "<span" in m.group(0) or "<td>" in m.group(0) for m in _SCRIPT_SPAN_OR_TD.finditer(text)
-        ):
-            if '<span class="' in text:
-                text = _TRIVIAL_CLASS_SPAN.sub(r"\1", text)
-            if "      <td>" in text:
-                text = _TRIVIAL_TD.sub(r"\1", text)
+    if "<!--" not in text and "<style" not in text and "<STYLE" not in text and "<SCRIPT" not in text:
+        if "<script" not in text or _scripts_free_of_lt(text):
+            text, n = _TRIVIAL_TAG.subn(r"\2", text)
+            if n >= 64:
+                text, _ = _TRIVIAL_TAG.subn(r"\2", text)
     elif '<span class="l' in text:
         text = _TRIVIAL_LEAN_SPAN.sub(r"\1", text)
     p.feed(text)

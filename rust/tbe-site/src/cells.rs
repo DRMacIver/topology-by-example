@@ -635,11 +635,49 @@ impl Table {
     /// under a single read lock.
     pub fn missing_batch(&self, specs: &[Spec], root: u8) -> Vec<Missing> {
         let supplied = self.supplied.read().unwrap();
-        let mut needs = Needs { supplied: &supplied, seen: Default::default(), missing: Vec::new() };
-        for spec in specs {
-            self.emit(spec, root, &mut needs);
+        let threads = tbe_kernels::par::thread_count(specs.len(), 8, 256);
+        if threads <= 1 {
+            let mut needs = Needs { supplied: &supplied, seen: Default::default(), missing: Vec::new() };
+            for spec in specs {
+                self.emit(spec, root, &mut needs);
+            }
+            return needs.missing;
         }
-        needs.missing
+        let supplied_ref = &*supplied;
+        let chunk_size = specs.len().div_ceil(threads);
+        let parts: Vec<Vec<Missing>> = std::thread::scope(|s| {
+            let handles: Vec<_> = specs
+                .chunks(chunk_size)
+                .map(|chunk| {
+                    s.spawn(move || {
+                        let mut needs = Needs {
+                            supplied: supplied_ref,
+                            seen: Default::default(),
+                            missing: Vec::new(),
+                        };
+                        for spec in chunk {
+                            self.emit(spec, root, &mut needs);
+                        }
+                        needs.missing
+                    })
+                })
+                .collect();
+            handles
+                .into_iter()
+                .map(|h| h.join().expect("missing_batch worker does not panic"))
+                .collect()
+        });
+        let total: usize = parts.iter().map(Vec::len).sum();
+        let mut seen: FxHashSet<Missing> = FxHashSet::with_capacity_and_hasher(total, Default::default());
+        let mut out = Vec::with_capacity(total);
+        for part in parts {
+            for m in part {
+                if seen.insert(m) {
+                    out.push(m);
+                }
+            }
+        }
+        out
     }
 
     /// The markup of `spec` on a page with this root (everything it needs supplied).

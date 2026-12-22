@@ -330,7 +330,7 @@ impl PyCellTable {
                 .collect();
             specs.push(Spec::Proofs { space: *s, own });
         }
-        let missing = self.table.missing_batch(&specs, root_number);
+        let missing = py.detach(|| self.table.missing_batch(&specs, root_number));
         self.supply_missing(py, missing, root)?;
         Ok(root_number)
     }
@@ -348,7 +348,7 @@ impl PyCellTable {
             .filter(|&t| !self.table.derived[t].is_empty())
             .map(|t| Spec::Derived { theorem: t as u32 })
             .collect();
-        let missing = self.table.missing_batch(&specs, root_number);
+        let missing = py.detach(|| self.table.missing_batch(&specs, root_number));
         self.supply_missing(py, missing, root)?;
         Ok(root_number)
     }

@@ -6910,12 +6910,12 @@ def grid(c: Content, refs: References | None = None, books: Mapping | None = Non
         book_pids = [p.cross_ids.get("steen-seebach") for p in properties] if books is not None else ()
         for sid, sp in listed:
             row = space_row(c, sid)
-            made = _query.row_cells(Cell, _CELL_FIELDS, sid, pids, sp.values, row.derivations,
-                                    _case_statuses(_space_cases(c, sid, row, ac)), witness_only(c, sid),
-                                    sp.family is not None, False, _VALUE_NAMES)
             # what the sources say, for a space that some source has
             pibase = sp.pibase_ids if refs.pibase is not None else ()
             numbers = (sp.cross_ids.get("steen-seebach") or ()) if books is not None else ()
+            made = _query.row_cells(Cell, _CELL_FIELDS, sid, pids, sp.values, row.derivations,
+                                    _case_statuses(_space_cases(c, sid, row, ac)), witness_only(c, sid),
+                                    sp.family is not None, False, _VALUE_NAMES, not (pibase or numbers))
             if pibase:
                 for cell, p in zip(made, properties):
                     for s in pibase:
@@ -6996,7 +6996,7 @@ def facts(c: Content, sid: str, axioms: Iterable[str] = (), *, _secondary: Itera
         return _query.row_cells(Cell, _CELL_FIELDS, sid,
                                 _secondary if type(_secondary) is list else list(
                                     c.secondary_properties if _secondary is None else _secondary),
-                                sp.values, row.derivations, cases, only, member, True, _VALUE_NAMES)
+                                sp.values, row.derivations, cases, only, member, True, _VALUE_NAMES, True)
     state: dict = {}  # of _row_cases, for this space (row is its row in ZFC where it is asked)
     out = []
     values, derivations = sp.values, row.derivations
