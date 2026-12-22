@@ -258,6 +258,14 @@ structure IsFusion (D : Params M) (T Y N Γ 𝒞 p q : ZFSet.{u}) (𝒯 : ℕ �
   req : ∀ n, ∃ c, ZFSet.pair (zfNat n) c ∈ 𝒞 ∧
     ZFSet.pair c (ZFSet.pair (zfNat (ℓ (n + 1))) (𝒯 (n + 1))) ∈ Γ
 
+/-- The first elements in an enumeration form a finite set. -/
+private theorem finite_initial {δ e : ZFSet.{u}} (h : ∀ i α, ZFSet.pair i α ∈ e → α = apply e i)
+    (n : ℕ) : {z | z ∈ ZFSet.sep (fun α ↦ ∃ i ∈ zfNat.{u} n, ZFSet.pair i α ∈ e) δ}.Finite := by
+  refine ((Set.finite_lt_nat n).image fun i ↦ apply e (zfNat i)).subset fun α hα ↦ ?_
+  obtain ⟨i, hi, hiα⟩ := (ZFSet.mem_sep.mp hα).2
+  obtain ⟨i, hi', rfl⟩ := mem_zfNat_nat_iff.mp hi
+  exact ⟨i, hi', (h _ _ hiα).symm⟩
+
 /-- **Fusion.** There is a parameter such that in countable elementary submodels containing it
 steps with given properties can be combined. -/
 theorem exists_fusion_param (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V)
@@ -310,11 +318,7 @@ theorem exists_fusion_param (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (hY 
   obtain ⟨e, he, hef, hepr, heq, hes⟩ := exists_enumeration hδ h0δ
   let b (n : ℕ) : ZFSet.{u} := ZFSet.sep (fun α ↦ ∃ i ∈ zfNat.{u} n, ZFSet.pair i α ∈ e) δ
   have hbδ (n : ℕ) : b n ⊆ δ := ZFSet.sep_subset
-  have hbf (n : ℕ) : {z | z ∈ b n}.Finite := by
-    refine ((Set.finite_lt_nat n).image fun i ↦ apply e (zfNat i)).subset fun α hα ↦ ?_
-    obtain ⟨i, hi, hiα⟩ := (ZFSet.mem_sep.mp hα).2
-    obtain ⟨i, hi', rfl⟩ := mem_zfNat_nat_iff.mp hi
-    exact ⟨i, hi', (heq hiα).symm⟩
+  have hbf (n : ℕ) : {z | z ∈ b n}.Finite := finite_initial (fun _ _ h ↦ heq h) n
   have hbN (n : ℕ) : b n ∈ N := hN.finite_mem hpN (hbf n) fun z hz ↦ hδN (hbδ n hz)
   have hbs (n : ℕ) : b n ⊆ aleph1In M := fun _ h ↦ hδs (hbδ n h)
   obtain ⟨c₀, hc₀N, hc₀, -⟩ := hreq 0 p hpN hp _ (hbN 0) (hbs 0) (hbf 0)

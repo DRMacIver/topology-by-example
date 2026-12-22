@@ -179,11 +179,12 @@ theorem poset_isPicIn (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V) :
     full_sub (((mem_powersetIn (hMV D.full_mem)).mp (ZFSet.mem_sep.mp
       (show _ ∈ D.conds V T Y from hp)).1).2 h)
 
-/-- Names of functions are captured by sequences of finite sets below some conditions. -/
-private theorem exists_fat (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V)
+/-- Below a condition there is one all of whose nodes of late levels decide a given value of a
+function with a given table. -/
+theorem exists_levels (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V)
     {X E : ZFSet.{u}} (hE : Table (D.poset hMV hT hY) p X E) (hp : p ∈ D.conds V T Y) :
-    ∃ q, (D.poset hMV hT hY).Le q p ∧ ∃ S, Fat V X S ∧
-      ∀ n ∈ ZFSet.omega, Hit (D.poset hMV hT hY) E q S n := by
+    ∃ q ∈ D.conds V T Y, q ⊆ p ∧ ∀ n : ℕ, ∃ L : ℕ, ∀ v ∈ q, lh v = L →
+      ∃ x ∈ X, ZFSet.pair (cone q v) (ZFSet.pair (zfNat n) x) ∈ E := by
   have hCV := D.conds_mem hMV hT hY
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have hEV := hE.mem
@@ -231,19 +232,36 @@ private theorem exists_fat (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (hY :
       cone r v ∈ D.conds V T Y := by
     obtain ⟨hrV, hrc⟩ := (mem_conds_of_valid hMV hv).mp hr
     exact (mem_conds_of_valid hMV hv).mpr ⟨cone_mem hrV (trans hrV hv'), hrc.isCond_cone hv'⟩
-  -- The nodes of late levels decide the values.
-  have hlev (n : ℕ) : ∃ L : ℕ, ∀ v ∈ q, lh v = L →
-      ∃ x ∈ X, ZFSet.pair (cone q v) (ZFSet.pair (zfNat n) x) ∈ E := by
-    obtain ⟨d, hnd, S', hS'N, hS', hqS, L, hL⟩ := h n
-    refine ⟨L, fun v hv hvl ↦ ?_⟩
-    obtain ⟨a, ha, hva⟩ := hL v (hqS hv) hvl
-    obtain ⟨_, -, _, -, he, hds, hd⟩ := ZFSet.mem_pairSep.mp hnd
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    have hca : cone q v ⊆ a := fun x hx ↦
-      hva (mem_cone.mpr ⟨hqS (cone_sub hx), (mem_cone.mp hx).2⟩)
-    rcases (hRi.mp ((hd a (hds ha)).mp ha)).2.2 with h | ⟨x, hx, hxE⟩
-    · exact (h ⟨_, hcC hqC hv, hca, fun _ h ↦ hqp (cone_sub h)⟩).elim
-    · exact ⟨x, hx, hdown hxE (hcC hqC hv) hca⟩
+  refine ⟨q, hqC, hqp, fun n ↦ ?_⟩
+  obtain ⟨d, hnd, S', hS'N, hS', hqS, L, hL⟩ := h n
+  refine ⟨L, fun v hv hvl ↦ ?_⟩
+  obtain ⟨a, ha, hva⟩ := hL v (hqS hv) hvl
+  obtain ⟨_, -, _, -, he, hds, hd⟩ := ZFSet.mem_pairSep.mp hnd
+  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
+  have hca : cone q v ⊆ a := fun x hx ↦
+    hva (mem_cone.mpr ⟨hqS (cone_sub hx), (mem_cone.mp hx).2⟩)
+  rcases (hRi.mp ((hd a (hds ha)).mp ha)).2.2 with h | ⟨x, hx, hxE⟩
+  · exact (h ⟨_, hcC hqC hv, hca, fun _ h ↦ hqp (cone_sub h)⟩).elim
+  · exact ⟨x, hx, hdown hxE (hcC hqC hv) hca⟩
+
+/-- Names of functions are captured by sequences of finite sets below some conditions. -/
+private theorem exists_fat (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V)
+    {X E : ZFSet.{u}} (hE : Table (D.poset hMV hT hY) p X E) (hp : p ∈ D.conds V T Y) :
+    ∃ q, (D.poset hMV hT hY).Le q p ∧ ∃ S, Fat V X S ∧
+      ∀ n ∈ ZFSet.omega, Hit (D.poset hMV hT hY) E q S n := by
+  have hω : ZFSet.omega.{u} ∈ V := omega_mem
+  have hEV := hE.mem
+  have hX := hE.set
+  have hdown {s t n x : ZFSet.{u}} (hs : ZFSet.pair s (ZFSet.pair n x) ∈ E)
+      (ht : t ∈ D.conds V T Y) (hts : t ⊆ s) : ZFSet.pair t (ZFSet.pair n x) ∈ E :=
+    hE.down _ _ _ _ hs ((poset_le hMV hT hY).mpr ⟨ht, (hE.sub _ _ _ hs).1, hts⟩)
+  obtain ⟨q, hqC, hqp, hlev⟩ := exists_levels hv hMV hT hY hE hp
+  obtain ⟨hqV, hq⟩ := (mem_conds_of_valid hMV hv).mp hqC
+  have hqt := hq.tree
+  have hcC {r v : ZFSet.{u}} (hr : r ∈ D.conds V T Y) (hv' : v ∈ r) :
+      cone r v ∈ D.conds V T Y := by
+    obtain ⟨hrV, hrc⟩ := (mem_conds_of_valid hMV hv).mp hr
+    exact (mem_conds_of_valid hMV hv).mpr ⟨cone_mem hrV (trans hrV hv'), hrc.isCond_cone hv'⟩
   let S := ZFSet.pairSep (fun i x ↦ ∃ v ∈ q, ZFSet.pair (cone q v) (ZFSet.pair i x) ∈ E ∧
     ∀ w ∈ q, w ⊆ v → w ≠ v → ∀ x' ∈ X, ZFSet.pair (cone q w) (ZFSet.pair i x') ∉ E) ZFSet.omega X
   have hS : S ∈ V := by

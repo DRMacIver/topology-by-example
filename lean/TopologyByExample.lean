@@ -260,6 +260,8 @@ public import TopologyByExample.Forcing.CreatureQSet.Family
 public import TopologyByExample.Forcing.CreatureQSet.Fusion
 public import TopologyByExample.Forcing.CreatureQSet.Generic
 public import TopologyByExample.Forcing.CreatureQSet.GenericMeagre
+public import TopologyByExample.Forcing.CreatureQSet.Homogeneous
+public import TopologyByExample.Forcing.CreatureQSet.Localize
 public import TopologyByExample.Forcing.CreatureQSet.Mix
 public import TopologyByExample.Forcing.CreatureQSet.Numbers
 public import TopologyByExample.Forcing.CreatureQSet.Params
