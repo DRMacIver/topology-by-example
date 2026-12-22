@@ -1,5 +1,6 @@
 """Compare the cube certificates with direct construction on small ternary pools."""
 
+from contextlib import nullcontext
 from itertools import combinations, product
 import json
 from pathlib import Path
@@ -16,6 +17,29 @@ from topology_by_example.cube_recipes import (
 from topology_by_example.finite_sums import EMPTY, EULER, FG, GROUP_SIZES, HFPP, count_cnf, sum_laws
 from topology_by_example.full_cubes import Frontier, Pool, contexts
 from topology_by_example.profile_dag import OperatorEngine, TheoryCNF, extract_theory_cnf
+
+_SHARED_REAL_ENGINE: tuple[object, OperatorEngine] | None = None
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _close_shared_real_engine():
+    global _SHARED_REAL_ENGINE
+    try:
+        yield
+    finally:
+        if _SHARED_REAL_ENGINE is not None:
+            _SHARED_REAL_ENGINE[1].close()
+            _SHARED_REAL_ENGINE = None
+
+
+def _real_engine(real_content):
+    """Module-scoped read-only OperatorEngine for `real_content`, avoiding 39 redundant rebuilds."""
+    global _SHARED_REAL_ENGINE
+    if _SHARED_REAL_ENGINE is None or _SHARED_REAL_ENGINE[0] is not real_content:
+        if _SHARED_REAL_ENGINE is not None:
+            _SHARED_REAL_ENGINE[1].close()
+        _SHARED_REAL_ENGINE = (real_content, OperatorEngine(real_content, extract_theory_cnf(real_content)))
+    return nullcontext(_SHARED_REAL_ENGINE[1])
 
 
 def subsets(items):
@@ -313,7 +337,7 @@ def test_sequential_retraction_excludes_five_additions(real_content):
 @pytest.mark.integration
 def test_private_extension_faces(real_content):
     directory = Path(__file__).parents[1] / "notes/full-cubes"
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         name = "private-extension(nat-upper-alexandrov)"
         _, row, _ = next(additional_suppliers(engine, [name]))
         assert row["baire"] and row["semiregular"] and row[COMPACT_OPEN]
@@ -332,7 +356,7 @@ def test_eighteen_direct_group_triples(real_content):
     path = Path(__file__).parents[1] / "notes/full-cubes/rows/extension-triples.json"
     alpha = ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4")
     size = "cardinality-at-most-2-to-c"
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         rows = list(additional_suppliers(engine, json.loads(path.read_text())))
         for p, q, others in (
             ("abelian-homeomorphism-group", size, (*alpha, "countable-dimensional")),
@@ -359,7 +383,7 @@ def test_orbit_triples_and_quadruples_over_all_ten_wings(real_content, size, fil
              for order in ("well-filtered", "quasi-sober")
              for face in combinations(common | {alpha, order}, size - 1)}
     assert len(faces) == total
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         sources = list(additional_suppliers(engine, names))
         props = set().union(*faces) - {EULER, HFPP}
         laws = sum_laws(engine, sorted(props)) | {COMPACT_OPEN: True, orbit: True}
@@ -396,7 +420,7 @@ def test_finite_orbits_and_independent_generation(real_content):
     orbit = "finitely-many-orbits"
     torsion = "torsion-free-fundamental-group"
     weak = "weakly-locally-simply-connected"
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         extended = [dict(c, changes=c["changes"] | {"countable-extent": "paired-fan-wings"})
                     for c in (local, generation)]
         signs, a, b, larger_a, larger_b = replay_many(engine, [joint, local, generation, *extended])
@@ -429,7 +453,7 @@ def test_dyadic_double_signed_corrections(real_content, monkeypatch):
     names = ["perfect-prism-three-arc", "dyadic-double", "complex-projective-plane",
              "aspherical-higman-chain", "eventual-induced-labels", "perfect-prism-three-degree-arc",
              "circle-cross-tailed-figure-eight"]
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         inputs = list(additional_suppliers(engine, names))
         assert inputs[1][1][EULER] is False
 
@@ -473,7 +497,7 @@ def test_dyadic_signed_faces(real_content):
     shared = {"aspherical", "trivial-first-homology", "finitely-generated-fundamental-group",
               "torsion-free-homology", FG}
     marker = "perfect-prism-three-arc"
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         for name, axes in extra.items():
             props = shared.union(axes)
             laws = sum_laws(engine, props)
@@ -498,7 +522,7 @@ def test_dyadic_cubes(real_content, size):
         changes[diagonal] = changes.pop("alpha-1")
         changes[order] = changes.pop("quasi-sober")
         variants.append(dict(base, changes=changes))
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         cubes = list(replay_many(engine, variants))
     assert len({frozenset(cube) for cube in cubes}) == 10
     for cube in cubes:
@@ -535,7 +559,7 @@ def test_aspherical_euler_corrections(real_content):
         if extent == "limit-point-compact" and size < 33:
             changes["pseudocompact"] = "double-pointed-reals"
         variants[size].append(dict(base, changes=changes))
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         for size, axis in ((31, FG), (32, "trivial-first-homology"), (33, "h-space")):
             cubes = list(replay_many(engine, variants[size]))
             assert len({frozenset(c) for c in cubes}) == 20
@@ -580,7 +604,7 @@ def test_aspherical_cubes_with_torsion(real_content, name, dimension, diagonal):
         if extent == "countable-extent":
             changes["pseudocompact"] = "closed-half-plane"
         variants.append(dict(sample, changes=changes))
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         cubes = list(replay_many(engine, variants))
         assert len({frozenset(c) for c in cubes}) == (4 if diagonal == "alpha-3" else 10)
         for cube in cubes:
@@ -623,7 +647,7 @@ def test_aspherical_faces_over_the_twenty_h_space_cubes(real_content, size, file
              for extent in ("countable-extent", "limit-point-compact")
              for face in combinations(sorted(common | {alpha, order, extent}), size - 1)}
     assert len(faces) == total
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         sources = list(additional_suppliers(engine, names))
         props = set().union(*faces)
         laws = sum_laws(engine, sorted(props - {EULER, HFPP})) | {
@@ -673,7 +697,7 @@ def test_aspherical_stage_cubes(real_content, family, size):
         changes["pseudocompact"] = ("double-pointed-reals" if extent == "limit-point-compact"
                                     else "closed-half-plane")
         variants.append(dict(sample, changes=changes))
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         cubes = list(replay_many(engine, variants))
         assert len({frozenset(c) for c in cubes}) == 4 * len(diagonals)
         for cube in cubes:
@@ -696,7 +720,7 @@ def test_aspherical_stage_cubes(real_content, family, size):
 def test_aspherical_five_property_witnesses(real_content):
     names = ("block-alternating-labels", "product(circle-tower,higman-four-block-complex)",
              "product(open-extension(countable-bouquet-of-circles),marked-higman-order)")
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         blocks, tower, marked = (r for _, r, _ in additional_suppliers(engine, names))
     assert blocks.items() >= {"aspherical": True, "torsion-free-fundamental-group": False,
                               "finite-dimensional": True, "weakly-locally-compact": True,
@@ -711,7 +735,7 @@ def test_aspherical_five_property_witnesses(real_content):
 def test_aspherical_torsion_with_local_conditions(real_content):
     names = ("small-induced-labels", "small-alternating-labels",
              "block-alternating-labels", "block-shift-labels")
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         induced, alternating, *blocks = (r for _, r, _ in additional_suppliers(engine, names))
     for row in (induced, alternating, *blocks):
         assert row["aspherical"] and not row["torsion-free-fundamental-group"]
@@ -728,7 +752,7 @@ def test_aspherical_torsion_with_local_conditions(real_content):
 @pytest.mark.integration
 def test_step_function_torsion_faces(real_content):
     names = ("step-induced-labels", "step-induced-tip", "marked-step-induced-tip")
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         step, tip, marked = (r for _, r, _ in additional_suppliers(engine, names))
     for row in (step, tip, marked):
         assert row["aspherical"] and not row["torsion-free-fundamental-group"]
@@ -745,7 +769,7 @@ def test_step_function_torsion_faces(real_content):
 @pytest.mark.integration
 def test_unordered_pairs_locally_compact_faces(real_content):
     names = ("hilbert-cube-pairs", "hilbert-cube-pairs-three-points")
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         row, tips = (r for _, r, _ in additional_suppliers(engine, names))
     for example in (row, tips):
         assert example["aspherical"] and not example["torsion-free-fundamental-group"]
@@ -758,7 +782,7 @@ def test_unordered_pairs_locally_compact_faces(real_content):
 @pytest.mark.integration
 def test_countable_subsets_local_homotopy_faces(real_content):
     names = ("hilbert-cube-pairs-countable-subsets", "hilbert-cube-pairs-cone")
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         anchored, cone = (r for _, r, _ in additional_suppliers(engine, names))
     for row in (anchored, cone):
         assert row["aspherical"] and not row["torsion-free-fundamental-group"]
@@ -773,7 +797,7 @@ def test_countable_subsets_local_homotopy_faces(real_content):
 def test_private_extensions_with_torsion_homeomorphism_group(real_content):
     names = ("private-extension(rigid-square)", "rigid-countable-bouquet", "rigid-punctured-plane",
              "private-extension(rigid-countable-bouquet)", "private-extension(rigid-antipodal)")
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         square, bouquet, plane, leaves, pairs = (
             row for _, row, _ in additional_suppliers(engine, names))
     for row in (square, bouquet, plane, leaves, pairs):
@@ -794,7 +818,7 @@ def test_finite_euler_correction_with_torsion_homeomorphisms(real_content):
     correction = "two-pole-three-point-discrete"
     names = (correction, f"sum(projective-plane-face-order,{correction})",
              f"sum(private-extension(rigid-square),{correction})")
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         finite, plane, leaves = (r for _, r, _ in additional_suppliers(engine, names))
         assert finite["finite"] and finite["connected"] and not finite[EULER]
         for row in (plane, leaves):
@@ -843,7 +867,7 @@ def test_chain_extensions_fill_torsion_triples(real_content):
         f"private-extension({chain('coded-cylinder-space')})": [
             {"coherent": False, "semiregular": True}],
     }
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         rows = {name: row for name, row, _ in additional_suppliers(engine, expected)}
         # Neither rigidity clause applies without separability.
         (_, large, _), = additional_suppliers(engine, [chain("discrete-power-set-reals")])
@@ -867,7 +891,7 @@ def test_torsion_homeomorphisms_without_an_h_space_structure(real_content):
     }
     assert sum(map(len, factors.values())) == 9
     names = [f"product(acyclic-higman-order,{x})" for x in factors]
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         rows = {n: r for n, r, _ in additional_suppliers(engine, [*names, "acyclic-higman-order"])}
     higman = rows["acyclic-higman-order"]
     assert higman["rigid"] and higman["connected"] and higman["h-space"] is False
@@ -901,7 +925,7 @@ def test_three_sphere_model_makes_the_euler_characteristic_vanish(real_content):
 @pytest.mark.integration
 def test_private_aspherical_homeomorphism_faces(real_content):
     names = ("eventual-signs-private", "antipodal-incidence-private")
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         signs, incidence = (r for _, r, _ in additional_suppliers(engine, names))
     for row in (signs, incidence):
         assert row["aspherical"] and not row["torsion-free-fundamental-group"]
@@ -914,7 +938,7 @@ def test_private_aspherical_homeomorphism_faces(real_content):
 @pytest.mark.integration
 def test_path_block_extensions(real_content):
     names = ("step-induced-blocks", "step-dyadic-blocks")
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         induced, dyadic = (r for _, r, _ in additional_suppliers(engine, names))
     for row in (induced, dyadic):
         assert row["aspherical"] and row["locally-connected"] and row["connected"]
@@ -929,7 +953,7 @@ def test_path_block_extensions(real_content):
 @pytest.mark.integration
 def test_finite_dimensional_aspherical_torsion_faces(real_content):
     names = ("ranked-alternating-labels", "numbered-induced-labels")
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         ranked, numbered = (r for _, r, _ in additional_suppliers(engine, names))
     for row in (ranked, numbered):
         assert row["aspherical"] and not row["torsion-free-fundamental-group"]
@@ -943,7 +967,7 @@ def test_finite_dimensional_aspherical_torsion_faces(real_content):
 
 @pytest.mark.integration
 def test_rigid_bouquet_fundamental_group(real_content):
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         _, row, _ = next(additional_suppliers(engine, ["rigid-countable-bouquet"]))
     assert row["torsion-homeomorphism-group"] and row["aspherical"] and row["connected"]
     assert not row["finitely-generated-fundamental-group"]
@@ -956,7 +980,7 @@ def test_aspherical_torsion_faces(real_content):
     names = ("eventual-signs", "eventual-permutation-labels", "upper-signs", "repeated-signs",
              "small-antipodal-extension", "antipodal-sequences-with-cocountable-point",
              "partial-alternating-labels")
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         rows = [row for _, row, _ in additional_suppliers(engine, names)]
     torsion = {"aspherical": True, "torsion-free-fundamental-group": False}
     finite = "finite-dimensional"
@@ -995,7 +1019,7 @@ def test_faces_beyond_the_h_space_cube(real_content):
         "product(closed-extension(stone-cech-naturals),marked-sign-triples)",
     )
     group = "torsion-homeomorphism-group"
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         rows = {n: r for n, r, _ in additional_suppliers(engine, names)}
         beta = rows[names[-1]]
         assert beta["contains-beta-nat"] and not beta["pseudoradial"] and not beta["h-space"]
@@ -1053,7 +1077,7 @@ def test_private_leaves_and_weak_local_compactness(real_content):
     recipes = [proof, edge, dict(edge, changes=alternate), twin, dict(twin, changes=limit),
                dyadic, dict(dyadic, changes=limit | change), sign, dict(sign, changes=pointed)]
     all_variants = [v for r in recipes for v in variants(r)]
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         samples = [parent, generation, larger, both, wings, *all_variants]
         a, b, c, d, original, *ties = replay_many(engine, samples)
         assert len(c) == 25 and c == b | {"countable-extent": True, weak: True}
@@ -1084,7 +1108,7 @@ def test_private_leaves_and_weak_local_compactness(real_content):
 def test_homology_product_guards(real_content):
     # The left operand can be a nested recipe. The right operand needs a
     # verified homotopy equivalence, even if its property bits agree.
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         def product_row(right, **changes):
             left = {EMPTY: False, "path-connected": True, "cardinality-at-most-2-to-c": True,
                     EULER: True} | changes
@@ -1100,7 +1124,7 @@ def test_homology_product_guards(real_content):
 
 @pytest.mark.integration
 def test_nested_extension_witnesses(real_content):
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         star = "point-star(acyclic-higman-order)"
         plane = "point-star(antipodal-sign-triples)"
         leaves = "private-extension(right-order-integers)"
@@ -1127,7 +1151,7 @@ def test_marked_euler_count(real_content):
     proof = json.loads((directory / "orbit-euler23.json").read_text())
     sample = {"marker": proof["marker"], "axes": list(proof["changes"]),
               "suppliers": list(proof["changes"].values())}
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         terms, inputs = replay_euler_matrix(engine, sample)
         assert inputs == 22 and 4 * count_cnf(terms, 0) == 2**23
         with pytest.raises(ValueError, match="marker"):
@@ -1170,7 +1194,7 @@ def test_marked_euler_count(real_content):
 def test_doubled_star_refinements_and_maxima(real_content):
     directory = Path(__file__).parents[1] / "notes/full-cubes"
     joint = json.loads((directory / "covers/doubled45.json").read_text())
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         axes = joint["axes"]
         laws = correction_laws(engine, sum_laws(engine, axes) | {COMPACT_OPEN: True})
         assert len(laws) == len(axes) == 43 and set(axes) == laws.keys()
@@ -1285,7 +1309,7 @@ def test_five_coordinate_covering_gaps(real_content):
             "weakly-locally-simply-connected": "alexandroff-duplicate-cantor",
         }},
     ]
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         assert [len(ps) for ps in replay_many(engine, covers)] == [5, 5]
 
 
@@ -1293,7 +1317,7 @@ def test_five_coordinate_covering_gaps(real_content):
 def test_descending_and_fortissimo_intervals(real_content):
     directory = Path(__file__).parents[1] / "notes/full-cubes"
     proof = json.loads((directory / "intervals30.json").read_text())
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         axes = replay(engine, proof)
         assert len(axes) == 30
         assert {COMPACT_OPEN, EULER, HFPP, "has-isolated-point", "radial", "baire", "semiregular",
@@ -1333,7 +1357,7 @@ def test_connected_sheets_and_telescope_covers(real_content):
         ("telescope-weak16", 16, telescope | {"weakly-lindelof"}),
     ]
     proofs = [json.loads((directory / f"{name}.json").read_text()) for name, _, _ in faces]
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         for axes, (name, size, face) in zip(replay_many(engine, proofs), faces, strict=True):
             assert len(axes) == size and face | {HFPP, EULER} <= axes.keys(), name
 
@@ -1360,7 +1384,7 @@ def test_shared_intervals_and_telescope(real_content):
         proofs.append(dict(telescope, changes=changes))
         faces.append(("telescope14", 14, {q, "finitely-generated-homology", "pseudocompact",
                                           "trivial-first-homology", "weakly-locally-simply-connected"}))
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         for axes, (name, size, face) in zip(replay_many(engine, proofs), faces, strict=True):
             assert len(axes) == size and face | {HFPP, EULER} <= axes.keys(), name
 
@@ -1368,7 +1392,7 @@ def test_shared_intervals_and_telescope(real_content):
 @pytest.mark.integration
 def test_rigid_retractions_and_local_contractions(real_content):
     directory = Path(__file__).parents[1] / "notes/full-cubes"
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         recipes = json.loads((directory / "rows/retractions.json").read_text())
         rows = list(additional_suppliers(engine, recipes))
         lc = "locally-connected"
@@ -1401,7 +1425,7 @@ def test_tagged_fan_and_telescope(real_content):
         "closed-extension(rigid-fan-earring-extension)", "alexandroff-duplicate-cantor",
         "asymmetric-suspension-of-van-mill-boolean-group",
     )
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         # These rows need no group law for sums.
         direct = list(additional_suppliers(engine, examples))
         triples = []
@@ -1705,7 +1729,7 @@ def test_window_exchanges(real_content):
         choices.append({p: alpha, "contains-beta-nat": cylinder})
         choices.append({p: alpha, "pseudoradial": split if p in ("alpha-3", "alpha-4") else cylinder})
     proofs, extensions = [], []
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         for pair, cover, sober in product(choices, ("weakly-lindelof", "meta-lindelof"),
                                          ("well-filtered", "quasi-sober")):
             changes = core | pair | {cover: line, sober: tops}
@@ -1817,7 +1841,7 @@ def test_chain_stars_are_not_weakly_lindelof(real_content):
     expected |= {f"sum({name},two-pole-three-point-discrete)":
                  {**base, FG: True, "pseudocompact": True, EULER: True}
                  for name in tuple(expected)}
-    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+    with _real_engine(real_content) as engine:
         rows = {name: row for name, row, _ in additional_suppliers(engine, expected)}
     for name, values in expected.items():
         assert {p: rows[name].get(p) for p in values} == values, name

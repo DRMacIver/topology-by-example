@@ -639,10 +639,17 @@ class ExistingOpenProblemsIndex:
         definitions = list(_frontier_definitions(frontier_lean_path))
         for path in supp_files:
             definitions.extend(_parse_frontier_lean_defs(path))
-        # Many statements mention the same few space types, so each type's property statements
-        # are rendered once; and a head's pattern is compiled once, and tried only on a statement
-        # that contains the head at all.
-        statements_of: dict[str, dict[str, list[str]]] = {}
+        # Precompute a required substring anchor per property (longest non-`X` identifier/token in
+        # its Lean expression) so we only render `_expr(content, pid, sp_lean)` for properties
+        # whose anchor actually appears in `flat`, avoiding ~66k `_substitute_x` calls.
+        prop_anchors: list[tuple[str, str]] = []
+        for pid, prop in content.properties.items():
+            if not prop.lean:
+                continue
+            tokens = [tok for tok in re.findall(r"[A-Za-z_][\w.']*", prop.lean) if tok != "X"]
+            anchor = max(tokens, key=len) if tokens else ""
+            prop_anchors.append((pid, anchor))
+        rendered_expr_cache: dict[tuple[str, str], str] = {}
         atoms: dict[str, tuple[str, bool] | None] = {}
         head_patterns = [
             (head, re.compile(rf"(?:^|[\s.(]){re.escape(head)}(?:\s|$|\))"), pid)
@@ -657,18 +664,18 @@ class ExistingOpenProblemsIndex:
                 # Check if it's a single space-property statement `Prop SpaceType`
                 flat = " ".join(body.split())
                 head_pids: list[str] | None = None
+                matching_prop_ids: list[str] | None = None
                 for sp_lean, sid in space_lean_to_id.items():
                     if sp_lean in flat:
-                        statements = statements_of.get(sp_lean)
-                        if statements is None:
-                            statements = statements_of[sp_lean] = {}
-                            for pid, prop in content.properties.items():
-                                if not prop.lean:
-                                    continue
-                                expected = " ".join(_expr(content, pid, sp_lean).split())
-                                statements.setdefault(expected, []).append(pid)
-                        for pid in statements.get(flat, ()):
-                            self.existing_space_props.add((sid, pid))
+                        if matching_prop_ids is None:
+                            matching_prop_ids = [pid for pid, anc in prop_anchors if not anc or anc in flat]
+                        for pid in matching_prop_ids:
+                            ck = (pid, sp_lean)
+                            expected = rendered_expr_cache.get(ck)
+                            if expected is None:
+                                expected = rendered_expr_cache[ck] = " ".join(_expr(content, pid, sp_lean).split())
+                            if expected == flat:
+                                self.existing_space_props.add((sid, pid))
                         if head_pids is None:
                             head_pids = [pid for head, pattern, pid in head_patterns
                                          if head in flat and pattern.search(flat)]

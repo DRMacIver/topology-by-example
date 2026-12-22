@@ -192,8 +192,16 @@ impl Known {
                 },
             }
         };
-        let known = if own { &mut self.within } else { self.by_dir.entry(page.dir).or_default() };
-        known.insert(href.to_string(), v);
+        if own {
+            self.within.insert(href.to_string(), v);
+        } else {
+            let dir_cache = self.by_dir.entry(page.dir).or_default();
+            // Avoid growing `by_dir` with hundreds of thousands of one-off `#p-` cell-anchor links
+            // (whose target page is already O(1)-cached in `self.targets` and `Page::has_id`).
+            if !href.contains('#') || dir_cache.len() < 32768 {
+                dir_cache.insert(href.to_string(), v);
+            }
+        }
         Ok(v)
     }
 }

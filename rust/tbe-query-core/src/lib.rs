@@ -2,6 +2,7 @@
 
 pub mod ast;
 pub mod cardinal;
+pub mod cube_pool;
 pub mod env;
 pub mod impact;
 pub mod kb;

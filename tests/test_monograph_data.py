@@ -80,15 +80,15 @@ def test_monograph_manifests_valid():
 
 @pytest.mark.integration
 def test_monograph_generated_files_up_to_date(real_content):
+    import os
+
     def shared():
         """The generators' ``load_content()``: they only read the content, so the session's
         one load of the real content serves them all (and what they derive stays on it)."""
         return real_content
 
-    for meta, mdir in _discover_monographs():
+    def _check_one(mdir: Path) -> None:
         gen_path = mdir / "generate.py"
-        if not gen_path.is_file():
-            continue
         gen = _load_generator(gen_path)
         if hasattr(gen, "load_content"):
             gen.load_content = shared
@@ -101,6 +101,50 @@ def test_monograph_generated_files_up_to_date(real_content):
                 f"Stale monograph generated file {path.relative_to(REPO_ROOT)}; "
                 f"run `uv run python {gen_path.relative_to(REPO_ROOT)}`"
             )
+
+    mdirs = [mdir for _meta, mdir in _discover_monographs() if (mdir / "generate.py").is_file()]
+    n_workers = min(4, len(mdirs), os.process_cpu_count() or 1)
+    if n_workers <= 1 or not hasattr(os, "fork") or os.environ.get("PYTEST_XDIST_WORKER"):
+        for mdir in mdirs:
+            _check_one(mdir)
+        return
+    # Warm derived ZFC rows once before fork so children share them copy-on-write.
+    from topology_by_example.content import prefetch_space_rows
+    prefetch_space_rows(real_content, real_content.spaces)
+    # Put the heaviest monographs on distinct workers.
+    chunks = [mdirs[i::n_workers] for i in range(n_workers)]
+    children: list[tuple[int, int]] = []
+    for chunk in chunks:
+        r_fd, w_fd = os.pipe()
+        pid = os.fork()
+        if pid == 0:
+            os.close(r_fd)
+            err = ""
+            try:
+                for mdir in chunk:
+                    _check_one(mdir)
+            except BaseException as exc:
+                err = f"{type(exc).__name__}: {exc}"
+            try:
+                if err:
+                    os.write(w_fd, err.encode("utf-8", errors="replace"))
+            finally:
+                os.close(w_fd)
+                os._exit(1 if err else 0)
+        os.close(w_fd)
+        children.append((pid, r_fd))
+    errors: list[str] = []
+    for pid, r_fd in children:
+        parts = []
+        while data := os.read(r_fd, 65536):
+            parts.append(data)
+        os.close(r_fd)
+        _, status = os.waitpid(pid, 0)
+        if status != 0:
+            msg = b"".join(parts).decode("utf-8", errors="replace")
+            errors.append(msg or f"worker exited with status {status}")
+    if errors:
+        raise AssertionError("; ".join(errors))
 
 
 def test_monograph_sources_are_pure_ascii():

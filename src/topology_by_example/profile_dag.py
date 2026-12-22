@@ -59,9 +59,11 @@ from .modelcount import count_models as _fallback_count_models
 try:  # the Rust unit propagation of ``OperatorEngine.evaluate_edge_literals``
     from ._query import UnitPropagator as _NATIVE_UNIT
     from ._query import shift_clauses as _NATIVE_SHIFT_CLAUSES
+    from ._query import arg_literals as _NATIVE_ARG_LITS
 except ImportError:  # no extension, or one built before the kernel
     _NATIVE_UNIT = None
     _NATIVE_SHIFT_CLAUSES = None
+    _NATIVE_ARG_LITS = None
 
 try:
     from ._query import ModelCounter as _NATIVE_MODEL_COUNTER
@@ -944,9 +946,15 @@ class OperatorEngine:
         ``offset`` (0 for the first argument, ``theory.nvars`` for the second of a binary
         operator). They depend on the offset only, not on the operator, so a caller applying
         many operators to one row makes them once (:meth:`evaluate_edge_literals`)."""
-        var = self.theory.var
+        if _NATIVE_ARG_LITS is not None and type(vals) is dict:
+            return _NATIVE_ARG_LITS(vals, self.theory.var, offset)
+        var_get = self.theory.var.get
+        if offset == 0:
+            return [idx if v else -idx for p, v in vals.items() if (idx := var_get(p)) is not None]
         return [
-            (offset + var[p]) if v else -(offset + var[p]) for p, v in vals.items() if p in var
+            (offset + idx) if v else -(offset + idx)
+            for p, v in vals.items()
+            if (idx := var_get(p)) is not None
         ]
 
     def slice_plan(
@@ -1129,6 +1137,64 @@ class OperatorEngine:
                 return None
         return bits
 
+    def _backbone_cache(self) -> dict[tuple[str, frozenset[int]], dict[str, bool] | None] | None:
+        c = self.content
+        if not isinstance(c, Content):
+            return None
+        sig = (id(c), len(c.theorems), len(c.properties), len(c.operators))
+        td = self.theory.__dict__
+        bucket = td.get("_forced_op_backbone_cache")
+        if bucket is None or bucket[0] != sig or bucket[1] is not c:
+            bucket = (sig, c, {})
+            td["_forced_op_backbone_cache"] = bucket
+        return bucket[2]
+
+    def prefetch_result_backbones(
+        self,
+        op_id: str,
+        arg_pairs: Sequence[tuple[Mapping[str, bool], Mapping[str, bool] | None]],
+    ) -> None:
+        """Batch-populate the exact SAT backbone cache for ``op_id`` across many independent inputs."""
+        if not arg_pairs:
+            return
+        solver = self._solver(op_id)
+        if not hasattr(solver, "forced_literals_batch"):
+            return
+        cache = self._backbone_cache()
+        if cache is None:
+            return
+        op = self.operators[op_id]
+        pending_keys: list[tuple[str, frozenset[int]]] = []
+        pending_assumps: list[list[int]] = []
+        seen: set[frozenset[int]] = set()
+        for arg1, arg2 in arg_pairs:
+            assumps = self.arg_literals(arg1, op.arg1_offset)
+            if arg2 is not None:
+                assert op.arg2_offset is not None
+                assumps += self.arg_literals(arg2, op.arg2_offset)
+            fkey = frozenset(assumps)
+            ckey = (op_id, fkey)
+            if ckey in cache or fkey in seen:
+                continue
+            seen.add(fkey)
+            pending_keys.append(ckey)
+            pending_assumps.append(assumps)
+        if not pending_keys:
+            return
+        res_off = op.result_offset
+        var = self.theory.var
+        all_props = self.theory.all_props
+        probe_vars = [res_off + var[p] for p in all_props]
+        results = solver.forced_literals_batch(pending_assumps, probe_vars)
+        for ckey, res in zip(pending_keys, results, strict=True):
+            if res is None:
+                cache[ckey] = None
+            else:
+                cache[ckey] = {
+                    all_props[(l if l > 0 else -l) - res_off - 1]: (l > 0)
+                    for l in res
+                }
+
     def forced_result_literals(
         self,
         op_id: str,
@@ -1188,15 +1254,32 @@ class OperatorEngine:
         if full_sat_backbone and hasattr(solver, "forced_literals"):
             var = self.theory.var
             all_props = self.theory.all_props
-            targets = all_props if check_props is None else check_props
+            cache = self._backbone_cache()
+            cache_key = (op_id, frozenset(assumps)) if cache is not None else None
+            if cache_key is not None and cache_key in cache:
+                cached = cache[cache_key]
+                if cached is None:
+                    return None
+                if check_props is None:
+                    return dict(cached)
+                return {p: cached[p] for p in check_props if p in cached}
+            targets = all_props if (check_props is None or cache_key is not None) else check_props
             probe_vars = [res_off + var[p] for p in targets]
             res = solver.forced_literals(assumps, probe_vars)
             if res is None:
+                if cache_key is not None:
+                    cache[cache_key] = None
                 return None
-            return {
+            out = {
                 all_props[(l if l > 0 else -l) - res_off - 1]: (l > 0)
                 for l in res
             }
+            if cache_key is not None:
+                cache[cache_key] = out
+                if check_props is not None:
+                    return {p: out[p] for p in check_props if p in out}
+                return dict(out)
+            return out
 
         ok, prop_lits = solver.propagate(assumptions=assumps)
         if not ok:

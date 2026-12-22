@@ -1438,17 +1438,24 @@ def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ..
     lo_html = _FAST_LO_HTML
     esc = _escape_token
     fallback_needed = False
+    ident_cache: dict[str, str] = {}
+    ident_cache_get = ident_cache.get
 
     def _repl(m: re.Match[str]) -> str:
         nonlocal fallback_needed
         idx = m.lastindex
         v = m.group()
         if idx == 1:
+            hit = ident_cache_get(v)
+            if hit is not None:
+                return hit
             if "." not in v:
                 h = kw_html.get(v)
                 if h is not None:
+                    ident_cache[v] = h
                     return h
                 if v in err_kws:
+                    ident_cache[v] = v
                     return v
                 if not v.isidentifier():
                     km = _FAST_KW_PREFIX_RE.match(v)
@@ -1457,7 +1464,9 @@ def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ..
                         return ""
                 href = resolve(v, namespace, opens)
                 ev = esc(v) if "'" in v else v
-                return f'<a href="{esc(href)}">{ev}</a>' if href and href != self_href else ev
+                res = f'<a href="{esc(href)}">{ev}</a>' if href and href != self_href else ev
+                ident_cache[v] = res
+                return res
             segs = v.split(".")
             for seg in segs:
                 if seg in word_kws or seg in err_kws:
@@ -1479,8 +1488,11 @@ def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ..
                 rest = v[len(head):]
                 ehead = esc(head) if "'" in head else head
                 erest = esc(rest) if "'" in rest else rest
-                return f'<a href="{esc(href)}">{ehead}</a>{erest}'
-            return esc(v) if "'" in v else v
+                res = f'<a href="{esc(href)}">{ehead}</a>{erest}'
+            else:
+                res = esc(v) if "'" in v else v
+            ident_cache[v] = res
+            return res
         if idx == 2 or idx == 4:
             return lo_html[v]
         if idx == 5:
@@ -1490,9 +1502,14 @@ def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ..
         if idx == 6:
             return f'<span class="ls">{esc(v)}</span>'
         if idx == 7:
+            hit = ident_cache_get(v)
+            if hit is not None:
+                return hit
             href = resolve(v, namespace, opens)
             ev = esc(v) if "'" in v else v
-            return f'<a href="{esc(href)}">{ev}</a>' if href and href != self_href else ev
+            res = f'<a href="{esc(href)}">{ev}</a>' if href and href != self_href else ev
+            ident_cache[v] = res
+            return res
         return f'<span class="lo">{esc(v)}</span>'
 
     rendered = _FAST_TOKEN_RE.sub(_repl, code)

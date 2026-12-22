@@ -84,6 +84,34 @@ def _lock(path: Path, *, wait: bool):
     return handle
 
 
+def _release_built(result, real_content=None) -> None:
+    """Drop the built Site model after test_site_data.py finishes so subsequent modules in a
+    serial run do not carry ~2 GB of site/scan/cell/Derivation objects across later tests or forks."""
+    import ctypes
+    import gc
+    import sys
+
+    _family_page.cache_clear()
+    site = getattr(result, "_site", None)
+    if site is not None:
+        site.__dict__.clear()
+        result._site = None
+    if getattr(result, "pages", None):
+        result.pages.clear()
+    if real_content is not None:
+        # Keep the lightweight native RowResult handles on real_content._rows while releasing
+        # the ~800k materialized Python Derivation objects populated during Site._compute.
+        for row in real_content._rows.values():
+            if "_native" in row.__dict__:
+                row.__dict__.pop("derivations", None)
+    gc.collect(0)
+    if sys.platform.startswith("linux"):
+        try:
+            ctypes.CDLL("libc.so.6").malloc_trim(0)
+        except OSError:
+            pass
+
+
 @pytest.fixture(scope="module")
 def built(real_site_dir, tmp_path_factory, real_content):
     """The publishing build. The builder checks its links (failing on any problem) and, asked to,
@@ -94,8 +122,14 @@ def built(real_site_dir, tmp_path_factory, real_content):
     it holds ``lock`` from before ``started`` exists until ``done.json`` does."""
     shared = _shared_dir(tmp_path_factory)
     if shared is None:
-        return _build(real_site_dir, real_content)
+        result = _build(real_site_dir, real_content)
+        try:
+            yield result
+        finally:
+            _release_built(result, real_content)
+        return
     held = _lock(shared / "lock", wait=True)
+    result = None
     try:
         (shared / "started").touch()
         try:
@@ -107,10 +141,13 @@ def built(real_site_dir, tmp_path_factory, real_content):
         _write(shared / "done.json", {
             "ok": True, "out": str(result.out), "checked_pages": result.checked_pages,
             "external_resources": None if resources is None else list(resources)})
-        return result
     finally:
         if held is not None:
             held.close()
+    try:
+        yield result
+    finally:
+        _release_built(result, real_content)
 
 
 def _builder_expected(session) -> bool:
@@ -182,6 +219,54 @@ def space_html(built, sid: str) -> str:
     return html[start:min(ends)].replace(f"m-{sid}-", "")
 
 
+def _fork_verify(items: list, check_fn, *, max_workers: int = 4) -> None:
+    """Run read-only parity assertions across forked workers when running serially on POSIX.
+    Every item is checked identically; under pytest-xdist or without fork, runs serially."""
+    n_workers = min(max_workers, os.process_cpu_count() or 1)
+    if (
+        n_workers <= 1
+        or len(items) < n_workers * 4
+        or not hasattr(os, "fork")
+        or os.environ.get("PYTEST_XDIST_WORKER")
+    ):
+        for item in items:
+            check_fn(item)
+        return
+    chunks = [items[i::n_workers] for i in range(n_workers)]
+    children: list[tuple[int, int]] = []
+    for chunk in chunks:
+        r_fd, w_fd = os.pipe()
+        pid = os.fork()
+        if pid == 0:
+            os.close(r_fd)
+            err = ""
+            try:
+                for item in chunk:
+                    check_fn(item)
+            except BaseException as exc:
+                err = f"{type(exc).__name__}: {exc}"
+            try:
+                if err:
+                    os.write(w_fd, err.encode("utf-8", errors="replace"))
+            finally:
+                os.close(w_fd)
+                os._exit(1 if err else 0)
+        os.close(w_fd)
+        children.append((pid, r_fd))
+    errors: list[str] = []
+    for pid, r_fd in children:
+        parts = []
+        while data := os.read(r_fd, 65536):
+            parts.append(data)
+        os.close(r_fd)
+        _, status = os.waitpid(pid, 0)
+        if status != 0:
+            msg = b"".join(parts).decode("utf-8", errors="replace")
+            errors.append(msg or f"worker exited with status {status}")
+    if errors:
+        raise AssertionError("; ".join(errors))
+
+
 @pytest.mark.integration
 def test_native_pages_match_python(built, monkeypatch):
     """Pages the build rendered with its Rust kernels are byte for byte the pages the Python
@@ -195,8 +280,15 @@ def test_native_pages_match_python(built, monkeypatch):
     specs = site.page_specs()
     sample = specs[::80] + [s for s in specs if s[1] == "lean_module.html"][::50]
     assert len(sample) > 200
-    for path, template, args in sample:
-        assert (built.out / path).read_text(encoding="utf-8") == site.render_html(path, template, **args()), path
+    out = built.out
+    # Sort descending by rendered file size so strided worker chunks balance heavy pages evenly.
+    sample.sort(key=lambda s: os.path.getsize(out / s[0]), reverse=True)
+
+    def _check_page(spec):
+        path, template, args = spec
+        assert (out / path).read_text(encoding="utf-8") == site.render_html(path, template, **args()), path
+
+    _fork_verify(sample, _check_page)
 
 
 @pytest.mark.integration
@@ -1099,11 +1191,17 @@ def test_native_scan_matches_html_parser(site_pages):
             if n.endswith(".html"):
                 html_files.append(os.path.join(root, n))
     html_files.sort()
-    for path in html_files[::20]:
+    sample = html_files[::20]
+    # Sort descending by file size so strided worker chunks balance large pages evenly.
+    sample.sort(key=os.path.getsize, reverse=True)
+
+    def _check_scan(path: str) -> None:
         text = Path(path).read_text(encoding="utf-8")
         page = check._native_parse(text, True)
         assert page is not None, path
         assert check.PageScan.of(page) == check.PageScan.of(check._parse(text, check._PageAndResources)), path
+
+    _fork_verify(sample, _check_scan)
 
 
 @pytest.mark.integration
