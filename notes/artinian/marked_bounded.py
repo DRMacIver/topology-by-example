@@ -4,7 +4,7 @@ from itertools import product
 import chains
 from marked import solve_quotients
 from marked_infinite import bases
-from marked_layers import PAGES, no_clopen
+from marked_layers import PAGES, connected_factor, no_clopen
 
 
 def applications(c, th, decisions):
@@ -12,7 +12,8 @@ def applications(c, th, decisions):
     props = (*chains.SIZE, "rigid", "homeomorphism-fixed-point-property",
              "van-douwen-d-space", "has-closed-point", "connected",
              "locally-finite", "torsion-homeomorphism-group")
-    for key, r, w, total, k in bases(c, th, decisions, None, extra_properties=props):
+    for key, r, w, total, k in bases(c, th, decisions, None, extra_properties=props,
+                                      evidence=connected_factor):
         if k != total:
             continue
         if any(r[p] != v for p, v in total.facts().items()):

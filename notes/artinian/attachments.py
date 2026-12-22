@@ -123,10 +123,12 @@ def branches(c, th, seeds):
 
 def forks(c, th, seeds, *, paired=False):
     """Place two closed tips at each mark, with an optional intervening cut point."""
-    t = c.theorems["artinian-product-two-stage-chains"]
-    if (t.kind != "general" or t.status != "lean" or t.axioms
-            or t.lean != "TopologyByExample.ForkArms.properties"):
-        raise ValueError("unexpected theorem linkage", t.lean)
+    for page, decl in (("artinian-product-two-stage-chains", "properties"),
+                       ("artinian-disconnected-two-stage-chains", "disconnected")):
+        t = c.theorems[page]
+        if (t.kind != "general" or t.status != "lean" or t.axioms
+                or t.lean != "TopologyByExample.ForkArms." + decl):
+            raise ValueError("unexpected theorem linkage", t.lean)
     bits = {p: 1 << (th.var[p] - 1) for p in (*PRESERVED, DIM)}
     mask = sum(bits.values())
 
@@ -135,17 +137,22 @@ def forks(c, th, seeds, *, paired=False):
         for (key, *tail), (hyp, witness) in seeds.items():
             if paired:
                 assert len(tail) == 1
+                ultra = True
             else:
                 _, closed, ultra, _ = tail
-                if closed or not ultra:
+                if closed or (not ultra and key & bits["connected"]):
                     continue
-            if not key & bits["connected"] or (key & mask, hyp) in seen:
+            sig = key & mask, ultra, hyp
+            if sig in seen:
                 continue
-            seen.add((key & mask, hyp))
+            seen.add(sig)
             w = {p: bool(key & v) for p, v in bits.items()}
-            for m in (0, 1):
+            # In the disconnected case a single arm length suffices.
+            # All unpaired factors have a generic point, so the stronger
+            # dimension test applies even when they fail ultraconnectedness.
+            for m in ((0, 1) if w["connected"] else (0,)):
                 f = {**w, CLOSED: True, CWH: False, PSEUDO: False, ED: False, "normal": False,
-                     CUT: m == 0}
+                     DIM: w[DIM] and ultra, CUT: w["connected"] and m == 0}
                 yield f, hyp, f"forkarms({witness},{m})"
 
     return close(th, inputs())
