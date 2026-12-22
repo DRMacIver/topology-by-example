@@ -1802,9 +1802,8 @@ def test_chain_stars_are_not_weakly_lindelof(real_content):
 
 
 @pytest.mark.integration
-def test_forced_triples(monkeypatch):
+def test_forced_triples(real_content, monkeypatch):
     monkeypatch.syspath_prepend(Path(__file__).resolve().parents[1] / "tools")
     from check_triples import CERTIFICATE, check
-    content = load_content(study_manifests=False)
-    with OperatorEngine(content, extract_theory_cnf(content)) as engine:
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
         assert not check(engine, json.loads(CERTIFICATE.read_text()))
