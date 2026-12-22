@@ -2828,11 +2828,12 @@ size greater than $2^{\mathfrak c}$ and density greater than $\mathfrak c$.
 Together with a torsion homeomorphism group these give `-weakly-lindelof` with
 `+finitely-generated-homology` and `+pseudocompact`, and with
 `+euler-characteristic-zero` after adding the
-[five-point space](#a-five-point-euler-correction). This fills three more of
-the missing assignments, leaving 21. Replaying from the empty cube validates
-**747 of 768** triples and **7,437 of 9,444** quadruples. Of the remaining
-quadruples, 1,320 lack witnesses and 687 await a smaller face. All twenty
-extensions remain open, so the best cube still has dimension 34.
+[five-point space](#a-five-point-euler-correction). These are the
+last three missing triples. Together with the
+[Higman products](#products-with-a-rigid-higman-order) and the
+[finite-subset orders](finite-subset-orders.md), replaying from the empty cube at
+`16d67ddf` validates all **768** triples and **8,036 of 9,444** quadruples. All
+twenty extensions remain open, so the best cube still has dimension 34.
 
 ```sh
 uv run pytest -n 0 tests/test_full_cubes.py -k chain_stars
