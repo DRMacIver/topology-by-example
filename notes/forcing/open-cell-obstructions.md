@@ -88,7 +88,7 @@ these limits belong to $Q$ (`IsStrongMeasureZero.subsequence_avoids_qset`).
 
 ### Analytic relations and finite tuples
 
-The rest of this note gives informal proofs. If $K$ is
+This extension and the forcing arguments below are informal. If $K$ is
 analytic, write it as the projection of a closed set with a witness in
 $\omega^\omega$. For every pair in the countable sections over $S$ choose
 one witness. There are at most $\aleph_1$ witnesses. An eventual bound
@@ -122,45 +122,52 @@ any given $Q$-set occur among all these limits.
 
 ## An eventually different family in all eight assignments
 
-Even without a $Q$-set we can choose a sequence $(w_\xi)_{\xi<\omega_1}$ in
-a product of finite alphabets with a useful uniform avoidance property.
-For every strong measure zero set $A$ of size at most $\aleph_1$ in this product,
-**all but countably many** $w_\xi$ are eventually different from **every**
-member of $A$. The exceptional indices can depend on $A$.
+The following result is formalised as `exists_uniformly_avoiding_words` in
+[`StrongMeasureZeroAvoidance.lean`](../../lean/TopologyByExample/Theorems/StrongMeasureZeroAvoidance.lean).
 
-Take an increasing cover of Cantor space by meagre sets $M_\xi$,
-$\xi<\omega_1$. For each $\xi$ partition $\omega$ into successive finite
-intervals and choose one word per interval so that every point of $M_\xi$
-eventually misses these words. Indeed, enclose $M_\xi$ in an increasing
-union of closed nowhere dense sets. To choose word $j$, start with the
-empty word and consider every possible prefix before the interval in
-turn. Extend the word so that after this prefix it avoids the $j$th closed
-set. Previous avoidances persist. Take each interval nonempty.
+Fix any list widths $h(n)$, however fast they grow. There are finite
+alphabets and pairwise eventually different words $(w_\xi)_{\xi<\omega_1}$
+in their product with the following property. Let $A$ be **any** strong
+measure zero set in Cantor space. Suppose that at each $n$ we use a fixed
+number $l_n$ of initial bits of $x$ to choose a list $L_n(x)$ of $h(n)$ numbers.
+Then **all but countably many** $w_\xi$ eventually avoid the lists of
+**every** $x\in A$. The exceptional indices may depend on $A$ and the
+rule for choosing lists. The last hit can depend on both $\xi$ and $x$.
+In particular, we can take $A$ to be the union of countable sections
+in the first part of this note.
 
-There is a common partition $(I_n)$ such that for each $\xi$ almost every
-$I_n$ contains an entire $\xi$-interval. For each $\xi$ map $k$ to the
-right endpoint of the first interval starting at or after $k$. Take a
-common strict eventual upper bound larger than the identity and iterate
-it from zero. Pad one such word in each $I_n$ with zeroes, using arbitrary
-words in exceptional intervals, to obtain $w_\xi\in\prod_n 2^{I_n}$.
-Every single point agrees infinitely often with only countably many
-$w_\xi$, since it belongs to some $M_\eta$.
+First consider lists independent of $x$. Take functions $z_\beta$ for
+$\beta<\omega_1$ such that no function matches each of them even once.
+For each $\xi$ assign distinct natural numbers $i$ to the ordinals
+$\beta\le\xi$. Let $w_\xi(n)$ code a table with rows $i\le n$ and
+columns $k<h(n)$. In row $i$ assigned to $\beta$ put
 
-Now for each offending $\xi$ choose $a_\xi\in A$ with infinitely many
-agreements. Apply the same bounding argument to their next agreement
-functions. We obtain blocks of indices such that each chosen pair agrees
-somewhere on every sufficiently late block. Strong measure zero supplies
-one point matching each $a\in A$ on infinitely many whole blocks. Use
-prefix guesses through the end of each block, separately on disjoint
-infinite subsequences. This point agrees infinitely often with every
-offending $w_\xi$, proving the assertion. In particular this applies to
-the union of the countable sections above, identifying the product with
-Cantor space by concatenation.
+$$
+   z_\beta(\langle n,i,k\rangle)
+$$
 
-We can also make the family pairwise eventually different. Recursively
-select $\omega_1$ terms. At each step skip the earlier indices and the
-countably many indices agreeing infinitely often with some earlier term.
-The uniform avoidance property passes to this subsequence.
+in column $k$, using a fixed injective coding of triples. Fill unused
+rows with zeroes. Include also the first $n$ bits of a distinct real
+for each $\xi$, to ensure pairwise eventual difference. Bound the codes
+eventually using $\mathfrak b$ and replace excessive values by zero.
+This gives finite alphabets and changes each word only finitely often.
+
+Suppose a single sequence of lists hits uncountably many words infinitely
+often. Define a function at $\langle n,i,k\rangle$ by reading entry
+$(i,k)$ from the $k$th code on list $n$, defaulting to zero for invalid
+inputs. For any $\beta$ choose a word hit infinitely often with
+$\xi\ge\beta$. At a late enough hit the row for $\beta$ is present and
+the code is unchanged. Hence this function matches $z_\beta$, a contradiction.
+
+Finally suppose uncountably many words are hit infinitely often, each
+by the lists of some $x_\xi\in A$. Bound the functions giving the next
+hit after each index by a common strict eventual bound above the identity.
+Iterate that bound from zero to form finite intervals. For each $\xi$,
+almost every interval contains a hit. Choose one prefix per interval,
+long enough to determine all its lists, guessing each $x_\xi$ infinitely
+often by strong measure zero. Reading the lists from these guesses
+gives a single sequence hitting each of those words infinitely often,
+which we just ruled out.
 
 ## A forcing that captures a set and adds a Cohen real
 

@@ -2186,6 +2186,10 @@ less than 𝔟, the union of the countable sections of a closed relation has str
 zero. If cov(ℳ) = ℵ₁ < 𝔟 it meets every Q-set countably. If the parameter set also has
 size less than 𝔰, every sequence of continuous maps of Cantor space has a subsequence
 converging on the parameter set with only countably many limits in any given Q-set.
+Under cov(ℳ) = ℵ₁ < 𝔟, `Theorems/StrongMeasureZeroAvoidance` gives a bounded family
+of ℵ₁ words for any prescribed list widths. Lists read from finite prefixes of
+points of a strong measure zero set hit only countably many words infinitely
+often, even allowing a different point of the set for each word.
 See [the proofs and the obstruction to forcing a capture](../notes/forcing/open-cell-obstructions.md).
 
 `Forcing/SouslinExtension` computes the effect of forcing with a Souslin tree. It adds no
