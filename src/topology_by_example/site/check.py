@@ -91,7 +91,7 @@ _DERIVATION_FULL_RE = re.compile(
     r'(?:[^<]++|' + _SAFE_SPAN + r'|<(sub|sup|em|strong|i|b)>[^<\r\n]*+</\5>)*+</a>'
     r'|<(sub|sup|em|strong|i|b)>[^<\r\n]*+</\6>)*+'
     r'</p>)+'
-    r'(?:\s*<ul class="premises">(?:\s*<li>'
+    r'(?:\s*<ul class="(?:premises|cases)">(?:\s*<li>'
     r'(?:[^<]++|' + _SAFE_SPAN +
     r'|<a (?:class="[^"<>&\'\r\n]*+" )?href="[^"<>&\'\r\n]++"(?: title="[^"<>&\'\r\n]*+")?>'
     r'(?:[^<]++|' + _SAFE_SPAN + r'|<(sub|sup|em|strong|i|b)>[^<\r\n]*+</\7>)*+</a>'
@@ -129,28 +129,49 @@ def _block_text(block: str) -> str:
     return _ANY_TAG.sub("", block)
 
 
-def _scan_safe_block_links(block: str, lineno: int) -> tuple[list[tuple[str, int]] | None, int]:
-    """Extract ``(href, lineno)`` pairs from a regex-validated safe block; returns ``(None, lineno)``
-    if ``#main`` appears so landmark handling stays on the main parser path."""
-    if "<a " not in block:
-        return [], lineno + (block.count("\n") if "\n" in block else 0)
-    if "\n" not in block:
-        hrefs = _SAFE_A_HREF.findall(block)
+# Exact parse cache for repeated site boilerplate (`<header class="site-header">...</header>`,
+# `<nav id="site-nav" ...>...</nav>`, `<footer>...</footer>`), keyed by the exact HTML block.
+# Each entry stores `(ids, rel_links, landmarks, text_chunks, n_lines)` produced by a real
+# `_PageAndResources` parse (only cached when balanced, problem-free, and resource-free).
+_BOILERPLATE_CACHE: dict[
+    str,
+    tuple[
+        tuple[str, ...],
+        tuple[tuple[str, int], ...],
+        tuple[tuple[str, str | None, str | None, str | None], ...],
+        tuple[str, ...],
+        int,
+    ]
+    | None,
+] = {}
+
+
+def _scan_safe_block_links(
+    rawdata: str, start: int, end: int, lineno: int
+) -> tuple[list[tuple[str, int]] | None, int]:
+    """Extract ``(href, lineno)`` pairs from ``rawdata[start:end]`` (a regex-validated safe block);
+    returns ``(None, lineno)`` if ``#main`` appears so landmark handling stays on the main parser path."""
+    if rawdata.find("<a ", start, end) < 0:
+        nl = rawdata.count("\n", start, end) if rawdata.find("\n", start, end) >= 0 else 0
+        return [], lineno + nl
+    if rawdata.find("\n", start, end) < 0:
+        hrefs = _SAFE_A_HREF.findall(rawdata, start, end)
         if "#main" in hrefs:
             return None, lineno
         return [(h, lineno) for h in hrefs], lineno
     out: list[tuple[str, int]] = []
     cur = lineno
-    prev = 0
-    for m in _SAFE_A_HREF.finditer(block):
+    prev = start
+    count_nl = rawdata.count
+    for m in _SAFE_A_HREF.finditer(rawdata, start, end):
         href = m.group(1)
         if href == "#main":
             return None, lineno
         pos = m.start()
-        cur += block.count("\n", prev, pos)
+        cur += count_nl("\n", prev, pos)
         prev = pos
         out.append((href, cur))
-    return out, cur + block.count("\n", prev)
+    return out, cur + count_nl("\n", prev, end)
 
 
 def _scripts_free_of_lt(text: str) -> bool:
@@ -862,6 +883,55 @@ class _PageAndResources(_Page):
         self._stack_pop = self.stack.pop
         self._links_append = self.links.append
         self._text_append = self.text.append
+        self._use_boilerplate_cache = True
+
+    def _try_boilerplate(self, rawdata: str, start: int, end_full: int, lineno: int) -> int | None:
+        """Apply exact cached `_PageAndResources` parse for a repeated `<header>`, `<nav>`, or
+        `<footer>` block; returns new `lineno` if applied, or `None` to parse normally."""
+        block = rawdata[start:end_full]
+        entry = _BOILERPLATE_CACHE.get(block, False)
+        if entry is False:
+            sub = _PageAndResources()
+            sub._use_boilerplate_cache = False
+            sub.feed(block)
+            sub.close()
+            if (
+                not sub.problems
+                and not sub.stack
+                and not sub.found
+                and not sub.local
+                and not sub.in_script
+                and not sub.in_code
+                and not sub._style
+                and not sub._script
+            ):
+                entry = (
+                    tuple(sub.ids),
+                    tuple((h, l - 1) for h, l in sub.links),
+                    tuple(sub.landmarks),
+                    tuple(sub.text),
+                    block.count("\n"),
+                )
+            else:
+                entry = None
+            if len(_BOILERPLATE_CACHE) >= 64:
+                _BOILERPLATE_CACHE.clear()
+            _BOILERPLATE_CACHE[block] = entry
+        if entry is None:
+            return None
+        b_ids, b_links, b_landmarks, b_text, n_lines = entry
+        if b_ids and not self.ids.isdisjoint(b_ids):
+            return None
+        self._style = self._script = False
+        if b_ids:
+            self.ids.update(b_ids)
+        if b_links:
+            self.links.extend((h, lineno + dl) for h, dl in b_links)
+        if b_landmarks:
+            self.landmarks.extend(b_landmarks)
+        if b_text:
+            self.text.extend(b_text)
+        return lineno + n_lines
 
     def goahead(self, end):
         if not self.convert_charrefs:
@@ -972,41 +1042,65 @@ class _PageAndResources(_Page):
                     if inner in plain_start:
                         self._style = False
                         self._script = False
-                        if inner == "tr" and not in_script and not in_code:
-                            end_tr = find("</tr>", gt + 1)
-                            if end_tr > gt + 1:
-                                block = rawdata[gt + 1 : end_tr]
-                                if _TR_CELLS_RE.match(block) is not None:
-                                    blk_links, new_lineno = _scan_safe_block_links(block, lineno)
+                        if inner == "footer" and not in_script and not in_code and self._use_boilerplate_cache:
+                            end_ft = find("</footer>", gt + 1)
+                            if end_ft > gt + 1 and find("<footer", gt + 1, end_ft) < 0:
+                                new_ln = self._try_boilerplate(rawdata, i, end_ft + 9, lineno)
+                                if new_ln is not None:
+                                    lineno = new_ln
+                                    i = end_ft + 9
+                                    continue
+                        if inner == "p" and not in_script and not in_code:
+                            if rawdata.startswith("</p>", gt + 1):
+                                i = gt + 5
+                                continue
+                            end_p = find("</p>", gt + 1)
+                            if end_p > gt + 1:
+                                bstart = gt + 1
+                                if _SAFE_P_INLINE_RE.match(rawdata, bstart, end_p) is not None:
+                                    blk_links, new_lineno = _scan_safe_block_links(rawdata, bstart, end_p, lineno)
                                     if blk_links is not None:
                                         if blk_links:
                                             self.links.extend(blk_links)
                                         lineno = new_lineno
-                                        text_append(_block_text(block))
+                                        text_append(_block_text(rawdata[bstart:end_p]))
+                                        i = end_p + 4
+                                        continue
+                        if inner == "tr" and not in_script and not in_code:
+                            end_tr = find("</tr>", gt + 1)
+                            if end_tr > gt + 1:
+                                bstart = gt + 1
+                                if _TR_CELLS_RE.match(rawdata, bstart, end_tr) is not None:
+                                    blk_links, new_lineno = _scan_safe_block_links(rawdata, bstart, end_tr, lineno)
+                                    if blk_links is not None:
+                                        if blk_links:
+                                            self.links.extend(blk_links)
+                                        lineno = new_lineno
+                                        text_append(_block_text(rawdata[bstart:end_tr]))
                                         i = end_tr + 5
                                         continue
                         if inner == "ul" and not in_script and not in_code:
                             end_ul = find("</ul>", gt + 1)
                             if end_ul > gt + 1:
-                                block = rawdata[gt + 1 : end_ul]
+                                bstart = gt + 1
                                 if (
-                                    rawdata.startswith('<li><a href="', gt + 1)
-                                    and "\n" not in block
-                                    and _UL_LI_A_FULL_RE.match(block) is not None
+                                    rawdata.startswith('<li><a href="', bstart)
+                                    and find("\n", bstart, end_ul) < 0
+                                    and _UL_LI_A_FULL_RE.match(rawdata, bstart, end_ul) is not None
                                 ):
-                                    hrefs = _UL_A_HREF.findall(block)
+                                    hrefs = _UL_A_HREF.findall(rawdata, bstart, end_ul)
                                     if "#main" not in hrefs:
                                         self.links.extend((h, lineno) for h in hrefs)
-                                        text_append(_block_text(block))
+                                        text_append(_block_text(rawdata[bstart:end_ul]))
                                         i = end_ul + 5
                                         continue
-                                if _UL_SAFE_LIST_RE.match(block) is not None:
-                                    blk_links, new_lineno = _scan_safe_block_links(block, lineno)
+                                if _UL_SAFE_LIST_RE.match(rawdata, bstart, end_ul) is not None:
+                                    blk_links, new_lineno = _scan_safe_block_links(rawdata, bstart, end_ul, lineno)
                                     if blk_links is not None:
                                         if blk_links:
                                             self.links.extend(blk_links)
                                         lineno = new_lineno
-                                        text_append(_block_text(block))
+                                        text_append(_block_text(rawdata[bstart:end_ul]))
                                         i = end_ul + 5
                                         continue
                         if (inner == "li" or inner == "td") and not in_script and not in_code and rawdata.startswith('<a href="', gt + 1):
@@ -1099,38 +1193,38 @@ class _PageAndResources(_Page):
                     if inner == "code" or inner == "pre":
                         self._style = False
                         self._script = False
-                        if inner == "code" and in_code >= 1:
+                        if inner == "code":
                             end_code = find("</code>", gt + 1)
-                            if end_code > gt + 1:
-                                block = rawdata[gt + 1 : end_code]
-                                if "<" not in block:
-                                    if "\n" in block:
-                                        lineno += block.count("\n")
+                            if end_code >= gt + 1:
+                                bstart = gt + 1
+                                if find("<", bstart, end_code) < 0:
+                                    if find("\n", bstart, end_code) >= 0:
+                                        lineno += rawdata.count("\n", bstart, end_code)
                                     i = end_code + 7
                                     continue
-                                if _CODE_FULL_RE.match(block) is not None:
-                                    if "<a " not in block:
-                                        if "\n" in block:
-                                            lineno += block.count("\n")
+                                if in_code >= 1 and _CODE_FULL_RE.match(rawdata, bstart, end_code) is not None:
+                                    if find("<a ", bstart, end_code) < 0:
+                                        if find("\n", bstart, end_code) >= 0:
+                                            lineno += rawdata.count("\n", bstart, end_code)
                                         i = end_code + 7
                                         continue
                                     cur_line = lineno
                                     found_links: list[tuple[str, int]] = []
                                     ok_block = True
-                                    code_a_findall = _CODE_A_HREF.findall
-                                    for line in block.split("\n"):
-                                        if "<a " in line:
-                                            for href in code_a_findall(line):
-                                                if href == "#main":
-                                                    ok_block = False
-                                                    break
-                                                found_links.append((href, cur_line))
-                                            if not ok_block:
-                                                break
-                                        cur_line += 1
+                                    prev = bstart
+                                    count_nl = rawdata.count
+                                    for m in _CODE_A_HREF.finditer(rawdata, bstart, end_code):
+                                        href = m.group(1)
+                                        if href == "#main":
+                                            ok_block = False
+                                            break
+                                        pos = m.start()
+                                        cur_line += count_nl("\n", prev, pos)
+                                        prev = pos
+                                        found_links.append((href, cur_line))
                                     if ok_block:
                                         self.links.extend(found_links)
-                                        lineno = cur_line - 1
+                                        lineno = cur_line + count_nl("\n", prev, end_code)
                                         i = end_code + 7
                                         continue
                         stack_append((inner, lineno))
@@ -1210,6 +1304,22 @@ class _PageAndResources(_Page):
                     if sp > 0:
                         tag = inner[:sp]
                         rest = inner[sp + 1 :]
+                        if tag == "nav" and not in_script and not in_code and self._use_boilerplate_cache and rest.startswith('id="site-nav"'):
+                            end_nav = find("</nav>", gt + 1)
+                            if end_nav > gt + 1 and find("<nav", gt + 1, end_nav) < 0:
+                                new_ln = self._try_boilerplate(rawdata, i, end_nav + 6, lineno)
+                                if new_ln is not None:
+                                    lineno = new_ln
+                                    i = end_nav + 6
+                                    continue
+                        if tag == "header" and not in_script and not in_code and self._use_boilerplate_cache and rest == 'class="site-header"':
+                            end_hdr = find("</header>", gt + 1)
+                            if end_hdr > gt + 1 and find("<header", gt + 1, end_hdr) < 0:
+                                new_ln = self._try_boilerplate(rawdata, i, end_hdr + 9, lineno)
+                                if new_ln is not None:
+                                    lineno = new_ln
+                                    i = end_hdr + 9
+                                    continue
                         if tag == "pre":
                             if (
                                 rest.startswith('class="')
@@ -1242,70 +1352,83 @@ class _PageAndResources(_Page):
                                         self._style = False
                                         self._script = False
                                         if not in_script and not in_code:
-                                            if tag == "ul" and attr == "class=":
+                                            if tag == "span":
+                                                lt2 = find("<", gt + 1)
+                                                if lt2 >= gt + 1 and rawdata.startswith("</span>", lt2):
+                                                    if lt2 > gt + 1:
+                                                        chunk = rawdata[gt + 1 : lt2]
+                                                        text_append(unescape(chunk) if "&" in chunk else chunk)
+                                                        if "\n" in chunk:
+                                                            lineno += chunk.count("\n")
+                                                    i = lt2 + 7
+                                                    continue
+                                            elif tag == "ul" and attr == "class=":
                                                 end_ul = find("</ul>", gt + 1)
                                                 if end_ul > gt + 1:
-                                                    block = rawdata[gt + 1 : end_ul]
-                                                    if _UL_SAFE_LIST_RE.match(block) is not None:
-                                                        blk_links, new_lineno = _scan_safe_block_links(block, lineno)
+                                                    bstart = gt + 1
+                                                    if _UL_SAFE_LIST_RE.match(rawdata, bstart, end_ul) is not None:
+                                                        blk_links, new_lineno = _scan_safe_block_links(rawdata, bstart, end_ul, lineno)
                                                         if blk_links is not None:
                                                             if blk_links:
                                                                 self.links.extend(blk_links)
                                                             lineno = new_lineno
-                                                            text_append(_block_text(block))
+                                                            text_append(_block_text(rawdata[bstart:end_ul]))
                                                             i = end_ul + 5
                                                             continue
                                             elif tag == "p" and rest == 'class="combo-values"':
                                                 end_p = find("</p>", gt + 1)
                                                 if end_p > gt + 1:
-                                                    block = rawdata[gt + 1 : end_p]
-                                                    if "\n" not in block and _COMBO_VALUES_RE.match(block) is not None:
-                                                        text_append(_block_text(block))
+                                                    bstart = gt + 1
+                                                    if (
+                                                        find("\n", bstart, end_p) < 0
+                                                        and _COMBO_VALUES_RE.match(rawdata, bstart, end_p) is not None
+                                                    ):
+                                                        text_append(_block_text(rawdata[bstart:end_p]))
                                                         i = end_p + 4
                                                         continue
-                                            elif tag == "p" and (rest == 'class="example"' or rest == 'class="how"'):
+                                            elif tag == "p" and attr == "class=":
                                                 end_p = find("</p>", gt + 1)
                                                 if end_p > gt + 1:
-                                                    block = rawdata[gt + 1 : end_p]
-                                                    if _SAFE_P_INLINE_RE.match(block) is not None:
-                                                        blk_links, new_lineno = _scan_safe_block_links(block, lineno)
+                                                    bstart = gt + 1
+                                                    if _SAFE_P_INLINE_RE.match(rawdata, bstart, end_p) is not None:
+                                                        blk_links, new_lineno = _scan_safe_block_links(rawdata, bstart, end_p, lineno)
                                                         if blk_links is not None:
                                                             if blk_links:
                                                                 self.links.extend(blk_links)
                                                             lineno = new_lineno
-                                                            text_append(_block_text(block))
+                                                            text_append(_block_text(rawdata[bstart:end_p]))
                                                             i = end_p + 4
                                                             continue
                                             elif tag == "details" and rest == 'class="derivation"':
                                                 end_det = find("</details>", gt + 1)
                                                 if end_det > gt + 1:
-                                                    block = rawdata[gt + 1 : end_det]
-                                                    dm = _DERIVATION_FULL_RE.match(block)
+                                                    bstart = gt + 1
+                                                    dm = _DERIVATION_FULL_RE.match(rawdata, bstart, end_det)
                                                     if dm is not None:
-                                                        blk_links, new_lineno = _scan_safe_block_links(block, lineno)
+                                                        blk_links, new_lineno = _scan_safe_block_links(rawdata, bstart, end_det, lineno)
                                                         if blk_links is not None:
                                                             hid = dm.group(2)
                                                             if hid in ids:
-                                                                h_line = lineno + block.count("\n", 0, dm.start(2))
+                                                                h_line = lineno + rawdata.count("\n", bstart, dm.start(2))
                                                                 problems_append(f"line {h_line}: duplicate id {hid!r}")
                                                             ids_add(hid)
                                                             if blk_links:
                                                                 self.links.extend(blk_links)
                                                             lineno = new_lineno
-                                                            text_append(_block_text(block))
+                                                            text_append(_block_text(rawdata[bstart:end_det]))
                                                             i = end_det + 10
                                                             continue
                                             elif tag == "tr" and (attr == "data-filter=" or attr == "class="):
                                                 end_tr = find("</tr>", gt + 1)
                                                 if end_tr > gt + 1:
-                                                    block = rawdata[gt + 1 : end_tr]
-                                                    if _TR_CELLS_RE.match(block) is not None:
-                                                        blk_links, new_lineno = _scan_safe_block_links(block, lineno)
+                                                    bstart = gt + 1
+                                                    if _TR_CELLS_RE.match(rawdata, bstart, end_tr) is not None:
+                                                        blk_links, new_lineno = _scan_safe_block_links(rawdata, bstart, end_tr, lineno)
                                                         if blk_links is not None:
                                                             if blk_links:
                                                                 self.links.extend(blk_links)
                                                             lineno = new_lineno
-                                                            text_append(_block_text(block))
+                                                            text_append(_block_text(rawdata[bstart:end_tr]))
                                                             i = end_tr + 5
                                                             continue
                                         if (tag == "td" or tag == "th" or tag == "li") and not in_script and not in_code and rawdata.startswith('<a href="', gt + 1):
@@ -1361,6 +1484,22 @@ class _PageAndResources(_Page):
                                 elif q2 > q1 and rest[q2 + 1 : q2 + 2] == " ":
                                     a1 = rest[:q1]
                                     part2 = rest[q2 + 2 :]
+                                    if a1 == "class=" and part2 == 'aria-hidden="true"':
+                                        self._style = False
+                                        self._script = False
+                                        if tag == "span" and not in_script and not in_code:
+                                            lt2 = find("<", gt + 1)
+                                            if lt2 >= gt + 1 and rawdata.startswith("</span>", lt2):
+                                                if lt2 > gt + 1:
+                                                    chunk = rawdata[gt + 1 : lt2]
+                                                    text_append(unescape(chunk) if "&" in chunk else chunk)
+                                                    if "\n" in chunk:
+                                                        lineno += chunk.count("\n")
+                                                i = lt2 + 7
+                                                continue
+                                        stack_append((tag, lineno))
+                                        i = gt + 1
+                                        continue
                                     if a1 == "class=" and part2.startswith('id="'):
                                         q4 = part2.find('"', 4)
                                         ok_id = (

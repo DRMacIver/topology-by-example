@@ -448,6 +448,39 @@ pub fn tree_digests(
     .map_err(PyValueError::new_err)
 }
 
+/// Pre-compiled name set for `reader_page_findings`, reusable across forked workers without
+/// re-transferring or rehashing ~100k Lean identifier names per chunk.
+#[pyclass(name = "ReaderNames", module = "topology_by_example._query", frozen)]
+pub struct PyReaderNames {
+    inner: tbe_kernels::readertext::PreparedNames,
+}
+
+#[pymethods]
+impl PyReaderNames {
+    #[new]
+    fn new(py: Python<'_>, names: Vec<String>) -> Self {
+        let inner = py.detach(|| {
+            let set: rustc_hash::FxHashSet<String> = names.into_iter().collect();
+            tbe_kernels::readertext::PreparedNames::new(set)
+        });
+        Self { inner }
+    }
+
+    /// :func:`reader_page_findings` of these files with the names given.
+    #[pyo3(signature = (paths, threads=0))]
+    #[allow(clippy::type_complexity)]
+    fn findings_of_files(
+        &self,
+        py: Python<'_>,
+        paths: Vec<String>,
+        threads: usize,
+    ) -> PyResult<Vec<Option<(bool, Option<String>, Vec<String>)>>> {
+        py.detach(|| tbe_kernels::readertext::findings_of_files_prepared(&paths, &self.inner, threads))
+            .map(|v| v.into_iter().map(|f| f.map(|f| (f.code, f.rule, f.names))).collect())
+            .map_err(PyValueError::new_err)
+    }
+}
+
 /// What each built page (a file) shows of Lean in the visible text of its main content, read in
 /// parallel: ``(has a <code> element, the text around a library namespace or Lean-only symbol or
 /// None, the words that are among names)``, or None for a page without the main element.
