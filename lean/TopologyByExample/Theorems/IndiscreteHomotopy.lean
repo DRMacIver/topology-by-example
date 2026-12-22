@@ -30,6 +30,8 @@ open TopologicalSpace (Opens)
 
 namespace TopologyByExample.FibreInvariants
 
+universe u
+
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 /-- Every point admits a contraction fixing it. -/
@@ -118,7 +120,7 @@ theorem duplicate : Agree (SinglePointBlowUp X) X :=
   of_equiv (SinglePointBlowUp.separationQuotientEquiv X)
 
 /-- Adding an arbitrary set of duplicates preserves all these properties. -/
-theorem blowUp.{u} {X I : Type u} [TopologicalSpace X] : Agree (SinglePointBlowUpBy X I) X :=
+theorem blowUp {X I : Type u} [TopologicalSpace X] : Agree (SinglePointBlowUpBy X I) X :=
   of_equiv (SinglePointBlowUpBy.separationQuotientEquiv X I)
 
 end TopologyByExample.FibreInvariants

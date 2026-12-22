@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Cardinals.FiniteProfileWave2
 public import TopologyByExample.Theorems.ArtinianFiniteUnitBeat
 public import TopologyByExample.Theorems.CutPoints
 
@@ -147,5 +148,20 @@ theorem not_hasCutPoint : ¬ HasCutPoint Space := by
     obtain ⟨y, hy, hyx, hyu⟩ := hu' x x.property
     exact .trans _ (⟨y, hy⟩ : S) _ (.symm _ _ (.rel _ _ hyx)) (.rel _ _ hyu)
   exact fun x y ↦ .trans _ _ _ (chain x) (.symm _ _ (chain y))
+
+open Cardinals.Unfloored
+
+/-- The two maximal points are dense, and the three minimal points
+form a closed antichain. The chains `adg`, `beh`, `cf` cover the space. -/
+theorem finiteProfile : Profile Space 8 8 2 3 3 3 :=
+  (Table.code code 8 rfl).profile_t0
+    ![(6 : Fin 8), 7]
+    ![(0 : Fin 8), 1, 2]
+    ![(0 : Fin 8), 1, 2]
+    ![(0 : Fin 3), 1, 2, 0, 1, 2, 0, 1]
+    (by decide +kernel)
+
+/-- The eight labels are distinct. -/
+theorem size : Cardinal.mk Space = 8 := by simpa using finiteProfile.size
 
 end TopologyByExample.SingleBeat
