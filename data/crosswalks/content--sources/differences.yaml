@@ -2184,6 +2184,9 @@
   - '00001110000110011011001001'
   - '00001111000110011011001001'
   - '00001111100110011011001001'
+  - '00001111100100001111001001'
+  - '00001111110100001111001001'
+  - '00001111111100001111001001'
   - '00001111100100011111001001'
   - '11111111100100001111101001'
   - '11111111110100001111101001'
@@ -2356,11 +2359,14 @@
   - '00001110000110011011011111'
   - '00001111000110011011011111'
   - '00001111100110011011011111'
+  - '00001111100100001111011111'
+  - '00001111110100001111011111'
+  - '00001111111100001111011111'
   - '00001111100100011111011111'
   - '11111111100100001111111111'
   - '11111111111100001111111111'
   note: Our Lean-verified implication theory rules out every combination excluded
-    by the pinned π-Base projection and 687 additional combinations. Four of these
+    by the pinned π-Base projection and 693 additional combinations. Four of these
     violate second countability of locally connected zero-dimensional Lindelöf
     spaces. Other obstructions use regularity without T0 and local path
     connectedness of locally connected compact metrizable spaces.

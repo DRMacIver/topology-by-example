@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [compact, metrizable, contractible, dim-at-most-one]
 conclusion: fixed-point-property
 status: lean
-lean: TopologyByExample.OpenProblems.Resolved.ContractibleCurveFixedPoints.fixedPointProperty_of_contractible_dimAtMostOne
+lean: TopologyByExample.fixedPointProperty_of_contractible_dimAtMostOne
 ---
 ## Statement
 

@@ -21,6 +21,7 @@ clauses:
   - [~arg1.hyperconnected, ~arg1.t0, ~arg1.p-space, ~arg2.t2, ~arg2.connected, ~arg2.separable, ~result.strongly-locally-homogeneous, arg2.subsingleton, arg1.discrete]
   - [~arg1.hyperconnected, ~arg1.t0, ~arg1.p-space, ~arg2.t2, ~arg2.connected, ~arg2.separable, ~result.strongly-locally-homogeneous, arg1.subsingleton, arg2.discrete]
   - [~arg1.hyperconnected, ~arg1.t0, ~arg1.p-space, ~arg2.t2, ~arg2.connected, ~arg2.separable, ~arg1.separable, ~result.countable-dense-homogeneous, arg2.countable-dense-homogeneous]
+exchange: true
 status: lean
 lean: TopologyByExample.HomeoGroups.SplitProduct.pSpace
 lean_proof: "TopologyByExample.HomeoGroups.SplitProduct.pSpace (X := X) (Y := Y)"
@@ -50,6 +51,8 @@ one factor is a singleton. If it is [strongly locally homogeneous](../properties
 each factor is discrete whenever the other has at least two points. If $X$ is separable and $X\times Y$ is
 [countable dense homogeneous](../properties/countable-dense-homogeneous.md), then so is $Y$.
 
+The same holds with the two factors exchanged.
+
 ## Proof
 
 Let $h$ be a homeomorphism of $X\times Y$. A continuous map from a hyperconnected space to a Hausdorff
@@ -78,4 +81,7 @@ All homeomorphisms of the product therefore have the form $f\times g$, and all s
 The assertions now follow as in the
 [direct product argument](product-split-alexandrov.md). Its treatment of the group, orbits, dense sets and the
 two strong homogeneity properties uses only this splitting and that both factors are nonempty and T₀, together with
-separability of $X$ for the assertion on dense sets. $\blacksquare$
+separability of $X$ for the assertion on dense sets.
+
+Exchanging the two factors changes the product only by a homeomorphism, which gives
+the same for the other order. $\blacksquare$
