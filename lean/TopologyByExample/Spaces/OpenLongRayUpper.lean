@@ -16,8 +16,8 @@ On the open long ray these also coincide with the homeomorphisms for the usual
 order topology, so the two spaces share homogeneity and the homeomorphism fixed-point
 property. Only the upper set topology fails to be T₁.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+This file was written by Codex (OpenAI's AI model) and Gemini (Google's AI model) working under
+the direction of David R. MacIver, who reviews it and is responsible for it.
 -/
 
 public section

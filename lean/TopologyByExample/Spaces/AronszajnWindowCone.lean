@@ -24,8 +24,8 @@ closed discrete set. The countable gaps property of the base allows
 disjoint expansions even when a closed discrete set also has points
 below the top.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Gemini (Google's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section

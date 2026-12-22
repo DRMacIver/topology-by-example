@@ -19,8 +19,8 @@ public import TopologyByExample.Theorems.PolishSpacesProperties
 The planar carrier is separable and fails complete metrizability. The complete metric
 amalgam uses the carrier to control intersections and is nonseparable.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Gemini (Google's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
