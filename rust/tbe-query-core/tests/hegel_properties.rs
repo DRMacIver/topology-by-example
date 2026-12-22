@@ -1584,3 +1584,67 @@ fn homeomorphisms_from_closed_dense_embeddings_are_derived() {
     proofs.push(no_proof("exists(x, exists(y, exists(z, dense_embeds(x, y) & dense_embeds(y, z) & compact(x) & t2(y) & t2(z) & connected(x) & ~connected(z))))"));
     verify_batch(&proofs);
 }
+
+/// Every map between a construction and its argument that the engine assumes is proved in Lean.
+#[test]
+fn every_operator_relation_compiles() {
+    let kb = &load_engine().index.kb;
+    let mut proofs = Vec::new();
+    for rel in &kb.operator_relations {
+        let binary = kb
+            .operators
+            .iter()
+            .any(|op| op.id == rel.operator && op.lean.as_deref().is_some_and(|lean| lean.contains("{arg2}")));
+        let space = format!("{}({})", rel.operator, if binary { "x, y" } else { "x" });
+        let arg = ["x", "y"][rel.arg_index];
+        let body = if rel.relation == "embeds" {
+            let quals = rel.embed_quals.label();
+            let quals = if quals.is_empty() { quals } else { quals + ", " };
+            format!("embeds({quals}{arg}, {space})")
+        } else {
+            format!("surjects({}, {space}, {arg})", rel.map_quals.label())
+        };
+        proofs.push(yes_proof(&format!("forall(x, forall(y, {body}))")));
+    }
+    assert!(proofs.len() > 10);
+    verify_batch(&proofs);
+}
+
+/// A map between a product and a factor needs the other factor to be nonempty, which may be given,
+/// or known only through the product or through another property.
+#[test]
+fn product_maps_use_derived_nonemptiness() {
+    let proofs = [
+        "~empty-space-property(product(x, y)) -> embeds(x, product(x, y))",
+        "~empty-space-property(product(x, y)) -> surjects(open, product(x, y), y)",
+        "(~empty-space-property(product(x, y)) & metrizable(y)) -> embeds(closed, x, product(x, y))",
+        "~compact(y) -> weight(x) <= weight(product(x, y))",
+        "(~connected(x) & sequential(product(x, y))) -> sequential(y)",
+        "(~empty-space-property(y) & lindelof(x) & t2(y) & first-countable(x)) -> embeds(x, product(x, y))",
+        "(~empty-space-property(x) & ~empty-space-property(y) & metrizable(product(x, y))) -> embeds(y, product(x, y))",
+        "(~empty-space-property(x) & ~empty-space-property(y) & connected(sum(x, y))) -> regular(x)",
+    ]
+    .map(|body| yes_proof(&format!("forall(x, forall(y, {body}))")));
+    verify_batch(&proofs);
+}
+
+/// The equivalence of a property with a cardinal bound may hold only for T₁ spaces, and T₁ may
+/// itself be derived.
+#[test]
+fn cardinal_conflicts_derive_the_domain_of_an_equivalence() {
+    let proofs = [
+        "metrizable(x) & first-countable(x) & pseudocharacter(x) > aleph_0",
+        "t2(x) & compact(x) & pseudocharacter(x) <= aleph_0 & ~first-countable(x)",
+    ]
+    .map(|body| no_proof(&format!("exists(x, {body})")));
+    verify_batch(&proofs);
+}
+
+/// Several given maps of one pair may have statements that begin alike.
+#[test]
+fn derivations_pick_the_right_one_of_several_given_maps() {
+    verify_batch(&[
+        yes_proof("forall(x, forall(y, (surjects(x, y) & surjects(open monotone, x, y) & t1(y)) -> surjects(open, x, y)))"),
+        yes_proof("forall(x, forall(y, (surjects(x, y) & surjects(open monotone, x, y) & t1(y)) -> density(y) <= density(x)))"),
+    ]);
+}

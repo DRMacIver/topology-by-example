@@ -1695,10 +1695,10 @@ def _discover_operator_relations(
         "arg_index": 0,
         "embed_quals": {"closed": True, "open": False, "dense": False},
         "map_quals": {},
-        "lean_embed_expr": "TopologyByExample.AlexandroffDuplicate.isClosedEmbedding_base",
-        "lean_closed_proof": "TopologyByExample.AlexandroffDuplicate.exists_isClosedEmbedding",
-        "lean_bare_proof": "let ⟨f, hf⟩ := TopologyByExample.AlexandroffDuplicate.exists_isClosedEmbedding; ⟨f, hf.isEmbedding⟩",
-        "lean_module": "TopologyByExample.Spaces.ConcentricCircles",
+        "lean_embed_expr": "TopologyByExample.AlexandroffDuplicate.closedInnerEmbedding",
+        "lean_closed_proof": "⟨_, TopologyByExample.AlexandroffDuplicate.closedInnerEmbedding⟩",
+        "lean_bare_proof": "⟨_, TopologyByExample.AlexandroffDuplicate.closedInnerEmbedding.isEmbedding⟩",
+        "lean_module": "TopologyByExample.Operators.DuplicateTransfers",
         "desc": "closed embedding into its Alexandroff duplicate",
     })
     add({
@@ -1708,8 +1708,8 @@ def _discover_operator_relations(
         "arg_index": 0,
         "embed_quals": {"closed": False, "open": False, "dense": False},
         "map_quals": {"open": False, "closed": False, "quotient": False, "perfect": False},
-        "lean_embed_expr": "TopologyByExample.AlexandroffDuplicate.continuous_proj",
-        "lean_bare_proof": "⟨TopologyByExample.AlexandroffDuplicate.proj, TopologyByExample.AlexandroffDuplicate.continuous_proj, TopologyByExample.AlexandroffDuplicate.surjective_proj⟩",
+        "lean_embed_expr": "TopologyByExample.AlexandroffDuplicate.continuous_fst",
+        "lean_bare_proof": "⟨TopologyByExample.AlexandroffDuplicate.fst, TopologyByExample.AlexandroffDuplicate.continuous_fst, fun y ↦ ⟨TopologyByExample.AlexandroffDuplicate.inner y, rfl⟩⟩",
         "lean_module": "TopologyByExample.Spaces.ConcentricCircles",
         "desc": "continuous projection from its Alexandroff duplicate",
     })
@@ -2103,7 +2103,11 @@ def compile_kb(
             "lean": c.lean,
             "is_class": bool(CLASS_EXPR_RE.match(c.lean or "")),
             "forms": _forms_dict(c.forms),
-            "implied_by": [[prop, val] for prop, val in c.implied_by],
+            "implied_by": [
+                # Being nonempty is itself a property; the engine proves this link directly.
+                *([["empty-space-property", False]] if c.id == "nonempty" else []),
+                *([prop, val] for prop, val in c.implied_by if prop != "empty-space-property"),
+            ],
             "implied_by_proof": c.implied_by_proof,
             "lean_modules": _mods_for((c.lean or "") + " " + (c.implied_by_proof or "")),
         }

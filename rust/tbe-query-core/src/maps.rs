@@ -681,7 +681,7 @@ impl ReplayedMap {
     /// Tactics that prove the goal in a context with the given relations and the properties
     /// `guards`, possibly inside conjunctions.
     pub fn goal_tactics(&self) -> String {
-        let args = " (by first | assumption | tauto)".repeat(self.givens + self.guards.len());
+        let args = " (by first | assumption | tauto | simp only [*])".repeat(self.givens + self.guards.len());
         format!("by\nhave h_map : {} := by {}\nexact h_map{args}", self.statement, self.tactics.join("; "))
     }
 }
