@@ -1799,3 +1799,12 @@ def test_chain_stars_are_not_weakly_lindelof(real_content):
         rows = {name: row for name, row, _ in additional_suppliers(engine, expected)}
     for name, values in expected.items():
         assert {p: rows[name].get(p) for p in values} == values, name
+
+
+@pytest.mark.integration
+def test_forced_triples(monkeypatch):
+    monkeypatch.syspath_prepend(Path(__file__).resolve().parents[1] / "tools")
+    from check_triples import CERTIFICATE, check
+    content = load_content(study_manifests=False)
+    with OperatorEngine(content, extract_theory_cnf(content)) as engine:
+        assert not check(engine, json.loads(CERTIFICATE.read_text()))
