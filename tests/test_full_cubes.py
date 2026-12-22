@@ -7,11 +7,10 @@ import json
 import os
 from pathlib import Path
 from random import Random
-import traceback
 
 import pytest
 
-from forked import exit_child
+from forked import run_pool
 from topology_by_example.cube_growth import Sums, Witnesses
 from topology_by_example.cube_recipes import (
     COMPACT_OPEN, _conditional_result, _face_counts, _upward_count, additional_suppliers,
@@ -48,38 +47,6 @@ def _real_engine(real_content):
             _SHARED_REAL_ENGINE[1].close()
         _SHARED_REAL_ENGINE = (real_content, OperatorEngine(real_content, extract_theory_cnf(real_content)))
     return nullcontext(_SHARED_REAL_ENGINE[1])
-
-
-def _run_forked_cube_checks(groups: list[list[tuple[str, object]]]) -> dict[str, str]:
-    children: list[tuple[int, int]] = []
-    for group in groups:
-        if not group:
-            continue
-        r_fd, w_fd = os.pipe()
-        pid = os.fork()
-        if pid == 0:
-            os.close(r_fd)
-            res: dict[str, str] = {}
-            for name, fn in group:
-                try:
-                    fn()
-                    res[name] = ""
-                except BaseException:
-                    res[name] = traceback.format_exc()
-            exit_child(w_fd, json.dumps(res).encode("utf-8"))
-        os.close(w_fd)
-        children.append((pid, r_fd))
-    out: dict[str, str] = {}
-    for pid, r_fd in children:
-        parts = []
-        while data := os.read(r_fd, 65536):
-            parts.append(data)
-        os.close(r_fd)
-        _, status = os.waitpid(pid, 0)
-        if status != 0 or not parts:
-            raise AssertionError(f"forked cube worker exited with status {status}")
-        out.update(json.loads(b"".join(parts).decode("utf-8")))
-    return out
 
 
 def _assert_cube_check(results: dict[str, str] | None, name: str, fn) -> None:
@@ -119,42 +86,39 @@ def _parallel_heavy_cubes(request, real_content) -> dict[str, str] | None:
                   for size, name, total in ASPHERICAL_FACES]
     orbit = [(f"orbit_{size}", partial(_check_orbit_faces, real_content, size, name, total))
              for size, name, total in ORBIT_FACES]
-    groups: list[list[tuple[str, object]]] = [
-        [("marked_euler_split", lambda: _check_marked_euler_split(real_content))],
-        [
-            ("marked_euler_matrix", lambda: _check_marked_euler_matrix(real_content)),
-            *aspherical[:-1],
-            *orbit[:-1],
-        ],
-        [
-            *aspherical[-1:],
-            ("search_and_bound", _check_search_and_bound),
-        ],
-        [
-            ("doubled_star", lambda: _check_doubled_star_refinements(real_content)),
-            *orbit[-1:],
-            ("growth_marker", _check_growth_marker),
-        ],
+    extra = [(name, partial(_EXTRA_CUBE_ORIGINALS[name], real_content))
+             for name in EXTRA_CUBES if name in selected]
+    # Each worker takes the next check when it has done one, the longest first.
+    tasks: list[tuple[str, object]] = [
+        ("marked_euler_split", partial(_check_marked_euler_split, real_content)),
+        ("doubled_star", partial(_check_doubled_star_refinements, real_content)),
+        *aspherical[-1:],
+        *extra[:1],
+        *orbit[-1:],
+        *extra[1:3],
+        ("search_and_bound", _check_search_and_bound),
+        ("growth_marker", _check_growth_marker),
+        *aspherical[:-1],
+        *orbit[:-1],
+        ("marked_euler_matrix", partial(_check_marked_euler_matrix, real_content)),
+        *extra[3:],
     ]
-    for name, bucket in EXTRA_CUBES.items():
-        if name in selected:
-            fn = _EXTRA_CUBE_ORIGINALS[name]
-            groups[bucket].append((name, lambda f=fn: f(real_content)))
-    return _run_forked_cube_checks(groups)
+    results = run_pool([check for _, check in tasks], n_workers)
+    return {name: error for (name, _), (error, _) in zip(tasks, results, strict=True)}
 
 
-#: further tests of the real content alone that the workers run: the group each is added to
-EXTRA_CUBES = {
-    "test_sequential_retraction_excludes_five_additions": 2,
-    "test_catalogue_cube_replays": 3,
-    "test_group_markers_cover_every_combination": 3,
-    "test_eighteen_direct_group_triples": 3,
-    "test_private_leaves_and_weak_local_compactness": 2,
-    "test_finite_euler_correction_with_torsion_homeomorphisms": 2,
-    "test_private_extension_faces": 3,
-    "test_chain_stars_are_not_weakly_lindelof": 2,
-    "test_descending_and_fortissimo_intervals": 3,
-}
+#: further tests of the real content alone that the workers run, the longest first
+EXTRA_CUBES = (
+    "test_sequential_retraction_excludes_five_additions",
+    "test_catalogue_cube_replays",
+    "test_group_markers_cover_every_combination",
+    "test_eighteen_direct_group_triples",
+    "test_private_leaves_and_weak_local_compactness",
+    "test_finite_euler_correction_with_torsion_homeomorphisms",
+    "test_private_extension_faces",
+    "test_chain_stars_are_not_weakly_lindelof",
+    "test_descending_and_fortissimo_intervals",
+)
 _EXTRA_CUBE_ORIGINALS: dict[str, object] = {}
 
 

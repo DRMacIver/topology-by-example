@@ -170,38 +170,28 @@ def parse_page(path: Path, parser: type[_Page] | None = None) -> _Page:
 
 def _parse(text: str, parser: type[_Page] | None = None) -> _Page:
     p = (parser or _Page)()
-    if "<!--" not in text and "<style" not in text and "<STYLE" not in text and "<SCRIPT" not in text:
-        if "<script" not in text or _scripts_free_of_lt(text):
-            if '<pre class="lean' in text and parser is _PageAndResources:
-                # Lean pages: `goahead` validates `<pre class="lean..."><code>...</code></pre>`
-                # blocks in-place with `_CODE_FULL_RE` (zero full-page string copies).
-                pass
-            elif '<pre class="lean">' in text:
-                if '<span class="l' in text:
-                    text = _TRIVIAL_LEAN_SPAN.sub(r"\1", text)
-                if "<code>" in text:
-                    text = _TRIVIAL_CODE.sub("", text)
-                if '<span class="' in text:
-                    text = _TRIVIAL_SPAN_CLASS.sub(r"\1", text)
-                text = _TRIVIAL_TAG.sub(r"\2", text)
-            elif parser is _PageAndResources and '<ul><li><a href="' in text and '<td' not in text and '<span class="val ' not in text and '<span class="has">' not in text:
-                # Theorem pages dominated by single-line `<ul><li><a ...></a></li>...</ul>` lists:
-                # `goahead` handles those lists in-place; skip expensive multi-pass `_TRIVIAL_TAG`.
-                if "<code>" in text:
-                    text = _TRIVIAL_CODE.sub("", text)
-                if '<span class="' in text:
-                    text = _TRIVIAL_SPAN_CLASS.sub(r"\1", text)
-            else:
-                if "<code>" in text:
-                    text = _TRIVIAL_CODE.sub("", text)
-                if '<span class="' in text:
-                    text = _TRIVIAL_SPAN_CLASS.sub(r"\1", text)
-                text = _TRIVIAL_TAG.sub(r"\2", text)
-                if '<span class="val ' in text or '<span class="has">' in text or '<span class="lacks">' in text or "<td>" in text or "<tr>" in text or "<div>" in text:
-                    text = _TRIVIAL_SPAN_CLASS.sub(r"\1", text)
+    if parser is not _PageAndResources:
+        if "<!--" not in text and "<style" not in text and "<STYLE" not in text and "<SCRIPT" not in text:
+            if "<script" not in text or _scripts_free_of_lt(text):
+                if '<pre class="lean">' in text:
+                    if '<span class="l' in text:
+                        text = _TRIVIAL_LEAN_SPAN.sub(r"\1", text)
+                    if "<code>" in text:
+                        text = _TRIVIAL_CODE.sub("", text)
+                    if '<span class="' in text:
+                        text = _TRIVIAL_SPAN_CLASS.sub(r"\1", text)
                     text = _TRIVIAL_TAG.sub(r"\2", text)
-    elif '<span class="l' in text and not ('<pre class="lean' in text and parser is _PageAndResources):
-        text = _TRIVIAL_LEAN_SPAN.sub(r"\1", text)
+                else:
+                    if "<code>" in text:
+                        text = _TRIVIAL_CODE.sub("", text)
+                    if '<span class="' in text:
+                        text = _TRIVIAL_SPAN_CLASS.sub(r"\1", text)
+                    text = _TRIVIAL_TAG.sub(r"\2", text)
+                    if '<span class="val ' in text or '<span class="has">' in text or '<span class="lacks">' in text or "<td>" in text or "<tr>" in text or "<div>" in text:
+                        text = _TRIVIAL_SPAN_CLASS.sub(r"\1", text)
+                        text = _TRIVIAL_TAG.sub(r"\2", text)
+        elif '<span class="l' in text:
+            text = _TRIVIAL_LEAN_SPAN.sub(r"\1", text)
     p.feed(text)
     p.close()
     for tag, line in p.stack:
