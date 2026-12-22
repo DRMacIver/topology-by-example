@@ -47,6 +47,8 @@ realised:
 - {cell: '2B', row: plain, souslin: true, by: [Mathias], lean: realised_mathias}
 - {cell: '2B', row: power, souslin: false, by: [Mathias reals alternating with the tree poset], lean: realised_mathias_noTree_power}
 - {cell: '2B', row: plain, souslin: false, by: ['the same, collapsed'], lean: realised_mathias_noTree}
+- {cell: '2B', row: qset, souslin: true, by: [tree posets for Q-sets along a tower], lean: realised_qSet_borel}
+- {cell: '2B', row: qset, souslin: false, by: ['tree posets for Q-sets along a tower, and Souslin trees'], lean: realised_qSet_borel_noSouslin}
 - {cell: '3', row: power, souslin: true, by: [Fischer-Steprans], lean: realised_canjar_power}
 - {cell: '3', row: plain, souslin: true, by: [Fischer-Steprans and a Souslin tree], lean: realised_canjar}
 - {cell: '3', row: qset, souslin: true, by: [Q-set posets and Canjar ultrafilters], lean: realised_qset_largeSplitting_tree}
@@ -87,6 +89,8 @@ realised:
 - {cell: '9', row: plain, souslin: true, by: [9b], lean: realised_random_cohen}
 - {cell: '9', row: power, souslin: false, by: [random over a restricted Martin's axiom], lean: realised_random_keeping_power}
 - {cell: '9', row: plain, souslin: false, by: [random over a restricted Martin's axiom], lean: realised_random_keeping}
+- {cell: '9', row: qset, souslin: true, by: [tree posets for Q-sets], lean: realised_qSet_splitting}
+- {cell: '9', row: qset, souslin: false, by: [tree posets for Q-sets and Souslin trees], lean: realised_qSet_splitting_noSouslin}
 - {cell: '10', row: power, souslin: true, by: [13a], lean: realised_miller_power}
 - {cell: '10', row: plain, souslin: true, by: ['13'], lean: realised_miller}
 - {cell: '11', row: power, souslin: true, by: ['one poset for all partitions, wide trees and a Souslin tree'], lean: realised_noPartition_uniformity_power}

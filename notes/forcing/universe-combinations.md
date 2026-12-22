@@ -6,7 +6,7 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 75 of the 101 occur, and Lean proves this for all of them.**
+**At least 79 of the 101 occur, and Lean proves this for all of them.**
 What is left mostly involves Souslin's hypothesis
 without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
 
@@ -49,7 +49,7 @@ An entry names a model. A dash marks an assignment not settled here.
 |---|:-:|:-:|:-:|:-:|:-:|---|---|---|---|---|---|---|
 | 1 | > | > | > | > | > | | 7b | Mathias, Cohen/$R$ | tree | coherent tree | avoiding, Laver–Prikry | the same, trees |
 | 2 | > | > | > | 1 | > | not Borel | – | – | – | – | – | – |
-| 2B | > | > | > | 1 | > | Borel | Mathias | Mathias/$R$ | Mathias | Mathias/$R$ | – | – |
+| 2B | > | > | > | 1 | > | Borel | Mathias | Mathias/$R$ | Mathias | Mathias/$R$ | creature, tower | the same, trees |
 | 3 | > | 1 | > | > | > | | FS | big, Cohen/$R$ | FS, tree | big, Cohen/$R$ | $Q$/Canjar | $Q$/Canjar, trees |
 | 4 | > | 1 | > | 1 | > | | big | big/$R$ | big | big/$R$ | – | – |
 | 5 | 1 | > | > | > | > | | Hechler | Hechler/$R$ | Hechler | Hechler, coherent tree | avoiding | avoiding, trees |
@@ -57,7 +57,7 @@ An entry names a model. A dash marks an assignment not settled here.
 | 6B | 1 | > | > | 1 | > | Borel | 11a | Laver/$R$ | 11 | Laver/$R$ | – | – |
 | 7 | 1 | 1 | > | > | > | | A1 | narrow/$R$ | A | narrow, trees | narrow/$Q$ | narrow/$Q$, trees |
 | 8 | 1 | 1 | > | > | 1 | | 5b | Cohen/$R$ | 2, 3 | Cohen, trees | Cohen/$Q$ | Cohen/$Q$, trees |
-| 9 | 1 | 1 | > | 1 | > | | 9c | r/rMA | 9b | r/rMA | – | – |
+| 9 | 1 | 1 | > | 1 | > | | 9c | r/rMA | 9b | r/rMA | creature, Miller | the same, trees |
 | 10 | 1 | 1 | > | 1 | 1 | | 13a | Miller/$R$ | 13 | Miller/$R$ | – | – |
 | 11 | 1 | 1 | 1 | 1 | > | no partition | all partitions, wide trees | the same/$R$ | wide trees | all partitions, wide trees/$R$ | coding, wide trees | the same, trees |
 | 11P | 1 | 1 | 1 | 1 | > | partition | 9a | – | 9 | – | – | – |
@@ -66,7 +66,7 @@ An entry names a model. A dash marks an assignment not settled here.
 
 Here r/MA means many random reals over a model of Martin's axiom, r/rMA the same over a model of the
 restricted axiom described below, FS is the Fischer–Steprāns model, and
-*big* is the poset with big families, and *tree* and *short* refer to the constructions below.
+*big* is the poset with big families, *creature* is the poset of trees with large norms, and *tree* and *short* refer to the constructions below.
 
 ## Changing one thing at a time
 
@@ -507,6 +507,28 @@ keeps its property, as every new function is dominated by an old one. This gives
 Souslin trees can also be used as posets at some of the stages, one at a time. They add no reals, and each is destroyed by its own generic branch. This gives
 **cells 11 and 12, $Q$ S**, [proved in Lean](../../lean/TopologyByExample/Forcing/BoundedQSet/SouslinFree.lean).
 
+### Trees with large norms
+
+For a $Q$-set with $\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak d$ the coding must add no Cohen real. In a model $M$ of GCH choose a fast sequence $k_j$ and finite
+families $\Omega_j$ of subsets of $2^{k_j}$, in which every pattern of values on a few points is realised by many members. Choose distinct $x_\xi\in2^\omega$ for
+$\xi<\omega_1$ such that for each small slalom $S$ of $M$, all but countably many $x_\xi$ satisfy $x_\xi\restriction k_j\notin S(j)$ for almost all $j$.
+
+For $Y\subseteq\omega_1$, a condition of the poset $Q_Y$ is a finitely branching tree of sequences $(D_0,\dots,D_{j-1})$ with $D_i\in\Omega_i$. The successors of a node must
+realise all patterns on more and more points, outside a small set of points whose values are already determined. For each $\xi$, at almost all levels, if the value at
+$x_\xi\restriction k_j$ is determined, it must be 1 if $\xi\in Y$ and 0 otherwise. The generic sequence satisfies $x_\xi\restriction k_j\in D_j$ for almost all $j$
+if $\xi\in Y$, and for only finitely many $j$ otherwise. So after countably supported iteration $\{x_\xi:\xi<\omega_1\}$ is a $Q$-set.
+
+A colouring of the successors with few colours has a colour which still realises all patterns after a few more values have been determined. It follows that $Q_Y$ is proper and
+bounding, preserves Souslin trees, and that each new function below a suitable bound lies in a small slalom of $M$. Countable supports preserve the last property. It gives $\operatorname{cov}(\mathcal M)=\aleph_1$
+and keeps the choice of the $x_\xi$ good, so the next $Q_Y$ can be used.
+
+* The poset $Q_Y$ also makes the old reals meagre. Alternating it with Miller forcing, which makes $\mathfrak d$ large and keeps the same localization property, gives **cell 9 with a $Q$-set**, [proved in Lean](../../lean/TopologyByExample/Forcing/CreatureModel/Final.lean).
+* For cell 2B, dominating reals are needed. Alternate with Mathias forcing below a tower $T_\alpha$, $\alpha<\omega_2$, of generic sets, and let the trees branch only at the levels in the current
+  $T_\alpha$. The bounds at later stages are then given by the elements of $T_\alpha$, and the argument for Borel's conjecture in the Mathias model still works. This gives
+  **cell 2B with a $Q$-set**, [proved in Lean](../../lean/TopologyByExample/Forcing/CreatureTower/Final.lean).
+
+In both cases a Souslin tree of $M$ survives. If Souslin trees are also used as iterands, none is left at the end.
+
 ### Big families of finite sets
 
 For cell 4 we want $\mathfrak s>\aleph_1$ and $\mathfrak b=\operatorname{cov}(\mathcal M)=\aleph_1$. Call a family $Z$ of nonempty finite subsets of $\omega$ *big* if for
@@ -595,15 +617,15 @@ old reals become meagre and $\mathfrak d$ is still $\aleph_1$. This gives **cell
 
 ## What remains
 
-Of the 26 assignments not identified, 15 have Souslin's hypothesis and 11 a Souslin tree. By row, 4 are power,
-4 plain and 18 $Q$. Cell 2 is the only one with no model at all.
+Of the 22 assignments not identified, 13 have Souslin's hypothesis and 9 a Souslin tree. By row, 4 are power,
+4 plain and 14 $Q$. Cell 2 is the only one with no model at all.
 
 I found no new implication, so 101 may still be too large. The open places fall into groups.
 
 1. **Souslin's hypothesis by countable supports** (cells 11P and 12P). The poset $R$ should be alternated with a poset which adds reals.
    What is needed is a theorem that a partition of the ground model survives.
 2. **$Q$-sets with $\mathfrak d=\aleph_1$ and a partition** (cells 11P and 12P). The partition must survive the posets of Judah and Shelah.
-3. **$Q$-sets with $\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak d$** (cells 2, 2B, 4, 6, 6B, 9 and 10).
+3. **$Q$-sets with $\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak d$** (cells 2, 4, 6, 6B and 10).
 4. **Can Borel's conjecture fail with $\operatorname{cov}(\mathcal M)=\aleph_1$ and large $\mathfrak b$ and $\mathfrak s$?** This is cell 2. Random reals over a
    model of Martin's axiom make $\mathfrak s=\aleph_1$, iterations with finite supports add Cohen reals, and the Mathias model satisfies Borel's conjecture.
 

@@ -241,6 +241,7 @@ public import TopologyByExample.Forcing.Constructible.Axioms
 public import TopologyByExample.Forcing.Constructible.Condensation
 public import TopologyByExample.Forcing.Constructible.DiamondStat
 public import TopologyByExample.Forcing.CreatureModel.Covering
+public import TopologyByExample.Forcing.CreatureModel.Final
 public import TopologyByExample.Forcing.CreatureModel.Instance
 public import TopologyByExample.Forcing.CreatureModel.Interface
 public import TopologyByExample.Forcing.CreatureModel.Iteration
@@ -269,6 +270,7 @@ public import TopologyByExample.Forcing.CreatureQSet.Poset
 public import TopologyByExample.Forcing.CreatureQSet.Primitive
 public import TopologyByExample.Forcing.CreatureQSet.Proper
 public import TopologyByExample.Forcing.CreatureQSet.Slaloms
+public import TopologyByExample.Forcing.CreatureQSet.Souslin
 public import TopologyByExample.Forcing.CreatureQSet.Step
 public import TopologyByExample.Forcing.CreatureQSet.Thin
 public import TopologyByExample.Forcing.CreatureQSet.Trees
@@ -282,6 +284,7 @@ public import TopologyByExample.Forcing.CreatureTower.Covering
 public import TopologyByExample.Forcing.CreatureTower.Decide
 public import TopologyByExample.Forcing.CreatureTower.Decode
 public import TopologyByExample.Forcing.CreatureTower.Described
+public import TopologyByExample.Forcing.CreatureTower.Facts
 public import TopologyByExample.Forcing.CreatureTower.Final
 public import TopologyByExample.Forcing.CreatureTower.Formula
 public import TopologyByExample.Forcing.CreatureTower.Laver
