@@ -14,22 +14,26 @@ PAGES = {
 
 
 def no_clopen(r, witness):
+    return r["connected"] or connected_factor(witness)
+
+
+def connected_factor(witness):
     """Infinite preconnected space or product with a preconnected second factor.
 
     Require a complete top-level second argument of the form emitted by
-    products.products for an infinite ordinal or ends.end_products for
-    an infinite space with a generic point. A finite ordinal has '-' as
-    both its level count and tail and does not qualify.
+    products.products for an infinite ordinal, ends.end_products for
+    an infinite space with a generic point, or paired.paired for an
+    ultraconnected interval space with or without rotating levels.
+    A finite ordinal has '-' as both its level count and tail.
     """
-    if r["connected"]:
-        return True
     if not witness.startswith("product(") or not witness.endswith(")"):
         return False
     body = witness[len("product("):-1]
     depth = 0
     for i, ch in enumerate(body):
         if ch == "," and not depth:
-            if re.fullmatch(r"end\([^()]+\)", body[i + 1:]):
+            if re.fullmatch(r"(?:end|pair)\([^()]+\)|levels\(pair\([^()]+\),[01],[01]\)",
+                            body[i + 1:]):
                 return True
             return bool(re.fullmatch(
                 r"chain\(ordinal,[^,]+,k,(?:initial|1|omega|omega1|times_omega),-\)", body[i + 1:]))
@@ -40,7 +44,8 @@ def no_clopen(r, witness):
 def applications(c, th, decisions, case):
     props = ("homeomorphism-fixed-point-property", "van-douwen-d-space",
              "has-closed-point", "connected")
-    for key, r, w, total, k in bases(c, th, decisions, case, extra_properties=props):
+    for key, r, w, total, k in bases(c, th, decisions, case, extra_properties=props,
+                                      evidence=connected_factor):
         for a, b, d in product((1, 2, 3), (False, True), (False, True)):
             if b and not r["has-closed-point"]:
                 continue

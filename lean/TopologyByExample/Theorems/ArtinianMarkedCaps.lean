@@ -9,6 +9,7 @@ public import TopologyByExample.Theorems.ArtinianMarkedCapLength
 public import TopologyByExample.Theorems.ArtinianMarkedCutControl
 public import TopologyByExample.Theorems.ArtinianAttachmentAgreement
 import TopologyByExample.Theorems.ArtinianMarkedLayers
+import TopologyByExample.Theorems.ArtinianMinNormal
 import TopologyByExample.Theorems.LeafBundle025
 
 /-!
@@ -82,6 +83,7 @@ theorem all_closed_cuts [T0Space X] [ArtinianSpace X] [Infinite X]
     ∃ (E : Type u) (_ : TopologicalSpace E), Agreement E X ∧ HasClosedPoint E ∧
       HasCutPoint E ∧ ¬ExtremallyDisconnected E ∧
       (NormalSpace E ↔ NormalSpace X) ∧ (PseudonormalSpace E ↔ PseudonormalSpace X) ∧
+      (CompletelyNormalSpace E ↔ CompletelyNormalSpace X) ∧
       (CollectionwiseHausdorffSpace E ↔ CollectionwiseHausdorffSpace X) ∧
       (DimAtMostOneSpace E ↔ DimAtMostOneSpace X) ∧
       (Controlled (Set.univ : Set X) → Controlled (Set.univ : Set E)) ∧
@@ -107,7 +109,7 @@ theorem all_closed_cuts [T0Space X] [ArtinianSpace X] [Infinite X]
   have : PreconnectedSpace E := preconnected
   have hcl : IsClosed ({old x} : Set E) := old_isClosed.mpr hx
   refine ⟨E, inferInstance, agreement hi h₁ h₂, ⟨old x, hcl⟩, ⟨old x, hp _ hcl⟩, ?_,
-    normal_iff rfl, pseudonormal_iff rfl, collectionwise_iff rfl,
+    normal_iff rfl, pseudonormal_iff rfl, completelyNormal_iff rfl, collectionwise_iff rfl,
     ⟨fun h ↦ ⟨(dimension_iff rfl).mp h.out⟩, fun h ↦ ⟨(dimension_iff rfl).mpr h.out⟩⟩,
     controlled_attachment hi h₁ h₂, hp, fun Y _ h ↦ cut_of_closed h.some hp⟩
   intro h

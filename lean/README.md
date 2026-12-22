@@ -187,6 +187,9 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   of the intervals of an ordinal with a free action of the two-element group.
   `ArtinianMinChains`, `ArtinianMinActions` and `ArtinianMinIntervals`
   lengthen the initial chains of these examples while retaining the action.
+  `ArtinianMinCuts`, `ArtinianMinNormal` and `ArtinianMinSuppression` use this
+  operation to remove isolated cuts and compare complete normality.
+  `ArtinianNormalEnds` puts a finite space below an infinite well-order.
   `ArtinianMinProducts` separates product factors by an obstruction
   to retractions.
   `ArtinianMinSums`, `ArtinianMinLevels` and `ArtinianMinRotations`
@@ -195,11 +198,16 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianMinChoices` attach chains to several minima of a vertical line.
   `ArtinianForkArms`, `ArtinianForkCuts`, `ArtinianForkTests` and
   `ArtinianForkProducts` introduce pairs of inseparable closed points
-  without losing the dimension bound.
+  without losing the dimension bound. `ArtinianForkDisconnected` treats
+  disconnected finite factors and tests the dimension in the presence
+  of a generic point.
   `ArtinianSumActions` distinguishes summands by their closed points.
   `ArtinianSumCore` and `ArtinianSumDimension` vary a contractible summand
   and the dimension of a rigid space. `ArtinianDoubles` computes properties
-  of the sum of two copies.
+  of the sum of two copies. `ArtinianSumLines`, `ArtinianMixedEuler` and
+  `ArtinianMarkedSums` distinguish summands and control Euler cancellation.
+  `ArtinianInvariantPiece` and `ArtinianInvariantFixed` give fixed points
+  using an invariant component of an infinite abelian action.
   `ArtinianFiniteSymmetry` treats transpositions in finite forests and stars.
   `ArtinianMovingClosed` produces a closed discrete kernel from two
   closed points in a common orbit.
@@ -207,6 +215,9 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   restrict cut points and the symmetries of door and almost discrete spaces.
   `ArtinianFiniteUnitMovingCut` shows when commutativity forces a fixed
   point in the absence of isolated or closed points.
+  `ArtinianFiniteUnitSuspension` computes fundamental groups for two poles
+  above a finite space. `Slices/FiniteT0/ArtinianFiniteUnitPoleCore`
+  characterises contractibility of the extension via the finite core.
   `ArtinianFiniteUnitBounded`, `ArtinianFiniteUnitExceptional`,
   `ArtinianFiniteUnitForest`, `ArtinianFiniteUnitForestKernel` and
   `ArtinianFiniteUnitPartition` use stabilizers and closed points to restrict
@@ -258,6 +269,9 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   such actions to infinite quotients. `ArtinianMarkedMotionComponents`,
   `ArtinianMarkedSupport` and `ArtinianMarkedSupportDouble` control the
   fixed points in products and ordinal sums.
+  `ArtinianMarkedMotionBranch`, `ArtinianMarkedMotionBranches`,
+  `ArtinianMarkedMotionTerminal`, `ArtinianMarkedMotionFork` and
+  `ArtinianMarkedMotionArms` extend the markings to branches and terminal arms.
   `ArtinianOrdinalFibres`, `ArtinianOrdinalFibresPoints` and `ArtinianOrdinalFibresSize`
   describe the hereditarily connected case by ordinals with indiscrete fibres.
   `ArtinianOrdinalFibresActions` and `ArtinianOrdinalFibresGroups` compute the

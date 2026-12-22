@@ -269,6 +269,15 @@ fixed by the chosen exchange. The infinite-order alternative uses
 on the countable levels of an end. For doubletons also check the
 [endpoint condition](../../content/theorems/product-unmarked-endpoints.md).
 
+The [extensions of the marking](marked_branches.py) require a marked
+closed point in the finite factor and no closed point in the infinite
+factor. In `sprout(M,Y,p,K)` attach
+[unbounded branches](../../content/theorems/product-moving-unbounded-branches.md)
+with pseudonormality prescribed by $p$. In `tips(M,Y,h,m,K)` use
+[finite arms](../../content/theorems/product-moving-terminal-arms.md)
+with collectionwise Hausdorffness prescribed by $h$ and a cut for
+$m=0$. Give every unmarked point a fibre of size $K$.
+
 Over an infinite quotient without a cut point,
 [`middle(X,K,a,b,d)`](../../content/theorems/infinite-marked-indiscrete-fibres.md)
 uses singleton, doubleton or ordinary fibres according as each of
@@ -327,6 +336,11 @@ For closed points use a [focal point](../../content/theorems/commuting-focal-fib
 or a collectionwise Hausdorff second factor which is
 [ultraconnected](../../content/theorems/commuting-closed-product-ultra.md)
 or has a [long enough initial chain](../../content/theorems/commuting-closed-product-initial.md).
+Alternatively, [control of the entire space](../../content/theorems/artinian-parallel-chains-control.md)
+passes to [products with invariant vertical lines](../../content/theorems/product-vertical-lines-control.md).
+It also holds on the terminal arms, unbounded arms and two-stage
+attachments described below. When choosing representatives, retain
+the information about the construction on which the control proof depends.
 
 ## Products with longer initial chains
 
@@ -483,6 +497,19 @@ to make a pair of closed points with a common generalisation. This
 works for a single initial chain as well as several. There is a cut
 point exactly when $m=0$.
 
+For a [disconnected product](../../content/theorems/artinian-disconnected-two-stage-chains.md)
+there are no cuts in either case. A generic second factor with no closed
+point also works here. When it fails ultraconnectedness the extension
+has dimension greater than one.
+
+The [other changes to initial chains](normal.py) are `prefix(F,Y)`,
+placing a [finite order below an infinite well-order](../../content/theorems/artinian-infinite-chain-above-finite-space.md),
+and `suppress(W)`, adding one predecessor at each minimum of a
+connected space with no closed point to
+[remove isolated cuts](../../content/theorems/artinian-removing-isolated-cuts.md).
+For `cap(W)` the [closed-point construction](../../content/theorems/artinian-chains-below-all-closed-points.md)
+also preserves complete normality.
+
 ## Disconnected spaces
 
 The [sum calculation](sums.py) starts from a finite disconnected
@@ -512,6 +539,40 @@ sum](../../content/theorems/sum-invariant-action-tests.md). Finally
 `copies(V)` takes the sum of two copies of the result, using the
 [exchange](../../content/theorems/sum-double-action-tests.md)
 to remove the homeomorphism fixed-point property.
+
+For [mixed doubles](mixed.py) put $V(Y)=(S'\times Y)\sqcup 1$ using
+the same $S'$ in both copies. In `mixed(S',Y,Z)` take $V(Y)\sqcup V(Z)$
+with $Y$ a paired interval model and $Z$ its version with rotating levels
+and infinite abelian group. Use only models with all nonempty closed
+sets uncountable. Both are contractible, so
+[vanishing of the Euler characteristic](../../content/theorems/sum-euler-replacing-contractible-factor.md)
+agrees with $V(Y)$. To compute the action, group the two closed points
+together. Their exchange has no fixed point on this pair. In the other
+summand, $S'\times Y$ has finite group and the connected vertical lines
+in $S'\times Z$ have infinite group. Thus the products
+[cannot mix](../../content/theorems/sum-invariant-connected-lines.md).
+Both admit a fixed-point-free homeomorphism, and the group of the
+whole space is abelian, infinite and torsion exactly when that of $Z$ is torsion.
+
+In the opposite direction, an infinite abelian homeomorphism group of an
+Artinian space has an [invariant component](../../content/theorems/artinian-abelian-invariant-component.md).
+In the T₀ case this yields fixed points for homeomorphisms under
+[extremal disconnectedness](../../content/theorems/artinian-abelian-extremally-disconnected-fixed.md)
+or under [countable compactness and coherence with asphericity and finite fundamental groups](../../content/theorems/artinian-abelian-aspherical-invariant-fixed.md).
+
+The [finite summand search](marked_sums.py) also uses spaces with
+indistinguishable points. Take an infinite Artinian $X$ and a nonempty
+finite $Y$. Require either connectedness of $X$, or absence of closed
+points in $X$ and the D-space property in $Y$. This
+[distinguishes the summands](../../content/theorems/sum-distinguished-summands.md).
+For each ordinary coordinate the script checks a Boolean sum law by SAT.
+The group coordinates use the invariant summand calculation. If at least
+one Euler characteristic vanishes, the other summand decides vanishing
+on the sum. If neither vanishes and the remaining signs do not already
+rule out cancellation, `once-or-twice(X,Y)` uses
+[one or two copies](../../content/theorems/sum-avoid-euler-cancellation.md)
+of $Y$ to avoid it. We use this choice only after checking that both
+sums have the same other signs, including the group action.
 
 ## Constructions and hypotheses
 
