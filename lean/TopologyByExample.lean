@@ -46,6 +46,7 @@ public import TopologyByExample.Cardinals.FaceDisc
 public import TopologyByExample.Cardinals.Finite
 public import TopologyByExample.Cardinals.FiniteProfile
 public import TopologyByExample.Cardinals.FiniteProfileBounds
+public import TopologyByExample.Cardinals.FiniteDoorProfiles
 public import TopologyByExample.Cardinals.FiniteProfileCopies
 public import TopologyByExample.Cardinals.FiniteProfileTables
 public import TopologyByExample.Cardinals.FiniteProfileWave2
@@ -731,6 +732,11 @@ public import TopologyByExample.Spaces.RigidPoset
 public import TopologyByExample.Theorems.ClosedExtensionStabilizers
 public import TopologyByExample.Theorems.PairedPlaneCompact
 public import TopologyByExample.Spaces.OrdinalChainStar
+public import TopologyByExample.Spaces.CountableMetrizableWitnesses
+public import TopologyByExample.Spaces.MetricStar
+public import TopologyByExample.Spaces.MetricStarCardinals
+public import TopologyByExample.Spaces.SierpinskiLimits
+public import TopologyByExample.Spaces.DoorWitnesses
 public import TopologyByExample.Spaces.ParticularFour
 public import TopologyByExample.Spaces.CocompactOrdinal
 public import TopologyByExample.Spaces.CornerCube
@@ -1377,8 +1383,10 @@ public import TopologyByExample.Spaces.PeanoRecognitionCuts
 public import TopologyByExample.Spaces.PeanoRecognitionEulerMenger
 public import TopologyByExample.Theorems.AlephOneWeight
 public import TopologyByExample.Theorems.CofiniteProfiles
+public import TopologyByExample.Theorems.CompactOpenShifts
 public import TopologyByExample.Theorems.ContactWeight
 public import TopologyByExample.Theorems.CoreCompactWeight
+public import TopologyByExample.Theorems.CountableMetrizableOrbits
 public import TopologyByExample.Theorems.CutStabilizers
 public import TopologyByExample.Theorems.MovingCutReal
 public import TopologyByExample.Theorems.DisconnectedStabilizers
@@ -1388,6 +1396,7 @@ public import TopologyByExample.Theorems.AlephOneCoherence
 public import TopologyByExample.Theorems.CoherentArcSplice
 public import TopologyByExample.Theorems.CompactRemainders
 public import TopologyByExample.Theorems.PaintedLeaves
+public import TopologyByExample.Theorems.DoorSymmetry
 public import TopologyByExample.Theorems.PseudoradialKC
 public import TopologyByExample.Theorems.CompactlyGeneratedAlephOne
 public import TopologyByExample.Theorems.SemiHausdorffOrbits
@@ -2405,6 +2414,7 @@ public import TopologyByExample.Spaces.WithGenericPoint
 public import TopologyByExample.Theorems.AbelianExceptionalPoints
 public import TopologyByExample.Theorems.AlexandrovBiconnectedCoherent
 public import TopologyByExample.Theorems.AlexandrovDSpaceScattered
+public import TopologyByExample.Theorems.AlmostDiscreteStructure
 public import TopologyByExample.Theorems.AlmostDisjointnessPrinciples
 public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
