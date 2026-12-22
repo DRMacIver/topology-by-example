@@ -6,10 +6,10 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 46 of the 101 occur, and Lean proves this for 45 of them.** The other one is CH with
+**At least 48 of the 101 occur, and Lean proves this for 47 of them.** The other one is CH with
 Souslin's hypothesis, due to Jensen.
 Four more published models are placed only up to a short list of possibilities, and they add at least four
-further combinations. So **at least 50 occur, and 46 of them are identified**. What is left mostly
+further combinations. So **at least 52 occur, and 48 of them are identified**. What is left mostly
 involves Souslin's hypothesis without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
 
 Nine of the library models were added for this note. Models 9a to 9e add
@@ -49,7 +49,7 @@ An entry names a model. A dash marks an assignment not settled here.
 
 | Cell | $\mathfrak s$ | $\mathfrak b$ | $\mathfrak d$ | cov | non | | power T | power S | plain T | plain S | $Q$ T | $Q$ S |
 |---|:-:|:-:|:-:|:-:|:-:|---|---|---|---|---|---|---|
-| 1 | > | > | > | > | > | | 7b | – | tree | coherent tree | – | – |
+| 1 | > | > | > | > | > | | 7b | – | tree | coherent tree | avoiding, Laver–Prikry | the same, trees |
 | 2 | > | > | > | 1 | > | not Borel | – | – | – | – | – | – |
 | 2B | > | > | > | 1 | > | Borel | Mathias | – | Mathias | – | – | – |
 | 3 | > | 1 | > | > | > | | FS | – | FS, tree | – | $Q$/Canjar | $Q$/Canjar, trees |
@@ -70,7 +70,7 @@ Here r/MA means many random reals over a model of Martin's axiom, r/rMA the same
 restricted axiom described below, FS is the Fischer–Steprāns model, and
 *tree* and *short* refer to the constructions below. The letters b, d, e and f each mark a
 model which realises **at least one** of the places with that letter. They are not
-counted among the 46.
+counted among the 48.
 
 * **b** is the [Judah–Shelah model](https://shelah.logic.at/files/95365/336.pdf), with a
   $Q$-set, the Sacks property and, by the [earlier note](topological-extremes.md), a Souslin
@@ -85,11 +85,6 @@ counted among the 46.
   $\mathfrak d=\aleph_1$. The random reals make
   $\operatorname{non}(\mathcal M)\ge\operatorname{cov}(\mathcal N)=\aleph_2$. A partition into
   $\aleph_1$ closed sets appears at an intermediate stage, and bookkeeping destroys it later.
-
-There is one more partial result. Dow and Brendle have models with a $Q$-set in which
-$\mathfrak p=\aleph_1$ and $\mathfrak b=\mathfrak d=\mathfrak c$, as reported by
-[Miller](https://arxiv.org/abs/math/0212335). They use $\sigma$-centred posets. This points to
-the $Q$ T place in cell 1 or cell 5, depending on $\mathfrak s$.
 
 ## Changing one thing at a time
 
@@ -494,6 +489,19 @@ Here compactness of the set of finite partitions of $\omega$ shows that a single
 Souslin trees it gives **cell 3, $Q$ S**. Both are
 [proved in Lean](../../lean/TopologyByExample/Forcing/CanjarQSet/Model.lean).
 
+### Splitting reals which keep a tower
+
+For cell 1 with a $Q$-set we need $\mathfrak s,\mathfrak b,\operatorname{cov}(\mathcal M)>\aleph_1$ but $\mathfrak t=\aleph_1$, as $\mathfrak t>\aleph_1$ gives another row.
+Fix a tower $T_\xi$, $\xi<\omega_1$, in a model of GCH. We add to the posets for cell 5 with a $Q$-set the Laver–Prikry posets for
+ultrafilters $U$. A condition is a finite sequence of numbers and an assignment of sets in the dual ideal of $U$ to finite sequences, and each new value must avoid the set assigned
+to the sequence so far. The range of the generic sequence is almost contained in each member of $U$, so it is not split by old sets.
+
+Under CH choose $U$ such that for every $h:\omega\to\omega$ there is a member of $U$ on which $h$ is constant, or which $h$ maps into
+$\omega\setminus T_\xi$ for some $\xi$. If the $T_\xi$ form a tower at a stage, then a recursion of length $\omega_1$ gives such a $U$. The argument for
+the avoiding posets, with this property in place of the ideal of small sets, shows that no new infinite set is almost contained in all $T_\xi$. So they still form a tower.
+The other posets keep it as well. This gives **cell 1, $Q$ T**, and with stages forcing with Souslin trees it gives **cell 1, $Q$ S**. Both are
+[proved in Lean](../../lean/TopologyByExample/Forcing/TowerQSet/Realised.lean).
+
 ### Lowering the power of $\aleph_1$
 
 Suppose that $\mathfrak c=\aleph_2<2^{\aleph_1}$. Force with the partial functions of size at most $\aleph_1$ from $\omega_2$ to the power
@@ -504,8 +512,8 @@ Souslin tree. This is [proved in Lean](../../lean/TopologyByExample/Forcing/Powe
 
 ## What remains
 
-Of the 55 assignments not identified, 36 have Souslin's hypothesis and 19 a Souslin tree. By row, 18 are power,
-13 plain and 24 $Q$. Cell 2 is the only one with no model at all.
+Of the 53 assignments not identified, 35 have Souslin's hypothesis and 18 a Souslin tree. By row, 18 are power,
+13 plain and 22 $Q$. Cell 2 is the only one with no model at all.
 
 I found no new implication, so 101 may still be too large. These steps seem most useful.
 
@@ -513,7 +521,7 @@ I found no new implication, so 101 may still be too large. These steps seem most
    Laver argument of the [earlier note](topological-extremes.md) to Miller forcing guided by a filter, ranking its
    splitting nodes by positive sets of successors. That would fill the power T place in cell 4. Over diamond the pair of trees above would
    then survive too, and forcing with one of them would fill plain T. Similar arguments may decide the tree in f. It also remains to decide whether the Judah–Shelah model has the
-   partition, and what $\mathfrak s$ is in the models of Dow and Brendle.
+   partition.
 2. **Destroy Souslin trees inside the iterations.** A Souslin tree which appears at an intermediate stage can be
    destroyed by forcing with it. This is ccc and adds no reals, so it does not disturb the preservation theorems at that
    step. An iteration of length $\omega_2$ over GCH which treats every Souslin tree in this way ends with Souslin's hypothesis.

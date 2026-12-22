@@ -40,6 +40,8 @@ realised:
 - {cell: '1', row: power, souslin: true, by: [7b], lean: realised_all_large_power}
 - {cell: '1', row: plain, souslin: true, by: [Souslin tree over MA(sigma-centred)], lean: realised_all_large}
 - {cell: '1', row: plain, souslin: false, by: [coherent Souslin tree], lean: realised_all_large_noTree}
+- {cell: '1', row: qset, souslin: true, by: ['Hechler, avoiding and Laver-Prikry posets'], lean: realised_tower_qset_tree}
+- {cell: '1', row: qset, souslin: false, by: ['Hechler, avoiding and Laver-Prikry posets, and Souslin trees'], lean: realised_tower_qset_noTree}
 - {cell: '2B', row: power, souslin: true, by: [Mathias], lean: realised_mathias_power}
 - {cell: '2B', row: plain, souslin: true, by: [Mathias], lean: realised_mathias}
 - {cell: '3', row: power, souslin: true, by: [Fischer-Steprans], lean: realised_canjar_power}
