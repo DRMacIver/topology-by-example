@@ -17,6 +17,6 @@ Let $X$ be the [strong ultrafilter topology](../strong-ultrafilter/index.md). Th
 
 ## Description
 
-The space $X$ is [totally separated](../strong-ultrafilter/totally-separated.md) and hence [functionally Hausdorff](../../theorems/totally-separated-implies-functionally-hausdorff.md). It is [countably metacompact](../strong-ultrafilter/countably-metacompact.md), but it is not [semiregular](../strong-ultrafilter/semiregular.md), and hence [not regular]({TH}regular-implies-semiregular.md). So $P_G(X)$ is [functionally Hausdorff](../../theorems/pathless-graph-hausdorff-separation.md) and [countably metacompact](../../theorems/pathless-graph-refinements.md), but not [regular](../../theorems/pathless-graph-regularity.md).
+The space $X$ is [totally separated](../strong-ultrafilter/totally-separated.md) and hence [functionally Hausdorff](../../theorems/totally-separated-implies-functionally-hausdorff.md). It is [countably metacompact](../strong-ultrafilter/countably-metacompact.md), but it is not [semiregular](../strong-ultrafilter/semiregular.md), and hence [not regular](../../theorems/regular-implies-semiregular.md). So $P_G(X)$ is [functionally Hausdorff](../../theorems/pathless-graph-hausdorff-separation.md) and [countably metacompact](../../theorems/pathless-graph-refinements.md), but not [regular](../../theorems/pathless-graph-regularity.md).
 
 The space $P_G(X)$ is [connected and locally connected](../../theorems/pathless-graph-connected.md). It is [not pseudocompact](../../theorems/pathless-graph-unbounded-functions.md).

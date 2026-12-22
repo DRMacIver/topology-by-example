@@ -12,7 +12,7 @@ clauses:
   - [~arg1.t1, ~result.locally-path-connected]
 status: lean
 lean: TopologyByExample.DenseBernsteinGraph.no_dispersion
-lean_proof: "⟨fun _ ↦ TopologyByExample.DenseBernsteinGraph.not_sigmaCompact, fun _ ↦ TopologyByExample.DenseBernsteinGraph.no_dispersion, fun _ ↦ TopologyByExample.DenseBernsteinGraph.not_sequentiallyDiscrete, fun _ h ↦ h ((TopologyByExample.DenseBernsteinGraph.edgeGraph (S := TopologyByExample.DenseGraph.selected X)).isMeagre TopologyByExample.DenseGraph.dense_selected TopologyByExample.BernsteinPlane.isMeagre_univ), fun _ ↦ (TopologyByExample.DenseBernsteinGraph.edgeGraph (S := TopologyByExample.DenseGraph.selected X)).not_pathConnectedSpace.1, fun _ ↦ (TopologyByExample.DenseBernsteinGraph.edgeGraph (S := TopologyByExample.DenseGraph.selected X)).not_pathConnectedSpace.2⟩"
+lean_proof: "⟨fun _ ↦ TopologyByExample.DenseBernsteinGraph.not_sigmaCompact, fun _ ↦ TopologyByExample.DenseBernsteinGraph.no_dispersion, fun _ ↦ TopologyByExample.DenseBernsteinGraph.not_sequentiallyDiscrete, fun _ h ↦ h ((TopologyByExample.DenseBernsteinGraph.edgeGraph (S := TopologyByExample.DenseGraph.selected X)).isMeagre TopologyByExample.DenseGraph.dense_selected TopologyByExample.BernsteinPlane.isMeagre_univ), fun _ ↦ by have := TopologyByExample.BernsteinPlane.totally_path_disconnected; exact (TopologyByExample.DenseBernsteinGraph.edgeGraph (S := TopologyByExample.DenseGraph.selected X)).not_pathConnectedSpace.1, fun _ ↦ by have := TopologyByExample.BernsteinPlane.totally_path_disconnected; exact (TopologyByExample.DenseBernsteinGraph.edgeGraph (S := TopologyByExample.DenseGraph.selected X)).not_pathConnectedSpace.2⟩"
 ---
 ## Statement
 
