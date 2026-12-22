@@ -193,6 +193,7 @@ theorem Supported.semi {Y : Type} [PartialOrder Y] [OrderBot Y] [TopologicalSpac
 
 namespace Markers
 
+/-- The full set, labelled zero, is least in the reverse inclusion order. -/
 local instance : OrderBot fixed.Space where
   bot := ⟨0, by decide⟩
   bot_le := by decide +kernel

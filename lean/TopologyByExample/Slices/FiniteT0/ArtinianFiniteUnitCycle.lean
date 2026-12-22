@@ -35,6 +35,7 @@ are 04, 05, 13, 15, 23 and 24. -/
 def cycle : Code :=
   ⟨[1, 3, 5, 9, 17, 33, 65, 129, 271, 563, 1219, 2129, 4229, 8233], by decide +kernel⟩
 
+/-- The full set, labelled zero, is least in the reverse inclusion order. -/
 local instance : OrderBot cycle.Space where
   bot := ⟨0, by decide⟩
   bot_le := by decide +kernel

@@ -32,6 +32,7 @@ namespace Markers
 0145, 2345, 014 and 45, ordered by reverse inclusion. -/
 def pairs : Code := ⟨[1, 3, 5, 11, 23, 43, 75, 133, 261, 543, 1047], by decide +kernel⟩
 
+/-- The full set, labelled zero, is least in the reverse inclusion order. -/
 local instance : OrderBot pairs.Space where
   bot := ⟨0, by decide⟩
   bot_le := by decide +kernel

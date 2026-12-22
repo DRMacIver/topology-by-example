@@ -52,10 +52,12 @@ def fixed : Code := ⟨[1, 3, 5, 15, 19, 63, 79, 147, 261], by decide +kernel⟩
 /-- All singletons, the full set and the four sets `012,013,023,01`. -/
 def paired : Code := ⟨[1, 3, 5, 9, 23, 63, 87, 139, 269], by decide +kernel⟩
 
+/-- The full set, labelled zero, is least in the reverse inclusion order. -/
 local instance : OrderBot fixed.Space where
   bot := ⟨0, by decide⟩
   bot_le := by decide +kernel
 
+/-- The full set, labelled zero, is least in the reverse inclusion order. -/
 local instance : OrderBot paired.Space where
   bot := ⟨0, by decide⟩
   bot_le := by decide +kernel
