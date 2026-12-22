@@ -193,7 +193,7 @@ def test_homeomorphism_questions_are_minimal_and_cover_the_gap(sparse_content):
         assert hit and hit.isdisjoint(sp.witnesses), (page, pattern)
         # A witness for a subproblem can leave the full profiles undecided.
         # Replay its signed conditions without counting it as a full witness.
-        if q["id"] in settled:
+        if q.get("id") in settled:
             check_solution(sparse_content, q["id"], [p for p, _ in signed],
                            pattern.replace("?", ""), study.ambient, catalogue=(rows, settled))
         covered.update(hit)
@@ -226,9 +226,9 @@ def test_homeomorphism_questions_are_minimal_and_cover_the_gap(sparse_content):
 
     for q in followups:
         signed = check_combination(q, "homeomorphism-groups-after-punctures")
-        pid = q["id"]
-        assert problems[pid]["bounty"] > 0
-        assert set(rows[pid]) == {("t0", True), *signed}
+        if pid := q.get("id"):
+            assert problems[pid]["bounty"] > 0
+            assert set(rows[pid]) == {("t0", True), *signed}
 
     assert not questions
     assert covered == sp.candidates.keys() - sp.witnesses.keys()

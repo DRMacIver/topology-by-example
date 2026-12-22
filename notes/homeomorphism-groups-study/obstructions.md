@@ -76,6 +76,27 @@ For the other deletions the existing complete examples suffice. The list
 now has 59 numbered questions and 14 unnumbered refinements covering the
 same 882 profiles.
 
+## Refresh for version 0.26.0
+
+The product of the free ultrafilter topology with the long line supplies one
+additional complete profile (`00000011001110101001000`), bringing the count of
+verified ZFC witnesses from 2,090 to 2,091 and the remaining profiles among the
+2,960 candidates from 870 to 869. That profile also satisfies the six
+conditions of TBE-OP-11509.
+
+Twenty-five previously listed questions (21 in `obstructions.json` and 4 in
+`refinements.json`) now have verified Lean solutions in
+`data/open-problems/solutions/`. Retiring all twenty-five leaves 37 questions in
+`obstructions.json` (36 open plus TBE-OP-5793, equivalent to open TBE-OP-1777)
+and 8 funded follow-up questions in `refinements.json`, covering 635 of the 869
+remaining profiles. Twenty-seven new inclusion-minimal study refinements in
+`refinements.json` cover the other 234 profiles, with every refinement disjoint
+from all 2,091 complete witnesses and all 27 nondominated partial ZFC witnesses
+in the library and solved catalogue. Each of the 385 deletions across the 72
+active questions is verified by a complete witness in the certificate or by an
+explicit ZFC recipe (17 recipe deletions using the solved subproblems and
+`van-mill-remainder`).
+
 ## What was tried
 
 We tested the recorded constructions and their partial property lists,
@@ -155,9 +176,10 @@ For reproduction, sort each set of distinct binary strings
 lexicographically and append a line feed to each word before hashing.
 The SHA-256 digests are
 
-* candidates `35ce00a4554e2a2f406f00d18ca85fcdabd061fb319bd1926dc2876ce0d665e7`
-* complete witnesses `dba46124b421295f82efddb15f6fe8617ffd7817147d3563ded85bbdac4572b6`
+* candidates `d86155b5789c58d1f82e104ff82628a36de11e7afbdebe37de362c806ca0ba6e`
+* complete witnesses `7e3ad1c0f997f490394747677b7b57bee5cc21ef6dcdb5785340fc1fcdb34f8a`
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 The update for version 0.23.0 was written by Codex under the direction of Deklan Webster.
 The refinement after TBE-OP-11560 was written by Codex under the direction of Deklan Webster.
+The refresh for version 0.26.0 was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
