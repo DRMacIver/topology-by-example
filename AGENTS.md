@@ -53,7 +53,7 @@ derived from them (`docs/agents/design.md`).
   it touches (the checklist is in [`docs/agents/pull-requests.md`](docs/agents/pull-requests.md)). Never hand
   over work with "not checked" or "not yet in `content/`" as a caveat: checking a result *is* integrating it, so
   such a caveat means that the task is unfinished. Do the missing step instead of reporting it.
-- **Partial space profiles are welcome. Adding a space does not require settling every property.
+- **Partial space profiles are welcome.** Adding a space does not require settling every property.
   Missing facts remain currently unknown, without creating an open problem merely to fill a cell.
   Prioritize the 28 study properties for study candidates; prove extra properties only when useful.
   Publish only verified claims, and distinguish missing knowledge from researched open questions.
