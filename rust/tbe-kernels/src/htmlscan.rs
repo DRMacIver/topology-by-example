@@ -86,6 +86,9 @@ pub struct Region {
     pub ids: Vec<(String, u32)>,
     /// each landmark `(tag, id, aria-label, class)` in the stretch, in order
     pub landmarks: Vec<(String, Option<String>, Option<String>, Option<String>)>,
+    /// optional resources `(resource, offset_in_stretch)` when the vouched stretch includes
+    /// `<link>`, `<script>`, or `<style>` tags (such as `<head>...</head>`)
+    pub resources: Vec<(Resource, u32)>,
     /// whether the stretch is one that [`vouch`] answered for (or several, one after another)
     pub whole: bool,
 }
@@ -888,6 +891,21 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, '_, U, 
                     if !self.regions[k].landmarks.is_empty() {
                         self.scan.landmarks.extend(self.regions[k].landmarks.drain(..));
                     }
+                    if self.resources && !self.regions[k].resources.is_empty() {
+                        let mut r_line = self.line_at(i);
+                        let mut r_at = i;
+                        for (mut res, offset) in self.regions[k].resources.drain(..) {
+                            let tag = i + offset as usize;
+                            r_line += memchr::memchr_iter(b'\n', &b[r_at..tag]).count() as u32;
+                            r_at = tag;
+                            match &mut res {
+                                Resource::Url { line, .. }
+                                | Resource::Css { line, .. }
+                                | Resource::Script { line, .. } => *line = r_line,
+                            }
+                            self.scan.resources.push(res);
+                        }
+                    }
                     if !self.regions[k].links.is_empty() {
                         let mut line = self.line_at(i);
                         let mut at = i;
@@ -1202,7 +1220,7 @@ mod tests {
             let page = format!("{before}{code}{after}{before}{code}{after}");
             let mut regions: Vec<Region> = [before.len(), before.len() * 2 + code.len() + after.len()]
                 .iter()
-                .map(|&start| Region { start, end: start + code.len(), links: links(code), ids: Vec::new(), landmarks: Vec::new(), whole: false })
+                .map(|&start| Region { start, end: start + code.len(), links: links(code), ids: Vec::new(), landmarks: Vec::new(), resources: Vec::new(), whole: false })
                 .collect();
             let un = |t: &str| t.replace("&#39;", "'").replace("&amp;", "&");
             let plain = scan(&page, true, un, un);
@@ -1214,7 +1232,7 @@ mod tests {
         let page = format!("<pre><code>{code}</code></pre>");
         let plain = scan(&page, true, |t| t.to_string(), |t| t.to_string());
         for (start, end) in [(0, 5), (3, 9), (11, 10_000), (11, 11)] {
-            let mut regions = vec![Region { start, end, links: vec![("nowhere".into(), 0)], ids: Vec::new(), landmarks: Vec::new(), whole: false }];
+            let mut regions = vec![Region { start, end, links: vec![("nowhere".into(), 0)], ids: Vec::new(), landmarks: Vec::new(), resources: Vec::new(), whole: false }];
             let got = scan_with(&page, true, |t| t.to_string(), |t| t.to_string(), &mut regions);
             assert_eq!(got, plain, "{start} {end}");
         }
@@ -1257,7 +1275,7 @@ mod tests {
                 for round in 0..3 {
                     for item in &items[round..] {
                         let links = vouch(item).unwrap();
-                        regions.push(Region { start: page.len(), end: page.len() + item.len(), links, ids: Vec::new(), landmarks: Vec::new(), whole: true });
+                        regions.push(Region { start: page.len(), end: page.len() + item.len(), links, ids: Vec::new(), landmarks: Vec::new(), resources: Vec::new(), whole: true });
                         page.push_str(item);
                     }
                     page.push_str("<li>{\n</li>");

@@ -235,9 +235,20 @@ pub struct Links {
     pub plain: bool,
 }
 
+/// Cached resolutions for identifiers that do not depend on the current `namespace` (all
+/// Mathlib-only identifiers and non-library names when `namespace` has no prefix in Mathlib),
+/// keyed by `(root, opens)` so switching between 6,500+ module namespaces keeps the cache hot.
+struct OpensCache {
+    root: String,
+    opens: Vec<String>,
+    scope: Scope,
+    seen: HashMap<Box<str>, u32>,
+}
+
 /// What a thread remembers between code blocks: the identifiers resolved at the last scope (a
-/// page root, a namespace and its opens), which the blocks of a module mostly share. A session
-/// is for one [`Highlighter`]: it forgets everything when given to another.
+/// page root, a namespace and its opens), plus a small multi-scope cache keyed by `(root, opens)`
+/// for namespace-independent identifiers so module-to-module switches stay warm. A session is for
+/// one [`Highlighter`]: it forgets everything when given to another.
 #[derive(Default)]
 pub struct Session {
     highlighter: usize,
@@ -245,8 +256,12 @@ pub struct Session {
     namespace: String,
     opens: Vec<String>,
     scope: Option<Scope>,
+    ns_in_mathlib: bool,
+    opens_caches: Vec<OpensCache>,
+    active_opens: usize,
     buf: String,
-    /// the identifiers asked about, each with its index in `hrefs` (or `u32::MAX` for none)
+    /// the identifiers asked about at the current full scope, each with its index in `hrefs`
+    /// (or `u32::MAX` for none)
     seen: HashMap<Box<str>, u32>,
     hrefs: Vec<Href>,
     dots: Vec<usize>,
@@ -256,6 +271,9 @@ pub struct Session {
     dedup_gen: u32,
     dedup_seen: HashSet<Box<str>>,
 }
+
+/// Maximum number of `(root, opens)` caches kept per session.
+const MAX_OPENS_CACHES: usize = 16;
 
 /// More identifiers than this at one scope and the session starts again (a bound on its memory).
 const SESSION_LIMIT: usize = 1 << 16;
@@ -285,29 +303,86 @@ impl Session {
         }
     }
 
-    fn enter(&mut self, highlighter: usize, root: &str, namespace: &str, opens: &[String]) {
+    fn enter(&mut self, highlighter: usize, tails: &Tails, root: &str, namespace: &str, opens: &[String]) {
+        if self.highlighter != highlighter || self.hrefs.len() > SESSION_LIMIT {
+            self.highlighter = highlighter;
+            self.scope = None;
+            self.seen.clear();
+            self.hrefs.clear();
+            self.opens_caches.clear();
+            self.active_opens = 0;
+        }
         if self.scope.is_some()
-            && self.highlighter == highlighter
             && self.root == root
             && self.namespace == namespace
             && self.opens == opens
         {
             if self.seen.len() > SESSION_LIMIT {
                 self.seen.clear();
-                self.hrefs.clear();
             }
             return;
         }
-        self.highlighter = highlighter;
+        let same_root_opens = self.scope.is_some() && self.root == root && self.opens == opens;
         self.root.clear();
         self.root.push_str(root);
         self.namespace.clear();
         self.namespace.push_str(namespace);
         self.opens.clear();
         self.opens.extend(opens.iter().cloned());
-        self.scope = Some(Scope::new(namespace, opens));
+        let scope = Scope::new(namespace, opens);
+        // Does any prefix of `namespace` exist as a prefix in Mathlib? (Almost always false for
+        // `TopologyByExample.*` namespaces, letting non-library identifiers hit `opens_caches`.)
+        let n_ns = if namespace.is_empty() {
+            0
+        } else {
+            namespace.bytes().filter(|&b| b == b'.').count() + 1
+        };
+        self.ns_in_mathlib = scope.prefixes[..n_ns]
+            .iter()
+            .any(|p| tails.mathlib_prefixes.contains(p.as_str()));
+        self.scope = Some(scope);
         self.seen.clear();
-        self.hrefs.clear();
+        if !same_root_opens {
+            if let Some(pos) = self
+                .opens_caches
+                .iter()
+                .position(|c| c.root == root && c.opens == opens)
+            {
+                self.active_opens = pos;
+            } else {
+                if self.opens_caches.len() >= MAX_OPENS_CACHES {
+                    self.opens_caches.remove(0);
+                }
+                self.opens_caches.push(OpensCache {
+                    root: root.to_owned(),
+                    opens: opens.to_vec(),
+                    scope: Scope::new("", opens),
+                    seen: HashMap::default(),
+                });
+                self.active_opens = self.opens_caches.len() - 1;
+            }
+        }
+    }
+
+    /// Push a resolved [`Target`] into `self.hrefs`, returning its index.
+    fn push_target(&mut self, t: Target<'_>) -> u32 {
+        let raw: Box<str> = match t {
+            Target::Local(p) => {
+                let mut s = String::with_capacity(self.root.len() + p.len());
+                s.push_str(&self.root);
+                s.push_str(p);
+                s.into()
+            }
+            Target::Url(u) => u.into(),
+        };
+        let mut open = String::with_capacity(raw.len() + 11);
+        open.push_str("<a href=\"");
+        escape_into(&mut open, &raw);
+        open.push_str("\">");
+        let plain = raw.bytes().all(|b| (0x20..0x7f).contains(&b)) && &*raw != "#main";
+        let k = self.hrefs.len() as u32;
+        self.hrefs.push(Href { raw, open: open.into(), plain, noted_gen: 0 });
+        k
     }
 
     /// Where `ident` goes at the session's scope, returning its index into `self.hrefs` if any.
@@ -323,6 +398,50 @@ impl Session {
             }
             h
         };
+        if !root_pref && !self.ns_in_mathlib {
+            let in_ours = tails.ours.contains(&h);
+            if !in_ours {
+                let oc_idx = self.active_opens;
+                if let Some(&k) = self.opens_caches[oc_idx].seen.get(ident) {
+                    return (k != u32::MAX).then_some(k as usize);
+                }
+                let target = if tails.mathlib.contains(&h) {
+                    self.opens_caches[oc_idx]
+                        .scope
+                        .lookup_in(&hl.resolver.mathlib, ident, &mut self.buf)
+                        .map(Target::Url)
+                } else {
+                    None
+                };
+                let k = match target {
+                    Some(t) => self.push_target(t),
+                    None => u32::MAX,
+                };
+                let seen = &mut self.opens_caches[oc_idx].seen;
+                if seen.len() < SESSION_LIMIT {
+                    seen.insert(ident.into(), k);
+                }
+                return (k != u32::MAX).then_some(k as usize);
+            }
+            if let Some(&k) = self.seen.get(ident) {
+                return (k != u32::MAX).then_some(k as usize);
+            }
+            let scope = self.scope.as_ref().expect("a session is entered before it is asked");
+            let r = &hl.resolver;
+            let target = if let Some(hit) = scope.lookup_in(&r.decls, ident, &mut self.buf) {
+                Some(Target::Local(hit))
+            } else if tails.mathlib.contains(&h) {
+                scope.lookup_in(&r.mathlib, ident, &mut self.buf).map(Target::Url)
+            } else {
+                None
+            };
+            let k = match target {
+                Some(t) => self.push_target(t),
+                None => u32::MAX,
+            };
+            self.seen.insert(ident.into(), k);
+            return (k != u32::MAX).then_some(k as usize);
+        }
         if let Some(&k) = self.seen.get(ident) {
             return (k != u32::MAX).then_some(k as usize);
         }
@@ -350,28 +469,12 @@ impl Session {
                 scope.lookup_in(&r.mathlib, ident, &mut self.buf).map(Target::Url)
             }
         };
-        let Some(t) = target else {
-            self.seen.insert(ident.into(), u32::MAX);
-            return None;
+        let k = match target {
+            Some(t) => self.push_target(t),
+            None => u32::MAX,
         };
-        let raw: Box<str> = match t {
-            Target::Local(p) => {
-                let mut s = String::with_capacity(self.root.len() + p.len());
-                s.push_str(&self.root);
-                s.push_str(p);
-                s.into()
-            }
-            Target::Url(u) => u.into(),
-        };
-        let mut open = String::with_capacity(raw.len() + 11);
-        open.push_str("<a href=\"");
-        escape_into(&mut open, &raw);
-        open.push_str("\">");
-        let plain = raw.bytes().all(|b| (0x20..0x7f).contains(&b)) && &*raw != "#main";
-        let k = self.hrefs.len() as u32;
-        self.hrefs.push(Href { raw, open: open.into(), plain, noted_gen: 0 });
         self.seen.insert(ident.into(), k);
-        Some(k as usize)
+        (k != u32::MAX).then_some(k as usize)
     }
 
     /// Record link `k` (if not self_href) into `links` (respecting `dedup_active`) and emit `<a href="...">`.
@@ -426,12 +529,23 @@ struct Tails {
     mask: usize,
     ours: HashSet<u64>,
     mathlib: HashSet<u64>,
+    /// Dot-terminated prefixes (e.g. `"Set."`, `"Filter."`) of all keys in `Resolver::mathlib`.
+    mathlib_prefixes: HashSet<Box<str>>,
 }
 
 impl Tails {
     fn build(r: &Resolver) -> Self {
         let ours = tails(r.decls.keys());
         let mathlib = tails(r.mathlib.keys());
+        let mut mathlib_prefixes: HashSet<Box<str>> = HashSet::default();
+        for name in r.mathlib.keys() {
+            for (k, _) in name.match_indices('.') {
+                let p = &name[..=k];
+                if !mathlib_prefixes.contains(p) {
+                    mathlib_prefixes.insert(p.into());
+                }
+            }
+        }
         let total = ours.len() + mathlib.len();
         // ~16 bits per tail, rounded to a power of two (capped at 4M bits = 512 KB for L2 fit).
         let bits = (total.saturating_mul(16)).clamp(1024, 1 << 22).next_power_of_two();
@@ -443,7 +557,7 @@ impl Tails {
             bloom[b1 >> 6] |= 1u64 << (b1 & 63);
             bloom[b2 >> 6] |= 1u64 << (b2 & 63);
         }
-        Self { bloom, mask, ours, mathlib }
+        Self { bloom, mask, ours, mathlib, mathlib_prefixes }
     }
 
     #[inline]
@@ -1058,7 +1172,7 @@ impl Highlighter {
             code
         };
         let tails = self.get_tails();
-        session.enter(self.id, root, namespace, opens);
+        session.enter(self.id, tails, root, namespace, opens);
         let b = code.as_bytes();
         let n = b.len();
         out.reserve(code.len() * 6 + 16);

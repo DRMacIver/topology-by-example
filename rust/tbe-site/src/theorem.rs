@@ -956,6 +956,7 @@ impl TheoremSite {
                     Some("Breadcrumb".to_string()),
                     Some("crumbs".to_string()),
                 )],
+                resources: Vec::new(),
                 whole: true,
             });
         }
@@ -976,6 +977,7 @@ impl TheoremSite {
                 links: Vec::new(),
                 ids: Vec::new(),
                 landmarks: Vec::new(),
+                resources: Vec::new(),
                 whole: true,
             });
             push_skip_math(h1_start, out.len());
@@ -1009,6 +1011,7 @@ impl TheoremSite {
                     links,
                     ids: Vec::new(),
                     landmarks: Vec::new(),
+                    resources: Vec::new(),
                     whole: true,
                 });
                 push_skip_math(sl_start, out.len());
@@ -1029,6 +1032,7 @@ impl TheoremSite {
                 links: Vec::new(),
                 ids: Vec::new(),
                 landmarks: Vec::new(),
+                resources: Vec::new(),
                 whole: true,
             });
             push_skip_math(facts_start, out.len());
@@ -1192,6 +1196,7 @@ impl TheoremSite {
                         links,
                         ids: Vec::new(),
                         landmarks: Vec::new(),
+                        resources: Vec::new(),
                         whole: true,
                     }));
                     out.push_str("</ul>\n  </details>\n");
@@ -1253,6 +1258,7 @@ impl TheoremSite {
                         links: cit_links,
                         ids: Vec::new(),
                         landmarks: Vec::new(),
+                        resources: Vec::new(),
                         whole: true,
                     });
                 }

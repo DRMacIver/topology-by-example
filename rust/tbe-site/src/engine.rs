@@ -108,6 +108,7 @@ fn build_base_environment(dir: PathBuf, files: &[(String, PathBuf, u64, u128)]) 
                                     links,
                                     ids: Vec::new(),
                                     landmarks: Vec::new(),
+                                    resources: Vec::new(),
                                     whole: true,
                                 }));
                             }
@@ -292,7 +293,7 @@ impl Code {
             // output for another use: then the page is that much longer, and ends with the code)
             if !self.html.is_empty() && p.buf.len() == before + self.html.len() {
                 if let Some(links) = self.links.lock().unwrap().take() {
-                    p.regions.push(Region { start: before, end: p.buf.len(), links, ids: Vec::new(), landmarks: Vec::new(), whole: false });
+                    p.regions.push(Region { start: before, end: p.buf.len(), links, ids: Vec::new(), landmarks: Vec::new(), resources: Vec::new(), whole: false });
                 }
             }
         });
@@ -1164,6 +1165,7 @@ impl VouchedNav {
                 links,
                 ids: block.ids.clone(),
                 landmarks: block.landmarks.clone(),
+                resources: Vec::new(),
                 whole: true,
             });
         }
@@ -1182,6 +1184,7 @@ impl VouchedNav {
                         links: block.links.clone(),
                         ids: block.ids.clone(),
                         landmarks: block.landmarks.clone(),
+                        resources: Vec::new(),
                         whole: true,
                     });
                 }
