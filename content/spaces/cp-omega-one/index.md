@@ -4,6 +4,8 @@ aliases: ['$C_p([0,\omega_1))$']
 construction:
   operator: pointwise-function-space
   args: [omega-one, real-line]
+conditions:
+  - {condition: nonempty, status: lean, lean: "⟨⟨ContinuousMap.const _ default⟩⟩"}
 lean:
   type: TopologyByExample.PointwiseFunctionSpace TopologyByExample.OmegaOne ℝ
   module: TopologyByExample.Theorems.CpOrdinalRestriction

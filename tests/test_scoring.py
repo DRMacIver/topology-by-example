@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import importlib.util
 import inspect
+import json
 import math
 from dataclasses import replace
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 import yaml
@@ -13,7 +16,7 @@ import yaml
 from topology_by_example import scoring
 from topology_by_example.content import load_content
 from topology_by_example.open_problems import load_open_problems_catalogue
-from topology_by_example.profile_dag import extract_theory_cnf
+from topology_by_example.profile_dag import has_pyganak, extract_theory_cnf
 from topology_by_example.scoring import (
     DEFAULT_BOUNTIES_REL,
     DEFAULT_CATALOGUE_BOUNTIES_REL,
@@ -100,6 +103,102 @@ def test_scc_and_one_way_dag_edge_partial_credit():
     assert math.isclose(d_one.effective_delta_bits + d_two.effective_delta_bits, d_full.effective_delta_bits, rel_tol=1e-9)
 
 
+def _capture_whole_and_in_parts(c, labels, options):
+    """A snapshot, after checking that measuring each part separately, as CI does, gives the same."""
+    snap = scoring.capture_bounds_snapshot(c, **labels, **options)
+    options = options | dict(include_closure=has_pyganak())
+    parts = {}
+    for name in scoring.SnapshotMeasurement(c, **options).part_names():
+        with scoring.SnapshotMeasurement(c, **options) as measured:
+            parts[name] = json.loads(json.dumps(measured.measure_part(name)))
+    combined = scoring.capture_bounds_snapshot(c, **labels, **options, parts=parts)
+    assert combined == (snap if has_pyganak() else scoring.capture_bounds_snapshot(c, **labels, **options))
+    for name in parts:
+        with pytest.raises(ValueError, match="snapshot parts"):
+            scoring.capture_bounds_snapshot(
+                c, **labels, **options, parts={k: v for k, v in parts.items() if k != name})
+    return snap
+
+
+@pytest.mark.parametrize("counted_before", [False, True])
+@pytest.mark.parametrize("admit", [(), ("c",)])
+def test_pending_rows_in_parts(tmp_path, admit, counted_before):
+    """Every non-T0 row here is equivalent to a T0 one, whether or not that was counted before."""
+    def write(folder, name, **meta):
+        (tmp_path / folder).mkdir(exist_ok=True)
+        (tmp_path / folder / f"{name}.md").write_text("---\n" + yaml.safe_dump(dict(name=name, **meta)) + "---\n")
+
+    for pid in ("a", "b", "c", "d", "t0"):
+        forms = dict(adjective=pid, predicate=pid, negation=pid, plural=pid, plural_negation=pid)
+        write("properties", pid, lean=f"{pid.upper()} X", forms=forms, role="secondary" if pid == "d" else "main")
+    for op, t0 in (("kolmogorov-quotient", "result.t0"), ("indiscrete-double", "~result.t0")):
+        write("operators", op, arity=1, lean="Op {arg1}", notation="F({arg1})", phrase="the image of {arg1}")
+        for pid in "abcd":
+            write("theorems", f"{op}-{pid}", kind="transfer", operator=op, rule="iff-all", property=pid,
+                  status="lean", lean="test")
+        write("theorems", f"{op}-t0", kind="transfer", operator=op, clauses=[[t0]], status="lean", lean="test")
+    write("theorems", "ab", kind="implication", hypotheses=["a"], conclusion="b", status="lean", lean="test")
+    c = load_content(tmp_path)
+    assert not c.problems
+    old = ("a", "b", "t0")
+    previous = BoundsSnapshot(
+        id="old", date="2026-12-18", timestamp=None, commit="x", label="old",
+        main=ScopeBounds(n_props=2, u_zfc=4, u_cons=4, l_zfc_named=0),
+        all_props=ScopeBounds(n_props=3, u_zfc=8, u_cons=8, l_zfc_named=0,
+                              pending_rows=0 if counted_before else None),
+    )
+    snap = _capture_whole_and_in_parts(
+        c, dict(snapshot_id="new", date="2026-12-19", commit="y", label="new"),
+        dict(previous=previous, tracked=old, admit=admit))
+    # Three rows on a and b. The lower bound of 1 might be a pending row.
+    def counts(b):
+        return b and (b.u_zfc, b.pending_rows, b.u_zfc_reduced, b.u_cons_reduced)
+
+    assert counts(snap.main) == (12, 5, 7, 7)
+    assert counts(snap.all_props) == (24, 11, 13, 13)
+    assert counts(snap.scored) == ((12, 5, 7, 7) if admit else (6, 2, 4, 4))
+    plain, new = (6, None, 6, 6), (6, 2, 4, 4)
+    assert counts(snap.before_admission) == ((new if counted_before else plain) if admit else None)
+    assert counts(snap.before_recount) == (None if admit or counted_before else plain)
+    award = score_award_interval([previous, snap], "old", "new", eval_date="2026-12-19")
+    # The implication is progress. The change of method is not, but a new equivalence would be.
+    assert math.isclose(award.effective_delta_bits, math.log2(8 / (4 if counted_before else 6)))
+
+
+def _parts_directory(tmp_path, monkeypatch):
+    """Run tools/scoring.py on a snapshot with two parts and no other data."""
+    spec = importlib.util.spec_from_file_location("scoring_tool", Path(__file__).parents[1] / "tools/scoring.py")
+    tool = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tool)
+    assert tool._measured_inputs() == tool._measured_inputs()
+    history = [type("S", (), dict(id="old"))()]
+    monkeypatch.setattr(tool, "_measured_inputs", lambda: "inputs")
+    for part in ("main", "all-counts"):
+        (tmp_path / f"{part}.json").write_text(json.dumps(
+            tool._part_provenance("abc", history) | dict(part=part, result=part)))
+    return tool, history
+
+
+def test_parts_must_share_their_provenance(tmp_path, monkeypatch):
+    tool, history = _parts_directory(tmp_path, monkeypatch)
+    assert tool._load_parts(str(tmp_path), "abc", history) == {"main": "main", "all-counts": "all-counts"}
+    with pytest.raises(ValueError, match="commit"):
+        tool._load_parts(str(tmp_path), "abd", history)
+    with pytest.raises(ValueError, match="previous"):
+        tool._load_parts(str(tmp_path), "abc", [])
+    monkeypatch.setattr(tool, "_measured_inputs", lambda: "changed")
+    with pytest.raises(ValueError, match="inputs"):
+        tool._load_parts(str(tmp_path), "abc", history)
+    monkeypatch.setattr(tool, "_measured_inputs", lambda: "inputs")
+    (tmp_path / "again").mkdir()
+    (tmp_path / "again/main.json").write_text((tmp_path / "main.json").read_text())
+    with pytest.raises(ValueError, match="measured twice"):
+        tool._load_parts(str(tmp_path), "abc", history)
+    (tmp_path / "again/main.json").write_text("{}")
+    with pytest.raises(ValueError, match="not a measured part"):
+        tool._load_parts(str(tmp_path), "abc", history)
+
+
 def test_admission_and_spillover_end_to_end(tmp_path):
     """Measure real projected counts, including a definition supplied in a later PR."""
     props = tmp_path / "properties"
@@ -122,10 +221,9 @@ def test_admission_and_spillover_end_to_end(tmp_path):
         c = load_content(tmp_path)
         assert not c.problems
         tracked, admit = scoring.scoring_properties(c, history, roster)
-        return scoring.capture_bounds_snapshot(
-            c, snapshot_id=name, date="2026-12-18", commit="x", label=name,
-            previous=history[-1] if history else None, tracked=tracked, admit=admit, include_studies=False,
-        )
+        labels = dict(snapshot_id=name, date="2026-12-18", commit="x", label=name)
+        return _capture_whole_and_in_parts(c, labels, dict(
+            previous=history[-1] if history else None, tracked=tracked, admit=admit, include_studies=False))
 
     for pid in "abc":
         prop(pid)
@@ -173,6 +271,35 @@ def test_admission_and_spillover_end_to_end(tmp_path):
     imply("a", "b")
     with pytest.raises(ValueError, match="must link"):
         capture("unrelated", [start], [{**review, "defined": False, "theorems": ["ab"]}])
+
+
+def test_uncounted_property_stays_in_the_theory(tmp_path):
+    """The bounds ignore an uncounted coordinate but keep the implications that pass through it."""
+    (tmp_path / "properties").mkdir()
+    (tmp_path / "theorems").mkdir()
+    for pid in "abc":
+        forms = dict(adjective=pid, predicate=pid, negation=pid, plural=pid, plural_negation=pid)
+        meta = dict(name=pid, lean=f"{pid.upper()} X", forms=forms)
+        if pid == "c":
+            meta |= dict(role="secondary", counted=False)
+        (tmp_path / "properties" / f"{pid}.md").write_text("---\n" + yaml.safe_dump(meta) + "---\n")
+    for a, b in ("ac", "cb"):
+        meta = dict(name=a+b, kind="implication", hypotheses=[a], conclusion=b, status="lean", lean="test")
+        (tmp_path / "theorems" / f"{a}{b}.md").write_text("---\n" + yaml.safe_dump(meta) + "---\n")
+    c = load_content(tmp_path)
+    assert not c.problems
+    roster = tmp_path / "roster.yaml"
+    roster.write_text(yaml.safe_dump(dict(initial=["a", "b"], admissions=[])))
+    tracked, admit = scoring.scoring_properties(c, [], roster)
+    snap = scoring.capture_bounds_snapshot(
+        c, snapshot_id="s", date="2026-12-22", commit="x", label="s", tracked=tracked, admit=admit,
+        include_studies=False,
+    )
+    # The implications a -> c -> b leave three of the four combinations of a and b.
+    assert (snap.all_props.n_props, snap.all_props.u_zfc, snap.pending) == (2, 3, ())
+    roster.write_text(yaml.safe_dump(dict(initial=["a", "b", "c"], admissions=[])))
+    with pytest.raises(ValueError, match="counted: false"):
+        scoring.scoring_properties(c, [], roster)
 
 
 def test_bounty_and_row_award_validation_and_unified_leaderboard(tmp_path: Path):
@@ -458,7 +585,8 @@ def test_study_row_cap_exceeds_every_study_upper_bound(real_content):
     c = real_content
     th = extract_theory_cnf(c)
     # Warm the shared native ModelCounter once before worker threads call count() (which releases the GIL).
-    studies = sorted(c.slices.items())
+    # Studies in progress are left out of the snapshot, so they may exceed the cap.
+    studies = sorted((sid, s) for sid, s in c.slices.items() if not s.in_progress)
     if studies:
         th._get_native_zfc_counter()
     n_workers = min(4, len(studies), os.process_cpu_count() or 1)
@@ -479,8 +607,14 @@ def test_study_row_cap_exceeds_every_study_upper_bound(real_content):
                 over[sid] = u
     assert over == {}, f"studies with U above the snapshot row cap {cap}: {over}"
     # Both enumerations in the snapshot must use the cap, not a literal.
-    src = inspect.getsource(scoring.capture_bounds_snapshot)
+    src = inspect.getsource(scoring.SnapshotMeasurement)
     assert "max_rows=STUDY_ROW_CAP" in src and "limit=STUDY_ROW_CAP" in src
+
+
+def test_snapshot_leaves_out_studies_in_progress():
+    slices = {sid: SimpleNamespace(in_progress=draft) for sid, draft in [("b", False), ("draft", True), ("a", False)]}
+    measurement = SimpleNamespace(content=SimpleNamespace(slices=slices))
+    assert scoring.SnapshotMeasurement._study_ids(measurement) == ["a", "b"]
 
 
 def _hist_snap(sid: str, u: int, n_props: int = 3) -> BoundsSnapshot:

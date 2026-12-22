@@ -32,12 +32,14 @@ def publishable(c: Content) -> Content:
     """The content a publishing build starts from: without the slices that are in progress, and
     with the main properties that only in-progress slices list demoted to secondary (so that they
     are not columns of the published grid; its Lean-verified values of them are shown as facts).
+    A property in a named group of ``property-groups.yaml`` is a column whatever the slices list.
     Spaces, theorems and values are unchanged:
     the Lean-only rule then decides what of them is listed."""
     in_progress = {sid for sid, s in c.slices.items() if s.in_progress}
     if not in_progress:
         return c
     published_props = {p for s in c.slices.values() if not s.in_progress for p in s.properties}
+    published_props.update(p for g in c.property_groups for p in g.properties)
     progress_props = {p for sid in in_progress for p in c.slices[sid].properties}
     props = {pid: (dataclasses.replace(p, role="secondary")
                    if p.main and pid in progress_props and pid not in published_props else p)

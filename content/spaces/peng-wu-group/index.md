@@ -5,6 +5,11 @@ cross_ids:
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
+  - condition: nontrivial
+    status: lean
+    lean: >-
+      Cardinal.one_lt_iff_nontrivial.mp (TopologyByExample.PengWu.cardinality ▸
+      Cardinal.one_lt_aleph0.trans Cardinal.aleph0_lt_aleph_one)
 lean:
   type: TopologyByExample.PengWu.Space
   module: TopologyByExample.Spaces.PengWu

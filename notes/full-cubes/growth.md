@@ -3065,6 +3065,10 @@ switches and **160,571,510,400** afterwards. Adaptive counting gives
 (55,771,398,804 before switches). These counts can overlap other
 families, so they cannot simply be added to the project total.
 
+With the values of the strong Choquet property that later transfer laws supply, there are 534 distinct
+terms. The two sides of the split below then have 300 and 613 terms. The profile counts have not been
+recomputed for these inputs.
+
 ### Counting separately by the H-space property
 
 Use the 99 sum coordinates of the previous calculation together with the

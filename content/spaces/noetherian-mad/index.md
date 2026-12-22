@@ -1,6 +1,8 @@
 ---
 name: 'Noetherian space of a maximal almost disjoint family'
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.NoetherianMAD.Space
   module: TopologyByExample.Spaces.NoetherianMAD
