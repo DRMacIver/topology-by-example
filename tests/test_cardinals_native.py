@@ -89,14 +89,64 @@ def _random_context(rng: random.Random) -> tuple[frozenset[str], tuple]:
     return frozenset(facts), tuple(direct)
 
 
+def _fork_agree(cases: list[tuple[frozenset[str], tuple, bool]], *, max_workers: int = 4) -> int:
+    """Run independent ``_agree`` checks across forked workers when running serially on POSIX."""
+    import os
+
+    n_workers = min(max_workers, os.process_cpu_count() or 1)
+    if (
+        n_workers <= 1
+        or len(cases) < n_workers * 4
+        or not hasattr(os, "fork")
+        or os.environ.get("PYTEST_XDIST_WORKER")
+    ):
+        return sum(_agree(f, d, pickles=p) for f, d, p in cases)
+    # Warm singleton caches once before fork so children share them copy-on-write.
+    cf._base_order()
+    cf._calculus()
+    chunks = [cases[i::n_workers] for i in range(n_workers)]
+    children: list[tuple[int, int]] = []
+    for chunk in chunks:
+        r_fd, w_fd = os.pipe()
+        pid = os.fork()
+        if pid == 0:
+            os.close(r_fd)
+            try:
+                n = sum(_agree(f, d, pickles=p) for f, d, p in chunk)
+                os.write(w_fd, f"OK:{n}".encode("ascii"))
+                os.close(w_fd)
+                os._exit(0)
+            except BaseException as exc:
+                os.write(w_fd, f"ERR:{type(exc).__name__}: {exc}".encode("utf-8", errors="replace"))
+                os.close(w_fd)
+                os._exit(1)
+        os.close(w_fd)
+        children.append((pid, r_fd))
+    total = 0
+    errors: list[str] = []
+    for pid, r_fd in children:
+        parts = []
+        while data := os.read(r_fd, 65536):
+            parts.append(data)
+        os.close(r_fd)
+        _, status = os.waitpid(pid, 0)
+        msg = b"".join(parts).decode("utf-8", errors="replace")
+        if status != 0 or not msg.startswith("OK:"):
+            errors.append(msg or f"worker exited with status {status}")
+        else:
+            total += int(msg[3:])
+    if errors:
+        raise AssertionError("; ".join(errors))
+    return total
+
+
 @pytest.mark.parametrize("seed", range(8))
 def test_random_contexts_agree(seed):
     rng = random.Random(seed)
-    consistent = 0
     # (pickling is compared on one context in four, 300 in all, and on every documented one: a
     # round trip makes the native paths twice more, which costs more than the reference does)
-    for k in range(150):
-        consistent += _agree(*_random_context(rng), pickles=k % 4 == 0)
+    cases = [(*_random_context(rng), k % 4 == 0) for k in range(150)]
+    consistent = _fork_agree(cases)
     assert 10 < consistent < 150
 
 
@@ -131,6 +181,9 @@ def test_real_content_profiles_agree(monkeypatch, real_content):
     assert all(isinstance(p.order, cf.NativeOrder) for p in tables.profiles.values())
     # (one context in three: the reference takes the time, and the random contexts above and
     # the documented ones compare every one)
-    for k, (facts, direct) in enumerate(contexts):
-        if k % 3 == 0:
-            assert _agree(facts, direct, pickles=k % 24 == 0)
+    cases = [
+        (facts, direct, k % 24 == 0)
+        for k, (facts, direct) in enumerate(contexts)
+        if k % 3 == 0
+    ]
+    assert _fork_agree(cases) == len(cases)
