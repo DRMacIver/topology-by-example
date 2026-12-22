@@ -3649,6 +3649,8 @@ construction or its results.
 - `Spaces/BernsteinSequenceGames`: covers of compact sets in the Bernstein sequence space.
 - `Spaces/CantorCubeFaceLimits`: the Cantor cube with limit points for faces.
 - `Spaces/CantorCubeFaceSequences`: the Cantor cube with limits of sequences in faces.
+- `Spaces/CondensedLuzin`: condensed Luzin sets.
+- `Spaces/CondensedLuzinDeletion`: condensed Luzin sets with countable deletions.
 - `Spaces/CountableClosureGames`: games on the interval refined by deleting sets with countable closure.
 - `Spaces/CountableLadderTree`: the ladder tree with countable exceptional sets.
 - `Spaces/CountableLineFamily`: countable lines through every point.
@@ -3692,6 +3694,7 @@ construction or its results.
 - `Theorems/FilterSubspaces`: Menger filters as subspaces of Cantor space.
 - `Theorems/FinerHausdorffTopology`: topologies with the same compact sets as a finer Hausdorff topology.
 - `Theorems/GroupableClosedSubspaces`: groupable ω-subcovers in closed subspaces.
+- `Theorems/GroupableHurewicz`: bounded covers from groupable ω-subcovers.
 - `Theorems/GroupableSums`: groupable ω-subcovers of disjoint sums.
 - `Theorems/HurewiczGroupable`: groupable ω-subcovers from Hurewicz finite powers.
 - `Theorems/IsolatedLayers`: compact sets in spaces with a dense layer of isolated points.
