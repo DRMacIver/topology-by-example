@@ -1,15 +1,102 @@
-# Replaying the Artinian search
+# Artinian spaces on all 312 properties
 
 We ask for a space with each of 312 prescribed truth values, one of
 which is the Artinian property. A candidate is a complete Boolean
 assignment that passes the stated necessary conditions. Existence
-requires a witness.
+requires a witness. The [original search](#frozen-search) and
+[98 additional implications](exclusions.tsv) give a short decision
+procedure. Any complete assignment failing an implication is impossible.
+For every surviving assignment the designated cardinal condition is
+both necessary and sufficient.
+
+| Outcome | Complete assignments |
+| --- | ---: |
+| Excluded in ZFC from the original search | 142,708,857 |
+| Realised in ZFC | 1,113,395 |
+| Independent relative to the recorded ZFC consistency results | 2,335,916 |
+| Equivalent to existence of a measurable cardinal | 460,243 |
+| **Original candidates** | **146,618,411** |
+
+The last three classes account for all 3,909,554 survivors. Among them
+are 22,682 finite profiles, all realised in ZFC. The 1,132,635 T₀
+profiles include 293,072 realised in ZFC. No topological case is left
+open. There is no assertion here of the consistency of a measurable
+cardinal relative to ZFC.
+
+## Reading the cardinal condition
+
+Write $k=|X|$, $c=2^{\aleph_0}=\aleph_i$ and $P=2^c$. For a surviving
+profile, take the following cases in order. The two exceptional
+conditions apply to hereditarily connected Lindelöf Toronto T₀ spaces
+in the indicated open intervals. They follow from the
+[countable cofinality test](../../content/theorems/toronto-artinian-chain-intervals.md).
+
+| Prescribed size | Necessary and sufficient condition | Profiles |
+| --- | --- | ---: |
+| $k$ at least some measurable cardinal | A measurable cardinal exists | 460,243 |
+| $k\le\aleph_0$ or $k\ge P$ in the remaining cases | None | 1,113,395 |
+| $k=\aleph_1=c$ | CH | 575,392 |
+| $k=\aleph_1<c$ or $\aleph_1<k=c$ | Failure of CH | 937,836 |
+| $\aleph_1<k<c$, exceptional | $\aleph_\omega\le c$ | 1 |
+| $\aleph_1<k<c$, ordinary | $\aleph_2<c$ | 362,444 |
+| $c<k<P$, exceptional | $\aleph_{i+\omega}<P$ | 1 |
+| $c<k<P$, ordinary | $c^+<P$ | 460,242 |
+
+The [partition check](decision.py) counts these cases independently of
+the constructions, tests disjointness and verifies the opposing
+exclusions. The [recorded consistency contexts](../../content/consistency.yaml)
+give both sides of CH. CH rules out the first open interval and
+[a sufficiently large continuum](../../content/axioms/continuum-at-least-aleph-omega.md)
+supplies both cases there. GCH rules out the second interval. For both
+positive cases in it, use the
+[joint hypothesis](../../content/theorems/toronto-artinian-chain-power-interval-models.md)
+of CH and $\aleph_\omega\le P$. This is one sufficient context for
+these constructions. The table gives the exact conditions.
+
+For the first line the negative context is
+[absence of measurable cardinals](../../content/axioms/no-measurable-cardinals.md).
+Thus the status in the [row terminology](../../docs/rows-query-engine.md)
+is `cond_refuted_only` even though a construction exists assuming a
+measurable cardinal. The other survivors have status `zfc_witness`
+or `independent`.
+
+## Looking up a profile
+
+[The lookup](classify.py) needs only the Python standard library and
+the two small files `baseline.cnf` and `exclusions.tsv`. With no
+arguments it counts all the profiles above. Supply property identifiers
+to restrict the count, prefixing a negative sign with `~`. The response
+includes an example key for each condition that occurs. For instance
+the second query isolates the two exceptional Toronto profiles.
+
+```sh
+python3 notes/artinian/classify.py finite '~t0'
+python3 notes/artinian/classify.py hereditarily-connected lindelof t0 toronto \
+    '~countable' '~cardinality-aleph-one' cardinality-less-than-2-to-c
+python3 notes/artinian/classify.py --show --key \
+    b7f42a8f0c11de34714cf8326926be283f9000e78ab963f02029f3005321d9c4664dc124ff3e8f
+```
+
+For an individual key the lookup gives the exact hypothesis, the
+first violated theorem in the [list](exclusions.tsv), or a line of
+the [starting formula](baseline.cnf) placing the assignment outside
+the search. The theorem identifier is the file name under
+[`content/theorems`](../../content/theorems) without `.md`. Each clause
+is a disjunction of signed properties. Deleting any one of the 98
+theorems from this particular list admits additional assignments.
+The [tests](../../tests/test_artinian_profiles.py) exhibit a separating
+assignment for every deletion.
+
+Use `--show` for the 312 signs of each example. Add
+`--witnesses work/artinian-witnesses.txt` after generating the sorted
+export below to retrieve the construction by binary search.
 
 ## Reproduction
 
 From a built checkout run
 
 ```sh
+mkdir -p work
 uv run python notes/artinian/replay.py --proofs --export work/artinian-witnesses.txt \
     --chains work/artinian-chains.jsonl
 ```
@@ -35,7 +122,12 @@ See [the verification guide](../../docs/verification.md) for the
 checks of the input laws and individual spaces. The replay uses the
 compiled library for the additional finite refinements when passed
 `--proofs`. As with the other searches, the combinatorial calculations
-run outside Lean.
+run outside Lean. For the shorter check without constructing any
+spaces, `uv run python notes/artinian/decision.py` matches all 98
+clauses to their unconditional theorem statements and checks by SAT
+that the resulting formula is equivalent to the full current theory
+under `artinian`. It compares the counts for every cardinal case with
+the [row query engine](../../docs/rows-query-engine.md).
 
 ## Frozen search
 
@@ -885,7 +977,8 @@ This last sum fails countable compactness.
 For an infinite connected Artinian T₀ quotient there are two useful
 ways to force a fixed point while varying the isolated fibres.
 
-* With a generic or focal point, [keep one closed point](generic_marks.py)
+* With a closed point and either a generic or a focal point,
+  [keep one closed point](generic_marks.py)
   as a singleton fibre and no other closed point. The unique closed
   point upstairs must be fixed. It gives a closed discrete kernel for
   every neighbourhood assignment precisely in the focal case.
@@ -931,7 +1024,8 @@ quotients with a motion interchanging the marked poles. The chain
 $T$ is an uncountable initial ordinal or ends in $\omega_1$, so
 every nonempty [closed tail](../../content/theorems/ordinal-lower-closed-tails.md)
 is uncountable. Extend [all closed points](../../content/theorems/artinian-moving-all-closed.md)
-when $b=0$, or [leave two marked closed points](../../content/theorems/artinian-moving-some-closed.md)
+for `apartWord` with $b=0$, or
+[leave two marked closed points](../../content/theorems/artinian-moving-some-closed.md)
 with a common generisation when $b=1$. The
 [upper chains](../../content/theorems/artinian-moving-upper-tails.md)
 preserve the algebraic and dimension tests. Double the unmarked
@@ -959,6 +1053,87 @@ and a fixed-point-free homeomorphism. The summands are
 [invariant](../../content/theorems/sum-invariant-non-t0.md) and
 the action in either one fixes the other pointwise. Here the
 replay uses only sums whose Euler sign is determined.
+
+## Moving points in ordered sums
+
+In [the lower-summand construction](marked_lower.py) put two
+incomparable points below an infinite chain and exchange the pair.
+Alternatively put two copies of the chain
+[below a single point](../../content/theorems/artinian-single-point-above.md)
+and exchange the copies. Both constructions are completely normal.
+The first exchange fixes the infinite chain and the second fixes
+just the top point.
+
+To prevent complete normality one can take two successive discrete
+pairs beneath an ultraconnected space. Move both pairs and, for a nonrigid upper space,
+[rotate the moving levels](../../content/theorems/artinian-rotating-levels.md). Another
+choice is a singleton or a discrete pair below an ultraconnected
+space with a symmetry having a finite nonempty fixed set. Such an
+upper space cannot be hereditarily connected, since then it would
+be rigid. The [ordered sum test](../../content/theorems/artinian-finite-lower-part.md)
+therefore excludes complete normality.
+
+Use these motions with every fixed point fixed by the entire group
+and all closed points fixed. [Mark the points moved](../../content/theorems/artinian-moving-lower-marks.md),
+optionally [removing the isolated marks](../../content/theorems/moving-unmark-isolated-points.md)
+when the other fibres have size at least three. This leaves no marked closed
+point or cut. Apply the [moving mark construction](../../content/theorems/infinite-moving-marked-indiscrete-fibres.md).
+
+For the [two-arm construction](marked_root.py) put a single generic
+point [below two disjoint arms](../../content/theorems/artinian-generic-arms.md).
+One option exchanges two copies of a connected rigid space with no
+nonempty countable closed set. For an arm that is not ultraconnected,
+[pseudonormality and hyperconnectedness](../../content/theorems/hyperconnected-pseudonormal-closed-sets.md)
+ensure this last condition. A second option uses an infinite connected
+arm with finite homeomorphism group and a motion fixing finitely many
+points. The other arm is a singleton. Their cardinalities distinguish
+the two connected components above the generic point. This can be
+repeated to make the larger arm fail ultraconnectedness. Both options
+give quotients with finite groups and finitely many unmarked points,
+so finite fibres give finite groups upstairs. A third option uses
+[nonsingleton fibres everywhere](../../content/theorems/indiscrete-fibres-generic-closed-point.md)
+with a doubleton over a closed point to prevent pseudonormality.
+
+In [`moving-growth`](isolated_growth.py) exchange the two points
+of a discrete pair below $\omega$. Take equal fibres of size one
+or two on the pair. On the chain use one fibre of each size $n+2$
+for $n<\omega$. Local finiteness survives, and cycles on the
+successive fibres give a homeomorphism of infinite order. Moving
+both points of the pair and cycling every upper fibre gives a
+[fixed-point-free homeomorphism](../../content/theorems/indiscrete-fibres-moving-growth.md)
+for either choice of isolated points.
+
+## Moving closed points without isolated points
+
+The [finite fans](../../content/theorems/moving-finite-generic-arms.md)
+have two marked closed points with a common generisation. A two-point
+chain at the bottom provides a generic point and prevents cut points.
+Above it put a discrete pair, two copies of the disjoint sum of a
+two-point chain and a singleton exchanged as blocks, or a two-point
+chain and two singleton summands. These choices control dimension
+and whether every closed point is marked.
+
+[`cone`](cone_marks.py) takes a product of such a fan with an
+infinite end having a closed point. A pair of marked closed points
+with a common generisation persists in the product. In the compact
+case, retaining all closed points gives the D-space property, and
+omitting a closed point prevents it. In the noncompact case we
+always omit a closed point. All three choices fail pseudonormality.
+The isolated fibres can be doubled even
+[when every closed point is retained](../../content/theorems/moving-keep-closed-points.md).
+The construction also uses finite spaces without a generic point
+in place of the fan. In that case use a compact end and optionally
+make the closed points into cuts before removing isolated marks.
+
+For a collectionwise Hausdorff example use
+[`hidden`](hidden.py) with terminal arms. Here the obstruction to
+pseudonormality uses two disjoint closures with a common generisation,
+one countable and entirely marked. Start without cuts and with a
+marked closed point. The variant `add-tip` puts an isolated predecessor
+at each closed point, then removes all isolated marks. Precisely the
+[closed points are now cuts](../../content/theorems/moving-closed-cuts-no-isolated.md)
+in the quotient. Thus the marked closed point supplies a cut upstairs
+while the obstruction to pseudonormality survives.
 
 ## Constructions and hypotheses
 
