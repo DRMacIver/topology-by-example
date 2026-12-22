@@ -23,7 +23,11 @@ The following are different searches.
   for both the rigorous and the working upper bounds with no deferrals.
   This is an external SAT calculation on unconditional implications.
   The solver can rule out a dimension this way but cannot certify fullness.
-  This run still had six untried prefixes.
+  This run still had six untried prefixes. Their
+  [outcomes](projection-bound.md#the-six-untried-prefixes) are now recorded.
+* The bound 42 is [exact for the recorded theorems](projection-bound.md).
+  Lowering it needs a new theorem. Excluding any one sign pattern on
+  the 21 properties listed there would give 41.
 * The tests of extensions below start with specific parents. Even exhausting
   those tests would leave the possibility of a larger cube elsewhere.
 
