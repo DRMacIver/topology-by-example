@@ -745,7 +745,10 @@ public import TopologyByExample.Spaces.DescendingTree
 public import TopologyByExample.Spaces.FiniteSubsetOrder.Stabilizers
 public import TopologyByExample.Spaces.FiniteSubsetOrder.Upper
 public import TopologyByExample.Cardinals.RigidPoset
+public import TopologyByExample.Spaces.RationalUpperSets
 public import TopologyByExample.Spaces.RigidPoset
+public import TopologyByExample.Theorems.BlockSums
+public import TopologyByExample.Theorems.BlockSumWords
 public import TopologyByExample.Theorems.ClosedExtensionStabilizers
 public import TopologyByExample.Theorems.PairedPlaneCompact
 public import TopologyByExample.Spaces.OrdinalChainStar
@@ -1484,6 +1487,9 @@ public import TopologyByExample.Theorems.CofiniteProfiles
 public import TopologyByExample.Theorems.CompactOpenShifts
 public import TopologyByExample.Theorems.ContactWeight
 public import TopologyByExample.Theorems.CoreCompactWeight
+public import TopologyByExample.Theorems.CountableChainOrbits
+public import TopologyByExample.Theorems.CountableChainOrders
+public import TopologyByExample.Theorems.CountableChainSpaces
 public import TopologyByExample.Theorems.CountableMetrizableOrbits
 public import TopologyByExample.Theorems.CutStabilizers
 public import TopologyByExample.Theorems.MovingCutReal
