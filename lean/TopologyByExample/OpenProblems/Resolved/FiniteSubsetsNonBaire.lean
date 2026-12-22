@@ -160,6 +160,13 @@ theorem localContractible : LocalHomotopy.LocalContractible (Fin E) := by
   exact ⟨box U, (isOpen_box hU).mem_nhds hsU, isOpen_box hU, hUW.trans hWN,
     contractibleSpace_box (hsU he)⟩
 
+/-- Closed sets contain the finite sets that include a member, so nonempty closed sets meet. -/
+instance : UltraconnectedSpace (Fin E) := by
+  classical
+  refine ⟨fun s t ↦ ⟨⟨s.val ∪ t.val, s.property.mono Finset.subset_union_left⟩, ?_, ?_⟩⟩
+  · exact (specializes_of_subset Finset.subset_union_left).mem_closure
+  · exact (specializes_of_subset Finset.subset_union_right).mem_closure
+
 /-! ### The countable example -/
 
 /-- The natural numbers with the sets in a free ultrafilter as nonempty open sets. -/
@@ -197,14 +204,16 @@ theorem exists_anticompact_countable_localContractible_not_baire :
     ∃ (X : Type) (_ : TopologicalSpace X), AnticompactSpace X ∧ Countable X ∧
       LocalHomotopy.LocalContractible X ∧ LocallyContractibleSpace X ∧
       LocalHomotopy.LocalSimple X ∧ LocalHomotopy.LCOne X ∧ LocallyPathConnectedSpace X ∧
-      SeparableSpace X ∧ CountablyTightSpace X ∧ HasCountableDispersionSet X ∧
+      SeparableSpace X ∧ UltraconnectedSpace X ∧ NormalSpace X ∧ LocallyConnectedSpace X ∧
+      CountablyTightSpace X ∧ HasCountableDispersionSet X ∧
       (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
         S.Countable) ∧ ¬ BaireSpace X := by
   have hc := localContractible (E := Base)
   have hs := LocalHomotopy.simple_of_local hc
   have h₁ := LocalHomotopy.one_of_simple hs
   exact ⟨Example, inferInstance, inferInstance, inferInstance, hc, LocalHomotopy.lc_of_local hc,
-    hs, h₁, LocalHomotopy.local_of_one h₁, inferInstance,
+    hs, h₁, LocalHomotopy.local_of_one h₁, inferInstance, inferInstance, inferInstance,
+    have := LocalHomotopy.local_of_one h₁; inferInstance,
     ⟨fun A _ hx ↦ ⟨A, Subset.rfl, A.to_countable, hx⟩⟩,
     ⟨univ, countable_univ, by simp [isTotallyDisconnected_empty]⟩,
     fun S hS hd ↦ hd.countable_of_isOpen (fun s hs ↦ (hS s hs).1) fun s hs ↦ (hS s hs).2,

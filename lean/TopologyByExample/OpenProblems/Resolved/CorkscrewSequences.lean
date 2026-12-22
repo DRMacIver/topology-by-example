@@ -22,7 +22,8 @@ The points of the new space are the sequences in `Z` that are eventually `a`. Th
 sequence is the last index at which it takes the value `b`, or zero if there is none. A
 neighbourhood of `x` is given by open sets `O i ∋ x i` for `i` at least the start of `x`; it
 consists of all `y` with `y i ∈ O i` for these `i`. The coordinates before the start are thus
-irrelevant. Let `T k` be the set of sequences equal to `a` from the index `k` on.
+irrelevant. In a variant of the topology the sets `O i` must be equal for almost all `i`. Let `T k`
+be the set of sequences equal to `a` from the index `k` on.
 
 * The space is regular, because boxes with closed sides that avoid `b` after the first index are
   closed.
@@ -48,41 +49,51 @@ open Set Filter Topology TopologicalSpace
 
 namespace TopologyByExample.OpenProblems.Solutions.CorkscrewSequences
 
-variable {Z : Type*} [TopologicalSpace Z] {a b : Z}
+variable {Z : Type*} [TopologicalSpace Z] {u : Prop} {a b : Z}
 
-/-- The sequences that are eventually `a`. The point `b` enters into the topology. -/
-def Seqs (a _b : Z) : Type _ := {x : ℕ → Z // ∃ n, ∀ i ≥ n, x i = a}
+/-- The sequences that are eventually `a`. The point `b` and the proposition `u` enter into the
+topology. -/
+def Seqs (_u : Prop) (a _b : Z) : Type _ := {x : ℕ → Z // ∃ n, ∀ i ≥ n, x i = a}
 
 /-- The last index at which a sequence takes the value `b`, or zero. -/
-def start (x : Seqs a b) : ℕ := sSup {i | x.val i = b}
+def start (x : Seqs u a b) : ℕ := sSup {i | x.val i = b}
 
 /-- The sequences whose coordinates from the index `n` on lie in given sets. -/
-def box (n : ℕ) (O : ℕ → Set Z) : Set (Seqs a b) := {y | ∀ i ≥ n, y.val i ∈ O i}
+def box (n : ℕ) (O : ℕ → Set Z) : Set (Seqs u a b) := {y | ∀ i ≥ n, y.val i ∈ O i}
 
-instance : TopologicalSpace (Seqs a b) where
+/-- The sequences of sets that are eventually constant. -/
+def Uniform (O : ℕ → Set Z) : Prop := ∃ U, ∀ᶠ i in atTop, O i = U
+
+instance : TopologicalSpace (Seqs u a b) where
   IsOpen W := ∀ x ∈ W, ∃ O : ℕ → Set Z,
-    (∀ i, IsOpen (O i)) ∧ x ∈ box (start x) O ∧ box (start x) O ⊆ W
-  isOpen_univ := fun _ _ ↦ ⟨fun _ ↦ univ, fun _ ↦ isOpen_univ, fun _ _ ↦ mem_univ _,
-    subset_univ _⟩
+    (∀ i, IsOpen (O i)) ∧ (u → Uniform O) ∧ x ∈ box (start x) O ∧ box (start x) O ⊆ W
+  isOpen_univ := fun _ _ ↦ ⟨fun _ ↦ univ, fun _ ↦ isOpen_univ,
+    fun _ ↦ ⟨univ, Eventually.of_forall fun _ ↦ rfl⟩, fun _ _ ↦ mem_univ _, subset_univ _⟩
   isOpen_inter := by
     rintro A B hA hB x ⟨hxA, hxB⟩
-    obtain ⟨O, hO, hxO, hOA⟩ := hA x hxA
-    obtain ⟨P, hP, hxP, hPB⟩ := hB x hxB
-    exact ⟨fun i ↦ O i ∩ P i, fun i ↦ (hO i).inter (hP i), fun i hi ↦ ⟨hxO i hi, hxP i hi⟩,
-      fun y hy ↦ ⟨hOA fun i hi ↦ (hy i hi).1, hPB fun i hi ↦ (hy i hi).2⟩⟩
+    obtain ⟨O, hO, htO, hxO, hOA⟩ := hA x hxA
+    obtain ⟨P, hP, htP, hxP, hPB⟩ := hB x hxB
+    refine ⟨fun i ↦ O i ∩ P i, fun i ↦ (hO i).inter (hP i), fun hu ↦ ?_,
+      fun i hi ↦ ⟨hxO i hi, hxP i hi⟩, fun y hy ↦
+        ⟨hOA fun i hi ↦ (hy i hi).1, hPB fun i hi ↦ (hy i hi).2⟩⟩
+    obtain ⟨U, hU⟩ := htO hu
+    obtain ⟨V, hV⟩ := htP hu
+    exact ⟨U ∩ V, (hU.and hV).mono fun i hi ↦ by
+      beta_reduce
+      rw [hi.1, hi.2]⟩
   isOpen_sUnion := by
     rintro S hS x ⟨A, hA, hx⟩
-    obtain ⟨O, hO, hxO, hOA⟩ := hS A hA x hx
-    exact ⟨O, hO, hxO, hOA.trans (subset_sUnion_of_mem hA)⟩
+    obtain ⟨O, hO, htO, hxO, hOA⟩ := hS A hA x hx
+    exact ⟨O, hO, htO, hxO, hOA.trans (subset_sUnion_of_mem hA)⟩
 
 /-- The defining description of open sets. -/
-theorem isOpen_iff {W : Set (Seqs a b)} : IsOpen W ↔ ∀ x ∈ W, ∃ O : ℕ → Set Z,
-    (∀ i, IsOpen (O i)) ∧ x ∈ box (start x) O ∧ box (start x) O ⊆ W :=
+theorem isOpen_iff {W : Set (Seqs u a b)} : IsOpen W ↔ ∀ x ∈ W, ∃ O : ℕ → Set Z,
+    (∀ i, IsOpen (O i)) ∧ (u → Uniform O) ∧ x ∈ box (start x) O ∧ box (start x) O ⊆ W :=
   Iff.rfl
 
 omit [TopologicalSpace Z] in
 /-- The indices at which a sequence takes the value `b` are bounded. -/
-theorem bddAbove_eq (hab : a ≠ b) (x : Seqs a b) : BddAbove {i | x.val i = b} := by
+theorem bddAbove_eq (hab : a ≠ b) (x : Seqs u a b) : BddAbove {i | x.val i = b} := by
   obtain ⟨n, hn⟩ := x.property
   refine ⟨n, fun i hi ↦ ?_⟩
   by_contra h
@@ -90,19 +101,19 @@ theorem bddAbove_eq (hab : a ≠ b) (x : Seqs a b) : BddAbove {i | x.val i = b} 
 
 omit [TopologicalSpace Z] in
 /-- The value `b` does not occur after the start. -/
-theorem ne_of_start_lt (hab : a ≠ b) (x : Seqs a b) {i : ℕ} (hi : start x < i) : x.val i ≠ b :=
+theorem ne_of_start_lt (hab : a ≠ b) (x : Seqs u a b) {i : ℕ} (hi : start x < i) : x.val i ≠ b :=
   fun h ↦ hi.not_ge (le_csSup (bddAbove_eq hab x) h)
 
 omit [TopologicalSpace Z] in
 /-- The start is zero or an index with value `b`. -/
-theorem start_eq_zero_or (hab : a ≠ b) (x : Seqs a b) : start x = 0 ∨ x.val (start x) = b := by
+theorem start_eq_zero_or (hab : a ≠ b) (x : Seqs u a b) : start x = 0 ∨ x.val (start x) = b := by
   rcases {i | x.val i = b}.eq_empty_or_nonempty with h | h
   · exact Or.inl (by rw [start, h, csSup_empty]; rfl)
   · exact Or.inr (Nat.sSup_mem h (bddAbove_eq hab x))
 
 omit [TopologicalSpace Z] in
 /-- The start is at most any index after which `b` does not occur. -/
-theorem start_le (hab : a ≠ b) (x : Seqs a b) {n : ℕ} (h : ∀ i > n, x.val i ≠ b) :
+theorem start_le (hab : a ≠ b) (x : Seqs u a b) {n : ℕ} (h : ∀ i > n, x.val i ≠ b) :
     start x ≤ n := by
   by_contra! hn
   rcases start_eq_zero_or hab x with h₀ | h₀
@@ -111,24 +122,29 @@ theorem start_le (hab : a ≠ b) (x : Seqs a b) {n : ℕ} (h : ∀ i > n, x.val 
 
 omit [TopologicalSpace Z] in
 /-- The start is the last index with value `b`. -/
-theorem start_eq (hab : a ≠ b) (x : Seqs a b) {n : ℕ} (h : ∀ i > n, x.val i ≠ b)
+theorem start_eq (hab : a ≠ b) (x : Seqs u a b) {n : ℕ} (h : ∀ i > n, x.val i ≠ b)
     (hn : x.val n = b) : start x = n :=
   (start_le hab x h).antisymm (le_csSup (bddAbove_eq hab x) hn)
 
 /-- A box with open sides is open if the later sides avoid `b`. -/
 theorem isOpen_box (hab : a ≠ b) {n : ℕ} {O : ℕ → Set Z} (hO : ∀ i, IsOpen (O i))
-    (hb : ∀ i > n, b ∉ O i) : IsOpen (box n O : Set (Seqs a b)) := by
+    (ht : u → Uniform O)
+    (hb : ∀ i > n, b ∉ O i) : IsOpen (box n O : Set (Seqs u a b)) := by
   refine isOpen_iff.mpr fun x hx ↦ ?_
   have hs : start x ≤ n := start_le hab x fun i hi he ↦ hb i hi (he ▸ hx i (le_of_lt hi))
-  refine ⟨fun i ↦ {z | n ≤ i → z ∈ O i}, fun i ↦ ?_, fun i _ hi ↦ hx i hi,
+  refine ⟨fun i ↦ {z | n ≤ i → z ∈ O i}, fun i ↦ ?_, fun hu ↦ ?_, fun i _ hi ↦ hx i hi,
     fun y hy i hi ↦ hy i (hs.trans hi) hi⟩
-  by_cases hi : n ≤ i
-  · simpa [hi] using hO i
-  · simp [hi]
+  · by_cases hi : n ≤ i
+    · simpa [hi] using hO i
+    · simp [hi]
+  · obtain ⟨U, hU⟩ := ht hu
+    refine ⟨U, ?_⟩
+    filter_upwards [hU, eventually_ge_atTop n] with i hi hn
+    simp [hn, hi]
 
 /-- A box with closed sides is closed if the later sides avoid `b`. -/
 theorem isClosed_box (hab : a ≠ b) {n : ℕ} {C : ℕ → Set Z} (hC : ∀ i, IsClosed (C i))
-    (hb : ∀ i > n, b ∉ C i) : IsClosed (box n C : Set (Seqs a b)) := by
+    (hb : ∀ i > n, b ∉ C i) : IsClosed (box n C : Set (Seqs u a b)) := by
   refine isOpen_compl_iff.mp (isOpen_iff.mpr fun x hx ↦ ?_)
   obtain ⟨i, hn, hs, hi⟩ : ∃ i ≥ n, start x ≤ i ∧ x.val i ∉ C i := by
     obtain ⟨i, hn, hi⟩ : ∃ i ≥ n, x.val i ∉ C i := by
@@ -140,19 +156,22 @@ theorem isClosed_box (hab : a ≠ b) {n : ℕ} {C : ℕ → Set Z} (hC : ∀ i, 
       rcases start_eq_zero_or hab x with h | h
       · omega
       · exact ⟨start x, hn.trans hlt.le, le_rfl, h.symm ▸ hb _ (lt_of_le_of_lt hn hlt)⟩
-  refine ⟨fun j ↦ {z | i = j → z ∉ C i}, fun j ↦ ?_, ?_, fun y hy hy' ↦ hy i hs rfl (hy' i hn)⟩
+  refine ⟨fun j ↦ {z | i = j → z ∉ C i}, fun j ↦ ?_, fun _ ↦ ⟨univ, ?_⟩, ?_,
+    fun y hy hy' ↦ hy i hs rfl (hy' i hn)⟩
   · by_cases hj : i = j
     · subst hj
       simpa [compl_def] using (hC i).isOpen_compl
     · simp [hj]
+  · filter_upwards [eventually_gt_atTop i] with j hj
+    simp [hj.ne]
   · rintro j _ rfl
     exact hi
 
 /-- The space of sequences is regular. -/
-theorem regularSpace [T3Space Z] (hab : a ≠ b) : RegularSpace (Seqs a b) := by
+theorem regularSpace [T3Space Z] (hab : a ≠ b) : RegularSpace (Seqs u a b) := by
   refine RegularSpace.of_exists_mem_nhds_isClosed_subset fun x W hW ↦ ?_
   obtain ⟨V, hVW, hV, hxV⟩ := mem_nhds_iff.mp hW
-  obtain ⟨O, hO, hxO, hOV⟩ := isOpen_iff.mp hV x hxV
+  obtain ⟨O, hO, htO, hxO, hOV⟩ := isOpen_iff.mp hV x hxV
   have hex (i : ℕ) : ∃ P : Set Z, IsOpen P ∧ (start x ≤ i → x.val i ∈ P) ∧ closure P ⊆ O i ∧
       (start x < i → b ∉ closure P) := by
     by_cases hi : start x ≤ i
@@ -166,42 +185,70 @@ theorem regularSpace [T3Space Z] (hab : a ≠ b) : RegularSpace (Seqs a b) := by
       exact ⟨interior C, isOpen_interior, fun _ ↦ mem_interior_iff_mem_nhds.mpr hC,
         fun z hz ↦ (hCN (hcl hz)).1, fun h hb ↦ (hCN (hcl hb)).2 h rfl⟩
     · exact ⟨∅, isOpen_empty, fun h ↦ (hi h).elim, by simp, by simp⟩
-  choose P hP hxP hPO hPb using hex
+  obtain ⟨P, hP, htP, hxP, hPO, hPb⟩ : ∃ P : ℕ → Set Z, (∀ i, IsOpen (P i)) ∧ (u → Uniform P) ∧
+      (∀ i, start x ≤ i → x.val i ∈ P i) ∧ (∀ i, closure (P i) ⊆ O i) ∧
+        ∀ i, start x < i → b ∉ closure (P i) := by
+    choose P hP hxP hPO hPb using hex
+    by_cases hu : u
+    · obtain ⟨U, hU⟩ := htO hu
+      obtain ⟨n, hn⟩ := x.property
+      obtain ⟨m, hm⟩ := eventually_atTop.mp hU
+      let k := max (max n m) (start x + 1)
+      have hk (i : ℕ) (hi : ¬ i ≤ k) : start x < k ∧ x.val i = x.val k ∧ O i = O k :=
+        ⟨by omega, (hn i (by omega)).trans (hn k (by omega)).symm,
+          (hm i (by omega)).trans (hm k (by omega)).symm⟩
+      refine ⟨fun i ↦ P (min i k), fun i ↦ hP _, fun _ ↦ ⟨P k, ?_⟩, fun i hi ↦ ?_, fun i ↦ ?_,
+        fun i hi ↦ hPb _ (by omega)⟩
+      · filter_upwards [eventually_ge_atTop k] with i hi
+        rw [min_eq_right hi]
+      · beta_reduce
+        by_cases h : i ≤ k
+        · rw [min_eq_left h]
+          exact hxP i hi
+        · rw [min_eq_right (by omega), (hk i h).2.1]
+          exact hxP k (hk i h).1.le
+      · beta_reduce
+        by_cases h : i ≤ k
+        · rw [min_eq_left h]
+          exact hPO i
+        · rw [min_eq_right (by omega), (hk i h).2.2]
+          exact hPO k
+    · exact ⟨P, hP, fun h ↦ (hu h).elim, hxP, hPO, hPb⟩
   refine ⟨box (start x) fun i ↦ closure (P i), mem_of_superset
-    ((isOpen_box hab hP fun i hi h ↦ hPb i hi (subset_closure h)).mem_nhds hxP)
+    ((isOpen_box hab hP htP fun i hi h ↦ hPb i hi (subset_closure h)).mem_nhds hxP)
     fun y hy i hi ↦ subset_closure (hy i hi),
     isClosed_box hab (fun _ ↦ isClosed_closure) hPb, fun y hy ↦ hVW (hOV fun i hi ↦ ?_)⟩
   exact hPO i (hy i hi)
 
 /-- Replace all coordinates from the index `k` on by `a`. -/
-def cut (k : ℕ) (v : ℕ → Z) : Seqs a b :=
+def cut (k : ℕ) (v : ℕ → Z) : Seqs u a b :=
   ⟨fun i ↦ if i < k then v i else a, k, fun _ hi ↦ ite_eq_right (not_lt.mpr hi)⟩
 
 omit [TopologicalSpace Z] in
 /-- Coordinates before the cut are unchanged. -/
-theorem cut_of_lt {k i : ℕ} (h : i < k) (v : ℕ → Z) : (cut k v : Seqs a b).val i = v i :=
+theorem cut_of_lt {k i : ℕ} (h : i < k) (v : ℕ → Z) : (cut k v : Seqs u a b).val i = v i :=
   ite_eq_left h
 
 omit [TopologicalSpace Z] in
 /-- Coordinates after the cut are `a`. -/
-theorem cut_of_ge {k i : ℕ} (h : k ≤ i) (v : ℕ → Z) : (cut k v : Seqs a b).val i = a :=
+theorem cut_of_ge {k i : ℕ} (h : k ≤ i) (v : ℕ → Z) : (cut k v : Seqs u a b).val i = a :=
   ite_eq_right (not_lt.mpr h)
 
 omit [TopologicalSpace Z] in
 /-- A sequence equal to `a` from the index `k` on is not changed by the cut at `k`. -/
-theorem cut_eq {k : ℕ} (x : Seqs a b) (h : ∀ i ≥ k, x.val i = a) : cut k x.val = x := by
+theorem cut_eq {k : ℕ} (x : Seqs u a b) (h : ∀ i ≥ k, x.val i = a) : cut k x.val = x := by
   refine Subtype.ext (funext fun i ↦ ?_)
   by_cases hi : i < k
   · exact cut_of_lt hi _
   · exact (cut_of_ge (not_lt.mp hi) _).trans (h i (not_lt.mp hi)).symm
 
 /-- Cutting is continuous for the product topology on all sequences. -/
-theorem continuous_cut (k : ℕ) : Continuous (cut k : (ℕ → Z) → Seqs a b) := by
+theorem continuous_cut (k : ℕ) : Continuous (cut k : (ℕ → Z) → Seqs u a b) := by
   refine continuous_def.mpr fun W hW ↦ isOpen_iff_mem_nhds.mpr fun v hv ↦ ?_
-  obtain ⟨O, hO, hvO, hOW⟩ := isOpen_iff.mp hW _ hv
-  have hN : ∀ᶠ w : ℕ → Z in 𝓝 v, ∀ i ∈ Iio k, start (cut k v : Seqs a b) ≤ i → w i ∈ O i := by
+  obtain ⟨O, hO, -, hvO, hOW⟩ := isOpen_iff.mp hW _ hv
+  have hN : ∀ᶠ w : ℕ → Z in 𝓝 v, ∀ i ∈ Iio k, start (cut k v : Seqs u a b) ≤ i → w i ∈ O i := by
     refine (eventually_all_finite (finite_Iio k)).mpr fun i hi ↦ ?_
-    by_cases hs : start (cut k v : Seqs a b) ≤ i
+    by_cases hs : start (cut k v : Seqs u a b) ≤ i
     · have hm := hvO i hs
       rw [cut_of_lt hi] at hm
       filter_upwards [(continuous_apply i).continuousAt.preimage_mem_nhds
@@ -217,34 +264,34 @@ theorem continuous_cut (k : ℕ) : Continuous (cut k : (ℕ → Z) → Seqs a b)
     exact hm
 
 /-- The sequences equal to `a` from the index `k` on. -/
-def stage (k : ℕ) : Set (Seqs a b) := box k fun _ ↦ {a}
+def stage (k : ℕ) : Set (Seqs u a b) := box k fun _ ↦ {a}
 
 /-- The stages are closed. -/
 theorem isClosed_stage [T1Space Z] (hab : a ≠ b) (k : ℕ) :
-    IsClosed (stage k : Set (Seqs a b)) :=
+    IsClosed (stage k : Set (Seqs u a b)) :=
   isClosed_box hab (fun _ ↦ isClosed_singleton) fun _ _ h ↦ hab h.symm
 
 omit [TopologicalSpace Z] in
 /-- Every sequence lies in some stage. -/
-theorem exists_mem_stage (x : Seqs a b) : ∃ k, x ∈ stage k := x.property
+theorem exists_mem_stage (x : Seqs u a b) : ∃ k, x ∈ stage k := x.property
 
 omit [TopologicalSpace Z] in
 /-- The stages increase. -/
-theorem stage_mono {k l : ℕ} (h : k ≤ l) : (stage k : Set (Seqs a b)) ⊆ stage l :=
+theorem stage_mono {k l : ℕ} (h : k ≤ l) : (stage k : Set (Seqs u a b)) ⊆ stage l :=
   fun _ hx i hi ↦ hx i (h.trans hi)
 
 /-- No stage contains a nonempty open set if `a` is not isolated. -/
-theorem dense_compl_stage [(𝓝[≠] a).NeBot] (k : ℕ) : Dense (stage k : Set (Seqs a b))ᶜ := by
+theorem dense_compl_stage [(𝓝[≠] a).NeBot] (k : ℕ) : Dense (stage k : Set (Seqs u a b))ᶜ := by
   refine dense_iff_inter_open.mpr ?_
   rintro W hW ⟨x, hx⟩
-  obtain ⟨O, hO, hxO, hOW⟩ := isOpen_iff.mp hW x hx
+  obtain ⟨O, hO, -, hxO, hOW⟩ := isOpen_iff.mp hW x hx
   obtain ⟨n, hn⟩ := x.property
   let m := max (max n k) (start x)
   have ham : a ∈ O m := hn m (by omega) ▸ hxO m (by omega)
   obtain ⟨z, hz, hza⟩ := (frequently_nhdsWithin_iff.mp
     (Eventually.frequently (self_mem_nhdsWithin : {a}ᶜ ∈ 𝓝[≠] a))).and_eventually
       ((hO m).mem_nhds ham) |>.exists
-  let y : Seqs a b := ⟨Function.update x.val m z, m + 1, fun i hi ↦ by
+  let y : Seqs u a b := ⟨Function.update x.val m z, m + 1, fun i hi ↦ by
     rw [Function.update_of_ne (by omega)]
     exact hn i (by omega)⟩
   refine ⟨y, hOW fun i hi ↦ ?_, fun hy ↦ hz.1 ?_⟩
@@ -255,10 +302,10 @@ theorem dense_compl_stage [(𝓝[≠] a).NeBot] (k : ℕ) : Dense (stage k : Set
   · simpa [y] using hy m (by omega)
 
 /-- The space of sequences is not a Baire space. -/
-theorem not_baireSpace [T1Space Z] [(𝓝[≠] a).NeBot] (hab : a ≠ b) : ¬ BaireSpace (Seqs a b) := by
+theorem not_baireSpace [T1Space Z] [(𝓝[≠] a).NeBot] (hab : a ≠ b) : ¬ BaireSpace (Seqs u a b) := by
   intro _
   have hd := dense_iInter_of_isOpen_nat
-    (fun k ↦ (isClosed_stage (a := a) (b := b) hab k).isOpen_compl) dense_compl_stage
+    (fun k ↦ (isClosed_stage (u := u) (a := a) (b := b) hab k).isOpen_compl) dense_compl_stage
   obtain ⟨x, hx⟩ := hd.nonempty_iff.mpr ⟨⟨fun _ ↦ a, 0, fun _ _ ↦ rfl⟩⟩
   obtain ⟨k, hk⟩ := exists_mem_stage x
   exact mem_iInter.mp hx k hk
@@ -267,7 +314,7 @@ theorem not_baireSpace [T1Space Z] [(𝓝[≠] a).NeBot] (hab : a ≠ b) : ¬ Ba
 can be restricted to a neighbourhood of `a` at `k` so that the cuts at `k + 1` lie there as
 well. -/
 theorem exists_step [T3Space Z] [SeqCompactSpace Z] [(𝓝 a).IsCountablyGenerated] (hab : a ≠ b)
-    {W : Set (Seqs a b)} (hW : IsOpen W) (k : ℕ) {D : Set (ℕ → Z)} (hD : IsClosed D)
+    {W : Set (Seqs False a b)} (hW : IsOpen W) (k : ℕ) {D : Set (ℕ → Z)} (hD : IsClosed D)
     (hDW : ∀ v ∈ D, cut k v ∈ W) : ∃ U : Set Z, IsOpen U ∧ a ∈ U ∧ b ∉ closure U ∧
       ∀ v ∈ D, v k ∈ closure U → cut (k + 1) v ∈ W := by
   obtain ⟨K, hK, hKb⟩ := (closed_nhds_basis a).exists_antitone_subbasis
@@ -294,20 +341,20 @@ theorem exists_step [T3Space Z] [SeqCompactSpace Z] [(𝓝 a).IsCountablyGenerat
     refine hKb.toHasBasis.tendsto_right_iff.mpr fun m _ ↦ ?_
     filter_upwards [hφt.eventually hev, hφt.eventually_ge_atTop m] with n hn hmn
     exact hKb.antitone hmn (hvK _ hn)
-  have hcut : (cut (k + 1) w : Seqs a b) = cut k w := by
+  have hcut : (cut (k + 1) w : Seqs False a b) = cut k w := by
     refine Subtype.ext (funext fun i ↦ ?_)
     rcases lt_trichotomy i k with hi | rfl | hi
     · rw [cut_of_lt hi, cut_of_lt (by omega)]
     · rw [cut_of_ge le_rfl, cut_of_lt (by omega), hwk]
     · rw [cut_of_ge hi.le, cut_of_ge (by omega)]
   have hmem : cut (k + 1) w ∈ W := hcut ▸ hDW w hwD
-  have hlim := ((continuous_cut (a := a) (b := b) (k + 1)).tendsto w).comp hw
+  have hlim := ((continuous_cut (u := False) (a := a) (b := b) (k + 1)).tendsto w).comp hw
   obtain ⟨n, hn, hn'⟩ := ((hlim.eventually (hW.mem_nhds hmem)).and (hφt.eventually hev)).exists
   exact hvW _ hn' hn
 
 /-- Every open set containing a stage contains the closure of an open set containing it. -/
 theorem exists_isOpen_closure_subset [T3Space Z] [SeqCompactSpace Z]
-    [(𝓝 a).IsCountablyGenerated] (hab : a ≠ b) {W : Set (Seqs a b)} (hW : IsOpen W) (k : ℕ)
+    [(𝓝 a).IsCountablyGenerated] (hab : a ≠ b) {W : Set (Seqs False a b)} (hW : IsOpen W) (k : ℕ)
     (hk : stage k ⊆ W) : ∃ N, IsOpen N ∧ stage k ⊆ N ∧ closure N ⊆ W := by
   let S (j : ℕ) := {D : Set (ℕ → Z) // IsClosed D ∧ ∀ v ∈ D, cut (k + j) v ∈ W}
   choose U hU haU hbU hUW using fun (j : ℕ) (D : S j) ↦
@@ -318,9 +365,10 @@ theorem exists_isOpen_closure_subset [T3Space Z] [SeqCompactSpace Z]
   let D₀ : S 0 := ⟨univ, isClosed_univ, fun v _ ↦ hk fun i hi ↦ cut_of_ge hi v⟩
   let D : (j : ℕ) → S j := fun j ↦ Nat.rec D₀ next j
   let P : ℕ → Set Z := fun i ↦ U (i - k) (D (i - k))
-  refine ⟨box k P, isOpen_box hab (fun _ ↦ hU _ _) (fun i _ h ↦ hbU _ _ (subset_closure h)),
+  refine ⟨box k P, isOpen_box hab (fun _ ↦ hU _ _) False.elim
+      (fun i _ h ↦ hbU _ _ (subset_closure h)),
     fun x hx i hi ↦ (show x.val i = a from hx i hi).symm ▸ haU _ _, ?_⟩
-  have hPc : closure (box k P : Set (Seqs a b)) ⊆ box k fun i ↦ closure (P i) :=
+  have hPc : closure (box k P : Set (Seqs False a b)) ⊆ box k fun i ↦ closure (P i) :=
     closure_minimal (fun x hx i hi ↦ subset_closure (hx i hi))
       (isClosed_box hab (fun _ ↦ isClosed_closure) fun _ _ ↦ hbU _ _)
   refine hPc.trans fun x hx ↦ ?_
@@ -338,14 +386,14 @@ theorem exists_isOpen_closure_subset [T3Space Z] [SeqCompactSpace Z]
   rwa [cut_eq x fun i hi ↦ hn i (by omega)] at this
 
 /-- Countably many open sets covering the space have finite subfamilies covering each stage. -/
-theorem exists_stage_subset [SeqCompactSpace Z] {U : ℕ → Set (Seqs a b)}
+theorem exists_stage_subset [SeqCompactSpace Z] {U : ℕ → Set (Seqs False a b)}
     (hU : ∀ n, IsOpen (U n)) (hc : ⋃ n, U n = univ) (k : ℕ) :
     ∃ m, k ≤ m ∧ stage k ⊆ ⋃ i < m, U i := by
   by_contra! h
   choose x hx hxU using fun j ↦ not_subset.mp (h (k + j) (Nat.le_add_right k j))
   obtain ⟨w, φ, hφ, hw⟩ := SeqCompactSpace.tendsto_subseq fun j ↦ (x j).val
-  obtain ⟨i, hi⟩ := mem_iUnion.mp (hc.symm ▸ mem_univ (cut k w : Seqs a b))
-  have hlim := ((continuous_cut (a := a) (b := b) k).tendsto w).comp hw
+  obtain ⟨i, hi⟩ := mem_iUnion.mp (hc.symm ▸ mem_univ (cut k w : Seqs False a b))
+  have hlim := ((continuous_cut (u := False) (a := a) (b := b) k).tendsto w).comp hw
   obtain ⟨n, hn, hin⟩ := ((hlim.eventually ((hU i).mem_nhds hi)).and
     (hφ.tendsto_atTop.eventually_gt_atTop i)).exists
   have hn' : x (φ n) ∈ U i := cut_eq (x (φ n)) (hx (φ n)) ▸ hn
@@ -353,9 +401,9 @@ theorem exists_stage_subset [SeqCompactSpace Z] {U : ℕ → Set (Seqs a b)}
 
 /-- The space of sequences is countably paracompact. -/
 theorem countablyParacompactSpace [T3Space Z] [SeqCompactSpace Z] [(𝓝 a).IsCountablyGenerated]
-    (hab : a ≠ b) : CountablyParacompactSpace (Seqs a b) := by
+    (hab : a ≠ b) : CountablyParacompactSpace (Seqs False a b) := by
   refine ⟨fun 𝒰 h𝒰 hO hc ↦ ?_⟩
-  let x₀ : Seqs a b := ⟨fun _ ↦ a, 0, fun _ _ ↦ rfl⟩
+  let x₀ : Seqs False a b := ⟨fun _ ↦ a, 0, fun _ _ ↦ rfl⟩
   obtain ⟨A, hA, -⟩ : x₀ ∈ ⋃₀ 𝒰 := hc.symm ▸ mem_univ x₀
   obtain ⟨U, rfl⟩ := h𝒰.exists_eq_range ⟨A, hA⟩
   have hUo (n : ℕ) : IsOpen (U n) := hO _ (mem_range_self n)
@@ -363,7 +411,7 @@ theorem countablyParacompactSpace [T3Space Z] [SeqCompactSpace Z] [(𝓝 a).IsCo
   choose m hkm hm using exists_stage_subset hUo hc
   choose N hN hkN hNU using fun k ↦ exists_isOpen_closure_subset hab
     (isOpen_iUnion fun i ↦ isOpen_iUnion fun _ : i < m k ↦ hUo i) k (hm k)
-  let V : ℕ → Set (Seqs a b) := fun n ↦ U n \ ⋃ k ∈ {k | m k ≤ n}, closure (N k)
+  let V : ℕ → Set (Seqs False a b) := fun n ↦ U n \ ⋃ k ∈ {k | m k ≤ n}, closure (N k)
   have hfin (n : ℕ) : {k | m k ≤ n}.Finite :=
     (finite_Iic n).subset fun k hk ↦ (hkm k).trans hk
   have hV (n : ℕ) : IsOpen (V n) :=
@@ -387,27 +435,27 @@ theorem countablyParacompactSpace [T3Space Z] [SeqCompactSpace Z] [(𝓝 a).IsCo
     exact ⟨U n, mem_range_self n, sdiff_subset⟩
 
 /-- Coordinates before the start are irrelevant to the topology. -/
-theorem inseparable_of_eq {x y : Seqs a b} (hs : start x = start y)
+theorem inseparable_of_eq {x y : Seqs u a b} (hs : start x = start y)
     (h : ∀ i ≥ start x, x.val i = y.val i) : Inseparable x y := by
   refine inseparable_iff_forall_isOpen.mpr fun W hW ↦ ⟨fun hx ↦ ?_, fun hy ↦ ?_⟩
-  · obtain ⟨O, -, hxO, hOW⟩ := isOpen_iff.mp hW x hx
+  · obtain ⟨O, -, -, hxO, hOW⟩ := isOpen_iff.mp hW x hx
     exact hOW fun i hi ↦ h i hi ▸ hxO i hi
-  · obtain ⟨O, -, hyO, hOW⟩ := isOpen_iff.mp hW y hy
+  · obtain ⟨O, -, -, hyO, hOW⟩ := isOpen_iff.mp hW y hy
     exact hOW fun i hi ↦ h i (hs ▸ hi) ▸ hyO i hi
 
 /-- The space of sequences is strongly connected if continuous real functions on `Z` do not
 separate `a` from `b`. -/
 theorem stronglyConnectedSpace (hab : a ≠ b) (hf : ∀ f : Z → ℝ, Continuous f → f a = f b) :
-    StronglyConnectedSpace (Seqs a b) := by
+    StronglyConnectedSpace (Seqs u a b) := by
   refine ⟨fun f ↦ ?_⟩
-  let p (n : ℕ) (v : ℕ → Z) (z : Z) : Seqs a b := cut (n + 1) (Function.update v n z)
+  let p (n : ℕ) (v : ℕ → Z) (z : Z) : Seqs u a b := cut (n + 1) (Function.update v n z)
   have hp (n : ℕ) (v : ℕ → Z) : Continuous (p n v) :=
     (continuous_cut (n + 1)).comp (continuous_const.update n continuous_id)
   have hpn (n : ℕ) (v : ℕ → Z) (z : Z) : (p n v z).val n = z :=
     (cut_of_lt (Nat.lt_succ_self n) _).trans (Function.update_self n z v)
   have hpg (n : ℕ) (v : ℕ → Z) (z : Z) (i : ℕ) (hi : n < i) : (p n v z).val i = a :=
     cut_of_ge hi _
-  have hpa (n : ℕ) (x : Seqs a b) (hx : x ∈ stage n) : p n x.val a = x := by
+  have hpa (n : ℕ) (x : Seqs u a b) (hx : x ∈ stage n) : p n x.val a = x := by
     have hu : Function.update x.val n a = x.val :=
       Function.update_eq_self_iff.mpr (hx n le_rfl).symm
     change cut (n + 1) (Function.update x.val n a) = x
@@ -415,7 +463,7 @@ theorem stronglyConnectedSpace (hab : a ≠ b) (hf : ∀ f : Z → ℝ, Continuo
     exact cut_eq x fun i hi ↦ hx i (by omega)
   have hps (n : ℕ) (v : ℕ → Z) : start (p n v b) = n :=
     start_eq hab _ (fun i hi ↦ (hpg n v b i hi).symm ▸ hab) (hpn n v b)
-  have key (n : ℕ) (x y : Seqs a b) (hx : x ∈ stage n) (hy : y ∈ stage n) : f x = f y := by
+  have key (n : ℕ) (x y : Seqs u a b) (hx : x ∈ stage n) (hy : y ∈ stage n) : f x = f y := by
     have hi : Inseparable (p n x.val b) (p n y.val b) := by
       refine inseparable_of_eq ((hps n _).trans (hps n _).symm) fun i hi ↦ ?_
       rw [hps] at hi
@@ -458,12 +506,12 @@ instance neBot_nhdsNE_pos : (𝓝[≠] (Space.pos : Corkscrew)).NeBot := by
 /-- The Kolmogorov quotient of the space of sequences in the corkscrew that are eventually its
 upper end. -/
 abbrev CorkscrewSeqs : Type :=
-  SeparationQuotient (Seqs (Space.pos : Corkscrew) (Space.neg : Corkscrew))
+  SeparationQuotient (Seqs False (Space.pos : Corkscrew) (Space.neg : Corkscrew))
 
 private theorem pos_ne_neg : (Space.pos : Corkscrew) ≠ Space.neg := by simp
 
 instance : T3Space CorkscrewSeqs :=
-  have := regularSpace pos_ne_neg
+  have := regularSpace (u := False) pos_ne_neg
   inferInstance
 
 instance : CountablyParacompactSpace CorkscrewSeqs :=
