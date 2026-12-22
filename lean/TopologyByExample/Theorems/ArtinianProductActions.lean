@@ -30,10 +30,13 @@ open Function
 namespace TopologyByExample.RigidChainProduct
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-  [T0Space X] [T0Space Y] [HereditarilyConnectedSpace Y]
+  [T0Space X] [T0Space Y]
 
-private theorem share_coordinate_of_specializes (e : X × Y ≃ₜ X × Y)
-    (x : X) {y z : Y} (h : y ⤳ z) :
+/-- A vertical interval in a linearly ordered principal open cannot map to a
+rectangle with distinct opposite coordinates. -/
+theorem share_coordinate_of_specializes (e : X × Y ≃ₜ X × Y)
+    (x : X) {y z : Y} (h : y ⤳ z)
+    (linear : ∀ p q : Y, p ⤳ z → q ⤳ z → p ⤳ q ∨ q ⤳ p) :
     (e (x, y)).1 = (e (x, z)).1 ∨ (e (x, y)).2 = (e (x, z)).2 := by
   let a := e (x, y)
   let b := e (x, z)
@@ -52,8 +55,11 @@ private theorem share_coordinate_of_specializes (e : X × Y ≃ₜ X × Y)
     aux v (specializes_prod.mpr ⟨h₁, specializes_rfl⟩)
       (specializes_prod.mpr ⟨specializes_rfl, h₂⟩)
   have he : (e.symm u).1 = (e.symm v).1 := hu.trans hv.symm
-  rcases HereditarilyConnectedSpace.specializes_or_specializes (e.symm u).2 (e.symm v).2 with
-    huv | hvu
+  have below (p : X × Y) (hp : p ⤳ b) : (e.symm p).2 ⤳ z := by
+    have hp' : e.symm p ⤳ (x, z) := by simpa [b] using hp.map e.symm.continuous
+    exact (specializes_prod.mp hp').2
+  rcases linear _ _ (below u (specializes_prod.mpr ⟨h₁, specializes_rfl⟩))
+      (below v (specializes_prod.mpr ⟨specializes_rfl, h₂⟩)) with huv | hvu
   · have h' : e.symm u ⤳ e.symm v := specializes_prod.mpr ⟨he ▸ specializes_rfl, huv⟩
     have h'' : u ⤳ v := by simpa using h'.map e.continuous
     exact Or.inr (h₂.antisymm (specializes_prod.mp h'').2).eq
@@ -61,11 +67,15 @@ private theorem share_coordinate_of_specializes (e : X × Y ≃ₜ X × Y)
     have h'' : v ⤳ u := by simpa using h'.map e.continuous
     exact Or.inl (h₁.antisymm (specializes_prod.mp h'').1).eq
 
+variable [HereditarilyConnectedSpace Y]
+
 private theorem share_coordinate (e : X × Y ≃ₜ X × Y) (x : X) (y z : Y) :
     (e (x, y)).1 = (e (x, z)).1 ∨ (e (x, y)).2 = (e (x, z)).2 := by
   rcases HereditarilyConnectedSpace.specializes_or_specializes y z with h | h
   · exact share_coordinate_of_specializes e x h
-  · exact (share_coordinate_of_specializes e x h).imp Eq.symm Eq.symm
+      fun p q _ _ ↦ HereditarilyConnectedSpace.specializes_or_specializes p q
+  · exact (share_coordinate_of_specializes e x h
+      fun p q _ _ ↦ HereditarilyConnectedSpace.specializes_or_specializes p q).imp Eq.symm Eq.symm
 
 variable [Finite X] [Infinite Y]
 
@@ -83,23 +93,29 @@ theorem first (e : X × Y ≃ₜ X × Y) (x : X) (y z : Y) :
   intro u v huv
   exact congrArg Prod.snd (e.injective (Prod.ext huv ((same u).trans (same v).symm)))
 
+/-- Preservation of every vertical line as a set of constant first coordinate. -/
+@[expose] def PreservesLines (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y] : Prop :=
+  ∀ (e : X × Y ≃ₜ X × Y) (x : X) (y z : Y), (e (x, y)).1 = (e (x, z)).1
+
 /-- The induced permutation of vertical lines is a homeomorphism of the first factor. -/
-noncomputable def base (e : X × Y ≃ₜ X × Y) (y : Y) : X ≃ₜ X where
+@[expose] noncomputable def baseOfLines (lines : PreservesLines X Y)
+    (e : X × Y ≃ₜ X × Y) (y : Y) : X ≃ₜ X where
   toFun x := (e (x, y)).1
   invFun x := (e.symm (x, y)).1
-  left_inv x := by simpa using first e.symm (e (x, y)).1 y (e (x, y)).2
-  right_inv x := by simpa using first e (e.symm (x, y)).1 y (e.symm (x, y)).2
+  left_inv x := by simpa using lines e.symm (e (x, y)).1 y (e (x, y)).2
+  right_inv x := by simpa using lines e (e.symm (x, y)).1 y (e.symm (x, y)).2
   continuous_toFun := (e.continuous.comp (continuous_id.prodMk continuous_const)).fst
   continuous_invFun := (e.symm.continuous.comp (continuous_id.prodMk continuous_const)).fst
 
-/-- On each vertical line the second coordinate gives a homeomorphism of the chain. -/
-noncomputable def vertical (e : X × Y ≃ₜ X × Y) (x : X) (y : Y) : Y ≃ₜ Y where
+/-- On each vertical line the second coordinate gives a homeomorphism of the second factor. -/
+@[expose] noncomputable def fibreOfLines (lines : PreservesLines X Y)
+    (e : X × Y ≃ₜ X × Y) (x : X) (y : Y) : Y ≃ₜ Y where
   toFun z := (e (x, z)).2
   invFun z := (e.symm ((e (x, y)).1, z)).2
-  left_inv z := by rw [first e x y z]; simp
+  left_inv z := by rw [lines e x y z]; simp
   right_inv z := by
     have he : (e.symm ((e (x, y)).1, z)).1 = x := by
-      simpa using first e.symm (e (x, y)).1 z (e (x, y)).2
+      simpa using lines e.symm (e (x, y)).1 z (e (x, y)).2
     have eq : (x, (e.symm ((e (x, y)).1, z)).2) = e.symm ((e (x, y)).1, z) :=
       Prod.ext he.symm rfl
     exact congrArg Prod.snd ((congrArg e eq).trans (e.apply_symm_apply _))
@@ -112,10 +128,10 @@ variable [RigidSpace Y]
 theorem split (e : X × Y ≃ₜ X × Y) :
     ∃ f : X ≃ₜ X, e = f.prodCongr (Homeomorph.refl Y) := by
   obtain ⟨y⟩ := (inferInstance : Nonempty Y)
-  refine ⟨base e y, Homeomorph.ext ?_⟩
+  refine ⟨baseOfLines first e y, Homeomorph.ext ?_⟩
   rintro ⟨x, z⟩
   exact Prod.ext (first e x z y)
-    (congrArg (fun h : Y ≃ₜ Y ↦ h z) (RigidSpace.out (vertical e x y)))
+    (congrArg (fun h : Y ≃ₜ Y ↦ h z) (RigidSpace.out (fibreOfLines first e x y)))
 
 end TopologyByExample.RigidChainProduct
 

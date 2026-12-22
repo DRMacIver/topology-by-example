@@ -7,7 +7,7 @@ from topology_by_example.finite_profiles import COORDINATES
 
 NS = "TopologyByExample.FinitePoset."
 MODULES = ["TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnit" + suffix
-           for suffix in ("Doubles", "Pairs", "Sum", "Diagonal", "AsphericalSum")]
+           for suffix in ("Doubles", "Pairs", "Sum", "Diagonal", "AsphericalSum", "Models")]
 
 
 def bit(word, name):
@@ -75,8 +75,8 @@ def extensions(words):
                     marked = decorate(w, g, a, semi, True)
                     offer("controlRigidWord", (w,), marked, cut, False)
 
-    # One summand has Euler characteristic zero, so the sign for the sum
-    # equals the conjunction. The first summand can be marked independently.
+    # When one Euler characteristic vanishes, the sign for the sum equals
+    # the conjunction. The first summand can be marked independently.
     for w, u in product(rigid, repeat=2):
         if not bit(w, "connected"):
             continue
@@ -95,6 +95,15 @@ def extensions(words):
                 # Both summands are aspherical with finite fundamental groups.
                 offer("sumRigidSelfWord", (w,), output, False, False)
     return results
+
+
+def pointed_models():
+    """Contractible finite models controlling every prescribed basepoint."""
+    for d, g, a, semi, cut, stab, pointed in product((False, True), repeat=7):
+        if g and (not a or stab):
+            continue
+        v = 2146967552 | mask("dim-at-most-one") * d | RIGID * g | ABELIAN * a | SEMI * semi
+        yield v, cut, stab, pointed
 
 
 def apply(fn, *args):
@@ -117,5 +126,12 @@ def check(extended):
         checks.append(catalogue.claim(
             f"artinian/{v}/{int(cut)}/{int(stab)}", hypotheses, target,
             f"by apply {NS}Extended.{rule} {arguments}; decide +kernel",
+        ))
+    for v, cut, stab, pointed in pointed_models():
+        arguments = [str(b).lower() for b in (cut, stab, pointed)]
+        checks.append(catalogue.claim(
+            f"artinian/pointed/{v}/{int(cut)}/{int(stab)}/{int(pointed)}", [],
+            apply(NS + "Extended.Pointed", row(v), *arguments),
+            f"by apply {NS}Extended.unitWord; decide +kernel",
         ))
     catalogue.run_checks(checks, MODULES)

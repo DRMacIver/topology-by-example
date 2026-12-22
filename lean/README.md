@@ -143,7 +143,19 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianOrdinalTails` controls the sizes of their closed sets.
   `ArtinianProductActions`, `ArtinianProductCovers` and `ArtinianProductFixed`
   transport automorphisms, separation, covering dimension and fixed points
-  to products with chains.
+  to products with chains. `ArtinianProductFocal` gives continuous choices of
+  fixed points in pointed d-spaces. `ArtinianProductSeparation` and
+  `ArtinianProductUniform` treat hyperconnected and indiscrete factors and
+  an obstruction to complete normality. `ArtinianStem` defines an initial
+  chain for recognising the factors.
+  `ArtinianFence`, `ArtinianFenceFamily` and `ArtinianDeformation` construct finite
+  homotopy models relative to prescribed finite sets. `ArtinianIsolatedUnit`,
+  `ArtinianDeformationUnit` and `ArtinianHomotopyAgreement` apply these models
+  to H-spaces, contractions and dimension.
+  `ArtinianInflation`, `ArtinianInflationSize`, `ArtinianInflationPoints`,
+  `ArtinianInflationSeparation`, `ArtinianInflationActions` and
+  `ArtinianInflationChange` allow arbitrary indiscrete fibres over a T₀ space.
+  `ArtinianMarked` and `ArtinianMarkedModels` prescribe the singleton fibres.
   `ArtinianOrdinalFibres`, `ArtinianOrdinalFibresPoints` and `ArtinianOrdinalFibresSize`
   describe the hereditarily connected case by ordinals with indiscrete fibres.
   `ArtinianOrdinalFibresActions` and `ArtinianOrdinalFibresGroups` compute the
@@ -174,6 +186,8 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianFiniteUnitColours` and `ArtinianFiniteUnitDiagonal` implement prescribed
   actions, and `ArtinianFiniteUnitAsphericalSum` controls the Euler characteristic
   of sums of aspherical examples.
+  `ArtinianFiniteUnitPointed`, `ArtinianFiniteUnitSeeds`, `ArtinianFiniteUnitRigidSeed`
+  and `ArtinianFiniteUnitModels` vary pointed contractions independently of the action.
   `ArtinianContractions` and `ArtinianLongChains` give criteria for pointed contractions.
   `ArtinianFiniteUnit` proves the existence of homotopy units for contractible
   spaces with finitely many opens. `ArtinianFiniteUnitBeat` characterises pointed

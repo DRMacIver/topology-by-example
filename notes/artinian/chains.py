@@ -316,6 +316,10 @@ BASE_THEOREMS = {
     "growing": "ordinal-indiscrete-fibres-unbounded-finite",
 }
 LEAN = {
+    "ordinal-lower-uncountable-closed": "LowerOrdinal.uncountableClosed_iff",
+    "ordinal-lower-closed-tails": "LowerOrdinal.closed_tests",
+    "ordinal-lower-countable-sum": "LowerOrdinal.countable_sum_initial",
+    "product-pseudonormal-countable-closed-test": "UltraconnectedProduct.pseudonormal_iff",
     "alexandrov-generic-focal-no-isolated-no-closed-stabilizers":
         "PointStabilizers.of_generic_focal",
     "nontrivial-stabilizers-not-t0-not-indiscrete-four-points":
@@ -371,7 +375,7 @@ def required_condition(m: Mapping[str, bool]) -> str:
         return "ch" if m["cardinality-c"] else "not_ch"
     if m["cardinality-c"]:
         return "not_ch"
-    countable_cofinality = m["t0"] and m["toronto"] and m["lindelof"]
+    countable_cofinality = m["hereditarily-connected"] and m["t0"] and m["toronto"] and m["lindelof"]
     if m["cardinality-less-than-c"]:
         return "singular_gap_aleph1_c" if countable_cofinality else "gap_aleph1_c"
     if m["cardinality-less-than-2-to-c"]:
@@ -473,6 +477,23 @@ def classify(properties, clauses, candidates):
             }
     require(len(ledger) == len(rows), "ledger size mismatch")
     return ledger
+
+
+def variants(record):
+    """Yield all closed-size options for an infinite T0 ordinal record."""
+    if record["kind"] != "ordinal" or record["shape"] is None:
+        return
+    tail = record["shape"]["tail"]
+    uncountable = not record["proved"]["countable"]
+    large = tail == "omega1" or tail == "initial" and uncountable
+    yield dict(record, all_closed_uncountable=large,
+               references=record["references"] + ["ordinal-lower-closed-tails"])
+    if tail == "omega" and uncountable:
+        # k * omega has each intervening tail uncountable, including at the
+        # singular cardinals k. The original k + omega had a countable tail.
+        yield dict(record, all_closed_uncountable=True,
+                   shape=dict(record["shape"], tail="times_omega"),
+                   references=record["references"] + ["ordinal-lower-countable-sum"])
 
 
 def classify_bits(theory):
