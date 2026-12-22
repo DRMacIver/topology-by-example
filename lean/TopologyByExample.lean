@@ -1036,6 +1036,7 @@ public import TopologyByExample.Forcing.RandomGuess.Stage
 public import TopologyByExample.Forcing.RandomGuess.Stages
 public import TopologyByExample.Forcing.RandomGuess.Submodel
 public import TopologyByExample.Forcing.RandomGuess.Successor
+public import TopologyByExample.Forcing.RandomGuess.Supply
 public import TopologyByExample.Forcing.RandomGuess.Switch
 public import TopologyByExample.Forcing.RandomGuess.System
 public import TopologyByExample.Forcing.RandomGuess.SystemCodes
