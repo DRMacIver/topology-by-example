@@ -6,6 +6,7 @@ mod kbdata;
 mod kernels;
 mod links;
 mod piprover;
+mod rows;
 mod site;
 mod site_cells;
 mod site_check;
@@ -477,5 +478,6 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(site_check::check_links_threads, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::blake3_hex, m)?)?;
     m.add("KB_VERSION", tbe_query_core::KB_VERSION)?;
+    rows::register(m)?;
     Ok(())
 }

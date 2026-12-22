@@ -140,6 +140,27 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianAlgebraRetraction` and `ArtinianAlgebraFixed` apply the comparisons to
   covering dimension, H-spaces and fixed points.
   `ArtinianOrdinalModels` constructs lower set topologies of prescribed size.
+  `ArtinianOrdinalTails` controls the sizes of their closed sets.
+  `ArtinianProductActions`, `ArtinianProductCovers` and `ArtinianProductFixed`
+  transport automorphisms, separation, covering dimension and fixed points
+  to products with chains. `ArtinianProductFocal` gives continuous choices of
+  fixed points in pointed d-spaces. `ArtinianProductSeparation` and
+  `ArtinianProductUniform` treat hyperconnected and indiscrete factors and
+  an obstruction to complete normality. `ArtinianStem` and `ArtinianStemProduct`
+  use an initial chain to recognise the factors.
+  `ArtinianEnds`, `ArtinianEndCovers`, `ArtinianEndCoherence`,
+  `ArtinianEndActions` and `ArtinianEndModels` control separation, covers and
+  symmetry groups of ordinal sums.
+  `ArtinianFiniteUnitCuts` and `ArtinianFiniteUnitDoor` give restrictions
+  on cut points and on symmetries of door spaces.
+  `ArtinianFence`, `ArtinianFenceFamily` and `ArtinianDeformation` construct finite
+  homotopy models relative to prescribed finite sets. `ArtinianIsolatedUnit`,
+  `ArtinianDeformationUnit` and `ArtinianHomotopyAgreement` apply these models
+  to H-spaces, contractions and dimension.
+  `ArtinianInflation`, `ArtinianInflationSize`, `ArtinianInflationPoints`,
+  `ArtinianInflationSeparation`, `ArtinianInflationActions` and
+  `ArtinianInflationChange` allow arbitrary indiscrete fibres over a T₀ space.
+  `ArtinianMarked` and `ArtinianMarkedModels` prescribe the singleton fibres.
   `ArtinianOrdinalFibres`, `ArtinianOrdinalFibresPoints` and `ArtinianOrdinalFibresSize`
   describe the hereditarily connected case by ordinals with indiscrete fibres.
   `ArtinianOrdinalFibresActions` and `ArtinianOrdinalFibresGroups` compute the
@@ -155,6 +176,9 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   dimension. `ArtinianDimensionRational` and `ArtinianUnitEuler`
   study rational acyclicity and the Euler characteristic. `ArtinianUnitFixed`
   constructs finite retracts in the compact coherent T₀ case.
+  `ArtinianCompactControl` arranges agreement on pointed contractions and fixed
+  points. `ArtinianFiniteUnitComponents` studies clopen components of spaces
+  admitting a free orbit and a fixed-point-free homeomorphism.
   `Spaces/SingleBeat` gives an eight-point contractible space where one point
   cannot be fixed during a contraction. `Slices/FiniteT0/ArtinianFiniteUnitExtensions`
   refines the finite classification by cut points and actions of point stabilizers.
@@ -164,6 +188,11 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianFiniteUnitCycle`, `ArtinianFiniteUnitLeaves`, `ArtinianFiniteUnitControl`,
   `ArtinianFiniteUnitPairs` and `ArtinianFiniteUnitSum` vary these actions on
   connected and disconnected spaces.
+  `ArtinianFiniteUnitColours` and `ArtinianFiniteUnitDiagonal` implement prescribed
+  actions, and `ArtinianFiniteUnitAsphericalSum` controls the Euler characteristic
+  of sums of aspherical examples.
+  `ArtinianFiniteUnitPointed`, `ArtinianFiniteUnitSeeds`, `ArtinianFiniteUnitRigidSeed`
+  and `ArtinianFiniteUnitModels` vary pointed contractions independently of the action.
   `ArtinianContractions` and `ArtinianLongChains` give criteria for pointed contractions.
   `ArtinianFiniteUnit` proves the existence of homotopy units for contractible
   spaces with finitely many opens. `ArtinianFiniteUnitBeat` characterises pointed

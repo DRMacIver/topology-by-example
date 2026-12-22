@@ -1,15 +1,23 @@
 ---
-name: 'Under $\mathsf{PFA}$, countably tight compact Hausdorff spaces of weight at most $\mathfrak{c}$ have cardinality at most $\mathfrak{c}$'
-kind: general
+name: Under $\mathsf{PFA}$, countably tight compact Hausdorff spaces of weight at
+  most $\mathfrak{c}$ have cardinality at most $\mathfrak{c}$
+kind: implication
+hypotheses:
+- compact
+- t2
+- countable-tightness
+- weight-at-most-c
+conclusion: cardinality-at-most-c
 status: lean
-axioms: [pfa]
+axioms:
+- pfa
 lean: TopologyByExample.CompactHausdorff.pfa_compact_t2_countablyTight_weightAtMostContinuum_cardAtMostContinuum
-concerns:
-  properties: [compact, t2, countable-tightness, weight-at-most-c, cardinality-at-most-c]
 references:
 - source: dow-juhasz-2023
   locator: Lemma 2.2, Theorem 3.1, and Theorem 3.2
-  note: single-step proper side-condition forcing bounding cardinality by countable powers of weight for regular Hausdorff spaces with countable free-set number under PFA
+  note: single-step proper side-condition forcing bounding cardinality by countable
+    powers of weight for regular Hausdorff spaces with countable free-set number under
+    PFA
 ---
 ## Statement
 

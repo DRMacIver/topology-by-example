@@ -3119,9 +3119,9 @@ gives 11,454,467,028 and 57,333,959,728 before switches, for a total of
 
 The relations for [linear orders with their upper sets as open sets](../countable-chains/README.md)
 settle further signs, for example that the open long ray lacks a compact-open topological
-homeomorphism group. One more input signature is distinguished, for 1,189, and a smaller
-term makes one term on the negative side redundant. With the other signs settled since, this leaves
-296 and 610. Settling signs only adds certified combinations, so the counts above remain lower
+homeomorphism group. One more input signature is distinguished, and a smaller term makes one term on
+the negative side redundant. With the other signs settled since, there are 1,188 inputs, and 296 and
+610 terms. Settling signs only adds certified combinations, so the counts above remain lower
 bounds. They have not been recomputed.
 
 The new quasi-sobriety rule also supplies a negative sign on the product
