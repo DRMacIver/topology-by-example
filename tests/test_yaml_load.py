@@ -313,11 +313,14 @@ def _run_front_matter_tree_fuzz(tmp_path: Path, *, max_workers: int = 4) -> None
     assert taken > 300 and errors > 100
 
 
-def _run_front_matter_tree_content(*, max_workers: int = 4) -> None:
+def _run_front_matter_tree_content(*, max_workers: int = 4, files: list[str] | None = None,
+                                   tree: dict | None = None) -> None:
     from topology_by_example.content import CONTENT_DIR, split_front_matter
 
-    tree = yaml_load.front_matter_tree(CONTENT_DIR)
-    files = _content_md_files()
+    if tree is None:
+        tree = yaml_load.front_matter_tree(CONTENT_DIR)
+    if files is None:
+        files = _content_md_files()
     assert set(tree) <= set(files)
     assert len(tree) > 0.95 * len(files) > 1000
     present = [path for path in files if path in tree]
@@ -334,11 +337,12 @@ def _run_front_matter_tree_content(*, max_workers: int = 4) -> None:
 
 @pytest.fixture(scope="module")
 def _bg_yaml_heavy(request, tmp_path_factory):
-    """Overlap the independent heavy YAML checks while the single-threaded PyO3 dict build
-    in `front_matter_tree(CONTENT_DIR)` runs, so 3 cores do not sit idle."""
+    """Overlap `fuzz`, `subset` (and the `os.walk` file listing) with `front_matter_tree`,
+    then verify all 35k files across all 4 workers so no cores sit idle."""
     import json as _json
     import os
     import traceback as _tb
+    from topology_by_example.content import CONTENT_DIR
 
     names = {
         item.originalname
@@ -360,7 +364,7 @@ def _bg_yaml_heavy(request, tmp_path_factory):
     ):
         return None
     # Warm the directory listing once before forking so all children share it copy-on-write.
-    _content_md_files()
+    files = _content_md_files()
     fuzz_dir = tmp_path_factory.mktemp("yaml_fuzz")
     tasks = [
         ("subset", lambda: _run_native_subset_real_and_mutations(max_workers=1)),
@@ -386,16 +390,15 @@ def _bg_yaml_heavy(request, tmp_path_factory):
         os.close(w_fd)
         children.append((key, pid, r_fd))
 
-    # Run `front_matter_tree(CONTENT_DIR)` on the main thread concurrently with the 2 children,
-    # using 2 check workers so total active processes stays <= 4 on 4-vCPU CI.
-    content_res: tuple[bool, str]
+    # Build the Rust front_matter_tree while `subset` and `fuzz` run in parallel.
+    tree = None
+    content_err = ""
     try:
-        _run_front_matter_tree_content(max_workers=2)
-        content_res = (True, "")
+        tree = yaml_load.front_matter_tree(CONTENT_DIR)
     except BaseException:
-        content_res = (False, _tb.format_exc())
+        content_err = _tb.format_exc()
 
-    out: dict[str, tuple[bool, str]] = {"content": content_res}
+    out: dict[str, tuple[bool, str]] = {}
     for key, pid, r_fd in children:
         parts = []
         while data := os.read(r_fd, 65536):
@@ -408,6 +411,16 @@ def _bg_yaml_heavy(request, tmp_path_factory):
             out[key] = (ok, err)
         except Exception:
             out[key] = (False, raw or f"worker exited with status {status}")
+
+    # Now all 4 cores are free for the 35k-file split_front_matter comparison.
+    if content_err:
+        out["content"] = (False, content_err)
+    else:
+        try:
+            _run_front_matter_tree_content(max_workers=4, files=files, tree=tree)
+            out["content"] = (True, "")
+        except BaseException:
+            out["content"] = (False, _tb.format_exc())
     return out
 
 

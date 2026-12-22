@@ -2599,11 +2599,7 @@ def _install_parallel_site_tests():
     import os as _os
     import traceback as _tb
 
-    excluded = {
-        "test_parallel_build_matches_serial",
-        "test_parallel_build_with_fork_matches_serial",
-        "test_parallel_build_reports_the_first_error",
-    }
+    excluded: set[str] = set()
     bg_funcs: dict[str, tuple[object, tuple[str, ...]]] = {}
     bg_results: dict[str, tuple[bool, str]] | None = None
 
@@ -2649,8 +2645,17 @@ def _install_parallel_site_tests():
             bg_results = None
             yield
             return
+        # Pre-warm the shared read-only leanified fixture once before forking.
+        _leanified_fixture_dir()
+        # Put the heaviest tests first so LPT/round-robin spreads them across distinct workers.
+        heavy = (
+            "test_parallel_build_matches_serial",
+            "test_parallel_build_reports_the_first_error",
+            "test_parallel_build_with_fork_matches_serial",
+        )
+        ordered = [n for n in heavy if n in selected] + [n for n in selected if n not in heavy]
         base = tmp_path_factory.mktemp("site_par")
-        buckets = [selected[i::n_workers] for i in range(n_workers)]
+        buckets = [ordered[i::n_workers] for i in range(n_workers)]
         children = []
         for wi, names in enumerate(buckets):
             if not names:

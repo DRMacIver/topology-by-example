@@ -158,8 +158,7 @@ def test_frontier_submodule_index_and_reconstruction(toy_content, tmp_path):
     assert not cells and not skipped
 
 
-@pytest.mark.integration
-def test_catalogue_locations():
+def _run_catalogue_locations() -> None:
     catalogue = load_open_problems_catalogue()
     root = Path(__file__).resolve().parents[1]
     entries = [p for p in catalogue.problems if is_frontier_module(p.lean_module)]
@@ -173,6 +172,136 @@ def test_catalogue_locations():
         if path not in sources:
             sources[path] = (root / path).read_text().splitlines()
         assert entry.short_lean_name in sources[path][entry.lean_line - 1]
+
+
+def _run_frontier_skips_partial(content) -> None:
+    from topology_by_example.expand_open_problems import mine_candidate_batch
+
+    batch = mine_candidate_batch(
+        content,
+        sources=("frontier",),
+        studies=("polish-spaces",),
+        frontier_size=2,
+        limit_per_source=50,
+        limit=50,
+        use_search=False,
+    )
+    queries = {
+        frozenset(tuple(x) for x in c["logical_signature"].get("query", ()))
+        for c in batch["candidates"]
+    }
+    # clopen-dispersion-tree is Polish, biconnected, and not compact (partial Polish profile)
+    assert frozenset({
+        ("completely-metrizable", True),
+        ("separable", True),
+        ("biconnected", True),
+        ("compact", False),
+    }) not in queries
+
+
+def _run_monograph_rows(tmp_path: Path, content) -> None:
+    from topology_by_example.expand_open_problems import (
+        _lower_prose_preserving_math,
+        mine_monograph_rows,
+        synthesize_existence_prop,
+    )
+
+    assert _lower_prose_preserving_math(r"Contains a copy of $\beta\mathbb{N}$") == (
+        r"contains a copy of $\beta\mathbb{N}$"
+    )
+
+    # countable-chain-condition expands to a ∀-expression and must be parenthesized in ∃ conjuncts
+    prop_str = synthesize_existence_prop(
+        content,
+        [("compact", True), ("countable-chain-condition", True), ("t2", True)],
+    )
+    assert "(∀ S : Set (Set X)," in prop_str
+
+    # Test the coverage of the admitted batch with its original unsolved status.
+    # Later resolutions deliberately make rows eligible for further questions.
+    solutions = tmp_path / "solutions"
+    solutions.mkdir()
+    res = mine_monograph_rows(
+        content,
+        studies=("compact-hausdorff",),
+        solutions_path=solutions,
+        include_partial_matches=False,
+    )
+    assert res["by_study"]["compact-hausdorff"]["uncovered_rows"] == 0
+    assert res["mua_decisions"] == 0
+
+
+@pytest.fixture(scope="module")
+def _bg_expand_heavy(request, tmp_path_factory, real_content):
+    import os
+    import traceback as _tb
+
+    names = {
+        item.originalname
+        for item in request.session.items
+        if item.fspath.basename == "test_expand_open_problems.py"
+    }
+    wanted = (
+        "test_catalogue_locations",
+        "test_frontier_skips_canonical_partial_profile_witnesses",
+        "test_monograph_rows_helpers_and_ambient_inclusion",
+    )
+    if (
+        not all(w in names for w in wanted)
+        or not hasattr(os, "fork")
+        or os.environ.get("PYTEST_XDIST_WORKER")
+        or (os.process_cpu_count() or 1) < 3
+    ):
+        return None
+    m_dir = tmp_path_factory.mktemp("monograph_rows")
+    tasks = [
+        ("catalogue", _run_catalogue_locations),
+        ("frontier", lambda: _run_frontier_skips_partial(real_content)),
+        ("monograph", lambda: _run_monograph_rows(m_dir, real_content)),
+    ]
+    children = []
+    for key, fn in tasks:
+        r_fd, w_fd = os.pipe()
+        pid = os.fork()
+        if pid == 0:
+            os.close(r_fd)
+            try:
+                fn()
+                payload = json.dumps([True, ""]).encode("utf-8")
+            except BaseException:
+                payload = json.dumps([False, _tb.format_exc()]).encode("utf-8")
+            view = memoryview(payload)
+            while view:
+                n = os.write(w_fd, view)
+                view = view[n:]
+            os.close(w_fd)
+            os._exit(0)
+        os.close(w_fd)
+        children.append((key, pid, r_fd))
+    out: dict[str, tuple[bool, str]] = {}
+    for key, pid, r_fd in children:
+        parts = []
+        while data := os.read(r_fd, 65536):
+            parts.append(data)
+        os.close(r_fd)
+        _, status = os.waitpid(pid, 0)
+        raw = b"".join(parts).decode("utf-8", errors="replace")
+        try:
+            ok, err = json.loads(raw)
+            out[key] = (ok, err)
+        except Exception:
+            out[key] = (False, raw or f"worker exited with status {status}")
+    return out
+
+
+@pytest.mark.integration
+def test_catalogue_locations(_bg_expand_heavy):
+    if _bg_expand_heavy is not None:
+        ok, err = _bg_expand_heavy["catalogue"]
+        if not ok:
+            raise AssertionError(err)
+        return
+    _run_catalogue_locations()
 
 
 def test_lean_prop_synthesizers(toy_content):
@@ -431,62 +560,21 @@ def test_mine_and_admit_roundtrip(tmp_path, toy_content):
     assert [e.id for e in loaded_fu.follow_ups("TBE-OP-0010")] == [fu_id]
 
 
-def test_frontier_skips_canonical_partial_profile_witnesses(real_content) -> None:
+def test_frontier_skips_canonical_partial_profile_witnesses(real_content, _bg_expand_heavy) -> None:
     """Frontier mining must skip tuples already witnessed by a canonical space with a partial profile."""
-    from topology_by_example.expand_open_problems import mine_candidate_batch
-
-    content = real_content
-    batch = mine_candidate_batch(
-        content,
-        sources=("frontier",),
-        studies=("polish-spaces",),
-        frontier_size=2,
-        limit_per_source=50,
-        limit=50,
-        use_search=False,
-    )
-    queries = {
-        frozenset(tuple(x) for x in c["logical_signature"].get("query", ()))
-        for c in batch["candidates"]
-    }
-    # clopen-dispersion-tree is Polish, biconnected, and not compact (partial Polish profile)
-    assert frozenset({
-        ("completely-metrizable", True),
-        ("separable", True),
-        ("biconnected", True),
-        ("compact", False),
-    }) not in queries
+    if _bg_expand_heavy is not None:
+        ok, err = _bg_expand_heavy["frontier"]
+        if not ok:
+            raise AssertionError(err)
+        return
+    _run_frontier_skips_partial(real_content)
 
 
-def test_monograph_rows_helpers_and_ambient_inclusion(tmp_path: Path, real_content) -> None:
+def test_monograph_rows_helpers_and_ambient_inclusion(tmp_path: Path, real_content, _bg_expand_heavy) -> None:
     """Verify math-preserving lowercasing, quantified conjunct parenthesization, and idempotent coverage."""
-    from topology_by_example.expand_open_problems import (
-        _lower_prose_preserving_math,
-        mine_monograph_rows,
-        synthesize_existence_prop,
-    )
-
-    assert _lower_prose_preserving_math(r"Contains a copy of $\beta\mathbb{N}$") == (
-        r"contains a copy of $\beta\mathbb{N}$"
-    )
-
-    content = real_content
-    # countable-chain-condition expands to a ∀-expression and must be parenthesized in ∃ conjuncts
-    prop_str = synthesize_existence_prop(
-        content,
-        [("compact", True), ("countable-chain-condition", True), ("t2", True)],
-    )
-    assert "(∀ S : Set (Set X)," in prop_str
-
-    # Test the coverage of the admitted batch with its original unsolved status.
-    # Later resolutions deliberately make rows eligible for further questions.
-    solutions = tmp_path / "solutions"
-    solutions.mkdir()
-    res = mine_monograph_rows(
-        content,
-        studies=("compact-hausdorff",),
-        solutions_path=solutions,
-        include_partial_matches=False,
-    )
-    assert res["by_study"]["compact-hausdorff"]["uncovered_rows"] == 0
-    assert res["mua_decisions"] == 0
+    if _bg_expand_heavy is not None:
+        ok, err = _bg_expand_heavy["monograph"]
+        if not ok:
+            raise AssertionError(err)
+        return
+    _run_monograph_rows(tmp_path, real_content)

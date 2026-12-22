@@ -498,6 +498,11 @@ def _parallel_slice_checks(request, content, digest, real_candidate_theory, cell
         return None
     import json as _json
     import traceback as _tb
+    from topology_by_example.reconstruction import catalogue_targets
+
+    # Warm catalogue_targets once before forking so all 4 workers inherit it copy-on-write
+    # instead of re-reading 8,000+ solution files and Lean defs 4 times in parallel.
+    catalogue_targets(content)
 
     # LPT-balance slices heaviest-first (sparse candidate count or dense cube size).
     def _weight(sid: str) -> int:
