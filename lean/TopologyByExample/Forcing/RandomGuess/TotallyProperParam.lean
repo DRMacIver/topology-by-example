@@ -167,24 +167,15 @@ private def withOne (Q : ForcingPoset M.carrier) (o : ZFSet.{u}) (ho : o ∈ Q.P
     (h : ∀ p ∈ Q.P, ZFSet.pair p o ∈ Q.le) : ForcingPoset M.carrier :=
   { Q with one := o, one_mem := trans Q.P_mem ho, one_mem_P := ho, le_one := h }
 
-/-- **Totally proper posets have the one-step property for a given parameter.** -/
-theorem oneStep_pair_of_totallyProper (h : TotallyProper M.carrier Q) (hT : T.IsIn M.carrier)
-    (hl : l ∈ M.carrier) (hr : IsRegularCardinalIn M.carrier l) (h1 : aleph1In M.carrier ∈ l)
-    (hA : T.A ∈ heredCardLtIn M.carrier l) (hB : T.B ∈ heredCardLtIn M.carrier l) :
-    OneStep M T Q (ZFSet.pair z₀ (heredCardLtIn M.carrier l)) := by
-  intro θ N D r g c n hθ hθr hθ1 hpow hN hPN hLN hz hTN hg hDN hD hrN _ hi hf
+/-- **Totally proper posets have the one-step property for a given parameter**, if each submodel
+with this parameter contains the sets of all sequences of tests. -/
+theorem oneStep_of_powersets {z : ZFSet.{u}} (h : TotallyProper M.carrier Q)
+    (hT : T.IsIn M.carrier) (hz : ∀ θ N, Model M.carrier θ N → z ∈ N → T.Mem N →
+      powersetIn M.carrier (ZFSet.prod (ZFSet.prod ZFSet.omega ZFSet.omega) T.A) ∈ N ∧
+        powersetIn M.carrier (ZFSet.prod ZFSet.omega T.B) ∈ N) : OneStep M T Q z := by
+  intro θ N D r g c n hθ hθr hθ1 hpow hN hPN hLN hzN hTN hg hDN hD hrN _ hi hf
   have hm : Model M.carrier θ N := ⟨hθ, hθr, hθ1, hN⟩
-  have hH := (elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 hz).2
-  have hω : ZFSet.omega.{u} ∈ N :=
-    elemSubmodel_omega_mem hm.mem hm.regular hm.omega hm.elem.2.2 ⟨_, hPN⟩
-  have hωl : ZFSet.omega ∈ l := hr.1.1.isTransitive.mem_trans omega_mem_aleph1In h1
-  have hωH : ZFSet.omega ∈ heredCardLtIn M.carrier l :=
-    omega_mem_heredCardLtIn hl hr.1 hωl
-  have hwH := prod_mem_heredCardLtIn hl hr hωl hωH hωH
-  have hAN := powerset_mem hm hl hr hH (prod_in hm (prod_in hm hω hω) hTN.A)
-    (prod_mem_heredCardLtIn hl hr hωl hwH hA)
-  have hBN := powerset_mem hm hl hr hH (prod_in hm hω hTN.B)
-    (prod_mem_heredCardLtIn hl hr hωl hωH hB)
+  obtain ⟨hAN, hBN⟩ := hz θ N hm hzN hTN
   obtain ⟨o, ho, hoN⟩ : ∃ o ∈ ZFSet.sep (fun o ↦ ∀ p ∈ Q.P, ZFSet.pair p o ∈ Q.le) Q.P, o ∈ N := by
     obtain ⟨o, h1, h2⟩ := hm.pick (hm.sep hPN (P := fun o ↦ ∀ p ∈ Q.P, ZFSet.pair p o ∈ Q.le)
       (R := fun ρ ↦ ∀ p ∈ ρ 1, ZFSet.pair p (ρ 0) ∈ ρ 2)
@@ -202,5 +193,23 @@ theorem oneStep_pair_of_totallyProper (h : TotallyProper M.carrier Q) (hT : T.Is
   have he : genericSubmodel Q' N G = genericSubmodel Q N G := ZFSet.ext fun x ↦
     (mem_genericSubmodel_iff Q' hG'.one_mem).trans (mem_genericSubmodel_iff Q hG.one_mem).symm
   exact he ▸ hk G hG' hqG
+
+/-- Totally proper posets have the one-step property, if the parameter contains a set `H(l)` to
+which the sets of tests belong. -/
+theorem oneStep_pair_of_totallyProper (h : TotallyProper M.carrier Q) (hT : T.IsIn M.carrier)
+    (hl : l ∈ M.carrier) (hr : IsRegularCardinalIn M.carrier l) (h1 : aleph1In M.carrier ∈ l)
+    (hA : T.A ∈ heredCardLtIn M.carrier l) (hB : T.B ∈ heredCardLtIn M.carrier l) :
+    OneStep M T Q (ZFSet.pair z₀ (heredCardLtIn M.carrier l)) := by
+  refine oneStep_of_powersets h hT fun θ N hm hz hTN ↦ ?_
+  have hH := (elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 hz).2
+  have hω : ZFSet.omega.{u} ∈ N :=
+    elemSubmodel_omega_mem hm.mem hm.regular hm.omega hm.elem.2.2 ⟨_, hTN.A⟩
+  have hωl : ZFSet.omega ∈ l := hr.1.1.isTransitive.mem_trans omega_mem_aleph1In h1
+  have hωH : ZFSet.omega ∈ heredCardLtIn M.carrier l :=
+    omega_mem_heredCardLtIn hl hr.1 hωl
+  have hwH := prod_mem_heredCardLtIn hl hr hωl hωH hωH
+  exact ⟨powerset_mem hm hl hr hH (prod_in hm (prod_in hm hω hω) hTN.A)
+    (prod_mem_heredCardLtIn hl hr hωl hwH hA), powerset_mem hm hl hr hH (prod_in hm hω hTN.B)
+    (prod_mem_heredCardLtIn hl hr hωl hωH hB)⟩
 
 end TopologyByExample.Forcing.RandomGuess
