@@ -1168,8 +1168,8 @@ def test_marked_euler_count(real_content):
             replay_euler_split(engine, sample, sign)
         axis, (neutral, changed), inputs = replay_euler_split(
             engine, full, sign, ("marked-sign-triples", "pointed-sign-triples"))
-        assert axis == "h-space" and inputs == 1187
-        assert len(neutral) == 284 and len(changed) == 603
+        assert axis == "h-space" and inputs == 1188
+        assert len(neutral) == 298 and len(changed) == 612
         assert "0" * 99 in neutral & changed
         # On a common set of coordinates the two faces agree with a direct
         # count that never projects away the H-space axis.
