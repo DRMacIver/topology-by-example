@@ -11,7 +11,7 @@ use walkdir::WalkDir;
 use crate::table::StudyTable;
 
 pub const SNAPSHOT_MAGIC: &[u8; 8] = b"TBEROWS\0";
-pub const SNAPSHOT_VERSION: u32 = 1;
+pub const SNAPSHOT_VERSION: u32 = 2;
 
 /// Space profile stored for ad-hoc property-set projection in Rust (Phase 5).
 #[derive(Debug, Clone, Serialize, Deserialize)]
