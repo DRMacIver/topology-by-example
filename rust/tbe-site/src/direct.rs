@@ -37,14 +37,14 @@ pub(crate) fn is_clean_plain_html(s: &str) -> bool {
 }
 
 /// True when a self-emitted balanced HTML region (containing only our own balanced tags plus
-/// `write_notation_with` output) cannot contain `\r`, numeric character references, or template
+/// `write_notation_with` output) cannot contain `\r`, unusual character references, or template
 /// syntax (`{{`, `{%`, `%}`), including across tag boundaries (`{<`, `%<`, `>{`, `>%`, `>}`).
 pub(crate) fn is_clean_vouch_html(s: &str) -> bool {
     let b = s.as_bytes();
     if memchr::memchr(b'\r', b).is_some() {
         return false;
     }
-    if memchr::memchr(b'&', b).is_some() && memchr::memmem::find(b, b"&#").is_some() {
+    if !has_usual_references(s) {
         return false;
     }
     if memchr::memchr2(b'{', b'%', b).is_some()
@@ -72,46 +72,184 @@ pub(crate) fn has_usual_references(html: &str) -> bool {
     })
 }
 
-/// Whether a scan of `html`, a rendered body, finds nothing in it, as a quick look can tell: only
-/// text and closed elements of a few kinds with no attribute but a class. (Markdown passes an
-/// author's own HTML through: an element may have an id, a style that loads something, ...)
-pub(crate) fn is_plain_prose(html: &str) -> bool {
-    let b = html.as_bytes();
-    if b.iter().any(|b| matches!(b, b'{' | b'%' | b'\r')) || !has_usual_references(html) {
-        return false;
+/// Fast single-pass voucher for a balanced HTML block `[start..end]` inside `buf` containing only
+/// standard safe markup tags (`p`, `div`, `section`, `ul`, `ol`, `li`, `dl`, `dt`, `dd`, `em`,
+/// `strong`, `code`, `span`, `h2`..`h6`, `blockquote`, `pre`, `details`, `summary`, `a`, `br`,
+/// `sub`, `sup`, `b`, `i`, `small`), no resources/landmarks/comments, no template-syntax hazards,
+/// and double-quoted ASCII-clean `href="..."` / `id="..."` attributes.
+///
+/// Extracts all `href` links (filtering through `dedup_want_href`) and `id` values with exact
+/// tag-start offsets relative to `start`, and returns `Some(Region { whole: true, .. })` if the
+/// block is completely clean and balanced, or `None` to fall back to the full HTML scanner.
+pub(crate) fn vouch_safe_html(buf: &str, start: usize, end: usize) -> Option<Region> {
+    let s = &buf[start..end];
+    let b = s.as_bytes();
+    if b.len() < 2 || b[0] != b'<' || b[b.len() - 1] != b'>' {
+        return None;
     }
-    let mut open: Vec<&[u8]> = Vec::new();
-    let mut at = 0;
-    while let Some(lt) = memchr::memchr(b'<', &b[at..]) {
-        let from = at + lt + 1;
-        let Some(gt) = memchr::memchr(b'>', &b[from..]) else {
-            return false;
-        };
-        let tag = &b[from..from + gt];
-        at = from + gt + 1;
-        if let Some(name) = tag.strip_prefix(b"/") {
-            if open.pop() != Some(name) {
-                return false;
+    if !is_clean_vouch_html(s) {
+        return None;
+    }
+    // Reject boundary `{`, `%`, `}` outside tags (impossible here since s begins `<` and ends `>`),
+    // and check tags in one linear pass.
+    let mut raw_links: Vec<(&str, u32)> = Vec::new();
+    let mut raw_ids: Vec<(&str, u32)> = Vec::new();
+    let mut stack: Vec<&[u8]> = Vec::with_capacity(8);
+    let mut k = 0usize;
+    let mut in_code = 0u32;
+    while let Some(rel) = memchr::memchr(b'<', &b[k..]) {
+        let p = k + rel;
+        let gt_rel = memchr::memchr(b'>', &b[p + 1..])?;
+        let tag_end = p + 1 + gt_rel;
+        let tag_body = &b[p + 1..tag_end];
+        if tag_body.is_empty() || tag_body[0] == b'!' || tag_body[0] == b'?' {
+            return None;
+        }
+        // Reject any `<` inside the tag body (malformed tag).
+        if memchr::memchr(b'<', tag_body).is_some() {
+            return None;
+        }
+        if let Some(name) = tag_body.strip_prefix(b"/") {
+            if stack.pop() != Some(name) {
+                return None;
             }
+            if name == b"code" || name == b"pre" {
+                in_code = in_code.saturating_sub(1);
+            }
+            k = tag_end + 1;
             continue;
         }
-        let name = match memchr::memmem::find(tag, b" class=\"") {
-            Some(k) => match tag[k + 8..].strip_suffix(b"\"") {
-                Some(class) if !class.iter().any(|b| matches!(b, b'"' | b'<')) => &tag[..k],
-                _ => return false,
-            },
-            None => tag,
-        };
-        if !matches!(
-            name,
-            b"p" | b"ul" | b"ol" | b"li" | b"em" | b"strong" | b"code" | b"span" | b"h2" | b"h3" | b"h4" | b"h5"
-                | b"h6" | b"blockquote" | b"pre"
-        ) {
-            return false;
+        if tag_body.ends_with(b"/") {
+            return None;
         }
-        open.push(name);
+        let name_end = tag_body
+            .iter()
+            .position(|&c| c == b' ' || c == b'\t' || c == b'\n')
+            .unwrap_or(tag_body.len());
+        let name = &tag_body[..name_end];
+        let is_void_br = name == b"br";
+        let ok_tag = is_void_br
+            || matches!(
+                name,
+                b"p" | b"div" | b"section" | b"ul" | b"ol" | b"li" | b"dl" | b"dt" | b"dd"
+                    | b"em" | b"strong" | b"code" | b"span" | b"h2" | b"h3" | b"h4" | b"h5"
+                    | b"h6" | b"blockquote" | b"pre" | b"details" | b"summary" | b"a" | b"sub"
+                    | b"sup" | b"b" | b"i" | b"small"
+            );
+        if !ok_tag {
+            return None;
+        }
+        // Scan attributes if present.
+        if name_end < tag_body.len() {
+            let attr_bytes = &tag_body[name_end..];
+            let mut ai = 0usize;
+            let mut seen_href = false;
+            let mut seen_id = false;
+            while ai < attr_bytes.len() {
+                while ai < attr_bytes.len()
+                    && matches!(attr_bytes[ai], b' ' | b'\t' | b'\n')
+                {
+                    ai += 1;
+                }
+                if ai >= attr_bytes.len() {
+                    break;
+                }
+                let astart = ai;
+                while ai < attr_bytes.len()
+                    && (attr_bytes[ai].is_ascii_lowercase()
+                        || attr_bytes[ai].is_ascii_digit()
+                        || attr_bytes[ai] == b'-')
+                {
+                    ai += 1;
+                }
+                if ai == astart {
+                    return None;
+                }
+                let aname = &attr_bytes[astart..ai];
+                // Reject resource/style/src attributes.
+                if matches!(aname, b"style" | b"src" | b"srcset") {
+                    return None;
+                }
+                if ai < attr_bytes.len() && attr_bytes[ai] == b'=' {
+                    ai += 1;
+                    if ai >= attr_bytes.len() || attr_bytes[ai] != b'"' {
+                        return None;
+                    }
+                    ai += 1;
+                    let vstart = ai;
+                    let qrel = memchr::memchr(b'"', &attr_bytes[vstart..])?;
+                    let vend = vstart + qrel;
+                    let val_bytes = &attr_bytes[vstart..vend];
+                    ai = vend + 1;
+                    if ai < attr_bytes.len() && !matches!(attr_bytes[ai], b' ' | b'\t' | b'\n') {
+                        return None;
+                    }
+                    if aname == b"href" {
+                        if seen_href || memchr::memchr2(b'&', b'\n', val_bytes).is_some() {
+                            return None;
+                        }
+                        seen_href = true;
+                        let href_str = std::str::from_utf8(val_bytes).ok()?;
+                        // `<a href="#main">` is a landmark: leave to full scanner.
+                        if name == b"a" && href_str == "#main" {
+                            return None;
+                        }
+                        raw_links.push((href_str, p as u32));
+                    } else if aname == b"id" {
+                        if seen_id || memchr::memchr2(b'&', b'\n', val_bytes).is_some() {
+                            return None;
+                        }
+                        seen_id = true;
+                        let id_str = std::str::from_utf8(val_bytes).ok()?;
+                        if !id_str.is_empty() {
+                            raw_ids.push((id_str, p as u32));
+                        }
+                    }
+                } else if aname == b"href" || aname == b"id" {
+                    return None;
+                }
+            }
+        }
+        if !is_void_br {
+            if name == b"code" || name == b"pre" {
+                in_code += 1;
+            }
+            stack.push(name);
+        }
+        k = tag_end + 1;
     }
-    open.is_empty()
+    if !stack.is_empty() || in_code != 0 {
+        return None;
+    }
+    let links: Vec<(String, u32)> = if raw_links.is_empty() {
+        Vec::new()
+    } else {
+        crate::engine::with_active_dedup(|mut dedup| {
+            let mut out = Vec::with_capacity(raw_links.len());
+            for (h, off) in raw_links {
+                let keep = match dedup.as_deref_mut() {
+                    Some(d) => d.want_href(h),
+                    None => true,
+                };
+                if keep {
+                    out.push((h.to_string(), off));
+                }
+            }
+            out
+        })
+    };
+    let ids: Vec<(String, u32)> = raw_ids
+        .into_iter()
+        .map(|(id, off)| (id.to_string(), off))
+        .collect();
+    Some(Region {
+        start,
+        end,
+        links,
+        ids,
+        landmarks: Vec::new(),
+        whole: true,
+    })
 }
 
 pub(crate) fn write_escaped(out: &mut String, s: &str) {
@@ -2457,33 +2595,60 @@ pub fn render_property(
 mod tests {
     use super::*;
 
-    /// What is taken for plain has nothing for the scan to find.
+    /// What [`vouch_safe_html`] says of a block, if anything, is what a scan of it finds.
     #[test]
-    fn plain_prose_has_nothing_to_find() {
-        let plain = [
-            "<p>Fine <em>text</em> &amp; more, <code class=\"x\">a &lt; b</code>.</p>",
-            "<ul>\n<li>a</li>\n<li><span class=\"math\">\\(x\\)</span></li>\n</ul>",
+    fn vouched_blocks_scan_as_noted() {
+        let pieces = [
+            "text ",
+            "a &amp; b &lt; c",
+            "{",
+            "%",
+            "}",
+            "{ ",
+            "&#123;",
+            "&lbrace;",
+            "&nbsp;",
+            "<br>",
+            "<em>x</em>",
+            "<em>x",
+            "</em>",
+            "<code>{{r}}</code>",
+            "<code>x</code>",
+            "<span class=\"math\">\\(x\\)</span>",
+            "<span id=\"one\">x</span>",
+            "<span ID=\"one\">x</span>",
+            "<span id=\"two\" class=\"a\">x</span>",
+            "<a href=\"there.html#p\">x</a>",
+            "<a class=\"a\"\n href=\"x.html\">x</a>",
+            "<a href=\"a&amp;b.html\">x</a>",
+            "<a href=\"#main\">x</a>",
+            "<span href=\"nowhere.html\">x</span>",
+            "<span src=\"nowhere.png\">x</span>",
+            "<img src=\"http://example.org/x.png\">",
+            "<p style=\"background:url(http://example.org/x.png)\">x</p>",
+            "<style>p {}</style>",
+            "<!-- x -->",
+            "<nav>x</nav>",
         ];
-        for html in plain {
-            assert!(is_plain_prose(html), "{html}");
-            assert_eq!(tbe_kernels::htmlscan::vouch(html), Some(Vec::new()), "{html}");
+        let (mut vouched, mut left) = (0, 0);
+        for a in pieces {
+            for b in pieces {
+                for c in pieces {
+                    let html = format!("<div>{a}{b}{c}</div>");
+                    let Some(region) = vouch_safe_html(&html, 0, html.len()) else {
+                        left += 1;
+                        continue;
+                    };
+                    vouched += 1;
+                    let un = |s: &str| s.to_string();
+                    let scan = tbe_kernels::htmlscan::scan(&html, true, un, un).expect("it can be scanned");
+                    assert!(!scan.unrendered && scan.resources.is_empty() && scan.landmarks.is_empty(), "{html}");
+                    let links: Vec<_> = scan.links.iter().map(|(h, _)| h).collect();
+                    assert_eq!(region.links.iter().map(|(h, _)| h).collect::<Vec<_>>(), links, "{html}");
+                    assert_eq!(region.ids.iter().map(|(id, _)| id).collect::<Vec<_>>(), scan.ids.iter().collect::<Vec<_>>(), "{html}");
+                }
+            }
         }
-        for html in [
-            "<p style=\"background:url(http://example.org/x.png)\">a</p>",
-            "<p><span ID=\"main\">a</span></p>",
-            "<p><span class=\"a\" id=\"main\">a</span></p>",
-            "<p><span id=\"main\" class=\"a\">a</span></p>",
-            "<p><span href=\"nowhere.html\">a</span></p>",
-            "<p><a href=\"nowhere.html\">a</a></p>",
-            "<p>&#123;&#123; x</p>",
-            "<p>&lbrace;&lbrace; x</p>",
-            "<p>{{ x</p>",
-            "<p><em>a</p></em>",
-            "<p>a",
-            "<p>a<br></p>",
-            "<p>a</p><!-- b -->",
-        ] {
-            assert!(!is_plain_prose(html), "{html}");
-        }
+        assert!(vouched > 500 && left > 500, "{vouched} {left}");
     }
 }

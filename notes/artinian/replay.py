@@ -5,14 +5,14 @@ from __future__ import annotations
 import argparse
 import json
 from collections import Counter, defaultdict
-from functools import cache
 from hashlib import sha256
 from itertools import batched
 from pathlib import Path
+from zipfile import ZIP_BZIP2, ZipFile
 
 from pysat.solvers import Solver
 
-from topology_by_example.content import consistency_covered, load_content, parse_literal
+from topology_by_example.content import consistency_covered, load_content
 from topology_by_example.finite_profiles import COORDINATES
 from topology_by_example.profile_clauses import irredundant_prefix
 from topology_by_example.profile_dag import (
@@ -23,6 +23,8 @@ import anchor
 import attachments
 import branch_sites
 import chains
+from classify import Profiles, solve
+import cone_marks
 import crowns
 import ends
 import finite
@@ -30,6 +32,7 @@ import forest
 import generic
 import generic_marks
 import hidden
+import isolated_growth
 import large_masks
 import marked
 import marked_balanced
@@ -47,18 +50,20 @@ import marked_frames
 import marked_infinite
 import marked_layers
 import marked_lift
+import marked_lower
 import marked_mixed
 import marked_more
 import marked_motion
-import marked_partner
 import marked_open_cuts
+import marked_partner
 import marked_replace
+import marked_root
 import marked_single
 import marked_solo
 import marked_sparse
 import marked_sums
-import marked_tails
 import marked_support
+import marked_tails
 import marked_twins
 import marked_vertical
 import masks
@@ -75,41 +80,9 @@ import varied
 
 HERE = Path(__file__).resolve().parent
 START = "37b6da041b75f9dd77461b9b5ca03848955ac97c"
-BASE_HASH = "78ba45d02edf24c629d1fd980866f4ea69bfd45d9af72bd8379e9459e4d8d4fe"
-
-
-def count(n, clauses):
-    """Count full assignments by splitting on a frequent variable and caching residuals."""
-    @cache
-    def split(formula):
-        if not formula:
-            return 1
-        var = Counter(abs(lit) for clause in formula for lit in clause)
-        pivot = var.most_common(1)[0][0]
-        return branch(formula, {pivot}, len(var)) + branch(formula, {-pivot}, len(var))
-
-    def branch(formula, units, remaining):
-        while units:
-            if any(-v in units for v in units):
-                return 0
-            reduced = set()
-            for clause in formula:
-                if not units.isdisjoint(clause):
-                    continue
-                result = tuple(x for x in clause if -x not in units)
-                if not result:
-                    return 0
-                reduced.add(result)
-            remaining -= len(units)
-            formula = frozenset(reduced)
-            units = {c[0] for c in formula if len(c) == 1}
-        free = remaining - len({abs(x) for c in formula for x in c})
-        return split(formula) << free
-
-    f = frozenset(tuple(c) for c in clauses)
-    if () in f:
-        return 0
-    return branch(f, {c[0] for c in f if len(c) == 1}, n)
+# Sorted, distinct unsigned words exported from the compiled catalogue at
+# 185ece15fa744afd86085edbaf79ac066016f018, four little-endian bytes each.
+WORDS_HASH = "db826baf75a0c67a22b6db9ad79392ad569f38fcb14e81d8add45b9ec78859f6"
 
 
 def first_counterexample(clauses, targets):
@@ -122,14 +95,12 @@ def first_counterexample(clauses, targets):
 
 
 def frozen(th):
-    data = (HERE / "baseline.cnf").read_bytes()
-    assert sha256(data).hexdigest() == BASE_HASH
-    clauses = tuple(tuple(th.lit(*parse_literal(t)) for t in line.split())
-                    for line in data.decode().splitlines())
-    assert {abs(v) for clause in clauses for v in clause} == set(range(1, th.nvars + 1))
+    profiles = Profiles()
+    assert profiles.props == th.all_props and profiles.var == th.var
+    clauses = profiles.initial
     out = TheoryCNF(th.all_props, th.var, clauses, {})
     assert out.nvars == 312
-    assert out.count_zfc()[0] == count(312, clauses) == 146_618_411
+    assert out.count_zfc()[0] == solve(312, clauses)[0] == 146_618_411
     assert out.count_zfc(ambient=["finite"])[0] == 30_857
     assert out.count_zfc(ambient=["finite", "t0"])[0] == 5_623
     return out
@@ -143,7 +114,7 @@ def verify_search(th, initial, *, at_start=False):
     if at_start:
         failure = first_counterexample(initial.zfc_clauses, now)
         assert failure is None, failure
-    n = count(th.nvars, irredundant_prefix(now))
+    n = solve(th.nvars, irredundant_prefix(now))[0]
     assert n == th.count_zfc(ambient=["artinian"])[0]
     return n
 
@@ -160,6 +131,7 @@ def finite_facts(th, table=None, *, refine=False, proofs=False):
             word = sum(1 << i for i, p in enumerate(COORDINATES) if values[p])
             words[word].append(frozenset(model))
     assert len(words) == 2260
+    assert sha256(b"".join(w.to_bytes(4, "little") for w in sorted(words))).hexdigest() == WORDS_HASH
     assert sum(map(len, words.values())) == th.count_zfc(ambient=["artinian", "finite", "t0"])[0]
     if table:
         exported = {}
@@ -322,9 +294,17 @@ def chain_results(th, path):
 
 def verify_decisions(th, decisions):
     """Check the necessary hypothesis and every unconditional clause on every output."""
+    active = (*th.ambient_units(["artinian"]), *th.zfc_clauses)
+    compact = irredundant_prefix(active)
+    assert first_counterexample(compact, active) is None
+    assert first_counterexample(active, compact) is None
     checks = products.Decisions(th)
+    profiles = Profiles()
     for k, (guard, witness) in decisions.items():
         assert 0 <= k < 1 << th.nvars and checks.needed(k) == guard, (witness, guard)
+    # Cross-check the quick lookup on every pattern of cardinal and cofinality signs.
+    for pattern, guard in checks.cache.items():
+        assert profiles.guard(pattern) == guard, (pattern, guard)
     width = (th.nvars + 7) // 8
     for keys in batched(decisions, 65536):
         # Use one bit per byte to check all the assignments in parallel.
@@ -338,18 +318,34 @@ def verify_decisions(th, decisions):
                 columns[j] = byte >> b & all_set
                 columns[-j] = all_set ^ columns[j]
         assert columns[th.var["artinian"]] == all_set
-        for clause in th.zfc_clauses:
+        for clause in compact:
             valid = 0
             for lit in clause:
                 valid |= columns[lit]
             assert valid == all_set, (clause, keys[(valid ^ all_set).bit_length() // 8])
 
 
+def lines(decisions):
+    for k in sorted(decisions):
+        g, w = decisions[k]
+        yield f"{k:078x} {g} {w}\n"
+
+
 def export(path, decisions):
-    with path.open("w") as out:
-        for k in sorted(decisions):
-            g, w = decisions[k]
-            print(f"{k:078x} {g} {w}", file=out)
+    with path.open("w", encoding="utf-8") as out:
+        out.writelines(lines(decisions))
+
+
+def bundle(path, decisions):
+    """Make a standalone Python zip application with individually searchable blocks."""
+    with ZipFile(path, "w") as out:
+        out.write(HERE / "classify.py", "__main__.py")
+        for name in ("baseline.cnf", "exclusions.tsv", "coordinates.tsv", "README.md"):
+            out.write(HERE / name, name)
+        for name in ("LICENSE", "LICENSES/CC-BY-4.0.txt", "LICENSING.md"):
+            out.write(HERE.parents[1] / name, name)
+        for block in batched(lines(decisions), 4096):
+            out.writestr("witnesses/" + block[0][:78], "".join(block), compress_type=ZIP_BZIP2)
 
 
 def main():
@@ -360,6 +356,7 @@ def main():
     parser.add_argument("--at-start", action="store_true", help=f"check both inclusions at {START}")
     parser.add_argument("--proofs", action="store_true", help="recheck the finite refinements in Lean")
     parser.add_argument("--export", type=Path, help="write all complete witnesses by hexadecimal key")
+    parser.add_argument("--bundle", type=Path, help="write a portable lookup with all witnesses")
     parser.add_argument("--t0", type=Path, help="also write the T₀ inputs before marking fibres")
     parser.add_argument("--chains", type=Path, help="write detailed ordinal witnesses as JSONL")
     args = parser.parse_args()
@@ -382,6 +379,11 @@ def main():
     if args.at_start:
         assert rows.keys() == before.keys()
         return
+    # The independent query engine postdates the original checkout.
+    import decision
+
+    expected = decision.check_partition(c, th)
+    print(f"Independent partition of {expected.total():,} survivors", dict(expected))
     print(f"{len(rows):,} distinct complete unconditional witnesses before compositions")
     facts.update(compose(c, th, facts))
     rows = full_rows(th, facts)
@@ -452,6 +454,10 @@ def main():
         ("moving marks on terminal arms", lambda c, th, d: marked_branches.marked_branches(
             c, th, d, arms=True)),
         ("omitting isolated points", hidden.hidden),
+        ("moving closed points above two levels", cone_marks.cone_marks),
+        ("exchanging isolated points below a chain", isolated_growth.isolated_growth),
+        ("moving lower points", marked_lower.marked_lower),
+        ("two arms over a generic point with enlarged fibres", marked_root.marked_root),
         ("chains at moving closed points", branch_sites.branch_sites),
         ("interchangeable branches", marked_twins.marked_twins),
         ("one moving branch", marked_solo.marked_solo),
@@ -496,11 +502,19 @@ def main():
         assert classes.total() == th.count_zfc(ambient=["artinian", *names])[0]
         print(f"{classes.total():,} {label}, all decided ({classes['zfc']:,} unconditional)")
     totals = Counter(g for g, _ in decisions.values())
-    print(f"{totals.pop('zfc'):,} distinct complete unconditional witnesses after compositions")
-    print(f"{sum(totals.values()):,} exact conditional decisions", dict(totals))
+    print(f"{totals['zfc']:,} distinct complete unconditional witnesses after compositions")
+    print(f"{totals.total() - totals['zfc']:,} exact conditional decisions", dict(totals))
     print(f"{remaining - len(decisions):,} further candidates")
+    assert len(decisions) == remaining and totals == expected and totals["zfc"] == robust
+    decision.check_coverage(decisions)
+    statuses = Counter()
+    for guard, n in totals.items():
+        statuses[decision.status(guard)] += n
+    print(f"Complete classification of {prior:,} profiles", dict(statuses, zfc_refuted=prior - remaining))
     if args.export:
         export(args.export, decisions)
+    if args.bundle:
+        bundle(args.bundle, decisions)
 
 
 if __name__ == "__main__":

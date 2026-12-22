@@ -19,6 +19,7 @@ differ. Each note opens with a one-line status. Keep them for the record; do not
 
 | Path | What it is | Status |
 |---|---|---|
+| [`artinian/`](artinian/README.md) | All 312 properties under the Artinian assumption, with an individual lookup, exclusion theorems and construction replay. | Classified, with explicit cardinal conditions. |
 | `slice-2-compactness-research.md` | Research for the second study (compactness): candidate properties, witnesses, the base spaces, and the first look at merging it with S1 (which meets Nyikos's problem). | Finished: the study is published (`content/slices/compactness.md`). |
 | `slice-2/` | Scripts (`closure.py`, `base.py`) and data (`zfc_base_rows.csv`) for the closure and base rows of the merged eleven-property study; `lean-worklist.md`, the Lean work list for the compactness study. | Finished. |
 | `merged-study/` | Build plan (`plan.md`), analysis scripts and tables, and the hand-off files of each Lean parcel (`parcels/`) for the merged study of countability and compactness. | Finished: published as `content/slices/countability-and-compactness.md`. |
@@ -33,7 +34,8 @@ differ. Each note opens with a one-line status. Keep them for the record; do not
 | `property-clamping.md` | Which properties, fixed as true or false, leave at most 1000 full profiles, and how each of those was settled. | First pass finished; rerun `property_clamp` when properties are added. |
 | `space-results-inventory.md` | Inventory of the Lean results about single spaces, for the pass that wrote `content/spaces/<id>/results/`. | Finished. |
 
-The scripts here are one-off analysis aids, not part of the tooling (`src/`, `tools/`), and are
-not tested.
+Most scripts here are one-off analysis aids outside the tooling (`src/`,
+`tools/`). The [Artinian lookup tests](../tests/test_artinian_profiles.py)
+check the decision procedure and the list of exclusions.
 
 These notes were written by AI models working under the direction of David R. MacIver.
