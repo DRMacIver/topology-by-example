@@ -2292,6 +2292,29 @@ syntax companion supply the uniformity part of the joint certificate in
 `Axioms/Independence/RandomEscape`. Both comparison models satisfy
 cov(ℳ) > ℵ₁ and non(ℳ) > ℵ₁.
 
+## Small closed partitions and the Baire property
+
+`Axioms/Independence/ClosedPartition` constructs a model of ZFC with 𝔠 > ℵ₁ in which
+the unit interval is a union of ℵ₁ disjoint nonempty closed sets. `Family` and
+`Cover` build the partition, `Model` puts it in an extension, `Interval` passes from the
+Cantor set to the interval, and `Consistency` gives the first-order sentence and the
+certificates. `Theorems/SmallSpacePaths` proves that T₁ spaces of cardinality ℵ₁ have only
+constant paths if there is no such partition, and that the same holds below 𝔠 under
+Martin's axiom for σ-centred posets. `Spaces/CofiniteRowsOmegaOne` is a space that is
+locally path connected exactly when the partition exists.
+
+`Theorems/CoreCompactBaire` finds in each core-compact space that is not a Baire space an
+injective sequence converging to all of its terms. `Theorems/FeeblyCompactBaire` treats
+feebly compact quasi-regular spaces. `Theorems/UpperVietorisFiniteContractible` contains the
+transfers of anticompactness, local contractibility and the Baire property for `FiniteUpper`.
+
+The spaces that show the limits of these theorems are `Spaces/NovakLevels`, `NovakCones`,
+`NovakSuffixLevels` and `NovakDenseTopology` (countably compact spaces built from Novák's
+space), `CorkscrewSequences`, `ThomasCorkscrewSequences`, `SeparableCorkscrewSequences` and
+`SecondCategoryStronglyConnected` (sequences in regular spaces on which continuous real
+functions agree at two points), `CantorPairs`, `FamilyLimits`, `FilterTree`, `SigmaLevels`,
+`HyperconnectedEuclideanUnion` and `UltrafilterFiniteSubsets`.
+
 ## The Stone–Čech remainder
 
 `Spaces/StoneCechRemainder.lean` defines the free-ultrafilter subspace of βℕ, proves its clopen classification and finite-difference inclusion criterion, compactness and separation properties, failure of ccc and extremal disconnectedness, absence of isolated points and nontrivial convergent sequences, exact cardinality, and a closed embedding of βℕ yielding failure of complete normality.
