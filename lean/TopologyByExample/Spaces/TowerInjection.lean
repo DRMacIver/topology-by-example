@@ -60,18 +60,23 @@ private abbrev coord := (singularHomologyCircleEquiv ℤ).2.1
 private def Represents (x : SingularHomology ℤ Space 1) (g : G) : Prop :=
   ∀ᶠ n : ℕ in atTop, ∃ y, singularHomologyMap ℤ (level n) 1 y = x ∧ r n ^ coord y = g
 
-private theorem exists_rep (hr : ∀ n, r (n + 1) ^ 2 = r n) (x : SingularHomology ℤ Space 1) :
-    ∃ g, Represents r x g := by
-  obtain ⟨n, hn⟩ := lift ℤ 1 x
-  obtain ⟨y, hy⟩ := hn n le_rfl
-  refine ⟨r n ^ coord y, eventually_atTop.mpr ⟨n, fun m hm ↦ ?_⟩⟩
+private theorem rep_of_level (hr : ∀ n, r (n + 1) ^ 2 = r n) (n : ℕ)
+    (y : SingularHomology ℤ Circle 1) :
+    Represents r (singularHomologyMap ℤ (level n) 1 y) (r n ^ coord y) := by
+  refine eventually_atTop.mpr ⟨n, fun m hm ↦ ?_⟩
   induction m, hm using Nat.le_induction with
-  | base => exact ⟨y, hy, rfl⟩
+  | base => exact ⟨y, rfl, rfl⟩
   | succ m _ ih =>
     obtain ⟨z, hz, hg⟩ := ih
     refine ⟨(2 : ℤ) • z, ?_, ?_⟩
     · rw [Int.natCast_succ, ← doubles, hz]
     · rw [map_zsmul, Int.zsmul_eq_mul, zpow_mul, zpow_ofNat, hr, hg]
+
+private theorem exists_rep (hr : ∀ n, r (n + 1) ^ 2 = r n) (x : SingularHomology ℤ Space 1) :
+    ∃ g, Represents r x g := by
+  obtain ⟨n, hn⟩ := lift ℤ 1 x
+  obtain ⟨y, rfl⟩ := hn n le_rfl
+  exact ⟨_, rep_of_level r hr n y⟩
 
 private theorem unique_rep {x : SingularHomology ℤ Space 1} {g h : G}
     (hg : Represents r x g) (hh : Represents r x h) : g = h := by
@@ -81,7 +86,8 @@ private theorem unique_rep {x : SingularHomology ℤ Space 1} {g h : G}
 
 private theorem homology_injection (hr : ∀ n, r (n + 1) ^ 2 = r n)
     (hinf : ∀ n (k : ℤ), r n ^ k = 1 → k = 0) :
-    ∃ f : Multiplicative (SingularHomology ℤ Space 1) →* G, Function.Injective f := by
+    ∃ f : Multiplicative (SingularHomology ℤ Space 1) →* G,
+      Function.Injective f ∧ ∀ n (k : ℤ), r n ^ k ∈ range f := by
   choose f hf using exists_rep r hr
   have hzero : f 0 = 1 := by
     refine unique_rep r (hf 0) (Eventually.of_forall fun n ↦ ?_)
@@ -95,20 +101,34 @@ private theorem homology_injection (hr : ∀ n, r (n + 1) ^ 2 = r n)
     { toFun := fun x ↦ f x.toAdd
       map_one' := hzero
       map_mul' := fun x y ↦ hadd x.toAdd y.toAdd }
-  refine ⟨F, (injective_iff_map_eq_one F).mpr fun x hx ↦ ?_⟩
+  refine ⟨F, (injective_iff_map_eq_one F).mpr fun x hx ↦ ?_, fun n k ↦
+    ⟨.ofAdd (singularHomologyMap ℤ (level n) 1 (coord.symm k)), ?_⟩⟩
+  swap
+  · refine (unique_rep r (hf _) (rep_of_level r hr n _)).trans ?_
+    rw [LinearEquiv.apply_symm_apply]
   obtain ⟨n, y, hy, hg⟩ := (hf x.toAdd).exists
   have hz := coord.map_eq_zero_iff.mp (hinf n _ (hg.trans hx))
   change x.toAdd = 0
   rw [← hy, hz, map_zero]
 
-/-- Successive square roots of infinite order give an embedding of the fundamental group. -/
-public theorem exists_injective (hr : ∀ n, r (n + 1) ^ 2 = r n)
+/-- Successive square roots of infinite order give an embedding of the fundamental group
+whose image contains each of their powers. -/
+public theorem exists_embedding (hr : ∀ n, r (n + 1) ^ 2 = r n)
     (hinf : ∀ n (k : ℤ), r n ^ k = 1 → k = 0) :
-    ∃ f : FundamentalGroup Space (level 0 1) →* G, Function.Injective f := by
+    ∃ f : FundamentalGroup Space (level 0 1) →* G,
+      Function.Injective f ∧ ∀ n (k : ℤ), r n ^ k ∈ range f := by
   have := pathConnected
   have := abelian
   let e := abelianFundamentalGroupMulEquivH1 (level 0 1)
-  obtain ⟨f, hf⟩ := homology_injection r hr hinf
-  exact ⟨f.comp e.toMonoidHom, hf.comp e.injective⟩
+  obtain ⟨f, hf, hs⟩ := homology_injection r hr hinf
+  refine ⟨f.comp e.toMonoidHom, hf.comp e.injective, fun n k ↦ ?_⟩
+  obtain ⟨x, hx⟩ := hs n k
+  exact ⟨e.symm x, by simpa using hx⟩
+
+/-- Successive square roots of infinite order give an embedding of the fundamental group. -/
+public theorem exists_injective (hr : ∀ n, r (n + 1) ^ 2 = r n)
+    (hinf : ∀ n (k : ℤ), r n ^ k = 1 → k = 0) :
+    ∃ f : FundamentalGroup Space (level 0 1) →* G, Function.Injective f :=
+  (exists_embedding r hr hinf).imp fun _ h ↦ h.1
 
 end TopologyByExample.CircleTower
