@@ -45,6 +45,20 @@ so ZFC alone cannot give a pseudonormal space that has no closed discrete subset
 and is not collectionwise Hausdorff, and similarly for D-spaces that are not meta-Lindelöf.
 This does not exclude such spaces in a model where CH fails.
 
+## Six cubes with countable tightness
+
+A [different 34-cube](tight-h34.json) observes [countable tightness](../../content/properties/countable-tightness.md)
+and [$\alpha_4$](../../content/properties/alpha-4.md) instead of radiality and $\alpha_1$. It uses new
+spaces that fail only countable π-character and only compact generation. We may again
+exchange quasi-sober for well-filtered, and countable extent for limit point compactness or a closed
+discrete subset of size continuum. This gives six cubes, none among the thirty.
+
+The [second certificate](tight-maximality.json) excludes 277 of the other 278 properties for
+each of them. It has 361 sign patterns using 480 theorems. As before, CH is needed only for pseudonormal and D-spaces,
+on the cubes observing a closed discrete subset of size continuum. The property left is
+[pseudoradial](../../content/properties/pseudoradial.md). Adding it would need a space
+that is not pseudoradial and has the neutral sign at every other coordinate. Whether ZFC gives such a space is not settled here.
+
 ## What is proved in Lean and what is computed
 
 * **Lean:** each of the 523 implications, and the theorems and spaces used by the witnesses.
@@ -58,6 +72,7 @@ is a separate test.
 uv run python tools/maximal_cubes.py
 uv run python tools/maximal_cubes.py --write   # find the patterns again
 uv run pytest -n 0 tests/test_maximal_cubes.py
+uv run pytest -n 0 tests/test_tight_cubes.py     # the six cubes with countable tightness
 uv run pytest -n 0 tests/test_torsion_faces.py   # the cubes are full
 ```
 
