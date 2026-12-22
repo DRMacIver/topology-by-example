@@ -237,6 +237,31 @@ impl MapQuals {
         .close()
     }
 
+    /// Qualifiers guaranteed for the composite `g ∘ f` of a surjection `f` (`self`) followed by a
+    /// surjection `g` (`next`).
+    ///
+    /// Connected or compact fibres do not compose on their own: the fibre of `g ∘ f` over `z` is
+    /// the `f`-preimage of `g ⁻¹' {z}`, and a merely continuous `f` may pull a connected (compact)
+    /// set back to one that is not.
+    /// - If `f` is open or closed with connected fibres, its restriction over any set is a quotient
+    ///   map with connected fibres, so preimages of connected sets are connected.
+    /// - If `f` is closed with compact fibres, preimages of compact sets are compact.
+    pub fn then(self, next: Self) -> Self {
+        let (f, g) = (self.close(), next.close());
+        Self {
+            open: f.open && g.open,
+            closed: f.closed && g.closed,
+            quotient: f.quotient && g.quotient,
+            perfect: f.perfect && g.perfect,
+            proper: f.proper && g.proper,
+            monotone: f.monotone && g.monotone && (f.open || f.closed),
+            cell_like: f.cell_like && g.cell_like && f.closed,
+            light: f.light && g.light,
+            finite_to_one: f.finite_to_one && g.finite_to_one,
+        }
+        .close()
+    }
+
     pub fn label(self) -> String {
         let mut parts = Vec::new();
         if self.perfect {

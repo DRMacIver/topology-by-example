@@ -244,18 +244,7 @@ impl RelationGraph {
                 for e1 in &surjs_now {
                     for e2 in &surjs_now {
                         if e1.target == e2.source && e1.source != e2.target {
-                            let q = MapQuals {
-                                open: e1.quals.open && e2.quals.open,
-                                closed: e1.quals.closed && e2.quals.closed,
-                                quotient: e1.quals.quotient && e2.quals.quotient,
-                                perfect: e1.quals.perfect && e2.quals.perfect,
-                                proper: e1.quals.proper && e2.quals.proper,
-                                monotone: e1.quals.monotone && e2.quals.monotone,
-                                cell_like: e1.quals.cell_like && e2.quals.cell_like,
-                                light: e1.quals.light && e2.quals.light,
-                                finite_to_one: e1.quals.finite_to_one && e2.quals.finite_to_one,
-                            }
-                            .close();
+                            let q = e1.quals.then(e2.quals);
                             changed |= self.add_surject(
                                 e1.source,
                                 e2.target,
@@ -482,18 +471,7 @@ impl RelationGraph {
             for e1 in &surjs_now {
                 for e2 in &surjs_now {
                     if e1.target == e2.source && e1.source != e2.target {
-                        let q = MapQuals {
-                            open: e1.quals.open && e2.quals.open,
-                            closed: e1.quals.closed && e2.quals.closed,
-                            quotient: e1.quals.quotient && e2.quals.quotient,
-                            perfect: e1.quals.perfect && e2.quals.perfect,
-                            proper: e1.quals.proper && e2.quals.proper,
-                            monotone: e1.quals.monotone && e2.quals.monotone,
-                            cell_like: e1.quals.cell_like && e2.quals.cell_like,
-                            light: e1.quals.light && e2.quals.light,
-                            finite_to_one: e1.quals.finite_to_one && e2.quals.finite_to_one,
-                        }
-                        .close();
+                        let q = e1.quals.then(e2.quals);
                         changed |= self.add_surject(
                             e1.source,
                             e2.target,
