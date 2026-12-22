@@ -1572,14 +1572,13 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
         threads.append(t)
         return t
 
-    # On small runners (<= 6 vCPUs, e.g. 4-vCPU CI), run 2 balanced independent lanes across
-    # distinct directories (`lean -> space -> family` and `catalogue -> theorem -> property`) at
-    # 2 threads each (<= 4 total). Launch BOTH `catalogue-pages` and `lean-pages` immediately
-    # before prepping theorem/space/property/family so all 4 cores stay saturated during prep
-    # (`_Host.lean_doc` is called at most once and `_Host.highlight` uses its own lock).
+    # Run 2 balanced independent lanes across distinct directories (`lean -> space -> family`
+    # and `catalogue -> theorem -> property`). Launch EACH group immediately after its own prep
+    # finishes so neither lane stalls while later groups prep (and cap threads per pool so the
+    # main Python thread isn't starved during theorem/space prep).
     cpus = os.cpu_count() or 4
     paired_pools = cpus <= 6
-    per_pool = max(1, cpus // 2) if paired_pools else 0
+    per_pool = max(1, cpus // 2) if paired_pools else min(6, max(2, cpus // 2))
     cat_thread: threading.Thread | None = None
     if include_catalogue:
         cat_obj = catalogue_pages(site)
@@ -1599,23 +1598,22 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
         and hasattr(_query, "ContentUrlMap")
     ):
         content_url_map = _query.ContentUrlMap(_native_content_url(site))
-    thm_obj = theorem_pages(site, content_url_map=content_url_map) if include_theorems else None
-    sp_obj = space_pages(site, content_url_map=content_url_map) if include_spaces else None
-    prop_obj = property_pages(site, content_url_map=content_url_map) if include_properties else None
-    fam_obj = family_pages(site, content_url_map=content_url_map) if include_families else None
-
     thm_thread: threading.Thread | None = None
-    if thm_obj is not None:
+    if include_theorems:
+        thm_obj = theorem_pages(site, content_url_map=content_url_map)
         thm_wait = [cat_thread] if (paired_pools and cat_thread is not None) else []
         thm_thread = launch("theorem-pages", thm_obj, thm_wait, has_excluded=True, max_threads=per_pool)
     sp_thread: threading.Thread | None = None
-    if sp_obj is not None:
+    if include_spaces:
+        sp_obj = space_pages(site, content_url_map=content_url_map)
         sp_wait = [lean_thread] if (paired_pools and lean_thread is not None) else []
         sp_thread = launch("space-pages", sp_obj, sp_wait, has_excluded=True, max_threads=per_pool)
-    if prop_obj is not None:
+    if include_properties:
+        prop_obj = property_pages(site, content_url_map=content_url_map)
         prop_wait = [thm_thread] if (paired_pools and thm_thread is not None) else ([cat_thread] if (paired_pools and cat_thread is not None) else [])
         launch("property-pages", prop_obj, prop_wait, has_excluded=True, max_threads=per_pool)
-    if fam_obj is not None:
+    if include_families:
+        fam_obj = family_pages(site, content_url_map=content_url_map)
         fam_wait = [sp_thread] if (paired_pools and sp_thread is not None) else ([lean_thread] if (paired_pools and lean_thread is not None) else [])
         launch("family-pages", fam_obj, fam_wait, has_excluded=True, max_threads=per_pool)
 

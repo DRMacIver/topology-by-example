@@ -181,6 +181,7 @@ struct HowEntry {
     html: [Box<str>; 2],
     links: [VouchedLinks; 2],
     has_math: [bool; 2],
+    all_dedup: [bool; 2],
 }
 
 /// What the builder has supplied so far.
@@ -204,7 +205,10 @@ pub struct Supplied {
     flat_arg_link: [Vec<u32>; 2],
     flat_step_head: [Vec<u32>; 2],
     prop_plain_attr: Vec<bool>,
+    space_plain_attr: Vec<bool>,
     all_props_plain: bool,
+    prop_p_id: Vec<Box<str>>,
+    prop_ph_id: Vec<Box<str>>,
     /// how values are known: the text inside a sentence, and with a capital
     hows: Vec<HowEntry>,
     /// for each cell, the number of how it is known, plus one (0: not asked yet)
@@ -250,11 +254,24 @@ impl Supplied {
     }
 
     #[inline]
-    fn get_slot(&self, slot: Slot) -> Option<&SlotEntry> {
+    fn get_slot_idx(&self, slot: Slot) -> Option<(u32, &SlotEntry)> {
         if let Some(i) = self.flat_index(slot) {
-            return if i > 0 { Some(&self.slot_entries[i as usize - 1]) } else { None };
+            return if i > 0 {
+                let idx = i - 1;
+                Some((idx, &self.slot_entries[idx as usize]))
+            } else {
+                None
+            };
         }
-        self.slots.get(&slot).map(|&i| &self.slot_entries[i as usize - 1])
+        self.slots.get(&slot).map(|&i| {
+            let idx = i - 1;
+            (idx, &self.slot_entries[idx as usize])
+        })
+    }
+
+    #[inline]
+    fn get_slot(&self, slot: Slot) -> Option<&SlotEntry> {
+        self.get_slot_idx(slot).map(|(_, e)| e)
     }
 
     #[inline]
@@ -448,10 +465,17 @@ impl Table {
                 any_math |= ma || mb;
                 let la = vouch_links(&a);
                 let lb = vouch_links(&b);
+                let da = la.as_ref().is_some_and(|ls| {
+                    ls.iter().all(|(h, _)| !h.is_empty() && !h.starts_with('#') && !h.starts_with('?'))
+                });
+                let db = lb.as_ref().is_some_and(|ls| {
+                    ls.iter().all(|(h, _)| !h.is_empty() && !h.starts_with('#') && !h.starts_with('?'))
+                });
                 HowEntry {
                     html: [a.into(), b.into()],
                     links: [la, lb],
                     has_math: [ma, mb],
+                    all_dedup: [da, db],
                 }
             })
             .collect();
@@ -474,7 +498,10 @@ impl Table {
         supplied.flat_arg_link = [vec![0; ns], vec![0; ns]];
         supplied.flat_step_head = [vec![0; nt], vec![0; nt]];
         supplied.prop_plain_attr = self.properties.iter().map(|p| is_plain_attr(p)).collect();
+        supplied.space_plain_attr = self.spaces.iter().map(|s| is_plain_attr(&s.id)).collect();
         supplied.all_props_plain = supplied.prop_plain_attr.iter().all(|&b| b);
+        supplied.prop_p_id = self.properties.iter().map(|p| format!("p-{p}").into_boxed_str()).collect();
+        supplied.prop_ph_id = self.properties.iter().map(|p| format!("p-{p}-h").into_boxed_str()).collect();
         supplied.fixed_values_links = std::array::from_fn(|i| vouch_links(&self.fixed.values[i]));
         supplied.fixed_draft_links = vouch_links(&self.fixed.draft);
         supplied.fixed_witness_links = vouch_links(&self.fixed.witness_only);
@@ -608,10 +635,17 @@ impl Table {
                             let n = supplied.hows.len() as u32;
                             let lp = vouch_links(&plain);
                             let lc = vouch_links(&capital);
+                            let dp = lp.as_ref().is_some_and(|ls| {
+                                ls.iter().all(|(h, _)| !h.is_empty() && !h.starts_with('#') && !h.starts_with('?'))
+                            });
+                            let dc = lc.as_ref().is_some_and(|ls| {
+                                ls.iter().all(|(h, _)| !h.is_empty() && !h.starts_with('#') && !h.starts_with('?'))
+                            });
                             supplied.hows.push(HowEntry {
                                 html: [plain.into(), capital.into()],
                                 links: [lp, lc],
                                 has_math: [mp, mc],
+                                all_dedup: [dp, dc],
                             });
                             supplied.how_numbers.insert(joined, n);
                             n
@@ -1291,7 +1325,7 @@ impl<'a> Noter<'a> {
 
     fn slot(&mut self, slot: Slot) {
         let base = self.off();
-        if let Some(entry) = self.supplied.get_slot(slot) {
+        if let Some((idx, entry)) = self.supplied.get_slot_idx(slot) {
             self.wrote_math |= entry.has_math;
             self.out.push_str(&entry.html);
             if let Some(d) = self.dedup.as_deref_mut() {
@@ -1299,11 +1333,20 @@ impl<'a> Noter<'a> {
                     if links.is_empty() {
                         return;
                     }
-                    if d.slots.contains(&(self.table_ptr, slot.0)) {
+                    if d.slot_bits_table != self.table_ptr {
+                        d.slot_bits_table = self.table_ptr;
+                        d.slot_bits.fill(0);
+                    }
+                    let w = (idx as usize) >> 6;
+                    let m = 1u64 << (idx & 63);
+                    if w < d.slot_bits.len() && (d.slot_bits[w] & m) != 0 {
                         return;
                     }
                     if entry.all_dedup {
-                        d.slots.insert((self.table_ptr, slot.0));
+                        if w >= d.slot_bits.len() {
+                            d.slot_bits.resize(w + 1, 0);
+                        }
+                        d.slot_bits[w] |= m;
                     }
                     for (h, o) in links.iter() {
                         if d.want_href(h) {
@@ -1337,10 +1380,43 @@ impl<'a> Noter<'a> {
         let n = self.supplied.cell_how.get(cell as usize).copied().unwrap_or(0);
         if n > 0 {
             let base = self.off();
-            let entry = &self.supplied.hows[n as usize - 1];
-            self.wrote_math |= entry.has_math[capital as usize];
-            self.out.push_str(&entry.html[capital as usize]);
-            self.note_vouched(base, &entry.links[capital as usize]);
+            let hi = (n - 1) as usize;
+            let cap = capital as usize;
+            let entry = &self.supplied.hows[hi];
+            self.wrote_math |= entry.has_math[cap];
+            self.out.push_str(&entry.html[cap]);
+            if let Some(d) = self.dedup.as_deref_mut() {
+                if let Some(links) = &entry.links[cap] {
+                    if links.is_empty() {
+                        return;
+                    }
+                    if d.how_bits_table != self.table_ptr {
+                        d.how_bits_table = self.table_ptr;
+                        d.how_bits.fill(0);
+                    }
+                    let bit = (hi << 1) | cap;
+                    let w = bit >> 6;
+                    let m = 1u64 << (bit & 63);
+                    if w < d.how_bits.len() && (d.how_bits[w] & m) != 0 {
+                        return;
+                    }
+                    if entry.all_dedup[cap] {
+                        if w >= d.how_bits.len() {
+                            d.how_bits.resize(w + 1, 0);
+                        }
+                        d.how_bits[w] |= m;
+                    }
+                    for (h, o) in links.iter() {
+                        if d.want_href(h) {
+                            self.item_links.push((String::from(&**h), base + *o));
+                        }
+                    }
+                } else {
+                    self.item_ok = false;
+                }
+            } else {
+                self.note_vouched(base, &entry.links[cap]);
+            }
         }
     }
 
@@ -1369,17 +1445,19 @@ impl<'a> Noter<'a> {
     fn fill_at(&mut self, space: u32, property: u32) {
         self.at_buf.clear();
         let sp = &self.table.spaces[space as usize];
-        let pid = &self.table.properties[property as usize];
-        if !is_plain_attr(&sp.id) || !is_plain_attr(pid) {
+        if !self.supplied.space_plain_attr[space as usize]
+            || (!self.supplied.all_props_plain && !self.supplied.prop_plain_attr[property as usize])
+        {
             self.item_ok = false;
         }
         if sp.member {
             self.at_buf.push_str("m-");
             self.at_buf.push_str(&sp.id);
             self.at_buf.push('-');
+            self.at_buf.push_str(&self.supplied.prop_p_id[property as usize]);
+        } else {
+            self.at_buf.push_str(&self.supplied.prop_p_id[property as usize]);
         }
-        self.at_buf.push_str("p-");
-        self.at_buf.push_str(pid);
     }
 
     fn rows(&mut self, space: u32) {
@@ -1497,7 +1575,11 @@ impl<'a> Noter<'a> {
     }
 
     fn proofs(&mut self, space: u32, own: &[(u32, Option<String>, Option<String>)], root: u8) {
-        let h = if self.table.spaces[space as usize].member { "h4" } else { "h3" };
+        let is_member = self.table.spaces[space as usize].member;
+        let sp_plain = self.supplied.space_plain_attr[space as usize];
+        let h = if is_member { "h4" } else { "h3" };
+        let n_secs = self.table.main + self.table.shown[space as usize].len();
+        self.out.reserve(n_secs * 320);
         let mut own = own.iter().peekable();
         for (place, p) in self.table.sections(space).enumerate() {
             let index = self.table.cell_index(space, p);
@@ -1512,17 +1594,33 @@ impl<'a> Noter<'a> {
             };
             self.out.push_str("  ");
             self.begin_item();
-            self.fill_at(space, p);
+            let (at_s, h_id_str): (&str, Option<&str>) = if !is_member {
+                if !sp_plain || (!self.supplied.all_props_plain && !self.supplied.prop_plain_attr[p as usize]) {
+                    self.item_ok = false;
+                }
+                (
+                    &self.supplied.prop_p_id[p as usize],
+                    Some(&self.supplied.prop_ph_id[p as usize]),
+                )
+            } else {
+                self.fill_at(space, p);
+                (&self.at_buf, None)
+            };
             if how.is_some() || body.is_some() {
                 self.item_ok = false;
             }
             let sec_off = self.off();
             self.out.push_str("<section class=\"cell-detail\" id=\"");
-            self.out.push_str(&self.at_buf);
+            self.out.push_str(at_s);
             self.out.push_str("\" aria-labelledby=\"");
-            self.out.push_str(&self.at_buf);
-            self.out.push_str("-h\">\n");
-            self.item_ids.push((self.at_buf.clone(), sec_off));
+            if let Some(ph) = h_id_str {
+                self.out.push_str(ph);
+            } else {
+                self.out.push_str(at_s);
+                self.out.push_str("-h");
+            }
+            self.out.push_str("\">\n");
+            self.item_ids.push((at_s.to_owned(), sec_off));
             if known {
                 self.out.push_str("<details class=\"derivation\"><summary>");
             }
@@ -1531,11 +1629,18 @@ impl<'a> Noter<'a> {
             self.out.push('<');
             self.out.push_str(h);
             self.out.push_str(" id=\"");
-            self.out.push_str(&self.at_buf);
-            self.out.push_str("-h\">");
-            let mut h_id = String::with_capacity(self.at_buf.len() + 2);
-            h_id.push_str(&self.at_buf);
-            h_id.push_str("-h");
+            let h_id = if let Some(ph) = h_id_str {
+                self.out.push_str(ph);
+                ph.to_owned()
+            } else {
+                self.out.push_str(at_s);
+                self.out.push_str("-h");
+                let mut s = String::with_capacity(at_s.len() + 2);
+                s.push_str(at_s);
+                s.push_str("-h");
+                s
+            };
+            self.out.push_str("\">");
             self.item_ids.push((h_id, h_off));
             self.slot(Slot::new(PROP_LINK, root, p, 0));
             self.out.push_str(": ");
