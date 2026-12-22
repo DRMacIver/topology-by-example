@@ -289,6 +289,237 @@ impl RewriteTrie {
 
 const KB_HASH_BASE: u64 = 0x9e3779b97f4a7c15;
 
+/// Compact reverse-suffix trie specialized for `kb_complete`, storing reversed right-hand sides
+/// in a single flat arena (no per-rule heap allocations) and indexing `u8`/`u32` letters directly.
+struct KbTrie<T: Copy> {
+    alphabet: usize,
+    nodes: Vec<i32>,
+    free: Vec<u32>,
+    rhs_arena: Vec<T>,
+    rhs_spans: Vec<(u32, u16)>,
+    free_rules: Vec<u32>,
+    by_lhs: FxHashMap<Vec<T>, u32>,
+}
+
+impl<T: KbLetter> KbTrie<T> {
+    fn new(alphabet: usize) -> Self {
+        Self {
+            alphabet,
+            nodes: vec![0; alphabet],
+            free: Vec::new(),
+            rhs_arena: Vec::with_capacity(4096),
+            rhs_spans: Vec::with_capacity(256),
+            free_rules: Vec::new(),
+            by_lhs: FxHashMap::default(),
+        }
+    }
+
+    #[inline]
+    fn new_node(&mut self) -> u32 {
+        match self.free.pop() {
+            Some(node) => node,
+            None => {
+                let node = (self.nodes.len() / self.alphabet) as u32;
+                self.nodes.resize(self.nodes.len() + self.alphabet, 0);
+                node
+            }
+        }
+    }
+
+    fn alloc_rhs(&mut self, rhs: &[T]) -> (u32, u16) {
+        let off = self.rhs_arena.len() as u32;
+        self.rhs_arena.extend(rhs.iter().rev().copied());
+        (off, rhs.len() as u16)
+    }
+
+    fn set(&mut self, lhs: &[T], rhs: &[T]) -> Result<(), Refused> {
+        if lhs.is_empty() {
+            return Err(Refused::Overlap);
+        }
+        let span = self.alloc_rhs(rhs);
+        if let Some(&rule) = self.by_lhs.get(lhs) {
+            self.rhs_spans[rule as usize] = span;
+            return Ok(());
+        }
+        let mut node = 0usize;
+        for &x in lhs[1..].iter().rev() {
+            let entry = self.nodes[node * self.alphabet + x.to_usize()];
+            if entry < 0 {
+                return Err(Refused::Overlap);
+            }
+            if entry == 0 {
+                node = usize::MAX;
+                break;
+            }
+            node = entry as usize;
+        }
+        if node != usize::MAX && self.nodes[node * self.alphabet + lhs[0].to_usize()] != 0 {
+            return Err(Refused::Overlap);
+        }
+        let rule = match self.free_rules.pop() {
+            Some(r) => {
+                self.rhs_spans[r as usize] = span;
+                r
+            }
+            None => {
+                self.rhs_spans.push(span);
+                (self.rhs_spans.len() - 1) as u32
+            }
+        };
+        let mut node = 0usize;
+        for &x in lhs[1..].iter().rev() {
+            let at = node * self.alphabet + x.to_usize();
+            if self.nodes[at] == 0 {
+                let made = self.new_node();
+                self.nodes[at] = made as i32;
+            }
+            node = self.nodes[at] as usize;
+        }
+        self.nodes[node * self.alphabet + lhs[0].to_usize()] = -(rule as i32 + 1);
+        self.by_lhs.insert(lhs.to_vec(), rule);
+        Ok(())
+    }
+
+    fn remove(&mut self, lhs: &[T]) -> Result<(), Refused> {
+        let rule = self.by_lhs.remove(lhs).ok_or(Refused::Missing)?;
+        self.free_rules.push(rule);
+        self.rhs_spans[rule as usize] = (0, 0);
+        let mut path = vec![0usize];
+        for &x in lhs[1..].iter().rev() {
+            let node = *path.last().unwrap();
+            path.push(self.nodes[node * self.alphabet + x.to_usize()] as usize);
+        }
+        for (&node, &x) in path.iter().rev().zip(lhs) {
+            self.nodes[node * self.alphabet + x.to_usize()] = 0;
+            let row = &self.nodes[node * self.alphabet..(node + 1) * self.alphabet];
+            if node == 0 || row.iter().any(|&e| e != 0) {
+                break;
+            }
+            self.free.push(node as u32);
+        }
+        Ok(())
+    }
+
+    #[inline(always)]
+    fn normal_form_unchecked(&self, word: &[T], after: &[T], out: &mut Vec<T>, todo: &mut Vec<T>) {
+        let a = self.alphabet;
+        let nodes = self.nodes.as_slice();
+        let rhs_arena = self.rhs_arena.as_slice();
+        let rhs_spans = self.rhs_spans.as_slice();
+        out.clear();
+        out.extend_from_slice(after);
+        todo.clear();
+        let mut wi = 0usize;
+        let wlen = word.len();
+        if a == 4 {
+            loop {
+                let x = if let Some(t) = todo.pop() {
+                    t
+                } else if wi < wlen {
+                    let c = unsafe { *word.get_unchecked(wi) };
+                    wi += 1;
+                    c
+                } else {
+                    break;
+                };
+                out.push(x);
+                let mut entry = unsafe { *nodes.get_unchecked(x.to_usize()) };
+                if entry == 0 {
+                    continue;
+                }
+                let mut i = out.len() - 1;
+                loop {
+                    if entry < 0 {
+                        out.truncate(i);
+                        let (off, len) = unsafe { *rhs_spans.get_unchecked((-entry - 1) as usize) };
+                        if len != 0 {
+                            let s = off as usize;
+                            todo.extend_from_slice(unsafe { rhs_arena.get_unchecked(s..s + len as usize) });
+                        }
+                        break;
+                    }
+                    if i == 0 {
+                        break;
+                    }
+                    i -= 1;
+                    let prev = unsafe { *out.get_unchecked(i) };
+                    entry = unsafe { *nodes.get_unchecked(((entry as usize) << 2) | prev.to_usize()) };
+                    if entry == 0 {
+                        break;
+                    }
+                }
+            }
+            return;
+        }
+        loop {
+            let x = if let Some(t) = todo.pop() {
+                t
+            } else if wi < wlen {
+                let c = unsafe { *word.get_unchecked(wi) };
+                wi += 1;
+                c
+            } else {
+                break;
+            };
+            out.push(x);
+            let mut entry = unsafe { *nodes.get_unchecked(x.to_usize()) };
+            if entry == 0 {
+                continue;
+            }
+            let mut i = out.len() - 1;
+            loop {
+                if entry < 0 {
+                    out.truncate(i);
+                    let (off, len) = unsafe { *rhs_spans.get_unchecked((-entry - 1) as usize) };
+                    if len != 0 {
+                        let s = off as usize;
+                        todo.extend_from_slice(unsafe { rhs_arena.get_unchecked(s..s + len as usize) });
+                    }
+                    break;
+                }
+                if i == 0 {
+                    break;
+                }
+                i -= 1;
+                let prev = unsafe { *out.get_unchecked(i) };
+                entry = unsafe { *nodes.get_unchecked(entry as usize * a + prev.to_usize()) };
+                if entry == 0 {
+                    break;
+                }
+            }
+        }
+    }
+}
+
+trait KbLetter: Copy + Eq + Ord + std::hash::Hash + Send + Sync + 'static {
+    fn from_u32(v: u32) -> Self;
+    fn to_u32(self) -> u32;
+    fn to_usize(self) -> usize;
+    fn xor1(self) -> Self;
+}
+
+impl KbLetter for u8 {
+    #[inline(always)]
+    fn from_u32(v: u32) -> Self { v as u8 }
+    #[inline(always)]
+    fn to_u32(self) -> u32 { self as u32 }
+    #[inline(always)]
+    fn to_usize(self) -> usize { self as usize }
+    #[inline(always)]
+    fn xor1(self) -> Self { self ^ 1 }
+}
+
+impl KbLetter for u32 {
+    #[inline(always)]
+    fn from_u32(v: u32) -> Self { v }
+    #[inline(always)]
+    fn to_u32(self) -> u32 { self }
+    #[inline(always)]
+    fn to_usize(self) -> usize { self as usize }
+    #[inline(always)]
+    fn xor1(self) -> Self { self ^ 1 }
+}
+
 /// Proof-free Knuth-Bendix completion (`tools/finite_t0_group_certificates.py::KnuthBendix.complete`
 /// with `proofs=False`), running entirely inside Rust without Python↔Rust per-word crossings.
 ///
@@ -299,95 +530,75 @@ pub fn kb_complete(
     rels: &[Vec<u32>],
     max_rules: usize,
 ) -> Result<(Vec<(Vec<u32>, Vec<u32>)>, usize), String> {
-    use std::cmp::{Ordering, Reverse};
-    use std::collections::BinaryHeap;
-
-    #[derive(Eq, PartialEq)]
-    struct Item {
-        max_len: u32,
-        seq: u64,
-        u_off: u32,
-        u_len: u16,
-        v_off: u32,
-        v_len: u16,
-    }
-    impl Ord for Item {
-        fn cmp(&self, other: &Self) -> Ordering {
-            // Min-heap on (max_len, seq)
-            Reverse((self.max_len, self.seq)).cmp(&Reverse((other.max_len, other.seq)))
-        }
-    }
-    impl PartialOrd for Item {
-        fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-            Some(self.cmp(other))
-        }
-    }
-
-    #[inline]
-    fn hash_word(w: &[u32]) -> u64 {
-        let mut h: u64 = (w.len() as u64).wrapping_mul(KB_HASH_BASE);
-        for &x in w {
-            h = h.wrapping_mul(KB_HASH_BASE).wrapping_add(x as u64 + 1);
-        }
-        h ^ (h >> 33)
-    }
-
-    #[inline]
-    fn word_bloom(w: &[u32]) -> u64 {
-        let mut m = 0u64;
-        for &x in w {
-            m |= 1u64 << (x & 63);
-        }
-        for pair in w.windows(2) {
-            let h = pair[0].wrapping_mul(17).wrapping_add(pair[1]).wrapping_add(16);
-            m |= 1u64 << (h & 63);
-        }
-        for tri in w.windows(3) {
-            let h = tri[0]
-                .wrapping_mul(31)
-                .wrapping_add(tri[1].wrapping_mul(7))
-                .wrapping_add(tri[2])
-                .wrapping_add(29);
-            m |= 1u64 << (h & 63);
-        }
-        m
-    }
-
-    struct RuleSlot {
-        lhs: Vec<u32>,
-        rhs: Vec<u32>,
-        lhs_mask: u64,
-        rhs_mask: u64,
-        alive: bool,
-    }
-
     let alpha = 2 * gens;
     for r in rels {
         if !r.iter().all(|&x| (x as usize) < alpha) {
             return Err("nf: Letter".to_string());
         }
     }
-    let mut trie = RewriteTrie::new(alpha);
+    if alpha <= 255 {
+        kb_complete_impl::<u8>(gens, rels, max_rules)
+    } else {
+        kb_complete_impl::<u32>(gens, rels, max_rules)
+    }
+}
+
+fn kb_complete_impl<T: KbLetter>(
+    gens: usize,
+    rels: &[Vec<u32>],
+    max_rules: usize,
+) -> Result<(Vec<(Vec<u32>, Vec<u32>)>, usize), String> {
+    use std::collections::VecDeque;
+
+    #[inline]
+    fn word_bloom<T: KbLetter>(w: &[T]) -> u64 {
+        let mut m = 0u64;
+        for &x in w {
+            m |= 1u64 << (x.to_u32() & 63);
+        }
+        for pair in w.windows(2) {
+            let h = pair[0].to_u32().wrapping_mul(17).wrapping_add(pair[1].to_u32()).wrapping_add(16);
+            m |= 1u64 << (h & 63);
+        }
+        for tri in w.windows(3) {
+            let h = tri[0]
+                .to_u32()
+                .wrapping_mul(31)
+                .wrapping_add(tri[1].to_u32().wrapping_mul(7))
+                .wrapping_add(tri[2].to_u32())
+                .wrapping_add(29);
+            m |= 1u64 << (h & 63);
+        }
+        m
+    }
+
+    struct RuleSlot<T> {
+        lhs: Vec<T>,
+        rhs: Vec<T>,
+        lhs_mask: u64,
+        rhs_mask: u64,
+        alive: bool,
+    }
+
+    let alpha = 2 * gens;
+    let mut trie = KbTrie::<T>::new(alpha);
     // Append-only slots preserve exact Python dict insertion order; `alive` marks active rules.
-    let mut slots: Vec<RuleSlot> = Vec::new();
+    let mut slots: Vec<RuleSlot<T>> = Vec::new();
     let mut live_ids: Vec<usize> = Vec::new();
     let mut active_count = 0usize;
     let mut peak_rules = 0usize;
-    // Direct tables for length-1 (and length-2 when alpha <= 8) overlaps avoid hash lookups and
-    // random `slots[oid].lhs` dereferences on the overwhelmingly dominant short overlaps.
     let mut by_first: Vec<Vec<usize>> = vec![Vec::new(); alpha];
     let mut by_last: Vec<Vec<usize>> = vec![Vec::new(); alpha];
     let use_len2 = alpha <= 8;
     let mut by_first2: Vec<Vec<usize>> = if use_len2 { vec![Vec::new(); alpha * alpha] } else { Vec::new() };
     let mut by_last2: Vec<Vec<usize>> = if use_len2 { vec![Vec::new(); alpha * alpha] } else { Vec::new() };
-    // Polynomial rolling-hash prefix/suffix tables for longer overlaps (ov >= 3 when use_len2, else ov >= 2).
     let mut by_prefix: FxHashMap<u64, Vec<usize>> = FxHashMap::default();
     let mut by_suffix: FxHashMap<u64, Vec<usize>> = FxHashMap::default();
 
-    let add_rule = |lhs: Vec<u32>,
-                    rhs: Vec<u32>,
-                    trie: &mut RewriteTrie,
-                    slots: &mut Vec<RuleSlot>,
+    let add_rule = |lhs: Vec<T>,
+                    rhs: Vec<T>,
+                    trie: &mut KbTrie<T>,
+                    slots: &mut Vec<RuleSlot<T>>,
                     live_ids: &mut Vec<usize>,
                     active_count: &mut usize,
                     by_first: &mut Vec<Vec<usize>>,
@@ -401,18 +612,18 @@ pub fn kb_complete(
         let id = slots.len();
         let l = lhs.len();
         if l >= 2 {
-            by_first[lhs[0] as usize].push(id);
-            by_last[lhs[l - 1] as usize].push(id);
+            by_first[lhs[0].to_usize()].push(id);
+            by_last[lhs[l - 1].to_usize()].push(id);
         }
         if use_len2 && l >= 3 {
-            by_first2[lhs[0] as usize * alpha + lhs[1] as usize].push(id);
-            by_last2[lhs[l - 2] as usize * alpha + lhs[l - 1] as usize].push(id);
+            by_first2[lhs[0].to_usize() * alpha + lhs[1].to_usize()].push(id);
+            by_last2[lhs[l - 2].to_usize() * alpha + lhs[l - 1].to_usize()].push(id);
         }
         let min_hash_ov = if use_len2 { 3 } else { 2 };
         if l > min_hash_ov {
             let mut hp: u64 = 0;
             for (idx, &x) in lhs[..l - 1].iter().enumerate() {
-                hp = hp.wrapping_mul(KB_HASH_BASE).wrapping_add(x as u64 + 1);
+                hp = hp.wrapping_mul(KB_HASH_BASE).wrapping_add(x.to_u32() as u64 + 1);
                 if idx + 1 >= min_hash_ov {
                     by_prefix.entry(hp).or_default().push(id);
                 }
@@ -420,7 +631,7 @@ pub fn kb_complete(
             let mut hs: u64 = 0;
             let mut pow: u64 = 1;
             for (idx, &x) in lhs[1..].iter().rev().enumerate() {
-                hs = hs.wrapping_add((x as u64 + 1).wrapping_mul(pow));
+                hs = hs.wrapping_add((x.to_u32() as u64 + 1).wrapping_mul(pow));
                 pow = pow.wrapping_mul(KB_HASH_BASE);
                 if idx + 1 >= min_hash_ov {
                     by_suffix.entry(hs).or_default().push(id);
@@ -436,8 +647,9 @@ pub fn kb_complete(
     };
 
     for l in 0..alpha as u32 {
+        let lt = T::from_u32(l);
         add_rule(
-            vec![l, l ^ 1],
+            vec![lt, lt.xor1()],
             Vec::new(),
             &mut trie,
             &mut slots,
@@ -452,74 +664,70 @@ pub fn kb_complete(
         )?;
     }
 
-    let mut pending: BinaryHeap<Item> = BinaryHeap::new();
-    let mut arena: Vec<u32> = Vec::with_capacity(4096);
-    // Exact unordered-pair deduplication against `arena`: once `(u, v)` has been queued,
-    // any later identical `(u, v)` or `(v, u)` has a larger `seq` and the same `max_len`, so
-    // it is popped after congruence `u == v` already holds and would always reduce to `out1 == out2`.
-    // Single-slot primary map + rare-collision overflow avoids heap-allocating a Vec per hash entry.
-    let mut seen_first: FxHashMap<u64, (u32, u16, u32, u16)> = FxHashMap::default();
-    let mut seen_overflow: FxHashMap<u64, Vec<(u32, u16, u32, u16)>> = FxHashMap::default();
-    let mut seq = 0u64;
-    let push_eq = |u: &[u32],
-                   v: &[u32],
-                   force: bool,
-                   arena: &mut Vec<u32>,
-                   seen_first: &mut FxHashMap<u64, (u32, u16, u32, u16)>,
-                   seen_overflow: &mut FxHashMap<u64, Vec<(u32, u16, u32, u16)>>,
-                   heap: &mut BinaryHeap<Item>,
-                   seq: &mut u64| {
-        let (a, b) = if (u.len(), u) <= (v.len(), v) { (u, v) } else { (v, u) };
-        let h = hash_word(a).rotate_left(17) ^ hash_word(b);
-        if !force {
-            if let Some(&(ao, al, bo, bl)) = seen_first.get(&h) {
-                if al as usize == a.len()
-                    && bl as usize == b.len()
-                    && &arena[ao as usize..ao as usize + al as usize] == a
-                    && &arena[bo as usize..bo as usize + bl as usize] == b
-                {
-                    return;
-                }
-                if let Some(bucket) = seen_overflow.get(&h) {
-                    for &(ao, al, bo, bl) in bucket.iter() {
-                        if al as usize == a.len()
-                            && bl as usize == b.len()
-                            && &arena[ao as usize..ao as usize + al as usize] == a
-                            && &arena[bo as usize..bo as usize + bl as usize] == b
-                        {
-                            return;
-                        }
-                    }
-                }
-            }
-        }
-        let u_off = arena.len() as u32;
-        arena.extend_from_slice(a);
-        let v_off = arena.len() as u32;
-        arena.extend_from_slice(b);
-        let u_len = a.len() as u16;
-        let v_len = b.len() as u16;
-        if !force {
-            let entry = (u_off, u_len, v_off, v_len);
-            if let Some(slot) = seen_first.get(&h) {
-                let _ = slot;
-                seen_overflow.entry(h).or_default().push(entry);
-            } else {
-                seen_first.insert(h, entry);
-            }
-        }
-        let max_len = a.len().max(b.len()) as u32;
-        let s = *seq;
-        *seq += 1;
-        heap.push(Item { max_len, seq: s, u_off, u_len, v_off, v_len });
-    };
+    // Exact FIFO-per-max_len bucket queue: identical order to Python's min-heap on `(max_len, seq)`
+    // with O(1) push and O(1) pop and zero hash-table overhead.
+    let mut buckets: Vec<VecDeque<(u32, u16, u32, u16)>> = vec![VecDeque::new(); 32];
+    let mut min_bucket = usize::MAX;
+    let mut pending_len = 0usize;
+    let mut arena: Vec<T> = Vec::with_capacity(8192);
 
+    #[inline(always)]
+    fn push_pair<T: KbLetter>(
+        u: &[T],
+        v: &[T],
+        arena: &mut Vec<T>,
+        buckets: &mut Vec<VecDeque<(u32, u16, u32, u16)>>,
+        min_bucket: &mut usize,
+        pending_len: &mut usize,
+    ) {
+        let u_off = arena.len() as u32;
+        arena.extend_from_slice(u);
+        let v_off = arena.len() as u32;
+        arena.extend_from_slice(v);
+        let u_len = u.len() as u16;
+        let v_len = v.len() as u16;
+        let max_len = u.len().max(v.len());
+        if max_len >= buckets.len() {
+            buckets.resize_with(max_len + 1, VecDeque::new);
+        }
+        buckets[max_len].push_back((u_off, u_len, v_off, v_len));
+        if max_len < *min_bucket {
+            *min_bucket = max_len;
+        }
+        *pending_len += 1;
+    }
+
+    #[inline(always)]
+    fn pop_pair(
+        buckets: &mut [VecDeque<(u32, u16, u32, u16)>],
+        min_bucket: &mut usize,
+        pending_len: &mut usize,
+    ) -> Option<(u32, u16, u32, u16)> {
+        if *pending_len == 0 {
+            return None;
+        }
+        let mut b = *min_bucket;
+        while b < buckets.len() {
+            if let Some(item) = buckets[b].pop_front() {
+                *pending_len -= 1;
+                *min_bucket = if buckets[b].is_empty() { b + 1 } else { b };
+                return Some(item);
+            }
+            b += 1;
+        }
+        *min_bucket = usize::MAX;
+        None
+    }
+
+    let mut r_tmp: Vec<T> = Vec::new();
     for r in rels {
-        push_eq(r, &[], false, &mut arena, &mut seen_first, &mut seen_overflow, &mut pending, &mut seq);
+        r_tmp.clear();
+        r_tmp.extend(r.iter().map(|&x| T::from_u32(x)));
+        push_pair(&r_tmp, &[], &mut arena, &mut buckets, &mut min_bucket, &mut pending_len);
     }
 
     #[inline]
-    fn contains_subslice(haystack: &[u32], needle: &[u32]) -> bool {
+    fn contains_subslice<T: PartialEq>(haystack: &[T], needle: &[T]) -> bool {
         let n = needle.len();
         if n == 0 {
             return true;
@@ -527,11 +735,11 @@ pub fn kb_complete(
         if n > haystack.len() {
             return false;
         }
-        let first = needle[0];
+        let first = &needle[0];
         let limit = haystack.len() - n;
         let mut i = 0usize;
         while i <= limit {
-            if haystack[i] == first && &haystack[i..i + n] == needle {
+            if &haystack[i] == first && &haystack[i..i + n] == needle {
                 return true;
             }
             i += 1;
@@ -539,9 +747,9 @@ pub fn kb_complete(
         false
     }
 
-    let mut out1: Vec<u32> = Vec::with_capacity(64);
-    let mut out2: Vec<u32> = Vec::with_capacity(64);
-    let mut todo: Vec<u32> = Vec::with_capacity(64);
+    let mut out1: Vec<T> = Vec::with_capacity(64);
+    let mut out2: Vec<T> = Vec::with_capacity(64);
+    let mut todo: Vec<T> = Vec::with_capacity(64);
     // Packed `(oid << 17) | (dir << 16) | ov` (dir 0 = lhs+other, 1 = other+lhs).
     let mut matches: Vec<u64> = Vec::new();
 
@@ -569,8 +777,8 @@ pub fn kb_complete(
         lhs_len: usize,
         n_active: usize,
     }
-    struct WorkerOut {
-        arena: Vec<u32>,
+    struct WorkerOut<T> {
+        arena: Vec<T>,
         pairs: Vec<(u32, u16, u32, u16)>,
     }
 
@@ -591,16 +799,16 @@ pub fn kb_complete(
         std::sync::Condvar::new(),
     );
     let done_state = (std::sync::Mutex::new(0usize), std::sync::Condvar::new());
-    let helper_outs: Vec<std::cell::UnsafeCell<WorkerOut>> = (0..n_helpers)
+    let helper_outs: Vec<std::cell::UnsafeCell<WorkerOut<T>>> = (0..n_helpers)
         .map(|_| {
             std::cell::UnsafeCell::new(WorkerOut {
-                arena: Vec::with_capacity(512),
+                arena: Vec::with_capacity(1024),
                 pairs: Vec::new(),
             })
         })
         .collect();
-    struct SyncOuts<'a>(&'a [std::cell::UnsafeCell<WorkerOut>]);
-    unsafe impl Sync for SyncOuts<'_> {}
+    struct SyncOuts<'a, T>(&'a [std::cell::UnsafeCell<WorkerOut<T>>]);
+    unsafe impl<T: Send> Sync for SyncOuts<'_, T> {}
     let sync_outs = SyncOuts(&helper_outs);
 
     let result: Result<(Vec<(Vec<u32>, Vec<u32>)>, usize), String> = std::thread::scope(|scope| {
@@ -609,9 +817,9 @@ pub fn kb_complete(
             let done_ref = &done_state;
             let outs_ref = &sync_outs;
             scope.spawn(move || {
-                let mut o1: Vec<u32> = Vec::with_capacity(64);
-                let mut o2: Vec<u32> = Vec::with_capacity(64);
-                let mut td: Vec<u32> = Vec::with_capacity(64);
+                let mut o1: Vec<T> = Vec::with_capacity(64);
+                let mut o2: Vec<T> = Vec::with_capacity(64);
+                let mut td: Vec<T> = Vec::with_capacity(64);
                 let mut last_gen = 0u64;
                 loop {
                     let job = {
@@ -626,9 +834,9 @@ pub fn kb_complete(
                         *guard
                     };
                     if hid + 1 < job.n_active {
-                        let trie_ref = unsafe { &*(job.trie as *const RewriteTrie) };
+                        let trie_ref = unsafe { &*(job.trie as *const KbTrie<T>) };
                         let slots_ref =
-                            unsafe { std::slice::from_raw_parts(job.slots as *const RuleSlot, job.slots_len) };
+                            unsafe { std::slice::from_raw_parts(job.slots as *const RuleSlot<T>, job.slots_len) };
                         let matches_ref =
                             unsafe { std::slice::from_raw_parts(job.matches as *const u64, job.matches_len) };
                         let chunk = job.matches_len.div_ceil(job.n_active);
@@ -700,7 +908,7 @@ pub fn kb_complete(
 
         let mut gen_counter = 0u64;
         let run_res: Result<(), String> = (|| {
-            while let Some(Item { u_off, u_len, v_off, v_len, .. }) = pending.pop() {
+            while let Some((u_off, u_len, v_off, v_len)) = pop_pair(&mut buckets, &mut min_bucket, &mut pending_len) {
                 if active_count > peak_rules {
                     peak_rules = active_count;
                 }
@@ -723,7 +931,7 @@ pub fn kb_complete(
                 let new_lhs_mask = word_bloom(&lhs);
 
                 // Interreduce LHS: remove rules strictly longer than lhs containing lhs.
-                let mut removed: Vec<(Vec<u32>, Vec<u32>)> = Vec::new();
+                let mut removed: Vec<(Vec<T>, Vec<T>)> = Vec::new();
                 live_ids.retain(|&id| {
                     let slot = &mut slots[id];
                     if slot.lhs.len() > n
@@ -741,16 +949,7 @@ pub fn kb_complete(
                 });
                 if !removed.is_empty() {
                     for (other_lhs, other_rhs) in removed {
-                        push_eq(
-                            &other_lhs,
-                            &other_rhs,
-                            true,
-                            &mut arena,
-                            &mut seen_first,
-                            &mut seen_overflow,
-                            &mut pending,
-                            &mut seq,
-                        );
+                        push_pair(&other_lhs, &other_rhs, &mut arena, &mut buckets, &mut min_bucket, &mut pending_len);
                     }
                 }
 
@@ -768,7 +967,7 @@ pub fn kb_complete(
                     &mut by_prefix,
                     &mut by_suffix,
                 )?;
-                if active_count > max_rules && !pending.is_empty() {
+                if active_count > max_rules && pending_len > 0 {
                     return Err("Knuth-Bendix: too many rules".to_string());
                 }
 
@@ -796,7 +995,7 @@ pub fn kb_complete(
                 matches.clear();
                 let lhs_len = slots[new_id].lhs.len();
                 if lhs_len >= 2 {
-                    let last_ch = slots[new_id].lhs[lhs_len - 1] as usize;
+                    let last_ch = slots[new_id].lhs[lhs_len - 1].to_usize();
                     let b1 = &mut by_first[last_ch];
                     let mut dead = 0usize;
                     for &oid in b1.iter() {
@@ -809,7 +1008,7 @@ pub fn kb_complete(
                     if dead > 4 && dead * 2 >= b1.len() {
                         b1.retain(|&oid| slots[oid].alive);
                     }
-                    let first_ch = slots[new_id].lhs[0] as usize;
+                    let first_ch = slots[new_id].lhs[0].to_usize();
                     let b2 = &mut by_last[first_ch];
                     let mut dead = 0usize;
                     for &oid in b2.iter() {
@@ -824,8 +1023,8 @@ pub fn kb_complete(
                     }
                 }
                 if use_len2 && lhs_len >= 3 {
-                    let k_suf = slots[new_id].lhs[lhs_len - 2] as usize * alpha
-                        + slots[new_id].lhs[lhs_len - 1] as usize;
+                    let k_suf = slots[new_id].lhs[lhs_len - 2].to_usize() * alpha
+                        + slots[new_id].lhs[lhs_len - 1].to_usize();
                     let b1 = &mut by_first2[k_suf];
                     let mut dead = 0usize;
                     for &oid in b1.iter() {
@@ -838,8 +1037,8 @@ pub fn kb_complete(
                     if dead > 4 && dead * 2 >= b1.len() {
                         b1.retain(|&oid| slots[oid].alive);
                     }
-                    let k_pre = slots[new_id].lhs[0] as usize * alpha
-                        + slots[new_id].lhs[1] as usize;
+                    let k_pre = slots[new_id].lhs[0].to_usize() * alpha
+                        + slots[new_id].lhs[1].to_usize();
                     let b2 = &mut by_last2[k_pre];
                     let mut dead = 0usize;
                     for &oid in b2.iter() {
@@ -860,12 +1059,12 @@ pub fn kb_complete(
                     let mut pow: u64 = 1;
                     for ov in 1..lhs_len {
                         hs = hs.wrapping_add(
-                            (slots[new_id].lhs[lhs_len - ov] as u64 + 1).wrapping_mul(pow),
+                            (slots[new_id].lhs[lhs_len - ov].to_u32() as u64 + 1).wrapping_mul(pow),
                         );
                         pow = pow.wrapping_mul(KB_HASH_BASE);
                         hp = hp
                             .wrapping_mul(KB_HASH_BASE)
-                            .wrapping_add(slots[new_id].lhs[ov - 1] as u64 + 1);
+                            .wrapping_add(slots[new_id].lhs[ov - 1].to_u32() as u64 + 1);
                         if ov < min_hash_ov {
                             continue;
                         }
@@ -909,8 +1108,8 @@ pub fn kb_complete(
                 matches.sort_unstable();
 
                 let n_matches = matches.len();
-                let n_active = if n_helpers > 0 && n_matches >= 128 {
-                    pool_threads.min(n_matches / 64).max(1)
+                let n_active = if n_helpers > 0 && n_matches >= 256 {
+                    pool_threads.min(n_matches / 96).max(1)
                 } else {
                     1
                 };
@@ -928,16 +1127,7 @@ pub fn kb_complete(
                             trie.normal_form_unchecked(z, new_rhs, &mut out1, &mut todo);
                             if r_other.is_empty() {
                                 if out1.as_slice() != x {
-                                    push_eq(
-                                        &out1,
-                                        x,
-                                        false,
-                                        &mut arena,
-                                        &mut seen_first,
-                                        &mut seen_overflow,
-                                        &mut pending,
-                                        &mut seq,
-                                    );
+                                    push_pair(&out1, x, &mut arena, &mut buckets, &mut min_bucket, &mut pending_len);
                                 }
                                 continue;
                             }
@@ -950,32 +1140,14 @@ pub fn kb_complete(
                             trie.normal_form_unchecked(z, r_other, &mut out1, &mut todo);
                             if new_rhs.is_empty() {
                                 if out1.as_slice() != x {
-                                    push_eq(
-                                        &out1,
-                                        x,
-                                        false,
-                                        &mut arena,
-                                        &mut seen_first,
-                                        &mut seen_overflow,
-                                        &mut pending,
-                                        &mut seq,
-                                    );
+                                    push_pair(&out1, x, &mut arena, &mut buckets, &mut min_bucket, &mut pending_len);
                                 }
                                 continue;
                             }
                             trie.normal_form_unchecked(new_rhs, x, &mut out2, &mut todo);
                         }
                         if out1 != out2 {
-                            push_eq(
-                                &out1,
-                                &out2,
-                                false,
-                                &mut arena,
-                                &mut seen_first,
-                                &mut seen_overflow,
-                                &mut pending,
-                                &mut seq,
-                            );
+                            push_pair(&out1, &out2, &mut arena, &mut buckets, &mut min_bucket, &mut pending_len);
                         }
                     }
                 } else {
@@ -984,7 +1156,7 @@ pub fn kb_complete(
                     {
                         let mut g = job_state.0.lock().unwrap();
                         g.gen = gen_counter;
-                        g.trie = &trie as *const RewriteTrie as usize;
+                        g.trie = &trie as *const KbTrie<T> as usize;
                         g.slots = slots.as_ptr() as usize;
                         g.slots_len = slots.len();
                         g.matches = matches.as_ptr() as usize;
@@ -1010,16 +1182,7 @@ pub fn kb_complete(
                             trie.normal_form_unchecked(z, new_rhs, &mut out1, &mut todo);
                             if r_other.is_empty() {
                                 if out1.as_slice() != x {
-                                    push_eq(
-                                        &out1,
-                                        x,
-                                        false,
-                                        &mut arena,
-                                        &mut seen_first,
-                                        &mut seen_overflow,
-                                        &mut pending,
-                                        &mut seq,
-                                    );
+                                    push_pair(&out1, x, &mut arena, &mut buckets, &mut min_bucket, &mut pending_len);
                                 }
                                 continue;
                             }
@@ -1032,32 +1195,14 @@ pub fn kb_complete(
                             trie.normal_form_unchecked(z, r_other, &mut out1, &mut todo);
                             if new_rhs.is_empty() {
                                 if out1.as_slice() != x {
-                                    push_eq(
-                                        &out1,
-                                        x,
-                                        false,
-                                        &mut arena,
-                                        &mut seen_first,
-                                        &mut seen_overflow,
-                                        &mut pending,
-                                        &mut seq,
-                                    );
+                                    push_pair(&out1, x, &mut arena, &mut buckets, &mut min_bucket, &mut pending_len);
                                 }
                                 continue;
                             }
                             trie.normal_form_unchecked(new_rhs, x, &mut out2, &mut todo);
                         }
                         if out1 != out2 {
-                            push_eq(
-                                &out1,
-                                &out2,
-                                false,
-                                &mut arena,
-                                &mut seen_first,
-                                &mut seen_overflow,
-                                &mut pending,
-                                &mut seq,
-                            );
+                            push_pair(&out1, &out2, &mut arena, &mut buckets, &mut min_bucket, &mut pending_len);
                         }
                     }
                     // Wait for all helper threads to finish before touching trie/slots/helper_outs.
@@ -1069,19 +1214,21 @@ pub fn kb_complete(
                     }
                     for hid in 0..(n_active - 1) {
                         let out = unsafe { &*helper_outs[hid].get() };
+                        if out.pairs.is_empty() {
+                            continue;
+                        }
+                        let base = arena.len() as u32;
+                        arena.extend_from_slice(&out.arena);
                         for &(uo, ul, vo, vl) in &out.pairs {
-                            let u = &out.arena[uo as usize..uo as usize + ul as usize];
-                            let v = &out.arena[vo as usize..vo as usize + vl as usize];
-                            push_eq(
-                                u,
-                                v,
-                                false,
-                                &mut arena,
-                                &mut seen_first,
-                                &mut seen_overflow,
-                                &mut pending,
-                                &mut seq,
-                            );
+                            let ml = (ul as usize).max(vl as usize);
+                            if ml >= buckets.len() {
+                                buckets.resize_with(ml + 1, VecDeque::new);
+                            }
+                            buckets[ml].push_back((base + uo, ul, base + vo, vl));
+                            if ml < min_bucket {
+                                min_bucket = ml;
+                            }
+                            pending_len += 1;
                         }
                     }
                 }
@@ -1100,8 +1247,8 @@ pub fn kb_complete(
             .into_iter()
             .map(|id| {
                 (
-                    std::mem::take(&mut slots[id].lhs),
-                    std::mem::take(&mut slots[id].rhs),
+                    slots[id].lhs.iter().map(|&x| x.to_u32()).collect(),
+                    slots[id].rhs.iter().map(|&x| x.to_u32()).collect(),
                 )
             })
             .collect();

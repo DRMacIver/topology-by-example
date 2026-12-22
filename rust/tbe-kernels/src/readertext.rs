@@ -274,6 +274,46 @@ fn seg_has_any_trigger_or_non_ascii(tb: &[u8], naf: &NonAsciiFilter, eff_min_len
     let mut word_trig = false;
     let mut i = 0;
     while i < len {
+        // 8-byte SWAR fast-skip: when `!word_trig`, any 8-byte chunk with all bytes ASCII
+        // (`(w & 0x80..) == 0`) and NO byte in `0x2E..=0x5A` (which covers `.`, `0..9`, `A..Z`)
+        // cannot trigger `aA`, `A0`, `x.y`, `×ₗ`, or any non-ASCII char.
+        if !word_trig && i + 8 <= len {
+            let mut skipped = false;
+            while i + 8 <= len {
+                let w = u64::from_ne_bytes([
+                    tb[i], tb[i + 1], tb[i + 2], tb[i + 3], tb[i + 4], tb[i + 5], tb[i + 6], tb[i + 7],
+                ]);
+                if (w & 0x8080_8080_8080_8080) != 0 {
+                    break;
+                }
+                // For ASCII bytes (0x00..=0x7F), adding 0x52 or 0x25 never overflows 0xFF (no cross-lane carry).
+                let lo = w.wrapping_add(0x5252_5252_5252_5252);
+                let hi = w.wrapping_add(0x2525_2525_2525_2525);
+                if ((lo & !hi) & 0x8080_8080_8080_8080) != 0 {
+                    break;
+                }
+                i += 8;
+                skipped = true;
+            }
+            if skipped {
+                let last = tb[i - 1];
+                if is_ascii_word_byte(last) {
+                    prev = last;
+                    // Count trailing word length only if needed for a trigger right after this chunk.
+                    let mut k = i - 1;
+                    while k > 0 && is_ascii_word_byte(tb[k - 1]) {
+                        k -= 1;
+                    }
+                    word_len = i - k;
+                } else {
+                    prev = 0;
+                    word_len = 0;
+                }
+                if i >= len {
+                    break;
+                }
+            }
+        }
         let b = tb[i];
         // Ultra-fast path for lowercase ASCII letters and spaces (>85% of reader text).
         if b.wrapping_sub(b'a') < 26 {
@@ -824,7 +864,7 @@ pub fn findings_of_files(paths: &[String], names: &FxHashSet<String>) -> Result<
         return Ok(out);
     }
     let next = std::sync::atomic::AtomicUsize::new(0);
-    let batch = 32usize;
+    let batch = 8usize;
     let finders_ref = &finders;
     let naf_ref = &naf;
     let per_thread: Vec<Result<Vec<(usize, Option<Findings>)>, String>> = std::thread::scope(|scope| {
@@ -1351,7 +1391,7 @@ pub fn references_of_files(
         return Ok(out);
     }
     let next = std::sync::atomic::AtomicUsize::new(0);
-    let batch = 32usize;
+    let batch = 8usize;
     let rf_ref = &rf;
     let per_thread: Vec<Result<Vec<(usize, (Option<Vec<String>>, Vec<Option<usize>>))>, String>> =
         std::thread::scope(|scope| {

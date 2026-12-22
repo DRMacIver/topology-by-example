@@ -1,0 +1,397 @@
+# Replaying the Artinian search
+
+We ask for a space with each of 312 prescribed truth values, one of
+which is the Artinian property. A candidate is a complete Boolean
+assignment that passes the stated necessary conditions. Existence
+requires a witness.
+
+## Reproduction
+
+From a built checkout run
+
+```sh
+uv run python notes/artinian/replay.py --proofs --export work/artinian-witnesses.txt \
+    --chains work/artinian-chains.jsonl
+```
+
+The optional argument `--table PATH` compares every finite word with
+the Lean export described below. The option `--t0 PATH` also writes
+the T₀ inputs used for the fibre constructions.
+The export of witnesses has one line
+per distinct complete assignment. The first field is a hexadecimal
+integer whose bit $i$, counting from zero at the right, is the truth
+value of the $i$th property in lexicographic order of identifiers. The
+second field gives the hypothesis, with `zfc` for no hypothesis. The
+third gives the witness. In a construction, a name of the form
+`finite-w` means the model for the unsigned decimal word $w$ in the
+finite catalogue. The final three arguments of a refinement are
+the output word and the bits for existence of a cut point and for
+all point stabilizers being nontrivial. The preceding arguments are
+one or two input words. The exception `unitWord(v,c,s,p)` uses no
+input word. Its fourth argument records pointed contractions at
+every point.
+
+See [the verification guide](../../docs/verification.md) for the
+checks of the input laws and individual spaces. The replay uses the
+compiled library for the additional finite refinements when passed
+`--proofs`. As with the other searches, the combinatorial calculations
+run outside Lean.
+
+## Frozen search
+
+The starting commit is `37b6da041b75f9dd77461b9b5ca03848955ac97c`.
+[The formula](baseline.cnf) is the restriction of its unconditional
+`extract_theory_cnf` to Artinian spaces. Each line is a disjunction.
+A leading `~` negates a literal. There are no auxiliary variables.
+To compact the formula we discarded implied clauses, substituted the
+forced signs, retained those signs as units, then discarded redundant
+clauses again. This does not require trusting the simplifier. Running
+the replay with `--at-start` against the original checkout checks both
+implications by SAT. Keep the script and its data together and run
+them with the package and content of the original checkout for that
+test. On the working version the replay checks that every surviving
+assignment satisfies every frozen clause.
+
+The frozen count is 146,618,411, including 30,857 finite assignments.
+Both the original and surviving counts are checked by a separate
+recursive counter using unit propagation and splitting on a frequent
+variable. It multiplies by two for each unassigned variable that
+disappears from the residual formula. The native counter and the
+recursive one agree.
+
+[The original named witnesses](prior.txt) give 19 distinct profiles
+after closing their proved signs under the original clauses. Of these,
+17 are already complete before the SAT closure. The original finite
+table gives 505 uniquely determined extensions, six overlapping the
+named witnesses. Thus 518 can be identified already from these two
+collections. We retain the entire frozen search in the comparison so
+no candidate is lost through a convention about which constructions
+were previously known.
+
+## Finite inputs
+
+The proof of the finite lower bound used here is the archived theorem
+`TopologyByExample.FinitePoset.Compact.ncard_realisedRows` at
+`185ece15fa744afd86085edbaf79ac066016f018`. The optional table in the
+current checkout has stale imports after library consolidation.
+For reproduction use the indicated revision in a separate directory,
+with the same pinned toolchain and Mathlib cache, following the
+[finite catalogue instructions](../../docs/finite-t0-catalogue.md).
+From its Lean directory the commands are
+
+```sh
+lake exe cache get
+lake build --wfail TopologyByExample.Wip.FiniteT0Compact
+lake env lean --run ../tools/export_finite_t0_catalogue.lean --profiles > /tmp/artinian-table.jsonl
+```
+
+The table was rebuilt at that revision. The definitions of
+`Property.holds`, `coordinate`, `realisedRows` and `wordRow32`
+agree with the definitions in the consolidated finite modules.
+The [current dictionary](../../src/topology_by_example/finite_profiles.py)
+also checks each coordinate against the corresponding property and
+each upper-bound clause against the compiled finite-space theory.
+The size-one test means subsingleton and nonempty.
+
+For each of the 2,260 distinct realised words, all its Boolean
+completions on the 312 properties are collected. The projection has
+exactly 2,260 distinct words and was compared with the exported list.
+Only signs common to every completion may be used on an arbitrary
+representative of a given word. Even an incomplete profile therefore
+gives a legitimate input to a construction.
+
+[The finite refinements](finite.py) propose words from attached
+leaves, doubles, marked products, diagonal actions and sums. Their exact conclusions
+are checked by the fixed catalogue verifier against the
+[construction theorems](../../lean/TopologyByExample/Slices/FiniteT0/).
+Where an input word is needed, its realisation is a hypothesis
+and the word must occur in the verified finite table. The direct
+constructions for pointed contractions have no such hypotheses.
+We again intersect all completions, this time with the extra signs
+prescribed.
+
+The remaining finite T₀ examples are [explicit orders](orders.tsv).
+The expression `order(n,p)` gives the size and the integer formed
+by packing the masks of principal ideals into consecutive blocks
+of $n$ bits starting with the least significant block. The
+[test](../../lean/TopologyByExample/Slices/FiniteT0/ArtinianFiniteUnitCodes.lean)
+verifies that the relation is a partial order and checks 36 signs
+for its upper topology. These are the 32 coordinates, the existence of a cut
+point, nontriviality of all point stabilizers, the door property and
+the four-point lower bound. Each of the 96 orders determines a unique
+complete profile. The replay checks the finite T₀ count against the
+number of distinct unconditional witnesses after combining all methods.
+Of 5,623 initial finite T₀ assignments, 245 are excluded and all
+5,378 others have unconditional witnesses.
+
+## Hereditarily connected spaces
+
+[The chain calculation](chains.py) gives an existence criterion for
+each of the 876 remaining profiles in this class. It checks the list
+by blocking every entry and asking for a further model, validates
+the links to the construction theorems and verifies that each set of
+proved signs determines exactly one complete assignment. The optional
+`--chains` output gives the parameters, signs and references for each
+assignment. The check of the signs against the mathematical criteria
+is a separate step from the Boolean computation.
+
+Write $k$ for the size of the space, $c$ for the continuum and
+$P=2^c$. A chain certificate gives the construction, the choice
+of $k$, the number $\lambda$ of levels in the infinite case, a
+tail, a default fibre size and the exceptional sizes. For a finite
+chain the list gives all the fibre sizes in order. For a T₀ space
+all fibres are singletons. In the infinite case start with the
+initial ordinal of size $\lambda$. The tail is either empty
+(`initial`) or an ordinal sum with $1$, $\omega$ or $\omega_1$.
+For the latter three choices the cofinality is respectively one,
+countable infinite or $\aleph_1$. Prescribe the fibres at levels
+$0,1,2$ and the last level if present. The remaining fibres have
+the indicated constant size or, for `growing`, every finite size
+at least two occurs off the prescribed levels. The
+[realisation theorem](../../content/theorems/ordinal-indiscrete-fibres-prescribed-sizes.md)
+computes the actions, paths, sizes and covering properties. In the
+infinite case the index set and every fibre have size at most $k$,
+and one of them has size $k$.
+
+The 303 unconditional examples and 573 equivalences with cardinal
+conditions are counted separately. The continuum hypothesis and
+its negation account for 104 and 178 of the latter. Ordinary gaps
+between $\aleph_1$ and $c$ require $\aleph_2<c$ (74 examples).
+Between $c$ and $P$ the test `gap_c_power` means $c^+<P$ (107).
+In each case a successor cardinal suffices. The two exceptional
+[Toronto cases](../../content/theorems/toronto-artinian-chain-intervals.md)
+require a cardinal of countable cofinality. Their conditions are
+$\aleph_\omega\le c$ and, writing $c=\aleph_i$,
+$\aleph_{i+\omega}<P$ (`singular_gap_c_power`). The remaining
+108 examples require and suffice for the existence of a measurable
+cardinal. [Above the power of the continuum](../../content/theorems/toronto-artinian-chain-above-power.md)
+start at $P$ or at a measurable cardinal $\delta$ as appropriate.
+Take the successor for uncountable cofinality, or the supremum
+of the finite successors for countable cofinality.
+The inequality $\aleph_\omega\le c$ is necessarily strict since
+$c$ has uncountable cofinality. These equivalences make no assertion
+of consistency.
+
+## Products and indistinguishable points
+
+We take [products](products.py) of finite T₀ spaces with infinite
+ordinal chains. The second coordinate rigidly distinguishes the
+[vertical lines](../../content/theorems/product-rigid-chain-action.md).
+For pseudonormality we also need to know whether the chain contains a
+[nonempty countable closed set](../../content/theorems/product-pseudonormal-countable-closed-test.md).
+The [ordinary tails](../../content/theorems/ordinal-lower-closed-tails.md)
+give one choice. For uncountable $\kappa$ we can replace $\kappa+\omega$
+by [a countable sum](../../content/theorems/ordinal-lower-countable-sum.md)
+of copies of $\kappa$ to remove all countable nonempty closed sets while
+preserving the 312 signs of the chain. The export denotes this by `times_omega`.
+All the other signs of the product are consequences of the two profiles
+and the checked transfer laws.
+
+We also multiply by nontrivial indiscrete spaces. A different construction
+`marked(X,K,A,B)` takes a [finite connected quotient](../../content/theorems/marked-indiscrete-fibres.md)
+and retains singleton fibres at an isolated point and a closed point
+according to the bits $A,B$. When there is a cut point both bits are
+required. The other fibres have size given by the cardinal cell $K$,
+using four for the finite cell. The [calculation](marked.py) fixes the
+quotient and applies the conclusions of the construction. When unit
+propagation determines all 312 signs, the construction gives existence
+and the forced signs give uniqueness. Otherwise the calculation tests for
+a completion and checks that blocking it makes the constraints unsatisfiable.
+
+The [additional choices](marked_more.py) use the same test. In
+[`strict(X,K,A,B)`](../../content/theorems/strict-marked-indiscrete-fibres.md)
+the two candidate points are comparable and the quotient may be disconnected.
+[`closed(X,K)`](../../content/theorems/closed-marked-indiscrete-fibres.md)
+keeps all closed points and one further isolated point.
+[`ends(X,K,A)`](../../content/theorems/endpoint-marked-indiscrete-fibres.md)
+keeps all isolated points for $A=1$ and all closed points for $A=0$.
+When two inputs agree on the hypotheses and on the signs used in all
+mixed clauses, it suffices to try one of them. Each test uses the
+complete profile of its chosen quotient.
+
+In [`frame(X,w,c,p,K,ABHDSG)`](marked_frames.py) replace the rigid
+finite quotient $X$ by one with the designated points in the
+[marking theorem](../../content/theorems/rigid-quotient-marked-fibres.md).
+The replacement preserves the 32-bit word $w$, the cut point sign
+$c$, the pointed contraction sign $p$ and rigidity. The replay checks
+that these determine a unique complete finite T₀ profile, and
+`--proofs` checks each application of `frameWord` to its original
+finite input. The first five bits in the final argument are the
+choices of the marking theorem. The last records commutativity.
+In the finite case take fibre size two for $G=1$ and three for
+$G=0$. In the remaining cases use the cardinal in $K$.
+
+Over an infinite quotient without a cut point,
+[`middle(X,K,a,b,d)`](../../content/theorems/infinite-marked-indiscrete-fibres.md)
+uses singleton, doubleton or ordinary fibres according as each of
+$a,b$ is 1, 2 or 3. These choices concern one isolated point and
+one closed point respectively. A choice other than 3 at the closed
+point requires failure of collectionwise Hausdorffness. The bit $d$
+retains a further point that is neither isolated nor closed.
+The [calculation](marked_infinite.py) takes the maximum of the
+quotient size and the ordinary fibre size in $K$. When both sizes
+are in the same cell we may take them equal. For uncountable
+quotients we also try countable fibres to preserve local countability.
+
+In [`layers(X,K,a,b,d)`](../../content/theorems/infinite-endpoint-indiscrete-fibres.md)
+the same code $a$ applies to all non-closed isolated points. The bit $b$
+retains all closed points and $d$ marks one further point neither
+isolated nor closed. In
+[`bounded(X,n,a,b,d)`](../../content/theorems/bounded-marked-indiscrete-fibres.md)
+the ordinary fibre size is two or three, with two used over a rigid
+quotient. Here $a$ is a bit retaining all non-closed isolated points.
+The code $b$ is 0 for no closed points, 1 for one of two closed
+points with a common generisation, and 2 for all closed points.
+The bit $d$ has the same meaning. For $d=0$ we use only invariant
+markings over a quotient admitting a fixed-point-free homeomorphism.
+The [periodicity test](../../content/theorems/indiscrete-fibres-periodicity.md)
+identifies torsion in the bounded construction with torsion on the quotient.
+
+Both [whole layers](marked_layers.py) and [bounded fibres](marked_bounded.py)
+can retain a clopen singleton when retaining all closed points. To
+exclude this possibility when the isolated points should disappear,
+we check [connectedness](../../content/theorems/connected-no-clopen-singleton.md)
+or identify a [nontrivial connected factor](../../content/theorems/product-no-clopen-singleton.md)
+in a product. Both the infinite ordinal chains and the spaces
+beginning with the long initial chains below qualify.
+
+For an infinite quotient with finite homeomorphism group we can also
+use [finitely many exceptional fibres](marked_sparse.py), without
+changing the cardinality or the finiteness of the group. In
+[`sparse(X,n,a,b,d)`](../../content/theorems/sparse-marked-indiscrete-fibres.md)
+the choices of $n,a,b$ are as in `bounded`. For $d=1$ a unique singleton
+in one orbit forces a fixed point. For $d=0$ we require $b\ne 1$ and a
+fixed-point-free homeomorphism on $X$. Two further orbits ensure
+nontrivial point stabilizers. Over a rigid quotient
+[`double(X,g,b)`](../../content/theorems/single-doubleton-indiscrete-fibres.md)
+doubles just the generic point if $g=1$, the focal point if $b=1$ or
+a point neither isolated nor closed if both bits are zero.
+
+In [`commuting(X,a,b)`](marked_commuting.py) the quotient has abelian
+homeomorphism group. Use [finitely many doubletons](../../content/theorems/commuting-marked-indiscrete-fibres.md)
+with $a,b$ as in `bounded`. The marking forces a common fixed point,
+preserving commutativity, finiteness and torsion in both directions.
+To omit any isolated or closed points we check the required stabilizer
+inclusions. For isolated points use a generic point in
+[the quotient](../../content/theorems/commuting-generic-fibre.md)
+or in [the second factor](../../content/theorems/commuting-isolated-product.md).
+For closed points use a [focal point](../../content/theorems/commuting-focal-fibre.md)
+or a collectionwise Hausdorff second factor which is
+[ultraconnected](../../content/theorems/commuting-closed-product-ultra.md)
+or has a [long enough initial chain](../../content/theorems/commuting-closed-product-initial.md).
+
+## Products with longer initial chains
+
+The expression `product(X,end(K,G,L,H,T))` in the [calculation](ends.py)
+uses a finite T₀ space $X$ and the following space $Y$. Use lower
+set topologies throughout, with $x\le y$ when $y\in\overline{\{x\}}$.
+Write $+$ for the [ordered sum](../../content/theorems/artinian-ordinal-sum-properties.md)
+and $\sqcup$ for the topological sum. Take $\kappa$ in the cardinal
+cell $K$. The bits $L,H$ prescribe local countability and coherence.
+
+Start with a countably infinite, locally finite ultraconnected space
+$Z$ beginning with a chain of $|X|+2$ points. For `R` take $\omega$.
+Otherwise the bits of $G$ prescribe commutativity and torsion in
+the [infinite group on successive levels](../../content/theorems/artinian-countable-level-actions.md).
+The space $Z$ is coherent by local finiteness and noncompact because
+its finite principal lower sets cover it.
+
+* For `local` take $Y=Z$. For `local-point` use another chain of
+  length $|X|+2$ followed by $Z\sqcup 1$. Both cases are locally finite.
+* Otherwise take $P=Z$ when $L=1$ and $P=Z+\kappa$ when $L=0$
+  (only for uncountable $\kappa$). For $H=1$ put $B=P+1$.
+  For $H=0$ put $B=P+(2\sqcup 1)$, where $2$ denotes a two-point
+  chain. In both cases $B$ is compact. It is coherent exactly
+  in the former case, since $P$ is coherent and noncompact and the
+  two summands of $2\sqcup 1$ have no common lower bound there.
+  For `fork` use $H=0$ and $Y=B$, taking $L=1$ exactly when $\kappa$
+  is countable. In the remaining cases put $Y=B+T$ with the
+  indicated final summand.
+
+| Code | $T$ |
+|---|---|
+| `point` | $1$ |
+| `omega-point` | $\omega\sqcup 1$ |
+| `omega1-point` | $\omega_1\sqcup 1$ |
+| `grid-point` | $(\omega\times\omega_1)\sqcup 1$ |
+| `omega` | $\omega$ |
+| `omega1-omega` | $\omega_1\sqcup\omega$ |
+| `omega1` | $\omega_1$ |
+| `times-omega` | $\omega_1\cdot\omega$ |
+| `grid` | $\omega\times\omega_1$ |
+
+The [ordinal calculations](../../content/theorems/ordinal-lower-topology-sizes-and-covers.md),
+the [countable sum](../../content/theorems/ordinal-lower-countable-sum.md)
+and the [grid](../../content/theorems/artinian-ordinal-grid.md)
+give the covering properties. Each $T$ is coherent and rigid.
+For rigidity of a topological sum here use the
+[smaller rigid summand](../../content/theorems/sum-smaller-rigid-summand.md).
+The same argument identifies the group for $Z\sqcup 1$.
+Thus the group of $Y$ is always isomorphic to that of $Z$.
+
+For a split final summand, closed points and nonempty countable
+closed sets can be tested in each component separately. Both
+components are ultraconnected, giving
+[dimension at most one](../../content/theorems/artinian-split-end-dimension.md).
+One component is countable, so [pseudonormality fails](../../content/theorems/artinian-split-end-pseudonormal.md).
+Only `fork` has two closed points, with a common generisation.
+The [single closed point](../../content/theorems/artinian-split-end-collectionwise.md)
+and no-closed-point cases are collectionwise Hausdorff. In `fork`
+the lower summand $P$ has [no closed point](../../content/theorems/fixed-point-property-implies-has-closed-point.md)
+and hence admits a
+[fixed-point-free map extending to the sum](../../content/theorems/artinian-split-end-fixed-point.md).
+For a single upper component
+use the [ordinal tails](../../content/theorems/ordinal-lower-closed-tails.md)
+or the grid. For the product we apply the
+[homeomorphism group calculation](../../content/theorems/product-initial-chain-actions.md)
+and the tests for [collectionwise Hausdorffness](../../content/theorems/product-collectionwise-hausdorff-closed-point-test.md)
+and [pseudonormality](../../content/theorems/product-nonpseudonormal-factor.md).
+The generic point of $Y$ is fixed. An application contributes only
+if propagation determines every sign of the product.
+
+The [attachment calculation](attachments.py) uses the factorisation
+even if the same product profile already has another witness.
+In `attach(product(X,Y),b)` we apply the
+[product extension](../../content/theorems/artinian-product-closed-cut-points.md)
+with cut point parameter $b$. When $Y$ has a closed point this requires
+$b=1$. Otherwise we can take $b=0$ or $1$, obtaining a cut point
+exactly when the product is connected and $b=1$. The calculation
+records whether $X$ is discrete and whether $Y$ is ultraconnected,
+since the resulting extremal disconnectedness and dimension can
+depend on those signs.
+
+For a connected product without closed points we also use
+[`branch(product(X,Y),b)`](../../content/theorems/artinian-cut-point-pseudonormal-choice.md).
+The new space has a cut point and still no closed point. When
+$b=0$ the construction requires failure of countable compactness
+and gives failure of pseudonormality. When $b=1$ we require that
+all nonempty closed sets of $Y$ be uncountable and obtain
+pseudonormality. We keep this information with the chosen $Y$
+even when several choices give the same product profile.
+
+## Constructions and hypotheses
+
+The replay applies unconditional transfer rules to the known signs
+of witnesses, allowing intermediate partial profiles. It deduplicates
+complete results by all 312 signs. It also tries completing a profile
+separately under CH and its negation. If both branches supply witnesses
+for the **same** assignment, a proof by cases gives unconditional
+existence. Otherwise the replay checks the exclusion on the opposite
+side before classifying an assignment as decided by CH. The relative
+consistency citations for both sides are in the
+[CH record](../../content/axioms/ch.md).
+
+In a composition we require the output's necessary cardinal condition
+to imply the hypotheses of the inputs, possibly after splitting on CH.
+The replay checks the condition against each final profile and tests
+every unconditional clause on the exported assignments in batches.
+
+An assignment excluded in some axiom context alone has no such
+classification. The intersection of all sets of candidates surviving
+individual contexts is a separate count. In particular it does not
+assume all the hypotheses simultaneously.
+
+---
+
+This note was written by Codex (OpenAI's AI model) working under the
+direction of David R. MacIver.

@@ -1,16 +1,19 @@
 ---
-name: 'Under $\mathsf{MA}(\aleph_1)$, ccc linearly orderable spaces are separable'
-kind: general
+name: Under $\mathsf{MA}(\aleph_1)$, ccc linearly orderable spaces are separable
+kind: implication
+hypotheses:
+- linearly-orderable
+- countable-chain-condition
+conclusion: separable
 status: lean
-axioms: [martins-axiom-aleph-one]
+axioms:
+- martins-axiom-aleph-one
 lean: TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_linearlyOrderable_ccc_separable
-concerns:
-  properties: [linearly-orderable, countable-chain-condition, separable]
 references:
-  - source: kunen-1980-independence-proofs
-    locator: Chapter II, Theorem 2.13
-  - source: halbeisen-2025-combinatorial-set-theory
-    locator: Chapter 20
+- source: kunen-1980-independence-proofs
+  locator: Chapter II, Theorem 2.13
+- source: halbeisen-2025-combinatorial-set-theory
+  locator: Chapter 20
 ---
 ## Statement
 

@@ -1,14 +1,19 @@
 ---
-name: 'Under $\mathfrak{p} = \mathfrak{c}$, compact Hausdorff spaces of cardinality at most continuum are sequentially compact'
-kind: general
+name: Under $\mathfrak{p} = \mathfrak{c}$, compact Hausdorff spaces of cardinality
+  at most continuum are sequentially compact
+kind: implication
+hypotheses:
+- compact
+- t2
+- cardinality-at-most-c
+conclusion: sequentially-compact
 status: lean
-axioms: [pseudo-intersection-number-continuum]
+axioms:
+- pseudo-intersection-number-continuum
 lean: TopologyByExample.CompactHausdorff.pseudoIntersectionNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
-concerns:
-  properties: [compact, t2, cardinality-at-most-c, sequentially-compact]
 references:
-  - source: handbook-set-theoretic-topology
-    locator: Chapter 3 (van Douwen), §3 and §6
+- source: handbook-set-theoretic-topology
+  locator: Chapter 3 (van Douwen), §3 and §6
 ---
 ## Statement
 

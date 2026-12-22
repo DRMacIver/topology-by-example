@@ -48,7 +48,12 @@ ones. Results of the second pass:
 | `polish+countable` | 6 | 21 | 21 | | | 0 |
 | `partition-topology+homogeneous` | 66 | 79 | 30 | 40 | 9 | 0 |
 | `finitely-many-open-sets+homogeneous` | 16 | 27 | 15 | 10 | 2 | 0 |
-| `metrizable+countable` | 56 | 46 | 23 | | | 23 |
+| `metrizable+countable` | 56 | 32 | 32 | | | 0 |
+| `door+finite` | 33 | 20 | 20 | | | 0 |
+| `door+metrizable` | 6 | 41 | 17 | 20 | 4 | 0 |
+| `almost-discrete+locally-finite` | 23 | 27 | 15 | 10 | 2 | 0 |
+| `almost-discrete+second-countable` | 58 | 20 | 20 | | | 0 |
+| `door+aleph-zero-space` | 81 | 91 | 10 | | | 81 |
 
 **Cofinite spaces.** For a cofinite space with at least two points, every homotopical property reduces to the existence of a nonconstant path. A cofinite space with at least
 $\mathfrak c$ points has one, and a countable one does not. Between these cardinalities it has one if $[0, 1]$ is a union
@@ -62,11 +67,43 @@ spaces `content/spaces/indiscrete-blocks-*` realise the pairs that the cardinali
 size see `existence-indiscrete-blocks-above-measurable`.
 
 **Countable metrizable spaces.** An infinite one has an uncountable, nonabelian homeomorphism group with an element of
-infinite order. A completely metrizable one is settled. The 23 open profiles belong to spaces that are not completely metrizable and have an
-isolated point. They differ only in five respects: open orbits (equivalently here, strong local homogeneity), the Baire property,
-finitely many orbits, the homeomorphism fixed-point property, and whether the homeomorphism group is topological in the
-compact-open topology. Of the 32 combinations 23 are allowed. The Baire property excludes open orbits here, which removes
-eight, and one more is excluded. What is needed is mainly examples.
+infinite order. If its homeomorphism group is topological in the compact-open topology, the space is compact or discrete, and if
+its orbits are open, there are at most two. The spaces that are not completely metrizable and have an isolated point then differ in
+four respects: open orbits, the Baire property, finitely many orbits and the homeomorphism fixed-point property. The remaining
+combinations are realised by sums of countable ordinal spaces with $\mathbb Q$ or with
+`content/spaces/rationals-with-isolated-points`, in which $\mathbb Q$ is the set of limit points of a dense set of isolated points.
+
+**Door spaces.** In a door space two nontrivial specialisations share their first or their second point. So a finite door
+space that is not discrete is the sum of a finite discrete space with a particular point topology or an excluded point topology. The
+theorems `content/theorems/door-*` on rigidity, abelian homeomorphism groups and point stabilizers exclude everything else. A metrizable door space is discrete or almost
+discrete, and the infinite ones are determined, as far as the properties here are concerned, by their cardinality and by whether the
+point that is not isolated has a compact or a countable neighbourhood. If it has neither, the examples are the stars
+`content/spaces/metric-star-*` and the post office metric. The profiles above a measurable cardinal are realised by
+`existence-almost-discrete-above-measurable`.
+
+**Almost discrete spaces.** Let $p$ be the nonisolated point of a second countable almost discrete space and $M$ the intersection of
+its neighbourhoods. The space is determined up to homeomorphism by the size of $M$, by whether $M$ is open, by whether $p$ has a compact neighbourhood, and
+by the number of points outside a small neighbourhood of $p$. If $M$ is open, the space is a sum of an excluded point
+space and a discrete space. If not, it is a sum of a discrete space with a convergent sequence or a metric fan in which the limit or the
+vertex may be replaced by a larger set. The theorems `content/theorems/almost-discrete-*` exclude everything else.
+
+**What is left.** The class `door+aleph-zero-space` has 81 unresolved profiles. These spaces are countable, but they need not be first countable, so their
+profiles depend on finer properties of filters on $\mathbb N$ (the $\alpha_i$-properties, fan tightness, the Pytkeev and Reznichenko properties).
+
+A scan of all pairs of literals with at most 100 allowed profiles leaves these unresolved (allowed, open):
+
+| Pair | Allowed | Open |
+|---|---|---|
+| `almost-discrete+finitely-generated-homology` | 27 | 4 |
+| `alexandrov+biconnected` | 32 | 6 |
+| `finite+hereditarily-connected` | 24 | 12 |
+| `partition-topology+toronto` | 41 | 13 |
+| `completely-metrizable+real-tvs-topology` | 99 | 16 |
+| `rigid+stonean` | 47 | 30 |
+| `door+second-countable` | 65 | 32 |
+| `countable-pi-weight+stonean` | 64 | 58 |
+| `finite-cantor-bendixson-rank+hereditarily-connected` | 75 | 70 |
+| `door+aleph-zero-space` | 91 | 81 |
 
 ## The partition of the interval and random reals
 

@@ -1,0 +1,514 @@
+"""Synthetic unit and differential tests for the Rust-backed row query engine."""
+
+from __future__ import annotations
+
+from dataclasses import replace
+import json
+import math
+from pathlib import Path
+import re
+import shutil
+
+import pytest
+import yaml
+
+from topology_by_example import sparse_studies as sparse
+from topology_by_example.content import expr_str, load_content
+from topology_by_example.rows import RowEngine, main as rows_cli, open_engine
+from topology_by_example.slices import Witness, decide
+
+
+def _build_synthetic_sparse_content(tmp_path: Path, monkeypatch):
+    """Build a synthetic content/ tree with ZFC witnesses, independent rows, one-sided
+    conditional witness, one-sided conditional refutation, truly unresolved rows, and open problems."""
+    root = tmp_path / "content"
+    shutil.copytree(Path(__file__).parent / "fixtures/content", root)
+    from study_fixtures import conditional_study
+
+    conditional_study(root)
+    for f in root.rglob("*.md"):
+        text = f.read_text().replace("lean: null", "lean: {type: Toy, module: Toy}")
+        text = re.sub(r"^status: (proved|claimed)$", "status: lean\nlean: Toy.decl", text, flags=re.M)
+        text = re.sub(r"status: (proved|claimed)\}", "status: lean, lean: Toy.decl}", text)
+        f.write_text(text)
+
+    c = load_content(root)
+    s = c.slices["toy"]
+    # Keep only row 3 ("110") as ZFC witness so the other 5 candidates exercise all 4 non-ZFC states.
+    witnesses = []
+    for r in range(8):
+        res = decide(c, s, r)
+        if isinstance(res, Witness) and r == 3:
+            witnesses.append({
+                "pattern": "".join(str((r >> i) & 1) for i in range(3)),
+                "recipe": expr_str(res.expression),
+            })
+    sparse.write_witnesses_config(
+        root / "certificates/toy.json",
+        {"format": sparse.WITNESSES_FORMAT, "witnesses": witnesses},
+    )
+
+    # Add conditional refutation under ~toy-axiom: ~alpha => beta (forbids alpha=0, beta=0 -> rows 000 and 001).
+    # Row 001 is witnessed under toy-axiom -> INDEPENDENT!
+    # Row 000 has no witness -> COND_REFUTED_ONLY!
+    (root / "theorems/cond-refute.md").write_text(
+        "---\n"
+        "name: Under negation of toy axiom, not alpha implies beta\n"
+        "kind: implication\n"
+        "hypotheses: ['~alpha']\n"
+        "conclusion: beta\n"
+        "axioms: ['~toy-axiom']\n"
+        "status: lean\n"
+        "lean: Toy.decl\n"
+        "---\n"
+        "Proof.\n"
+    )
+    # Replace any fixture problems with a single open problem covering (beta=1, gamma=1) -> rows 011 and 111.
+    probs_dir = root / "problems"
+    if probs_dir.exists():
+        shutil.rmtree(probs_dir)
+    probs_dir.mkdir()
+    (probs_dir / "toy-prob.md").write_text(
+        "---\n"
+        "name: Toy open problem\n"
+        "origin: here\n"
+        "status: open\n"
+        "studies: [toy]\n"
+        "properties: [beta, gamma]\n"
+        "combinations:\n"
+        "  - [beta, gamma]\n"
+        "---\n"
+        "Question.\n"
+    )
+    metadata = {
+        "name": "Toy sparse study",
+        "properties": list(s.properties),
+        "sparse": {
+            "witnesses": "certificates/toy.json",
+            "allow_unresolved": True,
+            "conditional_recipes": [
+                {"recipe": "s001", "axioms": ["toy-axiom"]},
+                {"recipe": "s011", "axioms": ["toy-axiom"]},
+            ],
+        },
+    }
+    (root / "slices/toy.md").write_text("---\n" + yaml.safe_dump(metadata) + "---\nStudy.\n")
+    return root, load_content(root)
+
+
+def test_five_way_status_partition_and_presets(tmp_path, monkeypatch):
+    _, c = _build_synthetic_sparse_content(tmp_path, monkeypatch)
+    eng = RowEngine.from_content(c)
+    st = eng.study("toy")
+
+    # Candidates: 000, 001, 010, 011, 110, 111 (6 total; 100 and 101 refuted by alpha => beta).
+    # 110: zfc_witness
+    # 001: cond witness (s001 under toy-axiom) + cond refutation (~toy-axiom) -> independent!
+    # 000: cond refutation (~toy-axiom) only -> cond_refuted_only!
+    # 011: cond witness (s011 under toy-axiom) only -> cond_witness_only! (+ open_problem toy-prob)
+    # 010: truly unresolved
+    # 111: truly unresolved (+ open_problem toy-prob)
+    counts = st.counts()
+    assert counts == {
+        "total": 6,
+        "zfc_witness": 1,
+        "independent": 1,
+        "cond_witness_only": 1,
+        "cond_refuted_only": 1,
+        "unresolved": 2,
+        "open_problem": 2,
+    }
+    assert st.unresolved().patterns() == ["010", "111"]
+    assert st.independent().patterns() == ["001"]
+    assert st.zfc_witnesses().patterns() == ["110"]
+    assert st.rows("cond_witness_only").patterns() == ["011"]
+    assert st.rows("cond_refuted_only").patterns() == ["000"]
+    # zfc_open excludes BOTH zfc_witness and independent!
+    assert st.zfc_open().patterns() == ["000", "010", "011", "111"]
+    assert st.one_sided().patterns() == ["000", "011"]
+    assert st.rows("unwitnessed").patterns() == ["000", "010", "111"]
+    assert st.rows("unrefuted").patterns() == ["010", "011", "111"]
+    assert st.rows("witnessed").patterns() == ["001", "011", "110"]
+    assert st.rows("open_problem").patterns() == ["011", "111"]
+    assert st.rows("unresolved | cond_refuted_only").patterns() == ["000", "010", "111"]
+
+
+def test_filter_dsl_and_set_algebra(tmp_path, monkeypatch):
+    _, c = _build_synthetic_sparse_content(tmp_path, monkeypatch)
+    st = RowEngine.from_content(c).study("toy")
+    all_c = st.candidates()
+
+    assert all_c.where("alpha & gamma").patterns() == ["111"]
+    assert all_c.where("alpha, ~gamma").patterns() == ["110"]
+    assert all_c.where("alpha -> gamma").patterns() == ["000", "001", "010", "011", "111"]
+    assert all_c.where("open_problem & status:unresolved").patterns() == ["111"]
+    assert all_c.where("problem:toy-prob & ~status:unresolved").patterns() == ["011"]
+    assert all_c.where("witness_axiom:toy-axiom").patterns() == ["001", "011"]
+    assert all_c.where("refute_axiom:~toy-axiom").patterns() == ["000", "001"]
+    assert all_c.where("axiom:~toy-axiom & axiom:toy-axiom").patterns() == ["001"]
+
+    # Set algebra
+    u = st.unresolved()
+    op = st.rows("open_problem")
+    assert (u & op).patterns() == ["111"]
+    assert (u - op).patterns() == ["010"]
+    assert (u | op).patterns() == ["010", "011", "111"]
+    assert (~st.rows("resolved")).patterns() == ["010", "111"]
+
+    with pytest.raises(ValueError, match="unknown property"):
+        all_c.where("nonexistent_prop")
+
+
+def test_marginals_pairs_groupby_splits_gaps_and_projection(tmp_path, monkeypatch):
+    _, c = _build_synthetic_sparse_content(tmp_path, monkeypatch)
+    st = RowEngine.from_content(c).study("toy")
+
+    # Unresolved rows: 010, 111
+    u = st.unresolved()
+    ms = u.marginals(sort="index")
+    assert [m["property"] for m in ms] == ["alpha", "beta", "gamma"]
+    # alpha: 1/2, beta: 2/2 (forced True!), gamma: 1/2
+    assert ms[0]["true_count"] == 1 and ms[0]["true_frac"] == pytest.approx(0.5)
+    assert ms[1]["true_count"] == 2 and ms[1]["forced"] is True
+    assert ms[2]["true_count"] == 1 and ms[2]["entropy"] == pytest.approx(1.0)
+    assert u.forced_literals() == [("beta", True)]
+
+    # Pairs on unresolved {010, 111}:
+    # (alpha, gamma): TT=1(111), TF=0, FT=0, FF=1(010) -> MI = 1.0 bit, zero_cells = 2!
+    ps = { (p["prop_a"], p["prop_b"]): p for p in u.pairs(sort="index") }
+    ag = ps[("alpha", "gamma")]
+    assert (ag["tt"], ag["tf"], ag["ft"], ag["ff"]) == (1, 0, 0, 1)
+    assert ag["zero_cells"] == 2
+    assert ag["mutual_info"] == pytest.approx(1.0)
+    # Witnessed rows are {001, 011, 110}: (alpha=1, gamma=1) has 0 witnesses!
+    assert ag["ref_tt"] == 0
+    assert ag["max_missing_witness_count"] == 1
+    assert ag["max_missing_witness_cell"] == (True, True)
+
+    # Group-by across candidates
+    gb = st.unresolved().group_by(["alpha", "gamma"])
+    by_label = {g["label"]: g for g in gb}
+    assert by_label["alpha, gamma"]["selected_count"] == 1
+    assert by_label["alpha, gamma"]["breakdown"]["unresolved"] == 1
+    assert by_label["~alpha, gamma"]["selected_count"] == 0
+    assert by_label["~alpha, gamma"]["breakdown"]["independent"] == 1
+    assert by_label["~alpha, gamma"]["breakdown"]["cond_witness_only"] == 1
+
+    # Splits
+    sp = u.best_splits(k=1, metric="entropy")
+    assert len(sp) == 2  # beta is constant so excluded
+    assert sp[0]["branch_counts"] == [1, 1]
+
+    # Minimal gaps on unresolved vs witnessed {001, 011, 110}:
+    # (alpha=1, gamma=1) and (beta=1, gamma=0, alpha=0) = (~alpha, ~gamma)?
+    # Wait: 001 has (~alpha, gamma), 011 has (~alpha, gamma), 110 has (alpha, ~gamma).
+    # So (~alpha, ~gamma) has 0 witnesses too! Both size-2 gaps cover 1 unresolved row each.
+    gaps = u.minimal_gaps(max_size=3, witness_status="witnessed")
+    gap_lits = {tuple(g["literals"]) for g in gaps}
+    assert (("alpha", True), ("gamma", True)) in gap_lits
+    assert (("alpha", False), ("gamma", False)) in gap_lits
+    assert all(g["all_witnesses_safe"] for g in gaps)
+
+    # Project onto subset of study properties
+    proj = u.project_onto(["alpha", "gamma"], witness_status="witnessed")
+    assert {r["pattern"]: (r["target_count"], r["witness_count"]) for r in proj} == {
+        "11": (1, 0),
+        "00": (1, 0),
+    }
+
+
+def test_ambient_and_secondary_conditional_refutations(tmp_path, monkeypatch):
+    """Verify ambient properties and multi-step secondary-property chains are caught."""
+    root, c = _build_synthetic_sparse_content(tmp_path, monkeypatch)
+    # Add a secondary property 'aux' and ZFC implication beta => aux, plus conditional ~toy-axiom: aux => ~gamma.
+    # Together with beta => aux, under ~toy-axiom every row with beta=1 and gamma=1 (011, 111) is refuted!
+    (root / "properties/aux.md").write_text(
+        "---\n"
+        "name: Aux\n"
+        "role: secondary\n"
+        "lean: Toy.Aux X\n"
+        "forms:\n"
+        "  adjective: auxiliary\n"
+        "  predicate: is auxiliary\n"
+        "  negation: is not auxiliary\n"
+        "  plural: are auxiliary\n"
+        "  plural_negation: are not auxiliary\n"
+        "---\n"
+        "Secondary property.\n"
+    )
+    (root / "theorems/beta-implies-aux.md").write_text(
+        "---\n"
+        "name: Beta implies aux\n"
+        "kind: implication\n"
+        "hypotheses: [beta]\n"
+        "conclusion: aux\n"
+        "status: lean\n"
+        "lean: Toy.decl\n"
+        "---\n"
+        "Proof.\n"
+    )
+    (root / "theorems/cond-aux-implies-not-gamma.md").write_text(
+        "---\n"
+        "name: Under not toy axiom, aux implies not gamma\n"
+        "kind: implication\n"
+        "hypotheses: [aux]\n"
+        "conclusion: '~gamma'\n"
+        "axioms: ['~toy-axiom']\n"
+        "status: lean\n"
+        "lean: Toy.decl\n"
+        "---\n"
+        "Proof.\n"
+    )
+    c2 = load_content(root)
+
+    refs = sparse.conditional_refutations(c2, c2.slices["toy"])
+    # Row 011 (word 6) and 111 (word 7) are now refuted through secondary property aux!
+    assert sparse.word("011") in refs
+    assert sparse.word("111") in refs
+
+    eng = RowEngine.from_content(c2)
+    st = eng.study("toy")
+    # 011 was cond_witness_only (under toy-axiom) -> now INDEPENDENT!
+    # 111 was unresolved -> now COND_REFUTED_ONLY!
+    assert st.independent().patterns() == ["001", "011"]
+    assert st.rows("cond_refuted_only").patterns() == ["000", "111"]
+    assert st.unresolved().patterns() == ["010"]
+
+
+def test_adhoc_rust_projection_and_sharp_sat(tmp_path, monkeypatch):
+    _, c = _build_synthetic_sparse_content(tmp_path, monkeypatch)
+    eng = RowEngine.from_content(c)
+
+    # Ad-hoc projection onto [alpha, beta, gamma] should match the 6 candidates and find independence!
+    proj = eng.project(["alpha", "beta", "gamma"])
+    assert proj.num_rows == 6
+    assert proj.counts()["independent"] >= 1
+
+    # Exact projected #SAT without materializing
+    cnt = eng.count_projected(["alpha", "beta", "gamma"])
+    assert cnt["count"] == 6
+    cnt_a = eng.count_projected(["alpha", "beta", "gamma"], assumptions=[("alpha", True)])
+    assert cnt_a["count"] == 2  # 110, 111 (since alpha => beta)
+
+
+def test_snapshot_cache_hit_and_invalidation(tmp_path, monkeypatch):
+    root, _ = _build_synthetic_sparse_content(tmp_path, monkeypatch)
+    cache_file = tmp_path / "cache" / "snapshot.bin"
+
+    eng1 = open_engine(content_dir=root, cache_path=cache_file)
+    assert not eng1.cache_hit
+    assert cache_file.is_file()
+
+    eng2 = open_engine(content_dir=root, cache_path=cache_file)
+    assert eng2.cache_hit
+    assert eng2.content_fingerprint == eng1.content_fingerprint
+    assert eng2.study("toy").counts() == eng1.study("toy").counts()
+
+    # Modifying any file in content/ invalidates the cache automatically!
+    p = root / "problems/toy-prob.md"
+    p.write_text(p.read_text() + "\nUpdated note.\n")
+    eng3 = open_engine(content_dir=root, cache_path=cache_file)
+    assert not eng3.cache_hit
+    assert eng3.content_fingerprint != eng1.content_fingerprint
+
+
+def test_cli_subcommands_and_formats(tmp_path, monkeypatch, capsys):
+    root, _ = _build_synthetic_sparse_content(tmp_path, monkeypatch)
+    cache_file = tmp_path / "cache" / "snapshot.bin"
+    base = ["--content", str(root), "--cache", str(cache_file)]
+
+    assert rows_cli([*base, "summary", "--format", "json"]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert len(data) == 1 and data[0]["id"] == "toy" and data[0]["unresolved"] == 2
+
+    assert rows_cli([*base, "marginals", "toy", "--format", "json"]) == 0
+    ms = json.loads(capsys.readouterr().out)
+    assert len(ms) == 3
+
+    assert rows_cli([*base, "pairs", "toy", "--format", "csv"]) == 0
+    assert "prop_a,prop_b" in capsys.readouterr().out
+
+    assert rows_cli([*base, "group-by", "toy", "alpha,gamma", "--format", "md"]) == 0
+    assert "| assignment |" in capsys.readouterr().out
+
+    assert rows_cli([*base, "splits", "toy", "--k", "1"]) == 0
+    assert "properties" in capsys.readouterr().out
+
+    assert rows_cli([*base, "gaps", "toy", "--max-size", "2"]) == 0
+    assert "alpha" in capsys.readouterr().out
+
+    assert rows_cli([*base, "implications", "toy", "--max-premises", "2"]) == 0
+    assert "eliminates" in capsys.readouterr().out
+
+    assert rows_cli([*base, "list", "toy", "--status", "independent"]) == 0
+    out_list = capsys.readouterr().out
+    assert "gamma" in out_list and "s001" in out_list
+
+    assert rows_cli([*base, "list", "toy", "--status", "independent", "--bits", "--nearest"]) == 0
+    out_bits = capsys.readouterr().out
+    assert "001" in out_bits and "nearest_witness" in out_bits
+
+    assert rows_cli([*base, "project", "--properties", "alpha,beta,gamma", "--count-only", "--format", "json"]) == 0
+    assert json.loads(capsys.readouterr().out)["count"] == 6
+
+
+def test_ergonomic_queries_api_and_cli(tmp_path, monkeypatch, capsys):
+    """Exercise all 8 ergonomic query upgrades: dedup/cover/auto gaps, readable list+diff+nearest,
+    check/check_all, axioms breakdown, neighbors, witness-targets, generators, pairs --with,
+    marginals --hide-forced."""
+    root, c = _build_synthetic_sparse_content(tmp_path, monkeypatch)
+    eng = RowEngine.from_content(c)
+    st = eng.study("toy")
+    u = st.unresolved()  # 010 (beta) and 111 (alpha, beta, gamma)
+
+    # 1. marginals(hide_forced=True) drops beta (forced True across {010, 111}).
+    ms_all = u.marginals()
+    ms_free = u.marginals(hide_forced=True)
+    assert [m["property"] for m in ms_all] == ["alpha", "beta", "gamma"]
+    assert [m["property"] for m in ms_free] == ["alpha", "gamma"]
+
+    # 2. pairs(with_props=...) filters to pairs touching at least one listed property.
+    ps_with_alpha = u.pairs(with_props=["alpha"])
+    assert len(ps_with_alpha) == 2
+    assert all("alpha" in (p["prop_a"], p["prop_b"]) for p in ps_with_alpha)
+
+    # 3. minimal_gaps: dedup, greedy cover, and auto_size.
+    # On unresolved {010, 111} vs witnessed {001, 011, 110}:
+    # (~alpha, ~gamma) hits {010}; (alpha, gamma) hits {111}.
+    gaps_cover = u.minimal_gaps(max_size=2, dedup=True, cover=True)
+    assert len(gaps_cover) == 2
+    assert gaps_cover[0]["marginal_count"] == 1
+    assert gaps_cover[1]["cumulative_count"] == 2
+    assert gaps_cover[1]["cumulative_frac"] == pytest.approx(1.0)
+    # auto_size steps from max_size=1 (no size-1 gap) up to size 2.
+    gaps_empty = u.minimal_gaps(max_size=1, auto_size=False)
+    assert gaps_empty == []
+    gaps_auto, eff_size, _ = u._minimal_gaps_meta(max_size=1, auto_size=True)
+    assert eff_size == 2 and len(gaps_auto) == 2
+
+    # 4. list_rows with true_props, diff_props, and nearest_status.
+    listed = u.list_rows(nearest_status="zfc_witness")  # ZFC witness is 110 (alpha, beta)
+    by_pat = {r["pattern"]: r for r in listed}
+    assert by_pat["010"]["true_props"] == ["beta"]
+    assert by_pat["111"]["true_props"] == ["alpha", "beta", "gamma"]
+    # beta is forced True across {010, 111}, so diff_props omits beta!
+    assert by_pat["010"]["diff_props"] == [("alpha", False), ("gamma", False)]
+    assert by_pat["111"]["diff_props"] == [("alpha", True), ("gamma", True)]
+    # Both 010 and 111 are Hamming distance 1 from ZFC witness 110!
+    assert by_pat["010"]["nearest_witness_dist"] == 1
+    assert by_pat["010"]["nearest_witness_flips"] == [("alpha", False)]
+    assert by_pat["111"]["nearest_witness_dist"] == 1
+    assert by_pat["111"]["nearest_witness_flips"] == [("gamma", True)]
+
+    # 5. check() and check_all() what-if analysis.
+    chk_safe = st.check("alpha & gamma")
+    assert chk_safe["zfc_safe"] is True
+    assert chk_safe["all_witnesses_safe"] is True
+    assert chk_safe["counts"]["unresolved"] == 1
+    assert chk_safe["unresolved_frac"] == pytest.approx(0.5)
+    assert chk_safe["zfc_counterexamples"] == []
+
+    chk_unsafe = st.check("alpha & beta")
+    assert chk_unsafe["zfc_safe"] is False
+    assert chk_unsafe["counts"]["zfc_witness"] == 1
+    assert len(chk_unsafe["zfc_counterexamples"]) == 1
+
+    all_chk = eng.check_all("alpha & gamma")
+    assert len(all_chk) == 1 and all_chk[0]["study"] == "toy"
+
+    # 6. axioms() exact per-context breakdown.
+    ax = st.axioms()
+    by_ax = {tuple(a["axioms"]): a for a in ax}
+    assert by_ax[("toy-axiom",)]["witness_total"] == 2
+    assert by_ax[("toy-axiom",)]["witness_only"] == 1
+    assert by_ax[("toy-axiom",)]["witness_independent"] == 1
+    assert by_ax[("toy-axiom",)]["witness_exclusive"] == 2
+    assert by_ax[("~toy-axiom",)]["refute_total"] == 2
+    assert by_ax[("~toy-axiom",)]["refute_only"] == 1
+    assert by_ax[("~toy-axiom",)]["refute_independent"] == 1
+    assert by_ax[("~toy-axiom",)]["refute_exclusive"] == 2
+
+    # 7. neighbors() Hamming frontier & 1-flips.
+    nb = u.neighbors(ref_status="zfc_witness", max_dist=1)
+    assert nb["total_target"] == 2
+    assert nb["within_max_dist"] == 2
+    assert nb["distance_histogram"] == [(1, 2)]
+    flip_keys = {(f["property"], f["target_value"]) for f in nb["by_flip"]}
+    assert flip_keys == {("alpha", False), ("gamma", True)}
+
+    # 8. witness_targets() and generators().
+    wt = u.witness_targets(max_gap_size=2, cover=True)
+    assert len(wt) == 2
+    assert wt[-1]["cumulative_gaps_closed"] == wt[-1]["total_gaps"] == 2
+
+    # Bitwise AND over {010, 111} + base {110}:
+    # 111 AND 110 = 110 (already in base), 010 is meet-irreducible, 111 is meet-irreducible.
+    gen = u.generators(base_status="zfc_witness", op="and", cover=True)
+    assert gen["irreducible_count"] == 2
+    assert gen["rows"][-1]["cumulative_unlock"] == 2
+
+    # CLI smoke tests for all new subcommands & flags.
+    cache_file = tmp_path / "cache" / "snapshot.bin"
+    base = ["--content", str(root), "--cache", str(cache_file)]
+
+    assert rows_cli([*base, "marginals", "toy", "--hide-forced"]) == 0
+    out = capsys.readouterr().out
+    assert "1 forced: beta" in out and "beta" in out.splitlines()[0]
+
+    assert rows_cli([*base, "pairs", "toy", "--with", "alpha", "--top", "1"]) == 0
+    assert "showing 1 of 2 pairs" in capsys.readouterr().out
+
+    assert rows_cli([*base, "gaps", "toy", "--max-size", "1"]) == 0
+    assert "Try --max-size 2 (or --auto)" in capsys.readouterr().out
+
+    assert rows_cli([*base, "gaps", "toy", "--max-size", "1", "--auto", "--cover"]) == 0
+    out_auto = capsys.readouterr().out
+    assert "auto-increased" in out_auto and "cum%" in out_auto
+
+    assert rows_cli([*base, "check", "toy", "alpha & beta"]) == 0
+    assert "ZFC counterexamples:" in capsys.readouterr().out
+
+    assert rows_cli([*base, "check", "--all", "alpha & gamma", "--format", "json"]) == 0
+    assert json.loads(capsys.readouterr().out)[0]["zfc_safe"] is True
+
+    assert rows_cli([*base, "axioms", "toy"]) == 0
+    assert "toy-axiom" in capsys.readouterr().out
+
+    assert rows_cli([*base, "neighbors", "toy"]) == 0
+    assert "Min-distance histogram: d=1: 2" in capsys.readouterr().out
+
+    assert rows_cli([*base, "witness-targets", "toy", "--diff"]) == 0
+    assert "d_wit" in capsys.readouterr().out
+
+    assert rows_cli([*base, "generators", "toy", "--diff"]) == 0
+    assert "Bitwise AND closure" in capsys.readouterr().out
+
+    # 9. pockets (single-study + --all), pairs --sort min_cell, list --diff newly-forced, check open_pr.
+    pks = u.pockets(max_size=2, max_rows=5)
+    assert len(pks) >= 1
+    assert pks[0]["target_count"] == 1
+    assert len(pks[0]["new_forced"]) >= 2  # removing 010 or 111 leaves 1 row, forcing both alpha and gamma!
+
+    pks_all, pks_total = eng.pockets_all(max_size=2, max_rows=5)
+    assert pks_total == len(pks_all) and len(pks_all) >= 1
+    assert pks_all[0]["study"] == "toy"
+
+    ps_min = u.pairs(sort="min_cell", max_cell_count=1)
+    assert all(0 < p["min_nonzero_count"] <= 1 for p in ps_min)
+
+    assert rows_cli([*base, "pockets", "toy", "--max-rows", "5"]) == 0
+    assert "+vars" in capsys.readouterr().out
+
+    assert rows_cli([*base, "pockets", "--all", "--exclude-open-problems", "--max-rows", "5"]) == 0
+    # Excluding open_problem leaves only 1 unresolved row (010), so 0 pockets remain.
+    assert "No simplifying pockets" in capsys.readouterr().out
+
+    assert rows_cli([*base, "pairs", "toy", "--sort", "min_cell", "--max-cell-count", "1"]) == 0
+    assert "mcell" in capsys.readouterr().out
+
+    assert rows_cli([*base, "list", "toy", "--where", "alpha", "--diff"]) == 0
+    out_nf = capsys.readouterr().out
+    assert "Newly forced" in out_nf and "baseline forced" in out_nf
+
+    assert rows_cli([*base, "check", "toy", "beta & gamma"]) == 0
+    assert "open_pr" in capsys.readouterr().out

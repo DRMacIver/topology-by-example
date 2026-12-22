@@ -8,7 +8,7 @@
 //! - Selector-tracked UNSAT core extraction with exact rule attribution.
 
 use crate::ast::{Atom, CardExpr, CmpOp, EmbedQuals, Formula, MapQuals, NatExpr, SpaceExpr};
-use crate::cardinal::{CardConflict, CardKey, CardReason, CardinalGraph};
+use crate::cardinal::{ArithLaw, CardConflict, CardKey, CardReason, CardinalGraph};
 use crate::kb::{CardTermSpec, KbIndex};
 use crate::relation::{step_guards, RelProvenance, RelationGraph};
 use crate::sat::{Lit, SatSolver, SolveResult};
@@ -907,7 +907,8 @@ impl DpllEnv {
                     pow_node,
                     CardReason::Arithmetic {
                         desc: "|A^κ| = |A|^κ".to_string(),
-                        lean: "Cardinal.mk_arrow".to_string(),
+                        law: ArithLaw::MkPower,
+                        args: self.cards.terms(&[size_res, size_a, exp_node]),
                     },
                 ) {
                     self.set_card_conflict(c);

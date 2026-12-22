@@ -7,7 +7,7 @@
 use crate::ast::{
     Atom, CardExpr, CmpOp, EmbedQuals, Formula, MapQuals, NatExpr, Quantifier, Sort, SpaceExpr,
 };
-use crate::cardinal::CardReason;
+use crate::cardinal::{ArithLaw, CardReason, CardTerm};
 use crate::env::{ClauseLabel, Contradiction, PowerEquivKind};
 use crate::kb::KbIndex;
 use crate::parser::{
@@ -1248,10 +1248,22 @@ pub fn proof_from_contradiction(
                         space_id: None,
                     });
                 }
-                CardReason::Arithmetic { desc, lean } => {
+                CardReason::Arithmetic { desc, law, args } => {
+                    let terms: Option<Vec<String>> = args
+                        .iter()
+                        .map(|t| card_term_lean(t, &c.space_exprs, kb, &mut imports))
+                        .collect();
+                    let lean_lines = match terms {
+                        Some(terms) => {
+                            let k = step_counter;
+                            step_counter += 1;
+                            arithmetic_lean_lines(*law, &terms, k)
+                        }
+                        None => vec![format!("-- {law:?}")],
+                    };
                     steps.push(ProofStep {
                         english: format!("Cardinal order: {desc}."),
-                        lean_lines: vec![format!("-- {lean}")],
+                        lean_lines,
                         theorem_id: None,
                         space_id: None,
                     });
@@ -1644,7 +1656,7 @@ pub fn proof_from_contradiction(
                         space_id: None,
                     });
                 }
-                CardReason::NeqUpgrade { desc, .. } => {
+                CardReason::NeqUpgrade { desc } => {
                     steps.push(ProofStep {
                         english: format!("{desc}."),
                         lean_lines: Vec::new(),
@@ -2088,6 +2100,161 @@ fn family_size_proof_term(sp_expr: &SpaceExpr, arg: &CardExpr, kb: &KbIndex) -> 
     inner
 }
 
+/// Render a cardinal term at universe 0 (the universe of every quantified space), or `None`
+/// if it mentions a constant with no fixed rendering here (`logPower`, `dominatingOne`, ...).
+fn card_term_lean(
+    term: &CardTerm,
+    space_exprs: &[SpaceExpr],
+    kb: &KbIndex,
+    imports: &mut BTreeSet<String>,
+) -> Option<String> {
+    let mut sub = |t: &CardTerm| card_term_lean(t, space_exprs, kb, imports);
+    let body = match term {
+        CardTerm::Nat(n) => n.to_string(),
+        CardTerm::Var(name) => name.clone(),
+        CardTerm::Const(id) => match id.as_str() {
+            "doublePowerOne" => "2 ^ ((2 : Cardinal.{0}) ^ Cardinal.aleph 1)".to_string(),
+            "doublePower" => "2 ^ ((2 : Cardinal.{0}) ^ Cardinal.continuum)".to_string(),
+            "aleph0" | "aleph1" | "aleph2" | "alephOmega" | "c" | "succC" | "powerOne" | "power" => {
+                render_card_lean(&CardExpr::Const { id: id.clone() }, kb)
+            }
+            "bounding" | "dominating" | "splitting" | "tower" | "pseudoIntersection" => {
+                imports.insert("TopologyByExample.Axioms.SetTheoryFoundation".to_string());
+                render_card_lean(&CardExpr::Const { id: id.clone() }, kb)
+            }
+            _ => return None,
+        },
+        CardTerm::Func(sid, func) => {
+            let space = space_exprs.get(*sid)?;
+            collect_space_imports(space, kb, imports);
+            let sp = render_space_lean(space, kb);
+            if func == "size" {
+                format!("Cardinal.mk ({sp})")
+            } else {
+                format!("TopologyByExample.Cardinals.{func} ({sp})")
+            }
+        }
+        CardTerm::Succ(a) => format!("Order.succ {}", sub(a)?),
+        CardTerm::Pow(a, b) => format!("{} ^ {}", sub(a)?, sub(b)?),
+        CardTerm::Max(a, b) => format!("max {} {}", sub(a)?, sub(b)?),
+        CardTerm::Min(a, b) => format!("min {} {}", sub(a)?, sub(b)?),
+        CardTerm::Mul(a, b) => format!("{} * {}", sub(a)?, sub(b)?),
+    };
+    Some(format!("({body} : Cardinal.{{0}})"))
+}
+
+/// State and prove an arithmetic law at the rendered arguments `t` (see `ArithLaw` for their
+/// order). A law with hypotheses is stated as an implication, and its conclusion is then added
+/// when the hypotheses follow from the preceding steps, since `order` does not use implications.
+fn arithmetic_lean_lines(law: ArithLaw, t: &[String], k: usize) -> Vec<String> {
+    let (hyps, concl, proof): (Vec<String>, String, &str) = match law {
+        ArithLaw::LtSucc => (vec![], format!("{0} < Order.succ {0}", t[0]), "Order.lt_succ _"),
+        ArithLaw::LeMaxLeft => (vec![], format!("{0} ≤ max {0} {1}", t[0], t[1]), "le_max_left _ _"),
+        ArithLaw::LeMaxRight => (vec![], format!("{1} ≤ max {0} {1}", t[0], t[1]), "le_max_right _ _"),
+        ArithLaw::MinLeLeft => (vec![], format!("min {0} {1} ≤ {0}", t[0], t[1]), "min_le_left _ _"),
+        ArithLaw::MinLeRight => (vec![], format!("min {0} {1} ≤ {1}", t[0], t[1]), "min_le_right _ _"),
+        ArithLaw::Cantor => (
+            vec![],
+            format!("{0} < (2 : Cardinal.{{0}}) ^ {0}", t[0]),
+            "Cardinal.cantor _",
+        ),
+        ArithLaw::MkPower => (
+            vec![],
+            format!("{} = {} ^ {}", t[0], t[1], t[2]),
+            "by rw [← Cardinal.power_def, Cardinal.mk_out]",
+        ),
+        ArithLaw::PowerMono => (
+            vec![format!("{} ≤ {}", t[0], t[1])],
+            format!("{} ≤ {}", t[2], t[3]),
+            "fun h ↦ by simpa only [Cardinal.two_power_aleph0] using Cardinal.power_le_power_left (two_ne_zero : (2 : Cardinal.{0}) ≠ 0) h",
+        ),
+        ArithLaw::LtAlephOne => (
+            vec![format!("{} < Cardinal.aleph 1", t[0])],
+            format!("{} ≤ Cardinal.aleph0", t[0]),
+            "Cardinal.lt_aleph_one_iff.mp",
+        ),
+        ArithLaw::SuccLe => (
+            vec![format!("{} < {}", t[0], t[2])],
+            format!("{} ≤ {}", t[1], t[2]),
+            "fun h ↦ by have h' := Order.succ_le_of_lt h; first | exact h' | (rw [Cardinal.succ_aleph0] at h'; exact h') | (rw [Cardinal.succ_aleph, one_add_one_eq_two] at h'; exact h')",
+        ),
+        ArithLaw::MaxLe => (
+            vec![format!("{} ≤ {}", t[0], t[2]), format!("{} ≤ {}", t[1], t[2])],
+            format!("max {} {} ≤ {}", t[0], t[1], t[2]),
+            "max_le",
+        ),
+        ArithLaw::LeMin => (
+            vec![format!("{} ≤ {}", t[2], t[0]), format!("{} ≤ {}", t[2], t[1])],
+            format!("{} ≤ min {} {}", t[2], t[0], t[1]),
+            "le_min",
+        ),
+    };
+    let statement: String = hyps.iter().map(|h| format!("{h} → ")).collect::<String>() + &concl;
+    let mut lines = vec![format!("have _arith{k} : {statement} := {proof}")];
+    if !hyps.is_empty() {
+        let args = " (by first | order | grind | tauto)".repeat(hyps.len());
+        lines.push(format!("try have _arith_c{k} := _arith{k}{args}"));
+    }
+    lines
+}
+
+/// One closed Lean example for every arithmetic law, including each power and successor pair
+/// used by the closure, so that tests can compile the emitted proofs.
+#[doc(hidden)]
+pub fn arithmetic_law_examples(kb: &KbIndex) -> String {
+    let consts = |id: &str| CardTerm::Const(id.to_string());
+    let var = |v: &str| CardTerm::Var(v.to_string());
+    let mut cases = vec![
+        (ArithLaw::LtSucc, vec![var("a")]),
+        (ArithLaw::LeMaxLeft, vec![var("a"), var("b")]),
+        (ArithLaw::LeMaxRight, vec![var("a"), var("b")]),
+        (ArithLaw::MinLeLeft, vec![var("a"), var("b")]),
+        (ArithLaw::MinLeRight, vec![var("a"), var("b")]),
+        (ArithLaw::Cantor, vec![var("a")]),
+        (ArithLaw::LtAlephOne, vec![var("a")]),
+        (ArithLaw::MaxLe, vec![var("a"), var("b"), var("d")]),
+        (ArithLaw::LeMin, vec![var("a"), var("b"), var("d")]),
+    ];
+    for (a, s) in [("aleph0", "aleph1"), ("aleph1", "aleph2"), ("c", "succC")] {
+        cases.push((ArithLaw::SuccLe, vec![consts(a), consts(s), var("d")]));
+    }
+    let powers = [
+        ("aleph0", "c"),
+        ("aleph1", "powerOne"),
+        ("c", "power"),
+        ("powerOne", "doublePowerOne"),
+        ("power", "doublePower"),
+    ];
+    for (a, p) in powers {
+        for (b, q) in powers {
+            if a != b {
+                cases.push((ArithLaw::PowerMono, vec![consts(a), consts(b), consts(p), consts(q)]));
+            }
+        }
+    }
+    let mut out = String::from(
+        "import Mathlib.SetTheory.Cardinal.Continuum\nimport Mathlib.Tactic.Order\n",
+    );
+    for (law, args) in cases {
+        let terms: Vec<String> = args
+            .iter()
+            .map(|t| card_term_lean(t, &[], kb, &mut BTreeSet::new()).expect("renderable term"))
+            .collect();
+        out.push_str("example (a b d : Cardinal.{0}) : True := by\n");
+        for line in arithmetic_lean_lines(law, &terms, 0) {
+            out.push_str(&format!("  {line}\n"));
+        }
+        out.push_str("  trivial\n");
+    }
+    // `MkPower` relates types, so its first two arguments are given directly.
+    let args = ["Cardinal.mk (Quotient.out d → X)", "Cardinal.mk X", "d"].map(String::from);
+    out.push_str("example (X : Type) (d : Cardinal.{0}) : True := by\n");
+    for line in arithmetic_lean_lines(ArithLaw::MkPower, &args, 0) {
+        out.push_str(&format!("  {line}\n"));
+    }
+    out + "  trivial\n"
+}
+
 fn cardinal_general_rule_lean_lines(
     lean: &str,
     guards: &[String],
@@ -2138,6 +2305,9 @@ fn cardinal_general_rule_lean_lines(
             out.push(format!(
                 "have _cr{k} := fun (h : DiscreteTopology ({sp_lean})) ↦ by let := h; exact {lean} ({sp_lean})"
             ));
+            // `order` does not use implications: add the bound itself when the space is known
+            // to be discrete.
+            out.push(format!("try have _bound{k} := _cr{k} inferInstance"));
         }
         return out;
     }

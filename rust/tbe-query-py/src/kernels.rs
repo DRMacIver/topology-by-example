@@ -3602,6 +3602,140 @@ pub fn site_family_references_inspect(
         .map_err(PyValueError::new_err)
 }
 
+/// Exact Rust equivalent of `finite_sums._compact(rows)`: reduces a ternary matrix
+/// (`'0'`, `'1'`, `'?'`) while preserving every certified output.
+#[pyfunction]
+pub fn compact_ternary_rows(py: Python<'_>, rows: Vec<String>) -> Vec<String> {
+    if rows.is_empty() {
+        return Vec::new();
+    }
+    py.detach(|| {
+        let width = rows[0].len();
+        if width <= 128 {
+            let mut grouped: rustc_hash::FxHashMap<u128, u128> =
+                rustc_hash::FxHashMap::with_capacity_and_hasher(rows.len(), Default::default());
+            for row in &rows {
+                let mut sup = 0u128;
+                let mut giv = 0u128;
+                for &b in row.as_bytes() {
+                    sup <<= 1;
+                    giv <<= 1;
+                    if b == b'1' {
+                        sup |= 1;
+                        giv |= 1;
+                    } else if b == b'?' {
+                        sup |= 1;
+                    }
+                }
+                *grouped.entry(sup).or_insert(0) |= giv;
+            }
+            let mut items: Vec<(u32, u128, u128)> = grouped
+                .into_iter()
+                .map(|(sup, giv)| (sup.count_ones(), sup, giv))
+                .collect();
+            items.sort_unstable_by_key(|&(pc, _, _)| pc);
+            let mut kept: Vec<(u128, u128)> = Vec::with_capacity(items.len());
+            for (_, sup, mut giv) in items {
+                for &(req, kgiv) in &kept {
+                    if (req & sup) == req {
+                        giv &= !kgiv;
+                        if giv == 0 {
+                            break;
+                        }
+                    }
+                }
+                if giv != 0 || sup == 0 {
+                    kept.push((sup, giv));
+                }
+            }
+            let mut out = Vec::with_capacity(kept.len());
+            let mut buf = vec![b'0'; width];
+            for (sup, giv) in kept {
+                for (i, dst) in buf.iter_mut().enumerate() {
+                    let shift = width - 1 - i;
+                    let bit = 1u128 << shift;
+                    *dst = if (giv & bit) != 0 {
+                        b'1'
+                    } else if (sup & bit) != 0 {
+                        b'?'
+                    } else {
+                        b'0'
+                    };
+                }
+                out.push(unsafe { String::from_utf8_unchecked(buf.clone()) });
+            }
+            return out;
+        }
+        // Arbitrary-width fallback (`width > 128`).
+        let nwords = width.div_ceil(64);
+        let mut grouped: rustc_hash::FxHashMap<Vec<u64>, Vec<u64>> =
+            rustc_hash::FxHashMap::with_capacity_and_hasher(rows.len(), Default::default());
+        for row in &rows {
+            let mut sup = vec![0u64; nwords];
+            let mut giv = vec![0u64; nwords];
+            for (i, &b) in row.as_bytes().iter().enumerate() {
+                let pos = width - 1 - i;
+                let w = pos / 64;
+                let bit = 1u64 << (pos % 64);
+                if b == b'1' {
+                    sup[w] |= bit;
+                    giv[w] |= bit;
+                } else if b == b'?' {
+                    sup[w] |= bit;
+                }
+            }
+            let entry = grouped.entry(sup).or_insert_with(|| vec![0u64; nwords]);
+            for (dst, g) in entry.iter_mut().zip(giv) {
+                *dst |= g;
+            }
+        }
+        let mut items: Vec<(u32, Vec<u64>, Vec<u64>)> = grouped
+            .into_iter()
+            .map(|(sup, giv)| {
+                let pc: u32 = sup.iter().map(|w| w.count_ones()).sum();
+                (pc, sup, giv)
+            })
+            .collect();
+        items.sort_unstable_by_key(|(pc, _, _)| *pc);
+        let mut kept: Vec<(Vec<u64>, Vec<u64>)> = Vec::with_capacity(items.len());
+        for (pc, sup, mut giv) in items {
+            for (req, kgiv) in &kept {
+                if req.iter().zip(&sup).all(|(&r, &s)| (r & s) == r) {
+                    let mut any = false;
+                    for (g, &kg) in giv.iter_mut().zip(kgiv) {
+                        *g &= !kg;
+                        any |= *g != 0;
+                    }
+                    if !any {
+                        break;
+                    }
+                }
+            }
+            if pc == 0 || giv.iter().any(|&w| w != 0) {
+                kept.push((sup, giv));
+            }
+        }
+        let mut out = Vec::with_capacity(kept.len());
+        let mut buf = vec![b'0'; width];
+        for (sup, giv) in kept {
+            for (i, dst) in buf.iter_mut().enumerate() {
+                let pos = width - 1 - i;
+                let w = pos / 64;
+                let bit = 1u64 << (pos % 64);
+                *dst = if (giv[w] & bit) != 0 {
+                    b'1'
+                } else if (sup[w] & bit) != 0 {
+                    b'?'
+                } else {
+                    b'0'
+                };
+            }
+            out.push(unsafe { String::from_utf8_unchecked(buf.clone()) });
+        }
+        out
+    })
+}
+
 /// Proof-free Knuth-Bendix completion (`tools/finite_t0_group_certificates.py`).
 #[pyfunction]
 pub fn kb_complete(
@@ -4127,13 +4261,37 @@ impl PyFrontierPrefix {
                 &extra_long_lits,
             )
         });
-        PyFrontierProgram { inner }
+        PyFrontierProgram {
+            inner: std::sync::Arc::new(inner),
+        }
+    }
+
+    /// Compile multiple programs sharing this prefix in parallel across threads.
+    fn compile_batch(
+        &self,
+        py: Python<'_>,
+        items: Vec<(usize, Vec<u32>, Vec<(u32, u32)>, Vec<u32>, Vec<u32>)>,
+    ) -> Vec<PyFrontierProgram> {
+        let prefix = &self.inner;
+        let compiled = py.detach(|| {
+            tbe_kernels::par::map_indexed(&items, 0, 1, |(n_lits, eu, eb, els, ell)| {
+                std::sync::Arc::new(
+                    tbe_kernels::unitprop::FrontierProgram::compile_with_prefix(
+                        *n_lits, prefix, eu, eb, els, ell,
+                    ),
+                )
+            })
+        });
+        compiled
+            .into_iter()
+            .map(|inner| PyFrontierProgram { inner })
+            .collect()
     }
 }
 
 #[pyclass(name = "FrontierProgram", module = "topology_by_example._query", frozen)]
 pub struct PyFrontierProgram {
-    inner: tbe_kernels::unitprop::FrontierProgram,
+    inner: std::sync::Arc<tbe_kernels::unitprop::FrontierProgram>,
 }
 
 #[pymethods]
@@ -4156,7 +4314,9 @@ impl PyFrontierProgram {
                 &long_lits,
             )
         });
-        Self { inner }
+        Self {
+            inner: std::sync::Arc::new(inner),
+        }
     }
 
     /// Execute the program on argument little-endian byte masks; returns result bytes or None.
@@ -4216,6 +4376,33 @@ impl PyFrontierProgram {
     }
 }
 
+/// Evaluate a batch of `(program_idx, arg_indices)` samples against `programs` and `arg_bytes`
+/// in parallel across threads.
+#[pyfunction]
+pub fn eval_frontier_samples<'py>(
+    py: Python<'py>,
+    programs: Vec<PyRef<'_, PyFrontierProgram>>,
+    arg_bytes: Vec<Vec<u8>>,
+    width: usize,
+    samples: Vec<(usize, Vec<usize>)>,
+) -> Vec<Option<Bound<'py, pyo3::types::PyBytes>>> {
+    let progs: Vec<std::sync::Arc<tbe_kernels::unitprop::FrontierProgram>> =
+        programs.iter().map(|p| std::sync::Arc::clone(&p.inner)).collect();
+    let results = py.detach(|| {
+        tbe_kernels::par::map_indexed(&samples, 0, 8, |(prog_idx, arg_idxs)| {
+            let mut refs: Vec<&[u8]> = Vec::with_capacity(arg_idxs.len());
+            for &ai in arg_idxs {
+                refs.push(arg_bytes[ai].as_slice());
+            }
+            progs[*prog_idx].apply(width, &refs)
+        })
+    });
+    results
+        .into_iter()
+        .map(|opt| opt.map(|o| pyo3::types::PyBytes::new(py, &o)))
+        .collect()
+}
+
 #[inline]
 fn dimacs_to_lit(l: i32) -> tbe_query_core::sat::Lit {
     if l > 0 {
@@ -4242,6 +4429,60 @@ fn shift_dimacs(l: i32, offset: i32) -> i32 {
 
 /// Incremental pure-Rust CDCL SAT solver wrapping `tbe_query_core::sat::SatSolver` for
 /// `profile_dag.py` (`verify_symbolic_reduction`, `_check_conditional_exclusions`).
+fn read_dimacs_clauses(py: Python<'_>, obj: &Bound<'_, PyAny>) -> PyResult<Vec<Vec<i32>>> {
+    use pyo3::ffi;
+    let ptr = obj.as_ptr();
+    unsafe {
+        let is_list = ffi::PyList_CheckExact(ptr) != 0;
+        let is_tuple = !is_list && ffi::PyTuple_CheckExact(ptr) != 0;
+        if is_list || is_tuple {
+            let n = if is_list {
+                ffi::PyList_GET_SIZE(ptr)
+            } else {
+                ffi::PyTuple_GET_SIZE(ptr)
+            };
+            let mut out = Vec::with_capacity(n as usize);
+            for i in 0..n {
+                let item = if is_list {
+                    ffi::PyList_GET_ITEM(ptr, i)
+                } else {
+                    ffi::PyTuple_GET_ITEM(ptr, i)
+                };
+                let c_list = ffi::PyList_CheckExact(item) != 0;
+                let c_tuple = !c_list && ffi::PyTuple_CheckExact(item) != 0;
+                if c_list || c_tuple {
+                    let m = if c_list {
+                        ffi::PyList_GET_SIZE(item)
+                    } else {
+                        ffi::PyTuple_GET_SIZE(item)
+                    };
+                    let mut cl = Vec::with_capacity(m as usize);
+                    for j in 0..m {
+                        let lit_obj = if c_list {
+                            ffi::PyList_GET_ITEM(item, j)
+                        } else {
+                            ffi::PyTuple_GET_ITEM(item, j)
+                        };
+                        let val = ffi::PyLong_AsLong(lit_obj);
+                        if val == -1 && !ffi::PyErr_Occurred().is_null() {
+                            return Err(PyErr::fetch(py));
+                        }
+                        cl.push(i32::try_from(val).map_err(|_| {
+                            pyo3::exceptions::PyOverflowError::new_err("literal out of range")
+                        })?);
+                    }
+                    out.push(cl);
+                } else {
+                    let b = Bound::from_borrowed_ptr(py, item);
+                    out.push(b.extract::<Vec<i32>>()?);
+                }
+            }
+            return Ok(out);
+        }
+    }
+    obj.extract::<Vec<Vec<i32>>>()
+}
+
 #[pyclass(name = "SatSolver", module = "topology_by_example._query", dict)]
 pub struct PySatSolver {
     inner: tbe_query_core::sat::SatSolver,
@@ -4255,12 +4496,13 @@ impl PySatSolver {
     #[pyo3(signature = (clauses=None, shift=0, guard_lit=0))]
     fn new(
         py: Python<'_>,
-        clauses: Option<Vec<Vec<i32>>>,
+        clauses: Option<&Bound<'_, PyAny>>,
         shift: i32,
         guard_lit: i32,
-    ) -> Self {
+    ) -> PyResult<Self> {
         let mut inner = tbe_query_core::sat::SatSolver::new();
-        if let Some(cls) = clauses {
+        if let Some(cls_obj) = clauses {
+            let cls = read_dimacs_clauses(py, cls_obj)?;
             py.detach(|| {
                 for cl in cls {
                     let mut v = Vec::with_capacity(cl.len() + usize::from(guard_lit != 0));
@@ -4274,7 +4516,7 @@ impl PySatSolver {
                 }
             });
         }
-        Self { inner, last_core: None, last_sat: false }
+        Ok(Self { inner, last_core: None, last_sat: false })
     }
 
     /// Clone this solver's clauses and learned state.
@@ -4287,10 +4529,17 @@ impl PySatSolver {
     }
 
     #[pyo3(signature = (clauses, shift=0, guard_lit=0))]
-    fn add_clauses(&mut self, py: Python<'_>, clauses: Vec<Vec<i32>>, shift: i32, guard_lit: i32) {
+    fn add_clauses(
+        &mut self,
+        py: Python<'_>,
+        clauses: &Bound<'_, PyAny>,
+        shift: i32,
+        guard_lit: i32,
+    ) -> PyResult<()> {
+        let cls = read_dimacs_clauses(py, clauses)?;
         let inner = &mut self.inner;
         py.detach(|| {
-            for cl in clauses {
+            for cl in cls {
                 let mut v = Vec::with_capacity(cl.len() + usize::from(guard_lit != 0));
                 for l in cl {
                     v.push(dimacs_to_lit(shift_dimacs(l, shift)));
@@ -4301,6 +4550,36 @@ impl PySatSolver {
                 inner.add_clause(v);
             }
         });
+        Ok(())
+    }
+
+    /// Add `clauses` once for each variable offset in `shifts`, optionally guarded by `guard_lit`.
+    #[pyo3(signature = (clauses, shifts, guard_lit=0))]
+    fn add_shifted_copies(
+        &mut self,
+        py: Python<'_>,
+        clauses: &Bound<'_, PyAny>,
+        shifts: Vec<i32>,
+        guard_lit: i32,
+    ) -> PyResult<()> {
+        let cls = read_dimacs_clauses(py, clauses)?;
+        let inner = &mut self.inner;
+        py.detach(|| {
+            let guard = (guard_lit != 0).then(|| dimacs_to_lit(guard_lit));
+            for shift in shifts {
+                for cl in &cls {
+                    let mut v = Vec::with_capacity(cl.len() + usize::from(guard.is_some()));
+                    for &l in cl {
+                        v.push(dimacs_to_lit(shift_dimacs(l, shift)));
+                    }
+                    if let Some(g) = guard {
+                        v.push(g);
+                    }
+                    inner.add_clause(v);
+                }
+            }
+        });
+        Ok(())
     }
 
     /// Add one clause directly.
@@ -4310,8 +4589,8 @@ impl PySatSolver {
     }
 
     /// PySAT-compatible alias for `add_clauses(clauses, 0, 0)`.
-    fn append_formula(&mut self, py: Python<'_>, clauses: Vec<Vec<i32>>) {
-        self.add_clauses(py, clauses, 0, 0);
+    fn append_formula(&mut self, py: Python<'_>, clauses: &Bound<'_, PyAny>) -> PyResult<()> {
+        self.add_clauses(py, clauses, 0, 0)
     }
 
     /// PySAT-compatible unit propagation under DIMACS assumptions: returns `(ok, lits)`.
