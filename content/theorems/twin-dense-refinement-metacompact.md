@@ -2,7 +2,7 @@
 name: Declaring two disjoint dense sets of a metrizable space open gives a metacompact space
 kind: general
 status: lean
-lean: TopologyByExample.TwinDense.instMetacompactSpaceSpaceOfMetrizableSpace
+lean: TopologyByExample.TwinDense.metacompactSpace
 ---
 ## Statement
 

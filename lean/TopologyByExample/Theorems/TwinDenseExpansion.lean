@@ -232,7 +232,7 @@ theorem interior_closure_part_subset (i : Bool) (U : Set X) :
   · exact (hyi (hij ▸ hj)).elim
   · exact (Bool.eq_not.2 hij) ▸ hz
 
-instance [SemiregularSpace X] : SemiregularSpace D.Space := by
+instance semiregularSpace [SemiregularSpace X] : SemiregularSpace D.Space := by
   refine ⟨isTopologicalBasis_of_isOpen_of_nhds (fun s hs ↦ hs ▸ isOpen_interior)
     fun x s hx hs ↦ ?_⟩
   obtain ⟨V, hV, hxV, hVs⟩ := D.mem_nhds_iff.1 (hs.mem_nhds hx)
@@ -397,7 +397,7 @@ private theorem exists_pointFinite [MetrizableSpace X] (S : Set X)
     obtain ⟨o, ⟨-, u, hu, hou⟩, hvo⟩ := hVU v hv
     exact ⟨u, hu, (preimage_mono (image_mono hvo)).trans hou⟩
 
-instance [MetrizableSpace X] : MetacompactSpace D.Space := by
+instance metacompactSpace [MetrizableSpace X] : MetacompactSpace D.Space := by
   refine ⟨fun U hUo hU ↦ ?_⟩
   let W : Set X := ⋃₀ {O | IsOpen O ∧ ∃ u ∈ U, D.forget ⁻¹' O ⊆ u}
   have hW : IsOpen W := isOpen_sUnion fun O hO ↦ hO.1
