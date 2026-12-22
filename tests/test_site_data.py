@@ -84,6 +84,18 @@ def _lock(path: Path, *, wait: bool):
     return handle
 
 
+def _release_built(result) -> None:
+    """Drop the built Site model after test_site_data.py finishes so subsequent modules in a
+    serial run do not carry ~2 GB of site/scan/cell objects across later tests or forks."""
+    _family_page.cache_clear()
+    site = getattr(result, "_site", None)
+    if site is not None:
+        site.__dict__.clear()
+        result._site = None
+    if getattr(result, "pages", None):
+        result.pages.clear()
+
+
 @pytest.fixture(scope="module")
 def built(real_site_dir, tmp_path_factory, real_content):
     """The publishing build. The builder checks its links (failing on any problem) and, asked to,
@@ -94,8 +106,14 @@ def built(real_site_dir, tmp_path_factory, real_content):
     it holds ``lock`` from before ``started`` exists until ``done.json`` does."""
     shared = _shared_dir(tmp_path_factory)
     if shared is None:
-        return _build(real_site_dir, real_content)
+        result = _build(real_site_dir, real_content)
+        try:
+            yield result
+        finally:
+            _release_built(result)
+        return
     held = _lock(shared / "lock", wait=True)
+    result = None
     try:
         (shared / "started").touch()
         try:
@@ -107,10 +125,13 @@ def built(real_site_dir, tmp_path_factory, real_content):
         _write(shared / "done.json", {
             "ok": True, "out": str(result.out), "checked_pages": result.checked_pages,
             "external_resources": None if resources is None else list(resources)})
-        return result
     finally:
         if held is not None:
             held.close()
+    try:
+        yield result
+    finally:
+        _release_built(result)
 
 
 def _builder_expected(session) -> bool:

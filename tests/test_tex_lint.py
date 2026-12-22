@@ -108,59 +108,16 @@ def test_refuses_what_the_parser_refuses():
         assert not _query.plain_tex(latex), latex
 
 
-def _fork_check_parses(items: list[str], *, max_workers: int = 4) -> None:
-    """Verify ``parses(latex)`` for every accepted formula, across forked workers when serial."""
-    import os
-
-    n_workers = min(max_workers, os.process_cpu_count() or 1)
-    if (
-        n_workers <= 1
-        or len(items) < n_workers * 64
-        or not hasattr(os, "fork")
-        or os.environ.get("PYTEST_XDIST_WORKER")
-    ):
-        for latex in items:
-            assert parses(latex), latex
-        return
-    children: list[tuple[int, int]] = []
-    for k in range(n_workers):
-        chunk = items[k::n_workers]
-        r_fd, w_fd = os.pipe()
-        pid = os.fork()
-        if pid == 0:
-            os.close(r_fd)
-            try:
-                for latex in chunk:
-                    assert parses(latex), latex
-                os.write(w_fd, b"OK")
-                os.close(w_fd)
-                os._exit(0)
-            except BaseException as exc:
-                os.write(w_fd, f"ERR:{type(exc).__name__}: {exc}".encode("utf-8", errors="replace"))
-                os.close(w_fd)
-                os._exit(1)
-        os.close(w_fd)
-        children.append((pid, r_fd))
-    errors = []
-    for pid, r_fd in children:
-        parts = []
-        while data := os.read(r_fd, 65536):
-            parts.append(data)
-        os.close(r_fd)
-        _, status = os.waitpid(pid, 0)
-        msg = b"".join(parts).decode("utf-8", errors="replace")
-        if status != 0 or msg != "OK":
-            errors.append(msg or f"worker exited with status {status}")
-    if errors:
-        raise AssertionError("; ".join(errors))
-
-
 @pytest.mark.parametrize("seed", range(4))
 def test_parser_takes_random_accepted_formulas(seed):
     formulas = Formulas(seed)
-    accepted = [latex for _ in range(2500) if _query.plain_tex(latex := formulas.sequence())]
-    _fork_check_parses(accepted)
-    assert len(accepted) > 800  # (the random formulas are mostly of the grammar)
+    accepted = 0
+    for _ in range(2500):
+        latex = formulas.sequence()
+        if _query.plain_tex(latex):
+            accepted += 1
+            assert parses(latex), latex
+    assert accepted > 800  # (the random formulas are mostly of the grammar)
 
 
 @pytest.mark.integration
@@ -182,14 +139,15 @@ def test_parser_takes_accepted_real_formulas_and_their_mutations(real_content):
     plain = [f for f in real if _query.plain_tex(f)]
     assert len(plain) > 0.9 * len(real)  # the acceptor spares the parser most of the formulas
     rng = random.Random(0)
-    sample = rng.sample(plain, 4000)
+    for latex in rng.sample(plain, 4000):
+        assert parses(latex), latex
     pieces = ["_", "^", "{", "}", "\\", "'", " ", "x", "1", "\\in", "(", "_x", "^2", "12"]
-    mutated_taken = []
+    taken = 0
     for _ in range(12000):
         f = rng.choice(real)
         k = rng.randrange(len(f) + 1)
         mutated = f[:k] + rng.choice(pieces) + f[k if rng.random() < 0.5 else min(len(f), k + 1):]
         if _query.plain_tex(mutated):
-            mutated_taken.append(mutated)
-    _fork_check_parses(sample + mutated_taken)
-    assert len(mutated_taken) > 1000
+            taken += 1
+            assert parses(mutated), mutated
+    assert taken > 1000
