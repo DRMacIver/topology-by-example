@@ -75,6 +75,8 @@ realised:
 - {cell: '6B', row: plain, souslin: true, by: ['11'], lean: realised_laver}
 - {cell: '6B', row: power, souslin: false, by: [Laver reals alternating with the tree poset], lean: realised_laver_noTree_power}
 - {cell: '6B', row: plain, souslin: false, by: ['the same, collapsed'], lean: realised_laver_noTree}
+- {cell: '6B', row: qset, souslin: true, by: ['measured creatures, alternating with Laver forcing'], lean: realised_qSet_measured}
+- {cell: '6B', row: qset, souslin: false, by: ['the same, with Souslin trees among the iterands'], lean: realised_qSet_measured_noSouslin}
 - {cell: '7', row: power, souslin: true, by: [A1], lean: realised_fsRandom_power}
 - {cell: '7', row: plain, souslin: true, by: [A], lean: realised_fsRandom}
 - {cell: '7', row: plain, souslin: false, by: [narrow posets and Souslin trees], lean: realised_noSouslin_narrow}

@@ -6,9 +6,8 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 91 of the 101 occur, and Lean proves this for all of them.**
-What is left mostly involves Souslin's hypothesis
-without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
+**At least 93 of the 101 occur, and Lean proves this for all of them.**
+I do not know whether the other eight occur: the six assignments of cell 2 and the two of cell 6 with an uncountable $Q$-set.
 
 Nine of the library models were added for this note. Models 9a to 9e add
 [random reals](#adding-many-random-reals), and 11a, 13a, A1 and B1
@@ -54,7 +53,7 @@ An entry names a model. A dash marks an assignment not settled here.
 | 4 | > | 1 | > | 1 | > | | big | big/$R$ | big | big/$R$ | creature, good | the same, trees |
 | 5 | 1 | > | > | > | > | | Hechler | Hechler/$R$ | Hechler | Hechler, coherent tree | avoiding | avoiding, trees |
 | 6 | 1 | > | > | 1 | > | not Borel | 9e | r/MA | 9d | r/MA | – | – |
-| 6B | 1 | > | > | 1 | > | Borel | 11a | Laver/$R$ | 11 | Laver/$R$ | – | – |
+| 6B | 1 | > | > | 1 | > | Borel | 11a | Laver/$R$ | 11 | Laver/$R$ | measured, Laver | the same, trees |
 | 7 | 1 | 1 | > | > | > | | A1 | narrow/$R$ | A | narrow, trees | narrow/$Q$ | narrow/$Q$, trees |
 | 8 | 1 | 1 | > | > | 1 | | 5b | Cohen/$R$ | 2, 3 | Cohen, trees | Cohen/$Q$ | Cohen/$Q$, trees |
 | 9 | 1 | 1 | > | 1 | > | | 9c | r/rMA | 9b | r/rMA | creature, Miller | the same, trees |
@@ -591,6 +590,23 @@ Souslin trees each preserve this for suitable generic conditions, and so do coun
 $\operatorname{cov}(\mathcal M)=\aleph_1$. Every subset of $X$ is coded at some stage, and Miller forcing gives $\mathfrak d=\aleph_2$. This gives **cell 10 with a $Q$-set**. If one Souslin tree of the ground model is kept, there is a Souslin tree in the last model, and if Souslin trees are used as iterands there are none
 ([proved in Lean](../../lean/TopologyByExample/Forcing/RandomGuess/Final.lean)).
 
+### Measured creatures and Borel's conjecture
+
+For cell 6B with a $Q$-set we alternate Laver forcing with the coding posets of cells 2B and 9, but we also need $\mathfrak s=\aleph_1$. Assume CH in the ground model. A label of level $j$ is a subset of $2^{k_j}$. We now take only labels
+which contain nearly the expected proportion of the sets with any prescribed trace on few points. A creature is a set of labels which has positive density among those with a prescribed trace, and its norm measures this density. So a subset of a creature with a fixed proportion of its labels contains a creature
+with a norm smaller by one. The coding of $Q$-sets, properness, and $\operatorname{cov}(\mathcal M)=\aleph_1$ are as before.
+
+**Random reals.** For a countable elementary submodel $N$ we keep a pair $(a,S)$ of the ground model such that $a$ is random over $N[G]$, and such that $F(a)(j)\subseteq S(j)$ for almost all $j$ whenever $F\in N[G]$ assigns narrow sets to reals continuously. The uniform measures on the
+creatures give a measure on the branches of a condition. By Fubini's theorem most branches avoid a given null set of pairs at $a$, and a condition can be thinned to such branches. Laver forcing has no such measure, but the values of a name along a Laver tree have limits, and the same is
+proved with these. In the last model the old reals are not null, so $\operatorname{non}(\mathcal N)=\aleph_1$ and $\mathfrak s=\aleph_1$.
+
+**Borel's conjecture.** Let $Z$ be a set of $\aleph_1$ reals of an intermediate model, and let $l$ be the next Laver real. For each sequence of sets $S(j)\subseteq 2^{l(j)}$ in the extension by $l$ with $|S(j)|\leq2^{k_j^q}$ and $q<1$, all but countably many
+$x\in Z$ satisfy $x\restriction l(j)\notin S(j)$ for almost all $j$. The later iterands preserve this for *one* point $x$ and a submodel $N$, again by measure, because a probability on $2^{l(j)}$ has few points of large mass. So no sequence of strings of lengths $l(j)$ in the last model
+meets every point of $Z$, and $Z$ does not have strong measure zero.
+
+This gives **cell 6B with a $Q$-set**, with a Souslin tree if one of the ground model is kept, and without Souslin trees if they are used as iterands
+([proved in Lean](../../lean/TopologyByExample/Forcing/MeasuredModel/Final.lean)).
+
 ### Destroying all Souslin trees at once
 
 If $2^{\aleph_1}>\aleph_2$ then a model of CH may have more than $\aleph_2$ Souslin trees, so an iteration of length $\omega_2$ cannot destroy them one at a
@@ -665,12 +681,12 @@ old reals become meagre and $\mathfrak d$ is still $\aleph_1$. This gives **cell
 
 ## What remains
 
-Of the 10 assignments not identified, 5 have Souslin's hypothesis and 5 a Souslin tree. By row, 2 are power,
-2 plain and 6 $Q$. Cell 2 is the only one with no model at all.
+Of the 8 assignments not identified, 4 have Souslin's hypothesis and 4 a Souslin tree. By row, 2 are power,
+2 plain and 4 $Q$. Cell 2 is the only one with no model at all.
 
-I found no new implication, so 101 may still be too large. The open places fall into two groups.
+I found no new implication, so 101 may still be too large. There are two questions.
 
-1. **$Q$-sets with $\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak d$** (cells 2, 6 and 6B).
+1. **Can there be an uncountable $Q$-set when Borel's conjecture fails and $\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak b$?** These are the $Q$ rows of cells 2 and 6.
 2. **Can Borel's conjecture fail with $\operatorname{cov}(\mathcal M)=\aleph_1$ and large $\mathfrak b$ and $\mathfrak s$?** This is cell 2. Random reals over a
    model of Martin's axiom make $\mathfrak s=\aleph_1$, iterations with finite supports add Cohen reals, and the Mathias model satisfies Borel's conjecture.
 
