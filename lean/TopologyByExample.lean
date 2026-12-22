@@ -992,6 +992,7 @@ public import TopologyByExample.Forcing.RandomExtension.PartitionReading
 public import TopologyByExample.Forcing.RandomExtension.PartitionStage
 public import TopologyByExample.Forcing.RandomExtension.Splitting
 public import TopologyByExample.Forcing.RandomGuess.Basic
+public import TopologyByExample.Forcing.RandomGuess.Branching
 public import TopologyByExample.Forcing.RandomGuess.Catching
 public import TopologyByExample.Forcing.RandomGuess.CodeBranch
 public import TopologyByExample.Forcing.RandomGuess.CodeCatch
@@ -1012,11 +1013,15 @@ public import TopologyByExample.Forcing.RandomGuess.LastValue
 public import TopologyByExample.Forcing.RandomGuess.Limit
 public import TopologyByExample.Forcing.RandomGuess.Merge
 public import TopologyByExample.Forcing.RandomGuess.MergeTests
+public import TopologyByExample.Forcing.RandomGuess.MillerFan
+public import TopologyByExample.Forcing.RandomGuess.MillerGame
+public import TopologyByExample.Forcing.RandomGuess.MillerStep
 public import TopologyByExample.Forcing.RandomGuess.Mix
 public import TopologyByExample.Forcing.RandomGuess.Names
 public import TopologyByExample.Forcing.RandomGuess.Nonmeagre
 public import TopologyByExample.Forcing.RandomGuess.Plans
 public import TopologyByExample.Forcing.RandomGuess.Points
+public import TopologyByExample.Forcing.RandomGuess.PowerName
 public import TopologyByExample.Forcing.RandomGuess.PureArith
 public import TopologyByExample.Forcing.RandomGuess.Quotient
 public import TopologyByExample.Forcing.RandomGuess.Rates
@@ -1029,6 +1034,7 @@ public import TopologyByExample.Forcing.RandomGuess.Stage
 public import TopologyByExample.Forcing.RandomGuess.Stages
 public import TopologyByExample.Forcing.RandomGuess.Submodel
 public import TopologyByExample.Forcing.RandomGuess.Successor
+public import TopologyByExample.Forcing.RandomGuess.Switch
 public import TopologyByExample.Forcing.RandomGuess.System
 public import TopologyByExample.Forcing.RandomGuess.SystemCodes
 public import TopologyByExample.Forcing.RandomGuess.Tables
