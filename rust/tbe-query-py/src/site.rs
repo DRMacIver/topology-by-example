@@ -2058,6 +2058,20 @@ impl PySpacePages {
         let mut sp_val_map: rustc_hash::FxHashMap<u32, SpaceValueBody> = Default::default();
         let mut sh_map: rustc_hash::FxHashMap<u32, String> = Default::default();
         let mut vr_map: rustc_hash::FxHashMap<u32, String> = Default::default();
+        let mut path_cache: rustc_hash::FxHashMap<usize, (String, String, String)> =
+            rustc_hash::FxHashMap::with_capacity_and_hasher(count, Default::default());
+        let mut extract_space_path = |obj: &Bound<'_, PyAny>| -> PyResult<(String, String, String)> {
+            let p_obj = obj.getattr(path_attr)?;
+            let ptr = p_obj.as_ptr() as usize;
+            if let Some(cached) = path_cache.get(&ptr) {
+                return Ok(cached.clone());
+            }
+            let p: String = p_obj.str()?.extract()?;
+            let (bn, br) = rel_paths(&p, "spaces");
+            let entry = (p, bn, br);
+            path_cache.insert(ptr, entry.clone());
+            Ok(entry)
+        };
 
         for (sp_obj, meta_obj) in spaces.try_iter()?.zip(space_meta.iter()) {
             let sp = sp_obj?;
@@ -2074,9 +2088,7 @@ impl PySpacePages {
             let (sp_path, sp_body_name, sp_base_rel) = if sp_body.trim().is_empty() {
                 (String::new(), String::new(), String::new())
             } else {
-                let p: String = sp.getattr(path_attr)?.str()?.extract()?;
-                let (bn, br) = rel_paths(&p, "spaces");
-                (p, bn, br)
+                extract_space_path(&sp)?
             };
 
             let title_text: String = meta.get_item(0)?.extract()?;
@@ -2119,9 +2131,7 @@ impl PySpacePages {
                     let (r_path, r_body_name, r_base_rel) = if r_body.trim().is_empty() {
                         (String::new(), String::new(), String::new())
                     } else {
-                        let p: String = rv.getattr(path_attr)?.str()?.extract()?;
-                        let (bn, br) = rel_paths(&p, "spaces");
-                        (p, bn, br)
+                        extract_space_path(&rv)?
                     };
                     results.push(SpaceResult {
                         anchor,
@@ -2201,9 +2211,7 @@ impl PySpacePages {
                         let (v_path, v_body_name, v_base_rel) = if v_body.trim().is_empty() {
                             (String::new(), String::new(), String::new())
                         } else {
-                            let p: String = v_obj.getattr(path_attr)?.str()?.extract()?;
-                            let (bn, br) = rel_paths(&p, "spaces");
-                            (p, bn, br)
+                            extract_space_path(&v_obj)?
                         };
                         let refs_html = vr_map.remove(&pidx).unwrap_or_default();
                         sp_val_map.insert(
@@ -2725,6 +2733,21 @@ impl PyFamilyPages {
         let mut sp_val_map: rustc_hash::FxHashMap<u32, SpaceValueBody> = Default::default();
         let mut sh_map: rustc_hash::FxHashMap<u32, String> = Default::default();
         let mut vr_map: rustc_hash::FxHashMap<u32, String> = Default::default();
+        let mut fam_path_cache: rustc_hash::FxHashMap<(usize, bool), (String, String, String)> =
+            Default::default();
+        let mut extract_fam_path =
+            |obj: &Bound<'_, PyAny>, is_space: bool| -> PyResult<(String, String, String)> {
+                let p_obj = obj.getattr(path_attr)?;
+                let key = (p_obj.as_ptr() as usize, is_space);
+                if let Some(cached) = fam_path_cache.get(&key) {
+                    return Ok(cached.clone());
+                }
+                let p: String = p_obj.str()?.extract()?;
+                let (bn, br) = rel_paths(&p, if is_space { "spaces" } else { "families" });
+                let entry = (p, bn, br);
+                fam_path_cache.insert(key, entry.clone());
+                Ok(entry)
+            };
 
         for (fam_obj, meta_obj) in families.try_iter()?.zip(family_meta.iter()) {
             let fam = fam_obj?;
@@ -2737,9 +2760,7 @@ impl PyFamilyPages {
             let (fam_path, fam_body_name, fam_base_rel) = if fam_body.trim().is_empty() {
                 (String::new(), String::new(), String::new())
             } else {
-                let p: String = fam.getattr(path_attr)?.str()?.extract()?;
-                let (bn, br) = rel_paths(&p, "families");
-                (p, bn, br)
+                extract_fam_path(&fam, false)?
             };
 
             let title_text: String = meta.get_item(0)?.extract()?;
@@ -2770,9 +2791,7 @@ impl PyFamilyPages {
                     let (r_path, r_body_name, r_base_rel) = if r_body.trim().is_empty() {
                         (String::new(), String::new(), String::new())
                     } else {
-                        let p: String = rv.getattr(path_attr)?.str()?.extract()?;
-                        let (bn, br) = rel_paths(&p, "families");
-                        (p, bn, br)
+                        extract_fam_path(&rv, false)?
                     };
                     results.push(FamilyResult {
                         anchor,
@@ -2827,9 +2846,7 @@ impl PyFamilyPages {
                     let (v_path, v_body_name, v_base_rel) = if v_body.trim().is_empty() {
                         (String::new(), String::new(), String::new())
                     } else {
-                        let p: String = v_obj.getattr(path_attr)?.str()?.extract()?;
-                        let (bn, br) = rel_paths(&p, "families");
-                        (p, bn, br)
+                        extract_fam_path(&v_obj, false)?
                     };
                     items.push(FamilyValueItem {
                         anchor,
@@ -2876,9 +2893,7 @@ impl PyFamilyPages {
                 let (sp_path, sp_body_name, sp_base_rel) = if sp_body.trim().is_empty() {
                     (String::new(), String::new(), String::new())
                 } else {
-                    let p: String = sp.getattr(path_attr)?.str()?.extract()?;
-                    let (bn, br) = rel_paths(&p, "spaces");
-                    (p, bn, br)
+                    extract_fam_path(&sp, true)?
                 };
 
                 let sp_title_text: String = sp_meta.get_item(0)?.extract()?;
@@ -2919,9 +2934,7 @@ impl PyFamilyPages {
                         let (r_path, r_body_name, r_base_rel) = if r_body.trim().is_empty() {
                             (String::new(), String::new(), String::new())
                         } else {
-                            let p: String = rv.getattr(path_attr)?.str()?.extract()?;
-                            let (bn, br) = rel_paths(&p, "spaces");
-                            (p, bn, br)
+                            extract_fam_path(&rv, true)?
                         };
                         sp_results.push(SpaceResult {
                             anchor,
@@ -2973,9 +2986,7 @@ impl PyFamilyPages {
                             let (v_path, v_body_name, v_base_rel) = if v_body.trim().is_empty() {
                                 (String::new(), String::new(), String::new())
                             } else {
-                                let p: String = v_obj.getattr(path_attr)?.str()?.extract()?;
-                                let (bn, br) = rel_paths(&p, "spaces");
-                                (p, bn, br)
+                                extract_fam_path(&v_obj, true)?
                             };
                             let refs_html = vr_map.remove(&pidx).unwrap_or_default();
                             sp_val_map.insert(
