@@ -1,0 +1,16 @@
+id: 2026-12-21-drmaciver-dyadic-blocks
+date: "2026-12-21"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+scope: all
+base_snapshot: 2026-12-21-2055-6245e0dd5
+head_snapshot: 2026-12-21-2142-e8da93808
+delta_bits_mature: 0.004039950414210125
+points: 12
+commit: e8da93808
+notes: >-
+  David R. MacIver directed the four models of the dyadic double in
+  #1499 and the Fréchet–Urysohn extensions in #1502. These landed in
+  #1500 and #1503 and supplied all changes to the counting inputs
+  between these measurements.
