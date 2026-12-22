@@ -108,4 +108,3 @@ def moving(c, th, decisions, *, proofs=False):
     if proofs:
         check(selected)
     return solve_quotients(c, th, applications(th, selected))
-
