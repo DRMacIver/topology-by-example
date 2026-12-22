@@ -5114,30 +5114,65 @@ class Site:
         decls = self.lean_decl
         if isinstance(decls, _LazyDeclMap):
             pa_cache = self.__dict__.setdefault("_lean_lookup_pa_cache", {})
+            ml_pa_cache = self.__dict__.setdefault("_lean_lookup_ml_cache", {})
             prefix_cache = self.__dict__.setdefault("_lean_prefix_cache", {})
-            all_tails = self.__dict__.get("_lean_all_tails")
-            if all_tails is None:
+            tail_info = self.__dict__.get("_lean_tail_info")
+            if tail_info is None:
                 lib_tails = decls.decl_tails()
                 if lib_tails is not None:
-                    ml_tails = {k.rsplit(".", 1)[-1] for k in self.mathlib_decls}
-                    all_tails = self.__dict__["_lean_all_tails"] = lib_tails | ml_tails
+                    ml_tails = frozenset(k.rsplit(".", 1)[-1] for k in self.mathlib_decls)
+                    ml_roots = frozenset(k.split(".", 1)[0] for k in self.mathlib_decls if "." in k)
+                    all_tails = lib_tails | ml_tails
+                    tail_info = self.__dict__["_lean_tail_info"] = (lib_tails, ml_tails, ml_roots, all_tails)
+            if tail_info is not None:
+                lib_tails, ml_tails, ml_roots, all_tails = tail_info
+            else:
+                lib_tails = ml_tails = ml_roots = all_tails = None
             lookup_pa = decls.lookup_page_anchor
             mathlib_get = self.mathlib_decls.get
             mathlib_url = self.mathlib_module_url
             _miss = object()
 
             def resolve(ident: str, namespace: str, opens: tuple[str, ...]) -> str | None:
-                if all_tails is not None:
-                    tail = ident.rsplit(".", 1)[-1] if "." in ident else ident
-                    if tail not in all_tails:
-                        return None
+                tail = ident.rsplit(".", 1)[-1] if "." in ident else ident
+                if all_tails is not None and tail not in all_tails:
+                    return None
+                # Fast path: identifier tail is only in Mathlib (never in library decls) and the
+                # current namespace root is not a Mathlib namespace (e.g. TopologyByExample.*).
+                # Result then depends only on (ident, opens), hitting O(1) across all Lean modules.
+                if (
+                    lib_tails is not None
+                    and tail not in lib_tails
+                    and not ident.startswith("_root_.")
+                    and (not namespace or namespace.split(".", 1)[0] not in ml_roots)
+                ):
+                    mkey = (ident, opens)
+                    mtarget = ml_pa_cache.get(mkey, _miss)
+                    if mtarget is _miss:
+                        mtarget = None
+                        for o in reversed(opens):
+                            if o.split(".", 1)[0] in ml_roots:
+                                hit = mathlib_get(f"{o}.{ident}")
+                                if hit is not None:
+                                    url = mathlib_url(hit.module)
+                                    if url:
+                                        mtarget = url
+                                        break
+                        if mtarget is None:
+                            hit = mathlib_get(ident)
+                            if hit is not None:
+                                url = mathlib_url(hit.module)
+                                if url:
+                                    mtarget = url
+                        ml_pa_cache[mkey] = mtarget
+                    return mtarget
                 key = (ident, namespace, opens)
                 target = pa_cache.get(key, _miss)
                 if target is _miss:
                     if ident.startswith("_root_."):
                         bare = ident[7:]
-                        target = lookup_pa(bare)
-                        if target is None:
+                        target = lookup_pa(bare) if (lib_tails is None or tail in lib_tails) else None
+                        if target is None and (ml_tails is None or tail in ml_tails):
                             hit = mathlib_get(bare)
                             if hit is not None:
                                 target = mathlib_url(hit.module) or None
@@ -5153,13 +5188,16 @@ class Site:
                             )
                             prefix_cache[pkey] = prefixes
                         target = None
-                        for pre in prefixes:
-                            hit = lookup_pa(pre + ident if pre else ident)
-                            if hit is not None:
-                                target = hit
-                                break
-                        if target is None:
+                        if lib_tails is None or tail in lib_tails:
                             for pre in prefixes:
+                                hit = lookup_pa(pre + ident if pre else ident)
+                                if hit is not None:
+                                    target = hit
+                                    break
+                        if target is None and (ml_tails is None or tail in ml_tails):
+                            for pre in prefixes:
+                                if pre and ml_roots is not None and pre.split(".", 1)[0] not in ml_roots:
+                                    continue
                                 hit = mathlib_get(pre + ident if pre else ident)
                                 if hit is not None:
                                     url = mathlib_url(hit.module)
@@ -5176,6 +5214,9 @@ class Site:
                 if isinstance(target, tuple):
                     return root + target[0]
                 return target
+
+            if all_tails is not None:
+                resolve._all_tails = all_tails  # type: ignore[attr-defined]
         else:
             lookup = self._lean_lookup
 
