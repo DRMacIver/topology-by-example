@@ -52,7 +52,7 @@ _UL_LI_A_FULL_RE = re.compile(
     r'|<span class="[^<>"\r\n]*+">[^<>\r\n]*+</span>)*+</a></li>)++\Z'
 )
 _UL_A_HREF = re.compile(r'<a href="([^"]++)">')
-_BRACE_ENTITY_RE = re.compile(r"&(?:#(?:0*123|0*37|[xX]0*(?:7[bB]|25))|[lL](?:brace|cub)|[pP]ercnt)")
+_BRACE_ENTITY_RE = re.compile(r"&(?:#(?:0*12[35]|0*37|[xX]0*(?:7[bBdD]|25))|[lLrR](?:brace|cub)|[pP]ercnt)")
 
 
 def _scripts_free_of_lt(text: str) -> bool:
@@ -892,6 +892,7 @@ class _PageAndResources(_Page):
                                     "\n" not in block
                                     and "{" not in block
                                     and "%" not in block
+                                    and "}" not in block
                                     and ("&" not in block or _BRACE_ENTITY_RE.search(block) is None)
                                     and _UL_LI_A_FULL_RE.match(block) is not None
                                 ):
