@@ -1,15 +1,22 @@
 ---
-name: 'Under $\mathsf{OCA}$, separable completely normal compact Hausdorff spaces are countably tight'
-kind: general
+name: Under $\mathsf{OCA}$, separable completely normal compact Hausdorff spaces are
+  countably tight
+kind: implication
+hypotheses:
+- compact
+- t2
+- separable
+- completely-normal
+conclusion: countable-tightness
 status: lean
-axioms: [oca]
+axioms:
+- oca
 lean: TopologyByExample.CompactHausdorff.oca_compact_t2_separable_completelyNormal_countablyTight
-concerns:
-  properties: [compact, t2, separable, completely-normal, countable-tightness]
 references:
 - source: nyikos-soukup-velickovic-1995
   locator: Theorem 0.10 and Theorem 1.1, pp. 12–13
-  note: equivalence with non-existence of completely normal gamma-N spaces and refutation under OCA
+  note: equivalence with non-existence of completely normal gamma-N spaces and refutation
+    under OCA
 ---
 ## Statement
 

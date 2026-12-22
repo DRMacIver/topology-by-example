@@ -1,16 +1,21 @@
 ---
-name: 'Under $2^{\aleph_1} > \mathfrak{c}$, separable scattered completely normal spaces are hereditarily separable'
-kind: general
+name: Under $2^{\aleph_1} > \mathfrak{c}$, separable scattered completely normal spaces
+  are hereditarily separable
+kind: implication
+hypotheses:
+- separable
+- scattered
+- completely-normal
+conclusion: hereditarily-separable
 status: lean
-axioms: [~continuum-power-aleph-one]
+axioms:
+- ~continuum-power-aleph-one
 lean: TopologyByExample.CompactHausdorff.separable_scattered_completelyNormal_hereditarilySeparable_of_not_two_pow_aleph_one_eq_c
-concerns:
-  properties: [separable, scattered, completely-normal, hereditarily-separable]
 references:
-  - source: handbook-set-theoretic-topology
-    locator: Chapter 7 (Roitman), §2
-  - source: juhasz-1980-cardinal
-    locator: §2.12
+- source: handbook-set-theoretic-topology
+  locator: Chapter 7 (Roitman), §2
+- source: juhasz-1980-cardinal
+  locator: §2.12
 ---
 ## Statement
 

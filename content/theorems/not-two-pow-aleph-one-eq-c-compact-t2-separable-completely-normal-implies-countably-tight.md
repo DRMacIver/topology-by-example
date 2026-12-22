@@ -1,16 +1,22 @@
 ---
-name: 'Under $2^{\aleph_1} > \mathfrak{c}$, separable completely normal compact Hausdorff spaces are countably tight'
-kind: general
+name: Under $2^{\aleph_1} > \mathfrak{c}$, separable completely normal compact Hausdorff
+  spaces are countably tight
+kind: implication
+hypotheses:
+- compact
+- t2
+- separable
+- completely-normal
+conclusion: countable-tightness
 status: lean
-axioms: [~continuum-power-aleph-one]
+axioms:
+- ~continuum-power-aleph-one
 lean: TopologyByExample.CompactHausdorff.compact_t2_separable_completelyNormal_countablyTight_of_not_two_pow_aleph_one_eq_continuum
-concerns:
-  properties: [compact, t2, separable, completely-normal, countable-tightness]
 references:
-  - source: handbook-set-theoretic-topology
-    locator: Chapter 7 (Roitman) and Chapter 6 (Juhász)
-  - source: juhasz-1980-cardinal
-    locator: §2.12 and §3.12
+- source: handbook-set-theoretic-topology
+  locator: Chapter 7 (Roitman) and Chapter 6 (Juhász)
+- source: juhasz-1980-cardinal
+  locator: §2.12 and §3.12
 ---
 ## Statement
 

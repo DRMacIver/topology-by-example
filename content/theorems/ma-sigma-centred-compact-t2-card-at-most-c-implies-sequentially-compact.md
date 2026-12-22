@@ -1,16 +1,21 @@
 ---
-name: 'Under $\mathsf{MA}(\sigma\text{-centred})$, compact Hausdorff spaces of cardinality at most continuum are sequentially compact'
-kind: general
+name: Under $\mathsf{MA}(\sigma\text{-centred})$, compact Hausdorff spaces of cardinality
+  at most continuum are sequentially compact
+kind: implication
+hypotheses:
+- compact
+- t2
+- cardinality-at-most-c
+conclusion: sequentially-compact
 status: lean
-axioms: [martins-axiom-sigma-centred]
+axioms:
+- martins-axiom-sigma-centred
 lean: TopologyByExample.CompactHausdorff.maSigmaCentred_compact_t2_cardAtMostContinuum_seqCompact
-concerns:
-  properties: [compact, t2, cardinality-at-most-c, sequentially-compact]
 references:
-  - source: handbook-set-theoretic-topology
-    locator: Chapter 3 (van Douwen), §3 and §6
-  - source: kunen-1980-independence-proofs
-    locator: Chapter II, §2
+- source: handbook-set-theoretic-topology
+  locator: Chapter 3 (van Douwen), §3 and §6
+- source: kunen-1980-independence-proofs
+  locator: Chapter II, §2
 ---
 ## Statement
 
