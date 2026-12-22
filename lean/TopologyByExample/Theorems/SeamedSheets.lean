@@ -24,11 +24,11 @@ neighbourhood of a point over `a ∈ A` contains everything over a neighbourhood
 neighbourhood of the point with label `l` over `x ∉ A` contains the points with label `l` over the
 points *outside `A`* of a neighbourhood of `x`.
 
-If `A` is closed this is the space obtained from `Λ` copies of `X` by gluing them along `A`. The
-interesting case is that of a point `p` in the closure of `A` but not in `A`: then the points over
-`p` cannot be separated from the closed set of points over `A`, and if there are two labels, two
-points over `p` do not have disjoint closed neighbourhoods. Compactness-like properties defined by
-sequences survive when `A` itself has them.
+If `A` is closed and `Λ` is finite, this is the space obtained from `Λ` copies of `X` by gluing
+them along `A`. The interesting case is that of a point `p` in the closure of `A` but not in `A`:
+then the points over `p` cannot be separated from the closed set of points over `A`, and if there
+are two labels, two points over `p` do not have disjoint closed neighbourhoods. Compactness-like
+properties defined by sequences survive when `A` itself has them.
 
 ## Main definitions
 

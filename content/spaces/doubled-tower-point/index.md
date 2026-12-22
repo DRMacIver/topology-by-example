@@ -13,7 +13,7 @@ forms:
 
 Let $X$ be the [Franklin–Rajagopalan space](../franklin-rajagopalan-space/index.md), whose points are the natural numbers and the indices $\alpha<\tau$. Let $X^*=X\cup\{\infty\}$ be its [one-point compactification](../compact-franklin-rajagopalan/index.md), and let $A$ be the set of indices.
 
-The space consists of two [sheets over $X^*$ glued along $A$](../../glossary/sheets-glued-along-a-set.md), with the labels $0$ and $1$. Its points are the indices and the pairs $(n,l)$ and $(\infty,l)$ with $n\in\mathbb N$ and $l\in\{0,1\}$. Let $\pi$ be the map to $X^*$ with $\pi(\alpha)=\alpha$ for the indices $\alpha$ and $\pi(x,l)=x$. The points $(n,l)$ are open. The sets $\pi^{-1}(V)$, with $V$ open in $X^*$ and $\alpha\in V$, are a neighbourhood base at $\alpha$. The sets $(V\setminus A)\times\{l\}$, with $V$ an open neighbourhood of $\infty$ in $X^*$, are a neighbourhood base at $(\infty,l)$.
+The space consists of two [sheets over $X^*$ glued along $A$](../../glossary/sheets-glued-along-a-set.md), with the labels $0$ and $1$. Its points are the indices and the pairs $(n,l)$ and $(\infty,l)$ with $n\in\mathbb N$ and $l\in\{0,1\}$. Let $\pi$ be the map to $X^*$ with $\pi(\alpha)=\alpha$ for the indices $\alpha$ and $\pi(x,l)=x$. The points $(n,l)$ are isolated. The sets $\pi^{-1}(V)$, with $V$ open in $X^*$ and $\alpha\in V$, are a neighbourhood base at $\alpha$. The sets $(V\setminus A)\times\{l\}$, with $V$ an open neighbourhood of $\infty$ in $X^*$, are a neighbourhood base at $(\infty,l)$.
 
 ## Description
 

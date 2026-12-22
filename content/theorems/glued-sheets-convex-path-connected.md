@@ -14,4 +14,4 @@ Let $S$ be the space of sheets and let $a\in A$. We show that every point $r\in 
 
 The map $\gamma$ is continuous. If $\gamma(t)$ lies on the seam, then the sets $\pi^{-1}(V)$ form a neighbourhood base at $\gamma(t)$, and $\pi\circ\gamma=g$ is continuous. Otherwise $\gamma(s)$ has the label $l$ for all $s$ near $t$, and the continuity of $g$ again suffices. $\blacksquare$
 
-The seam must be nonempty: if $A=\emptyset$, then the sheets are disjoint nonempty open sets, and with two labels the space is not connected.
+The seam must be nonempty: if $A=\emptyset$ and $K\neq\emptyset$, then the sheets are disjoint nonempty open sets, and with two labels the space is not connected.
