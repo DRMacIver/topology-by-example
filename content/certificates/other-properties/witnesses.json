@@ -14900,6 +14900,26 @@
     {
       "pattern": "00001100010000001000000001",
       "recipe": "indiscrete-double(wedge(arcless-hereditarily-decomposable-continuum, aronszajn-window-cone))"
+    },
+    {
+      "pattern": "11111111011100001001000000",
+      "recipe": "wedge(uniform-cone(bernstein-connected-set), sequence-porcupine)"
+    },
+    {
+      "pattern": "00000010011100001011001001",
+      "recipe": "product(product(gao-space, indiscrete-naturals), closed-extension(closed-ray-omega-one))"
+    },
+    {
+      "pattern": "00001111011100001001000000",
+      "recipe": "indiscrete-double(wedge(uniform-cone(bernstein-connected-set), sequence-porcupine))"
+    },
+    {
+      "recipe": "wedge(open-extension-large-rigid-tree, punctured-arcless-decomposable-continuum)",
+      "pattern": "10000011010000000001001001"
+    },
+    {
+      "recipe": "wedge(ordered-sum-1zr, half-open-lexicographic-hilbert-cube)",
+      "pattern": "10000011010100001001001001"
     }
   ]
 }

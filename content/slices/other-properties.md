@@ -803,6 +803,28 @@ sparse:
     axioms: [diamond]
   - recipe: wedge(uniform-cone(sum(diamond-scattered-interval-quotient, suslin-cantor-cone)), wedge(rationals-open-extension, fedorchuk-stalk-dup-full))
     axioms: [diamond]
+  - recipe: product(pseudo-arc, indiscrete-double(uniform-cone(franklin-rajagopalan-power)))
+    axioms: [tower-number-aleph-one]
+  - recipe: wedge(mixed-ray, uniform-cone(sum(todorcevic-strong-s-space, appert-space)))
+    axioms: [bounding-number-aleph-one]
+  - recipe: wedge(indiscrete-pair-open-extension, uniform-cone(sum(todorcevic-strong-s-space, appert-space)))
+    axioms: [bounding-number-aleph-one]
+  - recipe: wedge(uniform-cone(mrowka-qset), cone-mrowka-qset)
+    axioms: [martins-axiom-sigma-centred, ~ch]
+  - recipe: wedge(uniform-cone(mrowka-qset), one-point-open-extension)
+    axioms: [martins-axiom-sigma-centred, ~ch]
+  - recipe: wedge(uniform-cone(mrowka-qset), indiscrete-pair-open-extension)
+    axioms: [martins-axiom-sigma-centred, ~ch]
+  - recipe: indiscrete-double(wedge(uniform-cone(mrowka-qset), cone-mrowka-qset))
+    axioms: [martins-axiom-sigma-centred, ~ch]
+  - recipe: wedge(indiscrete-loop-blowup(arcless-hereditarily-decomposable-continuum), wedge(cone-mrowka-qset, real-line))
+    axioms: [martins-axiom-sigma-centred, ~ch]
+  - recipe: wedge(wedge(indiscrete-pair-open-extension, topologists-sine-curve-chain), wedge(cone-mrowka-qset, real-line))
+    axioms: [martins-axiom-sigma-centred, ~ch]
+  - recipe: wedge(uniform-cone(todorcevic-strong-s-space), wedge(luzin-comb-compact, real-line))
+    axioms: [ch]
+  - recipe: wedge(uniform-cone(franklin-rajagopalan-power), wedge(arcless-hereditarily-decomposable-continuum, luzin-comb-compact))
+    axioms: [ch]
 ---
 This work-in-progress collection considers twenty-six properties together, organised into four groups:
 

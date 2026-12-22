@@ -8,7 +8,6 @@ properties: [t0, countable-homeomorphism-group, torsion-homeomorphism-group, com
 combinations:
   - [strongly-2-homogeneous, ~homeomorphism-fixed-point-property, ~strongly-locally-homogeneous, countable-dense-homogeneous, connected]
   - [homogeneous, ~bihomogeneous, t2, compact]
-  - [compact-open-homeo-group, ~strongly-2-homogeneous, ~uniquely-homogeneous, open-orbits, ~compact, connected, metrizable]
   - [~torsion-homeomorphism-group, compact-open-homeo-group, strongly-2-homogeneous, ~t2, ~compact]
   - [countable-homeomorphism-group, ~torsion-homeomorphism-group, strongly-2-homogeneous, ~compact]
   - [strongly-2-homogeneous, ~admits-topological-group-structure, ~connected, metrizable]
@@ -43,16 +42,6 @@ compact?
 Kuperberg’s homogeneous continuum supplies a mathematical answer. The task is to verify the
 construction, in particular the obstruction to interchanging a specified pair. Merely
 showing that the stabiliser of one point has several orbits would not suffice.
-
-### Transitivity with stabilisers but without double transitivity in a noncompact metric space
-
-Is there a $T_0$ space that has a homeomorphism group that is topological in the
-compact-open topology, is not strongly $2$-homogeneous, is not uniquely homogeneous, has all
-homeomorphism orbits open, is noncompact, is connected, and is metrizable?
-
-An incidence structure preserved by every homeomorphism could distinguish pairs. Taking
-lines as closed sets in an affine plane usually gives a non-Hausdorff topology. Supported
-motions would give double transitivity if every puncture were connected.
 
 ### Infinite order and a topological homeomorphism group in a noncompact doubly transitive space
 

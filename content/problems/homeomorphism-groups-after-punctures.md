@@ -4,7 +4,7 @@ origin: here
 status: open
 literature_search: 'We checked the known examples and the catalogue of homeomorphism groups, without a systematic search of the literature.'
 studies: [homeomorphism-groups]
-properties: [t0, finite-homeomorphism-group, countable-homeomorphism-group, torsion-homeomorphism-group, compact-open-homeo-group, homogeneous, strongly-2-homogeneous, homeomorphism-fixed-point-property, strongly-locally-homogeneous, countable-dense-homogeneous, admits-topological-group-structure, t1, t2, compact, connected]
+properties: [t0, finite-homeomorphism-group, countable-homeomorphism-group, torsion-homeomorphism-group, compact-open-homeo-group, homogeneous, bihomogeneous, strongly-2-homogeneous, uniquely-homogeneous, open-orbits, homeomorphism-fixed-point-property, strongly-locally-homogeneous, countable-dense-homogeneous, admits-topological-group-structure, t1, t2, compact, connected, metrizable]
 combinations:
   - [~finite-homeomorphism-group, torsion-homeomorphism-group, compact-open-homeo-group, strongly-locally-homogeneous]
   - [~countable-homeomorphism-group, ~torsion-homeomorphism-group, strongly-2-homogeneous, ~strongly-locally-homogeneous, ~countable-dense-homogeneous]
@@ -18,6 +18,13 @@ combinations:
   - [~torsion-homeomorphism-group, strongly-2-homogeneous, homeomorphism-fixed-point-property, ~strongly-locally-homogeneous]
   - [torsion-homeomorphism-group, ~strongly-2-homogeneous, countable-dense-homogeneous, admits-topological-group-structure]
   - [homogeneous, homeomorphism-fixed-point-property, ~countable-dense-homogeneous, ~t1]
+  - [homogeneous, homeomorphism-fixed-point-property, ~t2, compact]
+  - [~compact-open-homeo-group, homogeneous, homeomorphism-fixed-point-property, t2, connected]
+  - [strongly-2-homogeneous, homeomorphism-fixed-point-property, compact, ~metrizable]
+  - [compact-open-homeo-group, bihomogeneous, ~strongly-locally-homogeneous, countable-dense-homogeneous, connected, metrizable]
+  - [bihomogeneous, ~strongly-2-homogeneous, homeomorphism-fixed-point-property, strongly-locally-homogeneous]
+  - [homogeneous, homeomorphism-fixed-point-property, ~countable-dense-homogeneous, compact, ~metrizable]
+  - [~bihomogeneous, ~uniquely-homogeneous, open-orbits, connected, metrizable]
 notes: [notes/homeomorphism-groups-study/obstructions.md]
 ---
 ## Statement
@@ -63,6 +70,15 @@ Can any one of the following occur?
   homogeneity and has a homeomorphism of infinite order.
 * The space is strongly $2$-homogeneous but not strongly locally
   homogeneous and has a homeomorphism of infinite order.
+* The space is homogeneous and compact but not Hausdorff.
+* The space is homogeneous, connected and Hausdorff, and its homeomorphism
+  group is not a topological group in the compact-open topology.
+* The space is strongly $2$-homogeneous and compact but not
+  [metrizable](../properties/metrizable.md).
+* The space is homogeneous and compact, and is neither metrizable nor
+  countable dense homogeneous.
+* The space is [bihomogeneous](../properties/bihomogeneous.md) and strongly
+  locally homogeneous but not strongly $2$-homogeneous.
 
 ### Moving pairs
 
@@ -72,6 +88,12 @@ and countable dense homogeneity?
 
 Can a Hausdorff strongly $2$-homogeneous space have a countably infinite
 homeomorphism group?
+
+Consider a connected metrizable space. Can it be bihomogeneous and countable
+dense homogeneous but not strongly locally homogeneous, when its homeomorphism
+group is a topological group in the compact-open topology? Can all its
+[orbits be open](../properties/open-orbits.md) when it is neither bihomogeneous
+nor [uniquely homogeneous](../properties/uniquely-homogeneous.md)?
 
 ### Transitivity without separation
 

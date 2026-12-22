@@ -76,6 +76,28 @@ For the other deletions the existing complete examples suffice. The list
 now has 59 numbered questions and 14 unnumbered refinements covering the
 same 882 profiles.
 
+## Refinement after products with recognisable fibres
+
+If one factor has only constant paths and the other is path connected, every
+homeomorphism of the product permutes the fibres. When the first factor is
+compact Hausdorff and the second locally compact, locally connected and
+Hausdorff, the homeomorphism group is topological in the compact-open topology.
+The products of the pseudo-arc with the long line, the open long ray and the
+integer-punctured plane are such spaces. The cube with $2^{\mathfrak c}$
+coordinates is bihomogeneous, has the fixed-point property and has a
+homeomorphism of infinite order. Its products with the pseudo-arc and with
+earlier homogeneous examples supply three more profiles, and the products of the
+free ultrafilter topology with the long line and the open long ray another two.
+With the other laws added at the same time, 2,960 candidates remain, with 2,098
+complete examples and 862 profiles without one.
+
+These examples have the combinations of TBE-OP-11509, TBE-OP-11523, TBE-OP-11537
+and TBE-OP-11539, which had already been answered. Without those four questions
+twenty profiles were not covered. The seven questions TBE-OP-11739 to TBE-OP-11745
+cover them. For five of the seven the
+catalogue names an example that is expected to give a positive answer. None of
+these five answers has been formalised. The list now has 73 questions.
+
 ## What was tried
 
 We tested the recorded constructions and their partial property lists,
@@ -134,7 +156,7 @@ needed. Two of these use the same solution of TBE-OP-11560, once for
 each fixed-point requirement. These recipes have no bearing on the
 count of complete profiles.
 The test in [test_sparse_study_data.py](../../tests/test_sparse_study_data.py)
-checks all 375 deletions, the match with the problem pages, the catalogue
+checks all 369 deletions, the match with the problem pages, the catalogue
 statements for numbered questions, and equality of the union with the complement of the witnesses
 inside the projection. The ordinary study replay checks the projection
 and complete recipes. No exception allowing unassigned profiles is needed.
@@ -155,9 +177,10 @@ For reproduction, sort each set of distinct binary strings
 lexicographically and append a line feed to each word before hashing.
 The SHA-256 digests are
 
-* candidates `35ce00a4554e2a2f406f00d18ca85fcdabd061fb319bd1926dc2876ce0d665e7`
-* complete witnesses `dba46124b421295f82efddb15f6fe8617ffd7817147d3563ded85bbdac4572b6`
+* candidates `d86155b5789c58d1f82e104ff82628a36de11e7afbdebe37de362c806ca0ba6e`
+* complete witnesses `3983454d5deeddb960ffa364677f717078bc27833138b70093c99bba72663821`
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 The update for version 0.23.0 was written by Codex under the direction of Deklan Webster.
 The refinement after TBE-OP-11560 was written by Codex under the direction of Deklan Webster.
+The refinement after products with recognisable fibres was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
