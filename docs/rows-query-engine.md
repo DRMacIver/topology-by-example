@@ -42,6 +42,15 @@ Both directions are SAT queries over Lean-verified transfer theorems, so a new p
 theorem. Usually there is one such *q*. An empty `pending_on` means that the transfer theorems leave no possible
 quotient, so *r* cannot occur at all. T₀ rows are never pending, so there are no circular resolutions.
 
+A theorem on the Kolmogorov quotient also serves the ten blow-ups (products with an indiscrete space, and the
+blow-ups of one point): a blow-up of *X* has the same quotient as *X*. `OperatorEngine` derives these transfers
+itself, so a property that the quotient determines needs one theorem, not eleven.
+
+The same transfers remove T₀ hypotheses: if no T₀ space has some properties that the quotient preserves, no space
+has them. `tools/mine_quotient_exclusions.py` suggests such combinations (`--write` updates
+`src/topology_by_example/quotient_exclusions.txt`), and the profile theory uses each line only after deriving it
+again from the current theorems. Rerun the tool after adding quotient transfers or implications for T₀ spaces.
+
 A row with a conditional resolution keeps that status. Ad-hoc projections (`project`) do not look for pending rows
 and report them as `unresolved`.
 

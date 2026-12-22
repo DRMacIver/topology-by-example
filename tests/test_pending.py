@@ -10,6 +10,7 @@ from topology_by_example.pending import BLOW_UPS, EXCLUDED, PENDING, QUOTIENT, T
 from topology_by_example.profile_dag import (
     OperatorEngine, _contract_pending, build_profile_dag, decode_profile, extract_theory_cnf,
 )
+from topology_by_example.profile_clauses import quotient_inputs
 from topology_by_example.scoring import BoundsSnapshot, ScopeBounds, score_award_interval
 
 STUDY = "other-properties"
@@ -194,3 +195,29 @@ def test_sampled_bounds_never_overstate_the_exact_count(real_content, study):
     # Without the list, any witnessed row might be pending.
     unknown = _subtract_pending(plain, theory, engine, tuple(s.properties), ())
     assert unknown.pending_rows == got.pending_rows - 300
+
+
+def test_blow_ups_inherit_the_quotient_transfers(real_content):
+    """A blow-up of X and X have the same quotient, which is X itself when X is T0."""
+    theory = extract_theory_cnf(real_content)
+    n, var = theory.nvars, theory.var
+    with OperatorEngine(real_content, theory, only=set(BLOW_UPS)) as engine:
+        for op in BLOW_UPS:
+            solver = engine._solver(op)
+            for p in ("menger", "alpha-1", "locally-contractible"):
+                assert not solver.solve(assumptions=[var[p], -(var[p] + n)])
+                assert not solver.solve(assumptions=[-var[p], var[p] + n])
+            # Neither value of T0 is forced on X.
+            assert solver.solve(assumptions=[-var["t0"]]) and solver.solve(assumptions=[var["t0"]])
+
+
+def test_every_suggested_exclusion_is_verified(real_content):
+    """Each line of the mined list is refuted by the current transfer theorems."""
+    theory = extract_theory_cnf(real_content)
+    lines = quotient_inputs().splitlines()
+    assert len(set(lines)) == len(lines) > 1_000
+    with OperatorEngine(real_content, theory, only={QUOTIENT}) as engine:
+        solver = engine._solver(QUOTIENT)
+        bad = [line for line in lines if solver.solve(
+            assumptions=[-theory.var[x[1:]] if x[0] == "~" else theory.var[x] for x in line.split()[1:]])]
+    assert not bad
