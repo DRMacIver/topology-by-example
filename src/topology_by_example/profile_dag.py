@@ -223,6 +223,16 @@ class TheoryCNF:
     _native_zfc_counter: Any = field(default=None, init=False, repr=False, compare=False)
     _native_zfc_sat: Any = field(default=None, init=False, repr=False, compare=False)
 
+    def __getstate__(self):
+        return {
+            "all_props": self.all_props,
+            "var": self.var,
+            "zfc_clauses": self.zfc_clauses,
+            "conditional_clauses": self.conditional_clauses,
+            "_native_zfc_counter": None,
+            "_native_zfc_sat": None,
+        }
+
     def _get_native_zfc_counter(self):
         if _NATIVE_MODEL_COUNTER is None:
             return None
