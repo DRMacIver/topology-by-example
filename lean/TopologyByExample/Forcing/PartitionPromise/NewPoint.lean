@@ -163,7 +163,7 @@ theorem rows_point {V : Set ZFSet.{u}} [TransitiveModel V] {y : ZFSet.{u}} (hy :
   · exact (ZFSet.mem_singleton.mp h).trans (ZFSet.mem_singleton.mp h').symm
 
 /-- A single branch is nowhere dense in every perfect tree. -/
-theorem thin_point {V : Set ZFSet.{u}} [TransitiveModel V] {y T : ZFSet.{u}}
+theorem thin_point {V : Set ZFSet.{u}} {y T : ZFSet.{u}}
     (hp : IsPoint y) (hT : IsSacksTree V T) :
     Thin V {ZFSet.sep (· ⊆ y) rndBinSeqs.{u}} T := by
   refine ⟨hT, fun a h t ht ↦ ?_⟩

@@ -35,14 +35,14 @@ def RowBranch (R i x : ZFSet.{u}) : Prop :=
 
 /-- Every row is closed under initial segments, and every point lies in only countably many of
 the coded sets. -/
-def PointCountable (V : Set ZFSet.{u}) [TransitiveModel V] (I R : ZFSet.{u}) : Prop :=
+def PointCountable (V : Set ZFSet.{u}) (I R : ZFSet.{u}) : Prop :=
   (∀ i ∈ I, ∀ t ∈ rndBinSeqs.{u}, ∀ s ∈ rndBinSeqs.{u}, s ⊆ t → ZFSet.pair i t ∈ R →
     ZFSet.pair i s ∈ R) ∧
   ∀ x ∈ V, IsPoint x → ∃ e ∈ V, ZFSet.IsFunc ZFSet.omega I e ∧
     ∀ i ∈ I, RowBranch R i x → ∃ n ∈ ZFSet.omega.{u}, ZFSet.pair n i ∈ e
 
 /-- A perfect tree in which every coded set is nowhere dense. -/
-def IsThin (V : Set ZFSet.{u}) [TransitiveModel V] (I R T : ZFSet.{u}) : Prop :=
+def IsThin (V : Set ZFSet.{u}) (I R T : ZFSet.{u}) : Prop :=
   IsSacksTree V T ∧ ∀ i ∈ I, ∀ t ∈ T, ∃ s ∈ T, t ⊆ s ∧ ZFSet.pair i s ∉ R
 
 /-- A pool `E` of thin trees closed under cones, with countably many dense requirements. -/

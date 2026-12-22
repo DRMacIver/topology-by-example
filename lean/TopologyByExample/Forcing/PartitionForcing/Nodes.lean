@@ -158,7 +158,7 @@ theorem split_of_incomparable (hT : ∀ v ∈ T, ∀ w ∈ rndBinSeqs.{u}, w ⊆
   · exact key _ _ h1 h0 empty_ne_zfNat_one.symm hu1 hu0 h h'
 
 /-- Every node of a perfect tree has arbitrarily long extensions in the tree. -/
-theorem exists_long {V : Set ZFSet.{u}} [TransitiveModel V] (hT : IsSacksTree V T) (ht : t ∈ T)
+theorem exists_long {V : Set ZFSet.{u}} (hT : IsSacksTree V T) (ht : t ∈ T)
     (n : ℕ) : ∃ v ∈ T, t ⊆ v ∧ zfNat n ⊆ dom v := by
   induction n with
   | zero => exact ⟨t, ht, fun _ h ↦ h, fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩

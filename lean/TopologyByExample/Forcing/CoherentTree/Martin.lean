@@ -36,7 +36,7 @@ namespace TopologyByExample.Forcing.CoherentTree
 open TransitiveModel
 
 /-- `R` is a preorder on `W` with the largest element `∅` and has no uncountable antichain. -/
-private def GoodRel (N : Set ZFSet.{u}) [TransitiveModel N] (W R : ZFSet.{u}) : Prop :=
+private def GoodRel (N : Set ZFSet.{u}) (W R : ZFSet.{u}) : Prop :=
   (∀ ξ ∈ W, ZFSet.pair ξ ξ ∈ R) ∧ (∀ ξ ∈ W, ZFSet.pair ξ ∅ ∈ R) ∧
     (∀ ξ η ζ, ZFSet.pair ξ η ∈ R → ZFSet.pair η ζ ∈ R → ZFSet.pair ξ ζ ∈ R) ∧ RelThin N W R
 

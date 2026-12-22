@@ -182,6 +182,7 @@ theorem compat_of_thin (h : ZFSet.pair S F' ∈ (promisePoset V).P)
     le_of_subset h hr hu (fun _ h ↦ h) fun _ h ↦ ZFSet.mem_union.mpr (.inl h),
     le_of_subset h' hr hu hS fun _ h ↦ ZFSet.mem_union.mpr (.inr h)⟩
 
+omit [TransitiveModel V] in
 /-- A perfect tree inside a cone contains the node of the cone. -/
 theorem node_mem_of_subtree (hS : IsSacksTree V S) (ht : t ∈ rndBinSeqs.{u})
     (h : ∀ v ∈ S, v ⊆ t ∨ t ⊆ v) : t ∈ S ∧ ∀ v ∈ S, ∃ w ∈ S, v ⊆ w ∧ t ⊆ w := by

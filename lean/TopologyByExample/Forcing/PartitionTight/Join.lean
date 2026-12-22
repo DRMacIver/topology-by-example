@@ -257,7 +257,9 @@ theorem join (h : ArithModel V θ N) (hF : Fast C Ω ℓ (reals N)) (hs : ℓ.St
     (hΩ : ∃ b, b ∈ Ω) (hle : Preord R le) (hRN : R ∈ N) (hlN : le ∈ N) (hTN : T ∈ N)
     (hSN : S ∈ N) (hDN : D ∈ N) (hRP : R ⊆ P) (hp : p ∈ R) (hpN : p ∈ N)
     (hT : PosTable C Ω R le T p w₀) (hm : Meets C ℓ (treeAt R le T p) w₀)
-    (hS : PosTable C Ω R le S p []) (hS0 : ∀ r ∈ R, ZFSet.pair r p ∈ le → ZFSet.pair r (nd []) ∈ S)
+    (hS : PosTable C Ω R le S p [])
+    (hS0 : ∀ r ∈ R, ZFSet.pair r p ∈ le →
+      ∃ r' ∈ R, ZFSet.pair r' r ∈ le ∧ ZFSet.pair r' (nd []) ∈ S)
     (hD : ∀ r ∈ R, ZFSet.pair r p ∈ le → ∃ r' ∈ R, r' ∈ D ∧ ZFSet.pair r' r ∈ le) (l : ℕ) :
     ∃ r ∈ N, r ∈ R ∧ r ∈ D ∧ ZFSet.pair r p ∈ le ∧ ∃ w s : Node, w₀ <+: w ∧ l ≤ w.length ∧
       On C ℓ w₀.length w ∧ s.length = w.length ∧ ZFSet.pair r (nd w) ∈ T ∧
@@ -287,7 +289,10 @@ theorem join (h : ArithModel V θ N) (hF : Fast C Ω ℓ (reals N)) (hs : ℓ.St
   have hex (w : Node) (hw : w ∈ treeAt R le T p) : ∃ r s,
       ZFSet.pair (nd w) (ZFSet.pair r (nd s)) ∈ f := by
     obtain ⟨r, hr, hrp, hrT⟩ := hw
-    obtain ⟨r₁, hr₁, h1, s, hsl, h2⟩ := hS.exists_length hle hp hΩ hr hrp (hS0 r hr hrp) w.length
+    obtain ⟨r₀, hr₀, h0, h0S⟩ := hS0 r hr hrp
+    obtain ⟨r₁, hr₁, h1, s, hsl, h2⟩ := hS.exists_length hle hp hΩ hr₀
+      (hle.trans _ hr₀ _ hr _ hp h0 hrp) h0S w.length
+    replace h1 := hle.trans _ hr₁ _ hr₀ _ hr h1 h0
     have hr₁p := hle.trans _ hr₁ _ hr _ hp h1 hrp
     obtain ⟨r₂, hr₂, hD₂, h3⟩ := hD r₁ hr₁ hr₁p
     have hz : ZFSet.pair r₂ (nd s) ∈ ZFSet.prod R ZFSet.omega :=

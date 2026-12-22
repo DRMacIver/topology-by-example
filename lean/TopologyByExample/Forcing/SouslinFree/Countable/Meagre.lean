@@ -38,7 +38,7 @@ namespace TopologyByExample.Forcing
 open TransitiveModel
 
 /-- No countable family in V of closed nowhere dense sets covers the set X of reals. -/
-@[expose] def NotMeagreIn (V : Set ZFSet.{u}) [TransitiveModel V] (X : ZFSet.{u}) : Prop :=
+@[expose] def NotMeagreIn (V : Set ZFSet.{u}) (X : ZFSet.{u}) : Prop :=
   ∀ ℱ ∈ V, IsCountableIn V ℱ → (∀ T ∈ ℱ, IsNowhereDenseTree T) →
     ∃ x ∈ X, ∀ T ∈ ℱ, ¬ InTreeBody x T
 

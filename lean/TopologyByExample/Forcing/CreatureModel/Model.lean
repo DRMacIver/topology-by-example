@@ -44,7 +44,7 @@ open ProperPreservation CreatureQSet
 variable {M : CTM.{u}} (F : SplittingPoset M) {b k : ZFSet.{u}}
 
 /-- The slalom property gives localization for all classes. -/
-theorem localizesIn_of_slalom {M V W : Set ZFSet.{u}} [TransitiveModel M] [TransitiveModel V]
+theorem localizesIn_of_slalom {M V W : Set ZFSet.{u}} [TransitiveModel M]
     (hMV : M ⊆ V) (h : Slalom V W) (𝒲 : WidthClass M) (𝓑 : (ℕ → ℕ) → Prop) :
     LocalizesIn 𝒲 𝓑 V W := by
   intro c γ hc hg h1 _ X hX _ _ _ _ f hf hfun _

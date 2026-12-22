@@ -49,17 +49,17 @@ variable {M : CTM.{u}} {P : ForcingPoset M.carrier} (m : MeasureRep.{u, v} M.car
   {p₀ E : ZFSet.{u}}
 
 /-- The finite sequence `s` has a term with first coordinate `a`. -/
-private def HasPoint (M : Set ZFSet.{u}) [TransitiveModel M] (a s : ZFSet.{u}) : Prop :=
+private def HasPoint (a s : ZFSet.{u}) : Prop :=
   ∃ x ∈ ran s, ∃ t ∈ ZFSet.prod ZFSet.omega ZFSet.omega, x = ZFSet.pair a t
 
-private theorem definable_hasPoint : Definable2 M.carrier (HasPoint M.carrier) := by
+private theorem definable_hasPoint : Definable2 M.carrier HasPoint := by
   have hww : ZFSet.prod ZFSet.omega ZFSet.omega ∈ M.carrier := prod_mem omega_mem omega_mem
   exact definable_bexRan (Q := fun x ρ ↦ ∃ t ∈ ZFSet.prod ZFSet.omega ZFSet.omega,
     x = ZFSet.pair (ρ 0) t) (.var 1) (Term.bex (Q := fun t ρ ↦ ρ 0 = ZFSet.pair (ρ 1) t)
       (.const hww) (Term.eq (.var 1) (.pair (.var 2) (.var 0))))
 
 private theorem hasPoint_iff {a s : ZFSet.{u}} (hs : s ∈ finSeqs (pointPairs M.carrier)) :
-    HasPoint M.carrier a s ↔ a ∈ pts s := by
+    HasPoint a s ↔ a ∈ pts s := by
   rw [mem_pts hs]
   constructor
   · rintro ⟨_, hx, t, -, rfl⟩
@@ -148,7 +148,7 @@ private theorem exists_unbounded (h₀ : IsForcedTransitive M P p₀ E) (hP : Ha
     (mem_thresholdPoset m h₁ heA).trans (and_iff_left fun x hx ↦ (her x hx).elim)
   have hpd := definable_hasPoint (M := M)
   obtain ⟨s₁, hs₁, hbelow⟩ := (thresholdPoset_hasCCC m h₁ heA hP).exists_below_cofinal
-    (Z := ZFSet.pairSep (HasPoint M.carrier) W Q₀.P) (pairSep_mem hpd hW Q₀.P_mem) fun γ hγ ↦ by
+    (Z := ZFSet.pairSep HasPoint W Q₀.P) (pairSep_mem hpd hW Q₀.P_mem) fun γ hγ ↦ by
       have hγ' := isLimitOrdinal_aleph1In.2.2 γ hγ
       obtain ⟨s, hs, hγs⟩ := adm_single m h₁ hγ'
       exact ⟨_, hγ', s, hQ₀.mpr hs, ZFSet.mem_insert _ _, pair_mem_pairSep.mpr
@@ -158,10 +158,10 @@ private theorem exists_unbounded (h₀ : IsForcedTransitive M P p₀ E) (hP : Ha
   have hQm {s : ZFSet.{u}} : s ∈ Q.P ↔ Adm m p₀ E s ∧ ran s₁ ⊆ ran s :=
     mem_thresholdPoset m h₁ hs₁A
   -- the dense sets
-  have hDd1 : Definable2 M.carrier (fun γ s ↦ ∃ a ∈ W, HasPoint M.carrier a s ∧ γ ∈ a) :=
-    Term.bex (Q := fun a ρ ↦ HasPoint M.carrier a (ρ 1) ∧ ρ 0 ∈ a) (.const hW)
+  have hDd1 : Definable2 M.carrier (fun γ s ↦ ∃ a ∈ W, HasPoint a s ∧ γ ∈ a) :=
+    Term.bex (Q := fun a ρ ↦ HasPoint a (ρ 1) ∧ ρ 0 ∈ a) (.const hW)
       (definable_and (hpd.app_term (.var 0) (.var 2)) (Term.in_ (.var 1) (.var 0)))
-  let D (γ : ZFSet.{u}) := ZFSet.sep (fun s ↦ ∃ a ∈ W, HasPoint M.carrier a s ∧ γ ∈ a) Q.P
+  let D (γ : ZFSet.{u}) := ZFSet.sep (fun s ↦ ∃ a ∈ W, HasPoint a s ∧ γ ∈ a) Q.P
   have hD (γ : ZFSet.{u}) (hγ : γ ∈ W) : D γ ∈ M.carrier :=
     sep_mem' Q.P_mem (hDd1.app_term (.const (trans hW hγ)) (.var 0))
   have hDd (γ : ZFSet.{u}) (hγ : γ ∈ W) : Q.IsDense (D γ) := by
@@ -177,8 +177,8 @@ private theorem exists_unbounded (h₀ : IsForcedTransitive M P p₀ E) (hP : Ha
       (thresholdPoset_le m h₁ hs₁A).mpr ⟨hsQ, hr, hsr⟩⟩
   have hpw := powersetIn_mem (M := M.carrier) Q.P_mem
   obtain ⟨φ, hφ, hφf, hφs⟩ := exists_selector_of_definable (M := M.carrier) hW hpw
-    (P := fun γ d ↦ ∀ s ∈ Q.P, s ∈ d ↔ ∃ a ∈ W, HasPoint M.carrier a s ∧ γ ∈ a)
-    (Term.ball (Q := fun s ρ ↦ s ∈ ρ 1 ↔ ∃ a ∈ W, HasPoint M.carrier a s ∧ ρ 0 ∈ a)
+    (P := fun γ d ↦ ∀ s ∈ Q.P, s ∈ d ↔ ∃ a ∈ W, HasPoint a s ∧ γ ∈ a)
+    (Term.ball (Q := fun s ρ ↦ s ∈ ρ 1 ↔ ∃ a ∈ W, HasPoint a s ∧ ρ 0 ∈ a)
       (.const Q.P_mem) (definable_iff (Term.in_ (.var 0) (.var 2))
         (hDd1.app_term (.var 1) (.var 0)))) fun γ hγ ↦
           ⟨D γ, (mem_powersetIn Q.P_mem).mpr ⟨hD γ hγ, ZFSet.sep_subset⟩, fun s hs ↦ by
@@ -214,16 +214,16 @@ private theorem exists_unbounded (h₀ : IsForcedTransitive M P p₀ E) (hP : Ha
       have hγ := (ZFSet.pair_mem_prod.mp (hφf.1 h)).1
       rw [← apply_eq_of_mem (isFunction_of_isFunc hφf) h, hφD γ hγ]
       exact hDd γ hγ
-  let A := ZFSet.sep (fun a ↦ ∃ s ∈ H, HasPoint M.carrier a s) W
-  have hA : A ∈ M.carrier := sep_mem' hW (Term.bex (Q := fun s ρ ↦ HasPoint M.carrier (ρ 0) s)
+  let A := ZFSet.sep (fun a ↦ ∃ s ∈ H, HasPoint a s) W
+  have hA : A ∈ M.carrier := sep_mem' hW (Term.bex (Q := fun s ρ ↦ HasPoint (ρ 0) s)
     (.const hH) (hpd.app_term (.var 1) (.var 0)))
   refine ⟨A, hA, ZFSet.sep_subset, fun γ hγ ↦ ?_, fun F hF ↦ ?_⟩
   · obtain ⟨s, hs, hsD⟩ := hmeet _ (hφr γ hγ)
     obtain ⟨-, a, ha, has, hγa⟩ := ZFSet.mem_sep.mp hsD
     exact ⟨a, ZFSet.mem_sep.mpr ⟨ha, s, hs, has⟩, hγa⟩
-  · have hmono {s r a : ZFSet.{u}} (h : ran s ⊆ ran r) (ha : HasPoint M.carrier a s) :
-        HasPoint M.carrier a r := let ⟨x, hx, h'⟩ := ha; ⟨x, h hx, h'⟩
-    have : ∃ s ∈ H, ∀ a ∈ F, HasPoint M.carrier a s := by
+  · have hmono {s r a : ZFSet.{u}} (h : ran s ⊆ ran r) (ha : HasPoint a s) :
+        HasPoint a r := let ⟨x, hx, h'⟩ := ha; ⟨x, h hx, h'⟩
+    have : ∃ s ∈ H, ∀ a ∈ F, HasPoint a s := by
       induction F using Finset.cons_induction with
       | empty => exact ⟨_, h1H, by simp⟩
       | cons a F _ ih =>
