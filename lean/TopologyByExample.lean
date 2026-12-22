@@ -495,6 +495,14 @@ public import TopologyByExample.Forcing.Miller.Tree
 public import TopologyByExample.Forcing.Miller.Uniform
 public import TopologyByExample.Forcing.Miller.Uniformity
 public import TopologyByExample.Forcing.Miller.Width
+public import TopologyByExample.Forcing.MixedIteration.Axiom
+public import TopologyByExample.Forcing.MixedIteration.Base
+public import TopologyByExample.Forcing.MixedIteration.Basic
+public import TopologyByExample.Forcing.MixedIteration.Book
+public import TopologyByExample.Forcing.MixedIteration.Model
+public import TopologyByExample.Forcing.MixedIteration.Posets
+public import TopologyByExample.Forcing.MixedIteration.Souslin
+public import TopologyByExample.Forcing.MixedIteration.Stages
 public import TopologyByExample.Forcing.PPoint.Basic
 public import TopologyByExample.Forcing.PPoint.CH
 public import TopologyByExample.Forcing.PPoint.Chain
@@ -624,6 +632,7 @@ public import TopologyByExample.Forcing.Universe.Partition
 public import TopologyByExample.Forcing.Universe.Properties
 public import TopologyByExample.Forcing.Universe.QSet
 public import TopologyByExample.Forcing.Universe.Realised
+public import TopologyByExample.Forcing.Universe.RealisedMixed
 public import TopologyByExample.Forcing.Universe.RealisedRandom
 public import TopologyByExample.Forcing.Universe.RealisedSacks
 public import TopologyByExample.Forcing.Universe.Rows

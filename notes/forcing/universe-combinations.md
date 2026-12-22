@@ -313,20 +313,22 @@ Hence $c_\beta$ lies in no $K_n$.
 
 ### The mixed iteration
 
-This gives $\mathfrak t>\aleph_1$ and Souslin's hypothesis without $\mathrm{MA}(\aleph_1)$.
-Start with GCH. In a finite-support iteration of length $\omega_2$ treat all $\sigma$-centred posets
-of size $\aleph_1$, and specialise all Aronszajn trees with the usual finite partial functions.
-Given $\aleph_1$ dense sets in a larger $\sigma$-centred poset, close under $\aleph_1$ many choices to get a
-$\sigma$-centred suborder of size $\aleph_1$ in which they remain dense. So in the end
-$\mathrm{MA}(\sigma\text{-centred})$ holds for $\aleph_1$ dense sets, $\mathfrak t>\aleph_1$,
-and there are no Souslin trees.
+This gives $\mathfrak t>\aleph_1$ and Souslin's hypothesis without $\mathrm{MA}(\aleph_1)$, and the whole argument is
+[proved in Lean](../../lean/TopologyByExample/Forcing/MixedIteration/Model.lean). Start with GCH.
 
-Both kinds of poset preserve randomness over countable models in the sense used by
-[Switzer, Corollary 3.7](https://arxiv.org/abs/2203.04186), which records this for the specialising posets as a
-result of Chodounský and Zapletal, and quotes it for $\sigma$-centred posets and finite-support iterations from
-Bartoszyński and Judah. So no random real is added over the ground. The ground model's null sets
-cover the reals, and as CH held there $\operatorname{cov}(\mathcal N)=\aleph_1$. But
-$\mathrm{MA}(\aleph_1)$ implies $\operatorname{cov}(\mathcal N)>\aleph_1$.
+Call $f\colon\omega_1\times\omega\to\omega$ *filling* if for every uncountable $S\subseteq\omega_1$ there are arbitrarily
+large $n$ such that every $v<n$ is $f(\xi,n)$ for some $\xi\in S$. The ground model has a filling function by CH.
+
+* If $\mathrm{MA}(\aleph_1)$ holds, no function is filling. Consider the finite sets $F\subseteq\omega_1$ such that for each $n>0$
+  some $v<n$ is not of the form $f(\xi,n)$ with $\xi\in F$. They form a ccc poset, and a sufficiently generic filter
+  gives an uncountable set which is a counterexample.
+* Forcing with a $\sigma$-centred poset keeps $f$ filling, and so does forcing with a Souslin tree, which adds no reals.
+* The posets of size $\aleph_1$ which keep $f$ filling can be iterated with finite supports, and the iteration keeps $f$
+  filling.
+
+In an iteration of length $\omega_2$ treat all posets of size $\aleph_1$ which keep $f$ filling. Then
+$\mathrm{MA}(\sigma\text{-centred})$ holds for $\aleph_1$ dense sets in the end, so $\mathfrak t>\aleph_1$. Every Souslin tree
+has been given an uncountable branch, so there are none left. As $f$ is still filling, $\mathrm{MA}(\aleph_1)$ fails.
 
 ## The remaining named models
 
