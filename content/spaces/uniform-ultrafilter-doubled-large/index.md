@@ -17,6 +17,6 @@ with the topology in which a set $U \subseteq X$ is open if and only if:
 - its trace on $(K \times C)_{\mathrm{base}}$ is open in the product topology on $K \times C$;
 - for every $p \in K \times C$ with $\mathrm{dup}(p) \in U$, there is an open neighbourhood $W$ of $p$ in $K \times C$ such that $\mathrm{dup}(W) \subseteq U$, $\mathrm{base}(W \setminus \{p\}) \subseteq U$, and the core trace of $U$ lies in $\mathcal{F}$.
 
-## Properties
+## Description
 
-The space is biconnected and has no countable dispersion set, yet it has cardinality exceeding $2^{\mathfrak{c}}$, fails the countable chain condition, and is not metacompact.
+The space is [biconnected](biconnected.md) and has [no countable dispersion set](has-countable-dispersion-set.md). Its [cardinality exceeds $2^{\mathfrak{c}}$](cardinality-at-most-2-to-c.md), it does [not satisfy the countable chain condition](countable-chain-condition.md), and it is [not metacompact](metacompact.md).

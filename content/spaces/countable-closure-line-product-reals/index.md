@@ -9,6 +9,6 @@ lean:
 
 Let $X = \mathbb{R}_{\mathrm{disc}} \times L$, where $\mathbb{R}_{\mathrm{disc}}$ is $\mathbb{R}$ with the discrete topology and $L$ is the countable-closure refinement of the real line.
 
-## Properties
+## Description
 
-The space is sequentially discrete and has countable tightness, but has no countable dispersion set because it decomposes into continuum-many disjoint connected copies of $L$.
+The space is [sequentially discrete](sequentially-discrete.md) and has [countable tightness](countable-tightness.md). It has [no countable dispersion set](has-countable-dispersion-set.md), because it is the union of continuum many disjoint connected copies of $L$.

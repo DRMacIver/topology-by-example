@@ -39,10 +39,11 @@ This resolves five open problems in ZFC:
 `TBE-OP-7500`, `TBE-OP-7509`, `TBE-OP-7635`, `TBE-OP-7902`, and `TBE-OP-8872`.
 
 This file was written by Antigravity (Google's Gemini 4 Neon) working under the direction of
+Evgenii Pavlov.
+
 Extracted from `TopologyByExample.OpenProblems.Solutions.AgyProfilesPLots` by Gemini
 (Google's AI model) working under the direction of David R. MacIver, who reviews
 it and is responsible for it.
-Evgenii Pavlov.
 -/
 
 @[expose] public section

@@ -11,6 +11,6 @@ Equip $Y = \omega_1 \times \{0, 1\}^{\mathbb{N}}$ with the topology in which eac
 
 Endow $\{0, 1\}^{\mathbb{N}} \times Y$ with the fibre topology in which a set $U$ is open if for every $(x, y) \in U$ there exist open neighbourhoods $A \ni x$ in $\{0, 1\}^{\mathbb{N}}$, $B \ni y$ in $Y$, and $J \ni \psi(y)$ in $L$ such that $(\{x\} \times B) \cup ((A \setminus \{x\}) \times \psi^{-1}(J)) \subseteq U$. The **long dispersion cone** is the quotient collapsing the height-$\bot$ fibre to a single apex.
 
-## Properties
+## Description
 
-The apex is a dispersion point, so the space is connected and biconnected. Every point has an open neighbourhood whose closure lies in a compact initial slab, making the space locally relatively compact, and every sequence stays within a compact initial slab, making it countably compact. Because the open initial slabs $\{r : \mathrm{height}(r) < (\alpha, 0)\}$ have no finite subcover, the space is not compact (and hence neither Lindelöf, metacompact, paracompact, $\sigma$-compact, nor $\sigma$-locally compact).
+The apex is a [dispersion point](has-dispersion-point.md). The space is [locally relatively compact](locally-relatively-compact.md) and [countably compact](countably-compact.md), but [not compact](compact.md).

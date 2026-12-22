@@ -9,7 +9,7 @@ forms:
 ---
 ## Definition
 
-Attach a copy of the free-ultrafilter topology on $\mathbb{N}$ to the entire doubled ultrafilter space $D$: on $\mathbb{N} \sqcup D$, a set $U$ is open if $U \cap D$ is open in $D$ and, whenever $U$ is nonempty, $U \cap \mathbb{N}$ belongs to the fixed free ultrafilter on $\mathbb{N}$.
+Let $D$ be the [space obtained from $\beta\mathbb{N}$ by doubling a free ultrafilter](../double-ultrafilter/index.md), and fix a free ultrafilter $\mathcal{U}$ on $\mathbb{N}$, that is, an [ultrafilter](../../glossary/filter-and-ultrafilter.md) containing every cofinite set. The underlying set is $\mathbb{N} \sqcup D$. A set $U$ is open if $U \cap D$ is open in $D$ and either $U$ is empty or $U \cap \mathbb{N}$ belongs to $\mathcal{U}$.
 
 ## Description
 

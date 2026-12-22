@@ -13,8 +13,8 @@ Every [biconnected](../properties/biconnected.md) space that is
 
 ## Proof
 
-Because $X$ is biconnected and not $T_0$, it has at most three points and
-contains two distinct topologically indistinguishable points $a$ and $b$.
+Because $X$ is biconnected and not $T_0$, it
+[has at most three points](biconnected-not-t0-three-point-bound.md) and contains two distinct topologically indistinguishable points $a$ and $b$.
 Suppose for contradiction that $U$ and $V$ are disjoint nonempty open subsets
 of $X$. Since $X$ is connected, $U \cup V \ne X$, so there exist points
 $x \in U$, $y \in V$, and $d \in X \setminus (U \cup V)$. These three points

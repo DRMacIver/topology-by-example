@@ -9,7 +9,11 @@ forms:
 ---
 ## Definition
 
-Take two distinct endpoints $p_0, p_1$ joined by countably many open arcs indexed by $\mathbb{N}$, where neighbourhoods of $p_0$ and $p_1$ contain initial (respectively final) segments of all arcs indexed by a member of a fixed free ultrafilter on $\mathbb{N}$.
+Fix a free ultrafilter $\mathcal{U}$ on $\mathbb{N}$, that is, an [ultrafilter](../../glossary/filter-and-ultrafilter.md) containing every cofinite subset of $\mathbb{N}$. Let $X$ consist of two points $p_0 \ne p_1$ and the points $(i, t)$ with $i \in \mathbb{N}$ and $0 < t < 1$. For each $i$, the *arc* at $i$ is the set of points $(i, t)$. A set $U \subseteq X$ is open if the following hold.
+
+- For each $i$, the set $\{t : (i, t) \in U\}$ is open in $(0, 1)$.
+- If $p_0 \in U$, then for every $i$ there is $\varepsilon > 0$ such that $(i, t) \in U$ whenever $0 < t < \varepsilon$, and the set of $i$ such that $(i, t) \in U$ for all $0 < t \le 1/2$ belongs to $\mathcal{U}$.
+- If $p_1 \in U$, then for every $i$ there is $\varepsilon > 0$ such that $(i, t) \in U$ whenever $1 - \varepsilon < t < 1$, and the set of $i$ such that $(i, t) \in U$ for all $1/2 \le t < 1$ belongs to $\mathcal{U}$.
 
 ## Description
 

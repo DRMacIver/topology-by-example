@@ -12,6 +12,6 @@ $$
 X = (K \times [0, \omega_1)) \cup (Z \times \{\omega_1\}) \subseteq K \times [0, \omega_1].
 $$
 
-## Properties
+## Description
 
-As a subspace of the zero-dimensional Hausdorff product $K \times [0, \omega_1]$, $X$ is zero-dimensional and Hausdorff (hence completely regular). The dense subspace $K \times [0, \omega_1)$ is a product of a compact space with $[0, \omega_1)$, so every continuous real-valued function on $X$ is bounded on $K \times [0, \omega_1)$ and therefore on $X$; thus $X$ is pseudocompact. On the other hand, $Z \times \{\omega_1\}$ is a closed subspace homeomorphic to $Z$, and since $Z$ is normal and not countably paracompact it is not countably metacompact, whence $X$ is not countably metacompact.
+The space is [zero-dimensional](zero-dimensional.md), [Hausdorff](t2.md) and [pseudocompact](pseudocompact.md), but [not countably metacompact](countably-metacompact.md).

@@ -13,13 +13,12 @@ public import TopologyByExample.Theorems.SubmetrizableRadial
 public import Mathlib.Topology.Separation.AlexandrovDiscrete
 
 /-!
-# Column refinement examples
+# The column refinement of the Cantor set
 
-Extracts the column refinements of the rigid dendrite and the Cantor set into concrete spaces
-in `TopologyByExample.Spaces`. Both are submetrizable, pseudocompact, anticompact, sequentially
-discrete, meagre spaces of cardinality `𝔠` with weight strictly greater than `𝔠` that fail
-semiregularity, countable tightness, Lindelöf, countable metacompactness, and the countable
-chain condition.
+A chosen frame on the Cantor set gives a finer topology on it. The refined space is totally
+separated, submetrizable, pseudocompact, anticompact and meagre. It has cardinality `𝔠` and weight
+greater than `𝔠`, and it is not semiregular, countably tight, Lindelöf or countably metacompact and
+does not satisfy the countable chain condition.
 
 Extracted from `TopologyByExample.OpenProblems.Solutions.ColumnProperties` (written by Codex
 under the direction of Evgenii Pavlov) by Gemini (Google's AI model) working under the direction
@@ -64,30 +63,42 @@ private theorem properties {X : Type} [TopologicalSpace X] [CompactSpace X]
     p.anticompact p.meagre p.not_countablyTight p.not_semiregular p.not_weightAtMostContinuum
     p.not_lindelof p.not_countablyMetacompact p.not_ccc
 
-/-- Existence of the column refinement of the Cantor set. -/
-public theorem cantor_exists :
-    ∃ (X : Type) (_ : TopologicalSpace X), Properties X ∧ TotallySeparatedSpace X := by
-  obtain ⟨p⟩ := Frame.cantor_frame
-  have hid : @Continuous C C p.topology _ id := continuous_id_of_le p.finer
-  exact ⟨_, p.topology, properties p,
-    @totallySeparatedSpace_of_injective C C p.topology _ _ _ hid Function.injective_id⟩
-
 noncomputable section
 public section
 
-/-- The column refinement of the Cantor set. -/
-abbrev CantorColumn : Type := cantor_exists.choose
+/-- A frame on the Cantor set. -/
+def cantorFrame : Frame C := Frame.cantor_frame.some
 
-/-- Topology on `CantorColumn`. -/
+/-- The Cantor set, to be given the topology refined by the columns of `cantorFrame`. -/
+@[expose] def CantorColumn : Type := C
+
+/-- `CantorColumn` carries the topology of the frame. -/
 instance instTopologicalSpaceCantorColumn : TopologicalSpace CantorColumn :=
-  cantor_exists.choose_spec.choose
+  cantorFrame.topology
 
-private theorem cantorProps : Properties CantorColumn :=
-  cantor_exists.choose_spec.choose_spec.1
+private theorem cantorProps : Properties CantorColumn := properties cantorFrame
 
 /-- `CantorColumn` is totally separated. -/
 instance instTotallySeparatedCantorColumn : TotallySeparatedSpace CantorColumn :=
-  cantor_exists.choose_spec.choose_spec.2
+  @totallySeparatedSpace_of_injective C C cantorFrame.topology _ _ _
+    (continuous_id_of_le cantorFrame.finer) Function.injective_id
+
+/-- Small subsets of `CantorColumn` are closed, and discrete as subspaces. -/
+theorem isClosed_and_isDiscrete_of_small {s : Set CantorColumn} (h : cantorFrame.Small s) :
+    IsClosed s ∧ IsDiscrete s :=
+  ⟨cantorFrame.isClosed_small h, cantorFrame.isDiscrete_small h⟩
+
+/-- Every column meets a nonempty open set of the Cantor set outside any small set. -/
+theorem exists_mem_column {U E : Set C} (hU : IsOpen U) (hne : U.Nonempty)
+    (hE : cantorFrame.Small E) (b : C) : ∃ y ∈ U, y ∉ E ∧ y ∈ cantorFrame.column b :=
+  cantorFrame.exists_column_point hU hne hE b
+
+/-- A point of an open set `V` of `CantorColumn` has a neighbourhood `U` in the Cantor set such
+that `V` meets, outside any small set, every open set of the Cantor set that meets `U`. -/
+theorem exists_spread {V : Set CantorColumn} (hV : IsOpen V) {x : C} (hx : x ∈ V) :
+    ∃ U : Set C, IsOpen U ∧ x ∈ U ∧ ∀ W E : Set C, IsOpen W → (U ∩ W).Nonempty →
+      cantorFrame.Small E → ∃ y ∈ V, y ∈ W ∧ y ∉ E :=
+  cantorFrame.spread hV hx
 
 /-- `CantorColumn` has cardinality `𝔠`. -/
 theorem cardinal_cantorColumn : #CantorColumn = 𝔠 := cantorProps.card

@@ -19,10 +19,11 @@ the copies. A countable set misses some copy entirely, and that copy is connecte
 point, so the complement of the countable set is not totally disconnected.
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
+Deklan Webster.
+
 Extracted from `TopologyByExample.OpenProblems.Solutions.TbeOp10522` by Gemini
 (Google's AI model) working under the direction of David R. MacIver, who reviews
 it and is responsible for it.
-Deklan Webster.
 -/
 
 @[expose] public section

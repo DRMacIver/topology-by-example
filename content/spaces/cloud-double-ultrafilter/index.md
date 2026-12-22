@@ -9,7 +9,7 @@ forms:
 ---
 ## Definition
 
-Start with the doubled ultrafilter space and attach to every point a cloud of continuum many isolated points, requiring open neighbourhoods of each base point to contain all but countably many points of its cloud.
+Let $D$ be the [space obtained from $\beta\mathbb{N}$ by doubling a free ultrafilter](../double-ultrafilter/index.md). The underlying set is $D \sqcup (D \times \mathbb{R})$. A set $U$ is open if $U \cap D$ is open in $D$ and, for every $x \in U \cap D$, all but countably many of the points $(x, r)$ with $r \in \mathbb{R}$ belong to $U$. In particular the points $(x, r)$ are isolated.
 
 ## Description
 

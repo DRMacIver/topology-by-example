@@ -9,7 +9,7 @@ forms:
 ---
 ## Definition
 
-Take the compact Cantor dispersion cone — the quotient of the Cantor fan with apex at height $1$ — and restrict to the open subspace of points of strictly positive height.
+Let $h$ be the height map on the [compactified Cantor-fibre dispersion space](../compact-dispersion-cantor/index.md) $X$. The **positive-height Cantor dispersion cone** is the subspace $\{x \in X : h(x) > 0\}$, which is open since $h$ is continuous. It contains the apex $p$, which has height $1$.
 
 ## Description
 

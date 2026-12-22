@@ -9,7 +9,11 @@ forms:
 ---
 ## Definition
 
-Take two distinct endpoints $p_0, p_1$ joined by continuum many open arcs indexed by $\mathbb{R}$, where each arc is homeomorphic to $(0, 1)$. Basic neighbourhoods of interior arc points are open intervals in that arc, while basic neighbourhoods of an endpoint contain that endpoint together with initial (respectively final) segments of all arcs outside a countable subset of $\mathbb{R}$.
+Let $X$ consist of two points $p_0 \ne p_1$ and the points $(i, t)$ with $i \in \mathbb{R}$ and $0 < t < 1$. For each $i$, the *arc* at $i$ is the set of points $(i, t)$. A set $U \subseteq X$ is open if the following hold.
+
+- For each $i$, the set $\{t : (i, t) \in U\}$ is open in $(0, 1)$.
+- If $p_0 \in U$, then for every $i$ there is $\varepsilon > 0$ such that $(i, t) \in U$ whenever $0 < t < \varepsilon$, and the set of $i$ such that $(i, t) \in U$ for all $0 < t \le 1/2$ has countable complement in $\mathbb{R}$.
+- If $p_1 \in U$, then for every $i$ there is $\varepsilon > 0$ such that $(i, t) \in U$ whenever $1 - \varepsilon < t < 1$, and the set of $i$ such that $(i, t) \in U$ for all $1/2 \le t < 1$ has countable complement in $\mathbb{R}$.
 
 ## Description
 

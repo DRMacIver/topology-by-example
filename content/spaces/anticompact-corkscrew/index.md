@@ -15,6 +15,6 @@ where points of $I_1 \times I_2$ are isolated, neighbourhoods of $(\infty_1, \be
 
 Take two mirrored copies of the hypercube graph on finite subsets of $I_1$, joined at $\emptyset$. Along each edge $(F, F \cup \{\alpha\})$ place a copy of $P$, attaching its top edge at the even-cardinality endpoint and its right edge at the odd-cardinality endpoint. Adjoin two endpoints $a^+$ and $a^-$ whose basic open neighbourhoods are the tails of vertices and edges on the corresponding side with $|F \setminus C| \ge n$, for countable $C \subseteq I_1$ and $n \ge 1$.
 
-## Properties
+## Description
 
-The space is $T_1$ and regular (hence Hausdorff), anticompact (hence sequentially discrete), and not functionally Hausdorff (hence neither completely regular nor zero-dimensional), because every continuous real-valued function takes the same value at $a^+$ and $a^-$.
+The space is [T₁](t1.md), [regular](regular.md) and [anticompact](anticompact.md). It is [not functionally Hausdorff](functionally-hausdorff.md), because every continuous real-valued function takes the same value at $a^+$ and $a^-$.

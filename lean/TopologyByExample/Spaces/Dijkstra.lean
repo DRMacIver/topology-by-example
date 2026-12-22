@@ -55,7 +55,8 @@ namespace TopologyByExample.Dijkstra
 
 noncomputable section
 
-private def wave (x : ℝ) := |2 * Int.fract x⁻¹ - 1|
+/-- The triangular wave in the reciprocal variable, with value `1` at `0`. -/
+@[expose] public def wave (x : ℝ) : ℝ := |2 * Int.fract x⁻¹ - 1|
 
 private theorem wave_zero : wave 0 = 1 := by simp [wave]
 private theorem wave_one : wave 1 = 1 := by simp [wave]
@@ -84,7 +85,8 @@ private theorem countable_preimage {S : Set ℝ} (hs : S.Countable) :
   refine ((hs.prod (countable_univ (α := ℤ × Bool))).preimage hi).mono ?_
   exact fun _ hx ↦ ⟨hx, trivial⟩
 
-private def orbit (x : ℝ) (n : ℕ) := wave^[n] x
+/-- The iterates of the triangular wave at a height. -/
+@[expose] public def orbit (x : ℝ) (n : ℕ) : ℝ := wave^[n] x
 
 private theorem orbit_succ (x : ℝ) (n : ℕ) : orbit x (n + 1) = wave (orbit x n) :=
   iterate_succ_apply' _ _ _
@@ -249,17 +251,23 @@ private theorem height_connected : IsPreconnected (range orbit) := by
   exact aleph0_lt_continuum.not_ge hm
 
 
-private abbrev P := ℕ → ℕ
+/-- Baire space, the set of labels. -/
+public abbrev P := ℕ → ℕ
 
-private structure Cone where
+/-- Pairs of a label and a height, with all pairs of height `0` identified. -/
+public structure Cone where
+  /-- The label. -/
   p : P
+  /-- The height. -/
   t : ℝ
   zero : t = 0 → p = 0
 
-private def point (p : P) (t : ℝ) : Cone :=
+/-- The point of the cone with a given label and height. -/
+@[expose] public def point (p : P) (t : ℝ) : Cone :=
   ⟨if t = 0 then 0 else p, t, fun e ↦ by simp [e]⟩
 
-private def tip := point 0 0
+/-- The apex of the cone. -/
+@[expose] public def tip : Cone := point 0 0
 
 private theorem at_zero (p : P) : point p 0 = tip := by simp [point, tip]
 
@@ -270,15 +278,19 @@ private theorem point_eq (x : Cone) : point x.p x.t = x := by
     · simp [point, he, h he]
     · simp [point, he]
 
-private def bit (x : Cone) (i n : ℕ) : ℝ := if x.p i = n then x.t else 0
+/-- The height of `x` if the `i`-th coordinate of its label is `n`, and `0` otherwise. -/
+@[expose] public def bit (x : Cone) (i n : ℕ) : ℝ := if x.p i = n then x.t else 0
 
 private theorem bit_point (p : P) (t : ℝ) (i n : ℕ) :
     bit (point p t) i n = if p i = n then t else 0 := by
   by_cases ht : t = 0 <;> simp [point, bit, ht]
 
-private def code (x : Cone) : (ℕ → ℝ) × (ℕ → ℕ → ℝ) := (orbit x.t, bit x)
+/-- The coordinates that determine the topology of the cone. -/
+@[expose] public def code (x : Cone) : (ℕ → ℝ) × (ℕ → ℕ → ℝ) := (orbit x.t, bit x)
 
-private instance : TopologicalSpace Cone := induced code inferInstance
+/-- The cone carries the topology induced by its coordinates. -/
+public instance instTopologicalSpaceCone : TopologicalSpace Cone :=
+  induced code inferInstance
 
 private theorem emb : IsEmbedding code := by
   refine ⟨⟨rfl⟩, ?_⟩
@@ -452,7 +464,8 @@ private theorem open_labels {U : Set P} (ho : IsOpen U) {p : P} (hp : p ∈ U) :
     simpa [f, show ¬i + (m+1) ≤ m by omega] using he
   exact labels_size ▸ mk_le_of_injective hi
 
-private abbrev Test := {F : Set Cone // IsClosed F ∧ #(Cone.p '' F) = 𝔠}
+/-- The closed subsets of the cone on which continuum many labels occur. -/
+public abbrev Test := {F : Set Cone // IsClosed F ∧ #(Cone.p '' F) = 𝔠}
 
 private theorem tests_size : #Test ≤ 𝔠 := by
   let f (F : Test) := {U : countableBasis Cone | U.val ⊆ F.valᶜ}
@@ -469,9 +482,11 @@ private theorem tests_size : #Test ≤ 𝔠 := by
   rw [mk_set, ← two_power_aleph0]
   exact power_le_power_left two_ne_zero mk_le_aleph0
 
-private def Thin (S : Set Cone) := ∀ p, {x | x ∈ S ∧ x.p = p}.Countable
+/-- Only countably many points of `S` have any given label. -/
+@[expose] public def Thin (S : Set Cone) : Prop := ∀ p, {x | x ∈ S ∧ x.p = p}.Countable
 
-private def Hits (S : Set Cone) := ∀ F : Test, (F.val ∩ S).Nonempty
+/-- `S` meets every closed set on which continuum many labels occur. -/
+@[expose] public def Hits (S : Set Cone) : Prop := ∀ F : Test, (F.val ∩ S).Nonempty
 
 open BernsteinRecursion
 
@@ -683,12 +698,16 @@ private theorem plentiful {S : Set Cone} (hh : Hits S) {V : Set S} (hv : IsOpen 
   exact zero_ne_one (hfx.symm.trans ((hs (mem_image_of_mem f h1) (mem_image_of_mem f h2)).trans
     (hfz (fun he ↦ he.2 rfl))))
 
-private structure Fine (S : Set Cone) where
+/-- The points of `S`, to be given the refined topology. -/
+public structure Fine (S : Set Cone) where
+  /-- The underlying point of `S`. -/
   val : S
 
 variable {S : Set Cone}
 
-private instance : TopologicalSpace (Fine S) where
+/-- A set is open if it contains, near each of its points, all points of `S` whose heights avoid
+some countable set. -/
+public instance instTopologicalSpaceFine : TopologicalSpace (Fine S) where
   IsOpen A := ∀ x ∈ A, ∃ V : Set S, IsOpen V ∧ x.val ∈ V ∧ ∃ E : Set ℝ, E.Countable ∧
     ∀ y : Fine S, y.val ∈ V → y.val.val.t ∉ E → y ∈ A
   isOpen_univ := fun _ _ ↦ ⟨_, isOpen_univ, trivial, ∅, countable_empty, fun _ _ _ ↦ trivial⟩
@@ -792,21 +811,11 @@ private theorem unbounded (hd : Dense S) : ¬PseudocompactSpace (Fine S) := by
     ⟨point 0 (b + 1), lt_add_one b⟩
   exact (show b < x.t from hx).not_ge (hb ⟨⟨⟨x, hs⟩⟩, rfl⟩)
 
-/-- Existence of the refined Dijkstra dispersion-point space. -/
-public theorem refined : ∃ (Y : Type) (_ : TopologicalSpace Y), HasDispersionPoint Y ∧
-    SequentiallyDiscreteSpace Y ∧ AnticompactSpace Y ∧ ¬FixedPointProperty Y ∧
-    ¬PseudocompactSpace Y := by
-  obtain ⟨A, hs, hh, hd, ht, hm⟩ := selection
-  have : PreconnectedSpace A := connected hh hd ht
-  have : HasDispersionPoint A := dispersion hs ht
-  have : PreconnectedSpace (Fine A) := fine_connected hh
-  exact ⟨Fine A, inferInstance, fine_dispersion, inferInstance, inferInstance,
-    fine_not_fixed hm, unbounded hd⟩
-
-
 /-! ## Countably many copies sharing the tip -/
 
-private abbrev Spread (A : Set Cone) :=
+/-- Copies of `A` indexed by the rationals: the points `(x, q t)` of `A × ℝ`, where `t` is the
+height of `x` and `q` is rational. -/
+public abbrev Spread (A : Set Cone) :=
   ↥({x : A × ℝ | ∃ q : ℚ, x.2 = (q : ℝ) * x.1.val.t} : Set (A × ℝ))
 
 private def copyAt (q : ℚ) (x : S) : Spread S :=
@@ -907,19 +916,6 @@ private theorem spread_meagre [PreconnectedSpace (Spread S)] (hd : Dense S) :
   obtain ⟨q, hq⟩ := z.property
   exact mem_iUnion.mpr ⟨q, fun h ↦ h hq⟩
 
-/-- Existence of the spread Dijkstra dispersion-point space. -/
-public theorem spread : ∃ (Y : Type) (_ : TopologicalSpace Y),
-    MetrizableSpace Y ∧ SecondCountableTopology Y ∧ HasDispersionPoint Y ∧
-      ¬BaireSpace Y ∧ ¬PseudocompactSpace Y ∧ IsMeagre (Set.univ : Set Y) := by
-  obtain ⟨A, hs, hh, hd, ht, _⟩ := selection
-  have : PreconnectedSpace A := connected hh hd ht
-  have : PreconnectedSpace (Spread A) := spread_connected ht
-  have hm := spread_meagre hd
-  exact ⟨Spread A, inferInstance, inferInstance, inferInstance, spread_dispersion ht hs,
-    fun _ ↦ not_isMeagre_of_isOpen isOpen_univ ⟨copyAt 0 ⟨tip, ht⟩, trivial⟩ hm,
-    spread_unbounded hd, hm⟩
-
-
 private theorem not_weak {Y : Type} [TopologicalSpace Y] [Nonempty Y] [T2Space Y]
     [HasDispersionPoint Y] (h : ¬FixedPointProperty Y) : ¬WeaklyLocallyCompactSpace Y := by
   intro hw
@@ -928,64 +924,79 @@ private theorem not_weak {Y : Type} [TopologicalSpace Y] [Nonempty Y] [T2Space Y
 
 public section
 
+/-- A dense set containing the apex, with countably many points of each label, that meets every
+closed set on which continuum many labels occur. -/
+def selected : Set Cone := selection.choose
+
+private theorem selected_maps : MapsTo move selected selected :=
+  selection.choose_spec.2.2.2.2
+
+/-- Only countably many points of `selected` have any given label. -/
+theorem thin_selected : Thin selected := selection.choose_spec.1
+
+/-- `selected` meets every closed set on which continuum many labels occur. -/
+theorem hits_selected : Hits selected := selection.choose_spec.2.1
+
+/-- `selected` is dense in the cone. -/
+theorem dense_selected : Dense selected := selection.choose_spec.2.2.1
+
+/-- `selected` contains the apex. -/
+theorem tip_mem_selected : tip ∈ selected := selection.choose_spec.2.2.2.1
+
+private instance : PreconnectedSpace selected :=
+  connected hits_selected dense_selected tip_mem_selected
+
 /-- The refined Dijkstra dispersion-point space (sequentially discrete, anticompact,
 not pseudocompact). -/
-abbrev RefinedSpace : Type := refined.choose
-
-/-- Topology on `RefinedSpace`. -/
-instance instTopologicalSpaceRefined : TopologicalSpace RefinedSpace :=
-  refined.choose_spec.choose
+abbrev RefinedSpace : Type := Fine selected
 
 /-- `RefinedSpace` has a dispersion point. -/
 theorem hasDispersionPoint_refined : HasDispersionPoint RefinedSpace :=
-  refined.choose_spec.choose_spec.1
+  have := dispersion thin_selected tip_mem_selected
+  have := fine_connected hits_selected
+  fine_dispersion
 
 /-- `RefinedSpace` is sequentially discrete. -/
-theorem sequentiallyDiscrete_refined : SequentiallyDiscreteSpace RefinedSpace :=
-  refined.choose_spec.choose_spec.2.1
+theorem sequentiallyDiscrete_refined : SequentiallyDiscreteSpace RefinedSpace := inferInstance
 
 /-- `RefinedSpace` is anticompact. -/
-theorem anticompact_refined : AnticompactSpace RefinedSpace :=
-  refined.choose_spec.choose_spec.2.2.1
+theorem anticompact_refined : AnticompactSpace RefinedSpace := inferInstance
 
 /-- `RefinedSpace` fails the fixed-point property. -/
 theorem not_fixedPointProperty_refined : ¬FixedPointProperty RefinedSpace :=
-  refined.choose_spec.choose_spec.2.2.2.1
+  fine_not_fixed selected_maps
 
 /-- `RefinedSpace` is not pseudocompact. -/
 theorem not_pseudocompact_refined : ¬PseudocompactSpace RefinedSpace :=
-  refined.choose_spec.choose_spec.2.2.2.2
+  unbounded dense_selected
 
 /-- The spread Dijkstra dispersion-point space (metrizable, meagre, not pseudocompact). -/
-abbrev SpreadSpace : Type := spread.choose
+abbrev SpreadSpace : Type := Spread selected
 
-/-- Topology on `SpreadSpace`. -/
-instance instTopologicalSpaceSpread : TopologicalSpace SpreadSpace :=
-  spread.choose_spec.choose
+private instance : PreconnectedSpace SpreadSpace := spread_connected tip_mem_selected
 
 /-- `SpreadSpace` is metrizable. -/
-instance instMetrizableSpread : MetrizableSpace SpreadSpace :=
-  spread.choose_spec.choose_spec.1
+instance instMetrizableSpread : MetrizableSpace SpreadSpace := inferInstance
 
 /-- `SpreadSpace` is second countable. -/
-instance instSecondCountableSpread : SecondCountableTopology SpreadSpace :=
-  spread.choose_spec.choose_spec.2.1
+instance instSecondCountableSpread : SecondCountableTopology SpreadSpace := inferInstance
 
 /-- `SpreadSpace` has a dispersion point. -/
 theorem hasDispersionPoint_spread : HasDispersionPoint SpreadSpace :=
-  spread.choose_spec.choose_spec.2.2.1
-
-/-- `SpreadSpace` is not Baire. -/
-theorem not_baire_spread : ¬BaireSpace SpreadSpace :=
-  spread.choose_spec.choose_spec.2.2.2.1
-
-/-- `SpreadSpace` is not pseudocompact. -/
-theorem not_pseudocompact_spread : ¬PseudocompactSpace SpreadSpace :=
-  spread.choose_spec.choose_spec.2.2.2.2.1
+  spread_dispersion tip_mem_selected thin_selected
 
 /-- `SpreadSpace` is meagre (not of second category). -/
 theorem not_secondCategory_spread : ¬ ¬ IsMeagre (Set.univ : Set SpreadSpace) :=
-  not_not.mpr spread.choose_spec.choose_spec.2.2.2.2.2
+  not_not.mpr (spread_meagre dense_selected)
+
+/-- `SpreadSpace` is not Baire. -/
+theorem not_baire_spread : ¬BaireSpace SpreadSpace := fun _ ↦
+  not_isMeagre_of_isOpen isOpen_univ ⟨copyAt 0 ⟨tip, tip_mem_selected⟩, trivial⟩
+    (not_not.mp not_secondCategory_spread)
+
+/-- `SpreadSpace` is not pseudocompact. -/
+theorem not_pseudocompact_spread : ¬PseudocompactSpace SpreadSpace :=
+  spread_unbounded dense_selected
 
 end
 end

@@ -16,7 +16,7 @@ forms:
 ---
 ## Definition
 
-Let $Y$ be a discrete space of cardinality $2^{2^{\mathfrak{c}}}$ (realised as $\mathcal{P}(\mathcal{P}(\mathbb{R}))$ with the discrete topology) and form its [finite support extension](../../operators/finite-support-extension.md), adjoining to $Y$ one vertex for each finite subset of $Y$, including the empty set.
+Let $Y$ be a discrete space of cardinality $2^{2^{\mathfrak{c}}}$ (realised as $\mathcal{P}(\mathcal{P}(\mathbb{R}))$ with the discrete topology) and form its [finite support extension](../../operators/finite-support-extension.md), adjoining to $Y$ one vertex for each finite subset of $Y$, including the empty set. Write $v_A$ for the vertex of a finite set $A \subseteq Y$. The points of $Y$ are isolated, and the least open neighbourhood of $v_A$ is $N_A = A \cup \{v_B : B \subseteq A\}$, which is finite.
 
 ## Description
 

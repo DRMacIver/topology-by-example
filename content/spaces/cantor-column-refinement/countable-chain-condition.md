@@ -5,4 +5,4 @@ lean: TopologyByExample.ColumnRefinementExamples.not_ccc_cantorColumn
 ---
 ## Proof
 
-The column refinement contains an uncountable family of pairwise disjoint nonempty open sets. $\blacksquare$
+Each column is open in the refined topology, as is seen by taking $U = C$ and $E = \emptyset$ at each of its points. The columns are nonempty and pairwise disjoint, and they are indexed by the uncountable set $C$. $\blacksquare$

@@ -25,10 +25,11 @@ interval around `r`.
 * The map sending `q` to `q` and `r*` to `r` is continuous and unbounded.
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
+Deklan Webster.
+
 Extracted from `TopologyByExample.OpenProblems.Solutions.TbeOp10519` by Gemini
 (Google's AI model) working under the direction of David R. MacIver, who reviews
 it and is responsible for it.
-Deklan Webster.
 -/
 
 @[expose] public section
