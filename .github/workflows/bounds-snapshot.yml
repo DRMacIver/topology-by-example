@@ -35,8 +35,9 @@ concurrency:
 jobs:
   snapshot:
     runs-on: ubuntu-latest
-    # Replay compound witnesses and count both fixed-point classes as well as the upper sets.
-    timeout-minutes: 90
+    # Replay compound witnesses and count both fixed-point classes as well as the upper sets,
+    # with and without the rows pending T0 rows.
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v7
         with:

@@ -19,17 +19,21 @@ pub enum RowStatus {
     CondWitnessOnly = 2,
     /// Refuted under >= 1 consistent axiom context; no ZFC witness and no opposing witness.
     CondRefutedOnly = 3,
-    /// No ZFC witness, no conditional witness, and no conditional refutation.
+    /// No ZFC witness, no conditional witness, no conditional refutation, and not pending.
     Unresolved = 4,
+    /// None of the above, but proved equivalent to the existence of one of the T0 rows in
+    /// `pending_on` (an empty list means that no T0 row is possible, so neither is this one).
+    Pending = 5,
 }
 
 impl RowStatus {
-    pub const ALL: [RowStatus; 5] = [
+    pub const ALL: [RowStatus; 6] = [
         RowStatus::ZfcWitness,
         RowStatus::Independent,
         RowStatus::CondWitnessOnly,
         RowStatus::CondRefutedOnly,
         RowStatus::Unresolved,
+        RowStatus::Pending,
     ];
 
     #[inline]
@@ -44,6 +48,7 @@ impl RowStatus {
             RowStatus::CondWitnessOnly => "cond_witness_only",
             RowStatus::CondRefutedOnly => "cond_refuted_only",
             RowStatus::Unresolved => "unresolved",
+            RowStatus::Pending => "pending",
         }
     }
 
@@ -54,6 +59,7 @@ impl RowStatus {
             2 => Some(RowStatus::CondWitnessOnly),
             3 => Some(RowStatus::CondRefutedOnly),
             4 => Some(RowStatus::Unresolved),
+            5 => Some(RowStatus::Pending),
             _ => None,
         }
     }
@@ -71,6 +77,8 @@ pub struct RowInput {
     pub zfc_recipe: Option<String>,
     pub cond_witnesses: Vec<(u32, String)>,
     pub cond_refutations: Vec<(u32, String)>,
+    /// Patterns of the T0 rows a pending row waits for.
+    pub pending_on: Vec<String>,
 }
 
 /// Serializable study table with precomputed columnar bitsets.
@@ -97,11 +105,12 @@ pub struct StudyTable {
     pub zfc_recipes: BTreeMap<usize, String>,
     pub cond_witnesses: BTreeMap<usize, Vec<(u32, String)>>,
     pub cond_refutations: BTreeMap<usize, Vec<(u32, String)>>,
+    pub pending_on: BTreeMap<usize, Vec<String>>,
 
     // Columnar bitsets (length `num_rows` each)
     pub pos: Vec<BitSet>,
     pub neg: Vec<BitSet>,
-    pub status_bits: [BitSet; 5],
+    pub status_bits: [BitSet; 6],
     pub open_problem_bits: BitSet,
     pub witness_ctx_bits: Vec<BitSet>,
     pub refute_ctx_bits: Vec<BitSet>,
@@ -147,6 +156,7 @@ impl StudyTable {
             BitSet::empty(num_rows),
             BitSet::empty(num_rows),
             BitSet::empty(num_rows),
+            BitSet::empty(num_rows),
         ];
         let mut open_problem_bits = BitSet::empty(num_rows);
         let mut witness_ctx_bits = vec![BitSet::empty(num_rows); axiom_contexts.len()];
@@ -155,6 +165,7 @@ impl StudyTable {
         let mut zfc_recipes = BTreeMap::new();
         let mut cond_witnesses = BTreeMap::new();
         let mut cond_refutations = BTreeMap::new();
+        let mut pending_on = BTreeMap::new();
         let mut problem_to_bits: HashMap<String, BitSet> = HashMap::new();
 
         for (r_idx, r) in rows.into_iter().enumerate() {
@@ -215,6 +226,9 @@ impl StudyTable {
             if !r.cond_refutations.is_empty() {
                 cond_refutations.insert(r_idx, r.cond_refutations);
             }
+            if !r.pending_on.is_empty() {
+                pending_on.insert(r_idx, r.pending_on);
+            }
         }
 
         let mut axiom_to_ctxs: HashMap<String, Vec<usize>> = HashMap::new();
@@ -242,6 +256,7 @@ impl StudyTable {
             zfc_recipes,
             cond_witnesses,
             cond_refutations,
+            pending_on,
             pos,
             neg,
             status_bits,
@@ -285,6 +300,7 @@ impl StudyTable {
             "unresolved" | "truly_unresolved" | "without_checked_resolution" => {
                 Ok(self.status_bits[RowStatus::Unresolved.as_index()].clone())
             }
+            "pending" => Ok(self.status_bits[RowStatus::Pending.as_index()].clone()),
             "zfc_witness" | "witness" | "zfc" => {
                 Ok(self.status_bits[RowStatus::ZfcWitness.as_index()].clone())
             }
@@ -310,11 +326,13 @@ impl StudyTable {
             }
             "unwitnessed" => {
                 let mut bs = self.status_bits[RowStatus::Unresolved.as_index()].clone();
+                bs.or_assign(&self.status_bits[RowStatus::Pending.as_index()]);
                 bs.or_assign(&self.status_bits[RowStatus::CondRefutedOnly.as_index()]);
                 Ok(bs)
             }
             "unrefuted" => {
                 let mut bs = self.status_bits[RowStatus::Unresolved.as_index()].clone();
+                bs.or_assign(&self.status_bits[RowStatus::Pending.as_index()]);
                 bs.or_assign(&self.status_bits[RowStatus::CondWitnessOnly.as_index()]);
                 Ok(bs)
             }
@@ -330,7 +348,7 @@ impl StudyTable {
             "candidates" | "all" => Ok(self.all_mask()),
             "open_problem" | "open" => Ok(self.open_problem_bits.clone()),
             _ => Err(format!(
-                "unknown status preset {name:?}; expected one of: unresolved, zfc_open, one_sided, \
+                "unknown status preset {name:?}; expected one of: unresolved, pending, zfc_open, one_sided, \
                  unwitnessed, unrefuted, zfc_witness, independent, cond_witness_only, \
                  cond_refuted_only, witnessed, resolved, candidates, open_problem"
             )),
