@@ -303,6 +303,43 @@ fn derived_power_monotonicity_lean_compiles() {
     verify_result_lean(&res, query);
 }
 
+/// Every general cardinal rule is emitted with its guards and required bounds discharged.
+#[test]
+fn cardinal_rules_lean_compiles() {
+    let source = tbe_query_core::proof::cardinal_rule_examples(&load_engine().index);
+    verify_lean(&source, "cardinal rules");
+}
+
+/// Both witnesses need `card ≤ cellularity`, which holds because the space is almost discrete.
+#[test]
+fn guarded_cardinal_rules_are_stated_with_their_guards() {
+    let rule = "TopologyByExample.Cardinals.Standard.card_le_cellularity_of_almostDiscrete";
+    for query in [
+        "forall(x, compact(x) & density(x) > 2^aleph_1 -> weight(x) <= c)",
+        "forall(x, compact(x) & cellularity(x) >= 2^aleph_1 -> weight(x) <= c)",
+    ] {
+        let res = load_engine().run(query, SearchBudget::default(), false).unwrap();
+        let QueryResult::No { proof, .. } = &res else { panic!("{query}: {res:?}") };
+        assert!(proof.lean.contains(&format!("  apply {rule}")), "{}", proof.lean);
+        verify_result_lean(&res, query);
+    }
+}
+
+/// These proofs pass between properties and comparisons of cardinals: a failed property gives
+/// a strict bound, which gives the next step of the cardinal argument.
+#[test]
+fn mixed_propositional_and_cardinal_steps_lean_compiles() {
+    let query = "forall(x, density(x) != aleph_1)";
+    let res = load_engine().run(query, SearchBudget::default(), false).unwrap();
+    assert!(matches!(res, QueryResult::No { .. }), "{query}: {res:?}");
+    verify_result_lean(&res, query);
+
+    let query = "forall(x, compact(x) & |x| < max(density(x), aleph_1) -> weight(x) <= c)";
+    let res = load_engine().run(query, SearchBudget::default(), false).unwrap();
+    assert!(matches!(res, QueryResult::Yes { .. }), "{query}: {res:?}");
+    verify_result_lean(&res, query);
+}
+
 /// Test 1: Generate arbitrary well-typed queries in the language.
 /// Assert parsing succeeds, evaluation completes cleanly, and any emitted Lean 4 compiles!
 #[hegel::test(test_cases = 15, suppress_health_check = [hegel::HealthCheck::TooSlow])]

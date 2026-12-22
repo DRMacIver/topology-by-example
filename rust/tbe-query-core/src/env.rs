@@ -1201,6 +1201,8 @@ impl DpllEnv {
         }
     }
 
+    /// The contradiction of a cardinal conflict: its steps, with the facts and theorems behind
+    /// every property value they use.
     fn card_conflict_contradiction(
         &mut self,
         conflict: CardConflict,
@@ -1208,29 +1210,32 @@ impl DpllEnv {
     ) -> Contradiction {
         let mut seen_sel: HashSet<Lit> = HashSet::new();
         let mut labels: Vec<ClauseLabel> = Vec::new();
-        let mut seen_bridge: HashSet<(usize, String, bool)> = HashSet::new();
+        let mut seen_prop: HashSet<(usize, String, bool)> = HashSet::new();
         for reason in &conflict.steps {
-            if let CardReason::Bridge {
-                space_id,
-                property,
-                positive,
-                ..
-            } = reason
-            {
-                if !seen_bridge.insert((*space_id, property.clone(), *positive)) {
+            // The property values this step relies on: a bridge's own property, or the guards
+            // of a general rule.
+            let used: Vec<(usize, &str, bool)> = match reason {
+                CardReason::Bridge { space_id, property, positive, .. } => {
+                    vec![(*space_id, property.as_str(), *positive)]
+                }
+                CardReason::GeneralRule { space_id, guards, .. } => {
+                    guards.iter().map(|g| (*space_id, g.as_str(), true)).collect()
+                }
+                _ => continue,
+            };
+            for (space_id, property, positive) in used {
+                if !seen_prop.insert((space_id, property.to_string(), positive)) {
                     continue;
                 }
-                if let Some(&pi) = kb.prop_idx.get(property) {
-                    let neg_lit = Lit::from_signed(self.prop_var(*space_id, pi), !*positive);
-                    let mut assump = self.selectors.clone();
-                    assump.push(neg_lit);
-                    if let SolveResult::Unsat(core) = self.sat.solve(&assump) {
-                        let min_core = self.minimize_core_preferring_facts(core);
-                        for sel in min_core {
-                            if sel != neg_lit && seen_sel.insert(sel) {
-                                if let Some(lbl) = self.label_for(sel) {
-                                    labels.push(lbl);
-                                }
+                let Some(&pi) = kb.prop_idx.get(property) else { continue };
+                let neg_lit = Lit::from_signed(self.prop_var(space_id, pi), !positive);
+                let mut assump = self.selectors.clone();
+                assump.push(neg_lit);
+                if let SolveResult::Unsat(core) = self.sat.solve(&assump) {
+                    for sel in self.minimize_core_preferring_facts(core) {
+                        if sel != neg_lit && seen_sel.insert(sel) {
+                            if let Some(lbl) = self.label_for(sel) {
+                                labels.push(lbl);
                             }
                         }
                     }
