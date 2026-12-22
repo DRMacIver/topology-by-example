@@ -19,8 +19,8 @@ use pyo3::types::{PyDict, PyList};
 use rayon::prelude::*;
 
 use tbe_query_core::research::{
-    backward_search_constructions, eval_operator_bits, eval_recipe_bits, space_bits_under_axioms,
-    Recipe,
+    backward_search_constructions, eval_operator_bits, eval_recipe_bits,
+    propagate_single_space_bits, space_bits_under_axioms, Recipe,
 };
 use tbe_query_core::search::{Deadline, SearchBudget};
 
@@ -921,6 +921,7 @@ pub fn near_misses_study<'py>(
 
     struct RowNear {
         pattern: String,
+        row_bits: u64,
         recipe: String,
         is_construction: bool,
         unknown: Vec<String>,
@@ -928,7 +929,7 @@ pub fn near_misses_study<'py>(
         requires: Vec<String>,
     }
 
-        let result = py
+    let result = py
         .detach(|| -> Result<_, String> {
             let t0 = Instant::now();
             let deadline = Deadline::from_ms(timeout_ms);
@@ -938,107 +939,396 @@ pub fn near_misses_study<'py>(
                 max_rows
             };
             let target_rows: Vec<usize> = target_mask.iter_ones().take(limit).collect();
+            let n_props = table.num_props();
+            let kb = &qe.inner.index;
 
-            // Build pattern -> status lookup for instant `flip_status` classification on 1-fact obligations.
-            let mut pat_status: HashMap<String, &'static str> =
-                HashMap::with_capacity(table.num_rows);
+            // Build bitmask -> status lookup for instant `flip_status` classification.
+            let mut pat_status: HashMap<u64, &'static str> = HashMap::with_capacity(table.num_rows);
             for r in 0..table.num_rows {
-                pat_status.insert(table.row_pattern(r), table.row_statuses[r].as_str());
+                if n_props <= 64 {
+                    pat_status.insert(row_bits_u64(table, r), table.row_statuses[r].as_str());
+                }
             }
-
-            let scanned_atomic = AtomicUsize::new(0);
-            let timed_out_atomic = AtomicBool::new(false);
-
-            let chunk_results: Result<Vec<Vec<RowNear>>, String> = target_rows
-                .par_chunks(16)
-                .map(|chunk| -> Result<Vec<RowNear>, String> {
-                    let mut local = Vec::new();
-                    for &r in chunk {
-                        if deadline.is_expired() {
-                            timed_out_atomic.store(true, Ordering::Relaxed);
-                            break;
-                        }
-                        scanned_atomic.fetch_add(1, Ordering::Relaxed);
-                        let pat = table.row_pattern(r);
-                        let mut targets: Vec<String> =
-                            Vec::with_capacity(table.ambient.len() + table.num_props());
-                        for a in &table.ambient {
-                            targets.push(a.clone());
-                        }
-                        for p in 0..table.num_props() {
-                            if table.row_prop(r, p) {
-                                targets.push(table.properties[p].clone());
-                            } else {
-                                targets.push(format!("~{}", table.properties[p]));
-                            }
-                        }
-                        let rep = qe.inner.partial_matches(
-                            &targets,
-                            &[],
-                            0,
-                            Some(max_unknown),
-                            per_row_limit,
-                            include_constructions,
-                        )?;
-                        for m in rep.matches {
-                            if m.contradicted_count > 0 || m.unknown_count > max_unknown {
-                                continue;
-                            }
-                            let mut min_miss = m.minimal_missing_facts.clone();
-                            if min_miss.is_empty() {
-                                min_miss = m.unknown.clone();
-                            }
-                            min_miss.sort();
-                            let mut reqs = m.requires.clone();
-                            reqs.sort();
-                            local.push(RowNear {
-                                pattern: pat.clone(),
-                                recipe: m.recipe,
-                                is_construction: m.is_construction,
-                                unknown: m.unknown,
-                                minimal_missing: min_miss,
-                                requires: reqs,
-                            });
-                        }
-                    }
-                    Ok(local)
-                })
-                .collect();
 
             let mut row_matches: Vec<RowNear> = Vec::new();
-            for part in chunk_results? {
-                row_matches.extend(part);
-            }
-            let scanned = scanned_atomic.load(Ordering::Relaxed);
-            let timed_out = timed_out_atomic.load(Ordering::Relaxed);
+            let (scanned, timed_out) = if n_props <= 64 {
+                // Fast pre-bitpacked path: evaluate each eligible named space (and, when
+                // `include_constructions` is set, each Lean unary image of deduplicated spaces)
+                // ONCE, discarding anything that fails ambient or has > max_unknown unknowns
+                // before touching any target row.
+                let prop_kb_ids: Vec<usize> = table
+                    .properties
+                    .iter()
+                    .map(|p| {
+                        kb.prop_idx
+                            .get(p)
+                            .copied()
+                            .ok_or_else(|| format!("unknown study property `{p}`"))
+                    })
+                    .collect::<Result<Vec<_>, _>>()?;
+                let amb_kb_ids: Vec<usize> = table
+                    .ambient
+                    .iter()
+                    .map(|p| {
+                        kb.prop_idx
+                            .get(p)
+                            .copied()
+                            .ok_or_else(|| format!("unknown ambient property `{p}`"))
+                    })
+                    .collect::<Result<Vec<_>, _>>()?;
+                let empty_axioms: HashSet<String> = HashSet::new();
 
-            let mut by_obligation: BTreeMap<(String, Vec<String>, Vec<String>), Vec<String>> =
-                BTreeMap::new();
+                struct PackedSpace {
+                    id: String,
+                    is_construction: bool,
+                    pos: Vec<u64>,
+                    neg: Vec<u64>,
+                    conds: u64,
+                    pos_mask: u64,
+                    neg_mask: u64,
+                    amb_unk: Vec<(usize, String)>,
+                    prop_unk: Vec<(usize, usize, String)>, // (study_idx, kb_pid, prop_name)
+                }
+
+                let pack_profile = |id: String,
+                                    is_construction: bool,
+                                    pos: Vec<u64>,
+                                    neg: Vec<u64>,
+                                    conds: u64|
+                 -> Option<PackedSpace> {
+                    let mut amb_unk = Vec::new();
+                    for (ai, &aid) in amb_kb_ids.iter().enumerate() {
+                        if has_bit(&neg, aid) {
+                            return None; // contradicts ambient
+                        }
+                        if !has_bit(&pos, aid) {
+                            amb_unk.push((aid, table.ambient[ai].clone()));
+                        }
+                    }
+                    let mut pos_mask = 0u64;
+                    let mut neg_mask = 0u64;
+                    let mut prop_unk = Vec::new();
+                    for (pi, &pid) in prop_kb_ids.iter().enumerate() {
+                        let is_t = has_bit(&pos, pid);
+                        let is_f = has_bit(&neg, pid);
+                        if is_t && !is_f {
+                            pos_mask |= 1u64 << pi;
+                        } else if is_f && !is_t {
+                            neg_mask |= 1u64 << pi;
+                        } else if !is_t && !is_f {
+                            prop_unk.push((pi, pid, table.properties[pi].clone()));
+                        } else {
+                            return None; // contradictory space
+                        }
+                    }
+                    let total_unk = amb_unk.len() + prop_unk.len();
+                    if total_unk == 0 || total_unk > max_unknown {
+                        return None;
+                    }
+                    Some(PackedSpace {
+                        id,
+                        is_construction,
+                        pos,
+                        neg,
+                        conds,
+                        pos_mask,
+                        neg_mask,
+                        amb_unk,
+                        prop_unk,
+                    })
+                };
+
+                let base_evals: Vec<(String, Vec<u64>, Vec<u64>, u64)> = (0..kb.kb.spaces.len())
+                    .into_par_iter()
+                    .filter_map(|si| {
+                        let sp = &kb.kb.spaces[si];
+                        if !sp.requires.is_empty() {
+                            return None;
+                        }
+                        let (pos, neg, conds) = space_bits_under_axioms(kb, si, &empty_axioms);
+                        Some((sp.id.clone(), pos, neg, conds))
+                    })
+                    .collect();
+
+                let mut packed_spaces: Vec<PackedSpace> = base_evals
+                    .par_iter()
+                    .filter_map(|(id, pos, neg, conds)| {
+                        pack_profile(id.clone(), false, pos.clone(), neg.clone(), *conds)
+                    })
+                    .collect();
+
+                let timed_out_atomic = AtomicBool::new(false);
+                if include_constructions && !deadline.is_expired() {
+                    // Deduplicate base profiles before applying Lean unary operators once each.
+                    let mut seen_base: HashSet<(Vec<u64>, Vec<u64>, u64)> = HashSet::new();
+                    let mut uniq_base: Vec<(&str, &Vec<u64>, &Vec<u64>, u64)> = Vec::new();
+                    for (id, pos, neg, conds) in &base_evals {
+                        if seen_base.insert((pos.clone(), neg.clone(), *conds)) {
+                            uniq_base.push((id.as_str(), pos, neg, *conds));
+                        }
+                    }
+                    let unary_ops: Vec<&str> = kb
+                        .kb
+                        .operators
+                        .iter()
+                        .filter(|op| !op.stub && op.arity == 1 && op.lean.is_some())
+                        .map(|op| op.id.as_str())
+                        .collect();
+                    let unary_packed: Vec<PackedSpace> = uniq_base
+                        .par_iter()
+                        .flat_map_iter(|&(sid, pos, neg, conds)| {
+                            let mut out = Vec::new();
+                            for &op_id in &unary_ops {
+                                if deadline.is_expired() {
+                                    timed_out_atomic.store(true, Ordering::Relaxed);
+                                    break;
+                                }
+                                let ev = eval_operator_bits(
+                                    kb,
+                                    op_id,
+                                    &[(pos.as_slice(), neg.as_slice(), conds)],
+                                    &empty_axioms,
+                                );
+                                if !ev.consistent {
+                                    continue;
+                                }
+                                let rec = format!("{op_id}({sid})");
+                                if let Some(ps) = pack_profile(
+                                    rec,
+                                    true,
+                                    ev.verified_pos,
+                                    ev.verified_neg,
+                                    ev.conds,
+                                ) {
+                                    out.push(ps);
+                                }
+                            }
+                            out
+                        })
+                        .collect();
+                    packed_spaces.extend(unary_packed);
+                }
+
+                let target_packed: Vec<(usize, u64)> = target_rows
+                    .iter()
+                    .map(|&r| (r, row_bits_u64(table, r)))
+                    .collect();
+
+                let per_space_hits: Vec<Vec<RowNear>> = packed_spaces
+                    .par_iter()
+                    .map(|sp| {
+                        let mut local = Vec::new();
+                        for &(_ridx, rb) in &target_packed {
+                            if deadline.is_expired() {
+                                timed_out_atomic.store(true, Ordering::Relaxed);
+                                break;
+                            }
+                            if (sp.pos_mask & !rb) != 0 || (sp.neg_mask & rb) != 0 {
+                                continue;
+                            }
+                            let mut unk: Vec<(usize, bool, String)> =
+                                Vec::with_capacity(sp.amb_unk.len() + sp.prop_unk.len());
+                            for (aid, aname) in &sp.amb_unk {
+                                unk.push((*aid, true, aname.clone()));
+                            }
+                            for (si, pid, pname) in &sp.prop_unk {
+                                let want = (rb >> *si) & 1 == 1;
+                                let lbl = if want {
+                                    pname.clone()
+                                } else {
+                                    format!("~{pname}")
+                                };
+                                unk.push((*pid, want, lbl));
+                            }
+                            let mut tp = sp.pos.clone();
+                            let mut tn = sp.neg.clone();
+                            let mut tc = sp.conds;
+                            for &(pid, want, _) in &unk {
+                                if want {
+                                    set_bit(&mut tp, pid);
+                                } else {
+                                    set_bit(&mut tn, pid);
+                                }
+                            }
+                            if !propagate_single_space_bits(
+                                kb,
+                                &mut tp,
+                                &mut tn,
+                                &mut tc,
+                                &empty_axioms,
+                            ) {
+                                continue;
+                            }
+                            // Greedy reduction to minimal missing facts under ZFC Horn closure.
+                            let mut kept = unk.clone();
+                            let mut i = 0;
+                            while i < kept.len() {
+                                let mut rp = sp.pos.clone();
+                                let mut rn = sp.neg.clone();
+                                let mut rc = sp.conds;
+                                for (j, &(pid, want, _)) in kept.iter().enumerate() {
+                                    if j == i {
+                                        continue;
+                                    }
+                                    if want {
+                                        set_bit(&mut rp, pid);
+                                    } else {
+                                        set_bit(&mut rn, pid);
+                                    }
+                                }
+                                let _ = propagate_single_space_bits(
+                                    kb,
+                                    &mut rp,
+                                    &mut rn,
+                                    &mut rc,
+                                    &empty_axioms,
+                                );
+                                let (pid, want, _) = &kept[i];
+                                let implied = if *want {
+                                    has_bit(&rp, *pid)
+                                } else {
+                                    has_bit(&rn, *pid)
+                                };
+                                if implied {
+                                    kept.remove(i);
+                                } else {
+                                    i += 1;
+                                }
+                            }
+                            let mut min_miss: Vec<String> =
+                                kept.into_iter().map(|(_, _, s)| s).collect();
+                            min_miss.sort();
+                            let raw_unk: Vec<String> =
+                                unk.into_iter().map(|(_, _, s)| s).collect();
+                            local.push(RowNear {
+                                pattern: bits_to_pattern_str(rb, n_props),
+                                row_bits: rb,
+                                recipe: sp.id.clone(),
+                                is_construction: sp.is_construction,
+                                unknown: raw_unk,
+                                minimal_missing: min_miss,
+                                requires: Vec::new(),
+                            });
+                        }
+                        local
+                    })
+                    .collect();
+
+                let to = timed_out_atomic.load(Ordering::Relaxed);
+                let sc = if to { 0 } else { target_rows.len() };
+                for part in per_space_hits {
+                    row_matches.extend(part);
+                }
+                (sc, to)
+            } else {
+                let scanned_atomic = AtomicUsize::new(0);
+                let timed_out_atomic = AtomicBool::new(false);
+
+                let chunk_results: Result<Vec<Vec<RowNear>>, String> = target_rows
+                    .par_chunks(16)
+                    .map(|chunk| -> Result<Vec<RowNear>, String> {
+                        let mut local = Vec::new();
+                        for &r in chunk {
+                            if deadline.is_expired() {
+                                timed_out_atomic.store(true, Ordering::Relaxed);
+                                break;
+                            }
+                            scanned_atomic.fetch_add(1, Ordering::Relaxed);
+                            let pat = table.row_pattern(r);
+                            let rb = if n_props <= 64 {
+                                row_bits_u64(table, r)
+                            } else {
+                                0
+                            };
+                            let mut targets: Vec<String> =
+                                Vec::with_capacity(table.ambient.len() + n_props);
+                            for a in &table.ambient {
+                                targets.push(a.clone());
+                            }
+                            for p in 0..n_props {
+                                if table.row_prop(r, p) {
+                                    targets.push(table.properties[p].clone());
+                                } else {
+                                    targets.push(format!("~{}", table.properties[p]));
+                                }
+                            }
+                            let rep = qe.inner.partial_matches(
+                                &targets,
+                                &[],
+                                0,
+                                Some(max_unknown),
+                                per_row_limit,
+                                include_constructions,
+                            )?;
+                            for m in rep.matches {
+                                if m.contradicted_count > 0
+                                    || m.unknown_count == 0
+                                    || m.unknown_count > max_unknown
+                                    || !m.consistent_with_unknowns
+                                {
+                                    continue;
+                                }
+                                let mut min_miss = m.minimal_missing_facts.clone();
+                                if min_miss.is_empty() {
+                                    min_miss = m.unknown.clone();
+                                }
+                                min_miss.sort();
+                                let mut reqs = m.requires.clone();
+                                reqs.sort();
+                                local.push(RowNear {
+                                    pattern: pat.clone(),
+                                    row_bits: rb,
+                                    recipe: m.recipe,
+                                    is_construction: m.is_construction,
+                                    unknown: m.unknown,
+                                    minimal_missing: min_miss,
+                                    requires: reqs,
+                                });
+                            }
+                        }
+                        Ok(local)
+                    })
+                    .collect();
+
+                for part in chunk_results? {
+                    row_matches.extend(part);
+                }
+                (
+                    scanned_atomic.load(Ordering::Relaxed),
+                    timed_out_atomic.load(Ordering::Relaxed),
+                )
+            };
+
+            // Aggregate by (recipe, minimal_missing, requires), tracking min raw_unknown_count
+            // and exact bit patterns so `flip_status` is ONLY reported when raw_unknown_count == 1.
+            let mut by_obligation: BTreeMap<
+                (String, Vec<String>, Vec<String>),
+                (usize, Vec<(String, u64)>),
+            > = BTreeMap::new();
             for rm in &row_matches {
-                by_obligation
+                let entry = by_obligation
                     .entry((
                         rm.recipe.clone(),
                         rm.minimal_missing.clone(),
                         rm.requires.clone(),
                     ))
-                    .or_default()
-                    .push(rm.pattern.clone());
+                    .or_insert_with(|| (usize::MAX, Vec::new()));
+                entry.0 = entry.0.min(rm.unknown.len());
+                entry.1.push((rm.pattern.clone(), rm.row_bits));
             }
 
-            let compute_flip_status = |miss: &[String], pats: &[String]| -> Option<&'static str> {
-                if miss.len() != 1 || pats.is_empty() {
+            let compute_flip_status = |miss: &[String],
+                                       raw_unk_count: usize,
+                                       pats: &[(String, u64)]|
+             -> Option<&'static str> {
+                if raw_unk_count != 1 || miss.len() != 1 || pats.is_empty() || n_props > 64 {
                     return None;
                 }
                 let raw = miss[0].as_str();
                 let pname = raw.strip_prefix('~').unwrap_or(raw);
                 let &pidx = table.prop_index.get(pname)?;
-                let mut bytes = pats[0].as_bytes().to_vec();
-                if pidx >= bytes.len() {
-                    return None;
-                }
-                bytes[pidx] = if bytes[pidx] == b'1' { b'0' } else { b'1' };
-                let flipped = String::from_utf8(bytes).ok()?;
-                Some(pat_status.get(&flipped).copied().unwrap_or("refuted"))
+                let flipped_bits = pats[0].1 ^ (1u64 << pidx);
+                Some(pat_status.get(&flipped_bits).copied().unwrap_or("refuted"))
             };
 
             let mut aggregated: Vec<(
@@ -1047,13 +1337,15 @@ pub fn near_misses_study<'py>(
                 Vec<String>,
                 Vec<String>,
                 Option<&'static str>,
+                usize,
             )> = by_obligation
                 .into_iter()
-                .map(|((rec, miss, reqs), mut pats)| {
-                    pats.sort();
-                    pats.dedup();
-                    let fs = compute_flip_status(&miss, &pats);
-                    (rec, miss, reqs, pats, fs)
+                .map(|((rec, miss, reqs), (raw_unk_cnt, mut pat_pairs))| {
+                    pat_pairs.sort_by(|a, b| a.0.cmp(&b.0));
+                    pat_pairs.dedup_by(|a, b| a.0 == b.0);
+                    let fs = compute_flip_status(&miss, raw_unk_cnt, &pat_pairs);
+                    let pats = pat_pairs.into_iter().map(|(p, _)| p).collect();
+                    (rec, miss, reqs, pats, fs, raw_unk_cnt)
                 })
                 .collect();
 
@@ -1071,6 +1363,7 @@ pub fn near_misses_study<'py>(
                 b.3.len()
                     .cmp(&a.3.len())
                     .then_with(|| a.1.len().cmp(&b.1.len()))
+                    .then_with(|| a.5.cmp(&b.5))
                     .then_with(|| flip_priority(a.4).cmp(&flip_priority(b.4)))
                     .then_with(|| a.2.len().cmp(&b.2.len()))
                     .then_with(|| a.0.cmp(&b.0))
@@ -1090,13 +1383,14 @@ pub fn near_misses_study<'py>(
     d.set_item("elapsed_ms", elapsed_ms)?;
 
     let agg_list = PyList::empty(py);
-    for (rec, miss, reqs, pats, flip_st) in aggregated {
+    for (rec, miss, reqs, pats, flip_st, raw_unk_cnt) in aggregated {
         let ad = PyDict::new(py);
         ad.set_item("recipe", rec)?;
         ad.set_item("missing_facts", miss)?;
         ad.set_item("requires", reqs)?;
         ad.set_item("unlock_count", pats.len())?;
         ad.set_item("flip_status", flip_st)?;
+        ad.set_item("raw_unknown_count", raw_unk_cnt)?;
         ad.set_item("patterns", pats)?;
         agg_list.append(ad)?;
     }
@@ -1238,6 +1532,46 @@ pub fn eval_recipe_for_study<'py>(
         }
     }
 
+    // For incomplete recipes with 1..=4 unknowns (and no ambient failure), enumerate all 2^k
+    // candidate completions and their study status (~10 us) so callers never need ad-hoc scripts.
+    let mut completions: Vec<(Vec<(String, bool)>, String, &'static str)> = Vec::new();
+    if !complete
+        && ev.consistent
+        && amb_failed.is_empty()
+        && amb_unknown.is_empty()
+        && !unknown_props.is_empty()
+        && unknown_props.len() <= 4
+        && table.num_props() <= 64
+    {
+        let mut pat_status: HashMap<u64, &'static str> = HashMap::with_capacity(table.num_rows);
+        for r in 0..table.num_rows {
+            pat_status.insert(row_bits_u64(table, r), table.row_statuses[r].as_str());
+        }
+        let mut base_bits = 0u64;
+        let mut unk_indices: Vec<usize> = Vec::with_capacity(unknown_props.len());
+        for (i, ch) in pat_chars.iter().enumerate() {
+            match ch {
+                '1' => base_bits |= 1u64 << i,
+                '?' => unk_indices.push(i),
+                _ => {}
+            }
+        }
+        let k = unk_indices.len();
+        for mask in 0..(1usize << k) {
+            let mut bits = base_bits;
+            let mut assign = Vec::with_capacity(k);
+            for (j, &pidx) in unk_indices.iter().enumerate() {
+                let val = (mask >> j) & 1 == 1;
+                if val {
+                    bits |= 1u64 << pidx;
+                }
+                assign.push((table.properties[pidx].clone(), val));
+            }
+            let st_str = pat_status.get(&bits).copied().unwrap_or("refuted");
+            completions.push((assign, bits_to_pattern_str(bits, table.num_props()), st_str));
+        }
+    }
+
     let d = PyDict::new(py);
     d.set_item("study", &table.id)?;
     d.set_item("recipe", recipe)?;
@@ -1265,6 +1599,15 @@ pub fn eval_recipe_for_study<'py>(
         best_row.map(|r| table.row_pattern(r)),
     )?;
     d.set_item("nearest_target_flips", best_flips)?;
+    let comp_list = PyList::empty(py);
+    for (assign, pat_s, st_s) in completions {
+        let cd = PyDict::new(py);
+        cd.set_item("assignment", assign)?;
+        cd.set_item("pattern", pat_s)?;
+        cd.set_item("status", st_s)?;
+        comp_list.append(cd)?;
+    }
+    d.set_item("completions", comp_list)?;
     Ok(d)
 }
 

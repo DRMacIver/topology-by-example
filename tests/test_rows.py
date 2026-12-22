@@ -553,26 +553,31 @@ def test_discover_near_misses_and_eval_synthetic(tmp_path, monkeypatch, capsys):
     assert "010" in hits and hits["010"]["recipe"] == "s003" and hits["010"]["source"] == "named"
 
     # 2. near_misses finds s002 as a 1-fact near-miss for 010 (missing ~gamma),
-    # and reports flip_status='cond_witness_only' (since the opposite sign 011 is cond_witness_only).
+    # and reports flip_status='cond_witness_only' with raw_unknown_count=1.
     nm = u.near_misses(qe, max_unknown=1, timeout_ms=2000)
     assert nm["study"] == "toy" and nm["timed_out"] is False
     obligs = {(o["recipe"], tuple(o["missing_facts"])): o for o in nm["obligations"]}
     assert ("s002", ("~gamma",)) in obligs
     assert obligs[("s002", ("~gamma",))]["unlock_count"] == 1
     assert obligs[("s002", ("~gamma",))]["flip_status"] == "cond_witness_only"
+    assert obligs[("s002", ("~gamma",))]["raw_unknown_count"] == 1
 
-    # 3. eval_recipe reports exact status and nearest target diff.
+    # 3. eval_recipe reports exact status, nearest target diff, and 2^k completions for incomplete recipes.
     ev_hit = st.eval_recipe(qe, "s003")
     assert ev_hit["complete"] is True
     assert ev_hit["hits_selection"] is True
     assert ev_hit["study_status"] == "unresolved"
+    assert ev_hit["completions"] == []
 
     ev_inc = st.eval_recipe(qe, "s002")
     assert ev_inc["complete"] is False
     assert ev_inc["unknown_props"] == ["gamma"]
     assert ev_inc["nearest_target_dist"] == 1
+    comp_map = {tuple(c["assignment"]): c["status"] for c in ev_inc["completions"]}
+    assert comp_map[(("gamma", False),)] == "unresolved"
+    assert comp_map[(("gamma", True),)] == "cond_witness_only"
 
-    # 4. CLI smoke tests for discover, near-misses, eval.
+    # 4. CLI smoke tests for discover, near-misses, eval, and --sweep-axioms.
     cache_file = tmp_path / "cache" / "snapshot.bin"
     base = ["--content", str(root), "--cache", str(cache_file)]
 
@@ -580,13 +585,16 @@ def test_discover_near_misses_and_eval_synthetic(tmp_path, monkeypatch, capsys):
     disc_json = json.loads(capsys.readouterr().out)
     assert any(h["recipe"] == "s003" for h in disc_json["hits"])
 
-    assert rows_cli([*base, "near-misses", "toy", "--max-unknown", "1", "--timeout-ms", "2000"]) == 0
+    assert rows_cli([*base, "discover", "toy", "--sweep-axioms", "--timeout-ms", "1000", "--sweep-timeout-ms", "3000"]) == 0
+    capsys.readouterr()
+
+    assert rows_cli([*base, "near-misses", "--all", "--max-unknown", "1", "--per-study", "5", "--timeout-ms", "2000"]) == 0
     out_nm = capsys.readouterr().out
     assert "s002" in out_nm and "~gamma" in out_nm and "cond_witness_only" in out_nm
 
     assert rows_cli([*base, "eval", "toy", "s002"]) == 0
     out_ev = capsys.readouterr().out
-    assert "incomplete" in out_ev and "gamma" in out_ev
+    assert "incomplete" in out_ev and "Candidate completions" in out_ev and "cond_witness_only" in out_ev
 
 
 def test_ambient_aware_where_and_check_all(tmp_path, monkeypatch):
