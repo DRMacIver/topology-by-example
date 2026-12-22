@@ -4797,3 +4797,5 @@ public import TopologyByExample.Theorems.AlphaFiniteFactor
 public import TopologyByExample.Theorems.CountablyCompactJones
 public import TopologyByExample.Theorems.DenseGraphNormal
 public import TopologyByExample.Theorems.PowerLocallyEuclideanSLH
+public import TopologyByExample.Theorems.ProductIsotopySLH
+public import TopologyByExample.Theorems.ProductZeroDimDimension
