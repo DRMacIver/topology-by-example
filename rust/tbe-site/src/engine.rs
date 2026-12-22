@@ -903,6 +903,8 @@ pub struct DirDedup {
     pub example_items: FxHashMap<(usize, u32, u8), Vec<bool>>,
     /// Cells `derived` indices already noted in this `dir` for `(table_ptr, root)`.
     pub derived_cells: FxHashMap<(usize, u8), Vec<u64>>,
+    /// `cells::Table` `SPACE_LINK` space indices already noted in this `dir` for `(table_ptr, root)`.
+    pub space_links: FxHashMap<(usize, u8), Vec<u64>>,
     /// `cells::Table` slots already noted in this `dir` for `(table_ptr, slot)`.
     pub slots: FxHashSet<(usize, u64)>,
 }
@@ -918,6 +920,7 @@ impl DirDedup {
             self.hrefs.clear();
             self.example_items.clear();
             self.derived_cells.clear();
+            self.space_links.clear();
             self.slots.clear();
         }
     }

@@ -534,6 +534,8 @@ impl CatalogueSite {
         idx: usize,
         root: &str,
         nav: &VouchedNav,
+        domain_labels: &FxHashMap<String, String>,
+        title_htmls: &[String],
         lint: &TexLint,
         not_chars: &FxHashMap<char, u8>,
         hl_chars: Option<&tbe_kernels::leanhl::CharTable>,
@@ -553,8 +555,10 @@ impl CatalogueSite {
         let provenance_label = self.provenance_label(&p.provenance);
         let short_name = p.lean_name.rsplit('.').next().unwrap_or(&p.lean_name);
 
-        let mut domain_label_html = String::new();
-        write_notation_with(&mut domain_label_html, &p.domain_label, &self.tables, not_chars, lint, host)?;
+        let domain_label_html = domain_labels
+            .get(&p.domain_label)
+            .map(String::as_str)
+            .unwrap_or("");
 
         let root_clean = is_clean_attr(root);
 
@@ -650,7 +654,7 @@ impl CatalogueSite {
         out.push_str("</span>\n    <span class=\"op-pill op-pill-prov\">");
         write_escaped(&mut out, provenance_label);
         out.push_str("</span>\n  </div>\n  <h1>");
-        write_notation_with(&mut out, &p.title, &self.tables, not_chars, lint, host)?;
+        out.push_str(&title_htmls[idx]);
         out.push_str("</h1>\n</header>");
         let hdr_end = out.len();
         if root_clean && is_clean_vouch_html(&out[hdr_start..hdr_end]) {
@@ -692,7 +696,7 @@ impl CatalogueSite {
                 out.push_str("\"><code>");
                 write_escaped(&mut out, &direct.id);
                 out.push_str("</code>: ");
-                write_notation_with(&mut out, &direct.title, &self.tables, not_chars, lint, host)?;
+                out.push_str(&title_htmls[direct_idx]);
                 out.push_str("</a>, ");
                 write_award_credit(&mut out, sol);
                 out.push_str(" (");
@@ -816,7 +820,7 @@ impl CatalogueSite {
                     out.push_str("\"><code>");
                     write_escaped(&mut out, &m.id);
                     out.push_str("</code>: ");
-                    write_notation_with(&mut out, &m.title, &self.tables, not_chars, lint, host)?;
+                    out.push_str(&title_htmls[midx]);
                     out.push_str("</a>");
                     if negated {
                         out.push_str(" (equivalent to the negation of this problem)");
@@ -867,7 +871,7 @@ impl CatalogueSite {
                     out.push_str("\"><code>");
                     write_escaped(&mut out, &fu.id);
                     out.push_str("</code>: ");
-                    write_notation_with(&mut out, &fu.title, &self.tables, not_chars, lint, host)?;
+                    out.push_str(&title_htmls[fidx]);
                     out.push_str("</a> <span class=\"op-pill op-pill-status op-status-");
                     write_escaped(&mut out, &fu.state);
                     out.push_str("\">");
@@ -1011,7 +1015,7 @@ impl CatalogueSite {
             out.push_str("\"><code>");
             write_escaped(&mut out, &parent_e.id);
             out.push_str("</code>: ");
-            write_notation_with(&mut out, &parent_e.title, &self.tables, not_chars, lint, host)?;
+            out.push_str(&title_htmls[pidx]);
             out.push_str("</a> <span class=\"op-pill op-pill-status op-status-");
             write_escaped(&mut out, &parent_e.state);
             out.push_str("\">");
@@ -1060,7 +1064,7 @@ impl CatalogueSite {
                         out.push_str("\">");
                         write_escaped(&mut out, &other.id);
                         out.push_str(" · ");
-                        write_notation_with(&mut out, &other.title, &self.tables, not_chars, lint, host)?;
+                        out.push_str(&title_htmls[tgt.other_idx]);
                         out.push_str("</a>\n");
                         if tgt.equivalent {
                             out.push_str("(the converse also holds)");
@@ -1098,16 +1102,9 @@ impl CatalogueSite {
         out.push_str("<section class=\"op-section\" aria-labelledby=\"history-h\">\n  ");
         let hist_h2_off = (out.len() - hist_start) as u32;
         out.push_str("<h2 id=\"history-h\">History and significance</h2>\n  <p>");
-        if p.provenance == "frontier" {
-            // Constant plain-text prose with no notation tokens.
-            out.push_str(&origin_summary);
-            out.push_str("</p>\n  <p>");
-            out.push_str(&significance);
-        } else {
-            write_notation_with(&mut out, &origin_summary, &self.tables, not_chars, lint, host)?;
-            out.push_str("</p>\n  <p>");
-            write_notation_with(&mut out, &significance, &self.tables, not_chars, lint, host)?;
-        }
+        write_notation_with(&mut out, &origin_summary, &self.tables, not_chars, lint, host)?;
+        out.push_str("</p>\n  <p>");
+        write_notation_with(&mut out, &significance, &self.tables, not_chars, lint, host)?;
         out.push_str("</p>\n");
         if !p.status_notes.is_empty() {
             out.push_str("  <p class=\"op-status-notes\"><strong>");
@@ -1329,11 +1326,11 @@ impl CatalogueSite {
             out.push_str("\">← ");
             write_escaped(&mut out, &prev_e.id);
             out.push_str(": ");
-            let t_start = out.len();
-            write_notation_with(&mut out, &prev_e.title, &self.tables, not_chars, lint, host)?;
+            let t_html = &title_htmls[idx - 1];
+            out.push_str(t_html);
             pager_clean &= is_clean_attr(&prev_e.page_path)
                 && is_clean_attr(&prev_e.id)
-                && is_clean_plain_html(&out[t_start..]);
+                && is_clean_plain_html(t_html);
             if pager_clean {
                 let mut h = String::with_capacity(root.len() + prev_e.page_path.len());
                 h.push_str(root);
@@ -1354,11 +1351,11 @@ impl CatalogueSite {
             out.push_str("\">");
             write_escaped(&mut out, &next_e.id);
             out.push_str(": ");
-            let t_start = out.len();
-            write_notation_with(&mut out, &next_e.title, &self.tables, not_chars, lint, host)?;
+            let t_html = &title_htmls[idx + 1];
+            out.push_str(t_html);
             pager_clean &= is_clean_attr(&next_e.page_path)
                 && is_clean_attr(&next_e.id)
-                && is_clean_plain_html(&out[t_start..]);
+                && is_clean_plain_html(t_html);
             if pager_clean {
                 let mut h = String::with_capacity(root.len() + next_e.page_path.len());
                 h.push_str(root);
@@ -1468,6 +1465,77 @@ impl CatalogueSite {
         let hl_chars_guard = self.highlighter.as_ref().map(|(_, c)| c.read().unwrap());
         let hl_chars_ref: Option<&tbe_kernels::leanhl::CharTable> = hl_chars_guard.as_deref();
 
+        // Pre-render each distinct domain label once (~12 domains instead of 11,500+ lookups).
+        let mut domain_labels: FxHashMap<String, String> = FxHashMap::default();
+        for p in &self.problems {
+            if !domain_labels.contains_key(&p.domain_label) {
+                let mut html = String::with_capacity(p.domain_label.len() + 16);
+                write_notation_with(&mut html, &p.domain_label, &self.tables, not_chars_ref, &lint, host)?;
+                domain_labels.insert(p.domain_label.clone(), html);
+            }
+        }
+        let domain_labels_ref = &domain_labels;
+
+        // Pre-render each problem's title HTML once in parallel (reused across h1, pager,
+        // follow-ups, merged-in, parent, and consequences — cutting ~35,000 calls to ~11,500).
+        let n = self.problems.len();
+        let cap = if max_threads == 0 { 4 } else { max_threads };
+        let threads = std::thread::available_parallelism()
+            .map_or(1, |k| k.get())
+            .min(cap);
+        let title_htmls: Vec<String> = if threads <= 1 || n < 64 {
+            let mut out_titles = Vec::with_capacity(n);
+            for p in &self.problems {
+                let mut h = String::with_capacity(p.title.len() + 16);
+                write_notation_with(&mut h, &p.title, &self.tables, not_chars_ref, &lint, host)?;
+                out_titles.push(h);
+            }
+            out_titles
+        } else {
+            let chunk_size = n.div_ceil(threads);
+            let lint_ref = &lint;
+            let err_slot: Mutex<Option<RenderError>> = Mutex::new(None);
+            let err_ref = &err_slot;
+            let chunks: Vec<Vec<String>> = std::thread::scope(|scope| {
+                let handles: Vec<_> = self
+                    .problems
+                    .chunks(chunk_size)
+                    .map(|slice| {
+                        scope.spawn(move || {
+                            let mut local = Vec::with_capacity(slice.len());
+                            for p in slice {
+                                if err_ref.lock().unwrap().is_some() {
+                                    return local;
+                                }
+                                let mut h = String::with_capacity(p.title.len() + 16);
+                                match write_notation_with(&mut h, &p.title, &self.tables, not_chars_ref, lint_ref, host) {
+                                    Ok(()) => local.push(h),
+                                    Err(e) => {
+                                        err_ref.lock().unwrap().get_or_insert(e);
+                                        return local;
+                                    }
+                                }
+                            }
+                            local
+                        })
+                    })
+                    .collect();
+                handles
+                    .into_iter()
+                    .map(|h| h.join().expect("catalogue title worker does not panic"))
+                    .collect()
+            });
+            if let Some(e) = err_slot.into_inner().unwrap() {
+                return Err(e);
+            }
+            let mut flat = Vec::with_capacity(n);
+            for c in chunks {
+                flat.extend(c);
+            }
+            flat
+        };
+        let title_htmls_ref = &title_htmls;
+
         let render_idx = |idx: usize| -> Result<Written, RenderError> {
             let p = &self.problems[idx];
             let slashes = p.page_path.bytes().filter(|&b| b == b'/').count();
@@ -1487,8 +1555,17 @@ impl CatalogueSite {
             let dir = can_dedup_dir(&p.page_path, compact, check)
                 .then(|| page_dir(&p.page_path));
             with_dir_dedup(dir, || {
-                let (html, start, mut regions) =
-                    self.render_one(idx, root_ref, nav_ref, &lint, not_chars_ref, hl_chars_ref, host)?;
+                let (html, start, mut regions) = self.render_one(
+                    idx,
+                    root_ref,
+                    nav_ref,
+                    domain_labels_ref,
+                    title_htmls_ref,
+                    &lint,
+                    not_chars_ref,
+                    hl_chars_ref,
+                    host,
+                )?;
                 let written = write_and_scan_in_dir_fd(
                     &dir_fds,
                     out,
@@ -1504,11 +1581,6 @@ impl CatalogueSite {
             })
         };
 
-        let n = self.problems.len();
-        let cap = if max_threads == 0 { 4 } else { max_threads };
-        let threads = std::thread::available_parallelism()
-            .map_or(1, |k| k.get())
-            .min(cap);
         if threads <= 1 || n < 64 {
             let mut out_vec = Vec::with_capacity(n);
             for i in 0..n {
