@@ -2665,6 +2665,7 @@ def _install_parallel_site_tests():
         ordered = [n for n in heavy if n in selected] + [n for n in selected if n not in heavy]
         base = tmp_path_factory.mktemp("site_par")
 
+        import gc as _gc
         import select as _select
         import struct as _struct
 
@@ -2683,83 +2684,86 @@ def _install_parallel_site_tests():
                 written = _os.write(fd, view)
                 view = view[written:]
 
+        _gc.freeze()
         workers: list[tuple[int, int, int]] = []
-        for wi in range(n_workers):
-            in_r, in_w = _os.pipe()
-            out_r, out_w = _os.pipe()
-            pid = _os.fork()
-            if pid == 0:
-                import gc
-                gc.disable()
-                _os.close(in_w)
-                _os.close(out_r)
-                for _, p_in_w, p_out_r in workers:
-                    _os.close(p_in_w)
-                    _os.close(p_out_r)
-                try:
-                    with _cl.one_module_listing():
-                        while True:
-                            hdr = _read_exact(in_r, 4)
-                            if len(hdr) < 4:
-                                break
-                            (idx,) = _struct.unpack("!I", hdr)
-                            name = ordered[idx]
-                            fn, params = bg_funcs[name]
-                            err_b = b""
-                            try:
-                                tdir = base / f"w{wi}_{name}"
-                                tdir.mkdir(parents=True, exist_ok=True)
-                                if params == ("tmp_path",):
-                                    fn(tdir)
-                                elif params == ("tmp_path", "monkeypatch"):
-                                    with pytest.MonkeyPatch.context() as mp:
-                                        fn(tdir, mp)
-                                else:
-                                    with pytest.MonkeyPatch.context() as mp:
-                                        fn(mp, tdir)
-                            except BaseException:
-                                err_b = _tb.format_exc().encode("utf-8", errors="replace")
-                            _write_all(out_w, _struct.pack("!I", len(err_b)) + err_b)
-                finally:
-                    _os.close(in_r)
-                    _os.close(out_w)
-                    _os._exit(0)
-            _os.close(in_r)
-            _os.close(out_w)
-            workers.append((pid, in_w, out_r))
-
-        results: dict[str, tuple[bool, str]] = {}
-        in_flight: dict[int, tuple[int, int]] = {}
-        next_idx = 0
-        for wi in range(min(n_workers, len(ordered))):
-            _, in_w, out_r = workers[wi]
-            _write_all(in_w, _struct.pack("!I", next_idx))
-            in_flight[out_r] = (wi, next_idx)
-            next_idx += 1
         try:
-            while in_flight:
-                ready, _, _ = _select.select(list(in_flight), [], [])
-                for out_r in ready:
-                    wi, t_idx = in_flight.pop(out_r)
-                    name = ordered[t_idx]
-                    hdr = _read_exact(out_r, 4)
-                    if len(hdr) < 4:
-                        results[name] = (False, "worker exited unexpectedly")
-                    else:
-                        (err_len,) = _struct.unpack("!I", hdr)
-                        err = _read_exact(out_r, err_len).decode("utf-8", errors="replace") if err_len else ""
-                        results[name] = (not err, err)
-                    if next_idx < len(ordered):
-                        _, in_w, next_out_r = workers[wi]
-                        _write_all(in_w, _struct.pack("!I", next_idx))
-                        in_flight[next_out_r] = (wi, next_idx)
-                        next_idx += 1
+            for wi in range(n_workers):
+                in_r, in_w = _os.pipe()
+                out_r, out_w = _os.pipe()
+                pid = _os.fork()
+                if pid == 0:
+                    _gc.disable()
+                    _os.close(in_w)
+                    _os.close(out_r)
+                    for _, p_in_w, p_out_r in workers:
+                        _os.close(p_in_w)
+                        _os.close(p_out_r)
+                    try:
+                        with _cl.one_module_listing():
+                            while True:
+                                hdr = _read_exact(in_r, 4)
+                                if len(hdr) < 4:
+                                    break
+                                (idx,) = _struct.unpack("!I", hdr)
+                                name = ordered[idx]
+                                fn, params = bg_funcs[name]
+                                err_b = b""
+                                try:
+                                    tdir = base / f"w{wi}_{name}"
+                                    tdir.mkdir(parents=True, exist_ok=True)
+                                    if params == ("tmp_path",):
+                                        fn(tdir)
+                                    elif params == ("tmp_path", "monkeypatch"):
+                                        with pytest.MonkeyPatch.context() as mp:
+                                            fn(tdir, mp)
+                                    else:
+                                        with pytest.MonkeyPatch.context() as mp:
+                                            fn(mp, tdir)
+                                except BaseException:
+                                    err_b = _tb.format_exc().encode("utf-8", errors="replace")
+                                _write_all(out_w, _struct.pack("!I", len(err_b)) + err_b)
+                    finally:
+                        _os.close(in_r)
+                        _os.close(out_w)
+                        _os._exit(0)
+                _os.close(in_r)
+                _os.close(out_w)
+                workers.append((pid, in_w, out_r))
+
+            results: dict[str, tuple[bool, str]] = {}
+            in_flight: dict[int, tuple[int, int]] = {}
+            next_idx = 0
+            for wi in range(min(n_workers, len(ordered))):
+                _, in_w, out_r = workers[wi]
+                _write_all(in_w, _struct.pack("!I", next_idx))
+                in_flight[out_r] = (wi, next_idx)
+                next_idx += 1
+            try:
+                while in_flight:
+                    ready, _, _ = _select.select(list(in_flight), [], [])
+                    for out_r in ready:
+                        wi, t_idx = in_flight.pop(out_r)
+                        name = ordered[t_idx]
+                        hdr = _read_exact(out_r, 4)
+                        if len(hdr) < 4:
+                            results[name] = (False, "worker exited unexpectedly")
+                        else:
+                            (err_len,) = _struct.unpack("!I", hdr)
+                            err = _read_exact(out_r, err_len).decode("utf-8", errors="replace") if err_len else ""
+                            results[name] = (not err, err)
+                        if next_idx < len(ordered):
+                            _, in_w, next_out_r = workers[wi]
+                            _write_all(in_w, _struct.pack("!I", next_idx))
+                            in_flight[next_out_r] = (wi, next_idx)
+                            next_idx += 1
+            finally:
+                for _, in_w, _ in workers:
+                    _os.close(in_w)
+                for pid, _, out_r in workers:
+                    _os.close(out_r)
+                    _os.waitpid(pid, 0)
         finally:
-            for _, in_w, _ in workers:
-                _os.close(in_w)
-            for pid, _, out_r in workers:
-                _os.close(out_r)
-                _os.waitpid(pid, 0)
+            _gc.unfreeze()
         bg_results = results
         try:
             yield

@@ -171,10 +171,11 @@ def _parallel_heavy_cubes(request, real_content) -> dict[str, str] | None:
     }
     # Dynamic LPT queue (heaviest tasks first) across 4 forked workers so no worker sits idle.
     tasks: list[tuple[str, object]] = [
-        ("marked_euler_split", lambda: _check_marked_euler_split(real_content)),
+        ("marked_euler_split_main", lambda: _check_marked_euler_split_main(real_content)),
         ("doubled_star", lambda: _check_doubled_star_refinements(real_content)),
         ("aspherical_4", lambda: _check_aspherical_faces(real_content, 4, "quadruples", 9444)),
         ("orbit_4", lambda: _check_orbit_faces(real_content, 4, "orbit-quadruples", 7405)),
+        ("marked_euler_split_agree", lambda: _check_marked_euler_split_agree(real_content)),
         ("search_and_bound", _check_search_and_bound),
         ("growth_marker", _check_growth_marker),
         ("aspherical_3", lambda: _check_aspherical_faces(real_content, 3, "triples", 768)),
@@ -1313,7 +1314,8 @@ def test_nested_extension_witnesses(real_content):
 @pytest.mark.integration
 def test_marked_euler_count(real_content, _parallel_heavy_cubes):
     _assert_cube_check(_parallel_heavy_cubes, "marked_euler_matrix", lambda: _check_marked_euler_matrix(real_content))
-    _assert_cube_check(_parallel_heavy_cubes, "marked_euler_split", lambda: _check_marked_euler_split(real_content))
+    _assert_cube_check(_parallel_heavy_cubes, "marked_euler_split_main", lambda: _check_marked_euler_split_main(real_content))
+    _assert_cube_check(_parallel_heavy_cubes, "marked_euler_split_agree", lambda: _check_marked_euler_split_agree(real_content))
 
 
 def _check_marked_euler_matrix(real_content):
@@ -1343,7 +1345,7 @@ def _check_marked_euler_matrix(real_content):
         assert inputs == 36 and 4 * count_cnf(terms, 0) == 6_710_099_968
 
 
-def _check_marked_euler_split(real_content):
+def _check_marked_euler_split_main(real_content):
     directory = Path(__file__).parents[1] / "notes/full-cubes"
     proof = json.loads((directory / "orbit-euler23.json").read_text())
     sample = {"marker": proof["marker"], "axes": list(proof["changes"]),
@@ -1358,6 +1360,16 @@ def _check_marked_euler_split(real_content):
         assert axis == "h-space" and inputs == 1187
         assert len(neutral) == 284 and len(changed) == 603
         assert "0" * 99 in neutral & changed
+
+
+def _check_marked_euler_split_agree(real_content):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    proof = json.loads((directory / "orbit-euler23.json").read_text())
+    sample = {"marker": proof["marker"], "axes": list(proof["changes"]),
+              "suppliers": list(proof["changes"].values())}
+    sign = json.loads((directory / "orbit-h34.json").read_text())
+    axis = "h-space"
+    with _real_engine(real_content) as engine:
         # On a common set of coordinates the two faces agree with a direct
         # count that never projects away the H-space axis.
         family = dict(sample, axes=["baire", "coherent", "k2-space"])
@@ -1367,6 +1379,11 @@ def _check_marked_euler_split(real_content):
                     "suppliers": [*cube["changes"].values(), sample["marker"], *sample["suppliers"]]}
         whole, _ = replay_euler_matrix(engine, combined)
         assert sum(count_cnf(s, 0) for s in sides) == count_cnf(whole, 0) == 16
+
+
+def _check_marked_euler_split(real_content):
+    _check_marked_euler_split_main(real_content)
+    _check_marked_euler_split_agree(real_content)
 
 
 def _check_marked_euler_count(real_content):
