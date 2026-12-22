@@ -452,14 +452,16 @@ pub fn tree_digests(
 /// parallel: ``(has a <code> element, the text around a library namespace or Lean-only symbol or
 /// None, the words that are among names)``, or None for a page without the main element.
 #[pyfunction]
+#[pyo3(signature = (paths, names, threads=0))]
 #[allow(clippy::type_complexity)]
 pub fn reader_page_findings(
     py: Python<'_>,
     paths: Vec<String>,
     names: Vec<String>,
+    threads: usize,
 ) -> PyResult<Vec<Option<(bool, Option<String>, Vec<String>)>>> {
     let names: rustc_hash::FxHashSet<String> = names.into_iter().collect();
-    py.detach(|| tbe_kernels::readertext::findings_of_files(&paths, &names))
+    py.detach(|| tbe_kernels::readertext::findings_of_files_with_threads(&paths, &names, threads))
         .map(|v| v.into_iter().map(|f| f.map(|f| (f.code, f.rule, f.names))).collect())
         .map_err(PyValueError::new_err)
 }
@@ -467,11 +469,13 @@ pub fn reader_page_findings(
 /// Read files in parallel and return `(index, missing_terms)` for any file that does not
 /// directly contain all of its required substrings as raw UTF-8 bytes.
 #[pyfunction]
+#[pyo3(signature = (items, threads=0))]
 pub fn check_pages_contain_terms(
     py: Python<'_>,
     items: Vec<(String, Vec<String>)>,
+    threads: usize,
 ) -> PyResult<Vec<(usize, Vec<String>)>> {
-    py.detach(|| tbe_kernels::readertext::check_pages_contain_terms(&items))
+    py.detach(|| tbe_kernels::readertext::check_pages_contain_terms_with_threads(&items, threads))
         .map_err(PyValueError::new_err)
 }
 
@@ -3629,11 +3633,13 @@ pub fn site_facts_listed(py: Python<'_>, paths: Vec<String>) -> PyResult<Vec<Vec
 
 /// Parallel extraction of reference-section items and proof-refs section counts from built HTML pages.
 #[pyfunction]
+#[pyo3(signature = (jobs, threads=0))]
 pub fn site_references_inspect(
     py: Python<'_>,
     jobs: Vec<(String, Vec<String>)>,
+    threads: usize,
 ) -> PyResult<Vec<(Option<Vec<String>>, Vec<Option<usize>>)>> {
-    py.detach(|| tbe_kernels::readertext::references_of_files(&jobs))
+    py.detach(|| tbe_kernels::readertext::references_of_files_with_threads(&jobs, threads))
         .map_err(PyValueError::new_err)
 }
 

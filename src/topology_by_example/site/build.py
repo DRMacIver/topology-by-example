@@ -4534,7 +4534,10 @@ class Site:
 
         esc_root = str(escape(root))
         theorems = self.c.theorems
-        rows_cache: dict[str, Any] = {}
+        rows_by_ax = self._memo_table("cond_rows")
+        rows_cache = rows_by_ax.get(axioms)
+        if rows_cache is None:
+            rows_cache = rows_by_ax[axioms] = {}
         subj_cache = self.__dict__.get("_cond_subj_cache")
         if subj_cache is None:
             subj_cache = self.__dict__["_cond_subj_cache"] = {}
@@ -4550,49 +4553,67 @@ class Site:
         thm_root = thm_link_cache.get(root)
         if thm_root is None:
             thm_root = thm_link_cache[root] = {}
+        seen: set[tuple[str, str]] = set()
+        seen_add = seen.add
+        seen_discard = seen.discard
+        ctx_get = ctx_cache.get
+        rows_get = rows_cache.get
+        subj_get = subj_root.get
+        pred_get = pred_cache.get
+        thm_get = thm_root.get
 
-        def proof(space, prop, seen):
+        def proof(space, prop):
             key = (space, prop)
             if key in seen:
                 raise SiteError(f"cyclic conditional proof: {space}/{prop}")
-            hit = ctx_cache.get(key)
+            hit = ctx_get(key)
             if hit is not None:
                 return hit
-            row = rows_cache.get(space)
+            row = rows_get(space)
             if row is None:
                 row = rows_cache[space] = space_row(self.c, space, axioms)
             d = row.derivation(prop)
             if d is None:
                 raise KeyError(prop)
-            sl = subj_root.get(space)
+            sl = subj_get(space)
             if sl is None:
-                sl = subj_root[space] = str(escape(self.arg_subject_link(space, root)))
+                s_val = self.arg_subject_link(space, root)
+                sl = subj_root[space] = str(s_val) if isinstance(s_val, Markup) else str(escape(s_val))
             pkey = (prop, d.value)
-            pr = pred_cache.get(pkey)
+            pr = pred_get(pkey)
             if pr is None:
-                pr = pred_cache[pkey] = str(escape(self.predicate(prop, d.value, subject="")))
+                p_val = self.predicate(prop, d.value, subject="")
+                pr = pred_cache[pkey] = str(p_val) if isinstance(p_val, Markup) else str(escape(p_val))
             assertion = f"{sl} {pr}"
             if d.asserted:
                 out = (f'{assertion} (<a href="{esc_root}{escape(self.href("space", space, "p-" + prop))}">'
                        f'the proof</a>)')
                 ctx_cache[key] = out
                 return out
-            next_seen = seen | {key}
-            steps = [f"<li>{proof(subj, p, next_seen)}</li>" for subj, p, _ in dict.fromkeys(d.premises)]
+            seen_add(key)
+            try:
+                prems = d.premises
+                if len(prems) <= 1:
+                    steps = [f"<li>{proof(subj, p)}</li>" for subj, p, _ in prems]
+                else:
+                    steps = [f"<li>{proof(subj, p)}</li>" for subj, p, _ in dict.fromkeys(prems)]
+            finally:
+                seen_discard(key)
             thm = theorems.get(d.theorem)
             if thm is not None and thm.conditions:
                 branch_cell = Cell(space, prop, "true" if d.value else "false", d.status,
                                    d, False, {}, [])
                 for subj, cid in self.step_conditions(branch_cell):
                     steps.append(f"<li>{escape(self.condition_html(subj, cid, self.arg_subject_link(subj, root)))}</li>")
-            tl = thm_root.get(d.theorem)
+            tl = thm_get(d.theorem)
             if tl is None:
-                tl = thm_root[d.theorem] = str(escape(self.link("theorem", d.theorem, root)))
+                t_val = self.link("theorem", d.theorem, root)
+                tl = thm_root[d.theorem] = str(t_val) if isinstance(t_val, Markup) else str(escape(t_val))
             out = f'{assertion} by “{tl}”<ul>{"".join(steps)}</ul>'
             ctx_cache[key] = out
             return out
 
-        return Markup(proof(sid, pid, set()))
+        return Markup(proof(sid, pid))
 
     @staticmethod
     def how_word(cell: Cell) -> str:

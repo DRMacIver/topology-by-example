@@ -55,9 +55,12 @@ _UL_A_HREF = re.compile(r'<a href="([^"]++)">')
 _BRACE_ENTITY_RE = re.compile(r"&(?:#(?:0*123|0*37|[xX]0*(?:7[bB]|25))|[lL](?:brace|cub)|[pP]ercnt)")
 # Shared strictly-balanced possessive inline grammar (no `style=`, `src=`, `id=`, `<code>`,
 # `<pre>`, `<script>`, `<nav>`, `<main>`, comments, or `&` in hrefs).
+_SAFE_LEAF_SPAN = (
+    r'<span (?:aria-hidden="true"|class="[^"<>&\'\r\n]*+"(?: aria-hidden="true")?)>[^<>\r\n]*+</span>'
+)
 _SAFE_SPAN = (
-    r'<span (?:class|aria-hidden)="[^"<>&\'\r\n]*+">'
-    r'(?:[^<]++|<span aria-hidden="true">[^<>\r\n]*+</span>)*+</span>'
+    r'<span (?:aria-hidden="true"|class="[^"<>&\'\r\n]*+"(?: aria-hidden="true")?)>'
+    r'(?:[^<]++|' + _SAFE_LEAF_SPAN + r')*+</span>'
 )
 _SAFE_INLINE = (
     r'(?:[^<]++'
@@ -110,6 +113,15 @@ _TR_CELLS_RE = re.compile(
     r'(?:[^<]++|' + _SAFE_SPAN + r'|<(sub|sup|em|strong|i|b)>[^<\r\n]*+</\2>)*+</a>'
     r'|<(sub|sup|em|strong|i|b)>[^<\r\n]*+</\3>)*+'
     r'</\1>\s*)++\Z'
+)
+# Safe `<ul>...</ul>` / `<ul class="...">...</ul>` lists (theorems, derived uses, facts, examples).
+_UL_SAFE_LIST_RE = re.compile(
+    r'\s*(?:<li(?: (?:data-filter|class)="[^"<>&\'\r\n]*+")?>'
+    r'(?:[^<]++|' + _SAFE_SPAN +
+    r'|<a (?:class="[^"<>&\'\r\n]*+" )?href="[^"<>&\'\r\n]++"(?: title="[^"<>&\'\r\n]*+")?>'
+    r'(?:[^<]++|' + _SAFE_SPAN + r'|<(sub|sup|em|strong|i|b)>[^<\r\n]*+</\1>)*+</a>'
+    r'|<(sub|sup|em|strong|i|b)>[^<\r\n]*+</\2>)*+'
+    r'</li>\s*)++\Z'
 )
 
 
@@ -975,12 +987,13 @@ class _PageAndResources(_Page):
                                         text_append(" ")
                                         i = end_tr + 5
                                         continue
-                        if inner == "ul" and not in_script and not in_code and rawdata.startswith('<li><a href="', gt + 1):
-                            end_ul = find("</ul>", gt + 14)
-                            if end_ul > gt + 14:
+                        if inner == "ul" and not in_script and not in_code:
+                            end_ul = find("</ul>", gt + 1)
+                            if end_ul > gt + 1:
                                 block = rawdata[gt + 1 : end_ul]
                                 if (
-                                    "\n" not in block
+                                    rawdata.startswith('<li><a href="', gt + 1)
+                                    and "\n" not in block
                                     and "{" not in block
                                     and "%" not in block
                                     and ("&" not in block or _BRACE_ENTITY_RE.search(block) is None)
@@ -990,6 +1003,21 @@ class _PageAndResources(_Page):
                                     if "#main" not in hrefs:
                                         self.links.extend((h, lineno) for h in hrefs)
                                         # Non-brace separator prevents any `{` before `<ul>` and `{` after `</ul>` from merging.
+                                        text_append(" ")
+                                        i = end_ul + 5
+                                        continue
+                                if (
+                                    "{{" not in block
+                                    and "{%" not in block
+                                    and "%}" not in block
+                                    and ("&" not in block or _BRACE_ENTITY_RE.search(block) is None)
+                                    and _UL_SAFE_LIST_RE.match(block) is not None
+                                ):
+                                    blk_links, new_lineno = _scan_safe_block_links(block, lineno)
+                                    if blk_links is not None:
+                                        if blk_links:
+                                            self.links.extend(blk_links)
+                                        lineno = new_lineno
                                         text_append(" ")
                                         i = end_ul + 5
                                         continue
@@ -1222,11 +1250,30 @@ class _PageAndResources(_Page):
                                 q2 = rest.find('"', q1 + 1)
                                 if q2 == len(rest) - 1:
                                     attr = rest[:q1]
-                                    if attr in ("class=", "scope=", "data-filter=", "aria-labelledby="):
+                                    if attr in ("class=", "scope=", "data-filter=", "aria-labelledby=", "aria-hidden="):
                                         self._style = False
                                         self._script = False
                                         if not in_script and not in_code:
-                                            if tag == "p" and rest == 'class="combo-values"':
+                                            if tag == "ul" and attr == "class=":
+                                                end_ul = find("</ul>", gt + 1)
+                                                if end_ul > gt + 1:
+                                                    block = rawdata[gt + 1 : end_ul]
+                                                    if (
+                                                        "{{" not in block
+                                                        and "{%" not in block
+                                                        and "%}" not in block
+                                                        and ("&" not in block or _BRACE_ENTITY_RE.search(block) is None)
+                                                        and _UL_SAFE_LIST_RE.match(block) is not None
+                                                    ):
+                                                        blk_links, new_lineno = _scan_safe_block_links(block, lineno)
+                                                        if blk_links is not None:
+                                                            if blk_links:
+                                                                self.links.extend(blk_links)
+                                                            lineno = new_lineno
+                                                            text_append(" ")
+                                                            i = end_ul + 5
+                                                            continue
+                                            elif tag == "p" and rest == 'class="combo-values"':
                                                 end_p = find("</p>", gt + 1)
                                                 if end_p > gt + 1:
                                                     block = rawdata[gt + 1 : end_p]
