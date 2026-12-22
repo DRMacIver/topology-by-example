@@ -6,8 +6,7 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 75 of the 101 occur, and Lean proves this for 74 of them.** The other one is CH with
-Souslin's hypothesis, due to Jensen.
+**At least 75 of the 101 occur, and Lean proves this for all of them.**
 What is left mostly involves Souslin's hypothesis
 without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
 
@@ -29,7 +28,7 @@ Five are special.
 
 | | With a Souslin tree | Souslin's hypothesis |
 |---|---|---|
-| CH | models 1, 5a | Jensen |
+| CH | models 1, 5a | $R$ |
 | $\mathfrak t>\aleph_1$ | models 6b, 7a | [mixed iteration](#the-mixed-iteration), without $\mathrm{MA}(\aleph_1)$ |
 | $\mathrm{MA}(\aleph_1)$ | impossible | models 4, 6, 8, 10, 12 |
 
@@ -123,7 +122,7 @@ since $p$ can be strengthened to give the bit the other value.
    $A=\{x_\xi:c_{\beta_\xi}(0)=1\}$. Take $\xi$ with $\beta_\xi$ beyond the stage of $c$ and the support of
    $p_0$. Then $p$ can be found below stage $\beta_\xi$.
 
-3. **A finite-support iteration of length $\omega_2$ of ground-model Suslin ccc posets**, meaning
+2. **A finite-support iteration of length $\omega_2$ of ground-model Suslin ccc posets**, meaning
    ccc posets on sets of reals whose order and incompatibility are analytic with ground parameters. We
    require a definable bit at each stage which the trivial condition leaves undecided. For Hechler
    forcing take the parity of the first value of the generic function, and for random forcing the first bit. For
@@ -132,7 +131,7 @@ since $p$ can be strengthened to give the bit the other value.
    $\beta_\xi\notin S_\xi$. Let $S$ serve for both $c$ and $p_0$, and take $\xi$ with $\beta_\xi\notin S$. Now
    $p$ can be found in $P_{S\cup S_\xi}$, and so it says nothing about stage $\beta_\xi$.
 
-4. **Force with a Souslin tree**, by
+3. **Force with a Souslin tree**, by
    [Moore, Hrušák and Džamonja, Theorems 6.15 and 6.16](https://arxiv.org/abs/math/0608641).
    This also makes $\mathfrak t=\aleph_1$. The same paper shows in Theorems 6.6 and 6.16 that
    there are no $Q$-sets in the usual countable-support models of length $\omega_2$, such as the
@@ -542,6 +541,11 @@ Take Cohen forcing for the other posets. A nonmeagre set of reals stays nonmeagr
 countable supports. This gives **cell 8, power S**, which is
 [proved in Lean](../../lean/TopologyByExample/Forcing/ProperModels/CohenModel.lean).
 
+If $R$ is iterated alone, with countable supports and length $\omega_2$ over a model of CH, then no new countable sets of old elements appear, so CH
+still holds. The proof takes a countable elementary submodel $K$ and an increasing sequence of larger models. By induction on the stages, a filter generic over $K$ has an
+extension to each later stage that works for all lower bounds of the filter which are generic for the larger models. This gives **CH with Souslin's hypothesis**, a theorem of Jensen,
+[proved in Lean](../../lean/TopologyByExample/Forcing/NoNewReals/Main.lean).
+
 Other posets give other cells, and by the collapse below each power row also gives the plain row.
 
 * Mathias reals at some stages and Cohen reals at others make all five cardinals larger than $\aleph_1$. This is **cell 1, power S**.
@@ -598,10 +602,9 @@ I found no new implication, so 101 may still be too large. The open places fall 
 
 1. **Souslin's hypothesis by countable supports** (cells 11P and 12P). The poset $R$ should be alternated with a poset which adds reals.
    What is needed is a theorem that a partition of the ground model survives.
-2. **CH with Souslin's hypothesis.** This needs a theorem that an iteration of $R$ adds no reals at limit stages.
-3. **$Q$-sets with $\mathfrak d=\aleph_1$ and a partition** (cells 11P and 12P). The partition must survive the posets of Judah and Shelah.
-4. **$Q$-sets with $\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak d$** (cells 2, 2B, 4, 6, 6B, 9 and 10).
-5. **Can Borel's conjecture fail with $\operatorname{cov}(\mathcal M)=\aleph_1$ and large $\mathfrak b$ and $\mathfrak s$?** This is cell 2. Random reals over a
+2. **$Q$-sets with $\mathfrak d=\aleph_1$ and a partition** (cells 11P and 12P). The partition must survive the posets of Judah and Shelah.
+3. **$Q$-sets with $\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak d$** (cells 2, 2B, 4, 6, 6B, 9 and 10).
+4. **Can Borel's conjecture fail with $\operatorname{cov}(\mathcal M)=\aleph_1$ and large $\mathfrak b$ and $\mathfrak s$?** This is cell 2. Random reals over a
    model of Martin's axiom make $\mathfrak s=\aleph_1$, iterations with finite supports add Cohen reals, and the Mathias model satisfies Borel's conjecture.
 
 ## How far each source was checked
@@ -611,7 +614,7 @@ I found no new implication, so 101 may still be too large. The open places fall 
   (introduction), Miller on MAD $Q$-sets, Moore–Hrušák–Džamonja, and Switzer. Switzer also
   states Laver's theorem on random reals with a sketch of the proof. I could not access
   Laver's paper. Brian's theorem and Miller's partition posets are quoted from the papers above.
-* **Used as standard, not looked up**: Jensen's model of CH with Souslin's hypothesis, Baumgartner–Dordal,
+* **Used as standard, not looked up**: Baumgartner–Dordal,
   Judah–Shelah on Suslin forcing, and Miyamoto's
   iteration theorem for the Mathias model.
 

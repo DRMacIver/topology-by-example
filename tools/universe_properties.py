@@ -23,8 +23,9 @@ DATA = ROOT / "notes/forcing/universe-properties.yaml"
 COMBINATIONS = ROOT / "notes/forcing/universe-combinations.yaml"
 LEAN = ROOT / "lean/TopologyByExample/Forcing"
 REALISED = re.compile(
-    r"^theorem (?:UniverseProfile\.)?(realised_\w+)\s*:\s*\(?(withTree|withoutTree|withQSet|continuumHypothesis"
-    r"|largeTowerNumber|martinAxiom)((?:\s+(?:true|false))*)\)?\.Realised",
+    r"^theorem (?:UniverseProfile\.)?(realised_\w+)\s*:\s*\(?(?:UniverseProfile\.)?"
+    r"(withTree|withoutTree|withQSet|continuumHypothesis|largeTowerNumber|martinAxiom)"
+    r"((?:\s+(?:true|false))*)\)?\.Realised",
     re.MULTILINE,
 )
 RELATIONS = ("equivalent", "negation", "related")
