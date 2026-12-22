@@ -604,8 +604,10 @@ class Trail:
     axioms: tuple[str, ...] = ()
 
     def __add__(self, other: Trail) -> Trail:
-        if self is other:
+        if self is other or other is _TRAIL_EMPTY:
             return self
+        if self is _TRAIL_EMPTY:
+            return other
         # most sums have an empty side (the path from a symbol to itself)
         of, or_, oa = other.facts, other.results, other.axioms
         if not (of or or_ or oa):
@@ -619,6 +621,14 @@ class Trail:
             f = sf
         elif len(of) == 1:
             f = sf if of[0] in sf else sf + of
+        elif len(of) == 2:
+            o0, o1 = of
+            if o0 in sf:
+                f = sf if o1 in sf else (*sf, o1)
+            elif o1 in sf or o1 == o0:
+                f = (*sf, o0)
+            else:
+                f = (*sf, o0, o1)
         else:
             f = tuple(dict.fromkeys(sf + of))
         if not sr:
@@ -627,6 +637,14 @@ class Trail:
             r = sr
         elif len(or_) == 1:
             r = sr if or_[0] in sr else sr + or_
+        elif len(or_) == 2:
+            o0, o1 = or_
+            if o0 in sr:
+                r = sr if o1 in sr else (*sr, o1)
+            elif o1 in sr or o1 == o0:
+                r = (*sr, o0)
+            else:
+                r = (*sr, o0, o1)
         else:
             r = tuple(dict.fromkeys(sr + or_))
         if not sa:
@@ -704,74 +722,130 @@ def read_computations(c) -> dict[str, tuple[tuple[str, str, str, str], ...]]:
     return {sid: tuple(items) for sid, items in by_space.items()}
 
 
+_TRAIL_EMPTY = Trail()
 _TRAIL_CARD = Trail(results=(NS + "card",))
 _TRAIL_POWER_MONO = Trail(results=("Cardinal.power_le_power_left",))
 _TRAIL_SUCC_LE = Trail(results=("Order.succ_le_iff",))
 _TRAIL_LT_SUCC = Trail(results=("Order.lt_succ_iff",))
 
 
+_INDEX = {k: i for i, k in enumerate(SYMBOLS)}
+_NAMES = tuple(SYMBOLS)
+_N = len(_NAMES)
+_PAIRS = tuple((a, b) for a in _NAMES for b in _NAMES)
 _SYM_BIT = {k: 1 << i for i, k in enumerate(SYMBOLS)}
-_BIT_SYM = {1 << i: k for i, k in enumerate(SYMBOLS)}
+_BIT_IDX = {1 << i: i for i in range(_N)}
+_BITS = tuple(1 << i for i in range(_N))
+_OFFSETS = tuple(i * _N for i in range(_N))
+_CONST_IDX = tuple((_INDEX[k], 1 << _INDEX[k], k) for k in CONSTANTS)
 
 
 class Order:
     """Incremental transitive closure. A strict path beats any weak path."""
     def __init__(self):
-        self.paths = {(k, k): (False, Trail()) for k in SYMBOLS}
-        self.before = {k: [k] for k in SYMBOLS}
-        self.after = {k: [k] for k in SYMBOLS}
-        self._reach = {k: 1 << i for i, k in enumerate(SYMBOLS)}
-        self._strict = {k: 0 for k in SYMBOLS}
+        n = _N
+        paths_arr: list[tuple[bool, Trail] | None] = [None] * (n * n)
+        diag = (False, _TRAIL_EMPTY)
+        path_order = [i * n + i for i in range(n)]
+        for idx in path_order:
+            paths_arr[idx] = diag
+        self._paths_arr: list[tuple[bool, Trail] | None] | None = paths_arr
+        self._path_order: list[int] | None = path_order
+        self._before_arr: list[list[int]] | None = [[i] for i in range(n)]
+        self._after_arr: list[list[int]] | None = [[i] for i in range(n)]
+        self._reach_arr: list[int] | None = [1 << i for i in range(n)]
+        self._strict_arr: list[int] | None = [0] * n
         self._strict_count = 0
+
+    def __getattr__(self, name: str):
+        if name not in ("paths", "before", "after"):
+            raise AttributeError(name)
+        paths_arr = self.__dict__.get("_paths_arr")
+        if paths_arr is None:
+            raise AttributeError(name)
+        pairs, names = _PAIRS, _NAMES
+        self.paths = {pairs[idx]: paths_arr[idx] for idx in self._path_order}
+        self.before = {names[i]: [names[x] for x in row] for i, row in enumerate(self._before_arr)}
+        self.after = {names[i]: [names[x] for x in row] for i, row in enumerate(self._after_arr)}
+        return self.__dict__[name]
 
     def copy(self) -> Order:
         new = Order.__new__(Order)
-        new.paths = dict(self.paths)
-        new.before = {k: list(v) for k, v in self.before.items()}
-        new.after = {k: list(v) for k, v in self.after.items()}
-        new._reach = dict(self._reach)
-        new._strict = dict(self._strict)
+        if self._reach_arr is None:
+            self._init_arrays()
+        new._paths_arr = list(self._paths_arr)
+        new._path_order = list(self._path_order)
+        new._before_arr = [list(v) for v in self._before_arr]
+        new._after_arr = [list(v) for v in self._after_arr]
+        new._reach_arr = list(self._reach_arr)
+        new._strict_arr = list(self._strict_arr)
         new._strict_count = self._strict_count
         return new
 
-    def _init_bits(self) -> None:
-        bit = _SYM_BIT
-        reach = {k: 0 for k in SYMBOLS}
-        strict_m = {k: 0 for k in SYMBOLS}
-        for (a, b), (s, _) in self.paths.items():
-            bm = bit[b]
-            reach[a] |= bm
-            if s:
-                strict_m[a] |= bm
-        self._reach = reach
-        self._strict = strict_m
+    def _init_arrays(self) -> None:
+        n = _N
+        idx_of = _INDEX
+        bits = _BITS
+        paths_arr: list[tuple[bool, Trail] | None] = [None] * (n * n)
+        path_order: list[int] = []
+        reach = [0] * n
+        strict_m = [0] * n
+        strict_count = 0
+        for (a, b), val in self.paths.items():
+            ai = idx_of[a]
+            bi = idx_of[b]
+            idx = ai * n + bi
+            paths_arr[idx] = val
+            path_order.append(idx)
+            bm = bits[bi]
+            reach[ai] |= bm
+            if val[0]:
+                strict_m[ai] |= bm
+                strict_count += 1
+        before_d = self.before
+        after_d = self.after
+        self._paths_arr = paths_arr
+        self._path_order = path_order
+        self._before_arr = [[idx_of[x] for x in before_d[k]] for k in _NAMES]
+        self._after_arr = [[idx_of[x] for x in after_d[k]] for k in _NAMES]
+        self._reach_arr = reach
+        self._strict_arr = strict_m
+        self._strict_count = strict_count
 
-    def add(self, a: str, b: str, proof: Trail, strict: bool = False) -> None:
-        reach = self._reach
+    def _add_idx(self, ai: int, bi: int, proof: Trail, strict: bool = False) -> None:
+        reach = self._reach_arr
         if reach is None:
-            self._init_bits()
-            reach = self._reach
-        strict_m = self._strict
-        bit = _SYM_BIT
-        b_bit = bit[b]
-        if (strict_m[a] if strict else reach[a]) & b_bit:
+            self._init_arrays()
+            reach = self._reach_arr
+        strict_m = self._strict_arr
+        bits = _BITS
+        b_bit = bits[bi]
+        if (strict_m[ai] if strict else reach[ai]) & b_bit:
             return
-        a_bit = bit[a]
-        if reach[b] & a_bit:
-            if strict or (strict_m[b] & a_bit):
-                rev = self.paths[b, a]
-                raise ValueError(f"inconsistent cardinal bounds: {a}, {b}, {proof}, {rev}")
-        paths = self.paths
-        before = self.before
-        after = self.after
-        after_b = after[b]
-        after_b_mask = reach[b]
-        after_b_strict = strict_m[b]
-        before_a = tuple(before[a])
-        bit_sym = _BIT_SYM
+        n = _N
+        a_bit = bits[ai]
+        paths = self._paths_arr
+        if reach[bi] & a_bit:
+            if strict or (strict_m[bi] & a_bit):
+                rev = paths[bi * n + ai]
+                raise ValueError(f"inconsistent cardinal bounds: {_NAMES[ai]}, {_NAMES[bi]}, {proof}, {rev}")
+        if "paths" in self.__dict__:
+            del self.__dict__["paths"]
+            self.__dict__.pop("before", None)
+            self.__dict__.pop("after", None)
+        before = self._before_arr
+        after = self._after_arr
+        path_order_append = self._path_order.append
+        after_b = after[bi]
+        after_b_mask = reach[bi]
+        after_b_strict = strict_m[bi]
+        before_a = tuple(before[ai])
+        bit_idx = _BIT_IDX
+        offsets = _OFFSETS
+        b_off = offsets[bi]
         added_strict = 0
-        proof_empty = not (proof.facts or proof.results or proof.axioms)
-        after_b_items: list[tuple[str, int, bool, Trail, bool]] | None = None
+        proof_empty = proof is _TRAIL_EMPTY or not (proof.facts or proof.results or proof.axioms)
+        after_b_items: list[tuple[int, int, bool, Trail, bool]] | None = None
         for x in before_a:
             rx = reach[x]
             stx = strict_m[x]
@@ -780,83 +854,96 @@ class Order:
                 need = after_b_mask & ~stx
                 if not need:
                     continue
-                px = paths[x, a][1]
-                px_proof = px if proof_empty else (proof if not (px.facts or px.results or px.axioms) else px + proof)
-                px_empty = not (px_proof.facts or px_proof.results or px_proof.axioms)
+                x_off = offsets[x]
+                px = paths[x_off + ai][1]
+                px_proof = px if proof_empty else (proof if (px is _TRAIL_EMPTY or not (px.facts or px.results or px.axioms)) else px + proof)
+                px_empty = px_proof is _TRAIL_EMPTY or not (px_proof.facts or px_proof.results or px_proof.axioms)
                 after_x = after[x]
                 if need & (need - 1) == 0:
-                    y = bit_sym[need]
+                    y = bit_idx[need]
+                    idx = x_off + y
                     if not (rx & need):
                         before[y].append(x)
                         after_x.append(y)
                         reach[x] = rx | need
+                        path_order_append(idx)
                     strict_m[x] = stx | need
                     added_strict += 1
-                    py = paths[b, y][1]
-                    paths[x, y] = (True, px_proof if not (py.facts or py.results or py.axioms) else (py if px_empty else px_proof + py))
+                    py = paths[b_off + y][1]
+                    paths[idx] = (True, px_proof if (py is _TRAIL_EMPTY or not (py.facts or py.results or py.axioms)) else (py if px_empty else px_proof + py))
                     continue
                 if after_b_items is None:
                     after_b_items = [
-                        (y, bit[y], sy, py, not (py.facts or py.results or py.axioms))
+                        (y, bits[y], sy, py, py is _TRAIL_EMPTY or not (py.facts or py.results or py.axioms))
                         for y in after_b
-                        for sy, py in (paths[b, y],)
+                        for sy, py in (paths[b_off + y],)
                     ]
                 for y, y_bit, _sy, py, py_empty in after_b_items:
                     if not (need & y_bit):
                         continue
+                    idx = x_off + y
                     if not (rx & y_bit):
                         before[y].append(x)
                         after_x.append(y)
                         rx |= y_bit
+                        path_order_append(idx)
                     stx |= y_bit
                     added_strict += 1
-                    paths[x, y] = (True, px_proof if py_empty else (py if px_empty else px_proof + py))
+                    paths[idx] = (True, px_proof if py_empty else (py if px_empty else px_proof + py))
                 reach[x] = rx
                 strict_m[x] = stx
             else:
                 need = (after_b_mask & ~rx) | (after_b_strict & ~stx)
                 if not need:
                     continue
-                px = paths[x, a][1]
-                px_proof = px if proof_empty else (proof if not (px.facts or px.results or px.axioms) else px + proof)
-                px_empty = not (px_proof.facts or px_proof.results or px_proof.axioms)
+                x_off = offsets[x]
+                px = paths[x_off + ai][1]
+                px_proof = px if proof_empty else (proof if (px is _TRAIL_EMPTY or not (px.facts or px.results or px.axioms)) else px + proof)
+                px_empty = px_proof is _TRAIL_EMPTY or not (px_proof.facts or px_proof.results or px_proof.axioms)
                 after_x = after[x]
                 if need & (need - 1) == 0:
-                    y = bit_sym[need]
-                    sy, py = paths[b, y]
+                    y = bit_idx[need]
+                    sy, py = paths[b_off + y]
+                    idx = x_off + y
                     if not (rx & need):
                         before[y].append(x)
                         after_x.append(y)
                         reach[x] = rx | need
+                        path_order_append(idx)
                     if sy:
                         strict_m[x] = stx | need
                         added_strict += 1
-                    paths[x, y] = (sy, px_proof if not (py.facts or py.results or py.axioms) else (py if px_empty else px_proof + py))
+                    paths[idx] = (sy, px_proof if (py is _TRAIL_EMPTY or not (py.facts or py.results or py.axioms)) else (py if px_empty else px_proof + py))
                     continue
                 if after_b_items is None:
                     after_b_items = [
-                        (y, bit[y], sy, py, not (py.facts or py.results or py.axioms))
+                        (y, bits[y], sy, py, py is _TRAIL_EMPTY or not (py.facts or py.results or py.axioms))
                         for y in after_b
-                        for sy, py in (paths[b, y],)
+                        for sy, py in (paths[b_off + y],)
                     ]
                 for y, y_bit, sy, py, py_empty in after_b_items:
                     if not (need & y_bit):
                         continue
+                    idx = x_off + y
                     if not (rx & y_bit):
                         before[y].append(x)
                         after_x.append(y)
                         rx |= y_bit
+                        path_order_append(idx)
                     if sy:
                         stx |= y_bit
                         added_strict += 1
-                    paths[x, y] = (sy, px_proof if py_empty else (py if px_empty else px_proof + py))
+                    paths[idx] = (sy, px_proof if py_empty else (py if px_empty else px_proof + py))
                 reach[x] = rx
                 strict_m[x] = stx
         if added_strict:
             self._strict_count += added_strict
 
-    def compare(self, a: str, b: str, _bit=_SYM_BIT) -> str:
-        reach = self._reach
+    def add(self, a: str, b: str, proof: Trail, strict: bool = False) -> None:
+        self._add_idx(_INDEX[a], _INDEX[b], proof, strict)
+
+    def compare(self, a: str, b: str, _idx=_INDEX, _bits=_BITS) -> str:
+        reach = self._reach_arr
         if reach is None:
             paths = self.paths
             ab = paths.get((a, b))
@@ -868,65 +955,68 @@ class Order:
             if ba is not None:
                 return ">" if ba[0] else "≥"
             return "?"
-        bm = _bit.get(b)
-        if bm is None:
+        try:
+            ai = _idx[a]
+            bi = _idx[b]
+        except KeyError:
             return "?"
-        ra = reach.get(a)
-        if ra is None:
-            return "?"
-        am = _bit[a]
-        if ra & bm:
-            if reach[b] & am:
+        bm = _bits[bi]
+        am = _bits[ai]
+        if reach[ai] & bm:
+            if reach[bi] & am:
                 return "="
-            return "<" if (self._strict[a] & bm) else "≤"
-        if reach[b] & am:
-            return ">" if (self._strict[b] & am) else "≥"
+            return "<" if (self._strict_arr[ai] & bm) else "≤"
+        if reach[bi] & am:
+            return ">" if (self._strict_arr[bi] & am) else "≥"
         return "?"
 
     def value(self, key: str) -> Value:
-        paths = self.paths
-        reach = self._reach
+        reach = self._reach_arr
         if reach is None:
-            self._init_bits()
-            reach = self._reach
-        strict_m = self._strict
-        bit = _SYM_BIT
-        key_bit = bit[key]
-        reach_key = reach[key]
-        strict_key = strict_m[key]
+            self._init_arrays()
+            reach = self._reach_arr
+        paths = self._paths_arr
+        strict_m = self._strict_arr
+        offsets = _OFFSETS
+        ki = _INDEX[key]
+        k_off = offsets[ki]
+        key_bit = _BITS[ki]
+        reach_key = reach[ki]
+        strict_key = strict_m[ki]
+        const_idx = _CONST_IDX
         # Under CH, for instance, either name may denote the same value.
-        for k in CONSTANTS:
-            if (reach[k] & key_bit) and (reach_key & bit[k]):
-                return Value(Bound(k, *paths[k, key]), Bound(k, *paths[key, k]))
+        for ci, c_bit, cname in const_idx:
+            if (reach[ci] & key_bit) and (reach_key & c_bit):
+                return Value(Bound(cname, *paths[offsets[ci] + ki]), Bound(cname, *paths[k_off + ci]))
 
         # Keep the tightest comparable bound. If several are incomparable
         # the first in display order wins. All remain searchable.
         lo: Bound | None = None
-        avail_lo = [(k, bit[k], reach[k], strict_m[k], bool(strict_m[k] & key_bit))
-                    for k in CONSTANTS if reach[k] & key_bit]
-        for k, kb, rk, skm, sk in avail_lo:
+        avail_lo = [(ci, c_bit, cname, reach[ci], strict_m[ci], bool(strict_m[ci] & key_bit))
+                    for ci, c_bit, cname in const_idx if reach[ci] & key_bit]
+        for ci, cb, cname, rk, skm, sk in avail_lo:
             dominated = False
-            for _j, jb, rj, _sjm, sj in avail_lo:
-                if (rk & jb) and not (rj & kb):
+            for _ji, jb, _jname, rj, _sjm, sj in avail_lo:
+                if (rk & jb) and not (rj & cb):
                     if not sk or sj or (skm & jb):
                         dominated = True
                         break
             if not dominated:
-                lo = Bound(k, *paths[k, key])
+                lo = Bound(cname, *paths[offsets[ci] + ki])
                 break
 
         hi: Bound | None = None
-        avail_hi = [(k, bit[k], reach[k], bool(strict_key & bit[k]))
-                    for k in CONSTANTS if reach_key & bit[k]]
-        for k, kb, rk, sk in avail_hi:
+        avail_hi = [(ci, c_bit, cname, reach[ci], bool(strict_key & c_bit))
+                    for ci, c_bit, cname in const_idx if reach_key & c_bit]
+        for ci, cb, cname, rk, sk in avail_hi:
             dominated = False
-            for j, jb, rj, sj in avail_hi:
-                if (rj & kb) and not (rk & jb):
-                    if not sk or sj or (strict_m[j] & kb):
+            for ji, jb, _jname, rj, sj in avail_hi:
+                if (rj & cb) and not (rk & jb):
+                    if not sk or sj or (strict_m[ji] & cb):
                         dominated = True
                         break
             if not dominated:
-                hi = Bound(k, *paths[key, k])
+                hi = Bound(cname, *paths[k_off + ci])
                 break
 
         if lo and not lo.strict and lo.term == ("zero" if key == "size" else "aleph0"):
@@ -1027,7 +1117,50 @@ def _premise_edges(facts: frozenset[str], direct: tuple[tuple[str, str, str, str
     return unequal, todo
 
 
-_TRAIL_EMPTY = Trail()
+def _premise_edges_idx(facts: frozenset[str], direct: tuple[tuple[str, str, str, str], ...], add_idx) -> tuple[list, list]:
+    """Integer-indexed counterpart of :func:`_premise_edges` for :func:`deduce_reference`."""
+    if "@ch" in facts:
+        add_idx(_IDX_C, _IDX_ALEPH1, _TRAIL_CH, False)
+    if "~@ch" in facts:
+        add_idx(_IDX_ALEPH1, _IDX_C, _TRAIL_NCH, True)
+    add_idx(_IDX_ZERO, _IDX_SIZE, _TRAIL_EMPTY, False)
+    unequal = []
+    for pid, npid, domain, ai, bi, a_bit, b_bit, is_eq, yes_strict, no_strict, yes_trail, no_trail in _REF_BRIDGE_TABLE:
+        if domain and domain not in facts:
+            continue
+        if pid in facts:
+            add_idx(ai, bi, yes_trail, yes_strict)
+            if is_eq:
+                add_idx(bi, ai, yes_trail, False)
+        elif npid in facts:
+            if is_eq:
+                unequal.append((ai, bi, a_bit, b_bit, no_trail))
+            else:
+                add_idx(bi, ai, no_trail, no_strict)
+    idx_of = _INDEX
+    for a, op, b, name in direct:
+        if "pseudocharacter" in (a, b) and "t1" not in facts:
+            raise ValueError("a pseudocharacter computation requires verified T₁")
+        tr = Trail(results=(name,))
+        ai, bi = idx_of[a], idx_of[b]
+        add_idx(ai, bi, tr, op == "<")
+        if op == "=":
+            add_idx(bi, ai, tr, False)
+    todo = []
+    t1 = "t1" in facts
+    issuperset = facts.issuperset
+    for li, ri, r_bit, guards, pseudocharacter, proof, needs_idx in _REF_RULE_TABLE:
+        if guards and not issuperset(guards):
+            continue
+        if pseudocharacter and not t1:
+            continue
+        if needs_idx:
+            todo.append((li, ri, r_bit, proof, needs_idx))
+        else:
+            add_idx(li, ri, proof, False)
+    return unequal, todo
+
+
 _TRAIL_CH = Trail(axioms=("ch",))
 _TRAIL_NCH = Trail(axioms=("~ch",))
 _BRIDGE_TABLE = tuple(
@@ -1050,61 +1183,118 @@ _BRIDGE_TABLE = tuple(
 _RULE_TABLE = tuple((rule, rule.guards, "pseudocharacter" in (rule.left, rule.right),
                      Trail(rule.guards, (NS + rule.theorem,))) for rule in RULES)
 
+#: The consecutive small sizes between which a strict bound on the size moves one step.
+_SMALL_STEPS = tuple(zip(SMALL[:4], SMALL[1:5]))
+
+_IDX_ZERO = _INDEX["zero"]
+_IDX_ALEPH0 = _INDEX["aleph0"]
+_IDX_ALEPH1 = _INDEX["aleph1"]
+_IDX_C = _INDEX["c"]
+_IDX_SIZE = _INDEX["size"]
+_IDX_CARD = _INDEX["card"]
+_IDX_UCHAR = _INDEX["uniformCharacter"]
+_IDX_UWEIGHT = _INDEX["uniformWeight"]
+_OFF_ALEPH0 = _OFFSETS[_IDX_ALEPH0]
+_OFF_C = _OFFSETS[_IDX_C]
+_OFF_SIZE = _OFFSETS[_IDX_SIZE]
+_OFF_UCHAR = _OFFSETS[_IDX_UCHAR]
+_BIT_CARD = _BITS[_IDX_CARD]
+_BIT_SIZE = _BITS[_IDX_SIZE]
+
+_REF_BRIDGE_TABLE = tuple(
+    (
+        pid, npid, domain,
+        _INDEX[a], _INDEX[b], _BITS[_INDEX[a]], _BITS[_INDEX[b]],
+        is_eq, yes_strict, no_strict, yes_trail, no_trail,
+    )
+    for pid, npid, domain, a, b, is_eq, yes_strict, no_strict, yes_trail, no_trail in _BRIDGE_TABLE
+)
+_REF_RULE_TABLE = tuple(
+    (
+        _INDEX[rule.left],
+        _INDEX[rule.right],
+        _BITS[_INDEX[rule.right]],
+        guards,
+        pseudocharacter,
+        proof,
+        tuple((_INDEX[a], _BITS[_INDEX[b]], _OFFSETS[_INDEX[a]] + _INDEX[b]) for a, b in rule.needs),
+    )
+    for rule, guards, pseudocharacter, proof in _RULE_TABLE
+)
+_POWERS_IDX = tuple((_INDEX[a], _INDEX[p], _OFFSETS[_INDEX[a]], _BITS[_INDEX[a]], _BITS[_INDEX[p]]) for a, p in POWERS)
+_SUCCESSORS_IDX = tuple((_INDEX[a], _INDEX[b], _OFFSETS[_INDEX[a]], _BITS[_INDEX[a]], _BITS[_INDEX[b]]) for a, b in SUCCESSORS)
+_SMALL_STEPS_IDX = tuple((_INDEX[a], _INDEX[b], _OFFSETS[_INDEX[a]], _BITS[_INDEX[b]]) for a, b in _SMALL_STEPS)
+
 
 def _close(g: Order, unequal: list, todo: list) -> None:
     """Close ``g`` under the rules of the calculus (the reference for the Rust kernel's
     ``Calculus::close``, which applies the same steps in the same order)."""
-    paths = g.paths
-    pget = paths.get
-    add = g.add
-    symbols = tuple(SYMBOLS)
+    paths = g._paths_arr
+    reach = g._reach_arr
+    strict_m = g._strict_arr
+    path_order = g._path_order
+    add_idx = g._add_idx
+    offsets = _OFFSETS
+    bits = _BITS
+    n = _N
+    idx_aleph0 = _IDX_ALEPH0
+    idx_card = _IDX_CARD
+    idx_size = _IDX_SIZE
+    idx_c = _IDX_C
+    idx_uchar = _IDX_UCHAR
+    idx_uweight = _IDX_UWEIGHT
+    off_aleph0 = _OFF_ALEPH0
+    off_c = _OFF_C
+    off_size = _OFF_SIZE
+    off_uchar = _OFF_UCHAR
+    bit_card = _BIT_CARD
+    bit_size = _BIT_SIZE
+    powers_idx = _POWERS_IDX
+    succ_idx = _SUCCESSORS_IDX
+    small_idx = _SMALL_STEPS_IDX
     while True:
-        prev_len = len(paths)
+        prev_len = len(path_order)
         prev_strict = g._strict_count
-        for a, b, proof in unequal:
-            if (a, b) in paths:
-                add(a, b, proof + paths[a, b][1], True)
-            elif (b, a) in paths:
-                add(b, a, proof + paths[b, a][1], True)
-        if paths["aleph0", "card"][0]:
-            add("card", "size", paths["aleph0", "card"][1] + _TRAIL_CARD)
-        for a, p in POWERS:
-            for b, q in POWERS:
-                if (a, b) in paths and (p, q) not in paths:
-                    add(p, q, paths[a, b][1] + _TRAIL_POWER_MONO)
-        for k in symbols:
-            if (("c", k) in paths and ("uniformCharacter", k) in paths
-                    and ("uniformWeight", k) not in paths):
-                add("uniformWeight", k, paths["c", k][1] + paths["uniformCharacter", k][1])
-            if ("aleph0", k) in paths and ("size", k) in paths and ("card", k) not in paths:
-                add("card", k, paths["aleph0", k][1] + paths["size", k][1] + _TRAIL_CARD)
-            for a, b in SUCCESSORS:
-                if (b, k) not in paths:
-                    ak = pget((a, k))
-                    if ak is not None and ak[0]:
-                        add(b, k, ak[1] + _TRAIL_SUCC_LE)
-                if (k, a) not in paths:
-                    kb = pget((k, b))
-                    if kb is not None and kb[0]:
-                        add(k, a, kb[1] + _TRAIL_LT_SUCC)
-        for a, b in _SMALL_STEPS:
-            as_ = pget((a, "size"))
-            if as_ is not None and as_[0]:
-                add(b, "size", as_[1])
-            sb = pget(("size", b))
-            if sb is not None and sb[0]:
-                add("size", a, sb[1])
-        for rule, proof in todo:
-            if (rule.left, rule.right) not in paths and all(p in paths for p in rule.needs):
-                for p in rule.needs:
-                    proof += paths[p][1]
-                add(rule.left, rule.right, proof)
-        if prev_len == len(paths) and prev_strict == g._strict_count:
+        for ai, bi, a_bit, b_bit, proof in unequal:
+            if reach[ai] & b_bit:
+                add_idx(ai, bi, proof + paths[offsets[ai] + bi][1], True)
+            elif reach[bi] & a_bit:
+                add_idx(bi, ai, proof + paths[offsets[bi] + ai][1], True)
+        if strict_m[idx_aleph0] & bit_card:
+            add_idx(idx_card, idx_size, paths[off_aleph0 + idx_card][1] + _TRAIL_CARD)
+        for ai, pi, a_off, _a_bit, _p_bit in powers_idx:
+            for bi, qi, _b_off, b_bit, q_bit in powers_idx:
+                if (reach[ai] & b_bit) and not (reach[pi] & q_bit):
+                    add_idx(pi, qi, paths[a_off + bi][1] + _TRAIL_POWER_MONO)
+        for k in range(n):
+            k_bit = bits[k]
+            if (reach[idx_c] & k_bit) and (reach[idx_uchar] & k_bit) and not (reach[idx_uweight] & k_bit):
+                add_idx(idx_uweight, k, paths[off_c + k][1] + paths[off_uchar + k][1])
+            if (reach[idx_aleph0] & k_bit) and (reach[idx_size] & k_bit) and not (reach[idx_card] & k_bit):
+                add_idx(idx_card, k, paths[off_aleph0 + k][1] + paths[off_size + k][1] + _TRAIL_CARD)
+            k_off = offsets[k]
+            for ai, bi, a_off, a_bit, b_bit in succ_idx:
+                if not (reach[bi] & k_bit) and (strict_m[ai] & k_bit):
+                    add_idx(bi, k, paths[a_off + k][1] + _TRAIL_SUCC_LE)
+                if not (reach[k] & a_bit) and (strict_m[k] & b_bit):
+                    add_idx(k, ai, paths[k_off + bi][1] + _TRAIL_LT_SUCC)
+        for ai, bi, a_off, b_bit in small_idx:
+            if strict_m[ai] & bit_size:
+                add_idx(bi, idx_size, paths[a_off + idx_size][1])
+            if strict_m[idx_size] & b_bit:
+                add_idx(idx_size, ai, paths[off_size + bi][1])
+        for li, ri, r_bit, proof, needs_idx in todo:
+            if not (reach[li] & r_bit):
+                for na, nb_bit, _nidx in needs_idx:
+                    if not (reach[na] & nb_bit):
+                        break
+                else:
+                    p_acc = proof
+                    for _na, _nb_bit, nidx in needs_idx:
+                        p_acc = p_acc + paths[nidx][1]
+                    add_idx(li, ri, p_acc)
+        if prev_len == len(path_order) and prev_strict == g._strict_count:
             break
-
-
-#: The consecutive small sizes between which a strict bound on the size moves one step.
-_SMALL_STEPS = tuple(zip(SMALL[:4], SMALL[1:5]))
 
 
 def _domain_values(facts: frozenset[str], values: dict[str, Value]) -> dict[str, Value]:
@@ -1119,7 +1309,7 @@ def deduce_reference(facts: frozenset[str], direct: tuple[tuple[str, str, str, s
     if any("~" + pid in facts for pid in facts):
         raise ValueError("inconsistent cardinal premises")
     g = _base_order().copy()
-    unequal, todo = _premise_edges(facts, direct, g.add)
+    unequal, todo = _premise_edges_idx(facts, direct, g._add_idx)
     _close(g, unequal, todo)
     return Profile(g, _domain_values(facts, {k: g.value(k) for k in FUNCTIONS}))
 
@@ -1129,10 +1319,6 @@ def deduce_reference(facts: frozenset[str], direct: tuple[tuple[str, str, str, s
 #: profiles (``tests/test_cardinals_native.py``).
 NATIVE_CARDINALS = hasattr(_query, "CardinalCalculus")
 
-_INDEX = {k: i for i, k in enumerate(SYMBOLS)}
-_NAMES = tuple(SYMBOLS)
-_N = len(_NAMES)
-_PAIRS = tuple((a, b) for a in _NAMES for b in _NAMES)
 _RELATIONS = "?<≤>≥="
 _FUNCTION_KEYS = [_INDEX[k] for k in FUNCTIONS]
 
@@ -1180,8 +1366,8 @@ class NativeOrder(Order):
             self.paths = {pairs[a * n + b]: (strict, trails[t]) for a, b, strict, t in closure.paths()}
             self.before = {names[k]: [names[x] for x in row] for k, row in enumerate(closure.before())}
             self.after = {names[k]: [names[x] for x in row] for k, row in enumerate(closure.after())}
-        self._reach = None
-        self._strict = None
+        self._reach_arr = None
+        self._strict_arr = None
         self._live = True
         return self.__dict__[name]
 
@@ -1201,6 +1387,60 @@ class NativeOrder(Order):
         except KeyError:
             return "?"
 
+    def value(self, key: str) -> Value:
+        if self._dirty:
+            return Order.value(self, key)
+        codes = self._codes
+        paths = self.paths
+        offsets = _OFFSETS
+        ki = _INDEX[key]
+        k_off = offsets[ki]
+        const_idx = _CONST_IDX
+        # code values: 0='?', 1='<', 2='≤', 3='>', 4='≥', 5='='
+        for ci, _c_bit, cname in const_idx:
+            if codes[offsets[ci] + ki] == 5:
+                return Value(Bound(cname, *paths[cname, key]), Bound(cname, *paths[key, cname]))
+
+        lo: Bound | None = None
+        avail_lo = []
+        for ci, _c_bit, cname in const_idx:
+            code = codes[offsets[ci] + ki]
+            if code == 1 or code == 2 or code == 5:
+                avail_lo.append((ci, offsets[ci], cname, code == 1))
+        for ci, c_off, cname, sk in avail_lo:
+            dominated = False
+            for ji, _j_off, _jname, sj in avail_lo:
+                cj = codes[c_off + ji]
+                if cj == 1 or cj == 2:
+                    if not sk or sj or cj == 1:
+                        dominated = True
+                        break
+            if not dominated:
+                lo = Bound(cname, *paths[cname, key])
+                break
+
+        hi: Bound | None = None
+        avail_hi = []
+        for ci, _c_bit, cname in const_idx:
+            code = codes[k_off + ci]
+            if code == 1 or code == 2 or code == 5:
+                avail_hi.append((ci, cname, code == 1))
+        for ci, cname, sk in avail_hi:
+            dominated = False
+            for ji, _jname, sj in avail_hi:
+                jc = codes[offsets[ji] + ci]
+                if jc == 1 or jc == 2:
+                    if not sk or sj or jc == 1:
+                        dominated = True
+                        break
+            if not dominated:
+                hi = Bound(cname, *paths[key, cname])
+                break
+
+        if lo and not lo.strict and lo.term == ("zero" if key == "size" else "aleph0"):
+            lo = None
+        return Value(lo, hi)
+
     def __reduce__(self):
         if self._dirty:
             return _plain_order, (self.paths, self.before, self.after)
@@ -1210,8 +1450,8 @@ class NativeOrder(Order):
 def _plain_order(paths: dict, before: dict, after: dict) -> Order:
     new = Order.__new__(Order)
     new.paths, new.before, new.after = paths, before, after
-    new._reach = None
-    new._strict = None
+    new._reach_arr = None
+    new._strict_arr = None
     return new
 
 

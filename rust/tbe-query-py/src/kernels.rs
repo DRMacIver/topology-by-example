@@ -4166,10 +4166,12 @@ impl PyFrontierProgram {
         width: usize,
         args: Vec<Vec<u8>>,
     ) -> Option<Bound<'py, pyo3::types::PyBytes>> {
-        let refs: Vec<&[u8]> = args.iter().map(Vec::as_slice).collect();
-        self.inner
-            .apply(width, &refs)
-            .map(|out| pyo3::types::PyBytes::new(py, &out))
+        let inner = &self.inner;
+        let out = py.detach(|| {
+            let refs: Vec<&[u8]> = args.iter().map(Vec::as_slice).collect();
+            inner.apply(width, &refs)
+        });
+        out.map(|o| pyo3::types::PyBytes::new(py, &o))
     }
 
     #[getter]
@@ -4424,13 +4426,13 @@ impl PySatSolver {
         let inner = &mut self.inner;
         py.detach(|| {
             let n = assumptions_list.len();
-            let threads = if n < 16 {
+            let threads = if n < 4 {
                 1
             } else {
                 std::thread::available_parallelism()
                     .map_or(1, |k| k.get())
                     .min(4)
-                    .min(n / 4)
+                    .min(n / 2)
                     .max(1)
             };
             if threads <= 1 {
@@ -4455,31 +4457,36 @@ impl PySatSolver {
             }
             let base: &tbe_query_core::sat::SatSolver = inner;
             let vars_ref = &vars;
-            let chunk = n.div_ceil(threads);
-            let parts: Vec<Vec<Option<Vec<i32>>>> = std::thread::scope(|s| {
-                let handles: Vec<_> = assumptions_list
-                    .chunks(chunk)
-                    .map(|slice| {
+            let list_ref = &assumptions_list;
+            let next_idx = std::sync::atomic::AtomicUsize::new(0);
+            let parts: Vec<Vec<(usize, Option<Vec<i32>>)>> = std::thread::scope(|s| {
+                let next_ref = &next_idx;
+                let handles: Vec<_> = (0..threads)
+                    .map(|_| {
                         s.spawn(move || {
                             let mut local_solver = base.clone();
-                            slice
-                                .iter()
-                                .map(|a| {
-                                    let assumps: Vec<_> = a.iter().copied().map(dimacs_to_lit).collect();
-                                    match local_solver.forced_literals(&assumps, vars_ref) {
-                                        Ok(forced) => Some(
-                                            forced
-                                                .into_iter()
-                                                .map(|(v, pos)| {
-                                                    let d = (v + 1) as i32;
-                                                    if pos { d } else { -d }
-                                                })
-                                                .collect(),
-                                        ),
-                                        Err(_) => None,
-                                    }
-                                })
-                                .collect::<Vec<_>>()
+                            let mut local_out: Vec<(usize, Option<Vec<i32>>)> = Vec::new();
+                            loop {
+                                let i = next_ref.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                                if i >= n {
+                                    break;
+                                }
+                                let assumps: Vec<_> = list_ref[i].iter().copied().map(dimacs_to_lit).collect();
+                                let res = match local_solver.forced_literals(&assumps, vars_ref) {
+                                    Ok(forced) => Some(
+                                        forced
+                                            .into_iter()
+                                            .map(|(v, pos)| {
+                                                let d = (v + 1) as i32;
+                                                if pos { d } else { -d }
+                                            })
+                                            .collect(),
+                                    ),
+                                    Err(_) => None,
+                                };
+                                local_out.push((i, res));
+                            }
+                            local_out
                         })
                     })
                     .collect();
@@ -4488,9 +4495,11 @@ impl PySatSolver {
                     .map(|h| h.join().expect("sat batch worker does not panic"))
                     .collect()
             });
-            let mut out = Vec::with_capacity(n);
-            for p in parts {
-                out.extend(p);
+            let mut out: Vec<Option<Vec<i32>>> = vec![None; n];
+            for part in parts {
+                for (i, res) in part {
+                    out[i] = res;
+                }
             }
             out
         })

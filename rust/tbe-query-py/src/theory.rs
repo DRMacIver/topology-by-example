@@ -6,7 +6,7 @@ use std::sync::Arc;
 
 use pyo3::exceptions::{PyKeyError, PyValueError};
 use pyo3::prelude::*;
-use pyo3::types::{PyBytes, PyDict, PyString, PyTuple};
+use pyo3::types::{PyBytes, PyDict, PyString};
 use rustc_hash::FxHashMap;
 use tbe_kernels::theory::{
     GroundRequest, Grounding, Implication, PresentRequest, Theory, Transfer, TransferClause,
@@ -1065,58 +1065,107 @@ impl PyGrounding {
             None => None,
         };
         // a premise (subject, property, value) is made once for the row, however many
-        // derivations have it
-        let mut literals: Vec<Option<Bound<'py, PyTuple>>> = vec![None; 2 * self.n_roles * g.n_props];
-        for &(prop, value, status, j) in derived {
-            let clause_lits = g.clause_lits(j as usize);
-            let mut premises = Vec::with_capacity(clause_lits.len());
-            for (a, b, w) in clause_lits {
-                if a == 0 && b == prop && w == value {
-                    continue;
-                }
-                let at = 2 * (a as usize * g.n_props + b as usize) + w as usize;
-                let literal = match &literals[at] {
-                    Some(t) => t.clone(),
-                    None => {
-                        let t = (&subjects[a as usize], self.names.props[b as usize].bind(py), !w).into_pyobject(py)?;
-                        literals[at].insert(t).clone()
+        // derivations have it; track touched slots so drop only frees created tuples.
+        let lit_cap = 2 * self.n_roles * g.n_props;
+        let mut literals: Vec<*mut pyo3::ffi::PyObject> = vec![std::ptr::null_mut(); lit_cap];
+        let mut touched: Vec<usize> = Vec::with_capacity(derived.len().min(lit_cap));
+        let py_true = pyo3::types::PyBool::new(py, true).as_ptr();
+        let py_false = pyo3::types::PyBool::new(py, false).as_ptr();
+        let mut prem_ptrs: Vec<*mut pyo3::ffi::PyObject> = Vec::with_capacity(16);
+
+        let res: PyResult<()> = (|| {
+            for &(prop, value, status, j) in derived {
+                let clause_lits = g.clause_lits(j as usize);
+                prem_ptrs.clear();
+                for (a, b, w) in clause_lits {
+                    if a == 0 && b == prop && w == value {
+                        continue;
                     }
-                };
-                premises.push(literal);
-            }
-            let premises = PyTuple::new(py, premises)?;
-            let status = statuses
-                .get(status as usize)
-                .ok_or_else(|| PyKeyError::new_err("a derivation uses a status outside content.STATUSES"))?;
-            let tid = self.names.tids[g.clause_tid[j as usize] as usize].bind(py);
-            let d = match (&blank, fields) {
-                (Some(new), Some((names, rest))) => {
-                    let value = pyo3::types::PyBool::new(py, value);
-                    let first: [&Bound<'py, PyAny>; 4] = [value.as_any(), status, tid.as_any(), premises.as_any()];
-                    let values = first.into_iter().chain(rest.iter());
-                    match slots {
-                        Some(slots) => slots.make(py, values)?,
-                        None => {
-                            let d = new.call1((make,))?;
-                            for (name, x) in names.iter().zip(values) {
-                                // object.__setattr__: the class may refuse assignment (a frozen
-                                // dataclass)
-                                let ok = unsafe {
-                                    pyo3::ffi::PyObject_GenericSetAttr(d.as_ptr(), name.as_ptr(), x.as_ptr())
-                                };
-                                if ok != 0 {
-                                    return Err(PyErr::fetch(py));
-                                }
+                    let at = 2 * (a as usize * g.n_props + b as usize) + w as usize;
+                    let mut lit_ptr = literals[at];
+                    if lit_ptr.is_null() {
+                        unsafe {
+                            let tptr = pyo3::ffi::PyTuple_New(3);
+                            if tptr.is_null() {
+                                return Err(PyErr::fetch(py));
                             }
-                            d
+                            let subj_ptr = subjects[a as usize].as_ptr();
+                            let prop_ptr = self.names.props[b as usize].as_ptr();
+                            let bool_ptr = if !w { py_true } else { py_false };
+                            pyo3::ffi::Py_INCREF(subj_ptr);
+                            pyo3::ffi::Py_INCREF(prop_ptr);
+                            pyo3::ffi::Py_INCREF(bool_ptr);
+                            pyo3::ffi::PyTuple_SET_ITEM(tptr, 0, subj_ptr);
+                            pyo3::ffi::PyTuple_SET_ITEM(tptr, 1, prop_ptr);
+                            pyo3::ffi::PyTuple_SET_ITEM(tptr, 2, bool_ptr);
+                            literals[at] = tptr;
+                            touched.push(at);
+                            lit_ptr = tptr;
                         }
                     }
+                    prem_ptrs.push(lit_ptr);
                 }
-                _ => make.call1((value, status, tid, premises))?,
-            };
-            into.set_item(self.names.props[prop as usize].bind(py), d)?;
+                let premises_ptr = unsafe {
+                    let tptr = pyo3::ffi::PyTuple_New(prem_ptrs.len() as pyo3::ffi::Py_ssize_t);
+                    if tptr.is_null() {
+                        return Err(PyErr::fetch(py));
+                    }
+                    for (idx, &lp) in prem_ptrs.iter().enumerate() {
+                        pyo3::ffi::Py_INCREF(lp);
+                        pyo3::ffi::PyTuple_SET_ITEM(tptr, idx as pyo3::ffi::Py_ssize_t, lp);
+                    }
+                    tptr
+                };
+                let premises: Bound<'py, PyAny> = unsafe { Bound::from_owned_ptr(py, premises_ptr) };
+                let status = statuses
+                    .get(status as usize)
+                    .ok_or_else(|| PyKeyError::new_err("a derivation uses a status outside content.STATUSES"))?;
+                let tid = self.names.tids[g.clause_tid[j as usize] as usize].bind(py);
+                let d = match (&blank, fields) {
+                    (Some(new), Some((names, rest))) => {
+                        let val_bound = pyo3::types::PyBool::new(py, value);
+                        let first: [&Bound<'py, PyAny>; 4] = [val_bound.as_any(), status, tid.as_any(), &premises];
+                        let values = first.into_iter().chain(rest.iter());
+                        match slots {
+                            Some(slots) => slots.make(py, values)?,
+                            None => {
+                                let d = new.call1((make,))?;
+                                for (name, x) in names.iter().zip(values) {
+                                    // object.__setattr__: the class may refuse assignment (a frozen
+                                    // dataclass)
+                                    let ok = unsafe {
+                                        pyo3::ffi::PyObject_GenericSetAttr(d.as_ptr(), name.as_ptr(), x.as_ptr())
+                                    };
+                                    if ok != 0 {
+                                        return Err(PyErr::fetch(py));
+                                    }
+                                }
+                                d
+                            }
+                        }
+                    }
+                    _ => make.call1((value, status, tid, &premises))?,
+                };
+                let rc = unsafe {
+                    pyo3::ffi::PyDict_SetItem(
+                        into.as_ptr(),
+                        self.names.props[prop as usize].as_ptr(),
+                        d.as_ptr(),
+                    )
+                };
+                if rc != 0 {
+                    return Err(PyErr::fetch(py));
+                }
+            }
+            Ok(())
+        })();
+
+        for at in touched {
+            unsafe {
+                pyo3::ffi::Py_DECREF(literals[at]);
+            }
         }
-        Ok(())
+        res
     }
 
     fn violations(&self, py: Python<'_>, subjects: &[Bound<'_, PyAny>], violated: &[u32]) -> Vec<Violation> {

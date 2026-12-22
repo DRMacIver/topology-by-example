@@ -894,48 +894,62 @@ class _DeclSignatures:
 
 def _python_mod_resolver(decl_to_mods: Any, space_ext: Any):
     """The reference for ``LeanIndex.resolve``: the modules a Lean expression needs."""
-    plain_memo: dict[str, list[str]] = {}
+    text_memo: dict[str, tuple[str, ...]] = {}
     extra_memo: dict[tuple[str, tuple[str, ...]], list[str]] = {}
     tbe_findall = _TBE_REF_RE.findall
     dotted_findall = _DOTTED_REF_RE.findall
     single_dotted_fullmatch = _DOTTED_REF_RE.fullmatch
 
+    def _resolve_text(text: str) -> tuple[str, ...]:
+        hit = text_memo.get(text)
+        if hit is not None:
+            return hit
+        if not text or "." not in text:
+            text_memo[text] = ()
+            return ()
+        direct = decl_to_mods.get(text)
+        if direct is not None and single_dotted_fullmatch(text) is not None:
+            res = tuple(direct)
+            text_memo[text] = res
+            return res
+        found: set[str] = set()
+        if "TopologyByExample." in text:
+            for ref in tbe_findall(text):
+                parts = ref.split(".")
+                for k in range(len(parts), 1, -1):
+                    pref = ".".join(parts[:k])
+                    mods = decl_to_mods.get(pref)
+                    if mods is not None:
+                        found.update(mods)
+                        break
+        for ref in dotted_findall(text):
+            mods = decl_to_mods.get(ref)
+            if mods is not None:
+                found.update(mods)
+        res = tuple(found)
+        text_memo[text] = res
+        return res
+
     def resolve(text: str, extra: tuple[str, ...] = ()) -> list[str]:
-        if not extra:
-            hit = plain_memo.get(text)
-            if hit is not None:
-                return hit
-        else:
-            key = (text, extra)
-            hit = extra_memo.get(key)
-            if hit is not None:
-                return hit
-        selected: set[str] = {m for m in extra if m}
-        if text:
-            direct = decl_to_mods.get(text)
-            if direct is not None and single_dotted_fullmatch(text) is not None:
-                selected.update(direct)
-            else:
-                if "TopologyByExample." in text:
-                    for ref in tbe_findall(text):
-                        parts = ref.split(".")
-                        for k in range(len(parts), 1, -1):
-                            pref = ".".join(parts[:k])
-                            if pref in decl_to_mods:
-                                selected.update(decl_to_mods[pref])
-                                break
-                if "." in text:
-                    for ref in dotted_findall(text):
-                        if ref in decl_to_mods:
-                            selected.update(decl_to_mods[ref])
+        key = (text, extra)
+        hit = extra_memo.get(key)
+        if hit is not None:
+            return hit
+        base = _resolve_text(text)
+        if not base and not extra:
+            out: list[str] = []
+            extra_memo[key] = out
+            return out
+        selected: set[str] = set(base)
+        for m in extra:
+            if m:
+                selected.add(m)
         for mod in list(selected):
-            if mod in space_ext:
-                selected.update(space_ext[mod])
+            ext = space_ext.get(mod)
+            if ext is not None:
+                selected.update(ext)
         out = sorted(selected)
-        if not extra:
-            plain_memo[text] = out
-        else:
-            extra_memo[(text, extra)] = out
+        extra_memo[key] = out
         return out
 
     return resolve
@@ -2160,7 +2174,11 @@ def compile_kb(
         pos_props = []
         neg_props = []
         direct_prop_set: set[str] = set()
-        sp_lean_text_parts = [sp.lean.get("type", "") if sp.lean else ""]
+        sp_mod_set: set[str] = set()
+        lean_ty = sp.lean.get("type") if sp.lean else None
+        if lean_ty:
+            sp_mod_set.update(_mods_for(lean_ty))
+        sp_mod = sp.lean.get("module", "") if sp.lean else ""
 
         if row is not None:
             native = None if kb_reference() else row.__dict__.get("_native")
@@ -2191,18 +2209,20 @@ def compile_kb(
                             (pos_props if deriv.value else neg_props).append(pi)
 
         # 1. Direct space value files (always have exact verified Lean proof terms!)
+        sp_mod_t = (sp_mod,)
         for pid, val_rec in sp.values.items():
             if val_rec.bool_value is not None and val_rec.status in allowed_statuses:
                 expr = _proof(val_rec.lean or "instance", val_rec.lean_proof)
-                sp_lean_text_parts.append(expr)
                 direct_prop_set.add(pid)
+                fmods = _mods_for(expr, sp_mod_t)
+                sp_mod_set.update(fmods)
                 facts.append({
                     "property": pid,
                     "value": val_rec.bool_value,
                     "lean": val_rec.lean,
                     "lean_proof": val_rec.lean_proof,
                     "lean_expr": expr,
-                    "lean_modules": _mods_for(expr, (sp.lean.get("module", "") if sp.lean else "",)),
+                    "lean_modules": fmods,
                     "direct": True,
                     "from_family": None,
                 })
@@ -2212,24 +2232,23 @@ def compile_kb(
         if sp.family and sp.family in content.families:
             fam = content.families[sp.family]
             fam_mod = fam.lean.get("module", "") if fam.lean else ""
+            fam_sp_t = (fam_mod, sp_mod)
             app_fvs = applicable_family_values(content, sid)
             for fv in app_fvs:
                 if fv.status not in allowed_statuses or not fv.property or fv.property in direct_prop_set:
                     continue
                 inh_expr = _member_inherited_proof(content, sid, fv, _member_proof_cache)
                 if inh_expr:
-                    sp_lean_text_parts.append(inh_expr)
                     direct_prop_set.add(fv.property)
+                    fmods = _mods_for(inh_expr, fam_sp_t)
+                    sp_mod_set.update(fmods)
                     facts.append({
                         "property": fv.property,
                         "value": bool(fv.value),
                         "lean": fv.lean,
                         "lean_proof": fv.lean_proof,
                         "lean_expr": inh_expr,
-                        "lean_modules": _mods_for(
-                            inh_expr,
-                            (fam_mod, sp.lean.get("module", "") if sp.lean else ""),
-                        ),
+                        "lean_modules": fmods,
                         "direct": True,
                         "from_family": fv.key,
                     })
@@ -2251,7 +2270,7 @@ def compile_kb(
         for cid, sc in sp.conditions.items():
             if sc.status in allowed_statuses:
                 cexpr = _proof(sc.lean or "instance", sc.lean_proof)
-                sp_lean_text_parts.append(cexpr)
+                sp_mod_set.update(_mods_for(cexpr))
                 sp_conds.append({
                     "condition": cid,
                     "lean": sc.lean,
@@ -2265,7 +2284,7 @@ def compile_kb(
                 if fv.status in allowed_statuses and fv.condition and fv.value and fv.condition not in existing_cids:
                     inh_expr = _member_inherited_proof(content, sid, fv, _member_proof_cache)
                     if inh_expr:
-                        sp_lean_text_parts.append(inh_expr)
+                        sp_mod_set.update(_mods_for(inh_expr))
                         sp_conds.append({
                             "condition": fv.condition,
                             "lean": fv.lean,
@@ -2279,13 +2298,14 @@ def compile_kb(
             for (a, op, b, decl) in cardinal_computations.get(sid, ())
         ]
 
-        lean_ty = sp.lean.get("type") if sp.lean else None
-        extra_mod = (sp.lean.get("module", ""),) if (sp.lean and sp.lean.get("module")) else ()
+        extra_mod = (sp_mod,) if sp_mod else ()
         if sp.family and sp.family in content.families and content.families[sp.family].lean:
             fm = content.families[sp.family].lean.get("module")
             if fm:
                 extra_mod = (*extra_mod, fm)
-        sp_modules = _mods_for(" ".join(sp_lean_text_parts), extra_mod)
+        if extra_mod:
+            sp_mod_set.update(_mods_for("", extra_mod))
+        sp_modules = sorted(sp_mod_set)
 
         # Heuristic for carriers in `Type 1` (`Ordinal` subtypes) that need `Shrink.{0}` in `∃ x : Type`.
         needs_shrink = bool(

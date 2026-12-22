@@ -417,10 +417,20 @@ def plain_clause_sets(monkeypatch):
             assert [cl for cl, here in zip(clauses, there) if here] == content_mod._python_ground(c, *args)
             assert [n for n, here in zip(clause_lens, there) if here] \
                 == [len(cl[2]) for cl, here in zip(clauses, there) if here]
+            ranks = content_mod.STATUS_RANK
             for (level, phase), blocked in phase_blocked.items():
-                assert blocked == [
-                    not here or content_mod._phase_blocks(cl, content_mod.STATUS_RANK[level], phase, deferred)
-                    for cl, here in zip(clauses, there)]
+                threshold = ranks[level]
+                if phase:
+                    expected = [
+                        not here or cl[1] not in ranks or ranks[cl[1]] < threshold
+                        for cl, here in zip(clauses, there)
+                    ]
+                else:
+                    expected = [
+                        not here or cl[1] not in ranks or ranks[cl[1]] < threshold or cl[0] in deferred
+                        for cl, here in zip(clauses, there)
+                    ]
+                assert blocked == expected
             seen["compared"] += 1
             seen["absent"] += there.count(False)
             seen["restated"] += sum(a is not b for a, b in zip(clauses, shared))
@@ -446,18 +456,29 @@ def test_real_content_rows_agree(real_content, shadow, plain_clause_sets):
         content_mod._python_shared(c, (), None, (), True)
         content_mod._python_shared(c, ("ch",), None, (), True)
 
-        # Partition spaces by operator across workers (greedy longest-group-first) so each
-        # operator's `_python_shared` tables are built by only one worker instead of all four.
+        # Partition spaces across workers: split the largest operators (sum/product) evenly and
+        # keep small operators grouped so each small operator's `_python_shared` is built once.
         by_op: dict[str | None, list[tuple[int, str]]] = {}
         for item in indexed:
             by_op.setdefault(c.spaces[item[1]].operator, []).append(item)
         chunks: list[list[tuple[int, str]]] = [[] for _ in range(n_workers)]
+        loads = [0] * n_workers
         none_items = by_op.pop(None, [])
+        large_ops = [op for op, items in by_op.items() if len(items) > 100]
+        for op in large_ops:
+            items = by_op.pop(op)
+            for k, item in enumerate(items):
+                w = k % n_workers
+                chunks[w].append(item)
+                loads[w] += 1
         for op_items in sorted(by_op.values(), key=len, reverse=True):
-            target = min(range(n_workers), key=lambda w: len(chunks[w]))
+            target = min(range(n_workers), key=loads.__getitem__)
             chunks[target].extend(op_items)
-        for k, item in enumerate(none_items):
-            chunks[min(range(n_workers), key=lambda w: len(chunks[w]))].append(item)
+            loads[target] += len(op_items) + 10
+        for item in none_items:
+            target = min(range(n_workers), key=loads.__getitem__)
+            chunks[target].append(item)
+            loads[target] += 1
 
         def _worker(chunk):
             def _run():

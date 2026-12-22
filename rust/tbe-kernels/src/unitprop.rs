@@ -467,8 +467,8 @@ impl UnitPropagator {
             let mark = self.trail.len();
             if self.assume_batch(shared) {
                 let kept = self.trail.len();
-                let nthreads = if each.len() >= 512 {
-                    crate::par::thread_count(each.len(), 0, 128)
+                let nthreads = if each.len() >= 128 {
+                    crate::par::thread_count(each.len(), 0, 32)
                 } else {
                     1
                 };
@@ -663,30 +663,40 @@ impl UnitPropagator {
                 let base = &*work_prop;
                 let amb_ref = &amb_checks;
                 let tgt_ref = &tgt_vars;
-                let chunk_size = shared_list.len().div_ceil(nthreads);
+                let next_idx = std::sync::atomic::AtomicUsize::new(0);
+                let n_shared = shared_list.len();
+                let batch = (n_shared / (nthreads * 4)).clamp(1, 8);
                 let parts: Vec<rustc_hash::FxHashSet<u64>> = std::thread::scope(|scope| {
-                    let handles: Vec<_> = shared_list
-                        .chunks(chunk_size)
-                        .map(|chunk| {
+                    let next_ref = &next_idx;
+                    let handles: Vec<_> = (0..nthreads)
+                        .map(|_| {
                             scope.spawn(move || {
                                 let mut local = base.clone();
                                 let mut local_found: rustc_hash::FxHashSet<u64> =
                                     rustc_hash::FxHashSet::default();
-                                for shared in chunk {
-                                    if local.assume_batch(shared) {
-                                        let kept = local.trail.len();
-                                        for assumptions in each {
-                                            if local.assume_batch(assumptions) {
-                                                if let Some(bits) =
-                                                    local.read_edge_u64(amb_ref, tgt_ref)
-                                                {
-                                                    local_found.insert(bits);
-                                                }
-                                            }
-                                            local.undo_to(kept);
-                                        }
+                                loop {
+                                    let start = next_ref
+                                        .fetch_add(batch, std::sync::atomic::Ordering::Relaxed);
+                                    if start >= n_shared {
+                                        break;
                                     }
-                                    local.undo_to(mark);
+                                    let end = (start + batch).min(n_shared);
+                                    for shared in &shared_list[start..end] {
+                                        if local.assume_batch(shared) {
+                                            let kept = local.trail.len();
+                                            for assumptions in each {
+                                                if local.assume_batch(assumptions) {
+                                                    if let Some(bits) =
+                                                        local.read_edge_u64(amb_ref, tgt_ref)
+                                                    {
+                                                        local_found.insert(bits);
+                                                    }
+                                                }
+                                                local.undo_to(kept);
+                                            }
+                                        }
+                                        local.undo_to(mark);
+                                    }
                                 }
                                 local_found
                             })
@@ -827,16 +837,23 @@ impl UnitPropagator {
                 }
             } else {
                 let base = &*self;
-                let chunk_size = givens.len().div_ceil(nthreads);
+                let next_idx = std::sync::atomic::AtomicUsize::new(0);
+                let n_givens = givens.len();
                 let parts: Vec<rustc_hash::FxHashSet<u64>> = std::thread::scope(|scope| {
-                    let handles: Vec<_> = givens
-                        .chunks(chunk_size)
-                        .map(|chunk| {
+                    let next_ref = &next_idx;
+                    let handles: Vec<_> = (0..nthreads)
+                        .map(|_| {
                             scope.spawn(move || {
                                 let mut local = base.clone();
                                 let mut local_found: rustc_hash::FxHashSet<u64> =
                                     rustc_hash::FxHashSet::default();
-                                for given in chunk {
+                                loop {
+                                    let idx = next_ref
+                                        .fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                                    if idx >= n_givens {
+                                        break;
+                                    }
+                                    let given = &givens[idx];
                                     if local.assume_batch(given) {
                                         if let Some((amb_checks, tgt_vars)) =
                                             local.prepare_edge_checks(offset, ambient, targets)

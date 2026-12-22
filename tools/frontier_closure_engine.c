@@ -686,6 +686,72 @@ static void *verify_compile_worker(void *arg) {
     return NULL;
 }
 
+typedef struct {
+    uint32_t op_i;
+    const uint32_t *idxs;
+    uint32_t n_idx;
+    uint32_t tid;
+    uint32_t nthreads;
+    char **lines;
+} VerifyBinArgs;
+
+static void *verify_bin_worker(void *arg) {
+    VerifyBinArgs *a = (VerifyBinArgs *)arg;
+    uint32_t op_i = a->op_i;
+    uint32_t n_idx = a->n_idx;
+    const uint32_t *idxs = a->idxs;
+    typedef struct { uint32_t pid, slot, idx; ArgCache ac; } CacheEntry;
+    uint32_t cap = 64, n_cache = 0;
+    CacheEntry *cache = malloc(cap * sizeof(CacheEntry));
+    for (uint32_t ia = a->tid; ia < n_idx; ia += a->nthreads) {
+        uint32_t a_i = idxs[ia];
+        uint32_t cm0 = state_cm(&base_states[a_i]);
+        for (uint32_t ib = 0; ib < n_idx; ib++) {
+            uint32_t b_i = idxs[ib];
+            uint32_t cm1 = state_cm(&base_states[b_i]);
+            uint32_t pid = ops[op_i].prog_ids[cm0 * n_masks + cm1];
+            const ArgCache *pa1 = NULL, *pa2 = NULL;
+            for (uint32_t c = 0; c < n_cache; c++) {
+                if (cache[c].pid == pid && cache[c].slot == 1 && cache[c].idx == a_i) pa1 = &cache[c].ac;
+                if (cache[c].pid == pid && cache[c].slot == 2 && cache[c].idx == b_i) pa2 = &cache[c].ac;
+            }
+            if (!pa1) {
+                if (n_cache == cap) { cap *= 2; cache = realloc(cache, cap * sizeof(CacheEntry)); }
+                cache[n_cache].pid = pid; cache[n_cache].slot = 1; cache[n_cache].idx = a_i;
+                build_arg_cache(&progs[pid], 1, &base_states[a_i], &cache[n_cache].ac);
+                pa1 = &cache[n_cache].ac;
+                n_cache++;
+            }
+            if (!pa2) {
+                if (n_cache == cap) { cap *= 2; cache = realloc(cache, cap * sizeof(CacheEntry)); }
+                cache[n_cache].pid = pid; cache[n_cache].slot = 2; cache[n_cache].idx = b_i;
+                build_arg_cache(&progs[pid], 2, &base_states[b_i], &cache[n_cache].ac);
+                pa1 = NULL;
+                for (uint32_t c = 0; c < n_cache; c++) {
+                    if (cache[c].pid == pid && cache[c].slot == 1 && cache[c].idx == a_i) { pa1 = &cache[c].ac; break; }
+                }
+                pa2 = &cache[n_cache].ac;
+                n_cache++;
+            }
+            State out;
+            char *buf = malloc(512);
+            int pos = snprintf(buf, 512, "%u %u %u", op_i, a_i, b_i);
+            if (eval_prog(&progs[pid], pa1, pa2, &out)) {
+                for (int k = 0; k < NW - 1; k++) {
+                    pos += snprintf(buf + pos, (size_t)(512 - pos), " %llu", (unsigned long long)out.w[k]);
+                }
+                snprintf(buf + pos, (size_t)(512 - pos), " %llu %u\n",
+                         (unsigned long long)(out.w[NW - 1] & LAST_MASK), state_cm(&out));
+            } else {
+                snprintf(buf + pos, (size_t)(512 - pos), " NONE\n");
+            }
+            a->lines[ia * n_idx + ib] = buf;
+        }
+    }
+    free(cache);
+    return NULL;
+}
+
 static void run_verify(void) {
     /* Include the first carrier of each condition mask as well as the initial sample. */
     uint32_t first[16];
@@ -757,53 +823,27 @@ static void run_verify(void) {
             for (uint32_t i = 0; i < n_base && n_idx < 32; i++) {
                 if (i < 3 || i == first[state_cm(&base_states[i])]) idxs[n_idx++] = i;
             }
-            /* Cache ArgCache by (pid, slot, sample index) so each input is built once instead of n_idx times. */
-            typedef struct { uint32_t pid, slot, idx; ArgCache ac; } CacheEntry;
-            uint32_t cap = 64, n_cache = 0;
-            CacheEntry *cache = malloc(cap * sizeof(CacheEntry));
-            for (uint32_t ia = 0; ia < n_idx; ia++) {
-                uint32_t a_i = idxs[ia];
-                uint32_t cm0 = state_cm(&base_states[a_i]);
-                for (uint32_t ib = 0; ib < n_idx; ib++) {
-                    uint32_t b_i = idxs[ib];
-                    uint32_t cm1 = state_cm(&base_states[b_i]);
-                    uint32_t pid = ops[op_i].prog_ids[cm0 * n_masks + cm1];
-                    compile_program(&progs[pid]);
-                    const ArgCache *pa1 = NULL, *pa2 = NULL;
-                    for (uint32_t c = 0; c < n_cache; c++) {
-                        if (cache[c].pid == pid && cache[c].slot == 1 && cache[c].idx == a_i) pa1 = &cache[c].ac;
-                        if (cache[c].pid == pid && cache[c].slot == 2 && cache[c].idx == b_i) pa2 = &cache[c].ac;
-                    }
-                    if (!pa1) {
-                        if (n_cache == cap) { cap *= 2; cache = realloc(cache, cap * sizeof(CacheEntry)); }
-                        cache[n_cache].pid = pid; cache[n_cache].slot = 1; cache[n_cache].idx = a_i;
-                        build_arg_cache(&progs[pid], 1, &base_states[a_i], &cache[n_cache].ac);
-                        pa1 = &cache[n_cache].ac;
-                        n_cache++;
-                    }
-                    if (!pa2) {
-                        if (n_cache == cap) { cap *= 2; cache = realloc(cache, cap * sizeof(CacheEntry)); }
-                        cache[n_cache].pid = pid; cache[n_cache].slot = 2; cache[n_cache].idx = b_i;
-                        build_arg_cache(&progs[pid], 2, &base_states[b_i], &cache[n_cache].ac);
-                        /* Re-resolve pa1 in case realloc moved cache. */
-                        pa1 = NULL;
-                        for (uint32_t c = 0; c < n_cache; c++) {
-                            if (cache[c].pid == pid && cache[c].slot == 1 && cache[c].idx == a_i) { pa1 = &cache[c].ac; break; }
-                        }
-                        pa2 = &cache[n_cache].ac;
-                        n_cache++;
-                    }
-                    State out;
-                    printf("%u %u %u", op_i, a_i, b_i);
-                    if (eval_prog(&progs[pid], pa1, pa2, &out)) {
-                        for (int k = 0; k < NW - 1; k++) printf(" %llu", (unsigned long long)out.w[k]);
-                        printf(" %llu %u\n", (unsigned long long)(out.w[NW - 1] & LAST_MASK), state_cm(&out));
-                    } else {
-                        printf(" NONE\n");
-                    }
+            uint32_t total = n_idx * n_idx;
+            char **lines = calloc(total ? total : 1, sizeof(char *));
+            uint32_t nt = n_idx < 4 ? n_idx : 4;
+            if (nt > 1) {
+                pthread_t th[4];
+                VerifyBinArgs args[4];
+                for (uint32_t t = 0; t < nt; t++) {
+                    args[t].op_i = op_i; args[t].idxs = idxs; args[t].n_idx = n_idx;
+                    args[t].tid = t; args[t].nthreads = nt; args[t].lines = lines;
+                    pthread_create(&th[t], NULL, verify_bin_worker, &args[t]);
                 }
+                for (uint32_t t = 0; t < nt; t++) pthread_join(th[t], NULL);
+            } else if (nt == 1) {
+                VerifyBinArgs a = {op_i, idxs, n_idx, 0, 1, lines};
+                verify_bin_worker(&a);
             }
-            free(cache);
+            for (uint32_t k = 0; k < total; k++) {
+                fputs(lines[k], stdout);
+                free(lines[k]);
+            }
+            free(lines);
         }
     }
 }

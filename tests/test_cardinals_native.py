@@ -27,6 +27,8 @@ def _outcome(fn, facts, direct):
 
 
 _SYMBOLS = tuple(cf.SYMBOLS)
+_PAIR_A = tuple(a for a in _SYMBOLS for _ in _SYMBOLS)
+_PAIR_B = tuple(b for _ in _SYMBOLS for b in _SYMBOLS)
 _BRIDGES = tuple(cf.BRIDGES)
 _FUNCTIONS = tuple(cf.FUNCTIONS)
 
@@ -41,12 +43,12 @@ def _agree(facts: frozenset[str], direct: tuple = (), pickles: bool = True) -> b
         return False
     assert isinstance(native.order, cf.NativeOrder)
     # the relations are first read from the kernel's table, then from the paths
-    symbols = _SYMBOLS
+    pair_a, pair_b = _PAIR_A, _PAIR_B
     ref_cmp = reference.order.compare
     nat_cmp = native.order.compare
-    relations = [ref_cmp(a, b) for a in symbols for b in symbols]
+    relations = list(map(ref_cmp, pair_a, pair_b))
     binary = [reference.order.binary(pid) for pid in _BRIDGES]
-    assert [nat_cmp(a, b) for a in symbols for b in symbols] == relations
+    assert list(map(nat_cmp, pair_a, pair_b)) == relations
     assert [native.order.binary(pid) for pid in _BRIDGES] == binary
     assert nat_cmp("size", "no such symbol") == ref_cmp("size", "no such symbol")
     restored = pickle.loads(pickle.dumps(native)) if pickles else None
@@ -54,7 +56,7 @@ def _agree(facts: frozenset[str], direct: tuple = (), pickles: bool = True) -> b
     whole = _whole(reference)
     assert _whole(native) == whole
     assert restored is None or _whole(restored) == whole
-    assert [nat_cmp(a, b) for a in symbols for b in symbols] == relations
+    assert list(map(nat_cmp, pair_a, pair_b)) == relations
     assert {k: native.order.value(k) for k in _FUNCTIONS if not native.values[k].domain} == {
         k: v for k, v in reference.values.items() if not v.domain}
     assert not pickles or _whole(pickle.loads(pickle.dumps(native))) == whole
