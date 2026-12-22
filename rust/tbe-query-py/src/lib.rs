@@ -421,6 +421,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kernels::compile_frontier_closure, m)?)?;
     m.add_class::<kernels::PyFrontierPrefix>()?;
     m.add_class::<kernels::PyFrontierProgram>()?;
+    m.add_function(wrap_pyfunction!(kernels::eval_frontier_samples, m)?)?;
     m.add_class::<kernels::PySatSolver>()?;
     m.add_function(wrap_pyfunction!(kernels::check_conditional_exclusions, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::match_row_bitsets, m)?)?;

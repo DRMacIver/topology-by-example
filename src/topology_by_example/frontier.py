@@ -410,6 +410,7 @@ class _CandidateEvaluator:
         self._compiled_core: dict[tuple, tuple | None] = {}
         self._cond_snap: dict | None = None
         self._op_conds: dict[str, tuple[tuple[str, str], ...] | None] = {}
+        self._cond_memo: dict = {}
 
     def _transfers(self, op: str) -> tuple[Theorem, ...]:
         hit = self._transfers_cache.get(op)
@@ -473,7 +474,7 @@ class _CandidateEvaluator:
             res: tuple[int, frozenset[str]] | None = (state, conds)
         else:
             row = node.row
-            conditions = established_conditions(self.c, row.subject)
+            conditions = established_conditions(self.c, row.subject, _memo=self._cond_memo)
             min_rank = STATUS_RANK[self.min_status]
             supported = all(_good(st, self.min_status) for st in conditions.values())
             if supported:
@@ -1218,6 +1219,116 @@ class _CandidateEvaluator:
         )
         self.programs[key] = prog
         return prog
+
+    def apply_batch(self, tasks: Sequence[tuple[str, Sequence[Node]]]) -> list[int | None]:
+        """Evaluate many ``(op, args)`` pairs, compiling and running native programs in parallel."""
+        if not tasks:
+            return []
+        try:
+            from . import _query as _q
+            eval_fn = getattr(_q, "eval_frontier_samples", None)
+        except Exception:
+            eval_fn = None
+        if eval_fn is None:
+            return [self.apply(op, args) for op, args in tasks]
+
+        # 1. Resolve inputs, condition tuples, and core keys for all tasks.
+        n = len(tasks)
+        results: list[int | None] = [None] * n
+        pending_deltas: dict[int, tuple[Any, list[tuple[tuple, Any]]]] = {}
+        task_info: list[tuple[int, str, tuple[frozenset[str], ...], tuple, list[int]] | None] = [None] * n
+        arg_bytes: list[bytes] = []
+        arg_idx_by_state: dict[int, int] = {}
+        w = self.width
+        wb = (w + 7) // 8 or 1
+        delta_cache = self.__dict__.get("_compiled_compact_delta")
+
+        for idx, (op, args) in enumerate(tasks):
+            ins = [self._input(a) for a in args]
+            if any(x is None for x in ins):
+                continue
+            rules = self._cond_rules(op)
+            if rules is None:
+                continue
+            arg_conds = tuple(x[1] for x in ins)  # type: ignore[index]
+            if not rules:
+                conditions: frozenset[str] = _EMPTY_FS
+            else:
+                conditions = frozenset(
+                    cid for cid, rule in rules
+                    if rule == "always" or (
+                        all(cid in cs for cs in arg_conds) if rule == "all"
+                        else any(cid in cs for cs in arg_conds)
+                    )
+                )
+            cond_tuple = (conditions,) + arg_conds
+            own = (conditions & self._implication_conds) if self._implications_own else cond_tuple
+            core_key = (op, own, self._active_transfer_mask(op, cond_tuple))
+            if core_key not in self._compiled_core:
+                delta = delta_cache.get(core_key, _MISSING) if delta_cache is not None else _MISSING
+                if delta is _MISSING:
+                    delta = self._program_compact_delta(op, cond_tuple)
+                if delta is not None:
+                    native_pref = self._native_prefix(delta[1])
+                    if native_pref is not None and hasattr(native_pref, "compile_batch"):
+                        pid = id(delta[1])
+                        bucket = pending_deltas.get(pid)
+                        if bucket is None:
+                            bucket = pending_deltas[pid] = (native_pref, [])
+                        # Deduplicate core_key within bucket via _compiled_core sentinel
+                        self._compiled_core[core_key] = None  # placeholder overwritten below
+                        bucket[1].append((core_key, delta))
+            aidxs: list[int] = []
+            for x in ins:
+                st = x[0]  # type: ignore[index]
+                ai = arg_idx_by_state.get(st)
+                if ai is None:
+                    ai = len(arg_bytes)
+                    arg_idx_by_state[st] = ai
+                    arg_bytes.append(st.to_bytes(wb, "little"))
+                aidxs.append(ai)
+            task_info[idx] = (idx, op, cond_tuple, core_key, aidxs)
+
+        # 2. Batch-compile all newly needed native programs per shared prefix in parallel.
+        for native_pref, entries in pending_deltas.values():
+            batch_args = [(d[0], d[2], d[3], d[4], d[5]) for _, d in entries]
+            compiled = native_pref.compile_batch(batch_args)
+            for (core_key, delta), nat in zip(entries, compiled, strict=True):
+                self._compiled_core[core_key] = ("native", nat, 0, None, delta[0])
+
+        # 3. Collect native evaluation samples (falling back to self.apply for any non-native).
+        progs: list[Any] = []
+        prog_idx_by_id: dict[int, int] = {}
+        batch_samples: list[tuple[int, list[int]]] = []
+        batch_meta: list[tuple[int, int]] = []  # (task_idx, cond_mask)
+        for info in task_info:
+            if info is None:
+                continue
+            idx, op, cond_tuple, _core_key, aidxs = info
+            program = self._program(op, cond_tuple)
+            if program is None:
+                continue
+            if program[0] == "native":
+                _, nat, cond_mask, _, _ = program
+                pid = id(nat)
+                pi = prog_idx_by_id.get(pid)
+                if pi is None:
+                    pi = len(progs)
+                    prog_idx_by_id[pid] = pi
+                    progs.append(nat)
+                batch_samples.append((pi, aidxs))
+                batch_meta.append((idx, cond_mask))
+            else:
+                results[idx] = self.apply(op, tasks[idx][1])
+
+        if batch_samples:
+            outs = eval_fn(progs, arg_bytes, w, batch_samples)
+            mask = self.mask
+            from_bytes = int.from_bytes
+            for (idx, cond_mask), out_bytes in zip(batch_meta, outs, strict=True):
+                if out_bytes is not None:
+                    results[idx] = (from_bytes(out_bytes, "little") & mask) | cond_mask
+        return results
 
     def apply(self, op: str, args: Sequence[Node]) -> int | None:
         if len(args) == 2:

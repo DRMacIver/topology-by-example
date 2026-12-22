@@ -392,6 +392,201 @@ fn prepacked_to_py(py: Python<'_>, sc: PrePackedScan) -> PyResult<PackedScan> {
     Ok((ids, links, problems, sc.landmarks, sc.unrendered, resources))
 }
 
+fn landmarks_ok(lm: &[(String, Option<String>, Option<String>, Option<String>)]) -> bool {
+    if lm.first().is_none_or(|(t, ..)| t != "a") {
+        return false;
+    }
+    if !lm.iter().any(|(t, i, lbl, _)| {
+        t == "nav" && i.as_deref() == Some("site-nav") && lbl.as_deref() == Some("Site")
+    }) {
+        return false;
+    }
+    let mut main_count = 0usize;
+    let mut main_ok = false;
+    for (t, i, _, _) in lm {
+        if t == "main" {
+            main_count += 1;
+            main_ok = i.as_deref() == Some("main");
+        }
+    }
+    main_count == 1 && main_ok
+}
+
+fn simple_local_resources(resources: &[tbe_kernels::htmlscan::Resource]) -> Option<Vec<&str>> {
+    let mut out = Vec::with_capacity(resources.len());
+    for r in resources {
+        match r {
+            tbe_kernels::htmlscan::Resource::Url { url, what, .. } => {
+                if what.contains("srcset")
+                    || url.contains(':')
+                    || url.trim().starts_with("//")
+                    || url.starts_with('#')
+                {
+                    return None;
+                }
+                out.push(url.as_str());
+            }
+            _ => return None,
+        }
+    }
+    Some(out)
+}
+
+type ScanFactory = (Py<PyAny>, Py<PyAny>, Py<PyAny>, Py<PyAny>);
+
+fn prepacked_pages_to_scans<'py>(
+    py: Python<'py>,
+    pages: Vec<(String, Option<PrePackedScan>)>,
+    factory: Option<&ScanFactory>,
+) -> PyResult<Py<PyAny>> {
+    use pyo3::ffi;
+    use pyo3::intern;
+
+    let Some((page_scan_cls, ids_cls, links_cls, fallback_fn)) = factory else {
+        let out = prepacked_pages_to_py(py, pages)?;
+        return Ok(out.into_pyobject(py)?.into_any().unbind());
+    };
+
+    let ps_cls = page_scan_cls.bind(py);
+    let ids_cls = ids_cls.bind(py);
+    let links_cls = links_cls.bind(py);
+    let fallback = fallback_fn.bind(py);
+
+    let ps_slots = crate::theory::Slots::of(
+        ps_cls,
+        &[
+            intern!(py, "ids").clone(),
+            intern!(py, "links").clone(),
+            intern!(py, "problems").clone(),
+            intern!(py, "found").clone(),
+            intern!(py, "local").clone(),
+        ],
+    );
+    let ids_slots = crate::theory::Slots::of(
+        ids_cls,
+        &[intern!(py, "packed").clone(), intern!(py, "_set").clone()],
+    );
+    let links_slots = crate::theory::Slots::of(links_cls, &[intern!(py, "packed").clone()]);
+
+    let none_obj = py.None().into_bound(py);
+    let empty_str = PyString::intern(py, "");
+    let mut url_intern: rustc_hash::FxHashMap<String, Py<PyString>> =
+        rustc_hash::FxHashMap::with_capacity_and_hasher(16, Default::default());
+
+    let out_list_ptr = unsafe { ffi::PyList_New(pages.len() as ffi::Py_ssize_t) };
+    if out_list_ptr.is_null() {
+        return Err(PyErr::fetch(py));
+    }
+    let out_list = unsafe { Bound::from_owned_ptr(py, out_list_ptr) };
+
+    for (idx, (path, scan_opt)) in pages.into_iter().enumerate() {
+        let py_path = PyString::new(py, &path);
+        let py_scan: Bound<'py, PyAny> = match scan_opt {
+            None => none_obj.clone(),
+            Some(sc) => {
+                let can_fast = sc.problems.is_empty()
+                    && !sc.unrendered
+                    && matches!(sc.ids, PrePackedIds::Str(_))
+                    && matches!(sc.links, PrePackedLinks::Str(_))
+                    && landmarks_ok(&sc.landmarks);
+                let simple_urls = if can_fast {
+                    simple_local_resources(&sc.resources)
+                } else {
+                    None
+                };
+                if let Some(urls) = simple_urls {
+                    let ids_str = match &sc.ids {
+                        PrePackedIds::Str(s) => {
+                            if s.is_empty() {
+                                empty_str.clone()
+                            } else {
+                                PyString::new(py, s)
+                            }
+                        }
+                        PrePackedIds::List(_) => unreachable!(),
+                    };
+                    let links_str = match &sc.links {
+                        PrePackedLinks::Str(s) => {
+                            if s.is_empty() {
+                                empty_str.clone()
+                            } else {
+                                PyString::new(py, s)
+                            }
+                        }
+                        PrePackedLinks::List(_) => unreachable!(),
+                    };
+                    let py_ids = if let Some(ref sl) = ids_slots {
+                        let a0 = ids_str.as_any();
+                        sl.make(py, [a0, &none_obj].into_iter())?
+                    } else {
+                        ids_cls.call1((&ids_str,))?
+                    };
+                    let py_links = if let Some(ref sl) = links_slots {
+                        sl.make(py, [links_str.as_any()].into_iter())?
+                    } else {
+                        links_cls.call1((&links_str,))?
+                    };
+                    let py_problems = unsafe {
+                        let p = ffi::PyList_New(0);
+                        if p.is_null() {
+                            return Err(PyErr::fetch(py));
+                        }
+                        Bound::from_owned_ptr(py, p)
+                    };
+                    let py_found = unsafe {
+                        let p = ffi::PyList_New(0);
+                        if p.is_null() {
+                            return Err(PyErr::fetch(py));
+                        }
+                        Bound::from_owned_ptr(py, p)
+                    };
+                    let py_local = unsafe {
+                        let p = ffi::PyList_New(urls.len() as ffi::Py_ssize_t);
+                        if p.is_null() {
+                            return Err(PyErr::fetch(py));
+                        }
+                        let lst = Bound::from_owned_ptr(py, p);
+                        for (ui, u) in urls.iter().enumerate() {
+                            let ps = if let Some(cached) = url_intern.get(*u) {
+                                cached.bind(py).clone()
+                            } else if url_intern.len() < 128 {
+                                let ps = PyString::new(py, u);
+                                url_intern.insert((*u).to_owned(), ps.clone().unbind());
+                                ps
+                            } else {
+                                PyString::new(py, u)
+                            };
+                            ffi::PyList_SET_ITEM(p, ui as ffi::Py_ssize_t, ps.into_ptr());
+                        }
+                        lst
+                    };
+                    if let Some(ref sl) = ps_slots {
+                        sl.make(
+                            py,
+                            [&py_ids, &py_links, &py_problems, &py_found, &py_local].into_iter(),
+                        )?
+                    } else {
+                        ps_cls.call1((&py_ids, &py_links, &py_problems, &py_found, &py_local))?
+                    }
+                } else {
+                    let packed = prepacked_to_py(py, sc)?;
+                    fallback.call1((packed,))?
+                }
+            }
+        };
+        unsafe {
+            let tup = ffi::PyTuple_New(2);
+            if tup.is_null() {
+                return Err(PyErr::fetch(py));
+            }
+            ffi::PyTuple_SET_ITEM(tup, 0, py_path.into_ptr());
+            ffi::PyTuple_SET_ITEM(tup, 1, py_scan.into_ptr());
+            ffi::PyList_SET_ITEM(out_list_ptr, idx as ffi::Py_ssize_t, tup);
+        }
+    }
+    Ok(out_list.unbind())
+}
+
 fn prepacked_pages_to_py(
     py: Python<'_>,
     pages: Vec<(String, Option<PrePackedScan>)>,
@@ -544,7 +739,7 @@ impl PyLeanPages {
     /// order of the modules. `site_error` is the build's error class, raised with the native
     /// message. With `check_scan`, each page is scanned twice, from what the renderer noted of
     /// its code as it wrote it and whole, and it is an error for the two scans to differ.
-    #[pyo3(signature = (templates, out, resources, host, site_error, check_scan=false, compact_links=0, max_threads=0))]
+    #[pyo3(signature = (templates, out, resources, host, site_error, check_scan=false, compact_links=0, max_threads=0, scan_factory=None))]
     #[allow(clippy::too_many_arguments)]
     fn render(
         &self,
@@ -557,7 +752,8 @@ impl PyLeanPages {
         check_scan: bool,
         compact_links: u8,
         max_threads: usize,
-    ) -> PyResult<Vec<(String, Option<PackedScan>)>> {
+        scan_factory: Option<ScanFactory>,
+    ) -> PyResult<Py<PyAny>> {
         let site = self.site.lock().unwrap().take().ok_or_else(|| {
             pyo3::exceptions::PyRuntimeError::new_err("the Lean pages were rendered already")
         })?;
@@ -589,7 +785,7 @@ impl PyLeanPages {
             return Err(e);
         }
         match result {
-            Ok(pages) => prepacked_pages_to_py(py, pages),
+            Ok(pages) => prepacked_pages_to_scans(py, pages, scan_factory.as_ref()),
             Err(RenderError::Host(m)) => Err(pyo3::exceptions::PyRuntimeError::new_err(m)),
             Err(RenderError::Site(m)) => Err(PyErr::from_value(site_error.call1((m,))?)),
         }
@@ -1065,7 +1261,7 @@ impl PyCataloguePages {
         })
     }
 
-    #[pyo3(signature = (templates, out, resources, host, site_error, check_scan=false, compact_links=0, max_threads=0))]
+    #[pyo3(signature = (templates, out, resources, host, site_error, check_scan=false, compact_links=0, max_threads=0, scan_factory=None))]
     #[allow(clippy::too_many_arguments)]
     fn render(
         &self,
@@ -1078,7 +1274,8 @@ impl PyCataloguePages {
         check_scan: bool,
         compact_links: u8,
         max_threads: usize,
-    ) -> PyResult<Vec<(String, Option<PackedScan>)>> {
+        scan_factory: Option<ScanFactory>,
+    ) -> PyResult<Py<PyAny>> {
         let site = self.site.lock().unwrap().take().ok_or_else(|| {
             pyo3::exceptions::PyRuntimeError::new_err("the catalogue pages were rendered already")
         })?;
@@ -1095,7 +1292,7 @@ impl PyCataloguePages {
             return Err(e);
         }
         match result {
-            Ok(pages) => prepacked_pages_to_py(py, pages),
+            Ok(pages) => prepacked_pages_to_scans(py, pages, scan_factory.as_ref()),
             Err(RenderError::Host(m)) => Err(pyo3::exceptions::PyRuntimeError::new_err(m)),
             Err(RenderError::Site(m)) => Err(PyErr::from_value(site_error.call1((m,))?)),
         }
@@ -1509,7 +1706,7 @@ impl PyTheoremPages {
         })
     }
 
-    #[pyo3(signature = (templates, out, resources, host, site_error, check_scan=false, compact_links=0, max_threads=0))]
+    #[pyo3(signature = (templates, out, resources, host, site_error, check_scan=false, compact_links=0, max_threads=0, scan_factory=None))]
     #[allow(clippy::too_many_arguments)]
     fn render(
         &self,
@@ -1522,7 +1719,8 @@ impl PyTheoremPages {
         check_scan: bool,
         compact_links: u8,
         max_threads: usize,
-    ) -> PyResult<(Vec<(String, Option<PackedScan>)>, Vec<(String, String)>)> {
+        scan_factory: Option<ScanFactory>,
+    ) -> PyResult<(Py<PyAny>, Vec<(String, String)>)> {
         let site = self.site.lock().unwrap().take().ok_or_else(|| {
             pyo3::exceptions::PyRuntimeError::new_err("the theorem pages were rendered already")
         })?;
@@ -1544,7 +1742,7 @@ impl PyTheoremPages {
             return Err(e);
         }
         match result {
-            Ok((pages, excluded)) => Ok((prepacked_pages_to_py(py, pages)?, excluded)),
+            Ok((pages, excluded)) => Ok((prepacked_pages_to_scans(py, pages, scan_factory.as_ref())?, excluded)),
             Err(RenderError::Host(m)) => Err(pyo3::exceptions::PyRuntimeError::new_err(m)),
             Err(RenderError::Site(m)) => Err(PyErr::from_value(site_error.call1((m,))?)),
         }
@@ -1962,7 +2160,7 @@ impl PySpacePages {
         })
     }
 
-    #[pyo3(signature = (templates, out, resources, host, site_error, check_scan=false, compact_links=0, max_threads=0))]
+    #[pyo3(signature = (templates, out, resources, host, site_error, check_scan=false, compact_links=0, max_threads=0, scan_factory=None))]
     #[allow(clippy::too_many_arguments)]
     fn render(
         &self,
@@ -1975,7 +2173,8 @@ impl PySpacePages {
         check_scan: bool,
         compact_links: u8,
         max_threads: usize,
-    ) -> PyResult<(Vec<(String, Option<PackedScan>)>, Vec<(String, String)>)> {
+        scan_factory: Option<ScanFactory>,
+    ) -> PyResult<(Py<PyAny>, Vec<(String, String)>)> {
         let site = self.site.lock().unwrap().take().ok_or_else(|| {
             pyo3::exceptions::PyRuntimeError::new_err("the space pages were rendered already")
         })?;
@@ -1994,7 +2193,7 @@ impl PySpacePages {
             return Err(e);
         }
         match result {
-            Ok((pages, excluded)) => Ok((prepacked_pages_to_py(py, pages)?, excluded)),
+            Ok((pages, excluded)) => Ok((prepacked_pages_to_scans(py, pages, scan_factory.as_ref())?, excluded)),
             Err(RenderError::Host(m)) => Err(pyo3::exceptions::PyRuntimeError::new_err(m)),
             Err(RenderError::Site(m)) => Err(PyErr::from_value(site_error.call1((m,))?)),
         }
@@ -2202,7 +2401,7 @@ impl PyPropertyPages {
         })
     }
 
-    #[pyo3(signature = (templates, out, resources, host, site_error, check_scan=false, compact_links=0, max_threads=0))]
+    #[pyo3(signature = (templates, out, resources, host, site_error, check_scan=false, compact_links=0, max_threads=0, scan_factory=None))]
     #[allow(clippy::too_many_arguments)]
     fn render(
         &self,
@@ -2215,7 +2414,8 @@ impl PyPropertyPages {
         check_scan: bool,
         compact_links: u8,
         max_threads: usize,
-    ) -> PyResult<(Vec<(String, Option<PackedScan>)>, Vec<(String, String)>)> {
+        scan_factory: Option<ScanFactory>,
+    ) -> PyResult<(Py<PyAny>, Vec<(String, String)>)> {
         let site = self.site.lock().unwrap().take().ok_or_else(|| {
             pyo3::exceptions::PyRuntimeError::new_err("the property pages were rendered already")
         })?;
@@ -2234,7 +2434,7 @@ impl PyPropertyPages {
             return Err(e);
         }
         match result {
-            Ok((pages, excluded)) => Ok((prepacked_pages_to_py(py, pages)?, excluded)),
+            Ok((pages, excluded)) => Ok((prepacked_pages_to_scans(py, pages, scan_factory.as_ref())?, excluded)),
             Err(RenderError::Host(m)) => Err(pyo3::exceptions::PyRuntimeError::new_err(m)),
             Err(RenderError::Site(m)) => Err(PyErr::from_value(site_error.call1((m,))?)),
         }
@@ -2739,7 +2939,7 @@ impl PyFamilyPages {
         })
     }
 
-    #[pyo3(signature = (templates, out, resources, host, site_error, check_scan=false, compact_links=0, max_threads=0))]
+    #[pyo3(signature = (templates, out, resources, host, site_error, check_scan=false, compact_links=0, max_threads=0, scan_factory=None))]
     #[allow(clippy::too_many_arguments)]
     fn render(
         &self,
@@ -2752,7 +2952,8 @@ impl PyFamilyPages {
         check_scan: bool,
         compact_links: u8,
         max_threads: usize,
-    ) -> PyResult<(Vec<(String, Option<PackedScan>)>, Vec<(String, String)>)> {
+        scan_factory: Option<ScanFactory>,
+    ) -> PyResult<(Py<PyAny>, Vec<(String, String)>)> {
         let site = self.site.lock().unwrap().take().ok_or_else(|| {
             pyo3::exceptions::PyRuntimeError::new_err("the family pages were rendered already")
         })?;
@@ -2771,7 +2972,7 @@ impl PyFamilyPages {
             return Err(e);
         }
         match result {
-            Ok((pages, excluded)) => Ok((prepacked_pages_to_py(py, pages)?, excluded)),
+            Ok((pages, excluded)) => Ok((prepacked_pages_to_scans(py, pages, scan_factory.as_ref())?, excluded)),
             Err(RenderError::Host(m)) => Err(pyo3::exceptions::PyRuntimeError::new_err(m)),
             Err(RenderError::Site(m)) => Err(PyErr::from_value(site_error.call1((m,))?)),
         }
