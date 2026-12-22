@@ -877,6 +877,28 @@ def test_torsion_homeomorphisms_without_an_h_space_structure(real_content):
 
 
 @pytest.mark.integration
+def test_three_sphere_model_makes_the_euler_characteristic_vanish(real_content):
+    torsion, models = "torsion-homeomorphism-group", ("odd-three-sphere-model", "pointed-three-sphere-model")
+    factors = ("open-extension(incidence-fan)", "closed-extension(hg-sum-0753e9e332)",
+               "open-extension(nonseparable-rigid-cw-complex)", "two-open-rigid-dendrites")
+    names = [f"product({x},{m})" for x in factors for m in models]
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        rows = {n: r for n, r, _ in additional_suppliers(engine, [*names, *factors, *models])}
+    for model in models:
+        row = rows[model]
+        assert row["finite"] and row["semiregular"] and row["simply-connected"]
+        assert row["euler-characteristic-zero"] and row["torsion-free-homology"]
+        assert row["aspherical"] is False and row["has-isolated-point"] is False
+    assert [rows[m]["has-closed-point"] for m in models] == [False, True]
+    for x in factors:
+        assert rows[x]["euler-characteristic-zero"] is False
+        for m in models:
+            row = rows[f"product({x},{m})"]
+            assert row[torsion] and row["euler-characteristic-zero"]
+            assert row["connected"] == rows[x]["connected"]
+
+
+@pytest.mark.integration
 def test_private_aspherical_homeomorphism_faces(real_content):
     names = ("eventual-signs-private", "antipodal-incidence-private")
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
