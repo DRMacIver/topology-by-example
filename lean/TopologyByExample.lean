@@ -765,11 +765,14 @@ public import TopologyByExample.Spaces.ProperSpecializations
 public import TopologyByExample.Spaces.PseudocompactNonCountablyMetacompact
 public import TopologyByExample.Spaces.QPlusNatChain
 public import TopologyByExample.Spaces.RationalRealScattered
+public import TopologyByExample.Spaces.RationalUpperSets
 public import TopologyByExample.Spaces.Rectangles
 public import TopologyByExample.Spaces.RigidPoset
 public import TopologyByExample.Theorems.BiconnectedLimitPointCompactCountablyCompact
 public import TopologyByExample.Theorems.BiconnectedLimitPointCompactPseudocompact
 public import TopologyByExample.Theorems.BiconnectedNonT0Hyperconnected
+public import TopologyByExample.Theorems.BlockSumWords
+public import TopologyByExample.Theorems.BlockSums
 public import TopologyByExample.Theorems.ClosedExtensionStabilizers
 public import TopologyByExample.Theorems.CompactLayers
 public import TopologyByExample.Theorems.CompactRefinements
@@ -1552,6 +1555,9 @@ public import TopologyByExample.Theorems.CofiniteProfiles
 public import TopologyByExample.Theorems.CompactOpenShifts
 public import TopologyByExample.Theorems.ContactWeight
 public import TopologyByExample.Theorems.CoreCompactWeight
+public import TopologyByExample.Theorems.CountableChainOrbits
+public import TopologyByExample.Theorems.CountableChainOrders
+public import TopologyByExample.Theorems.CountableChainSpaces
 public import TopologyByExample.Theorems.CountableMetrizableOrbits
 public import TopologyByExample.Theorems.CutStabilizers
 public import TopologyByExample.Theorems.MovingCutReal

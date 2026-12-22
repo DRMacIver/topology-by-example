@@ -3117,6 +3117,13 @@ gives 11,454,467,028 and 57,333,959,728 before switches, for a total of
 77,968,711,901, for a total of **380,862,689,836**. With Rust the adaptive total is
 349,603,905,072.
 
+The relations for [linear orders with their upper sets as open sets](../countable-chains/README.md)
+settle further signs, for example that the open long ray lacks a compact-open topological
+homeomorphism group. One more input signature is distinguished, and a smaller term makes one term on
+the negative side redundant. With the other signs settled since, there are 1,188 inputs, and 297 and
+611 terms. Settling signs only adds certified combinations, so the counts above remain lower
+bounds. They have not been recomputed.
+
 The new quasi-sobriety rule also supplies a negative sign on the product
 of the countable Scott lattice with an indiscrete pair. Repeating the
 two earlier calculations with overlap in the doubled star test now gives
