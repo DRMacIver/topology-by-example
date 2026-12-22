@@ -26,18 +26,23 @@ import chains
 import crowns
 import ends
 import finite
+import forest
 import generic
+import generic_marks
 import hidden
 import large_masks
 import marked
 import marked_balanced
 import marked_bounded
 import marked_branches
+import marked_cancel
 import marked_caps
 import marked_commuting
 import marked_cuts
 import marked_distinguished
 import marked_doubled
+import marked_equators
+import marked_erase
 import marked_frames
 import marked_infinite
 import marked_layers
@@ -45,16 +50,19 @@ import marked_lift
 import marked_mixed
 import marked_more
 import marked_motion
+import marked_partner
 import marked_open_cuts
 import marked_replace
 import marked_single
 import marked_solo
 import marked_sparse
 import marked_sums
+import marked_tails
 import marked_support
 import marked_twins
 import marked_vertical
 import masks
+import middle_marks
 import mixed
 import moving
 import normal
@@ -414,6 +422,7 @@ def main():
     record("changing and doubling components", sums.sums(c, th, decisions))
     record("mixed doubles", mixed.mixed(c, th, decisions))
     record("finite prefixes and changes to cuts", normal.normal(c, th, decisions))
+    record("distinct component types", forest.forest(c, th, decisions))
     record("invariant T₀ summands", marked_sums.t0_sums(c, th, decisions))
     if args.t0:
         inputs = {k: v for k, v in decisions.items() if k >> (th.var["t0"] - 1) & 1}
@@ -432,10 +441,13 @@ def main():
         ("moving marks on finite quotients", lambda c, th, d: moving.moving(
             c, th, d, proofs=args.proofs)),
         ("moving and distinguished poles", lambda c, th, d: poles.poles(c, th, proofs=args.proofs)),
+        ("interchangeable cofinal arms", lambda c, th, d: marked_equators.marked_equators(
+            c, th, proofs=args.proofs)),
         ("three fibre sizes", lambda c, th, d: varied.varied(c, th, d, proofs=args.proofs)),
         ("a distinguished summand", lambda c, th, d: anchor.anchor(c, th, d, proofs=args.proofs)),
         ("moving marks on products", marked_motion.marked_motion),
         ("motions with prescribed support", marked_support.marked_support),
+        ("omitting closed points", marked_erase.marked_erase),
         ("moving marks on unbounded branches", marked_branches.marked_branches),
         ("moving marks on terminal arms", lambda c, th, d: marked_branches.marked_branches(
             c, th, d, arms=True)),
@@ -443,6 +455,10 @@ def main():
         ("chains at moving closed points", branch_sites.branch_sites),
         ("interchangeable branches", marked_twins.marked_twins),
         ("one moving branch", marked_solo.marked_solo),
+        ("upper tails at closed points", lambda c, th, d: marked_tails.marked_tails(
+            c, th, d, proofs=args.proofs)),
+        ("cancelling a discrete pair", lambda c, th, d: marked_cancel.marked_cancel(
+            c, th, d, proofs=args.proofs)),
         ("infinite quotient markings", marked_infinite.marked_infinite),
         ("retaining closed points", marked_layers.marked_layers),
         ("bounded finite fibres", marked_bounded.marked_bounded),
@@ -454,11 +470,14 @@ def main():
         ("doubling all closed endpoints", marked_doubled.marked_doubled),
         ("doubling a single closed point", marked_single.marked_single),
         ("a distinguished closed point", marked_distinguished.marked_distinguished),
+        ("retaining a single closed point", generic_marks.generic_marks),
+        ("retaining one nonisolated point", middle_marks.middle_marks),
         ("a retained pair in a closed triple", triple.triple),
         ("vertical actions and doubletons", marked_vertical.marked_vertical),
         ("contractible summands with finite quotient", marked_replace.marked_replace),
         ("mixed markings on two products", marked_mixed.marked_mixed),
         ("sums distinguished by the quotient", marked_lift.marked_lift),
+        ("a connected non-T₀ finite summand", marked_partner.marked_partner),
         ("invariant summands", marked_sums.marked_sums),
         ("sums of two infinite quotients", marked_balanced.marked_balanced),
     ]:
@@ -469,7 +488,7 @@ def main():
     assert realized == th.count_zfc(ambient=["artinian", "finite"])[0]
     print(f"{realized:,} finite profiles, all realised")
     for names, label in (
-        (["t0", "connected"], "connected T₀"),
+        (["t0"], "T₀"),
         (["finitely-many-open-sets"], "with finitely many open sets"),
     ):
         mask = sum(1 << (th.var[p] - 1) for p in names)
