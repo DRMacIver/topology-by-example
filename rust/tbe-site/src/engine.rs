@@ -757,6 +757,22 @@ pub fn write_and_scan_in_dir(
     write_and_scan_file(&p, path, html, resources, host, regions, check)
 }
 
+static PROF_WRITE_NS: AtomicU64 = AtomicU64::new(0);
+static PROF_SCAN_NS: AtomicU64 = AtomicU64::new(0);
+
+#[inline]
+pub fn rust_profile_enabled() -> bool {
+    static ON: OnceLock<bool> = OnceLock::new();
+    *ON.get_or_init(|| std::env::var_os("TBX_RUST_PROFILE").is_some())
+}
+
+pub fn take_io_scan_profile_ns() -> (u64, u64) {
+    (
+        PROF_WRITE_NS.swap(0, std::sync::atomic::Ordering::Relaxed),
+        PROF_SCAN_NS.swap(0, std::sync::atomic::Ordering::Relaxed),
+    )
+}
+
 /// Like [`write_and_scan_in_dir`], using pre-opened directory descriptors from [`ensure_parent_dirs_fds`].
 #[allow(clippy::too_many_arguments)]
 pub fn write_and_scan_in_dir_fd(
@@ -769,6 +785,17 @@ pub fn write_and_scan_in_dir_fd(
     regions: &mut [Region],
     check: bool,
 ) -> Result<Written, RenderError> {
+    if rust_profile_enabled() {
+        let t0 = std::time::Instant::now();
+        fds.write_file(out, path, html.as_bytes())
+            .map_err(|e| RenderError::Site(format!("{}: {e}", out.join(path).display())))?;
+        let t1 = std::time::Instant::now();
+        let w = scan_written_html(path, html, resources, host, regions, check)?;
+        let t2 = std::time::Instant::now();
+        PROF_WRITE_NS.fetch_add((t1 - t0).as_nanos() as u64, std::sync::atomic::Ordering::Relaxed);
+        PROF_SCAN_NS.fetch_add((t2 - t1).as_nanos() as u64, std::sync::atomic::Ordering::Relaxed);
+        return Ok(w);
+    }
     fds.write_file(out, path, html.as_bytes())
         .map_err(|e| RenderError::Site(format!("{}: {e}", out.join(path).display())))?;
     scan_written_html(path, html, resources, host, regions, check)

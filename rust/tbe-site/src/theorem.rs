@@ -18,8 +18,8 @@ use tbe_kernels::md::{LINK_OPEN, LINK_SEP};
 
 use crate::cells::{self, Spec as CellSpec};
 use crate::direct::{
-    assemble_page, clear_skip_math, is_clean_attr, mark_direct_has_math, push_skip_math,
-    take_body_buffer, write_base_footer, write_escaped,
+    assemble_page, clear_skip_math, has_usual_references, is_clean_attr, is_plain_prose,
+    mark_direct_has_math, push_skip_math, take_body_buffer, write_base_footer, write_escaped,
 };
 use crate::engine::{
     can_dedup_dir, dedup_want_href, ensure_parent_dirs_fds, page_dir, recycle,
@@ -1016,6 +1016,7 @@ impl TheoremSite {
             && t.axioms.is_empty()
             && t.kind != ThmKind::Transfer
             && !(t.kind == ThmKind::General && (!t.concerns_props.is_empty() || t.has_concerns_ops_raw));
+        let prose_start;
         if plain_zfc_facts {
             out.push_str("<dl class=\"facts\">\n  <div><dt>Axioms</dt><dd>ZFC only</dd></div>\n</dl>");
             regions.push(Region {
@@ -1027,7 +1028,9 @@ impl TheoremSite {
                 whole: true,
             });
             push_skip_math(facts_start, out.len());
-            out.push_str("\n\n<div class=\"prose\">\n");
+            out.push_str("\n\n");
+            prose_start = out.len();
+            out.push_str("<div class=\"prose\">\n");
         } else {
         out.push_str("<dl class=\"facts\">\n");
         if t.status != "lean" {
@@ -1084,11 +1087,25 @@ impl TheoremSite {
             }
             out.push_str("</dd></div>");
         }
-        out.push_str("</dl>\n\n<div class=\"prose\">\n");
+        out.push_str("</dl>\n\n");
+        prose_start = out.len();
+        out.push_str("<div class=\"prose\">\n");
         }
         let (body_html, excluded) = self.render_body(t, root, tex_lint, host)?;
         out.push_str(&body_html);
-        out.push_str("\n</div>\n\n");
+        out.push_str("\n</div>");
+        let prose_end = out.len();
+        if is_plain_prose(&body_html) {
+            regions.push(Region {
+                start: prose_start,
+                end: prose_end,
+                links: Vec::new(),
+                ids: Vec::new(),
+                landmarks: Vec::new(),
+                whole: true,
+            });
+        }
+        out.push_str("\n\n");
 
         if let Some(conseq) = &t.consequences_html {
             out.push_str("<section aria-labelledby=\"consequences-h\">\n  <h2 id=\"consequences-h\">Consequences</h2>\n  ");
@@ -1179,18 +1196,50 @@ impl TheoremSite {
             }
             out.push_str("  ");
             for g in &t.cited {
+                let cit_start = out.len();
                 out.push_str("<h3>");
                 write_escaped(&mut out, &g.heading);
                 out.push_str("</h3>\n<ul class=\"citations\">");
+                let mut cit_clean = is_clean_attr(root)
+                    && !g.heading.bytes().any(|b| matches!(b, b'{' | b'%' | b'\r'));
+                let mut cit_links: Vec<(String, u32)> = Vec::with_capacity(g.places.len());
                 for (href, label) in &g.places {
-                    out.push_str("<li><a href=\"");
+                    out.push_str("<li>");
+                    let a_off = (out.len() - cit_start) as u32;
+                    out.push_str("<a href=\"");
                     out.push_str(root);
                     out.push_str(href);
                     out.push_str("\">");
                     out.push_str(label);
                     out.push_str("</a></li>");
+                    if cit_clean {
+                        if is_clean_attr(href)
+                            && !label.contains(['<', '>', '{', '%', '\r'])
+                            && has_usual_references(label)
+                        {
+                            let mut full = String::with_capacity(root.len() + href.len());
+                            full.push_str(root);
+                            full.push_str(href);
+                            if dedup_want_href(&full) {
+                                cit_links.push((full, a_off));
+                            }
+                        } else {
+                            cit_clean = false;
+                        }
+                    }
                 }
-                out.push_str("</ul>\n");
+                out.push_str("</ul>");
+                if cit_clean {
+                    regions.push(Region {
+                        start: cit_start,
+                        end: out.len(),
+                        links: cit_links,
+                        ids: Vec::new(),
+                        landmarks: Vec::new(),
+                        whole: true,
+                    });
+                }
+                out.push('\n');
             }
             out.push_str("\n</section>\n");
         }

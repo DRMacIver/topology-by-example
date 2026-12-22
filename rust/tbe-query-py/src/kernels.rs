@@ -5486,6 +5486,87 @@ pub fn parse_lean_def_bodies(
     .map_err(pyo3::exceptions::PyOSError::new_err)
 }
 
+fn parse_frontier_lean_defs_text(src: &str) -> Vec<(String, String)> {
+    let mut out = Vec::new();
+    let lines: Vec<&str> = src.lines().collect();
+    let n = lines.len();
+    let mut i = 0usize;
+    while i < n {
+        let line = lines[i];
+        if !line.starts_with("def ") {
+            i += 1;
+            continue;
+        }
+        let rest = line[3..].trim_start();
+        let bytes = rest.as_bytes();
+        if bytes.is_empty() || !(bytes[0].is_ascii_alphabetic() || bytes[0] == b'_') {
+            i += 1;
+            continue;
+        }
+        let mut name_end = 1usize;
+        while name_end < bytes.len()
+            && (bytes[name_end].is_ascii_alphanumeric() || bytes[name_end] == b'_' || bytes[name_end] == b'\'')
+        {
+            name_end += 1;
+        }
+        let name = &rest[..name_end];
+        let after_name = rest[name_end..].trim_start();
+        let Some(after_colon) = after_name.strip_prefix(':') else {
+            i += 1;
+            continue;
+        };
+        let after_colon = after_colon.trim_start();
+        let Some(after_prop) = after_colon.strip_prefix("Prop") else {
+            i += 1;
+            continue;
+        };
+        if after_prop.as_bytes().first().is_some_and(|c| c.is_ascii_alphanumeric() || *c == b'_') {
+            i += 1;
+            continue;
+        }
+        let after_prop = after_prop.trim_start();
+        let Some(first_body) = after_prop.strip_prefix(":=") else {
+            i += 1;
+            continue;
+        };
+        let mut body = String::from(first_body);
+        let mut j = i + 1;
+        while j < n {
+            let s = lines[j];
+            if s.starts_with("/--")
+                || s.starts_with("/-!")
+                || s.starts_with("def ")
+                || s.starts_with("end ")
+                || s.starts_with("theorem ")
+                || s.starts_with("abbrev ")
+            {
+                break;
+            }
+            body.push('\n');
+            body.push_str(s);
+            j += 1;
+        }
+        out.push((name.to_owned(), body.trim().to_owned()));
+        i = j;
+    }
+    out
+}
+
+/// Parallel extractor matching `expand_open_problems._parse_frontier_lean_defs`.
+#[pyfunction]
+pub fn parse_frontier_lean_defs(
+    py: Python<'_>,
+    paths: Vec<String>,
+) -> PyResult<Vec<Vec<(String, String)>>> {
+    py.detach(|| {
+        tbe_kernels::par::try_map_indexed(&paths, 0, 2, |p| -> Result<Vec<(String, String)>, String> {
+            let text = std::fs::read_to_string(p).map_err(|e| format!("{p}: {e}"))?;
+            Ok(parse_frontier_lean_defs_text(&text))
+        })
+    })
+    .map_err(pyo3::exceptions::PyOSError::new_err)
+}
+
 /// Parallel extractor for `query_kb._catalogue_bodies`: given `repo_root` and a list of
 /// `(rel_path, [(qid, lean_line), ...])`, reads each file in parallel and returns `(qid, body)`
 /// pairs matching Python's `:=` slice and whitespace compaction.
