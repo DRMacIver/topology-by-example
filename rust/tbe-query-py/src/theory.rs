@@ -2083,6 +2083,32 @@ impl Slots {
         }
     }
 
+    /// A new instance with its fields set from borrowed raw `PyObject*` pointers (`INCREF`d
+    /// directly into each slot). Caller must ensure `ptrs.len() == self.offsets.len()` and
+    /// every pointer is a valid non-null `PyObject*`.
+    pub(crate) unsafe fn make_borrowed<'py>(
+        &self,
+        py: Python<'py>,
+        ptrs: &[*mut pyo3::ffi::PyObject],
+    ) -> PyResult<Bound<'py, PyAny>> {
+        use pyo3::ffi;
+        debug_assert_eq!(ptrs.len(), self.offsets.len());
+        unsafe {
+            let d = (*self.class).tp_alloc.unwrap()(self.class, 0);
+            if d.is_null() {
+                return Err(PyErr::fetch(py));
+            }
+            let d = Bound::from_owned_ptr(py, d);
+            for (&offset, &p) in self.offsets.iter().zip(ptrs.iter()) {
+                let slot = (d.as_ptr() as *mut u8).offset(offset) as *mut *mut ffi::PyObject;
+                debug_assert!((*slot).is_null());
+                ffi::Py_INCREF(p);
+                *slot = p;
+            }
+            Ok(d)
+        }
+    }
+
     /// The slots of the fields `names` of `class` for reading only, if every one is a
     /// `Py_T_OBJECT_EX` member descriptor of this class and the class uses default attribute lookup.
     pub(crate) fn of_read(class: &Bound<'_, PyAny>, names: &[Bound<'_, PyString>]) -> Option<Self> {
