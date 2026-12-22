@@ -22,6 +22,7 @@ from topology_by_example.profile_dag import (
 import chains
 import finite
 import marked
+import marked_infinite
 import marked_more
 import products
 
@@ -347,6 +348,7 @@ def main():
         ("uniform products", products.uniform),
         ("marked fibres", marked.marked),
         ("other finite quotient markings", marked_more.marked_more),
+        ("infinite quotient markings", marked_infinite.marked_infinite),
     ]:
         extra = fn(c, th, decisions)
         print(f"{len(extra.keys() - decisions.keys()):,} further cases from {label}")

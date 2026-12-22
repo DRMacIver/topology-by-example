@@ -168,6 +168,9 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianMarkedMore`, `ArtinianMarkedMoreModels`, `ArtinianMarkedMoreClosed`
   and `ArtinianMarkedMoreEnds` treat disconnected quotients and choices
   involving all isolated or all closed points.
+  `ArtinianMarkedInfinite`, `ArtinianMarkedInfiniteThree`,
+  `ArtinianMarkedInfiniteSize` and `ArtinianMarkedInfiniteModels`
+  allow three sizes of fibre on an infinite quotient.
   `ArtinianOrdinalFibres`, `ArtinianOrdinalFibresPoints` and `ArtinianOrdinalFibresSize`
   describe the hereditarily connected case by ordinals with indiscrete fibres.
   `ArtinianOrdinalFibresActions` and `ArtinianOrdinalFibresGroups` compute the

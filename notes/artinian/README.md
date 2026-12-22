@@ -192,6 +192,18 @@ When two inputs agree on the hypotheses and on the signs used in all
 mixed clauses, it suffices to try one of them. Each test uses the
 complete profile of its chosen quotient.
 
+Over an infinite quotient without a cut point,
+[`middle(X,K,a,b,d)`](../../content/theorems/infinite-marked-indiscrete-fibres.md)
+uses singleton, doubleton or ordinary fibres according as each of
+$a,b$ is 1, 2 or 3. These choices concern one isolated point and
+one closed point respectively. A choice other than 3 at the closed
+point requires failure of collectionwise Hausdorffness. The bit $d$
+retains a further point that is neither isolated nor closed.
+The [calculation](marked_infinite.py) takes the maximum of the
+quotient size and the ordinary fibre size in $K$. When both sizes
+are in the same cell we may take them equal. For uncountable
+quotients we also try countable fibres to preserve local countability.
+
 ## Constructions and hypotheses
 
 The replay applies unconditional transfer rules to the known signs

@@ -1441,6 +1441,10 @@ public import TopologyByExample.Theorems.ArtinianInjective
 public import TopologyByExample.Theorems.ArtinianIsolatedUnit
 public import TopologyByExample.Theorems.ArtinianLongChains
 public import TopologyByExample.Theorems.ArtinianMarked
+public import TopologyByExample.Theorems.ArtinianMarkedInfinite
+public import TopologyByExample.Theorems.ArtinianMarkedInfiniteModels
+public import TopologyByExample.Theorems.ArtinianMarkedInfiniteSize
+public import TopologyByExample.Theorems.ArtinianMarkedInfiniteThree
 public import TopologyByExample.Theorems.ArtinianMarkedModels
 public import TopologyByExample.Theorems.ArtinianMarkedMore
 public import TopologyByExample.Theorems.ArtinianMarkedMoreClosed
