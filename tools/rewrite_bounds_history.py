@@ -12,7 +12,8 @@ in each theory and are projected away, as for any other uncounted property.
 
 A snapshot is measured in a checkout of its own commit, by that commit's own
 ``capture_bounds_snapshot`` restricted to the remaining properties. With ``--control`` nothing is
-dropped, and the result should equal the original record. The first 24 snapshots predate that
+dropped, and the result should equal the original record. Seven commits get the small later fix
+``SUBSET_SUMS``, without which their conditional sums refuse a restricted set. The first 24 snapshots predate that
 function. As in the original reconstruction, they use the code of ``RECONSTRUCTION``, its fixed
 roster of properties, and the Lean-verified pi-Base implications; the script for that
 reconstruction was not kept, and controls match it exactly at the last of them and are
@@ -47,6 +48,8 @@ HISTORY = ROOT / "data/bounds-history"
 ORIGINAL = HISTORY / "original-snapshots.yaml"
 RECONSTRUCTION = "4ecafee92"
 RECONSTRUCTED = 24
+#: Taught the conditional sum counts to work on part of the properties.
+SUBSET_SUMS = "44cd3f968"
 CHECKOUT = ("content", "src", "data", "tools", "rust", "notes", "lean")
 
 
@@ -74,6 +77,12 @@ def _checkout(commit: str, work: Path) -> Path:
         _git("worktree", "add", "-q", "--no-checkout", "--detach", str(tree), commit)
         _git("sparse-checkout", "set", *CHECKOUT, cwd=tree)
         _git("checkout", "-q", cwd=tree)
+        sums = tree / "src/topology_by_example/finite_sums.py"
+        if sums.exists() and "requires the full verified alphabet" in sums.read_text(encoding="utf-8"):
+            patch = subprocess.run(
+                ["git", "diff", f"{SUBSET_SUMS}~1", SUBSET_SUMS, "--", "src/topology_by_example/finite_sums.py",
+                 "src/topology_by_example/sum_witnesses.py"], cwd=ROOT, check=True, capture_output=True).stdout
+            subprocess.run(["git", "apply"], cwd=tree, input=patch, check=True)
     return tree
 
 
