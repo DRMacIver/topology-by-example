@@ -10,7 +10,7 @@ use crate::ast::{
 use crate::cardinal::{ArithLaw, CardReason, CardTerm, CARD_FUNCS};
 use crate::env::{ClauseLabel, Contradiction, PowerEquivKind};
 use crate::kb::{CardinalRuleDef, KbIndex};
-use crate::relation::{EmbedEdge, GivenMap, SurjEdge};
+use crate::relation::{EmbedEdge, GivenMap, Homeomorphism, SurjEdge};
 use crate::parser::{
     subst_card_formula, subst_family_const_formula, subst_nat_formula, subst_space_formula,
 };
@@ -261,6 +261,7 @@ pub fn proof_from_contradiction(
     let mut cited_spaces = BTreeSet::new();
     let mut imports = BTreeSet::new();
     let mut step_counter = 0usize;
+    let mut homeos = BTreeSet::new();
 
     let tr_by_id: HashMap<&str, usize> = kb
         .kb
@@ -784,7 +785,7 @@ pub fn proof_from_contradiction(
                 let k = step_counter;
                 step_counter += 1;
                 let mut lean_lines =
-                    composite_step(k, relation, parts, *edge_embed_quals, *edge_map_quals, &c.space_exprs, kb);
+                    composite_step(k, relation, parts, *edge_embed_quals, *edge_map_quals, &c.space_exprs, kb, &mut homeos);
                 if relation == "embeds" {
                     let edge_pred = embed_quals_lean(*edge_embed_quals);
                     lean_lines.push(format!(
@@ -858,52 +859,7 @@ pub fn proof_from_contradiction(
                         prop_lean_at(kb, premise_prop, &s_lean, true),
                         prop_lean_at(kb, conclusion_prop, &t_lean, true)
                     ));
-                    let mq = edge_map_quals.close();
-                    if mq.perfect || mq.proper {
-                        lean_lines
-                            .push(format!("  rintro ⟨f, hf, hclosed, hsurj, _⟩ hp{guard_binders}"));
-                        if lean_term.contains("hq") {
-                            lean_lines.push(
-                                "  have hq : Topology.IsQuotientMap f := hclosed.isQuotientMap hf hsurj"
-                                    .to_string(),
-                            );
-                        }
-                    } else if mq.cell_like || mq.monotone || mq.finite_to_one || mq.light {
-                        lean_lines.push(format!("  rintro ⟨f, hf, hsurj, _⟩ hp{guard_binders}"));
-                    } else if mq.open && mq.closed {
-                        lean_lines.push(format!(
-                            "  rintro ⟨f, hf, hopen, hclosed, hsurj⟩ hp{guard_binders}"
-                        ));
-                        if lean_term.contains("hq") {
-                            lean_lines.push(
-                                "  have hq : Topology.IsQuotientMap f := hopen.isQuotientMap hf hsurj"
-                                    .to_string(),
-                            );
-                        }
-                    } else if mq.open {
-                        lean_lines.push(format!("  rintro ⟨f, hf, hopen, hsurj⟩ hp{guard_binders}"));
-                        if lean_term.contains("hq") {
-                            lean_lines.push(
-                                "  have hq : Topology.IsQuotientMap f := hopen.isQuotientMap hf hsurj"
-                                    .to_string(),
-                            );
-                        }
-                    } else if mq.closed {
-                        lean_lines
-                            .push(format!("  rintro ⟨f, hf, hclosed, hsurj⟩ hp{guard_binders}"));
-                        if lean_term.contains("hq") {
-                            lean_lines.push(
-                                "  have hq : Topology.IsQuotientMap f := hclosed.isQuotientMap hf hsurj"
-                                    .to_string(),
-                            );
-                        }
-                    } else if mq.quotient {
-                        lean_lines.push(format!("  rintro ⟨f, hq⟩ hp{guard_binders}"));
-                        lean_lines.push("  have hf := hq.continuous".to_string());
-                        lean_lines.push("  have hsurj := hq.surjective".to_string());
-                    } else {
-                        lean_lines.push(format!("  rintro ⟨f, hf, hsurj⟩ hp{guard_binders}"));
-                    }
+                    lean_lines.extend(map_intro_lines(*edge_map_quals, lean_term, &format!(" hp{guard_binders}")));
                     if is_prop_class(kb, premise_prop, true) {
                         lean_lines.push("  let := hp".to_string());
                     }
@@ -927,6 +883,7 @@ pub fn proof_from_contradiction(
                 right_expr,
                 prop_id,
                 lean_invariant,
+                homeo,
                 ..
             } => {
                 collect_space_imports(left_expr, kb, &mut imports);
@@ -938,7 +895,11 @@ pub fn proof_from_contradiction(
                 let r_lean = render_space_lean(right_expr, kb);
                 let k = step_counter;
                 step_counter += 1;
-                let lean_lines = vec![
+                let derived = homeo.as_ref().filter(|h| h.from.is_some());
+                let mut lean_lines = derived.map_or_else(Vec::new, |h| {
+                    homeo_steps(h, &|id| c.space_exprs.get(id).map(|e| render_space_lean(e, kb)), &mut homeos)
+                });
+                lean_lines.extend([
                     format!(
                         "have _inv{k} : Nonempty (({l_lean}) ≃ₜ ({r_lean})) → ({}) → ({}) := by",
                         prop_lean_at(kb, prop_id, &l_lean, true),
@@ -951,7 +912,7 @@ pub fn proof_from_contradiction(
                         prop_lean_at(kb, prop_id, &r_lean, true)
                     ),
                     format!("  rintro ⟨e⟩ hp; exact ({lean_invariant} e.symm).mp hp"),
-                ];
+                ]);
                 steps.push(ProofStep {
                     english: format!("Property `{prop_id}` is invariant under homeomorphism."),
                     lean_lines,
@@ -1171,7 +1132,7 @@ pub fn proof_from_contradiction(
                             render_space_english(space_expr, kb)
                         ),
                         format!("∃ f : ({sp_lean}) → ({sp_lean}), {}", map_quals_lean(*map_quals)),
-                        surject_refl_lean(*map_quals).to_string(),
+                        surject_refl_lean(*map_quals),
                     ),
                     _ => (
                         format!(
@@ -1536,7 +1497,7 @@ pub fn proof_from_contradiction(
                             let k = step_counter;
                             step_counter += 1;
                             lean_lines.extend(composite_step(
-                                k, relation, parts, *edge_embed_quals, *edge_map_quals, &c.space_exprs, kb,
+                                k, relation, parts, *edge_embed_quals, *edge_map_quals, &c.space_exprs, kb, &mut homeos,
                             ));
                             if relation == "embeds" {
                                 let edge_pred = embed_quals_lean(*edge_embed_quals);
@@ -1621,35 +1582,7 @@ pub fn proof_from_contradiction(
                                 lean_lines.push(format!(
                                     "have _rc{k} : (∃ f : ({s_lean}) → ({t_lean}), {edge_pred}) → {guard_sig}({concl}) := by"
                                 ));
-                                let mq = edge_map_quals.close();
-                                if mq.perfect || mq.proper {
-                                    lean_lines.push(format!(
-                                        "  rintro ⟨f, hf, hclosed, hsurj, _⟩{guard_binders}"
-                                    ));
-                                } else if mq.cell_like || mq.monotone || mq.finite_to_one || mq.light
-                                {
-                                    lean_lines
-                                        .push(format!("  rintro ⟨f, hf, hsurj, _⟩{guard_binders}"));
-                                } else if mq.open && mq.closed {
-                                    lean_lines.push(format!(
-                                        "  rintro ⟨f, hf, hopen, hclosed, hsurj⟩{guard_binders}"
-                                    ));
-                                } else if mq.open {
-                                    lean_lines.push(format!(
-                                        "  rintro ⟨f, hf, hopen, hsurj⟩{guard_binders}"
-                                    ));
-                                } else if mq.closed {
-                                    lean_lines.push(format!(
-                                        "  rintro ⟨f, hf, hclosed, hsurj⟩{guard_binders}"
-                                    ));
-                                } else if mq.quotient {
-                                    lean_lines.push(format!("  rintro ⟨f, hq⟩{guard_binders}"));
-                                    lean_lines.push("  have hf := hq.continuous".to_string());
-                                    lean_lines.push("  have hsurj := hq.surjective".to_string());
-                                } else {
-                                    lean_lines
-                                        .push(format!("  rintro ⟨f, hf, hsurj⟩{guard_binders}"));
-                                }
+                                lean_lines.extend(map_intro_lines(*edge_map_quals, lean, &guard_binders));
                                 lean_lines.extend(guard_lets);
                                 if *derive_closed {
                                     lean_lines.extend(derive_closed_map_lines(lean));
@@ -2794,29 +2727,71 @@ pub fn embed_refl_lean(q: EmbedQuals) -> &'static str {
     }
 }
 
-pub fn surject_refl_lean(q: MapQuals) -> &'static str {
+/// The facts about a surjection `f` that together state the qualifiers `q`, in order: the name
+/// that proofs give each fact, its statement, and its proof for the identity map.
+fn map_facts(q: MapQuals) -> Vec<(&'static str, &'static str, &'static str)> {
     let q = q.close();
-    if q.perfect || q.proper {
-        "⟨id, continuous_id, IsClosedMap.id, Function.surjective_id, fun _ => by simpa using isCompact_singleton⟩"
-    } else if q.cell_like {
-        "⟨id, continuous_id, Function.surjective_id, fun _ => ⟨by simpa using isCompact_singleton, by simpa using isConnected_singleton⟩⟩"
-    } else if q.monotone {
-        "⟨id, continuous_id, Function.surjective_id, fun _ => by simpa using isConnected_singleton⟩"
-    } else if q.finite_to_one {
-        "⟨id, continuous_id, Function.surjective_id, fun _ => by simpa using Set.finite_singleton _⟩"
-    } else if q.light {
-        "⟨id, continuous_id, Function.surjective_id, fun _ => by simpa using isTotallyDisconnected_singleton⟩"
-    } else if q.open && q.closed {
-        "⟨id, continuous_id, IsOpenMap.id, IsClosedMap.id, Function.surjective_id⟩"
-    } else if q.open {
-        "⟨id, continuous_id, IsOpenMap.id, Function.surjective_id⟩"
-    } else if q.closed {
-        "⟨id, continuous_id, IsClosedMap.id, Function.surjective_id⟩"
-    } else if q.quotient {
-        "⟨id, Topology.IsQuotientMap.id⟩"
-    } else {
-        "⟨id, continuous_id, Function.surjective_id⟩"
+    let quotient = ("hq", "Topology.IsQuotientMap f", "Topology.IsQuotientMap.id");
+    let only_quotient = q.quotient && !q.open && !q.closed;
+    if only_quotient && !(q.monotone || q.light || q.finite_to_one) {
+        return vec![quotient];
     }
+    let mut out = vec![("hf", "Continuous f", "continuous_id")];
+    if q.open {
+        out.push(("hopen", "IsOpenMap f", "IsOpenMap.id"));
+    }
+    if q.closed {
+        out.push(("hclosed", "IsClosedMap f", "IsClosedMap.id"));
+    }
+    if only_quotient {
+        out.push(quotient);
+    }
+    out.push(("hsurj", "Function.Surjective f", "Function.surjective_id"));
+    if q.proper || q.cell_like {
+        out.push(("hcompact", "(∀ y, IsCompact (f ⁻¹' {y}))", "fun _ => by simpa using isCompact_singleton"));
+    }
+    if q.monotone {
+        out.push(("hconn", "(∀ y, IsConnected (f ⁻¹' {y}))", "fun _ => by simpa using isConnected_singleton"));
+    }
+    if q.light {
+        out.push((
+            "hlight",
+            "(∀ y, IsTotallyDisconnected (f ⁻¹' {y}))",
+            "fun _ => by simpa using isTotallyDisconnected_singleton",
+        ));
+    }
+    if q.finite_to_one {
+        out.push(("hfinite", "(∀ y, (f ⁻¹' {y}).Finite)", "fun _ => by simpa using Set.finite_singleton _"));
+    }
+    out
+}
+
+fn map_fact_names(q: MapQuals) -> Vec<&'static str> {
+    map_facts(q).into_iter().map(|(name, ..)| name).collect()
+}
+
+/// Take a surjection with the qualifiers `q`, then the hypotheses `rest`, and make `hf`, `hsurj`
+/// and, if `term` uses it, `hq` available.
+fn map_intro_lines(q: MapQuals, term: &str, rest: &str) -> Vec<String> {
+    let q = q.close();
+    let names = map_fact_names(q);
+    let mut lines = vec![format!("  rintro ⟨f, {}⟩{rest}", names.join(", "))];
+    if !names.contains(&"hf") {
+        lines.push("  have hf := hq.continuous".to_string());
+        lines.push("  have hsurj := hq.surjective".to_string());
+    }
+    if term.contains("hq") && !names.contains(&"hq") && q.quotient {
+        let map = if q.open { "hopen" } else { "hclosed" };
+        lines.push(format!("  have hq : Topology.IsQuotientMap f := {map}.isQuotientMap hf hsurj"));
+    }
+    lines
+}
+
+pub fn surject_refl_lean(q: MapQuals) -> String {
+    let proofs: Vec<_> = map_facts(q).into_iter().map(|(.., id)| id).collect();
+    // A trailing `fun` would take in the components after it.
+    let proofs: Vec<_> = proofs.iter().map(|p| format!("({p})")).collect();
+    format!("⟨id, {}⟩", proofs.join(", "))
 }
 
 fn embed_quals_lean(q: EmbedQuals) -> &'static str {
@@ -2850,7 +2825,7 @@ fn derive_closed_map_lines(term: &str) -> Vec<String> {
     lines
 }
 
-/// For a composite of several given maps, a step deriving the composite from them.
+/// For a composite of several given maps, or a homeomorphism, a step deriving the map from them.
 fn composite_step(
     k: usize,
     relation: &str,
@@ -2859,8 +2834,9 @@ fn composite_step(
     map: MapQuals,
     spaces: &[SpaceExpr],
     kb: &KbIndex,
+    homeos: &mut BTreeSet<(usize, usize)>,
 ) -> Vec<String> {
-    if parts.len() < 2 {
+    if parts.len() < 2 && parts.iter().all(|p| p.homeo.is_none()) {
         return Vec::new();
     }
     let exprs = |id: usize| spaces.get(id).map(|e| render_space_lean(e, kb));
@@ -2869,10 +2845,91 @@ fn composite_step(
     } else {
         composite_surjection_term(parts, map)
     };
-    let (Some(term), Some(statement)) = (term, composite_statement(relation, parts, embed, map, exprs)) else {
+    let (Some(term), Some(statement)) = (term, composite_statement(relation, parts, embed, map, &exprs)) else {
         return Vec::new();
     };
-    vec![format!("have _comp{k} : {statement} :="), format!("  {term}")]
+    let mut lines = homeo_part_steps(parts, &exprs, homeos);
+    lines.extend([format!("have _comp{k} : {statement} :="), format!("  {term}")]);
+    lines
+}
+
+/// Renders the space with the given id.
+type SpaceLean<'a> = &'a dyn Fn(usize) -> Option<String>;
+
+/// Steps deriving the homeomorphisms among `parts`, except those already in `done`.
+fn homeo_part_steps(parts: &[GivenMap], space: SpaceLean, done: &mut BTreeSet<(usize, usize)>) -> Vec<String> {
+    parts.iter().filter_map(|p| p.homeo.as_ref()).flat_map(|h| homeo_steps(h, space, done)).collect()
+}
+
+/// Steps that yield `Nonempty (source ≃ₜ target)` and its converse from the given relations.
+fn homeo_steps(h: &Homeomorphism, space: SpaceLean, done: &mut BTreeSet<(usize, usize)>) -> Vec<String> {
+    let (a, b) = (h.source, h.target);
+    let (Some(src), Some(tgt)) = (space(a), space(b)) else { return Vec::new() };
+    if !done.insert((a, b)) {
+        return Vec::new();
+    }
+    let mut lines = Vec::new();
+    if let Some(edge) = &h.from {
+        lines.extend(homeo_part_steps(&edge.parts, space, done));
+        lines.extend(homeo_from_embedding(edge, &src, &tgt, space).map(|s| format!("have _homeo{a}_{b} : {s}")));
+    }
+    lines.push(format!(
+        "have _homeo{b}_{a} : Nonempty (({src}) ≃ₜ ({tgt})) → Nonempty (({tgt}) ≃ₜ ({src})) := fun ⟨e⟩ => ⟨e.symm⟩"
+    ));
+    lines
+}
+
+/// `statement := proof` that a closed embedding with dense range gives a homeomorphism, from the
+/// given maps and, if closedness is derived, compactness of the source and the T₂ property of the target.
+fn homeo_from_embedding(edge: &EmbedEdge, src: &str, tgt: &str, space: SpaceLean) -> Option<String> {
+    let derive_closed = edge.quals_for(EmbedQuals::CLOSED_DENSE).1;
+    let base = if derive_closed { EmbedQuals::DENSE } else { EmbedQuals::CLOSED_DENSE };
+    let composite = composite_statement("embeds", &edge.parts, base, MapQuals::CONTINUOUS, space)?;
+    let term = composite_embedding_term(&edge.parts, base)?;
+    let mut statement = String::new();
+    let mut args = Vec::new();
+    for (i, p) in edge.parts.iter().enumerate() {
+        statement.push_str(&format!("{} → ", given_statement("embeds", p, space)?));
+        args.push(format!("h{i}"));
+    }
+    let args = args.join(" ");
+    let (guards, binders, closed) = if derive_closed {
+        (
+            format!("CompactSpace ({src}) → T2Space ({tgt}) → "),
+            " _ _",
+            "have hf := hf.continuous.isClosedEmbedding hf.injective; ",
+        )
+    } else {
+        (String::new(), "", "")
+    };
+    Some(format!(
+        "{statement}{guards}Nonempty (({src}) ≃ₜ ({tgt})) := (fun {args}{binders} => let ⟨_, hf, hd⟩ := (show {composite} from {term}) {args}; {closed}⟨hf.isEmbedding.toHomeomorphOfSurjective (Set.range_eq_univ.mp (hf.isClosed_range.closure_eq.symm.trans hd.closure_range))⟩)"
+    ))
+}
+
+/// Puts the steps deriving the homeomorphisms among `parts` before a goal term that uses them.
+fn with_homeo_steps(term: String, parts: &[GivenMap], space: SpaceLean) -> String {
+    let steps = homeo_part_steps(parts, space, &mut BTreeSet::new());
+    if steps.is_empty() {
+        term
+    } else {
+        format!("(by {}; exact {term})", steps.join("; "))
+    }
+}
+
+/// The hypothesis from which a proof takes the map `p`.
+fn given_statement(relation: &str, p: &GivenMap, space: SpaceLean) -> Option<String> {
+    let (src, tgt) = (space(p.source)?, space(p.target)?);
+    Some(if p.homeo.is_some() {
+        format!("Nonempty (({src}) ≃ₜ ({tgt}))")
+    } else {
+        exists_statement(relation, &src, &tgt, p.embed_quals, p.map_quals)
+    })
+}
+
+fn exists_statement(relation: &str, src: &str, tgt: &str, embed: EmbedQuals, map: MapQuals) -> String {
+    let pred = if relation == "embeds" { embed_quals_lean(embed).to_string() } else { map_quals_lean(map) };
+    format!("(∃ f : ({src}) → ({tgt}), {pred})")
 }
 
 /// `(∃ f₁, …) → … → (∃ f, …)`: the given maps yield their composite with the stated qualifiers.
@@ -2881,18 +2938,15 @@ fn composite_statement(
     parts: &[GivenMap],
     embed: EmbedQuals,
     map: MapQuals,
-    space: impl Fn(usize) -> Option<String>,
+    space: SpaceLean,
 ) -> Option<String> {
-    let exists = |source: usize, target: usize, e: EmbedQuals, m: MapQuals| {
-        let pred = if relation == "embeds" { embed_quals_lean(e) } else { map_quals_lean(m) };
-        Some(format!("(∃ f : ({}) → ({}), {pred})", space(source)?, space(target)?))
-    };
     let mut out = String::new();
     for p in parts {
-        out.push_str(&exists(p.source, p.target, p.embed_quals, p.map_quals)?);
+        out.push_str(&given_statement(relation, p, space)?);
         out.push_str(" → ");
     }
-    out.push_str(&exists(parts.first()?.source, parts.last()?.target, embed, map)?);
+    let (src, tgt) = (space(parts.first()?.source)?, space(parts.last()?.target)?);
+    out.push_str(&exists_statement(relation, &src, &tgt, embed, map));
     Some(out)
 }
 
@@ -2904,8 +2958,13 @@ fn comp_chain(facts: impl IntoIterator<Item = String>) -> String {
         .unwrap_or_default()
 }
 
-fn composite_function(n: usize) -> String {
-    (1..n).fold("f0".to_string(), |acc, i| format!("(f{i} ∘ {acc})"))
+fn composite_function(parts: &[GivenMap]) -> String {
+    parts
+        .iter()
+        .enumerate()
+        .map(|(i, p)| if p.homeo.is_some() { format!("⇑e{i}") } else { format!("f{i}") })
+        .reduce(|acc, f| format!("({f} ∘ {acc})"))
+        .unwrap_or_default()
 }
 
 /// A proof of `composite_statement` for embeddings; `None` unless each part has the qualifiers `goal`.
@@ -2917,6 +2976,9 @@ fn composite_embedding_term(parts: &[GivenMap], goal: EmbedQuals) -> Option<Stri
         .iter()
         .enumerate()
         .map(|(i, p)| {
+            if p.homeo.is_some() {
+                return format!("⟨e{i}⟩");
+            }
             let q = p.embed_quals;
             let mut names = vec![format!("f{i}")];
             if q.closed {
@@ -2935,7 +2997,9 @@ fn composite_embedding_term(parts: &[GivenMap], goal: EmbedQuals) -> Option<Stri
         })
         .collect();
     let embedding = |(i, p): (usize, &GivenMap)| {
-        if p.embed_quals.closed {
+        if p.homeo.is_some() {
+            format!("e{i}.isEmbedding")
+        } else if p.embed_quals.closed {
             format!("hc{i}.isEmbedding")
         } else if p.embed_quals.open {
             format!("ho{i}.isEmbedding")
@@ -2944,37 +3008,73 @@ fn composite_embedding_term(parts: &[GivenMap], goal: EmbedQuals) -> Option<Stri
         }
     };
     let n = parts.len();
+    let fact = |i: usize, name: &str, of_homeo: &str| {
+        if parts[i].homeo.is_some() { format!("e{i}.{of_homeo}") } else { format!("{name}{i}") }
+    };
     let mut facts = Vec::new();
     if goal.closed {
-        facts.push(comp_chain((0..n).map(|i| format!("hc{i}"))));
+        facts.push(comp_chain((0..n).map(|i| fact(i, "hc", "isClosedEmbedding"))));
     }
     if goal.open {
-        facts.push(comp_chain((0..n).map(|i| format!("ho{i}"))));
+        facts.push(comp_chain((0..n).map(|i| fact(i, "ho", "isOpenEmbedding"))));
     }
     if !goal.closed && !goal.open {
         facts.push(comp_chain(parts.iter().enumerate().map(embedding)));
     }
     if goal.dense {
-        let dense = (1..n).fold("hd0".to_string(), |acc, i| {
-            format!("(hd{i}.comp {acc} {}.continuous)", embedding((i, &parts[i])))
+        let dense = (1..n).fold(fact(0, "hd", "surjective.denseRange"), |acc, i| {
+            let dense = fact(i, "hd", "surjective.denseRange");
+            format!("({dense}.comp {acc} {}.continuous)", embedding((i, &parts[i])))
         });
         facts.push(dense);
     }
     Some(format!(
         "fun {} => ⟨{}, {}⟩",
         binders.join(" "),
-        composite_function(n),
+        composite_function(parts),
         facts.join(", ")
     ))
 }
 
-/// A proof of `composite_statement` for continuous surjections, where `goal` asks for no more than
-/// open, closed and quotient maps; `None` if the stated forms of the parts do not give it.
+/// The fact `name` (see `map_facts`) about part `i` of a composite, from the facts it was given with.
+fn surjection_fact(i: usize, p: &GivenMap, name: &str) -> Option<String> {
+    if p.homeo.is_some() {
+        let fibre = |fact: &str| format!("(fun y => by rw [← e{i}.image_symm, Set.image_singleton]; exact {fact})");
+        return Some(match name {
+            "hf" => format!("e{i}.continuous"),
+            "hopen" => format!("e{i}.isOpenMap"),
+            "hclosed" => format!("e{i}.isClosedMap"),
+            "hq" => format!("e{i}.isQuotientMap"),
+            "hsurj" => format!("e{i}.surjective"),
+            "hcompact" => fibre("isCompact_singleton"),
+            "hconn" => fibre("isConnected_singleton"),
+            "hlight" => fibre("isTotallyDisconnected_singleton"),
+            "hfinite" => fibre("Set.finite_singleton _"),
+            _ => return None,
+        });
+    }
+    let names = map_fact_names(p.map_quals);
+    if names.contains(&name) {
+        return Some(format!("{name}{i}"));
+    }
+    match name {
+        "hf" => Some(format!("hq{i}.continuous")),
+        "hsurj" => Some(format!("hq{i}.surjective")),
+        "hq" => ["hopen", "hclosed"]
+            .into_iter()
+            .find(|m| names.contains(m))
+            .map(|m| format!("({m}{i}.isQuotientMap hf{i} hsurj{i})")),
+        _ => None,
+    }
+}
+
+/// A proof of `composite_statement` for continuous surjections; `None` if the parts do not give it.
+/// A condition on fibres is only carried over from a single map.
 fn composite_surjection_term(parts: &[GivenMap], goal: MapQuals) -> Option<String> {
     let goal = goal.close();
     if parts.is_empty()
-        || goal != goal.stated_topological()
-        || !parts.iter().all(|p| p.map_quals.stated_topological().entails(goal))
+        || (parts.len() > 1 && goal != goal.topological())
+        || !parts.iter().all(|p| p.map_quals.entails(goal))
     {
         return None;
     }
@@ -2982,57 +3082,25 @@ fn composite_surjection_term(parts: &[GivenMap], goal: MapQuals) -> Option<Strin
         .iter()
         .enumerate()
         .map(|(i, p)| {
-            let q = p.map_quals.close();
-            let shown = q.stated_topological();
-            if shown.quotient && !shown.open && !shown.closed {
-                return format!("⟨f{i}, hq{i}⟩");
+            if p.homeo.is_some() {
+                return format!("⟨e{i}⟩");
             }
-            let mut names = vec![format!("f{i}"), format!("hf{i}")];
-            if shown.open {
-                names.push(format!("ho{i}"));
-            }
-            if shown.closed {
-                names.push(format!("hc{i}"));
-            }
-            names.push(format!("hs{i}"));
-            if q.perfect || q.proper || q.cell_like || q.monotone || q.finite_to_one || q.light {
-                names.push("_".to_string());
-            }
-            format!("⟨{}⟩", names.join(", "))
+            let names: Vec<_> = map_fact_names(p.map_quals).iter().map(|n| format!("{n}{i}")).collect();
+            format!("⟨f{i}, {}⟩", names.join(", "))
         })
         .collect();
-    let n = parts.len();
-    let shown = |i: usize| parts[i].map_quals.stated_topological();
-    let only_quotient = |i: usize| shown(i).quotient && !shown(i).open && !shown(i).closed;
-    let mut facts = Vec::new();
-    if goal.quotient && !goal.open && !goal.closed {
-        facts.push(comp_chain((0..n).map(|i| {
-            if shown(i).open {
-                format!("(ho{i}.isQuotientMap hf{i} hs{i})")
-            } else if shown(i).closed {
-                format!("(hc{i}.isQuotientMap hf{i} hs{i})")
-            } else {
-                format!("hq{i}")
-            }
-        })));
-    } else {
-        facts.push(comp_chain((0..n).map(|i| {
-            if only_quotient(i) { format!("hq{i}.continuous") } else { format!("hf{i}") }
-        })));
-        if goal.open {
-            facts.push(comp_chain((0..n).map(|i| format!("ho{i}"))));
-        }
-        if goal.closed {
-            facts.push(comp_chain((0..n).map(|i| format!("hc{i}"))));
-        }
-        facts.push(comp_chain((0..n).map(|i| {
-            if only_quotient(i) { format!("hq{i}.surjective") } else { format!("hs{i}") }
-        })));
-    }
+    let facts = map_fact_names(goal)
+        .into_iter()
+        .map(|name| {
+            let facts: Option<Vec<_>> =
+                parts.iter().enumerate().map(|(i, p)| surjection_fact(i, p, name)).collect();
+            facts.map(comp_chain)
+        })
+        .collect::<Option<Vec<_>>>()?;
     Some(format!(
         "fun {} => ⟨{}, {}⟩",
         binders.join(" "),
-        composite_function(n),
+        composite_function(parts),
         facts.join(", ")
     ))
 }
@@ -3042,7 +3110,7 @@ fn composite_surjection_term(parts: &[GivenMap], goal: MapQuals) -> Option<Strin
 pub fn embedding_goal_term(
     edge: &EmbedEdge,
     goal: EmbedQuals,
-    space: impl Fn(usize) -> Option<String>,
+    space: SpaceLean,
 ) -> Option<String> {
     let (stated, derive_closed) = edge.quals_for(goal);
     let base = if derive_closed { EmbedQuals { closed: false, ..goal } } else { goal };
@@ -3066,7 +3134,8 @@ pub fn embedding_goal_term(
         let hf = if base.open { "have hf := ho.isEmbedding; " } else { "" };
         (names.join(", "), hf, facts.join(", "))
     });
-    Some(goal_term(&statement, &term, edge.parts.len(), &src, &tgt, derived))
+    let term = goal_term(&statement, &term, &edge.parts, &src, &tgt, derived);
+    Some(with_homeo_steps(term, &edge.parts, space))
 }
 
 /// The analogue of `embedding_goal_term` for continuous surjections. A condition on fibres is only
@@ -3074,32 +3143,30 @@ pub fn embedding_goal_term(
 pub fn surjection_goal_term(
     edge: &SurjEdge,
     goal: MapQuals,
-    space: impl Fn(usize) -> Option<String>,
+    space: SpaceLean,
 ) -> Option<String> {
     let goal = goal.close();
     let (stated, derive_closed) = edge.quals_for(goal);
     edge.asserted.filter(|_| derive_closed || stated.entails(goal))?;
     let (src, tgt) = (space(edge.source)?, space(edge.target)?);
-    if goal != goal.stated_topological() {
-        if derive_closed || edge.parts.len() != 1 {
-            return None;
-        }
-        let pred = map_quals_lean(stated);
-        return Some(format!(
-            "(by have h_map : ∃ f : ({src}) → ({tgt}), {pred} := (by tauto); rcases h_map with ⟨f, hf⟩; exact ⟨f, by tauto⟩)"
-        ));
-    }
-    let base = if derive_closed { MapQuals { open: goal.open, ..MapQuals::CONTINUOUS }.close() } else { goal };
+    // Closedness, and that the map is a quotient map if nothing else shows it, come at the end.
+    let base = if derive_closed { MapQuals { closed: false, quotient: false, ..goal }.close() } else { goal };
     let term = composite_surjection_term(&edge.parts, base)?;
     let statement = composite_statement("surjects", &edge.parts, EmbedQuals::BARE, base, space)?;
-    let derived = derive_closed.then(|| match (goal.open, goal.closed) {
-        (true, _) => ("f, hf, ho, hs".to_string(), "", "hf, ho, hf.isClosedMap, hs".to_string()),
-        (false, true) => ("f, hf, hs".to_string(), "", "hf, hf.isClosedMap, hs".to_string()),
-        (false, false) => {
-            ("f, hf, hs".to_string(), "", "hf.isClosedMap.isQuotientMap hf hs".to_string())
-        }
+    let derived = derive_closed.then(|| {
+        let names = map_fact_names(base);
+        let facts: Vec<_> = map_fact_names(goal)
+            .into_iter()
+            .map(|name| match name {
+                _ if names.contains(&name) => name,
+                "hclosed" => "hf.isClosedMap",
+                _ => "hf.isClosedMap.isQuotientMap hf hsurj",
+            })
+            .collect();
+        (format!("f, {}", names.join(", ")), "", facts.join(", "))
     });
-    Some(goal_term(&statement, &term, edge.parts.len(), &src, &tgt, derived))
+    let term = goal_term(&statement, &term, &edge.parts, &src, &tgt, derived);
+    Some(with_homeo_steps(term, &edge.parts, space))
 }
 
 /// Applies `term : statement` to hypotheses found in the context. With `derived`, given as names
@@ -3108,12 +3175,16 @@ pub fn surjection_goal_term(
 fn goal_term(
     statement: &str,
     term: &str,
-    parts: usize,
+    parts: &[GivenMap],
     src: &str,
     tgt: &str,
     derived: Option<(String, &str, String)>,
 ) -> String {
-    let args = vec!["(by tauto)"; parts].join(" ");
+    let args: Vec<_> = parts
+        .iter()
+        .map(|p| if p.homeo.is_some() { "(by first | tauto | grind)" } else { "(by tauto)" })
+        .collect();
+    let args = args.join(" ");
     let applied = format!("(show {statement} from {term}) {args}");
     match derived {
         None => format!("({applied})"),
@@ -3123,29 +3194,9 @@ fn goal_term(
     }
 }
 
-fn map_quals_lean(q: MapQuals) -> &'static str {
-    let q = q.close();
-    if q.perfect || q.proper {
-        "Continuous f ∧ IsClosedMap f ∧ Function.Surjective f ∧ ∀ y, IsCompact (f ⁻¹' {y})"
-    } else if q.cell_like {
-        "Continuous f ∧ Function.Surjective f ∧ ∀ y, IsCompact (f ⁻¹' {y}) ∧ IsConnected (f ⁻¹' {y})"
-    } else if q.monotone {
-        "Continuous f ∧ Function.Surjective f ∧ ∀ y, IsConnected (f ⁻¹' {y})"
-    } else if q.finite_to_one {
-        "Continuous f ∧ Function.Surjective f ∧ ∀ y, (f ⁻¹' {y}).Finite"
-    } else if q.light {
-        "Continuous f ∧ Function.Surjective f ∧ ∀ y, IsTotallyDisconnected (f ⁻¹' {y})"
-    } else if q.open && q.closed {
-        "Continuous f ∧ IsOpenMap f ∧ IsClosedMap f ∧ Function.Surjective f"
-    } else if q.open {
-        "Continuous f ∧ IsOpenMap f ∧ Function.Surjective f"
-    } else if q.closed {
-        "Continuous f ∧ IsClosedMap f ∧ Function.Surjective f"
-    } else if q.quotient {
-        "Topology.IsQuotientMap f"
-    } else {
-        "Continuous f ∧ Function.Surjective f"
-    }
+fn map_quals_lean(q: MapQuals) -> String {
+    let facts: Vec<_> = map_facts(q).into_iter().map(|(_, statement, _)| statement).collect();
+    facts.join(" ∧ ")
 }
 
 fn subst_x_lean(template: &str, space: &str) -> String {

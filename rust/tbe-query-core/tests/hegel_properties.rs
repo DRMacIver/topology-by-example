@@ -1106,3 +1106,109 @@ fn relations_derived_from_given_maps_compile() {
         verify_result_lean(&result, &query);
     }
 }
+
+/// Every qualifier asked for appears in the emitted statement, together with the others.
+#[test]
+fn statements_keep_every_map_qualifier() {
+    let engine = load_engine();
+    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
+    let quotient = "Topology.IsQuotientMap f";
+    let (open, closed) = ("IsOpenMap f", "IsClosedMap f");
+    let (compact, connected) = ("IsCompact (f ⁻¹' {y})", "IsConnected (f ⁻¹' {y})");
+    let (light, finite) = ("IsTotallyDisconnected (f ⁻¹' {y})", "(f ⁻¹' {y}).Finite");
+    for (quals, facts) in [
+        ("closed monotone", vec![closed, connected]),
+        ("open perfect", vec![open, closed, compact]),
+        ("quotient light", vec![quotient, light]),
+        ("closed cell-like", vec![closed, compact, connected]),
+        ("open monotone light", vec![open, connected, light]),
+        ("proper finite-to-one", vec![closed, compact, finite]),
+        ("open closed cell-like light finite-to-one", vec![open, closed, compact, connected, light, finite]),
+    ] {
+        // The given map is the conclusion's, the identity is, and a transfer uses the given map.
+        for query in [
+            format!("forall(x, forall(y, surjects({quals}, x, y) -> surjects({quals}, x, y)))"),
+            format!("forall(x, surjects({quals}, x, x))"),
+            format!("forall(x, forall(y, (surjects({quals}, x, y) & compact(x)) -> compact(y)))"),
+        ] {
+            let result = engine.run(&query, budget, false).unwrap();
+            let QueryResult::Yes { proof, .. } = &result else {
+                panic!("Expected a proof of {query}\n{result:?}");
+            };
+            let start = proof.lean.find("theorem query_result").unwrap();
+            let statement = proof.lean[start..].split(":= by").next().unwrap();
+            for fact in &facts {
+                assert!(statement.contains(fact), "{fact} is missing for {query}\n{}", proof.lean);
+            }
+            verify_lean(&proof.lean, &query);
+        }
+    }
+    // Weaker qualifiers follow from the stated ones.
+    for (guard, goal) in [
+        ("closed monotone", "quotient monotone"),
+        ("open perfect", "proper"),
+        ("cell-like", "monotone"),
+        ("closed cell-like light", "closed light"),
+    ] {
+        let query = format!("forall(x, forall(y, surjects({guard}, x, y) -> surjects({goal}, x, y)))");
+        let result = engine.run(&query, budget, false).unwrap();
+        assert!(matches!(result, QueryResult::Yes { .. }), "{query}\n{result:?}");
+        verify_result_lean(&result, &query);
+    }
+    for query in [
+        "forall(x, forall(y, (surjects(light, x, y) & compact(x) & t2(y)) -> surjects(closed light, x, y)))",
+        "forall(x, forall(y, forall(z, (surjects(closed monotone, x, y) & closed_surjects(y, z)) -> closed_surjects(x, z))))",
+    ] {
+        let result = engine.run(query, budget, false).unwrap();
+        assert!(matches!(result, QueryResult::Yes { .. }), "{query}\n{result:?}");
+        verify_result_lean(&result, query);
+    }
+    let query = "exists(x, exists(y, surjects(closed monotone, x, y) & tightness(y) > tightness(x)))";
+    let result = engine.run(query, budget, false).unwrap();
+    assert!(matches!(result, QueryResult::No { .. }), "{query}\n{result:?}");
+    verify_result_lean(&result, query);
+}
+
+/// A closed embedding with dense range is a homeomorphism. Proofs that use this derive the
+/// homeomorphism from the given embeddings, and closedness from compactness where necessary.
+#[test]
+fn homeomorphisms_from_closed_dense_embeddings_are_derived() {
+    let engine = load_engine();
+    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
+    for body in [
+        "embeds(closed dense, x, y) & compact(x) & ~compact(y)",
+        "dense_embeds(x, y) & compact(x) & t2(y) & ~compact(y)",
+        // Compactness and the Hausdorff property are themselves derived.
+        "dense_embeds(x, y) & compact(x) & metrizable(y) & connected(x) & ~connected(y)",
+        "embeds(open dense, x, y) & compact(x) & t2(y) & connected(y) & ~connected(x)",
+        "dense_embeds(x, y) & compact(x) & t2(y) & weight(y) > weight(x)",
+        "homeo(x, y) & weight(y) > weight(x)",
+        "homeo(x, y) & weight(x) > weight(y)",
+        "homeo(x, y) & connected(y) & ~connected(x)",
+    ] {
+        let query = format!("exists(x, exists(y, {body}))");
+        let result = engine.run(&query, budget, false).unwrap();
+        assert!(matches!(result, QueryResult::No { .. }), "{query}\n{result:?}");
+        verify_result_lean(&result, &query);
+    }
+    for (guard, goal) in [
+        ("embeds(closed dense, x, y)", "open_embeds(y, x)"),
+        ("embeds(closed dense, x, y)", "perfect_surjects(x, y)"),
+        ("homeo(x, y)", "surjects(open cell-like light finite-to-one, y, x)"),
+        ("embeds(closed dense, x, y) & embeds(closed dense, y, z)", "open_embeds(z, x)"),
+        ("dense_embeds(x, y) & compact(x) & t2(y)", "closed_embeds(y, x)"),
+        ("homeo(x, y) & closed_embeds(y, z)", "closed_embeds(x, z)"),
+        ("homeo(y, x) & open_surjects(y, z)", "open_surjects(x, z)"),
+        ("homeo(x, y) & embeds(closed dense, y, z)", "clopen_embeds(z, x)"),
+    ] {
+        let query = format!("forall(x, forall(y, forall(z, ({guard}) -> {goal})))");
+        let result = engine.run(&query, budget, false).unwrap();
+        assert!(matches!(result, QueryResult::Yes { .. }), "{query}\n{result:?}");
+        verify_result_lean(&result, &query);
+    }
+    // The homeomorphism of a composite follows from those of its factors.
+    let query = "exists(x, exists(y, exists(z, dense_embeds(x, y) & dense_embeds(y, z) & compact(x) & t2(y) & t2(z) & connected(x) & ~connected(z))))";
+    let result = engine.run(query, budget, false).unwrap();
+    assert!(matches!(result, QueryResult::No { .. }), "{query}\n{result:?}");
+    verify_result_lean(&result, query);
+}

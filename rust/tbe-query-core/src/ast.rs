@@ -95,6 +95,11 @@ impl EmbedQuals {
         open: false,
         dense: true,
     };
+    pub const CLOSED_DENSE: Self = Self {
+        closed: true,
+        open: false,
+        dense: true,
+    };
     pub const CLOPEN: Self = Self {
         closed: true,
         open: true,
@@ -264,18 +269,10 @@ impl MapQuals {
         .close()
     }
 
-    /// The open, closed and quotient qualifiers visible in the emitted Lean form of `self`
-    /// (`proof::map_quals_lean`), which states a condition on fibres in place of the others.
-    pub fn stated_topological(self) -> Self {
+    /// The open, closed and quotient qualifiers of `self`, without its conditions on fibres.
+    pub fn topological(self) -> Self {
         let q = self.close();
-        let basic = if q.perfect || q.proper {
-            Self { closed: true, ..Self::CONTINUOUS }
-        } else if q.cell_like || q.monotone || q.finite_to_one || q.light {
-            Self::CONTINUOUS
-        } else {
-            Self { open: q.open, closed: q.closed, quotient: q.quotient, ..Self::CONTINUOUS }
-        };
-        basic.close()
+        Self { open: q.open, closed: q.closed, quotient: q.quotient, ..Self::CONTINUOUS }
     }
 
     pub fn label(self) -> String {

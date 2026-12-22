@@ -3,6 +3,7 @@
 use crate::ast::{EmbedQuals, MapQuals};
 use crate::cardinal::{CardConflict, CardKey, CardReason, CardinalGraph};
 use std::collections::{HashMap, HashSet};
+use std::sync::Arc;
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum RelProvenance {
@@ -22,16 +23,46 @@ impl RelProvenance {
 }
 
 /// One of the given maps whose composite an edge describes, with the qualifiers it was given with.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct GivenMap {
     pub source: usize,
     pub target: usize,
     pub embed_quals: EmbedQuals,
     pub map_quals: MapQuals,
+    /// Set if the map is this homeomorphism or its inverse.
+    pub homeo: Option<Arc<Homeomorphism>>,
+}
+
+/// A homeomorphism `source ≃ₜ target`.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub struct Homeomorphism {
+    pub source: usize,
+    pub target: usize,
+    /// The closed embedding with dense range that it comes from; `None` if it was given.
+    pub from: Option<EmbedEdge>,
+}
+
+impl Homeomorphism {
+    /// Properties of spaces, all required to hold, that the derivation uses.
+    pub fn guards(&self) -> Vec<(usize, &'static str)> {
+        let Some(e) = &self.from else { return Vec::new() };
+        let mut out = homeo_guards(&e.parts);
+        if e.quals_for(EmbedQuals::CLOSED_DENSE).1 {
+            for (role, prop) in COMPACT_TO_T2_GUARDS {
+                out.push((if role == "source" { e.source } else { e.target }, prop));
+            }
+        }
+        out
+    }
+}
+
+/// Properties of spaces that the derivations of the homeomorphisms among `parts` use.
+pub fn homeo_guards(parts: &[GivenMap]) -> Vec<(usize, &'static str)> {
+    parts.iter().filter_map(|p| p.homeo.as_ref()).flat_map(|h| h.guards()).collect()
 }
 
 /// One embedding `source ↪ target`: `quals` all hold of a single map.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct EmbedEdge {
     pub source: usize,
     pub target: usize,
@@ -48,6 +79,14 @@ pub struct EmbedEdge {
 }
 
 impl EmbedEdge {
+    /// Whether a proof can derive the qualifiers `req` of this map from the given maps.
+    fn provable(&self, req: EmbedQuals) -> bool {
+        self.asserted.is_some() && {
+            let (stated, derive_closed) = self.quals_for(req);
+            derive_closed || self.asserted.is_some_and(|q| q == stated && q.entails(req))
+        }
+    }
+
     /// Qualifiers to state in a proof step that needs `req`, and whether the step must
     /// derive closedness from `COMPACT_TO_T2_GUARDS`.
     pub fn quals_for(&self, req: EmbedQuals) -> (EmbedQuals, bool) {
@@ -130,6 +169,9 @@ pub struct RelationGraph {
     pub embeds: HashMap<(usize, usize), Vec<EmbedEdge>>,
     pub surjects: HashMap<(usize, usize), Vec<SurjEdge>>,
     pub homeos: HashSet<(usize, usize)>,
+    /// How each homeomorphism in `homeos` arose, for both orientations. The standard
+    /// homeomorphisms of powers, whose proofs are emitted separately, are absent.
+    pub homeo_sources: HashMap<(usize, usize), Arc<Homeomorphism>>,
 }
 
 fn first_embed(edges: &[EmbedEdge], quals: EmbedQuals) -> Option<&EmbedEdge> {
@@ -156,7 +198,7 @@ fn first_surject(edges: &[SurjEdge], quals: MapQuals) -> Option<&SurjEdge> {
 
 fn composite_parts(stated: bool, first: &[GivenMap], second: &[GivenMap]) -> Vec<GivenMap> {
     if stated {
-        first.iter().chain(second).copied().collect()
+        first.iter().chain(second).cloned().collect()
     } else {
         Vec::new()
     }
@@ -177,7 +219,7 @@ impl RelationGraph {
             quals,
             asserted: given.then_some(quals),
             parts: if given {
-                vec![GivenMap { source, target, embed_quals: quals, map_quals: MapQuals::CONTINUOUS }]
+                vec![GivenMap { source, target, embed_quals: quals, map_quals: MapQuals::CONTINUOUS, homeo: None }]
             } else {
                 Vec::new()
             },
@@ -210,7 +252,7 @@ impl RelationGraph {
             quals,
             asserted: given.then_some(quals),
             parts: if given {
-                vec![GivenMap { source, target, embed_quals: EmbedQuals::BARE, map_quals: quals }]
+                vec![GivenMap { source, target, embed_quals: EmbedQuals::BARE, map_quals: quals, homeo: None }]
             } else {
                 Vec::new()
             },
@@ -318,7 +360,7 @@ impl RelationGraph {
         let asserted = e1
             .asserted
             .zip(e2.asserted)
-            .map(|(f, g)| f.stated_topological().then(g.stated_topological()));
+            .map(|(f, g)| f.topological().then(g.topological()));
         self.push_surject(SurjEdge {
             source: e1.source,
             target: e2.target,
@@ -330,19 +372,22 @@ impl RelationGraph {
         })
     }
 
-    pub fn add_homeo(&mut self, a: usize, b: usize, prov: RelProvenance) -> bool {
-        let mut changed = false;
-        if self.homeos.insert((a, b)) {
-            changed = true;
-        }
-        if self.homeos.insert((b, a)) {
-            changed = true;
-        }
-        let all_embed = EmbedQuals {
-            closed: true,
-            open: true,
-            dense: true,
+    /// Record a given homeomorphism `a ≃ₜ b`.
+    pub fn add_homeo(&mut self, a: usize, b: usize) -> bool {
+        self.push_homeo(Homeomorphism { source: a, target: b, from: None })
+    }
+
+    /// Record a homeomorphism, and the embeddings and surjections that it and its inverse are.
+    fn push_homeo(&mut self, homeo: Homeomorphism) -> bool {
+        let (a, b) = (homeo.source, homeo.target);
+        let prov = match homeo.from {
+            None => RelProvenance::QueryAssumption,
+            Some(_) => RelProvenance::Upgrade {
+                desc: "closed dense embedding is a homeomorphism".to_string(),
+                lean: "IsClosedEmbedding.homeomorphOfDenseRange".to_string(),
+            },
         };
+        let all_embed = EmbedQuals { closed: true, open: true, dense: true };
         let all_map = MapQuals {
             open: true,
             closed: true,
@@ -354,11 +399,50 @@ impl RelationGraph {
             light: true,
             finite_to_one: true,
         };
-        changed |= self.add_embed(a, b, all_embed, prov.clone());
-        changed |= self.add_embed(b, a, all_embed, prov.clone());
-        changed |= self.add_surject(a, b, all_map, prov.clone());
-        changed |= self.add_surject(b, a, all_map, prov);
+        let homeo = self.homeo_sources.entry((a, b)).or_insert_with(|| Arc::new(homeo)).clone();
+        self.homeo_sources.entry((b, a)).or_insert_with(|| homeo.clone());
+        let mut changed = false;
+        for (source, target) in [(a, b), (b, a)] {
+            let parts = vec![GivenMap {
+                source,
+                target,
+                embed_quals: all_embed,
+                map_quals: all_map,
+                homeo: Some(homeo.clone()),
+            }];
+            changed |= self.homeos.insert((source, target));
+            changed |= self.push_embed(EmbedEdge {
+                source,
+                target,
+                quals: all_embed,
+                prov: prov.clone(),
+                asserted: Some(all_embed),
+                parts: parts.clone(),
+                compact_to_t2: false,
+            });
+            changed |= self.push_surject(SurjEdge {
+                source,
+                target,
+                quals: all_map,
+                prov: prov.clone(),
+                asserted: Some(all_map),
+                parts,
+                compact_to_t2: false,
+            });
+        }
         changed
+    }
+
+    /// A closed embedding with dense range is a homeomorphism.
+    ///
+    /// An edge whose qualifiers no proof can derive is skipped. It is a composite of closed dense
+    /// embeddings, whose own homeomorphisms are recorded and compose to the same conclusion.
+    fn upgrade_closed_dense(&mut self, e: &EmbedEdge) -> bool {
+        let pair = (e.source, e.target);
+        if self.homeos.contains(&pair) || !e.provable(EmbedQuals::CLOSED_DENSE) {
+            return false;
+        }
+        self.push_homeo(Homeomorphism { source: pair.0, target: pair.1, from: Some(e.clone()) })
     }
 
     /// Close under transitivity and property-driven upgrades:
@@ -396,16 +480,7 @@ impl RelationGraph {
                     {
                         changed |= self.upgrade_compact_embed(e);
                     }
-                    if e.quals.closed && e.quals.dense && !self.homeos.contains(&(e.source, e.target)) {
-                        changed |= self.add_homeo(
-                            e.source,
-                            e.target,
-                            RelProvenance::Upgrade {
-                                desc: "closed dense embedding is a homeomorphism".to_string(),
-                                lean: "IsClosedEmbedding.homeomorphOfDenseRange".to_string(),
-                            },
-                        );
-                    }
+                    changed |= self.upgrade_closed_dense(e);
                 }
             }
 
@@ -598,16 +673,7 @@ impl RelationGraph {
                 {
                     changed |= self.upgrade_compact_embed(e);
                 }
-                if e.quals.closed && e.quals.dense && !self.homeos.contains(&(e.source, e.target)) {
-                    changed |= self.add_homeo(
-                        e.source,
-                        e.target,
-                        RelProvenance::Upgrade {
-                            desc: "closed dense embedding is a homeomorphism".to_string(),
-                            lean: "IsClosedEmbedding.homeomorphOfDenseRange".to_string(),
-                        },
-                    );
-                }
+                changed |= self.upgrade_closed_dense(e);
             }
 
             // Property-driven upgrades on surjections

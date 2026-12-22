@@ -10,7 +10,7 @@
 use crate::ast::{Atom, CardExpr, CmpOp, EmbedQuals, Formula, MapQuals, NatExpr, SpaceExpr};
 use crate::cardinal::{ArithLaw, CardConflict, CardKey, CardReason, CardinalGraph};
 use crate::kb::{CardTermSpec, KbIndex};
-use crate::relation::{step_guards, GivenMap, RelProvenance, RelationGraph};
+use crate::relation::{homeo_guards, step_guards, GivenMap, Homeomorphism, RelProvenance, RelationGraph};
 use crate::sat::{Lit, SatSolver, SolveResult};
 use std::collections::{HashMap, HashSet};
 
@@ -99,6 +99,8 @@ pub enum ClauseLabel {
         right_expr: SpaceExpr,
         prop_id: String,
         lean_invariant: String,
+        /// How the homeomorphism arose, unless it is a standard one.
+        homeo: Option<std::sync::Arc<Homeomorphism>>,
     },
     PowerPreservation {
         base_expr: SpaceExpr,
@@ -1225,12 +1227,13 @@ impl DpllEnv {
                 CardReason::GeneralRule { space_id, guards, .. } => {
                     guards.iter().map(|g| (*space_id, g.as_str(), true)).collect()
                 }
-                CardReason::RelationalRule { source, target, guards, .. } => guards
+                CardReason::RelationalRule { source, target, parts, guards, .. } => guards
                     .iter()
                     .map(|(role, prop, positive)| {
                         let sid = if role == "source" { *source } else { *target };
                         (sid, prop.as_str(), *positive)
                     })
+                    .chain(homeo_guards(parts).into_iter().map(|(sid, prop)| (sid, prop, true)))
                     .collect(),
                 _ => continue,
             };
@@ -1377,7 +1380,7 @@ impl DpllEnv {
                 let a = self.intern_space(left, kb);
                 let b = self.intern_space(right, kb);
                 if positive {
-                    self.rels.add_homeo(a, b, RelProvenance::QueryAssumption);
+                    self.rels.add_homeo(a, b);
                 } else if a == b {
                     self.add_labelled(
                         vec![],
@@ -2294,6 +2297,14 @@ impl DpllEnv {
         matches!(self.sat.solve(&trial), SolveResult::Unsat(_))
     }
 
+    /// Literals stating that one of the guards fails.
+    fn false_guard_lits(&self, guards: &[(usize, &str)], kb: &KbIndex) -> Vec<Lit> {
+        guards
+            .iter()
+            .filter_map(|&(sid, prop)| kb.prop_idx.get(prop).map(|&pi| Lit::neg(self.prop_var(sid, pi))))
+            .collect()
+    }
+
     pub(crate) fn wire_relational_sat_clauses(&mut self, kb: &KbIndex) -> bool {
         let mut changed = false;
 
@@ -2323,6 +2334,7 @@ impl DpllEnv {
                         ];
                         let (stated, derive_closed) = e.quals_for(tr.embed_quals);
                         let guards = step_guards(&tr.guards, derive_closed);
+                        clause.extend(self.false_guard_lits(&homeo_guards(&e.parts), kb));
                         let mut ok = true;
                         for (role, gp, gpos) in &guards {
                             let gs = if role == "source" { e.source } else { e.target };
@@ -2384,6 +2396,7 @@ impl DpllEnv {
                         ];
                         let (stated, derive_closed) = e.quals_for(tr.map_quals);
                         let guards = step_guards(&tr.guards, derive_closed);
+                        clause.extend(self.false_guard_lits(&homeo_guards(&e.parts), kb));
                         let mut ok = true;
                         for (role, gp, gpos) in &guards {
                             let gs = if role == "source" { e.source } else { e.target };
@@ -2434,13 +2447,16 @@ impl DpllEnv {
             }
             let left_expr = self.spaces[a].expr.clone();
             let right_expr = self.spaces[b].expr.clone();
+            let homeo = self.rels.homeo_sources.get(&(a, b)).cloned();
+            let guards = homeo.as_ref().map_or_else(Vec::new, |h| h.guards());
+            let guard_lits = self.false_guard_lits(&guards, kb);
             for (pi, prop) in kb.kb.properties.iter().enumerate() {
                 if let Some(ref inv) = prop.lean_invariant {
                     self.add_labelled(
-                        vec![
-                            Lit::neg(self.prop_var(a, pi)),
-                            Lit::pos(self.prop_var(b, pi)),
-                        ],
+                        [Lit::neg(self.prop_var(a, pi)), Lit::pos(self.prop_var(b, pi))]
+                            .into_iter()
+                            .chain(guard_lits.iter().copied())
+                            .collect(),
                         ClauseLabel::HomeoInvariance {
                             left: a,
                             right: b,
@@ -2448,13 +2464,14 @@ impl DpllEnv {
                             right_expr: right_expr.clone(),
                             prop_id: prop.id.clone(),
                             lean_invariant: inv.clone(),
+                            homeo: homeo.clone(),
                         },
                     );
                     self.add_labelled(
-                        vec![
-                            Lit::neg(self.prop_var(b, pi)),
-                            Lit::pos(self.prop_var(a, pi)),
-                        ],
+                        [Lit::neg(self.prop_var(b, pi)), Lit::pos(self.prop_var(a, pi))]
+                            .into_iter()
+                            .chain(guard_lits.iter().copied())
+                            .collect(),
                         ClauseLabel::HomeoInvariance {
                             left: b,
                             right: a,
@@ -2462,6 +2479,7 @@ impl DpllEnv {
                             right_expr: left_expr.clone(),
                             prop_id: prop.id.clone(),
                             lean_invariant: inv.clone(),
+                            homeo: homeo.clone(),
                         },
                     );
                     changed = true;
