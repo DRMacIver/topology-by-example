@@ -744,6 +744,7 @@ pub fn proof_from_contradiction(
                 premise_prop,
                 conclusion_prop,
                 guards,
+                derive_closed,
                 lean_term,
                 lean_module,
                 ..
@@ -843,6 +844,9 @@ pub fn proof_from_contradiction(
                         lean_lines.push("  let := hp".to_string());
                     }
                     lean_lines.extend(guard_lets);
+                    if *derive_closed {
+                        lean_lines.push(DERIVE_CLOSED_EMBEDDING.to_string());
+                    }
                     lean_lines.push(format!("  exact {lean_term}"));
                 } else {
                     let edge_pred = map_quals_lean(*edge_map_quals);
@@ -901,6 +905,9 @@ pub fn proof_from_contradiction(
                         lean_lines.push("  let := hp".to_string());
                     }
                     lean_lines.extend(guard_lets);
+                    if *derive_closed {
+                        lean_lines.extend(derive_closed_map_lines(lean_term));
+                    }
                     lean_lines.push(format!("  exact {lean_term}"));
                 }
                 steps.push(ProofStep {
@@ -1475,6 +1482,7 @@ pub fn proof_from_contradiction(
                     func,
                     direction,
                     guards,
+                    derive_closed,
                     desc,
                     lean,
                     lean_module,
@@ -1597,6 +1605,9 @@ pub fn proof_from_contradiction(
                                     }
                                 }
                                 lean_lines.extend(guard_lets);
+                                if *derive_closed {
+                                    lean_lines.push(DERIVE_CLOSED_EMBEDDING.to_string());
+                                }
                                 lean_lines.push(format!("  exact {lean}"));
                             } else {
                                 let edge_pred = map_quals_lean(*edge_map_quals);
@@ -1633,6 +1644,9 @@ pub fn proof_from_contradiction(
                                         .push(format!("  rintro ⟨f, hf, hsurj⟩{guard_binders}"));
                                 }
                                 lean_lines.extend(guard_lets);
+                                if *derive_closed {
+                                    lean_lines.extend(derive_closed_map_lines(lean));
+                                }
                                 lean_lines.push(format!("  exact {lean}"));
                             }
                         }
@@ -2025,6 +2039,12 @@ fn cardinal_bridge_lean_lines(
         | "Cardinal.le_one_iff_subsingleton" => {
             *step_counter += 1;
             out.push(format!("have _cb{k} := @{lean} ({sp_lean})"));
+            if lean == "Cardinal.mk_eq_zero_iff" {
+                // With `|X| ≠ 0` this gives `0 < |X|`.
+                let k2 = *step_counter;
+                *step_counter += 1;
+                out.push(format!("have _cb{k2} : 0 ≤ Cardinal.mk ({sp_lean}) := by simp"));
+            }
         }
         "TopologyByExample.Cardinals.pseudocharacter_eq_aleph0_iff" => {
             imports.insert("TopologyByExample.Cardinals.Basic".to_string());
@@ -2805,6 +2825,22 @@ fn embed_quals_lean(q: EmbedQuals) -> &'static str {
             "Topology.IsClosedEmbedding f ∧ Topology.IsOpenEmbedding f ∧ DenseRange f"
         }
     }
+}
+
+/// Strengthen `hf` once the source is known compact and the target Hausdorff.
+const DERIVE_CLOSED_EMBEDDING: &str =
+    "  have hf := Continuous.isClosedEmbedding hf.continuous hf.injective";
+
+/// Derive `hclosed` (and `hq` when `term` uses it) for a continuous surjection from a compact
+/// space onto a Hausdorff space.
+fn derive_closed_map_lines(term: &str) -> Vec<String> {
+    let mut lines = vec!["  have hclosed : IsClosedMap f := hf.isClosedMap".to_string()];
+    if term.contains("hq") {
+        lines.push(
+            "  have hq : Topology.IsQuotientMap f := hclosed.isQuotientMap hf hsurj".to_string(),
+        );
+    }
+    lines
 }
 
 fn map_quals_lean(q: MapQuals) -> &'static str {

@@ -10,7 +10,7 @@
 use crate::ast::{Atom, CardExpr, CmpOp, EmbedQuals, Formula, MapQuals, NatExpr, SpaceExpr};
 use crate::cardinal::{ArithLaw, CardConflict, CardKey, CardReason, CardinalGraph};
 use crate::kb::{CardTermSpec, KbIndex};
-use crate::relation::{RelProvenance, RelationGraph};
+use crate::relation::{step_guards, RelProvenance, RelationGraph};
 use crate::sat::{Lit, SatSolver, SolveResult};
 use std::collections::{HashMap, HashSet};
 
@@ -85,6 +85,8 @@ pub enum ClauseLabel {
         premise_prop: String,
         conclusion_prop: String,
         guards: Vec<(String, String, bool)>,
+        /// The step derives closedness of the map from its compact-source and T₂-target guards.
+        derive_closed: bool,
         lean_term: String,
         lean_module: String,
     },
@@ -1213,7 +1215,7 @@ impl DpllEnv {
         let mut seen_prop: HashSet<(usize, String, bool)> = HashSet::new();
         for reason in &conflict.steps {
             // The property values this step relies on: a bridge's own property, or the guards
-            // of a general rule.
+            // of a general or relational rule.
             let used: Vec<(usize, &str, bool)> = match reason {
                 CardReason::Bridge { space_id, property, positive, .. } => {
                     vec![(*space_id, property.as_str(), *positive)]
@@ -1221,6 +1223,13 @@ impl DpllEnv {
                 CardReason::GeneralRule { space_id, guards, .. } => {
                     guards.iter().map(|g| (*space_id, g.as_str(), true)).collect()
                 }
+                CardReason::RelationalRule { source, target, guards, .. } => guards
+                    .iter()
+                    .map(|(role, prop, positive)| {
+                        let sid = if role == "source" { *source } else { *target };
+                        (sid, prop.as_str(), *positive)
+                    })
+                    .collect(),
                 _ => continue,
             };
             for (space_id, property, positive) in used {
@@ -2309,8 +2318,10 @@ impl DpllEnv {
                             Lit::neg(self.prop_var(e.target, pi)),
                             Lit::pos(self.prop_var(e.source, ci)),
                         ];
+                        let (stated, derive_closed) = e.quals_for(tr.embed_quals);
+                        let guards = step_guards(&tr.guards, derive_closed);
                         let mut ok = true;
-                        for (role, gp, gpos) in &tr.guards {
+                        for (role, gp, gpos) in &guards {
                             let gs = if role == "source" { e.source } else { e.target };
                             if let Some(&gpi) = kb.prop_idx.get(gp) {
                                 clause.push(Lit::from_signed(self.prop_var(gs, gpi), !*gpos));
@@ -2330,13 +2341,14 @@ impl DpllEnv {
                                     source_expr,
                                     target_expr,
                                     relation: "embeds".to_string(),
-                                    edge_embed_quals: e.quals,
+                                    edge_embed_quals: stated,
                                     edge_map_quals: MapQuals::CONTINUOUS,
                                     req_embed_quals: tr.embed_quals,
                                     transfer_id: tr.id.clone(),
                                     premise_prop: tr.premise_prop.clone(),
                                     conclusion_prop: tr.conclusion_prop.clone(),
-                                    guards: tr.guards.clone(),
+                                    guards,
+                                    derive_closed,
                                     lean_term: tr.lean_term.clone(),
                                     lean_module: tr.lean_module.clone(),
                                 },
@@ -2368,8 +2380,10 @@ impl DpllEnv {
                             Lit::neg(self.prop_var(e.source, pi)),
                             Lit::pos(self.prop_var(e.target, ci)),
                         ];
+                        let (stated, derive_closed) = e.quals_for(tr.map_quals);
+                        let guards = step_guards(&tr.guards, derive_closed);
                         let mut ok = true;
-                        for (role, gp, gpos) in &tr.guards {
+                        for (role, gp, gpos) in &guards {
                             let gs = if role == "source" { e.source } else { e.target };
                             if let Some(&gpi) = kb.prop_idx.get(gp) {
                                 clause.push(Lit::from_signed(self.prop_var(gs, gpi), !*gpos));
@@ -2390,12 +2404,13 @@ impl DpllEnv {
                                     target_expr,
                                     relation: "surjects".to_string(),
                                     edge_embed_quals: EmbedQuals::BARE,
-                                    edge_map_quals: e.quals,
+                                    edge_map_quals: stated,
                                     req_embed_quals: EmbedQuals::BARE,
                                     transfer_id: tr.id.clone(),
                                     premise_prop: tr.premise_prop.clone(),
                                     conclusion_prop: tr.conclusion_prop.clone(),
-                                    guards: tr.guards.clone(),
+                                    guards,
+                                    derive_closed,
                                     lean_term: tr.lean_term.clone(),
                                     lean_module: tr.lean_module.clone(),
                                 },

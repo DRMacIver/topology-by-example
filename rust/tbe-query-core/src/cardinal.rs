@@ -134,6 +134,8 @@ pub enum CardReason {
         func: String,
         direction: String,
         guards: Vec<(String, String, bool)>,
+        /// The step derives closedness of the map from its compact-source and T₂-target guards.
+        derive_closed: bool,
         desc: String,
         lean: String,
         lean_module: String,
