@@ -66,6 +66,24 @@ def test_miller_principles_and_cardinal_characteristics():
     assert "no-q-points" in detect_missing_models_in_text("no Q-points")
 
 
+def test_laver_principles_and_cardinal_characteristics():
+    bridge = scan_axiom_bridges()["laver-principles"]
+    assert bridge.kind == "independent"
+    assert bridge.declaration == "TopologyByExample.Forcing.laverPrinciplesIndependentOfZFC"
+    res = query_joint_consistency(
+        ["laver-principles", "borel-conjecture", "~bounding-number-aleph-one", "~ch"]
+    )
+    assert [m.id for m in res.pure_zfc_models] == ["model11-laver"]
+    for opposite in ("ch", "bounding-number-aleph-one", "miller-principles"):
+        assert not query_joint_consistency(["laver-principles", opposite]).certified_with_lc
+    assert query_joint_consistency(["~laver-principles", "ch"]).certified_zfc
+    assert query_joint_consistency(["~laver-principles", "miller-principles"]).certified_zfc
+    for text in ("Laver model", "Laver’s model", "LaverPrinciples"):
+        assert "laver-principles" in detect_axioms_in_text(text)
+        assert not detect_missing_models_in_text(text)
+    assert "laver-principles" not in detect_axioms_in_text("Add a single Laver real.")
+
+
 def test_borel_conjecture_in_the_laver_model():
     res = query_joint_consistency(["borel-conjecture", "~ch", "continuum-aleph-two"])
     assert [m.id for m in res.pure_zfc_models] == ["model11-laver"]

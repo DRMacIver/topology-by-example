@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.PPoint.LimitFollow
+public import TopologyByExample.Forcing.PPoint.LimitFusion
 import all TopologyByExample.Forcing.Iteration.CountableSupport
 import TopologyByExample.Forcing.Iteration.Splice
 
@@ -30,18 +31,18 @@ namespace TopologyByExample.Forcing.PPointLimit
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ}
   {β k l r s t p q D E U B : ZFSet.{u}}
   {hβ : β ∈ insert κ κ} {hk : k ∈ insert κ κ} {hl : l ∈ insert κ κ}
-  {θ N k₀ w v a γ : ZFSet.{u}} {q F : ℕ → ZFSet.{u}} {H : Setup S hβ U D k₀ p B θ N w}
+  {θ N k₀ w v a γ : ZFSet.{u}} {q F : ℕ → ZFSet.{u}}
 
 open Setup
 
-namespace Fusion
+namespace Labelled
 
-variable (L : Fusion H r q F)
+variable {H : PrefixSequence S hβ θ N w} (L : Labelled H D B p r q F)
 
 include L
 
 omit L in
-private theorem find_interval (H : Setup S hβ U D k₀ p B θ N w)
+private theorem find_interval (H : PrefixSequence S hβ θ N w)
     (i : ℕ) (hγ : γ ∈ β) (hγN : γ ∈ N) (hnot : γ ∉ stage w i) :
     ∃ j ≥ i, stage w j ⊆ γ ∧ γ ∈ stage w (j + 1) := by
   classical
@@ -121,16 +122,29 @@ theorem below_choice (i : ℕ) (hv : (P S hβ).Le v r) (ha : a ∈ (P S (H.index
     | @step j _ ih => exact L.next_track j hv ih
   exact L.at_coordinate j hv ht hs hg hd hbefore hafter hK hvg
 
+end Labelled
+
+namespace Fusion
+
+variable {H : Setup S hβ U D k₀ p B θ N w} (L : Fusion H r q F)
+
+include L
+
+/-- The P-point fusion has coherent labels. -/
+theorem labelled : Labelled (S := S) (hβ := hβ) (θ := θ) (N := N) (w := w)
+    ⟨H.model, H.index, H.sub, H.grow, H.cof⟩ D B p r q F :=
+  ⟨L.mem, L.res, L.internal, L.valid, L.step⟩
+
 /-- For each finite cut, strengthenings which decide all requested
 bits up to the cut are dense below the union. -/
 theorem decide (i : ℕ) (hv : (P S hβ).Le v r) :
     ∃ z, (P S hβ).Le z v ∧ (P S hβ).Le z p ∧ Covers D z B (zfNat i) := by
   obtain ⟨a, ha, s, hs, has⟩ :=
-    (dense_iff (H.index i) (H.sub i) (L.prefix_mem i)).mp (L.valid i).dense _
-      (L.restrict_le hv i)
+    (dense_iff (H.index i) (H.sub i) (L.labelled.prefix_mem i)).mp (L.valid i).dense _
+      (L.labelled.restrict_le hv i)
   obtain ⟨_, _, hzv, hza⟩ := csIterConcat_props S (H.index i) hβ (H.sub i)
     ha.mem_left hv.mem_left ha
-  have hzs := L.below_choice i (hzv.trans hv) ha.mem_left hza hs has
+  have hzs := L.labelled.below_choice i (hzv.trans hv) ha.mem_left hza hs has
   obtain ⟨-, -, hsp, hc, -⟩ := (L.valid i).labels a hza.mem_right s hs has
   exact ⟨_, hzv, hzs.trans hsp, fun n hn hi ↦ H.colour.table.mono hzs (hc n hn hi)⟩
 

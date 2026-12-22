@@ -3388,3 +3388,19 @@
   doi: 10.1016/j.topol.2015.05.071
   url: https://arxiv.org/abs/1405.4929
   notes: Checked the product results in sections 4 and 5 of the preprint and the publication data in Crossref.
+
+- id: dow-1990-two-classes
+  kind: reference
+  authors: [Alan Dow]
+  title: Two classes of Fréchet–Urysohn spaces
+  year: 1990
+  journal: Proceedings of the American Mathematical Society
+  doi: 10.1090/S0002-9939-1990-0975638-7
+  url: https://doi.org/10.1090/S0002-9939-1990-0975638-7
+- id: miller-tsaban-laver
+  kind: reference
+  authors: [Arnold W. Miller, Boaz Tsaban]
+  title: Point-cofinite covers in the Laver model
+  edition: arXiv version 0910.4063v2
+  year: 2010
+  url: https://arxiv.org/abs/0910.4063v2
