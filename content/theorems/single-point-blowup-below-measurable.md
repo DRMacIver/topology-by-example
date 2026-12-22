@@ -13,4 +13,4 @@ The [single-point indiscrete blow-up](../operators/single-point-blowup.md) $\hat
 
 ## Proof
 
-$X$ injects into $\hat X$. Conversely $\hat X$ is empty or has cardinality $|X|+1$, a set of cardinality $1$ lies below every measurable cardinal, and so does a union of two sets which do. $\blacksquare$
+$X$ injects into $\hat X$. Conversely $\hat X$ is empty or has cardinality $|X|+1$, a set of cardinality $1$ lies below every measurable cardinal, since these are strong limit cardinals above $\aleph_0$, and so does a union of two sets which do. $\blacksquare$

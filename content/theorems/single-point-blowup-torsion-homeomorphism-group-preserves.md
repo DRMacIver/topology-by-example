@@ -14,4 +14,4 @@ If $X$ is [$T_0$](../properties/t0.md) and has a [torsion homeomorphism group](.
 
 ## Proof
 
-Let $x_0$ be the blown-up point and $x_0'$ its duplicate. Since $X$ is $T_0$, the only pair of distinct indistinguishable points in the blow-up is $x_0,x_0'$. So a homeomorphism $f$ preserves this pair, and elsewhere it agrees with a homeomorphism $g$ of $X$ which fixes $x_0$. If $g^n$ is the identity, then $f^n$ fixes every point off the pair and permutes the pair, so $f^{2n}$ is the identity. $\blacksquare$
+If $X$ is empty, so is the blow-up and there is nothing to prove. Otherwise let $x_0$ be the blown-up point and $x_0'$ its duplicate. Since $X$ is $T_0$, the only pair of distinct indistinguishable points in the blow-up is $x_0,x_0'$. So a homeomorphism $f$ preserves this pair, and elsewhere it agrees with a homeomorphism $g$ of $X$ which fixes $x_0$. If $g^n$ is the identity, then $f^n$ fixes every point off the pair and permutes the pair, so $f^{2n}$ is the identity. $\blacksquare$

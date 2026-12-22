@@ -30,6 +30,4 @@ neighbourhood $f^{-1}(V)$ of $x$, and $g^{-1}(f^{-1}(V))=V$.
 Now let $\mathcal U$ carry a winning strategy for the entourage player. On $Y$,
 answer a history $y_0,\ldots,y_{n-1}$ with the pullback under $g\times g$ of the
 entourage $D_n$ chosen on $X$ against $g(y_0),\ldots,g(y_{n-1})$. A legal play
-$(y_n)$ on $Y$ maps to a legal play $(g(y_n))$ on $X$. A point $z$ in all the
-balls on $Y$ gives the point $g(z)$ in all the balls on $X$. Hence $g(y_n)$
-converges to some $x$, and then $y_n$ converges to $f(x)$. $\blacksquare$
+$(y_n)$ on $Y$ maps to a legal play $(g(y_n))$ on $X$. If no point lies in all the balls on $Y$, the entourage player has won. Otherwise a point $z$ in all of them gives the point $g(z)$ in all the balls on $X$, so $g(y_n)$ converges to some $x$, and then $y_n$ converges to $f(x)$. $\blacksquare$

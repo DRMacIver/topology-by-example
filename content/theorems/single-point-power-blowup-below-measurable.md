@@ -13,4 +13,4 @@ The [power-continuum single-point blow-up](../operators/single-point-power-blowu
 
 ## Proof
 
-$X$ injects into $\hat X$. Conversely $\hat X$ is empty or has cardinality $|X|+2^{\mathfrak{c}}$, a set of cardinality $2^{\mathfrak{c}}$ lies below every measurable cardinal, and so does a union of two sets which do. $\blacksquare$
+$X$ injects into $\hat X$. Conversely $\hat X$ is empty or has cardinality $|X|+2^{\mathfrak{c}}$, a set of cardinality $2^{\mathfrak{c}}$ lies below every measurable cardinal, since these are strong limit cardinals above $\aleph_0$, and so does a union of two sets which do. $\blacksquare$

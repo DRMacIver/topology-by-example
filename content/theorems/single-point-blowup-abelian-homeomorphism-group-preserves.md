@@ -14,4 +14,4 @@ If $X$ is [$T_0$](../properties/t0.md) and has an [abelian homeomorphism group](
 
 ## Proof
 
-Let $x_0$ be the blown-up point and $x_0'$ its duplicate. Since $X$ is $T_0$, the only pair of distinct indistinguishable points in the blow-up is $x_0,x_0'$. So a homeomorphism $f$ preserves this pair, and elsewhere it agrees with a homeomorphism $g$ of $X$ which fixes $x_0$. Two such homeomorphisms commute off the pair because their maps $g$ commute, and on the pair because any two permutations of two points commute. $\blacksquare$
+If $X$ is empty, so is the blow-up and there is nothing to prove. Otherwise let $x_0$ be the blown-up point and $x_0'$ its duplicate. Since $X$ is $T_0$, the only pair of distinct indistinguishable points in the blow-up is $x_0,x_0'$. So a homeomorphism $f$ preserves this pair, and elsewhere it agrees with a homeomorphism $g$ of $X$ which fixes $x_0$. Two such homeomorphisms commute off the pair because their maps $g$ commute, and on the pair because any two permutations of two points commute. $\blacksquare$

@@ -1,5 +1,5 @@
 ---
-name: 'strategically Menger spaces and the Kolmogorov quotient'
+name: 'Strategically Menger spaces and the Kolmogorov quotient'
 kind: transfer
 operator: kolmogorov-quotient
 rule: iff-all

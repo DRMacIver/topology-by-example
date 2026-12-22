@@ -613,7 +613,7 @@ def extract_theory_cnf(c: Content, *, include_induced: bool = True,
             c.__dict__[cache_key] = theory
         return theory
     from .content import CONTENT_DIR
-    from .profile_clauses import by_cases, checked_clauses, operator_exclusions
+    from .profile_clauses import by_cases, checked_clauses, operator_exclusions, quotient_inputs
 
     if c.root.resolve() != CONTENT_DIR.resolve():
         if cacheable:
@@ -624,6 +624,7 @@ def extract_theory_cnf(c: Content, *, include_induced: bool = True,
     zfc_set.update(checked_clauses(c, var))
     premises = replace(theory, zfc_clauses=tuple(sorted(zfc_set)))
     extra = set(operator_exclusions(c, premises))
+    extra.update(operator_exclusions(c, premises, quotient_inputs()))
     extra.update(by_cases(c, theory, "ch"))
     out = replace(theory, zfc_clauses=tuple(sorted(zfc_set | extra)))
     if cacheable:

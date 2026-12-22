@@ -13,4 +13,4 @@ A space $X$ has a [nontrivial convergent sequence](../properties/has-nontrivial-
 
 ## Proof
 
-An injective sequence $x_n\to x$ gives $(x_n,i)\to(x,i)$. Conversely let $(x_n,i_n)\to(x,i)$ be injective. Each point of $X$ occurs at most $|I|$ times as some $x_n$, so infinitely many different points occur, and a subsequence with distinct $x_n$ converges to $x$. $\blacksquare$
+An injective sequence $x_n\to x$ gives $(x_n,i)\to(x,i)$. Conversely let $(x_n,i_n)\to(x,i)$ be injective. Each point of $X$ occurs at most twice as some $x_n$, so infinitely many different points occur, and a subsequence with distinct $x_n$ converges to $x$. $\blacksquare$

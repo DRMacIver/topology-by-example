@@ -1,5 +1,5 @@
 ---
-name: 'strategically Rothberger spaces and the Kolmogorov quotient'
+name: 'Strategically Rothberger spaces and the Kolmogorov quotient'
 kind: transfer
 operator: kolmogorov-quotient
 rule: iff-all

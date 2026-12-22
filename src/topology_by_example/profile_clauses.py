@@ -7,6 +7,7 @@ The remaining inputs here are queries. Only their SAT consequences are used.
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 from pysat.solvers import Solver
@@ -84,15 +85,24 @@ kolmogorov-quotient acyclic basically-disconnected compact-open-basis ~countable
 kolmogorov-quotient core-compact countable-homeomorphism-group ~limit-point-compact pseudocompact pseudonormal
 kolmogorov-quotient countable-dimensional ~countably-compact countably-metacompact extremally-disconnected finitely-generated-homology pseudonormal torsion-homeomorphism-group
 kolmogorov-quotient abelian-homeomorphism-group closed-discrete-continuum compact-open-basis pseudocompact pseudonormal
-kolmogorov-quotient regular second-countable locally-compact locally-connected ~locally-path-connected
-kolmogorov-quotient regular second-countable locally-compact locally-connected connected ~path-connected
 """
 
 
-def operator_exclusions(c: Content, theory: TheoryCNF) -> Iterable[tuple[int, ...]]:
+#: Combinations suggested by ``tools/mine_quotient_exclusions.py``: no Kolmogorov quotient of a
+#: space can have them. Most say that a theorem on T0, T1 or Hausdorff spaces holds without T0.
+QUOTIENT_INPUTS = Path(__file__).with_name("quotient_exclusions.txt")
+
+
+def quotient_inputs() -> str:
+    lines = QUOTIENT_INPUTS.read_text(encoding="utf-8").splitlines() if QUOTIENT_INPUTS.exists() else []
+    return "\n".join(f"kolmogorov-quotient {line}" for line in lines)
+
+
+def operator_exclusions(c: Content, theory: TheoryCNF, inputs: str | None = None) -> Iterable[tuple[int, ...]]:
+    """The negations of those ``inputs`` that the operators' transfer laws refute."""
     from .profile_dag import OperatorEngine
 
-    queries = [line.split() for line in _INPUTS.splitlines()]
+    queries = [line.split() for line in (_INPUTS if inputs is None else inputs).splitlines()]
     with OperatorEngine(c, theory, only={q[0] for q in queries}) as engine:
         for name, *terms in queries:
             op = engine.operators[name]

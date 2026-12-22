@@ -16,4 +16,4 @@ If $X$ is [$T_0$](../properties/t0.md) and the [continuum indiscrete product](..
 
 Suppose $X$ is $T_0$. Let $p$ be the natural map from $X\times I_{\mathfrak c}$ to $X$. It induces the topology of $X\times I_{\mathfrak c}$, so two points there are indistinguishable exactly when they have the same image. Hence every homeomorphism $h$ of $X\times I_{\mathfrak c}$ induces a homeomorphism $g$ of $X$ with $g\circ p=p\circ h$.
 
-Let finitely many points $s$ meet every orbit upstairs. Given $x\in X$, choose $a$ over $x$ and a homeomorphism $h$ with $h(s)=a$. Then $g(p(s))=x$, so the finitely many points $p(s)$ meet every orbit of $X$. $\blacksquare$
+Let finitely many points $s$ meet every orbit upstairs. Given $x\in X$, choose $a$ over $x$ and a homeomorphism $h$ with $h(s)=a$ for one of these points $s$. Then $g(p(s))=x$, so the finitely many points $p(s)$ meet every orbit of $X$. $\blacksquare$
