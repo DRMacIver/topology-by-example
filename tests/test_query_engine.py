@@ -450,12 +450,19 @@ def _bg_kb_reference_check(request, real_content):
     # share them copy-on-write. Fork `ref_proc` BEFORE warming `native_index()` (which `ref_proc`
     # ignores under `TBX_KB_REFERENCE=1`) so the slowest child starts ~80ms earlier.
     import gc
+    from concurrent.futures import ThreadPoolExecutor
     from topology_by_example.content import prefetch_space_rows
     from topology_by_example.open_problems import DEFAULT_CATALOGUE_PATH, DEFAULT_SOLUTIONS_PATH, load_solutions
 
-    prefetch_space_rows(real_content, real_content.spaces)
+    # Overlap GIL-releasing Rust `load_solutions_dir` with `prefetch_space_rows` and shut down
+    # the 1-thread executor cleanly BEFORE `os.fork()`.
     if DEFAULT_SOLUTIONS_PATH.is_dir():
-        load_solutions(DEFAULT_SOLUTIONS_PATH)
+        with ThreadPoolExecutor(max_workers=1) as _warm_pool:
+            _sol_fut = _warm_pool.submit(load_solutions, DEFAULT_SOLUTIONS_PATH)
+            prefetch_space_rows(real_content, real_content.spaces)
+            _sol_fut.result()
+    else:
+        prefetch_space_rows(real_content, real_content.spaces)
 
     def _spawn(is_ref: bool) -> tuple[int, int]:
         r_fd, w_fd = os.pipe()

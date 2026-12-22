@@ -5100,6 +5100,29 @@ pub fn poset_canonical<'py>(
     Ok(py.detach(|| tbe_kernels::poset::poset_canonical(n, &flat, budget)))
 }
 
+/// Order complex -> exact elementary-collapse `simplicial_core` -> integral homology
+/// `(betti, torsion_divisors)` -> `fundamental_presentation` `(n_generators, relators)` for
+/// a subposet `points` of `downs` (arbitrary poset size `n`).
+#[pyfunction]
+pub fn poset_component_algebra<'py>(
+    py: Python<'py>,
+    n: usize,
+    downs: Bound<'py, PyAny>,
+    points: Bound<'py, PyAny>,
+) -> PyResult<Option<(Vec<usize>, Vec<Vec<i128>>, usize, Vec<Vec<i32>>)>> {
+    if n == 0 {
+        return Ok(None);
+    }
+    let w = n.div_ceil(64);
+    let flat = py_ints_to_words(py, &downs, w)?;
+    if flat.len() != n * w {
+        return Err(PyValueError::new_err("downs length does not match n"));
+    }
+    let pts_list = pyo3::types::PyList::new(py, [points])?;
+    let pts_words = py_ints_to_words(py, pts_list.as_any(), w)?;
+    Ok(py.detach(|| tbe_kernels::poset::poset_component_algebra(n, &flat, &pts_words)))
+}
+
 /// Parallel conditional exclusion checker for `profile_dag._check_conditional_exclusions`.
 /// Returns sorted indices into `rows_bytes` that are UNSAT in at least one conditional context.
 #[pyfunction]

@@ -636,7 +636,7 @@ pub fn smith_diagonal(
                     mat[i * width + j] = mat[i * width + j].checked_sub(prod)?;
                 }
                 if mat[i * width + rank] != 0 {
-                    for col in 0..width {
+                    for col in rank..width {
                         mat.swap(rank * width + col, i * width + col);
                     }
                     swapped_row = true;
@@ -661,12 +661,12 @@ pub fn smith_diagonal(
                         t
                     }
                 };
-                for row in 0..height {
+                for row in rank..height {
                     let prod = q.checked_mul(mat[row * width + rank])?;
                     mat[row * width + j] = mat[row * width + j].checked_sub(prod)?;
                 }
                 if mat[rank * width + j] != 0 {
-                    for row in 0..height {
+                    for row in rank..height {
                         mat.swap(row * width + rank, row * width + j);
                     }
                     swapped_col = true;
@@ -2241,6 +2241,335 @@ pub fn poset_canonical(n: usize, downs: &[u64], budget: usize) -> (Vec<usize>, V
     (labels, enc, !st.exhausted)
 }
 
+/// Free + cyclic reduction of a signed-generator word (`+g` / `-g`, `g >= 1`), matching
+/// `tools/finite_poset_search.py::reduce_word`.
+fn reduce_signed_word(word: &[i32]) -> Vec<i32> {
+    let mut reduced: Vec<i32> = Vec::with_capacity(word.len());
+    for &sym in word {
+        if reduced.last().copied() == Some(-sym) {
+            reduced.pop();
+        } else {
+            reduced.push(sym);
+        }
+    }
+    let mut left = 0usize;
+    let mut right = reduced.len();
+    while left + 1 < right && reduced[left] == -reduced[right - 1] {
+        left += 1;
+        right -= 1;
+    }
+    if left == 0 && right == reduced.len() {
+        reduced
+    } else {
+        reduced[left..right].to_vec()
+    }
+}
+
+/// Combined algebraic invariants of a connected subposet `points` of `downs`:
+/// order complex -> exact elementary-collapse `simplicial_core` -> integral homology
+/// `(betti, torsion_divisors)` -> `fundamental_presentation` `(n_generators, relators)`.
+///
+/// Works for arbitrary poset size `n` (`downs` is `n * w` words, `points` is `w` words,
+/// `w = n.div_ceil(64)`). Returns `None` if `points` is empty or `i128` overflows.
+pub fn poset_component_algebra(
+    n: usize,
+    downs: &[u64],
+    points: &[u64],
+) -> Option<(Vec<usize>, Vec<Vec<i128>>, usize, Vec<Vec<i32>>)> {
+    use std::cmp::Reverse;
+    use std::collections::BinaryHeap;
+
+    let w = n.div_ceil(64);
+    if n == 0 || downs.len() != n * w || points.len() != w {
+        return None;
+    }
+    let mut verts: Vec<u32> = Vec::new();
+    for wi in 0..w {
+        let mut word = points[wi];
+        while word != 0 {
+            let tz = word.trailing_zeros() as usize;
+            let v = wi * 64 + tz;
+            if v < n {
+                verts.push(v as u32);
+            }
+            word &= word - 1;
+        }
+    }
+    if verts.is_empty() {
+        return None;
+    }
+
+    // Order vertices by subposet lower-set size so every `u < v` precedes `v` even when
+    // `downs` is not a linear extension (matching `finite_poset_search.order_complex`).
+    let mut vert_order: Vec<(u32, u32)> = verts
+        .iter()
+        .map(|&v| {
+            let row = &downs[v as usize * w..(v as usize + 1) * w];
+            let mut cnt = 0u32;
+            for wi in 0..w {
+                cnt += (row[wi] & points[wi]).count_ones();
+            }
+            (cnt, v)
+        })
+        .collect();
+    vert_order.sort_unstable();
+
+    // 1. Order complex: exact match to `finite_poset_search.order_complex(points, down)`.
+    let mut chains: Vec<Vec<u32>> = vec![Vec::new()];
+    for &(_, v) in &vert_order {
+        let row = &downs[v as usize * w..(v as usize + 1) * w];
+        let prev_len = chains.len();
+        for ci in 0..prev_len {
+            let ok = chains[ci]
+                .iter()
+                .all(|&u| (row[u as usize >> 6] >> (u & 63)) & 1 != 0);
+            if ok {
+                let mut next = Vec::with_capacity(chains[ci].len() + 1);
+                next.extend_from_slice(&chains[ci]);
+                next.push(v);
+                next.sort_unstable();
+                chains.push(next);
+            }
+        }
+    }
+    // Drop the empty chain at index 0.
+    chains.swap_remove(0);
+    if chains.is_empty() {
+        return None;
+    }
+
+    // Sort simplices in exact Python integer-bitmask ascending order:
+    // `sum(1 << v for v in a) < sum(1 << v for v in b)` iff `a.iter().rev() < b.iter().rev()`.
+    chains.sort_unstable_by(|a, b| a.iter().rev().cmp(b.iter().rev()));
+    chains.dedup();
+
+    let m = chains.len();
+    let mut id_of: FxHashMap<&[u32], usize> = FxHashMap::with_capacity_and_hasher(m, Default::default());
+    for (i, s) in chains.iter().enumerate() {
+        id_of.insert(s.as_slice(), i);
+    }
+
+    // 2. Build face/coface incidence and run exact `simplicial_core` elementary collapses.
+    let mut faces_of: Vec<Vec<(usize, u32)>> = vec![Vec::new(); m];
+    let mut cofaces: Vec<Vec<usize>> = vec![Vec::new(); m];
+    let mut tmp_face: Vec<u32> = Vec::with_capacity(8);
+    for (sid, s) in chains.iter().enumerate() {
+        if s.len() <= 1 {
+            continue;
+        }
+        let mut flist = Vec::with_capacity(s.len());
+        for pos in 0..s.len() {
+            tmp_face.clear();
+            tmp_face.extend_from_slice(&s[..pos]);
+            tmp_face.extend_from_slice(&s[pos + 1..]);
+            if let Some(&fid) = id_of.get(tmp_face.as_slice()) {
+                flist.push((fid, s[pos]));
+                cofaces[fid].push(sid);
+            }
+        }
+        faces_of[sid] = flist;
+    }
+
+    let mut alive = vec![true; m];
+    // Min-heap on `(sid, missing_point, fid)` — `sid` order equals exact integer-bitmask order.
+    let mut free: BinaryHeap<Reverse<(u32, u32, u32)>> = BinaryHeap::new();
+    for fid in 0..m {
+        if cofaces[fid].len() == 1 {
+            let sid = cofaces[fid][0];
+            if let Some(&(_, pt)) = faces_of[sid].iter().find(|&&(f, _)| f == fid) {
+                free.push(Reverse((sid as u32, pt, fid as u32)));
+            }
+        }
+    }
+
+    while let Some(Reverse((sid_u32, _pt, fid_u32))) = free.pop() {
+        let sid = sid_u32 as usize;
+        let fid = fid_u32 as usize;
+        if !alive[sid] || !alive[fid] || cofaces[fid].len() != 1 || cofaces[fid][0] != sid {
+            continue;
+        }
+        alive[fid] = false;
+        alive[sid] = false;
+        for rem_id in [fid, sid] {
+            for &(sub_fid, _) in &faces_of[rem_id] {
+                let cf = &mut cofaces[sub_fid];
+                if let Some(pos) = cf.iter().position(|&x| x == rem_id) {
+                    cf.swap_remove(pos);
+                }
+                if alive[sub_fid] && cf.len() == 1 {
+                    let other = cf[0];
+                    if let Some(&(_, miss_pt)) = faces_of[other].iter().find(|&&(f, _)| f == sub_fid) {
+                        free.push(Reverse((other as u32, miss_pt, sub_fid as u32)));
+                    }
+                }
+            }
+        }
+    }
+
+    // 3. Integral homology via sparse ±1 elimination (`reduced_homology_from_boundaries`).
+    let mut top = 0usize;
+    for (sid, s) in chains.iter().enumerate() {
+        if alive[sid] && s.len() - 1 > top {
+            top = s.len() - 1;
+        }
+    }
+    let ndeg = top + 2; // sizes 0..=top+1
+    let mut deg_counts = vec![0usize; ndeg];
+    deg_counts[0] = 1;
+    let mut local_idx = vec![0usize; m];
+    for (sid, s) in chains.iter().enumerate() {
+        if alive[sid] {
+            let sz = s.len();
+            local_idx[sid] = deg_counts[sz];
+            deg_counts[sz] += 1;
+        }
+    }
+    let mut cols: Vec<Vec<Option<FxHashMap<usize, i128>>>> = (0..ndeg)
+        .map(|sz| vec![None; deg_counts[sz]])
+        .collect();
+    let mut rows: Vec<Vec<FxHashSet<usize>>> = (0..ndeg)
+        .map(|sz| if sz == 0 { Vec::new() } else { vec![FxHashSet::default(); deg_counts[sz - 1]] })
+        .collect();
+    for (sid, s) in chains.iter().enumerate() {
+        if !alive[sid] {
+            continue;
+        }
+        let sz = s.len();
+        let ci = local_idx[sid];
+        let mut col: FxHashMap<usize, i128> = FxHashMap::default();
+        if sz == 1 {
+            col.insert(0, 1);
+            rows[1][0].insert(ci);
+        } else {
+            for (k, &(fid, _)) in faces_of[sid].iter().enumerate() {
+                if alive[fid] {
+                    let fi = local_idx[fid];
+                    let coeff = if (k & 1) == 1 { -1i128 } else { 1i128 };
+                    col.insert(fi, coeff);
+                    rows[sz][fi].insert(ci);
+                }
+            }
+        }
+        cols[sz][ci] = Some(col);
+    }
+    let reduced = reduced_homology_from_boundaries(ndeg, &deg_counts, cols, rows)?;
+    let mut betti = Vec::with_capacity(top + 1);
+    let mut tors = Vec::with_capacity(top + 1);
+    for (deg, (r, t)) in reduced.into_iter().skip(1).enumerate() {
+        betti.push(if deg == 0 { r + 1 } else { r });
+        tors.push(t);
+    }
+
+    // 4. Fundamental group presentation: exact match to `finite_poset_search.fundamental_presentation`.
+    let mut parent: Vec<u32> = (0..n as u32).collect();
+    let find_root = |parent: &[u32], mut x: u32| -> u32 {
+        while x != parent[x as usize] {
+            x = parent[x as usize];
+        }
+        x
+    };
+    let mut edge_gen: FxHashMap<(u32, u32), i32> = FxHashMap::default();
+    let mut num_gens: usize = 0;
+    for (sid, s) in chains.iter().enumerate() {
+        if !alive[sid] || s.len() != 2 {
+            continue;
+        }
+        let (a, b) = (s[0], s[1]);
+        let ra = find_root(&parent, a);
+        let rb = find_root(&parent, b);
+        if ra != rb {
+            parent[ra as usize] = rb;
+            edge_gen.insert((a, b), 0);
+        } else {
+            num_gens += 1;
+            edge_gen.insert((a, b), num_gens as i32);
+        }
+    }
+    let mut active_gens = num_gens;
+    let mut relators: Vec<Vec<i32>> = Vec::new();
+    let mut raw_tri = Vec::with_capacity(3);
+    for (sid, s) in chains.iter().enumerate() {
+        if !alive[sid] || s.len() != 3 {
+            continue;
+        }
+        let (a, b, c) = (s[0], s[1], s[2]);
+        raw_tri.clear();
+        for sym in [
+            edge_gen.get(&(a, b)).copied().unwrap_or(0),
+            edge_gen.get(&(b, c)).copied().unwrap_or(0),
+            -edge_gen.get(&(a, c)).copied().unwrap_or(0),
+        ] {
+            if sym != 0 {
+                raw_tri.push(sym);
+            }
+        }
+        let word = reduce_signed_word(&raw_tri);
+        if !word.is_empty() {
+            relators.push(word);
+        }
+    }
+
+    let mut eliminable: FxHashMap<Vec<i32>, Option<i32>> = FxHashMap::default();
+    let mut mult: FxHashMap<i32, u32> = FxHashMap::default();
+    let mut scratch: Vec<i32> = Vec::new();
+    loop {
+        let mut found: Option<(usize, i32)> = None;
+        for (idx, word) in relators.iter().enumerate() {
+            let sym = if let Some(&cached) = eliminable.get(word) {
+                cached
+            } else {
+                mult.clear();
+                for &s in word {
+                    *mult.entry(s.abs()).or_insert(0) += 1;
+                }
+                let picked = word.iter().copied().find(|&s| mult[&s.abs()] == 1);
+                eliminable.insert(word.clone(), picked);
+                picked
+            };
+            if let Some(s) = sym {
+                found = Some((idx, s));
+                break;
+            }
+        }
+        let Some((idx, sym)) = found else {
+            break;
+        };
+        let word = relators.remove(idx);
+        let pos = word.iter().position(|&s| s == sym).unwrap();
+        let mut rest: Vec<i32> = Vec::with_capacity(word.len() - 1);
+        rest.extend_from_slice(&word[pos + 1..]);
+        rest.extend_from_slice(&word[..pos]);
+        let inv: Vec<i32> = rest.iter().rev().map(|&x| -x).collect();
+        active_gens -= 1;
+
+        let neg_sym = -sym;
+        let mut next_rels: Vec<Vec<i32>> = Vec::with_capacity(relators.len());
+        for w in relators {
+            if !w.contains(&sym) && !w.contains(&neg_sym) {
+                next_rels.push(w);
+                continue;
+            }
+            scratch.clear();
+            for &ch in &w {
+                if ch == sym {
+                    scratch.extend_from_slice(&inv);
+                } else if ch == neg_sym {
+                    scratch.extend_from_slice(&rest);
+                } else {
+                    scratch.push(ch);
+                }
+            }
+            let red = reduce_signed_word(&scratch);
+            if !red.is_empty() {
+                next_rels.push(red);
+            }
+        }
+        relators = next_rels;
+    }
+
+    Some((betti, tors, active_gens, relators))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -2313,5 +2642,40 @@ mod tests {
         let ups = poset_upper_sets_words(n, &downs);
         let groups = poset_refinement_words(n, &downs, &ups);
         assert_eq!(groups.len(), n);
+
+        // poset_component_algebra on 4-point circle (both linear extension and non-linear-extension labels).
+        let (betti, tors, gens, rels) =
+            poset_component_algebra(4, &c1, &[0b1111]).expect("circle algebra");
+        assert_eq!(betti, vec![1, 1]);
+        assert!(tors.iter().all(|t| t.is_empty()));
+        assert_eq!(gens, 1);
+        assert!(rels.is_empty());
+        // Reversed-label 4-point circle: maximal points 0,1 above minimal points 2,3.
+        let c_rev = [0b1101u64, 0b1110, 0b0100, 0b1000];
+        let (b_rev, t_rev, g_rev, r_rev) =
+            poset_component_algebra(4, &c_rev, &[0b1111]).expect("reversed circle algebra");
+        assert_eq!(b_rev, vec![1, 1]);
+        assert!(t_rev.iter().all(|t| t.is_empty()));
+        assert_eq!(g_rev, 1);
+        assert!(r_rev.is_empty());
+
+        // 70-point crown (35 minimal 0..35, 35 maximal 35..70, each maximal i+35 above i and (i+1)%35):
+        // tests multi-word (>64 vertex) poset_component_algebra -> circle (H_0=Z, H_1=Z, free π₁ rank 1).
+        let mut crown = vec![0u64; n * w];
+        for i in 0..35usize {
+            crown[i * w + (i >> 6)] |= 1u64 << (i & 63);
+            let m = 35 + i;
+            let nxt = (i + 1) % 35;
+            crown[m * w + (m >> 6)] |= 1u64 << (m & 63);
+            crown[m * w + (i >> 6)] |= 1u64 << (i & 63);
+            crown[m * w + (nxt >> 6)] |= 1u64 << (nxt & 63);
+        }
+        let all70 = vec![u64::MAX, (1u64 << 6) - 1];
+        let (b70, t70, g70, r70) =
+            poset_component_algebra(n, &crown, &all70).expect("70-crown algebra");
+        assert_eq!(b70, vec![1, 1]);
+        assert!(t70.iter().all(|t| t.is_empty()));
+        assert_eq!(g70, 1);
+        assert!(r70.is_empty());
     }
 }

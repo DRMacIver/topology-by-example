@@ -448,14 +448,14 @@ def _bg_yaml_heavy(request, tmp_path_factory):
         return n_real, n_mut
 
     # Balance all work into ONE 4-worker fork:
-    # W0: subset[0::2] (~0.20s) + 22% of present (~0.21s)
-    # W1: subset[1::2] (~0.20s) + 22% of present (~0.21s)
-    # W2: fuzz + diff (~0.29s)  + 12% of present (~0.12s)
-    # W3: 44% of present (~0.42s)
+    # W0: subset[0::2] (~0.115s) + 27% of present (~0.24s) = ~0.35s
+    # W1: subset[1::2] (~0.115s) + 27% of present (~0.24s) = ~0.35s
+    # W2: fuzz + diff (~0.223s)  + 10% of present (~0.09s) = ~0.31s
+    # W3: 36% of present (~0.32s)
     n_p = len(present)
-    c0 = (n_p * 22) // 100
-    c1 = (n_p * 44) // 100
-    c2 = (n_p * 56) // 100
+    c0 = (n_p * 27) // 100
+    c1 = (n_p * 54) // 100
+    c2 = (n_p * 64) // 100
     p_chunks = [present[:c0], present[c0:c1], present[c1:c2], present[c2:]]
 
     def _w0():
