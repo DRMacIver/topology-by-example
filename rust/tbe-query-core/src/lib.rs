@@ -1153,4 +1153,65 @@ mod tests {
             "expected unit-interval^k ranked first, got {cands2:?}"
         );
     }
+
+    #[test]
+    fn test_impact_reports_when_the_deadline_cut_it_short() {
+        let mut kb = sample_kb();
+        kb.open_problems.push(OpenProblemDef {
+            id: "TEST-OP-1".to_string(),
+            title: "A compact connected biconnected space".to_string(),
+            kind: "existence".to_string(),
+            facts: vec![
+                ("compact".to_string(), true),
+                ("connected".to_string(), true),
+                ("biconnected".to_string(), true),
+            ],
+            carrier: None,
+            counterexample: false,
+            necessary_only: false,
+            resolved: None,
+            domain: String::new(),
+            tier: String::new(),
+        });
+        let engine = QueryEngine::from_kb(kb);
+        let expired = search::Deadline::from_ms(1);
+        while !expired.is_expired() {
+            std::thread::sleep(std::time::Duration::from_millis(1));
+        }
+        let impact = |input: &str, deadline| {
+            let query = engine.parse(input).unwrap();
+            impact::analyze_impact(&query.formula, &engine.index, &Default::default(), deadline)
+        };
+        let ids = |side: &[impact::ResolvedOpenProblem]| -> Vec<String> {
+            side.iter().map(|p| p.id.clone()).collect()
+        };
+
+        // Excluding compact biconnected spaces refutes the open problem, on the NO side of the
+        // existential query and on the YES side of its negation.
+        let exists = "exists(x, compact(x) & biconnected(x))";
+        let forall = "forall(x, compact(x) -> ~biconnected(x))";
+        let full = impact(exists, search::Deadline::from_ms(0));
+        assert!(!full.incomplete);
+        assert_eq!(ids(&full.if_no), ["TEST-OP-1"]);
+        let cut = impact(exists, expired);
+        assert!(cut.incomplete);
+        assert!(cut.if_no.is_empty());
+
+        let full = impact(forall, search::Deadline::from_ms(0));
+        assert!(!full.incomplete);
+        assert_eq!(ids(&full.if_yes), ["TEST-OP-1"]);
+        let cut = impact(forall, expired);
+        assert!(cut.incomplete);
+        assert!(cut.if_yes.is_empty());
+
+        // The flag reaches the query result and its JSON.
+        let res = engine
+            .run(exists, SearchBudget { timeout_ms: 0, ..SearchBudget::default() }, false)
+            .unwrap();
+        let json = serde_json::to_value(&res).unwrap();
+        assert_eq!(json["status"], "unknown");
+        assert_eq!(json["impact"]["incomplete"], false);
+        assert_eq!(json["impact"]["if_no"][0]["id"], "TEST-OP-1");
+        assert_eq!(serde_json::to_value(&cut).unwrap()["incomplete"], true);
+    }
 }

@@ -331,6 +331,30 @@ impl PyLeanHighlighter {
         let chars = self.chars.read().unwrap();
         Ok(self.inner.highlight(code, root, namespace, &opens, self_href, &*chars))
     }
+
+    /// Resolve a single Lean identifier at `(root, namespace, opens)` using the Rust resolver
+    /// (used by Pygments fallback blocks without building Python's 550k-string tail sets).
+    fn lookup(
+        &self,
+        ident: &str,
+        root: &str,
+        namespace: &str,
+        opens: Vec<String>,
+    ) -> Option<String> {
+        let scope = leanhl::Scope::new(namespace, &opens);
+        let mut buf = String::new();
+        self.inner
+            .lookup_in_scope(&scope, ident, &mut buf)
+            .map(|t| match t {
+                leanhl::Target::Local(p) => {
+                    let mut out = String::with_capacity(root.len() + p.len());
+                    out.push_str(root);
+                    out.push_str(p);
+                    out
+                }
+                leanhl::Target::Url(u) => u.to_string(),
+            })
+    }
 }
 
 /// For each row of a table of small codes, the later and earlier rows that differ from it in
@@ -5096,16 +5120,86 @@ impl PySatSolver {
     }
 }
 
-/// Color-refinement partition for a finite poset (`tools/finite_poset_search.py::refinement`).
+/// Color-refinement partition for a finite poset of arbitrary size (`tools/finite_poset_search.py::refinement`).
 #[pyfunction]
-pub fn poset_refinement(order: Vec<u64>, upper: Vec<u64>) -> Vec<Vec<usize>> {
-    tbe_kernels::poset::poset_refinement(&order, &upper)
+pub fn poset_refinement<'py>(
+    py: Python<'py>,
+    order: Bound<'py, PyAny>,
+    upper: Bound<'py, PyAny>,
+) -> PyResult<Vec<Vec<usize>>> {
+    let n = order.len()?;
+    if n == 0 {
+        return Ok(Vec::new());
+    }
+    let w = n.div_ceil(64);
+    let downs = py_ints_to_words(py, &order, w)?;
+    let ups = py_ints_to_words(py, &upper, w)?;
+    if downs.len() != n * w || ups.len() != n * w {
+        return Err(PyValueError::new_err("order/upper lengths do not match"));
+    }
+    Ok(py.detach(|| tbe_kernels::poset::poset_refinement_words(n, &downs, &ups)))
 }
 
-/// Upper-set bitmasks from lower-set bitmasks (`tools/finite_poset_search.py::upper_sets`).
+/// Upper-set bitmasks from lower-set bitmasks for arbitrary `n` (`tools/finite_poset_search.py::upper_sets`).
 #[pyfunction]
-pub fn poset_upper_sets(order: Vec<u64>) -> Vec<u64> {
-    tbe_kernels::poset::poset_upper_sets(&order)
+pub fn poset_upper_sets<'py>(py: Python<'py>, order: Bound<'py, PyAny>) -> PyResult<Vec<Bound<'py, PyAny>>> {
+    let n = order.len()?;
+    if n == 0 {
+        return Ok(Vec::new());
+    }
+    let w = n.div_ceil(64);
+    let downs = py_ints_to_words(py, &order, w)?;
+    if downs.len() != n * w {
+        return Err(PyValueError::new_err("order length mismatch"));
+    }
+    let ups = py.detach(|| tbe_kernels::poset::poset_upper_sets_words(n, &downs));
+    let mut out = Vec::with_capacity(n);
+    for i in 0..n {
+        out.push(words_to_py_int(py, &ups[i * w..(i + 1) * w])?);
+    }
+    Ok(out)
+}
+
+/// Canonical relabelling of a finite poset (`tools/finite_t0_reduce.py::canonical`).
+#[pyfunction]
+pub fn poset_canonical<'py>(
+    py: Python<'py>,
+    n: usize,
+    downs: Bound<'py, PyAny>,
+    budget: usize,
+) -> PyResult<(Vec<usize>, Vec<(usize, usize)>, bool)> {
+    if n == 0 {
+        return Ok((Vec::new(), Vec::new(), true));
+    }
+    let w = n.div_ceil(64);
+    let flat = py_ints_to_words(py, &downs, w)?;
+    if flat.len() != n * w {
+        return Err(PyValueError::new_err("downs length does not match n"));
+    }
+    Ok(py.detach(|| tbe_kernels::poset::poset_canonical(n, &flat, budget)))
+}
+
+/// Order complex -> exact elementary-collapse `simplicial_core` -> integral homology
+/// `(betti, torsion_divisors)` -> `fundamental_presentation` `(n_generators, relators)` for
+/// a subposet `points` of `downs` (arbitrary poset size `n`).
+#[pyfunction]
+pub fn poset_component_algebra<'py>(
+    py: Python<'py>,
+    n: usize,
+    downs: Bound<'py, PyAny>,
+    points: Bound<'py, PyAny>,
+) -> PyResult<Option<(Vec<usize>, Vec<Vec<i128>>, usize, Vec<Vec<i32>>)>> {
+    if n == 0 {
+        return Ok(None);
+    }
+    let w = n.div_ceil(64);
+    let flat = py_ints_to_words(py, &downs, w)?;
+    if flat.len() != n * w {
+        return Err(PyValueError::new_err("downs length does not match n"));
+    }
+    let pts_list = pyo3::types::PyList::new(py, [points])?;
+    let pts_words = py_ints_to_words(py, pts_list.as_any(), w)?;
+    Ok(py.detach(|| tbe_kernels::poset::poset_component_algebra(n, &flat, &pts_words)))
 }
 
 /// Parallel conditional exclusion checker for `profile_dag._check_conditional_exclusions`.

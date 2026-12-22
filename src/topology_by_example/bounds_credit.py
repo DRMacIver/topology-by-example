@@ -66,7 +66,7 @@ def measurement(snap: BoundsSnapshot) -> dict:
     """Keep integer counts, never the rounded remaining_bits display value."""
     # Every checkpoint in one interval is measured on the base's scoring set,
     # even when this particular PR admits a new property.
-    b = snap.before_admission or snap.scoring_bounds
+    b = snap.before_admission or snap.before_recount or snap.scoring_bounds
     if (snap.all_props is None or not snap.commit or b.backend != "pyganak"
             or b.effective_independent_rows is not None or b.scc_count is not None):
         raise ValueError("expected a full exact bounds measurement with a revision")

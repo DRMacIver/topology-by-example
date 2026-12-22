@@ -4828,18 +4828,16 @@ def _preferred_derivations_int(
                         first[k] = j
                     dp = 1 + depth[pk]
                     old = best_get(k)
-                    is_def = cl_def[j]
-                    n_sec = is_sec_i[pk]
-                    pos_p = pos_i[pk]
-                    tid = cl_tid[j]
                     if old is None:
-                        best[k] = [dp, is_def, n_sec, 1, (pos_p,), tid, j, target_v, pk, None]
+                        best[k] = [dp, cl_def[j], is_sec_i[pk], 1, (pos_i[pk],), cl_tid[j], j, target_v, pk, None]
                         return
                     if dp > old[0]:
                         return
+                    is_def = cl_def[j]
                     if dp == old[0]:
                         if is_def > old[1]:
                             return
+                        n_sec = is_sec_i[pk]
                         if is_def == old[1]:
                             if n_sec > old[2]:
                                 return
@@ -4847,10 +4845,12 @@ def _preferred_derivations_int(
                                 if 1 > old[3]:
                                     return
                                 if 1 == old[3]:
+                                    pos_p = pos_i[pk]
                                     old_pos0 = old[4][0]
                                     if pos_p > old_pos0:
                                         return
                                     if pos_p == old_pos0:
+                                        tid = cl_tid[j]
                                         if tid > old[5]:
                                             return
                                         if tid == old[5]:
@@ -4863,7 +4863,9 @@ def _preferred_derivations_int(
                                                 return
                                             best[k] = [dp, is_def, n_sec, 1, (pos_p,), tid, j, target_v, pk, new_prem]
                                             return
-                    best[k] = [dp, is_def, n_sec, 1, (pos_p,), tid, j, target_v, pk, None]
+                        best[k] = [dp, is_def, n_sec, 1, (pos_i[pk],), cl_tid[j], j, target_v, pk, None]
+                        return
+                    best[k] = [dp, is_def, is_sec_i[pk], 1, (pos_i[pk],), cl_tid[j], j, target_v, pk, None]
                     return
                 if n_lits == 3:
                     k0, v0 = il[0]
