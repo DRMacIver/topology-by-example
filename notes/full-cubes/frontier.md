@@ -28,6 +28,8 @@ The following are different searches.
 * The bound 42 is [exact for the recorded theorems](projection-bound.md).
   Lowering it needs a new theorem. Excluding any one sign pattern on
   the 21 properties listed there would give 41.
+  An [informal search for new obstructions](obstruction-search.md) found
+  none, and rules out the local contractibility lead.
 * The tests of extensions below start with specific parents. Even exhausting
   those tests would leave the possibility of a larger cube elsewhere.
 
