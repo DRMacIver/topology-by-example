@@ -1,5 +1,6 @@
 """Sparse studies bind exact data to proofs and never expand the Boolean cube."""
 from dataclasses import replace
+import inspect
 import json
 from pathlib import Path
 import re
@@ -8,6 +9,7 @@ import shutil
 import pytest
 import yaml
 
+from forked import share_module_tests
 from topology_by_example.content import load_content, validate_content, expr_str
 from topology_by_example import sparse_studies as sparse
 from topology_by_example.slices import check_slice, decide, result_json, status_rollup, Witness
@@ -689,3 +691,24 @@ def test_compose_proved_carriers_without_leaking_facts(tmp_path, monkeypatch):
 def test_invalid_solution_operand(text):
     with pytest.raises(ValueError, match="invalid solution recipe"):
         sparse.solution_ids(text)
+
+
+def _share_tests() -> None:
+    def in_directory(test):
+        def run(directory):
+            with pytest.MonkeyPatch.context() as monkeypatch:
+                test(directory, monkeypatch)
+        return run
+
+    def warm():
+        for key in ((False, False, None), (True, False, None), (False, True, None), (False, True, True),
+                    (False, False, True)):
+            _cached_fixture_dir(*key)
+
+    share_module_tests(globals(), {
+        name: in_directory(test) for name, test in globals().items()
+        if name.startswith("test_") and not hasattr(test, "pytestmark")
+        and tuple(inspect.signature(test).parameters) == ("tmp_path", "monkeypatch")}, warm)
+
+
+_share_tests()

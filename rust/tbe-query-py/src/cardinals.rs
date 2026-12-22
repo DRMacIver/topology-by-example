@@ -227,9 +227,18 @@ impl PyCardinalClosure {
         Bound<'py, pyo3::types::PyDict>,
         Bound<'py, pyo3::types::PyDict>,
     )> {
+        use pyo3::intern;
         use pyo3::types::{PyBool, PyDict, PyString};
         let c = &self.inner;
         let n = c.n;
+        let trail_slots = crate::theory::Slots::of(
+            trail_cls,
+            &[
+                intern!(py, "facts").clone(),
+                intern!(py, "results").clone(),
+                intern!(py, "axioms").clone(),
+            ],
+        );
         // Pre-convert all interned strings once.
         let py_strings: Vec<Bound<'py, PyString>> = c
             .strings
@@ -268,7 +277,14 @@ impl PyCardinalClosure {
                     }
                 }
             }
-            let tr = trail_cls.call1((&part_objs[0], &part_objs[1], &part_objs[2]))?;
+            let tr = if let Some(ref sl) = trail_slots {
+                sl.make(
+                    py,
+                    [part_objs[0].as_any(), part_objs[1].as_any(), part_objs[2].as_any()].into_iter(),
+                )?
+            } else {
+                trail_cls.call1((&part_objs[0], &part_objs[1], &part_objs[2]))?
+            };
             trails.push(tr);
         }
 

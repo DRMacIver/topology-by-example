@@ -757,6 +757,22 @@ pub fn write_and_scan_in_dir(
     write_and_scan_file(&p, path, html, resources, host, regions, check)
 }
 
+static PROF_WRITE_NS: AtomicU64 = AtomicU64::new(0);
+static PROF_SCAN_NS: AtomicU64 = AtomicU64::new(0);
+
+#[inline]
+pub fn rust_profile_enabled() -> bool {
+    static ON: OnceLock<bool> = OnceLock::new();
+    *ON.get_or_init(|| std::env::var_os("TBX_RUST_PROFILE").is_some())
+}
+
+pub fn take_io_scan_profile_ns() -> (u64, u64) {
+    (
+        PROF_WRITE_NS.swap(0, std::sync::atomic::Ordering::Relaxed),
+        PROF_SCAN_NS.swap(0, std::sync::atomic::Ordering::Relaxed),
+    )
+}
+
 /// Like [`write_and_scan_in_dir`], using pre-opened directory descriptors from [`ensure_parent_dirs_fds`].
 #[allow(clippy::too_many_arguments)]
 pub fn write_and_scan_in_dir_fd(
@@ -769,6 +785,17 @@ pub fn write_and_scan_in_dir_fd(
     regions: &mut [Region],
     check: bool,
 ) -> Result<Written, RenderError> {
+    if rust_profile_enabled() {
+        let t0 = std::time::Instant::now();
+        fds.write_file(out, path, html.as_bytes())
+            .map_err(|e| RenderError::Site(format!("{}: {e}", out.join(path).display())))?;
+        let t1 = std::time::Instant::now();
+        let w = scan_written_html(path, html, resources, host, regions, check)?;
+        let t2 = std::time::Instant::now();
+        PROF_WRITE_NS.fetch_add((t1 - t0).as_nanos() as u64, std::sync::atomic::Ordering::Relaxed);
+        PROF_SCAN_NS.fetch_add((t2 - t1).as_nanos() as u64, std::sync::atomic::Ordering::Relaxed);
+        return Ok(w);
+    }
     fds.write_file(out, path, html.as_bytes())
         .map_err(|e| RenderError::Site(format!("{}: {e}", out.join(path).display())))?;
     scan_written_html(path, html, resources, host, regions, check)
@@ -920,8 +947,12 @@ pub struct DirDedup {
     pub derived_cells: FxHashMap<(usize, u8), Vec<u64>>,
     /// `cells::Table` `SPACE_LINK` space indices already noted in this `dir` for `(table_ptr, root)`.
     pub space_links: FxHashMap<(usize, u8), Vec<u64>>,
-    /// `cells::Table` slots already noted in this `dir` for `(table_ptr, slot)`.
-    pub slots: FxHashSet<(usize, u64)>,
+    /// O(1) bitset of `cells::Supplied::slot_entries` indices already noted for `slot_bits_table` in this `dir`.
+    pub slot_bits_table: usize,
+    pub slot_bits: Vec<u64>,
+    /// O(1) bitset of `cells::Supplied::hows` `(how_idx << 1 | capital)` already noted for `how_bits_table` in this `dir`.
+    pub how_bits_table: usize,
+    pub how_bits: Vec<u64>,
     /// Optional cross-thread lock-free bitsets shared across worker threads rendering one directory
     /// (e.g. `theorems/`), avoiding emitting identical derived-cell and space links once per thread.
     pub shared_derived: Option<(usize, u8, Arc<Vec<AtomicU64>>)>,
@@ -942,7 +973,8 @@ impl DirDedup {
             self.example_items.clear();
             self.derived_cells.clear();
             self.space_links.clear();
-            self.slots.clear();
+            self.slot_bits.fill(0);
+            self.how_bits.fill(0);
         }
     }
 

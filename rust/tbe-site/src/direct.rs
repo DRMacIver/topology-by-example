@@ -64,6 +64,56 @@ pub(crate) fn is_clean_vouch_html(s: &str) -> bool {
     true
 }
 
+/// Whether every `&` of `html` begins one of the references that our own escaping writes: any
+/// other (an author's `&#123;` or `&lbrace;`) may stand for a brace.
+pub(crate) fn has_usual_references(html: &str) -> bool {
+    memchr::memchr_iter(b'&', html.as_bytes()).all(|i| {
+        ["&amp;", "&lt;", "&gt;", "&quot;", "&#34;", "&#39;"].iter().any(|r| html[i..].starts_with(r))
+    })
+}
+
+/// Whether a scan of `html`, a rendered body, finds nothing in it, as a quick look can tell: only
+/// text and closed elements of a few kinds with no attribute but a class. (Markdown passes an
+/// author's own HTML through: an element may have an id, a style that loads something, ...)
+pub(crate) fn is_plain_prose(html: &str) -> bool {
+    let b = html.as_bytes();
+    if b.iter().any(|b| matches!(b, b'{' | b'%' | b'\r')) || !has_usual_references(html) {
+        return false;
+    }
+    let mut open: Vec<&[u8]> = Vec::new();
+    let mut at = 0;
+    while let Some(lt) = memchr::memchr(b'<', &b[at..]) {
+        let from = at + lt + 1;
+        let Some(gt) = memchr::memchr(b'>', &b[from..]) else {
+            return false;
+        };
+        let tag = &b[from..from + gt];
+        at = from + gt + 1;
+        if let Some(name) = tag.strip_prefix(b"/") {
+            if open.pop() != Some(name) {
+                return false;
+            }
+            continue;
+        }
+        let name = match memchr::memmem::find(tag, b" class=\"") {
+            Some(k) => match tag[k + 8..].strip_suffix(b"\"") {
+                Some(class) if !class.iter().any(|b| matches!(b, b'"' | b'<')) => &tag[..k],
+                _ => return false,
+            },
+            None => tag,
+        };
+        if !matches!(
+            name,
+            b"p" | b"ul" | b"ol" | b"li" | b"em" | b"strong" | b"code" | b"span" | b"h2" | b"h3" | b"h4" | b"h5"
+                | b"h6" | b"blockquote" | b"pre"
+        ) {
+            return false;
+        }
+        open.push(name);
+    }
+    open.is_empty()
+}
+
 pub(crate) fn write_escaped(out: &mut String, s: &str) {
     if needs_escape(s) {
         escape_into(out, s);
@@ -2401,4 +2451,39 @@ pub fn render_property(
     Ok(assemble_page(out, body_start, regions, site_title, drafts, root, nav, mathjax, |o| {
         write_escaped(o, title_text);
     }))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// What is taken for plain has nothing for the scan to find.
+    #[test]
+    fn plain_prose_has_nothing_to_find() {
+        let plain = [
+            "<p>Fine <em>text</em> &amp; more, <code class=\"x\">a &lt; b</code>.</p>",
+            "<ul>\n<li>a</li>\n<li><span class=\"math\">\\(x\\)</span></li>\n</ul>",
+        ];
+        for html in plain {
+            assert!(is_plain_prose(html), "{html}");
+            assert_eq!(tbe_kernels::htmlscan::vouch(html), Some(Vec::new()), "{html}");
+        }
+        for html in [
+            "<p style=\"background:url(http://example.org/x.png)\">a</p>",
+            "<p><span ID=\"main\">a</span></p>",
+            "<p><span class=\"a\" id=\"main\">a</span></p>",
+            "<p><span id=\"main\" class=\"a\">a</span></p>",
+            "<p><span href=\"nowhere.html\">a</span></p>",
+            "<p><a href=\"nowhere.html\">a</a></p>",
+            "<p>&#123;&#123; x</p>",
+            "<p>&lbrace;&lbrace; x</p>",
+            "<p>{{ x</p>",
+            "<p><em>a</p></em>",
+            "<p>a",
+            "<p>a<br></p>",
+            "<p>a</p><!-- b -->",
+        ] {
+            assert!(!is_plain_prose(html), "{html}");
+        }
+    }
 }

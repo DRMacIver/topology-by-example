@@ -3886,7 +3886,8 @@ def _established(c: Content, subject: str, memo: dict) -> tuple[dict[str, str], 
 
 
 def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | None, c: Content,
-             axioms: Iterable[str], induced: bool = True, defer: bool = False) -> Row:
+             axioms: Iterable[str], induced: bool = True, defer: bool = False,
+             _zfc_prefact: dict | None = None) -> Row:
     """The row of ``subject`` from its own facts and the rows of its arguments. With ``defer``,
     where the row is the kernel's to derive from its facts and the kernel's rows of its
     arguments, what it is derived from instead (a tuple, for :func:`_derive_deferred`)."""
@@ -3932,10 +3933,19 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
                 established = [{cid: STATUS_RANK[st] for cid, st in est_r.items()}]
                 present = presents[present_key] = table.present(grounding, list(axioms), established,
                                                                 _COPY_SUFFIX_RE.sub("", subject))
-            facts = {("_r" if s == subject else s, p): d for (s, p), d in own.items()} if own else {}
             if defer and LAZY_ROWS and ROW_FACTS:
-                lists, derivations = _fact_lists(facts, role_index, prop_index)
+                if _zfc_prefact is not None:
+                    pf_key = (subject, id(prop_index))
+                    pf = _zfc_prefact.get(pf_key)
+                    if pf is None:
+                        facts = {("_r" if s == subject else s, p): d for (s, p), d in own.items()} if own else {}
+                        pf = _zfc_prefact[pf_key] = _fact_lists(facts, role_index, prop_index)
+                    lists, derivations = pf
+                else:
+                    facts = {("_r" if s == subject else s, p): d for (s, p), d in own.items()} if own else {}
+                    lists, derivations = _fact_lists(facts, role_index, prop_index)
                 return (subject, grounding, [subject], [], present, lists, prop_index, table, derivations)
+            facts = {("_r" if s == subject else s, p): d for (s, p), d in own.items()} if own else {}
             return _combine_native(subject, facts, {"_r": subject}, grounding, roles, role_index, prop_index, present,
                                    arg_rows=None, table=table)
         role_of = {subject: "_r"}
@@ -4018,11 +4028,18 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
                             seen_tags[tag] = (role_index[tag], a.derivations)
                 arg_rows = list(seen_tags.values())
                 if defer and LAZY_ROWS and all_native:
-                    if not facts:
+                    if not own:
                         return (subject, grounding, [subj_of[r] for r in roles], arg_rows, present, None, prop_index,
                                 table, {})
                     if ROW_FACTS:
-                        lists, derivations = _fact_lists(facts, role_index, prop_index)
+                        if _zfc_prefact is not None:
+                            pf_key = (subject, id(prop_index))
+                            pf = _zfc_prefact.get(pf_key)
+                            if pf is None:
+                                pf = _zfc_prefact[pf_key] = _fact_lists(facts, role_index, prop_index)
+                            lists, derivations = pf
+                        else:
+                            lists, derivations = _fact_lists(facts, role_index, prop_index)
                         return (subject, grounding, [subj_of[r] for r in roles], arg_rows, present, lists, prop_index,
                                 table, derivations)
             return _combine_native(subject, facts, subj_of, grounding, roles, role_index, prop_index, present,
@@ -7314,6 +7331,7 @@ def _axiom_cache(c: Content) -> dict:
         "space_reqs": {},
         "branch_theorems": {},
         "branch_compiled": {},
+        "branch_transfers": {},
         "ind_spaces": ind_spaces,
     }
     c.__dict__["_axiom_cache"] = cache
@@ -7565,12 +7583,19 @@ def _plain_branch(c: Content, sid: str, lit: str, base: Row, ac: dict) -> bool:
             if ok:
                 qc_cls = getattr(_query, "QuietClauses", None)
                 all_compiled = qc_cls(all_idx) if (qc_cls is not None and all_idx) else all_idx
-                compiled = (all_compiled, scoped, qc_cls is not None)
+                if qc_cls is not None and scoped:
+                    by_spaces: dict[tuple[str, ...], list[list[tuple[int, bool]]]] = {}
+                    for cl_idx, spaces in scoped:
+                        by_spaces.setdefault(spaces, []).append(cl_idx)
+                    scoped_compiled: Any = [(qc_cls(cls), spaces) for spaces, cls in by_spaces.items()]
+                else:
+                    scoped_compiled = scoped
+                compiled = (all_compiled, scoped_compiled, qc_cls is not None)
             else:
                 compiled = False
             branch_compiled[idx_key] = compiled
         if compiled is not False:
-            all_compiled, scoped, is_native_qc = compiled
+            all_compiled, scoped_compiled, is_native_qc = compiled
             if all_compiled:
                 quiet = (
                     base_res.clauses_quiet_compiled(all_compiled)
@@ -7579,10 +7604,15 @@ def _plain_branch(c: Content, sid: str, lit: str, base: Row, ac: dict) -> bool:
                 )
                 if not quiet:
                     return False
-            if scoped:
-                active = [cl for cl, spaces in scoped if plain not in spaces]
-                if active and not base_res.clauses_quiet(active):
-                    return False
+            if scoped_compiled:
+                if is_native_qc:
+                    for qc_sc, spaces in scoped_compiled:
+                        if plain not in spaces and not base_res.clauses_quiet_compiled(qc_sc):
+                            return False
+                else:
+                    active = [cl for cl, spaces in scoped_compiled if plain not in spaces]
+                    if active and not base_res.clauses_quiet(active):
+                        return False
         else:
             base_known = base.known
             for clause, spaces in implications:
@@ -7622,11 +7652,70 @@ def _plain_branch(c: Content, sid: str, lit: str, base: Row, ac: dict) -> bool:
     if sp.operator is not None:
         op_transfers = transfers.get(sp.operator)
         if op_transfers:
-            rows = {"result": (sid, base)}
-            for i, a in enumerate(sp.args, start=1):
-                arow = c._rows.get((a, (), True))
+            arg_rows_list: list[tuple[str, Row]] = []
+            c_rows = c._rows
+            for a in sp_args:
+                arow = c_rows.get((a, (), True))
                 if arow is None:
                     arow = space_row(c, a)
+                arg_rows_list.append((a, arow))
+            qtc_cls = getattr(_query, "QuietTransferClauses", None)
+            if base_native is not None and qtc_cls is not None:
+                prop_index = base_native[2]
+                native_rows = [base_native[1]]
+                all_same_idx = True
+                for _, arow in arg_rows_list:
+                    an = arow.__dict__.get("_native")
+                    if an is not None and an[2] is prop_index:
+                        native_rows.append(an[1])
+                    else:
+                        all_same_idx = False
+                        break
+                if all_same_idx:
+                    t_cache = ac["branch_transfers"]
+                    t_key = (lit, sp.operator, id(prop_index))
+                    compiled_tc = t_cache.get(t_key)
+                    if compiled_tc is None:
+                        tc_clauses: list[list[tuple[int, int, bool]]] = []
+                        ok_tc = True
+                        for t in op_transfers:
+                            for cl in t.clauses:
+                                cl_idx: list[tuple[int, int, bool]] = []
+                                for role, p, v in cl:
+                                    pi = prop_index.get(p)
+                                    if pi is None:
+                                        ok_tc = False
+                                        break
+                                    if role == "result":
+                                        r_idx = 0
+                                    elif role.startswith("arg") and role[3:].isdigit():
+                                        r_idx = int(role[3:])
+                                        if r_idx < 1 or r_idx > 254:
+                                            r_idx = 255
+                                    else:
+                                        r_idx = 255
+                                    cl_idx.append((r_idx, pi, v))
+                                if not ok_tc:
+                                    break
+                                tc_clauses.append(cl_idx)
+                            if not ok_tc:
+                                break
+                        compiled_tc = qtc_cls(tc_clauses) if ok_tc else False
+                        t_cache[t_key] = compiled_tc
+                    if compiled_tc is not False:
+                        if not compiled_tc:
+                            return True
+                        subj_map: dict[str, int] = {sid: 0}
+                        subj_ids = [0]
+                        for a, _ in arg_rows_list:
+                            aid_int = subj_map.get(a)
+                            if aid_int is None:
+                                aid_int = len(subj_map)
+                                subj_map[a] = aid_int
+                            subj_ids.append(aid_int)
+                        return compiled_tc.is_quiet(native_rows, subj_ids)
+            rows = {"result": (sid, base)}
+            for i, (a, arow) in enumerate(arg_rows_list, start=1):
                 rows[f"arg{i}"] = (a, arow)
 
             def quiet(clause: Iterable[tuple[str, str, bool]]) -> bool:
@@ -8023,6 +8112,10 @@ def prefetch_axiom_rows(c: Content, targets_by_ax: Mapping[str, Iterable[str]]) 
             for arg in known[sid].args:
                 if arg in known:
                     stack.append(arg)
+    zfc_facts_cache: dict[str, tuple[dict[tuple[str, str], Derivation], list[tuple[str, Any]]]] = {}
+    prefact_cache: dict[tuple[str, int], tuple[tuple[list, list, list, list], dict[str, Derivation]]] = {}
+    ranks = STATUS_RANK
+    Deriv = Derivation
     for tasks in level_tasks:
         if not tasks:
             continue
@@ -8034,7 +8127,31 @@ def prefetch_axiom_rows(c: Content, targets_by_ax: Mapping[str, Iterable[str]]) 
             try:
                 sp = known[sid]
                 args = [space_row(c, arg, axioms) for arg in sp.args if arg in known]
-                out = _combine(sid, _asserted_facts(sp, axioms, c), args, sp.operator, c, axioms, True, defer=True)
+                cached_zfc = zfc_facts_cache.get(sid)
+                if cached_zfc is None:
+                    zfc_own = _asserted_facts(sp, (), c)
+                    ind_vals = [(p, v) for p, v in sp.values.items() if v.value == "independent"]
+                    cached_zfc = zfc_facts_cache[sid] = (zfc_own, ind_vals)
+                zfc_own, ind_vals = cached_zfc
+                if not ind_vals:
+                    own = zfc_own
+                    pf_cache = prefact_cache
+                else:
+                    allowed = set(axioms)
+                    own = None
+                    for p, v in ind_vals:
+                        for cs in v.cases:
+                            if cs.axioms and cs.status in ranks and allowed.issuperset(cs.axioms):
+                                if own is None:
+                                    own = dict(zfc_own)
+                                own[(sid, p)] = Deriv(cs.value, cs.status, recorded=True, case=cs.axioms)
+                                break
+                    if own is None:
+                        own = zfc_own
+                        pf_cache = prefact_cache
+                    else:
+                        pf_cache = None
+                out = _combine(sid, own, args, sp.operator, c, axioms, True, defer=True, _zfc_prefact=pf_cache)
             except Exception:  # noqa: BLE001
                 continue
             if type(out) is tuple:
@@ -8219,17 +8336,30 @@ def grid(c: Content, refs: References | None = None, books: Mapping | None = Non
             else {}
         )
         keep_masks: dict[int, list[bool]] = {}
+        prop_idx_cache: dict[int, list[int | None]] = {}
         for sid, sp in listed:
             row = space_row(c, sid)
             # what the sources say, for a space that some source has
             pibase = sp.pibase_ids if pb is not None else ()
             numbers = (sp.cross_ids.get("steen-seebach") or ()) if books is not None else ()
             row_dict = row.__dict__
-            if "derivations" in row_dict:
-                row_derivs = row_dict["derivations"]
-            else:
+            cases_arg = _case_statuses(_space_cases(c, sid, row, ac))
+            only_arg = witness_only(c, sid)
+            shared_empty = not (pibase or numbers)
+            if "derivations" not in row_dict:
                 native = row_dict.get("_native")
-                if native is not None and hasattr(native[1], "fill_only"):
+                if native is not None and hasattr(native[1], "row_cells"):
+                    given, res, prop_index, _ = native
+                    p_indices = prop_idx_cache.get(id(prop_index))
+                    if p_indices is None:
+                        p_indices = [prop_index.get(p) for p in pids]
+                        prop_idx_cache[id(prop_index)] = p_indices
+                    made = res.row_cells(
+                        Cell, _CELL_FIELDS, Derivation, STATUSES, _DERIVATION_FIELDS,
+                        sid, pids, p_indices, given, sp.values, cases_arg, only_arg,
+                        sp.family is not None, False, _VALUE_NAMES, shared_empty,
+                    )
+                elif native is not None and hasattr(native[1], "fill_only"):
                     given, res, prop_index, _ = native
                     mask = keep_masks.get(id(prop_index))
                     if mask is None:
@@ -8241,11 +8371,14 @@ def grid(c: Content, refs: References | None = None, books: Mapping | None = Non
                         keep_masks[id(prop_index)] = mask
                     row_derivs = {p: d for p, d in given.items() if p in pid_set} if given else {}
                     res.fill_only(row_derivs, mask, Derivation, STATUSES, _DERIVATION_FIELDS)
+                    made = _query.row_cells(Cell, _CELL_FIELDS, sid, pids, sp.values, row_derivs,
+                                            cases_arg, only_arg, sp.family is not None, False, _VALUE_NAMES, shared_empty)
                 else:
-                    row_derivs = row.derivations
-            made = _query.row_cells(Cell, _CELL_FIELDS, sid, pids, sp.values, row_derivs,
-                                    _case_statuses(_space_cases(c, sid, row, ac)), witness_only(c, sid),
-                                    sp.family is not None, False, _VALUE_NAMES, not (pibase or numbers))
+                    made = _query.row_cells(Cell, _CELL_FIELDS, sid, pids, sp.values, row.derivations,
+                                            cases_arg, only_arg, sp.family is not None, False, _VALUE_NAMES, shared_empty)
+            else:
+                made = _query.row_cells(Cell, _CELL_FIELDS, sid, pids, sp.values, row_dict["derivations"],
+                                        cases_arg, only_arg, sp.family is not None, False, _VALUE_NAMES, shared_empty)
             if pibase:
                 for s in pibase:
                     if s not in pb_spaces:
@@ -8325,7 +8458,8 @@ def grid(c: Content, refs: References | None = None, books: Mapping | None = Non
     return cells
 
 
-def facts(c: Content, sid: str, axioms: Iterable[str] = (), *, _secondary: Iterable[str] | None = None) -> list[Cell]:
+def facts(c: Content, sid: str, axioms: Iterable[str] = (), *, _secondary: Iterable[str] | None = None,
+          _ac: Any = None, _idx_cache: dict[int, list[int | None]] | None = None) -> list[Cell]:
     """The facts of a space: every secondary property whose value for it is known (asserted in a
     value file of the space, or derived through the theorems), as cells (``sources`` and ``flags``
     empty), positive values first, then negative and independent ones, each group in content
@@ -8338,10 +8472,28 @@ def facts(c: Content, sid: str, axioms: Iterable[str] = (), *, _secondary: Itera
     member = sp.family is not None
     if NATIVE_GRID:
         # (the derived cases are asked of the row in ZFC, which ``row`` is without axioms)
-        cases = _case_statuses(_space_cases(c, sid, row)) if not axioms else _NO_CASES
-        return _query.row_cells(Cell, _CELL_FIELDS, sid,
-                                _secondary if type(_secondary) is list else list(
-                                    c.secondary_properties if _secondary is None else _secondary),
+        cases = _case_statuses(_space_cases(c, sid, row, _ac)) if not axioms else _NO_CASES
+        sec_pids = _secondary if type(_secondary) is list else list(
+            c.secondary_properties if _secondary is None else _secondary
+        )
+        row_dict = row.__dict__
+        if "derivations" not in row_dict:
+            native = row_dict.get("_native")
+            if native is not None and hasattr(native[1], "row_cells"):
+                given, res, prop_index, _ = native
+                if _idx_cache is not None:
+                    p_indices = _idx_cache.get(id(prop_index))
+                    if p_indices is None:
+                        p_indices = [prop_index.get(p) for p in sec_pids]
+                        _idx_cache[id(prop_index)] = p_indices
+                else:
+                    p_indices = [prop_index.get(p) for p in sec_pids]
+                return res.row_cells(
+                    Cell, _CELL_FIELDS, Derivation, STATUSES, _DERIVATION_FIELDS,
+                    sid, sec_pids, p_indices, given, sp.values, cases, only,
+                    member, True, _VALUE_NAMES, True,
+                )
+        return _query.row_cells(Cell, _CELL_FIELDS, sid, sec_pids,
                                 sp.values, row.derivations, cases, only, member, True, _VALUE_NAMES, True)
     state: dict = {}  # of _row_cases, for this space (row is its row in ZFC where it is asked)
     out = []
@@ -8368,7 +8520,9 @@ def all_facts(c: Content) -> list[Cell]:
     """:func:`facts` of every space, in content order (for looking up the premises of derivations
     that pass through secondary properties, together with :func:`grid`)."""
     secondary = list(c.secondary_properties)
-    return [x for sid in c.spaces for x in facts(c, sid, _secondary=secondary)]
+    ac = _axiom_cache(c) if NATIVE_GRID else None
+    idx_cache: dict[int, list[int | None]] = {}
+    return [x for sid in c.spaces for x in facts(c, sid, _secondary=secondary, _ac=ac, _idx_cache=idx_cache)]
 
 
 def book_notion(c: Content, row: Any, p: Property, value: str) -> str:

@@ -22,9 +22,9 @@ The extension $E$ is Artinian, T₀, connected and ultraconnected.
 It has the cardinality of $X$ and the same
 [invariants under chain attachments](artinian-chain-attachment-invariants.md).
 At each minimal point $b$ of $E$ there is a chain
-\[
+$$
  b=b_0<b_1<\cdots<b_{k+1}
-\]
+$$
 such that the points below or equal to $b_{k+1}$ are exactly these
 points, and every point above $b$ outside the chain lies above its
 last point.

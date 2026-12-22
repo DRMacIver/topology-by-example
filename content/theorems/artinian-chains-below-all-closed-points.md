@@ -30,7 +30,8 @@ and [dimension at most one](../properties/dim-at-most-one.md).
 
 If every point of $X$ is [controlled](commuting-marked-indiscrete-fibres.md),
 the same holds in $E$. Any space with a closed point and Kolmogorov
-quotient homeomorphic to $E$ has a cut point.
+quotient homeomorphic to $E$ has a cut point. A
+[closed triple](closed-triple-embedding.md) in $X$ remains one in $E$.
 
 ## Proof
 
@@ -40,6 +41,8 @@ point except $x$. The closed points are an invariant antichain and
 there are only finitely many. Choose $L\geq 1$ so that no isolated
 point of $X$ has closure of size $L+1$. This is possible because
 [only finitely many points are isolated](infinite-marked-indiscrete-fibres.md).
+The [old space is closed](closed-triple-attachment.md), so any
+closed triple is preserved.
 
 The first point of a new chain is isolated and its closure consists
 of the chain and its mark, of size $L+1$. The old subspace is closed,

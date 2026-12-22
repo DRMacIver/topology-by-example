@@ -36,7 +36,7 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
    - **Complete** classification of 30 central properties over arbitrary topological spaces.
    - 104 exclusion theorems leave **1,467** candidate profiles: **1,456** realised in ZFC and **11** conditionally realised under $\mathsf{CH}$ or a normal binary Souslin tree.
    - Supersedes the earlier 28-property incomplete seventh study and gives both metrizable biconnected profiles without dispersion points in ZFC (`Spaces/CantorTreeBiconnected`).
-2. **Volume 2 — *Compact Hausdorff Spaces*** (`monographs/02-compact-hausdorff/`, `v0.24.0`, slice `compact-hausdorff`, `ambient: [compact, t2]`):
+2. **Volume 2 — *Compact Hausdorff Spaces*** (`monographs/02-compact-hausdorff/`, `v0.25.0`, slice `compact-hausdorff`, `ambient: [compact, t2]`):
    - Classifies 28 cardinal, convergence, hereditary, Banach-space (Corson, Eberlein, Rosenthal, Valdivia), Stone-duality ($F$-space, extremally disconnected), and structural properties.
    - Of **598** candidates, **192** have unconditional witnesses (188 in the study and ten in `CompactExtraProfiles`, with six in both). Of the **270** other witnessed profiles, **217** have opposing exclusions in certified models, including nine additional cases via the [two-column principle](../content/axioms/cohen-two-columns.md) in the Cohen model. Products with the slalom compactum replace three Suslin-tree constructions. MA(ℵ₁) gives separability for radial ccc compacta and excludes three further profiles. This leaves **53** without a certified exclusion. Models of Dow and of Dow and Tall give **32** further exclusions, including eleven via radiality of completely normal compacta (`CompactRadiality`). This leaves **21** conditional witnesses without exclusions. Model certificates concern the hypotheses, with topological implications proved separately.
    - The separable continuum of `CompactOscillation` admits no nontrivial convergent sequence. Three pointed cones using it give unconditional connected profiles containing a copy of $\beta\mathbb{N}$.
@@ -60,7 +60,7 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
    - ***Homeomorphism Groups*** (`homeomorphism-groups`, `v0.24.0`, `ambient: [t0]`): 23 properties of $\mathrm{Homeo}(X)$, **2,962** candidates, **2,080** ZFC witnesses and **882** unresolved candidates, formalising Arens's compact-open group theorems, Ford's strong local homogeneity, strong 2-homogeneity of connected compact metrizable CDH spaces, orbit and stabiliser obstructions, van Mill’s translation subgroup theorem and the structure of homeomorphisms crossing clopen partitions. The [72 minimal questions](homeomorphism-groups-study/obstructions.md) cover every remaining candidate, with examples for all 369 single-condition deletions. All 34 rigid profiles are realised. Both [van Mill’s group](../content/spaces/van-mill-boolean-group/index.md) and its [rigid puncture](../content/spaces/punctured-van-mill-group/index.md) have all 23 study properties settled.
    - ***[Weak Separation and Compact Subsets](../monographs/wip/weak-separation/)*** (`weak-separation`, `v0.2.0`) covers all 249 candidate profiles of 15 properties under diamond. There are 218 ZFC constructions and 10 opposite outcomes under diamond versus PFA with $\mathfrak t=\mathfrak c$ (relative to a supercompact on the latter side). The 21 remaining conditional profiles [reduce to four by finite sums](weak-separation-overnight.md).
    - ***Compact Connected CW-Complexes*** (`compact-connected-cw-complexes`, `v0.8.0`): 19 algebraic, dimensional, and symmetry properties under the ambient compact connected CW-complex hypothesis (**443** candidates, **315** ZFC witnesses, top homology of homogeneous complexes, Hurewicz and Mayer–Vietoris homology obstructions, and 1-dimensional finite connected graph classification).
-   - ***Other Properties*** (`other-properties`, `v0.7.0`): 26-property merge of the six earlier smaller studies (**4,025** ZFC + **314** conditional out of **5,226** candidates).
+   - ***Other Properties*** (`other-properties`, `v0.9.0`): 26-property merge of the six earlier smaller studies (**4,027** ZFC + **312** conditional out of **5,226** candidates).
 
 ### Finite spaces study
 
@@ -126,6 +126,9 @@ witnesses are computed and have no Lean certificates.
 
 ### Later plans
 
+- **Full cubes (paused 2026-12-22).** The largest set of properties on which every true/false assignment has
+  a ZFC example has size between 34 and 42. The [frontier note](full-cubes/frontier.md) says where the
+  search stopped and what is missing.
 - **_Group Theory by Example_ companion (owner, 2026-12-11; not started).** An example-driven,
   Lean-verified companion on finitely presented groups: properties (finite, abelian,
   torsion-free, residually finite, Hopfian, one-relator, hyperbolic, amenable, linear, …), example

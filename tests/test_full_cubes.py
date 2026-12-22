@@ -110,19 +110,25 @@ def _parallel_heavy_cubes(request, real_content) -> dict[str, str] | None:
         for item in request.session.items
         if item.fspath.basename == "test_full_cubes.py"
     }
+    # the last list of faces of each kind is far longer than the others
+    aspherical = [(f"aspherical_{size}", partial(_check_aspherical_faces, real_content, size, name, total))
+                  for size, name, total in ASPHERICAL_FACES]
+    orbit = [(f"orbit_{size}", partial(_check_orbit_faces, real_content, size, name, total))
+             for size, name, total in ORBIT_FACES]
     groups: list[list[tuple[str, object]]] = [
-        [("marked_euler", lambda: _check_marked_euler_count(real_content))],
+        [("marked_euler_split", lambda: _check_marked_euler_split(real_content))],
         [
-            (f"aspherical_{size}", partial(_check_aspherical_faces, real_content, size, name, total))
-            for size, name, total in reversed(ASPHERICAL_FACES)
+            ("marked_euler_matrix", lambda: _check_marked_euler_matrix(real_content)),
+            *aspherical[:-1],
+            *orbit[:-1],
         ],
         [
-            ("doubled_star", lambda: _check_doubled_star_refinements(real_content)),
+            *aspherical[-1:],
             ("search_and_bound", _check_search_and_bound),
         ],
         [
-            *((f"orbit_{size}", partial(_check_orbit_faces, real_content, size, name, total))
-              for size, name, total in reversed(ORBIT_FACES)),
+            ("doubled_star", lambda: _check_doubled_star_refinements(real_content)),
+            *orbit[-1:],
             ("growth_marker", _check_growth_marker),
         ],
     ]
@@ -135,15 +141,15 @@ def _parallel_heavy_cubes(request, real_content) -> dict[str, str] | None:
 
 #: further tests of the real content alone that the workers run: the group each is added to
 EXTRA_CUBES = {
-    "test_descending_and_fortissimo_intervals": 1,
     "test_sequential_retraction_excludes_five_additions": 2,
+    "test_catalogue_cube_replays": 3,
+    "test_group_markers_cover_every_combination": 3,
+    "test_eighteen_direct_group_triples": 3,
+    "test_private_leaves_and_weak_local_compactness": 2,
+    "test_finite_euler_correction_with_torsion_homeomorphisms": 2,
     "test_private_extension_faces": 3,
-    "test_private_leaves_and_weak_local_compactness": 1,
-    "test_eighteen_direct_group_triples": 2,
-    "test_finite_euler_correction_with_torsion_homeomorphisms": 3,
-    "test_catalogue_cube_replays": 1,
-    "test_group_markers_cover_every_combination": 2,
-    "test_chain_stars_are_not_weakly_lindelof": 3,
+    "test_chain_stars_are_not_weakly_lindelof": 2,
+    "test_descending_and_fortissimo_intervals": 3,
 }
 _EXTRA_CUBE_ORIGINALS: dict[str, object] = {}
 
@@ -1275,10 +1281,11 @@ def test_nested_extension_witnesses(real_content):
 
 @pytest.mark.integration
 def test_marked_euler_count(real_content, _parallel_heavy_cubes):
-    _assert_cube_check(_parallel_heavy_cubes, "marked_euler", lambda: _check_marked_euler_count(real_content))
+    _assert_cube_check(_parallel_heavy_cubes, "marked_euler_matrix", lambda: _check_marked_euler_matrix(real_content))
+    _assert_cube_check(_parallel_heavy_cubes, "marked_euler_split", lambda: _check_marked_euler_split(real_content))
 
 
-def _check_marked_euler_count(real_content):
+def _check_marked_euler_matrix(real_content):
     directory = Path(__file__).parents[1] / "notes/full-cubes"
     proof = json.loads((directory / "orbit-euler23.json").read_text())
     sample = {"marker": proof["marker"], "axes": list(proof["changes"]),
@@ -1297,7 +1304,24 @@ def _check_marked_euler_count(real_content):
         # Six suppliers gained known signs. The same inputs now compress
         # to three fewer terms in the marked family.
         assert inputs == 546 and len(terms) == 533 and "0" * 99 in terms
-        sign = json.loads((directory / "orbit-h34.json").read_text())
+        joint = json.loads((directory / "covers/orbit33.json").read_text())
+        parent = json.loads((directory / "orbit-euler32.json").read_text())
+        assert set(joint["axes"]) == set(parent["changes"]) | {FG}
+        terms, inputs = replay_euler_matrix(engine, joint)
+        assert inputs == 37 and 4 * count_cnf(terms, 0) == 2**33
+        joint["suppliers"].remove("product(private-extension(dyadic-circle-chain),indiscrete-pair)")
+        terms, inputs = replay_euler_matrix(engine, joint)
+        assert inputs == 36 and 4 * count_cnf(terms, 0) == 6_710_099_968
+
+
+def _check_marked_euler_split(real_content):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    proof = json.loads((directory / "orbit-euler23.json").read_text())
+    sample = {"marker": proof["marker"], "axes": list(proof["changes"]),
+              "suppliers": list(proof["changes"].values())}
+    full = json.loads((directory / "covers/orbit101.json").read_text())
+    sign = json.loads((directory / "orbit-h34.json").read_text())
+    with _real_engine(real_content) as engine:
         with pytest.raises(ValueError, match="one new"):
             replay_euler_split(engine, sample, sign)
         axis, (neutral, changed), inputs = replay_euler_split(
@@ -1314,14 +1338,6 @@ def _check_marked_euler_count(real_content):
                     "suppliers": [*cube["changes"].values(), sample["marker"], *sample["suppliers"]]}
         whole, _ = replay_euler_matrix(engine, combined)
         assert sum(count_cnf(s, 0) for s in sides) == count_cnf(whole, 0) == 16
-        joint = json.loads((directory / "covers/orbit33.json").read_text())
-        parent = json.loads((directory / "orbit-euler32.json").read_text())
-        assert set(joint["axes"]) == set(parent["changes"]) | {FG}
-        terms, inputs = replay_euler_matrix(engine, joint)
-        assert inputs == 37 and 4 * count_cnf(terms, 0) == 2**33
-        joint["suppliers"].remove("product(private-extension(dyadic-circle-chain),indiscrete-pair)")
-        terms, inputs = replay_euler_matrix(engine, joint)
-        assert inputs == 36 and 4 * count_cnf(terms, 0) == 6_710_099_968
 
 
 @pytest.mark.integration

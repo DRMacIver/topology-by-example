@@ -158,6 +158,7 @@ class _TexPool:
                     os.close(p_in_w)
                     os.close(p_out_r)
                 try:
+                    seen_ok: set[str] = set()
                     while True:
                         hdr = _read_exact(in_r, 5)
                         if len(hdr) < 5:
@@ -172,14 +173,18 @@ class _TexPool:
                                     break
                                 items = pickle.loads(payload)
                                 for latex in items:
-                                    assert parses(latex), latex
+                                    if latex not in seen_ok:
+                                        assert parses(latex), latex
+                                        seen_ok.add(latex)
                                 count = len(items)
                             else:
                                 formulas = Formulas(size)
                                 for _ in range(2500):
                                     latex = formulas.sequence()
                                     if _query.plain_tex(latex):
-                                        assert parses(latex), latex
+                                        if latex not in seen_ok:
+                                            assert parses(latex), latex
+                                            seen_ok.add(latex)
                                         count += 1
                         except BaseException as exc:
                             err = f"{type(exc).__name__}: {exc}".encode("utf-8", errors="replace")
@@ -407,18 +412,26 @@ def test_parser_takes_accepted_real_formulas_and_their_mutations(real_content, _
     from topology_by_example.content import iter_records
     from topology_by_example.site.render import SiteError, extract_math
 
-    formulas: set[str] = set()
-    for rec in iter_records(real_content):
-        body = getattr(rec, "body", "")
-        if not body or "$" not in body:
-            continue
-        try:
-            formulas.update(latex for latex, _ in extract_math(body, "test")[1])
-        except SiteError:
-            continue
-    real = sorted(formulas)
+    if hasattr(_query, "extract_real_formulas"):
+        bodies = [
+            body
+            for rec in iter_records(real_content)
+            if (body := getattr(rec, "body", "")) and "$" in body
+        ]
+        real, plain = _query.extract_real_formulas(bodies)
+    else:
+        formulas: set[str] = set()
+        for rec in iter_records(real_content):
+            body = getattr(rec, "body", "")
+            if not body or "$" not in body:
+                continue
+            try:
+                formulas.update(latex for latex, _ in extract_math(body, "test")[1])
+            except SiteError:
+                continue
+        real = sorted(formulas)
+        plain = [f for f in real if _query.plain_tex(f)]
     assert len(real) > 5000
-    plain = [f for f in real if _query.plain_tex(f)]
     assert len(plain) > 0.9 * len(real)  # the acceptor spares the parser most of the formulas
     rng = random.Random(0)
     to_check = list(rng.sample(plain, 4000))
@@ -432,7 +445,7 @@ def test_parser_takes_accepted_real_formulas_and_their_mutations(real_content, _
             taken += 1
             to_check.append(mutated)
     assert taken > 1000
-    _fork_check_formulas(to_check, pool=_tex_pool)
+    _fork_check_formulas(list(dict.fromkeys(to_check)), pool=_tex_pool)
 
 
 @pytest.mark.parametrize("seed", range(4))

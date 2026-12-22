@@ -54,11 +54,9 @@ theorem preconnected [PreconnectedSpace X] : PreconnectedSpace (ChainAttachment 
   exact ⟨arm i 0, mem_univ _, _, mem_range_self (a i),
     arm_spec.mpr ⟨rfl, Fin.zero_le _⟩, below i (Fin.zero_le _)⟩
 
-/-- A single connecting position and at least one further position supply
-a cut point. -/
-theorem hasCutPoint [PreconnectedSpace X] [Nonempty ι] (hm : m = 0) (hn : m < ⊤) :
-    HasCutPoint (ChainAttachment a m) := by
-  obtain ⟨i⟩ := ‹Nonempty ι›
+/-- An arm joined at its first position has a disconnected puncture there. -/
+theorem puncture_arm (i : ι) (hm : m = 0) (hn : m < ⊤) :
+    ¬IsPreconnected ({arm i m}ᶜ : Set (ChainAttachment a m)) := by
   let U := range (arm i : _ → ChainAttachment a m)
   let V := Uᶜ ∪ {arm i m}
   have hv : IsOpen V := by
@@ -77,13 +75,20 @@ theorem hasCutPoint [PreconnectedSpace X] [Nonempty ι] (hm : m = 0) (hn : m < �
     by_cases hl : l = i
     · subst l; exact Or.inr rfl
     exact Or.inl (by simp [U, Ne.symm hl])
-  have : PreconnectedSpace (ChainAttachment a m) := preconnected
-  refine ⟨arm i m, fun hp ↦ ?_⟩
+  intro hp
   obtain ⟨z, hz, hu, ht⟩ := hp U V (open_arm _) hv
     (fun z _ ↦ or_iff_not_imp_left.mpr fun h ↦ Or.inl h)
     ⟨arm i ⊤, fun he ↦ hn.ne (arm.inj he).2.symm, mem_range_self _⟩
     ⟨old (a i), by simp, Or.inl (by simp [U])⟩
   exact hz (ht.resolve_left (not_not.mpr hu))
+
+/-- A single connecting position and at least one further position supply
+a cut point. -/
+theorem hasCutPoint [PreconnectedSpace X] [Nonempty ι] (hm : m = 0) (hn : m < ⊤) :
+    HasCutPoint (ChainAttachment a m) := by
+  obtain ⟨i⟩ := ‹Nonempty ι›
+  have : PreconnectedSpace (ChainAttachment a m) := preconnected
+  exact ⟨arm i m, puncture_arm i hm hn⟩
 
 /-- A single new predecessor of a closed point makes that point a cut point
 as long as the original space is connected and nontrivial. -/

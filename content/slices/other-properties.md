@@ -833,7 +833,7 @@ Implications among these twenty-six properties restrict every topological space 
 
 ## Examples in ZFC and conditional examples
 
-In ZFC, 4,025 of the 5,226 candidate combinations are realised by the examples listed below,
+In ZFC, 4,027 of the 5,226 candidate combinations are realised by the examples listed below,
 built from individual spaces using [disjoint sums](../operators/sum.md),
 [products](../operators/product.md), [closed-point wedge sums](../operators/wedge.md),
 [uniform-height cones](../operators/uniform-cone.md),
@@ -846,7 +846,7 @@ built from individual spaces using [disjoint sums](../operators/sum.md),
 [countable powers](../operators/countable-power.md) and
 [indiscrete tail blow-ups](../operators/indiscrete-tail-blowup.md).
 
-A further 314 combinations have examples under additional assumptions.
+A further 312 combinations have examples under additional assumptions.
 For instance, the [Fedorchuk compactum](../spaces/fedorchuk-compactum/index.md)
 under [diamond](../axioms/diamond.md) and the
 [Filippov disk](../spaces/filippov-disk/index.md) under

@@ -87,6 +87,9 @@ OP_DISPLAY = {
     "indiscrete-tail-blowup": r"\mathrm{Tail}",
     "indiscrete-loop-blowup": r"\mathrm{Loop}",
     "countable-power": r"(-)^{\omega}",
+    "private-extension": r"P",
+    "cofinite-layer": r"L",
+    "kolmogorov-quotient": r"\mathrm{KQ}",
 }
 
 AXIOM_SHORT = {
@@ -340,6 +343,9 @@ def generate_operator_table(c, m) -> str:
             walk(parse_expr(w["recipe"]))
 
     notes = {
+        "private-extension": "Adjoin two isolated points to each point of $X$",
+        "cofinite-layer": "Adjoin a cofinite copy of $\\mathbb{R}$, with each nonempty open set containing all but finitely many of its points",
+        "kolmogorov-quotient": "Identify points with the same open neighbourhoods",
         "indiscrete-double": "Replace every point by a two-point indiscrete fibre",
         "pathless-graph": "Join points of a dense subset by copies of a pathless continuum",
         "alexandroff-duplicate": "Preserves and reflects compactness and countable compactness",

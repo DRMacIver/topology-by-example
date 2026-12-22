@@ -30,11 +30,11 @@ Deleting one pole at a time gives a cover of $S(X)$ by two
 in [a copy of $X$](two-pole-extension-open-embedding.md). The
 extension is path connected. With rational coefficients the
 Mayer–Vietoris sequence gives the exact sequence
-\[
+$$
 0\longrightarrow H_1(S(X))\longrightarrow H_0(X)
 \longrightarrow \mathbb Q^2\longrightarrow \mathbb Q
 \longrightarrow 0.
-\]
+$$
 Since $H_0(X)$ has dimension $k$, the first Betti number is $k-1$.
 
 The extension is [Artinian](two-pole-extension-artinian.md) and

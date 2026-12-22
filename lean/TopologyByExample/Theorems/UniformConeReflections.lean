@@ -15,9 +15,9 @@ import TopologyByExample.Theorems.TinyBundle018
 /-!
 # Further transfers for uniform-height cones
 
-A uniform-height cone is metacompact, countably paracompact, semiregular or of second category
-exactly when its base is. If the cone is pseudocompact, so is the base, and if the cone is
-normal, then the base is countably paracompact.
+A uniform-height cone is metacompact, countably paracompact or semiregular exactly when its base
+is. The same holds for second category if the base is nonempty. If the cone is pseudocompact,
+so is the base, and if the cone is normal, then the base is countably paracompact.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
