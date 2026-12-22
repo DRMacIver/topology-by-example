@@ -4,7 +4,7 @@
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::{PyBytes, PyTuple};
-use tbe_kernels::cardinals::{BoundOut, Calculus, Closure, EdgeIn, Special, TodoIn, TrailIn};
+use tbe_kernels::cardinals::{BoundOut, Calculus, Closure, EdgeIn, Failure, Special, TodoIn, TrailIn};
 
 type Pairs = Vec<(u16, u16)>;
 type Values = Vec<(Option<BoundOut>, Option<BoundOut>)>;
@@ -68,6 +68,31 @@ impl PyCardinalCalculus {
         py.detach(|| self.inner.close(&edges, &unequal, &todo, &keys))
             .ok()
             .map(|inner| PyCardinalClosure { inner })
+    }
+
+    /// Like ``close``, returning ``(closure, None)`` on success, ``(None, (a, b, proof, rev_strict,
+    /// rev_trail))`` on a strict-cycle inconsistency, or ``(None, None)`` on missing paths.
+    #[allow(clippy::type_complexity)]
+    fn close_or_err(
+        &self,
+        py: Python<'_>,
+        edges: Vec<EdgeIn>,
+        unequal: Vec<(u16, u16, TrailIn)>,
+        todo: Vec<TodoIn>,
+        keys: Vec<u16>,
+    ) -> PyResult<(
+        Option<PyCardinalClosure>,
+        Option<(u16, u16, (Vec<String>, Vec<String>, Vec<String>), bool, (Vec<String>, Vec<String>, Vec<String>))>,
+    )> {
+        match py.detach(|| self.inner.close(&edges, &unequal, &todo, &keys)) {
+            Ok(inner) => Ok((Some(PyCardinalClosure { inner }), None)),
+            Err(Failure::Inconsistent(inc)) => {
+                let [pf, pr, pa] = inc.proof;
+                let [rf, rr, ra] = inc.rev_trail;
+                Ok((None, Some((inc.a, inc.b, (pf, pr, pa), inc.rev_strict, (rf, rr, ra)))))
+            }
+            Err(Failure::Missing) => Ok((None, None)),
+        }
     }
 
     /// Parallel batch version of ``close`` over a list of ``(edges, unequal, todo)`` jobs.

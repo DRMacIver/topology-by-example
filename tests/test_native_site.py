@@ -579,8 +579,8 @@ def test_notation_text_matches_python():
     """The native plain-text form of the catalogue's notation (``_query.NotationText``) against
     ``render._notation_text``, on the catalogue's strings, mutations of them and random pieces;
     where the reference raises (an empty superscript), the native form hands the text back."""
-    import json
     from pathlib import Path
+    from topology_by_example.open_problems import read_catalogue_json
     from topology_by_example.site import render
 
     native = render._NATIVE_NOTATION_TEXT
@@ -606,7 +606,7 @@ def test_notation_text_matches_python():
                 yield from strings(value)
 
     root = Path(__file__).resolve().parents[1]
-    catalogue = json.loads((root / "notes/open-problems-survey/catalogue.json").read_text(encoding="utf-8"))
+    catalogue = read_catalogue_json(root / "notes/open-problems-survey/catalogue.json")
     real = sorted(set(strings(catalogue)))
     rng = random.Random(0)
     samples: list[str] = [
