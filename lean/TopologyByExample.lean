@@ -2736,6 +2736,7 @@ public import TopologyByExample.Theorems.CompactProbePytkeev
 public import TopologyByExample.Theorems.CompactProbeFan
 public import TopologyByExample.Theorems.ScottCovers
 public import TopologyByExample.Theorems.RelativeGroupable
+public import TopologyByExample.Theorems.RemainderSingleFixedPoint
 public import TopologyByExample.Theorems.ScottMinima
 public import TopologyByExample.Theorems.PSpaceCovers
 public import TopologyByExample.Theorems.PCompactTests

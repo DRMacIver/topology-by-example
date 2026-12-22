@@ -163,7 +163,7 @@ That is eleven patterns. The Dow–Tall and Judah–Shelah models of
 the earlier note give at most two more. The library models vary O very little.
 It holds in them only together with $\mathrm{MA}(\aleph_1)$.
 
-The [next note](universe-combinations.md) goes beyond the library. It realises 33 of the 101 explicitly and shows that at least 38 occur.
+The [next note](universe-combinations.md) goes beyond the library. It proves in Lean that 93 of the 101 occur and leaves the other eight open.
 
 ## Fourteen properties without a known translation
 
@@ -187,12 +187,17 @@ from the hypothesis, and the hypothesis is what the forcing library certifies.
 | Al | Every $\alpha_2$ space is $\alpha_1$. | the Laver principles | CH | 11573 |
 | Tr | Every autohomeomorphism of $\beta\mathbb N\setminus\mathbb N$ comes from a bijection between cofinite subsets of $\mathbb N$. | OCA | CH | pages |
 
-A and B are the only two whose positive side currently uses a supercompact
-cardinal. J comes from the [arithmetic](../../content/theorems/not-two-pow-aleph-one-eq-c-compact-t2-separable-completely-normal-implies-countably-tight.md)
+The positive sides of A, B and Tr currently use a supercompact cardinal. OCA is
+consistent relative to ZFC alone (Todorčević), but the library obtains the full axiom only
+from PFA. Its ZFC model, Model 8, satisfies OCA for sets of size at most $\aleph_1$, which is
+not enough for the theorems used here. J comes from the [arithmetic](../../content/theorems/not-two-pow-aleph-one-eq-c-compact-t2-separable-completely-normal-implies-countably-tight.md)
 and [OCA](../../content/theorems/oca-compact-t2-separable-completely-normal-countably-tight.md)
 theorems and the [Nyikos–Soukup–Veličković compactum](../../content/spaces/nsv-gamma-n-compact/index.md).
-For Tr, [P-point homogeneity](../../content/theorems/ch-p-point-homogeneity.md) under CH gives more
-autohomeomorphisms than there are bijections of the required kind.
+For Tr, CH gives an
+[autohomeomorphism with exactly one fixed point](../../lean/TopologyByExample/Theorems/RemainderSingleFixedPoint.lean),
+obtained by gluing a P-point to its image under a fixed-point-free involution. One
+[induced by a bijection between cofinite sets](../../lean/TopologyByExample/OpenProblems/Resolved/RemainderNontrivialUnderCH.lean)
+fixes a neighbourhood of each of its fixed points.
 
 Further implications link these to the first group.
 
@@ -227,17 +232,17 @@ imply, not Lean proofs of a sentence inside the model. A blank is unknown here.
 
 | Model | BN | X | D | C | Hu | Me | R | M | E | Z | Co | O | Pa | L | N | K | T | A | B | J | V | I | Hp | F | Mp | Al | Tr |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| 1 | ✓ | ✓ | ✓ | – | – | – | – | – | ✓ | – | – | – | ✓ | – | – | – | ✓ | – | – | ✓ | – | ✓ | ✓ | ✓ | – | – | –\* |
+| 1 | ✓ | ✓ | ✓ | – | – | – | – | – | ✓ | – | – | – | ✓ | – | – | – | ✓ | – | – | ✓ | – | ✓ | ✓ | ✓ | – | – | – |
 | 2 | – | – | ✓ | – | – | ✓ | ✓ | – | ✓\* | – | –\* | – | –\* | – |  | – | – |  |  |  | ✓ | – |  |  | –\* |  |  |
 | 3 | – | – | ✓ | – | – | ✓ | ✓ | – | ✓\* | – | –\* | – | –\* | – |  | – | – |  |  |  |  | – |  |  |  |  |  |
 | 4 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | – | –\* |  |  |
-| 5a | ✓ | ✓ | ✓ | – | – | – | – | – | ✓ | – | – | – | ✓ | – | – | – | ✓ | – | – | ✓ | – | ✓ |  |  | – | – | –\* |
+| 5a | ✓ | ✓ | ✓ | – | – | – | – | – | ✓ | – | – | – | ✓ | – | – | – | ✓ | – | – | ✓ | – | ✓ |  |  | – | – | – |
 | 5b | – | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | – | –\* | – | –\* | – |  | – | ✓ |  |  | ✓ |  | – |  |  | –\* |  |  |
 | 6 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  |  | – |  |  |  | – | –\* |  |  |
 | 6b | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | –\* | – | – | – |  |  | ✓ |  |  | – |  |  | – | – | –\* |  |  |
 | 7a | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | –\* | – | – | – |  |  | ✓ |  |  |  |  |  | – | – | –\* |  |  |
 | 7b | – | ✓ | – | – | ✓ | ✓ | ✓\* | ✓ | ✓ | –\* | –\* | – | –\* | – |  |  | ✓ |  |  | ✓ |  |  |  |  | –\* |  |  |
-| 8 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  |  | ✓ |  |  |  | – | –\* |  | ✓ |
+| 8 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  |  | – | –\* |  |  |
 | 9 | – | – | ✓ | – | – | – | – | ✓ | ✓\* | – | –\* | – | ✓\* | – |  | – | – |  |  |  |  | – |  |  | –\* |  |  |
 | 9a | – | ✓ | ✓ | – | – | – | – | ✓ | ✓ | – | –\* | – | ✓\* | – |  | – | ✓ |  |  | ✓ |  | – |  |  | –\* |  |  |
 | 9b | – | – | ✓ | – | – | ✓ | – | ✓ | ✓\* | – | –\* | – | –\* | – |  | – | – |  |  |  |  | – |  |  |  |  |  |

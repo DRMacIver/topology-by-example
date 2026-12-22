@@ -30,7 +30,7 @@ def test_every_forcing_axiom_is_bridged():
         elif aid == "borel-conjecture":
             assert b.kind == "consistent"
             assert b.declaration == "TopologyByExample.Forcing.borelConjectureConsistent"
-        elif aid == "pfa":
+        elif aid in {"oca", "pfa"}:
             assert b.kind == "relative-supercompact"
         else:
             assert b.kind == "independent"
@@ -133,10 +133,11 @@ def test_query_joint_consistency_van_douwen_and_oca():
     assert "model2-cohen-aleph2" in model_ids
     assert "model3-cohen-aleph-omega" in model_ids
 
-    # OCA + MA(ℵ₁) + ¬NSV: witnessed by Model 8 (pure ZFC) and Model 12 (PFA from supercompact)
+    # Full OCA is certified only by Model 12 (PFA from a supercompact). Model 8 has it for
+    # sets of size at most ℵ₁.
     res_oca = query_joint_consistency(["oca", "martins-axiom-aleph-one", "~nsv-tower"])
-    assert res_oca.certified_zfc
-    assert any(m.id == "model8-oca-ma-aleph1" for m in res_oca.pure_zfc_models)
+    assert not res_oca.certified_zfc
+    assert res_oca.certified_with_lc
     assert any(m.id == "model12-pfa" for m in res_oca.witnessing_models)
 
     # Contradictory: CH ∧ MA(ℵ₁)
