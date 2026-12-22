@@ -3470,11 +3470,28 @@ class Site:
         sp = self.full.spaces.get(cell.space)
         if t.kind != "transfer" or t.forward_lean is None or t.rule != "iff-all" or sp is None or sp.operator != t.operator:
             return t.conditions
-        roles = {"result": cell.space, **{f"arg{i}": a for i, a in enumerate(sp.args, start=1)}}
-        step = {(s, q, not v) for s, q, v in d.premises} | {(cell.space, cell.property, cell.value == "true")}
-        for cl in t.clauses:
-            if all(r in roles for r, _, _ in cl) and {(roles[r], q, v) for r, q, v in cl} == step:
-                return t.clause_conditions(cl)
+        # Only t.clauses[0] (the forward clause) ever drops conditions in clause_conditions().
+        cl0 = t.clauses[0]
+        if len(d.premises) + 1 > len(cl0):
+            return t.conditions
+        args = sp.args
+        n_args = len(args)
+        sid = cell.space
+        cl0_set = set()
+        for r, q, v in cl0:
+            if r == "result":
+                cl0_set.add((sid, q, v))
+            elif r.startswith("arg"):
+                idx = int(r[3:]) - 1
+                if idx < 0 or idx >= n_args:
+                    return t.conditions
+                cl0_set.add((args[idx], q, v))
+            else:
+                return t.conditions
+        step = {(s, q, not v) for s, q, v in d.premises}
+        step.add((sid, cell.property, cell.value == "true"))
+        if cl0_set == step:
+            return ()
         return t.conditions
 
     def reason(self, cell: Cell) -> Markup | None:
@@ -3709,6 +3726,150 @@ class Site:
                     else:
                         append(compute(cell))
         return out
+
+    def _check_reasons_batch(self, entries, unique, cell_map, cap_cache, cap_html) -> int:
+        """Verify every ``(sid, pid, ridx)`` in ``entries`` against ``self._reason_of(cell)``
+        in a single pass without building a 600k intermediate list."""
+        own = self._memo_table("own_conditions")
+        self._own_conditions = own
+        reasons_1 = self._memo_table("reasons_1")
+        self._reasons_1 = reasons_1
+        no_cond = self._memo_table("no_conditions")
+        self._no_conditions = no_cond
+        reasons = self._reasons
+        theorems = self.full.theorems
+        compute = self._reason
+        own_get = own.get
+        r1_get = reasons_1.get
+        nc_get = no_cond.get
+        r_get = reasons.get
+        cap_by_id: dict[int, tuple[object, tuple[str, str]]] = {}
+        ok_pairs: set[tuple[int, int]] = set()
+        # Fast-path memo for the ~95% 1-premise own-space case: maps (tid, q, val) -> verified ridx.
+        ok_r1: dict[tuple[str, str, bool], int] = {}
+        ok_r1_get = ok_r1.get
+
+        def _verify(r, ridx: int, sid: str, pid: str) -> None:
+            rid = id(r)
+            pair = (rid, ridx)
+            if pair in ok_pairs:
+                hit = cap_by_id.get(rid)
+                if hit is not None and hit[0] is r:
+                    return
+            hit = cap_by_id.get(rid)
+            if hit is not None and hit[0] is r:
+                want = hit[1]
+            else:
+                s = str(r)
+                want = cap_cache.get(s)
+                if want is None:
+                    want = cap_cache[s] = (s, str(cap_html(r)))
+                cap_by_id[rid] = (r, want)
+            assert unique[ridx] == want, (sid, pid)
+            ok_pairs.add(pair)
+
+        for sid, pid, ridx in entries:
+            cell = cell_map[(sid, pid)]
+            d = cell.derivation
+            premises = d.premises
+            n_prem = len(premises)
+            tid = d.theorem
+            if n_prem == 1:
+                p0 = premises[0]
+                if p0[0] == sid:
+                    ok = own_get(tid)
+                    if ok is None:
+                        t = theorems[tid]
+                        ok = own[tid] = (t.kind != "transfer"
+                                         and all(role in (None, "result") for role, _ in t.conditions))
+                    if ok:
+                        k1 = (tid, p0[1], p0[2])
+                        if ok_r1_get(k1) == ridx:
+                            continue
+                        hit = r1_get(k1)
+                        if hit is None:
+                            hit = reasons_1[k1] = compute(cell)
+                        _verify(hit, ridx, sid, pid)
+                        ok_r1[k1] = ridx
+                    else:
+                        _verify(compute(cell), ridx, sid, pid)
+                    continue
+                has_nc = nc_get(tid)
+                if has_nc is None:
+                    has_nc = no_cond[tid] = not theorems[tid].conditions
+                if has_nc:
+                    key = (tid, None, (p0,))
+                    hit = r_get(key)
+                    if hit is None:
+                        hit = reasons[key] = compute(cell)
+                    _verify(hit, ridx, sid, pid)
+                else:
+                    t = theorems[tid]
+                    if t.forward_lean is None or t.rule != "iff-all":
+                        sp_args = self.full.spaces[sid].args
+                        ckey = (tid, "c", (p0,), tuple(
+                            (None if r in (None, "result") else sp_args[int(r[3:]) - 1], cid)
+                            for r, cid in t.conditions
+                        ))
+                        hit = r_get(ckey)
+                        if hit is None:
+                            hit = reasons[ckey] = compute(cell)
+                        _verify(hit, ridx, sid, pid)
+                    else:
+                        _verify(compute(cell), ridx, sid, pid)
+                continue
+            if n_prem == 0:
+                all_own = True
+            else:
+                all_own = True
+                for x in premises:
+                    if x[0] != sid:
+                        all_own = False
+                        break
+            if all_own:
+                ok = own_get(tid)
+                if ok is None:
+                    t = theorems[tid]
+                    ok = own[tid] = (t.kind != "transfer"
+                                     and all(role in (None, "result") for role, _ in t.conditions))
+                if ok:
+                    key = (tid, ()) if n_prem == 0 else (tid, tuple((q, v) for _, q, v in premises))
+                    hit = r_get(key)
+                    if hit is None:
+                        hit = reasons[key] = compute(cell)
+                    _verify(hit, ridx, sid, pid)
+                else:
+                    _verify(compute(cell), ridx, sid, pid)
+            else:
+                has_nc = nc_get(tid)
+                if has_nc is None:
+                    has_nc = no_cond[tid] = not theorems[tid].conditions
+                if has_nc:
+                    key = (tid, None, tuple((None if s == sid else s, q, v) for s, q, v in premises))
+                    hit = r_get(key)
+                    if hit is None:
+                        hit = reasons[key] = compute(cell)
+                    _verify(hit, ridx, sid, pid)
+                else:
+                    t = theorems[tid]
+                    if t.forward_lean is None or t.rule != "iff-all":
+                        sp_args = self.full.spaces[sid].args
+                        ckey = (
+                            tid,
+                            "c",
+                            tuple((None if s == sid else s, q, v) for s, q, v in premises),
+                            tuple(
+                                (None if r in (None, "result") else sp_args[int(r[3:]) - 1], cid)
+                                for r, cid in t.conditions
+                            ),
+                        )
+                        hit = r_get(ckey)
+                        if hit is None:
+                            hit = reasons[ckey] = compute(cell)
+                        _verify(hit, ridx, sid, pid)
+                    else:
+                        _verify(compute(cell), ridx, sid, pid)
+        return len(entries)
 
     def _reason(self, cell: Cell) -> Markup:
         d = cell.derivation
