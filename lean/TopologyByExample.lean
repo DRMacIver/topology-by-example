@@ -4617,6 +4617,7 @@ public import TopologyByExample.Theorems.TargetSpaceClosures
 public import TopologyByExample.Theorems.TargetSumsCylinder
 public import TopologyByExample.Theorems.TelgarskyMenger
 public import TopologyByExample.Theorems.ThinProduct
+public import TopologyByExample.Theorems.ThinProductHomogeneity
 public import TopologyByExample.Theorems.ThinProductSigma
 public import TopologyByExample.Theorems.TightCdhOrbits
 public import TopologyByExample.Theorems.TightP
