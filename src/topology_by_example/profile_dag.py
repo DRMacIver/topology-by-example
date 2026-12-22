@@ -110,7 +110,7 @@ def has_pyganak() -> bool:
     return _pyganak is not None
 
 
-#: Counts over more variables than this are divided into cubes (:func:`split_model_count`).
+#: Counts of a theory over more variables than this are divided into cubes (:func:`split_model_count`).
 SPLIT_COUNT_ABOVE = 200
 #: Divide a cube until propagation leaves at most this many of the counted variables open.
 #: On the 312-property theory this gives some 50 cubes, most taking a few seconds.
@@ -211,14 +211,18 @@ def exact_model_count(
     sampling_set: Sequence[int] | None = None,
     *,
     prefer_pyganak: bool = True,
+    split: bool = False,
 ) -> tuple[int, str]:
     """Count exact models (or projected models) of a CNF.
+
+    ``split`` allows counts over many variables to be divided into cubes. This suits theories,
+    whose central properties settle many others. Loosely constrained sets give too many cubes.
 
     Returns ``(count, backend_name)`` where ``backend_name`` is ``'pyganak'``
     or ``'modelcount'``.
     """
     if prefer_pyganak and _pyganak is not None:
-        if (nvars if sampling_set is None else len(sampling_set)) > SPLIT_COUNT_ABOVE:
+        if split and (nvars if sampling_set is None else len(sampling_set)) > SPLIT_COUNT_ABOVE:
             return split_model_count(nvars, clauses, sampling_set), "pyganak"
         return _ganak_count(nvars, clauses, sampling_set), "pyganak"
     n, _stats = _fallback_count_models(clauses, nvars, sampling_set)
@@ -386,7 +390,7 @@ class TheoryCNF:
                 n, _, _, _ = cnt.count(extra, proj, self.nvars)
                 return int(n), "modelcount"
         clauses = list(self.zfc_clauses) + self.ambient_units(ambient) + list(extra_clauses)
-        return exact_model_count(self.nvars, clauses, proj)
+        return exact_model_count(self.nvars, clauses, proj, split=True)
 
     def count_all_conditional_union(
         self,
@@ -421,12 +425,12 @@ class TheoryCNF:
             clauses = list(base_clauses)
             for c_list in active_ctxs:
                 clauses.extend(c_list)
-            return exact_model_count(self.nvars, clauses, None)
+            return exact_model_count(self.nvars, clauses, None, split=True)
 
         proj = [self.var[p] for p in target_props]
         proj_set = set(proj)
         if not active_ctxs:
-            return exact_model_count(self.nvars, base_clauses, proj)
+            return exact_model_count(self.nvars, base_clauses, proj, split=True)
 
         # Fast exact path for enumerable slices (all studies <= 6000 rows): enumerate
         # ZFC models and check each conditional context separately in Glucose4.
@@ -501,7 +505,7 @@ class TheoryCNF:
                 aux_ctxs.append(cur_aux)
 
         if not aux_ctxs:
-            return exact_model_count(self.nvars, base_clauses + shared_cond, proj)
+            return exact_model_count(self.nvars, base_clauses + shared_cond, proj, split=True)
 
         # Copy 0 reuses original variable ids 1..self.nvars; copies 1..k-1 allocate
         # fresh ids ONLY for auxiliary variables not in proj_set (duplicating only
@@ -528,7 +532,7 @@ class TheoryCNF:
 
         # The copies share few variables, which suits the native counter's component cache.
         # On the 68 main properties it is ten times faster than pyganak.
-        return exact_model_count(next_var - 1, all_clauses, proj,
+        return exact_model_count(next_var - 1, all_clauses, proj, split=True,
                                  prefer_pyganak=len(proj) > NATIVE_COPIES_UP_TO)
 
     def enumerate_models(
