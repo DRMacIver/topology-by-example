@@ -77,7 +77,7 @@ def cmd_check(args: argparse.Namespace) -> int:
         return 1
     if admit:
         print("To admit at next snapshot: " + ", ".join(admit))
-    if pending := sorted(set(c.properties).difference(tracked, admit)):
+    if pending := sorted(set(c.counted_properties).difference(tracked, admit)):
         print("Awaiting scoring review: " + ", ".join(pending))
     snap_ids = [s.id for s in snaps]
     if len(snap_ids) != len(set(snap_ids)):
