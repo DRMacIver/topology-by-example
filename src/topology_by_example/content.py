@@ -3579,6 +3579,7 @@ CONDITION_TRANSFERS: dict[tuple[str, str], str] = {
     (NONEMPTY, "alexandroff-duplicate"): "all",
     (NONEMPTY, "private-extension"): "all",
     (NONEMPTY, "finite-leaf-extension"): "all",
+    (NONEMPTY, "cocountable-extension"): "all",
     (NONEMPTY, "cofinite-refinement"): "all",
     (NONEMPTY, "kolmogorov-quotient"): "all",
 }

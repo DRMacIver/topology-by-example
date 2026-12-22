@@ -2726,8 +2726,20 @@
       "recipe": "sum(product(private-extension(sum(sum(cofinite-naturals, appert-space), branch-fan)), cantor-cube-face-limits), product(duplicate-countable-ladder-tree, cantor-cube-face-limits))"
     },
     {
+      "pattern": "000000100001001100101000011",
+      "recipe": "sum(product(cantor-cube-face-sequences, sum(mad-cofinite-remainder, either-or)), cocountable-extension(ladder-tree, wide-set-layers))"
+    },
+    {
       "pattern": "000000100001001100101100000",
       "recipe": "sum(sum(product(real-direct-sum, two-arcs-sharing-a-ray), product(real-direct-sum, either-or)), sum(product(binary-prefix, countable-ladder-tree-times-nodes), product(absolute-pairs, duplicate-hofmann-lawson-space)))"
+    },
+    {
+      "pattern": "000000100001001100101100010",
+      "recipe": "sum(product(finite-leaf-extension(open-extension(he-dcpo)), cantor-cube-face-limits), cocountable-extension(bernstein-ladder-tree, wide-set-layers))"
+    },
+    {
+      "pattern": "000000100001001100101100011",
+      "recipe": "sum(product(cantor-cube-face-sequences, sum(mad-cofinite-remainder, either-or)), cocountable-extension(bernstein-ladder-tree, wide-set-layers))"
     },
     {
       "pattern": "000000100001001100101110000",
@@ -2738,12 +2750,20 @@
       "recipe": "sum(product(private-extension(sum(ultrafilter-levels, sum(compact-complement, cofinal-flips))), cantor-cube-face-limits), product(duplicate-countable-ladder-tree, cantor-cube-face-limits))"
     },
     {
+      "pattern": "000000100001001100101110011",
+      "recipe": "sum(sum(product(fibred-limit-copies, cantor-cube-face-limits), product(private-extension(sum(appert-space, cofinite-reals)), cantor-cube-face-limits)), cocountable-extension(ordinal-threshold, wide-set-layers))"
+    },
+    {
       "pattern": "000000100001001100101110100",
       "recipe": "sum(absolute-pairs, product(sum(binary-prefix, rooted-fork), countable-ladder-tree-times-nodes))"
     },
     {
       "pattern": "000000100001001100101110110",
       "recipe": "sum(product(finite-leaf-extension(open-extension(he-dcpo)), cantor-cube-face-limits), product(duplicate-countable-ladder-tree, cantor-cube-face-limits))"
+    },
+    {
+      "pattern": "000000100001001100101110111",
+      "recipe": "sum(product(cantor-cube-face-sequences, sum(mad-cofinite-remainder, either-or)), cocountable-extension(ordinal-threshold, wide-set-layers))"
     },
     {
       "pattern": "000000100001001101000000000",
@@ -4638,6 +4658,10 @@
       "recipe": "sum(product(sum(branch-fan, duplicate-hofmann-lawson-space), cocountable-reals), product(menger-filter-set-with-isolated-points, cocountable-reals))"
     },
     {
+      "pattern": "000010000001001100100000011",
+      "recipe": "sum(product(sum(branch-fan, branch-tip), cocountable-reals), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
+    },
+    {
       "pattern": "000010000001001100100100000",
       "recipe": "sum(sum(product(closed-ray-bounded-rationals, cocountable-reals), real-direct-sum), menger-filter-set-with-dense-countable-set)"
     },
@@ -4646,8 +4670,20 @@
       "recipe": "sum(product(sum(sum(torus, closed-ray-omega-one), compact-leaves), cocountable-reals), product(menger-filter-set-with-isolated-points, cocountable-reals))"
     },
     {
+      "pattern": "000010000001001100100100011",
+      "recipe": "sum(product(closed-ray-bounded-rationals, cocountable-reals), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
+    },
+    {
       "pattern": "000010000001001100100110000",
       "recipe": "sum(product(sum(binary-prefix, closed-extension(closed-extension(ultrafilter-levels))), cocountable-reals), menger-filter)"
+    },
+    {
+      "pattern": "000010000001001100100110010",
+      "recipe": "sum(product(sum(branch-tip, compact-leaves), cocountable-reals), cocountable-extension(sum(ultrafilter-levels, sum(compact-complement, menger-filter)), wide-set-layers))"
+    },
+    {
+      "pattern": "000010000001001100100110011",
+      "recipe": "sum(product(cocountable-reals, either-or), cocountable-extension(sum(ultrafilter-levels, sum(compact-complement, menger-filter)), wide-set-layers))"
     },
     {
       "pattern": "000010000001001100101000000",
@@ -6278,6 +6314,10 @@
       "recipe": "sum(alexandroff-duplicate(paired-moore), sum(sum(duplicate-hofmann-lawson-space, sum(product(double-origin-plane, either-or), sum(cofinal-flips, sum(branch-fan, compact-leaves)))), menger-filter-set-with-isolated-points))"
     },
     {
+      "pattern": "000010100001000100000000011",
+      "recipe": "cocountable-extension(sum(torus, product(gap-grid, paired-moore)), finite-discrete)"
+    },
+    {
       "pattern": "000010100001000100100000000",
       "recipe": "sum(sum(sum(dense-segment-fan, either-or), sum(appert-space, sum(branch-fan, binary-prefix))), menger-filter-set-with-isolated-points)"
     },
@@ -6308,6 +6348,10 @@
     {
       "pattern": "000010100001000100100110010",
       "recipe": "sum(rigid-line-rows, private-extension(sum(ultrafilter-levels, sum(plane-plus-free-ultrafilter-topology, menger-filter))))"
+    },
+    {
+      "pattern": "000010100001000100100110011",
+      "recipe": "sum(either-or, cocountable-extension(sum(ultrafilter-levels, sum(compact-complement, menger-filter)), finite-discrete))"
     },
     {
       "pattern": "000010100001000100101000000",
@@ -6364,6 +6408,10 @@
     {
       "pattern": "000010100001000101000000010",
       "recipe": "sum(alexandroff-duplicate(paired-moore), sum(sum(mad-cofinite-remainder, ultrafilter-faces), duplicate-ladder-tree))"
+    },
+    {
+      "pattern": "000010100001000101000000011",
+      "recipe": "cocountable-extension(product(gap-grid, paired-moore), finite-discrete)"
     },
     {
       "pattern": "000010100001000101111000000",
@@ -6578,6 +6626,10 @@
       "recipe": "product(product(sum(appert-space, product(menger-filter-set-with-isolated-points, baire-space)), baire-space), private-extension(closed-ray-omega-one))"
     },
     {
+      "pattern": "000010100001001000000100011",
+      "recipe": "sum(cocountable-extension(lower-mad, wide-set-layers), cocountable-extension(product(menger-filter-set-with-isolated-points, baire-space), wide-set-layers))"
+    },
+    {
       "pattern": "000010100001001000001000000",
       "recipe": "sum(product(binary-prefix, baire-space), product(product(sum(two-sequences-ultrafilter-point, sum(branch-fan, sum(appert-space, compact-leaves))), rational-rows), baire-space))"
     },
@@ -6606,28 +6658,96 @@
       "recipe": "sum(product(binary-prefix, rational-rows), sum(product(either-or, rational-rows), product(weak-hilbert-space, paired-moore)))"
     },
     {
+      "pattern": "000010100001001100000000010",
+      "recipe": "sum(product(duplicate-countable-ladder-tree, wide-set-layers), cocountable-extension(product(gap-grid, paired-moore), wide-set-layers))"
+    },
+    {
+      "pattern": "000010100001001100000000011",
+      "recipe": "cocountable-extension(product(gap-grid, paired-moore), wide-set-layers)"
+    },
+    {
       "pattern": "000010100001001100100000000",
       "recipe": "sum(sum(product(binary-prefix, rational-rows), sum(product(sum(branch-fan, torus), rationals), product(fortissimo-sierpinski, rational-rows))), menger-filter-set-with-dense-countable-set)"
+    },
+    {
+      "pattern": "000010100001001100100000010",
+      "recipe": "sum(product(alexandroff-duplicate(rigid-tree-layer), wide-set-layers), sum(cocountable-extension(sum(gap-grid, branch-fan), wide-set-layers), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers)))"
+    },
+    {
+      "pattern": "000010100001001100100000011",
+      "recipe": "sum(cocountable-extension(sum(gap-grid, branch-fan), wide-set-layers), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
     },
     {
       "pattern": "000010100001001100100100000",
       "recipe": "sum(weak-hilbert-space, product(binary-prefix, menger-filter-set-with-dense-countable-set))"
     },
     {
+      "pattern": "000010100001001100100100010",
+      "recipe": "sum(product(alexandroff-duplicate(rigid-tree-layer), wide-set-layers), sum(cocountable-extension(lower-mad, wide-set-layers), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers)))"
+    },
+    {
+      "pattern": "000010100001001100100100011",
+      "recipe": "sum(cocountable-extension(lower-mad, wide-set-layers), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
+    },
+    {
+      "pattern": "000010100001001100100110000",
+      "recipe": "sum(product(real-direct-sum, either-or), cocountable-extension(sum(ultrafilter-levels, sum(compact-complement, menger-filter)), wide-set-layers))"
+    },
+    {
+      "pattern": "000010100001001100100110010",
+      "recipe": "sum(product(private-extension(few-maps-limits), cantor-cube-face-limits), cocountable-extension(sum(ultrafilter-levels, sum(compact-complement, menger-filter)), wide-set-layers))"
+    },
+    {
+      "pattern": "000010100001001100100110011",
+      "recipe": "sum(cocountable-extension(lower-mad, wide-set-layers), cocountable-extension(sum(ultrafilter-levels, sum(compact-complement, menger-filter)), wide-set-layers))"
+    },
+    {
       "pattern": "000010100001001100101000000",
       "recipe": "sum(sum(weak-hilbert-space, product(binary-prefix, rational-rows)), ladder-tree)"
+    },
+    {
+      "pattern": "000010100001001100101000010",
+      "recipe": "sum(product(alexandroff-duplicate(rigid-tree-layer), wide-set-layers), sum(cocountable-extension(lower-mad, wide-set-layers), cocountable-extension(ladder-tree, wide-set-layers)))"
+    },
+    {
+      "pattern": "000010100001001100101000011",
+      "recipe": "sum(cocountable-extension(lower-mad, wide-set-layers), cocountable-extension(ladder-tree, wide-set-layers))"
     },
     {
       "pattern": "000010100001001100101100000",
       "recipe": "sum(real-direct-sum, sum(product(binary-prefix, countable-ladder-tree-times-nodes), product(cofinal-flips, rationals)))"
     },
     {
+      "pattern": "000010100001001100101100010",
+      "recipe": "sum(product(alexandroff-duplicate(rigid-tree-layer), wide-set-layers), sum(cocountable-extension(lower-mad, wide-set-layers), cocountable-extension(bernstein-ladder-tree, wide-set-layers)))"
+    },
+    {
+      "pattern": "000010100001001100101100011",
+      "recipe": "sum(cocountable-extension(lower-mad, wide-set-layers), cocountable-extension(bernstein-ladder-tree, wide-set-layers))"
+    },
+    {
       "pattern": "000010100001001100101110000",
       "recipe": "sum(product(private-extension(ultrafilter-levels), real-direct-sum), sum(product(weak-hilbert-space, binary-prefix), countable-ladder-tree-times-nodes))"
     },
     {
+      "pattern": "000010100001001100101110010",
+      "recipe": "sum(cocountable-extension(sum(fibred-limit-copies, sum(gap-grid, cofinal-flips)), wide-set-layers), product(duplicate-countable-ladder-tree, wide-set-layers))"
+    },
+    {
+      "pattern": "000010100001001100101110011",
+      "recipe": "sum(cocountable-extension(sum(fibred-limit-copies, sum(gap-grid, cofinal-flips)), wide-set-layers), cocountable-extension(ordinal-threshold, wide-set-layers))"
+    },
+    {
       "pattern": "000010100001001100101110100",
       "recipe": "sum(real-direct-sum, product(binary-prefix, countable-ladder-tree-times-nodes))"
+    },
+    {
+      "pattern": "000010100001001100101110110",
+      "recipe": "sum(product(alexandroff-duplicate(rigid-tree-layer), wide-set-layers), cocountable-extension(sum(gap-grid, ordinal-threshold), wide-set-layers))"
+    },
+    {
+      "pattern": "000010100001001100101110111",
+      "recipe": "cocountable-extension(sum(gap-grid, ordinal-threshold), wide-set-layers)"
     },
     {
       "pattern": "000010100001001101000000000",
@@ -6650,16 +6770,72 @@
       "recipe": "sum(product(binary-prefix, rational-rows), sum(product(sum(branch-fan, torus), rationals), product(fortissimo-sierpinski, rational-rows)))"
     },
     {
+      "pattern": "000010100001001110101000010",
+      "recipe": "sum(product(alexandroff-duplicate(rigid-tree-layer), wide-set-layers), cocountable-extension(sum(gap-grid, branch-fan), wide-set-layers))"
+    },
+    {
+      "pattern": "000010100001001110101000011",
+      "recipe": "cocountable-extension(sum(gap-grid, branch-fan), wide-set-layers)"
+    },
+    {
       "pattern": "000010100001001110101100000",
       "recipe": "sum(product(cofinal-flips, real-direct-sum), sum(product(weak-hilbert-space, binary-prefix), rationals))"
+    },
+    {
+      "pattern": "000010100001001110101100010",
+      "recipe": "sum(product(alexandroff-duplicate(rigid-tree-layer), wide-set-layers), sum(cocountable-extension(lower-mad, wide-set-layers), cocountable-extension(rationals, wide-set-layers)))"
+    },
+    {
+      "pattern": "000010100001001110101100011",
+      "recipe": "sum(cocountable-extension(lower-mad, wide-set-layers), cocountable-extension(rationals, wide-set-layers))"
+    },
+    {
+      "pattern": "000010100001001110101110000",
+      "recipe": "sum(sum(product(weak-hilbert-space, binary-prefix), product(private-extension(ultrafilter-levels), real-direct-sum)), cocountable-extension(ladder-tree-copies, wide-set-layers))"
+    },
+    {
+      "pattern": "000010100001001110101110010",
+      "recipe": "sum(product(alexandroff-duplicate(rigid-tree-layer), wide-set-layers), sum(cocountable-extension(sum(fibred-limit-copies, sum(gap-grid, cofinal-flips)), wide-set-layers), cocountable-extension(ladder-tree-copies, wide-set-layers)))"
+    },
+    {
+      "pattern": "000010100001001110101110011",
+      "recipe": "sum(cocountable-extension(sum(fibred-limit-copies, sum(gap-grid, cofinal-flips)), wide-set-layers), cocountable-extension(ladder-tree-copies, wide-set-layers))"
+    },
+    {
+      "pattern": "000010100001001110101110100",
+      "recipe": "sum(product(weak-hilbert-space, binary-prefix), cocountable-extension(ladder-tree-copies, wide-set-layers))"
+    },
+    {
+      "pattern": "000010100001001110101110110",
+      "recipe": "sum(product(alexandroff-duplicate(rigid-tree-layer), wide-set-layers), cocountable-extension(sum(gap-grid, ladder-tree-copies), wide-set-layers))"
+    },
+    {
+      "pattern": "000010100001001110101110111",
+      "recipe": "cocountable-extension(sum(gap-grid, ladder-tree-copies), wide-set-layers)"
     },
     {
       "pattern": "000010100001001110101111000",
       "recipe": "sum(product(weak-hilbert-space, binary-prefix), product(private-extension(ultrafilter-levels), real-direct-sum))"
     },
     {
+      "pattern": "000010100001001110101111010",
+      "recipe": "sum(product(alexandroff-duplicate(rigid-tree-layer), wide-set-layers), cocountable-extension(sum(fibred-limit-copies, sum(gap-grid, cofinal-flips)), wide-set-layers))"
+    },
+    {
+      "pattern": "000010100001001110101111011",
+      "recipe": "cocountable-extension(sum(fibred-limit-copies, sum(gap-grid, cofinal-flips)), wide-set-layers)"
+    },
+    {
       "pattern": "000010100001001110101111100",
       "recipe": "sum(product(weak-hilbert-space, binary-prefix), product(cofinal-flips, real-direct-sum))"
+    },
+    {
+      "pattern": "000010100001001110101111110",
+      "recipe": "sum(product(alexandroff-duplicate(rigid-tree-layer), wide-set-layers), cocountable-extension(lower-mad, wide-set-layers))"
+    },
+    {
+      "pattern": "000010100001001110101111111",
+      "recipe": "cocountable-extension(lower-mad, wide-set-layers)"
     },
     {
       "pattern": "000010100001001111111000000",
@@ -10062,8 +10238,20 @@
       "recipe": "sum(product(sum(ultrafilter-faces, sum(branch-fan, rooted-fork)), cantor-cube-face-limits), product(duplicate-countable-ladder-tree, cantor-cube-face-limits))"
     },
     {
+      "pattern": "000100100001001100101000011",
+      "recipe": "sum(product(cantor-cube-face-sequences, open-extension(plane)), cocountable-extension(ladder-tree, wide-set-layers))"
+    },
+    {
       "pattern": "000100100001001100101100000",
       "recipe": "sum(product(real-direct-sum, two-arcs-sharing-a-ray), sum(product(weak-hilbert-space, either-or), hurewicz-set-with-dense-countable-set))"
+    },
+    {
+      "pattern": "000100100001001100101100010",
+      "recipe": "sum(product(sum(ultrafilter-faces, sum(rooted-fork, compact-leaves)), cantor-cube-face-limits), cocountable-extension(bernstein-ladder-tree, wide-set-layers))"
+    },
+    {
+      "pattern": "000100100001001100101100011",
+      "recipe": "sum(product(cantor-cube-face-sequences, open-extension(plane)), cocountable-extension(bernstein-ladder-tree, wide-set-layers))"
     },
     {
       "pattern": "000100100001001100101110000",
@@ -10074,12 +10262,20 @@
       "recipe": "sum(product(private-extension(sum(telophase, closed-extension(closed-extension(ultrafilter-levels)))), cantor-cube-face-limits), product(duplicate-countable-ladder-tree, cantor-cube-face-limits))"
     },
     {
+      "pattern": "000100100001001100101110011",
+      "recipe": "sum(product(private-extension(sum(telophase, closed-extension(closed-extension(ultrafilter-levels)))), cantor-cube-face-limits), cocountable-extension(ordinal-threshold, wide-set-layers))"
+    },
+    {
       "pattern": "000100100001001100101110100",
       "recipe": "sum(real-direct-sum, product(rooted-fork, countable-ladder-tree-times-nodes))"
     },
     {
       "pattern": "000100100001001100101110110",
       "recipe": "sum(product(cantor-cube-face-sequences, open-extension(plane)), product(duplicate-countable-ladder-tree, wide-set-layers))"
+    },
+    {
+      "pattern": "000100100001001100101110111",
+      "recipe": "sum(product(cantor-cube-face-sequences, open-extension(plane)), cocountable-extension(ordinal-threshold, wide-set-layers))"
     },
     {
       "pattern": "000100100001001101000000000",
@@ -11654,6 +11850,10 @@
       "recipe": "sum(product(sum(branch-fan, wedge-cylinder), cocountable-reals), product(menger-filter-set-with-isolated-points, cocountable-reals))"
     },
     {
+      "pattern": "000110000001001100100000011",
+      "recipe": "sum(product(sum(branch-fan, either-or), cocountable-reals), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
+    },
+    {
       "pattern": "000110000001001100100100000",
       "recipe": "sum(sum(product(cocountable-reals, either-or), real-direct-sum), menger-filter-set-with-dense-countable-set)"
     },
@@ -11662,8 +11862,20 @@
       "recipe": "sum(product(sum(wedge-cylinder, compact-leaves), cocountable-reals), product(menger-filter-set-with-isolated-points, cocountable-reals))"
     },
     {
+      "pattern": "000110000001001100100100011",
+      "recipe": "sum(product(cocountable-reals, either-or), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
+    },
+    {
       "pattern": "000110000001001100100110000",
       "recipe": "sum(product(sum(double-rational-wedge, closed-extension(closed-extension(ultrafilter-levels))), cocountable-reals), menger-filter)"
+    },
+    {
+      "pattern": "000110000001001100100110010",
+      "recipe": "sum(product(sum(spec-reals, compact-leaves), cocountable-reals), cocountable-extension(sum(ultrafilter-levels, sum(sum(opc-rationals-square, plane), menger-filter)), wide-set-layers))"
+    },
+    {
+      "pattern": "000110000001001100100110011",
+      "recipe": "sum(product(cocountable-reals, either-or), cocountable-extension(sum(ultrafilter-levels, sum(sum(opc-rationals-square, plane), menger-filter)), wide-set-layers))"
     },
     {
       "pattern": "000110000001001100101000000",
@@ -13010,6 +13222,10 @@
       "recipe": "sum(alexandroff-duplicate(paired-moore), sum(sum(product(double-origin-plane, either-or), sum(appert-space, branch-fan)), menger-filter-set-with-isolated-points))"
     },
     {
+      "pattern": "000110100001000100000000011",
+      "recipe": "cocountable-extension(sum(torus, product(either-or, paired-moore)), finite-discrete)"
+    },
+    {
       "pattern": "000110100001000100100000000",
       "recipe": "sum(sum(sum(dense-segment-fan, either-or), sum(appert-space, branch-fan)), menger-filter-set-with-isolated-points)"
     },
@@ -13040,6 +13256,10 @@
     {
       "pattern": "000110100001000100100110010",
       "recipe": "private-extension(sum(ultrafilter-levels, sum(plane-plus-free-ultrafilter-topology, menger-filter)))"
+    },
+    {
+      "pattern": "000110100001000100100110011",
+      "recipe": "sum(either-or, cocountable-extension(sum(ultrafilter-levels, sum(sum(opc-rationals-square, plane), menger-filter)), finite-discrete))"
     },
     {
       "pattern": "000110100001000100101000000",
@@ -13096,6 +13316,10 @@
     {
       "pattern": "000110100001000101000000010",
       "recipe": "sum(alexandroff-duplicate(paired-moore), sum(ultrafilter-faces, duplicate-ladder-tree))"
+    },
+    {
+      "pattern": "000110100001000101000000011",
+      "recipe": "cocountable-extension(closed-extension(paired-moore), finite-discrete)"
     },
     {
       "pattern": "000110100001000101111000000",
@@ -13310,6 +13534,10 @@
       "recipe": "product(product(sum(appert-space, product(menger-filter-set-with-isolated-points, baire-space)), baire-space), either-or)"
     },
     {
+      "pattern": "000110100001001000000100011",
+      "recipe": "sum(product(cantor-cube-face-limits, five-point-fence), cocountable-extension(product(menger-filter-set-with-isolated-points, baire-space), wide-set-layers))"
+    },
+    {
       "pattern": "000110100001001000001000000",
       "recipe": "sum(product(either-or, baire-space), product(product(sum(two-sequences-ultrafilter-point, sum(branch-fan, sum(appert-space, compact-leaves))), rational-rows), baire-space))"
     },
@@ -13338,20 +13566,72 @@
       "recipe": "sum(product(either-or, rational-rows), product(weak-hilbert-space, paired-moore))"
     },
     {
+      "pattern": "000110100001001100000000010",
+      "recipe": "sum(product(duplicate-countable-ladder-tree, wide-set-layers), cocountable-extension(closed-extension(paired-moore), wide-set-layers))"
+    },
+    {
+      "pattern": "000110100001001100000000011",
+      "recipe": "cocountable-extension(closed-extension(paired-moore), wide-set-layers)"
+    },
+    {
       "pattern": "000110100001001100100000000",
       "recipe": "sum(sum(product(sum(branch-fan, torus), rationals), product(fortissimo-sierpinski, rational-rows)), menger-filter-set-with-dense-countable-set)"
+    },
+    {
+      "pattern": "000110100001001100100000010",
+      "recipe": "sum(product(alexandroff-duplicate(rigid-tree-layer), wide-set-layers), sum(cocountable-extension(sum(branch-fan, either-or), wide-set-layers), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers)))"
+    },
+    {
+      "pattern": "000110100001001100100000011",
+      "recipe": "sum(cocountable-extension(sum(branch-fan, either-or), wide-set-layers), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
     },
     {
       "pattern": "000110100001001100100100000",
       "recipe": "sum(weak-hilbert-space, product(either-or, menger-filter-set-with-dense-countable-set))"
     },
     {
+      "pattern": "000110100001001100100100010",
+      "recipe": "sum(product(private-extension(few-maps-limits), cantor-cube-face-limits), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
+    },
+    {
+      "pattern": "000110100001001100100100011",
+      "recipe": "sum(product(cantor-cube-face-limits, five-point-fence), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
+    },
+    {
+      "pattern": "000110100001001100100110000",
+      "recipe": "sum(product(real-direct-sum, either-or), cocountable-extension(sum(ultrafilter-levels, sum(sum(opc-rationals-square, plane), menger-filter)), wide-set-layers))"
+    },
+    {
+      "pattern": "000110100001001100100110010",
+      "recipe": "sum(product(private-extension(few-maps-limits), cantor-cube-face-limits), cocountable-extension(sum(ultrafilter-levels, sum(sum(opc-rationals-square, plane), menger-filter)), wide-set-layers))"
+    },
+    {
+      "pattern": "000110100001001100100110011",
+      "recipe": "sum(product(cantor-cube-face-limits, five-point-fence), cocountable-extension(sum(ultrafilter-levels, sum(sum(opc-rationals-square, plane), menger-filter)), wide-set-layers))"
+    },
+    {
       "pattern": "000110100001001100101000000",
       "recipe": "sum(sum(weak-hilbert-space, product(either-or, rational-rows)), ladder-tree)"
     },
     {
+      "pattern": "000110100001001100101000010",
+      "recipe": "sum(product(private-extension(few-maps-limits), cantor-cube-face-limits), cocountable-extension(ladder-tree, wide-set-layers))"
+    },
+    {
+      "pattern": "000110100001001100101000011",
+      "recipe": "sum(product(cantor-cube-face-limits, five-point-fence), cocountable-extension(ladder-tree, wide-set-layers))"
+    },
+    {
       "pattern": "000110100001001100101100000",
       "recipe": "sum(product(weak-hilbert-space, either-or), hurewicz-set-with-dense-countable-set)"
+    },
+    {
+      "pattern": "000110100001001100101100010",
+      "recipe": "sum(product(private-extension(few-maps-limits), cantor-cube-face-limits), cocountable-extension(bernstein-ladder-tree, wide-set-layers))"
+    },
+    {
+      "pattern": "000110100001001100101100011",
+      "recipe": "sum(product(cantor-cube-face-limits, five-point-fence), cocountable-extension(bernstein-ladder-tree, wide-set-layers))"
     },
     {
       "pattern": "000110100001001100101110000",
@@ -13362,12 +13642,20 @@
       "recipe": "sum(product(private-extension(interval-with-leaves), cantor-cube-face-limits), product(duplicate-countable-ladder-tree, cantor-cube-face-limits))"
     },
     {
+      "pattern": "000110100001001100101110011",
+      "recipe": "sum(product(private-extension(interval-with-leaves), cantor-cube-face-limits), cocountable-extension(ordinal-threshold, wide-set-layers))"
+    },
+    {
       "pattern": "000110100001001100101110100",
       "recipe": "sum(real-direct-sum, product(either-or, countable-ladder-tree-times-nodes))"
     },
     {
       "pattern": "000110100001001100101110110",
       "recipe": "sum(product(cantor-cube-face-limits, five-point-fence), product(duplicate-countable-ladder-tree, cantor-cube-face-limits))"
+    },
+    {
+      "pattern": "000110100001001100101110111",
+      "recipe": "sum(product(cantor-cube-face-limits, five-point-fence), cocountable-extension(ordinal-threshold, wide-set-layers))"
     },
     {
       "pattern": "000110100001001101000000000",
@@ -13390,8 +13678,48 @@
       "recipe": "sum(product(sum(branch-fan, torus), rationals), product(fortissimo-sierpinski, rational-rows))"
     },
     {
+      "pattern": "000110100001001110101000010",
+      "recipe": "sum(product(alexandroff-duplicate(rigid-tree-layer), wide-set-layers), cocountable-extension(sum(branch-fan, either-or), wide-set-layers))"
+    },
+    {
+      "pattern": "000110100001001110101000011",
+      "recipe": "cocountable-extension(sum(branch-fan, either-or), wide-set-layers)"
+    },
+    {
       "pattern": "000110100001001110101100000",
       "recipe": "sum(real-direct-sum, product(fortissimo-sierpinski, rational-rows))"
+    },
+    {
+      "pattern": "000110100001001110101100010",
+      "recipe": "sum(product(private-extension(few-maps-limits), cantor-cube-face-limits), cocountable-extension(rationals, wide-set-layers))"
+    },
+    {
+      "pattern": "000110100001001110101100011",
+      "recipe": "sum(product(cantor-cube-face-limits, five-point-fence), cocountable-extension(rationals, wide-set-layers))"
+    },
+    {
+      "pattern": "000110100001001110101110000",
+      "recipe": "sum(product(private-extension(ultrafilter-levels), real-direct-sum), cocountable-extension(ladder-tree-copies, wide-set-layers))"
+    },
+    {
+      "pattern": "000110100001001110101110010",
+      "recipe": "sum(product(alexandroff-duplicate(product(private-extension(ultrafilter-levels), rigid-tree-layer-plus-point)), cantor-cube-face-limits), cocountable-extension(ladder-tree-copies, wide-set-layers))"
+    },
+    {
+      "pattern": "000110100001001110101110011",
+      "recipe": "sum(product(private-extension(interval-with-leaves), cantor-cube-face-limits), cocountable-extension(ladder-tree-copies, wide-set-layers))"
+    },
+    {
+      "pattern": "000110100001001110101110100",
+      "recipe": "sum(product(real-direct-sum, either-or), cocountable-extension(ladder-tree-copies, wide-set-layers))"
+    },
+    {
+      "pattern": "000110100001001110101110110",
+      "recipe": "sum(product(private-extension(few-maps-limits), cantor-cube-face-limits), cocountable-extension(ladder-tree-copies, wide-set-layers))"
+    },
+    {
+      "pattern": "000110100001001110101110111",
+      "recipe": "sum(product(cantor-cube-face-limits, five-point-fence), cocountable-extension(ladder-tree-copies, wide-set-layers))"
     },
     {
       "pattern": "000110100001001110101111000",
@@ -14442,6 +14770,10 @@
       "recipe": "sum(sum(sum(telophase, cocountable-reals), cofinite-reals), product(menger-filter-set-with-isolated-points, baire-space))"
     },
     {
+      "pattern": "100000000001000000000100011",
+      "recipe": "sum(cofinite-reals-times-plane, cocountable-extension(product(menger-filter-set-with-isolated-points, baire-space), finite-discrete))"
+    },
+    {
       "pattern": "100000000001000000001000000",
       "recipe": "sum(torus, product(sum(sum(cofinite-naturals, appert-space), branch-fan), baire-space))"
     },
@@ -14474,12 +14806,20 @@
       "recipe": "sum(alexandroff-duplicate(paired-moore), sum(sum(sum(telophase, cocountable-reals), sum(branch-fan, cofinite-reals)), menger-filter-set-with-isolated-points))"
     },
     {
+      "pattern": "100000000001000100000000011",
+      "recipe": "cocountable-extension(product(compact-complement, paired-moore), isolated-limit-copies)"
+    },
+    {
       "pattern": "100000000001000100100000000",
       "recipe": "sum(sum(sum(telophase, noetherian-mad), branch-fan), menger-filter)"
     },
     {
       "pattern": "100000000001000100100000010",
       "recipe": "sum(sum(sum(telophase, cocountable-reals), sum(branch-fan, cofinite-reals)), menger-filter-set-with-isolated-points)"
+    },
+    {
+      "pattern": "100000000001000100100000011",
+      "recipe": "sum(sum(branch-fan, sum(modified-fort, cofinite-reals)), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
     },
     {
       "pattern": "100000000001000100100100000",
@@ -14490,12 +14830,20 @@
       "recipe": "sum(sum(sum(telophase, cocountable-reals), cofinite-reals), menger-filter-set-with-isolated-points)"
     },
     {
+      "pattern": "100000000001000100100100011",
+      "recipe": "sum(cofinite-reals-times-plane, cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
+    },
+    {
       "pattern": "100000000001000100100110000",
       "recipe": "sum(ultrafilter-levels, sum(sum(telophase, noetherian-mad), menger-filter))"
     },
     {
       "pattern": "100000000001000100100110010",
       "recipe": "sum(alexandroff-duplicate(ultrafilter-levels), sum(product(sum(sum(torus, cofinite-reals), compact-leaves), arens-space), alexandroff-duplicate(menger-filter)))"
+    },
+    {
+      "pattern": "100000000001000100100110011",
+      "recipe": "sum(telophase, cocountable-extension(sum(ultrafilter-levels, sum(compact-complement, menger-filter)), finite-discrete))"
     },
     {
       "pattern": "100000000001000100101000000",
@@ -14552,6 +14900,10 @@
     {
       "pattern": "100000000001000101000000010",
       "recipe": "sum(alexandroff-duplicate(paired-moore), sum(sum(branch-fan, sum(modified-fort, sum(compact-leaves, cofinite-reals))), ordinal-threshold))"
+    },
+    {
+      "pattern": "100000000001000101000000011",
+      "recipe": "cocountable-extension(product(cofinite-reals, paired-moore), isolated-limit-copies)"
     },
     {
       "pattern": "100000000001000101111000000",
@@ -14766,6 +15118,10 @@
       "recipe": "sum(product(sum(telophase, cofinite-reals), cocountable-reals), product(menger-filter-set-with-isolated-points, baire-space))"
     },
     {
+      "pattern": "100000000001001000000100011",
+      "recipe": "sum(product(sum(telophase, cofinite-reals), cocountable-reals), cocountable-extension(product(menger-filter-set-with-isolated-points, baire-space), wide-set-layers))"
+    },
+    {
       "pattern": "100000000001001000001000000",
       "recipe": "product(sum(sum(cofinite-naturals, appert-space), branch-fan), baire-space)"
     },
@@ -14798,12 +15154,20 @@
       "recipe": "sum(cocountable-reals, product(sum(modified-fort, alexandroff-duplicate(sum(rigid-line-rows, paired-moore))), cantor-cube-face-limits))"
     },
     {
+      "pattern": "100000000001001100000000011",
+      "recipe": "sum(cocountable-reals, cocountable-extension(product(cofinite-reals, paired-moore), perfect-set-layers))"
+    },
+    {
       "pattern": "100000000001001100100000000",
       "recipe": "sum(product(sum(sum(telophase, noetherian-mad), branch-fan), cocountable-reals), menger-filter)"
     },
     {
       "pattern": "100000000001001100100000010",
       "recipe": "sum(product(sum(sum(telophase, cocountable-reals), sum(branch-fan, cofinite-reals)), cocountable-reals), product(menger-filter-set-with-isolated-points, cocountable-reals))"
+    },
+    {
+      "pattern": "100000000001001100100000011",
+      "recipe": "sum(product(sum(branch-fan, sum(modified-fort, cofinite-reals)), cocountable-reals), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
     },
     {
       "pattern": "100000000001001100100100000",
@@ -14814,12 +15178,20 @@
       "recipe": "sum(product(sum(telophase, cofinite-reals), cocountable-reals), product(menger-filter-set-with-isolated-points, cocountable-reals))"
     },
     {
+      "pattern": "100000000001001100100100011",
+      "recipe": "sum(product(sum(telophase, cofinite-reals), cocountable-reals), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
+    },
+    {
       "pattern": "100000000001001100100110000",
       "recipe": "sum(product(sum(ultrafilter-levels, sum(sum(telophase, noetherian-mad), cofinal-flips)), cocountable-reals), menger-filter)"
     },
     {
       "pattern": "100000000001001100100110010",
       "recipe": "sum(cocountable-reals, product(finite-leaf-extension(sum(ultrafilter-levels, sum(compact-complement, menger-filter))), cantor-cube-face-limits))"
+    },
+    {
+      "pattern": "100000000001001100100110011",
+      "recipe": "sum(product(telophase, cocountable-reals), cocountable-extension(sum(ultrafilter-levels, sum(compact-complement, menger-filter)), wide-set-layers))"
     },
     {
       "pattern": "100000000001001100101000000",
@@ -16418,6 +16790,10 @@
       "recipe": "sum(sum(mad-cofinite-remainder, sum(split-spokes, cofinal-flips)), product(menger-filter-set-with-isolated-points, baire-space))"
     },
     {
+      "pattern": "100000100001000000000100011",
+      "recipe": "sum(sum(mad-cofinite-remainder, split-spokes), cocountable-extension(product(menger-filter-set-with-isolated-points, baire-space), finite-discrete))"
+    },
+    {
       "pattern": "100000100001000000001000000",
       "recipe": "sum(torus, product(sum(cofinite-tree, sum(sum(appert-space, rationals), sum(two-limit-lattice, branch-fan))), baire-space))"
     },
@@ -16450,12 +16826,20 @@
       "recipe": "sum(alexandroff-duplicate(paired-moore), sum(mad-cofinite-remainder, sum(sum(sum(sum(alexandroff-duplicate-cantor, metric-fan), two-limit-lattice), sum(appert-space, branch-fan)), menger-filter-set-with-isolated-points)))"
     },
     {
+      "pattern": "100000100001000100000000011",
+      "recipe": "sum(split-spokes, cocountable-extension(product(compact-complement, paired-moore), finite-discrete))"
+    },
+    {
       "pattern": "100000100001000100100000000",
       "recipe": "sum(cofinite-tree, sum(sum(sum(arens-square, sum(double-arrow, two-limit-lattice)), sum(appert-space, branch-fan)), menger-filter-set-with-isolated-points))"
     },
     {
       "pattern": "100000100001000100100000010",
       "recipe": "sum(mad-cofinite-remainder, sum(sum(sum(sum(alexandroff-duplicate-cantor, metric-fan), two-limit-lattice), sum(appert-space, branch-fan)), menger-filter-set-with-isolated-points))"
+    },
+    {
+      "pattern": "100000100001000100100000011",
+      "recipe": "sum(sum(mad-cofinite-remainder, sum(branch-fan, two-limit-lattice)), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
     },
     {
       "pattern": "100000100001000100100100000",
@@ -16466,12 +16850,20 @@
       "recipe": "sum(mad-cofinite-remainder, sum(sum(sum(double-arrow, two-limit-lattice), appert-space), menger-filter-set-with-isolated-points))"
     },
     {
+      "pattern": "100000100001000100100100011",
+      "recipe": "sum(sum(mad-cofinite-remainder, split-spokes), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
+    },
+    {
       "pattern": "100000100001000100100110000",
       "recipe": "sum(real-direct-sum, finite-leaf-extension(sum(ultrafilter-levels, sum(compact-complement, menger-filter))))"
     },
     {
       "pattern": "100000100001000100100110010",
       "recipe": "finite-leaf-extension(sum(ultrafilter-levels, sum(compact-complement, menger-filter)))"
+    },
+    {
+      "pattern": "100000100001000100100110011",
+      "recipe": "sum(split-spokes, cocountable-extension(sum(ultrafilter-levels, sum(compact-complement, menger-filter)), finite-discrete))"
     },
     {
       "pattern": "100000100001000100101000000",
@@ -16528,6 +16920,10 @@
     {
       "pattern": "100000100001000101000000010",
       "recipe": "sum(sum(two-limit-lattice, appert-space), alexandroff-duplicate(sum(rigid-line-rows, paired-moore)))"
+    },
+    {
+      "pattern": "100000100001000101000000011",
+      "recipe": "sum(split-spokes, cocountable-extension(product(cofinite-reals, paired-moore), finite-discrete))"
     },
     {
       "pattern": "100000100001000101111000000",
@@ -16742,6 +17138,10 @@
       "recipe": "product(product(sum(appert-space, product(menger-filter-set-with-isolated-points, baire-space)), baire-space), sum(plane, mad-cofinite-remainder))"
     },
     {
+      "pattern": "100000100001001000000100011",
+      "recipe": "sum(product(cantor-cube-face-limits, finite-leaf-extension(cofinite-reals)), cocountable-extension(product(menger-filter-set-with-isolated-points, baire-space), wide-set-layers))"
+    },
+    {
       "pattern": "100000100001001000001000000",
       "recipe": "product(sum(cofinite-tree, sum(sum(appert-space, rationals), sum(two-limit-lattice, branch-fan))), baire-space)"
     },
@@ -16774,12 +17174,20 @@
       "recipe": "product(sum(sum(two-limit-lattice, appert-space), alexandroff-duplicate(sum(rigid-line-rows, paired-moore))), cantor-cube-face-limits)"
     },
     {
+      "pattern": "100000100001001100000000011",
+      "recipe": "sum(product(cantor-cube-face-limits, finite-leaf-extension(split-spokes)), cocountable-extension(product(cofinite-reals, paired-moore), wide-set-layers))"
+    },
+    {
       "pattern": "100000100001001100100000000",
       "recipe": "sum(product(sum(cofinite-tree, sum(sum(arens-square, sum(double-arrow, two-limit-lattice)), sum(appert-space, branch-fan))), rational-rows), menger-filter-set-with-dense-countable-set)"
     },
     {
       "pattern": "100000100001001100100000010",
       "recipe": "product(finite-leaf-extension(sum(sum(compact-complement, branch-fan), menger-filter)), cantor-cube-face-limits)"
+    },
+    {
+      "pattern": "100000100001001100100000011",
+      "recipe": "sum(product(finite-leaf-extension(product(sum(branch-fan, cofinite-reals), cocountable-reals)), cantor-cube-face-limits), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
     },
     {
       "pattern": "100000100001001100100100000",
@@ -16790,12 +17198,20 @@
       "recipe": "sum(product(cantor-cube-face-limits, finite-leaf-extension(cofinite-reals)), product(finite-leaf-extension(sum(sum(telophase, appert-space), menger-filter-set-with-isolated-points)), cantor-cube-face-limits))"
     },
     {
+      "pattern": "100000100001001100100100011",
+      "recipe": "sum(product(cantor-cube-face-limits, finite-leaf-extension(cofinite-reals)), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
+    },
+    {
       "pattern": "100000100001001100100110000",
       "recipe": "product(finite-leaf-extension(sum(ultrafilter-levels, sum(compact-complement, menger-filter))), real-direct-sum)"
     },
     {
       "pattern": "100000100001001100100110010",
       "recipe": "product(finite-leaf-extension(sum(ultrafilter-levels, sum(compact-complement, menger-filter))), cantor-cube-face-limits)"
+    },
+    {
+      "pattern": "100000100001001100100110011",
+      "recipe": "sum(product(cantor-cube-face-limits, finite-leaf-extension(split-spokes)), cocountable-extension(sum(ultrafilter-levels, sum(compact-complement, menger-filter)), wide-set-layers))"
     },
     {
       "pattern": "100000100001001100101000000",
@@ -16806,8 +17222,20 @@
       "recipe": "sum(product(finite-leaf-extension(sum(sum(cofinite-naturals, appert-space), branch-fan)), cantor-cube-face-limits), product(duplicate-countable-ladder-tree, cantor-cube-face-limits))"
     },
     {
+      "pattern": "100000100001001100101000011",
+      "recipe": "sum(product(cantor-cube-face-limits, finite-leaf-extension(cofinite-reals)), cocountable-extension(ladder-tree, wide-set-layers))"
+    },
+    {
       "pattern": "100000100001001100101100000",
       "recipe": "sum(real-direct-sum, sum(product(sum(mad-cofinite-remainder, sum(split-spokes, cofinal-flips)), rational-rows), countable-ladder-tree-times-nodes))"
+    },
+    {
+      "pattern": "100000100001001100101100010",
+      "recipe": "sum(product(finite-leaf-extension(sum(cofinite-naturals, appert-space)), cantor-cube-face-limits), cocountable-extension(bernstein-ladder-tree, wide-set-layers))"
+    },
+    {
+      "pattern": "100000100001001100101100011",
+      "recipe": "sum(product(cantor-cube-face-limits, finite-leaf-extension(cofinite-reals)), cocountable-extension(bernstein-ladder-tree, wide-set-layers))"
     },
     {
       "pattern": "100000100001001100101110000",
@@ -16818,12 +17246,20 @@
       "recipe": "sum(product(finite-leaf-extension(sum(ultrafilter-levels, sum(compact-complement, cofinal-flips))), cantor-cube-face-limits), product(duplicate-countable-ladder-tree, cantor-cube-face-limits))"
     },
     {
+      "pattern": "100000100001001100101110011",
+      "recipe": "sum(sum(product(fibred-limit-copies, cantor-cube-face-limits), product(finite-leaf-extension(sum(appert-space, cofinite-reals)), cantor-cube-face-limits)), cocountable-extension(ordinal-threshold, wide-set-layers))"
+    },
+    {
       "pattern": "100000100001001100101110100",
       "recipe": "sum(product(real-direct-sum, two-arcs-sharing-a-ray), product(mad-cofinite-remainder, countable-ladder-tree-times-nodes))"
     },
     {
       "pattern": "100000100001001100101110110",
       "recipe": "sum(product(cantor-cube-face-limits, finite-leaf-extension(cofinite-reals)), product(duplicate-countable-ladder-tree, cantor-cube-face-limits))"
+    },
+    {
+      "pattern": "100000100001001100101110111",
+      "recipe": "sum(product(cantor-cube-face-limits, finite-leaf-extension(cofinite-reals)), cocountable-extension(ordinal-threshold, wide-set-layers))"
     },
     {
       "pattern": "100000100001001101000000000",
@@ -20066,6 +20502,10 @@
       "recipe": "sum(sum(appert-space, cofinite-reals), product(menger-filter-set-with-isolated-points, baire-space))"
     },
     {
+      "pattern": "100010000001000000000100011",
+      "recipe": "sum(cofinite-reals, cocountable-extension(product(menger-filter-set-with-isolated-points, baire-space), finite-discrete))"
+    },
+    {
       "pattern": "100010000001000000001000000",
       "recipe": "sum(branch-mad, product(sum(sum(opc-arens-fort, free-ultrafilter-topology), branch-fan), baire-space))"
     },
@@ -20098,12 +20538,20 @@
       "recipe": "sum(alexandroff-duplicate(paired-moore), sum(sum(sum(metric-fan, opc-arens-fort), sum(sum(torus, cofinite-reals), sum(branch-fan, appert-space))), menger-filter-set-with-isolated-points))"
     },
     {
+      "pattern": "100010000001000100000000011",
+      "recipe": "cocountable-extension(sum(paired-moore, sum(sum(k-topology, cofinite-naturals), sum(cofinal-flips, branch-fan))), isolated-limit-copies)"
+    },
+    {
       "pattern": "100010000001000100100000000",
       "recipe": "sum(sum(compact-complement, branch-fan), menger-filter)"
     },
     {
       "pattern": "100010000001000100100000010",
       "recipe": "sum(sum(sum(metric-fan, opc-arens-fort), sum(sum(torus, cofinite-reals), sum(branch-fan, appert-space))), menger-filter-set-with-isolated-points)"
+    },
+    {
+      "pattern": "100010000001000100100000011",
+      "recipe": "sum(sum(branch-fan, cofinite-reals), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
     },
     {
       "pattern": "100010000001000100100100000",
@@ -20114,12 +20562,20 @@
       "recipe": "sum(sum(sum(plane, cofinite-reals), appert-space), menger-filter-set-with-isolated-points)"
     },
     {
+      "pattern": "100010000001000100100100011",
+      "recipe": "sum(cofinite-reals, cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
+    },
+    {
       "pattern": "100010000001000100100110000",
       "recipe": "sum(ultrafilter-levels, sum(compact-complement, menger-filter))"
     },
     {
       "pattern": "100010000001000100100110010",
       "recipe": "sum(alexandroff-duplicate(ultrafilter-levels), sum(sum(sum(plane, cofinite-reals), compact-leaves), alexandroff-duplicate(menger-filter)))"
+    },
+    {
+      "pattern": "100010000001000100100110011",
+      "recipe": "sum(cofinite-reals, cocountable-extension(sum(ultrafilter-levels, sum(compact-complement, menger-filter)), finite-discrete))"
     },
     {
       "pattern": "100010000001000100101000000",
@@ -20176,6 +20632,10 @@
     {
       "pattern": "100010000001000101000000010",
       "recipe": "sum(alexandroff-duplicate(paired-moore), sum(sum(branch-fan, sum(cofinite-reals, compact-leaves)), ordinal-threshold))"
+    },
+    {
+      "pattern": "100010000001000101000000011",
+      "recipe": "cocountable-extension(sum(rigid-line-rows, paired-moore), isolated-limit-copies)"
     },
     {
       "pattern": "100010000001000101111000000",
@@ -20390,6 +20850,10 @@
       "recipe": "sum(product(cofinite-reals, cocountable-reals), product(menger-filter-set-with-isolated-points, baire-space))"
     },
     {
+      "pattern": "100010000001001000000100011",
+      "recipe": "sum(product(cofinite-reals, cocountable-reals), cocountable-extension(product(menger-filter-set-with-isolated-points, baire-space), wide-set-layers))"
+    },
+    {
       "pattern": "100010000001001000001000000",
       "recipe": "sum(product(free-ultrafilter-topology, rigid-line-rows), product(sum(sum(opc-arens-fort, free-ultrafilter-topology), branch-fan), baire-space))"
     },
@@ -20402,12 +20866,24 @@
       "recipe": "sum(product(weak-hilbert-space, paired-moore), sum(product(sum(compact-complement, branch-fan), cocountable-reals), menger-filter))"
     },
     {
+      "pattern": "100010000001001100000000010",
+      "recipe": "sum(cocountable-extension(paired-moore, wide-set-layers), sum(product(sum(sum(plane, cofinite-reals), branch-fan), cocountable-reals), product(menger-filter-set-with-isolated-points, cocountable-reals)))"
+    },
+    {
+      "pattern": "100010000001001100000000011",
+      "recipe": "sum(cocountable-reals, cocountable-extension(sum(rigid-line-rows, paired-moore), perfect-set-layers))"
+    },
+    {
       "pattern": "100010000001001100100000000",
       "recipe": "sum(product(sum(compact-complement, branch-fan), cocountable-reals), menger-filter)"
     },
     {
       "pattern": "100010000001001100100000010",
       "recipe": "sum(product(sum(sum(plane, cofinite-reals), branch-fan), cocountable-reals), product(menger-filter-set-with-isolated-points, cocountable-reals))"
+    },
+    {
+      "pattern": "100010000001001100100000011",
+      "recipe": "sum(product(sum(branch-fan, cofinite-reals), cocountable-reals), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
     },
     {
       "pattern": "100010000001001100100100000",
@@ -20418,8 +20894,20 @@
       "recipe": "sum(product(sum(torus, cofinite-reals), cocountable-reals), product(menger-filter-set-with-isolated-points, cocountable-reals))"
     },
     {
+      "pattern": "100010000001001100100100011",
+      "recipe": "sum(product(cofinite-reals, cocountable-reals), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
+    },
+    {
       "pattern": "100010000001001100100110000",
       "recipe": "sum(product(sum(ultrafilter-levels, sum(compact-complement, cofinal-flips)), cocountable-reals), menger-filter)"
+    },
+    {
+      "pattern": "100010000001001100100110010",
+      "recipe": "sum(product(cocountable-reals, duplicate-countable-ladder-tree), cocountable-extension(sum(ultrafilter-levels, sum(compact-complement, menger-filter)), wide-set-layers))"
+    },
+    {
+      "pattern": "100010000001001100100110011",
+      "recipe": "sum(cocountable-reals, cocountable-extension(sum(ultrafilter-levels, sum(compact-complement, menger-filter)), wide-set-layers))"
     },
     {
       "pattern": "100010000001001100101000000",
@@ -21594,6 +22082,10 @@
       "recipe": "sum(sum(mad-cofinite-remainder, cofinal-flips), product(menger-filter-set-with-isolated-points, baire-space))"
     },
     {
+      "pattern": "100010100001000000000100011",
+      "recipe": "sum(mad-cofinite-remainder, cocountable-extension(product(menger-filter-set-with-isolated-points, baire-space), finite-discrete))"
+    },
+    {
       "pattern": "100010100001000000001000000",
       "recipe": "sum(rigid-line-rows, product(product(sum(two-sequences-ultrafilter-point, sum(branch-fan, sum(appert-space, compact-leaves))), rational-rows), baire-space))"
     },
@@ -21626,12 +22118,20 @@
       "recipe": "sum(alexandroff-duplicate(paired-moore), sum(mad-cofinite-remainder, sum(sum(product(arens-fort-space, double-origin-plane), sum(cross-fan, branch-fan)), menger-filter-set-with-isolated-points)))"
     },
     {
+      "pattern": "100010100001000100000000011",
+      "recipe": "sum(fibred-limit-copies, cocountable-extension(sum(paired-moore, sum(sum(k-topology, cofinite-naturals), sum(cofinal-flips, branch-fan))), finite-discrete))"
+    },
+    {
       "pattern": "100010100001000100100000000",
       "recipe": "sum(mad-cofinite-remainder, sum(sum(fourteen-set-original, sum(appert-space, sum(cross-fan, branch-fan))), menger-filter-set-with-isolated-points))"
     },
     {
       "pattern": "100010100001000100100000010",
       "recipe": "sum(mad-cofinite-remainder, sum(sum(product(arens-fort-space, double-origin-plane), sum(cross-fan, branch-fan)), menger-filter-set-with-isolated-points))"
+    },
+    {
+      "pattern": "100010100001000100100000011",
+      "recipe": "sum(sum(mad-cofinite-remainder, sum(branch-fan, cross-fan)), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
     },
     {
       "pattern": "100010100001000100100100000",
@@ -21642,12 +22142,20 @@
       "recipe": "sum(mad-cofinite-remainder, sum(sum(sum(plane, opc-sequential-fan), appert-space), menger-filter-set-with-isolated-points))"
     },
     {
+      "pattern": "100010100001000100100100011",
+      "recipe": "sum(mad-cofinite-remainder, cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
+    },
+    {
       "pattern": "100010100001000100100110000",
       "recipe": "sum(sum(mad-cofinite-remainder, ultrafilter-block-tree), finite-leaf-extension(sum(ultrafilter-levels, sum(plane-plus-free-ultrafilter-topology, menger-filter))))"
     },
     {
       "pattern": "100010100001000100100110010",
       "recipe": "sum(rigid-line-rows, finite-leaf-extension(sum(ultrafilter-levels, sum(plane-plus-free-ultrafilter-topology, menger-filter))))"
+    },
+    {
+      "pattern": "100010100001000100100110011",
+      "recipe": "sum(fibred-limit-copies, cocountable-extension(sum(ultrafilter-levels, sum(compact-complement, menger-filter)), finite-discrete))"
     },
     {
       "pattern": "100010100001000100101000000",
@@ -21704,6 +22212,10 @@
     {
       "pattern": "100010100001000101000000010",
       "recipe": "sum(alexandroff-duplicate(paired-moore), sum(sum(mad-cofinite-remainder, cofinal-flips), duplicate-ladder-tree))"
+    },
+    {
+      "pattern": "100010100001000101000000011",
+      "recipe": "sum(fibred-limit-copies, cocountable-extension(sum(rigid-line-rows, paired-moore), finite-discrete))"
     },
     {
       "pattern": "100010100001000101111000000",
@@ -21902,8 +22414,20 @@
       "recipe": "sum(product(rigid-line-rows, countable-ladder-tree-times-nodes), sum(ladder-tree, product(sum(rigid-tree-layer, sum(two-sequences-ultrafilter-point, product(menger-filter-set-with-isolated-points, baire-space))), baire-space)))"
     },
     {
+      "pattern": "100010100001001000000000010",
+      "recipe": "sum(cocountable-extension(branch-mad, wide-set-layers), sum(bernstein-sine-network, sum(product(two-sequences-ultrafilter-point, baire-space), product(shared-ultrafilter, sorgenfrey-line))))"
+    },
+    {
+      "pattern": "100010100001001000000000011",
+      "recipe": "sum(product(sum(two-sequences-ultrafilter-point, shared-ultrafilter), baire-space), cocountable-extension(sum(cofinite-reals, deleted-radius), wide-set-layers))"
+    },
+    {
       "pattern": "100010100001001000000100000",
       "recipe": "product(sum(mad-cofinite-remainder, product(menger-filter-set-with-isolated-points, baire-space)), countable-ladder-tree-times-nodes)"
+    },
+    {
+      "pattern": "100010100001001000000100010",
+      "recipe": "sum(cocountable-extension(branch-mad, wide-set-layers), product(product(sum(appert-space, product(menger-filter-set-with-isolated-points, baire-space)), baire-space), two-sequences-ultrafilter-point))"
     },
     {
       "pattern": "100010100001001100000000000",
@@ -21916,6 +22440,10 @@
     {
       "pattern": "100010100001001100100100000",
       "recipe": "product(sum(torus, sum(mad-cofinite-remainder, menger-filter-set-with-isolated-points)), countable-ladder-tree-times-nodes)"
+    },
+    {
+      "pattern": "100010100001001100100110000",
+      "recipe": "sum(product(sum(two-sequences-ultrafilter-point, shared-ultrafilter), real-direct-sum), cocountable-extension(sum(ultrafilter-levels, sum(compact-complement, menger-filter)), wide-set-layers))"
     },
     {
       "pattern": "100010100001001100101000000",
@@ -21948,6 +22476,34 @@
     {
       "pattern": "100010100001001101111110100",
       "recipe": "product(mad-cofinite-remainder, countable-ladder-tree-times-nodes)"
+    },
+    {
+      "pattern": "100010100001001110101000000",
+      "recipe": "sum(sum(weak-hilbert-space, product(two-sequences-ultrafilter-point, rational-rows)), cocountable-extension(sum(compact-complement, branch-fan), rationals))"
+    },
+    {
+      "pattern": "100010100001001110101100000",
+      "recipe": "sum(product(sum(two-sequences-ultrafilter-point, shared-ultrafilter), real-direct-sum), sum(cocountable-extension(branch-mad, wide-set-layers), rationals))"
+    },
+    {
+      "pattern": "100010100001001110101110000",
+      "recipe": "sum(cocountable-extension(branch-mad, wide-set-layers), sum(sum(product(interval-with-leaves, real-direct-sum), sum(product(sum(two-sequences-ultrafilter-point, shared-ultrafilter), real-direct-sum), product(cofinal-flips, real-direct-sum))), cocountable-extension(ladder-tree-copies, wide-set-layers)))"
+    },
+    {
+      "pattern": "100010100001001110101110100",
+      "recipe": "sum(product(sum(two-sequences-ultrafilter-point, shared-ultrafilter), real-direct-sum), cocountable-extension(sum(cofinite-reals, ladder-tree-copies), wide-set-layers))"
+    },
+    {
+      "pattern": "100010100001001110101111000",
+      "recipe": "sum(cocountable-extension(branch-mad, wide-set-layers), sum(product(interval-with-leaves, real-direct-sum), sum(product(sum(two-sequences-ultrafilter-point, shared-ultrafilter), real-direct-sum), product(cofinal-flips, real-direct-sum))))"
+    },
+    {
+      "pattern": "100010100001001110101111100",
+      "recipe": "sum(product(sum(two-sequences-ultrafilter-point, shared-ultrafilter), real-direct-sum), cocountable-extension(branch-mad, wide-set-layers))"
+    },
+    {
+      "pattern": "100010100001001111111000000",
+      "recipe": "sum(product(sum(two-sequences-ultrafilter-point, shared-ultrafilter), rational-rows), cocountable-extension(sum(branch-fan, cofinite-reals), rationals))"
     },
     {
       "pattern": "100010100011000110101000000",
@@ -24658,6 +25214,10 @@
       "recipe": "sum(sum(telophase, appert-space), product(menger-filter-set-with-isolated-points, baire-space))"
     },
     {
+      "pattern": "100100000001000000000100011",
+      "recipe": "sum(telophase, cocountable-extension(product(menger-filter-set-with-isolated-points, baire-space), finite-discrete))"
+    },
+    {
       "pattern": "100100000001000000001000000",
       "recipe": "sum(torus, product(sum(sum(telophase, free-ultrafilter-topology), branch-fan), baire-space))"
     },
@@ -24690,12 +25250,20 @@
       "recipe": "sum(alexandroff-duplicate(paired-moore), sum(sum(sum(telophase, cocountable-reals), branch-fan), menger-filter-set-with-isolated-points))"
     },
     {
+      "pattern": "100100000001000100000000011",
+      "recipe": "cocountable-extension(product(telophase, paired-moore), isolated-limit-copies)"
+    },
+    {
       "pattern": "100100000001000100100000000",
       "recipe": "sum(sum(sum(circle-two-origins, kirch-space), branch-fan), menger-filter)"
     },
     {
       "pattern": "100100000001000100100000010",
       "recipe": "sum(sum(sum(telophase, cocountable-reals), branch-fan), menger-filter-set-with-isolated-points)"
+    },
+    {
+      "pattern": "100100000001000100100000011",
+      "recipe": "sum(sum(branch-fan, telophase), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
     },
     {
       "pattern": "100100000001000100100100000",
@@ -24706,12 +25274,20 @@
       "recipe": "sum(sum(telophase, appert-space), menger-filter-set-with-isolated-points)"
     },
     {
+      "pattern": "100100000001000100100100011",
+      "recipe": "sum(telophase, cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
+    },
+    {
       "pattern": "100100000001000100100110000",
       "recipe": "sum(ultrafilter-levels, sum(sum(telophase, opc-rationals), menger-filter))"
     },
     {
       "pattern": "100100000001000100100110010",
       "recipe": "sum(alexandroff-duplicate(ultrafilter-levels), sum(sum(telophase, compact-leaves), alexandroff-duplicate(menger-filter)))"
+    },
+    {
+      "pattern": "100100000001000100100110011",
+      "recipe": "sum(telophase, cocountable-extension(sum(ultrafilter-levels, sum(sum(telophase, opc-rationals), menger-filter)), finite-discrete))"
     },
     {
       "pattern": "100100000001000100101000000",
@@ -24768,6 +25344,10 @@
     {
       "pattern": "100100000001000101000000010",
       "recipe": "sum(alexandroff-duplicate(paired-moore), sum(sum(branch-fan, sum(modified-fort, compact-leaves)), ordinal-threshold))"
+    },
+    {
+      "pattern": "100100000001000101000000011",
+      "recipe": "cocountable-extension(product(modified-fort, paired-moore), isolated-limit-copies)"
     },
     {
       "pattern": "100100000001000101111000000",
@@ -24982,6 +25562,10 @@
       "recipe": "sum(product(telophase, cocountable-reals), product(menger-filter-set-with-isolated-points, baire-space))"
     },
     {
+      "pattern": "100100000001001000000100011",
+      "recipe": "sum(product(telophase, cocountable-reals), cocountable-extension(product(menger-filter-set-with-isolated-points, baire-space), wide-set-layers))"
+    },
+    {
       "pattern": "100100000001001000001000000",
       "recipe": "product(sum(sum(telophase, free-ultrafilter-topology), branch-fan), baire-space)"
     },
@@ -25014,12 +25598,20 @@
       "recipe": "product(sum(alexandroff-duplicate(paired-moore), sum(sum(branch-fan, sum(modified-fort, compact-leaves)), ordinal-threshold)), cantor-cube-face-limits)"
     },
     {
+      "pattern": "100100000001001100000000011",
+      "recipe": "sum(cocountable-reals, cocountable-extension(product(telophase, paired-moore), perfect-set-layers))"
+    },
+    {
       "pattern": "100100000001001100100000000",
       "recipe": "sum(product(sum(branch-fan, telophase), rational-rows), menger-filter)"
     },
     {
       "pattern": "100100000001001100100000010",
       "recipe": "sum(product(sum(branch-fan, telophase), cocountable-reals), product(menger-filter-set-with-isolated-points, cocountable-reals))"
+    },
+    {
+      "pattern": "100100000001001100100000011",
+      "recipe": "sum(product(sum(branch-fan, telophase), cocountable-reals), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
     },
     {
       "pattern": "100100000001001100100100000",
@@ -25030,12 +25622,20 @@
       "recipe": "sum(product(telophase, cocountable-reals), product(menger-filter-set-with-isolated-points, cocountable-reals))"
     },
     {
+      "pattern": "100100000001001100100100011",
+      "recipe": "sum(product(telophase, cocountable-reals), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
+    },
+    {
       "pattern": "100100000001001100100110000",
       "recipe": "sum(product(sum(ultrafilter-levels, sum(sum(telophase, cocountable-reals), opc-rationals)), cocountable-reals), menger-filter)"
     },
     {
       "pattern": "100100000001001100100110010",
       "recipe": "sum(cocountable-reals, product(finite-leaf-extension(sum(ultrafilter-levels, sum(sum(telophase, opc-rationals), menger-filter))), cantor-cube-face-limits))"
+    },
+    {
+      "pattern": "100100000001001100100110011",
+      "recipe": "sum(cocountable-reals, cocountable-extension(sum(ultrafilter-levels, sum(sum(telophase, opc-rationals), menger-filter)), wide-set-layers))"
     },
     {
       "pattern": "100100000001001100101000000",
@@ -26346,6 +26946,10 @@
       "recipe": "sum(sum(two-limit-lattice, appert-space), product(menger-filter-set-with-isolated-points, baire-space))"
     },
     {
+      "pattern": "100100100001000000000100011",
+      "recipe": "sum(split-spokes, cocountable-extension(product(menger-filter-set-with-isolated-points, baire-space), finite-discrete))"
+    },
+    {
       "pattern": "100100100001000000001000000",
       "recipe": "sum(torus, product(sum(sum(appert-space, rationals), sum(two-limit-lattice, branch-fan)), baire-space))"
     },
@@ -26378,12 +26982,20 @@
       "recipe": "sum(alexandroff-duplicate(paired-moore), sum(sum(sum(sum(alexandroff-duplicate-cantor, metric-fan), two-limit-lattice), sum(appert-space, branch-fan)), menger-filter-set-with-isolated-points))"
     },
     {
+      "pattern": "100100100001000100000000011",
+      "recipe": "sum(split-spokes, cocountable-extension(product(telophase, paired-moore), finite-discrete))"
+    },
+    {
       "pattern": "100100100001000100100000000",
       "recipe": "sum(sum(sum(arens-square, sum(double-arrow, two-limit-lattice)), sum(appert-space, branch-fan)), menger-filter-set-with-isolated-points)"
     },
     {
       "pattern": "100100100001000100100000010",
       "recipe": "sum(sum(sum(sum(alexandroff-duplicate-cantor, metric-fan), two-limit-lattice), sum(appert-space, branch-fan)), menger-filter-set-with-isolated-points)"
+    },
+    {
+      "pattern": "100100100001000100100000011",
+      "recipe": "sum(sum(branch-fan, two-limit-lattice), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
     },
     {
       "pattern": "100100100001000100100100000",
@@ -26394,12 +27006,20 @@
       "recipe": "sum(sum(sum(double-arrow, two-limit-lattice), appert-space), menger-filter-set-with-isolated-points)"
     },
     {
+      "pattern": "100100100001000100100100011",
+      "recipe": "sum(split-spokes, cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
+    },
+    {
       "pattern": "100100100001000100100110000",
       "recipe": "sum(real-direct-sum, finite-leaf-extension(sum(ultrafilter-levels, sum(sum(telophase, opc-rationals), menger-filter))))"
     },
     {
       "pattern": "100100100001000100100110010",
       "recipe": "finite-leaf-extension(sum(ultrafilter-levels, sum(sum(telophase, opc-rationals), menger-filter)))"
+    },
+    {
+      "pattern": "100100100001000100100110011",
+      "recipe": "sum(split-spokes, cocountable-extension(sum(ultrafilter-levels, sum(sum(telophase, opc-rationals), menger-filter)), finite-discrete))"
     },
     {
       "pattern": "100100100001000100101000000",
@@ -26456,6 +27076,10 @@
     {
       "pattern": "100100100001000101000000010",
       "recipe": "sum(alexandroff-duplicate(paired-moore), sum(sum(two-limit-lattice, appert-space), duplicate-ladder-tree))"
+    },
+    {
+      "pattern": "100100100001000101000000011",
+      "recipe": "sum(split-spokes, cocountable-extension(product(modified-fort, paired-moore), finite-discrete))"
     },
     {
       "pattern": "100100100001000101111000000",
@@ -26670,6 +27294,10 @@
       "recipe": "product(product(sum(split-spokes, product(menger-filter-set-with-isolated-points, baire-space)), baire-space), appert-space)"
     },
     {
+      "pattern": "100100100001001000000100011",
+      "recipe": "sum(product(cantor-cube-face-limits, finite-leaf-extension(split-spokes)), cocountable-extension(product(menger-filter-set-with-isolated-points, baire-space), wide-set-layers))"
+    },
+    {
       "pattern": "100100100001001000001000000",
       "recipe": "product(sum(sum(appert-space, rationals), sum(two-limit-lattice, branch-fan)), baire-space)"
     },
@@ -26702,12 +27330,20 @@
       "recipe": "product(sum(alexandroff-duplicate(paired-moore), sum(sum(two-limit-lattice, appert-space), duplicate-ladder-tree)), cantor-cube-face-limits)"
     },
     {
+      "pattern": "100100100001001100000000011",
+      "recipe": "sum(product(cantor-cube-face-limits, finite-leaf-extension(split-spokes)), cocountable-extension(product(telophase, paired-moore), wide-set-layers))"
+    },
+    {
       "pattern": "100100100001001100100000000",
       "recipe": "sum(product(sum(sum(arens-square, sum(double-arrow, two-limit-lattice)), sum(appert-space, branch-fan)), rational-rows), menger-filter-set-with-dense-countable-set)"
     },
     {
       "pattern": "100100100001001100100000010",
       "recipe": "product(finite-leaf-extension(sum(product(sum(branch-fan, telophase), rational-rows), menger-filter)), cantor-cube-face-limits)"
+    },
+    {
+      "pattern": "100100100001001100100000011",
+      "recipe": "sum(product(sum(branch-fan, sum(two-limit-lattice, appert-space)), cantor-cube-face-limits), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
     },
     {
       "pattern": "100100100001001100100100000",
@@ -26718,12 +27354,20 @@
       "recipe": "product(finite-leaf-extension(sum(sum(telophase, appert-space), menger-filter-set-with-isolated-points)), cantor-cube-face-limits)"
     },
     {
+      "pattern": "100100100001001100100100011",
+      "recipe": "sum(product(cantor-cube-face-limits, finite-leaf-extension(split-spokes)), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
+    },
+    {
       "pattern": "100100100001001100100110000",
       "recipe": "product(finite-leaf-extension(sum(ultrafilter-levels, sum(sum(telophase, opc-rationals), menger-filter))), real-direct-sum)"
     },
     {
       "pattern": "100100100001001100100110010",
       "recipe": "product(finite-leaf-extension(sum(ultrafilter-levels, sum(sum(telophase, opc-rationals), menger-filter))), cantor-cube-face-limits)"
+    },
+    {
+      "pattern": "100100100001001100100110011",
+      "recipe": "sum(product(cantor-cube-face-limits, finite-leaf-extension(split-spokes)), cocountable-extension(sum(ultrafilter-levels, sum(sum(telophase, opc-rationals), menger-filter)), wide-set-layers))"
     },
     {
       "pattern": "100100100001001100101000000",
@@ -26734,8 +27378,20 @@
       "recipe": "sum(product(sum(branch-fan, sum(two-limit-lattice, appert-space)), cantor-cube-face-limits), product(duplicate-countable-ladder-tree, cantor-cube-face-limits))"
     },
     {
+      "pattern": "100100100001001100101000011",
+      "recipe": "sum(product(cantor-cube-face-limits, finite-leaf-extension(split-spokes)), cocountable-extension(ladder-tree, wide-set-layers))"
+    },
+    {
       "pattern": "100100100001001100101100000",
       "recipe": "sum(real-direct-sum, sum(product(sum(cofinal-flips, two-limit-lattice), rational-rows), countable-ladder-tree-times-nodes))"
+    },
+    {
+      "pattern": "100100100001001100101100010",
+      "recipe": "sum(product(sum(two-limit-lattice, sum(appert-space, compact-leaves)), cantor-cube-face-limits), cocountable-extension(bernstein-ladder-tree, wide-set-layers))"
+    },
+    {
+      "pattern": "100100100001001100101100011",
+      "recipe": "sum(product(cantor-cube-face-limits, finite-leaf-extension(split-spokes)), cocountable-extension(bernstein-ladder-tree, wide-set-layers))"
     },
     {
       "pattern": "100100100001001100101110000",
@@ -26746,12 +27402,20 @@
       "recipe": "sum(product(finite-leaf-extension(sum(ultrafilter-levels, sum(sum(telophase, cocountable-reals), opc-rationals))), cantor-cube-face-limits), product(duplicate-countable-ladder-tree, cantor-cube-face-limits))"
     },
     {
+      "pattern": "100100100001001100101110011",
+      "recipe": "sum(sum(product(cantor-cube-face-limits, finite-leaf-extension(split-spokes)), product(fibred-limit-copies, cantor-cube-face-limits)), cocountable-extension(ordinal-threshold, wide-set-layers))"
+    },
+    {
       "pattern": "100100100001001100101110100",
       "recipe": "sum(real-direct-sum, product(two-limit-lattice, countable-ladder-tree-times-nodes))"
     },
     {
       "pattern": "100100100001001100101110110",
       "recipe": "sum(product(cantor-cube-face-limits, finite-leaf-extension(split-spokes)), product(duplicate-countable-ladder-tree, cantor-cube-face-limits))"
+    },
+    {
+      "pattern": "100100100001001100101110111",
+      "recipe": "sum(product(cantor-cube-face-limits, finite-leaf-extension(split-spokes)), cocountable-extension(ordinal-threshold, wide-set-layers))"
     },
     {
       "pattern": "100100100001001101000000000",
@@ -30314,6 +30978,10 @@
       "recipe": "sum(sum(opc-arens-fort, appert-space), product(menger-filter-set-with-isolated-points, baire-space))"
     },
     {
+      "pattern": "100110000001000000000100011",
+      "recipe": "sum(opc-arens-fort, cocountable-extension(product(menger-filter-set-with-isolated-points, baire-space), finite-discrete))"
+    },
+    {
       "pattern": "100110000001000000001000000",
       "recipe": "sum(torus, product(sum(sum(opc-arens-fort, free-ultrafilter-topology), branch-fan), baire-space))"
     },
@@ -30346,12 +31014,20 @@
       "recipe": "sum(alexandroff-duplicate(paired-moore), sum(sum(sum(metric-fan, opc-arens-fort), sum(cocountable-reals-plus-punctured-tori, branch-fan)), menger-filter-set-with-isolated-points))"
     },
     {
+      "pattern": "100110000001000100000000011",
+      "recipe": "cocountable-extension(product(torus, paired-moore), isolated-limit-copies)"
+    },
+    {
       "pattern": "100110000001000100100000000",
       "recipe": "sum(sum(sum(rationals, opc-arens-fort), sum(torus, branch-fan)), menger-filter)"
     },
     {
       "pattern": "100110000001000100100000010",
       "recipe": "sum(sum(sum(metric-fan, opc-arens-fort), sum(cocountable-reals-plus-punctured-tori, branch-fan)), menger-filter-set-with-isolated-points)"
+    },
+    {
+      "pattern": "100110000001000100100000011",
+      "recipe": "sum(sum(opc-arens-fort, branch-fan), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
     },
     {
       "pattern": "100110000001000100100100000",
@@ -30362,12 +31038,20 @@
       "recipe": "sum(sum(sum(plane, opc-arens-fort), appert-space), menger-filter-set-with-isolated-points)"
     },
     {
+      "pattern": "100110000001000100100100011",
+      "recipe": "sum(opc-arens-fort, cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
+    },
+    {
       "pattern": "100110000001000100100110000",
       "recipe": "sum(ultrafilter-levels, sum(sum(opc-rationals-square, plane), menger-filter))"
     },
     {
       "pattern": "100110000001000100100110010",
       "recipe": "sum(alexandroff-duplicate(ultrafilter-levels), sum(sum(sum(plane, opc-arens-fort), compact-leaves), alexandroff-duplicate(menger-filter)))"
+    },
+    {
+      "pattern": "100110000001000100100110011",
+      "recipe": "sum(opc-arens-fort, cocountable-extension(sum(ultrafilter-levels, sum(sum(opc-rationals-square, plane), menger-filter)), finite-discrete))"
     },
     {
       "pattern": "100110000001000100101000000",
@@ -30424,6 +31108,10 @@
     {
       "pattern": "100110000001000101000000010",
       "recipe": "sum(alexandroff-duplicate(paired-moore), product(sum(sum(opc-arens-fort, branch-fan), ordinal-threshold), duplicate-countable-ladder-tree))"
+    },
+    {
+      "pattern": "100110000001000101000000011",
+      "recipe": "cocountable-extension(paired-moore, isolated-limit-copies)"
     },
     {
       "pattern": "100110000001000101111000000",
@@ -30638,6 +31326,10 @@
       "recipe": "sum(product(opc-arens-fort, cocountable-reals), product(menger-filter-set-with-isolated-points, baire-space))"
     },
     {
+      "pattern": "100110000001001000000100011",
+      "recipe": "sum(cocountable-reals, cocountable-extension(product(menger-filter-set-with-isolated-points, baire-space), wide-set-layers))"
+    },
+    {
       "pattern": "100110000001001000001000000",
       "recipe": "product(sum(sum(opc-arens-fort, free-ultrafilter-topology), branch-fan), baire-space)"
     },
@@ -30666,12 +31358,24 @@
       "recipe": "sum(product(opc-arens-fort, cocountable-reals), product(sum(cocountable-reals, real-direct-sum), paired-moore))"
     },
     {
+      "pattern": "100110000001001100000000010",
+      "recipe": "sum(cocountable-extension(paired-moore, wide-set-layers), sum(product(sum(sum(plane, opc-arens-fort), branch-fan), cocountable-reals), product(menger-filter-set-with-isolated-points, cocountable-reals)))"
+    },
+    {
+      "pattern": "100110000001001100000000011",
+      "recipe": "sum(cocountable-reals, cocountable-extension(paired-moore, perfect-set-layers))"
+    },
+    {
       "pattern": "100110000001001100100000000",
       "recipe": "sum(product(sum(sum(plane, opc-arens-fort), branch-fan), rational-rows), menger-filter)"
     },
     {
       "pattern": "100110000001001100100000010",
       "recipe": "sum(product(sum(sum(plane, opc-arens-fort), branch-fan), cocountable-reals), product(menger-filter-set-with-isolated-points, cocountable-reals))"
+    },
+    {
+      "pattern": "100110000001001100100000011",
+      "recipe": "sum(product(branch-fan, cocountable-reals), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
     },
     {
       "pattern": "100110000001001100100100000",
@@ -30682,8 +31386,20 @@
       "recipe": "sum(product(sum(torus, opc-arens-fort), cocountable-reals), product(menger-filter-set-with-isolated-points, cocountable-reals))"
     },
     {
+      "pattern": "100110000001001100100100011",
+      "recipe": "sum(cocountable-reals, cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
+    },
+    {
       "pattern": "100110000001001100100110000",
       "recipe": "sum(product(sum(ultrafilter-levels, sum(sum(opc-arens-fort, cocountable-reals), real-direct-sum)), cocountable-reals), menger-filter)"
+    },
+    {
+      "pattern": "100110000001001100100110010",
+      "recipe": "sum(product(cocountable-reals, duplicate-countable-ladder-tree), cocountable-extension(sum(ultrafilter-levels, sum(sum(opc-rationals-square, plane), menger-filter)), wide-set-layers))"
+    },
+    {
+      "pattern": "100110000001001100100110011",
+      "recipe": "sum(cocountable-reals, cocountable-extension(sum(ultrafilter-levels, sum(sum(opc-rationals-square, plane), menger-filter)), wide-set-layers))"
     },
     {
       "pattern": "100110000001001100101000000",
@@ -31454,6 +32170,10 @@
       "recipe": "sum(sum(two-sequences-ultrafilter-point, cofinal-flips), product(menger-filter-set-with-isolated-points, baire-space))"
     },
     {
+      "pattern": "100110100001000000000100011",
+      "recipe": "sum(fibred-limit-copies, cocountable-extension(product(menger-filter-set-with-isolated-points, baire-space), finite-discrete))"
+    },
+    {
       "pattern": "100110100001000000001000000",
       "recipe": "sum(torus, product(product(sum(two-sequences-ultrafilter-point, sum(branch-fan, sum(appert-space, compact-leaves))), rational-rows), baire-space))"
     },
@@ -31486,12 +32206,20 @@
       "recipe": "sum(alexandroff-duplicate(paired-moore), sum(two-sequences-ultrafilter-point, sum(sum(product(arens-fort-space, double-origin-plane), sum(cross-fan, branch-fan)), menger-filter-set-with-isolated-points)))"
     },
     {
+      "pattern": "100110100001000100000000011",
+      "recipe": "sum(fibred-limit-copies, cocountable-extension(sum(cantor-cube-face-limits, sum(rational-rows, product(weak-hilbert-space, paired-moore))), finite-discrete))"
+    },
+    {
       "pattern": "100110100001000100100000000",
       "recipe": "sum(two-sequences-ultrafilter-point, sum(sum(fourteen-set-original, sum(appert-space, sum(cross-fan, branch-fan))), menger-filter-set-with-isolated-points))"
     },
     {
       "pattern": "100110100001000100100000010",
       "recipe": "sum(two-sequences-ultrafilter-point, sum(sum(product(arens-fort-space, double-origin-plane), sum(cross-fan, branch-fan)), menger-filter-set-with-isolated-points))"
+    },
+    {
+      "pattern": "100110100001000100100000011",
+      "recipe": "sum(product(branch-fan, two-sequences-ultrafilter-point), cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
     },
     {
       "pattern": "100110100001000100100100000",
@@ -31502,12 +32230,20 @@
       "recipe": "sum(two-sequences-ultrafilter-point, sum(sum(sum(plane, opc-sequential-fan), appert-space), menger-filter-set-with-isolated-points))"
     },
     {
+      "pattern": "100110100001000100100100011",
+      "recipe": "sum(fibred-limit-copies, cocountable-extension(menger-filter-set-with-isolated-points, wide-set-layers))"
+    },
+    {
       "pattern": "100110100001000100100110000",
       "recipe": "sum(sum(arens-fort-triangle, rigid-tree-layer-plus-point), finite-leaf-extension(sum(ultrafilter-levels, sum(plane-plus-free-ultrafilter-topology, menger-filter))))"
     },
     {
       "pattern": "100110100001000100100110010",
       "recipe": "sum(arens-fort-triangle, finite-leaf-extension(sum(ultrafilter-levels, sum(plane-plus-free-ultrafilter-topology, menger-filter))))"
+    },
+    {
+      "pattern": "100110100001000100100110011",
+      "recipe": "sum(fibred-limit-copies, cocountable-extension(sum(ultrafilter-levels, sum(sum(opc-rationals-square, plane), menger-filter)), finite-discrete))"
     },
     {
       "pattern": "100110100001000100101000000",
@@ -31564,6 +32300,10 @@
     {
       "pattern": "100110100001000101000000010",
       "recipe": "sum(alexandroff-duplicate(paired-moore), sum(sum(two-sequences-ultrafilter-point, cofinal-flips), duplicate-ladder-tree))"
+    },
+    {
+      "pattern": "100110100001000101000000011",
+      "recipe": "sum(fibred-limit-copies, cocountable-extension(sum(arens-fort-triangle, paired-moore), finite-discrete))"
     },
     {
       "pattern": "100110100001000101111000000",
@@ -31814,6 +32554,10 @@
       "recipe": "sum(weak-hilbert-space, product(two-sequences-ultrafilter-point, menger-filter-set-with-dense-countable-set))"
     },
     {
+      "pattern": "100110100001001100100110000",
+      "recipe": "sum(product(sum(two-sequences-ultrafilter-point, shared-ultrafilter), real-direct-sum), cocountable-extension(sum(ultrafilter-levels, sum(sum(opc-rationals-square, plane), menger-filter)), wide-set-layers))"
+    },
+    {
       "pattern": "100110100001001100101000000",
       "recipe": "sum(product(sum(two-sequences-ultrafilter-point, sum(weak-hilbert-space, torus)), rational-rows), ladder-tree)"
     },
@@ -31852,6 +32596,14 @@
     {
       "pattern": "100110100001001110101100000",
       "recipe": "sum(product(cofinal-flips, real-direct-sum), sum(product(sum(two-sequences-ultrafilter-point, shared-ultrafilter), real-direct-sum), rationals))"
+    },
+    {
+      "pattern": "100110100001001110101110000",
+      "recipe": "sum(sum(product(interval-with-leaves, real-direct-sum), sum(product(sum(two-sequences-ultrafilter-point, shared-ultrafilter), real-direct-sum), product(cofinal-flips, real-direct-sum))), cocountable-extension(ladder-tree-copies, wide-set-layers))"
+    },
+    {
+      "pattern": "100110100001001110101110100",
+      "recipe": "sum(product(sum(two-sequences-ultrafilter-point, shared-ultrafilter), real-direct-sum), cocountable-extension(ladder-tree-copies, wide-set-layers))"
     },
     {
       "pattern": "100110100001001110101111000",
@@ -34094,6 +34846,10 @@
       "recipe": "sum(cocountable-reals-plus-punctured-tori, product(menger-filter-set-with-isolated-points, baire-space))"
     },
     {
+      "pattern": "110110000001000000000100011",
+      "recipe": "sum(cocountable-reals, cocountable-extension(product(menger-filter-set-with-isolated-points, baire-space), finite-discrete))"
+    },
+    {
       "pattern": "110110000001000000001000000",
       "recipe": "sum(torus, product(sum(free-ultrafilter-topology, branch-fan), baire-space))"
     },
@@ -34118,12 +34874,20 @@
       "recipe": "sum(alexandroff-duplicate(paired-moore), sum(sum(cocountable-reals-plus-punctured-tori, branch-fan), menger-filter-set-with-isolated-points))"
     },
     {
+      "pattern": "110110000001000100000000011",
+      "recipe": "cocountable-extension(product(torus, paired-moore), ordinal-threshold)"
+    },
+    {
       "pattern": "110110000001000100100000000",
       "recipe": "sum(sum(plane-plus-free-ultrafilter-topology, branch-fan), menger-filter)"
     },
     {
       "pattern": "110110000001000100100000010",
       "recipe": "sum(sum(cocountable-reals-plus-punctured-tori, branch-fan), menger-filter-set-with-isolated-points)"
+    },
+    {
+      "pattern": "110110000001000100100000011",
+      "recipe": "sum(sum(cocountable-reals, branch-fan), cocountable-extension(sum(torus, menger-filter-set-with-isolated-points), finite-discrete))"
     },
     {
       "pattern": "110110000001000100100100000",
@@ -34134,12 +34898,20 @@
       "recipe": "sum(cocountable-reals-plus-punctured-tori, menger-filter-set-with-isolated-points)"
     },
     {
+      "pattern": "110110000001000100100100011",
+      "recipe": "sum(cocountable-reals, cocountable-extension(sum(torus, menger-filter-set-with-isolated-points), finite-discrete))"
+    },
+    {
       "pattern": "110110000001000100100110000",
       "recipe": "sum(ultrafilter-levels, sum(plane-plus-free-ultrafilter-topology, menger-filter))"
     },
     {
       "pattern": "110110000001000100100110010",
       "recipe": "sum(alexandroff-duplicate(ultrafilter-levels), sum(sum(cocountable-reals-plus-punctured-tori, compact-leaves), alexandroff-duplicate(menger-filter)))"
+    },
+    {
+      "pattern": "110110000001000100100110011",
+      "recipe": "sum(cocountable-reals, cocountable-extension(sum(ultrafilter-levels, sum(plane-plus-free-ultrafilter-topology, menger-filter)), finite-discrete))"
     },
     {
       "pattern": "110110000001000100101000000",
@@ -34196,6 +34968,10 @@
     {
       "pattern": "110110000001000101000000010",
       "recipe": "sum(alexandroff-duplicate(paired-moore), sum(sum(branch-fan, compact-leaves), ordinal-threshold))"
+    },
+    {
+      "pattern": "110110000001000101000000011",
+      "recipe": "cocountable-extension(paired-moore, ordinal-threshold)"
     },
     {
       "pattern": "110110000001000101111000000",
@@ -34698,6 +35474,10 @@
       "recipe": "sum(finite-leaf-extension(cocountable-reals), product(menger-filter-set-with-isolated-points, baire-space))"
     },
     {
+      "pattern": "110110100001000000000100011",
+      "recipe": "sum(finite-leaf-extension(cocountable-reals), cocountable-extension(product(menger-filter-set-with-isolated-points, baire-space), finite-discrete))"
+    },
+    {
       "pattern": "110110100001000000001000000",
       "recipe": "sum(finite-leaf-extension(free-ultrafilter-topology), sum(cross-fan, product(sum(weak-hilbert-space, branch-fan), baire-space)))"
     },
@@ -34722,12 +35502,20 @@
       "recipe": "finite-leaf-extension(product(sum(cocountable-reals, real-direct-sum), paired-moore))"
     },
     {
+      "pattern": "110110100001000100000000011",
+      "recipe": "sum(finite-leaf-extension(ordinal-threshold), cocountable-extension(product(torus, paired-moore), finite-discrete))"
+    },
+    {
       "pattern": "110110100001000100100000000",
       "recipe": "sum(rationals, sum(finite-leaf-extension(sum(cocountable-reals, branch-fan)), sum(torus, menger-filter-set-with-isolated-points)))"
     },
     {
       "pattern": "110110100001000100100000010",
       "recipe": "sum(finite-leaf-extension(sum(cocountable-reals, branch-fan)), sum(torus, menger-filter-set-with-isolated-points))"
+    },
+    {
+      "pattern": "110110100001000100100000011",
+      "recipe": "sum(finite-leaf-extension(sum(cocountable-reals, branch-fan)), cocountable-extension(sum(torus, menger-filter-set-with-isolated-points), finite-discrete))"
     },
     {
       "pattern": "110110100001000100100100000",
@@ -34738,12 +35526,20 @@
       "recipe": "sum(finite-leaf-extension(cocountable-reals), sum(torus, menger-filter-set-with-isolated-points))"
     },
     {
+      "pattern": "110110100001000100100100011",
+      "recipe": "sum(finite-leaf-extension(cocountable-reals), cocountable-extension(sum(torus, menger-filter-set-with-isolated-points), finite-discrete))"
+    },
+    {
       "pattern": "110110100001000100100110000",
       "recipe": "sum(real-direct-sum, finite-leaf-extension(sum(ultrafilter-levels, sum(plane-plus-free-ultrafilter-topology, menger-filter))))"
     },
     {
       "pattern": "110110100001000100100110010",
       "recipe": "finite-leaf-extension(sum(ultrafilter-levels, sum(plane-plus-free-ultrafilter-topology, menger-filter)))"
+    },
+    {
+      "pattern": "110110100001000100100110011",
+      "recipe": "sum(finite-leaf-extension(cocountable-reals), cocountable-extension(sum(ultrafilter-levels, sum(plane-plus-free-ultrafilter-topology, menger-filter)), finite-discrete))"
     },
     {
       "pattern": "110110100001000100101000000",
@@ -34800,6 +35596,10 @@
     {
       "pattern": "110110100001000101000000010",
       "recipe": "finite-leaf-extension(product(free-ultrafilter-topology, paired-moore))"
+    },
+    {
+      "pattern": "110110100001000101000000011",
+      "recipe": "sum(finite-leaf-extension(ordinal-threshold), cocountable-extension(paired-moore, finite-discrete))"
     },
     {
       "pattern": "110110100001000101111000000",
