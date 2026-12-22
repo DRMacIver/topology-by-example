@@ -1166,17 +1166,21 @@ class OperatorEngine:
         self,
         op_id: str,
         arg_pairs: Sequence[tuple[Mapping[str, bool], Mapping[str, bool] | None]],
-    ) -> None:
-        """Batch-populate the exact SAT backbone cache for ``op_id`` across many independent inputs."""
+    ) -> list[dict[str, bool] | None] | None:
+        """Batch-populate the exact SAT backbone cache for ``op_id`` across many independent inputs.
+
+        Returns the list of backbone dicts (aligned with ``arg_pairs``) when the native batch path
+        is available, or ``None`` otherwise."""
         if not arg_pairs:
-            return
+            return []
         solver = self._solver(op_id)
         if not hasattr(solver, "forced_literals_batch"):
-            return
+            return None
         cache = self._backbone_cache()
         if cache is None:
-            return
+            return None
         op = self.operators[op_id]
+        ordered_keys: list[tuple[str, frozenset[int]]] = []
         pending_keys: list[tuple[str, frozenset[int]]] = []
         pending_assumps: list[list[int]] = []
         seen: set[frozenset[int]] = set()
@@ -1187,26 +1191,27 @@ class OperatorEngine:
                 assumps += self.arg_literals(arg2, op.arg2_offset)
             fkey = frozenset(assumps)
             ckey = (op_id, fkey)
+            ordered_keys.append(ckey)
             if ckey in cache or fkey in seen:
                 continue
             seen.add(fkey)
             pending_keys.append(ckey)
             pending_assumps.append(assumps)
-        if not pending_keys:
-            return
-        res_off = op.result_offset
-        var = self.theory.var
-        all_props = self.theory.all_props
-        probe_vars = [res_off + var[p] for p in all_props]
-        results = solver.forced_literals_batch(pending_assumps, probe_vars)
-        for ckey, res in zip(pending_keys, results, strict=True):
-            if res is None:
-                cache[ckey] = None
-            else:
-                cache[ckey] = {
-                    all_props[(l if l > 0 else -l) - res_off - 1]: (l > 0)
-                    for l in res
-                }
+        if pending_keys:
+            res_off = op.result_offset
+            var = self.theory.var
+            all_props = self.theory.all_props
+            probe_vars = [res_off + var[p] for p in all_props]
+            results = solver.forced_literals_batch(pending_assumps, probe_vars)
+            for ckey, res in zip(pending_keys, results, strict=True):
+                if res is None:
+                    cache[ckey] = None
+                else:
+                    cache[ckey] = {
+                        all_props[(l if l > 0 else -l) - res_off - 1]: (l > 0)
+                        for l in res
+                    }
+        return [cache[ckey] for ckey in ordered_keys]
 
     def forced_result_literals(
         self,

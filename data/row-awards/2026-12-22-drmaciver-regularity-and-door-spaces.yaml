@@ -1,0 +1,19 @@
+id: 2026-12-22-drmaciver-regularity-and-door-spaces
+date: "2026-12-22"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code / Codex
+model: Claude Opus 5.6 / GPT-6
+scope: all
+base_snapshot: 2026-12-22-1053-96dcd4327
+head_snapshot: 2026-12-22-1145-98fe9a5a9
+delta_bits_mature: 0.033049
+points: 99
+commit: 98fe9a5a9
+notes: >-
+  David R. MacIver directed the regularity theorem and dense stratifications in
+  #1578 and the countable metrizable, door and almost discrete profiles in
+  #1585, both written by Claude, and the finite T₀ and Artinian theorems in
+  #1597, written by Codex. These supplied all changes to the counting inputs
+  between the two measurements. The other work in the interval changed tools,
+  notes, certificates and general theorems only.
