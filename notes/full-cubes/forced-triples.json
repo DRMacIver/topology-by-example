@@ -170,8 +170,27 @@
   {"recipe": "closed-extension(free-ultrafilter-in-cantor-space)", "assignments": [
    {"has-cut-point": true, "k-lindelof": true, "omega-choose-groupable": false}
   ]},
+  {"recipe": "closed-extension(sum(affine-order,one-point-space))", "assignments": [
+   {"abelian-homeomorphism-group": false, "has-cut-point": true, "nontrivial-point-stabilizers": false}
+  ]},
+  {"recipe": "closed-extension(sum(right-order-integers,one-point-space))", "assignments": [
+   {"compact-open-homeo-group": false, "has-cut-point": true, "nontrivial-point-stabilizers": false}
+  ]},
   {"recipe": "dense-attachment(circle,complete-q-branching-tree)", "assignments": [
    {"euler-characteristic-zero": true, "has-cut-point": true, "nowhere-locally-compact": true}
+  ]},
+  {"recipe": "finite-subset-order", "assignments": [
+   {"compact-open-homeo-group": false, "nontrivial-point-stabilizers": false, "torsion-homeomorphism-group": true}
+  ]},
+  {"recipe": "finite-subset-upper-sets", "assignments": [
+   {"countable-dimensional": true, "countable-homeomorphism-group": false, "nontrivial-point-stabilizers": false}
+  ]},
+  {"recipe": "paired-plane", "assignments": [
+   {"abelian-homeomorphism-group": true, "cozero-complemented": false, "nowhere-locally-compact": true},
+   {"compact-open-homeo-group": true, "cozero-complemented": false, "nowhere-locally-compact": true},
+   {"countable-homeomorphism-group": true, "cozero-complemented": false, "nowhere-locally-compact": true},
+   {"cozero-complemented": false, "nontrivial-point-stabilizers": false, "nowhere-locally-compact": true},
+   {"cozero-complemented": false, "nowhere-locally-compact": true, "torsion-homeomorphism-group": true}
   ]},
   {"recipe": "private-extension(circle)", "assignments": [
    {"euler-characteristic-zero": true, "has-cut-point": true, "nontrivial-point-stabilizers": true},
@@ -330,6 +349,12 @@
    {"abelian-homeomorphism-group": false, "countable-dimensional": false, "nontrivial-point-stabilizers": false},
    {"countable-dimensional": false, "nontrivial-point-stabilizers": false, "torsion-homeomorphism-group": false}
   ]},
+  {"recipe": "sum(closed-extension-rigid-tree-layer,rigid-nine-point-order)", "assignments": [
+   {"abelian-homeomorphism-group": true, "euler-characteristic-zero": true, "k1-space": false},
+   {"countable-homeomorphism-group": true, "euler-characteristic-zero": true, "k1-space": false},
+   {"euler-characteristic-zero": true, "k1-space": false, "nontrivial-point-stabilizers": false},
+   {"euler-characteristic-zero": true, "k1-space": false, "torsion-homeomorphism-group": true}
+  ]},
   {"recipe": "sum(discrete-three,left-ray-omega-one)", "assignments": [
    {"countable-dimensional": false, "countable-homeomorphism-group": true, "nontrivial-point-stabilizers": true}
   ]},
@@ -360,6 +385,10 @@
    {"finitely-generated-fundamental-group": false, "finitely-generated-homology": true, "k-lindelof": false},
    {"finitely-generated-fundamental-group": false, "finitely-generated-homology": true, "omega-choose-groupable": false}
   ]},
+  {"recipe": "sum(open-extension-rigid-tree-layer,rigid-nine-point-order)", "assignments": [
+   {"abelian-homeomorphism-group": true, "countable-pi-character": false, "euler-characteristic-zero": true},
+   {"countable-pi-character": false, "euler-characteristic-zero": true, "nontrivial-point-stabilizers": false}
+  ]},
   {"recipe": "sum(real-layered-space,chain-extension(moore-ray))", "assignments": [
    {"abelian-homeomorphism-group": true, "aspherical": false, "compact-open-homeo-group": false},
    {"abelian-homeomorphism-group": true, "aspherical": false, "countable-homeomorphism-group": false},
@@ -383,6 +412,14 @@
    {"has-cut-point": false, "nontrivial-point-stabilizers": false, "torsion-free-homology": false},
    {"nontrivial-point-stabilizers": false, "pseudocompact": false, "torsion-homeomorphism-group": false},
    {"nontrivial-point-stabilizers": false, "torsion-free-homology": false, "torsion-homeomorphism-group": false}
+  ]},
+  {"recipe": "sum(real-layered-space,rigid-nine-point-order)", "assignments": [
+   {"abelian-homeomorphism-group": true, "compact-open-homeo-group": false, "euler-characteristic-zero": true},
+   {"abelian-homeomorphism-group": true, "countable-homeomorphism-group": false, "euler-characteristic-zero": true},
+   {"abelian-homeomorphism-group": true, "euler-characteristic-zero": true, "torsion-homeomorphism-group": false},
+   {"compact-open-homeo-group": false, "euler-characteristic-zero": true, "nontrivial-point-stabilizers": false},
+   {"countable-homeomorphism-group": false, "euler-characteristic-zero": true, "nontrivial-point-stabilizers": false},
+   {"euler-characteristic-zero": true, "nontrivial-point-stabilizers": false, "torsion-homeomorphism-group": false}
   ]},
   {"recipe": "sum(rigid-antipodal,real-layered-space)", "assignments": [
    {"compact-open-homeo-group": false, "nontrivial-point-stabilizers": false, "torsion-free-fundamental-group": false}
@@ -470,6 +507,10 @@
    {"compact-open-homeo-group": false, "countable-pi-character": false, "nontrivial-point-stabilizers": false},
    {"compact-open-homeo-group": false, "k1-space": false, "nontrivial-point-stabilizers": false}
   ]},
+  {"recipe": "sum(sharp-layered-space,rigid-nine-point-order)", "assignments": [
+   {"abelian-homeomorphism-group": false, "euler-characteristic-zero": true, "nontrivial-point-stabilizers": false},
+   {"countable-homeomorphism-group": true, "euler-characteristic-zero": true, "torsion-homeomorphism-group": false}
+  ]},
   {"recipe": "sum(sparse-gap-grid,chain-extension(higman-ray))", "assignments": [
    {"abelian-homeomorphism-group": true, "countable-pi-character": false, "finitely-generated-fundamental-group": false},
    {"countable-pi-character": false, "finitely-generated-fundamental-group": false, "nontrivial-point-stabilizers": false}
@@ -556,29 +597,5 @@
    {"compact-open-homeo-group": false, "has-cut-point": true, "trivial-first-homology": false}
   ]}
  ],
- "missing": [
-  {"abelian-homeomorphism-group": true, "compact-open-homeo-group": false, "euler-characteristic-zero": true},
-  {"abelian-homeomorphism-group": true, "countable-homeomorphism-group": false, "euler-characteristic-zero": true},
-  {"abelian-homeomorphism-group": true, "countable-pi-character": false, "euler-characteristic-zero": true},
-  {"abelian-homeomorphism-group": true, "cozero-complemented": false, "nowhere-locally-compact": true},
-  {"abelian-homeomorphism-group": true, "euler-characteristic-zero": true, "k1-space": false},
-  {"abelian-homeomorphism-group": false, "euler-characteristic-zero": true, "nontrivial-point-stabilizers": false},
-  {"abelian-homeomorphism-group": true, "euler-characteristic-zero": true, "torsion-homeomorphism-group": false},
-  {"abelian-homeomorphism-group": false, "has-cut-point": true, "nontrivial-point-stabilizers": false},
-  {"compact-open-homeo-group": true, "cozero-complemented": false, "nowhere-locally-compact": true},
-  {"compact-open-homeo-group": false, "euler-characteristic-zero": true, "nontrivial-point-stabilizers": false},
-  {"compact-open-homeo-group": false, "has-cut-point": true, "nontrivial-point-stabilizers": false},
-  {"compact-open-homeo-group": false, "nontrivial-point-stabilizers": false, "torsion-homeomorphism-group": true},
-  {"countable-dimensional": true, "countable-homeomorphism-group": false, "nontrivial-point-stabilizers": false},
-  {"countable-homeomorphism-group": true, "cozero-complemented": false, "nowhere-locally-compact": true},
-  {"countable-homeomorphism-group": true, "euler-characteristic-zero": true, "k1-space": false},
-  {"countable-homeomorphism-group": false, "euler-characteristic-zero": true, "nontrivial-point-stabilizers": false},
-  {"countable-homeomorphism-group": true, "euler-characteristic-zero": true, "torsion-homeomorphism-group": false},
-  {"countable-pi-character": false, "euler-characteristic-zero": true, "nontrivial-point-stabilizers": false},
-  {"cozero-complemented": false, "nontrivial-point-stabilizers": false, "nowhere-locally-compact": true},
-  {"cozero-complemented": false, "nowhere-locally-compact": true, "torsion-homeomorphism-group": true},
-  {"euler-characteristic-zero": true, "k1-space": false, "nontrivial-point-stabilizers": false},
-  {"euler-characteristic-zero": true, "k1-space": false, "torsion-homeomorphism-group": true},
-  {"euler-characteristic-zero": true, "nontrivial-point-stabilizers": false, "torsion-homeomorphism-group": false}
- ]
+ "missing": []
 }

@@ -3,12 +3,12 @@
 Every set of 42 properties which passes the recorded theorems contains the same 21 properties, by an external SAT calculation. An
 impossible assignment to three of them would therefore lower the upper bound of 42 on the dimension of a
 full cube. When this search began, 389 assignments on triples of the 21 had no known example. The
-certificate [`forced-triples.json`](forced-triples.json) gives examples for 366 of them, as recipes
+certificate [`forced-triples.json`](forced-triples.json) gives an example for each of them, as recipes
 built from the catalogue with its operators.
 
-None of the 366 is an obstruction. The 23 assignments listed under `missing` have no recipe here. They
-have no known contradiction either. Most ask for trivial point stabilizers, or for Euler
-characteristic zero together with a small homeomorphism group.
+None of the 389 is therefore an obstruction, and the list `missing` in the certificate is empty.
+Lowering the bound through the 21 properties alone would need an impossible assignment to at least
+four of them.
 
 ## Replaying
 
@@ -40,6 +40,11 @@ external search and is not recomputed.
   T₀ P-space. The [homeomorphisms of its product](../../content/theorems/product-split-p-space.md) with a
   connected separable Hausdorff space act separately on the two factors. A rigid nowhere locally
   compact second factor gives the required example.
+- **Euler characteristic zero with a small homeomorphism group.** The
+  [rigid nine-point order](../../content/spaces/rigid-nine-point-order/index.md) has Euler characteristic $-1$,
+  so its [sum with a rationally acyclic space](../../content/theorems/sum-euler-minus-one.md) has Euler
+  characteristic zero. The [stabilizer rule for sums](../../content/theorems/sum-nontrivial-point-stabilizers.md)
+  shows that the sums used here have a point with trivial stabilizer.
 - **Selection.** A closed extension is k-Lindelöf or
   [ω-choose groupable](../../content/theorems/closed-extension-omega-choose-groupable.md) exactly when the original
   space is. The [free ultrafilter in the Cantor space](../../content/spaces/free-ultrafilter-in-cantor-space/index.md)

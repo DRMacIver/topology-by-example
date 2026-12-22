@@ -1879,19 +1879,22 @@ def test_core_patterns_for_stabilizers_and_abelian_groups(real_content):
     order = "rigid-nine-point-order"
     expected = {
         f"sum(real-layered-space,{order})":
-            {EULER: True, abelian: True, compact_open: False, countable: False, torsion: False},
-        f"sum(sharp-layered-space,{order})": {EULER: True, abelian: False},
+            {EULER: True, abelian: True, compact_open: False, countable: False, torsion: False,
+             stabilizers: False},
+        f"sum(sharp-layered-space,{order})":
+            {EULER: True, abelian: False, countable: True, torsion: False, stabilizers: False},
         f"sum(open-extension-rigid-tree-layer,{order})":
-            {EULER: True, abelian: True, "countable-pi-character": False},
+            {EULER: True, abelian: True, "countable-pi-character": False, stabilizers: False},
         f"sum(closed-extension-rigid-tree-layer,{order})":
-            {EULER: True, abelian: True, "k1-space": False},
+            {EULER: True, abelian: True, "k1-space": False, countable: True, torsion: True,
+             stabilizers: False},
         "paired-plane":
             {"nowhere-locally-compact": True, "cozero-complemented": False, stabilizers: False,
              abelian: True, compact_open: True, countable: True, torsion: True},
         "closed-extension(sum(affine-order,one-point-space))":
-            {abelian: False, cut: True},
+            {abelian: False, cut: True, stabilizers: False},
         "closed-extension(sum(right-order-integers,one-point-space))":
-            {compact_open: False, cut: True},
+            {compact_open: False, cut: True, stabilizers: False},
         "finite-subset-order": {compact_open: False, torsion: True, stabilizers: False},
         "closed-extension(finite-subset-order)": {stabilizers: False},
         "finite-subset-upper-sets":
