@@ -99,9 +99,13 @@ def _parallel_heavy_cubes(request, real_content) -> dict[str, str] | None:
         or len(request.session.items) < 8
     ):
         return None
-    # Build the shared OperatorEngine once before forking so workers share its CNF/tables COW.
-    with _real_engine(real_content):
-        pass
+    # Build the shared OperatorEngine, ZFC space rows, and sum_laws cache once before forking so
+    # all 4 workers share them copy-on-write instead of running ~500 SAT solves per worker.
+    from topology_by_example.content import prefetch_space_rows
+
+    prefetch_space_rows(real_content, real_content.spaces)
+    with _real_engine(real_content) as engine:
+        sum_laws(engine, engine.theory.all_props)
     selected = {
         item.originalname
         for item in request.session.items
