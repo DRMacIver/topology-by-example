@@ -5,10 +5,10 @@ from itertools import chain
 import attachments
 import chains
 import ends
-import moving
 import marked_support
 from marked_infinite import BY_SIG, collect
 from marked_motion import (
+    motion_models,
     ABELIAN,
     CLOSED,
     CUT,
@@ -28,7 +28,7 @@ from marked_motion import (
 
 def inputs(c, th, decisions):
     """Choose a finite marked space with a marked closed point and an open end."""
-    selected = [t for t in moving.models(th, decisions) if t[3][3]]
+    selected = [t for t in motion_models(th, decisions) if t[3][3]]
     rigid = (t for t in ends.models() if t[0]["rigid"])
     partners = [t for t in chain(rigid, marked_support.partners()) if not t[0][CLOSED]]
     return bases(c, th, selected, partners)

@@ -10,8 +10,11 @@ public import TopologyByExample.Theorems.ArtinianCountableFixed
 public import TopologyByExample.Theorems.ArtinianHomotopy
 public import TopologyByExample.Theorems.AveragedCones
 import TopologyByExample.Theorems.Compactness
+import TopologyByExample.Theorems.DistinguishedPoints
 import TopologyByExample.Theorems.DomainTheoryOperatorTransfers
+import TopologyByExample.Theorems.HasClosedPoint
 import TopologyByExample.Theorems.LeafBundle026
+import TopologyByExample.Theorems.TriageBatch4Theorems
 import all TopologyByExample.Theorems.PathComponentTorsion
 import Mathlib.Topology.Constructions.SumProd
 
@@ -19,7 +22,8 @@ import Mathlib.Topology.Constructions.SumProd
 # Fixed points in invariant components of Artinian spaces
 
 In an extremally disconnected space a homeomorphism of a component
-fixes its unique generic point. For a countably compact coherent space
+fixes its unique generic point. In a compact normal space it fixes
+its unique closed point. For a countably compact coherent space
 an aspherical component with finite fundamental group is rationally
 acyclic, so the fixed point theorem for countably compact spaces applies.
 
@@ -51,6 +55,22 @@ theorem fixed_extremal [ExtremallyDisconnected X] (hi : ¬ FiniteHomeomorphismGr
     exact mem_image_of_mem f hq.mem
   refine ⟨fun f ↦ ⟨q, (Specializes.antisymm ?_ (hq.specializes (hm f))).eq⟩⟩
   simpa using (hq.specializes (hm f.symm)).map f.continuous
+
+/-- In a compact normal Artinian T₀ space, an infinite abelian
+homeomorphism group preserves a component with a unique closed point. -/
+theorem fixed_compact_normal [CompactSpace X] [NormalSpace X]
+    (hi : ¬ FiniteHomeomorphismGroup X) : HomeomorphismFixedPointProperty X := by
+  have := ArtinianSpace.alexandrov (X := X)
+  apply fixed_of_pieces hi
+  intro p
+  rw [pathComponent_eq_connectedComponent]
+  have : PSpace X := alexandrov_pSpace
+  have := PSpace.ultraconnected_connectedComponent p
+  have : Nonempty (connectedComponent p) := ⟨⟨p, mem_connectedComponent⟩⟩
+  have : CompactSpace (connectedComponent p) :=
+    isCompact_iff_compactSpace.mp isClosed_connectedComponent.isCompact
+  have : HasClosedPoint (connectedComponent p) := hasClosedPoint_of_compactSpace_t0Space
+  exact HasClosedPoint.fixedPoint_of_ultraconnected
 
 /-- A homeomorphism fixes a point if the space is countably compact,
 coherent and aspherical with finite fundamental groups, and the

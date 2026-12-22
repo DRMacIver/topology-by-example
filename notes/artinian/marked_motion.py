@@ -10,6 +10,7 @@ import attachments
 import chains
 import ends
 import moving
+import poles
 from ends import ABELIAN, CLOSED, CWH, DIM, FINITE, HFPP, PSEUDO, STAB, TORSION
 from marked import guard
 from marked_infinite import BY_SIG, SIZES, collect
@@ -20,21 +21,35 @@ KERNEL = "van-douwen-d-space"
 OPEN = "has-isolated-point"
 
 
+def motion_models(th, decisions):
+    """Motion models and the pole models already checked by poles.check."""
+    yield from moving.models(th, decisions)
+    for rule, term, w, flags in poles.models():
+        if rule not in ("apartWord", "connectedWord"):
+            continue
+        p, s, a, d, c, ab = flags
+        if not c and not s:
+            yield rule, term.replace(" ", "-"), w, (p, s, a, True, False, d, c, ab)
+
+
 def bases(c, th, selected, partners):
-    """Use Moving.Certified for the left factor and an end with |F|+2 initial points.
+    """Use Moving.Certified or Poles.Output for the left factor and an end with |F|+2 initial points.
 
     The finite Motion certificate supplies a nonidentity symmetry and a
     pair of different closed points with a common generisation. Thus
     rigidity, collectionwise Hausdorffness and pseudonormality all fail.
-    Omit the three action coordinates that can depend on the particular
-    finite witness. Retain the witness and its endpoint tests together.
+    Omit the action coordinates and ordinary fixed-point coordinate that can
+    depend on the particular witness. Retain its endpoint tests.
     """
     n = th.nvars
     by_left = defaultdict(list)
     seen = set()
     for rule, name, w, flags in selected:
         p, s, a, b, h, d, _, controlled = flags
-        body = moving.body(th, w, p, s)
+        # Pole models can leave the ordinary fixed-point sign free.
+        body = tuple(
+            v for v in moving.body(th, w, p, s) if abs(v) != th.var["fixed-point-property"]
+        )
         key = (body, a, b, h, d, controlled)
         if key in seen:
             continue
@@ -44,7 +59,9 @@ def bases(c, th, selected, partners):
     with OperatorEngine(c, th, only={"product"}) as engine:
         op = engine.operators["product"]
         assert op.arg1_offset == 0 and op.arg2_offset == n and op.result_offset == 2 * n
-        projected = tuple(p for p in th.all_props if p not in {STAB, HFPP, ABELIAN})
+        projected = tuple(
+            p for p in th.all_props if p not in {STAB, HFPP, ABELIAN, "fixed-point-property"}
+        )
         plan = engine.slice_plan(projected)
         left = [[*body, -th.var[PSEUDO], -th.var[CWH], -th.var["rigid"]] for body in by_left]
         right = []
@@ -192,8 +209,8 @@ def marked_motion(c, th, decisions, *, proofs=False):
             or t.lean != "TopologyByExample.MarkedFibres.Moving." + name
         ):
             raise ValueError("unexpected theorem linkage", page)
-    selected = list(moving.models(th, decisions))
+    selected = list(motion_models(th, decisions))
     if proofs:
-        moving.check(selected)
+        moving.check(list(moving.models(th, decisions)))
     partners = [t for t in ends.models() if t[0]["rigid"] and t[0][CWH]]
     return collect(c, th, list(quotients(c, th, selected, partners)), applications)

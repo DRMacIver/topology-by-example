@@ -21,6 +21,8 @@ It is neither [extremally disconnected](../properties/extremally-disconnected.md
 nor [collectionwise Hausdorff](../properties/collectionwise-hausdorff.md).
 It has [dimension at most one](../properties/dim-at-most-one.md)
 exactly when $X$ does.
+If $X$ fails collectionwise Hausdorffness, $E$ has a
+[closed triple](closed-triple-embedding.md).
 
 ## Proof
 
@@ -46,6 +48,11 @@ the asserted control.
 Deleting $q_0$ separates the rest of its chain from the remainder
 of the space. Every neighbourhood of either $x$ or $q_n$ contains
 $q_0$, so the two distinct closed points cannot be separated. The
+failure of collectionwise Hausdorffness in $X$ would give at least
+two closed points there, by the
+[closed pair criterion](indiscrete-fibres-collectionwise-hausdorff.md)
+applied to the identity map. Another such point besides $x$ gives
+the third member of the triple. The
 closure of $\{q_0\}$ cannot be open, since its intersection with $X$
 is $\{x\}$ and $X$ is connected and nontrivial. Finally the marked
 points in $X$ have disjoint singleton closures, so the
