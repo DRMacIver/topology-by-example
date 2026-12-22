@@ -102,7 +102,7 @@ FORCING_AXIOMS: tuple[ForcingAxiomSpec, ...] = (
         lean_prop="Cardinal.continuum.{0} = Cardinal.aleph 1",
         patterns=(
             r"\bCH\b",
-            r"continuum hypothesis",
+            r"(?<!generali[sz]ed )continuum hypothesis",
             r"\\mathrm\{CH\}",
             r"\\mathsf\{CH\}",
             r"𝔠\s*=\s*ℵ[₁1]",
@@ -482,6 +482,16 @@ FORCING_AXIOMS: tuple[ForcingAxiomSpec, ...] = (
         lean_prop="TopologyByExample.SetTheory.ExistsLuzinSet",
         patterns=(r"\b(?:Exists|Is)LuzinSet\b", r"\bLu[sz]in[- ]sets?\b"),
     ),
+    ForcingAxiomSpec(
+        id="gch",
+        symbol="GCH",
+        name="Generalized Continuum Hypothesis",
+        group="A: Cardinal arithmetic",
+        forcing_sentence="gchSentence",
+        forcing_module="TopologyByExample.Axioms.Independence.DiamondStatGch",
+        lean_prop="TopologyByExample.Cardinals.GCH.{0}",
+        patterns=(r"\bGCH\b", r"\bgenerali[sz]ed continuum hypothesis\b"),
+    ),
 )
 
 AXIOM_BY_ID: dict[str, ForcingAxiomSpec] = {a.id: a for a in FORCING_AXIOMS}
@@ -496,7 +506,9 @@ def _model_values(row: Sequence[str]) -> dict[str, str]:
 # Columns follow AXIOM_ORDER:
 # [ch, c=ℵ₂, ℵ₂<c, ℵ_ω≤c, ℵ_ω≤2^c, 2^{ℵ₁}=c, b=ℵ₁, t=ℵ₁, t=c, s=ℵ₁, p=c, d=ℵ₁,
 #  MA(σ-c), MA(ℵ₁), OCA, PFA, ◊, ◊(S), ST, ♣*, NSV, NSV_σ, D₂+coding, BC, Miller, Laver,
-#  cov(ℳ)=ℵ₁, non(ℳ)=ℵ₁, Luzin]
+#  cov(ℳ)=ℵ₁, non(ℳ)=ℵ₁, Luzin, GCH]
+# Model 1 has GCHIn. Every other model fails CH except 5a, where
+# PowerContinuumGeAlephOmegaIn contradicts gchIn_implies_not_powerContinuumGeAlephOmegaIn.
 # See four_models_diagonal_regrouping for Models 2, 9, A, B. The Cohen proofs
 # cohenPoset_not_meagreCoveringEqAleph1In and cohenPoset_existsLuzinSetIn
 # also apply to the last forcing in 3 and 5b. CH gives all three positive
@@ -520,7 +532,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "T", "F", "F", "F", "F", "F", "T", "T", "T", "T", "T", "T",
             "T", "F", "?", "F", "T", "T", "T", "T", "?", "?", "?", "?", "F", "F",
-            "T", "T", "T",
+            "T", "T", "T", "T",
         ]),
     ),
     ForcingModelSpec(
@@ -535,7 +547,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "T", "T", "F", "T", "F", "F",
             "F", "F", "?", "F", "F", "?", "T", "T", "T", "?", "T", "?", "F", "F",
-            "F", "T", "T",
+            "F", "T", "T", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -549,7 +561,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "F", "T", "T", "T", "T", "T", "T", "F", "T", "F", "F",
             "F", "F", "?", "F", "F", "?", "T", "T", "T", "?", "?", "?", "F", "F",
-            "F", "T", "T",
+            "F", "T", "T", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -563,7 +575,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
             "T", "T", "?", "?", "F", "?", "F", "F", "?", "?", "?", "?", "F", "?",
-            "F", "F", "F",
+            "F", "F", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -577,7 +589,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "T", "F", "F", "F", "T", "F", "T", "T", "T", "T", "T", "T",
             "T", "F", "?", "F", "T", "?", "T", "?", "?", "?", "?", "?", "F", "F",
-            "T", "T", "T",
+            "T", "T", "T", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -591,7 +603,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "F", "F", "T", "T", "F", "T", "F", "F",
             "F", "F", "?", "F", "F", "?", "T", "?", "T", "?", "?", "?", "F", "F",
-            "F", "T", "T",
+            "F", "T", "T", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -605,7 +617,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
             "T", "T", "F", "F", "F", "?", "F", "F", "T", "?", "?", "?", "F", "?",
-            "F", "F", "F",
+            "F", "F", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -619,7 +631,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "?", "T", "F", "F", "T", "F", "T", "F",
             "T", "F", "?", "F", "F", "?", "T", "?", "T", "T", "?", "?", "F", "?",
-            "F", "F", "F",
+            "F", "F", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -633,7 +645,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
             "T", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?", "F", "?",
-            "F", "F", "F",
+            "F", "F", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -647,7 +659,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "F", "F", "F", "?", "?", "F", "F", "F",
             "F", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?", "F", "?",
-            "?", "F", "F",
+            "?", "F", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -661,7 +673,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
             "T", "T", "T", "?", "F", "?", "F", "F", "F", "F", "?", "?", "F", "?",
-            "F", "F", "F",
+            "F", "F", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -675,7 +687,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "T", "T", "F", "T", "F", "T",
             "F", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?", "F", "F",
-            "T", "F", "F",
+            "T", "F", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -689,7 +701,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "F", "T", "T", "T", "?", "F", "F", "?", "F", "?", "F",
             "?", "T", "?", "?", "F", "?", "F", "F", "?", "?", "?", "?", "F", "?",
-            "F", "F", "F",
+            "F", "F", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -704,7 +716,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "?", "?", "?", "?", "F",
             "?", "?", "?", "?", "F", "?", "?", "?", "?", "?", "?", "T", "F", "T",
-            "?", "F", "F",
+            "?", "F", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -718,7 +730,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "F", "F", "T", "F", "T", "F",
             "T", "T", "T", "T", "F", "?", "F", "F", "F", "F", "?", "?", "F", "?",
-            "F", "F", "F",
+            "F", "F", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -732,7 +744,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "?", "?", "?", "?", "?", "T", "T", "F", "?", "F", "F",
             "F", "F", "?", "F", "?", "?", "?", "?", "?", "?", "?", "?", "T", "F",
-            "T", "?", "?",
+            "T", "?", "?", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -746,7 +758,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "T", "T", "F", "T", "F", "F",
             "F", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?", "F", "F",
-            "F", "F", "F",
+            "F", "F", "F", "F",
         ]),
     ),
     ForcingModelSpec(
@@ -760,7 +772,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "T", "T", "F", "T", "F", "T",
             "F", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?", "F", "F",
-            "T", "T", "T",
+            "T", "T", "T", "F",
         ]),
     ),
 )
@@ -1117,6 +1129,7 @@ def _combine_patterns(patterns: Sequence[str], *, case_sensitive_keys: bool = Tr
 # paired with case-insensitive anchors checked against text.lower().
 _AXIOM_CS_ANCHORS: dict[str, tuple[str, ...]] = {
     "ch": ("CH", "ℵ"),
+    "gch": ("GCH",),
     "martins-axiom-sigma-centred": ("MA",),
     "martins-axiom-aleph-one": ("MA",),
     "oca": ("OCA",),
@@ -1146,6 +1159,7 @@ _ULTRA_CARD_GATE = re.compile(r"\b[uira]\s*<", re.IGNORECASE)
 
 _AXIOM_ANCHORS: dict[str, tuple[str, ...]] = {
     "ch": ("continuum hypothesis", "aleph_1"),
+    "gch": ("continuum hypothesis",),
     "continuum-aleph-two": ("aleph_2", "ℵ", "aleph 2", "omega_2"),
     "continuum-above-aleph-two": ("aleph_2", "ℵ", "aleph_3"),
     "continuum-at-least-aleph-omega": ("aleph_omega", "ℵ_ω"),

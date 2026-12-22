@@ -36,6 +36,16 @@ def test_every_forcing_axiom_is_bridged():
             assert b.kind == "independent"
 
 
+def test_gch_distinguishes_the_two_ch_models():
+    assert scan_axiom_bridges()["gch"].declaration == "TopologyByExample.Forcing.gchIndependentOfZFC"
+    assert [m.number for m in query_joint_consistency(["gch"]).witnessing_models] == ["1"]
+    assert [m.number for m in query_joint_consistency(["ch", "~gch"]).witnessing_models] == ["5a"]
+    assert not query_joint_consistency(["~ch", "gch"]).witnessing_models
+    for mention in ("GCH", "generalised continuum hypothesis", "Generalized Continuum Hypothesis"):
+        assert detect_axioms_in_text(mention) == ("gch",)
+    assert set(detect_axioms_in_text("CH without GCH")) == {"ch", "gch"}
+
+
 def test_miller_principles_and_cardinal_characteristics():
     bridge = scan_axiom_bridges()["miller-principles"]
     assert bridge.kind == "independent"

@@ -5,13 +5,14 @@ Recorded 9 December 2026. This note documents the **Forcing × Open-Problems Dis
 set-theoretic axioms and joint forcing models under `lean/TopologyByExample/Axioms/Independence/`,
 and the open-problem certificates discovered and verified in Lean 4 during its inaugural run.
 
-**Update on 22 December.** The matrix now covers 18 models and 29 hypotheses.
+**Update on 22 December.** The matrix now covers 18 models and 30 hypotheses.
 Models A and B are the finite-support random iteration and the countable-support
-Sacks iteration respectively. The three additional hypotheses are
-[the covering equation](../../lean/TopologyByExample/Axioms/Independence/MeagreCovering.lean)
-$\operatorname{cov}(\mathcal M)=\aleph_1$ and
-[the uniformity equation and Luzin sets](../../lean/TopologyByExample/Axioms/Independence/Cichon.lean),
-$\operatorname{non}(\mathcal M)=\aleph_1$ and the existence of a Luzin set.
+Sacks iteration respectively. [GCH](../../lean/TopologyByExample/Axioms/Independence/DiamondStatGch.lean)
+holds in Model 1. All the other models fail CH except 5a, where $2^{\mathfrak c}\ge\aleph_\omega$
+also rules out GCH. The three other additions are
+[the covering equation $\operatorname{cov}(\mathcal M)=\aleph_1$](../../lean/TopologyByExample/Axioms/Independence/MeagreCovering.lean),
+[the uniformity equation $\operatorname{non}(\mathcal M)=\aleph_1$ and the existence
+of a Luzin set](../../lean/TopologyByExample/Axioms/Independence/Cichon.lean).
 At the same two powers and with a Souslin tree, the four combinations of the
 category equations distinguish Models 2, 9, A and B. The
 [joint certificates](../../lean/TopologyByExample/Axioms/Independence/TopologicalAlternatives.lean)
