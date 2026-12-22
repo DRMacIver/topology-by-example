@@ -1018,6 +1018,8 @@ def _assert_reasons_match(site, table, *, only_spaces=None, listed=None, threads
         cell_map = site.cell
         cap_cache = host._reason_cap_cache
         cap_html = host._cap_html
+        if hasattr(site, "_check_reasons_batch"):
+            return site._check_reasons_batch(entries, unique, cell_map, cap_cache, cap_html)
         # Memoize validated (r_id, ridx) pairs keeping a strong reference to `r` so ids stay unique;
         # still resolves every single derived cell via `site._reasons_batch` / `site._reason_of`.
         cap_by_id: dict[int, tuple[object, tuple[str, str]]] = {}
