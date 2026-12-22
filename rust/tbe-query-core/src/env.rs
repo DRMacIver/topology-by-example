@@ -10,9 +10,11 @@
 use crate::ast::{Atom, CardExpr, CmpOp, EmbedQuals, Formula, MapQuals, NatExpr, SpaceExpr};
 use crate::cardinal::{ArithLaw, CardConflict, CardKey, CardReason, CardinalGraph};
 use crate::kb::{CardTermSpec, KbIndex};
-use crate::relation::{step_guards, GivenMap, RelProvenance, RelationGraph};
+use crate::maps::MapDeriv;
+use crate::relation::{RelProvenance, RelationGraph};
 use crate::sat::{Lit, SatSolver, SolveResult};
 use std::collections::{HashMap, HashSet};
+use std::sync::Arc;
 
 /// Structural homeomorphism kind for concrete cardinal powers `X^0`, `X^1`, `X^2`, `X^aleph_0`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -84,11 +86,9 @@ pub enum ClauseLabel {
         transfer_id: String,
         premise_prop: String,
         conclusion_prop: String,
-        /// The given maps of which the map is the composite (just itself if it was given).
-        parts: Vec<GivenMap>,
+        /// How the map follows from the given relations.
+        deriv: Arc<MapDeriv>,
         guards: Vec<(String, String, bool)>,
-        /// The step derives closedness of the map from its compact-source and T₂-target guards.
-        derive_closed: bool,
         lean_term: String,
         lean_module: String,
     },
@@ -99,6 +99,8 @@ pub enum ClauseLabel {
         right_expr: SpaceExpr,
         prop_id: String,
         lean_invariant: String,
+        /// How the homeomorphism follows from the given relations.
+        deriv: Option<Arc<MapDeriv>>,
     },
     PowerPreservation {
         base_expr: SpaceExpr,
@@ -870,9 +872,30 @@ impl DpllEnv {
             let Some(&arg_sid) = arg_ids.get(orel.arg_index) else {
                 continue;
             };
+            let proof = if orel.relation == "embeds" {
+                match (orel.embed_quals.closed, orel.embed_quals.open, orel.embed_quals.dense) {
+                    (true, true, false) => &orel.lean_clopen_proof,
+                    (true, false, false) => &orel.lean_closed_proof,
+                    (false, true, false) => &orel.lean_open_proof,
+                    (false, false, false) => &orel.lean_bare_proof,
+                    _ => &None,
+                }
+            } else {
+                let quals = orel.map_quals.close();
+                if quals == (MapQuals { open: true, ..MapQuals::CONTINUOUS }).close() {
+                    &orel.lean_open_proof
+                } else if quals == (MapQuals { closed: true, ..MapQuals::CONTINUOUS }).close() {
+                    &orel.lean_closed_proof
+                } else if quals == MapQuals::CONTINUOUS {
+                    &orel.lean_bare_proof
+                } else {
+                    &None
+                }
+            };
             let prov = RelProvenance::Structural {
                 desc: orel.desc.clone(),
                 lean: orel.lean_embed_expr.clone(),
+                proof: proof.clone().map(|lean| (lean, orel.lean_module.clone())),
             };
             if orel.relation == "embeds" {
                 self.rels.add_embed(arg_sid, sid, orel.embed_quals, prov);
@@ -994,8 +1017,8 @@ impl DpllEnv {
                 };
                 if let Some((equiv_expr, kind)) = equiv_target {
                     let eq_id = self.intern_space(&equiv_expr, kb);
-                    self.rels.homeos.insert((sid, eq_id));
-                    self.rels.homeos.insert((eq_id, sid));
+                    self.rels.homeos.insert((sid, eq_id), None);
+                    self.rels.homeos.insert((eq_id, sid), None);
                     let pair = if sid < eq_id { (sid, eq_id) } else { (eq_id, sid) };
                     self.wired_homeo.insert(pair);
                     for (pi, prop) in kb.kb.properties.iter().enumerate() {
@@ -1225,12 +1248,13 @@ impl DpllEnv {
                 CardReason::GeneralRule { space_id, guards, .. } => {
                     guards.iter().map(|g| (*space_id, g.as_str(), true)).collect()
                 }
-                CardReason::RelationalRule { source, target, guards, .. } => guards
+                CardReason::RelationalRule { source, target, guards, deriv, .. } => guards
                     .iter()
                     .map(|(role, prop, positive)| {
                         let sid = if role == "source" { *source } else { *target };
                         (sid, prop.as_str(), *positive)
                     })
+                    .chain(deriv.guards().into_iter().map(|(sid, prop)| (sid, prop, true)))
                     .collect(),
                 _ => continue,
             };
@@ -1849,6 +1873,7 @@ impl DpllEnv {
                                     RelProvenance::Structural {
                                         desc: "first factor embeds in product with nonempty second factor".to_string(),
                                         lean: "IsEmbedding.prodMk_const".to_string(),
+                                        proof: None,
                                     },
                                 );
                                 changed |= self.rels.add_surject(
@@ -1858,6 +1883,7 @@ impl DpllEnv {
                                     RelProvenance::Structural {
                                         desc: "first projection A × B ↠ A".to_string(),
                                         lean: "continuous_fst".to_string(),
+                                        proof: None,
                                     },
                                 );
                             }
@@ -1874,6 +1900,7 @@ impl DpllEnv {
                                     RelProvenance::Structural {
                                         desc: "second factor embeds in product with nonempty first factor".to_string(),
                                         lean: "IsEmbedding.const_prodMk".to_string(),
+                                        proof: None,
                                     },
                                 );
                                 changed |= self.rels.add_surject(
@@ -1883,6 +1910,7 @@ impl DpllEnv {
                                     RelProvenance::Structural {
                                         desc: "second projection A × B ↠ B".to_string(),
                                         lean: "continuous_snd".to_string(),
+                                        proof: None,
                                     },
                                 );
                             }
@@ -2095,7 +2123,7 @@ impl DpllEnv {
             probe_vars.clear();
             for sid in 0..n_spaces {
                 // Skip spaces homeomorphic to an earlier space: all their topological properties are identical.
-                if (0..sid).any(|prev| self.rels.homeos.contains(&(prev, sid))) {
+                if (0..sid).any(|prev| self.rels.homeos.contains_key(&(prev, sid))) {
                     continue;
                 }
                 for &pi in &kb.trigger_props {
@@ -2303,7 +2331,7 @@ impl DpllEnv {
                 // A single map must carry every qualifier the transfer requires.
                 let embeds: Vec<_> = self.rels.embeds_with(tr.embed_quals).into_iter().cloned().collect();
                 for e in &embeds {
-                    if self.rels.homeos.contains(&(e.source, e.target)) {
+                    if self.rels.homeos.contains_key(&(e.source, e.target)) {
                         continue;
                     }
                     if !self
@@ -2321,13 +2349,18 @@ impl DpllEnv {
                             Lit::neg(self.prop_var(e.target, pi)),
                             Lit::pos(self.prop_var(e.source, ci)),
                         ];
-                        let (stated, derive_closed) = e.quals_for(tr.embed_quals);
-                        let guards = step_guards(&tr.guards, derive_closed);
+                        let guards = tr
+                            .guards
+                            .iter()
+                            .map(|(role, prop, positive)| {
+                                let sid = if role == "source" { e.source } else { e.target };
+                                (sid, prop.as_str(), *positive)
+                            })
+                            .chain(e.deriv.guards().into_iter().map(|(sid, prop)| (sid, prop, true)));
                         let mut ok = true;
-                        for (role, gp, gpos) in &guards {
-                            let gs = if role == "source" { e.source } else { e.target };
+                        for (gs, gp, gpos) in guards {
                             if let Some(&gpi) = kb.prop_idx.get(gp) {
-                                clause.push(Lit::from_signed(self.prop_var(gs, gpi), !*gpos));
+                                clause.push(Lit::from_signed(self.prop_var(gs, gpi), !gpos));
                             } else {
                                 ok = false;
                                 break;
@@ -2344,15 +2377,14 @@ impl DpllEnv {
                                     source_expr,
                                     target_expr,
                                     relation: "embeds".to_string(),
-                                    edge_embed_quals: stated,
+                                    edge_embed_quals: e.quals_for(tr.embed_quals),
                                     edge_map_quals: MapQuals::CONTINUOUS,
                                     req_embed_quals: tr.embed_quals,
                                     transfer_id: tr.id.clone(),
                                     premise_prop: tr.premise_prop.clone(),
                                     conclusion_prop: tr.conclusion_prop.clone(),
-                                    parts: e.parts.clone(),
-                                    guards,
-                                    derive_closed,
+                                    deriv: e.deriv.clone(),
+                                    guards: tr.guards.clone(),
                                     lean_term: tr.lean_term.clone(),
                                     lean_module: tr.lean_module.clone(),
                                 },
@@ -2364,7 +2396,7 @@ impl DpllEnv {
             } else if tr.relation == "surjects" {
                 let surjs: Vec<_> = self.rels.surjects_with(tr.map_quals).into_iter().cloned().collect();
                 for e in &surjs {
-                    if self.rels.homeos.contains(&(e.source, e.target)) {
+                    if self.rels.homeos.contains_key(&(e.source, e.target)) {
                         continue;
                     }
                     if !self
@@ -2382,13 +2414,18 @@ impl DpllEnv {
                             Lit::neg(self.prop_var(e.source, pi)),
                             Lit::pos(self.prop_var(e.target, ci)),
                         ];
-                        let (stated, derive_closed) = e.quals_for(tr.map_quals);
-                        let guards = step_guards(&tr.guards, derive_closed);
+                        let guards = tr
+                            .guards
+                            .iter()
+                            .map(|(role, prop, positive)| {
+                                let sid = if role == "source" { e.source } else { e.target };
+                                (sid, prop.as_str(), *positive)
+                            })
+                            .chain(e.deriv.guards().into_iter().map(|(sid, prop)| (sid, prop, true)));
                         let mut ok = true;
-                        for (role, gp, gpos) in &guards {
-                            let gs = if role == "source" { e.source } else { e.target };
+                        for (gs, gp, gpos) in guards {
                             if let Some(&gpi) = kb.prop_idx.get(gp) {
-                                clause.push(Lit::from_signed(self.prop_var(gs, gpi), !*gpos));
+                                clause.push(Lit::from_signed(self.prop_var(gs, gpi), !gpos));
                             } else {
                                 ok = false;
                                 break;
@@ -2406,14 +2443,13 @@ impl DpllEnv {
                                     target_expr,
                                     relation: "surjects".to_string(),
                                     edge_embed_quals: EmbedQuals::BARE,
-                                    edge_map_quals: stated,
+                                    edge_map_quals: e.quals_for(tr.map_quals),
                                     req_embed_quals: EmbedQuals::BARE,
                                     transfer_id: tr.id.clone(),
                                     premise_prop: tr.premise_prop.clone(),
                                     conclusion_prop: tr.conclusion_prop.clone(),
-                                    parts: e.parts.clone(),
-                                    guards,
-                                    derive_closed,
+                                    deriv: e.deriv.clone(),
+                                    guards: tr.guards.clone(),
                                     lean_term: tr.lean_term.clone(),
                                     lean_module: tr.lean_module.clone(),
                                 },
@@ -2426,7 +2462,7 @@ impl DpllEnv {
         }
 
         // 2. Homeomorphism invariance (`P(A) <-> P(B)` for all properties with `lean_invariant`).
-        let mut homeos: Vec<(usize, usize)> = self.rels.homeos.iter().copied().collect();
+        let mut homeos: Vec<(usize, usize)> = self.rels.homeos.keys().copied().collect();
         homeos.sort_unstable();
         for (a, b) in homeos {
             if a >= b || !self.wired_homeo.insert((a, b)) {
@@ -2434,13 +2470,23 @@ impl DpllEnv {
             }
             let left_expr = self.spaces[a].expr.clone();
             let right_expr = self.spaces[b].expr.clone();
+            let deriv = self.rels.homeos.get(&(a, b)).cloned().flatten();
+            let inverse = self.rels.homeos.get(&(b, a)).cloned().flatten();
+            // The homeomorphism may itself depend on properties of the spaces.
+            let guards: Vec<Lit> = deriv
+                .iter()
+                .flat_map(|d| d.guards())
+                .filter_map(|(sid, prop)| kb.prop_idx.get(prop).map(|&pi| (sid, pi)))
+                .map(|(sid, pi)| Lit::neg(self.prop_var(sid, pi)))
+                .collect();
             for (pi, prop) in kb.kb.properties.iter().enumerate() {
                 if let Some(ref inv) = prop.lean_invariant {
+                    let mut forward = vec![Lit::neg(self.prop_var(a, pi)), Lit::pos(self.prop_var(b, pi))];
+                    forward.extend(&guards);
+                    let mut backward = vec![Lit::neg(self.prop_var(b, pi)), Lit::pos(self.prop_var(a, pi))];
+                    backward.extend(&guards);
                     self.add_labelled(
-                        vec![
-                            Lit::neg(self.prop_var(a, pi)),
-                            Lit::pos(self.prop_var(b, pi)),
-                        ],
+                        forward,
                         ClauseLabel::HomeoInvariance {
                             left: a,
                             right: b,
@@ -2448,13 +2494,11 @@ impl DpllEnv {
                             right_expr: right_expr.clone(),
                             prop_id: prop.id.clone(),
                             lean_invariant: inv.clone(),
+                            deriv: deriv.clone(),
                         },
                     );
                     self.add_labelled(
-                        vec![
-                            Lit::neg(self.prop_var(b, pi)),
-                            Lit::pos(self.prop_var(a, pi)),
-                        ],
+                        backward,
                         ClauseLabel::HomeoInvariance {
                             left: b,
                             right: a,
@@ -2462,6 +2506,7 @@ impl DpllEnv {
                             right_expr: left_expr.clone(),
                             prop_id: prop.id.clone(),
                             lean_invariant: inv.clone(),
+                            deriv: inverse.clone(),
                         },
                     );
                     changed = true;

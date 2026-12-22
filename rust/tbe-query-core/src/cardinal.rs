@@ -7,8 +7,9 @@
 
 use crate::ast::{CardExpr, CmpOp, EmbedQuals, MapQuals};
 use crate::kb::KbIndex;
-use crate::relation::GivenMap;
+use crate::maps::MapDeriv;
 use std::collections::{HashMap, HashSet, VecDeque};
+use std::sync::Arc;
 
 /// Interned cardinal node key.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
@@ -134,11 +135,9 @@ pub enum CardReason {
         req_embed_quals: EmbedQuals,
         func: String,
         direction: String,
-        /// The given maps of which the map is the composite (just itself if it was given).
-        parts: Vec<GivenMap>,
+        /// How the map follows from the given relations.
+        deriv: Arc<MapDeriv>,
         guards: Vec<(String, String, bool)>,
-        /// The step derives closedness of the map from its compact-source and T₂-target guards.
-        derive_closed: bool,
         desc: String,
         lean: String,
         lean_module: String,

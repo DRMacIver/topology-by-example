@@ -6,6 +6,7 @@ pub mod cube_pool;
 pub mod env;
 pub mod impact;
 pub mod kb;
+pub mod maps;
 pub mod parser;
 pub mod proof;
 pub mod prover;
