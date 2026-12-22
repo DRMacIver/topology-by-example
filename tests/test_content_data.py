@@ -349,6 +349,7 @@ def test_skipped_branches_decide_nothing_new(content):
 def test_native_kernels_of_the_loader_agree_with_their_references(content, digest, monkeypatch):
     """The candidates of every sparse study and the digest of the mathematical records, by the
     Rust kernels (as the content was loaded) and by the SAT solver and ``json``."""
+    import os
     from topology_by_example import sparse_studies
 
     if sparse_studies._NATIVE_PROJECTOR is None or sparse_studies._NATIVE_JSON is None:
@@ -357,6 +358,45 @@ def test_native_kernels_of_the_loader_agree_with_their_references(content, diges
     assert studies and all(s.sparse.manifest["input_sha256"] == digest for s in studies)
     monkeypatch.setattr(sparse_studies, "_NATIVE_PROJECTOR", None)
     monkeypatch.setattr(sparse_studies, "_NATIVE_JSON", None)
+    n_workers = min(4, os.process_cpu_count() or 1)
+    if n_workers > 1 and len(studies) >= n_workers and hasattr(os, "fork") and not os.environ.get("PYTEST_XDIST_WORKER"):
+        theory = sparse_studies.candidate_theory(content)
+        # Overlap reference input_digest (parent) with parallel enumerate_candidates across children.
+        children = []
+        for k in range(n_workers):
+            chunk = studies[k::n_workers]
+            r_fd, w_fd = os.pipe()
+            pid = os.fork()
+            if pid == 0:
+                os.close(r_fd)
+                try:
+                    for s in chunk:
+                        assert sparse_studies.enumerate_candidates(
+                            content, s.properties, ambient=s.ambient, theory=theory
+                        ) == s.sparse.manifest["candidate_patterns"], s.id
+                    os.write(w_fd, b"OK")
+                    os.close(w_fd)
+                    os._exit(0)
+                except BaseException as exc:
+                    os.write(w_fd, f"ERR:{type(exc).__name__}: {exc}".encode("utf-8", errors="replace"))
+                    os.close(w_fd)
+                    os._exit(1)
+            os.close(w_fd)
+            children.append((pid, r_fd))
+        assert sparse_studies.input_digest(content) == digest
+        errors = []
+        for pid, r_fd in children:
+            parts = []
+            while data := os.read(r_fd, 65536):
+                parts.append(data)
+            os.close(r_fd)
+            _, status = os.waitpid(pid, 0)
+            msg = b"".join(parts).decode("utf-8", errors="replace")
+            if status != 0 or msg != "OK":
+                errors.append(msg or f"worker exited with status {status}")
+        if errors:
+            raise AssertionError("; ".join(errors))
+        return
     assert sparse_studies.input_digest(content) == digest
     theory = sparse_studies.candidate_theory(content)
     for s in studies:

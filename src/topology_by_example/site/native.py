@@ -59,17 +59,23 @@ def _text(x: Any) -> dict[str, str]:
 #: while this process may be rendering a page of its own (:meth:`.Site.build_pages`), and the
 #: builder (its Markdown converter, its memos) serves one caller at a time.
 HOST_LOCK = threading.RLock()
+_MD_PLAIN_LOCK = threading.Lock()
 
 
 class _Host:
     """What the native renderer asks of Python (see the ``Host`` trait of ``tbe-site``)."""
 
     def __init__(self, site: Site) -> None:
+        import markdown
+
         self.site = site
+        # Dedicated Markdown instance for fallback conversions so Rust worker threads never stall
+        # behind HOST_LOCK while the main thread prepares space/theorem/catalogue page batches.
+        self._md_plain = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists"])
 
     def markdown(self, text: str) -> str:
-        with HOST_LOCK:
-            md = self.site.renderer._md_plain
+        with _MD_PLAIN_LOCK:
+            md = self._md_plain
             md.reset()
             return md.convert(text)
 
