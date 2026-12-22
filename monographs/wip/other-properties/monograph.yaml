@@ -3,12 +3,12 @@ series: Topology by Example
 status: wip
 title: Other Properties
 subtitle: A Work-in-Progress Partial Classification of Twenty-Six Topological Properties
-version: "0.9.0"
+version: "0.10.0"
 date: "2026-12-22"
 slice: other-properties
 summary: >-
   An unnumbered work-in-progress monograph merging the six earlier smaller
   property collections into a single 26-property framework with 5,226
-  candidate profiles (4,027 realised in ZFC, 312 more with conditional
-  examples and 887 without examples). Martin’s axiom at aleph one rules out
+  candidate profiles (4,039 realised in ZFC, 312 more with conditional
+  examples and 875 without examples). Martin’s axiom at aleph one rules out
   81 of these combinations, including 52 with conditional examples.
