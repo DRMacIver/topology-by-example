@@ -6,10 +6,10 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 42 of the 101 occur, and Lean proves this for 41 of them.** The other one is CH with
+**At least 44 of the 101 occur, and Lean proves this for 43 of them.** The other one is CH with
 Souslin's hypothesis, due to Jensen.
 Four more published models are placed only up to a short list of possibilities, and they add at least four
-further combinations. So **at least 46 occur, and 42 of them are identified**. What is left mostly
+further combinations. So **at least 48 occur, and 44 of them are identified**. What is left mostly
 involves Souslin's hypothesis without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
 
 Nine of the library models were added for this note. Models 9a to 9e add
@@ -59,17 +59,18 @@ An entry names a model. A dash marks an assignment not settled here.
 | 6B | 1 | > | > | 1 | > | Borel | 11a | – | 11 | – | – | – |
 | 7 | 1 | 1 | > | > | > | | A1 | – | A | narrow, trees | narrow/$Q$ | narrow/$Q$, trees |
 | 8 | 1 | 1 | > | > | 1 | | 5b | – | 2, 3 | Cohen, trees | Cohen/$Q$ | Cohen/$Q$, trees |
-| 9 | 1 | 1 | > | 1 | > | | 9c | – | 9b | – | – | – |
+| 9 | 1 | 1 | > | 1 | > | | 9c | r/rMA | 9b | r/rMA | – | – |
 | 10 | 1 | 1 | > | 1 | 1 | | 13a | – | 13 | – | – | – |
 | 11 | 1 | 1 | 1 | 1 | > | no partition | – | – | f | f | f | f |
 | 11P | 1 | 1 | 1 | 1 | > | partition | 9a | – | 9 | – | – | – |
 | 12 | 1 | 1 | 1 | 1 | 1 | no partition | – | – | partition posets | – | b | – |
 | 12P | 1 | 1 | 1 | 1 | 1 | partition | B1, short | – | B, short | – | b | – |
 
-Here r/MA means many random reals over a model of Martin's axiom, FS is the Fischer–Steprāns model, and
+Here r/MA means many random reals over a model of Martin's axiom, r/rMA the same over a model of the
+restricted axiom described below, FS is the Fischer–Steprāns model, and
 *tree* and *short* refer to the constructions below. The letters b, d, e and f each mark a
 model which realises **at least one** of the places with that letter. They are not
-counted among the 42.
+counted among the 44.
 
 * **b** is the [Judah–Shelah model](https://shelah.logic.at/files/95365/336.pdf), with a
   $Q$-set, the Sacks property and, by the [earlier note](topological-extremes.md), a Souslin
@@ -348,6 +349,20 @@ In the end $\{x_\xi:\xi\in A\}$ is not a relative $F_\sigma$ subset of $X$: one 
 and hence some other point of $X$. This is **cell 8, plain S**, and it is
 [proved in Lean](../../lean/TopologyByExample/Forcing/SouslinFree/Model.lean).
 
+### Random reals over a restricted Martin's axiom
+
+For cell 9 the ground model must have $\mathfrak b=\aleph_1<\mathfrak d$, so it cannot satisfy $\mathrm{MA}(\aleph_1)$. Over GCH fix a
+$<^*$-increasing unbounded family $B$ of length $\omega_1$. Iterate $\omega_2$ times, with finite supports, all ccc posets of size at most $\aleph_1$ which keep $B$
+unbounded. The result satisfies Martin's axiom for exactly these posets, and $\mathfrak b=\aleph_1$, $\operatorname{cov}(\mathcal M)=\mathfrak c=\aleph_2$.
+
+Suppose that adding random reals to this model gave a Souslin tree. In the argument for $\mathrm{MA}(\aleph_1)$, a ccc poset $Q$ of finite approximations
+yields an uncountable antichain. It is enough to show that $Q$ keeps $B$ unbounded. Give each point of a condition of $Q$ its own rational threshold
+for the measure which must remain. Then any $\aleph_1$ conditions have $\aleph_1$ extensions with the following property: for each member $z$ of a
+given countable set, if $z$ is compatible with one of the extensions, then it is compatible with all of the original conditions they extend. So the possible values of a
+name for a function can be read off in the ground model, and no function dominates $B$. This gives **cell 9, plain S**, and over the model with $\kappa$ a strong limit of cofinality
+$\omega_1$ it gives **cell 9, power S**. Both are
+[proved in Lean](../../lean/TopologyByExample/Forcing/RandomSouslin/Bounding/Realised.lean).
+
 ### Narrow sets
 
 Call a set $Y$ of finite binary sequences *narrow* if for some $k$ it has at most $k$ members of each length. A condition is
@@ -474,8 +489,8 @@ Souslin tree. This is [proved in Lean](../../lean/TopologyByExample/Forcing/Powe
 
 ## What remains
 
-Of the 59 assignments not identified, 39 have Souslin's hypothesis and 20 a Souslin tree. By row, 19 are power,
-14 plain and 26 $Q$. Cell 2 is the only one with no model at all.
+Of the 57 assignments not identified, 37 have Souslin's hypothesis and 20 a Souslin tree. By row, 18 are power,
+13 plain and 26 $Q$. Cell 2 is the only one with no model at all.
 
 I found no new implication, so 101 may still be too large. These steps seem most useful.
 
