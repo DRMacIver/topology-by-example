@@ -1,0 +1,97 @@
+# Set-theoretic principles which decide the topological properties of universes, and the rules
+# relating them. Read with universe-properties.yaml and by tools/universe_rows.py.
+#
+# lean names the definition in the Lean library, and model names its form for models of ZFC.
+# A missing name means that the definition is still to be written.
+# exact: an equivalent condition on cardinals.
+principles:
+- {code: Dia, name: diamond, lean: OrdinalCombinatorics.Diamond, model: diamondSentence}
+- {code: DS, name: diamond for stationary systems, lean: OrdinalCombinatorics.DiamondStat, model: diamondStatSentence}
+- {code: TC, name: 't = c', lean: 'CardinalCharacteristics.towerNumber = continuum', model: towerNumberEqContinuumSentence, note: 'the same as MA(sigma-centred)'}
+- {code: C2, name: 'c = aleph_2', lean: 'continuum = aleph 2', model: continuumEqAleph2Sentence}
+- {code: OC, name: Open Colouring Axiom, lean: SetTheory.OCA, model: ocaSentence}
+- {code: O1, name: Open Colouring Axiom for sets of size aleph_1, lean: SetTheory.OCAAleph1, model: ocaAleph1Sentence}
+- {code: PF, name: Proper Forcing Axiom, lean: SetTheory.PFA, model: pfaSentence}
+- {code: NT, name: a Nyikos-Soukup-Velickovic tower}
+- {code: NS, name: a sigma-centred Nyikos-Soukup-Velickovic tower}
+- {code: CT, name: the two-column principle}
+- {code: MR, name: Miller reaping, lean: SelectionPrinciples.MillerReaping, exact: 'r = aleph_1'}
+- {code: MG, name: Miller grouping, lean: SelectionPrinciples.MillerGrouping, exact: 'g > aleph_1'}
+- {code: MB, name: Miller approximation, lean: SelectionPrinciples.MillerApproximation}
+- {code: SH, name: small hitting}
+# Names used by the rules of universe-properties.yaml. A tilde means the negation.
+aliases:
+  ch: BN
+  binary-souslin-tree: ~O
+  splitting-number-aleph-one: D
+  dominating-number-aleph-one: ~Me
+  tower-number-continuum: TC
+  martins-axiom-sigma-centred: TC
+  bounding-number-aleph-one: ~Hu
+  meagre-covering-aleph-one: ~R
+  meagre-uniformity-aleph-one: ~M
+  continuum-power-aleph-one: ~X
+  tower-number-aleph-one: ~C
+  borel-conjecture: Z
+  martins-axiom-aleph-one: Co
+  continuum-aleph-two: C2
+  diamond: Dia
+  diamond-for-stationary-systems: DS
+  oca: OC
+  pfa: PF
+  nsv-tower: NT
+  sigma-centred-nsv-tower: NS
+  cohen-two-columns: CT
+# Conjunctions which universe-properties.yaml treats as one hypothesis.
+bundles:
+  miller-principles: 'MR, MG, MB'
+  laver-principles: 'SH, Hu'
+# kind: lean (proved in Lean), ordinary (follows from Lean results by a short argument or is a
+# published theorem), paper (a draft proof in universe-principles/, perhaps not yet checked).
+rules:
+- {rule: 'DS => Dia', kind: ordinary}
+- {rule: 'Dia => BN', kind: lean}
+- {rule: 'Dia => ~O', kind: lean}
+- {rule: 'BN => TC', kind: ordinary}
+- {rule: 'BN => ~C2', kind: ordinary}
+- {rule: 'C2, C => TC', kind: ordinary}
+- {rule: 'TC, ~BN => C', kind: ordinary}
+- {rule: 'PF => OC', kind: lean}
+- {rule: 'PF => Co', kind: lean}
+- {rule: 'PF => ~NT', kind: lean}
+- {rule: 'PF => C2', kind: paper}
+- {rule: 'OC => O1', kind: lean}
+- {rule: 'OC => Hu', kind: paper}
+- {rule: 'BN => ~O1', kind: paper}
+- {rule: 'O1 => J', kind: lean}
+- {rule: 'O1, NT => NS', kind: paper}
+- {rule: 'Co, NT => NS', kind: paper}
+- {rule: 'NS => NT', kind: ordinary}
+- {rule: 'C, O1 => ~NT', kind: paper}
+- {rule: 'BN => NT', kind: paper}
+- {rule: 'BN => ~NS', kind: paper}
+- {rule: 'X, ~BN => ~CT', kind: paper}
+- {rule: 'BN => ~CT', kind: paper}
+- {rule: 'TC => ~CT', kind: paper}
+- {rule: 'Hu, C2 => ~CT', kind: paper}
+- {rule: 'MR => ~Hu', kind: ordinary}
+- {rule: 'MR => ~R', kind: ordinary}
+- {rule: 'MG => Me', kind: lean}
+- {rule: 'MB => Me', kind: lean}
+- {rule: 'C => MG', kind: paper}
+- {rule: 'MR, MG => C2', kind: paper}
+- {rule: 'BN => MR', kind: ordinary}
+- {rule: 'BN => SH', kind: ordinary}
+- {rule: 'SH => D', kind: paper}
+- {rule: 'Mp, C2 => MR', kind: paper}
+- {rule: 'Mp, C2 => MG', kind: paper}
+- {rule: 'Mp => ~Al', kind: paper}
+- {rule: '~D, C2 => ~Al', kind: paper}
+- {rule: '~X, ~Hu => ~T', kind: paper}
+- {rule: 'A, J => B', kind: paper}
+- {rule: 'Co => Hp', kind: paper}
+# Values in particular models, in the form used in universe-properties.yaml, with the same kinds as
+# the rules. A model is a number or the name of a Lean theorem beginning with realised_.
+recorded: []
+# Further models, each with the values known there.
+variants: []

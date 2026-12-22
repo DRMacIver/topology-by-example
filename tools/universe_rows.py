@@ -1,0 +1,269 @@
+"""Count and explore the combinations of all the properties of ZFC universes.
+
+The variables are the properties with a code in ``notes/forcing/universe-properties.yaml`` and the
+principles in ``notes/forcing/universe-principles.yaml``. The rules of both files become clauses, and
+an exact model counter projects them, as for the sparse studies of spaces.
+
+``count`` counts the combinations which the rules allow. ``models`` shows how far each model
+determines its combination. ``undecided`` lists the values left open in each assignment to the
+thirteen exact properties. ``targets`` ranks new implications by the number of combinations which
+they would exclude, leaving out those which a known model refutes. ``definitions`` lists the
+principles without a definition in Lean or a form for models of ZFC.
+
+``--level`` chooses the rules: ``lean`` for those proved in Lean, ``ordinary`` to add the short
+consequences and published theorems, and ``paper`` to add the drafts as well.
+"""
+
+from __future__ import annotations
+
+import argparse
+import itertools
+import sys
+from collections.abc import Iterable, Iterator
+from functools import cached_property
+from pathlib import Path
+
+import yaml
+from pysat.solvers import Solver
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import universe_properties as properties  # noqa: E402
+
+from topology_by_example.modelcount import count_models  # noqa: E402
+
+PRINCIPLES = properties.ROOT / "notes/forcing/universe-principles.yaml"
+LEVELS = ("lean", "ordinary", "paper")
+Literal = tuple[str, bool]
+Clause = frozenset[Literal]
+
+
+def show(literals: Iterable[Literal]) -> str:
+    return ", ".join(name if value else "~" + name for name, value in literals)
+
+
+def implication(clause: Clause) -> str:
+    """Write a clause as an implication with one conclusion."""
+    *premises, last = sorted(clause, key=lambda item: (item[1], item[0]))
+    return f"{show((name, not value) for name, value in premises)} => {show([last])}"
+
+
+class Universe:
+    """The clauses at one level of proof, and the models."""
+
+    def __init__(self, level: str = "paper", data: dict | None = None, extra: dict | None = None):
+        self.data = properties.load() if data is None else data
+        self.extra = yaml.safe_load(PRINCIPLES.read_text()) if extra is None else extra
+        self.level = LEVELS.index(level)
+        coded = [item for item in self.data["classes"] if "code" in item]
+        self.exact = [item["code"] for item in coded if item["tier"] == "exact"]
+        self.properties = [item["code"] for item in coded]
+        self.names = self.properties + [item["code"] for item in self.extra["principles"]]
+        if len(set(self.names)) != len(self.names):
+            raise ValueError("a code is used twice")
+        self.index = {name: number for number, name in enumerate(self.names, 1)}
+
+    def literals(self, text: str) -> list[Literal]:
+        """Read a conjunction, replacing names of hypotheses by codes."""
+        result = []
+        for word in text.split(","):
+            name, value = properties.literal(word)
+            if name in self.extra["bundles"]:
+                if not value:
+                    raise ValueError(f"{name} is a conjunction and cannot be negated")
+                result += self.literals(self.extra["bundles"][name])
+                continue
+            code, sign = properties.literal(self.extra["aliases"].get(name, name))
+            if code not in self.index:
+                raise ValueError(f"unknown property {name}")
+            result.append((code, value is sign))
+        return result
+
+    @cached_property
+    def clauses(self) -> set[Clause]:
+        result = set()
+        for item in self.data["rules"] + self.extra["rules"]:
+            if LEVELS.index(item["kind"]) > self.level:
+                continue
+            left, right = item["rule"].split("=>")
+            negated = [(name, not value) for name, value in self.literals(left)]
+            for conclusion in self.literals(right):
+                clause = frozenset([*negated, conclusion])
+                if not any((name, not value) in clause for name, value in clause):
+                    result.add(clause)
+        return result
+
+    def number(self, literal: Literal) -> int:
+        return self.index[literal[0]] * (1 if literal[1] else -1)
+
+    def cnf(self, assumed: Iterable[Literal] = ()) -> list[tuple[int, ...]]:
+        return [tuple(sorted(map(self.number, clause))) for clause in self.clauses] + [
+            (self.number(literal),) for literal in assumed
+        ]
+
+    def count(self, assumed: Iterable[Literal] = (), names: Iterable[str] | None = None) -> int:
+        """The number of allowed assignments to ``names``, by default to every variable."""
+        project = None if names is None else [self.index[name] for name in names]
+        return count_models(self.cnf(assumed), len(self.names), project)[0]
+
+    @cached_property
+    def rows(self) -> list[dict[str, bool]]:
+        """The allowed assignments to the exact properties."""
+        result = []
+        with Solver(name="g4", bootstrap_with=self.cnf()) as solver:
+            wanted = [self.index[name] for name in self.exact]
+            solver.append_formula([[n, -n] for n in self.index.values()])
+            while solver.solve():
+                model = solver.get_model()
+                point = [model[n - 1] for n in wanted]
+                result.append(dict(zip(self.exact, (n > 0 for n in point), strict=True)))
+                solver.add_clause([-n for n in point])
+        return sorted(result, key=lambda row: tuple(row.values()))
+
+    def close(self, known: dict[str, bool]) -> dict[str, bool]:
+        """Every value which the clauses force, or ``ValueError`` if they conflict."""
+        result = dict(known)
+        with Solver(name="g4", bootstrap_with=self.cnf()) as solver:
+            assumed = [self.number(item) for item in known.items()]
+            if not solver.solve(assumptions=assumed):
+                raise ValueError(f"the values {show(known.items())} contradict the rules")
+            for name in self.names:
+                if name in result:
+                    continue
+                for value in (True, False):
+                    if not solver.solve(assumptions=[*assumed, self.number((name, not value))]):
+                        result[name] = value
+        return result
+
+    @cached_property
+    def models(self) -> dict[str, dict[str, bool]]:
+        """The values known in each model, closed under the rules."""
+        from topology_by_example.forcing_discovery import FORCING_MODELS
+
+        found: dict[str, dict[str, bool]] = {}
+        for model in FORCING_MODELS:
+            values: dict[str, bool] = {}
+            for axiom, value in model.values.items():
+                if value == "?" or axiom not in self.extra["aliases"]:
+                    if value == "T" and axiom in self.extra["bundles"]:
+                        values.update(self.literals(axiom))
+                    continue
+                [(name, sign)] = self.literals(axiom)
+                values[name] = sign is (value == "T")
+            found[model.number] = values
+        for name, profile in properties.lean_theorems().items():
+            found[name] = dict(profile)
+        for item in self.extra.get("variants", []):
+            if LEVELS.index(item["kind"]) <= self.level:
+                if item["id"] in found:
+                    raise ValueError(f"two models are called {item['id']}")
+                found[item["id"]] = dict(self.literals(item["values"]))
+        recorded = [dict(item, kind="ordinary") for item in self.data["recorded"]]
+        for item in recorded + self.extra.get("recorded", []):
+            if LEVELS.index(item["kind"]) > self.level:
+                continue
+            [(name, sign)] = self.literals(item["property"])
+            for word, value in (("holds", True), ("fails", False)):
+                for key in map(str, item.get(word, [])):
+                    if key not in found:
+                        raise ValueError(f"unknown model {key}")
+                    if found[key].setdefault(name, sign is value) is not (sign is value):
+                        raise ValueError(f"model {key} disagrees on {name}")
+        result = {}
+        for key, values in found.items():
+            try:
+                result[key] = self.close(values)
+            except ValueError as error:
+                raise ValueError(f"model {key}: {error}") from None
+        return result
+
+    def candidates(self, size: int) -> Iterator[Clause]:
+        """Clauses with at most ``size`` literals, not all exact, which no known model refutes."""
+        for names in itertools.combinations(self.names, size):
+            if all(name in self.exact for name in names):
+                continue
+            for signs in itertools.product((True, False), repeat=size):
+                clause = frozenset(zip(names, signs, strict=True))
+                if not any(
+                    all(values.get(name) is (not sign) for name, sign in clause)
+                    for values in self.models.values()
+                ):
+                    yield clause
+
+
+def count(universe: Universe, arguments: argparse.Namespace) -> int:
+    print(f"{len(universe.clauses)} clauses in {len(universe.names)} variables")
+    print(f"{len(universe.rows)} assignments to the {len(universe.exact)} exact properties")
+    print(f"{universe.count(names=universe.properties)} assignments to the {len(universe.properties)} topological properties")
+    print(f"{universe.count()} assignments to the properties and the principles")
+    return 0
+
+
+def models(universe: Universe, arguments: argparse.Namespace) -> int:
+    print("Combinations of the topological properties which remain possible in each model:")
+    for key, values in universe.models.items():
+        known = [(name, value) for name, value in values.items() if name in universe.properties]
+        missing = [name for name in universe.properties if name not in values]
+        print(f"{key}: {universe.count(known, universe.properties)}  unknown {' '.join(missing) or 'none'}")
+    return 0
+
+
+def undecided(universe: Universe, arguments: argparse.Namespace) -> int:
+    """For each row and value: forced, both seen in models, one seen, or neither."""
+    further = [name for name in universe.names if name not in universe.exact]
+    totals = {name: [0, 0, 0, 0] for name in further}
+    for row in universe.rows:
+        forced = universe.close(row)
+        inside = [
+            values for values in universe.models.values()
+            if all(values.get(name) is value for name, value in row.items())
+        ]
+        for name in further:
+            seen = {values[name] for values in inside if name in values}
+            totals[name][0 if name in forced else 3 - len(seen)] += 1
+    print("| | forced | both values | one value | neither |\n|---|--:|--:|--:|--:|")
+    for name, numbers in totals.items():
+        print(f"| {name} | " + " | ".join(map(str, numbers)) + " |")
+    return 0
+
+
+def targets(universe: Universe, arguments: argparse.Namespace) -> int:
+    """Rank the implications which would exclude most combinations of the properties."""
+    names = universe.properties
+    total = universe.count(names=names)
+    found = []
+    for size in range(1, arguments.size + 1):
+        for clause in universe.candidates(size):
+            if any(name not in names for name, _ in clause):
+                continue
+            excluded = universe.count(((n, not v) for n, v in clause), names)
+            if excluded:
+                found.append((excluded, clause))
+    found.sort(key=lambda item: (-item[0], len(item[1]), implication(item[1])))
+    print(f"{total} combinations of the topological properties are allowed")
+    for excluded, clause in found[: arguments.limit]:
+        text = implication(clause) if len(clause) > 1 else show(clause)
+        print(f"{excluded:>8} {excluded / total:6.1%}  {text}")
+    return 0
+
+
+def definitions(universe: Universe, arguments: argparse.Namespace) -> int:
+    for item in universe.extra["principles"]:
+        missing = [word for word in ("lean", "model") if word not in item]
+        if missing:
+            print(f"{item['code']} ({item['name']}): no {' or '.join(missing)}")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    commands = {item.__name__: item for item in (count, models, undecided, targets, definitions)}
+    parser.add_argument("command", choices=commands)
+    parser.add_argument("--level", choices=LEVELS, default="paper")
+    parser.add_argument("--size", type=int, default=2, help="the most literals in a target")
+    parser.add_argument("--limit", type=int, default=30)
+    arguments = parser.parse_args(argv)
+    return commands[arguments.command](Universe(arguments.level), arguments)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
