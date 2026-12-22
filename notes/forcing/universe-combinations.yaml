@@ -42,8 +42,8 @@ realised:
 - {cell: '1', row: plain, souslin: false, by: [coherent Souslin tree], lean: realised_all_large_noTree}
 - {cell: '2B', row: power, souslin: true, by: [Mathias], lean: realised_mathias_power}
 - {cell: '2B', row: plain, souslin: true, by: [Mathias], lean: realised_mathias}
-- {cell: '3', row: power, souslin: true, by: [Fischer-Steprans]}
-- {cell: '3', row: plain, souslin: true, by: [Fischer-Steprans and a Souslin tree]}
+- {cell: '3', row: power, souslin: true, by: [Fischer-Steprans], lean: realised_canjar_power}
+- {cell: '3', row: plain, souslin: true, by: [Fischer-Steprans and a Souslin tree], lean: realised_canjar}
 - {cell: '5', row: power, souslin: true, by: [Hechler], lean: realised_hechler_power}
 - {cell: '5', row: plain, souslin: true, by: [Hechler], lean: realised_hechler}
 - {cell: '6', row: power, souslin: true, by: [9e], lean: realised_random_bounding_power}
@@ -56,7 +56,9 @@ realised:
 - {cell: '7', row: plain, souslin: true, by: [A], lean: realised_fsRandom}
 - {cell: '8', row: power, souslin: true, by: [5b], lean: realised_cohen_power}
 - {cell: '8', row: plain, souslin: true, by: ['2', '3'], lean: realised_cohen}
-- {cell: '8', row: qset, souslin: true, by: [Cohen and Q-set iteration]}
+- {cell: '8', row: qset, souslin: true, by: [Cohen and Q-set iteration], lean: realised_qset_tree}
+- {cell: '8', row: qset, souslin: false, by: [Cohen and Q-set iteration with Souslin trees], lean: realised_qset_noTree}
+- {cell: '8', row: plain, souslin: false, by: [Cohen reals and Souslin trees], lean: realised_noSouslin_cohen}
 - {cell: '9', row: power, souslin: true, by: [9c], lean: realised_random_cohen_power}
 - {cell: '9', row: plain, souslin: true, by: [9b], lean: realised_random_cohen}
 - {cell: '10', row: power, souslin: true, by: [13a], lean: realised_miller_power}
@@ -68,8 +70,6 @@ realised:
 # Published models whose exact assignment is not settled here. At least one of the
 # listed assignments is realised.
 undetermined:
-- by: Switzer, special tree model
-  one_of: [{cell: '8', row: plain, souslin: false}, {cell: '8', row: qset, souslin: false}]
 - by: Judah-Shelah
   one_of: [{cell: '12', row: qset, souslin: true}, {cell: '12P', row: qset, souslin: true}]
 - by: Miller partition model

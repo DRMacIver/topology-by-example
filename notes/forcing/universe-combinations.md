@@ -6,10 +6,9 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 33 of the 101 occur.** The library's models give 20 of these. The other 13 come from
-published models and from a few general ways of changing one property while keeping the rest.
-Six more models are placed only up to a short list of possibilities, and they add at least five
-further combinations. So **at least 38 occur, and 33 of them are identified**. What is left mostly
+**At least 35 of the 101 occur, and Lean proves this for 32 of them.** The other three come from published models.
+Five more published models are placed only up to a short list of possibilities, and they add at least four
+further combinations. So **at least 39 occur, and 35 of them are identified**. What is left mostly
 involves Souslin's hypothesis without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
 
 Nine of the library models were added for this note. Models 9a to 9e add
@@ -17,8 +16,9 @@ Nine of the library models were added for this note. Models 9a to 9e add
 [raise the power of $\aleph_1$](#raising-the-power-of-aleph_1).
 
 **Lean proves complete assignments, with all thirteen values, for the entries with a `lean` field in the
-[data file](universe-combinations.yaml).** The theorems are in
-[`Universe/Realised.lean`](../../lean/TopologyByExample/Forcing/Universe/Realised.lean), and
+[data file](universe-combinations.yaml).** The theorems are called
+`realised_…`, most of them in the files `Realised*.lean` of
+[`Forcing/Universe`](../../lean/TopologyByExample/Forcing/Universe/Realised.lean), and
 `tools/universe_properties.py coverage` checks that they match the table. Everything else new here is an
 ordinary mathematical argument or a citation, not a Lean proof. The
 [sources section](#how-far-each-source-was-checked) says which publications I read.
@@ -57,7 +57,7 @@ An entry names a model. A dash marks an assignment not settled here.
 | 6 | 1 | > | > | 1 | > | not Borel | 9e | r/MA | 9d | r/MA | – | – |
 | 6B | 1 | > | > | 1 | > | Borel | 11a | – | 11 | – | – | – |
 | 7 | 1 | 1 | > | > | > | | A1 | – | A | – | – | – |
-| 8 | 1 | 1 | > | > | 1 | | 5b | – | 2, 3 | a | Cohen/$Q$ | a |
+| 8 | 1 | 1 | > | > | 1 | | 5b | – | 2, 3 | Cohen, trees | Cohen/$Q$ | Cohen/$Q$, trees |
 | 9 | 1 | 1 | > | 1 | > | | 9c | – | 9b | – | – | – |
 | 10 | 1 | 1 | > | 1 | 1 | | 13a | – | 13 | – | – | – |
 | 11 | 1 | 1 | 1 | 1 | > | no partition | – | – | f | f | f | f |
@@ -66,14 +66,10 @@ An entry names a model. A dash marks an assignment not settled here.
 | 12P | 1 | 1 | 1 | 1 | 1 | partition | B1, short | – | B, short | – | b | – |
 
 Here r/MA means many random reals over a model of Martin's axiom, FS is the Fischer–Steprāns model, and
-*tree* and *short* refer to the constructions below. The letters a to f each mark a
+*tree* and *short* refer to the constructions below. The letters b to f each mark a
 model which realises **at least one** of the places with that letter. They are not
-counted among the 33.
+counted among the 35.
 
-* **a** is [Switzer's special tree model](https://arxiv.org/abs/2203.04186), with length
-  $\omega_2$. It has $\mathfrak s=\operatorname{non}(\mathcal M)=\aleph_1$, large
-  $\operatorname{cov}(\mathcal M)$ and every Aronszajn tree special. I do not know whether it has
-  an uncountable $Q$-set.
 * **b** is the [Judah–Shelah model](https://shelah.logic.at/files/95365/336.pdf), with a
   $Q$-set, the Sacks property and, by the [earlier note](topological-extremes.md), a Souslin
   tree. What is missing is whether $[0,1]$ has the partition.
@@ -318,6 +314,26 @@ $p'\in\Sigma$ in the filter forcing $K_n\cap[v]=\varnothing$. The union of $p$ a
 about $c_\beta$ than $p$ does. Extend it by $v\subseteq c_\beta$. This contradicts the choice of $p$.
 Hence $c_\beta$ lies in no $K_n$.
 
+Lean proves a [version of this](../../lean/TopologyByExample/Forcing/QSetIteration/Model.lean). There $X$ is the set of all
+reals of the first model, and the bookkeeping treats a whole class of posets which includes the ones above.
+
+**Without a Souslin tree.** Add stages which force with each Souslin tree. They add no reals, and the Cohen reals
+stay nonmeagre. This gives **cell 8, $Q$ S**, also proved in Lean.
+
+### Cohen reals and Souslin trees
+
+Iterate $\omega_2$ times over GCH with finite supports, adding Cohen reals and forcing with each Souslin tree. The first
+Cohen reals stay nonmeagre, so all the cardinals are as in cell 8, and there are no Souslin trees.
+
+There is no uncountable $Q$-set either. Suppose $X=\{x_\xi:\xi<\omega_1\}$ is a set of reals at some stage. CH holds there, so
+there is an uncountable $A\subseteq\omega_1$ such that a closed set of that stage which contains uncountably many $x_\xi$
+with $\xi\in A$ also contains some $x_\xi$ with $\xi\notin A$. This property of $A$ is preserved. Forcing with a Souslin tree adds no closed
+sets. If a Cohen name for a closed set contains uncountably many such points, one condition forces this for uncountably many of them,
+and the closure of those points is an old closed set. At limits of cofinality $\omega$ one earlier stage decides uncountably many of the points.
+In the end $\{x_\xi:\xi\in A\}$ is not a relative $F_\sigma$ subset of $X$: one of the closed sets would contain uncountably many of its points,
+and hence some other point of $X$. This is **cell 8, plain S**, and it is
+[proved in Lean](../../lean/TopologyByExample/Forcing/SouslinFree/Model.lean).
+
 ### The mixed iteration
 
 This gives $\mathfrak t>\aleph_1$ and Souslin's hypothesis without $\mathrm{MA}(\aleph_1)$, and the whole argument is
@@ -356,6 +372,8 @@ has been given an uncountable branch, so there are none left. As $f$ is still fi
   add Cohen reals or are $\sigma$-centred, so $\operatorname{cov}(\mathcal M)=\aleph_2$ and a pair of ground
   Souslin trees with ccc product keeps this property. Also $\operatorname{non}(\mathcal M)\ge\mathfrak s$. For $\kappa=\aleph_1$ the induction uses
   only CH at intermediate stages, so the ground may have $2^{\aleph_1}=\aleph_3$. This gives the power row.
+  Lean proves [both rows](../../lean/TopologyByExample/Forcing/CanjarIteration/Realised.lean), with a direct construction
+  under CH of the ultrafilters used.
 * **Hechler (5).** The finite-support iteration of Hechler forcing of length $\omega_2$ has
   $\operatorname{add}(\mathcal M)=\aleph_2$, and $\mathfrak s=\aleph_1$ by Baumgartner and Dordal. The posets
   are $\sigma$-centred and Suslin, so the third method removes $Q$-sets. Lean proves both rows
@@ -388,8 +406,8 @@ $x\ge x_0$ settles all of them: either $x$ is in the subset, or no extension of 
 
 ## What remains
 
-Of the 68 assignments not identified, 45 have Souslin's hypothesis and 23 a Souslin tree. By row, 19 are power,
-18 plain and 31 $Q$. Cell 2 is the only one with no model at all.
+Of the 66 assignments not identified, 43 have Souslin's hypothesis and 23 a Souslin tree. By row, 19 are power,
+17 plain and 30 $Q$. Cell 2 is the only one with no model at all.
 
 I found no new implication, so 101 may still be too large. These steps seem most useful.
 
@@ -397,7 +415,7 @@ I found no new implication, so 101 may still be too large. These steps seem most
    Laver argument of the [earlier note](topological-extremes.md) to Miller forcing guided by a filter, ranking its
    splitting nodes by positive sets of successors. That would fill the power T place in cell 4. Over diamond the pair of trees above would
    then survive too, and forcing with one of them would fill plain T. Similar arguments may decide the tree in c
-   and f. It also remains to decide whether Switzer's model has a $Q$-set, whether the Judah–Shelah model has the
+   and f. It also remains to decide whether the Judah–Shelah model has the
    partition, and what $\mathfrak s$ is in the models of Dow and Brendle.
 2. **Destroy Souslin trees inside the iterations.** A Souslin tree which appears at an intermediate stage can be
    destroyed by forcing with it. This is ccc and adds no reals, so it does not disturb the preservation theorems at that
