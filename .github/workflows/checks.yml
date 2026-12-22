@@ -1032,7 +1032,15 @@ jobs:
       # Sync Python environment early (on cold runs this runs during Wave 0, off the critical path).
       - name: Sync Python environment for post-build checks
         if: env.LIBRARY == 'true'
-        run: uv sync --locked
+        run: |
+          # Build the emitted-proof tests alongside, so that their step below only runs them.
+          pid=
+          if [ "$PROOFS" = true ]; then
+            cargo test --manifest-path rust/Cargo.toml -p tbe-query-core --test hegel_properties --no-run &
+            pid=$!
+          fi
+          uv sync --locked
+          if [ -n "$pid" ]; then wait "$pid"; fi
 
       # Fast stand-in for Mathlib's longLine linter (lines containing http are exempt).
       # Placed before cold wave streaming so on cold PR runs it executes during Wave 0 (0s CP cost).

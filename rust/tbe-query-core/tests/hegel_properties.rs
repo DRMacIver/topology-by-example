@@ -766,12 +766,11 @@ fn hegel_unsatisfiable_queries_refuted_and_lean_compiles(tc: TestCase) {
 
 #[test]
 fn empty_space_embeddings_compile_with_each_qualifier() {
-    for relation in ["embeds", "open_embeds", "closed_embeds", "clopen_embeds"] {
-        let query = format!("forall(x, {relation}(empty-space, x))");
-        let result = load_engine().run(&query, SearchBudget::default(), false).unwrap();
-        assert!(matches!(result, QueryResult::Yes { .. }), "{result:?}");
-        verify_result_lean(&result, &query);
-    }
+    let proofs: Vec<_> = ["embeds", "open_embeds", "closed_embeds", "clopen_embeds"]
+        .into_iter()
+        .map(|relation| yes_proof(&format!("forall(x, {relation}(empty-space, x))")))
+        .collect();
+    verify_batch(&proofs);
 }
 
 #[test]
@@ -949,20 +948,17 @@ fn upgraded_surjection_steps_use_the_asserted_qualifiers() {
 /// step takes compactness and the Hausdorff property as hypotheses and derives closedness.
 #[test]
 fn rules_for_closed_maps_derive_closedness_from_compactness() {
-    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
-    let engine = load_engine();
-    for body in [
+    let proofs: Vec<_> = [
         "surjects(x, y) & tightness(y) > tightness(x)",
         "surjects(x, y) & p-space(x) & ~p-space(y)",
         "embeds(x, y) & lindelofDegree(x) > lindelofDegree(y)",
         "embeds(x, y) & sequential(y) & ~sequential(x)",
         "open_embeds(x, y) & sequential(y) & ~sequential(x)",
-    ] {
-        let query = format!("exists(x, exists(y, compact(x) & t2(y) & {body}))");
-        let result = engine.run(&query, budget, false).unwrap();
-        assert!(matches!(result, QueryResult::No { .. }), "Query: {query}\nResult: {result:?}");
-        verify_result_lean(&result, &query);
-    }
+    ]
+    .into_iter()
+    .map(|body| no_proof(&format!("exists(x, exists(y, compact(x) & t2(y) & {body}))")))
+    .collect();
+    verify_batch(&proofs);
 }
 
 /// `embeds` and `surjects` are existential, so qualifiers asserted by separate relations on one
@@ -991,21 +987,12 @@ fn separate_relations_are_not_assumed_to_share_a_map() {
 /// map (compact source and Hausdorff target), and separate maps can each contribute a transfer.
 #[test]
 fn qualifiers_of_one_map_still_combine() {
-    let engine = load_engine();
-    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
-    for query in [
-        "exists(x, exists(y, embeds(closed dense, x, y) & compact(x) & ~compact(y)))",
-        "exists(x, exists(y, dense_embeds(x, y) & compact(x) & t2(y) & ~compact(y)))",
-        "exists(x, exists(y, closed_embeds(x, y) & open_embeds(x, y) & compact(y) & ~compact(x)))",
-    ] {
-        let result = engine.run(query, budget, false).unwrap();
-        assert!(matches!(result, QueryResult::No { .. }), "{query}\n{result:?}");
-        verify_result_lean(&result, query);
-    }
-    let query = "forall(x, forall(y, (open_surjects(x, y) & compact(x) & t2(y)) -> surjects(open closed, x, y)))";
-    let result = engine.run(query, budget, false).unwrap();
-    assert!(matches!(result, QueryResult::Yes { .. }), "{query}\n{result:?}");
-    verify_result_lean(&result, query);
+    verify_batch(&[
+        no_proof("exists(x, exists(y, embeds(closed dense, x, y) & compact(x) & ~compact(y)))"),
+        no_proof("exists(x, exists(y, dense_embeds(x, y) & compact(x) & t2(y) & ~compact(y)))"),
+        no_proof("exists(x, exists(y, closed_embeds(x, y) & open_embeds(x, y) & compact(y) & ~compact(x)))"),
+        yes_proof("forall(x, forall(y, (open_surjects(x, y) & compact(x) & t2(y)) -> surjects(open closed, x, y)))"),
+    ]);
 }
 
 /// Connected fibres compose only when the first map is open or closed, and compact connected
@@ -1237,24 +1224,19 @@ fn relational_cardinal_laws_compile() {
 /// The compact-to-Hausdorff upgrade strengthens each map separately and keeps its other qualifiers.
 #[test]
 fn upgraded_maps_keep_their_own_qualifiers() {
-    let engine = load_engine();
-    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
-    let yes = |guard: &str, goal: &str| {
-        let query = format!("forall(x, forall(y, ({guard} & compact(x) & t2(y)) -> {goal}))");
-        let result = engine.run(&query, budget, false).unwrap();
-        verify_result_lean(&result, &query);
-        (matches!(result, QueryResult::Yes { .. }), format!("{query}\n{result:?}"))
+    let query = |guard: &str, goal: &str| {
+        format!("forall(x, forall(y, ({guard} & compact(x) & t2(y)) -> {goal}))")
     };
-    let (ok, detail) = yes("open_surjects(x, y) & surjects(light, x, y)", "surjects(open closed, x, y)");
-    assert!(ok, "{detail}");
-    let (ok, detail) = yes("open_surjects(x, y) & surjects(light, x, y)", "surjects(open light, x, y)");
-    assert!(!ok, "{detail}");
-    let (ok, detail) = yes("open_embeds(x, y) & embeds(x, y)", "embeds(clopen, x, y)");
-    assert!(ok, "{detail}");
-    let query = "exists(x, exists(y, compact(x) & t2(y) & open_embeds(x, y) & embeds(dense, x, y) & sequential(y) & ~sequential(x)))";
-    let result = engine.run(query, budget, false).unwrap();
-    assert!(matches!(result, QueryResult::No { .. }), "{query}\n{result:?}");
-    verify_result_lean(&result, query);
+    let light = "open_surjects(x, y) & surjects(light, x, y)";
+    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
+    let unprovable = query(light, "surjects(open light, x, y)");
+    let result = load_engine().run(&unprovable, budget, false).unwrap();
+    assert!(!matches!(result, QueryResult::Yes { .. }), "{unprovable}\n{result:?}");
+    verify_batch(&[
+        yes_proof(&query(light, "surjects(open closed, x, y)")),
+        yes_proof(&query("open_embeds(x, y) & embeds(x, y)", "embeds(clopen, x, y)")),
+        no_proof("exists(x, exists(y, compact(x) & t2(y) & open_embeds(x, y) & embeds(dense, x, y) & sequential(y) & ~sequential(x)))"),
+    ]);
 }
 
 /// The compact-to-Hausdorff upgrade can apply to a composite but to neither map. The rule is then
@@ -1293,8 +1275,7 @@ fn composites_are_built_from_the_given_maps() {
 /// matching hypotheses.
 #[test]
 fn relations_derived_from_given_maps_compile() {
-    let engine = load_engine();
-    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
+    let mut proofs = Vec::new();
     for (guard, goal) in [
         ("open_surjects(x, y) & open_surjects(y, z)", "open_surjects(x, z)"),
         ("closed_surjects(x, y) & perfect_surjects(y, z)", "closed_surjects(x, z)"),
@@ -1307,9 +1288,7 @@ fn relations_derived_from_given_maps_compile() {
         ("open_embeds(x, y) & compact(x) & t2(y)", "embeds(clopen, x, y)"),
         ("open_surjects(x, y) & light_surjects(x, y)", "light_surjects(x, y)"),
     ] {
-        let query = format!("forall(x, forall(y, forall(z, ({guard}) -> {goal})))");
-        let result = engine.run(&query, budget, false).unwrap();
-        assert!(matches!(result, QueryResult::Yes { .. }), "{query}\n{result:?}");
-        verify_result_lean(&result, &query);
+        proofs.push(yes_proof(&format!("forall(x, forall(y, forall(z, ({guard}) -> {goal})))")));
     }
+    verify_batch(&proofs);
 }
