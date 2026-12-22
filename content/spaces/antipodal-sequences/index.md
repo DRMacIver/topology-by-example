@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.AntipodalSequences.nontrivial}
 lean:
   type: TopologyByExample.AntipodalSequences.Space
-  module: TopologyByExample.Spaces.AntipodalSequences
+  module: TopologyByExample.Spaces.AntipodalRegular
 forms:
   subject: the antipodal quotient of the nonzero real sequences
 ---

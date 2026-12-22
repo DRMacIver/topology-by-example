@@ -26,7 +26,7 @@ use crate::engine::{
     write_and_scan_in_dir_fd, MathJax, NavCache, VouchedNav, Written,
 };
 use crate::examples::{self, List as ExampleList};
-use crate::mathtext::{extract_math, plain_tokens, restore_math_with};
+use crate::mathtext::{extract_math, plain_tokens, restore_math_with, TexLint};
 use crate::pages::MathJaxData;
 use crate::reasons::{self, and_list, cap_html, Item, Lexicon, Words};
 use crate::{Host, RenderError};
@@ -635,6 +635,7 @@ pub(crate) fn render_content_body(
     shift: usize,
     content_url: &FxHashMap<String, Option<String>>,
     valid_tex: &FxHashSet<String>,
+    tex_lint: &TexLint,
     host: &dyn Host,
 ) -> Result<(String, Vec<(String, String)>), RenderError> {
     if body.trim().is_empty() {
@@ -720,10 +721,10 @@ pub(crate) fn render_content_body(
             .map_err(RenderError::Host);
     }
     let mut lint_fn = |latex: &str| -> Result<(), RenderError> {
-        if valid_tex.contains(latex) || tbe_kernels::texlint::plain_tex(latex) {
+        if valid_tex.contains(latex) {
             return Ok(());
         }
-        host.lint_tex(latex, path).map_err(RenderError::Host)
+        tex_lint.check(latex, path, host)
     };
     match restore_math_with(&html, &spans, path, &mut lint_fn) {
         Ok(out) => Ok((out, excluded)),
@@ -867,6 +868,7 @@ impl TheoremSite {
         &self,
         t: &ThmRecord,
         root: &str,
+        tex_lint: &TexLint,
         host: &dyn Host,
     ) -> Result<(String, Vec<(String, String)>), RenderError> {
         render_content_body(
@@ -878,6 +880,7 @@ impl TheoremSite {
             0,
             &self.content_url,
             &self.valid_tex,
+            tex_lint,
             host,
         )
     }
@@ -886,6 +889,7 @@ impl TheoremSite {
         &self,
         t: &ThmRecord,
         nav: &VouchedNav,
+        tex_lint: &TexLint,
         host: &dyn Host,
     ) -> Result<(String, usize, Vec<Region>, Vec<(String, String)>), RenderError> {
         clear_skip_math();
@@ -900,10 +904,19 @@ impl TheoremSite {
                 &root_owned
             }
         };
-        let est_cap = 4096
-            + t.body.len() * 2
-            + if t.derived_thm_idx.is_some() { 32768 } else { 0 }
-            + if t.example_thm_idx.is_some() { 16384 } else { 0 };
+        let derived_est = match (t.derived_thm_idx, &self.cell_table) {
+            (Some(idx), Some(ct)) => ct.derived.get(idx as usize).map_or(0, |v| v.len() * 220),
+            _ => 0,
+        };
+        let example_est = match (t.example_thm_idx, &self.example_table) {
+            (Some(idx), Some(et)) => et
+                .studies
+                .iter()
+                .map(|st| st.by_theorem.get(&idx).map_or(0, |v| v.len() * 140))
+                .sum(),
+            _ => 0,
+        };
+        let est_cap = 4096 + t.body.len() * 2 + derived_est + example_est;
         let (mut out, body_start) = take_body_buffer(est_cap, nav, &self.site_title);
         let mut regions: Vec<Region> = Vec::new();
 
@@ -1035,7 +1048,7 @@ impl TheoremSite {
             out.push_str("</dd></div>");
         }
         out.push_str("</dl>\n\n<div class=\"prose\">\n");
-        let (body_html, excluded) = self.render_body(t, root, host)?;
+        let (body_html, excluded) = self.render_body(t, root, tex_lint, host)?;
         out.push_str(&body_html);
         out.push_str("\n</div>\n\n");
 
@@ -1226,6 +1239,7 @@ impl TheoremSite {
             .get_or_render_arc(&env, &site_val, &first_root, first_path)
             .map_err(|e| RenderError::Site(format!("{first_path}: {e}")))?
             .0;
+        let tex_lint = TexLint::default();
 
         let render_idx = |i: usize| -> Result<(Written, Vec<(String, String)>), RenderError> {
             let t = &self.theorems[i];
@@ -1249,7 +1263,7 @@ impl TheoremSite {
             let dir = can_dedup_dir(&t.page_path, compact_links, check_scan)
                 .then(|| page_dir(&t.page_path));
             with_dir_dedup(dir, || {
-                let (buf, buf_start, mut regions, excluded) = self.render_one(t, nav_ref, host)?;
+                let (buf, buf_start, mut regions, excluded) = self.render_one(t, nav_ref, &tex_lint, host)?;
                 let w = write_and_scan_in_dir_fd(
                     &dir_fds,
                     out,

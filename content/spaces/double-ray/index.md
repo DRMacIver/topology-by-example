@@ -3,9 +3,10 @@ name: Long ray with two open copies and paired poles
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
+  - {condition: classes-of-size-at-most-two, status: lean, lean: TopologyByExample.DoubleRay.Long.few}
 lean:
   type: TopologyByExample.DoubleRay.Space (TopologyByExample.DoubleRay.Link.refl TopologyByExample.LongRay)
-  module: TopologyByExample.Spaces.DoubleRay.Profile
+  module: TopologyByExample.Spaces.DoubleRayFew
 forms:
   subject: the long ray with two open copies and paired poles
 ---

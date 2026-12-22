@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11709
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.LocallyCompactCombWedges.cone"
+points: 10
+notes: >-
+  Wedge the cone on the lexicographic square with the compact comb and the real line.
+  The summands rule out perfect normality, local connectedness and sequential
+  compactness respectively.

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11690
+resolution: consistent
+side: consistent
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.SuslinRationalCone.op11690"
+forcing_declaration: "TopologyByExample.Forcing.diamondIndependentOfZFC"
+points: 10
+notes: >-
+  Under diamond, wedge a nonseparable compact Suslin interval with the
+  rational cone over the real line. Every path in the interval is
+  constant. The metrizable cone is a σ-compact continuous image of
+  the product of the real and rational lines, and is meagre in itself,
+  which rules out weak local compactness.

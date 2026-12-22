@@ -344,6 +344,304 @@ impl ClauseSet {
         Ok(set)
     }
 
+    /// The packed literals (`2 * key + val`) of clause `j`.
+    #[inline]
+    pub fn clause_lits_raw(&self, j: usize) -> &[u32] {
+        &self.lit[self.clause_start[j] as usize..self.clause_start[j + 1] as usize]
+    }
+
+    /// Extend a pre-built base [`ClauseSet`] with additional keys (appended after `self.n_keys`)
+    /// and additional clauses (appended after `self.base.status.len()`), matching [`ClauseSet::new`]
+    /// identically while reusing the base blocks and occurrence slices via contiguous copies.
+    #[allow(clippy::too_many_arguments)]
+    pub fn extend_clauses(
+        &self,
+        extra_key_secondary: &[bool],
+        extra_key_pos: &[u32],
+        extra_key_prop_rank: &[u32],
+        extra_key_role: &[u32],
+        extra_clause_lens: &[u32],
+        extra_lit: &[u32],
+        extra_status: &[i8],
+        extra_tid_rank: &[u32],
+        extra_deferred: &[bool],
+    ) -> Result<Self, String> {
+        let base_keys = self.n_keys;
+        let n_keys = base_keys + extra_key_secondary.len();
+        let base_clauses = self.base.status.len();
+        let n_extra = extra_status.len();
+        let n_clauses = base_clauses + n_extra;
+
+        if n_extra == 0 && extra_key_secondary.is_empty() {
+            return Ok(self.clone());
+        }
+
+        // Check boundary: if the last base clause and first extra clause share a prefix long enough
+        // to merge into a block, fall back to a full rebuild to preserve exact block boundaries.
+        if base_clauses > 0 && n_extra > 0 {
+            let last_base = self.clause_lits_raw(base_clauses - 1);
+            let first_len = extra_clause_lens[0] as usize;
+            if last_base.len() == first_len
+                && first_len > MIN_SHARED
+                && last_base[..first_len - 1] == extra_lit[..first_len - 1]
+            {
+                let mut key_secondary = self.key_secondary.clone();
+                key_secondary.extend_from_slice(extra_key_secondary);
+                let mut key_pos = self.key_pos.clone();
+                key_pos.extend_from_slice(extra_key_pos);
+                let mut key_prop_rank = self.key_prop_rank.clone();
+                key_prop_rank.extend_from_slice(extra_key_prop_rank);
+                let mut key_role = self.key_role.clone();
+                key_role.extend_from_slice(extra_key_role);
+                let mut clause_start = self.clause_start.clone();
+                let mut cur = *clause_start.last().unwrap();
+                for &len in extra_clause_lens {
+                    cur += len;
+                    clause_start.push(cur);
+                }
+                let mut lit_key: Vec<u32> = Vec::with_capacity(self.lit.len() + extra_lit.len());
+                let mut lit_val: Vec<bool> = Vec::with_capacity(self.lit.len() + extra_lit.len());
+                for &l in self.lit.iter().chain(extra_lit.iter()) {
+                    lit_key.push(l >> 1);
+                    lit_val.push(l & 1 != 0);
+                }
+                let mut clause_status = self.base.status.clone();
+                clause_status.extend_from_slice(extra_status);
+                let mut clause_tid_rank = self.clause_tid_rank.clone();
+                clause_tid_rank.extend_from_slice(extra_tid_rank);
+                let mut clause_deferred = self.clause_deferred.clone();
+                clause_deferred.extend_from_slice(extra_deferred);
+                return Self::new(
+                    n_keys,
+                    key_secondary,
+                    key_pos,
+                    key_prop_rank,
+                    key_role,
+                    clause_start,
+                    lit_key,
+                    lit_val,
+                    clause_status,
+                    clause_tid_rank,
+                    clause_deferred,
+                    self.has_deferred,
+                );
+            }
+        }
+
+        if n_clauses >= 1 << 31 || extra_clause_lens.iter().any(|&l| l > COUNT) {
+            return Err("too many clauses, or a clause with too many literals".into());
+        }
+
+        let mut key_secondary = Vec::with_capacity(n_keys);
+        key_secondary.extend_from_slice(&self.key_secondary);
+        key_secondary.extend_from_slice(extra_key_secondary);
+        let mut key_pos = Vec::with_capacity(n_keys);
+        key_pos.extend_from_slice(&self.key_pos);
+        key_pos.extend_from_slice(extra_key_pos);
+        let mut key_prop_rank = Vec::with_capacity(n_keys);
+        key_prop_rank.extend_from_slice(&self.key_prop_rank);
+        key_prop_rank.extend_from_slice(extra_key_prop_rank);
+        let mut key_role = Vec::with_capacity(n_keys);
+        key_role.extend_from_slice(&self.key_role);
+        key_role.extend_from_slice(extra_key_role);
+
+        let mut clause_start = Vec::with_capacity(n_clauses + 1);
+        clause_start.extend_from_slice(&self.clause_start);
+        let mut cur = *clause_start.last().unwrap();
+        for &len in extra_clause_lens {
+            cur += len;
+            clause_start.push(cur);
+        }
+
+        let mut lit = Vec::with_capacity(self.lit.len() + extra_lit.len());
+        lit.extend_from_slice(&self.lit);
+        lit.extend_from_slice(extra_lit);
+
+        let mut clause_tid_rank = Vec::with_capacity(n_clauses);
+        clause_tid_rank.extend_from_slice(&self.clause_tid_rank);
+        clause_tid_rank.extend_from_slice(extra_tid_rank);
+
+        let mut clause_deferred = Vec::with_capacity(n_clauses);
+        clause_deferred.extend_from_slice(&self.clause_deferred);
+        clause_deferred.extend_from_slice(extra_deferred);
+
+        let mut blocks = self.blocks.clone();
+        let base_blocks = blocks.len();
+        let mut block_of = Vec::with_capacity(n_clauses);
+        block_of.extend_from_slice(&self.block_of);
+        block_of.resize(n_clauses, NO_BLOCK);
+
+        // Detect blocks ONLY within the newly appended range `base_clauses..n_clauses`.
+        let lits = |j: usize| clause_start[j] as usize..clause_start[j + 1] as usize;
+        let alike = |j: usize| {
+            let (a, b) = (lits(j - 1), lits(j));
+            a.len() == b.len() && a.len() > MIN_SHARED && a.zip(b).rev().skip(1).all(|(x, y)| lit[x] == lit[y])
+        };
+        let mut first = base_clauses;
+        while first < n_clauses {
+            let mut end = first + 1;
+            while end < n_clauses && alike(end) {
+                end += 1;
+            }
+            if end - first >= MIN_BLOCK {
+                block_of[first..end].fill(blocks.len() as u32);
+                blocks.push(Block {
+                    first: first as u32,
+                    end: end as u32,
+                    n_shared: lits(first).len() as u32 - 1,
+                    plain: clause_deferred[first..end].iter().any(|&d| !d),
+                });
+            }
+            first = end;
+        }
+
+        let n_lits2 = 2 * n_keys;
+        let base_lits2 = 2 * base_keys;
+
+        // Count extra occurrences per literal.
+        let mut extra_own_cnt = vec![0u32; n_lits2];
+        let mut extra_shared_cnt = vec![0u32; n_lits2];
+        let mut extra_own_total = 0usize;
+        let mut extra_shared_total = 0usize;
+        for j in base_clauses..n_clauses {
+            let b_idx = block_of[j];
+            if b_idx == NO_BLOCK {
+                for l in lits(j) {
+                    extra_own_cnt[lit[l] as usize] += 1;
+                    extra_own_total += 1;
+                }
+            } else {
+                let b = &blocks[b_idx as usize];
+                if b.first as usize == j {
+                    for l in lits(j).take(b.n_shared as usize) {
+                        extra_shared_cnt[lit[l] as usize] += 1;
+                        extra_shared_total += 1;
+                    }
+                }
+            }
+        }
+
+        // Build merged `own_start` and `own` by copying each literal's base slice then appending extras.
+        let mut own_start = vec![0u32; n_lits2 + 1];
+        let mut own_cursor = vec![0u32; n_lits2];
+        let mut own = vec![0u32; self.own.len() + extra_own_total];
+        let mut pos = 0u32;
+        for c in 0..n_lits2 {
+            own_start[c] = pos;
+            if c < base_lits2 {
+                let bs = self.own_start[c] as usize;
+                let be = self.own_start[c + 1] as usize;
+                let blen = be - bs;
+                if blen > 0 {
+                    own[pos as usize..pos as usize + blen].copy_from_slice(&self.own[bs..be]);
+                    pos += blen as u32;
+                }
+            }
+            own_cursor[c] = pos;
+            pos += extra_own_cnt[c];
+        }
+        own_start[n_lits2] = pos;
+
+        // Same for `shared_start` and `shared`.
+        let mut shared_start = vec![0u32; n_lits2 + 1];
+        let mut shared_cursor = vec![0u32; n_lits2];
+        let mut shared = vec![0u32; self.shared.len() + extra_shared_total];
+        let mut spos = 0u32;
+        for c in 0..n_lits2 {
+            shared_start[c] = spos;
+            if c < base_lits2 {
+                let bs = self.shared_start[c] as usize;
+                let be = self.shared_start[c + 1] as usize;
+                let blen = be - bs;
+                if blen > 0 {
+                    shared[spos as usize..spos as usize + blen].copy_from_slice(&self.shared[bs..be]);
+                    spos += blen as u32;
+                }
+            }
+            shared_cursor[c] = spos;
+            spos += extra_shared_cnt[c];
+        }
+        shared_start[n_lits2] = spos;
+
+        // Fill only the newly appended occurrences.
+        for j in base_clauses..n_clauses {
+            let b_idx = block_of[j];
+            if b_idx == NO_BLOCK {
+                for l in lits(j) {
+                    let c = lit[l] as usize;
+                    own[own_cursor[c] as usize] = j as u32;
+                    own_cursor[c] += 1;
+                }
+            } else {
+                let b = &blocks[b_idx as usize];
+                if b.first as usize == j {
+                    for l in lits(j).take(b.n_shared as usize) {
+                        let c = lit[l] as usize;
+                        shared[shared_cursor[c] as usize] = b_idx;
+                        shared_cursor[c] += 1;
+                    }
+                }
+            }
+        }
+
+        let mut by_own = Vec::with_capacity(n_clauses);
+        by_own.extend_from_slice(&self.by_own);
+        for j in base_clauses..n_clauses {
+            by_own.push((lits(j).last().map_or(0, |l| lit[l]), j as u32));
+        }
+        for b in &blocks[base_blocks..] {
+            by_own[b.first as usize..b.end as usize].sort_unstable();
+        }
+
+        let mut status = Vec::with_capacity(n_clauses);
+        status.extend_from_slice(&self.base.status);
+        status.extend_from_slice(extra_status);
+
+        let mut state = Vec::with_capacity(n_clauses);
+        state.extend_from_slice(&self.base.state);
+        let mut short = self.base.short.clone();
+        for j in base_clauses..n_clauses {
+            let st = (if block_of[j] == NO_BLOCK { lits(j).len() as u16 } else { 1 })
+                | if status[j] == ABSENT { GONE } else { 0 };
+            state.push(st);
+            if block_of[j] == NO_BLOCK && st & GONE == 0 && st <= 1 {
+                short.push(j as u32);
+            }
+        }
+
+        let mut shared_len = self.shared_len.clone();
+        let mut plain_blocks = self.plain_blocks.clone();
+        for b_idx in base_blocks..blocks.len() {
+            shared_len.push(blocks[b_idx].n_shared as u16);
+            if blocks[b_idx].plain {
+                plain_blocks.push(b_idx as u32);
+            }
+        }
+
+        Ok(Self {
+            n_keys,
+            key_secondary,
+            key_pos,
+            key_prop_rank,
+            key_role,
+            clause_start,
+            lit,
+            clause_tid_rank,
+            clause_deferred,
+            has_deferred: self.has_deferred,
+            blocks,
+            block_of,
+            shared_len,
+            plain_blocks,
+            by_own,
+            own_start,
+            own,
+            shared_start,
+            shared,
+            base: Present { status, state, short },
+        })
+    }
+
     /// The arguments [`ClauseSet::new`] was given (to rebuild it, e.g. after pickling).
     #[allow(clippy::type_complexity)]
     pub fn parts(

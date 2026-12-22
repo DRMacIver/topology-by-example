@@ -1,5 +1,6 @@
 """The Classic Six profile table and its relation to the checked rank lists."""
 
+import pickle
 import subprocess
 from collections import Counter
 from pathlib import Path
@@ -10,6 +11,14 @@ from topology_by_example.classic_six import EXPORT, Ledger, read_lists
 from topology_by_example.site.jscheck import node
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_cached_site_restores_ledger_snapshot():
+    ledger = Ledger(ROOT)
+    restored = pickle.loads(pickle.dumps(ledger))
+    assert isinstance(restored, Ledger)
+    assert restored is not ledger
+    assert vars(restored) == vars(ledger)
 
 
 def test_partitions_and_orders():

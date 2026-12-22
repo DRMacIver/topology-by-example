@@ -1,12 +1,24 @@
 problem_id: TBE-OP-4825
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsBounding.tbe_op_4825"
-forcing_declaration: "TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under bounding-number-aleph-one (witnessed by `todorcevic-strong-s-space`)."
-points: 10
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsBounding.tbe_op_4825"
+    forcing_declaration: "TopologyByExample.Forcing.boundingNumberEqAleph1IndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under bounding-number-aleph-one (witnessed by `todorcevic-strong-s-space`)."
+    points: 10
+  - resolution: equivalent
+    equivalent_to: TBE-OP-6847
+    date: "2026-12-21"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SeparableStarRefinement.op4825
+    points: 10
+    notes: >-
+      On separable perfectly normal spaces, Lindelöfness gives full T₄ by regularity and paracompactness, and full T₄ gives Lindelöfness via star refinements and separability. Both existence questions have prior consistency awards and their ZFC status remains open.

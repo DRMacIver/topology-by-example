@@ -159,13 +159,19 @@ def test_live_rebalance_deterministic_and_balances_heterogeneous_vms(tmp_path: P
     assert p1["rebalanced"] is True
     assert p1["waves"][0] == init_plan["waves"][0]
 
-    # A fast VM is assigned the barrier-free HS silo after Wave 0 (smart-rank picks the slowest
-    # VM that still finishes safely before waves end, keeping the absolute fastest VM(s) in waves).
+    # Smart-rank assigns the barrier-free HS silo after Wave 0 to the slowest available VM that
+    # still finishes safely before the remaining waves end, keeping the fastest VM(s) in waves.
     assert p1["silo"] is not None
     silo_w = p1["silo"]["worker"]
+    silo_workers = {s["worker"] for s in p1["silos"]}
     assert p1["silo"]["shard_id"] == f"silo-{silo_w}"
     assert p1["silo"]["modules"] >= 80
-    assert p1["worker_speeds"][silo_w] <= 1.10
+    rem_wave_wall = sum(
+        max(p1["shards"][sid]["est_wall_s"] for sid in wave) for wave in p1["waves"][1:]
+    )
+    assert p1["silo"]["est_wall_s"] <= rem_wave_wall
+    assert p1["worker_speeds"][silo_w] > min(speeds)
+    assert p1["worker_speeds"][silo_w] < max(speeds)
     assert all(
         p1["shards"][sid]["worker"] != silo_w
         for wi in range(1, min(6, p1["num_waves"]))
@@ -173,18 +179,21 @@ def test_live_rebalance_deterministic_and_balances_heterogeneous_vms(tmp_path: P
     )
 
     # Across Waves 1..W-1, the fastest remaining wave VM should do significantly more
-    # total CPU than the slowest VM (12, 1.44x), while keeping wave wall times tightly balanced.
-    fastest_wave_w = min(
-        (w for w in p1["workers"] if w != silo_w), key=lambda w: p1["worker_speeds"][w]
-    )
+    # total CPU than the slowest remaining wave VM, while keeping wave wall times tightly balanced.
+    wave_workers = [w for w in p1["workers"] if w not in silo_workers]
+    fastest_wave_w = min(wave_workers, key=lambda w: p1["worker_speeds"][w])
+    slowest_wave_w = max(wave_workers, key=lambda w: p1["worker_speeds"][w])
     fast_tot = sum(
         s["est_cpu_s"]
         for s in p1["shards"].values()
         if s["wave_index"] >= 1 and s["worker"] == fastest_wave_w
     )
     slow_tot = sum(
-        s["est_cpu_s"] for s in p1["shards"].values() if s["wave_index"] >= 1 and s["worker"] == "12"
+        s["est_cpu_s"]
+        for s in p1["shards"].values()
+        if s["wave_index"] >= 1 and s["worker"] == slowest_wave_w
     )
+    assert slow_tot > 0
     assert fast_tot > slow_tot * 1.25
     w1_walls = [p1["shards"][sid]["est_wall_s"] for sid in p1["waves"][1]]
     assert max(w1_walls) - min(w1_walls) < 25.0
@@ -408,7 +417,8 @@ def test_github_api_json_uses_etag_and_handles_304(monkeypatch):
                 json.dumps({"total_count": 1, "artifacts": [{"name": "a", "id": 7}]}).encode(),
                 {"ETag": 'W/"abc123"', "X-RateLimit-Remaining": "950"},
             )
-        raise urllib.error.HTTPError(req.full_url, 304, "Not Modified", {}, io.BytesIO(b""))
+        headers = {"X-RateLimit-Remaining": "150"} if calls == 2 else {}
+        raise urllib.error.HTTPError(req.full_url, 304, "Not Modified", headers, io.BytesIO(b""))
 
     monkeypatch.setattr(shards._HTTP_OPENER, "open", fake_open)
     cache: dict[str, tuple[str, dict]] = {}
@@ -418,8 +428,36 @@ def test_github_api_json_uses_etag_and_handles_304(monkeypatch):
     assert rem1 == 950
     data2, rem2 = shards._github_api_json(url, "tok", etag_cache=cache)
     assert data2 == data1
-    assert rem2 is None
+    assert rem2 == 150
+    assert shards._github_api_json(url, "tok", etag_cache=cache) == (data1, None)
     assert seen_headers[1].get("If-none-match") == 'W/"abc123"'
+
+
+def test_artifact_poll_slows_on_stalls_and_remembers_low_quota(monkeypatch):
+    shards = _load_shards_module()
+    monkeypatch.setattr(shards.random, "uniform", lambda *_: 0.0)
+    poll = shards._ArtifactPoll(2.5)
+    assert [poll.next_delay(n, None) for n in (1, 1, 1, 1, 1, 2)] == [2.5, 5, 10, 12, 12, 2.5]
+    assert poll.next_delay(3, 150) == 12
+    assert poll.next_delay(4, None) == 12
+    assert poll.next_delay(5, 900) == 2.5
+
+
+def test_wave_artifact_listing_stops_only_after_all_current_outputs(monkeypatch):
+    shards = _load_shards_module()
+    monkeypatch.setenv("LEAN_ARTIFACT_PREFIX", "attempt-2-")
+    pages = [
+        [{"name": "attempt-1-b", "id": 1}] * 99 + [{"name": "attempt-2-a", "id": 2}],
+        [{"name": "attempt-2-b", "id": 3}] * 100,
+    ]
+
+    def page(url, *args, **kwargs):
+        i = int(url.rsplit("=", 1)[1])
+        return {"artifacts": pages[i - 1], "total_count": 300}, 500 - i
+
+    monkeypatch.setattr(shards, "_github_api_json", page)
+    assert shards._list_run_artifacts("o/r", "1", "tok", expected={"a", "b"}) == (
+        {"a": 2, "b": 3}, 498)
 
 
 def test_artifacts_are_scoped_to_the_shard_plan(monkeypatch):
@@ -479,12 +517,12 @@ def test_dual_silos_persist_across_rebalances(tmp_path: Path, capsys):
     assert len(init_plan["silos"]) == 2
     plan_path.write_text(json.dumps(init_plan), encoding="utf-8")
 
-    # Two speed groups leave headroom for HSFormal to rejoin. With a continuous
-    # spread, small changes to the live tree can put it on a slower worker that
-    # finishes in time for Merge but misses the Wave 6 cutoff.
+    # Keep a wide gap between the two groups. As the live tree grows, a worker
+    # at 1.23 can finish HSFormal before Merge but miss the Wave 6 cutoff.
+    # The slower group can still take the lighter Vaught build.
     speeds = [
-        0.74, 0.76, 0.78, 0.80, 0.82, 0.84, 0.86, 0.88, 0.90,
-        1.23, 1.24, 1.25, 1.26, 1.27, 1.28, 1.29, 1.30,
+        0.74, 0.76, 0.78, 0.80, 0.81, 0.82, 0.83, 0.84, 0.85, 0.86, 0.87, 0.88,
+        1.54, 1.56, 1.58, 1.60, 1.62,
     ]
     build_dir = tmp_path / "build"
     speeds_dir = build_dir / "_ci_speeds"

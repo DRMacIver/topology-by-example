@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11669
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.LongRayStalks.op11669"
+points: 30
+notes: >-
+  Attach a long ray at every point of the unit interval. The resulting completely normal
+  space is connected and locally connected. A countable open cover has a finite subcover on
+  each ray and hence on all nearby rays. Compactness of the interval then gives a finite
+  subcover of the space. Each ray is closed and fails perfect normality. Every neighbourhood
+  of a point on the interval contains an entire noncompact ray.

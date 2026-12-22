@@ -14,7 +14,9 @@ public import Mathlib.GroupTheory.Finiteness
 
 The relations for the coinvariants of a free action can be imposed one
 generator at a time. On adjoining one independent generator, its
-difference operator is injective modulo the preceding relations.
+difference operator is injective modulo the preceding relations. The
+one-step argument also works for a normal subgroup with infinite
+cyclic quotient.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -29,7 +31,9 @@ namespace TopologyByExample.CWComplexes.CyclicChains
 /-- Sum the coefficients of a finitely supported integral chain. -/
 def augmentation (A : Type*) : (A →₀ ℤ) →ₗ[ℤ] ℤ := Finsupp.lsum ℤ fun _ ↦ LinearMap.id
 
-variable {G A B : Type*} [CommGroup G] [MulAction G A] {H K : Subgroup G} {g : G}
+section
+
+variable {G A B : Type*} [Group G] [MulAction G A] {H K : Subgroup G} {g : G}
 
 /-- Adjoin one independent generator to a subgroup. -/
 structure BasisStep (H K : Subgroup G) (g : G) : Prop where
@@ -159,7 +163,7 @@ theorem BasisStep.decompose (step : BasisStep H K g) {x : A →₀ ℤ}
 
 /-- On a free action, translation by the new generator has no nonzero
 finitely supported fixed vector on the old orbits. -/
-theorem BasisStep.inject [IsCancelSMul G A] (step : BasisStep H K g)
+theorem BasisStep.inject [hnormal : H.Normal] [IsCancelSMul G A] (step : BasisStep H K g)
     {x : A →₀ ℤ} (hx : diff g x ∈ rels H A) : x ∈ rels H A := by
   let Q := MulAction.orbitRel.Quotient H A
   let π : A → Q := Quotient.mk (MulAction.orbitRel H A)
@@ -173,12 +177,12 @@ theorem BasisStep.inject [IsCancelSMul G A] (step : BasisStep H K g)
   let φ := fun b : Q ↦ π (g • s b)
   have hφ (a : A) : φ (π a) = π (g • a) := by
     obtain ⟨t, ht, he⟩ := (ho _ _).mp (h (π a))
-    exact (ho _ _).mpr ⟨t, ht, by rw [smul_comm, he]⟩
+    exact (ho _ _).mpr ⟨_, hnormal.conj_mem t ht g, by rw [mul_smul, inv_smul_smul, mul_smul, he]⟩
   have hi : Function.Injective φ := by
     intro a b hab
     obtain ⟨t, ht, he⟩ := (ho (g • s a) (g • s b)).mp hab
-    rw [smul_comm] at he
-    exact (h a).symm.trans (((ho _ _).mpr ⟨t, ht, MulAction.injective g he⟩).trans (h b))
+    refine (h a).symm.trans (((ho _ _).mpr ⟨_, hnormal.conj_mem' t ht g, ?_⟩).trans (h b))
+    rw [mul_smul, mul_smul, he, inv_smul_smul]
   have fixed : Finsupp.mapDomain φ (project π x) = project π x := by
     change project π (translate g x - x) = 0 at hx
     rw [map_sub, sub_eq_zero] at hx
@@ -205,6 +209,10 @@ theorem BasisStep.inject [IsCancelSMul G A] (step : BasisStep H K g)
     exact step.indep i j t ht (IsCancelSMul.right_cancel _ _ a he.symm)
   exact (infinite_range_of_injective hq) ((project π x).support.finite_toSet.subset
     (range_subset_iff.mpr fun n ↦ Finsupp.mem_support_iff.mpr (hn' n)))
+
+end
+
+variable {G A B : Type*} [CommGroup G] [MulAction G A] {H K : Subgroup G} {g : G}
 
 private def coordinates {m : ℕ} (e : Additive H ≃+ (Fin m → ℤ)) (s : Finset (Fin m)) :
     Subgroup G where

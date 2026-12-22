@@ -33,6 +33,24 @@ def _first(mask):
     return (mask & -mask).bit_length() - 1
 
 
+def _blocking_face(mask, cuts):
+    """Find the first contained cut, keeping the catalogue's priority on ties."""
+    # Early layers have few subfaces but can already have thousands of
+    # unrelated gaps. Membership tests avoid scanning them for each face.
+    if 1 << mask.bit_count() < len(cuts):
+        hit = None
+        face = mask
+        while True:
+            if face in cuts:
+                if hit is not None:
+                    break
+                hit = face
+            if not face:
+                return hit
+            face = (face - 1) & mask
+    return next((cut for cut in cuts if mask & cut == cut), None)
+
+
 @dataclass
 class Sums:
     pool: Pool
@@ -42,8 +60,11 @@ class Sums:
     # The correction spaces can change these signs. They are usable only
     # for rows requesting the change, never as a free cube coordinate.
     must_change: frozenset[str] = frozenset()
+    signed: bool = False
 
     def __post_init__(self):
+        if self.signed and not self.euler:
+            raise ValueError("signed corrections need the Euler switch")
         if self.euler and not self.pool.marked:
             raise ValueError("Euler correction requires a marked pool")
         if self.must_change and (not self.euler or not self.must_change <= self.laws.keys()):
@@ -61,7 +82,7 @@ class Sums:
                 return None
         proof = cube.certificate(self.labels, marked=self.pool.marked)
         if self.euler:
-            proof["euler"] = True
+            proof["euler"] = "signed" if self.signed else True
         return proof
 
     def row(self, assignment):
@@ -94,6 +115,8 @@ class Sums:
                      "double": self.pool.marked and assignment.get(HFPP) is False}
             if self.euler:
                 proof["euler_zero"] = assignment.get(EULER, True)
+                if self.signed:
+                    proof["corrections"] = "signed"
             return proof
         return None
 
@@ -250,7 +273,8 @@ class Witnesses:
         for mask in self.masks.values():
             h.update(mask.to_bytes((len(self.names) + 7) // 8))
         for s in self.sums:
-            h.update(repr((s.laws, s.labels, s.pool.marked, s.euler, sorted(s.must_change))).encode())
+            h.update(repr((s.laws, s.labels, s.pool.marked, s.euler, s.signed,
+                           sorted(s.must_change))).encode())
             for m in (s.pool.root.witnesses[0], *s.pool.neutral.values(), *s.pool.changed.values()):
                 h.update(m.to_bytes((len(s.labels) + 7) // 8))
         return h.hexdigest()
@@ -397,8 +421,8 @@ class Growth:
             for a, b in combinations(_bits(mask), 2):
                 if conflict := self.thirds.get(a | b, 0) & mask:
                     return a | b | (conflict & -conflict)
-        for cut in (self.other, self.parked, self.gaps):
-            if block := next((c for c in cut if mask & c == c), None):
+        for cuts in (self.other, self.parked, self.gaps):
+            if block := _blocking_face(mask, cuts):
                 return block
         if proof := self.w.compressed(self.names(mask)):
             self._accept(mask, proof)
@@ -581,7 +605,7 @@ class Growth:
             if parent not in self.valid:
                 # The simultaneous family discharges every deletion.
                 proof = cube.certificate(sums.labels, marked=True)
-                self._accept(parent, {"sum": {**proof, "euler": True}})
+                self._accept(parent, {"sum": {**proof, "euler": "signed" if sums.signed else True}})
             options = self.candidates(parent, columns)
             if options is None:
                 raise ValueError("a validated parent contradicts the theory")
@@ -605,7 +629,7 @@ class Growth:
                     continue
                 # Test smaller obligations first. A missing face, even a
                 # very frequent one, never creates an exclusion.
-                gap = next((m for m in self.gaps if m & child == m), None)
+                gap = _blocking_face(child, self.gaps)
                 if gap or (gap := self._extend_one(parent, bit)):
                     blocked[child] = gap
         extra = {"joins": self._layer_joins(sums, joins)} if pairs else {}

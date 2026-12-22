@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11728
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.FirstCountableOrdinalTailWedge.op11728"
+points: 10
+notes: >-
+  Add a right-order ordinal tail to the sine continuum network and take
+  the open extension. The result preserves first countability and fails
+  second countability. Wedge with the real line for failure of sequential
+  compactness.

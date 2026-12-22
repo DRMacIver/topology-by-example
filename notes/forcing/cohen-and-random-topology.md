@@ -24,22 +24,32 @@ forcing matrix in `notes/forcing/set-theory-by-example.md` and `notes/forcing/di
 | **Model 1** | $V = L$ | Constructible universe | Maximal combinatorial guessing ($\mathrm{GCH}$, $\diamondsuit$, $\diamondsuit_{\mathrm{stat}}$, $\clubsuit^*$); collapses all Cichoń and van Douwen invariants to $\aleph_1$. |
 | **Model 2** | **Cohen** $L[\mathrm{Add}(\omega, \omega_2)]$ | $\aleph_2$ Cohen reals over $L$ | Hybrid universe: keeps $\mathfrak{b} = \mathfrak{s} = \mathfrak{t} = \mathrm{non}(\mathcal{M}) = \aleph_1$, Souslin trees, and Luzin sets, while raising $\mathrm{cov}(\mathcal{M}) = \mathfrak{d} = \mathfrak{c} = 2^{\aleph_1} = \aleph_2$, killing Sierpiński sets, and validating the two-column principle $\mathsf{D}_2$. |
 | **Model 9** | **Random** $L[\mathrm{Random}(\omega_2)]$ | $\aleph_2$ random reals over $L$ | Measure-theoretic dual of Cohen: keeps $\mathfrak{b} = \mathfrak{d} = \mathfrak{s} = \mathfrak{t} = \mathrm{cov}(\mathcal{M}) = \aleph_1$, Souslin trees, and Sierpiński sets, while raising $\mathrm{non}(\mathcal{M}) = \mathfrak{c} = 2^{\aleph_1} = \aleph_2$ and killing Luzin sets. |
-| **Model 12** (*core:* **Model 4**) | **$\mathsf{PFA}$** (*core:* $\mathsf{MA}(\aleph_1)$) | Length-$\omega_2$ proper (*or* ccc) iteration | Maximal forcing-axiom reflection: $\mathfrak{c} = 2^{\aleph_1} = \aleph_2$, every Cichoń and van Douwen invariant equals $\aleph_2$, no Souslin trees, no Luzin or Sierpiński sets, plus $\mathsf{OCA}$. |
+| **Model 12** | **$\mathsf{PFA}$** | Proper iteration from a supercompact cardinal | $\mathfrak{c} = 2^{\aleph_1} = \aleph_2$, both category invariants above $\aleph_1$, no Souslin trees, no Luzin or Sierpiński sets, and $\mathsf{OCA}$. |
 
-The main structural discovery is that the four universes realise **all four corners of a 2 × 2
-Boolean square** governed by the two Baire-category invariants $\mathrm{cov}(\mathcal{M})$ and
-$\mathrm{non}(\mathcal{M})$ (and, equivalently at the singular-set level, the existence of
-Sierpiński sets and Luzin sets):
+The four universes realise all four combinations of the two category equalities below.
+In these particular examples the existence of Sierpiński and Luzin sets tracks the row
+and column respectively. The implications from existence to the corresponding equalities
+hold in ZFC. The table makes no claim about their converses in arbitrary models.
 
 | | $\mathrm{non}(\mathcal{M}) = \aleph_1$ (Luzin sets exist) | $\mathrm{non}(\mathcal{M}) > \aleph_1$ (no Luzin sets) |
 |---|---|---|
 | **$\mathrm{cov}(\mathcal{M}) = \aleph_1$** (Sierpiński sets exist) | **$V = L$ (Model 1)** | **Random $L[\mathrm{Random}(\omega_2)]$ (Model 9)** |
 | **$\mathrm{cov}(\mathcal{M}) > \aleph_1$** (no Sierpiński sets) | **Cohen $L[\mathrm{Add}(\omega, \omega_2)]$ (Model 2)** | **$\mathsf{PFA}$ / $\mathsf{MA}(\aleph_1)$ (Models 12 / 4)** |
 
-All four quadrants are formally certified in ZFC inside
-[`lean/TopologyByExample/Forcing/Examples/CohenAndRandomTheory.lean`](../../lean/TopologyByExample/Forcing/Examples/CohenAndRandomTheory.lean)
-by the theorem `TopologyByExample.Forcing.four_universes_cichon_separation` (with canonical summary
-page [`content/theorems/four-universes-cichon-separation.md`](../../content/theorems/four-universes-cichon-separation.md)).
+The [separation theorem](../../content/theorems/four-universes-cichon-separation.md)
+`TopologyByExample.Forcing.four_universes_cichon_separation` in
+[`CohenAndRandomTheory.lean`](../../lean/TopologyByExample/Forcing/Examples/CohenAndRandomTheory.lean)
+constructs four countable transitive models of ZFC in Lean's ambient theory. Each entry
+concerns the invariants and sets computed *inside* its model. The proof uses Models 1, 2,
+9 and **4**. A finite-support ccc iteration giving $\mathsf{MA}(\aleph_1)$ suffices for
+the lower right corner.
+
+The last column of the larger tables below uses **Model 12**. It occupies the same corner
+because $\mathsf{PFA}$ implies $\mathsf{MA}(\aleph_1)$. Its separate construction in
+[`PFAModel.lean`](../../lean/TopologyByExample/Forcing/Examples/PFAModel.lean)
+assumes a countable transitive ground model with a supercompact cardinal $\kappa$.
+For row 10 we also assume $2^\kappa = \kappa^+$ in that ground model, as in
+`exists_ctm_model12_pfa_of_supercompact_gchAtKappa`.
 
 ---
 
@@ -51,28 +61,21 @@ forcing-free combinatorial principles**:
 
 ### Layer 1: Cichoń's Diagram and van Douwen's Invariants
 
-The exact ZFC implication skeleton formalised in
-[`lean/TopologyByExample/Axioms/CichonDiagram.lean`](../../lean/TopologyByExample/Axioms/CichonDiagram.lean)
-and [`content/axioms/`](../../content/axioms/) is:
+Some useful implications from [`CichonDiagram.lean`](../../lean/TopologyByExample/Axioms/CichonDiagram.lean)
+and the [axiom catalogue](../../content/axioms/) are shown below.
 
 ```
-                      CH
-               /    /    \    \
-              v    v      v    v
-      Sierpiński  𝔡=ℵ₁   Luzin  𝔱=𝔠
-          |      / | \     |
-          v     v  v  v    v
-       cov(ℳ)=ℵ₁  𝔰=ℵ₁  non(ℳ)=ℵ₁
-                    \     /
-                     v   v
-                     𝔟=ℵ₁
-                       ^
-                       | (negated)
-                 MA(ℵ₁) ⇐ PFA
+CH → a Sierpiński set exists → cov(ℳ) = ℵ₁
+CH → a Luzin set exists → non(ℳ) = ℵ₁ → 𝔟 = ℵ₁
+CH → 𝔡 = ℵ₁ → (𝔟 = ℵ₁ and 𝔰 = ℵ₁ and cov(ℳ) = ℵ₁)
+CH → 𝔱 = 𝔠
+PFA → MA(ℵ₁) → (𝔟 > ℵ₁ and cov(ℳ) > ℵ₁)
 ```
 
-More precisely, the Lean-verified ZFC inequalities are:
-- $\aleph_1 \le \mathfrak{t} \le \mathfrak{p} \le \mathfrak{b} \le \mathfrak{d} \le \mathfrak{c}$
+The inequalities used here include the tower bounds from
+[`SetTheoryFoundation.lean`](../../lean/TopologyByExample/Axioms/SetTheoryFoundation.lean).
+
+- $\aleph_1 \le \mathfrak{p} \le \mathfrak{t} \le \mathfrak{b} \le \mathfrak{d} \le \mathfrak{c}$
   and $\aleph_1 \le \mathfrak{s} \le \mathfrak{d} \le \mathfrak{c}$;
 - $\aleph_1 \le \mathrm{cov}(\mathcal{M}) \le \mathfrak{d} \le \mathfrak{c}$ and
   $\aleph_1 \le \mathfrak{b} \le \mathrm{non}(\mathcal{M}) \le \mathfrak{c}$;
@@ -89,10 +92,10 @@ More precisely, the Lean-verified ZFC inequalities are:
   countable Cohen forcing), hence also $\mathfrak{d} > \aleph_1$ and $\mathrm{non}(\mathcal{M}) > \aleph_1$.
 
 In this layer alone:
-- **The Cohen cardinal profile** is completely captured by
+- **The Cohen values of the listed category and van Douwen invariants** follow from
   $$\mathrm{cov}(\mathcal{M}) > \aleph_1 \;\land\; \mathrm{non}(\mathcal{M}) = \aleph_1 \;\land\; \mathfrak{s} = \aleph_1 \;\land\; 2^{\aleph_1} = \mathfrak{c} = \aleph_2$$
   (which automatically forces $\mathfrak{b} = \aleph_1 < \mathfrak{d}$ and $\mathfrak{t} = \mathfrak{p} = \aleph_1 < \mathfrak{c}$).
-- **The Random cardinal profile** is completely captured by
+- **The Random values of the same invariants** follow from
   $$\mathfrak{d} = \aleph_1 \;\land\; \mathrm{non}(\mathcal{M}) > \aleph_1 \;\land\; 2^{\aleph_1} = \mathfrak{c} = \aleph_2$$
   (which automatically forces $\mathfrak{b} = \mathfrak{s} = \mathfrak{t} = \mathrm{cov}(\mathcal{M}) = \aleph_1$ and $\mathfrak{p} = \mathfrak{t} < \mathfrak{c}$).
 
@@ -127,12 +130,13 @@ $\mathsf{PFA}$:
   (`cohen-two-columns-extension.md`), forces every separable compact Hausdorff space of cardinality
   $> \mathfrak{c}$ to contain a copy of $\beta\mathbb{N}$
   (`cohen-large-separable-compactum-contains-beta-nat.md`), and is **refuted by $\diamondsuit$**
-  (`diamond-implies-not-cohen-two-columns.md`, witnessed by Fedorchuk's compactum). This is a
-  genuinely Cohen-specific combinatorial reflection principle beyond Cichoń's diagram.
-- **$\mathsf{PFA}$ reflection (`pfa`, `oca`):** $\mathsf{OCA}$ and $\mathsf{PFA}$ control compact
-  countably tight spaces, $\gamma\mathbb{N}$-spaces, fibrewise local path connectedness, and
-  sequentiality of countably tight spaces — none of which follow from Cichoń invariants alone, and
-  all of which fail in $V=L$, Cohen, and Random (since $\mathsf{OCA} \implies \mathfrak{b} > \aleph_1$).
+  (`diamond-implies-not-cohen-two-columns.md`, witnessed by Fedorchuk's compactum).
+  The comparison leaves the status of this principle in Random undecided.
+- **Reflection under $\mathsf{PFA}$ and $\mathsf{OCA}$.** These axioms yield results on
+  countable tightness in compact Hausdorff spaces, sequentiality and fibre criteria for
+  local path connectedness. Both axioms fail in $V=L$, Cohen and Random, where
+  $\mathfrak{b} = \aleph_1$. Each individual topological conclusion still needs its own
+  argument in these models.
 - **External fifth-universe principles (`miller-principles`, `borel-conjecture`):** Neither belongs
   to our four flagship universes. `miller-principles` implies $\mathfrak{b} = \aleph_1 < \mathfrak{d}$
   (ruling out $V=L$, Random, and $\mathsf{PFA}$) together with $\mathfrak{r} = \aleph_1$ (which
@@ -143,14 +147,20 @@ $\mathsf{PFA}$:
 
 ---
 
-## 3. Complete Four-Universe Truth Table for All 32 Repository Axioms
+## 3. Four-model comparison of the 32 catalogue axioms
 
-Legend:
-- **T (Lean)** / **F (Lean)**: Certified in our Lean forcing library (`Forcing/` + `Axioms/`).
-- **T (ZFC/lit)** / **F (ZFC/lit)**: Standard ZFC/forcing consequence not yet individually proved in `Forcing/`.
-- **?** : Open in our current forcing library (or depends on ground-model / iteration choices).
+**T** and **F** record the truth of the axiom. **?** leaves the comparison undecided.
+**Lean** covers the model profiles and consequences of formalised implications.
+The table combines results from several proofs. Each profile certifies its own
+conjunction of statements.
+See [`ModelProfiles.lean`](../../lean/TopologyByExample/Forcing/Examples/ModelProfiles.lean),
+[`RandomModel.lean`](../../lean/TopologyByExample/Forcing/Examples/RandomModel.lean)
+and the constructions in Section 1. The full OCA implication is in
+[`PFAImpliesOCA.lean`](../../lean/TopologyByExample/Forcing/Examples/PFAImpliesOCA.lean).
+**ZFC** and **lit** indicate supplementary mathematical or literature arguments.
+All entries for Model 12 are relative to the ground-model assumptions in Section 1.
 
-| # | Axiom ID (`content/axioms/`) | Symbol | $V = L$ (Model 1) | Cohen (Model 2) | Random (Model 9) | $\mathsf{PFA}$ (Model 12 / 4) |
+| # | Axiom ID (`content/axioms/`) | Symbol | $V = L$ (Model 1) | Cohen (Model 2) | Random (Model 9) | $\mathsf{PFA}$ (Model 12) |
 |---|---|---|---|---|---|---|
 | 1 | `ch` | $\mathrm{CH}$ | **T (Lean)** | **F (Lean)** | **F (Lean)** | **F (Lean)** |
 | 2 | `gch` | $\mathrm{GCH}$ | **T (Lean)** | **F (Lean)** | **F (Lean)** | **F (Lean)** |
@@ -163,7 +173,7 @@ Legend:
 | 9 | `continuum-at-least-aleph-omega` | $\aleph_\omega \le \mathfrak{c}$ | **F (Lean)** | **F (Lean)** | **F (Lean)** | **F (Lean)** |
 | 10 | `power-continuum-at-least-aleph-omega` | $\aleph_\omega \le 2^{\mathfrak{c}}$ | **F (Lean)** | **F (Lean)** | **F (Lean)** | **F (Lean)** |
 | 11 | `continuum-power-aleph-one` | $2^{\aleph_1} = \mathfrak{c}$ | **F (Lean)** | **T (Lean)** | **T (Lean)** | **T (Lean)** |
-| 12 | `no-measurable-cardinals` | No measurable cardinals | **T (ZFC/lit)** | **T (ZFC/lit)** | **T (ZFC/lit)** | **T (consistent)** |
+| 12 | `no-measurable-cardinals` | No measurable cardinals | **T (ZFC/lit)** | **T (ZFC/lit)** | **T (ZFC/lit)** | ? |
 | 13 | `binary-souslin-tree` | $\mathsf{ST}$ | **T (Lean)** | **T (Lean)** | **T (Lean)** | **F (Lean)** |
 | 14 | `tower-number-aleph-one` | $\mathfrak{t} = \aleph_1$ | **T (Lean)** | **T (Lean)** | **T (Lean)** | **F (Lean)** |
 | 15 | `tower-number-continuum` | $\mathfrak{t} = \mathfrak{c}$ | **T (Lean)** | **F (Lean)** | **F (Lean)** | **T (Lean)** |
@@ -176,26 +186,30 @@ Legend:
 | 22 | `exists-luzin-set` | Luzin set | **T (Lean)** | **T (Lean)** | **F (Lean)** | **F (Lean)** |
 | 23 | `exists-sierpinski-set` | Sierpiński set | **T (Lean)** | **F (Lean)** | **T (Lean)** | **F (Lean)** |
 | 24 | `martins-axiom-aleph-one` | $\mathsf{MA}(\aleph_1)$ | **F (Lean)** | **F (Lean)** | **F (Lean)** | **T (Lean)** |
-| 25 | `martins-axiom-sigma-centred` | $\mathsf{MA}(\sigma\text{-centred})$ | **T (Lean, vac.)** | **F (Lean)** | **F (Lean)** | **T (Lean)** |
+| 25 | `martins-axiom-sigma-centred` | $\mathsf{MA}(\sigma\text{-centred})$ | **T (ZFC)** | **F (Lean)** | **F (Lean)** | **T (Lean)** |
 | 26 | `oca` | $\mathsf{OCA}$ | **F (ZFC/lit)** | **F (ZFC/lit)** | **F (ZFC/lit)** | **T (Lean, rel. SC)** |
 | 27 | `pfa` | $\mathsf{PFA}$ | **F (Lean)** | **F (Lean)** | **F (Lean)** | **T (Lean, rel. SC)** |
 | 28 | `cohen-two-columns` | $\mathsf{D}_2$ with coding | **F (Lean)** | **T (Lean)** | ? | ? |
-| 29 | `nsv-tower` | $\mathsf{NSV}$ | ? | ? | ? | **F (lit)** |
+| 29 | `nsv-tower` | $\mathsf{NSV}$ | ? | ? | ? | **F (Lean, rel. SC)** |
 | 30 | `sigma-centred-nsv-tower` | $\mathsf{NSV}_\sigma$ | ? | ? | ? | **F (lit)** |
 | 31 | `miller-principles` | Miller principles | **F (Lean)** | **F (ZFC/lit)** | **F (Lean)** | **F (Lean)** |
 | 32 | `borel-conjecture` | $\mathrm{BC}$ | **F (ZFC/lit)** | **F (ZFC/lit)** | **F (lit)** | **F (ZFC/lit)** |
 
-*(Note: In Row 25, `martins-axiom-sigma-centred` is formulated for `< 𝔠` dense sets, so it holds
-vacuously under $\mathrm{CH}$ in $L$, fails in Cohen and Random via `MA(σ-centred) → 𝔭 = 𝔠` and
-`𝔭 ≤ 𝔱 = ℵ₁ < 𝔠 = ℵ₂`, and holds under $\mathsf{PFA}$ / $\mathsf{MA}(\aleph_1) + \mathfrak{c} = \aleph_2$.)*
+Row 25 concerns fewer than $\mathfrak{c}$ dense sets. Under CH there are at most
+countably many, so one can build a descending sequence meeting them in turn and
+take the filter it generates. In Cohen and Random, $\mathfrak{p} \le \mathfrak{t}
+= \aleph_1 < \mathfrak{c}$ rules out this axiom. In Model 12 it follows from
+$\mathsf{MA}(\aleph_1)$ and $\mathfrak{c} = \aleph_2$.
 
 ---
 
 ## 4. Audit of All 138 Axiom-Dependent Theorems Across the Four Universes
 
-As of 21 December 2026, `content/theorems/` contains **138 Lean-verified theorems** with nonempty
-`axioms:` lists (plus 30 `axiom_implication` theorems), spanning 24 distinct axiom combinations.
-Grouping all 138 theorems by their exact axiom profile shows precisely where each family holds:
+On 21 December 2026, 138 theorem pages had nonempty `axioms:` lists. The 28 distinct
+lists appear in 24 rows below, grouping lists with matching outcomes. Another 30 pages
+carried `axiom_implication:` metadata. **T** means that the model satisfies the listed
+hypotheses. **F** means that a hypothesis fails. The conclusion may still hold for
+other reasons.
 
 | Axiom Combination | Count | $V = L$ | Cohen | Random | $\mathsf{PFA}$ | Representative Topological Content |
 |---|---:|:---:|:---:|:---:|:---:|---|
@@ -203,9 +217,9 @@ Grouping all 138 theorems by their exact axiom profile shows precisely where eac
 | `[gch]` | 13 | **T** | F | F | F | Toronto spaces (discrete if $T_2$, cozero complemented, strongly zero-dimensional, no $\beta\mathbb{N}$), homogeneous locally connected biconnected Lindelöf spaces are countable. |
 | `[diamond-for-stationary-systems]` | 3 | **T** | F | F | F | Completely normal Corson/Eberlein compacta are hereditarily paracompact; small-density point-countable covers give collectionwise Hausdorffness. |
 | `[vidnyanszky-coanalytic-induction]` | 8 | **T** | ? | ? | ? | Polish biconnected space without a dispersion point (`polish-biconnected-vl`) and Lipham cone / rational sheet blow-up transfer theorems. |
-| `[~ch]` | 13 | F | **T** | **T** | **T** | Every Hausdorff space of size $\aleph_1$ has $|X| < \mathfrak{c}$, hence is totally path disconnected, has trivial $H_1$ and finite/abelian/torsion-free $\pi_1$, is aspherical and semilocally simply connected; no manifold with boundary has size $\aleph_1$. |
-| `[continuum-power-aleph-one]` | 1 | F | **T** | **T** | **T** | Spaces of cardinality $\aleph_1$ have weight at most $\mathfrak{c}$ (and $|2^{\omega_1}| = |[0,1]^{\omega_1}| = \mathfrak{c}$). |
-| `[~continuum-power-aleph-one]` | 8 | **T** | F | F | F | Separable normal spaces have countable extent (Jones's lemma); compact Hausdorff of size $\le \mathfrak{c}$ is sequentially compact; completely normal ccc compacta are countably tight; completely normal ccc Corson compacta are hereditarily paracompact and perfectly normal. |
+| `[~ch]` | 13 | F | **T** | **T** | **T** | Every Hausdorff space of size $\aleph_1$ has $\lvert X\rvert < \mathfrak{c}$, hence is totally path disconnected, has trivial $H_1$ and finite/abelian/torsion-free $\pi_1$, is aspherical and semilocally simply connected; no manifold with boundary has size $\aleph_1$. |
+| `[continuum-power-aleph-one]` | 1 | F | **T** | **T** | **T** | Spaces of cardinality $\aleph_1$ have weight at most $\mathfrak{c}$ (and $\lvert 2^{\omega_1}\rvert = \lvert [0,1]^{\omega_1}\rvert = \mathfrak{c}$). |
+| `[~continuum-power-aleph-one]` | 8 | **T** | F | F | F | Separable normal spaces have countable extent (Jones's lemma); compact Hausdorff spaces of size $\le \mathfrak{c}$ is sequentially compact; completely normal ccc compacta are countably tight; completely normal ccc Corson compacta are hereditarily paracompact and perfectly normal. |
 | `[bounding-number-aleph-one]` | 1 | **T** | **T** | **T** | F | Every $\aleph_1$ subset of $\mathbb{R}$ admits a strong $S$-space refinement (`strong-s-refinement-of-real-sets`, Todorčević's strong $S$-space family). |
 | `[dominating-number-aleph-one]` | 1 | **T** | F | **T** | F | Baire space contains a non-Menger subspace of cardinality $\aleph_1$ (`dominating-number-aleph-one-non-menger-baire-subspace`). |
 | `[~dominating-number-aleph-one]` | 1 | F | **T** | F | **T** | Every Lindelöf space of cardinality $\aleph_1$ is Menger (`not-dominating-number-aleph-one-lindelof-aleph-one-implies-menger`). |
@@ -221,19 +235,22 @@ Grouping all 138 theorems by their exact axiom profile shows precisely where eac
 | `[martins-axiom-aleph-one]` | 10 | F | F | F | **T** | Compact Hausdorff ccc countably tight/radial spaces are separable; compact Hausdorff hereditarily separable $\iff$ perfectly normal; ccc Corson compacta are metrizable; ccc linearly orderable spaces are separable (no Suslin line). |
 | `[oca]` | 8 | F | F | F | **T** | Separable completely normal compacta are countably tight; Suslinian/piecewise-light/countable-transversal fibre criteria for local path connectedness. |
 | `[pfa]` & `[pfa, tower-number-continuum]` | 6 | F | F | F | **T** | Countably tight compacta of weight $\le \mathfrak{c}$ have size $\le \mathfrak{c}$; Lindelöf countably tight weight bound; countably tight locally compact / $k_3$ / $R_1$ $k_2$ spaces are sequential; KC-square sequential discreteness gives anticompactness. |
-| `[no-measurable-cardinals]` | 2 | **T** | **T** | **T** | **T*** | No locally connected nondegenerate biconnected $T_1$ space is Baire. |
+| `[no-measurable-cardinals]` | 2 | **T** | **T** | **T** | ? | No locally connected nondegenerate biconnected $T_1$ space is Baire. |
 | `[miller-principles]` & `[borel-conjecture]` | 11 | F | F | F | F | Fifth-universe theories: Menger productivity in the Miller model; Borel's conjecture ($\delta \Rightarrow \gamma$, metrizable Rothberger products, Pytkeev property of $C_p$) in the Laver model. |
 
 *(Total: $40 + 13 + 3 + 8 + 13 + 1 + 8 + 1 + 1 + 1 + 2 + 1 + 1 + 1 + 1 + 1 + 1 + 3 + 1 + 10 + 8 + 6 + 2 + 11 = 138$ theorems — 100% of `content/theorems/` with nonempty `axioms:`.)*
 
 ### Key Axiom-Dependent Spaces in `content/spaces/` Across the Four Universes
 
-- **$V=L$-only constructions** (`requires: [ch]`, `[diamond]`, `[vidnyanszky-coanalytic-induction]`):
+These groupings record when the assumptions used in the construction are available.
+Other constructions may yield spaces with the same properties.
+
+- **Constructions available in $V=L$** (`requires: [ch]`, `[diamond]`, `[vidnyanszky-coanalytic-induction]`)
   Fedorchuk's compactum and its cones/duplicates/Efimov variants, Ostaszewski's compactification,
   Nyikos's diamond Dowker space, Kunen's Corson compactum, Miller's biconnected sets, generic
   Luzin / special Luzin / Sierpiński density spaces built via $\mathrm{CH}$, Lipham spaces under
   $\mathrm{VCI}$.
-- **Shared by $V=L$, Cohen, and Random (destroyed by $\mathsf{PFA}$)**:
+- **Hypotheses shared by $V=L$, Cohen and Random**
   - All `binary-souslin-tree` spaces: `suslin-line`, `compact-suslin-interval`,
     `suslin-double-arrow`, `suslin-cantor-cone`, `suslin-parovicenko-interval`,
     `suslin-parovicenko-zero-dim`.
@@ -242,7 +259,7 @@ Grouping all 138 theorems by their exact axiom profile shows precisely where eac
   - Positive `tower-number-aleph-one` behaviour of `franklin-rajagopalan-space` (first countable,
     Fréchet–Urysohn, sequential) and `franklin-rajagopalan-initial` (countably compact, sequentially
     compact).
-- **Shared by Cohen and Random ONLY (failing in both $V=L$ and $\mathsf{PFA}$!)**:
+- **Combinations of hypotheses satisfied only in Cohen and Random among these models**
   - `fedorchuk-77-conn`, `fedorchuk-77-sep-zd`, `fedorchuk-77-zd`
     (`requires: [splitting-number-aleph-one, continuum-power-aleph-one]`).
   - `irred-suslin-fedorchuk-77`
@@ -291,11 +308,12 @@ $\mathsf{PFA}$ — and vice versa?*
    - **True in Cohen**; fails in $V = L$ (both exist), Random (only Sierpiński exists), and
      $\mathsf{PFA}$ (neither exists).
 
-4. **Cohen Compactum Reflection + Souslin Trees (`cohen-two-columns ∧ binary-souslin-tree`):**
-   > *Every separable compact Hausdorff space of cardinality $> \mathfrak{c}$ contains a copy of
-   > $\beta\mathbb{N}$ (ruling out Fedorchuk's 1975 compactum), while a Suslin line still exists.*
-   - **True in Cohen**; fails in $V = L$ (Fedorchuk's compactum refutes the first half) and in
-     $\mathsf{PFA}$ (no Suslin line exists).
+**A partial comparison for compact spaces.** In Cohen the two-column principle
+ensures that every separable compact Hausdorff space of cardinality $> \mathfrak{c}$
+contains a copy of $\beta\mathbb{N}$, and a Suslin line exists. In $V=L$ Fedorchuk's
+compactum refutes the first assertion. Under $\mathsf{PFA}$ there is no Suslin line.
+Random has a Suslin line, but row 28 leaves the sufficient condition for the compactum
+assertion undecided. This argument therefore gives no separation from Random.
 
 ### B. Distinctively Random Topological Statements (True in Random; False in $V = L$, Cohen, and $\mathsf{PFA}$)
 
@@ -352,47 +370,32 @@ $\mathsf{PFA}$ — and vice versa?*
 
 ---
 
-## 6. Conceptual Synthesis: What Makes Cohen and Random Coherent Topological Theories?
+## 6. How the two category invariants enter the topology
 
-Stepping back from individual theorems, the four models correspond to four genuinely distinct,
-internally coherent philosophies of set-theoretic topology:
+At size $\aleph_1$, ask two questions.
 
-1. **$V = L$ (Tight Combinatorial Construction):** $\mathfrak{c} = \aleph_1$ and $\diamondsuit$
-   provide maximum power to build counterexamples by transfinite recursion of length $\omega_1$.
-   Both category and measure have small covering and uniformity numbers ($\aleph_1$), so both Luzin
-   and Sierpiński sets exist, and strong compacta like Fedorchuk's and Ostaszewski's spaces abound.
-2. **$\mathsf{PFA}$ (Maximal Reflection and Regularity):** Every cardinal invariant is pushed to
-   $\mathfrak{c} = \aleph_2$. All $\aleph_1$-sized pathological objects vanish: no Suslin lines, no
-   Luzin sets, no Sierpiński sets, no crowded $\aleph_1$-sized second-category metrizable spaces,
-   and every $\aleph_1$-sized Lindelöf space is simultaneously Rothberger and Hurewicz. Compact
-   countably tight spaces enjoy strong cardinality and sequentiality theorems.
-3. **Cohen Topology (Baire-Category Regularity with Preserved Combinatorial Skeleton):**
-   Grounded by $\{\mathrm{cov}(\mathcal{M}) > \aleph_1,\; \text{Luzin set},\; \mathsf{ST},\;
-   2^{\aleph_1} = \mathfrak{c} = \aleph_2,\; \mathsf{D}_2\}$. In Cohen topology, **covering-type
-   Baire category behaves like $\mathsf{PFA}$** ($\aleph_1$-Baire holds on every crowded Polish
-   space; every $\aleph_1$-sized Lindelöf space is Rothberger and Menger; large separable compacta
-   contain $\beta\mathbb{N}$), **while uniformity-type category and $\omega_1$-combinatorics behave
-   like $V = L$** (Luzin sets give crowded $\aleph_1$-sized Rothberger second-category non-Hurewicz
-   spaces; Suslin lines, strong $S$-spaces, and Fedorchuk 1977 compacta survive; $2^{\omega_1}$ has
-   size $\mathfrak{c}$ without being sequentially compact).
-4. **Random Topology (Measure-Regularity Dual with Preserved Combinatorial Skeleton):**
-   Grounded by $\{\mathrm{non}(\mathcal{M}) > \aleph_1,\; \text{Sierpiński set},\; \mathfrak{d} =
-   \aleph_1,\; \mathsf{ST},\; 2^{\aleph_1} = \mathfrak{c} = \aleph_2\}$. Random topology is the exact
-   **category–measure mirror image** of Cohen topology: **uniformity-type category behaves like
-   $\mathsf{PFA}$** (no Luzin sets; every crowded $\aleph_1$-sized separable metrizable space is
-   meagre), **while covering-type category and domination behave like $V = L$** (Sierpiński sets
-   give crowded $\aleph_1$-sized Hurewicz meagre non-Rothberger non-$\sigma$-compact spaces;
-   $\mathbb{N}^{\mathbb{N}}$ has $\aleph_1$-sized non-Menger subspaces; the $\aleph_1$-Baire
-   category theorem fails; and the exact same preserved $L$-skeleton of Suslin lines, strong
-   $S$-spaces, and Fedorchuk 1977 compacta survives).
+1. Is every Lindelöf space of that size Rothberger?
+2. Is there a crowded separable metrizable space of that size which is of second
+   category in itself?
+
+Cohen answers yes to both. Random answers no to both. In $L$ the answers are no and yes,
+and under $\mathsf{PFA}$ they are yes and no. For the first question the positive
+argument uses $\mathrm{cov}(\mathcal{M}) > \aleph_1$. In the two negative cases
+$\mathfrak{d} = \aleph_1$ gives a non-Menger subspace of Baire space. For the second
+question the dividing line is $\mathrm{non}(\mathcal{M}) = \aleph_1$.
+
+The Cantor cube gives a different comparison. Cohen and Random agree on both its
+cardinality and its failure of sequential compactness at index $\omega_1$. This uses
+$2^{\aleph_1} = \mathfrak{c}$ together with $\mathfrak{s} = \aleph_1$ and illustrates
+why it is useful to keep track of each theorem's hypotheses.
 
 ---
 
 ## 7. Index of Verified Artifacts
 
-### Lean 4 Modules (All `lake build --wfail` and `lake lint` Verified)
+### Lean 4 modules
 
-- [`lean/TopologyByExample/Axioms/CichonDiagram.lean`](../../lean/TopologyByExample/Axioms/CichonDiagram.lean) — Crowded Polish Baire-space embedding, Cichoń invariants ($\mathrm{cov}(\mathcal{M}), \mathrm{non}(\mathcal{M}), \mathrm{cov}(\mathcal{N}), \mathrm{non}(\mathcal{N})$), Rothberger's inequalities, $\mathsf{MA}(\aleph_1)$ refutations, Sierpiński sets, and Luzin/Sierpiński mutual exclusion.
+- [`lean/TopologyByExample/Axioms/CichonDiagram.lean`](../../lean/TopologyByExample/Axioms/CichonDiagram.lean) — Crowded Polish Baire-space embedding, Cichoń invariants ($\mathrm{cov}(\mathcal{M}), \mathrm{non}(\mathcal{M}), \mathrm{cov}(\mathcal{N}), \mathrm{non}(\mathcal{N})$), Rothberger's inequalities, $\mathsf{MA}(\aleph_1)$ refutations, Sierpiński sets, and the consequences of Luzin and Sierpiński sets for the category invariants.
 - [`lean/TopologyByExample/Theorems/CohenAndRandomTopology.lean`](../../lean/TopologyByExample/Theorems/CohenAndRandomTopology.lean) — Small Lindelöf Menger/Rothberger/Hurewicz theorems and sharpness, Cohen-regime Rothberger non-Hurewicz witness, crowded separable metrizable second-category obstruction and sharpness, $\aleph_1$-Baire category theorem, Rothberger $\mathbb{R}$-subset nullness, Luzin and Sierpiński topological duality profiles, and `not_cohenTwoColumns_of_diamond`.
 - [`lean/TopologyByExample/Forcing/Examples/CichonInternal.lean`](../../lean/TopologyByExample/Forcing/Examples/CichonInternal.lean) — Internal CTM definitions (`MeagreCoveringEqAleph1In`, `MeagreUniformityEqAleph1In`, `ExistsLuzinSetIn`, `ExistsSierpinskiSetIn`) and ZFC internal implications.
 - [`lean/TopologyByExample/Forcing/Examples/CichonCohen.lean`](../../lean/TopologyByExample/Forcing/Examples/CichonCohen.lean) — Internal CH constructions (`CHIn → ExistsLuzinSetIn ∧ ExistsSierpinskiSetIn`) and Cohen Model 2 certifications (`¬MeagreCoveringEqAleph1In`, `¬ExistsSierpinskiSetIn`, `ExistsLuzinSetIn`, `MeagreUniformityEqAleph1In`).
@@ -406,11 +409,12 @@ internally coherent philosophies of set-theoretic topology:
   `exists-luzin-set.md`, `exists-sierpinski-set.md` (plus negation consistency update on
   `cohen-two-columns.md` and joint consistency entry in `content/consistency.yaml`).
 - **New Theorems (`content/theorems/`):**
-  12 `axiom_implication` pages, 3 conditional `implication` pages (Menger, Rothberger, and
+  12 pages with axiom implication metadata, 3 conditional `implication` pages (Menger, Rothberger, and
   second-category obstructions at $\aleph_1$), and 9 general theorems covering the crowded Polish
   Baire embedding, Rothberger nullness, $\aleph_1$-Baire category, sharpness witnesses, Luzin and
   Sierpiński topological profiles, and the four-universe Cichoń separation.
 
 ---
 
-This note was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
+This note was written by Gemini (Google's AI model) and revised by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.

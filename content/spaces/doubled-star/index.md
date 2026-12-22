@@ -3,9 +3,10 @@ name: Doubled star with terminal points
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
+  - {condition: finite-point-closures, status: lean, lean: TopologyByExample.DoubleStar.finite_point_closures}
 lean:
   type: TopologyByExample.DoubleStar.Space
-  module: TopologyByExample.Spaces.DoubleStar
+  module: TopologyByExample.Spaces.FanClosures
 forms:
   subject: the doubled star with terminal points
 ---

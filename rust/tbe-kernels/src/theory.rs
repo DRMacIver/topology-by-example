@@ -105,13 +105,6 @@ pub struct PresentRequest<'a> {
     pub base: Option<&'a str>,
 }
 
-/// A ground clause: its theorem and its literals (role, property, value).
-#[derive(Clone, Debug)]
-pub struct GroundClause {
-    pub tid: u32,
-    pub lits: Vec<(u32, u32, bool)>,
-}
-
 /// Where a conditional clause comes from.
 #[derive(Clone, Copy, Debug)]
 pub enum Source {
@@ -132,7 +125,8 @@ pub enum Source {
 #[derive(Clone, Debug)]
 pub struct Grounding {
     pub clause_set: ClauseSet,
-    pub clauses: Vec<GroundClause>,
+    /// per clause: its theorem id index into [`Theory::tids`]
+    pub clause_tid: Vec<u32>,
     /// per key: its (role, property)
     pub keys: Vec<(u32, u32)>,
     /// per `role * n_props + property`: its key, or `u32::MAX`
@@ -145,6 +139,23 @@ pub struct Grounding {
     pub arg_roles: Vec<u32>,
     /// [`Theory::generation`] when the grounding was made
     pub generation: u64,
+}
+
+impl Grounding {
+    /// Number of ground clauses in this grounding.
+    #[inline]
+    pub fn num_clauses(&self) -> usize {
+        self.clause_tid.len()
+    }
+
+    /// Literals of clause `j` as `(role, property, value)`.
+    #[inline]
+    pub fn clause_lits(&self, j: usize) -> impl ExactSizeIterator<Item = (u32, u32, bool)> + '_ {
+        self.clause_set.clause_lits_raw(j).iter().map(|&packed| {
+            let (role, prop) = self.keys[(packed >> 1) as usize];
+            (role, prop, packed & 1 != 0)
+        })
+    }
 }
 
 /// A status rank outside the known statuses was needed to weaken a clause's status.
@@ -204,74 +215,92 @@ impl Theory {
         let mut clause_status: Vec<i8> = Vec::new();
         let mut clause_tid_rank: Vec<u32> = Vec::new();
         let mut clause_deferred: Vec<bool> = Vec::new();
-        let mut clauses: Vec<GroundClause> = Vec::new();
+        let mut clause_tid: Vec<u32> = Vec::new();
         let mut conditional: Vec<(u32, Source)> = Vec::new();
 
-        let mut push = |tid: u32, status: i8, lits: Option<Vec<(u32, u32, bool)>>, source: Option<Source>| {
-            let Some(lits) = lits else {
-                // a clause that is never there, but whose theorem is still looked at
-                conditional.push((u32::MAX, source.expect("only a conditional clause is left out")));
-                return;
-            };
-            for &(role, prop, value) in &lits {
-                let at = role as usize * n_props + prop as usize;
+        let induced: &[Implication] = if req.induced { &self.induced } else { &[] };
+        let est_clauses = self.implications.len() + induced.len();
+        clause_start.reserve(est_clauses + 1);
+        lit_key.reserve(est_clauses * 3);
+        lit_val.reserve(est_clauses * 3);
+        clause_status.reserve(est_clauses);
+        clause_tid_rank.reserve(est_clauses);
+        clause_deferred.reserve(est_clauses);
+        clause_tid.reserve(est_clauses);
+
+        let mut push_imp = |tid: u32, status: i8, lits: &[(u32, bool)], source: Option<Source>| {
+            for &(prop, value) in lits {
+                let at = prop as usize;
                 let mut k = key_of[at];
                 if k == u32::MAX {
                     k = keys.len() as u32;
                     key_of[at] = k;
-                    keys.push((role, prop));
+                    keys.push((0, prop));
                 }
                 lit_key.push(k);
                 lit_val.push(value);
             }
             clause_start.push(lit_key.len() as u32);
             if let Some(source) = source {
-                conditional.push((clauses.len() as u32, source));
+                conditional.push((clause_tid.len() as u32, source));
             }
             clause_status.push(if source.is_some() { ABSENT } else { status });
             clause_tid_rank.push(self.tid_rank[tid as usize]);
             clause_deferred.push(self.tid_deferred[tid as usize]);
-            clauses.push(GroundClause { tid, lits });
+            clause_tid.push(tid);
         };
 
-        let induced: &[Implication] = if req.induced { &self.induced } else { &[] };
-        for (i, t, is_induced) in self
-            .implications
-            .iter()
-            .enumerate()
-            .map(|(i, t)| (i, t, false))
-            .chain(induced.iter().enumerate().map(|(i, t)| (i, t, true)))
-        {
-            // (a theorem of unknown status is an error where it applies: see `present`)
-            let always = t.axioms.is_empty()
-                && t.conditions.is_empty()
-                && t.status >= 0
-                && !(is_induced && !t.spaces.is_empty());
-            let source = if always {
-                None
-            } else if is_induced {
-                Some(Source::Induced(i as u32))
-            } else {
-                Some(Source::Implication(i as u32))
-            };
-            push(t.tid, t.status, Some(t.lits.iter().map(|&(p, v)| (0, p, v)).collect()), source);
+        for (i, t) in self.implications.iter().enumerate() {
+            let always = t.axioms.is_empty() && t.conditions.is_empty() && t.status >= 0;
+            let source = (!always).then_some(Source::Implication(i as u32));
+            push_imp(t.tid, t.status, &t.lits, source);
         }
+        for (i, t) in induced.iter().enumerate() {
+            let always =
+                t.axioms.is_empty() && t.conditions.is_empty() && t.status >= 0 && t.spaces.is_empty();
+            let source = (!always).then_some(Source::Induced(i as u32));
+            push_imp(t.tid, t.status, &t.lits, source);
+        }
+        let mut lits_buf: Vec<(u32, u32, bool)> = Vec::new();
         if let Some(op) = req.operator {
             let mut push_transfer = |i: usize, t: &Transfer| {
                 for cl in &t.clauses {
                     let source = (cl.needs_conditions || !t.axioms.is_empty())
                         .then_some(Source::Transfer(i as u32, cl.needs_conditions));
-                    // a clause naming an argument the construction does not have is left out
-                    let lits: Option<Vec<_>> = cl
-                        .lits
-                        .iter()
-                        .map(|&(role, prop, value)| match role {
-                            0 => Some((0, prop, value)),
-                            _ => req.arg_roles.get(role as usize - 1).map(|&r| (r, prop, value)),
-                        })
-                        .collect();
-                    if lits.is_some() || cl.needs_conditions {
-                        push(t.tid, t.status, lits, source);
+                    lits_buf.clear();
+                    let mut complete = true;
+                    for &(role, prop, value) in &cl.lits {
+                        if role == 0 {
+                            lits_buf.push((0, prop, value));
+                        } else if let Some(&r) = req.arg_roles.get(role as usize - 1) {
+                            lits_buf.push((r, prop, value));
+                        } else {
+                            complete = false;
+                            break;
+                        }
+                    }
+                    if complete {
+                        for &(role, prop, value) in &lits_buf {
+                            let at = role as usize * n_props + prop as usize;
+                            let mut k = key_of[at];
+                            if k == u32::MAX {
+                                k = keys.len() as u32;
+                                key_of[at] = k;
+                                keys.push((role, prop));
+                            }
+                            lit_key.push(k);
+                            lit_val.push(value);
+                        }
+                        clause_start.push(lit_key.len() as u32);
+                        if let Some(source) = source {
+                            conditional.push((clause_tid.len() as u32, source));
+                        }
+                        clause_status.push(if source.is_some() { ABSENT } else { t.status });
+                        clause_tid_rank.push(self.tid_rank[t.tid as usize]);
+                        clause_deferred.push(self.tid_deferred[t.tid as usize]);
+                        clause_tid.push(t.tid);
+                    } else if cl.needs_conditions {
+                        conditional.push((u32::MAX, source.expect("only a conditional clause is left out")));
                     }
                 }
             };
@@ -306,7 +335,123 @@ impl Theory {
         .expect("the clauses are numbered consistently");
         Grounding {
             clause_set,
-            clauses,
+            clause_tid,
+            keys,
+            key_of,
+            n_props,
+            conditional,
+            arg_roles: req.arg_roles.to_vec(),
+            generation: self.generation,
+        }
+    }
+
+    /// Ground an operator request by extending a pre-built base grounding (`operator = None`,
+    /// `n_roles = 1`, same `induced` and `generation`), avoiding rebuilding the base implications.
+    pub fn ground_from_base(&self, base: &Grounding, req: &GroundRequest<'_>) -> Grounding {
+        assert_eq!(base.generation, self.generation, "base grounding is of another theory");
+        let Some(op) = req.operator else {
+            if req.n_roles == 1 && req.arg_roles.is_empty() {
+                return base.clone();
+            }
+            let mut g = base.clone();
+            g.key_of.resize(req.n_roles * self.n_props, u32::MAX);
+            g.arg_roles = req.arg_roles.to_vec();
+            return g;
+        };
+        let n_props = self.n_props;
+        let mut key_of = vec![u32::MAX; req.n_roles * n_props];
+        let copy_len = base.key_of.len().min(key_of.len());
+        key_of[..copy_len].copy_from_slice(&base.key_of[..copy_len]);
+        let mut keys = base.keys.clone();
+        let mut extra_key_secondary: Vec<bool> = Vec::new();
+        let mut extra_key_pos: Vec<u32> = Vec::new();
+        let mut extra_key_prop_rank: Vec<u32> = Vec::new();
+        let mut extra_key_role: Vec<u32> = Vec::new();
+
+        let mut clause_tid = base.clause_tid.clone();
+        let mut conditional = base.conditional.clone();
+        let mut extra_clause_lens: Vec<u32> = Vec::new();
+        let mut extra_lit: Vec<u32> = Vec::new();
+        let mut extra_status: Vec<i8> = Vec::new();
+        let mut extra_tid_rank: Vec<u32> = Vec::new();
+        let mut extra_deferred: Vec<bool> = Vec::new();
+
+        let mut lits_buf: Vec<(u32, u32, bool)> = Vec::new();
+        let mut push_transfer = |i: usize, t: &Transfer| {
+            for cl in &t.clauses {
+                let source = (cl.needs_conditions || !t.axioms.is_empty())
+                    .then_some(Source::Transfer(i as u32, cl.needs_conditions));
+                lits_buf.clear();
+                let mut complete = true;
+                for &(role, prop, value) in &cl.lits {
+                    if role == 0 {
+                        lits_buf.push((0, prop, value));
+                    } else if let Some(&r) = req.arg_roles.get(role as usize - 1) {
+                        lits_buf.push((r, prop, value));
+                    } else {
+                        complete = false;
+                        break;
+                    }
+                }
+                if complete {
+                    for &(role, prop, value) in &lits_buf {
+                        let at = role as usize * n_props + prop as usize;
+                        let mut k = key_of[at];
+                        if k == u32::MAX {
+                            k = keys.len() as u32;
+                            key_of[at] = k;
+                            keys.push((role, prop));
+                            extra_key_secondary.push(self.prop_secondary[prop as usize]);
+                            extra_key_pos.push(self.prop_pos[prop as usize]);
+                            extra_key_prop_rank.push(self.prop_rank[prop as usize]);
+                            extra_key_role.push(role);
+                        }
+                        extra_lit.push(2 * k + value as u32);
+                    }
+                    extra_clause_lens.push(lits_buf.len() as u32);
+                    if let Some(source) = source {
+                        conditional.push((clause_tid.len() as u32, source));
+                    }
+                    extra_status.push(if source.is_some() { ABSENT } else { t.status });
+                    extra_tid_rank.push(self.tid_rank[t.tid as usize]);
+                    extra_deferred.push(self.tid_deferred[t.tid as usize]);
+                    clause_tid.push(t.tid);
+                } else if cl.needs_conditions {
+                    conditional.push((u32::MAX, source.expect("only a conditional clause is left out")));
+                }
+            }
+        };
+        if !self.transfers_by_op.is_empty() {
+            if let Some(idxs) = self.transfers_by_op.get(op) {
+                for &i in idxs {
+                    push_transfer(i, &self.transfers[i]);
+                }
+            }
+        } else {
+            for (i, t) in self.transfers.iter().enumerate() {
+                if t.operator == op {
+                    push_transfer(i, t);
+                }
+            }
+        }
+
+        let clause_set = base
+            .clause_set
+            .extend_clauses(
+                &extra_key_secondary,
+                &extra_key_pos,
+                &extra_key_prop_rank,
+                &extra_key_role,
+                &extra_clause_lens,
+                &extra_lit,
+                &extra_status,
+                &extra_tid_rank,
+                &extra_deferred,
+            )
+            .expect("extended clauses are numbered consistently");
+        Grounding {
+            clause_set,
+            clause_tid,
             keys,
             key_of,
             n_props,
@@ -499,11 +644,11 @@ mod tests {
     /// The theorems of the clauses that are there for a subject, in order.
     fn applied(th: &Theory, g: &Grounding, req: &PresentRequest<'_>) -> Vec<u32> {
         let present = th.present(g, req).unwrap();
-        (0..g.clauses.len() as u32)
+        (0..g.num_clauses() as u32)
             .filter(|&j| {
                 g.conditional.iter().all(|&(c, _)| c != j) || present.iter().any(|&(c, _)| c == j)
             })
-            .map(|j| g.clauses[j as usize].tid)
+            .map(|j| g.clause_tid[j as usize])
             .collect()
     }
 

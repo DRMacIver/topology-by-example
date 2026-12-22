@@ -3,14 +3,13 @@ name: Singular homology of a cocountable coarsening
 kind: general
 concerns:
   operators: [cocountable-coarsening]
-  properties: [compact, metrizable, acyclic, rationally-acyclic, trivial-first-homology, torsion-free-homology, finitely-generated-homology, euler-characteristic-zero]
+  properties: [metrizable, acyclic, rationally-acyclic, trivial-first-homology, torsion-free-homology, finitely-generated-homology, euler-characteristic-zero]
 status: lean
 lean: TopologyByExample.CocountableAt.homEquiv
 ---
 ## Statement
 
-Let $X$ be [compact](../properties/compact.md) and
-[metrizable](../properties/metrizable.md). For every commutative ring
+Let $X$ be [metrizable](../properties/metrizable.md). For every commutative ring
 $R$ and every $n\ge 0$, the identity to the
 [cocountable coarsening](../operators/cocountable-coarsening.md)
 induces an isomorphism

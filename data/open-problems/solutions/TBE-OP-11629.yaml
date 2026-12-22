@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11629
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.PrunedCircleTreePair.exists_pair"
+points: 120
+notes: >-
+  Delete a countable dense set of points of infinite depth in a marked tree
+  of circles. In a second copy restore one deleted point. Local connectedness
+  follows by pulling connected neighbourhoods back from finite stages.
+  Puncture component counts identify the same dense set of marks in both
+  spaces, forcing any homeomorphism to agree with the identity there. Thus
+  they are rigid and non-homeomorphic, and their disjoint sum works.

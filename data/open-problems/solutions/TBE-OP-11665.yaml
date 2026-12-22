@@ -1,0 +1,11 @@
+problem_id: TBE-OP-11665
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+points: 30
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OrdinalTailExamples.op11665
+notes: >-
+  Attach the left-ray ordinal space at one point of the product of the comb with the real line. The core obstructs local connectedness and sequential compactness, and the tail obstructs regularity and Lindelöfness.

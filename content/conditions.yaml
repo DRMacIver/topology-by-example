@@ -63,3 +63,67 @@
     plural: have a point whose open neighbourhoods are dense
     plural_negation: have no point whose open neighbourhoods are dense
   lean: TopologyByExample.HasInseparablePoint X
+- id: distinct-class-sizes
+  forms:
+    adjective: with pairwise distinct sizes of topological indistinguishability classes
+    predicate: has topological indistinguishability classes of pairwise distinct sizes
+    negation: has two topological indistinguishability classes of the same size
+    plural: have topological indistinguishability classes of pairwise distinct sizes
+    plural_negation: have two topological indistinguishability classes of the same size
+  lean: TopologyByExample.ClassSize.Distinct (X)
+- id: finite-point-closures
+  forms:
+    adjective: with finite point closures
+    predicate: has finite point closures
+    negation: has an infinite point closure
+    plural: have finite point closures
+    plural_negation: have an infinite point closure
+  lean: "∀ x : X, (closure {x}).Finite"
+- id: at-most-one-closed-point
+  forms:
+    adjective: with at most one closed point
+    predicate: has at most one closed point
+    negation: has two distinct closed points
+    plural: have at most one closed point
+    plural_negation: have two distinct closed points
+  lean: "∀ x y : X, IsClosed ({x} : Set X) → IsClosed ({y} : Set X) → x = y"
+- id: classes-of-size-at-most-two
+  forms:
+    adjective: with at most two points in each topological indistinguishability class
+    predicate: has at most two points in each topological indistinguishability class
+    negation: has three distinct topologically indistinguishable points
+    plural: have at most two points in each topological indistinguishability class
+    plural_negation: have three distinct topologically indistinguishable points
+  lean: TopologyByExample.ClassSize.Few (X)
+- id: odd-class-sizes
+  forms:
+    adjective: with topological indistinguishability classes of odd finite size
+    predicate: has topological indistinguishability classes of odd finite size
+    negation: has a topological indistinguishability class of even or infinite size
+    plural: have topological indistinguishability classes of odd finite size
+    plural_negation: have a topological indistinguishability class of even or infinite size
+  lean: "∀ y : X, Odd (Nat.card ↥{z : X | Inseparable z y})"
+- id: sign-triple-type
+  forms:
+    adjective: of the homotopy type of the nonzero sign triples
+    predicate: has the homotopy type of the nonzero sign triples
+    negation: does not have the homotopy type of the nonzero sign triples
+    plural: have the homotopy type of the nonzero sign triples
+    plural_negation: do not have the homotopy type of the nonzero sign triples
+  lean: Nonempty (ContinuousMap.HomotopyEquiv X TopologyByExample.SignTriples.Sheet)
+- id: finite-rational-homology
+  forms:
+    adjective: with finite-dimensional total rational homology
+    predicate: has finite-dimensional total rational homology
+    negation: has infinite-dimensional total rational homology
+    plural: have finite-dimensional total rational homology
+    plural_negation: have infinite-dimensional total rational homology
+  lean: TopologyByExample.IndependentProjection.FiniteRationalHomology X
+- id: euler-minus-one
+  forms:
+    adjective: of Euler characteristic $-1$
+    predicate: has Euler characteristic $-1$
+    negation: does not have Euler characteristic $-1$
+    plural: have Euler characteristic $-1$
+    plural_negation: do not have Euler characteristic $-1$
+  lean: TopologyByExample.IndependentProjection.HasEuler X (-1)

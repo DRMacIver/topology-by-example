@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11634
+resolution: proved
+points: 120
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.KinoshitaCombProducts.op11634"
+notes: >-
+  Multiply the Kinoshita compactum of TBE-OP-5386 by the compact comb and a square.
+  The comb obstructs local connectedness and the square forces dimension above one.
+  The product embeds as a closed subspace of Euclidean seven-space, so it has finite
+  dimension. Acting on the Kinoshita coordinate gives a fixed-point-free map.

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11686
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.NormalLongWedges.cover"
+points: 20
+notes: >-
+  The closed long ray, the Sierpiński square and the real line have a normal locally
+  connected wedge with a countable compact cover. The square obstructs regularity, the
+  line obstructs sequential compactness, and the ray obstructs paths and second
+  countability.

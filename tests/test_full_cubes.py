@@ -9,10 +9,11 @@ import pytest
 
 from topology_by_example.cube_growth import Sums, Witnesses
 from topology_by_example.cube_recipes import (
-    COMPACT_OPEN, _face_counts, _upward_count, additional_suppliers, correction_laws, group_laws,
-    matrix, replay, replay_cover, replay_euler_matrix, replay_many,
+    COMPACT_OPEN, _conditional_result, _face_counts, _upward_count, additional_suppliers,
+    correction_laws, group_laws, matrix, replay, replay_cover, replay_euler_matrix, replay_euler_split,
+    replay_many,
 )
-from topology_by_example.finite_sums import EULER, FG, GROUP_SIZES, HFPP, count_cnf, sum_laws
+from topology_by_example.finite_sums import EMPTY, EULER, FG, GROUP_SIZES, HFPP, count_cnf, sum_laws
 from topology_by_example.full_cubes import Frontier, Pool, contexts
 from topology_by_example.profile_dag import OperatorEngine, TheoryCNF, extract_theory_cnf
 
@@ -418,6 +419,576 @@ def test_finite_orbits_and_independent_generation(real_content):
 
 
 @pytest.mark.integration
+def test_dyadic_double_signed_corrections(real_content, monkeypatch):
+    # The double changes just finite generation on these six axes. It has
+    # Euler characteristic two, so neither zero Euler characteristic nor
+    # finite generation can supply the required rational finiteness proof.
+    laws = dict.fromkeys(("aspherical", "finitely-generated-fundamental-group", FG,
+                          "trivial-first-homology", "torsion-free-fundamental-group",
+                          "torsion-free-homology"), True)
+    names = ["perfect-prism-three-arc", "dyadic-double", "complex-projective-plane",
+             "aspherical-higman-chain", "eventual-induced-labels", "perfect-prism-three-degree-arc",
+             "circle-cross-tailed-figure-eight"]
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        inputs = list(additional_suppliers(engine, names))
+        assert inputs[1][1][EULER] is False
+
+        def grow():
+            rows, labels = matrix(engine, laws, marked=True, expanded=False, euler=True,
+                                  signed=True, sources=inputs)
+            sums = Sums(Pool(tuple(laws), rows, marked=True), labels, laws, euler=True, signed=True)
+            return sums.cube([*laws, EULER, HFPP])
+
+        cert = grow()
+        assert cert["changes"][FG] == "dyadic-double"
+        assert replay(engine, cert) == laws | {EULER: True, HFPP: True}
+        with monkeypatch.context() as patch:
+            patch.delitem(real_content.spaces["dyadic-double"].conditions, "finite-rational-homology")
+            assert grow() is None
+            with pytest.raises(ValueError, match="finite rational"):
+                replay(engine, cert)
+
+
+@pytest.mark.integration
+def test_dyadic_signed_faces(real_content):
+    # Each assignment covers several of the six-property faces by projection.
+    extra = {
+        "step-dyadic-labels": (
+            "cardinality-at-most-2-to-c", "coherent", "collectionwise-hausdorff",
+            "countable-dimensional", "countable-pi-character", "countably-metacompact",
+            "finitely-many-orbits", "semiregular", "cozero-complemented", "density-at-most-c",
+            "has-isolated-point", "k2-space", "meta-lindelof", "radial", "weakly-lindelof",
+            "countable-extent", "quasi-sober", "well-filtered", "alpha-1", "alpha-1-5",
+            "alpha-2", "alpha-3", "alpha-4"),
+        "step-dyadic-tip": ("countably-metacompact", "finite-dimensional", "finitely-many-orbits",
+                             "locally-connected"),
+        "step-dyadic-blocks": ("countably-metacompact", "finite-dimensional", "locally-connected",
+                                "k2-space", "radial", "countable-dimensional"),
+        "eventual-dyadic-labels": ("pseudocompact", "semilocally-contractible",
+                                   "weakly-locally-simply-connected", "limit-point-compact"),
+        "numbered-dyadic-labels": ("baire", COMPACT_OPEN, "finite-dimensional",
+                                   "weakly-locally-compact", "h-space"),
+        "private-extension(step-dyadic-labels)": ("baire", "finitely-many-orbits"),
+    }
+    shared = {"aspherical", "trivial-first-homology", "finitely-generated-fundamental-group",
+              "torsion-free-homology", FG}
+    marker = "perfect-prism-three-arc"
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        for name, axes in extra.items():
+            props = shared.union(axes)
+            laws = sum_laws(engine, props)
+            laws.update(dict.fromkeys({COMPACT_OPEN, "finitely-many-orbits"} & props, True))
+            assert correction_laws(engine, laws, signed=True).keys() == props
+            rows, labels = matrix(engine, laws, marked=True, expanded=False, euler=True, signed=True,
+                                  sources=additional_suppliers(engine, [marker, name]))
+            sums = Sums(Pool(tuple(laws), rows, marked=True), labels, laws, euler=True, signed=True)
+            proof = sums.row(laws | {FG: False, EULER: True})
+            assert proof and proof["summands"] == [marker, name] and proof["corrections"] == "signed"
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("size", [28, 30])
+def test_dyadic_cubes(real_content, size):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    base = json.loads((directory / f"dyadic{size}.json").read_text())
+    variants = []
+    for diagonal, order in product(("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4"),
+                                   ("quasi-sober", "well-filtered")):
+        changes = base["changes"].copy()
+        changes[diagonal] = changes.pop("alpha-1")
+        changes[order] = changes.pop("quasi-sober")
+        variants.append(dict(base, changes=changes))
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        cubes = list(replay_many(engine, variants))
+    assert len({frozenset(cube) for cube in cubes}) == 10
+    for cube in cubes:
+        assert len(cube) == size and not cube["h-space"]
+        assert all(cube[p] for p in (
+            "aspherical", FG, "finitely-generated-fundamental-group", "trivial-first-homology",
+            "torsion-free-homology", "torsion-free-fundamental-group", "semilocally-contractible",
+            "pseudoradial" if size == 28 else "radial", EULER, HFPP))
+
+
+@pytest.mark.integration
+def test_aspherical_euler_corrections(real_content):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    sample = json.loads((directory / "aspherical32.json").read_text())
+    parent = json.loads((directory / "orbit-h34.json").read_text())
+    common = set(parent["changes"]) - {"h-space", FG, "torsion-free-fundamental-group", "quasi-sober"}
+    assert set(sample["changes"]) == common | {"aspherical", "well-filtered"}
+    assert sample["euler"] == "signed"
+    zigzag = json.loads((directory / "zigzag31.json").read_text())
+    assert set(zigzag["changes"]) == (set(sample["changes"]) - {
+        "trivial-first-homology", "finitely-generated-fundamental-group",
+    }) | {FG}
+    joint = json.loads((directory / "aspherical-h33.json").read_text())
+    assert set(joint["changes"]) == set(sample["changes"]) | {"h-space"}
+    variants = {31: [], 32: [], 33: []}
+    for (size, base), alpha, order, extent in product(
+            ((31, zigzag), (32, sample), (33, joint)),
+            ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4"),
+            ("well-filtered", "quasi-sober"), ("countable-extent", "limit-point-compact")):
+        changes = base["changes"].copy()
+        changes[alpha] = changes.pop("alpha-1")
+        changes[order] = changes.pop("well-filtered")
+        changes[extent] = changes.pop("countable-extent")
+        if extent == "limit-point-compact" and size < 33:
+            changes["pseudocompact"] = "double-pointed-reals"
+        variants[size].append(dict(base, changes=changes))
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        for size, axis in ((31, FG), (32, "trivial-first-homology"), (33, "h-space")):
+            cubes = list(replay_many(engine, variants[size]))
+            assert len({frozenset(c) for c in cubes}) == 20
+            for cube in cubes:
+                assert len(cube) == size and cube[axis] == (axis != "h-space")
+                assert all(cube[p] for p in ("aspherical", "finitely-many-orbits", EULER, HFPP))
+        with pytest.raises(ValueError, match="neutral"):
+            replay(engine, dict(sample, euler=True))
+        with pytest.raises(ValueError, match="Euler-zero marker"):
+            replay(engine, dict(sample, marker="perfect-prism-two-arc"))
+        # The wrong marker satisfies every requested neutral sign but has
+        # nonzero Euler characteristic. Disallow it during growth as well.
+        names = ["perfect-prism-two-arc", sample["marker"], "complex-projective-plane"]
+        laws = {"aspherical": True}
+        rows, labels = matrix(engine, laws, marked=True, expanded=False, euler=True, signed=True,
+                              sources=additional_suppliers(engine, names))
+        sums = Sums(Pool(tuple(laws), rows, marked=True), labels, laws, euler=True, signed=True)
+        cert = sums.cube([*laws, EULER, HFPP])
+        assert cert["marker"] == sample["marker"] and cert["euler"] == "signed"
+        assert replay(engine, cert) == laws | {EULER: True, HFPP: True}
+        assert sums.row(laws)["corrections"] == "signed"
+        family = {"marker": sample["marker"], "axes": ["aspherical"], "suppliers": []}
+        small = dict(sample, changes={p: sample["changes"][p] for p in ("aspherical", "baire")})
+        axis, (left, right), _ = replay_euler_split(engine, family, small)
+        assert axis == "baire" and left == right == {"0", "1"}
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("name,dimension,diagonal", [
+    ("labelled27", 27, "alpha-3"), ("labelled28", 28, "alpha-1"), ("alternating28", 28, "alpha-3"),
+])
+def test_aspherical_cubes_with_torsion(real_content, name, dimension, diagonal):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    sample = json.loads((directory / f"{name}.json").read_text())
+    choices = ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4")
+    variants = []
+    for alpha, extent in product(choices[choices.index(diagonal):],
+                                 ("countable-extent", "limit-point-compact")):
+        changes = sample["changes"].copy()
+        changes[alpha] = changes.pop(diagonal)
+        changes[extent] = changes.pop("limit-point-compact")
+        if extent == "countable-extent":
+            changes["pseudocompact"] = "closed-half-plane"
+        variants.append(dict(sample, changes=changes))
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        cubes = list(replay_many(engine, variants))
+        assert len({frozenset(c) for c in cubes}) == (4 if diagonal == "alpha-3" else 10)
+        for cube in cubes:
+            assert len(cube) == dimension
+            assert all(cube[p] for p in ("aspherical", "torsion-free-fundamental-group",
+                                         "trivial-first-homology", "weakly-locally-compact",
+                                         "weakly-locally-simply-connected",
+                                         "semilocally-contractible", EULER, HFPP))
+            if diagonal == "alpha-3":
+                assert cube["pseudoradial"] and cube["countable-tightness"]
+                if name == "alternating28":
+                    assert cube["coherent"] and cube["finitely-generated-fundamental-group"]
+            else:
+                assert cube["countably-metacompact"] and cube["countable-dimensional"]
+
+
+@pytest.mark.integration
+def test_aspherical_six_property_obstructions(real_content):
+    theory = extract_theory_cnf(real_content)
+    for local in ("semilocally-contractible", "weakly-locally-simply-connected"):
+        axes = ("aspherical", "finite-dimensional", "countably-metacompact", "meta-lindelof",
+                local, "torsion-free-fundamental-group")
+        rows, truncated = theory.enumerate_models(axes)
+        # The five hypotheses rule out torsion. Every proper projection
+        # is full, so neither obstruction can be replaced by a smaller one.
+        assert not truncated
+        assert set(range(64)) - set(rows) == {0b011111}
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize("size, filename, total", [(3, "triples", 768), (4, "quadruples", 9444)])
+def test_aspherical_faces_over_the_twenty_h_space_cubes(real_content, size, filename, total):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    names = json.loads((directory / f"rows/aspherical-{filename}.json").read_text())
+    sample = json.loads((directory / "orbit-h34.json").read_text())
+    common = (set(sample["changes"]) - {"alpha-1", "quasi-sober", "countable-extent"}) | {EULER, HFPP}
+    faces = {("aspherical", *face)
+             for alpha in ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4")
+             for order in ("well-filtered", "quasi-sober")
+             for extent in ("countable-extent", "limit-point-compact")
+             for face in combinations(sorted(common | {alpha, order, extent}), size - 1)}
+    assert len(faces) == total
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        sources = list(additional_suppliers(engine, names))
+        props = set().union(*faces)
+        laws = sum_laws(engine, sorted(props - {EULER, HFPP})) | {
+            COMPACT_OPEN: True, "finitely-many-orbits": True}
+        # Suspension corrections require negative asphericity. The signed pair
+        # also works on the positive face.
+        one_sided = frozenset(laws.keys() - correction_laws(engine, laws).keys())
+        assert one_sided == {"aspherical"}
+        pools = []
+        variants = [(False, False, False), (True, False, False), (True, True, False)]
+        if size == 4:
+            variants.append((True, True, True))
+        for marked, euler, signed in variants:
+            rows, labels = matrix(engine, laws, marked=marked, expanded=True, euler=euler,
+                                  signed=signed, sources=sources)
+            required = (laws.keys() - correction_laws(engine, laws, signed=signed).keys()
+                        if euler else set())
+            pools.append(Sums(Pool(tuple(laws), rows, marked=marked), labels, laws, euler,
+                              frozenset(required), signed))
+        witnesses = Witnesses(sorted(props), [(n, r) for n, r, _ in sources], sums=pools)
+        for axes in sorted(faces):
+            for signs in product((False, True), repeat=size):
+                assignment = dict(zip(axes, signs, strict=True))
+                assert witnesses.row(assignment) is not None, assignment
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize(("family", "size"), [
+    ("stage", 29), ("stage", 30), ("induced", 30), ("induced", 31),
+])
+def test_aspherical_stage_cubes(real_content, family, size):
+    directory = Path(__file__).parents[1] / "notes/full-cubes"
+    sample = json.loads((directory / f"{family}{size}.json").read_text())
+    diagonals = ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4")
+    if size == 29:
+        diagonals = diagonals[-2:]
+    elif "contains-beta-nat" in sample["changes"]:
+        diagonals = ("contains-beta-nat",)
+    orders = ("quasi-sober", "well-filtered")
+    extents = ("countable-extent", "limit-point-compact")
+    variants = []
+    for alpha, order, extent in product(diagonals, orders, extents):
+        changes = sample["changes"].copy()
+        for options, axis in ((diagonals, alpha), (orders, order), (extents, extent)):
+            original, = changes.keys() & set(options)
+            changes[axis] = changes.pop(original)
+        changes["pseudocompact"] = ("double-pointed-reals" if extent == "limit-point-compact"
+                                    else "closed-half-plane")
+        variants.append(dict(sample, changes=changes))
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        cubes = list(replay_many(engine, variants))
+        assert len({frozenset(c) for c in cubes}) == 4 * len(diagonals)
+        for cube in cubes:
+            assert len(cube) == size and all(cube[p] for p in (
+                "aspherical", "torsion-free-fundamental-group", "torsion-free-homology",
+                "countably-metacompact", "semilocally-contractible", EULER, HFPP))
+            if family == "induced":
+                assert cube["trivial-first-homology"] and cube["finitely-generated-fundamental-group"]
+                if size == 30:
+                    assert cube["pseudoradial"] and not cube["contains-beta-nat"]
+                else:
+                    assert cube["radial"]
+            elif size == 29:
+                assert cube["pseudoradial"] and cube["finitely-generated-fundamental-group"]
+            else:
+                assert cube[FG] and cube["radial"]
+
+
+@pytest.mark.integration
+def test_aspherical_five_property_witnesses(real_content):
+    names = ("block-alternating-labels", "product(circle-tower,higman-four-block-complex)",
+             "product(open-extension(countable-bouquet-of-circles),marked-higman-order)")
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        blocks, tower, marked = (r for _, r, _ in additional_suppliers(engine, names))
+    assert blocks.items() >= {"aspherical": True, "torsion-free-fundamental-group": False,
+                              "finite-dimensional": True, "weakly-locally-compact": True,
+                              "trivial-first-homology": True}.items()
+    assert tower.items() >= {"aspherical": True, "h-space": False, EULER: True,
+                             FG: False, "torsion-free-homology": True}.items()
+    assert marked.items() >= {"aspherical": True, "h-space": False, "alpha-1": False,
+                              COMPACT_OPEN: True, "trivial-first-homology": True}.items()
+
+
+@pytest.mark.integration
+def test_aspherical_torsion_with_local_conditions(real_content):
+    names = ("small-induced-labels", "small-alternating-labels",
+             "block-alternating-labels", "block-shift-labels")
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        induced, alternating, *blocks = (r for _, r, _ in additional_suppliers(engine, names))
+    for row in (induced, alternating, *blocks):
+        assert row["aspherical"] and not row["torsion-free-fundamental-group"]
+        assert row["countable-dimensional"] and row["weakly-locally-compact"]
+    for row in (induced, alternating):
+        assert row["finitely-many-orbits"] and row[COMPACT_OPEN] and row["trivial-first-homology"]
+    assert induced[FG] and induced["torsion-free-homology"]
+    assert alternating["coherent"]
+    for row in blocks:
+        assert row["finite-dimensional"] and row["semilocally-contractible"]
+        assert row["quasi-sober"] and row["coherent"]
+
+
+@pytest.mark.integration
+def test_step_function_torsion_faces(real_content):
+    names = ("step-induced-labels", "step-induced-tip", "marked-step-induced-tip")
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        step, tip, marked = (r for _, r, _ in additional_suppliers(engine, names))
+    for row in (step, tip, marked):
+        assert row["aspherical"] and not row["torsion-free-fundamental-group"]
+        assert row["countably-metacompact"]
+    for row in (step, tip):
+        assert row["countable-dimensional"] and row["finitely-many-orbits"]
+        assert row[FG] and row["torsion-free-homology"] and row["trivial-first-homology"]
+    assert step["coherent"] and step["quasi-sober"] and step["well-filtered"]
+    assert step["metrizable"] and step["homogeneous"] and step["locally-contractible"]
+    assert tip["connected"] and tip["finite-dimensional"] and tip["locally-connected"]
+    assert marked[COMPACT_OPEN] and marked["finite-dimensional"]
+
+
+@pytest.mark.integration
+def test_unordered_pairs_locally_compact_faces(real_content):
+    names = ("hilbert-cube-pairs", "hilbert-cube-pairs-three-points")
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        row, tips = (r for _, r, _ in additional_suppliers(engine, names))
+    for example in (row, tips):
+        assert example["aspherical"] and not example["torsion-free-fundamental-group"]
+        assert example["weakly-locally-compact"] and example["finitely-many-orbits"]
+    assert row["quasi-sober"] and row["well-filtered"] and row["countably-metacompact"]
+    assert tips["finite-dimensional"] and tips["compact"] and tips["t1"]
+    assert tips["baire"] and tips["countable-pi-weight"] and tips["alpha-1"]
+
+
+@pytest.mark.integration
+def test_countable_subsets_local_homotopy_faces(real_content):
+    names = ("hilbert-cube-pairs-countable-subsets", "hilbert-cube-pairs-cone")
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        anchored, cone = (r for _, r, _ in additional_suppliers(engine, names))
+    for row in (anchored, cone):
+        assert row["aspherical"] and not row["torsion-free-fundamental-group"]
+        assert row["countably-metacompact"] and row["finite-dimensional"]
+        assert row["weakly-locally-simply-connected"] and row["strongly-connected"]
+        assert row["alpha-1"] and row["alpha-4"] and row["cardinality-at-most-c"]
+        assert row["countable-pi-weight"] and row["baire"] and not row["finitely-many-orbits"]
+    assert cone["semilocally-contractible"]
+
+
+@pytest.mark.integration
+def test_private_extensions_with_torsion_homeomorphism_group(real_content):
+    names = ("private-extension(rigid-square)", "rigid-countable-bouquet", "rigid-punctured-plane",
+             "private-extension(rigid-countable-bouquet)", "private-extension(rigid-antipodal)")
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        square, bouquet, plane, leaves, pairs = (
+            row for _, row, _ in additional_suppliers(engine, names))
+    for row in (square, bouquet, plane, leaves, pairs):
+        assert row["torsion-homeomorphism-group"] and row["baire"]
+    for row in (square, bouquet, plane, leaves):
+        assert not row["cozero-complemented"]
+        assert row["countable-dimensional"] and row["semilocally-contractible"]
+        assert row["weakly-locally-simply-connected"]
+    for row in (bouquet, plane, leaves):
+        assert not row["finitely-generated-fundamental-group"]
+    assert plane["weakly-locally-compact"] and plane["coherent"]
+    assert leaves["semiregular"] and leaves["finite-dimensional"]
+    assert pairs["semiregular"] and not pairs["torsion-free-fundamental-group"]
+
+
+@pytest.mark.integration
+def test_finite_euler_correction_with_torsion_homeomorphisms(real_content):
+    correction = "two-pole-three-point-discrete"
+    names = (correction, f"sum(projective-plane-face-order,{correction})",
+             f"sum(private-extension(rigid-square),{correction})")
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        finite, plane, leaves = (r for _, r, _ in additional_suppliers(engine, names))
+        assert finite["finite"] and finite["connected"] and not finite[EULER]
+        for row in (plane, leaves):
+            assert row[EULER] and row["torsion-homeomorphism-group"]
+        assert not plane["torsion-free-homology"] and not leaves["cozero-complemented"]
+
+        # The nonvanishing bit alone does not certify the value minus one.
+        def apply(right, left):
+            return _conditional_result(engine, "sum", ("one-point-space", right),
+                                       [left, {EULER: False}], {})
+
+        assert apply(correction, {"rationally-acyclic": True})[EULER]
+        assert EULER not in apply("one-point-space", {"rationally-acyclic": True})
+        assert EULER not in apply(correction, {})
+
+
+@pytest.mark.integration
+def test_chain_extensions_fill_torsion_triples(real_content):
+    fg, homology = "finitely-generated-fundamental-group", FG
+    free, h1 = "torsion-free-fundamental-group", "trivial-first-homology"
+    semi, weak = "semilocally-contractible", "weakly-locally-simply-connected"
+
+    def chain(name):
+        return f"chain-extension({name})"
+
+    def balanced(name):
+        return f"sum({chain(name)},two-pole-three-point-discrete)"
+
+    # Each recipe with the pairs of signs which it realises together with a
+    # torsion homeomorphism group.
+    expected = {
+        chain("real-projective-plane"): [{free: False, EULER: False}],
+        balanced("real-projective-plane"): [{free: False, EULER: True}],
+        chain("icosahedral-ray"): [
+            {free: False, "torsion-free-homology": True}, {free: False, h1: True},
+            {fg: False, homology: True}, {fg: False, h1: True}],
+        balanced("icosahedral-ray"): [{fg: False, EULER: True}],
+        balanced("mixed-complex-ray"): [{homology: False, EULER: True}],
+        chain("twin-cones"): [{semi: False, homology: True}, {semi: False, weak: True}],
+        balanced("twin-cones"): [{semi: False, EULER: True}],
+        chain("earring-torus"): [{weak: False, homology: True}, {weak: False, semi: True}],
+        balanced("earring-torus"): [{weak: False, EULER: True}],
+        chain("countable-power-circle"): [
+            {fg: False, "countably-metacompact": True}, {fg: False, "pseudocompact": True}],
+        chain("aspherical-higman-chain"): [{fg: False, "cozero-complemented": True}],
+        f"private-extension({chain('coded-cylinder-space')})": [
+            {"coherent": False, "semiregular": True}],
+    }
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        rows = {name: row for name, row, _ in additional_suppliers(engine, expected)}
+        # Neither rigidity clause applies without separability.
+        (_, large, _), = additional_suppliers(engine, [chain("discrete-power-set-reals")])
+    for name, pairs in expected.items():
+        assert rows[name]["torsion-homeomorphism-group"], name
+        for pair in pairs:
+            assert {p: rows[name].get(p) for p in pair} == pair, name
+    assert "rigid" not in large
+
+
+@pytest.mark.integration
+def test_torsion_homeomorphisms_without_an_h_space_structure(real_content):
+    torsion = "torsion-homeomorphism-group"
+    factors = {
+        "nonseparable-rigid-cw-complex": ("cardinality-at-most-2-to-c", "density-at-most-c",
+                                          "weakly-lindelof", "countable-extent"),
+        "t2-torsion-non-compact-open-space": (COMPACT_OPEN,),
+        "rigid-dowker": ("countably-metacompact",),
+        "rigid-rational-sequence-space": ("meta-lindelof",),
+        "incidence-boolean": ("quasi-sober", "well-filtered"),
+    }
+    assert sum(map(len, factors.values())) == 9
+    names = [f"product(acyclic-higman-order,{x})" for x in factors]
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        rows = {n: r for n, r, _ in additional_suppliers(engine, [*names, "acyclic-higman-order"])}
+    higman = rows["acyclic-higman-order"]
+    assert higman["rigid"] and higman["connected"] and higman["h-space"] is False
+    for name, missing in zip(names, factors.values(), strict=True):
+        assert rows[name][torsion] and rows[name]["h-space"] is False
+        assert all(rows[name][p] is False for p in missing)
+
+
+@pytest.mark.integration
+def test_private_aspherical_homeomorphism_faces(real_content):
+    names = ("eventual-signs-private", "antipodal-incidence-private")
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        signs, incidence = (r for _, r, _ in additional_suppliers(engine, names))
+    for row in (signs, incidence):
+        assert row["aspherical"] and not row["torsion-free-fundamental-group"]
+        assert row[COMPACT_OPEN] and row["finitely-many-orbits"]
+    assert signs["finite-dimensional"]
+    assert incidence["countably-metacompact"]
+    assert incidence["quasi-sober"] and incidence["well-filtered"]
+
+
+@pytest.mark.integration
+def test_path_block_extensions(real_content):
+    names = ("step-induced-blocks", "step-dyadic-blocks")
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        induced, dyadic = (r for _, r, _ in additional_suppliers(engine, names))
+    for row in (induced, dyadic):
+        assert row["aspherical"] and row["locally-connected"] and row["connected"]
+        assert row["frechet-urysohn"] and row["radial"] and row["k2-space"]
+        assert row["finite-dimensional"] and row["countably-metacompact"]
+        assert row["finitely-generated-fundamental-group"]
+        assert row["torsion-free-homology"] and row["trivial-first-homology"]
+    assert not induced["torsion-free-fundamental-group"] and induced[FG]
+    assert dyadic["torsion-free-fundamental-group"] and not dyadic[FG]
+
+
+@pytest.mark.integration
+def test_finite_dimensional_aspherical_torsion_faces(real_content):
+    names = ("ranked-alternating-labels", "numbered-induced-labels")
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        ranked, numbered = (r for _, r, _ in additional_suppliers(engine, names))
+    for row in (ranked, numbered):
+        assert row["aspherical"] and not row["torsion-free-fundamental-group"]
+        assert row["finite-dimensional"] and row["trivial-first-homology"]
+        assert row["coherent"] and row["weakly-locally-compact"]
+        assert row["quasi-sober"] and row["well-filtered"]
+    assert ranked["locally-connected"] and ranked["weakly-locally-simply-connected"]
+    assert numbered[COMPACT_OPEN] and numbered[FG] and numbered["torsion-free-homology"]
+    assert not numbered["has-isolated-point"] and not numbered["h-space"]
+
+
+@pytest.mark.integration
+def test_rigid_bouquet_fundamental_group(real_content):
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        _, row, _ = next(additional_suppliers(engine, ["rigid-countable-bouquet"]))
+    assert row["torsion-homeomorphism-group"] and row["aspherical"] and row["connected"]
+    assert not row["finitely-generated-fundamental-group"]
+    assert not row["h-space"] and not row[EULER]
+    assert row["torsion-free-homology"] and row["torsion-free-fundamental-group"]
+
+
+@pytest.mark.integration
+def test_aspherical_torsion_faces(real_content):
+    names = ("eventual-signs", "eventual-permutation-labels", "upper-signs", "repeated-signs",
+             "small-antipodal-extension", "antipodal-sequences-with-cocountable-point",
+             "partial-alternating-labels")
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        rows = [row for _, row, _ in additional_suppliers(engine, names)]
+    torsion = {"aspherical": True, "torsion-free-fundamental-group": False}
+    finite = "finite-dimensional"
+    orbits = "finitely-many-orbits"
+    generated = "finitely-generated-fundamental-group"
+    for p, q in (
+        (finite, COMPACT_OPEN), (finite, "weakly-locally-compact"),
+        (finite, "countably-metacompact"), (finite, "alpha-1"),
+        (finite, "torsion-free-homology"), (finite, FG), (finite, generated),
+        (orbits, COMPACT_OPEN), (orbits, "weakly-locally-compact"),
+        (generated, "trivial-first-homology"),
+    ):
+        need = torsion | {p: True, q: True}
+        assert any(row.items() >= need.items() for row in rows), need
+
+
+@pytest.mark.integration
+def test_faces_beyond_the_h_space_cube(real_content):
+    # Every sign pattern uses a single checked input, without Euler corrections.
+    names = (
+        "antipodal-sequences", "antipodal-sequences-with-cocountable-point",
+        "antipodal-sign-triples", "cone-dihedral-space-plus-real-projective-plane",
+        "reals-continuum-power-times-sphere", "circle-cross-octonion-automorphism-group",
+        "alexandroff-duplicate-cofinite-naturals", "alexandroff-duplicate-cantor",
+        "opc-rationals", "asymmetric-suspension-of-cofinite-refinement-gap-grid",
+        "countable-star", "cayley-binary-sequences", "private-extension(incidence-fan)",
+        "closed-extension(incidence-fan)", "open-extension(incidence-fan)",
+        "product(countable-bouquet-of-circles,unit-interval)",
+        "aspherical-higman-chain-plus-figure-eight", "acyclic-higman-order",
+        "product(incidence-fan,marked-sign-triples)",
+        "closed-extension-of-two-copies-of-van-mill-boolean-group",
+        "rigid-countable-bouquet", "converging-sequence-non-hausdorff",
+        "asymmetric-suspension-of-boolean-incidence-sum", "omega-one-times-continuum-cube",
+        "cantor-cube-continuum", "closed-extension-stone-cech-naturals",
+        "finite-modifications-of-ultrafilter-labels",
+        "product(closed-extension(stone-cech-naturals),marked-sign-triples)",
+    )
+    group = "torsion-homeomorphism-group"
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        rows = {n: r for n, r, _ in additional_suppliers(engine, names)}
+        beta = rows[names[-1]]
+        assert beta["contains-beta-nat"] and not beta["pseudoradial"] and not beta["h-space"]
+        assert beta["locally-connected"] and beta["weakly-locally-compact"]
+        assert beta["weakly-locally-simply-connected"]
+        triples = [("aspherical", "finite-dimensional", "torsion-free-fundamental-group")]
+        for alpha in ("alpha-1", "alpha-1-5", "alpha-2", "alpha-3", "alpha-4"):
+            triples.extend(((group, "semiregular", alpha), (group, "h-space", alpha),
+                            ("contains-beta-nat", "finitely-many-orbits", alpha)))
+        for axes in triples:
+            observed = {tuple(r[p] for p in axes) for r in rows.values() if set(axes) <= r.keys()}
+            assert observed == set(product((False, True), repeat=3)), axes
+
+
+@pytest.mark.integration
 def test_private_leaves_and_weak_local_compactness(real_content):
     directory = Path(__file__).parents[1] / "notes/full-cubes"
     parent = json.loads((directory / "orbit-euler26.json").read_text())
@@ -425,6 +996,7 @@ def test_private_leaves_and_weak_local_compactness(real_content):
     edge = json.loads((directory / "orbit-euler31.json").read_text())
     twin = json.loads((directory / "orbit-euler32.json").read_text())
     dyadic = json.loads((directory / "orbit-euler33.json").read_text())
+    sign = json.loads((directory / "orbit-h34.json").read_text())
     wings = json.loads((directory / "wings32.json").read_text())
     generation = json.loads((directory / "orbit-generation23.json").read_text())
     both = json.loads((directory / "orbit-generation27.json").read_text())
@@ -454,8 +1026,10 @@ def test_private_leaves_and_weak_local_compactness(real_content):
     limit["pseudocompact"] = "double-pointed-reals"
     change = {FG: "product(private-extension(dyadic-circle-chain),indiscrete-pair)"}
     assert dyadic["changes"] == twin["changes"] | change
+    pointed = sign["changes"].copy()
+    pointed["limit-point-compact"] = pointed.pop("countable-extent")
     recipes = [proof, edge, dict(edge, changes=alternate), twin, dict(twin, changes=limit),
-               dyadic, dict(dyadic, changes=limit | change)]
+               dyadic, dict(dyadic, changes=limit | change), sign, dict(sign, changes=pointed)]
     all_variants = [v for r in recipes for v in variants(r)]
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
         samples = [parent, generation, larger, both, wings, *all_variants]
@@ -465,8 +1039,8 @@ def test_private_leaves_and_weak_local_compactness(real_content):
                                          "semilocally-contractible": True}
         assert ties[0] == a | {"countable-extent": True, "finite-dimensional": True,
                               "semiregular": True, weak: True}
-        assert len({frozenset(row) for row in ties}) == 70
-        for base, extended, swapped, joint, compact, full, other in zip(
+        assert len({frozenset(row) for row in ties}) == 90
+        for base, extended, swapped, joint, compact, full, other, h, alternate_h in zip(
                 *(ties[i:i + 10] for i in range(0, len(ties), 10)), strict=True):
             assert len(base) == 30
             assert extended == base | {"trivial-first-homology": True}
@@ -477,7 +1051,29 @@ def test_private_leaves_and_weak_local_compactness(real_content):
             assert compact | {"countable-extent": True} == joint | {"limit-point-compact": True}
             assert full == joint | {FG: True}
             assert other == compact | {FG: True}
+            assert h == full | {"h-space": False}
+            assert alternate_h == other | {"h-space": False}
         assert original | {"finitely-many-orbits": True} in ties[50:60]
+        with pytest.raises(ValueError, match="h-space"):
+            replay(engine, dict(sign, marker="closed-square"))
+
+
+@pytest.mark.integration
+def test_homology_product_guards(real_content):
+    # The left operand can be a nested recipe. The right operand needs a
+    # verified homotopy equivalence, even if its property bits agree.
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        def product_row(right, **changes):
+            left = {EMPTY: False, "path-connected": True, "cardinality-at-most-2-to-c": True,
+                    EULER: True} | changes
+            return _conditional_result(engine, "product", (("private-extension", ("x",)), right),
+                                       [left, {"finite": True}], {})
+
+        sign = "marked-sign-triples"
+        assert product_row(sign)[EULER]
+        assert EULER not in product_row(sign, **{EMPTY: True})
+        assert EULER not in product_row(sign, **{"cardinality-at-most-2-to-c": False})
+        assert EULER not in product_row("indiscrete-pair")
 
 
 @pytest.mark.integration
@@ -521,6 +1117,23 @@ def test_marked_euler_count(real_content):
         full = json.loads((directory / "covers/orbit101.json").read_text())
         terms, inputs = replay_euler_matrix(engine, full)
         assert inputs == 546 and len(terms) == 536 and "0" * 99 in terms
+        sign = json.loads((directory / "orbit-h34.json").read_text())
+        with pytest.raises(ValueError, match="one new"):
+            replay_euler_split(engine, sample, sign)
+        axis, (neutral, changed), inputs = replay_euler_split(
+            engine, full, sign, ("marked-sign-triples", "pointed-sign-triples"))
+        assert axis == "h-space" and inputs == 1187
+        assert len(neutral) == 284 and len(changed) == 603
+        assert "0" * 99 in neutral & changed
+        # On a common set of coordinates the two faces agree with a direct
+        # count that never projects away the H-space axis.
+        family = dict(sample, axes=["baire", "coherent", "k2-space"])
+        cube = dict(sign, changes={p: sign["changes"][p] for p in [*family["axes"], axis]})
+        _, sides, _ = replay_euler_split(engine, family, cube)
+        combined = {"marker": cube["marker"], "axes": [*family["axes"], axis],
+                    "suppliers": [*cube["changes"].values(), sample["marker"], *sample["suppliers"]]}
+        whole, _ = replay_euler_matrix(engine, combined)
+        assert sum(count_cnf(s, 0) for s in sides) == count_cnf(whole, 0) == 16
         joint = json.loads((directory / "covers/orbit33.json").read_text())
         parent = json.loads((directory / "orbit-euler32.json").read_text())
         assert set(joint["axes"]) == set(parent["changes"]) | {FG}
@@ -528,7 +1141,7 @@ def test_marked_euler_count(real_content):
         assert inputs == 37 and 4 * count_cnf(terms, 0) == 2**33
         joint["suppliers"].remove("product(private-extension(dyadic-circle-chain),indiscrete-pair)")
         terms, inputs = replay_euler_matrix(engine, joint)
-        assert inputs == 36 and 4 * count_cnf(terms, 0) == 6_708_789_280
+        assert inputs == 36 and 4 * count_cnf(terms, 0) == 6_710_099_968
 
 
 @pytest.mark.integration
@@ -593,8 +1206,8 @@ def test_doubled_star_refinements_and_maxima(real_content):
         coarse_count = 4 * count_cnf(coarse, 0)
         fine_count = 4 * count_cnf(fine, 0)
         overlap = 4 * count_cnf(fine, 0, project=keep)
-        assert (coarse_count, fine_count, overlap) == (10_858_852_352, 11_012_308_992, 9_910_489_088)
-        assert coarse_count + fine_count - overlap == 11_960_672_256
+        assert (coarse_count, fine_count, overlap) == (10_963_726_336, 11_128_946_688, 10_015_199_232)
+        assert coarse_count + fine_count - overlap == 12_077_473_792
 
         parents = verified
         wings = ["window-wings", "sheet-wings", "telescope-wings", "higman-wings"]
@@ -626,8 +1239,8 @@ def test_doubled_star_refinements_and_maxima(real_content):
         fine_count = 4 * count_cnf(fine, 0)
         coarse_count = 4 * count_cnf(coarse, 0)
         overlap = 4 * count_cnf(fine, 0, project=keep)
-        assert (coarse_count, fine_count, overlap) == (15_960_160_256, 18_343_669_504, 15_926_673_408)
-        assert coarse_count + fine_count - overlap == 18_377_156_352
+        assert (coarse_count, fine_count, overlap) == (16_125_061_120, 18_527_542_016, 16_091_488_256)
+        assert coarse_count + fine_count - overlap == 18_561_114_880
 
 
 @pytest.mark.integration
@@ -1172,3 +1785,17 @@ def test_group_markers_cover_every_combination(real_content):
         proof["markers"][1] = proof["markers"][0]
         with pytest.raises(ValueError, match="duplicate group assignment"):
             replay(engine, proof)
+
+
+def test_chain_stars_are_not_weakly_lindelof(real_content):
+    homotopy = {FG: True, "contractible": True, "pseudocompact": True}
+    base = {"torsion-homeomorphism-group": True, "weakly-lindelof": False}
+    expected = {name: {**base, **homotopy, "cardinality-at-most-2-to-c": small}
+                for name, small in (("omega-one-chain-star", True), ("large-chain-star", False))}
+    expected |= {f"sum({name},two-pole-three-point-discrete)":
+                 {**base, FG: True, "pseudocompact": True, EULER: True}
+                 for name in tuple(expected)}
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        rows = {name: row for name, row, _ in additional_suppliers(engine, expected)}
+    for name, values in expected.items():
+        assert {p: rows[name].get(p) for p in values} == values, name

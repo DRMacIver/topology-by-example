@@ -5,7 +5,7 @@ from random import Random
 
 import pytest
 
-from topology_by_example.cube_growth import Growth, Sums, Witnesses
+from topology_by_example.cube_growth import Growth, Sums, Witnesses, _blocking_face
 from topology_by_example.finite_sums import EULER, HFPP
 from topology_by_example.full_cubes import Frontier, Pool
 from topology_by_example.profile_dag import TheoryCNF
@@ -18,6 +18,18 @@ def frontier(props, clauses=(), guards=()):
 
 def assignments(props):
     return [dict(zip(props, bits)) for bits in product([False, True], repeat=len(props))]
+
+
+def test_sparse_faces_in_large_gap_catalogue_keep_priority():
+    a, b, c = 1, 1 << 127, 1 << 309
+    cuts = dict.fromkeys(range(4, 127))
+    assert _blocking_face(a | b | c, cuts) is None
+    cuts[a | b] = None
+    assert _blocking_face(a | b | c, cuts) == a | b
+    cuts[b | c] = None
+    assert _blocking_face(a | b | c, cuts) == a | b
+    assert _blocking_face(b | c, cuts) == b | c
+    assert _blocking_face((c << 1) - 1, cuts) == 4
 
 
 def test_all_faces_required_and_no_sample_as_proof():

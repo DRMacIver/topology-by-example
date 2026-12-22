@@ -1,0 +1,17 @@
+---
+name: "Continuum indiscrete product preserves and reflects a $W$-space"
+kind: transfer
+operator: indiscrete-continuum-prod
+rule: iff-all
+property: w-space
+status: lean
+lean: TopologyByExample.IndiscreteProd.wSpace_iff
+---
+## Statement
+
+The [continuum indiscrete product](../operators/indiscrete-continuum-prod.md) $X \times I_{\mathfrak{c}}$ has the property [a $W$-space](../properties/w-space.md)
+if and only if $X$ does.
+
+## Proof
+
+Every neighbourhood of $(x, i)$ in $X \times I_{\mathfrak{c}}$ has the form $U \times I$ where $U$ is a neighbourhood of $x$ in $X$, and a sequence $(x_n, i_n)$ converges to $(x, i)$ if and only if $x_n \to x$. Winning strategies in Gruenhage's point-open convergence game therefore transfer directly in both directions. $\blacksquare$

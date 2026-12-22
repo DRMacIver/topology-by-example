@@ -188,20 +188,21 @@ pub struct Supplied {
     slots: FxHashMap<Slot, u32>,
     slot_entries: Vec<SlotEntry>,
     /// Flat O(1) lookup tables (1-based index into `slot_entries`, 0 = absent) for high-frequency
-    /// slots at root 0 (and root-independent slots), avoiding millions of FxHashMap lookups.
+    /// slots at roots 0 and 1 (and root-independent slots), avoiding millions of FxHashMap lookups.
     flat_prop_name: Vec<u32>,
     flat_pred_this: Vec<u32>,
     flat_pred_bare: Vec<u32>,
     flat_pred_it: Vec<u32>,
     flat_space_name: Vec<u32>,
     flat_space_filter: Vec<u32>,
-    flat_prop_link_r0: Vec<u32>,
-    flat_pred_it_linked_r0: Vec<u32>,
-    flat_pred_initial_r0: Vec<u32>,
-    flat_space_link_r0: Vec<u32>,
-    flat_space_proofs_r0: Vec<u32>,
-    flat_arg_link_r0: Vec<u32>,
+    flat_prop_link: [Vec<u32>; 2],
+    flat_pred_it_linked: [Vec<u32>; 2],
+    flat_pred_initial: [Vec<u32>; 2],
+    flat_space_link: [Vec<u32>; 2],
+    flat_space_proofs: [Vec<u32>; 2],
+    flat_arg_link: [Vec<u32>; 2],
     prop_plain_attr: Vec<bool>,
+    all_props_plain: bool,
     /// how values are known: the text inside a sentence, and with a capital
     hows: Vec<HowEntry>,
     /// for each cell, the number of how it is known, plus one (0: not asked yet)
@@ -226,6 +227,7 @@ impl Supplied {
     fn flat_index(&self, slot: Slot) -> Option<u32> {
         let kind = slot.kind();
         let a = slot.a() as usize;
+        let r = slot.root() as usize;
         let idx = match kind {
             PROP_NAME => self.flat_prop_name.get(a).copied(),
             PRED_THIS => self.flat_pred_this.get((a << 1) | (slot.b() as usize & 1)).copied(),
@@ -233,12 +235,12 @@ impl Supplied {
             PRED_IT => self.flat_pred_it.get((a << 1) | (slot.b() as usize & 1)).copied(),
             SPACE_NAME => self.flat_space_name.get(a).copied(),
             SPACE_FILTER => self.flat_space_filter.get(a).copied(),
-            PROP_LINK if slot.root() == 0 => self.flat_prop_link_r0.get(a).copied(),
-            PRED_IT_LINKED if slot.root() == 0 => self.flat_pred_it_linked_r0.get(a).copied(),
-            PRED_INITIAL if slot.root() == 0 => self.flat_pred_initial_r0.get((a << 1) | (slot.b() as usize & 1)).copied(),
-            SPACE_LINK if slot.root() == 0 => self.flat_space_link_r0.get(a).copied(),
-            SPACE_PROOFS if slot.root() == 0 => self.flat_space_proofs_r0.get(a).copied(),
-            ARG_LINK if slot.root() == 0 => self.flat_arg_link_r0.get(a).copied(),
+            PROP_LINK if r < 2 => self.flat_prop_link[r].get(a).copied(),
+            PRED_IT_LINKED if r < 2 => self.flat_pred_it_linked[r].get(a).copied(),
+            PRED_INITIAL if r < 2 => self.flat_pred_initial[r].get((a << 1) | (slot.b() as usize & 1)).copied(),
+            SPACE_LINK if r < 2 => self.flat_space_link[r].get(a).copied(),
+            SPACE_PROOFS if r < 2 => self.flat_space_proofs[r].get(a).copied(),
+            ARG_LINK if r < 2 => self.flat_arg_link[r].get(a).copied(),
             _ => None,
         };
         idx
@@ -263,6 +265,7 @@ impl Supplied {
     fn set_flat(&mut self, slot: Slot, id1: u32) {
         let kind = slot.kind();
         let a = slot.a() as usize;
+        let r = slot.root() as usize;
         let slot_mut = match kind {
             PROP_NAME => self.flat_prop_name.get_mut(a),
             PRED_THIS => self.flat_pred_this.get_mut((a << 1) | (slot.b() as usize & 1)),
@@ -270,12 +273,12 @@ impl Supplied {
             PRED_IT => self.flat_pred_it.get_mut((a << 1) | (slot.b() as usize & 1)),
             SPACE_NAME => self.flat_space_name.get_mut(a),
             SPACE_FILTER => self.flat_space_filter.get_mut(a),
-            PROP_LINK if slot.root() == 0 => self.flat_prop_link_r0.get_mut(a),
-            PRED_IT_LINKED if slot.root() == 0 => self.flat_pred_it_linked_r0.get_mut(a),
-            PRED_INITIAL if slot.root() == 0 => self.flat_pred_initial_r0.get_mut((a << 1) | (slot.b() as usize & 1)),
-            SPACE_LINK if slot.root() == 0 => self.flat_space_link_r0.get_mut(a),
-            SPACE_PROOFS if slot.root() == 0 => self.flat_space_proofs_r0.get_mut(a),
-            ARG_LINK if slot.root() == 0 => self.flat_arg_link_r0.get_mut(a),
+            PROP_LINK if r < 2 => self.flat_prop_link[r].get_mut(a),
+            PRED_IT_LINKED if r < 2 => self.flat_pred_it_linked[r].get_mut(a),
+            PRED_INITIAL if r < 2 => self.flat_pred_initial[r].get_mut((a << 1) | (slot.b() as usize & 1)),
+            SPACE_LINK if r < 2 => self.flat_space_link[r].get_mut(a),
+            SPACE_PROOFS if r < 2 => self.flat_space_proofs[r].get_mut(a),
+            ARG_LINK if r < 2 => self.flat_arg_link[r].get_mut(a),
             _ => None,
         };
         if let Some(cell) = slot_mut {
@@ -458,13 +461,14 @@ impl Table {
         supplied.flat_pred_it = vec![0; np * 2];
         supplied.flat_space_name = vec![0; ns];
         supplied.flat_space_filter = vec![0; ns];
-        supplied.flat_prop_link_r0 = vec![0; np];
-        supplied.flat_pred_it_linked_r0 = vec![0; np];
-        supplied.flat_pred_initial_r0 = vec![0; np * 2];
-        supplied.flat_space_link_r0 = vec![0; ns];
-        supplied.flat_space_proofs_r0 = vec![0; ns];
-        supplied.flat_arg_link_r0 = vec![0; ns];
+        supplied.flat_prop_link = [vec![0; np], vec![0; np]];
+        supplied.flat_pred_it_linked = [vec![0; np], vec![0; np]];
+        supplied.flat_pred_initial = [vec![0; np * 2], vec![0; np * 2]];
+        supplied.flat_space_link = [vec![0; ns], vec![0; ns]];
+        supplied.flat_space_proofs = [vec![0; ns], vec![0; ns]];
+        supplied.flat_arg_link = [vec![0; ns], vec![0; ns]];
         supplied.prop_plain_attr = self.properties.iter().map(|p| is_plain_attr(p)).collect();
+        supplied.all_props_plain = supplied.prop_plain_attr.iter().all(|&b| b);
         supplied.fixed_values_links = std::array::from_fn(|i| vouch_links(&self.fixed.values[i]));
         supplied.fixed_draft_links = vouch_links(&self.fixed.draft);
         supplied.fixed_witness_links = vouch_links(&self.fixed.witness_only);
@@ -1644,10 +1648,231 @@ impl<'a> Noter<'a> {
 
     fn derived_items(&mut self, theorem: u32, root: u8) {
         let items = &self.table.derived[theorem as usize];
-        self.out.reserve(items.len() * 140);
-        let prop_plain = &self.supplied.prop_plain_attr;
-        let n_cells_words = self.table.cells.len().div_ceil(64);
+        if items.is_empty() {
+            return;
+        }
+        self.out.reserve(items.len() * 220);
+        let supplied = self.supplied;
+        let prop_plain = &supplied.prop_plain_attr;
+        let all_props_plain = supplied.all_props_plain;
+        let entries = &supplied.slot_entries;
+        let cells = &self.table.cells;
+        let props = &self.table.properties;
+        let n_props = props.len() as u32;
+        let drafts = self.table.drafts;
+        let draft_html = &self.table.fixed.draft;
+        let draft_links = &supplied.fixed_draft_links;
         let table_ptr = self.table_ptr;
+
+        // Fast path: per-directory dedup active and root < 2 (flat O(1) slot arrays, hoisted
+        // bitsets, zero inner-loop HashMap/HashSet lookups, single coalesced Region).
+        if let Some(d) = self.dedup.as_deref_mut() {
+            if (root as usize) < 2
+                && supplied.flat_space_link[root as usize].len() == self.table.spaces.len()
+                && supplied.flat_pred_it.len() == props.len() * 2
+            {
+                let r = root as usize;
+                let flat_sp_link = supplied.flat_space_link[r].as_slice();
+                let flat_sp_proofs = supplied.flat_space_proofs[r].as_slice();
+                let flat_pred_it = supplied.flat_pred_it.as_slice();
+                let n_cells_words = cells.len().div_ceil(64);
+                let n_spaces_words = self.table.spaces.len().div_ceil(64);
+                let derived_bits = d
+                    .derived_cells
+                    .entry((table_ptr, root))
+                    .or_insert_with(|| vec![0u64; n_cells_words]);
+                let space_bits = d
+                    .space_links
+                    .entry((table_ptr, root))
+                    .or_insert_with(|| vec![0u64; n_spaces_words]);
+                let hrefs = &mut d.hrefs;
+                let page_hrefs = &mut d.page_hrefs;
+
+                let mut reg_open = false;
+                let mut reg_start = 0usize;
+                let mut reg_end = 0usize;
+                let mut reg_links: Vec<(String, u32)> = Vec::new();
+                let mut wrote_math = self.wrote_math;
+                let out = &mut *self.out;
+
+                #[inline]
+                fn want(hrefs: &mut FxHashSet<String>, page_hrefs: &mut FxHashSet<String>, href: &str) -> bool {
+                    if href.is_empty() || href.starts_with('?') {
+                        return true;
+                    }
+                    if href.starts_with('#') {
+                        if page_hrefs.contains(href) {
+                            return false;
+                        }
+                        page_hrefs.insert(href.to_owned());
+                        return true;
+                    }
+                    if hrefs.contains(href) {
+                        return false;
+                    }
+                    hrefs.insert(href.to_owned());
+                    true
+                }
+
+                for &index in items {
+                    let space = index / n_props;
+                    let p = index - space * n_props;
+                    let cell = &cells[index as usize];
+                    let pid = &props[p as usize];
+                    let s_idx = space as usize;
+                    let p_idx = p as usize;
+                    let sl_id = flat_sp_link[s_idx];
+                    let sp_id = flat_sp_proofs[s_idx];
+                    let pi_id = flat_pred_it[(p_idx << 1) | ((cell.value == TRUE) as usize)];
+
+                    out.push_str("    ");
+                    let item_start = out.len();
+                    let mut item_ok = all_props_plain || prop_plain[p_idx];
+                    let links_mark = reg_links.len();
+                    let base_off = if reg_open { (item_start - reg_start) as u32 } else { 0u32 };
+
+                    out.push_str("<li>");
+                    if sl_id > 0 {
+                        let entry = &entries[sl_id as usize - 1];
+                        wrote_math |= entry.has_math;
+                        let off = base_off + 4;
+                        out.push_str(&entry.html);
+                        match &entry.links {
+                            Some(links) => {
+                                if !links.is_empty() {
+                                    let sw = s_idx >> 6;
+                                    let sm = 1u64 << (s_idx & 63);
+                                    if space_bits[sw] & sm == 0 {
+                                        if entry.all_dedup {
+                                            space_bits[sw] |= sm;
+                                        }
+                                        for (h, o) in links.iter() {
+                                            if want(hrefs, page_hrefs, h) {
+                                                reg_links.push((String::from(&**h), off + *o));
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            None => item_ok = false,
+                        }
+                    }
+                    out.push_str(": ");
+                    let a_off = base_off + (out.len() - item_start) as u32;
+                    out.push_str("<a href=\"");
+                    let pref: Option<&str> = if sp_id > 0 {
+                        let entry = &entries[sp_id as usize - 1];
+                        wrote_math |= entry.has_math;
+                        out.push_str(&entry.html);
+                        if entry.links.is_none() {
+                            item_ok = false;
+                            None
+                        } else {
+                            Some(&entry.html)
+                        }
+                    } else {
+                        Some("")
+                    };
+                    out.push_str(pid);
+                    out.push_str("\">");
+                    if let Some(pref) = pref {
+                        let cw = (index as usize) >> 6;
+                        let cm = 1u64 << (index & 63);
+                        let is_dedupable = !pref.is_empty() && !pref.starts_with('#') && !pref.starts_with('?');
+                        let skip = if is_dedupable {
+                            if derived_bits[cw] & cm != 0 {
+                                true
+                            } else {
+                                derived_bits[cw] |= cm;
+                                false
+                            }
+                        } else {
+                            false
+                        };
+                        if !skip {
+                            let mut href = String::with_capacity(pref.len() + pid.len());
+                            href.push_str(pref);
+                            href.push_str(pid);
+                            if want(hrefs, page_hrefs, &href) {
+                                reg_links.push((href, a_off));
+                            }
+                        }
+                    }
+                    if pi_id > 0 {
+                        let entry = &entries[pi_id as usize - 1];
+                        wrote_math |= entry.has_math;
+                        let off = base_off + (out.len() - item_start) as u32;
+                        out.push_str(&entry.html);
+                        match &entry.links {
+                            Some(links) => {
+                                if !links.is_empty() {
+                                    for (h, o) in links.iter() {
+                                        if want(hrefs, page_hrefs, h) {
+                                            reg_links.push((String::from(&**h), off + *o));
+                                        }
+                                    }
+                                }
+                            }
+                            None => item_ok = false,
+                        }
+                    }
+                    out.push_str("</a> ");
+                    if drafts && !cell.has(LEAN) {
+                        let off = base_off + (out.len() - item_start) as u32;
+                        out.push_str(draft_html);
+                        match draft_links {
+                            Some(links) => {
+                                for (h, o) in links.iter() {
+                                    if want(hrefs, page_hrefs, h) {
+                                        reg_links.push((String::from(&**h), off + *o));
+                                    }
+                                }
+                            }
+                            None => item_ok = false,
+                        }
+                    }
+                    out.push_str("</li>");
+                    let item_end = out.len();
+                    out.push('\n');
+
+                    if item_ok {
+                        if !reg_open {
+                            reg_start = item_start;
+                            reg_open = true;
+                        }
+                        reg_end = item_end;
+                    } else {
+                        reg_links.truncate(links_mark);
+                        if reg_open {
+                            self.regions.push(Region {
+                                start: reg_start,
+                                end: reg_end,
+                                links: std::mem::take(&mut reg_links),
+                                ids: Vec::new(),
+                                landmarks: Vec::new(),
+                                whole: true,
+                            });
+                            reg_open = false;
+                        }
+                    }
+                }
+                if reg_open {
+                    self.regions.push(Region {
+                        start: reg_start,
+                        end: reg_end,
+                        links: reg_links,
+                        ids: Vec::new(),
+                        landmarks: Vec::new(),
+                        whole: true,
+                    });
+                    self.open = true;
+                }
+                self.wrote_math = wrote_math;
+                return;
+            }
+        }
+
+        let n_cells_words = cells.len().div_ceil(64);
         if let Some(d) = self.dedup.as_deref_mut() {
             d.derived_cells
                 .entry((table_ptr, root))

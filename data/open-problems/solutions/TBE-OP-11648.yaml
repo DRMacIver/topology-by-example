@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11648
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProjectiveRefinements.op11648
+points: 120
+notes: >-
+  Refine the projective plane by deleting sets of countable closure. Its
+  product with the ordinary projective plane has the latter as path components, so
+  homeomorphisms induce base maps with fixed points. Adding a point on an
+  unused fibre changes the orbit of a countable dense grid.

@@ -9,7 +9,7 @@ from pathlib import Path
 from topology_by_example.content import load_content
 from topology_by_example.cube_recipes import (
     COMPACT_OPEN, additional_suppliers, correction_laws, group_laws, matrix, replay, replay_cover,
-    replay_euler_matrix, suppliers,
+    replay_euler_matrix, replay_euler_split, suppliers,
 )
 from topology_by_example.finite_sums import HFPP, count_matrices, sum_laws
 from topology_by_example.full_cubes import Frontier, Pool, contexts
@@ -22,6 +22,9 @@ def main():
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--replay", type=Path, help="verify a certificate without search")
     action.add_argument("--count-euler", type=Path, help="count a family of marked Euler sums")
+    parser.add_argument("--split-with", type=Path, help="use a cube adding one axis to the family")
+    parser.add_argument("--factor", action="append", default=[],
+                        help="also try products of the original suppliers with this factor")
     parser.add_argument("--cover", nargs="+", metavar="RECIPE",
                         help="use extra summands to cover faces on preserved axes")
     parser.add_argument("--save", type=Path,
@@ -30,6 +33,8 @@ def main():
     parser.add_argument("--supplier", action="append", default=[], help="also replay this summand")
     parser.add_argument("--marked", action="store_true", help="also switch HFPP")
     parser.add_argument("--euler", action="store_true", help="with --marked, also switch Euler zero")
+    parser.add_argument("--signed", action="store_true",
+                        help="with --euler, use aspherical corrections and an Euler-zero marker")
     parser.add_argument("--group-base", type=Path,
                         help="reuse the group axes and markers of this certificate")
     parser.add_argument("--within", nargs="+", help="limit search to these sum coordinates")
@@ -52,8 +57,12 @@ def main():
     args = parser.parse_args()
     if args.euler and not args.marked:
         parser.error("--euler needs --marked")
+    if args.signed and not args.euler:
+        parser.error("--signed needs --euler")
     if args.count_euler and (args.frontier or args.cover):
         parser.error("--count-euler counts a family without selecting a particular cube")
+    if (args.split_with and not args.count_euler) or (args.factor and not args.split_with):
+        parser.error("--factor requires --split-with, which requires --count-euler")
     if (args.replay or args.count_euler) and (
             args.require or args.preserve or args.marked or args.expanded or args.supplier
             or args.repeat or args.within or args.group_base or args.grow):
@@ -71,14 +80,23 @@ def main():
     pool = None
     with OperatorEngine(c, theory) as engine:
         if args.count_euler:
-            terms, inputs = replay_euler_matrix(engine, json.loads(args.count_euler.read_text()))
-            width = len(next(iter(terms)))
+            family = json.loads(args.count_euler.read_text())
+            if args.split_with:
+                cube = json.loads(args.split_with.read_text())
+                axis, cases, inputs = replay_euler_split(engine, family, cube, args.factor)
+                report["split"] = axis
+            else:
+                terms, inputs = replay_euler_matrix(engine, family)
+                cases = (terms,)
+            width = len(family["axes"])
             if args.save:
-                args.save.write_text(f"{width} {len(terms)} 0\n" + "".join(
-                    row + "\n" for row in sorted(terms)))
-            count, = count_matrices([(terms, 0)], adaptive=True)
-            print(json.dumps({"sum_coordinates": width, "inputs": inputs, "terms": len(terms),
-                              "profiles": 4 * count}, indent=2))
+                args.save.write_text("".join(
+                    f"{width} {len(rows)} 0\n" + "".join(row + "\n" for row in sorted(rows))
+                    for rows in cases))
+            counts = count_matrices([(rows, 0) for rows in cases], adaptive=True)
+            print(json.dumps({**report, "sum_coordinates": width + bool(args.split_with),
+                              "inputs": inputs, "terms": [len(r) for r in cases] if args.split_with
+                              else len(cases[0]), "profiles": 4 * sum(counts)}, indent=2))
             return
         if args.replay:
             certificate = json.loads(args.replay.read_text())
@@ -100,7 +118,7 @@ def main():
             if args.marked:
                 laws = {p: v for p, v in laws.items() if p != HFPP and c.properties[p].lean_invariant}
             if args.euler:
-                laws = correction_laws(engine, laws)
+                laws = correction_laws(engine, laws, signed=args.signed)
             if set(args.require + args.preserve) - laws.keys():
                 parser.error("required and preserved properties must have the selected sum laws")
             if set(args.require).intersection(args.preserve):
@@ -109,7 +127,7 @@ def main():
             sources = chain(suppliers(engine, args.expanded), additional_suppliers(engine, args.supplier))
             rows, labels = matrix(engine, laws, marked=args.marked, expanded=args.expanded,
                                   preserve=preserve, repeat=args.repeat, groups=groups, sources=sources,
-                                  euler=args.euler)
+                                  euler=args.euler, signed=args.signed)
             pool = Pool(tuple(laws), rows, marked=args.marked)
             search = pool.grow if args.grow else pool.search
             cube, visited, complete = search(required=args.require, seed=args.seed,
@@ -117,7 +135,7 @@ def main():
                                              nodes=None if args.grow and not args.nodes else args.nodes)
             certificate = cube.certificate(labels, marked=args.marked)
             if args.euler:
-                certificate["euler"] = True
+                certificate["euler"] = "signed" if args.signed else True
             if groups:
                 certificate = dict(group_axes=groups, markers=template["markers"],
                                    changes=certificate["changes"])

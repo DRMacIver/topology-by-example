@@ -395,44 +395,45 @@ def Extra : ℕ → ℕ → ModuleCat.{0} R
   | _ + 1, 0 => ModuleCat.of R PUnit.{1}
   | k + 1, n + 1 => Extra k n
 
-/-- A splitting with projection given by the second coordinate of the product. -/
-def Splitting (k n : ℕ) :=
+/-- A splitting for a model of a sphere, with projection given by the second coordinate. -/
+def ModelSplitting (A : Type) [TopologicalSpace A] (k n : ℕ) :=
   ∃ e : (SingularHomology R Y n × Extra R Y k n) ≃ₗ[R]
-      SingularHomology R (EuclSphere k × Y) n,
+      SingularHomology R (A × Y) n,
     ∀ a b, singularHomologyMap R ContinuousMap.snd n (e (a, b)) = a
 
-private theorem step (k n : ℕ) (ih : ∀ m, Splitting R Y k m) :
-    Splitting R Y (k + 1) (n + 1) := by
+/-- The splitting for the Euclidean sphere. -/
+abbrev Splitting (k n : ℕ) := ModelSplitting R Y (EuclSphere k) k n
+
+private theorem step {A D : Type} [TopologicalSpace A] [TopologicalSpace D]
+    {L H : Set A} (hl : IsOpen L) (hh : IsOpen H) (cover : L ∪ H = Set.univ)
+    [ContractibleSpace L] [ContractibleSpace H]
+    (inter : ContinuousMap.HomotopyEquiv (L ∩ H : Set A) D)
+    (k n : ℕ) (ih : ∀ m, ModelSplitting R Y D k m) :
+    ModelSplitting R Y A (k + 1) (n + 1) := by
   classical
   choose E hE using ih
-  let X := EuclSphere (k + 1) × Y
-  let U : Set X := euclSphereLower k ×ˢ Set.univ
-  let V : Set X := euclSphereUpper k ×ˢ Set.univ
-  have hU : IsOpen U := (isOpen_euclSphereLower k).prod isOpen_univ
-  have hV : IsOpen V := (isOpen_euclSphereUpper k).prod isOpen_univ
+  let X := A × Y
+  let U : Set X := L ×ˢ Set.univ
+  let V : Set X := H ×ˢ Set.univ
+  have hU : IsOpen U := hl.prod isOpen_univ
+  have hV : IsOpen V := hh.prod isOpen_univ
   have hUV : U ∪ V = Set.univ := by
     ext ⟨x, y⟩
-    have hx : x ∈ euclSphereLower k ∪ euclSphereUpper k := by
-      rw [euclSphereLower_union_upper k]; trivial
+    have hx : x ∈ L ∪ H := by rw [cover]; trivial
     rcases hx with h1 | h2
     · exact ⟨fun _ ↦ trivial, fun _ ↦ Or.inl ⟨h1, trivial⟩⟩
     · exact ⟨fun _ ↦ trivial, fun _ ↦ Or.inr ⟨h2, trivial⟩⟩
-  have : ContractibleSpace (euclSphereLower k : Set (EuclSphere (k + 1))) :=
-    euclSphereLower_contractible k
-  have : ContractibleSpace (euclSphereUpper k : Set (EuclSphere (k + 1))) :=
-    euclSphereUpper_contractible k
   let hEqU : ContinuousMap.HomotopyEquiv (U : Set X) Y :=
-    (prodSetUnivHomeomorph (B := Y) (euclSphereLower k)).toHomotopyEquiv.trans
-      (prodContractibleSndHomotopyEquiv (euclSphereLower k : Set (EuclSphere (k + 1))) Y)
+    (prodSetUnivHomeomorph (B := Y) L).toHomotopyEquiv.trans
+      (prodContractibleSndHomotopyEquiv L Y)
   let hEqV : ContinuousMap.HomotopyEquiv (V : Set X) Y :=
-    (prodSetUnivHomeomorph (B := Y) (euclSphereUpper k)).toHomotopyEquiv.trans
-      (prodContractibleSndHomotopyEquiv (euclSphereUpper k : Set (EuclSphere (k + 1))) Y)
+    (prodSetUnivHomeomorph (B := Y) H).toHomotopyEquiv.trans
+      (prodContractibleSndHomotopyEquiv H Y)
   let eU : ∀ m : ℕ, SingularHomology R (U : Set X) m ≃ₗ[R] SingularHomology R Y m :=
     fun m ↦ homotopyEquivSingularHomologyEquiv R hEqU m
   let eV : ∀ m : ℕ, SingularHomology R (V : Set X) m ≃ₗ[R] SingularHomology R Y m :=
     fun m ↦ homotopyEquivSingularHomologyEquiv R hEqV m
-  let homeoUV : (U ∩ V : Set X) ≃ₜ
-      ((euclSphereLower k ∩ euclSphereUpper k : Set (EuclSphere (k + 1))) × Y) :=
+  let homeoUV : (U ∩ V : Set X) ≃ₜ ((L ∩ H : Set A) × Y) :=
     { toFun := fun x ↦ (⟨x.val.1, x.property.1.1, x.property.2.1⟩, x.val.2)
       invFun := fun p ↦
         ⟨(p.1.val, p.2), ⟨p.1.property.1, trivial⟩, ⟨p.1.property.2, trivial⟩⟩
@@ -443,8 +444,8 @@ private theorem step (k n : ℕ) (ih : ∀ m, Splitting R Y k m) :
           (continuous_snd.comp continuous_subtypeVal)
       continuous_invFun := Continuous.subtype_mk
         ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd) _ }
-  let hUVEq : ContinuousMap.HomotopyEquiv (U ∩ V : Set X) (EuclSphere k × Y) :=
-    homeoUV.toHomotopyEquiv.trans (homotopyEquivProdRight (euclSphereInterHomotopyEquiv k))
+  let hUVEq : ContinuousMap.HomotopyEquiv (U ∩ V : Set X) (D × Y) :=
+    homeoUV.toHomotopyEquiv.trans (homotopyEquivProdRight inter)
   let eUV : ∀ m : ℕ,
       (SingularHomology R Y m × Extra R Y k m) ≃ₗ[R]
         SingularHomology R (U ∩ V : Set X) m :=
@@ -597,23 +598,36 @@ private theorem base (n : ℕ) : Splitting R Y 0 n := by
   rw [singularHomologyMap_snd_boolProd_equiv]
   abel
 
+/-- Two open contractible sets give the next splitting if their intersection
+has the homotopy type of a space with the preceding splitting. -/
+theorem of_cover [PathConnectedSpace Y] {A D : Type} [TopologicalSpace A] [TopologicalSpace D]
+    [PathConnectedSpace A] {L H : Set A} (hl : IsOpen L) (hh : IsOpen H)
+    (cover : L ∪ H = Set.univ) [ContractibleSpace L] [ContractibleSpace H]
+    (inter : ContinuousMap.HomotopyEquiv (L ∩ H : Set A) D)
+    (k : ℕ) (ih : ∀ m, ModelSplitting R Y D k m) (n : ℕ) :
+    ModelSplitting R Y A (k + 1) n := by
+  cases n with
+  | succ n => exact step R Y hl hh cover inter k n ih
+  | zero =>
+    let e := (pathConnectedSingularHomologyZeroEquiv R (X := Y)).trans
+      (pathConnectedSingularHomologyZeroEquiv R (X := A × Y)).symm
+    let : Unique (Extra R Y (k + 1) 0) := inferInstanceAs (Unique PUnit.{1})
+    refine ⟨LinearEquiv.prodUnique.trans e, fun a b ↦ ?_⟩
+    apply (pathConnectedSingularHomologyZeroEquiv R).injective
+    rw [pathConnectedSingularHomologyZeroEquiv_apply, singularHomologyZeroAug_naturality]
+    exact LinearEquiv.apply_symm_apply (pathConnectedSingularHomologyZeroEquiv R) _
+
 /-- Mayer–Vietoris over the two punctured spheres gives the splitting, with the
 first coordinate induced by projection onto the second factor. -/
 theorem splitting [PathConnectedSpace Y] (k n : ℕ) : Splitting R Y k n := by
   induction k generalizing n with
   | zero => exact base R Y n
   | succ k ih =>
-    cases n with
-    | succ n => exact step R Y k n ih
-    | zero =>
-      have : PathConnectedSpace (EuclSphere (k + 1)) := euclSphere_pathConnected k
-      let e := (pathConnectedSingularHomologyZeroEquiv R (X := Y)).trans
-        (pathConnectedSingularHomologyZeroEquiv R (X := EuclSphere (k + 1) × Y)).symm
-      let : Unique (Extra R Y (k + 1) 0) := inferInstanceAs (Unique PUnit.{1})
-      refine ⟨LinearEquiv.prodUnique.trans e, fun a b ↦ ?_⟩
-      apply (pathConnectedSingularHomologyZeroEquiv R).injective
-      rw [pathConnectedSingularHomologyZeroEquiv_apply, singularHomologyZeroAug_naturality]
-      exact LinearEquiv.apply_symm_apply (pathConnectedSingularHomologyZeroEquiv R) _
+    have := euclSphere_pathConnected k
+    have := euclSphereLower_contractible k
+    have := euclSphereUpper_contractible k
+    exact of_cover R Y (isOpen_euclSphereLower k) (isOpen_euclSphereUpper k)
+      (euclSphereLower_union_upper k) (euclSphereInterHomotopyEquiv k) k ih n
 
 theorem torsionFree [PathConnectedSpace Y] [h : TorsionFreeHomologySpace Y] (k : ℕ) :
     TorsionFreeHomologySpace (EuclSphere k × Y) := by

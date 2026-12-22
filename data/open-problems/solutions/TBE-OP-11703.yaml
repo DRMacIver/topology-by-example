@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11703
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.PruferHalfCharts.halfPlane"
+points: 20
+notes: >-
+  The Prüfer half-plane has the required separation, countability and compactness
+  properties. Its chart domains are locally path connected, so the inverse image of
+  every path component of an open set is open in each chart. This proves local path
+  connectedness.

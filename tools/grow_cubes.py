@@ -21,6 +21,19 @@ REPEAT = "product(discrete-naturals,real-line)"
 ADDITIONAL = ("open-extension(closed-extension(radial-layers))",
               "open-extension(closed-extension(ordinal-layers))",
               "private-extension(nat-upper-alexandrov)",
+              "private-extension(incidence-fan)",
+              "product(private-extension(incidence-fan),indiscrete-pair)",
+              "product(private-extension(four-point-y-poset),unit-interval)",
+              "private-extension(permutation-label-space)",
+              "product(private-extension(finite-permutation-labels),indiscrete-pair)",
+              "product(private-extension(dual-permutation-labels),indiscrete-pair)",
+              "product(private-extension(partial-permutation-labels),indiscrete-pair)",
+              "product(private-extension(open-extension(right-order-integers)),finite-permutation-labels)",
+              "product(open-extension(shared-fortissimo-interval),finite-permutation-labels)",
+              "product(closed-infinite-broom,finite-permutation-labels)",
+              "cocountable-coarsening(antipodal-sequences)",
+              "private-extension(compact-antipodal-sequences)",
+              "private-extension(antipodal-sequences-with-cocountable-point)",
               "product(private-extension(nat-upper-alexandrov),unit-interval)",
               "open-extension(shared-fortissimo-interval)",
               "circle-extension(tagged-rational-fan)", "circle-extension(rigid-ordered-tree)",
@@ -47,6 +60,8 @@ ADDITIONAL = ("open-extension(closed-extension(radial-layers))",
               "product(scott-leaves,indiscrete-pair)",
               "product(private-extension(branched-integer-spine),indiscrete-pair)",
               "product(private-extension(dyadic-circle-chain),indiscrete-pair)",
+              "product(private-extension(zigzag-of-circles),indiscrete-pair)",
+              "product(private-extension(stage-shift-labels),indiscrete-pair)",
               "product(private-extension(closed-extension(opc-discrete-naturals)),indiscrete-pair)",
               "product(acyclic-higman-order,shared-fortissimo-interval)",
               "product(acyclic-higman-order,nat-upper-alexandrov)",
@@ -62,6 +77,128 @@ ADDITIONAL = ("open-extension(closed-extension(radial-layers))",
               "private-extension(open-extension(right-order-integers))",
               "product(private-extension(open-extension(right-order-integers)),unit-interval)",
               "product(fortissimo-graph,binary-prefix)")
+# Products needed on faces where an H-space summand would change the sign.
+# Use the pointed version when a closed slice is needed to reflect extent
+# or when the first factor has doubled points.
+SIGN_FACTORS = (
+    "open-extension(countable-bouquet-of-circles)", "open-extension(saturated-rational-grid)",
+    "incidence-fan", "indiscrete-supercontinuum", "product(rooted-fork,unit-interval)",
+    "private-extension(incidence-fan)", "closed-extension(stone-cech-naturals)",
+    "open-extension(countable-metric-hedgehog)", "open-extension(countable-power-circle)",
+    "open-extension(closed-long-ray)", "scott-leaves", "wedge-cylinder",
+    "open-extension(product(circle-plus-discrete-power-set-reals,unit-interval))",
+    "private-extension(closed-extension(opc-discrete-naturals))",
+    "private-extension(dyadic-circle-chain)", "open-extension(shared-fortissimo-interval)",
+    "closed-infinite-broom", "closed-half-plane",
+    "product(private-extension(open-extension(right-order-integers)),unit-interval)",
+    "open-extension(product(long-circle,unit-interval))", "twin-cones",
+    "five-point-diamond-with-leaf-times-indiscrete-pair",
+    "doubled-star", "private-extension(branched-integer-spine)",
+)
+ADDITIONAL += tuple(f"product({x},marked-sign-triples)" for x in SIGN_FACTORS) + (
+    "product(double-ray,pointed-sign-triples)", "product(paired-fan-wings,pointed-sign-triples)",
+    "product(nonzero-sign-triples,unit-interval)",
+    "product(nonzero-sign-triples,private-extension(indiscrete-pair))",
+)
+# On aspherical faces the Higman complex forces failure of the H-space
+# property while keeping trivial first homology.
+ADDITIONAL += tuple(f"product({x},higman-four-block-complex)" for x in (
+    "product(rooted-fork,unit-interval)", "paired-fan-wings", "private-extension(four-point-y-poset)",
+    "open-extension(product(circle-plus-discrete-power-set-reals,unit-interval))",
+    "five-point-diamond-with-leaf-times-indiscrete-pair",
+    "product(private-extension(open-extension(right-order-integers)),unit-interval)",
+    "circle-tower", "private-extension(circle-tower)", "closed-extension(stone-cech-naturals)",
+    "closed-infinite-broom", "double-ray", "doubled-star", "open-extension(closed-long-ray)",
+    "open-extension(countable-bouquet-of-circles)", "open-extension(countable-metric-hedgehog)",
+    "open-extension(countable-power-circle)", "open-extension(saturated-rational-grid)",
+    "open-extension(shared-fortissimo-interval)", "private-extension(upper-signs)",
+    "private-extension(zigzag-of-circles)",
+    "product(scott-leaves,indiscrete-pair)", "wedge-cylinder",
+))
+# The finite Higman order has distinct multiplicities. On these faces the
+# extra control of homeomorphisms matters as well as the homology isomorphism.
+ADDITIONAL += tuple(f"product({x},marked-higman-order)" for x in (
+    "antipodal-sequences-with-cocountable-point", "closed-extension(stone-cech-naturals)",
+    "double-ray", "indiscrete-supercontinuum", "open-extension(closed-long-ray)",
+    "open-extension(countable-bouquet-of-circles)", "open-extension(shared-fortissimo-interval)",
+    "open-extension(product(circle-plus-discrete-power-set-reals,unit-interval))",
+    "private-extension(branched-integer-spine)", "private-extension(zigzag-of-circles)",
+    "product(rooted-fork,unit-interval)",
+    "product(private-extension(open-extension(right-order-integers)),unit-interval)",
+))
+# A single closed point keeps closed discrete subspaces in the product.
+# The private leaves also give a regular open basis in the finite factor.
+ADDITIONAL += tuple(f"product({x},pointed-higman-order)" for x in (
+    *SIGN_FACTORS, "paired-fan-wings", "double-ray", "fortissimo-two-to-c", "rigid-tree-layer",
+))
+# Without a closed point the product has no nonempty closed discrete subspace.
+ADDITIONAL += tuple(f"product({x},odd-higman-order)" for x in (
+    "scott-leaves", "private-extension(closed-extension(opc-discrete-naturals))",
+    "private-extension(branched-integer-spine)", "real-line",
+))
+ADDITIONAL += tuple(f"private-extension({x})" for x in (
+    "block-alternating-labels", "circle-tower", "eventual-permutation-labels", "eventual-signs",
+    "marked-higman-order", "partial-alternating-labels", "repeated-signs", "shift-labels",
+    "stage-shift-labels", "upper-signs", "zigzag-of-circles", "step-dyadic-labels",
+    "eventual-dyadic-labels", "numbered-dyadic-labels", "step-dyadic-tip",
+    "rigid-square", "rigid-countable-bouquet", "rigid-punctured-plane",
+    "rigid-fan-earring-extension", "rigid-antipodal",
+)) + ("product(private-extension(antipodal-sequences-with-cocountable-point),indiscrete-pair)",)
+# Each first summand is rationally acyclic. The second has Euler characteristic
+# minus one and is connected, so the torsion group sum law applies.
+ADDITIONAL += tuple(f"sum({x},two-pole-three-point-discrete)" for x in (
+    "open-extension(hg-sum-471a61c5ee)", "closed-extension(hg-sum-0753e9e332)",
+    "opposite-ordinal-product", "chain-hedgehog", "projective-plane-face-order",
+    "private-extension(rigid-square)",
+))
+CHAIN_ACYCLIC = ("real-projective-plane", "icosahedral-ray", "mixed-complex-ray", "twin-cones",
+                 "earring-torus")
+# The chain extension of a separable Hausdorff space or a countable T0 space is
+# rigid and keeps the homotopy type. The rationally acyclic inputs also give
+# Euler characteristic zero after adding the five-point space.
+ADDITIONAL += tuple(f"chain-extension({x})" for x in (
+    *CHAIN_ACYCLIC, "countable-power-circle", "aspherical-higman-chain",
+)) + tuple(f"sum(chain-extension({x}),two-pole-three-point-discrete)" for x in CHAIN_ACYCLIC) + (
+    "private-extension(chain-extension(coded-cylinder-space))",
+)
+# Rigid contractible Alexandrov spaces that are not weakly Lindelof.
+ADDITIONAL += ("omega-one-chain-star", "large-chain-star",
+               "sum(omega-one-chain-star,two-pole-three-point-discrete)",
+               "sum(large-chain-star,two-pole-three-point-discrete)")
+# The 84-point Higman order is rigid and not an H-space. Its product with a T1
+# space keeps the homeomorphism group of the second factor.
+ADDITIONAL += tuple(f"product(acyclic-higman-order,{x})" for x in (
+    "nonseparable-rigid-cw-complex", "t2-torsion-non-compact-open-space", "rigid-dowker",
+    "rigid-rational-sequence-space", "incidence-boolean", "hg-sum-84acc75699",
+    "open-rigid-dendrite", "sum(one-point-space,rigid-square-bouquet)", "boolean-incidence-sum",
+))
+# Distinct multiplicities allow any T0 first factor with a torsion homeomorphism
+# group. Use the pointed version where extent has to pass to the product.
+ADDITIONAL += tuple(f"product({x},odd-higman-order)" for x in (
+    "open-extension(hg-sum-471a61c5ee-plus-large-rigid-dyadic-continuum)",
+    "closed-extension(incidence-fan)", "private-extension(rigid-punctured-plane)",
+    "sum(torsion-homeo-non-compact-open-space,rigid-square-bouquet)", "omega-one-top-noetherian",
+    "sum(private-extension(rigid-countable-bouquet),rigid-square-bouquet)",
+    "two-copies-of-large-rigid-dyadic-continuum",
+    "sum(open-extension(hg-sum-471a61c5ee),two-pole-three-point-discrete)",
+    "sum(closed-extension(incidence-abelian-torsion-plus-van-mill-boolean-group),rigid-square-bouquet)",
+    "circle-extension(tagged-rational-fan)", "rigid-ordered-tree",
+    "private-extension(rigid-square)", "upper-ray-private", "punctured-rigid-square-sum",
+    "right-order-reverse-naturals", "sum(antipodal-sign-triples,rigid-square-bouquet)",
+    "rigid-frame-pair", "hg-sum-8c6948ef01", "rigid-slots-two-plus-e-prime",
+    "rigid-rational-sequence-space", "t2-torsion-non-compact-open-space",
+    "closed-extension-of-van-mill-boolean-group", "private-extension(rigid-antipodal)",
+    "sum(marked-block-tree,rigid-square-bouquet)", "private-extension(rigid-fan-earring-extension)",
+    "sum(chain-hedgehog,two-pole-three-point-discrete)",
+    "sum(opposite-ordinal-product,two-pole-three-point-discrete)",
+    "sum(private-extension(rigid-square),two-pole-three-point-discrete)",
+    "opposite-ordinal-product", "rigid-dowker", "torsion-homeo-non-compact-open-space",
+))
+ADDITIONAL += tuple(f"product({x},pointed-higman-order)" for x in (
+    "closed-extension(large-rigid-tree-2-to-2-to-c)",
+    "sum(closed-extension(hg-sum-0753e9e332),two-pole-three-point-discrete)",
+    "large-rigid-tree-2-to-c",
+))
 # Partners selected from missing rows of the first two layers.
 EXTRA = (("product", "circle"), ("product", "figure-eight"),
          ("sum", "balogh-dowker"), ("sum", "circle-cross-real-projective-plane"),
@@ -97,7 +234,8 @@ def catalogue(engine, props, seeds, recipes):
     if set(groups) - {COMPACT_OPEN}:
         variants.append((groups, None))
     for axes, repeat in variants:
-        for marked, euler in ((False, False), (True, False), (True, True)):
+        for marked, euler, signed in ((False, False, False), (True, False, False),
+                                      (True, True, False), (True, True, True)):
             if marked and not euler and HFPP not in props:
                 continue
             if euler and EULER not in props:
@@ -107,16 +245,16 @@ def catalogue(engine, props, seeds, recipes):
             usable.update({p: True for p in axes
                            if not marked or engine.content.properties[p].lean_invariant})
             if euler:
-                both = correction_laws(engine, usable)
+                both = correction_laws(engine, usable, signed=signed)
                 # SumCoordinates.Fits permits arbitrary correction signs
                 # inside the requested set of changes. Keep these extra
                 # columns for individual rows only. A separate summand
                 # must still witness each requested change.
                 if one_sided := usable.keys() - both.keys():
                     rows, labels = matrix(engine, usable, marked=True, expanded=True,
-                                          repeat=repeat, sources=sources, euler=True)
+                                          repeat=repeat, sources=sources, euler=True, signed=signed)
                     pools.append(Sums(Pool(tuple(usable), rows, marked=True), labels, usable,
-                                      euler=True, must_change=frozenset(one_sided)))
+                                      euler=True, must_change=frozenset(one_sided), signed=signed))
                 if set(axes) - {COMPACT_OPEN} and "finitely-many-orbits" not in both:
                     # If all extra coordinates disappeared, the compact-open
                     # pool already allows all these finite-clopen summands.
@@ -125,8 +263,9 @@ def catalogue(engine, props, seeds, recipes):
             if usable:
                 rows, labels = matrix(engine, usable, marked=marked, expanded=True,
                                       repeat=repeat, sources=sources,
-                                      euler=euler)
-                pools.append(Sums(Pool(tuple(usable), rows, marked=marked), labels, usable, euler))
+                                      euler=euler, signed=signed)
+                pools.append(Sums(Pool(tuple(usable), rows, marked=marked), labels, usable,
+                                  euler=euler, signed=signed))
     direct = [(name, r) for name, r, _ in sources]
     direct.extend(_inputs(engine, ["empty-space"]).items())
     direct.extend((n, r) for n, r, _ in additional_suppliers(engine, [REPEAT]))
@@ -251,6 +390,7 @@ def main():
                 parser.error("--euler-layer needs both switches and a two-sided Euler pool")
             pool = max(pools, key=lambda s: len(s.laws))
             extra["layer"] = search.euler_layer(pool, args.euler_layer, pairs=args.layer_joins)
+            extra["layer"]["corrections"] = "signed" if pool.signed else "suspensions"
         if args.state:
             search.save(args.state)
         report = {"resumed": resumed, **search.report(), **extra}

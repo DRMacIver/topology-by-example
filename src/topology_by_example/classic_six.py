@@ -159,6 +159,10 @@ class Ledger:
             _LEDGER_CACHE[key] = obj
         return obj
 
+    def __reduce__(self):
+        # Restore the site's snapshot without reading the export or mutating a cached Ledger.
+        return object.__new__, (type(self),), vars(self)
+
     def _init_ledger(self, root: Path):
         lists = read_lists(root / EXPORT)
         candidates = lists["zfcCandidates"]

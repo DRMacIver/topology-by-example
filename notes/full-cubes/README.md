@@ -1,13 +1,37 @@
 # Constructing full cubes from small ones
 
 A set of properties is **full** if every assignment on it has a ZFC witness.
-There are [twenty choices of 33 coordinates](growth.md#joining-the-two-32-cubes).
-Each gives **8,589,934,592** distinct assignments. The
-[marked sums](growth.md#counting-the-marked-sums-on-101-properties)
-give **160,571,510,400** profiles on a fixed set of 101 properties and
-at least **223,085,595,216** when different branches may use different
+There are [twenty choices of 34 coordinates](growth.md#the-h-space-extension-to-34).
+Each gives **17,179,869,184** distinct assignments. The
+[marked sums split by the H-space property](growth.md#counting-separately-by-the-h-space-property)
+give **268,678,153,720** profiles on a fixed set of 102 properties and
+at least **372,665,012,104** when different branches may use different
 subsets. The global maximum over the 312 properties lies
-between **33 and 42**. Dimension 33 is optimal for the indexed constructions.
+between **34 and 42**. Dimension 34 is optimal for the indexed constructions.
+
+The [34-cube](orbit-h34.json) adds the H-space property. The
+[33-cube with asphericity](aspherical-h33.json) extends the
+[32-cube](aspherical32.json) by varying the H-space property as well.
+Its [twenty variants](growth.md#varying-asphericity-and-the-h-space-property-together)
+each realise all 8,589,934,592 assignments.
+The [dyadic 30-cube](dyadic30.json) and [dyadic 28-cube](dyadic28.json)
+vary asphericity, the H-space property, finite generation and torsion
+freeness of the fundamental group, and the same two homology properties.
+The latter also varies pseudoradiality and semilocal contractibility.
+A separate
+[28-cube](labelled28.json) varies asphericity and torsion-freeness of
+the fundamental group together.
+
+Across the twenty 34-cubes, adjoining asphericity to each choice
+of four coordinates gives [83,700 distinct five-property faces](growth.md#all-five-property-faces-for-asphericity).
+Every assignment on each of these faces has a witness.
+At size six, [two obstructions](growth.md#two-obstructions-at-size-six)
+exclude asphericity from all twenty extensions. Only a torsion
+homeomorphism group remains as a possible single addition.
+The [current search notes](frontier.md) give the 33 missing assignments
+on 40 triples, how to reproduce them, and construction ideas for resuming.
+The [finite Euler correction](growth.md#a-five-point-euler-correction)
+accounts for 21 of the latest completed triples.
 
 The [33-cube](orbit-euler33.json) extends the [finite-orbit construction](orbit-euler32.json)
 by adding finite generation of homology. The

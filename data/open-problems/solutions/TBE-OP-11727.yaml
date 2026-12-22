@@ -1,0 +1,11 @@
+problem_id: TBE-OP-11727
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IntervalStalkProducts.op11727
+points: 10
+notes: >-
+  Attach a closed interval to every point of a base interval by the stalk duplicate construction. The resulting compact Hausdorff space D is first countable, locally path connected and completely normal, and its uncountable disjoint family of open sets excludes separability and perfect normality. Take the product with the countable power of the real line. This product is normal and Lindelöf, fails complete normality by the product obstruction and is not σ-compact.

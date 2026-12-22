@@ -736,6 +736,24 @@ fn compactness_refutation_imports_the_instance_module() {
 }
 
 #[test]
+fn cardinal_computation_imports_its_own_module() {
+    let engine = load_engine();
+    let query = "|discrete-supercontinuum| > c";
+    let result = engine.run(query, SearchBudget::default(), false).unwrap();
+    let QueryResult::Yes { proof, .. } = result else {
+        panic!("Expected a proof of {query}");
+    };
+    let space = &engine.index.kb.spaces[engine.index.space_idx["discrete-supercontinuum"]];
+    let size = space.cardinals.iter().find(|f| f.left == "size").unwrap();
+    assert!(proof.lean.contains(&size.lean));
+    assert!(!size.lean_modules.is_empty());
+    for module in &size.lean_modules {
+        assert!(proof.lean.lines().any(|line| line == format!("import {module}")));
+    }
+    verify_lean(&proof.lean, query);
+}
+
+#[test]
 fn cardinal_witness_uses_guarded_pseudocharacter_bound() {
     let query = "exists(x, (weight(x) <= aleph_1 -> (density(x) < c & ~paracompact(x))))";
     let budget = SearchBudget {

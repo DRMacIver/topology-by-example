@@ -130,6 +130,12 @@ def test_equivalence_awards_merge_the_lower_problem():
     assert tool.check({}, base_cat, eq("P3", "P2", 60), base_cat) == ([], [])
     errors, _ = tool.check({}, base_cat, eq("P2", "P3", 60), base_cat)
     assert any("record it on P3" in e for e in errors)
+    # The numeric order differs from alphabetical order across the 10,000 boundary.
+    early, late = "TBE-OP-9999", "TBE-OP-10000"
+    tied = _cat((early, "B", "unknown"), (late, "B", "unknown"))
+    assert tool.check({}, tied, eq(late, early, 60), tied) == ([], [])
+    errors, _ = tool.check({}, tied, eq(early, late, 60), tied)
+    assert any(f"record it on {late}" in e for e in errors)
     # The pin is the merged problem's own base rating; the survivor must be open at the base.
     errors, _ = tool.check({}, base_cat, eq("P2", "P1", 180), base_cat)
     assert any("rates it 60" in e for e in errors)

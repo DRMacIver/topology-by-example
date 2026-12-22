@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11735
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.CompactSquareExhaustion.op11735"
+points: 10
+notes: >-
+  Take the square of the sine continuum network times the line, with a line factor
+  in each copy. Adjoin a point with a countable neighbourhood basis given by complements
+  of compact squares. These complements are connected by horizontal and vertical fibres.
+  The compact extension is first countable and locally connected. The open square
+  obstructs local path connectedness. Multiply its uniform cone by the Helly compactum
+  and the line to rule out second countability and sequential compactness.

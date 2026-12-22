@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11675
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.SineNetworkWedges.op11675"
+points: 20
+notes: >-
+  The sine continuum network is a connected and locally connected separable σ-compact
+  metric space with only constant paths. Its uniform cone is path connected and fails local path
+  connectedness. Wedge that cone with the continuum power of the interval, a compact
+  separable space which cannot be second countable since it is not sequentially compact.

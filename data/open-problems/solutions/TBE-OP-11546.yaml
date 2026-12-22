@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11546
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.RigidStoneCechDouble.op11546"
+points: 10
+notes: >-
+  Compactify the sum of countably many pairwise nonhomeomorphic rigid
+  dendrites by Stone–Čech. Every homeomorphism preserves the dense sum
+  of clopen connected summands and fixes it pointwise. The compactification
+  maps onto βℕ, precluding metrizability. Doubling it gives an abelian
+  group with infinitely many partial swaps and a fixed-point-free full
+  swap. Countable dense homogeneity would force this separable example
+  to be countable.

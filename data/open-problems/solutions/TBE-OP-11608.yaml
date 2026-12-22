@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11608
+resolution: proved
+points: 120
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.ErdosBaireWedge.op11608"
+notes: >-
+  Wedge Baire space to complete Erdős space at a point lacking a clopen neighbourhood
+  basis. The union of all homeomorphic translates of the punctured Baire arm is open,
+  and its closure contains the joint. The joint cannot belong to that union since
+  each point of the union has a clopen neighbourhood basis. Countable dense homogeneity
+  would make this invariant open set closed.

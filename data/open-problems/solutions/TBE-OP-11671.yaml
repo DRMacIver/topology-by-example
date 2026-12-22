@@ -1,0 +1,11 @@
+problem_id: TBE-OP-11671
+resolution: proved
+date: "2026-12-21"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ConvexVaughanExtension.op11671
+points: 20
+notes: >-
+  Embed Vaughan’s space by evaluation on its clopens into a convex subset of a real product. Linear inequalities make this larger space a union of compact parts indexed by countable ordinals. Each countable subset lies in one part and each point is determined by countably many coordinates, giving sequential compactness and first countability. The embedded copy is closed, so normality fails, and separability would force compactness.

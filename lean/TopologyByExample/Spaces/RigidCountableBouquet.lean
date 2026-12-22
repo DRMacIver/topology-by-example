@@ -8,6 +8,8 @@ module
 public import TopologyByExample.Spaces.CWWedgeLandmarks
 public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.RigidRetraction
+import TopologyByExample.Theorems.CWCompact1D
+import TopologyByExample.Theorems.SingularHomologyMayerVietoris
 import TopologyByExample.Theorems.SparseTwin031
 import TopologyByExample.Theorems.SpecializationContractions
 import TopologyByExample.Spaces.RigidLocal
@@ -49,6 +51,57 @@ abbrev Space := RigidRetraction.Space CountableBouquet
 
 /-- Every homeomorphism fixes all the chains and their attachment points. -/
 theorem rigid : RigidSpace Space := RigidRetraction.rigid
+
+/-- Collapsing the chains leaves the path components unchanged. -/
+theorem path_connected : PathPreconnectedSpace Space := by
+  have h := pathConnectedSpace_of_homotopyEquiv (RigidRetraction.homotopyEquiv CountableBouquet)
+  exact ⟨h.joined⟩
+
+/-- The bouquet has trivial homotopy groups in degrees above one. -/
+theorem aspherical : AsphericalSpace Space := by
+  have := CountableBouquet.asphericalSpace
+  exact CWComplexes.asphericalSpace_of_homotopyEquiv
+    (RigidRetraction.homotopyEquiv CountableBouquet)
+
+/-- Generators at every point of the extension would generate at every point of the bouquet. -/
+theorem not_fg : ¬FinitelyGeneratedFundamentalGroupSpace Space := by
+  intro h
+  apply CountableBouquet.not_finitelyGeneratedFundamentalGroupSpace
+  constructor
+  intro x
+  let e := (RigidRetraction.homotopyEquiv CountableBouquet).symm
+  have := h.out (e x)
+  let f := (CWComplexes.homotopyEquivFundamentalGroupMulEquiv e x).symm
+  exact Group.fg_of_surjective (f := f.toMonoidHom) f.surjective
+
+/-- All fundamental groups are free and hence torsion free. -/
+theorem torsionFree : TorsionFreeFundamentalGroupSpace Space :=
+  (CWComplexes.torsionFreeFundamentalGroupSpace_iff_of_homotopyEquiv
+    (RigidRetraction.homotopyEquiv CountableBouquet)).mpr
+      CountableBouquet.torsionFreeFundamentalGroupSpace
+
+/-- The fundamental group of the bouquet is nonabelian. -/
+theorem not_abelian : ¬AbelianFundamentalGroupSpace Space :=
+  fun h ↦ CountableBouquet.not_abelianFundamentalGroupSpace
+    ((CWComplexes.abelianFundamentalGroupSpace_iff_of_homotopyEquiv
+      (RigidRetraction.homotopyEquiv CountableBouquet)).mp h)
+
+/-- The first homology group is nontrivial. -/
+theorem not_trivialFirst : ¬TrivialFirstHomologySpace Space :=
+  fun h ↦ CountableBouquet.not_trivialFirstHomologySpace
+    ((CWComplexes.trivialFirstHomologySpace_iff_of_homotopyEquiv
+      (RigidRetraction.homotopyEquiv CountableBouquet)).mp h)
+
+/-- The integral homology is free abelian in every degree. -/
+theorem torsionFreeHomology : TorsionFreeHomologySpace Space :=
+  (CWComplexes.torsionFreeHomologySpace_iff_of_homotopyEquiv
+    (RigidRetraction.homotopyEquiv CountableBouquet)).mpr CountableBouquet.torsionFreeHomologySpace
+
+/-- The infinite rank in degree one excludes Euler characteristic zero. -/
+theorem not_eulerZero : ¬EulerCharacteristicZeroSpace Space :=
+  fun h ↦ CountableBouquet.not_eulerCharacteristicZeroSpace
+    ((CWComplexes.eulerCharacteristicZeroSpace_iff_of_homotopyEquiv
+      (RigidRetraction.homotopyEquiv CountableBouquet)).mp h)
 
 /-- The closed copy of the bouquet obstructs α₄. -/
 theorem not_alphaFour : ¬Alpha.Space .four Space :=

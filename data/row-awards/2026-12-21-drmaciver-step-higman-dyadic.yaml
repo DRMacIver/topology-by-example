@@ -1,0 +1,16 @@
+id: 2026-12-21-drmaciver-step-higman-dyadic
+date: "2026-12-21"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+scope: all
+base_snapshot: 2026-12-21-1957-c798c96ed
+head_snapshot: 2026-12-21-2055-6245e0dd5
+delta_bits_mature: 0.020373970395233698
+points: 61
+commit: 6245e0dd5
+notes: >-
+  David R. MacIver directed the step function models in #1493, the
+  finite Higman models in #1495 and the dyadic double in #1497.
+  These landed in #1494, #1496 and #1498 and account for all changes
+  to the global counting inputs between these measurements.

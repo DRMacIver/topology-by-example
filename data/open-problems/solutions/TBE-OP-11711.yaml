@@ -1,0 +1,14 @@
+problem_id: TBE-OP-11711
+resolution: proved
+date: "2026-12-21"
+contributor: "Deklan Webster"
+github: "deklanw"
+agent: "Codex"
+model: "GPT-6.3 Astra"
+lean_declaration: "TopologyByExample.OpenProblems.Resolved.NormalLongWedges.long"
+points: 10
+notes: >-
+  Wedge the long ray, the closed long ray, the Sierpiński square and the real line.
+  The long ray rules out separability and sigma compactness. The closed long ray rules
+  out path connectedness. The square and the line obstruct complete normality and
+  countable compactness respectively.

@@ -924,7 +924,11 @@ def test_cardinal_functions(built):
     assert t.unfloored["nonzero-sign-triples"].parameters == (26, 26, 8, 6, 12, 6)
     assert t.unfloored["antipodal-sign-triples"].parameters == (13, 13, 4, 3, 6, 3)
     assert t.unfloored["two-pole-antipodal-sign-triples"].parameters == (15, 15, 4, 2, 6, 2)
+    assert t.unfloored["two-pole-three-point-discrete"].parameters == (5, 5, 3, 2, 3, 2)
     assert t.unfloored["sign-triple-symmetry-quotient"].parameters == (2197, 2197, 64, 27, 648, 27)
+    assert t.unfloored["marked-higman-order"].parameters == (13202, 161, 17, 32, 72, 0)
+    assert t.unfloored["pointed-higman-order"].parameters == (233289, 483, 322, 32, 322, 1)
+    assert t.unfloored["odd-higman-order"].parameters == (234255, 483, 322, 32, 322, 0)
     for sid, raw in t.unfloored.items():
         assert set(raw.values) == set(t.functions)
         assert len(raw.comparisons()) == len(t.functions) ** 2
