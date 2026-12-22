@@ -4644,6 +4644,22 @@
     {
       "pattern": "1110000000000000110011110000000",
       "recipe": "product(countable-power-circle, plane)"
+    },
+    {
+      "pattern": "1000000000000011110000000000001",
+      "recipe": "wedge(uniform-cone(sum(arcless-pol-compactum, cantor-set)), pseudo-arc)"
+    },
+    {
+      "pattern": "1000000000000010010000000000001",
+      "recipe": "wedge(uniform-cone(sum(arcless-pol-compactum, metric-fan)), pseudo-arc)"
+    },
+    {
+      "pattern": "1000000000000011110000001000001",
+      "recipe": "rigid-attachment(wedge(uniform-cone(sum(arcless-pol-compactum, cantor-set)), pseudo-arc))"
+    },
+    {
+      "pattern": "1000000000000010010000001000001",
+      "recipe": "rigid-attachment(wedge(uniform-cone(sum(arcless-pol-compactum, metric-fan)), pseudo-arc))"
     }
   ]
 }
