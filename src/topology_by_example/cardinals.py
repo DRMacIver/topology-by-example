@@ -494,7 +494,8 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
                           embed_quals=_eq_quals()),
     RelationalCardinalLaw("embed-character", "embeds", "character", "source_le_target",
                           "character is monotone under embedding",
-                          "TopologyByExample.Cardinals.character_le_of_isEmbedding hf",
+                          "TopologyByExample.Cardinals.Standard.character_le_inducing hf.isInducing",
+                          lean_module="TopologyByExample.Cardinals.StandardSequentialFan",
                           embed_quals=_eq_quals()),
     *(
         RelationalCardinalLaw(
@@ -509,6 +510,7 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
     RelationalCardinalLaw("embed-pseudocharacter-t1", "embeds", "pseudocharacter", "source_le_target",
                           "pseudocharacter is monotone under embedding into T₁ space",
                           "TopologyByExample.Cardinals.pseudocharacter_le_of_isEmbedding hf",
+                          lean_module="TopologyByExample.Cardinals.MapMonotonicity",
                           embed_quals=_eq_quals(), guards=(("target", "t1", True),)),
     # Closed embeddings
     RelationalCardinalLaw("closed-embed-extent", "embeds", "extent", "source_le_target",
@@ -518,7 +520,8 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
                           embed_quals=_eq_quals(closed=True)),
     RelationalCardinalLaw("closed-embed-lindelofDegree", "embeds", "lindelofDegree", "source_le_target",
                           "lindelofDegree is monotone under closed embedding",
-                          "TopologyByExample.Cardinals.lindelofDegree_le_of_isClosedEmbedding hf",
+                          "TopologyByExample.Cardinals.Standard.lindelofDegree_le_closedEmbedding hf",
+                          lean_module="TopologyByExample.Cardinals.LeafBundle001",
                           embed_quals=_eq_quals(closed=True)),
     # Open embeddings
     RelationalCardinalLaw("open-embed-cellularity", "embeds", "cellularity", "source_le_target",
@@ -529,6 +532,7 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
     RelationalCardinalLaw("open-embed-piWeight", "embeds", "piWeight", "source_le_target",
                           "piWeight is monotone under open embedding",
                           "TopologyByExample.Cardinals.piWeight_le_of_isOpenEmbedding hf",
+                          lean_module="TopologyByExample.Cardinals.MapMonotonicity",
                           embed_quals=_eq_quals(open_=True)),
     RelationalCardinalLaw("open-embed-piCharacter", "embeds", "piCharacter", "source_le_target",
                           "piCharacter is monotone under open embedding",
@@ -538,11 +542,13 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
     # Dense embeddings
     RelationalCardinalLaw("dense-embed-density", "embeds", "density", "target_le_source",
                           "dense subspace has density ≥ ambient density",
-                          "TopologyByExample.Cardinals.density_le_of_denseRange hf",
+                          "TopologyByExample.Cardinals.density_le_of_denseRange hf.continuous hdense",
+                          lean_module="TopologyByExample.Cardinals.MapMonotonicity",
                           embed_quals=_eq_quals(dense=True)),
     RelationalCardinalLaw("dense-embed-cellularity", "embeds", "cellularity", "eq",
                           "dense subspace has same cellularity",
-                          "TopologyByExample.Cardinals.cellularity_eq_of_isDenseEmbedding hf",
+                          "TopologyByExample.Cardinals.cellularity_eq_of_isDenseEmbedding hf hdense",
+                          lean_module="TopologyByExample.Cardinals.MapMonotonicity",
                           embed_quals=_eq_quals(dense=True)),
     # Continuous surjections: f(Y) ≤ f(X)
     RelationalCardinalLaw("surj-size", "surjects", "size", "target_le_source",
@@ -578,9 +584,14 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
             f"surj-{func}", "surjects", func, "target_le_source",
             f"{func} does not increase under continuous surjection",
             f"TopologyByExample.Cardinals.{func}_le_of_continuous_surjective hf hsurj",
+            lean_module=f"TopologyByExample.Cardinals.{module}",
             map_quals=_mq_quals(),
         )
-        for func in ("lindelofDegree", "hereditaryDensity", "hereditaryLindelof")
+        for func, module in (
+            ("lindelofDegree", "Operators"),
+            ("hereditaryDensity", "MapMonotonicity"),
+            ("hereditaryLindelof", "MapMonotonicity"),
+        )
     ),
     RelationalCardinalLaw("surj-extent-t1", "surjects", "extent", "target_le_source",
                           "extent does not increase under continuous surjection from T₁ space",
