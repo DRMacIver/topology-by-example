@@ -350,10 +350,13 @@ def test_random_pages(seed, _scan_pool):
 def _inline(rng: random.Random) -> str:
     text = lambda: "".join(rng.choice(["x", " ", "\n", "1", "a > b", "&amp;", "&", "brace;", "&rbrace;", "&#123;",
                                        "{", "{{", "}", "%", "{%", "%}"]) for _ in range(rng.randint(0, 2)))
+    hidden = ' aria-hidden="true"'
     out = text()
     for _ in range(rng.randint(0, 2)):
         out += rng.choice([
             f'<span class="k">{text()}<span aria-hidden="true">{{</span></span>', f"<sub>{text()}</sub>",
+            f'<span class="k"{rng.choice(["", hidden])}>{text()}<span{rng.choice([hidden, " class=k", """ class="k" """])}>'
+            f'{text()}</span>{text()}</span>', f"<span{hidden}>{text()}<span{hidden}>{text()}</span></span>",
             f'<a class="c" href="p.html" title="t">{text()}<b>x</b></a>', f'<a href="a.html">{text()}</a>',
             # (and what the short cuts must leave alone)
             rng.choice(['<a href="#main">m</a>', '<a href="x?a&amp;b">x</a>', "<code>{{x</code>", "<br>", "</b>",
@@ -365,7 +368,12 @@ def _inline(rng: random.Random) -> str:
 def _block(rng: random.Random) -> str:
     """A block of a kind that ``_PageAndResources`` reads at once, or some text."""
     gap = lambda: rng.choice(["", " ", "\n"])
-    kind = rng.randrange(6)
+    kind = rng.randrange(7)
+    if kind == 5:
+        items = "".join(f"""<li{rng.choice(['', ' class="q"', ' data-filter="a b"', ' id="i"'])}>{_inline(rng)}</li>{gap()}"""
+                        for _ in range(rng.randint(0, 3)))
+        return (f"""<ul{rng.choice(['', ' class="uses"', ' id="u"'])}>{gap()}{items}"""
+                f"""{rng.choice(['', '', '', 'x', '<ul><li>x</li></ul>'])}</ul>""")
     if kind == 0:
         cells = "".join(f"<{t}>{_inline(rng)}</{t}>{gap()}" for t in rng.choices(["td", "th"], k=rng.randint(0, 3)))
         return f"""<tr{rng.choice(['', ' class="q"', ' data-filter="a b"'])}>{gap()}{cells}</tr>"""
@@ -386,7 +394,7 @@ def _block(rng: random.Random) -> str:
 
 
 def test_blocks_read_at_once():
-    """Table rows, derivations and lists, which the Python scan reads by one expression each."""
+    """Table rows, derivations and lists of every kind, which the Python scan reads by one expression each."""
     rng = random.Random(3)
     handled = left = 0
     for _ in range(3000):

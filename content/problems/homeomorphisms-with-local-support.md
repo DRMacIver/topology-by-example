@@ -6,7 +6,6 @@ literature_search: "We checked the study examples, the monograph bibliography an
 studies: [homeomorphism-groups]
 properties: [t0, compact-open-homeo-group, homogeneous, strongly-2-homogeneous, homeomorphism-fixed-point-property, strongly-locally-homogeneous, countable-dense-homogeneous, t1, compact, connected, metrizable]
 combinations:
-  - [~compact-open-homeo-group, strongly-locally-homogeneous, compact]
   - [~compact-open-homeo-group, homeomorphism-fixed-point-property, strongly-locally-homogeneous, countable-dense-homogeneous, t1, connected]
   - [compact-open-homeo-group, homogeneous, homeomorphism-fixed-point-property, ~strongly-locally-homogeneous, ~t1]
   - [homeomorphism-fixed-point-property, strongly-locally-homogeneous, ~compact, connected, metrizable]
@@ -16,16 +15,6 @@ notes: [notes/homeomorphism-groups-study/obstructions.md]
 ## Statement
 
 Each question asks for a single space satisfying all the conditions given.
-
-### Supported local motions on compact spaces with discontinuous group operations
-
-Is there a $T_0$ space that has a homeomorphism group that fails to be topological in the
-compact-open topology, is strongly locally homogeneous, and is compact?
-
-A promising topology on the Cantor set takes the ordinary closed nowhere dense sets and the
-entire space as closed sets. It retains ordinary supported motions. The delicate issue is to
-control the new compact sets in compact-open tests and to establish local homogeneity for
-the coarser neighbourhoods.
 
 ### Local motions and fixed points with discontinuous compact-open group operations
 
