@@ -14,6 +14,7 @@ kept here. A manuscript may be older than its report, or contain newer sections 
 | L, N, K | [perfect normality](perfect-normality.md) | [first](perfect-normality-check.md), [second](perfect-normality-check-2.md) |
 | Mp, Al | [Menger and α-spaces](menger-alpha.md) | [first](menger-alpha-check.md) |
 | T, A, B, J, V, I | [compactness and convergence](compact-convergence.md) | [first](compact-convergence-check.md), [second](compact-convergence-check-2.md) |
+| B | [property B](property-B.md) | none |
 | I | [property I](property-I.md), attempts and partial results | none |
 | Tr and the principles | [axioms](axioms.md) | [first](axioms-check.md), [second](axioms-check-2.md) |
 
