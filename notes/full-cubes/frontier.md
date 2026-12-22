@@ -45,15 +45,19 @@ coordinate, identifying the same face across parents.
 | ---: | ---: | ---: | ---: | ---: |
 | 1 | 1 | 1 | 0 | 0 |
 | 2 | 40 | 40 | 0 | 0 |
-| 3 | 768 | 753 | 15 | 0 |
+| 3 | 768 | 765 | 3 | 0 |
 | 4 | 9,444 | 7,220 | 1,170 | 1,054 |
 
 The [private leaves and chains](growth.md#private-leaves-and-rigid-extensions)
 and [five-point correction](growth.md#a-five-point-euler-correction) together
 reduced the number of missing triple assignments from 98 to 42. The
-[chain extension](growth.md#the-chain-extension) filled 18 more, and products with a
+[chain extension](growth.md#the-chain-extension) filled 18 more, products with a
 [rigid Higman order](growth.md#products-with-a-rigid-higman-order) supplied all
-nine that required the failure of an H-space structure, leaving 15.
+nine that required the failure of an H-space structure, and the two
+[finite-subset-order spaces](finite-subset-orders.md) supplied all twelve with
+finitely many orbits, leaving 3. The quadruple counts above were taken before
+combining the chain-extension and finite-subset-order spaces and await a fresh
+combined replay.
 
 A separate test starts with 704 cubes of dimension 33 and joins pairs
 of compatible additions. It excludes 120 of 140 joins. The other 20
@@ -64,22 +68,19 @@ settles the consistency direction of TBE-OP-11337. A ZFC construction
 is still needed here. Neither the consistency result nor the lack of
 a ZFC witness excludes these joins from the global search.
 
-## The 15 missing assignments
+## The 3 missing assignments
 
 Every entry requires `+torsion-homeomorphism-group`. Choose the first
 sign in a row and **one** partner in the same row. The signs refer to
 the identifiers in [the property list](../../content/properties).
-For example, the first entry asks for finitely many homeomorphism
-orbits on a space of size greater than $2^{\mathfrak c}$, with every
-homeomorphism of finite order.
+The twelve entries with `+finitely-many-orbits` are now
+[filled by two spaces](finite-subset-orders.md) and have been removed from the table.
 
 | First sign | Partners, one per assignment | Count |
 | --- | --- | ---: |
-| `+finitely-many-orbits` | `-cardinality-at-most-2-to-c`, `-compact-open-homeo-group`, `-countable-pi-character`, `-cozero-complemented`, `-density-at-most-c`, `-finitely-generated-fundamental-group`, `-k2-space`, `-locally-connected`, `-meta-lindelof`, `-radial`, `-weakly-lindelof`, `-countable-extent` | 12 |
 | `-weakly-lindelof` | `+euler-characteristic-zero`, `+finitely-generated-homology`, `+pseudocompact` | 3 |
 
-Fourteen incomplete triples occur in all twenty extensions. The other
-occurs in ten (the one involving countable extent).
+All three incomplete triples occur in all twenty extensions.
 All entries are gaps in the construction search. None has been used as
 a forbidden assignment.
 
@@ -160,20 +161,14 @@ the counts above.
    Collapsing each chain to its least point and then everything to $r$
    suggests contractibility. The least neighbourhoods of the least points
    suggest failure of the weak Lindelöf property.
-3. **For large spaces with finitely many orbits**, try to generalise the
+2. **For large spaces with finitely many orbits**, try to generalise the
    [incidence construction](../../content/families/incidence-spaces/index.md).
    The countable construction uses finite multiplicities to
    distinguish differences up to inversion. There are too few such
-   multiplicities for an uncountable group. One possible replacement
-   uses the product of two copies of the group of finite
-   subsets of a well-ordered set under symmetric difference. Use
-   distinct relations for changing one coordinate in either copy,
-   for simultaneous changes at the same index, and for simultaneous
-   changes at increasing indices. The aim is to recover the index
-   order from incidence and leave only translations. This needs
-   a proof that the relations are recoverable from the topology
-   using finitely many orbits. Also check the individual covering
-   and cardinal properties before using such an example.
+   multiplicities for an uncountable group. An
+   [order on finite subsets of a well-ordered set](finite-subset-orders.md)
+   replaces them and fills the twelve triples. The larger faces containing
+   these triples are the next ones to test.
 
 After each change, replay the smallest affected faces first. If a
 missing sign is impossible, prove the implication and feed it back
