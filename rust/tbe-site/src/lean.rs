@@ -7,7 +7,6 @@ use std::path::Path;
 use std::sync::Arc;
 
 use minijinja::value::{Enumerator, Object, ObjectRepr, Value};
-use minijinja::Environment;
 use rustc_hash::{FxHashMap, FxHashSet};
 use serde::Deserialize;
 use tbe_kernels::htmlscan::Region;
@@ -16,7 +15,7 @@ use tbe_kernels::leanparse::{ParsedItem, ParsedModule};
 
 use crate::direct::write_base_footer;
 use crate::engine::{
-    can_dedup_dir, ensure_parent_dirs_fds, escape, escape_into, has_math, page_dir, recycle,
+    can_dedup_dir, ensure_parent_dirs_fds, escape_into, has_math, page_dir, recycle,
     with_active_dedup, with_active_dedup_dir, with_dir_dedup, write_and_scan_in_dir_fd, MathJax,
     NavCache, VouchedNav, Written,
 };
@@ -704,13 +703,7 @@ impl Ctx {
                         out.push_str(&doc_html);
                         out.push_str("</div>\n");
                         if !m.imports.is_empty() {
-                            out.push_str("<details class=\"lean-imports\"><summary>Imports</summary>\n<ul>");
-                            for imp in &m.imports {
-                                out.push_str("<li>");
-                                out.push_str(&self.module_import(imp, root));
-                                out.push_str("</li>");
-                            }
-                            out.push_str("</ul>\n</details>\n");
+                            self.write_imports(&mut out, &mut body_regions, &m.imports, root);
                         }
                     }
                     ParsedItem::Doc { text, .. } => {
@@ -765,13 +758,7 @@ impl Ctx {
                     out.push_str(&doc_html);
                     out.push_str("</div>\n");
                     if !m.imports.is_empty() {
-                        out.push_str("<details class=\"lean-imports\"><summary>Imports</summary>\n<ul>");
-                        for imp in &m.imports {
-                            out.push_str("<li>");
-                            out.push_str(&self.module_import(imp, root));
-                            out.push_str("</li>");
-                        }
-                        out.push_str("</ul>\n</details>\n");
+                        self.write_imports(&mut out, &mut body_regions, &m.imports, root);
                     }
                 } else if item.kind == "doc" {
                     out.push_str("<div class=\"prose lean-doc lean-section\">");
@@ -1105,21 +1092,69 @@ impl Ctx {
         }
     }
 
-    fn module_import(&self, name: &str, root: &str) -> String {
-        let href = match self.module_pages.get(name) {
-            Some(p) => Some(format!("{root}{p}")),
-            None => match &self.mathlib_commit {
-                Some(c) if !c.is_empty() && name.starts_with("Mathlib") => Some(format!(
-                    "{}/blob/{c}/{}.lean",
-                    self.mathlib_repo,
-                    name.replace('.', "/")
-                )),
-                _ => None,
-            },
+    fn write_imports(&self, out: &mut String, regions: &mut Vec<Region>, imports: &[String], root: &str) {
+        let start = out.len();
+        out.push_str("<details class=\"lean-imports\"><summary>Imports</summary>\n<ul>");
+        let mut links: Vec<(String, u32)> = Vec::new();
+        let mut clean = true;
+        let is_clean_attr = |s: &str| {
+            !s.bytes().any(|b| matches!(b, b'&' | b'<' | b'>' | b'"' | b'\'' | b'\r' | b'\n' | b'{' | b'%'))
         };
-        match href {
-            Some(h) => format!("<a href=\"{}\">{}</a>", escape(&h), escape(name)),
-            None => escape(name),
+        let is_clean_text = |s: &str| {
+            !s.bytes().any(|b| matches!(b, b'&' | b'<' | b'>' | b'"' | b'\'' | b'\r' | b'{' | b'%'))
+        };
+        for imp in imports {
+            out.push_str("<li>");
+            let href = match self.module_pages.get(imp.as_str()) {
+                Some(p) => Some(format!("{root}{p}")),
+                None => match &self.mathlib_commit {
+                    Some(c) if !c.is_empty() && imp.starts_with("Mathlib") => Some(format!(
+                        "{}/blob/{c}/{}.lean",
+                        self.mathlib_repo,
+                        imp.replace('.', "/")
+                    )),
+                    _ => None,
+                },
+            };
+            match href {
+                Some(h) => {
+                    let a_off = (out.len() - start) as u32;
+                    out.push_str("<a href=\"");
+                    escape_into(out, &h);
+                    out.push_str("\">");
+                    escape_into(out, imp);
+                    out.push_str("</a>");
+                    if clean {
+                        if is_clean_attr(&h) && is_clean_text(imp) {
+                            if crate::engine::dedup_want_href(&h) {
+                                links.push((h, a_off));
+                            }
+                        } else {
+                            clean = false;
+                        }
+                    }
+                }
+                None => {
+                    escape_into(out, imp);
+                    if clean && !is_clean_text(imp) {
+                        clean = false;
+                    }
+                }
+            }
+            out.push_str("</li>");
+        }
+        out.push_str("</ul>\n</details>");
+        let end = out.len();
+        out.push('\n');
+        if clean {
+            regions.push(Region {
+                start,
+                end,
+                links,
+                ids: Vec::new(),
+                landmarks: Vec::new(),
+                whole: true,
+            });
         }
     }
 }
@@ -1392,7 +1427,7 @@ pub fn render_with_opts(
         lint: TexLint::default(),
         host,
     });
-    let env: Environment<'static> = crate::engine::environment(templates.to_path_buf());
+    let env = crate::engine::environment_arc(templates.to_path_buf());
     let site_value = Value::from_object(SiteObj(ctx.clone()));
     let dir_fds = ensure_parent_dirs_fds(out, site.modules.iter().map(|m| m.page.as_str()))?;
     // Pre-render the shared Lean nav for every `lean/...` depth seen so threads do zero NavCache locking.

@@ -659,7 +659,7 @@ impl SpaceSite {
             return Ok((Vec::new(), Vec::new()));
         }
 
-        let env = crate::engine::environment(templates.to_path_buf());
+        let env = crate::engine::environment_arc(templates.to_path_buf());
         let site_val = crate::pages::value(&self.site_json, &Default::default());
         let nav_items: Vec<(&str, &str, bool, Vec<&str>)> = self
             .site_json

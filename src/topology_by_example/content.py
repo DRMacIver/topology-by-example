@@ -5163,15 +5163,17 @@ class References:
     mathlib_crosswalk: Any = None  # mathlib_crosswalk.MathlibCrosswalk
 
 
-def load_references() -> References:
+def load_references(*, book_sources: Mapping[str, Any] | None = None,
+                    index: list[dict] | None = None) -> References:
     """The real source layers and crosswalks."""
     from .crosswalk import load_crosswalk
     from .mathlib_crosswalk import load_mathlib_crosswalk
     from .pibase import load_pibase
     from .sources import load_source
 
-    books = {b: load_source(SOURCES_DIR / b) for b in BOOKS}
-    index = safe_load_yaml((SOURCES_DIR / "index.yaml").read_text(encoding="utf-8")) or []
+    books = dict(book_sources) if book_sources is not None else {b: load_source(SOURCES_DIR / b) for b in BOOKS}
+    if index is None:
+        index = safe_load_yaml((SOURCES_DIR / "index.yaml").read_text(encoding="utf-8")) or []
     return References(
         book_properties={b: {p.id for p in s.properties} for b, s in books.items()},
         book_spaces={b: {sp.number for sp in s.spaces} for b, s in books.items()},
@@ -6878,14 +6880,15 @@ def _pibase_value(refs: References, s: str, p: Property, deductions: dict) -> An
     return {"value": "true" if v == positive else "false", "asserted": q in pb.asserted(s)}
 
 
-def book_claims() -> dict[str, dict[tuple[int, str], Any]]:
+def book_claims(*, book_sources: Mapping[str, Any] | None = None) -> dict[str, dict[tuple[int, str], Any]]:
     """Book layer -> (example number, property id) -> merged claim."""
     from .merged import merged_view
     from .sources import load_source
 
     out = {}
     for b in BOOKS:
-        out[b] = {(m.space, m.property): m for m in merged_view(load_source(SOURCES_DIR / b))}
+        src = book_sources[b] if (book_sources is not None and b in book_sources) else load_source(SOURCES_DIR / b)
+        out[b] = {(m.space, m.property): m for m in merged_view(src)}
     return out
 
 

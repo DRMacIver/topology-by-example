@@ -13,6 +13,7 @@
 //! that is read here where the page is rendered ([`Table::write`], in the renderer's threads).
 
 use std::fmt::Write;
+use std::sync::atomic::Ordering;
 use std::sync::RwLock;
 
 use rustc_hash::{FxHashMap, FxHashSet};
@@ -2027,14 +2028,34 @@ impl<'a> Noter<'a> {
                 let flat_pred_it = supplied.flat_pred_it.as_slice();
                 let n_cells_words = cells.len().div_ceil(64);
                 let n_spaces_words = self.table.spaces.len().div_ceil(64);
-                let derived_bits = d
-                    .derived_cells
-                    .entry((table_ptr, root))
-                    .or_insert_with(|| vec![0u64; n_cells_words]);
-                let space_bits = d
-                    .space_links
-                    .entry((table_ptr, root))
-                    .or_insert_with(|| vec![0u64; n_spaces_words]);
+                let shared_derived_arc = d
+                    .shared_derived
+                    .as_ref()
+                    .filter(|(p, rt, bits)| *p == table_ptr && *rt == root && bits.len() >= n_cells_words)
+                    .map(|(_, _, bits)| bits.clone());
+                let shared_space_arc = d
+                    .shared_space
+                    .as_ref()
+                    .filter(|(p, rt, bits)| *p == table_ptr && *rt == root && bits.len() >= n_spaces_words)
+                    .map(|(_, _, bits)| bits.clone());
+                let mut local_derived_bits = if shared_derived_arc.is_none() {
+                    Some(
+                        d.derived_cells
+                            .entry((table_ptr, root))
+                            .or_insert_with(|| vec![0u64; n_cells_words]),
+                    )
+                } else {
+                    None
+                };
+                let mut local_space_bits = if shared_space_arc.is_none() {
+                    Some(
+                        d.space_links
+                            .entry((table_ptr, root))
+                            .or_insert_with(|| vec![0u64; n_spaces_words]),
+                    )
+                } else {
+                    None
+                };
                 let hrefs = &mut d.hrefs;
                 let page_hrefs = &mut d.page_hrefs;
 
@@ -2092,10 +2113,26 @@ impl<'a> Noter<'a> {
                                 if !links.is_empty() {
                                     let sw = s_idx >> 6;
                                     let sm = 1u64 << (s_idx & 63);
-                                    if space_bits[sw] & sm == 0 {
-                                        if entry.all_dedup {
-                                            space_bits[sw] |= sm;
+                                    let emit_space = if let Some(ref sb) = shared_space_arc {
+                                        if sb[sw].load(Ordering::Relaxed) & sm != 0 {
+                                            false
+                                        } else if entry.all_dedup {
+                                            sb[sw].fetch_or(sm, Ordering::Relaxed) & sm == 0
+                                        } else {
+                                            true
                                         }
+                                    } else {
+                                        let space_bits = local_space_bits.as_deref_mut().unwrap();
+                                        if space_bits[sw] & sm != 0 {
+                                            false
+                                        } else {
+                                            if entry.all_dedup {
+                                                space_bits[sw] |= sm;
+                                            }
+                                            true
+                                        }
+                                    };
+                                    if emit_space {
                                         for (h, o) in links.iter() {
                                             if want(hrefs, page_hrefs, h) {
                                                 reg_links.push((String::from(&**h), off + *o));
@@ -2129,17 +2166,29 @@ impl<'a> Noter<'a> {
                         let cw = (index as usize) >> 6;
                         let cm = 1u64 << (index & 63);
                         let is_dedupable = !pref.is_empty() && !pref.starts_with('#') && !pref.starts_with('?');
-                        let skip = if is_dedupable {
-                            if derived_bits[cw] & cm != 0 {
-                                true
+                        if is_dedupable {
+                            let emit_cell = if let Some(ref db) = shared_derived_arc {
+                                db[cw].load(Ordering::Relaxed) & cm == 0
+                                    && (db[cw].fetch_or(cm, Ordering::Relaxed) & cm) == 0
                             } else {
-                                derived_bits[cw] |= cm;
-                                false
+                                let derived_bits = local_derived_bits.as_deref_mut().unwrap();
+                                if derived_bits[cw] & cm != 0 {
+                                    false
+                                } else {
+                                    derived_bits[cw] |= cm;
+                                    true
+                                }
+                            };
+                            if emit_cell {
+                                // `derived_bits` / `shared_derived` already deduplicates every
+                                // `(space, property)` cell link to at most one emission, so emit
+                                // directly without inserting ~800k one-off strings into `d.hrefs`.
+                                let mut href = String::with_capacity(pref.len() + pid.len());
+                                href.push_str(pref);
+                                href.push_str(pid);
+                                reg_links.push((href, a_off));
                             }
                         } else {
-                            false
-                        };
-                        if !skip {
                             let mut href = String::with_capacity(pref.len() + pid.len());
                             href.push_str(pref);
                             href.push_str(pid);

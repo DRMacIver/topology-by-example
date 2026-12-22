@@ -1094,21 +1094,64 @@ def write_live_page(site: Site, path: str, template: str, context: dict[str, Any
     return None if scan is None else PageScan.of(native_page(scan))
 
 
-def live_renderer(site: Site) -> Any:
-    """The native renderer, with the environment of the templates that read the builder."""
-    renderer = view_renderer(site)
-    if site.__dict__.get("_live") is not renderer:
+_SHARED_LIVE_FILTERS: tuple[Any, list[str]] | None = None
+
+
+def _shared_live_filters() -> tuple[Any, list[str]]:
+    """Stateless Jinja filter dispatcher shared by native live renderers without constructing a
+    full per-Site Jinja Environment when ``site.env`` has not been accessed."""
+    global _SHARED_LIVE_FILTERS
+    if _SHARED_LIVE_FILTERS is None:
+        from jinja2 import Environment
         from jinja2.runtime import new_context
 
-        env = site.env
+        from .build import SIDE_LABELS, _NUMBER_WORDS, json_script
+        from .render import notation_html, notation_text
+
+        env = Environment()
+        env.filters["json_script"] = json_script
+        env.filters["words"] = lambda k: _NUMBER_WORDS.get(k, str(k))
+        env.filters["notation"] = notation_html
+        env.filters["side_label"] = lambda side: SIDE_LABELS.get(side, side)
+        env.filters["notation_text"] = notation_text
         jinja_context = new_context(env, None, {}, {})
         call_filter = env.call_filter
 
         def apply(name: str, value: Any, args: tuple, kwargs: dict | None) -> Any:
             return call_filter(name, value, args, kwargs, context=jinja_context)
 
-        renderer.start_live(apply, sorted(env.filters), {k: v for k, v in env.globals.items()
-                                                         if k not in _JINJA_GLOBALS})
+        _SHARED_LIVE_FILTERS = (apply, sorted(env.filters))
+    return _SHARED_LIVE_FILTERS
+
+
+def live_renderer(site: Site) -> Any:
+    """The native renderer, with the environment of the templates that read the builder."""
+    renderer = view_renderer(site)
+    if site.__dict__.get("_live") is not renderer:
+        if "env" in site.__dict__:
+            from jinja2.runtime import new_context
+
+            env = site.env
+            jinja_context = new_context(env, None, {}, {})
+            call_filter = env.call_filter
+
+            def apply(name: str, value: Any, args: tuple, kwargs: dict | None) -> Any:
+                return call_filter(name, value, args, kwargs, context=jinja_context)
+
+            filter_names = sorted(env.filters)
+            globals_map = {k: v for k, v in env.globals.items() if k not in _JINJA_GLOBALS}
+        else:
+            from .build import EXPECTED_MARK, LIST_SECTIONS_MIN, OPEN_MARK
+
+            apply, filter_names = _shared_live_filters()
+            globals_map = {
+                "site": site,
+                "Markup": Markup,
+                "OPEN_MARK": OPEN_MARK,
+                "EXPECTED_MARK": EXPECTED_MARK,
+                "LIST_SECTIONS_MIN": LIST_SECTIONS_MIN,
+            }
+        renderer.start_live(apply, filter_names, globals_map)
         site.__dict__["_live"] = renderer
     return renderer
 

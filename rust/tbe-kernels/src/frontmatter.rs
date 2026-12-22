@@ -69,6 +69,94 @@ pub struct TreeRead {
     pub has_symlinks: bool,
 }
 
+fn collect_and_read_with_dirs(
+    dir: &Path,
+    dir_key: String,
+    prefix: &str,
+    files_out: &mut Vec<(String, Node, String)>,
+    dirs_out: &mut Vec<(String, Vec<String>, Vec<String>)>,
+    has_symlinks: &mut bool,
+    buf: &mut Vec<u8>,
+) {
+    let Ok(entries) = fs::read_dir(dir) else { return };
+    let mut all_names = Vec::new();
+    let mut dir_names = Vec::new();
+    let mut all_utf8 = true;
+    for entry in entries.flatten() {
+        let name = entry.file_name();
+        let Some(name) = name.to_str() else {
+            all_utf8 = false;
+            continue;
+        };
+        let Ok(ty) = entry.file_type() else {
+            all_utf8 = false;
+            continue;
+        };
+        let is_sym = ty.is_symlink();
+        if is_sym {
+            *has_symlinks = true;
+        }
+        all_names.push(name.to_string());
+        let mut path = String::with_capacity(prefix.len() + name.len());
+        path.push_str(prefix);
+        path.push_str(name);
+        if ty.is_dir() {
+            dir_names.push(name.to_string());
+            let mut sub_pfx = String::with_capacity(path.len() + 1);
+            sub_pfx.push_str(&path);
+            sub_pfx.push('/');
+            collect_and_read_with_dirs(
+                &entry.path(),
+                path,
+                &sub_pfx,
+                files_out,
+                dirs_out,
+                has_symlinks,
+                buf,
+            );
+        } else if is_sym && entry.path().is_dir() {
+            dir_names.push(name.to_string());
+        } else if name.ends_with(".md") {
+            if let Some(item) = read_with_buf(path, buf) {
+                files_out.push(item);
+            }
+        }
+    }
+    if all_utf8 {
+        all_names.sort();
+        dir_names.sort();
+        dirs_out.push((dir_key, all_names, dir_names));
+    }
+}
+
+fn collect_and_read_files_only(
+    dir: &Path,
+    prefix: &str,
+    files_out: &mut Vec<(String, Node, String)>,
+    buf: &mut Vec<u8>,
+) {
+    let Ok(entries) = fs::read_dir(dir) else { return };
+    for entry in entries.flatten() {
+        let name = entry.file_name();
+        let Some(name) = name.to_str() else { continue };
+        let Ok(ty) = entry.file_type() else { continue };
+        if ty.is_dir() {
+            let mut sub_prefix = String::with_capacity(prefix.len() + name.len() + 1);
+            sub_prefix.push_str(prefix);
+            sub_prefix.push_str(name);
+            sub_prefix.push('/');
+            collect_and_read_files_only(&entry.path(), &sub_prefix, files_out, buf);
+        } else if name.ends_with(".md") && !(ty.is_symlink() && entry.path().is_dir()) {
+            let mut path = String::with_capacity(prefix.len() + name.len());
+            path.push_str(prefix);
+            path.push_str(name);
+            if let Some(item) = read_with_buf(path, buf) {
+                files_out.push(item);
+            }
+        }
+    }
+}
+
 fn collect_with_dirs(
     dir: &Path,
     dir_key: String,
@@ -234,32 +322,49 @@ pub fn read_tree_with_dirs(root: &str) -> TreeRead {
         }
         if sub_dirs.len() >= 64 {
             let next_d = AtomicUsize::new(0);
+            let next_p = AtomicUsize::new(0);
             let sub_ref = &sub_dirs;
-            let extra: Vec<(Vec<String>, Vec<(String, Vec<String>, Vec<String>)>, bool)> =
+            let paths_ref = &paths;
+            let extra: Vec<(Vec<(String, Node, String)>, Vec<(String, Vec<String>, Vec<String>)>, bool)> =
                 std::thread::scope(|scope| {
                     let handles: Vec<_> = (0..threads)
                         .map(|_| {
                             scope.spawn(|| {
-                                let mut local_paths = Vec::new();
+                                let mut local_files = Vec::new();
                                 let mut local_dirs = Vec::new();
                                 let mut local_sym = false;
+                                let mut buf = Vec::with_capacity(4096);
                                 loop {
-                                    let from = next_d.fetch_add(32, Ordering::Relaxed);
+                                    let from = next_d.fetch_add(16, Ordering::Relaxed);
                                     if from >= sub_ref.len() {
-                                        return (local_paths, local_dirs, local_sym);
+                                        break;
                                     }
-                                    let to = (from + 32).min(sub_ref.len());
+                                    let to = (from + 16).min(sub_ref.len());
                                     for (d, dkey, pfx) in &sub_ref[from..to] {
-                                        collect_with_dirs(
+                                        collect_and_read_with_dirs(
                                             d,
                                             dkey.clone(),
                                             pfx,
-                                            &mut local_paths,
+                                            &mut local_files,
                                             &mut local_dirs,
                                             &mut local_sym,
+                                            &mut buf,
                                         );
                                     }
                                 }
+                                loop {
+                                    let from = next_p.fetch_add(BLOCK, Ordering::Relaxed);
+                                    if from >= paths_ref.len() {
+                                        break;
+                                    }
+                                    let to = (from + BLOCK).min(paths_ref.len());
+                                    for p in &paths_ref[from..to] {
+                                        if let Some(item) = read_with_buf(p.clone(), &mut buf) {
+                                            local_files.push(item);
+                                        }
+                                    }
+                                }
+                                (local_files, local_dirs, local_sym)
                             })
                         })
                         .collect();
@@ -268,11 +373,18 @@ pub fn read_tree_with_dirs(root: &str) -> TreeRead {
                         .map(|h| h.join().expect("dir walk does not panic"))
                         .collect()
                 });
-            for (v_paths, v_dirs, v_sym) in extra {
-                paths.extend(v_paths);
+            let total_files: usize = extra.iter().map(|(f, _, _)| f.len()).sum();
+            let mut files = Vec::with_capacity(total_files);
+            for (v_files, v_dirs, v_sym) in extra {
+                files.extend(v_files);
                 dirs_out.extend(v_dirs);
                 has_symlinks |= v_sym;
             }
+            return TreeRead {
+                files,
+                dirs: dirs_out,
+                has_symlinks,
+            };
         } else {
             for (d, dkey, pfx) in sub_dirs {
                 collect_with_dirs(&d, dkey, &pfx, &mut paths, &mut dirs_out, &mut has_symlinks);
@@ -392,30 +504,49 @@ pub fn read_tree(root: &str) -> Vec<(String, Node, String)> {
         }
         if sub_dirs.len() >= 64 {
             let next_d = AtomicUsize::new(0);
+            let next_p = AtomicUsize::new(0);
             let sub_ref = &sub_dirs;
-            let extra: Vec<Vec<String>> = std::thread::scope(|scope| {
+            let paths_ref = &paths;
+            let extra: Vec<Vec<(String, Node, String)>> = std::thread::scope(|scope| {
                 let handles: Vec<_> = (0..threads)
                     .map(|_| {
                         scope.spawn(|| {
-                            let mut local_paths = Vec::new();
+                            let mut local_files = Vec::new();
+                            let mut buf = Vec::with_capacity(4096);
                             loop {
-                                let from = next_d.fetch_add(32, Ordering::Relaxed);
+                                let from = next_d.fetch_add(16, Ordering::Relaxed);
                                 if from >= sub_ref.len() {
-                                    return local_paths;
+                                    break;
                                 }
-                                let to = (from + 32).min(sub_ref.len());
+                                let to = (from + 16).min(sub_ref.len());
                                 for (d, pfx) in &sub_ref[from..to] {
-                                    collect_files_only(d, pfx, &mut local_paths);
+                                    collect_and_read_files_only(d, pfx, &mut local_files, &mut buf);
                                 }
                             }
+                            loop {
+                                let from = next_p.fetch_add(BLOCK, Ordering::Relaxed);
+                                if from >= paths_ref.len() {
+                                    break;
+                                }
+                                let to = (from + BLOCK).min(paths_ref.len());
+                                for p in &paths_ref[from..to] {
+                                    if let Some(item) = read_with_buf(p.clone(), &mut buf) {
+                                        local_files.push(item);
+                                    }
+                                }
+                            }
+                            local_files
                         })
                     })
                     .collect();
                 handles.into_iter().map(|h| h.join().expect("dir walk does not panic")).collect()
             });
+            let total_files: usize = extra.iter().map(Vec::len).sum();
+            let mut out = Vec::with_capacity(total_files);
             for v in extra {
-                paths.extend(v);
+                out.extend(v);
             }
+            return out;
         } else {
             for (d, pfx) in sub_dirs {
                 collect_files_only(&d, &pfx, &mut paths);

@@ -414,85 +414,122 @@ pub fn environment(
     names: Vec<String>,
     globals: &Bound<'_, PyDict>,
 ) -> PyResult<Environment<'static>> {
-    let mut env = tbe_site::engine::environment(dir);
-    for (k, v) in globals.iter() {
-        env.add_global(k.extract::<String>()?, value(&v));
+    use std::sync::{Mutex, OnceLock};
+
+    struct CachedLive {
+        base_ptr: usize,
+        filters_ptr: usize,
+        names: Vec<String>,
+        env: Environment<'static>,
     }
-    let filters = Arc::new(filters);
-    for name in names {
-        if NATIVE_FILTERS.contains(&name.as_str()) {
-            continue;
+    static LIVE_CACHE: OnceLock<Mutex<Vec<CachedLive>>> = OnceLock::new();
+
+    let base_arc = tbe_site::engine::environment_arc(dir);
+    let base_ptr = Arc::as_ptr(&base_arc) as usize;
+    let filters_ptr = filters.as_ptr() as usize;
+    let cache = LIVE_CACHE.get_or_init(|| Mutex::new(Vec::new()));
+    let mut env = {
+        let guard = cache.lock().unwrap();
+        guard
+            .iter()
+            .find(|c| c.base_ptr == base_ptr && c.filters_ptr == filters_ptr && c.names == names)
+            .map(|c| c.env.clone())
+    };
+    if env.is_none() {
+        let mut built = (*base_arc).clone();
+        let filters = Arc::new(filters);
+        for name in &names {
+            if NATIVE_FILTERS.contains(&name.as_str()) {
+                continue;
+            }
+            let (f, n) = (filters.clone(), name.clone());
+            built.add_filter(name.clone(), move |v: Value, args: Rest<Value>| -> Result<Value, Error> {
+                Python::attach(|py| {
+                    let (args, kwargs) = arguments(py, &args).map_err(fail)?;
+                    let v = object(py, &v).map_err(fail)?;
+                    let r = f.bind(py).call1((n.as_str(), v, args, kwargs)).map_err(fail)?;
+                    Ok(value(&r))
+                })
+            });
         }
-        let (f, n) = (filters.clone(), name.clone());
-        env.add_filter(name, move |v: Value, args: Rest<Value>| -> Result<Value, Error> {
+        // a method of a string is Python's (of a list or a dictionary the template made, the
+        // engine's port of Python's)
+        built.set_unknown_method_callback(|state, receiver, method, args| {
+            if receiver.kind() != ValueKind::String {
+                return tbe_site::minijinja_contrib::pycompat::unknown_method_callback(
+                    state, receiver, method, args,
+                );
+            }
             Python::attach(|py| {
-                let (args, kwargs) = arguments(py, &args).map_err(fail)?;
-                let v = object(py, &v).map_err(fail)?;
-                let r = f.bind(py).call1((n.as_str(), v, args, kwargs)).map_err(fail)?;
-                Ok(value(&r))
+                let o = object(py, receiver).map_err(fail)?;
+                let Some(f) = o.getattr_opt(method).map_err(fail)? else {
+                    return Err(Error::from(ErrorKind::UnknownMethod));
+                };
+                let (args, kwargs) = arguments(py, args).map_err(fail)?;
+                Ok(value(&f.call(args, kwargs.as_ref()).map_err(fail)?))
             })
         });
-    }
-    // a method of a string is Python's (of a list or a dictionary the template made, the
-    // engine's port of Python's)
-    env.set_unknown_method_callback(|state, receiver, method, args| {
-        if receiver.kind() != ValueKind::String {
-            return tbe_site::minijinja_contrib::pycompat::unknown_method_callback(state, receiver, method, args);
-        }
-        Python::attach(|py| {
-            let o = object(py, receiver).map_err(fail)?;
-            let Some(f) = o.getattr_opt(method).map_err(fail)? else {
-                return Err(Error::from(ErrorKind::UnknownMethod));
-            };
-            let (args, kwargs) = arguments(py, args).map_err(fail)?;
-            Ok(value(&f.call(args, kwargs.as_ref()).map_err(fail)?))
-        })
-    });
-    // one of Python's objects prints as its text, a number that is not whole as Python prints it
-    env.set_formatter(|out, _state, v| {
-        if v.is_safe() {
-            if let Some(text) = v.as_str() {
-                return out
-                    .write_str(text)
-                    .map_err(|_| Error::new(ErrorKind::WriteFailure, "write"));
-            }
-        } else if v.kind() == ValueKind::String {
-            if let Some(text) = v.as_str() {
-                if !text.bytes().any(|b| matches!(b, b'&' | b'<' | b'>' | b'"' | b'\'')) {
+        // one of Python's objects prints as its text, a number that is not whole as Python prints it
+        built.set_formatter(|out, _state, v| {
+            if v.is_safe() {
+                if let Some(text) = v.as_str() {
                     return out
                         .write_str(text)
                         .map_err(|_| Error::new(ErrorKind::WriteFailure, "write"));
                 }
+            } else if v.kind() == ValueKind::String {
+                if let Some(text) = v.as_str() {
+                    if !text.bytes().any(|b| matches!(b, b'&' | b'<' | b'>' | b'"' | b'\'')) {
+                        return out
+                            .write_str(text)
+                            .map_err(|_| Error::new(ErrorKind::WriteFailure, "write"));
+                    }
+                }
             }
-        }
-        thread_local! {
-            static LIVE_SCRATCH: std::cell::Cell<String> = const { std::cell::Cell::new(String::new()) };
-        }
-        let mut s = LIVE_SCRATCH.take();
-        s.clear();
-        let res = if let Some(o) = v.downcast_object_ref::<PyObj>() {
-            Python::attach(|py| -> Result<(), Error> {
-                let text = o.obj.bind(py).str().map_err(fail)?;
-                tbe_site::engine::escape_into(&mut s, &text.to_string_lossy());
-                Ok(())
-            })
-        } else if v.kind() == ValueKind::Number && !v.is_integer() {
-            Python::attach(|py| -> Result<(), Error> {
-                let text = object(py, v).and_then(|f| f.str()).map_err(fail)?;
-                s.push_str(&text.to_string_lossy());
-                Ok(())
-            })
-        } else {
-            tbe_site::engine::format_value(&mut s, v)
-        };
-        let wrote = res.and_then(|()| {
-            out.write_str(&s)
-                .map_err(|_| Error::new(ErrorKind::WriteFailure, "write"))
+            thread_local! {
+                static LIVE_SCRATCH: std::cell::Cell<String> = const { std::cell::Cell::new(String::new()) };
+            }
+            let mut s = LIVE_SCRATCH.take();
+            s.clear();
+            let res = if let Some(o) = v.downcast_object_ref::<PyObj>() {
+                Python::attach(|py| -> Result<(), Error> {
+                    let text = o.obj.bind(py).str().map_err(fail)?;
+                    tbe_site::engine::escape_into(&mut s, &text.to_string_lossy());
+                    Ok(())
+                })
+            } else if v.kind() == ValueKind::Number && !v.is_integer() {
+                Python::attach(|py| -> Result<(), Error> {
+                    let text = object(py, v).and_then(|f| f.str()).map_err(fail)?;
+                    s.push_str(&text.to_string_lossy());
+                    Ok(())
+                })
+            } else {
+                tbe_site::engine::format_value(&mut s, v)
+            };
+            let wrote = res.and_then(|()| {
+                out.write_str(&s)
+                    .map_err(|_| Error::new(ErrorKind::WriteFailure, "write"))
+            });
+            if s.capacity() <= 65536 {
+                LIVE_SCRATCH.set(s);
+            }
+            wrote
         });
-        if s.capacity() <= 65536 {
-            LIVE_SCRATCH.set(s);
+        let mut guard = cache.lock().unwrap();
+        if guard.len() >= 4 {
+            guard.clear();
         }
-        wrote
-    });
+        guard.push(CachedLive {
+            base_ptr,
+            filters_ptr,
+            names,
+            env: built.clone(),
+        });
+        env = Some(built);
+    }
+    let mut env = env.unwrap();
+    for (k, v) in globals.iter() {
+        env.add_global(k.extract::<String>()?, value(&v));
+    }
     Ok(env)
 }

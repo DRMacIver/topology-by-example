@@ -190,19 +190,25 @@ class _CardSeedPool:
                     os.close(p_out_r)
                 try:
                     while True:
-                        hdr = _read_exact(in_r, 4)
-                        if len(hdr) < 4:
+                        hdr = _read_exact(in_r, 5)
+                        if len(hdr) < 5:
                             break
-                        (seed,) = struct.unpack("!I", hdr)
+                        tag, val = struct.unpack("!BI", hdr)
                         try:
-                            rng = random.Random(seed)
-                            n = 0
-                            for k in range(150):
-                                facts, direct = _random_context(rng)
-                                if k % n_workers != idx:
-                                    continue
-                                n += _agree(facts, direct, pickles=(k % 4 == 0))
-                            resp = f"OK:{n}".encode("ascii")
+                            if tag == 0:
+                                rng = random.Random(val)
+                                n = 0
+                                for k in range(150):
+                                    facts, direct = _random_context(rng)
+                                    if k % n_workers != idx:
+                                        continue
+                                    n += _agree(facts, direct, pickles=(k % 4 == 0))
+                                resp = f"OK:{n}".encode("ascii")
+                            else:
+                                payload = _read_exact(in_r, val)
+                                chunk = pickle.loads(payload)
+                                n = sum(_agree(f, d, pickles=p) for f, d, p in chunk)
+                                resp = f"OK:{n}".encode("ascii")
                         except BaseException as exc:
                             resp = f"ERR:{type(exc).__name__}: {exc}".encode("utf-8", errors="replace")
                         _write_all(out_w, struct.pack("!I", len(resp)) + resp)
@@ -217,9 +223,23 @@ class _CardSeedPool:
     def run_seed(self, seed: int) -> int:
         import struct
 
-        msg = struct.pack("!I", seed)
+        msg = struct.pack("!BI", 0, seed)
         for _, in_w, _ in self.workers:
             _write_all(in_w, msg)
+        return self._collect()
+
+    def run_cases(self, cases: list[tuple[frozenset[str], tuple, bool]]) -> int:
+        import struct
+
+        n_workers = len(self.workers)
+        for idx, (_, in_w, _) in enumerate(self.workers):
+            payload = pickle.dumps(cases[idx::n_workers], protocol=pickle.HIGHEST_PROTOCOL)
+            _write_all(in_w, struct.pack("!BI", 1, len(payload)) + payload)
+        return self._collect()
+
+    def _collect(self) -> int:
+        import struct
+
         total = 0
         errors: list[str] = []
         for _, _, out_r in self.workers:
@@ -286,7 +306,7 @@ def test_base_order_agrees():
 
 
 @pytest.mark.integration
-def test_real_content_profiles_agree(monkeypatch, real_content):
+def test_real_content_profiles_agree(monkeypatch, real_content, _card_seed_pool):
     """Every hypothesis context that the content's validation and the site's cardinal tables
     deduce from."""
     from topology_by_example.site.cardinals import CardinalTables
@@ -312,4 +332,5 @@ def test_real_content_profiles_agree(monkeypatch, real_content):
         for k, (facts, direct) in enumerate(contexts)
         if k % 3 == 0
     ]
-    assert _fork_agree(cases) == len(cases)
+    got = _card_seed_pool.run_cases(cases) if _card_seed_pool is not None else _fork_agree(cases)
+    assert got == len(cases)

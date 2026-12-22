@@ -711,6 +711,7 @@ _TRAIL_LT_SUCC = Trail(results=("Order.lt_succ_iff",))
 
 
 _SYM_BIT = {k: 1 << i for i, k in enumerate(SYMBOLS)}
+_BIT_SYM = {1 << i: k for i, k in enumerate(SYMBOLS)}
 
 
 class Order:
@@ -763,16 +764,15 @@ class Order:
         paths = self.paths
         before = self.before
         after = self.after
+        after_b = after[b]
         after_b_mask = reach[b]
         after_b_strict = strict_m[b]
-        after_b_items = [
-            (y, bit[y], sy, py, not (py.facts or py.results or py.axioms))
-            for y in after[b]
-            for sy, py in (paths[b, y],)
-        ]
+        before_a = tuple(before[a])
+        bit_sym = _BIT_SYM
         added_strict = 0
         proof_empty = not (proof.facts or proof.results or proof.axioms)
-        for x in tuple(before[a]):
+        after_b_items: list[tuple[str, int, bool, Trail, bool]] | None = None
+        for x in before_a:
             rx = reach[x]
             stx = strict_m[x]
             base = strict or bool(stx & a_bit)
@@ -784,6 +784,23 @@ class Order:
                 px_proof = px if proof_empty else (proof if not (px.facts or px.results or px.axioms) else px + proof)
                 px_empty = not (px_proof.facts or px_proof.results or px_proof.axioms)
                 after_x = after[x]
+                if need & (need - 1) == 0:
+                    y = bit_sym[need]
+                    if not (rx & need):
+                        before[y].append(x)
+                        after_x.append(y)
+                        reach[x] = rx | need
+                    strict_m[x] = stx | need
+                    added_strict += 1
+                    py = paths[b, y][1]
+                    paths[x, y] = (True, px_proof if not (py.facts or py.results or py.axioms) else (py if px_empty else px_proof + py))
+                    continue
+                if after_b_items is None:
+                    after_b_items = [
+                        (y, bit[y], sy, py, not (py.facts or py.results or py.axioms))
+                        for y in after_b
+                        for sy, py in (paths[b, y],)
+                    ]
                 for y, y_bit, _sy, py, py_empty in after_b_items:
                     if not (need & y_bit):
                         continue
@@ -804,6 +821,24 @@ class Order:
                 px_proof = px if proof_empty else (proof if not (px.facts or px.results or px.axioms) else px + proof)
                 px_empty = not (px_proof.facts or px_proof.results or px_proof.axioms)
                 after_x = after[x]
+                if need & (need - 1) == 0:
+                    y = bit_sym[need]
+                    sy, py = paths[b, y]
+                    if not (rx & need):
+                        before[y].append(x)
+                        after_x.append(y)
+                        reach[x] = rx | need
+                    if sy:
+                        strict_m[x] = stx | need
+                        added_strict += 1
+                    paths[x, y] = (sy, px_proof if not (py.facts or py.results or py.axioms) else (py if px_empty else px_proof + py))
+                    continue
+                if after_b_items is None:
+                    after_b_items = [
+                        (y, bit[y], sy, py, not (py.facts or py.results or py.axioms))
+                        for y in after_b
+                        for sy, py in (paths[b, y],)
+                    ]
                 for y, y_bit, sy, py, py_empty in after_b_items:
                     if not (need & y_bit):
                         continue
@@ -850,42 +885,50 @@ class Order:
 
     def value(self, key: str) -> Value:
         paths = self.paths
-        get = paths.get
+        reach = self._reach
+        if reach is None:
+            self._init_bits()
+            reach = self._reach
+        strict_m = self._strict
+        bit = _SYM_BIT
+        key_bit = bit[key]
+        reach_key = reach[key]
+        strict_key = strict_m[key]
         # Under CH, for instance, either name may denote the same value.
         for k in CONSTANTS:
-            if (k, key) in paths and (key, k) in paths:
+            if (reach[k] & key_bit) and (reach_key & bit[k]):
                 return Value(Bound(k, *paths[k, key]), Bound(k, *paths[key, k]))
 
-        def best(lower: bool) -> Bound | None:
-            # Keep the tightest comparable bound. If several are incomparable
-            # the first in display order wins. All remain searchable.
-            if lower:
-                avail = [(k, paths[k, key]) for k in CONSTANTS if (k, key) in paths]
-                for k, (sk, pk) in avail:
-                    dominated = False
-                    for j, (sj, _) in avail:
-                        kj = get((k, j))
-                        if kj is not None and (j, k) not in paths:
-                            if not sk or sj or kj[0]:
-                                dominated = True
-                                break
-                    if not dominated:
-                        return Bound(k, sk, pk)
-            else:
-                avail = [(k, paths[key, k]) for k in CONSTANTS if (key, k) in paths]
-                for k, (sk, pk) in avail:
-                    dominated = False
-                    for j, (sj, _) in avail:
-                        jk = get((j, k))
-                        if jk is not None and (k, j) not in paths:
-                            if not sk or sj or jk[0]:
-                                dominated = True
-                                break
-                    if not dominated:
-                        return Bound(k, sk, pk)
-            return None
+        # Keep the tightest comparable bound. If several are incomparable
+        # the first in display order wins. All remain searchable.
+        lo: Bound | None = None
+        avail_lo = [(k, bit[k], reach[k], strict_m[k], bool(strict_m[k] & key_bit))
+                    for k in CONSTANTS if reach[k] & key_bit]
+        for k, kb, rk, skm, sk in avail_lo:
+            dominated = False
+            for _j, jb, rj, _sjm, sj in avail_lo:
+                if (rk & jb) and not (rj & kb):
+                    if not sk or sj or (skm & jb):
+                        dominated = True
+                        break
+            if not dominated:
+                lo = Bound(k, *paths[k, key])
+                break
 
-        lo, hi = best(True), best(False)
+        hi: Bound | None = None
+        avail_hi = [(k, bit[k], reach[k], bool(strict_key & bit[k]))
+                    for k in CONSTANTS if reach_key & bit[k]]
+        for k, kb, rk, sk in avail_hi:
+            dominated = False
+            for j, jb, rj, sj in avail_hi:
+                if (rj & kb) and not (rk & jb):
+                    if not sk or sj or (strict_m[j] & kb):
+                        dominated = True
+                        break
+            if not dominated:
+                hi = Bound(k, *paths[key, k])
+                break
+
         if lo and not lo.strict and lo.term == ("zero" if key == "size" else "aleph0"):
             lo = None  # the defining floor alone tells us nothing
         return Value(lo, hi)

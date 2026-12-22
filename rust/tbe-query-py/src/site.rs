@@ -155,6 +155,7 @@ fn compact_and_pack_written(
     mut written: Vec<tbe_site::engine::Written>,
     mode: u8,
     seen_by_dir: Option<&mut rustc_hash::FxHashMap<String, rustc_hash::FxHashSet<String>>>,
+    skip_cell_anchor_dir_dedup: bool,
 ) -> Vec<(String, Option<PrePackedScan>)> {
     use rustc_hash::FxHashSet;
     let n = written.len();
@@ -275,6 +276,12 @@ fn compact_and_pack_written(
             };
             scan.links.retain(|(href, _)| {
                 if href.is_empty() || href.starts_with('#') || href.starts_with('?') {
+                    return true;
+                }
+                if skip_cell_anchor_dir_dedup
+                    && ((href.starts_with("../spaces/") && href.contains("#p-"))
+                        || (href.starts_with("../families/") && href.contains("#m-")))
+                {
                     return true;
                 }
                 if dir_set.contains(href.as_str()) {
@@ -576,7 +583,7 @@ impl PyLeanPages {
                 compact_links,
                 max_threads,
             )
-            .map(|written| compact_and_pack_written(written, compact_links, None))
+            .map(|written| compact_and_pack_written(written, compact_links, None, false))
         });
         if let Some(e) = host.error.lock().unwrap().take() {
             return Err(e);
@@ -1082,7 +1089,7 @@ impl PyCataloguePages {
         };
         let result = py.detach(|| {
             site.render(&templates, &out, resources, &host, check_scan, compact_links, max_threads)
-                .map(|written| compact_and_pack_written(written, compact_links, None))
+                .map(|written| compact_and_pack_written(written, compact_links, None, false))
         });
         if let Some(e) = host.error.lock().unwrap().take() {
             return Err(e);
@@ -1527,7 +1534,10 @@ impl PyTheoremPages {
         let result = py.detach(|| {
             site.render(&templates, &out, resources, &host, check_scan, compact_links, max_threads)
                 .map(|(written, excluded)| {
-                    (compact_and_pack_written(written, compact_links, None), excluded)
+                    (
+                        compact_and_pack_written(written, compact_links, None, compact_links == 2 && !check_scan),
+                        excluded,
+                    )
                 })
         });
         if let Some(e) = host.error.lock().unwrap().take() {
@@ -1977,7 +1987,7 @@ impl PySpacePages {
         let result = py.detach(|| {
             site.render(&templates, &out, resources, &host, check_scan, compact_links, max_threads)
                 .map(|(written, excluded)| {
-                    (compact_and_pack_written(written, compact_links, None), excluded)
+                    (compact_and_pack_written(written, compact_links, None, false), excluded)
                 })
         });
         if let Some(e) = host.error.lock().unwrap().take() {
@@ -2294,9 +2304,9 @@ impl PyPageRenderer {
                 .map(|written| {
                     if compact_links == 2 {
                         let mut seen = self.compact_seen.lock().unwrap();
-                        compact_and_pack_written(written, compact_links, Some(&mut seen))
+                        compact_and_pack_written(written, compact_links, Some(&mut seen), false)
                     } else {
-                        compact_and_pack_written(written, compact_links, None)
+                        compact_and_pack_written(written, compact_links, None, false)
                     }
                 })
         });

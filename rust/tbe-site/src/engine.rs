@@ -4,6 +4,7 @@
 //! page shares: MathJax loading and the writing and scanning of the page.
 
 use std::path::{Path, PathBuf};
+use std::sync::atomic::AtomicU64;
 use std::sync::{Arc, Mutex, OnceLock, RwLock};
 use std::time::UNIX_EPOCH;
 
@@ -178,13 +179,13 @@ pub fn escape(s: &str) -> String {
     out
 }
 
-/// The environment for the templates in `dir` (reusing the pre-parsed template cache when
-/// `dir`'s files have not changed).
-pub fn environment(dir: PathBuf) -> Environment<'static> {
+/// The shared environment for the templates in `dir` (reusing the pre-parsed template cache when
+/// `dir`'s files have not changed, without cloning the compiled `Environment`).
+pub fn environment_arc(dir: PathBuf) -> Arc<Environment<'static>> {
     struct CachedEnv {
         dir_mtime: u128,
         files: Vec<(PathBuf, u64, u128)>,
-        env: Environment<'static>,
+        env: Arc<Environment<'static>>,
     }
     static CACHE: OnceLock<Mutex<FxHashMap<PathBuf, CachedEnv>>> = OnceLock::new();
     let dir_mtime = std::fs::metadata(&dir)
@@ -214,7 +215,7 @@ pub fn environment(dir: PathBuf) -> Environment<'static> {
     let mut files = Vec::new();
     scan_templates(&dir, &dir, &mut files);
     files.sort_by(|a, b| a.0.cmp(&b.0));
-    let env = build_base_environment(dir.clone(), &files);
+    let env = Arc::new(build_base_environment(dir.clone(), &files));
     let cached_files: Vec<(PathBuf, u64, u128)> = files
         .into_iter()
         .map(|(_, p, sz, mt)| (p, sz, mt))
@@ -233,6 +234,12 @@ pub fn environment(dir: PathBuf) -> Environment<'static> {
         );
     }
     env
+}
+
+/// The environment for the templates in `dir` (reusing the pre-parsed template cache when
+/// `dir`'s files have not changed).
+pub fn environment(dir: PathBuf) -> Environment<'static> {
+    (*environment_arc(dir)).clone()
 }
 
 /// Highlighted code, printed as it is (markup that is not copied to become a value), with the
@@ -915,6 +922,10 @@ pub struct DirDedup {
     pub space_links: FxHashMap<(usize, u8), Vec<u64>>,
     /// `cells::Table` slots already noted in this `dir` for `(table_ptr, slot)`.
     pub slots: FxHashSet<(usize, u64)>,
+    /// Optional cross-thread lock-free bitsets shared across worker threads rendering one directory
+    /// (e.g. `theorems/`), avoiding emitting identical derived-cell and space links once per thread.
+    pub shared_derived: Option<(usize, u8, Arc<Vec<AtomicU64>>)>,
+    pub shared_space: Option<(usize, u8, Arc<Vec<AtomicU64>>)>,
 }
 
 impl DirDedup {
@@ -997,23 +1008,51 @@ thread_local! {
 
 /// Run `f` with this thread's per-directory link deduplicator enabled for `dir` (or disabled if `None`).
 pub fn with_dir_dedup<R>(dir: Option<&str>, f: impl FnOnce() -> R) -> R {
-    struct Reset(bool);
+    with_dir_dedup_shared(dir, None, None, f)
+}
+
+/// Like [`with_dir_dedup`], additionally attaching optional cross-thread atomic bitsets for
+/// `cells::Table` derived-cell and space-link deduplication within `dir`.
+pub fn with_dir_dedup_shared<R>(
+    dir: Option<&str>,
+    shared_derived: Option<(usize, u8, Arc<Vec<AtomicU64>>)>,
+    shared_space: Option<(usize, u8, Arc<Vec<AtomicU64>>)>,
+    f: impl FnOnce() -> R,
+) -> R {
+    struct Reset {
+        prev: bool,
+        prev_derived: Option<(usize, u8, Arc<Vec<AtomicU64>>)>,
+        prev_space: Option<(usize, u8, Arc<Vec<AtomicU64>>)>,
+    }
     impl Drop for Reset {
         fn drop(&mut self) {
-            let _ = THREAD_DEDUP.try_with(|c| c.borrow_mut().0 = self.0);
+            let _ = THREAD_DEDUP.try_with(|c| {
+                let mut st = c.borrow_mut();
+                st.0 = self.prev;
+                st.1.shared_derived = self.prev_derived.take();
+                st.1.shared_space = self.prev_space.take();
+            });
         }
     }
-    let prev = THREAD_DEDUP.with_borrow_mut(|state| {
+    let (prev, prev_derived, prev_space) = THREAD_DEDUP.with_borrow_mut(|state| {
         let prev = state.0;
+        let prev_d = state.1.shared_derived.take();
+        let prev_s = state.1.shared_space.take();
         if let Some(d) = dir {
             state.1.switch_dir(d);
+            state.1.shared_derived = shared_derived;
+            state.1.shared_space = shared_space;
             state.0 = true;
         } else {
             state.0 = false;
         }
-        prev
+        (prev, prev_d, prev_s)
     });
-    let _guard = Reset(prev);
+    let _guard = Reset {
+        prev,
+        prev_derived,
+        prev_space,
+    };
     f()
 }
 

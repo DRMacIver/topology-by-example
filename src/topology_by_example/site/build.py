@@ -550,16 +550,17 @@ def load_sources() -> Sources:
     from ..compare_pibase import load_pinned as load_pibase_disagreements
     from ..crosswalk import STEEN_SEEBACH_PIBASE
 
-    refs = load_references()
+    bib = safe_load_yaml((SOURCES_DIR / "index.yaml").read_text(encoding="utf-8")) or []
+    book_sources = {b: load_source(SOURCES_DIR / b) for b in BOOKS}
+    refs = load_references(book_sources=book_sources, index=bib)
     pinned = load_pinned()
     notes = {d["subject"]: d.get("note", "") for d in pinned if d.get("source") == "grid"}
-    bib = safe_load_yaml((SOURCES_DIR / "index.yaml").read_text(encoding="utf-8")) or []
     pbs = SOURCES_DIR / "pi-base" / "snapshot.yaml"
     mls = REPO_ROOT / "data" / "crosswalks" / "steen-seebach--mathlib" / "snapshot.yaml"
     return Sources(
         refs=refs,
-        books=book_claims(),
-        book_sources={b: load_source(SOURCES_DIR / b) for b in BOOKS},
+        books=book_claims(book_sources=book_sources),
+        book_sources=book_sources,
         bibliography=bib,
         pinned_notes=notes,
         pinned_differences=pinned,
