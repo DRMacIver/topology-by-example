@@ -3688,6 +3688,9 @@ class Site:
         ok_r1_other_get = ok_r1_other.get
         ok_r2: dict[tuple[str, str, bool, str, bool], int] = {}
         ok_r2_get = ok_r2.get
+        ok_keys: dict[tuple, int] = {}
+        ok_keys_get = ok_keys.get
+        spaces_map = self.full.spaces
 
         def _verify(r, ridx: int, sid: str, pid: str) -> None:
             rid = id(r)
@@ -3750,15 +3753,18 @@ class Site:
                 else:
                     t = theorems[tid]
                     if t.forward_lean is None or t.rule != "iff-all":
-                        sp_args = self.full.spaces[sid].args
+                        sp_args = spaces_map[sid].args
                         ckey = (tid, "c", (p0,), tuple(
                             (None if r in (None, "result") else sp_args[int(r[3:]) - 1], cid)
                             for r, cid in t.conditions
                         ))
+                        if ok_keys_get(ckey) == ridx:
+                            continue
                         hit = r_get(ckey)
                         if hit is None:
                             hit = reasons[ckey] = compute(cell)
                         _verify(hit, ridx, sid, pid)
+                        ok_keys[ckey] = ridx
                     else:
                         _verify(compute(cell), ridx, sid, pid)
                 continue
@@ -3816,10 +3822,13 @@ class Site:
                                      and all(role in (None, "result") for role, _ in t.conditions))
                 if ok:
                     key = (tid, ()) if n_prem == 0 else (tid, tuple((q, v) for _, q, v in premises))
+                    if ok_keys_get(key) == ridx:
+                        continue
                     hit = r_get(key)
                     if hit is None:
                         hit = reasons[key] = compute(cell)
                     _verify(hit, ridx, sid, pid)
+                    ok_keys[key] = ridx
                 else:
                     _verify(compute(cell), ridx, sid, pid)
             else:
@@ -3828,14 +3837,17 @@ class Site:
                     has_nc = no_cond[tid] = not theorems[tid].conditions
                 if has_nc:
                     key = (tid, None, tuple((None if s == sid else s, q, v) for s, q, v in premises))
+                    if ok_keys_get(key) == ridx:
+                        continue
                     hit = r_get(key)
                     if hit is None:
                         hit = reasons[key] = compute(cell)
                     _verify(hit, ridx, sid, pid)
+                    ok_keys[key] = ridx
                 else:
                     t = theorems[tid]
                     if t.forward_lean is None or t.rule != "iff-all":
-                        sp_args = self.full.spaces[sid].args
+                        sp_args = spaces_map[sid].args
                         ckey = (
                             tid,
                             "c",
@@ -3845,10 +3857,13 @@ class Site:
                                 for r, cid in t.conditions
                             ),
                         )
+                        if ok_keys_get(ckey) == ridx:
+                            continue
                         hit = r_get(ckey)
                         if hit is None:
                             hit = reasons[ckey] = compute(cell)
                         _verify(hit, ridx, sid, pid)
+                        ok_keys[ckey] = ridx
                     else:
                         _verify(compute(cell), ridx, sid, pid)
         return len(entries)
@@ -5012,13 +5027,15 @@ class Site:
                                     if url:
                                         target = url
                                         break
+                    if isinstance(target, tuple):
+                        page, anchor = target
+                        f = frag_cache.get(anchor)
+                        if f is None:
+                            f = frag_cache[anchor] = fragment(anchor)
+                        target = (page + "#" + f,)
                     pa_cache[key] = target
                 if isinstance(target, tuple):
-                    page, anchor = target
-                    f = frag_cache.get(anchor)
-                    if f is None:
-                        f = frag_cache[anchor] = fragment(anchor)
-                    return root + page + "#" + f
+                    return root + target[0]
                 return target
         else:
             lookup = self._lean_lookup
@@ -6448,11 +6465,25 @@ class Site:
         the spaces list, id)) whose main values differ from its in at most ``SIMILAR_MAX_DIFF``
         properties: the candidates :meth:`similar_spaces` examines."""
         order = self.space_order
-        codes: dict[str, int] = {}
-        rows = []
+        props = self.property_order
+        cell_map = self.cell
+        codes: dict[str, int] = {"true": 0, "false": 1, "independent": 2, "inapplicable": 3}
+        codes_get = codes.get
+        rows: list[bytes | None] = []
+        n_props = len(props)
         for s in order:
-            vals = [self.cell[(s, p)].value for p in self.property_order]
-            rows.append(None if "unknown" in vals else bytes(codes.setdefault(v, len(codes)) for v in vals))
+            buf = bytearray(n_props)
+            complete = True
+            for pi, p in enumerate(props):
+                v = cell_map[(s, p)].value
+                if v == "unknown":
+                    complete = False
+                    break
+                code = codes_get(v)
+                if code is None:
+                    code = codes[v] = len(codes)
+                buf[pi] = code
+            rows.append(bytes(buf) if complete else None)
         near = _query.near_rows(rows, SIMILAR_MAX_DIFF)
         return {
             s: sorted(((d, j, order[j]) for j, d in near[i]), key=lambda x: (x[0], x[1]))

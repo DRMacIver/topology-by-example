@@ -389,8 +389,15 @@ def _parallel_site_checks(request, built, content) -> dict[str, str] | None:
     else:
         tasks.append(("grid_data", lambda: _check_grid_data(built)))
     # Cap internal Rust threads inside the 4-worker fork pool so disk scans don't oversubscribe 4-vCPU CI.
-    tasks.append(("__nli_0", lambda: _check_no_lean_identifiers(built, content, chunk=(0, 2), threads=1)))
-    tasks.append(("__nli_1", lambda: _check_no_lean_identifiers(built, content, chunk=(1, 2), threads=1)))
+    # Pre-compile Lean identifier names ONCE before fork and split reader pages into 4 size-balanced chunks.
+    nli_keys: list[str] = []
+    if "test_no_lean_identifiers_on_reader_pages" in session_names:
+        nli_names, nli_pages = _prepare_no_lean_identifiers(built, content)
+        for idx in range(4):
+            ch = nli_pages[idx::4]
+            k = f"__nli_{idx}"
+            nli_keys.append(k)
+            tasks.append((k, lambda ch=ch, nli_names=nli_names: _check_no_lean_identifiers_chunk(built, ch, nli_names, threads=1)))
 
     n_chunks = 8
     scan_keys: list[str] = []
@@ -442,6 +449,7 @@ def _parallel_site_checks(request, built, content) -> dict[str, str] | None:
             site.arg_subject(sid)
     if pages_keys:
         built.site.lean_resolver("../")
+        _ = built.site._near_spaces
 
     # Schedule remaining Rust disk scans with threads=1 inside the 4-worker fork pool.
     tasks.append(("references_sections", lambda: _check_references_sections(built, content, threads=1)))
@@ -462,8 +470,8 @@ def _parallel_site_checks(request, built, content) -> dict[str, str] | None:
 
     raw = dict(zip((name for name, _ in tasks), run_pool([fn for _, fn in tasks], n_workers), strict=True))
     out: dict[str, str] = {k: err for k, (err, _) in raw.items() if not k.startswith("__")}
-    if "__nli_0" in raw or "__nli_1" in raw:
-        nli_errs = [raw[k][0] for k in ("__nli_0", "__nli_1") if k in raw and raw[k][0]]
+    if nli_keys:
+        nli_errs = [raw[k][0] for k in nli_keys if k in raw and raw[k][0]]
         out["no_lean_identifiers"] = "; ".join(nli_errs)
     if "__node_both" in raw:
         err = raw["__node_both"][0]  # (a failure of the first check leaves the second unrun: both fail)
@@ -1030,7 +1038,9 @@ def test_no_lean_identifiers_on_reader_pages(built, content, _parallel_site_chec
     )
 
 
-def _check_no_lean_identifiers(built, content, *, chunk: tuple[int, int] | None = None, threads: int = 0):
+def _prepare_no_lean_identifiers(built, content):
+    """Build the filtered identifier set (pre-compiled into Rust ReaderNames when available) and
+    size-sorted reader-page list once before forking."""
     site = built.site
     lean_names = site.lean_decl.non_tbe_names() if hasattr(site.lean_decl, "non_tbe_names") else site.lean_decl
     names = set(lean_names) | set(site.mathlib_decls)
@@ -1039,25 +1049,43 @@ def _check_no_lean_identifiers(built, content, *, chunk: tuple[int, int] | None 
     names |= {sp.lean["type"] for sp in content.spaces.values() if sp.lean}
     # identifiers, not English words ("Countable", "Finite"): qualified or camel-case names.
     # Anything starting with "TopologyByExample." is already flagged by the namespace rule.
-    names = {n for n in names if not n.startswith("TopologyByExample.") and ("." in n or _IDENT_TRIGGER.search(n))}
+    sorted_names = sorted(
+        n for n in names if not n.startswith("TopologyByExample.") and ("." in n or _IDENT_TRIGGER.search(n))
+    )
+    reader_names_cls = getattr(_query, "ReaderNames", None)
+    prepared = reader_names_cls(sorted_names) if reader_names_cls is not None else sorted_names
     out_str = str(built.out)
     pages = [rel for rel in site.scans
              if not (rel.startswith("lean/") or rel.rsplit("/", 1)[-1] in _EXEMPT
                      or _is_open_problems_desk_page(Path(rel)))]
-    if chunk is not None:
-        idx, total = chunk
-        pages = pages[idx::total]
-    # the Rust kernel reads the pages in parallel: the visible text of each one's main content
-    # (as _reader_text), its words among the names, and the library's namespaces
-    found = _query.reader_page_findings([f"{out_str}/{rel}" for rel in pages], sorted(names), threads)
+    pages.sort(key=lambda rel: os.path.getsize(f"{out_str}/{rel}"), reverse=True)
+    return prepared, pages
+
+
+def _check_no_lean_identifiers_chunk(built, pages: list[str], prepared, *, threads: int = 0):
+    out_str = str(built.out)
+    paths = [f"{out_str}/{rel}" for rel in pages]
+    if hasattr(prepared, "findings_of_files"):
+        found = prepared.findings_of_files(paths, threads)
+    else:
+        found = _query.reader_page_findings(paths, prepared, threads)
     for rel, hit in zip(pages, found):
         assert hit is not None, rel
         code, rule, words = hit
         assert not code or _is_query_tool_page(Path(rel)), rel
         assert rule is None, (rel, rule)
         assert not words, (rel, words)
-    checked = len(pages)
-    assert checked > (25 if chunk is not None else 50)
+    assert len(pages) > 10
+
+
+def _check_no_lean_identifiers(built, content, *, chunk: tuple[int, int] | None = None, threads: int = 0):
+    prepared, pages = _prepare_no_lean_identifiers(built, content)
+    if chunk is not None:
+        idx, total = chunk
+        pages = pages[idx::total]
+    _check_no_lean_identifiers_chunk(built, pages, prepared, threads=threads)
+    if chunk is None:
+        assert len(pages) > 50
 
 
 @pytest.mark.integration
