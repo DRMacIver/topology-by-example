@@ -4030,6 +4030,14 @@
       "recipe": "product(sum(product(real-direct-sum, two-arcs-sharing-a-ray), product(real-direct-sum, either-or)), branch-tip-private)"
     },
     {
+      "pattern": "000000111011001110101111110",
+      "recipe": "product(cantor-cube-face-sequences, alexandroff-duplicate(lower-branch-mad-private))"
+    },
+    {
+      "pattern": "000000111011001110101111111",
+      "recipe": "product(cantor-cube-face-sequences, sum(mad-cofinite-remainder, either-or))"
+    },
+    {
       "pattern": "000000111011001111111100000",
       "recipe": "product(sum(binary-prefix, rooted-fork), rational-rows)"
     },
@@ -8962,6 +8970,14 @@
       "recipe": "sum(perfect-set-layers, sum(product(deleted-radius, either-or), product(circle-two-origins, deleted-radius)))"
     },
     {
+      "pattern": "000100010001001000000100000",
+      "recipe": "sum(sum(perfect-set-layers, product(sum(product(real-direct-sum, two-arcs-sharing-a-ray), product(real-direct-sum, either-or)), babel-cube)), product(menger-filter-set-with-isolated-points, baire-space))"
+    },
+    {
+      "pattern": "000100010001001000000100010",
+      "recipe": "sum(product(sum(cantor-cube-face-sequences, perfect-set-layers), open-extension(plane)), product(menger-filter-set-with-isolated-points, baire-space))"
+    },
+    {
       "pattern": "000100010001001000000100011",
       "recipe": "sum(perfect-set-layers, product(closed-extension(sum(telophase, menger-filter-set-with-isolated-points)), baire-space))"
     },
@@ -8970,12 +8986,36 @@
       "recipe": "sum(perfect-set-layers, sum(product(sum(product(real-direct-sum, two-arcs-sharing-a-ray), product(real-direct-sum, either-or)), babel-cube), erdos-star))"
     },
     {
+      "pattern": "000100010001001000001100010",
+      "recipe": "product(sum(cantor-cube-face-sequences, sum(perfect-set-layers, product(alexandroff-duplicate(rationals), baire-space))), open-extension(plane))"
+    },
+    {
+      "pattern": "000100010001001000001100011",
+      "recipe": "product(sum(cantor-cube-face-sequences, sum(perfect-set-layers, erdos-star)), open-extension(plane))"
+    },
+    {
       "pattern": "000100010001001100100100000",
       "recipe": "sum(product(cantor-cube-face-limits, five-point-fence), product(telophase, menger-filter-set-with-dense-countable-set))"
     },
     {
+      "pattern": "000100010001001100101000000",
+      "recipe": "sum(product(sum(cantor-cube-face-sequences, perfect-set-layers), open-extension(plane)), ladder-tree)"
+    },
+    {
+      "pattern": "000100010001001100101100000",
+      "recipe": "sum(product(sum(cantor-cube-face-sequences, perfect-set-layers), open-extension(plane)), sum(real-direct-sum, hurewicz-set-with-dense-countable-set))"
+    },
+    {
       "pattern": "000100010001001110101100000",
       "recipe": "sum(perfect-set-layers, sum(sum(product(real-direct-sum, two-arcs-sharing-a-ray), product(real-direct-sum, either-or)), pointed-irrational-extension))"
+    },
+    {
+      "pattern": "000100010001001110101100010",
+      "recipe": "sum(product(sum(cantor-cube-face-sequences, wide-set-layers), open-extension(plane)), product(pointed-irrational-extension, alexandroff-duplicate(rationals)))"
+    },
+    {
+      "pattern": "000100010001001110101100011",
+      "recipe": "sum(product(sum(cantor-cube-face-sequences, wide-set-layers), open-extension(plane)), pointed-irrational-extension)"
     },
     {
       "pattern": "000100010011000110101000000",
@@ -9074,8 +9114,16 @@
       "recipe": "sum(opc-arens-fort, dispersion-tail-nat)"
     },
     {
+      "pattern": "000100010011001110101100000",
+      "recipe": "sum(product(sum(cantor-cube-face-sequences, perfect-set-layers), open-extension(plane)), rationals)"
+    },
+    {
       "pattern": "000100010011001110101111100",
       "recipe": "sum(perfect-set-layers, product(sum(product(real-direct-sum, two-arcs-sharing-a-ray), product(real-direct-sum, either-or)), babel-cube))"
+    },
+    {
+      "pattern": "000100010011001110101111111",
+      "recipe": "product(sum(cantor-cube-face-sequences, perfect-set-layers), open-extension(plane))"
     },
     {
       "pattern": "000100010111000110101111100",
@@ -9488,6 +9536,10 @@
     {
       "pattern": "000100011011001110101111100",
       "recipe": "product(sum(product(real-direct-sum, two-arcs-sharing-a-ray), product(real-direct-sum, either-or)), babel-cube)"
+    },
+    {
+      "pattern": "000100011011001110101111111",
+      "recipe": "product(cantor-cube-face-sequences, babel-cube)"
     },
     {
       "pattern": "000100011011001111111100000",
@@ -10026,6 +10078,10 @@
       "recipe": "sum(real-direct-sum, product(rooted-fork, countable-ladder-tree-times-nodes))"
     },
     {
+      "pattern": "000100100001001100101110110",
+      "recipe": "sum(product(cantor-cube-face-sequences, open-extension(plane)), product(duplicate-countable-ladder-tree, wide-set-layers))"
+    },
+    {
       "pattern": "000100100001001101000000000",
       "recipe": "sum(product(either-or, rational-rows), sum(product(two-limit-lattice, rationals), product(sum(rational-rows, sequential-fan-times-rationals), paired-moore)))"
     },
@@ -10108,6 +10164,10 @@
     {
       "pattern": "000100100001001110101111110",
       "recipe": "sum(product(sum(ultrafilter-faces, sum(rooted-fork, compact-leaves)), cantor-cube-face-limits), product(cantor-cube-face-limits, fortissimo-square))"
+    },
+    {
+      "pattern": "000100100001001110101111111",
+      "recipe": "sum(product(cantor-cube-face-sequences, open-extension(plane)), product(cofinal-flips, wide-set-layers))"
     },
     {
       "pattern": "000100100001001111111000000",
@@ -10246,6 +10306,10 @@
       "recipe": "product(private-extension(fibred-limit-copies), alexandroff-duplicate(sum(compact-leaves, perfect-set-sequences-limit)))"
     },
     {
+      "pattern": "000100100011000111111111011",
+      "recipe": "finite-leaf-extension(product(closed-extension(fibred-limit-copies), cofinite-refinement(rooted-fork)))"
+    },
+    {
       "pattern": "000100100011000111111111100",
       "recipe": "sum(rigid-tree-layer-plus-point, rooted-fork)"
     },
@@ -10304,6 +10368,10 @@
     {
       "pattern": "000100100011001110101110111",
       "recipe": "product(sum(sum(appert-space, rooted-fork), ladder-tree-copies), cantor-cube-face-limits)"
+    },
+    {
+      "pattern": "000100100011001110101111000",
+      "recipe": "sum(cantor-cube-face-sequences, product(private-extension(fibred-limit-copies), real-direct-sum))"
     },
     {
       "pattern": "000100100011001110101111010",
@@ -10462,6 +10530,10 @@
       "recipe": "sum(sum(wedge(real-line, open-extension(appert-space)), rooted-fork), hurewicz-set-with-isolated-points)"
     },
     {
+      "pattern": "000100110001000100101100011",
+      "recipe": "sum(sum(wedge(real-line, open-extension(appert-space)), rooted-fork), bernstein-ladder-tree)"
+    },
+    {
       "pattern": "000100110001000101000000000",
       "recipe": "sum(arens-fort-triangle, product(rooted-fork, paired-moore))"
     },
@@ -10558,8 +10630,36 @@
       "recipe": "sum(cantor-cube-face-limits, sum(product(baire-space, two-limit-lattice), product(either-or, sorgenfrey-line)))"
     },
     {
+      "pattern": "000100110001001000000100000",
+      "recipe": "sum(sum(cantor-cube-face-limits, sum(product(real-direct-sum, two-arcs-sharing-a-ray), product(real-direct-sum, either-or))), product(menger-filter-set-with-isolated-points, baire-space))"
+    },
+    {
+      "pattern": "000100110001001000000100010",
+      "recipe": "sum(product(sum(cantor-cube-face-sequences, wide-set-layers), open-extension(plane)), product(menger-filter-set-with-isolated-points, baire-space))"
+    },
+    {
       "pattern": "000100110001001000001100000",
       "recipe": "sum(cantor-cube-face-limits, sum(sum(product(real-direct-sum, two-arcs-sharing-a-ray), product(real-direct-sum, either-or)), erdos-star))"
+    },
+    {
+      "pattern": "000100110001001000001100010",
+      "recipe": "product(sum(cantor-cube-face-sequences, sum(wide-set-layers, product(alexandroff-duplicate(rationals), baire-space))), open-extension(plane))"
+    },
+    {
+      "pattern": "000100110001001000001100011",
+      "recipe": "product(sum(cantor-cube-face-sequences, sum(wide-set-layers, erdos-star)), open-extension(plane))"
+    },
+    {
+      "pattern": "000100110001001100100100000",
+      "recipe": "sum(product(sum(cantor-cube-face-sequences, wide-set-layers), open-extension(plane)), sum(real-direct-sum, menger-filter-set-with-dense-countable-set))"
+    },
+    {
+      "pattern": "000100110001001100101000000",
+      "recipe": "sum(product(sum(cantor-cube-face-sequences, wide-set-layers), open-extension(plane)), ladder-tree)"
+    },
+    {
+      "pattern": "000100110001001100101100000",
+      "recipe": "sum(product(sum(cantor-cube-face-sequences, wide-set-layers), open-extension(plane)), sum(real-direct-sum, hurewicz-set-with-dense-countable-set))"
     },
     {
       "pattern": "000100110011000110101000000",
@@ -10658,8 +10758,16 @@
       "recipe": "sum(wedge(khalimsky-line, open-extension(appert-space)), rooted-fork)"
     },
     {
+      "pattern": "000100110011001110101100000",
+      "recipe": "sum(product(sum(cantor-cube-face-sequences, wide-set-layers), open-extension(plane)), rationals)"
+    },
+    {
       "pattern": "000100110011001110101111100",
       "recipe": "sum(cantor-cube-face-limits, sum(product(real-direct-sum, two-arcs-sharing-a-ray), product(real-direct-sum, either-or)))"
+    },
+    {
+      "pattern": "000100110011001110101111111",
+      "recipe": "product(sum(cantor-cube-face-sequences, wide-set-layers), open-extension(plane))"
     },
     {
       "pattern": "000100110111000110101111100",
@@ -11056,6 +11164,10 @@
     {
       "pattern": "000100111011001110101111100",
       "recipe": "sum(product(real-direct-sum, two-arcs-sharing-a-ray), product(real-direct-sum, either-or))"
+    },
+    {
+      "pattern": "000100111011001110101111111",
+      "recipe": "product(cantor-cube-face-sequences, open-extension(plane))"
     },
     {
       "pattern": "000100111011001111111100000",
@@ -16102,6 +16214,14 @@
       "recipe": "product(cofinite-reals, real-direct-sum)"
     },
     {
+      "pattern": "100000011011001110101111110",
+      "recipe": "sum(product(cantor-cube-face-sequences, finite-leaf-extension(sum(cofinite-naturals, fort-two-to-c))), product(cantor-cube-face-sequences, sum(cofinite-reals, discrete-naturals)))"
+    },
+    {
+      "pattern": "100000011011001110101111111",
+      "recipe": "product(cantor-cube-face-sequences, sum(cofinite-reals, discrete-naturals))"
+    },
+    {
       "pattern": "100000011011001111111100000",
       "recipe": "sum(empty-space, product(cofinite-naturals, kirch-space))"
     },
@@ -17828,6 +17948,14 @@
     {
       "pattern": "100000111011001110101111100",
       "recipe": "product(mad-cofinite-remainder, real-direct-sum)"
+    },
+    {
+      "pattern": "100000111011001110101111110",
+      "recipe": "product(cantor-cube-face-sequences, finite-leaf-extension(sum(cofinite-naturals, fort-two-to-c)))"
+    },
+    {
+      "pattern": "100000111011001110101111111",
+      "recipe": "product(cantor-cube-face-sequences, finite-leaf-extension(cofinite-reals))"
     },
     {
       "pattern": "100000111011001111111100000",
@@ -26126,6 +26254,10 @@
       "recipe": "product(real-direct-sum, modified-fort)"
     },
     {
+      "pattern": "100100011011001110101111111",
+      "recipe": "product(cantor-cube-face-sequences, modified-fort)"
+    },
+    {
       "pattern": "100100011011001111111100000",
       "recipe": "product(modified-fort, rational-rows)"
     },
@@ -27626,6 +27758,10 @@
       "recipe": "product(real-direct-sum, finite-leaf-extension(split-spokes))"
     },
     {
+      "pattern": "100100111011001110101111111",
+      "recipe": "product(cantor-cube-face-sequences, finite-leaf-extension(split-spokes))"
+    },
+    {
       "pattern": "100100111011001111111100000",
       "recipe": "product(two-limit-lattice, rationals)"
     },
@@ -27672,6 +27808,18 @@
     {
       "pattern": "100101000000000000000000011",
       "recipe": "sum(two-arcs-sharing-a-ray, sum(arens-fort-triangle, sum(misra-subspace, cross-fan)))"
+    },
+    {
+      "pattern": "100101000000001000000000000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, sum(rational-rows, swingle-arens-global)))"
+    },
+    {
+      "pattern": "100101000000001000000000010",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, sum(naturals-continuum-power, sum(deleted-radius, sum(van-mill-boolean-group, sorgenfrey-line)))))"
+    },
+    {
+      "pattern": "100101000000001000000000011",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, sum(naturals-continuum-power, deleted-radius)))"
     },
     {
       "pattern": "100101000001000000000000000",
@@ -27942,6 +28090,126 @@
       "recipe": "sum(perfect-set-sequences-limit, sum(fortissimo-square, sum(arens-fort-triangle, sum(opc-arens-space, appert-space))))"
     },
     {
+      "pattern": "100101000001001000000000000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, sum(rational-rows, sum(deleted-radius, weak-hilbert-space))))"
+    },
+    {
+      "pattern": "100101000001001000000000010",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, sum(countable-closure-interval, sum(deleted-radius, sum(van-mill-boolean-group, sorgenfrey-line)))))"
+    },
+    {
+      "pattern": "100101000001001000000000011",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, product(thick-ultrafilter-fan, sorgenfrey-line)))"
+    },
+    {
+      "pattern": "100101000001001000000100000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(sum(perfect-set-layers, product(cofinal-flips, real-direct-sum)), product(menger-filter-set-with-isolated-points, baire-space)))"
+    },
+    {
+      "pattern": "100101000001001000000100010",
+      "recipe": "sum(cantor-cube-face-sequences, sum(sum(perfect-set-layers, countable-closure-interval), product(menger-filter-set-with-isolated-points, baire-space)))"
+    },
+    {
+      "pattern": "100101000001001000001000000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, sum(rational-rows, product(sum(sum(appert-space, rationals), sum(branch-fan, kirch-space)), baire-space))))"
+    },
+    {
+      "pattern": "100101000001001000001000010",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, product(sum(alexandroff-duplicate(rationals), sum(product(arens-fort-space, irregular-lattice), branch-fan)), baire-space)))"
+    },
+    {
+      "pattern": "100101000001001000001000011",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, product(sum(product(arens-fort-space, irregular-lattice), branch-fan), baire-space)))"
+    },
+    {
+      "pattern": "100101000001001000001100000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(sum(perfect-set-layers, product(refined-rigid-tree, real-direct-sum)), erdos-star))"
+    },
+    {
+      "pattern": "100101000001001000001100010",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, product(sum(appert-space, alexandroff-duplicate(rationals)), baire-space)))"
+    },
+    {
+      "pattern": "100101000001001000001100011",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, product(appert-space, baire-space)))"
+    },
+    {
+      "pattern": "100101000001001100000000000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, sum(rational-rows, product(sum(kirch-space, weak-hilbert-space), paired-moore))))"
+    },
+    {
+      "pattern": "100101000001001100100000000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(sum(cantor-cube-face-limits, sum(product(branch-fan, rationals), sum(rational-rows, weak-hilbert-space))), product(k-topology, menger-filter-set-with-dense-countable-set)))"
+    },
+    {
+      "pattern": "100101000001001100100100000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(sum(cantor-cube-face-limits, weak-hilbert-space), product(k-topology, menger-filter-set-with-dense-countable-set)))"
+    },
+    {
+      "pattern": "100101000001001100101000000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(sum(perfect-set-layers, countable-closure-interval), ladder-tree))"
+    },
+    {
+      "pattern": "100101000001001100101000010",
+      "recipe": "sum(product(sum(k-topology, branch-fan), countable-closure-interval), sum(cantor-cube-face-sequences, product(pointed-irrational-extension, duplicate-countable-ladder-tree)))"
+    },
+    {
+      "pattern": "100101000001001100101100000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, sum(countable-ladder-tree-times-nodes, rationals)))"
+    },
+    {
+      "pattern": "100101000001001100101100010",
+      "recipe": "sum(cantor-cube-face-sequences, product(pointed-irrational-extension, duplicate-countable-ladder-tree))"
+    },
+    {
+      "pattern": "100101000001001100101110000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(sum(perfect-set-layers, countable-closure-interval), countable-ladder-tree-times-nodes))"
+    },
+    {
+      "pattern": "100101000001001100101110100",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, countable-ladder-tree-times-nodes))"
+    },
+    {
+      "pattern": "100101000001001110101000000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, sum(product(branch-fan, rationals), sum(rational-rows, sum(pointed-irrational-extension, weak-hilbert-space)))))"
+    },
+    {
+      "pattern": "100101000001001110101000010",
+      "recipe": "sum(product(sum(k-topology, branch-fan), countable-closure-interval), sum(cantor-cube-face-sequences, sum(sum(perfect-set-layers, product(countable-closure-interval, finite-leaf-extension(sum(fort-plank, refined-rigid-tree)))), pointed-irrational-extension)))"
+    },
+    {
+      "pattern": "100101000001001110101000011",
+      "recipe": "sum(product(sum(k-topology, branch-fan), countable-closure-interval), sum(cantor-cube-face-sequences, sum(perfect-set-layers, sum(product(pointed-irrational-extension, branch-fan), product(pointed-irrational-extension, appert-space)))))"
+    },
+    {
+      "pattern": "100101000001001110101100000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(sum(perfect-set-layers, countable-closure-interval), rationals))"
+    },
+    {
+      "pattern": "100101000001001110101100010",
+      "recipe": "sum(cantor-cube-face-sequences, sum(sum(perfect-set-layers, product(countable-closure-interval, finite-leaf-extension(sum(fort-plank, refined-rigid-tree)))), pointed-irrational-extension))"
+    },
+    {
+      "pattern": "100101000001001110101100011",
+      "recipe": "sum(cantor-cube-face-sequences, sum(sum(perfect-set-layers, countable-closure-interval), pointed-irrational-extension))"
+    },
+    {
+      "pattern": "100101000001001110101111000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, product(countable-closure-interval, real-direct-sum)))"
+    },
+    {
+      "pattern": "100101000001001110101111010",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, product(countable-closure-interval, finite-leaf-extension(sum(fort-plank, refined-rigid-tree)))))"
+    },
+    {
+      "pattern": "100101000001001110101111011",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, countable-closure-interval))"
+    },
+    {
+      "pattern": "100101000001001110101111100",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, product(cofinal-flips, real-direct-sum)))"
+    },
+    {
       "pattern": "100101000011000110101000000",
       "recipe": "sum(sequence-cone, sum(sum(kirch-space, warsaw-circle), sum(sum(appert-space, opc-rationals), branch-fan)))"
     },
@@ -28038,6 +28306,18 @@
       "recipe": "sum(perfect-set-sequences-limit, sum(arens-fort-triangle, sum(opc-arens-space, appert-space)))"
     },
     {
+      "pattern": "100101000011001110101000000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, sum(product(branch-fan, rationals), sum(rational-rows, sum(kirch-space, weak-hilbert-space)))))"
+    },
+    {
+      "pattern": "100101000011001110101100000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(sum(perfect-set-layers, product(refined-rigid-tree, real-direct-sum)), rationals))"
+    },
+    {
+      "pattern": "100101000011001110101111100",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, product(refined-rigid-tree, real-direct-sum)))"
+    },
+    {
       "pattern": "100101010000000000000000000",
       "recipe": "sum(reals-cocountable-point, sum(sequence-cone, sum(long-ray, van-douwen-space)))"
     },
@@ -28048,6 +28328,18 @@
     {
       "pattern": "100101010000000000000000011",
       "recipe": "sum(two-arcs-sharing-a-ray, sum(arens-fort-triangle, sum(deleted-diameter, cross-fan)))"
+    },
+    {
+      "pattern": "100101010000001000000000000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, sum(deleted-diameter, rational-rows)))"
+    },
+    {
+      "pattern": "100101010000001000000000010",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, sum(deleted-diameter, sum(van-mill-boolean-group, sorgenfrey-line))))"
+    },
+    {
+      "pattern": "100101010000001000000000011",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, deleted-diameter))"
     },
     {
       "pattern": "100101010001000000000000000",
@@ -28222,6 +28514,62 @@
       "recipe": "sum(perfect-set-sequences-limit, sum(sum(opc-arens-space, arens-fort-triangle), bernstein-fort))"
     },
     {
+      "pattern": "100101010001001000000000000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, sum(deleted-radius, rational-rows)))"
+    },
+    {
+      "pattern": "100101010001001000000000010",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, sum(deleted-radius, sum(van-mill-boolean-group, sorgenfrey-line))))"
+    },
+    {
+      "pattern": "100101010001001000000000011",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, deleted-radius))"
+    },
+    {
+      "pattern": "100101010001001000000100000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(sum(real-direct-sum, perfect-set-layers), product(menger-filter-set-with-isolated-points, baire-space)))"
+    },
+    {
+      "pattern": "100101010001001000000100010",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, product(menger-filter-set-with-isolated-points, baire-space)))"
+    },
+    {
+      "pattern": "100101010001001000001100000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(sum(real-direct-sum, perfect-set-layers), erdos-star))"
+    },
+    {
+      "pattern": "100101010001001000001100010",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, product(alexandroff-duplicate(rationals), baire-space)))"
+    },
+    {
+      "pattern": "100101010001001000001100011",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, erdos-star))"
+    },
+    {
+      "pattern": "100101010001001100100100000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(wide-set-layers, product(k-topology, menger-filter-set-with-dense-countable-set)))"
+    },
+    {
+      "pattern": "100101010001001100101000000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, ladder-tree))"
+    },
+    {
+      "pattern": "100101010001001100101100000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, sum(real-direct-sum, hurewicz-set-with-dense-countable-set)))"
+    },
+    {
+      "pattern": "100101010001001110101100000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(sum(real-direct-sum, perfect-set-layers), pointed-irrational-extension))"
+    },
+    {
+      "pattern": "100101010001001110101100010",
+      "recipe": "sum(cantor-cube-face-sequences, sum(wide-set-layers, product(pointed-irrational-extension, alexandroff-duplicate(rationals))))"
+    },
+    {
+      "pattern": "100101010001001110101100011",
+      "recipe": "sum(cantor-cube-face-sequences, sum(wide-set-layers, pointed-irrational-extension))"
+    },
+    {
       "pattern": "100101010011000110101000000",
       "recipe": "sum(reals-cocountable-point, sum(sequence-cone, sum(sum(plane, opc-rationals), branch-fan)))"
     },
@@ -28318,6 +28666,18 @@
       "recipe": "sum(perfect-set-sequences-limit, sum(sum(arens-space, opc-arens-space), arens-fort-triangle))"
     },
     {
+      "pattern": "100101010011001110101100000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(perfect-set-layers, rationals))"
+    },
+    {
+      "pattern": "100101010011001110101111100",
+      "recipe": "sum(cantor-cube-face-sequences, sum(real-direct-sum, perfect-set-layers))"
+    },
+    {
+      "pattern": "100101010011001110101111111",
+      "recipe": "sum(cantor-cube-face-sequences, perfect-set-layers)"
+    },
+    {
       "pattern": "100101010111000110101111100",
       "recipe": "sum(arens-fort-triangle, sum(opc-rationals, modified-telophase))"
     },
@@ -28352,6 +28712,18 @@
     {
       "pattern": "100101011000000000000000011",
       "recipe": "sum(two-arcs-sharing-a-ray, sum(deleted-diameter, cross-fan))"
+    },
+    {
+      "pattern": "100101011000001000000000000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(deleted-diameter, rational-rows))"
+    },
+    {
+      "pattern": "100101011000001000000000010",
+      "recipe": "sum(cantor-cube-face-sequences, sum(deleted-diameter, sum(van-mill-boolean-group, sorgenfrey-line)))"
+    },
+    {
+      "pattern": "100101011000001000000000011",
+      "recipe": "sum(cantor-cube-face-sequences, deleted-diameter)"
     },
     {
       "pattern": "100101011001000000000000000",
@@ -28526,6 +28898,58 @@
       "recipe": "sum(opc-arens-space, sum(perfect-set-sequences-limit, bernstein-fort))"
     },
     {
+      "pattern": "100101011001001000000000000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(deleted-radius, rational-rows))"
+    },
+    {
+      "pattern": "100101011001001000000000010",
+      "recipe": "sum(cantor-cube-face-sequences, sum(deleted-radius, sum(van-mill-boolean-group, sorgenfrey-line)))"
+    },
+    {
+      "pattern": "100101011001001000000000011",
+      "recipe": "sum(cantor-cube-face-sequences, deleted-radius)"
+    },
+    {
+      "pattern": "100101011001001000000100000",
+      "recipe": "sum(cantor-cube-face-sequences, product(product(k-topology, menger-filter-set-with-dense-countable-set), baire-space))"
+    },
+    {
+      "pattern": "100101011001001000000100010",
+      "recipe": "sum(cantor-cube-face-sequences, product(product(menger-filter-set-with-isolated-points, baire-space), irregular-lattice))"
+    },
+    {
+      "pattern": "100101011001001000001100000",
+      "recipe": "sum(real-direct-sum, sum(cantor-cube-face-sequences, product(k-topology, baire-space)))"
+    },
+    {
+      "pattern": "100101011001001000001100010",
+      "recipe": "sum(cantor-cube-face-sequences, product(sum(k-topology, alexandroff-duplicate(rationals)), baire-space))"
+    },
+    {
+      "pattern": "100101011001001000001100011",
+      "recipe": "sum(cantor-cube-face-sequences, product(k-topology, baire-space))"
+    },
+    {
+      "pattern": "100101011001001100100100000",
+      "recipe": "sum(cantor-cube-face-sequences, product(k-topology, menger-filter-set-with-dense-countable-set))"
+    },
+    {
+      "pattern": "100101011001001100101000000",
+      "recipe": "sum(kirch-space, sum(cantor-cube-face-sequences, ladder-tree))"
+    },
+    {
+      "pattern": "100101011001001110101100000",
+      "recipe": "sum(real-direct-sum, sum(cantor-cube-face-sequences, pointed-irrational-extension))"
+    },
+    {
+      "pattern": "100101011001001110101100010",
+      "recipe": "sum(cantor-cube-face-sequences, product(pointed-irrational-extension, alexandroff-duplicate(rationals)))"
+    },
+    {
+      "pattern": "100101011001001110101100011",
+      "recipe": "sum(cantor-cube-face-sequences, pointed-irrational-extension)"
+    },
+    {
       "pattern": "100101011011000110101000000",
       "recipe": "sum(sequence-cone, sum(sum(plane, opc-rationals), branch-fan))"
     },
@@ -28622,6 +29046,10 @@
       "recipe": "sum(sum(arens-space, opc-arens-space), perfect-set-sequences-limit)"
     },
     {
+      "pattern": "100101011011001110101100000",
+      "recipe": "sum(cantor-cube-face-sequences, kirch-space)"
+    },
+    {
       "pattern": "100101011111000110101111100",
       "recipe": "sum(opc-rationals, modified-telophase)"
     },
@@ -28656,6 +29084,18 @@
     {
       "pattern": "100101100000000000000000011",
       "recipe": "sum(two-arcs-sharing-a-ray, sum(arens-fort-triangle, sum(misra-e0, cross-fan)))"
+    },
+    {
+      "pattern": "100101100000001000000000000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(cantor-cube-face-limits, sum(bridge-tree-point, rational-rows)))"
+    },
+    {
+      "pattern": "100101100000001000000000010",
+      "recipe": "sum(cantor-cube-face-sequences, sum(cantor-cube-face-limits, sum(naturals-continuum-power, sum(van-mill-boolean-group, sorgenfrey-line))))"
+    },
+    {
+      "pattern": "100101100000001000000000011",
+      "recipe": "sum(cantor-cube-face-sequences, sum(cantor-cube-face-limits, naturals-continuum-power))"
     },
     {
       "pattern": "100101100001000000000000000",
@@ -28926,6 +29366,94 @@
       "recipe": "sum(perfect-set-sequences-limit, sum(fortissimo-square, sum(arens-fort-triangle, appert-space)))"
     },
     {
+      "pattern": "100101100001001000000000000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(cantor-cube-face-limits, sum(rational-rows, sum(sorgenfrey-line, weak-hilbert-space))))"
+    },
+    {
+      "pattern": "100101100001001000000000010",
+      "recipe": "sum(cantor-cube-face-sequences, sum(cantor-cube-face-limits, sum(bernstein-sine-network, product(appert-space, sorgenfrey-line))))"
+    },
+    {
+      "pattern": "100101100001001000000000011",
+      "recipe": "sum(cantor-cube-face-sequences, sum(cantor-cube-face-limits, product(appert-space, sorgenfrey-line)))"
+    },
+    {
+      "pattern": "100101100001001000000100000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(sum(cantor-cube-face-limits, weak-hilbert-space), product(menger-filter-set-with-isolated-points, baire-space)))"
+    },
+    {
+      "pattern": "100101100001001000000100010",
+      "recipe": "sum(cantor-cube-face-sequences, product(sum(appert-space, product(menger-filter-set-with-isolated-points, baire-space)), baire-space))"
+    },
+    {
+      "pattern": "100101100001001000001000000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(cantor-cube-face-limits, sum(rational-rows, product(sum(weak-hilbert-space, branch-fan), baire-space))))"
+    },
+    {
+      "pattern": "100101100001001000001000010",
+      "recipe": "sum(cantor-cube-face-sequences, sum(cantor-cube-face-limits, product(sum(branch-fan, alexandroff-duplicate(rigid-tree-layer-plus-appert-space)), baire-space)))"
+    },
+    {
+      "pattern": "100101100001001000001000011",
+      "recipe": "sum(cantor-cube-face-sequences, sum(cantor-cube-face-limits, product(sum(branch-fan, appert-space), baire-space)))"
+    },
+    {
+      "pattern": "100101100001001000001100000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(sum(cantor-cube-face-limits, weak-hilbert-space), erdos-star))"
+    },
+    {
+      "pattern": "100101100001001000001100010",
+      "recipe": "sum(cantor-cube-face-sequences, product(sum(appert-space, alexandroff-duplicate(rationals)), baire-space))"
+    },
+    {
+      "pattern": "100101100001001000001100011",
+      "recipe": "sum(cantor-cube-face-sequences, product(appert-space, baire-space))"
+    },
+    {
+      "pattern": "100101100001001100000000000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(cantor-cube-face-limits, sum(rational-rows, product(weak-hilbert-space, paired-moore))))"
+    },
+    {
+      "pattern": "100101100001001100100000000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(sum(cantor-cube-face-limits, sum(product(branch-fan, rationals), sum(rational-rows, weak-hilbert-space))), sum(real-direct-sum, menger-filter-set-with-dense-countable-set)))"
+    },
+    {
+      "pattern": "100101100001001100100100000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(sum(cantor-cube-face-limits, weak-hilbert-space), sum(real-direct-sum, menger-filter-set-with-dense-countable-set)))"
+    },
+    {
+      "pattern": "100101100001001100101000000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(sum(cantor-cube-face-limits, weak-hilbert-space), ladder-tree))"
+    },
+    {
+      "pattern": "100101100001001100101100000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(countable-ladder-tree-times-nodes, rationals))"
+    },
+    {
+      "pattern": "100101100001001100101110000",
+      "recipe": "sum(product(interval-with-leaves, real-direct-sum), sum(cantor-cube-face-sequences, countable-ladder-tree-times-nodes))"
+    },
+    {
+      "pattern": "100101100001001100101110100",
+      "recipe": "sum(cantor-cube-face-sequences, countable-ladder-tree-times-nodes)"
+    },
+    {
+      "pattern": "100101100001001110101000000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(cantor-cube-face-limits, sum(rational-rows, product(sum(product(fortissimo-uncountable, cantor-set), branch-fan), rationals))))"
+    },
+    {
+      "pattern": "100101100001001110101100000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(sum(cantor-cube-face-limits, product(cofinal-flips, real-direct-sum)), rationals))"
+    },
+    {
+      "pattern": "100101100001001110101111000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(cantor-cube-face-limits, product(interval-with-leaves, real-direct-sum)))"
+    },
+    {
+      "pattern": "100101100001001110101111100",
+      "recipe": "sum(cantor-cube-face-sequences, product(cofinal-flips, real-direct-sum))"
+    },
+    {
       "pattern": "100101100011000110101000000",
       "recipe": "sum(sequence-cone, sum(fourteen-set-original, sum(appert-space, sum(cross-fan, branch-fan))))"
     },
@@ -29022,6 +29550,18 @@
       "recipe": "sum(perfect-set-sequences-limit, sum(arens-fort-triangle, appert-space))"
     },
     {
+      "pattern": "100101100011001110101000000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(cantor-cube-face-limits, sum(product(branch-fan, rationals), sum(rational-rows, weak-hilbert-space))))"
+    },
+    {
+      "pattern": "100101100011001110101100000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(sum(cantor-cube-face-limits, weak-hilbert-space), rationals))"
+    },
+    {
+      "pattern": "100101100011001110101111100",
+      "recipe": "sum(cantor-cube-face-sequences, sum(cantor-cube-face-limits, weak-hilbert-space))"
+    },
+    {
       "pattern": "100101110000000000000000000",
       "recipe": "sum(arens-fort-triangle, sum(sequence-cone, sum(fan-test-tree, cross-fan)))"
     },
@@ -29032,6 +29572,18 @@
     {
       "pattern": "100101110000000000000000011",
       "recipe": "sum(two-arcs-sharing-a-ray, sum(arens-fort-triangle, product(converging-sequence-non-hausdorff, franklin-rajagopalan-initial-plus-naturals)))"
+    },
+    {
+      "pattern": "100101110000001000000000000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(cantor-cube-face-limits, sum(baire-metric-c, rational-rows)))"
+    },
+    {
+      "pattern": "100101110000001000000000010",
+      "recipe": "sum(cantor-cube-face-sequences, sum(cantor-cube-face-limits, cantor-tree-metric-amalgam-rationals-cone-blowup))"
+    },
+    {
+      "pattern": "100101110000001000000000011",
+      "recipe": "sum(cantor-cube-face-sequences, sum(cantor-cube-face-limits, baire-metric-c))"
     },
     {
       "pattern": "100101110001000000000000000",
@@ -29198,6 +29750,50 @@
       "recipe": "sum(perfect-set-sequences-limit, sum(arens-fort-triangle, bernstein-fort))"
     },
     {
+      "pattern": "100101110001001000000000000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(cantor-cube-face-limits, sum(rational-rows, sorgenfrey-line)))"
+    },
+    {
+      "pattern": "100101110001001000000000010",
+      "recipe": "sum(cantor-cube-face-sequences, sum(cantor-cube-face-limits, sum(van-mill-boolean-group, sorgenfrey-line)))"
+    },
+    {
+      "pattern": "100101110001001000000000011",
+      "recipe": "sum(cantor-cube-face-sequences, sum(cantor-cube-face-limits, sorgenfrey-line))"
+    },
+    {
+      "pattern": "100101110001001000000100000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(sum(real-direct-sum, cantor-cube-face-limits), product(menger-filter-set-with-isolated-points, baire-space)))"
+    },
+    {
+      "pattern": "100101110001001000000100010",
+      "recipe": "sum(cantor-cube-face-sequences, sum(wide-set-layers, product(menger-filter-set-with-isolated-points, baire-space)))"
+    },
+    {
+      "pattern": "100101110001001000001100000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(sum(real-direct-sum, cantor-cube-face-limits), erdos-star))"
+    },
+    {
+      "pattern": "100101110001001000001100010",
+      "recipe": "sum(cantor-cube-face-sequences, sum(wide-set-layers, product(alexandroff-duplicate(rationals), baire-space)))"
+    },
+    {
+      "pattern": "100101110001001000001100011",
+      "recipe": "sum(cantor-cube-face-sequences, sum(wide-set-layers, erdos-star))"
+    },
+    {
+      "pattern": "100101110001001100100100000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(wide-set-layers, sum(real-direct-sum, menger-filter-set-with-dense-countable-set)))"
+    },
+    {
+      "pattern": "100101110001001100101000000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(wide-set-layers, ladder-tree))"
+    },
+    {
+      "pattern": "100101110001001100101100000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(wide-set-layers, sum(real-direct-sum, hurewicz-set-with-dense-countable-set)))"
+    },
+    {
       "pattern": "100101110011000110101000000",
       "recipe": "sum(arens-fort-triangle, sum(sequence-cone, sum(fourteen-set-original, sum(cross-fan, branch-fan))))"
     },
@@ -29286,6 +29882,18 @@
       "recipe": "sum(perfect-set-sequences-limit, sum(arens-space, arens-fort-triangle))"
     },
     {
+      "pattern": "100101110011001110101100000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(wide-set-layers, rationals))"
+    },
+    {
+      "pattern": "100101110011001110101111100",
+      "recipe": "sum(cantor-cube-face-sequences, sum(real-direct-sum, cantor-cube-face-limits))"
+    },
+    {
+      "pattern": "100101110011001110101111111",
+      "recipe": "sum(cantor-cube-face-sequences, wide-set-layers)"
+    },
+    {
       "pattern": "100101110111000110101111110",
       "recipe": "sum(two-arcs-sharing-a-ray, sum(arens-fort-triangle, sum(compact-leaves, torus)))"
     },
@@ -29312,6 +29920,18 @@
     {
       "pattern": "100101111000000000000000011",
       "recipe": "sum(two-arcs-sharing-a-ray, product(converging-sequence-non-hausdorff, franklin-rajagopalan-initial-plus-naturals))"
+    },
+    {
+      "pattern": "100101111000001000000000000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(baire-metric-c, rational-rows))"
+    },
+    {
+      "pattern": "100101111000001000000000010",
+      "recipe": "sum(cantor-cube-face-sequences, cantor-tree-metric-amalgam-rationals-cone-blowup)"
+    },
+    {
+      "pattern": "100101111000001000000000011",
+      "recipe": "sum(cantor-cube-face-sequences, baire-metric-c)"
     },
     {
       "pattern": "100101111000110000000000011",
@@ -29482,6 +30102,50 @@
       "recipe": "sum(perfect-set-sequences-limit, bernstein-fort)"
     },
     {
+      "pattern": "100101111001001000000000000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(rational-rows, sorgenfrey-line))"
+    },
+    {
+      "pattern": "100101111001001000000000010",
+      "recipe": "sum(cantor-cube-face-sequences, sum(van-mill-boolean-group, sorgenfrey-line))"
+    },
+    {
+      "pattern": "100101111001001000000000011",
+      "recipe": "sum(cantor-cube-face-sequences, sorgenfrey-line)"
+    },
+    {
+      "pattern": "100101111001001000000100000",
+      "recipe": "sum(real-direct-sum, sum(cantor-cube-face-sequences, product(menger-filter-set-with-isolated-points, baire-space)))"
+    },
+    {
+      "pattern": "100101111001001000000100010",
+      "recipe": "sum(cantor-cube-face-sequences, product(menger-filter-set-with-isolated-points, baire-space))"
+    },
+    {
+      "pattern": "100101111001001000001100000",
+      "recipe": "sum(real-direct-sum, sum(cantor-cube-face-sequences, erdos-star))"
+    },
+    {
+      "pattern": "100101111001001000001100010",
+      "recipe": "sum(cantor-cube-face-sequences, product(alexandroff-duplicate(rationals), baire-space))"
+    },
+    {
+      "pattern": "100101111001001000001100011",
+      "recipe": "sum(cantor-cube-face-sequences, erdos-star)"
+    },
+    {
+      "pattern": "100101111001001100100100000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(real-direct-sum, menger-filter-set-with-dense-countable-set))"
+    },
+    {
+      "pattern": "100101111001001100101000000",
+      "recipe": "sum(cantor-cube-face-sequences, ladder-tree)"
+    },
+    {
+      "pattern": "100101111001001100101100000",
+      "recipe": "sum(cantor-cube-face-sequences, sum(real-direct-sum, hurewicz-set-with-dense-countable-set))"
+    },
+    {
       "pattern": "100101111011000110101000000",
       "recipe": "sum(sequence-cone, sum(fourteen-set-original, sum(cross-fan, branch-fan)))"
     },
@@ -29568,6 +30232,18 @@
     {
       "pattern": "100101111011000111111111111",
       "recipe": "sum(arens-space, perfect-set-sequences-limit)"
+    },
+    {
+      "pattern": "100101111011001110101100000",
+      "recipe": "sum(cantor-cube-face-sequences, rationals)"
+    },
+    {
+      "pattern": "100101111011001110101111100",
+      "recipe": "sum(real-direct-sum, cantor-cube-face-sequences)"
+    },
+    {
+      "pattern": "100101111011001110101111111",
+      "recipe": "cantor-cube-face-sequences"
     },
     {
       "pattern": "100101111011110110101111111",
