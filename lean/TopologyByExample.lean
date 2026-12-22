@@ -205,6 +205,11 @@ public import TopologyByExample.Operators.CofinitePointHomeoTransfers
 public import TopologyByExample.Operators.CofinitePointHomeoTransfers.Records
 public import TopologyByExample.Operators.CofiniteRefinement
 public import TopologyByExample.Operators.CoherentRetract
+public import TopologyByExample.Operators.ConnectorCore
+public import TopologyByExample.Operators.ConnectorExtension
+public import TopologyByExample.Operators.ConnectorRelabel
+public import TopologyByExample.Operators.ConnectorSymmetry
+public import TopologyByExample.Operators.ConnectorTopology
 public import TopologyByExample.Operators.ColimitPower
 public import TopologyByExample.Operators.CompactChain
 public import TopologyByExample.Operators.CoreExtensionTransfers
