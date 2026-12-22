@@ -144,7 +144,7 @@ def lean_proofs(site: Site) -> list[list[str | None]]:
     return [[d.proof for d in m.decls] for m in site.lean_modules]
 
 
-def lean_data(site: Site) -> str:
+def lean_data(site: Site, *, include_uses: bool = True) -> str:
     """What the Lean module pages read, as JSON (see ``tbe_site::lean::LeanSite``), but the
     large parts, which the binding reads from the builder's objects (:func:`lean_pages`): each
     module's declarations and items, and each declaration's page."""
@@ -207,8 +207,12 @@ def lean_data(site: Site) -> str:
         "module_pages": {name: m.page for name, m in site.lean_module.items()},
         "word_kws": sorted(_FAST_WORD_KWS), "err_kws": sorted(_FAST_ERR_KWS), "ops": list(FAST_OPS),
         "mathlib_decls": mathlib,
-        "uses": [[[page, anchor], [[_text(label), href] for label, href in uses]]
-                 for (page, anchor), uses in site.decl_uses.items()],
+        "uses": (
+            [[[page, anchor], [[_text(label), href] for label, href in uses]]
+             for (page, anchor), uses in site.decl_uses.items()]
+            if include_uses
+            else []
+        ),
         "title_plain": title_plain,
         "modules": modules,
     }
@@ -222,7 +226,13 @@ def lean_pages(site: Site, proofs: list[list[str | None]] | bool) -> Any:
         return str(site.decl_heading(m, d, ROOT_SENTINEL))
 
     return _query.LeanPages(
-        lean_data(site), site.lean_modules, None if proofs is True else proofs, site._native_decls_arg(), heading
+        lean_data(site, include_uses=False),
+        site.lean_modules,
+        None if proofs is True else proofs,
+        site._native_decls_arg(),
+        heading,
+        site.decl_uses,
+        Markup,
     )
 
 
@@ -432,7 +442,7 @@ def _native_content_url(site: Site) -> dict[str, str | None]:
     return content_url
 
 
-def theorem_pages(site: Site) -> Any:
+def theorem_pages(site: Site, *, content_url_map: Any = None) -> Any:
     """The native renderer's copy of what the theorem pages read (``_query.TheoremPages``)."""
     from markupsafe import escape as html_escape
 
@@ -497,7 +507,7 @@ def theorem_pages(site: Site) -> Any:
     statuses = {t.status for t in c.theorems.values()}
     draft_map = {st: str(site.draft_html(st)) for st in statuses}
 
-    content_url = _native_content_url(site)
+    content_url = None if content_url_map is not None else _native_content_url(site)
 
     head_obj = {
         "site": _jsonable({"config": {"title": cfg.title}, "drafts": bool(site.drafts),
@@ -510,9 +520,10 @@ def theorem_pages(site: Site) -> Any:
         "conditions": conditions_list,
         "slices": slices_map,
         "draft_html": draft_map,
-        "content_url": content_url,
         "valid_tex": list(_VALID_TEX),
     }
+    if content_url is not None:
+        head_obj["content_url"] = content_url
     dumped = _query.json_dumps(head_obj, sort_keys=False, ensure_ascii=False, compact=True) if hasattr(_query, "json_dumps") else None
     head = dumped if dumped is not None else json.dumps(head_obj)
 
@@ -612,6 +623,7 @@ def theorem_pages(site: Site) -> Any:
         references_by_id,
         cells,
         examples,
+        content_url_map,
     )
 
 
@@ -656,7 +668,7 @@ def _filter_box_html_direct(target: str, what: str) -> str:
     )
 
 
-def space_pages(site: Site) -> Any:
+def space_pages(site: Site, *, content_url_map: Any = None) -> Any:
     """Prepare the native Rust renderer for all standalone space pages (``_query.SpacePages``)."""
     from markupsafe import escape as html_escape
 
@@ -687,7 +699,7 @@ def space_pages(site: Site) -> Any:
             axiom_keys.update(r.axioms)
     axioms_map = {a: str(site.axiom_literal_html(a, root)) for a in axiom_keys}
 
-    content_url = _native_content_url(site)
+    content_url = None if content_url_map is not None else _native_content_url(site)
 
     # Pre-build deduplicated cardinal rows & tails
     ct = site.cardinals
@@ -917,9 +929,10 @@ def space_pages(site: Site) -> Any:
         "legend_html": legend_html,
         "default_cardinal_tail": default_cardinal_tail,
         "axioms": axioms_map,
-        "content_url": content_url,
         "valid_tex": list(_VALID_TEX),
     }
+    if content_url is not None:
+        head_obj["content_url"] = content_url
     dumped = _query.json_dumps(head_obj, sort_keys=False, ensure_ascii=False, compact=True) if hasattr(_query, "json_dumps") else None
     head = dumped if dumped is not None else json.dumps(head_obj)
 
@@ -932,10 +945,11 @@ def space_pages(site: Site) -> Any:
         str(site.full.root),
         cells,
         examples,
+        content_url_map,
     )
 
 
-def property_pages(site: Site) -> Any:
+def property_pages(site: Site, *, content_url_map: Any = None) -> Any:
     """Prepare the native Rust renderer for all property pages (``_query.PropertyPages``)."""
     from markupsafe import escape as html_escape
 
@@ -955,7 +969,7 @@ def property_pages(site: Site) -> Any:
     filter_theorems_html = _filter_box_html_direct("prop-theorems", "theorems")
     filter_col_html = _filter_box_html_direct("col-table", "spaces")
 
-    content_url = _native_content_url(site)
+    content_url = None if content_url_map is not None else _native_content_url(site)
 
     # Pre-index implication diagrams per property so each property lookup is O(1).
     diagrams_by_prop: dict[str, list[tuple[str, str, str]]] = {}
@@ -1143,9 +1157,10 @@ def property_pages(site: Site) -> Any:
                     "sri": f' integrity="{integrity}" crossorigin="anonymous"' if integrity else ""},
         "filter_theorems_html": filter_theorems_html,
         "filter_col_html": filter_col_html,
-        "content_url": content_url,
         "valid_tex": list(_VALID_TEX),
     }
+    if content_url is not None:
+        head_obj["content_url"] = content_url
     dumped = _query.json_dumps(head_obj, sort_keys=False, ensure_ascii=False, compact=True) if hasattr(_query, "json_dumps") else None
     head = dumped if dumped is not None else json.dumps(head_obj)
 
@@ -1156,10 +1171,11 @@ def property_pages(site: Site) -> Any:
         theorem_items,
         str(site.full.root),
         cells,
+        content_url_map,
     )
 
 
-def family_pages(site: Site) -> Any:
+def family_pages(site: Site, *, content_url_map: Any = None) -> Any:
     """Prepare the native Rust renderer for all family pages (``_query.FamilyPages``)."""
     from markupsafe import escape as html_escape
 
@@ -1190,7 +1206,7 @@ def family_pages(site: Site) -> Any:
             for r in c.spaces[sid].results.values():
                 axiom_keys.update(r.axioms)
     axioms_map = {a: str(site.axiom_literal_html(a, root)) for a in axiom_keys}
-    content_url = _native_content_url(site)
+    content_url = None if content_url_map is not None else _native_content_url(site)
 
     ct = site.cardinals
     cardinal_rows: list[str] = []
@@ -1464,9 +1480,10 @@ def family_pages(site: Site) -> Any:
         "legend_many_html": legend_many_html,
         "default_cardinal_tail": default_cardinal_tail,
         "axioms": axioms_map,
-        "content_url": content_url,
         "valid_tex": list(_VALID_TEX),
     }
+    if content_url is not None:
+        head_obj["content_url"] = content_url
     dumped = _query.json_dumps(head_obj, sort_keys=False, ensure_ascii=False, compact=True) if hasattr(_query, "json_dumps") else None
     head = dumped if dumped is not None else json.dumps(head_obj)
 
@@ -1478,6 +1495,7 @@ def family_pages(site: Site) -> Any:
         str(site.full.root),
         cells,
         examples,
+        content_url_map,
     )
 
 
@@ -1549,9 +1567,16 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
         with HOST_LOCK:
             cat_obj = catalogue_pages(site)
         cat_thread = launch("catalogue-pages", cat_obj, [], max_threads=per_pool)
+    content_url_map: Any = None
+    if (
+        (include_theorems or include_spaces or include_properties or include_families)
+        and hasattr(_query, "ContentUrlMap")
+    ):
+        with HOST_LOCK:
+            content_url_map = _query.ContentUrlMap(_native_content_url(site))
     if include_theorems:
         with HOST_LOCK:
-            thm_obj = theorem_pages(site)
+            thm_obj = theorem_pages(site, content_url_map=content_url_map)
         thm_wait = [lean_thread] if (paired_pools and lean_thread is not None) else []
         # Theorem pages are the largest lane (911 MB); allow full worker parallelism once lean finishes
         # so the tail never stalls on 2 threads after space/view pages complete.
@@ -1559,18 +1584,18 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
     sp_thread: threading.Thread | None = None
     if include_spaces:
         with HOST_LOCK:
-            sp_obj = space_pages(site)
+            sp_obj = space_pages(site, content_url_map=content_url_map)
         sp_wait = [cat_thread] if (paired_pools and cat_thread is not None) else []
         sp_thread = launch("space-pages", sp_obj, sp_wait, has_excluded=True, max_threads=per_pool)
     prop_thread: threading.Thread | None = None
     if include_properties:
         with HOST_LOCK:
-            prop_obj = property_pages(site)
+            prop_obj = property_pages(site, content_url_map=content_url_map)
         prop_wait = [sp_thread] if (paired_pools and sp_thread is not None) else ([cat_thread] if (paired_pools and cat_thread is not None) else [])
         prop_thread = launch("property-pages", prop_obj, prop_wait, has_excluded=True, max_threads=per_pool)
     if include_families:
         with HOST_LOCK:
-            fam_obj = family_pages(site)
+            fam_obj = family_pages(site, content_url_map=content_url_map)
         fam_wait = [prop_thread] if (paired_pools and prop_thread is not None) else ([sp_thread] if (paired_pools and sp_thread is not None) else [])
         launch("family-pages", fam_obj, fam_wait, has_excluded=True, max_threads=per_pool)
 

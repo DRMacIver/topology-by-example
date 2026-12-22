@@ -319,17 +319,22 @@ print(json.dumps(plan, indent=2))
 
 @pytest.fixture(scope="module")
 def _heavy_shard_runs(tmp_path_factory):
-    """Run the 5 independent subprocess/rebalance tests concurrently across worker threads."""
-    _live_plan_17_workers()
+    """Run the 6 independent subprocess/plan/rebalance tasks concurrently across worker threads."""
+    shards = _load_shards_module()
+    lean_dir = REPO_ROOT / "lean"
     dirs = {k: tmp_path_factory.mktemp(k) for k in ("rebal", "silos", "warm", "syn")}
-    with ThreadPoolExecutor(max_workers=5) as pool:
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        # Start subprocess tasks immediately (zero GIL contention) while warming the shared
+        # Lean-tree scan + 17-worker plan once on the main thread.
         futs = {
-            "rebal": pool.submit(_run_live_rebalance, dirs["rebal"]),
-            "silos": pool.submit(_run_dual_silos, dirs["silos"]),
             "warm": pool.submit(_run_warm_rebuild, dirs["warm"]),
             "syn": pool.submit(_run_synthetic_hashseed, dirs["syn"]),
             "live": pool.submit(_run_live_hashseed),
         }
+        _live_plan_17_workers()
+        futs["plan19"] = pool.submit(shards.compute_plan, lean_dir, workers=19, max_waves=9)
+        futs["rebal"] = pool.submit(_run_live_rebalance, dirs["rebal"])
+        futs["silos"] = pool.submit(_run_dual_silos, dirs["silos"])
         return {k: f.result() for k, f in futs.items()}
 
 
@@ -360,10 +365,8 @@ def test_simulation_cost_is_independent_of_set_order():
         assert total == 0.6
 
 
-def test_live_plan_is_complete_disjoint_and_topologically_valid():
-    shards = _load_shards_module()
-    lean_dir = REPO_ROOT / "lean"
-    plan = shards.compute_plan(lean_dir, workers=19, max_waves=9)
+def test_live_plan_is_complete_disjoint_and_topologically_valid(_heavy_shard_runs):
+    plan = _heavy_shard_runs["plan19"]
 
     assert plan["schema_version"] == 3
     assert plan["total_modules"] > 2000
