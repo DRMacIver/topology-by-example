@@ -24,11 +24,16 @@ from .. import _query
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 #: elements whose end tag HTML lets you omit; we always close them, so treat them like the rest
 _UNRENDERED = re.compile(r"\{\{\s*[A-Za-z_]|\{%|%\}")
-# Balanced single-line syntax-highlighting spans emitted by lean_pages.highlight carry only
-# a CSS class and no ids, links, landmarks, resources, or newlines; unwrapping them before
-# HTMLParser preserves exact text, line numbers, tag-stack checks, and error diagnostics while
-# skipping ~99% of tags on Lean module pages.
+# Balanced single-line spans carrying only a CSS class (no ids, links, landmarks, resources,
+# or newlines) and balanced single-line plain `<td>...</td>` cells; unwrapping them outside
+# scripts/styles/comments preserves exact text, line numbers, tag-stack checks, and diagnostics
+# while skipping the vast majority of trivial tags on Lean, space, property, and theorem pages.
 _TRIVIAL_LEAN_SPAN = re.compile(r'<span class="l[cknos]">([^<>\r\n]*)</span>')
+_TRIVIAL_CLASS_SPAN = re.compile(
+    r'<span class="(?:l[cknos]|muted|val-[a-z-]+|math|draft|req|group-count|crumb-sep)">([^<>\r\n]*)</span>'
+)
+_TRIVIAL_TD = re.compile(r'(?<=      )<td>([^<>\r\n]*)</td>')
+_SCRIPT_SPAN_OR_TD = re.compile(r"<script\b[^>]*>[^<]*(?:<(?!\/script>)[^<]*)*</script>", re.I)
 
 
 class _Page(HTMLParser):
@@ -131,7 +136,15 @@ def parse_page(path: Path, parser: type[_Page] | None = None) -> _Page:
 
 def _parse(text: str, parser: type[_Page] | None = None) -> _Page:
     p = (parser or _Page)()
-    if '<span class="l' in text:
+    if "<!--" not in text and "<style" not in text:
+        if "<script" not in text or not any(
+            "<span" in m.group(0) or "<td>" in m.group(0) for m in _SCRIPT_SPAN_OR_TD.finditer(text)
+        ):
+            if '<span class="' in text:
+                text = _TRIVIAL_CLASS_SPAN.sub(r"\1", text)
+            if "      <td>" in text:
+                text = _TRIVIAL_TD.sub(r"\1", text)
+    elif '<span class="l' in text:
         text = _TRIVIAL_LEAN_SPAN.sub(r"\1", text)
     p.feed(text)
     p.close()

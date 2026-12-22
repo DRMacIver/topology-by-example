@@ -1043,6 +1043,15 @@ impl PyRowResult {
             .collect())
     }
 
+    /// Return `True` iff this row and `other` (of the same table) agree on the exact set of
+    /// known properties and their boolean values, without building Python dicts.
+    fn same_values(&self, other: PyRef<'_, PyRowResult>) -> PyResult<bool> {
+        if !Arc::ptr_eq(&self.grounding.get().names, &other.grounding.get().names) {
+            return Err(PyValueError::new_err("the rows are of different tables"));
+        }
+        Ok(self.truth() == other.truth())
+    }
+
     /// The ids of the properties with a derived value, in order.
     fn properties<'py>(&self, py: Python<'py>) -> Vec<Bound<'py, PyString>> {
         let names = &self.grounding.get().names;

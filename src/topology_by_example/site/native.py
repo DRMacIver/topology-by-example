@@ -938,7 +938,9 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
         with HOST_LOCK:
             thm_obj = theorem_pages(site)
         thm_wait = [lean_thread] if (paired_pools and lean_thread is not None) else []
-        launch("theorem-pages", thm_obj, thm_wait, has_excluded=True, max_threads=per_pool)
+        # Theorem pages are the largest lane (911 MB); allow full worker parallelism once lean finishes
+        # so the tail never stalls on 2 threads after space/view pages complete.
+        launch("theorem-pages", thm_obj, thm_wait, has_excluded=True, max_threads=0)
     if include_spaces:
         with HOST_LOCK:
             sp_obj = space_pages(site)

@@ -3434,11 +3434,46 @@ class Site:
         key = None
         space, premises = cell.space, d.premises
         n_prem = len(premises)
-        all_own = False
+        tid = d.theorem
         if n_prem == 1:
             p0 = premises[0]
-            all_own = p0[0] == space
-        elif n_prem == 0:
+            if p0[0] == space:
+                own = self.__dict__.get("_own_conditions")
+                if own is None:
+                    own = self._own_conditions = self._memo_table("own_conditions")
+                ok = own.get(tid)
+                if ok is None:
+                    t = self.full.theorems[tid]
+                    ok = own[tid] = (t.kind != "transfer"
+                                     and all(role in (None, "result") for role, _ in t.conditions))
+                if ok:
+                    reasons_1 = self.__dict__.get("_reasons_1")
+                    if reasons_1 is None:
+                        reasons_1 = self._reasons_1 = self._memo_table("reasons_1")
+                    k1 = (tid, p0[1], p0[2])
+                    hit = reasons_1.get(k1)
+                    if hit is not None:
+                        return hit
+                    out = self._reason(cell)
+                    reasons_1[k1] = out
+                    return out
+                return self._reason(cell)
+            no_cond = self.__dict__.get("_no_conditions")
+            if no_cond is None:
+                no_cond = self._no_conditions = self._memo_table("no_conditions")
+            has_no_cond = no_cond.get(tid)
+            if has_no_cond is None:
+                has_no_cond = no_cond[tid] = not self.full.theorems[tid].conditions
+            if has_no_cond:
+                key = (tid, None, ((p0[0], p0[1], p0[2]),))
+                hit = self._reasons.get(key)
+                if hit is not None:
+                    return hit
+            out = self._reason(cell)
+            if key is not None:
+                self._reasons[key] = out
+            return out
+        if n_prem == 0:
             all_own = True
         else:
             all_own = True
@@ -3446,7 +3481,6 @@ class Site:
                 if x[0] != space:
                     all_own = False
                     break
-        tid = d.theorem
         if all_own:
             own = self.__dict__.get("_own_conditions")
             if own is None:
@@ -3457,12 +3491,7 @@ class Site:
                 ok = own[tid] = (t.kind != "transfer"
                                  and all(role in (None, "result") for role, _ in t.conditions))
             if ok:
-                if n_prem == 1:
-                    key = (tid, ((p0[1], p0[2]),))
-                elif n_prem == 0:
-                    key = (tid, ())
-                else:
-                    key = (tid, tuple((q, v) for _, q, v in premises))
+                key = (tid, ()) if n_prem == 0 else (tid, tuple((q, v) for _, q, v in premises))
                 hit = self._reasons.get(key)
                 if hit is not None:
                     return hit
@@ -3474,10 +3503,7 @@ class Site:
             if has_no_cond is None:
                 has_no_cond = no_cond[tid] = not self.full.theorems[tid].conditions
             if has_no_cond:
-                if n_prem == 1:
-                    key = (tid, None, ((None if p0[0] == space else p0[0], p0[1], p0[2]),))
-                else:
-                    key = (tid, None, tuple((None if s == space else s, q, v) for s, q, v in premises))
+                key = (tid, None, tuple((None if s == space else s, q, v) for s, q, v in premises))
                 hit = self._reasons.get(key)
                 if hit is not None:
                     return hit

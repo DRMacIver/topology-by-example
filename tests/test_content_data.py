@@ -348,10 +348,24 @@ def test_skipped_branches_decide_nothing_new(content):
             for sid, literal in skipped:
                 by_ax.setdefault(literal, []).append(sid)
             prefetch_axiom_rows(c, by_ax)
+            base_vals_cache: dict[str, dict[str, bool]] = {}
             for sid, literal in skipped:
                 base, branch = space_row(c, sid), space_row(c, sid, (literal,))
                 assert not branch.contradictions, (sid, literal)
-                assert _row_values(branch) == _row_values(base), (sid, literal)
+                b_nat = base.__dict__.get("_native")
+                br_nat = branch.__dict__.get("_native")
+                if (
+                    b_nat is not None
+                    and br_nat is not None
+                    and b_nat[0] == br_nat[0]
+                    and hasattr(br_nat[1], "same_values")
+                ):
+                    if br_nat[1].same_values(b_nat[1]):
+                        continue
+                b_vals = base_vals_cache.get(sid)
+                if b_vals is None:
+                    b_vals = base_vals_cache[sid] = _row_values(base)
+                assert _row_values(branch) == b_vals, (sid, literal)
 
 
 def test_native_kernels_of_the_loader_agree_with_their_references(content, digest, monkeypatch):

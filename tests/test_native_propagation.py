@@ -311,6 +311,19 @@ def test_real_content_rows_agree(real_content, shadow, plain_clause_sets):
         content_mod._python_shared(c, (), None, (), True)
         content_mod._python_shared(c, ("ch",), None, (), True)
 
+        # Partition spaces by operator across workers (greedy longest-group-first) so each
+        # operator's `_python_shared` tables are built by only one worker instead of all four.
+        by_op: dict[str | None, list[tuple[int, str]]] = {}
+        for item in indexed:
+            by_op.setdefault(c.spaces[item[1]].operator, []).append(item)
+        chunks: list[list[tuple[int, str]]] = [[] for _ in range(n_workers)]
+        none_items = by_op.pop(None, [])
+        for op_items in sorted(by_op.values(), key=len, reverse=True):
+            target = min(range(n_workers), key=lambda w: len(chunks[w]))
+            chunks[target].extend(op_items)
+        for k, item in enumerate(none_items):
+            chunks[min(range(n_workers), key=lambda w: len(chunks[w]))].append(item)
+
         def _worker(chunk):
             def _run():
                 for i, sid in chunk:
@@ -320,7 +333,7 @@ def test_real_content_rows_agree(real_content, shadow, plain_clause_sets):
                 return f"{len(shadow)}:{plain_clause_sets['compared']}:{plain_clause_sets['absent']}"
             return _run
 
-        results = _fork_run(n_workers, [_worker(indexed[k::n_workers]) for k in range(n_workers)])
+        results = _fork_run(n_workers, [_worker(chunk) for chunk in chunks])
         n_shadow = sum(int(r.split(":")[0]) for r in results)
         n_comp = sum(int(r.split(":")[1]) for r in results)
         n_abs = sum(int(r.split(":")[2]) for r in results)

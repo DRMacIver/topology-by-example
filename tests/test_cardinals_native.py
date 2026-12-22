@@ -26,6 +26,11 @@ def _outcome(fn, facts, direct):
         return str(exc)
 
 
+_SYMBOLS = tuple(cf.SYMBOLS)
+_BRIDGES = tuple(cf.BRIDGES)
+_FUNCTIONS = tuple(cf.FUNCTIONS)
+
+
 def _agree(facts: frozenset[str], direct: tuple = (), pickles: bool = True) -> bool:
     """Compare the two on one context (with ``pickles``, also what pickling the native result
     before and after its paths are built gives back). Returns whether it is consistent."""
@@ -36,19 +41,21 @@ def _agree(facts: frozenset[str], direct: tuple = (), pickles: bool = True) -> b
         return False
     assert isinstance(native.order, cf.NativeOrder)
     # the relations are first read from the kernel's table, then from the paths
-    symbols = list(cf.SYMBOLS)
-    relations = [reference.order.compare(a, b) for a in symbols for b in symbols]
-    binary = [reference.order.binary(pid) for pid in cf.BRIDGES]
-    assert [native.order.compare(a, b) for a in symbols for b in symbols] == relations
-    assert [native.order.binary(pid) for pid in cf.BRIDGES] == binary
-    assert native.order.compare("size", "no such symbol") == reference.order.compare("size", "no such symbol")
+    symbols = _SYMBOLS
+    ref_cmp = reference.order.compare
+    nat_cmp = native.order.compare
+    relations = [ref_cmp(a, b) for a in symbols for b in symbols]
+    binary = [reference.order.binary(pid) for pid in _BRIDGES]
+    assert [nat_cmp(a, b) for a in symbols for b in symbols] == relations
+    assert [native.order.binary(pid) for pid in _BRIDGES] == binary
+    assert nat_cmp("size", "no such symbol") == ref_cmp("size", "no such symbol")
     restored = pickle.loads(pickle.dumps(native)) if pickles else None
     assert "paths" not in vars(native.order)
     whole = _whole(reference)
     assert _whole(native) == whole
     assert restored is None or _whole(restored) == whole
-    assert [native.order.compare(a, b) for a in symbols for b in symbols] == relations
-    assert {k: native.order.value(k) for k in cf.FUNCTIONS if not native.values[k].domain} == {
+    assert [nat_cmp(a, b) for a in symbols for b in symbols] == relations
+    assert {k: native.order.value(k) for k in _FUNCTIONS if not native.values[k].domain} == {
         k: v for k, v in reference.values.items() if not v.domain}
     assert not pickles or _whole(pickle.loads(pickle.dumps(native))) == whole
     return True

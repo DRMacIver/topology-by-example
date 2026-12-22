@@ -290,16 +290,29 @@ def test_body_native_matches_python_parts():
               "@@TBXMATH٣@@", "@@TBXMATH9@@", "*e*,", "- ", "1. ", "# ", "[t](q/$x$.md)", "[x](../../outside.md)", "$\\badcommand{$",
               "[x](#frag)", "\u00a0", " "]
     rnd = random.Random(7)
-    for _ in range(4000):
-        text = "".join(rnd.choice(pieces) for _ in range(rnd.randint(0, 9)))
-        shift = rnd.choice([0, 2])
-        try:
-            want = parts(text, shift)
-        except IndexError:  # a token written out, with no formula of its number
-            with pytest.raises(IndexError):
-                _linked(text, True, shift)
-            continue
-        assert _linked(text, True, shift) == want, text
+    cases = [
+        ("".join(rnd.choice(pieces) for _ in range(rnd.randint(0, 9))), rnd.choice([0, 2]))
+        for _ in range(4000)
+    ]
+
+    def _run_chunk(chunk):
+        for text, shift in chunk:
+            try:
+                want = parts(text, shift)
+            except IndexError:  # a token written out, with no formula of its number
+                with pytest.raises(IndexError):
+                    _linked(text, True, shift)
+                continue
+            assert _linked(text, True, shift) == want, text
+        return len(chunk)
+
+    import os
+    n_workers = min(4, os.process_cpu_count() or 1)
+    if n_workers > 1 and hasattr(os, "fork") and not os.environ.get("PYTEST_XDIST_WORKER"):
+        _link_renderer()
+        _fork_sum(n_workers, [lambda ch=cases[i::n_workers]: _run_chunk(ch) for i in range(n_workers)])
+    else:
+        _run_chunk(cases)
 
 
 _MATH = ["a", " ", "$", "$", "$$", "\\$", "\\(", "\\)", "\\[", "\\]", "x^2", "`", "``", "```", "\n", "\n\n",
@@ -363,10 +376,11 @@ def test_notation_text_matches_python():
     catalogue = json.loads((root / "notes/open-problems-survey/catalogue.json").read_text(encoding="utf-8"))
     real = sorted(set(strings(catalogue)))
     rng = random.Random(0)
-    for text in ["", " ", "2^{aleph_0} <= omega_1", "x^{}", "x_{}", "`C_p(X)` & x_(a)", "a_b_cD", "x^|A| y_-1 z^*"]:
-        same(text)
+    samples: list[str] = [
+        "", " ", "2^{aleph_0} <= omega_1", "x^{}", "x_{}", "`C_p(X)` & x_(a)", "a_b_cD", "x^|A| y_-1 z^*",
+    ]
     for text in rng.sample(real, min(len(real), 4000)):
-        same(text)
+        samples.append(text)
         start = rng.randrange(len(text) + 1)
         chars = list(text[start:start + rng.randrange(5, 60)])
         for _ in range(rng.randrange(1, 6)):
@@ -375,8 +389,21 @@ def test_notation_text_matches_python():
                 chars[at:at] = rng.choice(_NOTATION_PIECES)
             elif chars:
                 del chars[min(at, len(chars) - 1)]
-        same("".join(chars))
-        same("".join(rng.choice(_NOTATION_PIECES) for _ in range(rng.randrange(1, 14))))
+        samples.append("".join(chars))
+        samples.append("".join(rng.choice(_NOTATION_PIECES) for _ in range(rng.randrange(1, 14))))
+
+    import os
+    n_workers = min(4, os.process_cpu_count() or 1)
+    if n_workers > 1 and hasattr(os, "fork") and not os.environ.get("PYTEST_XDIST_WORKER"):
+        def _run_chunk(chunk):
+            for t in chunk:
+                same(t)
+            return len(chunk)
+
+        _fork_sum(n_workers, [lambda ch=samples[i::n_workers]: _run_chunk(ch) for i in range(n_workers)])
+    else:
+        for text in samples:
+            same(text)
 
 
 # ----- pages rendered from views
@@ -425,32 +452,77 @@ def test_view_pages_match_jinja(tmp_path, drafts, monkeypatch):
     # links of highlighted code and of lists of examples, and whole: the build fails where the
     # two scans differ)
     monkeypatch.setattr(native, "CHECK_SCANS", True)
-    for name, content in contents:
+
+    def _check_one(name, content):
         res = build_site(tmp_path / name, content, SiteConfig(drafts=drafts), with_sources=False, jobs=1)
         site = res.site
         kinds = set()
+        local_live = set()
         for path, template, args in site.page_specs():
             if template in native.JINJA_TEMPLATES:
                 continue
-            (kinds if site.is_view_page(template) else live).add(template)
+            (kinds if site.is_view_page(template) else local_live).add(template)
             assert (res.out / path).read_text(encoding="utf-8") == site.render_html_jinja(path, template, **args()), path
         assert kinds and kinds <= native.VIEW_TEMPLATES
         assert {"property.html", "operator.html", "bibliography.html"} <= kinds
         assert "family.html" in kinds or name != "big"
         assert "axiom.html" in kinds or name != "conditional" or not drafts
         assert "space.html" in kinds or not drafts  # (the fixtures' spaces are not formalised)
-    assert {"index.html", "about.html", "grid.html", "implications.html", "slice.html", "problem.html",
-            "list_spaces.html", "list_theorems.html", "list_slices.html", "find.html", "errata.html"} <= live
-    # the same sites, every page Jinja's
-    monkeypatch.setattr(site_build, "NATIVE_VIEW_PAGES", False)
-    monkeypatch.setattr(site_build, "NATIVE_LIVE_PAGES", False)
-    for name, content in contents:
-        out = tmp_path / name
-        res = build_site(tmp_path / f"{name}-jinja", content, SiteConfig(drafts=drafts), with_sources=False, jobs=1)
-        pages = sorted(p.relative_to(res.out) for p in res.out.rglob("*.html"))
+        # the same site, every page Jinja's
+        old_v, old_l = site_build.NATIVE_VIEW_PAGES, site_build.NATIVE_LIVE_PAGES
+        site_build.NATIVE_VIEW_PAGES = False
+        site_build.NATIVE_LIVE_PAGES = False
+        try:
+            out = tmp_path / name
+            res2 = build_site(tmp_path / f"{name}-jinja", content, SiteConfig(drafts=drafts), with_sources=False, jobs=1)
+        finally:
+            site_build.NATIVE_VIEW_PAGES = old_v
+            site_build.NATIVE_LIVE_PAGES = old_l
+        pages = sorted(p.relative_to(res2.out) for p in res2.out.rglob("*.html"))
         assert pages == sorted(p.relative_to(out) for p in out.rglob("*.html"))
         for page in pages:
-            assert (out / page).read_bytes() == (res.out / page).read_bytes(), page
+            assert (out / page).read_bytes() == (res2.out / page).read_bytes(), page
+        return local_live
+
+    import os
+    if hasattr(os, "fork") and not os.environ.get("PYTEST_XDIST_WORKER") and (os.process_cpu_count() or 1) >= 3:
+        import json as _json
+        children = []
+        for name, content in contents:
+            r_fd, w_fd = os.pipe()
+            pid = os.fork()
+            if pid == 0:
+                os.close(r_fd)
+                try:
+                    local_live = _check_one(name, content)
+                    os.write(w_fd, ("OK:" + _json.dumps(sorted(local_live))).encode("utf-8"))
+                    os.close(w_fd)
+                    os._exit(0)
+                except BaseException as exc:
+                    os.write(w_fd, f"ERR:{type(exc).__name__}: {exc}".encode("utf-8", errors="replace"))
+                    os.close(w_fd)
+                    os._exit(1)
+            os.close(w_fd)
+            children.append((pid, r_fd))
+        errors = []
+        for pid, r_fd in children:
+            parts = []
+            while data := os.read(r_fd, 65536):
+                parts.append(data)
+            os.close(r_fd)
+            _, status = os.waitpid(pid, 0)
+            msg = b"".join(parts).decode("utf-8", errors="replace")
+            if status != 0 or not msg.startswith("OK:"):
+                errors.append(msg or f"worker exited with status {status}")
+            else:
+                live.update(_json.loads(msg[3:]))
+        if errors:
+            raise AssertionError("; ".join(errors))
+    else:
+        for name, content in contents:
+            live.update(_check_one(name, content))
+    assert {"index.html", "about.html", "grid.html", "implications.html", "slice.html", "problem.html",
+            "list_spaces.html", "list_theorems.html", "list_slices.html", "find.html", "errata.html"} <= live
 
 
 def _fork_sum(n_workers: int, work_fns: list) -> int:
@@ -589,13 +661,29 @@ def _assert_reasons_match(site, table, *, only_spaces=None, listed=None):
         reason_of = site._reason_of
         cap_cache = host._reason_cap_cache
         cap_html = host._cap_html
+        # Memoize validated (r_id, ridx) pairs keeping a strong reference to `r` so ids stay unique;
+        # still calls `reason_of(cell)` for every single derived cell.
+        cap_by_id: dict[int, tuple[object, tuple[str, str]]] = {}
+        ok_pairs: set[tuple[int, int]] = set()
         for sid, pid, ridx in entries:
             r = reason_of(cell_map[(sid, pid)])
-            s = str(r)
-            want = cap_cache.get(s)
-            if want is None:
-                want = cap_cache[s] = (s, str(cap_html(r)))
+            rid = id(r)
+            pair = (rid, ridx)
+            if pair in ok_pairs:
+                hit = cap_by_id.get(rid)
+                if hit is not None and hit[0] is r:
+                    continue
+            hit = cap_by_id.get(rid)
+            if hit is not None and hit[0] is r:
+                want = hit[1]
+            else:
+                s = str(r)
+                want = cap_cache.get(s)
+                if want is None:
+                    want = cap_cache[s] = (s, str(cap_html(r)))
+                cap_by_id[rid] = (r, want)
             assert unique[ridx] == want, (sid, pid)
+            ok_pairs.add(pair)
         return len(entries)
     worded = 0
     for (sid, pid), cell in site.cell.items():

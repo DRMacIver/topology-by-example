@@ -320,9 +320,24 @@ pub fn kb_complete(
         h ^ (h >> 33)
     }
 
+    #[inline]
+    fn word_bloom(w: &[u32]) -> u64 {
+        let mut m = 0u64;
+        for &x in w {
+            m |= 1u64 << (x & 63);
+        }
+        for pair in w.windows(2) {
+            let h = pair[0].wrapping_mul(17).wrapping_add(pair[1]).wrapping_add(16);
+            m |= 1u64 << (h & 63);
+        }
+        m
+    }
+
     struct RuleSlot {
         lhs: Vec<u32>,
         rhs: Vec<u32>,
+        lhs_mask: u64,
+        rhs_mask: u64,
         alive: bool,
     }
 
@@ -366,7 +381,9 @@ pub fn kb_complete(
             pow = pow.wrapping_mul(KB_HASH_BASE);
             by_suffix.entry(hs).or_default().push(id);
         }
-        slots.push(RuleSlot { lhs, rhs, alive: true });
+        let lhs_mask = word_bloom(&lhs);
+        let rhs_mask = word_bloom(&rhs);
+        slots.push(RuleSlot { lhs, rhs, lhs_mask, rhs_mask, alive: true });
         live_ids.push(id);
         *active_count += 1;
         Ok(id)
@@ -390,26 +407,39 @@ pub fn kb_complete(
     // Exact unordered-pair deduplication against `arena`: once `(u, v)` has been queued,
     // any later identical `(u, v)` or `(v, u)` has a larger `seq` and the same `max_len`, so
     // it is popped after congruence `u == v` already holds and would always reduce to `out1 == out2`.
-    let mut seen_pairs: FxHashMap<u64, Vec<(u32, u16, u32, u16)>> = FxHashMap::default();
+    // Single-slot primary map + rare-collision overflow avoids heap-allocating a Vec per hash entry.
+    let mut seen_first: FxHashMap<u64, (u32, u16, u32, u16)> = FxHashMap::default();
+    let mut seen_overflow: FxHashMap<u64, Vec<(u32, u16, u32, u16)>> = FxHashMap::default();
     let mut seq = 0u64;
     let push_eq = |u: &[u32],
                    v: &[u32],
                    force: bool,
                    arena: &mut Vec<u32>,
-                   seen: &mut FxHashMap<u64, Vec<(u32, u16, u32, u16)>>,
+                   seen_first: &mut FxHashMap<u64, (u32, u16, u32, u16)>,
+                   seen_overflow: &mut FxHashMap<u64, Vec<(u32, u16, u32, u16)>>,
                    heap: &mut BinaryHeap<Item>,
                    seq: &mut u64| {
         let (a, b) = if (u.len(), u) <= (v.len(), v) { (u, v) } else { (v, u) };
         let h = hash_word(a).rotate_left(17) ^ hash_word(b);
-        let bucket = seen.entry(h).or_default();
         if !force {
-            for &(ao, al, bo, bl) in bucket.iter() {
+            if let Some(&(ao, al, bo, bl)) = seen_first.get(&h) {
                 if al as usize == a.len()
                     && bl as usize == b.len()
                     && &arena[ao as usize..ao as usize + al as usize] == a
                     && &arena[bo as usize..bo as usize + bl as usize] == b
                 {
                     return;
+                }
+                if let Some(bucket) = seen_overflow.get(&h) {
+                    for &(ao, al, bo, bl) in bucket.iter() {
+                        if al as usize == a.len()
+                            && bl as usize == b.len()
+                            && &arena[ao as usize..ao as usize + al as usize] == a
+                            && &arena[bo as usize..bo as usize + bl as usize] == b
+                        {
+                            return;
+                        }
+                    }
                 }
             }
         }
@@ -420,7 +450,13 @@ pub fn kb_complete(
         let u_len = a.len() as u16;
         let v_len = b.len() as u16;
         if !force {
-            bucket.push((u_off, u_len, v_off, v_len));
+            let entry = (u_off, u_len, v_off, v_len);
+            if let Some(slot) = seen_first.get(&h) {
+                let _ = slot;
+                seen_overflow.entry(h).or_default().push(entry);
+            } else {
+                seen_first.insert(h, entry);
+            }
         }
         let max_len = a.len().max(b.len()) as u32;
         let s = *seq;
@@ -429,7 +465,7 @@ pub fn kb_complete(
     };
 
     for r in rels {
-        push_eq(r, &[], false, &mut arena, &mut seen_pairs, &mut pending, &mut seq);
+        push_eq(r, &[], false, &mut arena, &mut seen_first, &mut seen_overflow, &mut pending, &mut seq);
     }
 
     #[inline]
@@ -478,12 +514,16 @@ pub fn kb_complete(
             (out2.clone(), out1.clone())
         };
         let n = lhs.len();
+        let new_lhs_mask = word_bloom(&lhs);
 
         // Interreduce LHS: remove rules strictly longer than lhs containing lhs.
         let mut removed: Vec<(Vec<u32>, Vec<u32>)> = Vec::new();
         live_ids.retain(|&id| {
             let slot = &mut slots[id];
-            if slot.lhs.len() > n && contains_subslice(&slot.lhs, &lhs) {
+            if slot.lhs.len() > n
+                && (slot.lhs_mask & new_lhs_mask) == new_lhs_mask
+                && contains_subslice(&slot.lhs, &lhs)
+            {
                 let _ = trie.remove(&slot.lhs);
                 slot.alive = false;
                 active_count -= 1;
@@ -495,7 +535,16 @@ pub fn kb_complete(
         });
         if !removed.is_empty() {
             for (other_lhs, other_rhs) in removed {
-                push_eq(&other_lhs, &other_rhs, true, &mut arena, &mut seen_pairs, &mut pending, &mut seq);
+                push_eq(
+                    &other_lhs,
+                    &other_rhs,
+                    true,
+                    &mut arena,
+                    &mut seen_first,
+                    &mut seen_overflow,
+                    &mut pending,
+                    &mut seq,
+                );
             }
         }
 
@@ -514,15 +563,19 @@ pub fn kb_complete(
         for &id in &live_ids {
             let needs = {
                 let slot = &slots[id];
-                slot.rhs.len() >= n && contains_subslice(&slot.rhs, &slots[new_id].lhs)
+                slot.rhs.len() >= n
+                    && (slot.rhs_mask & new_lhs_mask) == new_lhs_mask
+                    && contains_subslice(&slot.rhs, &slots[new_id].lhs)
             };
             if needs {
-                let orhs = slots[id].rhs.clone();
-                trie.normal_form_unchecked(&orhs, &[], &mut out1, &mut todo);
+                out2.clear();
+                out2.extend_from_slice(&slots[id].rhs);
+                trie.normal_form_unchecked(&out2, &[], &mut out1, &mut todo);
                 trie.set(&slots[id].lhs, &out1)
                     .map_err(|e| format!("trie set: {e:?}"))?;
                 slots[id].rhs.clear();
                 slots[id].rhs.extend_from_slice(&out1);
+                slots[id].rhs_mask = word_bloom(&out1);
             }
         }
 
@@ -609,14 +662,23 @@ pub fn kb_complete(
                     trie.normal_form_unchecked(r_lhs, x, &mut out2, &mut todo);
                 }
                 if out1 != out2 {
-                    push_eq(&out1, &out2, false, &mut arena, &mut seen_pairs, &mut pending, &mut seq);
+                    push_eq(
+                        &out1,
+                        &out2,
+                        false,
+                        &mut arena,
+                        &mut seen_first,
+                        &mut seen_overflow,
+                        &mut pending,
+                        &mut seq,
+                    );
                 }
             }
         } else {
             let trie_ref = &trie;
             let slots_ref = &slots;
             let chunk = n_matches.div_ceil(n_threads);
-            let parts: Vec<Vec<(Vec<u32>, Vec<u32>)>> = std::thread::scope(|s| {
+            let parts: Vec<(Vec<u32>, Vec<(u32, u16, u32, u16)>)> = std::thread::scope(|s| {
                 let handles: Vec<_> = matches
                     .chunks(chunk)
                     .map(|slice| {
@@ -624,7 +686,8 @@ pub fn kb_complete(
                             let mut o1: Vec<u32> = Vec::with_capacity(64);
                             let mut o2: Vec<u32> = Vec::with_capacity(64);
                             let mut td: Vec<u32> = Vec::with_capacity(64);
-                            let mut local: Vec<(Vec<u32>, Vec<u32>)> = Vec::new();
+                            let mut local_arena: Vec<u32> = Vec::with_capacity(512);
+                            let mut local_pairs: Vec<(u32, u16, u32, u16)> = Vec::new();
                             let new_lhs = &slots_ref[new_id].lhs;
                             let new_rhs = &slots_ref[new_id].rhs;
                             for &(oid, dir, ov) in slice {
@@ -643,10 +706,14 @@ pub fn kb_complete(
                                     trie_ref.normal_form_unchecked(new_rhs, x, &mut o2, &mut td);
                                 }
                                 if o1 != o2 {
-                                    local.push((o1.clone(), o2.clone()));
+                                    let u_off = local_arena.len() as u32;
+                                    local_arena.extend_from_slice(&o1);
+                                    let v_off = local_arena.len() as u32;
+                                    local_arena.extend_from_slice(&o2);
+                                    local_pairs.push((u_off, o1.len() as u16, v_off, o2.len() as u16));
                                 }
                             }
-                            local
+                            (local_arena, local_pairs)
                         })
                     })
                     .collect();
@@ -655,9 +722,20 @@ pub fn kb_complete(
                     .map(|h| h.join().expect("kb_complete worker does not panic"))
                     .collect()
             });
-            for part in parts {
-                for (u, v) in part {
-                    push_eq(&u, &v, false, &mut arena, &mut seen_pairs, &mut pending, &mut seq);
+            for (local_arena, local_pairs) in parts {
+                for (uo, ul, vo, vl) in local_pairs {
+                    let u = &local_arena[uo as usize..uo as usize + ul as usize];
+                    let v = &local_arena[vo as usize..vo as usize + vl as usize];
+                    push_eq(
+                        u,
+                        v,
+                        false,
+                        &mut arena,
+                        &mut seen_first,
+                        &mut seen_overflow,
+                        &mut pending,
+                        &mut seq,
+                    );
                 }
             }
         }
