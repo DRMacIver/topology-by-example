@@ -63,8 +63,8 @@ theorem cases {P : OrdinalChainStar A → Prop} (apex : P apex)
 def below : OrdinalChainStar A → OrdinalChainStar A → Prop
   | none, none => True
   | none, some _ => False
-  | some p, none => ∀ c, p.1.2 ≤ c
-  | some p, some q => p.1.1 = q.1.1 ∧ p.1.2 ≤ q.1.2
+  | some p, none => ∀ c, p.val.2 ≤ c
+  | some p, some q => p.val.1 = q.val.1 ∧ p.val.2 ≤ q.val.2
 
 instance : PartialOrder (OrdinalChainStar A) where
   le := below
@@ -209,7 +209,7 @@ instance rigid [Nontrivial A] [WellFoundedLT A] : RigidSpace (OrdinalChainStar A
 /-- The map collapsing each chain to its least point. -/
 private def collapse : OrdinalChainStar A → OrdinalChainStar A
   | none => apex
-  | some p => node p.1.1 ⊥ bot_le
+  | some p => node p.val.1 ⊥ bot_le
 
 private theorem collapse_monotone : Monotone (collapse (A := A)) := by
   intro x y h
@@ -300,7 +300,7 @@ theorem density_eq [Infinite A] : Cardinals.density (OrdinalChainStar A) = #A :=
   have h : #({⊥}ᶜ : Set A) = #A := mk_compl_of_infinite _ (by
     rw [mk_singleton]; exact one_lt_aleph0.trans_le hA)
   rw [← h]
-  exact mk_le_of_injective (f := fun a ↦ (⟨_, hmem a.1 a.2⟩ : D)) fun a b hab ↦
+  exact mk_le_of_injective (f := fun a ↦ (⟨_, hmem a.val a.property⟩ : D)) fun a b hab ↦
     Subtype.ext ((node_inj _ _).1 (congrArg Subtype.val hab)).1
 
 /-- The least points of the chains form an uncountable set without accumulation points. -/
@@ -483,7 +483,7 @@ theorem not_countablyMetacompact [Infinite A] :
   have : Finite {v : V | apex ∈ (v : Set (OrdinalChainStar A))} := hfin apex
   exact not_injective_infinite_finite
     (fun n ↦ (⟨⟨w n, hwV n⟩, hmem n⟩ : {v : V | apex ∈ (v : Set (OrdinalChainStar A))}))
-    fun m n h ↦ hinj (congrArg (fun v ↦ v.1.1) h)
+    fun m n h ↦ hinj (congrArg (fun v ↦ v.val.val) h)
 
 /-- Partition the chains into more classes than the proposed bound allows. -/
 theorem not_finiteDimensional [Infinite A] :
@@ -601,9 +601,9 @@ theorem omegaOne_countableDimensional :
         rfl
     have : DiscreteTopology (S n) := by
       refine discreteTopology_iff_isOpen_singleton.2 fun x ↦ ?_
-      refine ⟨Ici x.1, Topology.IsUpperSet.isOpen_iff_isUpperSet.2 (IsUpperSet.Ici _), ?_⟩
+      refine ⟨Ici x.val, Topology.IsUpperSet.isOpen_iff_isUpperSet.2 (IsUpperSet.Ici _), ?_⟩
       ext y
-      exact ⟨fun h ↦ Subtype.ext (key _ x.2 _ y.2 h), fun h ↦ h ▸ self_mem_Ici⟩
+      exact ⟨fun h ↦ Subtype.ext (key _ x.property _ y.property h), fun h ↦ h ▸ self_mem_Ici⟩
     infer_instance
 
 /-- Some chain is uncountable, while a zero-dimensional subspace has at most one point on each
