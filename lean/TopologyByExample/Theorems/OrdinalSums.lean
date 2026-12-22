@@ -154,8 +154,8 @@ theorem hfpp_of_large_point {X : Type u} [TopologicalSpace X] (κ : Cardinal.{u}
   refine (hp (h ⁻¹' U) (h.continuous.continuousAt hU)).not_gt ?_
   exact (Cardinal.mk_preimage_equiv h.toEquiv U).trans_lt hlt
 
-/-- The sum of a nonempty space with itself has a homeomorphism without fixed points. -/
-theorem not_hfpp_sum_self {X : Type u} [TopologicalSpace X] [Nonempty X] :
+/-- The sum of a space with itself has a homeomorphism without fixed points. -/
+theorem not_hfpp_sum_self {X : Type u} [TopologicalSpace X] :
     ¬ HomeomorphismFixedPointProperty (X ⊕ X) := by
   intro hf
   obtain ⟨x | x, hx⟩ := hf.out (Homeomorph.sumComm X X)

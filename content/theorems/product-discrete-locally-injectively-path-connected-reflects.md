@@ -6,7 +6,7 @@ clauses:
   - [~arg1.discrete, arg1.empty-space-property, ~result.locally-injectively-path-connected, arg2.locally-injectively-path-connected]
 status: lean
 lean: TopologyByExample.locallyInjectivelyPathConnected_of_discrete_prod
-lean_proof: "fun _ _ _ ↦ TopologyByExample.locallyInjectivelyPathConnected_of_discrete_prod"
+lean_proof: "fun _ _ ↦ by rcases isEmpty_or_nonempty X with h | h; exacts [.inl h, .inr (TopologyByExample.locallyInjectivelyPathConnected_of_discrete_prod (X := X))]"
 ---
 ## Statement
 

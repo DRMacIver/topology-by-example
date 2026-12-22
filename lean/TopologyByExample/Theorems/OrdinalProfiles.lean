@@ -165,12 +165,14 @@ theorem aleph_two_le_of_not_ch (h : ¬ (𝔠 : Cardinal.{0}) = ℵ₁) :
   exact two_le_of_aleph_one_lt (aleph_one_le_continuum.lt_of_ne' h)
 
 /-- Under the generalized continuum hypothesis `2 ^ 𝔠 = ℵ₂`. -/
-theorem aleph_two_not_lt_of_gch (h : Cardinals.GCH.{0}) :
+theorem aleph_two_not_lt_of_gch (h : Cardinals.GCH.{u}) :
     ¬ #(InitialOrdinal (aleph 2)) < 2 ^ 𝔠 := by
-  have hc : (𝔠 : Cardinal.{0}) = ℵ₁ := by
+  have hc : (𝔠 : Cardinal.{u}) = ℵ₁ := by
     rw [← two_power_aleph0, h _ le_rfl, succ_aleph0]
-  rw [cardinality, h _ aleph0_le_continuum, hc, succ_aleph, one_add_one_eq_two]
-  exact lt_irrefl _
+  have hp : (2 : Cardinal.{u}) ^ (𝔠 : Cardinal.{u}) = aleph 2 := by
+    rw [h _ aleph0_le_continuum, hc, succ_aleph, one_add_one_eq_two]
+  rw [cardinality, ← lift_lt.{0, u}]
+  simp [hp]
 
 /-- If `ℵ_ω ≤ 2 ^ 𝔠`, then `ℵ₂ < 2 ^ 𝔠`. -/
 theorem aleph_two_lt_power (h : aleph.{0} Ordinal.omega0 ≤ 2 ^ 𝔠) :
@@ -313,7 +315,7 @@ theorem aleph_two_le_of_not_ch (h : ¬ (𝔠 : Cardinal.{0}) = ℵ₁) :
   mk_eq ▸ InitialOrdinal.aleph_two_le_of_not_ch h
 
 /-- The cardinality is `2 ^ 𝔠` under the generalized continuum hypothesis. -/
-theorem aleph_two_not_lt_of_gch (h : Cardinals.GCH.{0}) :
+theorem aleph_two_not_lt_of_gch (h : Cardinals.GCH.{u}) :
     ¬ #(WithTopology (InitialOrdinal (aleph 2)) ⊤) < 2 ^ 𝔠 :=
   mk_eq ▸ InitialOrdinal.aleph_two_not_lt_of_gch h
 

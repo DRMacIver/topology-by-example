@@ -7,6 +7,7 @@ clauses:
   - [~result.cardinality-aleph-one, arg1.empty-space-property, arg2.empty-space-property, arg2.countable, arg2.cardinality-aleph-one]
 status: lean
 lean: TopologyByExample.CardinalBounds.alephOne_of_prod
+lean_proof: "⟨fun h ↦ (isEmpty_or_nonempty X).elim .inl fun hX ↦ (isEmpty_or_nonempty Y).elim (.inr ∘ .inl) fun hY ↦ .inr (.inr (@TopologyByExample.CardinalBounds.alephOne_of_prod X Y hX hY h).1), fun h ↦ (isEmpty_or_nonempty X).elim .inl fun hX ↦ (isEmpty_or_nonempty Y).elim (.inr ∘ .inl) fun hY ↦ .inr (.inr (@TopologyByExample.CardinalBounds.alephOne_of_prod X Y hX hY h).2)⟩"
 ---
 ## Statement
 

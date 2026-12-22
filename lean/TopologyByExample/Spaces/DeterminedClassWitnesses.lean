@@ -66,6 +66,12 @@ theorem metricFan_sum_hfpp {Y : Type*} [TopologicalSpace Y] [WeaklyLocallyCompac
     · obtain ⟨K, hK, hy⟩ := exists_compact_mem_nhds y
       exact absurd ⟨Sum.inr '' K, isOpenMap_inr.image_mem_nhds hy, hK.image continuous_inr⟩ hx
 
+/-- The sum of the metric fan and `[0, ω^ω]` has the homeomorphism fixed-point property. -/
+theorem metricFan_sum_omegaToOmega_hfpp : HomeomorphismFixedPointProperty
+    (MetricFan ⊕ Set.Iio SmallPropertySetWitnesses.omegaToOmegaSuccessor) :=
+  have := OrdinalSpace.compactSpace SmallPropertySetWitnesses.omegaToOmega_not_limit
+  metricFan_sum_hfpp
+
 /-- A nonempty countable first factor preserves the cardinality `ℵ₁`. -/
 theorem alephOne_countable_prod {X : Type u} {Y : Type v} (k : Countable X) (h : #Y = ℵ₁) :
     IsEmpty X ∨ #(X × Y) = ℵ₁ := by
@@ -128,7 +134,7 @@ theorem le_of_not_ch (h : ¬ (𝔠 : Cardinal.{0}) = ℵ₁) : #Space ≤ 𝔠 :
   mk_eq ▸ InitialOrdinal.aleph_two_le_of_not_ch h
 
 /-- The cardinality is `2 ^ 𝔠` under the generalized continuum hypothesis. -/
-theorem not_lt_of_gch (h : Cardinals.GCH.{0}) : ¬ #Space < 2 ^ 𝔠 :=
+theorem not_lt_of_gch (h : Cardinals.GCH.{u}) : ¬ #Space < 2 ^ 𝔠 :=
   mk_eq ▸ InitialOrdinal.aleph_two_not_lt_of_gch h
 
 /-- The cardinality is less than `2 ^ 𝔠` if `ℵ_ω ≤ 2 ^ 𝔠`. -/

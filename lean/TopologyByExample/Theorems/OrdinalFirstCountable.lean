@@ -60,8 +60,8 @@ theorem homeomorph_omegaOne [h : OrdinalTopologySpace X] [FirstCountableTopology
   exact (orderIso_of_countable_initial WellOrderTopology.countable_initial
     OmegaOne.countable_Iic).map OrderIso.toHomeomorph
 
-private theorem pseudoMetrizable [h : OrdinalTopologySpace X] [FirstCountableTopology X]
-    [Countable X] : PseudoMetrizableSpace X := by
+private theorem pseudoMetrizable [h : OrdinalTopologySpace X] [Countable X] :
+    PseudoMetrizableSpace X := by
   obtain ⟨_, _, _⟩ := h.out
   infer_instance
 
