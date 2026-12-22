@@ -2,6 +2,7 @@
 value: false
 status: lean
 lean: TopologyByExample.TwinCube.isMeagre_univ
+lean_proof: "fun h => h TopologyByExample.TwinCube.isMeagre_univ"
 ---
 The set $R$ is closed, and every nonempty open set meets $D_0\cup D_1$, so $R$ is nowhere dense.
 For $i\in\{0,1\}$ and $n\in\mathbb N$ let $F_{i,n}$ be the set of $x\in C$ with $x_k=i$ for all $k\geq n$. It is closed in

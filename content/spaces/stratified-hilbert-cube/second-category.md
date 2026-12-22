@@ -2,6 +2,7 @@
 value: false
 status: lean
 lean: TopologyByExample.StratifiedCube.isMeagre_univ
+lean_proof: "fun h => h TopologyByExample.StratifiedCube.isMeagre_univ"
 ---
 Every nonempty open set contains $U\cap T_p$ for some nonempty open $U\subseteq C$ and some $p\in P$
 with $p\neq0$. Indeed it contains $\{y\in U:r(y)\geq q\}$ for some such $U$ and some $q\in P$, and there
