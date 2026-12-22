@@ -1,16 +1,23 @@
 ---
-name: 'Under $2^{\aleph_1} > \mathfrak{c}$, completely normal ccc Corson compacta are perfectly normal'
-kind: general
+name: Under $2^{\aleph_1} > \mathfrak{c}$, completely normal ccc Corson compacta are
+  perfectly normal
+kind: implication
+hypotheses:
+- corson-compact
+- countable-chain-condition
+- completely-normal
+conclusion: perfectly-normal
 status: lean
-axioms: [~continuum-power-aleph-one]
+axioms:
+- ~continuum-power-aleph-one
 lean: TopologyByExample.CompactHausdorff.not_two_pow_aleph_one_eq_c_corson_ccc_completelyNormal_perfectlyNormal
-concerns:
-  properties: [corson-compact, countable-chain-condition, completely-normal, perfectly-normal]
+lean_proof: TopologyByExample.CompactHausdorff.not_two_pow_aleph_one_eq_c_corson_ccc_completelyNormal_perfectlyNormal
+  h2 a1
 references:
-  - source: encyclopedia-general-topology
-    locator: Corson compacta and cardinal invariants
-  - source: juhasz-1980-cardinal
-    locator: §2.12 and §3.18
+- source: encyclopedia-general-topology
+  locator: Corson compacta and cardinal invariants
+- source: juhasz-1980-cardinal
+  locator: §2.12 and §3.18
 ---
 ## Statement
 

@@ -1,14 +1,20 @@
 ---
-name: Under CH, separable completely normal compact Hausdorff spaces are countably tight
-kind: general
+name: Under CH, separable completely normal compact Hausdorff spaces are countably
+  tight
+kind: implication
+hypotheses:
+- compact
+- t2
+- separable
+- completely-normal
+conclusion: countable-tightness
 status: lean
-axioms: [ch]
+axioms:
+- ch
 lean: TopologyByExample.CompactHausdorff.ch_compact_t2_separable_completelyNormal_countablyTight
-concerns:
-  properties: [compact, t2, separable, completely-normal, countable-tightness]
 references:
-  - source: handbook-set-theoretic-topology
-    locator: Chapter 7 (Roitman) and Chapter 6 (Juhász)
+- source: handbook-set-theoretic-topology
+  locator: Chapter 7 (Roitman) and Chapter 6 (Juhász)
 ---
 ## Statement
 

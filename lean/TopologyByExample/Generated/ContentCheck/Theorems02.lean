@@ -950,8 +950,9 @@ assert_standard_axioms TopologyByExample.TodorcevicStrongS.boundingNumber_eq_ale
 noncomputable example := @TopologyByExample.StoneCechRemainder.exists_homeomorph_pPoints
 assert_standard_axioms TopologyByExample.StoneCechRemainder.exists_homeomorph_pPoints
 -- ch-separable-scattered-completely-normal-implies-hereditarily-separable: Under CH, separable scattered completely normal spaces are hereditarily separable
-noncomputable example := @TopologyByExample.CompactHausdorff.ch_separable_scattered_completelyNormal_hereditarilySeparable
-assert_standard_axioms TopologyByExample.CompactHausdorff.ch_separable_scattered_completelyNormal_hereditarilySeparable
+example (a1 : Cardinal.continuum.{0} = Cardinal.aleph 1) (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.ScatteredSpace X] [CompletelyNormalSpace X] :
+    TopologyByExample.HereditarilySeparableSpace X :=
+    TopologyByExample.CompactHausdorff.ch_separable_scattered_completelyNormal_hereditarilySeparable a1
 -- character-small-closure-witness: Small subsets witnessing closure
 noncomputable example := @TopologyByExample.CardinalFunctions.exists_small_closure_witness
 assert_standard_axioms TopologyByExample.CardinalFunctions.exists_small_closure_witness
@@ -4739,8 +4740,9 @@ example (X : Type u) [TopologicalSpace X] [TotallySeparatedSpace X] (h2 : Topolo
 noncomputable example := @TopologyByExample.IsTower.exists_forall_lt_of_countable
 assert_standard_axioms TopologyByExample.IsTower.exists_forall_lt_of_countable
 -- tower-number-continuum-compact-t2-card-at-most-c-implies-sequentially-compact: Under $\mathfrak{t} = \mathfrak{c}$, compact Hausdorff spaces of cardinality at most continuum are sequentially compact
-noncomputable example := @TopologyByExample.CompactHausdorff.towerNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
-assert_standard_axioms TopologyByExample.CompactHausdorff.towerNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
+example (a1 : TopologyByExample.towerNumber = Cardinal.continuum) (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] (h3 : Cardinal.mk X ≤ Cardinal.continuum) :
+    SeqCompactSpace X :=
+    TopologyByExample.CompactHausdorff.towerNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact a1 h3
 -- tower-number-le-splitting-number: The tower number is at most the splitting number
 noncomputable example := @TopologyByExample.CardinalCharacteristics.towerNumber_le_splittingNumber
 assert_standard_axioms TopologyByExample.CardinalCharacteristics.towerNumber_le_splittingNumber

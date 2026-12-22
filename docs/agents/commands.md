@@ -22,6 +22,9 @@ uv run python -m topology_by_example.content decide --slice s1 --row 101101   # 
 uv run python -m topology_by_example.content decide --slice s1 --row first-countable,~second-countable,separable,lindelof,~metrizable,t2
 uv run python -m topology_by_example.content table --slice s1 [--format json] # every row with its result
 uv run python -m topology_by_example.content status --slice s1                # status roll-up (JSON)
+uv run python -m topology_by_example.rows summary [--sparse-only] [--format table|json|csv|md]  # Rust-backed independence-aware unresolved counts across all studies
+uv run python -m topology_by_example.rows marginals|pairs|group-by|splits|gaps|implications <study> [--status unresolved|zfc_open|...] [--where EXPR]
+uv run python -m topology_by_example.rows project --properties p1,p2,... [--ambient a1,...] [--count-only]  # ad-hoc Rust SAT projection / #SAT
 uv run python -m topology_by_example.content grid [--format json]             # every space x property cell
 uv run python -m topology_by_example.content space sorgenfrey-plane           # a derived row with derivations
 uv run tools/gen_content_check.py [--check]            # regenerate (verify) the Lean checks of content/ and the slices

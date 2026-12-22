@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Prelude
+public import TopologyByExample.Axioms.ProperForcingAxiom
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Cardinals.Basic
@@ -2846,11 +2847,13 @@ assert_standard_axioms Topology.IsLowerSet.irreducibleSpace
 noncomputable example := @Topology.IsLowerSet.seqCompactSpace_of_bddAbove
 assert_standard_axioms Topology.IsLowerSet.seqCompactSpace_of_bddAbove
 -- ma-aleph-one-compact-t2-ccc-countably-tight-implies-separable: Under $\mathsf{MA}(\aleph_1)$, compact Hausdorff ccc countably tight spaces are separable
-noncomputable example := @TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_ccc_countablyTight_separable
-assert_standard_axioms TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_ccc_countablyTight_separable
+example (a1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] (h3 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) [TopologyByExample.CountablyTightSpace X] :
+    TopologicalSpace.SeparableSpace X :=
+    TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_ccc_countablyTight_separable h3 a1
 -- ma-aleph-one-corson-compact-ccc-implies-metrizable: Under $\mathsf{MA}(\aleph_1)$, ccc Corson compacta are metrizable
-noncomputable example := @TopologyByExample.CompactHausdorff.maAlephOne_corsonCompact_ccc_metrizable
-assert_standard_axioms TopologyByExample.CompactHausdorff.maAlephOne_corsonCompact_ccc_metrizable
+example (a1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
+    TopologicalSpace.MetrizableSpace X :=
+    TopologyByExample.CompactHausdorff.maAlephOne_corsonCompact_ccc_metrizable a1 h2
 -- markov-k-menger-pseudometrizable-implies-locally-compact: A space that is Markov k-Menger and pseudometrizable is locally compact
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .fin .current X) [TopologicalSpace.PseudoMetrizableSpace X] :
     LocallyCompactSpace X :=
@@ -3033,8 +3036,9 @@ example (X : Type u) [TopologicalSpace X] (h1 : ¬(T1Space X)) [TopologyByExampl
     CompletelyNormalSpace X :=
     TopologyByExample.completelyNormalSpace_of_not_t1_biconnected_not_dispersion_pathConnected h1 h3
 -- not-two-pow-aleph-one-eq-c-corson-ccc-completely-normal-implies-hereditarily-paracompact: Under $2^{\aleph_1} > \mathfrak{c}$, completely normal ccc Corson compacta are hereditarily paracompact
-noncomputable example := @TopologyByExample.CompactHausdorff.not_two_pow_aleph_one_eq_c_corson_ccc_completelyNormal_hereditarilyParacompact
-assert_standard_axioms TopologyByExample.CompactHausdorff.not_two_pow_aleph_one_eq_c_corson_ccc_completelyNormal_hereditarilyParacompact
+example (a1 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) (X : Type u) [TopologicalSpace X] [TopologyByExample.CorsonCompactSpace X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) [CompletelyNormalSpace X] :
+    TopologyByExample.HereditarilyParacompactSpace X :=
+    TopologyByExample.CompactHausdorff.not_two_pow_aleph_one_eq_c_corson_ccc_completelyNormal_hereditarilyParacompact h2 a1
 -- nowhere-locally-compact-separable-t2-cdh-cds-implies-punctiform: Countable dispersion sets in nowhere locally compact CDH spaces
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.CountableDenseHomogeneousSpace X] [TopologyByExample.HasCountableDispersionSet X] [T2Space X] [TopologyByExample.NowhereLocallyCompactSpace X] :
     TopologyByExample.PunctiformSpace X :=
@@ -3505,8 +3509,9 @@ example (X : Type u) [TopologicalSpace X] (h1 : PerfectlyNormalSpace X ∧ T1Spa
     ¬(Cardinal.mk X = 2 ^ Cardinal.continuum) :=
     (fun hn ↦ @TopologyByExample.ForbiddenTriples.T837 _ _ hn h1 inferInstance)
 -- pfa-compact-t2-countably-tight-weight-at-most-c-implies-card-at-most-c: Under $\mathsf{PFA}$, countably tight compact Hausdorff spaces of weight at most $\mathfrak{c}$ have cardinality at most $\mathfrak{c}$
-noncomputable example := @TopologyByExample.CompactHausdorff.pfa_compact_t2_countablyTight_weightAtMostContinuum_cardAtMostContinuum
-assert_standard_axioms TopologyByExample.CompactHausdorff.pfa_compact_t2_countablyTight_weightAtMostContinuum_cardAtMostContinuum
+example (a1 : TopologyByExample.SetTheory.PFA) (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.CountablyTightSpace X] [TopologyByExample.WeightAtMostContinuum X] :
+    Cardinal.mk X ≤ Cardinal.continuum :=
+    TopologyByExample.CompactHausdorff.pfa_compact_t2_countablyTight_weightAtMostContinuum_cardAtMostContinuum a1
 -- plane-horizontal-vertical-baire: A topology on the plane finer than the Euclidean one, in which horizontal and vertical lines are continuous, is Baire
 noncomputable example := @TopologyByExample.baireSpace_of_continuous_horizontal_vertical
 assert_standard_axioms TopologyByExample.baireSpace_of_continuous_horizontal_vertical
@@ -3886,8 +3891,9 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
     ((DiscreteTopology Y) → (NormalSpace X) → (NormalSpace (X × Y))) ∧ ((DiscreteTopology Y) → (NormalSpace (X × Y)) → (NormalSpace X)) :=
     ⟨fun _ ↦ TopologyByExample.normalSpace_prod_iff_of_discreteTopology_right.2, fun _ ↦ TopologyByExample.normalSpace_prod_iff_of_discreteTopology_right.1⟩
 -- pseudo-intersection-number-continuum-compact-t2-card-at-most-c-implies-sequentially-compact: Under $\mathfrak{p} = \mathfrak{c}$, compact Hausdorff spaces of cardinality at most continuum are sequentially compact
-noncomputable example := @TopologyByExample.CompactHausdorff.pseudoIntersectionNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
-assert_standard_axioms TopologyByExample.CompactHausdorff.pseudoIntersectionNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
+example (a1 : TopologyByExample.CardinalCharacteristics.pseudoIntersectionNumber = Cardinal.continuum) (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] (h3 : Cardinal.mk X ≤ Cardinal.continuum) :
+    SeqCompactSpace X :=
+    TopologyByExample.CompactHausdorff.pseudoIntersectionNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact a1 h3
 -- pseudometrizable-implies-sigma-locally-finite-base: Pseudometrizable spaces have a σ-locally finite base
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.PseudoMetrizableSpace X] :
     TopologyByExample.SigmaLocallyFiniteBase X :=

@@ -2656,17 +2656,21 @@ example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.LocalHomotopy.
     TopologyByExample.LocalHomotopy.LCOne (X) :=
     TopologyByExample.LocalHomotopy.one_of_simple h1
 -- ma-aleph-one-compact-t2-hereditarily-separable-implies-perfectly-normal: Under $\mathsf{MA}(\aleph_1)$, hereditarily separable compact Hausdorff spaces are perfectly normal
-noncomputable example := @TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_hereditarilySeparable_perfectlyNormal
-assert_standard_axioms TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_hereditarilySeparable_perfectlyNormal
+example (a1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologyByExample.HereditarilySeparableSpace X] :
+    PerfectlyNormalSpace X :=
+    TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_hereditarilySeparable_perfectlyNormal a1
 -- ma-aleph-one-compact-t2-perfectly-normal-implies-hereditarily-separable: Under $\mathsf{MA}(\aleph_1)$, perfectly normal compact Hausdorff spaces are hereditarily separable
-noncomputable example := @TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_perfectlyNormal_hereditarilySeparable
-assert_standard_axioms TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_perfectlyNormal_hereditarilySeparable
+example (a1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [PerfectlyNormalSpace X] :
+    TopologyByExample.HereditarilySeparableSpace X :=
+    TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_perfectlyNormal_hereditarilySeparable a1
 -- ma-aleph-one-linearly-orderable-ccc-implies-separable: Under $\mathsf{MA}(\aleph_1)$, ccc linearly orderable spaces are separable
-noncomputable example := @TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_linearlyOrderable_ccc_separable
-assert_standard_axioms TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_linearlyOrderable_ccc_separable
+example (a1 : TopologyByExample.SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, @OrderTopology X _ o.toPreorder) (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
+    TopologicalSpace.SeparableSpace X :=
+    TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_linearlyOrderable_ccc_separable a1 h1 h2
 -- ma-sigma-centred-compact-t2-card-at-most-c-implies-sequentially-compact: Under $\mathsf{MA}(\sigma\text{-centred})$, compact Hausdorff spaces of cardinality at most continuum are sequentially compact
-noncomputable example := @TopologyByExample.CompactHausdorff.maSigmaCentred_compact_t2_cardAtMostContinuum_seqCompact
-assert_standard_axioms TopologyByExample.CompactHausdorff.maSigmaCentred_compact_t2_cardAtMostContinuum_seqCompact
+example (a1 : TopologyByExample.SetTheory.MartinsAxiomSigmaCentredFull) (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] (h3 : Cardinal.mk X ≤ Cardinal.continuum) :
+    SeqCompactSpace X :=
+    TopologyByExample.CompactHausdorff.maSigmaCentred_compact_t2_cardAtMostContinuum_seqCompact a1 h3
 -- markov-k-menger-moore-space-implies-locally-compact: A space that is Markov k-Menger and a Moore space is locally compact
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.CoverGames.Wins .compact .fin .current X) [TopologyByExample.Develop.Moore X] :
     LocallyCompactSpace X :=
@@ -2840,14 +2844,17 @@ example (X : Type u) [TopologicalSpace X] (h1 : ¬(T1Space X)) [TopologyByExampl
     CompletelyNormalSpace X :=
     TopologyByExample.completelyNormalSpace_of_not_t1_biconnected_not_dispersion_locallyConnected h1 h3
 -- not-two-pow-aleph-one-eq-c-compact-t2-card-at-most-c-implies-sequentially-compact: Under $2^{\aleph_1} > \mathfrak{c}$, compact Hausdorff spaces of cardinality at most continuum are sequentially compact
-noncomputable example := @TopologyByExample.CompactHausdorff.not_two_pow_aleph_one_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
-assert_standard_axioms TopologyByExample.CompactHausdorff.not_two_pow_aleph_one_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact
+example (a1 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] (h3 : Cardinal.mk X ≤ Cardinal.continuum) :
+    SeqCompactSpace X :=
+    TopologyByExample.CompactHausdorff.not_two_pow_aleph_one_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact a1 h3
 -- not-two-pow-aleph-one-eq-c-compact-t2-ccc-completely-normal-implies-countably-tight: Under $2^{\aleph_1} > \mathfrak{c}$, completely normal ccc compact Hausdorff spaces are countably tight
-noncomputable example := @TopologyByExample.CompactHausdorff.not_two_pow_aleph_one_eq_c_compact_t2_ccc_completelyNormal_countablyTight
-assert_standard_axioms TopologyByExample.CompactHausdorff.not_two_pow_aleph_one_eq_c_compact_t2_ccc_completelyNormal_countablyTight
+example (a1 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] (h3 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) [CompletelyNormalSpace X] :
+    TopologyByExample.CountablyTightSpace X :=
+    TopologyByExample.CompactHausdorff.not_two_pow_aleph_one_eq_c_compact_t2_ccc_completelyNormal_countablyTight h3 a1
 -- not-two-pow-aleph-one-eq-c-compact-t2-separable-completely-normal-implies-countably-tight: Under $2^{\aleph_1} > \mathfrak{c}$, separable completely normal compact Hausdorff spaces are countably tight
-noncomputable example := @TopologyByExample.CompactHausdorff.compact_t2_separable_completelyNormal_countablyTight_of_not_two_pow_aleph_one_eq_continuum
-assert_standard_axioms TopologyByExample.CompactHausdorff.compact_t2_separable_completelyNormal_countablyTight_of_not_two_pow_aleph_one_eq_continuum
+example (a1 : ¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologicalSpace.SeparableSpace X] [CompletelyNormalSpace X] :
+    TopologyByExample.CountablyTightSpace X :=
+    TopologyByExample.CompactHausdorff.compact_t2_separable_completelyNormal_countablyTight_of_not_two_pow_aleph_one_eq_continuum a1
 -- oca-ma-refutes-nsv-tower: $\mathsf{OCA}$ and $\mathsf{MA}(\aleph_1)$ refute the existence of an NSV ccc tower
 noncomputable example := @TopologyByExample.CompactHausdorff.oca_and_maAlephOne_implies_not_existsNSVTower
 assert_standard_axioms TopologyByExample.CompactHausdorff.oca_and_maAlephOne_implies_not_existsNSVTower

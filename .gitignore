@@ -9,6 +9,12 @@ __pycache__/
 build/
 dist/
 
+# Rust
+target/
+rust/target/
+src/topology_by_example/_rows_rs*.so
+src/topology_by_example/_rows_rs*.pyd
+
 # uv / virtualenv
 .venv/
 

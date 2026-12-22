@@ -182,6 +182,7 @@ staging/                   spaces and families being prepared, outside content/ 
 lean/                      the Lean library TopologyByExample on pinned Mathlib (lean/README.md);
                            lean/TopologyByExample/Wip/ is the holding directory for work in progress
 src/topology_by_example/   Python package: loaders, validation, deduction, content, slices, site, tools
+rust/                      Rust workspace (tbe-rows, tbe-rows-py): bitset row query engine & SAT projection
 tools/                     standalone scripts (uv run tools/<script>.py)
 tests/                     pytest: synthetic fixtures and data-integrity checks
 .github/workflows/         CI: checks.yml (tests, checks, Lean build and lint), pages.yml (the site)
@@ -197,6 +198,8 @@ uv sync
 uv run pytest                                          # unit tests + data-integrity tests, in parallel (-n 0: serial, or one test)
 uv run pytest -m 'not integration'                     # broad synthetic development checks
 uv run python -m topology_by_example.content check     # validate content/, grid, slices, source differences
+uv run python -m topology_by_example.rows summary      # fast Rust-backed unresolved-row counts (with independence) across studies; see docs/rows-query-engine.md
+uv run python -m topology_by_example.rows marginals|pairs|group-by|splits|gaps|implications|project <study>  # slice & query unresolved rows
 uv run python -m topology_by_example.remaining <space-id>      # what remains for a space (--all: progress report)
 uv run tools/gen_content_check.py [--check]            # regenerate (verify) the Lean checks of content/ and the slices
 uv run tools/gen_mathlib_crosswalk_check.py [--check]  # regenerate (verify) the Lean check of the Mathlib crosswalk

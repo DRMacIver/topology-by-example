@@ -1508,7 +1508,17 @@ class Site:
         if refuted is not None:
             t = study_clause(self.full, s, refuted.theorem)
             rv.theorem, rv.refutation_axioms = refuted.theorem, refuted.axioms
-            rv.forbidden = frozenset(s.properties.index(p) for p, _ in t.forbidden())
+            if t is not None:
+                rv.forbidden = frozenset(s.properties.index(p) for p, _ in t.forbidden())
+            else:
+                props_idx = {p: i for i, p in enumerate(s.properties)}
+                rv.forbidden = frozenset(
+                    props_idx[p]
+                    for tid in refuted.theorems
+                    if (th := self.full.theorems.get(tid)) is not None
+                    for p, _ in th.forbidden()
+                    if p in props_idx
+                )
         if witness is not None:
             rv.expression, rv.requires = witness.expression, witness.requires
         return rv

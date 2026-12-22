@@ -243,9 +243,14 @@ def _check_browser_decisions(site):
             for r, outcome in site._results[sid].items():
                 actual = got[candidates[r]]['kind']
                 if outcome.kind in ('unresolved', 'open'):
-                    conditional = any(cd.witness_kind == 'witness' for cd in
-                                      site.studies[sid].sparse_conditionals.get(candidates[r], []))
-                    assert actual == ('conditional' if conditional else outcome.kind)
+                    cds = site.studies[sid].sparse_conditionals.get(candidates[r], [])
+                    if any(cd.witness_kind == 'witness' for cd in cds):
+                        expected = 'conditional'
+                    elif any(cd.refutation_kind == 'refuted' for cd in cds):
+                        expected = 'conditional-refuted'
+                    else:
+                        expected = outcome.kind
+                    assert actual == expected
                 else:
                     assert actual == outcome.kind
             assert all(got[row_str(r, len(s.properties))]['kind'] == 'refuted' for r in outside)

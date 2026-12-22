@@ -1,16 +1,21 @@
 ---
-name: 'Under $\mathsf{MA}(\aleph_1)$, hereditarily separable compact Hausdorff spaces are perfectly normal'
-kind: general
+name: Under $\mathsf{MA}(\aleph_1)$, hereditarily separable compact Hausdorff spaces
+  are perfectly normal
+kind: implication
+hypotheses:
+- compact
+- t2
+- hereditarily-separable
+conclusion: perfectly-normal
 status: lean
-axioms: [martins-axiom-aleph-one]
+axioms:
+- martins-axiom-aleph-one
 lean: TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_hereditarilySeparable_perfectlyNormal
-concerns:
-  properties: [compact, t2, hereditarily-separable, perfectly-normal]
 references:
-  - source: handbook-set-theoretic-topology
-    locator: Chapter 7 (Roitman), §4
-  - source: encyclopedia-general-topology
-    locator: L-spaces and S-spaces
+- source: handbook-set-theoretic-topology
+  locator: Chapter 7 (Roitman), §4
+- source: encyclopedia-general-topology
+  locator: L-spaces and S-spaces
 ---
 ## Statement
 

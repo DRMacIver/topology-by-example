@@ -27,11 +27,15 @@ dev = [
 ]
 
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
 
-[tool.hatch.build.targets.wheel]
-packages = ["src/topology_by_example"]
+[tool.maturin]
+python-source = "src"
+manifest-path = "rust/tbe-rows-py/Cargo.toml"
+module-name = "topology_by_example._rows_rs"
+features = ["pyo3/extension-module"]
+profile = "release"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

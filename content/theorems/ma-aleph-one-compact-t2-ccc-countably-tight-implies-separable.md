@@ -1,16 +1,24 @@
 ---
-name: 'Under $\mathsf{MA}(\aleph_1)$, compact Hausdorff ccc countably tight spaces are separable'
-kind: general
+name: Under $\mathsf{MA}(\aleph_1)$, compact Hausdorff ccc countably tight spaces
+  are separable
+kind: implication
+hypotheses:
+- compact
+- t2
+- countable-chain-condition
+- countable-tightness
+conclusion: separable
 status: lean
-axioms: [martins-axiom-aleph-one]
+axioms:
+- martins-axiom-aleph-one
 lean: TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_ccc_countablyTight_separable
-concerns:
-  properties: [compact, t2, countable-chain-condition, countable-tightness, separable]
+lean_proof: TopologyByExample.CompactHausdorff.maAlephOne_compact_t2_ccc_countablyTight_separable
+  h3 a1
 references:
-  - source: handbook-set-theoretic-topology
-    locator: Chapter 6 (Juhász), §3
-  - source: juhasz-1980-cardinal
-    locator: §3.18
+- source: handbook-set-theoretic-topology
+  locator: Chapter 6 (Juhász), §3
+- source: juhasz-1980-cardinal
+  locator: §3.18
 ---
 ## Statement
 
