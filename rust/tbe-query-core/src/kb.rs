@@ -327,6 +327,8 @@ pub struct CardinalBridgeDef {
     pub right: String,
     pub lean: String,
     pub domain: Option<String>,
+    #[serde(default)]
+    pub lean_modules: Vec<String>,
 }
 
 /// General ZFC cardinal inequality rule for any space.
@@ -425,6 +427,32 @@ pub struct OperatorRelationDef {
     pub lean_module: String,
     #[serde(default)]
     pub desc: String,
+}
+
+impl OperatorRelationDef {
+    /// The proof term stating an embedding with exactly the qualifiers `q`.
+    pub fn embed_proof(&self, q: EmbedQuals) -> Option<&str> {
+        match (q.closed, q.open) {
+            (true, true) => self.lean_clopen_proof.as_deref(),
+            (true, false) => self.lean_closed_proof.as_deref(),
+            (false, true) => self.lean_open_proof.as_deref(),
+            (false, false) => self.lean_bare_proof.as_deref(),
+        }
+    }
+
+    /// The proof term stating a surjection with exactly the qualifiers `q`.
+    pub fn surject_proof(&self, q: MapQuals) -> Option<&str> {
+        let q = q.close();
+        if q == (MapQuals { open: true, ..MapQuals::CONTINUOUS }).close() {
+            self.lean_open_proof.as_deref()
+        } else if q == (MapQuals { closed: true, ..MapQuals::CONTINUOUS }).close() {
+            self.lean_closed_proof.as_deref()
+        } else if q == MapQuals::CONTINUOUS {
+            self.lean_bare_proof.as_deref()
+        } else {
+            None
+        }
+    }
 }
 
 /// Pattern describing the universal space in a `UniversalRelationLaw`.

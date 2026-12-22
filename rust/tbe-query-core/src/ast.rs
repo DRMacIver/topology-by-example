@@ -208,6 +208,25 @@ impl MapQuals {
         self
     }
 
+    /// The qualifiers of a composite `X ↠ Y ↠ Z`, given those of `X ↠ Y` and `Y ↠ Z`.
+    ///
+    /// Connected fibres do not compose for arbitrary continuous surjections: the discrete two-point
+    /// space maps bijectively onto the indiscrete one, whose only fibre over a point is connected.
+    pub fn compose(self, second: Self) -> Self {
+        Self {
+            open: self.open && second.open,
+            closed: self.closed && second.closed,
+            quotient: self.quotient && second.quotient,
+            perfect: self.perfect && second.perfect,
+            proper: self.proper && second.proper,
+            monotone: false,
+            cell_like: false,
+            light: self.light && second.light,
+            finite_to_one: self.finite_to_one && second.finite_to_one,
+        }
+        .close()
+    }
+
     pub fn entails(self, other: Self) -> bool {
         let a = self.close();
         let b = other.close();

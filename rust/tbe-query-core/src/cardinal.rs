@@ -5,8 +5,9 @@
 //! (`κ⁺`, `2^κ`, `max`, `min`, `·`, `^`), relational monotonicity edges, and
 //! bidirectional bridge exchange with the SAT solver.
 
-use crate::ast::{CardExpr, CmpOp, EmbedQuals, MapQuals};
+use crate::ast::{CardExpr, CmpOp};
 use crate::kb::KbIndex;
+use crate::relation::RelEdge;
 use std::collections::{HashMap, HashSet, VecDeque};
 
 /// Interned cardinal node key.
@@ -59,12 +60,7 @@ pub enum CardReason {
     },
     /// Relational monotonicity (`X ↪ Y => w(X) <= w(Y)`, etc.).
     RelationalRule {
-        source: usize,
-        target: usize,
-        relation: String,
-        edge_embed_quals: EmbedQuals,
-        edge_map_quals: MapQuals,
-        req_embed_quals: EmbedQuals,
+        edge: RelEdge,
         func: String,
         direction: String,
         guards: Vec<(String, String, bool)>,
@@ -1256,6 +1252,41 @@ impl CardinalGraph {
             }
             CmpOp::Ge => self.check_cmp(b, CmpOp::Le, a),
             CmpOp::Gt => self.check_cmp(b, CmpOp::Lt, a),
+        }
+    }
+
+    /// The steps which settle `a op b`, whichever way `check_cmp` decides it.
+    pub fn explain_cmp(&self, a: usize, op: CmpOp, b: usize) -> Vec<CardReason> {
+        let path = |x, y, strict| self.find_path_steps(x, y, strict).unwrap_or_default();
+        match op {
+            CmpOp::Eq | CmpOp::Ne => {
+                if self.is_equal(a, b) {
+                    let mut steps = path(a, b, false);
+                    for step in path(b, a, false) {
+                        if !steps.contains(&step) {
+                            steps.push(step);
+                        }
+                    }
+                    steps
+                } else if self.is_lt(a, b) {
+                    path(a, b, true)
+                } else if self.is_lt(b, a) {
+                    path(b, a, true)
+                } else {
+                    self.unequals
+                        .iter()
+                        .find(|&&(x, y, _)| (x, y) == (a, b) || (x, y) == (b, a))
+                        .map(|(_, _, reason)| reason.clone())
+                        .into_iter()
+                        .collect()
+                }
+            }
+            CmpOp::Le if self.is_le(a, b) => path(a, b, false),
+            CmpOp::Le => path(b, a, true),
+            CmpOp::Lt if self.is_lt(a, b) => path(a, b, true),
+            CmpOp::Lt => path(b, a, false),
+            CmpOp::Ge => self.explain_cmp(b, CmpOp::Le, a),
+            CmpOp::Gt => self.explain_cmp(b, CmpOp::Lt, a),
         }
     }
 

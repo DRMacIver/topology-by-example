@@ -2466,6 +2466,7 @@ def compile_kb(
             "op": "<=" if b.op == "≤" else b.op,
             "right": b.right,
             "lean": b.proof,
+            "lean_modules": _mods_for(b.proof),
             "domain": b.domain or None,
         })
 

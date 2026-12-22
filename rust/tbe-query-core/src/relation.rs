@@ -1,127 +1,245 @@
 //! Relational graph, qualifier lattice, upgrades, and transitive composition.
+//!
+//! Every edge asserts the existence of *one* map with all of the edge's qualifiers, and records how
+//! that map is obtained. Two edges between the same spaces may come from different maps, so their
+//! qualifiers are never merged. [`crate::proof`] replays the recorded derivation in Lean.
 
 use crate::ast::{EmbedQuals, MapQuals};
 use crate::cardinal::{CardConflict, CardKey, CardReason, CardinalGraph};
-use std::collections::{HashMap, HashSet};
+use std::collections::BTreeMap;
+use std::sync::Arc;
+
+/// Qualifiers of a relational edge.
+pub trait Quals: Copy + PartialEq {
+    fn entails(self, other: Self) -> bool;
+}
+
+impl Quals for EmbedQuals {
+    fn entails(self, other: Self) -> bool {
+        EmbedQuals::entails(self, other)
+    }
+}
+
+impl Quals for MapQuals {
+    fn entails(self, other: Self) -> bool {
+        MapQuals::entails(self, other)
+    }
+}
+
+/// A property or side condition of a space (by index in the KB) on which an edge depends.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum EdgeGuard {
+    Prop { space: usize, prop: usize },
+    Cond { space: usize, cond: usize },
+}
+
+/// A known construction map. `lean` proves the edge's existential statement; with guards it is a
+/// function taking them in order.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub struct StructuralMap {
+    pub desc: String,
+    pub lean: String,
+    pub lean_module: String,
+    pub guards: Vec<EdgeGuard>,
+}
+
+/// Where a homeomorphism `left ≃ₜ right` comes from.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub enum HomeoSource {
+    /// Asserted by the query in this orientation.
+    Assumed { left: usize, right: usize },
+    /// A closed embedding with dense range is a homeomorphism onto its target.
+    ClosedDense(Arc<EmbedEdge>),
+}
+
+/// How the map witnessing an edge is obtained.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub enum RelProvenance<Q> {
+    QueryAssumption,
+    /// The homeomorphism itself, or its inverse when `symm`.
+    Homeo { of: HomeoSource, symm: bool },
+    Structural(Arc<StructuralMap>),
+    /// The same map, which is closed because its source is compact and its target Hausdorff.
+    CompactToT2 { from: Arc<Edge<Q>>, compact: usize, t2: usize },
+    /// `second ∘ first`.
+    Composed { first: Arc<Edge<Q>>, second: Arc<Edge<Q>> },
+}
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub enum RelProvenance {
-    QueryAssumption,
-    Reflexive,
-    Concrete { id: String, lean: String, module: String },
-    Structural { desc: String, lean: String },
-    Upgrade { desc: String, lean: String },
-    Composed { via: usize },
-}
-
-#[derive(Debug, Clone)]
-pub struct EmbedEdge {
+pub struct Edge<Q> {
     pub source: usize,
     pub target: usize,
-    pub quals: EmbedQuals,
-    pub prov: RelProvenance,
+    pub quals: Q,
+    pub prov: RelProvenance<Q>,
 }
 
+pub type EmbedEdge = Edge<EmbedQuals>;
+pub type SurjEdge = Edge<MapQuals>;
+
+impl<Q> Edge<Q> {
+    /// The space properties and conditions used in deriving this edge, without repetition.
+    pub fn guards(&self) -> Vec<EdgeGuard> {
+        let mut out = Vec::new();
+        self.collect_guards(&mut out);
+        out
+    }
+
+    fn collect_guards(&self, out: &mut Vec<EdgeGuard>) {
+        let mut push = |g: EdgeGuard| {
+            if !out.contains(&g) {
+                out.push(g);
+            }
+        };
+        match &self.prov {
+            RelProvenance::QueryAssumption
+            | RelProvenance::Homeo { of: HomeoSource::Assumed { .. }, .. } => {}
+            RelProvenance::Homeo { of: HomeoSource::ClosedDense(e), .. } => e.collect_guards(out),
+            RelProvenance::Structural(m) => m.guards.iter().copied().for_each(push),
+            RelProvenance::CompactToT2 { from, compact, t2 } => {
+                push(EdgeGuard::Prop { space: self.source, prop: *compact });
+                push(EdgeGuard::Prop { space: self.target, prop: *t2 });
+                from.collect_guards(out);
+            }
+            RelProvenance::Composed { first, second } => {
+                first.collect_guards(out);
+                second.collect_guards(out);
+            }
+        }
+    }
+}
+
+/// An edge as used by one law: the edge and the qualifiers the law asks for.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub enum RelEdge {
+    Embeds { edge: Arc<EmbedEdge>, req: EmbedQuals },
+    Surjects { edge: Arc<SurjEdge>, req: MapQuals },
+}
+
+impl RelEdge {
+    pub fn source(&self) -> usize {
+        match self {
+            Self::Embeds { edge, .. } => edge.source,
+            Self::Surjects { edge, .. } => edge.source,
+        }
+    }
+
+    pub fn target(&self) -> usize {
+        match self {
+            Self::Embeds { edge, .. } => edge.target,
+            Self::Surjects { edge, .. } => edge.target,
+        }
+    }
+
+    pub fn guards(&self) -> Vec<EdgeGuard> {
+        match self {
+            Self::Embeds { edge, .. } => edge.guards(),
+            Self::Surjects { edge, .. } => edge.guards(),
+        }
+    }
+}
+
+/// Edges of one relation in the order they were found, so that asserted edges precede the edges
+/// derived from them and iteration is deterministic.
 #[derive(Debug, Clone)]
-pub struct SurjEdge {
-    pub source: usize,
-    pub target: usize,
-    pub quals: MapQuals,
-    pub prov: RelProvenance,
+pub struct EdgeList<Q>(Vec<Arc<Edge<Q>>>);
+
+impl<Q> Default for EdgeList<Q> {
+    fn default() -> Self {
+        Self(Vec::new())
+    }
+}
+
+impl<Q: Quals> EdgeList<Q> {
+    pub fn is_empty(&self) -> bool {
+        self.0.is_empty()
+    }
+
+    pub fn iter(&self) -> std::slice::Iter<'_, Arc<Edge<Q>>> {
+        self.0.iter()
+    }
+
+    /// The first edge `source -> target` whose qualifiers entail `quals`.
+    pub fn find(&self, source: usize, target: usize, quals: Q) -> Option<&Arc<Edge<Q>>> {
+        self.0
+            .iter()
+            .find(|e| e.source == source && e.target == target && e.quals.entails(quals))
+    }
+
+    /// Add an edge unless an existing one entails it.
+    fn add(&mut self, source: usize, target: usize, quals: Q, prov: RelProvenance<Q>) -> bool {
+        if self.find(source, target, quals).is_some() {
+            return false;
+        }
+        self.0.push(Arc::new(Edge { source, target, quals, prov }));
+        true
+    }
 }
 
 #[derive(Clone, Default)]
 pub struct RelationGraph {
-    pub embeds: HashMap<(usize, usize), EmbedEdge>,
-    pub surjects: HashMap<(usize, usize), SurjEdge>,
-    pub homeos: HashSet<(usize, usize)>,
+    pub embeds: EdgeList<EmbedQuals>,
+    pub surjects: EdgeList<MapQuals>,
+    /// Both orientations of every homeomorphic pair. The source is absent for the canonical
+    /// homeomorphisms of a cardinal power, whose invariance clauses are wired separately.
+    pub homeos: BTreeMap<(usize, usize), Option<HomeoSource>>,
 }
+
+const ALL_EMBED: EmbedQuals = EmbedQuals { closed: true, open: true, dense: true };
+const ALL_MAP: MapQuals = MapQuals {
+    open: true,
+    closed: true,
+    quotient: true,
+    perfect: true,
+    proper: true,
+    monotone: true,
+    cell_like: true,
+    light: true,
+    finite_to_one: true,
+};
 
 impl RelationGraph {
     pub fn new() -> Self {
         Self::default()
     }
 
-    pub fn add_embed(&mut self, source: usize, target: usize, quals: EmbedQuals, prov: RelProvenance) -> bool {
-        if let Some(existing) = self.embeds.get_mut(&(source, target)) {
-            let merged = existing.quals.union(quals);
-            if merged == existing.quals {
-                return false;
-            }
-            existing.quals = merged;
-            return true;
-        }
-        self.embeds.insert(
-            (source, target),
-            EmbedEdge {
-                source,
-                target,
-                quals,
-                prov,
-            },
-        );
-        true
+    pub fn add_embed(
+        &mut self,
+        source: usize,
+        target: usize,
+        quals: EmbedQuals,
+        prov: RelProvenance<EmbedQuals>,
+    ) -> bool {
+        self.embeds.add(source, target, quals, prov)
     }
 
-    pub fn add_surject(&mut self, source: usize, target: usize, quals: MapQuals, prov: RelProvenance) -> bool {
-        let quals = quals.close();
-        if let Some(existing) = self.surjects.get_mut(&(source, target)) {
-            let merged = existing.quals.union(quals);
-            if merged == existing.quals {
-                return false;
-            }
-            existing.quals = merged;
-            return true;
-        }
-        self.surjects.insert(
-            (source, target),
-            SurjEdge {
-                source,
-                target,
-                quals,
-                prov,
-            },
-        );
-        true
+    pub fn add_surject(
+        &mut self,
+        source: usize,
+        target: usize,
+        quals: MapQuals,
+        prov: RelProvenance<MapQuals>,
+    ) -> bool {
+        self.surjects.add(source, target, quals.close(), prov)
     }
 
-    pub fn add_homeo(&mut self, a: usize, b: usize, prov: RelProvenance) -> bool {
+    /// Record a homeomorphism `a ≃ₜ b` and the maps it gives in both directions.
+    pub fn add_homeo(&mut self, a: usize, b: usize, of: HomeoSource) -> bool {
         let mut changed = false;
-        if self.homeos.insert((a, b)) {
-            changed = true;
+        for (s, t, symm) in [(a, b, false), (b, a, true)] {
+            self.homeos.entry((s, t)).or_insert_with(|| {
+                changed = true;
+                Some(of.clone())
+            });
+            changed |= self.add_embed(s, t, ALL_EMBED, RelProvenance::Homeo { of: of.clone(), symm });
+            changed |= self.add_surject(s, t, ALL_MAP, RelProvenance::Homeo { of: of.clone(), symm });
         }
-        if self.homeos.insert((b, a)) {
-            changed = true;
-        }
-        let all_embed = EmbedQuals {
-            closed: true,
-            open: true,
-            dense: true,
-        };
-        let all_map = MapQuals {
-            open: true,
-            closed: true,
-            quotient: true,
-            perfect: true,
-            proper: true,
-            monotone: true,
-            cell_like: true,
-            light: true,
-            finite_to_one: true,
-        };
-        changed |= self.add_embed(a, b, all_embed, prov.clone());
-        changed |= self.add_embed(b, a, all_embed, prov.clone());
-        changed |= self.add_surject(a, b, all_map, prov.clone());
-        changed |= self.add_surject(b, a, all_map, prov);
         changed
     }
 
     /// Close under transitivity and property-driven upgrades:
     /// - `embeds(X, Y) ∧ compact(X) ∧ t2(Y) => closed embeds(X, Y)`
-    /// - `closed(X, Y) ∧ dense(X, Y) => homeo(X, Y)`
+    /// - `embeds(X, Y)` closed and dense `=> homeo(X, Y)`
     /// - `surjects(X, Y) ∧ compact(X) ∧ t2(Y) => closed surjects(X, Y)` (and `perfect` if `t2(X)`)
-    /// Bitset variant of `close`: checks `compact` / `t2` via O(1) bit tests and short-circuits
-    /// immediately when no embedding or surjection edges exist.
     pub fn close_bits(
         &mut self,
         known_props: &[Vec<u64>],
@@ -131,112 +249,72 @@ impl RelationGraph {
         if self.embeds.is_empty() && self.surjects.is_empty() {
             return false;
         }
-        #[inline]
-        fn has_opt(known: &[Vec<u64>], sid: usize, pi: Option<usize>) -> bool {
-            let Some(pi) = pi else { return false };
-            known
+        let has = |sid: usize, pi: usize| {
+            known_props
                 .get(sid)
                 .is_some_and(|b| (b[pi / 64] >> (pi % 64)) & 1 != 0)
-        }
+        };
+        let compact_t2 = compact_pi.zip(t2_pi);
         let mut any = false;
         loop {
             let mut changed = false;
 
-            if !self.embeds.is_empty() {
-                let embed_list: Vec<EmbedEdge> = self.embeds.values().cloned().collect();
-                for e in &embed_list {
-                    if !e.quals.closed
-                        && has_opt(known_props, e.source, compact_pi)
-                        && has_opt(known_props, e.target, t2_pi)
-                    {
+            for e in self.embeds.0.clone() {
+                if let Some((compact, t2)) = compact_t2 {
+                    if !e.quals.closed && has(e.source, compact) && has(e.target, t2) {
                         changed |= self.add_embed(
                             e.source,
                             e.target,
                             e.quals.union(EmbedQuals::CLOSED),
-                            RelProvenance::Upgrade {
-                                desc: "embedding from compact space into Hausdorff space is closed".to_string(),
-                                lean: "Continuous.isClosedEmbedding".to_string(),
-                            },
-                        );
-                    }
-                    if e.quals.closed && e.quals.dense && !self.homeos.contains(&(e.source, e.target)) {
-                        changed |= self.add_homeo(
-                            e.source,
-                            e.target,
-                            RelProvenance::Upgrade {
-                                desc: "closed dense embedding is a homeomorphism".to_string(),
-                                lean: "IsClosedEmbedding.homeomorphOfDenseRange".to_string(),
-                            },
+                            RelProvenance::CompactToT2 { from: e.clone(), compact, t2 },
                         );
                     }
                 }
+                if e.quals.closed && e.quals.dense && !self.homeos.contains_key(&(e.source, e.target)) {
+                    changed |= self.add_homeo(e.source, e.target, HomeoSource::ClosedDense(e.clone()));
+                }
             }
 
-            if !self.surjects.is_empty() {
-                let surj_list: Vec<SurjEdge> = self.surjects.values().cloned().collect();
-                for e in &surj_list {
-                    if has_opt(known_props, e.source, compact_pi)
-                        && has_opt(known_props, e.target, t2_pi)
-                    {
+            if let Some((compact, t2)) = compact_t2 {
+                for e in self.surjects.0.clone() {
+                    if has(e.source, compact) && has(e.target, t2) {
                         let mut q = e.quals;
                         q.closed = true;
-                        if has_opt(known_props, e.source, t2_pi) {
-                            q.perfect = true;
-                        }
+                        q.perfect |= has(e.source, t2);
                         changed |= self.add_surject(
                             e.source,
                             e.target,
                             q,
-                            RelProvenance::Upgrade {
-                                desc: "continuous surjection from compact space onto Hausdorff space is closed".to_string(),
-                                lean: "Continuous.isClosedMap".to_string(),
-                            },
+                            RelProvenance::CompactToT2 { from: e.clone(), compact, t2 },
                         );
                     }
                 }
             }
 
-            if self.embeds.len() >= 2 {
-                let embeds_now: Vec<EmbedEdge> = self.embeds.values().cloned().collect();
-                for e1 in &embeds_now {
-                    for e2 in &embeds_now {
-                        if e1.target == e2.source && e1.source != e2.target {
-                            let q = e1.quals.intersect(e2.quals);
-                            changed |= self.add_embed(
-                                e1.source,
-                                e2.target,
-                                q,
-                                RelProvenance::Composed { via: e1.target },
-                            );
-                        }
+            let embeds = self.embeds.0.clone();
+            for first in &embeds {
+                for second in &embeds {
+                    if first.target == second.source && first.source != second.target {
+                        changed |= self.add_embed(
+                            first.source,
+                            second.target,
+                            first.quals.intersect(second.quals),
+                            RelProvenance::Composed { first: first.clone(), second: second.clone() },
+                        );
                     }
                 }
             }
 
-            if self.surjects.len() >= 2 {
-                let surjs_now: Vec<SurjEdge> = self.surjects.values().cloned().collect();
-                for e1 in &surjs_now {
-                    for e2 in &surjs_now {
-                        if e1.target == e2.source && e1.source != e2.target {
-                            let q = MapQuals {
-                                open: e1.quals.open && e2.quals.open,
-                                closed: e1.quals.closed && e2.quals.closed,
-                                quotient: e1.quals.quotient && e2.quals.quotient,
-                                perfect: e1.quals.perfect && e2.quals.perfect,
-                                proper: e1.quals.proper && e2.quals.proper,
-                                monotone: e1.quals.monotone && e2.quals.monotone,
-                                cell_like: e1.quals.cell_like && e2.quals.cell_like,
-                                light: e1.quals.light && e2.quals.light,
-                                finite_to_one: e1.quals.finite_to_one && e2.quals.finite_to_one,
-                            }
-                            .close();
-                            changed |= self.add_surject(
-                                e1.source,
-                                e2.target,
-                                q,
-                                RelProvenance::Composed { via: e1.target },
-                            );
-                        }
+            let surjects = self.surjects.0.clone();
+            for first in &surjects {
+                for second in &surjects {
+                    if first.target == second.source && first.source != second.target {
+                        changed |= self.add_surject(
+                            first.source,
+                            second.target,
+                            first.quals.compose(second.quals),
+                            RelProvenance::Composed { first: first.clone(), second: second.clone() },
+                        );
                     }
                 }
             }
@@ -249,8 +327,8 @@ impl RelationGraph {
         any
     }
 
-    /// Bitset variant of `propagate_cardinals`: short-circuits when no relational edges exist
-    /// and checks pre-compiled guards via bitsets.
+    /// Push the cardinal inequalities that `kb.kb.relational_cardinal_laws` give along all edges
+    /// into `cards` (with a built-in fallback for minimal synthetic KBs).
     pub fn propagate_cardinals_bits(
         &self,
         cards: &mut CardinalGraph,
@@ -282,19 +360,14 @@ impl RelationGraph {
             for (li, law) in kb.kb.relational_cardinal_laws.iter().enumerate() {
                 let cl = &kb.compiled_rel_card_laws[li];
                 if law.relation == "embeds" && !self.embeds.is_empty() {
-                    for e in self.embeds.values() {
+                    for e in self.embeds.iter() {
                         if !e.quals.entails(law.embed_quals) || !check_guards(known_props, e.source, e.target, cl) {
                             continue;
                         }
                         let u = cards.intern(CardKey::Func(e.source, law.func.clone()));
                         let v = cards.intern(CardKey::Func(e.target, law.func.clone()));
                         let reason = || CardReason::RelationalRule {
-                            source: e.source,
-                            target: e.target,
-                            relation: "embeds".to_string(),
-                            edge_embed_quals: e.quals,
-                            edge_map_quals: MapQuals::CONTINUOUS,
-                            req_embed_quals: law.embed_quals,
+                            edge: RelEdge::Embeds { edge: e.clone(), req: law.embed_quals },
                             func: law.func.clone(),
                             direction: law.direction.clone(),
                             guards: law.guards.clone(),
@@ -325,19 +398,14 @@ impl RelationGraph {
                         }
                     }
                 } else if law.relation == "surjects" && !self.surjects.is_empty() {
-                    for e in self.surjects.values() {
+                    for e in self.surjects.iter() {
                         if !e.quals.entails(law.map_quals) || !check_guards(known_props, e.source, e.target, cl) {
                             continue;
                         }
                         let u = cards.intern(CardKey::Func(e.source, law.func.clone()));
                         let v = cards.intern(CardKey::Func(e.target, law.func.clone()));
                         let reason = || CardReason::RelationalRule {
-                            source: e.source,
-                            target: e.target,
-                            relation: "surjects".to_string(),
-                            edge_embed_quals: EmbedQuals::BARE,
-                            edge_map_quals: e.quals,
-                            req_embed_quals: EmbedQuals::BARE,
+                            edge: RelEdge::Surjects { edge: e.clone(), req: law.map_quals.close() },
                             func: law.func.clone(),
                             direction: law.direction.clone(),
                             guards: law.guards.clone(),
@@ -371,235 +439,17 @@ impl RelationGraph {
             }
             return Ok(changed);
         }
-        self.propagate_cardinals(cards, &[], kb)
-    }
-
-    pub fn close(&mut self, known_props: &[HashSet<String>]) -> bool {
-        let mut any = false;
-        loop {
-            let mut changed = false;
-
-            // Property-driven upgrades on embeddings
-            let embed_list: Vec<EmbedEdge> = self.embeds.values().cloned().collect();
-            for e in &embed_list {
-                let s_props = known_props.get(e.source);
-                let t_props = known_props.get(e.target);
-                if !e.quals.closed
-                    && s_props.is_some_and(|p| p.contains("compact"))
-                    && t_props.is_some_and(|p| p.contains("t2"))
-                {
-                    changed |= self.add_embed(
-                        e.source,
-                        e.target,
-                        e.quals.union(EmbedQuals::CLOSED),
-                        RelProvenance::Upgrade {
-                            desc: "embedding from compact space into Hausdorff space is closed".to_string(),
-                            lean: "Continuous.isClosedEmbedding".to_string(),
-                        },
-                    );
-                }
-                if e.quals.closed && e.quals.dense && !self.homeos.contains(&(e.source, e.target)) {
-                    changed |= self.add_homeo(
-                        e.source,
-                        e.target,
-                        RelProvenance::Upgrade {
-                            desc: "closed dense embedding is a homeomorphism".to_string(),
-                            lean: "IsClosedEmbedding.homeomorphOfDenseRange".to_string(),
-                        },
-                    );
-                }
-            }
-
-            // Property-driven upgrades on surjections
-            let surj_list: Vec<SurjEdge> = self.surjects.values().cloned().collect();
-            for e in &surj_list {
-                let s_props = known_props.get(e.source);
-                let t_props = known_props.get(e.target);
-                if s_props.is_some_and(|p| p.contains("compact"))
-                    && t_props.is_some_and(|p| p.contains("t2"))
-                {
-                    let mut q = e.quals;
-                    q.closed = true;
-                    if s_props.is_some_and(|p| p.contains("t2")) {
-                        q.perfect = true;
-                    }
-                    changed |= self.add_surject(
-                        e.source,
-                        e.target,
-                        q,
-                        RelProvenance::Upgrade {
-                            desc: "continuous surjection from compact space onto Hausdorff space is closed".to_string(),
-                            lean: "Continuous.isClosedMap".to_string(),
-                        },
-                    );
-                }
-            }
-
-            // Transitive composition of embeddings
-            let embeds_now: Vec<EmbedEdge> = self.embeds.values().cloned().collect();
-            for e1 in &embeds_now {
-                for e2 in &embeds_now {
-                    if e1.target == e2.source && e1.source != e2.target {
-                        let q = e1.quals.intersect(e2.quals);
-                        changed |= self.add_embed(
-                            e1.source,
-                            e2.target,
-                            q,
-                            RelProvenance::Composed { via: e1.target },
-                        );
-                    }
-                }
-            }
-
-            // Transitive composition of surjections
-            let surjs_now: Vec<SurjEdge> = self.surjects.values().cloned().collect();
-            for e1 in &surjs_now {
-                for e2 in &surjs_now {
-                    if e1.target == e2.source && e1.source != e2.target {
-                        let q = MapQuals {
-                            open: e1.quals.open && e2.quals.open,
-                            closed: e1.quals.closed && e2.quals.closed,
-                            quotient: e1.quals.quotient && e2.quals.quotient,
-                            perfect: e1.quals.perfect && e2.quals.perfect,
-                            proper: e1.quals.proper && e2.quals.proper,
-                            monotone: e1.quals.monotone && e2.quals.monotone,
-                            cell_like: e1.quals.cell_like && e2.quals.cell_like,
-                            light: e1.quals.light && e2.quals.light,
-                            finite_to_one: e1.quals.finite_to_one && e2.quals.finite_to_one,
-                        }
-                        .close();
-                        changed |= self.add_surject(
-                            e1.source,
-                            e2.target,
-                            q,
-                            RelProvenance::Composed { via: e1.target },
-                        );
-                    }
-                }
-            }
-
-            if !changed {
-                break;
-            }
-            any = true;
-        }
-        any
-    }
-
-    /// Push sound cardinal monotonicity inequalities for all active relational edges into `cards`,
-    /// driven by `kb.kb.relational_cardinal_laws` (with a built-in fallback for minimal synthetic KBs).
-    pub fn propagate_cardinals(
-        &self,
-        cards: &mut CardinalGraph,
-        known_props: &[HashSet<String>],
-        kb: &crate::kb::KbIndex,
-    ) -> Result<bool, CardConflict> {
-        let mut changed = false;
-
-        if !kb.kb.relational_cardinal_laws.is_empty() {
-            let check_guards = |src: usize, tgt: usize, guards: &[(String, String, bool)]| -> bool {
-                guards.iter().all(|(role, prop, pos)| {
-                    if !*pos {
-                        return false;
-                    }
-                    let id = if role == "source" { src } else { tgt };
-                    known_props.get(id).is_some_and(|p| p.contains(prop))
-                })
-            };
-
-            for law in &kb.kb.relational_cardinal_laws {
-                if law.relation == "embeds" {
-                    for e in self.embeds.values() {
-                        if !e.quals.entails(law.embed_quals) {
-                            continue;
-                        }
-                        if !check_guards(e.source, e.target, &law.guards) {
-                            continue;
-                        }
-                        let u = cards.intern(CardKey::Func(e.source, law.func.clone()));
-                        let v = cards.intern(CardKey::Func(e.target, law.func.clone()));
-                        let reason = || CardReason::RelationalRule {
-                            source: e.source,
-                            target: e.target,
-                            relation: "embeds".to_string(),
-                            edge_embed_quals: e.quals,
-                            edge_map_quals: MapQuals::CONTINUOUS,
-                            req_embed_quals: law.embed_quals,
-                            func: law.func.clone(),
-                            direction: law.direction.clone(),
-                            guards: law.guards.clone(),
-                            desc: law.desc.clone(),
-                            lean: law.lean.clone(),
-                            lean_module: law.lean_module.clone(),
-                        };
-                        match law.direction.as_str() {
-                            "source_le_target" => {
-                                changed |= cards.add_edge(u, v, false, reason())?;
-                            }
-                            "target_le_source" => {
-                                changed |= cards.add_edge(v, u, false, reason())?;
-                            }
-                            "eq" => {
-                                changed |= cards.add_edge(u, v, false, reason())?;
-                                changed |= cards.add_edge(v, u, false, reason())?;
-                            }
-                            _ => {}
-                        }
-                    }
-                } else if law.relation == "surjects" {
-                    for e in self.surjects.values() {
-                        if !e.quals.entails(law.map_quals) {
-                            continue;
-                        }
-                        if !check_guards(e.source, e.target, &law.guards) {
-                            continue;
-                        }
-                        let u = cards.intern(CardKey::Func(e.source, law.func.clone()));
-                        let v = cards.intern(CardKey::Func(e.target, law.func.clone()));
-                        let reason = || CardReason::RelationalRule {
-                            source: e.source,
-                            target: e.target,
-                            relation: "surjects".to_string(),
-                            edge_embed_quals: EmbedQuals::BARE,
-                            edge_map_quals: e.quals,
-                            req_embed_quals: EmbedQuals::BARE,
-                            func: law.func.clone(),
-                            direction: law.direction.clone(),
-                            guards: law.guards.clone(),
-                            desc: law.desc.clone(),
-                            lean: law.lean.clone(),
-                            lean_module: law.lean_module.clone(),
-                        };
-                        match law.direction.as_str() {
-                            "target_le_source" => {
-                                changed |= cards.add_edge(v, u, false, reason())?;
-                            }
-                            "source_le_target" => {
-                                changed |= cards.add_edge(u, v, false, reason())?;
-                            }
-                            "eq" => {
-                                changed |= cards.add_edge(u, v, false, reason())?;
-                                changed |= cards.add_edge(v, u, false, reason())?;
-                            }
-                            _ => {}
-                        }
-                    }
-                }
-            }
-            return Ok(changed);
-        }
-
         // Minimal fallback for synthetic unit-test KBs without `relational_cardinal_laws`.
-        for e in self.embeds.values() {
+        for e in self.embeds.iter() {
             for &(func, lean, lean_module) in &[
                 ("size", "Cardinal.mk_le_of_injective hf.injective", ""),
-                ("card", "TopologyByExample.Cardinals.card_le_of_injective hf.injective", ""),
+                ("card", "TopologyByExample.Cardinals.card_le_of_injective hf.injective", "TopologyByExample.Cardinals.MapMonotonicity"),
                 (
                     "weight",
                     "TopologyByExample.Cardinals.Standard.weight_le_of_embedding hf",
                     "TopologyByExample.Cardinals.StandardCompact",
                 ),
-                ("character", "TopologyByExample.Cardinals.character_le_of_isEmbedding hf", ""),
+                ("character", "TopologyByExample.Cardinals.character_le_of_isEmbedding hf", "TopologyByExample.Cardinals.MapMonotonicity"),
                 (
                     "tightness",
                     "TopologyByExample.Cardinals.tightness_le_of_isEmbedding hf",
@@ -613,12 +463,7 @@ impl RelationGraph {
                     v,
                     false,
                     CardReason::RelationalRule {
-                        source: e.source,
-                        target: e.target,
-                        relation: "embeds".to_string(),
-                        edge_embed_quals: e.quals,
-                        edge_map_quals: MapQuals::CONTINUOUS,
-                        req_embed_quals: EmbedQuals::BARE,
+                        edge: RelEdge::Embeds { edge: e.clone(), req: EmbedQuals::BARE },
                         func: func.to_string(),
                         direction: "source_le_target".to_string(),
                         guards: Vec::new(),
@@ -629,11 +474,11 @@ impl RelationGraph {
                 )?;
             }
         }
-        for e in self.surjects.values() {
-            for &(func, lean) in &[
-                ("size", "Cardinal.mk_le_of_surjective hsurj"),
-                ("card", "TopologyByExample.Cardinals.card_le_of_surjective hsurj"),
-                ("density", "TopologyByExample.Cardinals.density_le_of_continuous_surjective hf hsurj"),
+        for e in self.surjects.iter() {
+            for &(func, lean, lean_module) in &[
+                ("size", "Cardinal.mk_le_of_surjective hsurj", ""),
+                ("card", "TopologyByExample.Cardinals.card_le_of_surjective hsurj", "TopologyByExample.Cardinals.MapMonotonicity"),
+                ("density", "TopologyByExample.Cardinals.density_le_of_continuous_surjective hf hsurj", "TopologyByExample.Cardinals.Operators"),
             ] {
                 let ux = cards.intern(CardKey::Func(e.source, func.to_string()));
                 let uy = cards.intern(CardKey::Func(e.target, func.to_string()));
@@ -642,18 +487,13 @@ impl RelationGraph {
                     ux,
                     false,
                     CardReason::RelationalRule {
-                        source: e.source,
-                        target: e.target,
-                        relation: "surjects".to_string(),
-                        edge_embed_quals: EmbedQuals::BARE,
-                        edge_map_quals: e.quals,
-                        req_embed_quals: EmbedQuals::BARE,
+                        edge: RelEdge::Surjects { edge: e.clone(), req: MapQuals::CONTINUOUS },
                         func: func.to_string(),
                         direction: "target_le_source".to_string(),
                         guards: Vec::new(),
                         desc: format!("{func} does not increase under continuous surjection"),
                         lean: lean.to_string(),
-                        lean_module: String::new(),
+                        lean_module: lean_module.to_string(),
                     },
                 )?;
             }

@@ -3,6 +3,7 @@
 pub mod ast;
 pub mod cardinal;
 pub mod cube_pool;
+pub mod edge_proof;
 pub mod env;
 pub mod impact;
 pub mod kb;
@@ -772,6 +773,7 @@ mod tests {
                 right: "aleph0".to_string(),
                 lean: "Cardinal.mk_le_aleph0_iff".to_string(),
                 domain: None,
+                lean_modules: vec![],
             }],
             cardinal_rules: vec![],
             construction_cardinal_laws: vec![],
