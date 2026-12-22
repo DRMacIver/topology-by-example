@@ -77,27 +77,60 @@ For metrizable spaces the strategy gives σ-compactness, since a
 There is a [Menger set of reals that is not σ-compact](../spaces/menger-non-sigma-compact-real-set-size-d/index.md),
 so the second player has no winning strategy there.
 
-Two further examples are not sets of reals. In the space of
+Three further examples are not sets of reals. In the space of
 [countable ordinals with threshold neighbourhoods](../spaces/ordinal-threshold/index.md)
 [all countable sets are closed](../spaces/ordinal-threshold/countable-sets-closed.md) and the space is
-[ω-Rothberger](../spaces/ordinal-threshold/omega-rothberger.md), yet it is
-[not strategically Menger](../spaces/ordinal-threshold/strategically-menger.md). The
-[Menger space of filter members](../spaces/menger-filter/index.md) is
+[ω-Rothberger](../spaces/ordinal-threshold/omega-rothberger.md). It has
+[groupable ω-subcovers](../spaces/ordinal-threshold/omega-choose-groupable.md) and is
+[strongly Choquet](../spaces/ordinal-threshold/strongly-choquet.md), yet it is
+[not strategically Menger](../spaces/ordinal-threshold/strategically-menger.md) and
+[not Hausdorff](../spaces/ordinal-threshold/t2.md).
+
+The [Menger space of filter members](../spaces/menger-filter/index.md) is
 [ω-Menger](../spaces/menger-filter/omega-menger.md) and has an ω-cover
 [without a groupable ω-subcover](../spaces/menger-filter/omega-choose-groupable.md). Its compact subsets
 [are finite](../spaces/menger-filter/anticompact.md), which makes it
-[k-Menger](../theorems/anticompact-omega-menger-implies-k-menger.md).
+[k-Menger](../theorems/anticompact-omega-menger-implies-k-menger.md). Any two of its nonempty open sets
+[meet](../spaces/menger-filter/hyperconnected.md).
+
+The [disjoint sum of two Moore spaces](../spaces/paired-moore/index.md) is
+[Tychonoff](../spaces/paired-moore/tychonoff-space.md) and
+[Rothberger](../spaces/paired-moore/rothberger.md), but it is
+[not ω-Lindelöf](../spaces/paired-moore/omega-lindelof.md) and so not ω-Menger.
+
+## Local compactness without separation
+
+In a Hausdorff space [every retract is closed](../theorems/t2-implies-closed-retracts.md),
+[core-compactness gives local compactness](../theorems/well-filtered-core-compact-implies-locally-compact.md) because
+Hausdorff spaces [are sober](../theorems/t2-implies-sober.md) and so
+[well-filtered](../theorems/sober-implies-well-filtered.md), and
+[$k_1$-spaces are $k_2$-spaces](../theorems/k1-space-r1-implies-k2-space.md). Three T₀ spaces show what is lost without
+this hypothesis.
+
+- The [rationals with an endpoint for converging rows](../spaces/rational-rows/index.md) are
+  [nowhere locally compact](../spaces/rational-rows/nowhere-locally-compact.md) and
+  [semiregular](../spaces/rational-rows/semiregular.md). All their retracts
+  [are closed](../theorems/sequential-unique-sequential-limits-implies-closed-retracts.md), although the space is
+  [not Hausdorff](../spaces/rational-rows/t2.md).
+- The [duplicate of the Hofmann–Lawson space](../spaces/duplicate-hofmann-lawson-space/index.md) is
+  [semiregular](../spaces/duplicate-hofmann-lawson-space/semiregular.md) and
+  [core-compact](../theorems/alexandroff-duplicate-core-compact.md), but
+  [not locally compact](../theorems/alexandroff-duplicate-locally-compact.md).
+- A [product of a locally compact space with the rationals](../spaces/cofinite-right-ray-omega-one-plus-one-times-rationals/index.md)
+  is a [$k_1$-space](../theorems/product-locally-compact-k1-space.md) that is
+  [nowhere locally compact](../theorems/product-nowhere-locally-compact-clauses.md) and
+  [not a $k_2$-space](../theorems/product-k2-space-reflection.md).
 
 ## Status of the classification
 
-Of the 29,998 combinations allowed by the known implications, 1,840 are realised in ZFC by the
+Of the 29,998 combinations allowed by the known implications, 1,978 are realised in ZFC by the
 examples below, using individual spaces, [products](../operators/product.md),
 [disjoint sums](../operators/sum.md) and other constructions. The remaining combinations have no
 example in ZFC here. Most of them contain one of these short combinations.
 
-- ω-Menger, not Hausdorff and not strategically Menger.
-- k-Menger with groupable ω-subcovers, and not strategically k-Menger.
-- Menger and not ω-Menger.
-- Nowhere locally compact with closed retracts, and not Hausdorff.
-- Semiregular and core-compact, and not locally compact.
-- A nowhere locally compact $k_1$-space that is not a $k_2$-space.
+- ω-Menger, not KC and not strategically Menger.
+- Strategically Menger and k-Menger, and not strategically k-Menger.
+- With groupable ω-subcovers, neither strategically Menger nor strongly Choquet.
+- Nowhere locally compact and Menger, and not k-Lindelöf.
+- k-Lindelöf, not ω-Rothberger and without groupable ω-subcovers.
+- Baire with closed retracts, and not well-filtered.

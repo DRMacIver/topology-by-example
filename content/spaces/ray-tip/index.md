@@ -1,6 +1,8 @@
 ---
 name: Khalimsky ray with a tip
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.RayTip.Space
   module: TopologyByExample.Spaces.RayTip

@@ -3087,8 +3087,23 @@ generation and compute Euler characteristics without a compactness assumption.
 Its sets converging to the root are the sets meeting each branch in a finite set.
 `Spaces/OrdinalThreshold` gives an ω-Rothberger space in which every countable
 set is closed and the second player has no winning strategy in the Menger game.
+`Spaces/OrdinalThresholdSeparation` proves that it is strongly Choquet with groupable ω-subcovers,
+and not Hausdorff.
 `Spaces/PairedMoore` combines two copies of Moore’s construction with
-successive oscillation counts to separate Rothberger from ω-Lindelöf.
+successive oscillation counts to separate Rothberger from ω-Lindelöf, and
+`Spaces/PairedMooreSeparation` proves that it is Tychonoff.
+`Theorems/RetractGames` transfers winning strategies in the cover games and the
+strong Choquet game to retracts. `Operators/DuplicateGames` applies this to the
+Alexandroff duplicate, lifts the compact cover games and the strong Choquet game
+to it, and gives a criterion for its coherence. `Spaces/DuplicateHofmannLawson`
+obtains a semiregular coherent core-compact space that is not locally compact.
+`Spaces/RationalRows` adds one endpoint to the rationals for a sequence of rows,
+giving a sequential nowhere locally compact space with closed retracts that is
+not Hausdorff. `Spaces/RationalRowsNetwork` and `Spaces/RationalRowsSemiregular`
+give its countable k-network and its regular open base.
+`Theorems/LocallyCompactCoherentProduct` proves that a locally compact space
+times a k₁-space is a k₁-space, and `Theorems/ClosedRetractFactors` that closed
+retracts pass to factors.
 `Spaces/FortissimoProduct` gives a winning Rothberger strategy and shows
 that every 2-Markov Menger strategy fails on the product of the fortissimo
 spaces of sizes aleph one and aleph two.
@@ -3200,7 +3215,8 @@ order complex.
 `Spaces/PairAlphaGapFilter` puts the countable-deletion topology
 on filter members. It gives an anticompact ω-Rothberger space
 without groupable ω-subcovers under CH. `Spaces/PairAlphaGapExample`
-gives an anticompact ω-Menger example in ZFC.
+gives an anticompact ω-Menger example in ZFC, and `Spaces/PairAlphaGapSeparation`
+proves that it is T₁, uncountable, hyperconnected and nowhere locally compact.
 
 ## Spaces determined by one restrictive property
 
