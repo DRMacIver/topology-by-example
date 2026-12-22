@@ -511,28 +511,60 @@ class RowSet:
     def __invert__(self) -> RowSet:
         return RowSet(self._study, self._rs.invert())
 
-    def marginals(self, *, sort: str = "index", ref_status: str | None = None) -> list[dict[str, Any]]:
+    def marginals(
+        self,
+        *,
+        sort: str = "index",
+        ref_status: str | None = None,
+        hide_forced: bool = False,
+    ) -> list[dict[str, Any]]:
         """Per-property counts, true/false fractions, entropy, forced flag, and reference contrast."""
-        return self._rs.marginals(sort=sort, ref_status=ref_status)
+        ms = self._rs.marginals(sort=sort, ref_status=ref_status)
+        if hide_forced:
+            ms = [m for m in ms if m["forced"] is None]
+        return ms
+
+    def _pairs_with_total(
+        self,
+        props: Sequence[str] | None = None,
+        *,
+        with_props: Sequence[str] | None = None,
+        sort: str = "index",
+        only_missing_witness: bool = False,
+        top: int | None = None,
+        ref_status: str | None = None,
+    ) -> tuple[list[dict[str, Any]], int]:
+        prop_list = None if props is None else list(props)
+        with_list = None if with_props is None else list(with_props)
+        return self._rs.pairs(
+            props=prop_list,
+            with_props=with_list,
+            sort=sort,
+            only_missing_witness=only_missing_witness,
+            top=top,
+            ref_status=ref_status,
+        )
 
     def pairs(
         self,
         props: Sequence[str] | None = None,
         *,
+        with_props: Sequence[str] | None = None,
         sort: str = "index",
         only_missing_witness: bool = False,
         top: int | None = None,
         ref_status: str | None = None,
     ) -> list[dict[str, Any]]:
         """Pairwise TT/TF/FT/FF counts, fractions, MI, entropy, and missing-witness impact."""
-        prop_list = None if props is None else list(props)
-        return self._rs.pairs(
-            props=prop_list,
+        rows, _total = self._pairs_with_total(
+            props=props,
+            with_props=with_props,
             sort=sort,
             only_missing_witness=only_missing_witness,
             top=top,
             ref_status=ref_status,
         )
+        return rows
 
     def group_by(
         self,
@@ -564,41 +596,164 @@ class RowSet:
         """Rank 1- or 2-property splits of this selection by entropy, balance, or forced-literal gain."""
         return self._rs.best_splits(k=k, metric=metric, top=top)
 
+    def _minimal_gaps_meta(
+        self,
+        *,
+        max_size: int = 3,
+        witness_status: str = "witnessed",
+        rank_by_impact: bool = False,
+        dedup: bool = True,
+        cover: bool = False,
+        auto_size: bool = False,
+        top: int | None = None,
+    ) -> tuple[list[dict[str, Any]], int, int]:
+        return self._rs.minimal_gaps(
+            max_size=max_size,
+            witness_status=witness_status,
+            rank_by_impact=rank_by_impact,
+            dedup=dedup,
+            cover=cover,
+            auto_size=auto_size,
+            top=top,
+        )
+
     def minimal_gaps(
         self,
         *,
         max_size: int = 3,
         witness_status: str = "witnessed",
         rank_by_impact: bool = False,
+        dedup: bool = True,
+        cover: bool = False,
+        auto_size: bool = False,
         top: int | None = None,
     ) -> list[dict[str, Any]]:
         """Minimal combinations present in this selection with zero rows in `witness_status`."""
-        return self._rs.minimal_gaps(
+        rows, _eff_size, _total_before = self._minimal_gaps_meta(
             max_size=max_size,
             witness_status=witness_status,
             rank_by_impact=rank_by_impact,
+            dedup=dedup,
+            cover=cover,
+            auto_size=auto_size,
             top=top,
         )
+        return rows
+
+    def _candidate_implications_meta(
+        self,
+        *,
+        max_premises: int = 2,
+        witness_status: str = "witnessed",
+        dedup: bool = True,
+        cover: bool = False,
+        auto_size: bool = False,
+        top: int | None = 30,
+    ) -> tuple[list[dict[str, Any]], int, int]:
+        gaps, eff_size, total_before = self._minimal_gaps_meta(
+            max_size=max_premises + 1,
+            witness_status=witness_status,
+            rank_by_impact=True,
+            dedup=dedup,
+            cover=cover,
+            auto_size=auto_size,
+            top=top,
+        )
+        for g in gaps:
+            g["forbidden"] = ", ".join(p if v else f"~{p}" for p, v in g["literals"])
+            g["aliases_text"] = [
+                ", ".join(p if v else f"~{p}" for p, v in al) for al in g["aliases"]
+            ]
+        return gaps, eff_size, total_before
 
     def candidate_implications(
         self,
         *,
         max_premises: int = 2,
         witness_status: str = "witnessed",
-        top: int = 30,
+        dedup: bool = True,
+        cover: bool = False,
+        auto_size: bool = False,
+        top: int | None = 30,
     ) -> list[dict[str, Any]]:
         """Minimal clauses safe against `witness_status`, ranked by selected rows eliminated."""
-        gaps = self.minimal_gaps(
-            max_size=max_premises + 1,
+        gaps, _eff_size, _total_before = self._candidate_implications_meta(
+            max_premises=max_premises,
             witness_status=witness_status,
-            rank_by_impact=True,
+            dedup=dedup,
+            cover=cover,
+            auto_size=auto_size,
             top=top,
         )
-        for g in gaps:
-            g["forbidden"] = ", ".join(
-                p if v else f"~{p}" for p, v in g["literals"]
-            )
         return gaps
+
+    def axioms(self) -> list[dict[str, Any]]:
+        """Exact per-axiom-context conditional witness and refutation breakdown (no double-counting)."""
+        return self._rs.axioms()
+
+    def neighbors(
+        self,
+        *,
+        ref_status: str = "zfc_witness",
+        max_dist: int = 1,
+        top_flips: int = 20,
+        examples_per_flip: int = 3,
+    ) -> dict[str, Any]:
+        """Hamming-distance report to `ref_status` witnesses, with aggregated single-property flips."""
+        return self._rs.neighbors(
+            ref_status=ref_status,
+            max_dist=max_dist,
+            top_flips=top_flips,
+            examples_per_flip=examples_per_flip,
+        )
+
+    def _witness_targets_meta(
+        self,
+        *,
+        max_gap_size: int = 3,
+        witness_status: str = "witnessed",
+        cover: bool = True,
+        top: int = 20,
+    ) -> tuple[list[dict[str, Any]], int, int]:
+        return self._rs.witness_targets(
+            max_gap_size=max_gap_size,
+            witness_status=witness_status,
+            cover=cover,
+            top=top,
+        )
+
+    def witness_targets(
+        self,
+        *,
+        max_gap_size: int = 3,
+        witness_status: str = "witnessed",
+        cover: bool = True,
+        top: int = 20,
+    ) -> list[dict[str, Any]]:
+        """Rank selected rows by how many minimal unwitnessed gaps a single space realizing them would close."""
+        rows, _eff_size, _total_gaps = self._witness_targets_meta(
+            max_gap_size=max_gap_size,
+            witness_status=witness_status,
+            cover=cover,
+            top=top,
+        )
+        return rows
+
+    def generators(
+        self,
+        *,
+        base_status: str = "zfc_witness",
+        op: str = "and",
+        cover: bool = True,
+        top: int = 20,
+    ) -> dict[str, Any]:
+        """Bitwise meet (`and`, product-like) or join (`or`) irreducibility and unlock ranking."""
+        return self._rs.generators(
+            base_status=base_status,
+            op=op,
+            cover=cover,
+            top=top,
+        )
 
     def project_onto(
         self,
@@ -614,9 +769,15 @@ class RowSet:
             row["pattern"] = "".join("1" if v else "0" for v in row["assignment"])
         return raw
 
-    def list_rows(self, *, limit: int | None = None, offset: int = 0) -> list[dict[str, Any]]:
-        """Return detailed row records (pattern, status, open problems, recipes, refutations)."""
-        return self._rs.list_rows(limit=limit, offset=offset)
+    def list_rows(
+        self,
+        *,
+        limit: int | None = None,
+        offset: int = 0,
+        nearest_status: str | None = None,
+    ) -> list[dict[str, Any]]:
+        """Return detailed row records (pattern, true/diff props, status, provenance, optional nearest witness)."""
+        return self._rs.list_rows(limit=limit, offset=offset, nearest_status=nearest_status)
 
     def patterns(self, *, limit: int | None = None, offset: int = 0) -> list[str]:
         return self._rs.patterns(limit=limit, offset=offset)
@@ -694,6 +855,14 @@ class Study:
     def where(self, expr: str, *, status: str = "candidates") -> RowSet:
         return RowSet(self, self._rs.where_expr(expr, status))
 
+    def check(self, expr: str, *, witness_limit: int = 5) -> dict[str, Any]:
+        """What-if impact and counterexample check for a hypothetical clause/expression."""
+        return self._rs.check(expr, witness_limit=witness_limit)
+
+    def axioms(self, *, status: str = "candidates") -> list[dict[str, Any]]:
+        """Exact per-axiom-context conditional witness and refutation breakdown."""
+        return self.rows(status).axioms()
+
 
 class RowEngine:
     """Top-level Rust-backed query engine across all canonical studies and the full theory."""
@@ -761,6 +930,10 @@ class RowEngine:
     ) -> dict[str, int]:
         """Exact projected `#SAT` count of ZFC-consistent rows without materializing them."""
         return self._rs.count_projected(list(properties), list(ambient), list(assumptions))
+
+    def check_all(self, expr: str, *, witness_limit: int = 5) -> list[dict[str, Any]]:
+        """Check a hypothetical clause/expression across every study containing its properties."""
+        return self._rs.check_all(expr, witness_limit=witness_limit)
 
 
 def open_engine(
@@ -883,6 +1056,29 @@ def _select_rowset(study: Study, status: str, where: str | None) -> RowSet:
     return rs
 
 
+def _fmt_lits(lits: Sequence[tuple[str, bool]]) -> str:
+    return ", ".join(p if v else f"~{p}" for p, v in lits)
+
+
+def _fmt_props(props: Sequence[str]) -> str:
+    return ", ".join(props) if props else "(none)"
+
+
+def _fmt_flips(flips: Sequence[tuple[str, bool]] | None) -> str:
+    if not flips:
+        return ""
+    return ", ".join(f"+{p}" if v else f"-{p}" for p, v in flips)
+
+
+def _fmt_forced_summary(forced: Sequence[tuple[str, bool]], max_show: int = 8) -> str:
+    if not forced:
+        return "none"
+    shown = _fmt_lits(forced[:max_show])
+    if len(forced) > max_show:
+        return f"{shown}, ... (+{len(forced) - max_show} more)"
+    return shown
+
+
 def _add_common_filter_args(p: argparse.ArgumentParser, default_status: str = "unresolved") -> None:
     p.add_argument(
         "--status",
@@ -925,11 +1121,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("study")
     p.add_argument("--sort", default="index", choices=["index", "true_frac", "true_frac_asc", "entropy", "imbalance", "diff"])
     p.add_argument("--ref-status", default=None, help="Reference status for contrast (default: zfc_witness).")
+    p.add_argument("--hide-forced", action="store_true", help="Omit properties that are constant across the selection.")
     _add_common_filter_args(p)
 
     p = sub.add_parser("pairs", help="Pairwise TT/TF/FT/FF counts, fractions, MI, and theorem impact.")
     p.add_argument("study")
-    p.add_argument("--props", default=None, help="Restrict to comma-separated subset of properties.")
+    p.add_argument("--props", default=None, help="Restrict both axes to comma-separated subset of properties.")
+    p.add_argument("--with", dest="with_props", default=None, help="Keep only pairs touching at least one listed property.")
     p.add_argument("--sort", default="impact", choices=["index", "impact", "mi", "entropy", "imbalance", "max_cell"])
     p.add_argument("--only-missing-witness", action="store_true", help="Keep only pairs with an unwitnessed cell.")
     p.add_argument("--top", type=int, default=30, help="Limit output rows (0 = all).")
@@ -952,6 +1150,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("study")
     p.add_argument("--max-size", type=int, default=3)
     p.add_argument("--witness-status", default="witnessed", help="Witness pool (default: witnessed; or zfc_witness).")
+    p.add_argument("--no-dedup", action="store_true", help="Disable clustering of gaps hitting the exact same row set.")
+    p.add_argument("--cover", action="store_true", help="Order by greedy set-cover with marginal & cumulative coverage.")
+    p.add_argument("--auto", action="store_true", help="Automatically raise --max-size (up to 5) if empty.")
+    p.add_argument("--show-aliases", action="store_true", help="Include equivalent alias combinations in table output.")
     p.add_argument("--top", type=int, default=50, help="Limit output rows (0 = all).")
     _add_common_filter_args(p)
 
@@ -959,13 +1161,66 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("study")
     p.add_argument("--max-premises", type=int, default=2)
     p.add_argument("--witness-status", default="witnessed")
-    p.add_argument("--top", type=int, default=30)
+    p.add_argument("--no-dedup", action="store_true", help="Disable clustering of equivalent clauses hitting the same rows.")
+    p.add_argument("--cover", action="store_true", help="Order by greedy set-cover with marginal & cumulative coverage.")
+    p.add_argument("--auto", action="store_true", help="Automatically raise --max-premises if empty.")
+    p.add_argument("--show-aliases", action="store_true", help="Include equivalent alias clauses in table output.")
+    p.add_argument("--top", type=int, default=30, help="Limit output rows (0 = all).")
     _add_common_filter_args(p)
 
-    p = sub.add_parser("list", help="Inspect concrete rows with patterns, statuses, and axiom provenance.")
+    p = sub.add_parser("list", help="Inspect concrete rows with readable properties, statuses, and provenance.")
     p.add_argument("study")
     p.add_argument("--limit", type=int, default=50)
     p.add_argument("--offset", type=int, default=0)
+    p.add_argument("--diff", action="store_true", help="Show only properties varying across the selected rows.")
+    p.add_argument("--bits", action="store_true", help="Include raw binary pattern column.")
+    p.add_argument(
+        "--nearest",
+        nargs="?",
+        const="zfc_witness",
+        default=None,
+        metavar="STATUS",
+        help="Show nearest witness distance, flipped properties, and recipe (default status: zfc_witness).",
+    )
+    _add_common_filter_args(p)
+
+    p = sub.add_parser("check", help="What-if impact and witness counterexample check for a hypothetical clause.")
+    p.add_argument("arg1", help="Study ID, or boolean expression when --all is set.")
+    p.add_argument("arg2", nargs="?", default=None, help="Boolean expression (required unless --all is set).")
+    p.add_argument("--all", dest="all_studies", action="store_true", help="Check across every study containing the expression's properties.")
+    p.add_argument("--witness-limit", type=int, default=5, help="Max sample counterexamples per category (default: 5).")
+    p.add_argument("--format", choices=["table", "json", "csv", "md"], default="table")
+
+    p = sub.add_parser("axioms", help="Exact per-axiom-context conditional witness and refutation breakdown.")
+    p.add_argument("study")
+    _add_common_filter_args(p, default_status="candidates")
+
+    p = sub.add_parser("neighbors", help="Hamming-distance frontier to witnesses and aggregated single-property flips.")
+    p.add_argument("study")
+    p.add_argument("--ref-status", default="zfc_witness", help="Reference witness pool (default: zfc_witness).")
+    p.add_argument("--max-dist", type=int, default=1, help="Distance threshold for frontier summary (default: 1).")
+    p.add_argument("--top", type=int, default=20, help="Max 1-flip entries to show (default: 20).")
+    p.add_argument("--examples", type=int, default=2, help="Example witness recipes per 1-flip (default: 2).")
+    _add_common_filter_args(p)
+
+    p = sub.add_parser("witness-targets", help="Rank unresolved rows by how many minimal unwitnessed gaps one space closes.")
+    p.add_argument("study")
+    p.add_argument("--max-size", type=int, default=3, help="Max minimal-gap size to cover (auto-steps if empty; default: 3).")
+    p.add_argument("--witness-status", default="witnessed", help="Witness pool (default: witnessed).")
+    p.add_argument("--no-cover", action="store_true", help="Rank by total gaps closed rather than greedy set-cover.")
+    p.add_argument("--top", type=int, default=15)
+    p.add_argument("--diff", action="store_true", help="Show only properties varying across the selected rows.")
+    p.add_argument("--bits", action="store_true", help="Include raw binary pattern column.")
+    _add_common_filter_args(p)
+
+    p = sub.add_parser("generators", help="Bitwise meet (AND, product-like) or join (OR) irreducibility and unlock cover.")
+    p.add_argument("study")
+    p.add_argument("--base-status", default="zfc_witness", help="Existing witness base pool (default: zfc_witness).")
+    p.add_argument("--op", choices=["and", "or"], default="and", help="Bitwise closure operator (default: and).")
+    p.add_argument("--no-cover", action="store_true", help="Rank by direct unlock rather than greedy set-cover.")
+    p.add_argument("--top", type=int, default=20)
+    p.add_argument("--diff", action="store_true", help="Show only properties varying across the selected rows.")
+    p.add_argument("--bits", action="store_true", help="Include raw binary pattern column.")
     _add_common_filter_args(p)
 
     p = sub.add_parser("project", help="Ad-hoc Rust SAT projection or exact #SAT count over arbitrary properties.")
@@ -1060,6 +1315,70 @@ def main(argv: Sequence[str] | None = None) -> int:
             _emit_tabular(args.format, headers, rows, gs, {0, 2, 3})
         return 0
 
+    if args.cmd == "check":
+        if args.all_studies:
+            if args.arg2 is not None:
+                ap.error("check --all takes only one positional argument: <expr>")
+            expr = args.arg1
+            reports = eng.check_all(expr, witness_limit=args.witness_limit)
+        else:
+            if args.arg2 is None:
+                ap.error("check requires <study> <expr>, or pass --all <expr>")
+            study = eng.study(args.arg1)
+            expr = args.arg2
+            reports = [study.check(expr, witness_limit=args.witness_limit)]
+
+        headers = [
+            "study", "match", "zfc", "indep", "cond_w", "cond_r",
+            "unres", "unres%", "zfc_safe", "all_wit_safe",
+        ]
+        rows = [
+            [
+                r["study"],
+                r["counts"]["total"],
+                r["counts"]["zfc_witness"],
+                r["counts"]["independent"],
+                r["counts"]["cond_witness_only"],
+                r["counts"]["cond_refuted_only"],
+                r["counts"]["unresolved"],
+                f"{100 * r['unresolved_frac']:.1f}%",
+                r["zfc_safe"],
+                r["all_witnesses_safe"],
+            ]
+            for r in reports
+        ]
+        raw_out: Any = reports if args.all_studies else reports[0]
+        _emit_tabular(args.format, headers, rows, raw_out, {1, 2, 3, 4, 5, 6, 7})
+        if args.format == "table" and args.witness_limit > 0:
+            for r in reports:
+                zfc_ex = r["zfc_counterexamples"]
+                cond_ex = r["cond_counterexamples"]
+                if not zfc_ex and not cond_ex:
+                    continue
+                prefix = f"[{r['study']}] " if args.all_studies else ""
+                if zfc_ex:
+                    samples = "; ".join(
+                        ex["zfc_recipe"] or _fmt_props(ex["true_props"]) for ex in zfc_ex
+                    )
+                    extra = (
+                        f" (+{r['counts']['zfc_witness'] - len(zfc_ex)} more)"
+                        if r["counts"]["zfc_witness"] > len(zfc_ex)
+                        else ""
+                    )
+                    print(f"{prefix}ZFC counterexamples: {samples}{extra}")
+                if cond_ex:
+                    parts = []
+                    for ex in cond_ex:
+                        if ex["cond_witnesses"]:
+                            ctx, rec = ex["cond_witnesses"][0]
+                            parts.append(f"[{','.join(ctx)}] {rec}")
+                        else:
+                            parts.append(_fmt_props(ex["true_props"]))
+                    total_cw = r["counts"]["cond_witness_only"] + r["counts"]["independent"]
+                    extra = f" (+{total_cw - len(cond_ex)} more)" if total_cw > len(cond_ex) else ""
+                    print(f"{prefix}Conditional counterexamples: {'; '.join(parts)}{extra}")
+        return 0
+
     study = eng.study(args.study)
     rs = _select_rowset(study, args.status, args.where)
 
@@ -1073,7 +1392,20 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
 
     if args.cmd == "marginals":
-        ms = rs.marginals(sort=args.sort, ref_status=args.ref_status)
+        all_ms = rs.marginals(sort=args.sort, ref_status=args.ref_status, hide_forced=False)
+        forced = [(m["property"], bool(m["forced"])) for m in all_ms if m["forced"] is not None]
+        ms = [m for m in all_ms if m["forced"] is None] if args.hide_forced else all_ms
+        if args.format == "table":
+            print(
+                f"Selected {rs.count()} / {study.num_rows} rows "
+                f"({len(forced)} forced: {_fmt_forced_summary(forced)})"
+            )
+            if not ms:
+                if rs.count() == 0:
+                    print(f"No rows selected (status={args.status!r}).")
+                else:
+                    print("All properties are forced across the selected rows.")
+                return 0
         headers = ["property", "true", "false", "total", "true%", "entropy", "forced", "ref_true%"]
         rows = [
             [
@@ -1089,8 +1421,10 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.cmd == "pairs":
         prop_subset = _parse_csv_list(args.props) if args.props else None
-        ps = rs.pairs(
+        with_subset = _parse_csv_list(args.with_props) if args.with_props else None
+        ps, total_matching = rs._pairs_with_total(
             props=prop_subset,
+            with_props=with_subset,
             sort=args.sort,
             only_missing_witness=args.only_missing_witness,
             top=args.top if args.top > 0 else None,
@@ -1112,6 +1446,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             for p in ps
         ]
         _emit_tabular(args.format, headers, rows, ps, {2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12})
+        if args.format == "table" and len(ps) < total_matching:
+            print(f"(showing {len(ps)} of {total_matching} pairs; pass --top 0 for all)")
         return 0
 
     if args.cmd == "group-by":
@@ -1146,48 +1482,119 @@ def main(argv: Sequence[str] | None = None) -> int:
         _emit_tabular(args.format, headers, rows, sp, {2, 3, 4})
         return 0
 
-    if args.cmd == "gaps":
-        gs = rs.minimal_gaps(
-            max_size=args.max_size,
-            witness_status=args.witness_status,
-            rank_by_impact=False,
-            top=args.top if args.top > 0 else None,
-        )
-        headers = ["size", "combination", "rows", "frac", "zfc_safe", "all_wit_safe"]
-        rows = [
-            [
-                g["size"],
-                ", ".join(p if v else f"~{p}" for p, v in g["literals"]),
-                g["target_count"],
-                f"{100 * g['target_frac']:.1f}%",
-                g["zfc_safe"],
-                g["all_witnesses_safe"],
-            ]
-            for g in gs
-        ]
-        _emit_tabular(args.format, headers, rows, gs, {0, 2, 3})
-        return 0
+    if args.cmd in ("gaps", "implications"):
+        dedup = not args.no_dedup
+        is_imp = args.cmd == "implications"
+        req_max = (args.max_premises + 1) if is_imp else args.max_size
+        top_arg = args.top if args.top > 0 else None
+        if is_imp:
+            gs, eff_size, total_before = rs._candidate_implications_meta(
+                max_premises=args.max_premises,
+                witness_status=args.witness_status,
+                dedup=dedup,
+                cover=args.cover,
+                auto_size=args.auto,
+                top=top_arg,
+            )
+        else:
+            gs, eff_size, total_before = rs._minimal_gaps_meta(
+                max_size=args.max_size,
+                witness_status=args.witness_status,
+                rank_by_impact=False,
+                dedup=dedup,
+                cover=args.cover,
+                auto_size=args.auto,
+                top=top_arg,
+            )
 
-    if args.cmd == "implications":
-        imps = rs.candidate_implications(
-            max_premises=args.max_premises,
-            witness_status=args.witness_status,
-            top=args.top,
-        )
-        headers = ["size", "forbidden_combination", "eliminates", "frac", "zfc_safe", "all_wit_safe"]
-        rows = [
-            [
-                g["size"], g["forbidden"], g["target_count"],
-                f"{100 * g['target_frac']:.1f}%", g["zfc_safe"], g["all_witnesses_safe"],
-            ]
-            for g in imps
-        ]
-        _emit_tabular(args.format, headers, rows, imps, {0, 2, 3})
+        if args.format == "table" and not gs:
+            if rs.count() == 0:
+                print(f"No rows selected (status={args.status!r}).")
+            else:
+                next_flag = (
+                    f"--max-premises {eff_size}" if is_imp else f"--max-size {eff_size + 1}"
+                )
+                print(
+                    f"No unwitnessed combinations of size <= {eff_size} found across {rs.count()} "
+                    f"selected rows (witness pool: {args.witness_status}). "
+                    f"Try {next_flag} (or --auto), or --witness-status zfc_witness."
+                )
+            return 0
+
+        if args.format == "table" and eff_size > req_max:
+            print(f"(auto-increased max combination size from {req_max} to {eff_size})")
+
+        has_aliases = dedup and any(g["aliases"] for g in gs)
+        combo_hdr = "forbidden_combination" if is_imp else "combination"
+        count_hdr = "eliminates" if is_imp else "rows"
+        headers = ["size", combo_hdr, count_hdr, "frac"]
+        right_align = {0, 2, 3}
+        if args.cover:
+            headers.extend(["marg", "cum%"])
+            right_align.update({4, 5})
+        if has_aliases:
+            headers.append("equiv")
+            right_align.add(len(headers) - 1)
+        headers.extend(["zfc_safe", "all_wit_safe"])
+        if args.show_aliases and has_aliases:
+            headers.append("aliases")
+
+        rows = []
+        for g in gs:
+            combo = g["forbidden"] if is_imp else _fmt_lits(g["literals"])
+            r: list[Any] = [g["size"], combo, g["target_count"], f"{100 * g['target_frac']:.1f}%"]
+            if args.cover:
+                r.extend([g["marginal_count"], f"{100 * g['cumulative_frac']:.1f}%"])
+            if has_aliases:
+                r.append(f"+{len(g['aliases'])}" if g["aliases"] else "")
+            r.extend([g["zfc_safe"], g["all_witnesses_safe"]])
+            if args.show_aliases and has_aliases:
+                al_txt = " | ".join(_fmt_lits(al) for al in g["aliases"])
+                r.append(al_txt)
+            rows.append(r)
+
+        _emit_tabular(args.format, headers, rows, gs, right_align)
+        if args.format == "table":
+            notes = []
+            if args.cover and gs:
+                unit = "clusters" if dedup else "gaps"
+                notes.append(
+                    f"greedy cover selected {len(gs)} of {total_before} {unit}, covering "
+                    f"{gs[-1]['cumulative_count']}/{rs.count()} "
+                    f"({100 * gs[-1]['cumulative_frac']:.1f}%) selected rows"
+                )
+            elif top_arg is not None and total_before > len(gs):
+                unit = "clusters" if dedup else "gaps"
+                notes.append(f"showing {len(gs)} of {total_before} {unit}; pass --top 0 for all")
+            if has_aliases and not args.show_aliases:
+                notes.append("pass --show-aliases or --no-dedup to inspect equivalent clauses")
+            if notes:
+                print(f"({'; '.join(notes)})")
         return 0
 
     if args.cmd == "list":
-        items = rs.list_rows(limit=args.limit if args.limit > 0 else None, offset=args.offset)
-        headers = ["pattern", "status", "open_problems", "provenance"]
+        items = rs.list_rows(
+            limit=args.limit if args.limit > 0 else None,
+            offset=args.offset,
+            nearest_status=args.nearest,
+        )
+        if args.format == "table" and args.diff:
+            forced = rs.forced_literals()
+            print(
+                f"Forced across all {rs.count()} selected rows ({len(forced)}): "
+                f"{_fmt_forced_summary(forced, max_show=12)}"
+            )
+        headers: list[str] = []
+        right_align: set[int] = set()
+        if args.bits:
+            headers.append("pattern")
+        headers.append("diff" if args.diff else "true_props")
+        headers.append("status")
+        if args.nearest:
+            right_align.add(len(headers))
+            headers.extend(["dist", "flips", "nearest_witness"])
+        headers.extend(["open_problems", "provenance"])
+
         rows = []
         for it in items:
             prov_parts = []
@@ -1197,10 +1604,176 @@ def main(argv: Sequence[str] | None = None) -> int:
                 prov_parts.append(f"wit[{','.join(ctx)}]: {rec}")
             for ctx, thm in it["cond_refutations"]:
                 prov_parts.append(f"ref[{','.join(ctx)}]: {thm}")
-            rows.append([
-                it["pattern"], it["status"], ",".join(it["open_problems"]), "; ".join(prov_parts)
+            r = []
+            if args.bits:
+                r.append(it["pattern"])
+            r.append(_fmt_lits(it["diff_props"]) if args.diff else _fmt_props(it["true_props"]))
+            r.append(it["status"])
+            if args.nearest:
+                d = it["nearest_witness_dist"]
+                r.extend([
+                    "" if d is None else d,
+                    _fmt_flips(it["nearest_witness_flips"]),
+                    it["nearest_witness_recipe"] or "",
+                ])
+            r.extend([",".join(it["open_problems"]), "; ".join(prov_parts)])
+            rows.append(r)
+        _emit_tabular(args.format, headers, rows, items, right_align)
+        return 0
+
+    if args.cmd == "axioms":
+        ax = rs.axioms()
+        if args.format == "table" and not ax:
+            print(f"No conditional axiom contexts in {study.id}.")
+            return 0
+        headers = ["axioms", "wit", "wit_only", "wit_ind", "wit_excl", "ref", "ref_only", "ref_ind", "ref_excl"]
+        rows = [
+            [
+                ", ".join(a["axioms"]),
+                a["witness_total"],
+                a["witness_only"],
+                a["witness_independent"],
+                a["witness_exclusive"],
+                a["refute_total"],
+                a["refute_only"],
+                a["refute_independent"],
+                a["refute_exclusive"],
+            ]
+            for a in ax
+        ]
+        _emit_tabular(args.format, headers, rows, ax, {1, 2, 3, 4, 5, 6, 7, 8})
+        return 0
+
+    if args.cmd == "neighbors":
+        rep = rs.neighbors(
+            ref_status=args.ref_status,
+            max_dist=args.max_dist,
+            top_flips=args.top,
+            examples_per_flip=args.examples,
+        )
+        if args.format == "table":
+            pct = (100.0 * rep["within_max_dist"] / rep["total_target"]) if rep["total_target"] else 0.0
+            print(
+                f"Selected {rep['total_target']} rows vs {rep['total_ref']} {args.ref_status} rows; "
+                f"within dist <= {args.max_dist}: {rep['within_max_dist']} ({pct:.1f}%)"
+            )
+            if rep["distance_histogram"]:
+                hist = ", ".join(f"d={d}: {c}" for d, c in rep["distance_histogram"])
+                print(f"Min-distance histogram: {hist}")
+            if not rep["by_flip"]:
+                print("No distance-1 neighbor pairs found.")
+                return 0
+        headers = ["property", "dir", "rows", "edges", "example_witnesses"]
+        rows = [
+            [
+                f["property"],
+                "F->T" if f["target_value"] else "T->F",
+                f["target_rows"],
+                f["edges"],
+                "; ".join(ex["witness_recipe"] or ex["witness_pattern"] for ex in f["examples"]),
+            ]
+            for f in rep["by_flip"]
+        ]
+        _emit_tabular(args.format, headers, rows, rep, {2, 3})
+        return 0
+
+    if args.cmd == "witness-targets":
+        cover = not args.no_cover
+        items, eff_size, total_gaps = rs._witness_targets_meta(
+            max_gap_size=args.max_size,
+            witness_status=args.witness_status,
+            cover=cover,
+            top=args.top,
+        )
+        if args.format == "table":
+            print(
+                f"Ranking {rs.count()} {args.status} rows by minimal unwitnessed gaps closed "
+                f"(size <= {eff_size}, {total_gaps} distinct gaps)"
+            )
+            if args.diff:
+                forced = rs.forced_literals()
+                print(f"Forced ({len(forced)}): {_fmt_forced_summary(forced, max_show=12)}")
+            if not items:
+                print("No witness targets found.")
+                return 0
+        headers = ["#"]
+        right_align = {0}
+        if args.bits:
+            headers.append("pattern")
+        headers.append("diff" if args.diff else "true_props")
+        right_align.add(len(headers))
+        headers.append("gaps")
+        if cover:
+            right_align.update({len(headers), len(headers) + 1})
+            headers.extend(["marg", "cum"])
+        right_align.add(len(headers))
+        headers.extend(["d_wit", "nearest_flips", "nearest_witness"])
+
+        rows = []
+        for rank, it in enumerate(items, 1):
+            r: list[Any] = [rank]
+            if args.bits:
+                r.append(it["pattern"])
+            r.append(_fmt_lits(it["diff_props"]) if args.diff else _fmt_props(it["true_props"]))
+            r.append(it["gaps_closed"])
+            if cover:
+                r.extend([it["marginal_gaps_closed"], f"{it['cumulative_gaps_closed']}/{it['total_gaps']}"])
+            d = it["nearest_witness_dist"]
+            r.extend([
+                "" if d is None else d,
+                _fmt_flips(it["nearest_witness_flips"]),
+                it["nearest_witness_recipe"] or "",
             ])
-        _emit_tabular(args.format, headers, rows, items, set())
+            rows.append(r)
+        _emit_tabular(args.format, headers, rows, items, right_align)
+        return 0
+
+    if args.cmd == "generators":
+        cover = not args.no_cover
+        rep = rs.generators(
+            base_status=args.base_status,
+            op=args.op,
+            cover=cover,
+            top=args.top,
+        )
+        items = rep["rows"]
+        if args.format == "table":
+            print(
+                f"Bitwise {rep['op'].upper()} closure over {rep['total_target']} selected rows + "
+                f"{rep['total_base']} {args.base_status} base rows "
+                f"({rep['irreducible_count']} irreducible)"
+            )
+            if args.diff:
+                forced = rs.forced_literals()
+                print(f"Forced ({len(forced)}): {_fmt_forced_summary(forced, max_show=12)}")
+            if not items:
+                print("No selected rows.")
+                return 0
+        headers = ["#", "irred"]
+        right_align = {0}
+        if args.bits:
+            headers.append("pattern")
+        headers.append("diff" if args.diff else "true_props")
+        right_align.add(len(headers))
+        headers.append("unlock")
+        if cover:
+            right_align.update({len(headers), len(headers) + 1, len(headers) + 2})
+            headers.extend(["marg", "cum", "cum%"])
+        rows = []
+        for rank, it in enumerate(items, 1):
+            r: list[Any] = [rank, "yes" if it["irreducible"] else "no"]
+            if args.bits:
+                r.append(it["pattern"])
+            r.append(_fmt_lits(it["diff_props"]) if args.diff else _fmt_props(it["true_props"]))
+            r.append(it["direct_unlock"])
+            if cover:
+                r.extend([
+                    it["marginal_unlock"],
+                    it["cumulative_unlock"],
+                    f"{100 * it['cumulative_frac']:.1f}%",
+                ])
+            rows.append(r)
+        _emit_tabular(args.format, headers, rows, rep, right_align)
         return 0
 
     return 2

@@ -9,11 +9,12 @@ use pyo3::prelude::*;
 use pyo3::types::{PyDict, PyList};
 
 use tbe_rows::bitset::BitSet;
-use tbe_rows::expr::{eval_expr, eval_status_spec};
+use tbe_rows::expr::{eval_expr, eval_status_spec, expr_properties};
 use tbe_rows::project::{count_projected, project_study};
 use tbe_rows::queries::{
-    best_splits, forced_literals, group_by, list_rows, marginals, minimal_gaps, pairs,
-    project_onto, StatusCounts,
+    axiom_breakdown, best_splits, check_clause, forced_literals, generators, group_by, list_rows,
+    marginals, minimal_gaps, neighbors, pairs, project_onto, witness_targets, CheckClauseReport,
+    RowDetail, StatusCounts,
 };
 use tbe_rows::snapshot::{fingerprint_content, Snapshot, SpaceProfile, TheoryData};
 use tbe_rows::table::{RowInput, RowStatus, StudyTable};
@@ -31,6 +32,47 @@ fn status_counts_to_py<'py>(py: Python<'py>, c: StatusCounts) -> PyResult<Bound<
     d.set_item("cond_refuted_only", c.cond_refuted_only)?;
     d.set_item("unresolved", c.unresolved)?;
     d.set_item("open_problem", c.open_problem)?;
+    Ok(d)
+}
+
+fn row_detail_to_py<'py>(py: Python<'py>, r: RowDetail) -> PyResult<Bound<'py, PyDict>> {
+    let d = PyDict::new(py);
+    d.set_item("index", r.index)?;
+    d.set_item("pattern", r.pattern)?;
+    d.set_item("status", r.status)?;
+    d.set_item("true_props", r.true_props)?;
+    d.set_item("diff_props", r.diff_props)?;
+    d.set_item("open_problems", r.open_problems)?;
+    d.set_item("zfc_recipe", r.zfc_recipe)?;
+    d.set_item("cond_witnesses", r.cond_witnesses)?;
+    d.set_item("cond_refutations", r.cond_refutations)?;
+    d.set_item("nearest_witness_dist", r.nearest_witness_dist)?;
+    d.set_item("nearest_witness_recipe", r.nearest_witness_recipe)?;
+    d.set_item("nearest_witness_flips", r.nearest_witness_flips)?;
+    Ok(d)
+}
+
+fn check_report_to_py<'py>(
+    py: Python<'py>,
+    rep: CheckClauseReport,
+) -> PyResult<Bound<'py, PyDict>> {
+    let d = PyDict::new(py);
+    d.set_item("study", rep.study)?;
+    d.set_item("study_unresolved", rep.study_unresolved)?;
+    d.set_item("counts", status_counts_to_py(py, rep.counts)?)?;
+    d.set_item("unresolved_frac", rep.unresolved_frac)?;
+    d.set_item("zfc_safe", rep.zfc_safe)?;
+    d.set_item("all_witnesses_safe", rep.all_witnesses_safe)?;
+    let zfc_list = PyList::empty(py);
+    for r in rep.zfc_counterexamples {
+        zfc_list.append(row_detail_to_py(py, r)?)?;
+    }
+    d.set_item("zfc_counterexamples", zfc_list)?;
+    let cond_list = PyList::empty(py);
+    for r in rep.cond_counterexamples {
+        cond_list.append(row_detail_to_py(py, r)?)?;
+    }
+    d.set_item("cond_counterexamples", cond_list)?;
     Ok(d)
 }
 
@@ -268,16 +310,17 @@ impl PyRowSet {
         Ok(out)
     }
 
-    #[pyo3(signature = (props=None, sort="index", only_missing_witness=false, top=None, ref_status=None))]
+    #[pyo3(signature = (props=None, with_props=None, sort="index", only_missing_witness=false, top=None, ref_status=None))]
     fn pairs<'py>(
         &self,
         py: Python<'py>,
         props: Option<Vec<String>>,
+        with_props: Option<Vec<String>>,
         sort: &str,
         only_missing_witness: bool,
         top: Option<usize>,
         ref_status: Option<&str>,
-    ) -> PyResult<Bound<'py, PyList>> {
+    ) -> PyResult<(Bound<'py, PyList>, usize)> {
         let ref_mask = match ref_status {
             Some(s) => Some(eval_status_spec(&self.table, s).map_err(to_val_err)?),
             None => None,
@@ -292,11 +335,22 @@ impl PyRowSet {
             }
             None => None,
         };
-        let rows = pairs(
+        let with_indices = match with_props {
+            Some(list) => {
+                let mut idx = Vec::with_capacity(list.len());
+                for p in list {
+                    idx.push(self.table.prop_idx(&p).map_err(to_val_err)?);
+                }
+                Some(idx)
+            }
+            None => None,
+        };
+        let (rows, total_matching) = pairs(
             &self.table,
             &self.mask,
             ref_mask.as_ref(),
             prop_indices.as_deref(),
+            with_indices.as_deref(),
             sort,
             only_missing_witness,
             top,
@@ -329,7 +383,7 @@ impl PyRowSet {
             d.set_item("max_missing_witness_cell", r.max_missing_witness_cell)?;
             out.append(d)?;
         }
-        Ok(out)
+        Ok((out, total_matching))
     }
 
     #[pyo3(signature = (props, scope_status="candidates"))]
@@ -384,29 +438,168 @@ impl PyRowSet {
         Ok(out)
     }
 
-    #[pyo3(signature = (max_size=3, witness_status="witnessed", rank_by_impact=false, top=None))]
+    #[pyo3(signature = (max_size=3, witness_status="witnessed", rank_by_impact=false, dedup=true, cover=false, auto_size=false, top=None))]
     fn minimal_gaps<'py>(
         &self,
         py: Python<'py>,
         max_size: usize,
         witness_status: &str,
         rank_by_impact: bool,
+        dedup: bool,
+        cover: bool,
+        auto_size: bool,
         top: Option<usize>,
-    ) -> PyResult<Bound<'py, PyList>> {
+    ) -> PyResult<(Bound<'py, PyList>, usize, usize)> {
         let wmask = eval_status_spec(&self.table, witness_status).map_err(to_val_err)?;
-        let rows = minimal_gaps(&self.table, &self.mask, &wmask, max_size, rank_by_impact, top);
+        let (rows, eff_size, total_before) = minimal_gaps(
+            &self.table,
+            &self.mask,
+            &wmask,
+            max_size,
+            rank_by_impact,
+            dedup,
+            cover,
+            auto_size,
+            top,
+        );
         let out = PyList::empty(py);
         for r in rows {
             let d = PyDict::new(py);
             d.set_item("literals", r.literals)?;
+            d.set_item("aliases", r.aliases)?;
             d.set_item("target_count", r.target_count)?;
             d.set_item("target_frac", r.target_frac)?;
+            d.set_item("marginal_count", r.marginal_count)?;
+            d.set_item("cumulative_count", r.cumulative_count)?;
+            d.set_item("cumulative_frac", r.cumulative_frac)?;
             d.set_item("size", r.size)?;
             d.set_item("zfc_safe", r.zfc_safe)?;
             d.set_item("all_witnesses_safe", r.all_witnesses_safe)?;
             out.append(d)?;
         }
+        Ok((out, eff_size, total_before))
+    }
+
+    fn axioms<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+        let rows = axiom_breakdown(&self.table, &self.mask);
+        let out = PyList::empty(py);
+        for r in rows {
+            let d = PyDict::new(py);
+            d.set_item("axioms", r.axioms)?;
+            d.set_item("witness_total", r.witness_total)?;
+            d.set_item("witness_only", r.witness_only)?;
+            d.set_item("witness_independent", r.witness_independent)?;
+            d.set_item("witness_exclusive", r.witness_exclusive)?;
+            d.set_item("refute_total", r.refute_total)?;
+            d.set_item("refute_only", r.refute_only)?;
+            d.set_item("refute_independent", r.refute_independent)?;
+            d.set_item("refute_exclusive", r.refute_exclusive)?;
+            out.append(d)?;
+        }
         Ok(out)
+    }
+
+    #[pyo3(signature = (ref_status="zfc_witness", max_dist=1, top_flips=20, examples_per_flip=3))]
+    fn neighbors<'py>(
+        &self,
+        py: Python<'py>,
+        ref_status: &str,
+        max_dist: usize,
+        top_flips: usize,
+        examples_per_flip: usize,
+    ) -> PyResult<Bound<'py, PyDict>> {
+        let rmask = eval_status_spec(&self.table, ref_status).map_err(to_val_err)?;
+        let rep = neighbors(&self.table, &self.mask, &rmask, max_dist, top_flips, examples_per_flip);
+        let d = PyDict::new(py);
+        d.set_item("total_target", rep.total_target)?;
+        d.set_item("total_ref", rep.total_ref)?;
+        d.set_item("within_max_dist", rep.within_max_dist)?;
+        d.set_item("distance_histogram", rep.distance_histogram)?;
+        let flips = PyList::empty(py);
+        for f in rep.by_flip {
+            let fd = PyDict::new(py);
+            fd.set_item("property", f.property)?;
+            fd.set_item("target_value", f.target_value)?;
+            fd.set_item("target_rows", f.target_rows)?;
+            fd.set_item("edges", f.edges)?;
+            let exs = PyList::empty(py);
+            for ex in f.examples {
+                let ed = PyDict::new(py);
+                ed.set_item("target_pattern", ex.target_pattern)?;
+                ed.set_item("witness_pattern", ex.witness_pattern)?;
+                ed.set_item("witness_recipe", ex.witness_recipe)?;
+                exs.append(ed)?;
+            }
+            fd.set_item("examples", exs)?;
+            flips.append(fd)?;
+        }
+        d.set_item("by_flip", flips)?;
+        Ok(d)
+    }
+
+    #[pyo3(signature = (max_gap_size=3, witness_status="witnessed", cover=true, top=20))]
+    fn witness_targets<'py>(
+        &self,
+        py: Python<'py>,
+        max_gap_size: usize,
+        witness_status: &str,
+        cover: bool,
+        top: usize,
+    ) -> PyResult<(Bound<'py, PyList>, usize, usize)> {
+        let wmask = eval_status_spec(&self.table, witness_status).map_err(to_val_err)?;
+        let (rows, eff_size, total_gaps) =
+            witness_targets(&self.table, &self.mask, &wmask, max_gap_size, cover, top);
+        let out = PyList::empty(py);
+        for r in rows {
+            let d = PyDict::new(py);
+            d.set_item("index", r.index)?;
+            d.set_item("pattern", r.pattern)?;
+            d.set_item("true_props", r.true_props)?;
+            d.set_item("diff_props", r.diff_props)?;
+            d.set_item("gaps_closed", r.gaps_closed)?;
+            d.set_item("marginal_gaps_closed", r.marginal_gaps_closed)?;
+            d.set_item("cumulative_gaps_closed", r.cumulative_gaps_closed)?;
+            d.set_item("total_gaps", r.total_gaps)?;
+            d.set_item("nearest_witness_dist", r.nearest_witness_dist)?;
+            d.set_item("nearest_witness_recipe", r.nearest_witness_recipe)?;
+            d.set_item("nearest_witness_flips", r.nearest_witness_flips)?;
+            out.append(d)?;
+        }
+        Ok((out, eff_size, total_gaps))
+    }
+
+    #[pyo3(signature = (base_status="zfc_witness", op="and", cover=true, top=20))]
+    fn generators<'py>(
+        &self,
+        py: Python<'py>,
+        base_status: &str,
+        op: &str,
+        cover: bool,
+        top: usize,
+    ) -> PyResult<Bound<'py, PyDict>> {
+        let bmask = eval_status_spec(&self.table, base_status).map_err(to_val_err)?;
+        let rep = generators(&self.table, &self.mask, &bmask, op, cover, top).map_err(to_val_err)?;
+        let d = PyDict::new(py);
+        d.set_item("op", rep.op)?;
+        d.set_item("total_target", rep.total_target)?;
+        d.set_item("total_base", rep.total_base)?;
+        d.set_item("irreducible_count", rep.irreducible_count)?;
+        let rows = PyList::empty(py);
+        for r in rep.rows {
+            let rd = PyDict::new(py);
+            rd.set_item("index", r.index)?;
+            rd.set_item("pattern", r.pattern)?;
+            rd.set_item("true_props", r.true_props)?;
+            rd.set_item("diff_props", r.diff_props)?;
+            rd.set_item("irreducible", r.irreducible)?;
+            rd.set_item("direct_unlock", r.direct_unlock)?;
+            rd.set_item("marginal_unlock", r.marginal_unlock)?;
+            rd.set_item("cumulative_unlock", r.cumulative_unlock)?;
+            rd.set_item("cumulative_frac", r.cumulative_frac)?;
+            rows.append(rd)?;
+        }
+        d.set_item("rows", rows)?;
+        Ok(d)
     }
 
     #[pyo3(signature = (props, witness_status="witnessed"))]
@@ -434,25 +627,22 @@ impl PyRowSet {
         Ok(out)
     }
 
-    #[pyo3(signature = (limit=None, offset=0))]
+    #[pyo3(signature = (limit=None, offset=0, nearest_status=None))]
     fn list_rows<'py>(
         &self,
         py: Python<'py>,
         limit: Option<usize>,
         offset: usize,
+        nearest_status: Option<&str>,
     ) -> PyResult<Bound<'py, PyList>> {
-        let rows = list_rows(&self.table, &self.mask, limit, offset);
+        let nmask = match nearest_status {
+            Some(s) => Some(eval_status_spec(&self.table, s).map_err(to_val_err)?),
+            None => None,
+        };
+        let rows = list_rows(&self.table, &self.mask, limit, offset, nmask.as_ref());
         let out = PyList::empty(py);
         for r in rows {
-            let d = PyDict::new(py);
-            d.set_item("index", r.index)?;
-            d.set_item("pattern", r.pattern)?;
-            d.set_item("status", r.status)?;
-            d.set_item("open_problems", r.open_problems)?;
-            d.set_item("zfc_recipe", r.zfc_recipe)?;
-            d.set_item("cond_witnesses", r.cond_witnesses)?;
-            d.set_item("cond_refutations", r.cond_refutations)?;
-            out.append(d)?;
+            out.append(row_detail_to_py(py, r)?)?;
         }
         Ok(out)
     }
@@ -540,6 +730,17 @@ impl PyStudy {
             table: Arc::clone(&self.table),
             mask,
         })
+    }
+
+    #[pyo3(signature = (expr, witness_limit=5))]
+    fn check<'py>(
+        &self,
+        py: Python<'py>,
+        expr: &str,
+        witness_limit: usize,
+    ) -> PyResult<Bound<'py, PyDict>> {
+        let m = eval_expr(&self.table, expr).map_err(to_val_err)?;
+        check_report_to_py(py, check_clause(&self.table, &m, witness_limit))
     }
 
     #[pyo3(signature = (expr, status="candidates"))]
@@ -643,6 +844,34 @@ impl PyEngine {
         let out = PyList::empty(py);
         for sid in self.study_ids() {
             out.append(study_summary_to_py(py, &self.studies[&sid])?)?;
+        }
+        Ok(out)
+    }
+
+    #[pyo3(signature = (expr, witness_limit=5))]
+    fn check_all<'py>(
+        &self,
+        py: Python<'py>,
+        expr: &str,
+        witness_limit: usize,
+    ) -> PyResult<Bound<'py, PyList>> {
+        let needed_props = expr_properties(expr).map_err(to_val_err)?;
+        let out = PyList::empty(py);
+        let mut matched_any_study = false;
+        for sid in self.study_ids() {
+            let t = &self.studies[&sid];
+            if !needed_props.iter().all(|p| t.prop_index.contains_key(p)) {
+                continue;
+            }
+            matched_any_study = true;
+            let m = eval_expr(t, expr).map_err(to_val_err)?;
+            out.append(check_report_to_py(py, check_clause(t, &m, witness_limit))?)?;
+        }
+        if !matched_any_study {
+            return Err(PyValueError::new_err(format!(
+                "no canonical study contains all properties referenced by {expr:?}: {}",
+                needed_props.join(", ")
+            )));
         }
         Ok(out)
     }

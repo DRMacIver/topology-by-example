@@ -289,6 +289,32 @@ impl<'a> Parser<'a> {
     }
 }
 
+/// Extract all bare property names referenced by a filter expression (ignoring `status:`,
+/// `axiom:`, `problem:`, `open_problem`, `true`, `false`, `*`).
+pub fn expr_properties(input: &str) -> Result<Vec<String>, String> {
+    let trimmed = input.trim();
+    if trimmed.is_empty() {
+        return Ok(Vec::new());
+    }
+    let tokens = tokenize(trimmed)?;
+    let mut out = Vec::new();
+    for tok in tokens {
+        if let Token::Atom(a) = tok {
+            if a.contains(':') {
+                continue;
+            }
+            let low = a.to_ascii_lowercase();
+            if matches!(low.as_str(), "true" | "false" | "*" | "open_problem" | "open-problem") {
+                continue;
+            }
+            if !out.contains(&a) {
+                out.push(a);
+            }
+        }
+    }
+    Ok(out)
+}
+
 pub fn eval_expr(table: &StudyTable, input: &str) -> Result<BitSet, String> {
     let trimmed = input.trim();
     if trimmed.is_empty() {

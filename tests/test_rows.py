@@ -365,7 +365,144 @@ def test_cli_subcommands_and_formats(tmp_path, monkeypatch, capsys):
     assert "eliminates" in capsys.readouterr().out
 
     assert rows_cli([*base, "list", "toy", "--status", "independent"]) == 0
-    assert "001" in capsys.readouterr().out
+    out_list = capsys.readouterr().out
+    assert "gamma" in out_list and "s001" in out_list
+
+    assert rows_cli([*base, "list", "toy", "--status", "independent", "--bits", "--nearest"]) == 0
+    out_bits = capsys.readouterr().out
+    assert "001" in out_bits and "nearest_witness" in out_bits
 
     assert rows_cli([*base, "project", "--properties", "alpha,beta,gamma", "--count-only", "--format", "json"]) == 0
     assert json.loads(capsys.readouterr().out)["count"] == 6
+
+
+def test_ergonomic_queries_api_and_cli(tmp_path, monkeypatch, capsys):
+    """Exercise all 8 ergonomic query upgrades: dedup/cover/auto gaps, readable list+diff+nearest,
+    check/check_all, axioms breakdown, neighbors, witness-targets, generators, pairs --with,
+    marginals --hide-forced."""
+    root, c = _build_synthetic_sparse_content(tmp_path, monkeypatch)
+    eng = RowEngine.from_content(c)
+    st = eng.study("toy")
+    u = st.unresolved()  # 010 (beta) and 111 (alpha, beta, gamma)
+
+    # 1. marginals(hide_forced=True) drops beta (forced True across {010, 111}).
+    ms_all = u.marginals()
+    ms_free = u.marginals(hide_forced=True)
+    assert [m["property"] for m in ms_all] == ["alpha", "beta", "gamma"]
+    assert [m["property"] for m in ms_free] == ["alpha", "gamma"]
+
+    # 2. pairs(with_props=...) filters to pairs touching at least one listed property.
+    ps_with_alpha = u.pairs(with_props=["alpha"])
+    assert len(ps_with_alpha) == 2
+    assert all("alpha" in (p["prop_a"], p["prop_b"]) for p in ps_with_alpha)
+
+    # 3. minimal_gaps: dedup, greedy cover, and auto_size.
+    # On unresolved {010, 111} vs witnessed {001, 011, 110}:
+    # (~alpha, ~gamma) hits {010}; (alpha, gamma) hits {111}.
+    gaps_cover = u.minimal_gaps(max_size=2, dedup=True, cover=True)
+    assert len(gaps_cover) == 2
+    assert gaps_cover[0]["marginal_count"] == 1
+    assert gaps_cover[1]["cumulative_count"] == 2
+    assert gaps_cover[1]["cumulative_frac"] == pytest.approx(1.0)
+    # auto_size steps from max_size=1 (no size-1 gap) up to size 2.
+    gaps_empty = u.minimal_gaps(max_size=1, auto_size=False)
+    assert gaps_empty == []
+    gaps_auto, eff_size, _ = u._minimal_gaps_meta(max_size=1, auto_size=True)
+    assert eff_size == 2 and len(gaps_auto) == 2
+
+    # 4. list_rows with true_props, diff_props, and nearest_status.
+    listed = u.list_rows(nearest_status="zfc_witness")  # ZFC witness is 110 (alpha, beta)
+    by_pat = {r["pattern"]: r for r in listed}
+    assert by_pat["010"]["true_props"] == ["beta"]
+    assert by_pat["111"]["true_props"] == ["alpha", "beta", "gamma"]
+    # beta is forced True across {010, 111}, so diff_props omits beta!
+    assert by_pat["010"]["diff_props"] == [("alpha", False), ("gamma", False)]
+    assert by_pat["111"]["diff_props"] == [("alpha", True), ("gamma", True)]
+    # Both 010 and 111 are Hamming distance 1 from ZFC witness 110!
+    assert by_pat["010"]["nearest_witness_dist"] == 1
+    assert by_pat["010"]["nearest_witness_flips"] == [("alpha", False)]
+    assert by_pat["111"]["nearest_witness_dist"] == 1
+    assert by_pat["111"]["nearest_witness_flips"] == [("gamma", True)]
+
+    # 5. check() and check_all() what-if analysis.
+    chk_safe = st.check("alpha & gamma")
+    assert chk_safe["zfc_safe"] is True
+    assert chk_safe["all_witnesses_safe"] is True
+    assert chk_safe["counts"]["unresolved"] == 1
+    assert chk_safe["unresolved_frac"] == pytest.approx(0.5)
+    assert chk_safe["zfc_counterexamples"] == []
+
+    chk_unsafe = st.check("alpha & beta")
+    assert chk_unsafe["zfc_safe"] is False
+    assert chk_unsafe["counts"]["zfc_witness"] == 1
+    assert len(chk_unsafe["zfc_counterexamples"]) == 1
+
+    all_chk = eng.check_all("alpha & gamma")
+    assert len(all_chk) == 1 and all_chk[0]["study"] == "toy"
+
+    # 6. axioms() exact per-context breakdown.
+    ax = st.axioms()
+    by_ax = {tuple(a["axioms"]): a for a in ax}
+    assert by_ax[("toy-axiom",)]["witness_total"] == 2
+    assert by_ax[("toy-axiom",)]["witness_only"] == 1
+    assert by_ax[("toy-axiom",)]["witness_independent"] == 1
+    assert by_ax[("toy-axiom",)]["witness_exclusive"] == 2
+    assert by_ax[("~toy-axiom",)]["refute_total"] == 2
+    assert by_ax[("~toy-axiom",)]["refute_only"] == 1
+    assert by_ax[("~toy-axiom",)]["refute_independent"] == 1
+    assert by_ax[("~toy-axiom",)]["refute_exclusive"] == 2
+
+    # 7. neighbors() Hamming frontier & 1-flips.
+    nb = u.neighbors(ref_status="zfc_witness", max_dist=1)
+    assert nb["total_target"] == 2
+    assert nb["within_max_dist"] == 2
+    assert nb["distance_histogram"] == [(1, 2)]
+    flip_keys = {(f["property"], f["target_value"]) for f in nb["by_flip"]}
+    assert flip_keys == {("alpha", False), ("gamma", True)}
+
+    # 8. witness_targets() and generators().
+    wt = u.witness_targets(max_gap_size=2, cover=True)
+    assert len(wt) == 2
+    assert wt[-1]["cumulative_gaps_closed"] == wt[-1]["total_gaps"] == 2
+
+    # Bitwise AND over {010, 111} + base {110}:
+    # 111 AND 110 = 110 (already in base), 010 is meet-irreducible, 111 is meet-irreducible.
+    gen = u.generators(base_status="zfc_witness", op="and", cover=True)
+    assert gen["irreducible_count"] == 2
+    assert gen["rows"][-1]["cumulative_unlock"] == 2
+
+    # CLI smoke tests for all new subcommands & flags.
+    cache_file = tmp_path / "cache" / "snapshot.bin"
+    base = ["--content", str(root), "--cache", str(cache_file)]
+
+    assert rows_cli([*base, "marginals", "toy", "--hide-forced"]) == 0
+    out = capsys.readouterr().out
+    assert "1 forced: beta" in out and "beta" in out.splitlines()[0]
+
+    assert rows_cli([*base, "pairs", "toy", "--with", "alpha", "--top", "1"]) == 0
+    assert "showing 1 of 2 pairs" in capsys.readouterr().out
+
+    assert rows_cli([*base, "gaps", "toy", "--max-size", "1"]) == 0
+    assert "Try --max-size 2 (or --auto)" in capsys.readouterr().out
+
+    assert rows_cli([*base, "gaps", "toy", "--max-size", "1", "--auto", "--cover"]) == 0
+    out_auto = capsys.readouterr().out
+    assert "auto-increased" in out_auto and "cum%" in out_auto
+
+    assert rows_cli([*base, "check", "toy", "alpha & beta"]) == 0
+    assert "ZFC counterexamples:" in capsys.readouterr().out
+
+    assert rows_cli([*base, "check", "--all", "alpha & gamma", "--format", "json"]) == 0
+    assert json.loads(capsys.readouterr().out)[0]["zfc_safe"] is True
+
+    assert rows_cli([*base, "axioms", "toy"]) == 0
+    assert "toy-axiom" in capsys.readouterr().out
+
+    assert rows_cli([*base, "neighbors", "toy"]) == 0
+    assert "Min-distance histogram: d=1: 2" in capsys.readouterr().out
+
+    assert rows_cli([*base, "witness-targets", "toy", "--diff"]) == 0
+    assert "d_wit" in capsys.readouterr().out
+
+    assert rows_cli([*base, "generators", "toy", "--diff"]) == 0
+    assert "Bitwise AND closure" in capsys.readouterr().out

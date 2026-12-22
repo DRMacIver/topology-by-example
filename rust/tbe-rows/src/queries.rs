@@ -212,15 +212,17 @@ pub struct PairRow {
     pub max_missing_witness_cell: Option<(bool, bool)>,
 }
 
+#[allow(clippy::too_many_arguments)]
 pub fn pairs(
     table: &StudyTable,
     mask: &BitSet,
     ref_mask: Option<&BitSet>,
     prop_indices: Option<&[usize]>,
+    with_indices: Option<&[usize]>,
     sort: &str,
     only_missing_witness: bool,
     top: Option<usize>,
-) -> Result<Vec<PairRow>, String> {
+) -> Result<(Vec<PairRow>, usize), String> {
     let total = mask.count();
     let default_ref;
     let rmask = match ref_mask {
@@ -237,6 +239,7 @@ pub fn pairs(
         Some(s) => s.to_vec(),
         None => (0..table.num_props()).collect(),
     };
+    let with_set: Option<HashSet<usize>> = with_indices.map(|s| s.iter().copied().collect());
 
     // Precompute single-property counts once: O(n) popcounts.
     let mut c_target = vec![0usize; table.num_props()];
@@ -257,6 +260,11 @@ pub fn pairs(
         let rci = c_ref[i];
         let hi = h_target[i];
         for &j in &indices[(pos_a + 1)..] {
+            if let Some(ref ws) = with_set {
+                if !ws.contains(&i) && !ws.contains(&j) {
+                    continue;
+                }
+            }
             let cj = c_target[j];
             let rcj = c_ref[j];
 
@@ -370,10 +378,11 @@ pub fn pairs(
         }
     }
 
+    let total_matching = out.len();
     if let Some(limit) = top {
         out.truncate(limit);
     }
-    Ok(out)
+    Ok((out, total_matching))
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -662,8 +671,12 @@ pub fn best_splits(
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct MinimalGap {
     pub literals: Vec<(String, bool)>,
+    pub aliases: Vec<Vec<(String, bool)>>,
     pub target_count: usize,
     pub target_frac: f64,
+    pub marginal_count: usize,
+    pub cumulative_count: usize,
+    pub cumulative_frac: f64,
     pub size: usize,
     /// True if consistent with all ZFC witnesses (zero ZFC witnesses have this combination).
     pub zfc_safe: bool,
@@ -671,26 +684,22 @@ pub struct MinimalGap {
     pub all_witnesses_safe: bool,
 }
 
-/// Enumerate minimal combinations of size `1..=max_size` present in `target_mask` with zero rows
-/// in `witness_mask`, where every proper subset IS present in `witness_mask`.
-pub fn minimal_gaps(
+#[derive(Debug, Clone)]
+struct RawGap {
+    lits: Vec<usize>,
+    aliases: Vec<Vec<usize>>,
+    mask: BitSet,
+    target_count: usize,
+}
+
+fn find_raw_gaps(
     table: &StudyTable,
     target_mask: &BitSet,
     witness_mask: &BitSet,
     max_size: usize,
-    rank_by_impact: bool,
-    top: Option<usize>,
-) -> Vec<MinimalGap> {
-    let total_target = target_mask.count();
-    if total_target == 0 || max_size == 0 {
-        return Vec::new();
-    }
-
-    let zfc_mask = &table.status_bits[RowStatus::ZfcWitness.as_index()];
-    let all_wit_mask = table.status_preset("witnessed").unwrap();
+    dedup: bool,
+) -> Vec<RawGap> {
     let n = table.num_props();
-
-    // Literal encoding: `lit = 2 * prop_idx + (if val { 1 } else { 0 })`.
     let lit_bs = |lit: usize| -> &BitSet {
         let p = lit >> 1;
         if lit & 1 == 1 {
@@ -700,12 +709,8 @@ pub fn minimal_gaps(
         }
     };
 
-    // Keep track of all discovered minimal gaps (as sorted literal tuples) for fast subset pruning.
     let mut found_sets: Vec<HashSet<Vec<usize>>> = vec![HashSet::new(); max_size + 1];
-    let mut raw_gaps: Vec<(Vec<usize>, usize)> = Vec::new();
-
-    // Level-wise BFS/DFS over sizes 1..=max_size so all smaller gaps are known when checking minimality.
-    // Carry `(lits, t_mask, w_mask)` for witnessed prefixes that still intersect `target_mask`.
+    let mut raw: Vec<(Vec<usize>, BitSet, usize)> = Vec::new();
     let mut frontier: Vec<(Vec<usize>, BitSet, BitSet)> =
         vec![(Vec::new(), target_mask.clone(), witness_mask.clone())];
 
@@ -728,7 +733,6 @@ pub fn minimal_gaps(
                     cand.push(lit);
 
                     if nw.is_empty() {
-                        // Check minimality: no (sz-1)-subset may already be a gap (i.e. unwitnessed).
                         let mut minimal = true;
                         if sz > 1 {
                             let mut sub = Vec::with_capacity(sz - 1);
@@ -739,13 +743,10 @@ pub fn minimal_gaps(
                                         sub.push(x);
                                     }
                                 }
-                                // Check directly whether `sub` is unwitnessed (equivalent to containing
-                                // a smaller gap, and O(sz * words) with zero false negatives).
                                 if found_sets[sz - 1].contains(&sub) {
                                     minimal = false;
                                     break 'check;
                                 }
-                                // Even if `sub` wasn't minimal itself, it could contain a smaller gap.
                                 let mut sub_w = witness_mask.clone();
                                 for &sl in &sub {
                                     sub_w.and_assign(lit_bs(sl));
@@ -758,7 +759,7 @@ pub fn minimal_gaps(
                         }
                         if minimal {
                             found_sets[sz].insert(cand.clone());
-                            raw_gaps.push((cand, t_cnt));
+                            raw.push((cand, nt, t_cnt));
                         }
                     } else if sz < max_size {
                         next_frontier.push((cand, nt, nw));
@@ -772,29 +773,158 @@ pub fn minimal_gaps(
         }
     }
 
-    let mut out: Vec<MinimalGap> = raw_gaps
+    if !dedup {
+        return raw
+            .into_iter()
+            .map(|(lits, mask, target_count)| RawGap {
+                lits,
+                aliases: Vec::new(),
+                mask,
+                target_count,
+            })
+            .collect();
+    }
+
+    // Deduplicate by identical eliminated row BitSet: shortest/lexicographically-first representative.
+    let mut groups: HashMap<BitSet, Vec<Vec<usize>>> = HashMap::new();
+    for (lits, mask, _) in raw {
+        groups.entry(mask).or_default().push(lits);
+    }
+    groups
         .into_iter()
-        .map(|(lits, t_cnt)| {
-            let mut z_m = zfc_mask.clone();
-            let mut a_m = all_wit_mask.clone();
-            for &l in &lits {
-                let bs = lit_bs(l);
-                z_m.and_assign(bs);
-                a_m.and_assign(bs);
-            }
-            let named = lits
-                .iter()
-                .map(|&l| (table.properties[l >> 1].clone(), (l & 1) == 1))
-                .collect::<Vec<_>>();
-            MinimalGap {
-                size: named.len(),
-                literals: named,
-                target_count: t_cnt,
-                target_frac: t_cnt as f64 / total_target as f64,
-                zfc_safe: z_m.is_empty(),
-                all_witnesses_safe: a_m.is_empty(),
+        .map(|(mask, mut members)| {
+            members.sort_by(|a, b| a.len().cmp(&b.len()).then_with(|| a.cmp(b)));
+            let rep = members.remove(0);
+            let target_count = mask.count();
+            RawGap {
+                lits: rep,
+                aliases: members,
+                mask,
+                target_count,
             }
         })
+        .collect()
+}
+
+/// Enumerate minimal combinations of size `1..=max_size` present in `target_mask` with zero rows
+/// in `witness_mask`, where every proper subset IS present in `witness_mask`.
+///
+/// Supports:
+/// - `dedup`: cluster equivalent combinations that eliminate the exact same `target_mask` subset
+/// - `cover`: greedy set-cover ordering by marginal newly covered rows
+/// - `auto_size`: if 0 gaps exist at `max_size`, step up to `min(max_size + 2, 5)` automatically
+///
+/// Returns `(gaps, effective_max_size, total_before_top)`.
+#[allow(clippy::too_many_arguments)]
+pub fn minimal_gaps(
+    table: &StudyTable,
+    target_mask: &BitSet,
+    witness_mask: &BitSet,
+    max_size: usize,
+    rank_by_impact: bool,
+    dedup: bool,
+    cover: bool,
+    auto_size: bool,
+    top: Option<usize>,
+) -> (Vec<MinimalGap>, usize, usize) {
+    let total_target = target_mask.count();
+    if total_target == 0 || max_size == 0 {
+        return (Vec::new(), max_size, 0);
+    }
+
+    let mut eff_size = max_size;
+    let mut raw_gaps = find_raw_gaps(table, target_mask, witness_mask, eff_size, dedup);
+    if raw_gaps.is_empty() && auto_size {
+        let cap = (max_size + 2).min(5).min(table.num_props());
+        while raw_gaps.is_empty() && eff_size < cap {
+            eff_size += 1;
+            raw_gaps = find_raw_gaps(table, target_mask, witness_mask, eff_size, dedup);
+        }
+    }
+
+    let zfc_mask = &table.status_bits[RowStatus::ZfcWitness.as_index()];
+    let all_wit_mask = table.status_preset("witnessed").unwrap();
+    let lit_bs = |lit: usize| -> &BitSet {
+        let p = lit >> 1;
+        if lit & 1 == 1 {
+            &table.pos[p]
+        } else {
+            &table.neg[p]
+        }
+    };
+    let name_lits = |lits: &[usize]| -> Vec<(String, bool)> {
+        lits.iter()
+            .map(|&l| (table.properties[l >> 1].clone(), (l & 1) == 1))
+            .collect()
+    };
+
+    let build_gap = |rg: &RawGap, marginal: usize, cumulative: usize| -> MinimalGap {
+        let mut z_m = zfc_mask.clone();
+        let mut a_m = all_wit_mask.clone();
+        for &l in &rg.lits {
+            let bs = lit_bs(l);
+            z_m.and_assign(bs);
+            a_m.and_assign(bs);
+        }
+        let named = name_lits(&rg.lits);
+        let aliases = rg.aliases.iter().map(|a| name_lits(a)).collect();
+        MinimalGap {
+            size: named.len(),
+            literals: named,
+            aliases,
+            target_count: rg.target_count,
+            target_frac: rg.target_count as f64 / total_target as f64,
+            marginal_count: marginal,
+            cumulative_count: cumulative,
+            cumulative_frac: cumulative as f64 / total_target as f64,
+            zfc_safe: z_m.is_empty(),
+            all_witnesses_safe: a_m.is_empty(),
+        }
+    };
+
+    if cover {
+        let mut uncovered = target_mask.clone();
+        let mut used = vec![false; raw_gaps.len()];
+        let mut out = Vec::new();
+        let mut cum = 0usize;
+        let limit = top.unwrap_or(raw_gaps.len());
+        while out.len() < limit && !uncovered.is_empty() {
+            let mut best_idx: Option<usize> = None;
+            let mut best_gain = 0usize;
+            for (idx, rg) in raw_gaps.iter().enumerate() {
+                if used[idx] {
+                    continue;
+                }
+                let gain = rg.mask.and_count(&uncovered);
+                if gain == 0 {
+                    continue;
+                }
+                let better = match best_idx {
+                    None => true,
+                    Some(bi) => {
+                        let b = &raw_gaps[bi];
+                        (gain, std::cmp::Reverse(rg.lits.len()), rg.target_count, std::cmp::Reverse(&rg.lits))
+                            > (best_gain, std::cmp::Reverse(b.lits.len()), b.target_count, std::cmp::Reverse(&b.lits))
+                    }
+                };
+                if better {
+                    best_idx = Some(idx);
+                    best_gain = gain;
+                }
+            }
+            let Some(bi) = best_idx else { break };
+            used[bi] = true;
+            cum += best_gain;
+            uncovered = uncovered.and_not(&raw_gaps[bi].mask);
+            out.push(build_gap(&raw_gaps[bi], best_gain, cum));
+        }
+        let total_before = raw_gaps.len();
+        return (out, eff_size, total_before);
+    }
+
+    let mut out: Vec<MinimalGap> = raw_gaps
+        .iter()
+        .map(|rg| build_gap(rg, rg.target_count, rg.target_count))
         .collect();
 
     if rank_by_impact {
@@ -813,10 +943,11 @@ pub fn minimal_gaps(
         });
     }
 
+    let total_before = out.len();
     if let Some(limit) = top {
         out.truncate(limit);
     }
-    out
+    (out, eff_size, total_before)
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -866,15 +997,66 @@ pub fn project_onto(
     out
 }
 
+#[inline]
+fn hamming_distance(table: &StudyTable, row_a: usize, row_b: usize) -> usize {
+    let w = table.words_per_row;
+    let a = &table.row_bits[row_a * w..(row_a + 1) * w];
+    let b = &table.row_bits[row_b * w..(row_b + 1) * w];
+    a.iter()
+        .zip(b.iter())
+        .map(|(&x, &y)| (x ^ y).count_ones() as usize)
+        .sum()
+}
+
+fn flipped_properties(table: &StudyTable, from_row: usize, to_row: usize) -> Vec<(String, bool)> {
+    let w = table.words_per_row;
+    let a = &table.row_bits[from_row * w..(from_row + 1) * w];
+    let b = &table.row_bits[to_row * w..(to_row + 1) * w];
+    let mut out = Vec::new();
+    for (wi, (&x, &y)) in a.iter().zip(b.iter()).enumerate() {
+        let mut diff = x ^ y;
+        while diff != 0 {
+            let tz = diff.trailing_zeros() as usize;
+            let p = (wi << 6) + tz;
+            if p < table.num_props() {
+                let to_val = ((y >> tz) & 1) != 0;
+                out.push((table.properties[p].clone(), to_val));
+            }
+            diff &= diff - 1;
+        }
+    }
+    out
+}
+
+fn best_recipe_label(table: &StudyTable, r: usize) -> Option<String> {
+    if let Some(rec) = table.zfc_recipes.get(&r) {
+        return Some(rec.clone());
+    }
+    if let Some(cw) = table.cond_witnesses.get(&r) {
+        if let Some((cid, rec)) = cw.first() {
+            return Some(format!(
+                "{rec} [{}]",
+                table.axiom_contexts[*cid as usize].join(", ")
+            ));
+        }
+    }
+    None
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RowDetail {
     pub index: usize,
     pub pattern: String,
     pub status: String,
+    pub true_props: Vec<String>,
+    pub diff_props: Vec<(String, bool)>,
     pub open_problems: Vec<String>,
     pub zfc_recipe: Option<String>,
     pub cond_witnesses: Vec<(Vec<String>, String)>,
     pub cond_refutations: Vec<(Vec<String>, String)>,
+    pub nearest_witness_dist: Option<usize>,
+    pub nearest_witness_recipe: Option<String>,
+    pub nearest_witness_flips: Vec<(String, bool)>,
 }
 
 pub fn list_rows(
@@ -882,7 +1064,24 @@ pub fn list_rows(
     mask: &BitSet,
     limit: Option<usize>,
     offset: usize,
+    with_nearest: Option<&BitSet>,
 ) -> Vec<RowDetail> {
+    let total = mask.count();
+    let varying: Vec<usize> = if total == 0 {
+        Vec::new()
+    } else {
+        (0..table.num_props())
+            .filter(|&i| {
+                let c = mask.and_count(&table.pos[i]);
+                c > 0 && c < total
+            })
+            .collect()
+    };
+    let ref_rows: Vec<usize> = match with_nearest {
+        Some(rm) => rm.iter_ones().collect(),
+        None => Vec::new(),
+    };
+
     let iter = mask.iter_ones().skip(offset);
     let indices: Vec<usize> = match limit {
         Some(l) => iter.take(l).collect(),
@@ -891,6 +1090,14 @@ pub fn list_rows(
     indices
         .into_iter()
         .map(|r| {
+            let true_props = (0..table.num_props())
+                .filter(|&p| table.row_prop(r, p))
+                .map(|p| table.properties[p].clone())
+                .collect();
+            let diff_props = varying
+                .iter()
+                .map(|&p| (table.properties[p].clone(), table.row_prop(r, p)))
+                .collect();
             let cond_witnesses = table
                 .cond_witnesses
                 .get(&r)
@@ -909,17 +1116,676 @@ pub fn list_rows(
                         .collect()
                 })
                 .unwrap_or_default();
+
+            let (nearest_witness_dist, nearest_witness_recipe, nearest_witness_flips) =
+                if !ref_rows.is_empty() {
+                    let mut best_d = usize::MAX;
+                    let mut best_r = None;
+                    for &rr in &ref_rows {
+                        let d = hamming_distance(table, r, rr);
+                        if d < best_d {
+                            best_d = d;
+                            best_r = Some(rr);
+                            if d == 1 {
+                                break;
+                            }
+                        }
+                    }
+                    if let Some(br) = best_r {
+                        (
+                            Some(best_d),
+                            best_recipe_label(table, br),
+                            flipped_properties(table, br, r),
+                        )
+                    } else {
+                        (None, None, Vec::new())
+                    }
+                } else {
+                    (None, None, Vec::new())
+                };
+
             RowDetail {
                 index: r,
                 pattern: table.row_pattern(r),
                 status: table.row_statuses[r].as_str().to_string(),
+                true_props,
+                diff_props,
                 open_problems: table.open_problems.get(&r).cloned().unwrap_or_default(),
                 zfc_recipe: table.zfc_recipes.get(&r).cloned(),
                 cond_witnesses,
                 cond_refutations,
+                nearest_witness_dist,
+                nearest_witness_recipe,
+                nearest_witness_flips,
             }
         })
         .collect()
+}
+
+/// Exact per-axiom-context breakdown with zero double-counting of composite contexts.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct AxiomContextRow {
+    pub axioms: Vec<String>,
+    pub witness_total: usize,
+    pub witness_only: usize,
+    pub witness_independent: usize,
+    pub witness_exclusive: usize,
+    pub refute_total: usize,
+    pub refute_only: usize,
+    pub refute_independent: usize,
+    pub refute_exclusive: usize,
+}
+
+pub fn axiom_breakdown(table: &StudyTable, mask: &BitSet) -> Vec<AxiomContextRow> {
+    let n_ctx = table.axiom_contexts.len();
+    if n_ctx == 0 {
+        return Vec::new();
+    }
+
+    // Count how many witness contexts / refute contexts cover each row to compute exact exclusivity.
+    let mut wit_deg = vec![0u32; table.num_rows];
+    let mut ref_deg = vec![0u32; table.num_rows];
+    for cid in 0..n_ctx {
+        for r in table.witness_ctx_bits[cid].iter_ones() {
+            wit_deg[r] += 1;
+        }
+        for r in table.refute_ctx_bits[cid].iter_ones() {
+            ref_deg[r] += 1;
+        }
+    }
+    let wit_excl_mask = BitSet::from_indices(
+        table.num_rows,
+        (0..table.num_rows).filter(|&r| wit_deg[r] == 1),
+    );
+    let ref_excl_mask = BitSet::from_indices(
+        table.num_rows,
+        (0..table.num_rows).filter(|&r| ref_deg[r] == 1),
+    );
+
+    let cw_status = &table.status_bits[RowStatus::CondWitnessOnly.as_index()];
+    let cr_status = &table.status_bits[RowStatus::CondRefutedOnly.as_index()];
+    let ind_status = &table.status_bits[RowStatus::Independent.as_index()];
+
+    let mut out = Vec::with_capacity(n_ctx);
+    for cid in 0..n_ctx {
+        let wb = mask.and(&table.witness_ctx_bits[cid]);
+        let rb = mask.and(&table.refute_ctx_bits[cid]);
+        let witness_total = wb.count();
+        let refute_total = rb.count();
+        if witness_total == 0 && refute_total == 0 {
+            continue;
+        }
+        out.push(AxiomContextRow {
+            axioms: table.axiom_contexts[cid].clone(),
+            witness_total,
+            witness_only: wb.and_count(cw_status),
+            witness_independent: wb.and_count(ind_status),
+            witness_exclusive: wb.and_count(&wit_excl_mask),
+            refute_total,
+            refute_only: rb.and_count(cr_status),
+            refute_independent: rb.and_count(ind_status),
+            refute_exclusive: rb.and_count(&ref_excl_mask),
+        });
+    }
+    out.sort_by(|a, b| {
+        (b.witness_total + b.refute_total)
+            .cmp(&(a.witness_total + a.refute_total))
+            .then_with(|| b.witness_total.cmp(&a.witness_total))
+            .then_with(|| a.axioms.cmp(&b.axioms))
+    });
+    out
+}
+
+/// Summary of Hamming-distance neighbors from target rows to reference (witness) rows.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct FlipExample {
+    pub target_pattern: String,
+    pub witness_pattern: String,
+    pub witness_recipe: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct FlipSummary {
+    pub property: String,
+    pub target_value: bool,
+    pub target_rows: usize,
+    pub edges: usize,
+    pub examples: Vec<FlipExample>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct NeighborsReport {
+    pub total_target: usize,
+    pub total_ref: usize,
+    pub within_max_dist: usize,
+    pub distance_histogram: Vec<(usize, usize)>,
+    pub by_flip: Vec<FlipSummary>,
+}
+
+pub fn neighbors(
+    table: &StudyTable,
+    target_mask: &BitSet,
+    ref_mask: &BitSet,
+    max_dist: usize,
+    top_flips: usize,
+    examples_per_flip: usize,
+) -> NeighborsReport {
+    let target_rows: Vec<usize> = target_mask.iter_ones().collect();
+    let ref_rows: Vec<usize> = ref_mask.iter_ones().collect();
+    let mut hist: BTreeMap<usize, usize> = BTreeMap::new();
+    let mut within_max_dist = 0usize;
+
+    // For Hamming-1 flips: map (prop_idx, target_val) -> (distinct target rows, edges, examples).
+    let mut flips: HashMap<(usize, bool), (HashSet<usize>, usize, Vec<FlipExample>)> =
+        HashMap::new();
+    let w = table.words_per_row;
+
+    for &tr in &target_rows {
+        let mut min_d = usize::MAX;
+        for &rr in &ref_rows {
+            let d = hamming_distance(table, tr, rr);
+            if d < min_d {
+                min_d = d;
+            }
+            if d == 1 {
+                // Find the unique flipped bit directly on packed u64 words.
+                let a = &table.row_bits[rr * w..(rr + 1) * w];
+                let b = &table.row_bits[tr * w..(tr + 1) * w];
+                for (wi, (&x, &y)) in a.iter().zip(b.iter()).enumerate() {
+                    let diff = x ^ y;
+                    if diff != 0 {
+                        let tz = diff.trailing_zeros() as usize;
+                        let p = (wi << 6) + tz;
+                        let target_val = ((y >> tz) & 1) != 0;
+                        let entry = flips.entry((p, target_val)).or_insert_with(|| {
+                            (HashSet::new(), 0, Vec::with_capacity(examples_per_flip))
+                        });
+                        let is_new = entry.0.insert(tr);
+                        entry.1 += 1;
+                        if is_new && entry.2.len() < examples_per_flip {
+                            entry.2.push(FlipExample {
+                                target_pattern: table.row_pattern(tr),
+                                witness_pattern: table.row_pattern(rr),
+                                witness_recipe: best_recipe_label(table, rr),
+                            });
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+        if min_d != usize::MAX {
+            *hist.entry(min_d).or_insert(0) += 1;
+            if min_d <= max_dist {
+                within_max_dist += 1;
+            }
+        }
+    }
+
+    let mut by_flip: Vec<FlipSummary> = flips
+        .into_iter()
+        .map(|((p, val), (tset, edges, examples))| FlipSummary {
+            property: table.properties[p].clone(),
+            target_value: val,
+            target_rows: tset.len(),
+            edges,
+            examples,
+        })
+        .collect();
+    by_flip.sort_by(|a, b| {
+        b.target_rows
+            .cmp(&a.target_rows)
+            .then_with(|| b.edges.cmp(&a.edges))
+            .then_with(|| a.property.cmp(&b.property))
+            .then_with(|| b.target_value.cmp(&a.target_value))
+    });
+    by_flip.truncate(top_flips);
+
+    NeighborsReport {
+        total_target: target_rows.len(),
+        total_ref: ref_rows.len(),
+        within_max_dist,
+        distance_histogram: hist.into_iter().collect(),
+        by_flip,
+    }
+}
+
+/// Rank unresolved rows by how many minimal gaps a single witness realizing that row would close.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct WitnessTargetRow {
+    pub index: usize,
+    pub pattern: String,
+    pub true_props: Vec<String>,
+    pub diff_props: Vec<(String, bool)>,
+    pub gaps_closed: usize,
+    pub marginal_gaps_closed: usize,
+    pub cumulative_gaps_closed: usize,
+    pub total_gaps: usize,
+    pub nearest_witness_dist: Option<usize>,
+    pub nearest_witness_recipe: Option<String>,
+    pub nearest_witness_flips: Vec<(String, bool)>,
+}
+
+pub fn witness_targets(
+    table: &StudyTable,
+    target_mask: &BitSet,
+    witness_mask: &BitSet,
+    max_gap_size: usize,
+    cover: bool,
+    top: usize,
+) -> (Vec<WitnessTargetRow>, usize, usize) {
+    let total_target = target_mask.count();
+    if total_target == 0 || max_gap_size == 0 {
+        return (Vec::new(), max_gap_size, 0);
+    }
+
+    // Find deduplicated minimal gaps (auto-stepping size if empty).
+    let mut eff_size = max_gap_size;
+    let mut raw_gaps = find_raw_gaps(table, target_mask, witness_mask, eff_size, true);
+    let cap = (max_gap_size + 2).min(5).min(table.num_props());
+    while raw_gaps.is_empty() && eff_size < cap {
+        eff_size += 1;
+        raw_gaps = find_raw_gaps(table, target_mask, witness_mask, eff_size, true);
+    }
+    let total_gaps = raw_gaps.len();
+    if total_gaps == 0 {
+        return (Vec::new(), eff_size, 0);
+    }
+
+    // For each row in target_mask, collect indices of minimal gaps it satisfies.
+    let target_rows: Vec<usize> = target_mask.iter_ones().collect();
+    let mut row_to_gaps: Vec<(usize, Vec<usize>)> = target_rows
+        .iter()
+        .map(|&r| {
+            let hits: Vec<usize> = raw_gaps
+                .iter()
+                .enumerate()
+                .filter_map(|(gi, rg)| if rg.mask.get(r) { Some(gi) } else { None })
+                .collect();
+            (r, hits)
+        })
+        .filter(|(_, hits)| !hits.is_empty())
+        .collect();
+
+    let varying: Vec<usize> = (0..table.num_props())
+        .filter(|&i| {
+            let c = target_mask.and_count(&table.pos[i]);
+            c > 0 && c < total_target
+        })
+        .collect();
+    let ref_rows: Vec<usize> = witness_mask.iter_ones().collect();
+
+    let build_row = |r: usize, gaps_closed: usize, marginal: usize, cum: usize| -> WitnessTargetRow {
+        let true_props = (0..table.num_props())
+            .filter(|&p| table.row_prop(r, p))
+            .map(|p| table.properties[p].clone())
+            .collect();
+        let diff_props = varying
+            .iter()
+            .map(|&p| (table.properties[p].clone(), table.row_prop(r, p)))
+            .collect();
+        let mut best_d = usize::MAX;
+        let mut best_r = None;
+        for &rr in &ref_rows {
+            let d = hamming_distance(table, r, rr);
+            if d < best_d {
+                best_d = d;
+                best_r = Some(rr);
+                if d == 1 {
+                    break;
+                }
+            }
+        }
+        let (nd, nr, nf) = if let Some(br) = best_r {
+            (
+                Some(best_d),
+                best_recipe_label(table, br),
+                flipped_properties(table, br, r),
+            )
+        } else {
+            (None, None, Vec::new())
+        };
+        WitnessTargetRow {
+            index: r,
+            pattern: table.row_pattern(r),
+            true_props,
+            diff_props,
+            gaps_closed,
+            marginal_gaps_closed: marginal,
+            cumulative_gaps_closed: cum,
+            total_gaps,
+            nearest_witness_dist: nd,
+            nearest_witness_recipe: nr,
+            nearest_witness_flips: nf,
+        }
+    };
+
+    if cover {
+        let mut open_gap = vec![true; total_gaps];
+        let mut open_count = total_gaps;
+        let mut used = vec![false; row_to_gaps.len()];
+        let mut out = Vec::new();
+        let mut cum = 0usize;
+        while out.len() < top && open_count > 0 {
+            let mut best_pos: Option<usize> = None;
+            let mut best_gain = 0usize;
+            for (pos, &(r, ref hits)) in row_to_gaps.iter().enumerate() {
+                if used[pos] {
+                    continue;
+                }
+                let gain = hits.iter().filter(|&&gi| open_gap[gi]).count();
+                if gain == 0 {
+                    continue;
+                }
+                let better = match best_pos {
+                    None => true,
+                    Some(bp) => {
+                        let (br, ref bhits) = row_to_gaps[bp];
+                        (gain, hits.len(), std::cmp::Reverse(r))
+                            > (best_gain, bhits.len(), std::cmp::Reverse(br))
+                    }
+                };
+                if better {
+                    best_pos = Some(pos);
+                    best_gain = gain;
+                }
+            }
+            let Some(bp) = best_pos else { break };
+            used[bp] = true;
+            let (r, ref hits) = row_to_gaps[bp];
+            for &gi in hits {
+                if open_gap[gi] {
+                    open_gap[gi] = false;
+                    open_count -= 1;
+                }
+            }
+            cum += best_gain;
+            out.push(build_row(r, hits.len(), best_gain, cum));
+        }
+        return (out, eff_size, total_gaps);
+    }
+
+    row_to_gaps.sort_by(|(ra, ha), (rb, hb)| hb.len().cmp(&ha.len()).then_with(|| ra.cmp(rb)));
+    row_to_gaps.truncate(top);
+    let out = row_to_gaps
+        .into_iter()
+        .map(|(r, hits)| build_row(r, hits.len(), hits.len(), hits.len()))
+        .collect();
+    (out, eff_size, total_gaps)
+}
+
+/// Bitwise meet (`AND`) or join (`OR`) generator analysis over unresolved rows + existing witnesses.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct GeneratorRow {
+    pub index: usize,
+    pub pattern: String,
+    pub true_props: Vec<String>,
+    pub diff_props: Vec<(String, bool)>,
+    pub irreducible: bool,
+    /// Unresolved rows unlocked by `{r} ∪ {r op b : b in base_mask}` (including `r` itself).
+    pub direct_unlock: usize,
+    /// Marginal additional unresolved rows unlocked in greedy cover mode.
+    pub marginal_unlock: usize,
+    pub cumulative_unlock: usize,
+    pub cumulative_frac: f64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct GeneratorsReport {
+    pub op: String,
+    pub total_target: usize,
+    pub total_base: usize,
+    pub irreducible_count: usize,
+    pub rows: Vec<GeneratorRow>,
+}
+
+pub fn generators(
+    table: &StudyTable,
+    target_mask: &BitSet,
+    base_mask: &BitSet,
+    op: &str,
+    cover: bool,
+    top: usize,
+) -> Result<GeneratorsReport, String> {
+    let use_and = match op {
+        "and" | "meet" | "sum" | "product" => true,
+        "or" | "join" => false,
+        _ => {
+            return Err(format!(
+                "unknown generator op {op:?}; expected 'and' (meet/sum/product) or 'or' (join)"
+            ));
+        }
+    };
+    let w = table.words_per_row;
+    let row_vec = |r: usize| -> Vec<u64> { table.row_bits[r * w..(r + 1) * w].to_vec() };
+    let combine = |a: &[u64], b: &[u64]| -> Vec<u64> {
+        if use_and {
+            a.iter().zip(b.iter()).map(|(&x, &y)| x & y).collect()
+        } else {
+            a.iter().zip(b.iter()).map(|(&x, &y)| x | y).collect()
+        }
+    };
+    // `a` strictly above `b` in the meet semilattice (`a & b == b` and `a != b`), or below for join.
+    let strictly_above = |a: &[u64], b: &[u64]| -> bool {
+        if a == b {
+            return false;
+        }
+        if use_and {
+            a.iter().zip(b.iter()).all(|(&x, &y)| (x & y) == y)
+        } else {
+            a.iter().zip(b.iter()).all(|(&x, &y)| (x | y) == y)
+        }
+    };
+
+    let target_rows: Vec<usize> = target_mask.iter_ones().collect();
+    let base_rows: Vec<usize> = base_mask.iter_ones().collect();
+    let total_target = target_rows.len();
+    if total_target == 0 {
+        return Ok(GeneratorsReport {
+            op: if use_and { "and" } else { "or" }.into(),
+            total_target: 0,
+            total_base: base_rows.len(),
+            irreducible_count: 0,
+            rows: Vec::new(),
+        });
+    }
+
+    let mut target_bits_to_idx: HashMap<Vec<u64>, usize> = HashMap::with_capacity(total_target);
+    let mut target_vecs: Vec<Vec<u64>> = Vec::with_capacity(total_target);
+    for &r in &target_rows {
+        let v = row_vec(r);
+        target_bits_to_idx.insert(v.clone(), r);
+        target_vecs.push(v);
+    }
+    let base_vecs: Vec<Vec<u64>> = base_rows.iter().map(|&r| row_vec(r)).collect();
+
+    // Pool = base_mask ∪ target_mask for irreducibility check.
+    let mut pool_vecs: Vec<&Vec<u64>> = Vec::with_capacity(base_vecs.len() + target_vecs.len());
+    pool_vecs.extend(base_vecs.iter());
+    pool_vecs.extend(target_vecs.iter());
+
+    let mut irreducibles = vec![false; total_target];
+    let mut irred_count = 0usize;
+    for (ti, tv) in target_vecs.iter().enumerate() {
+        // Compute meet (or join) of all pool elements strictly above `tv`.
+        let mut acc: Option<Vec<u64>> = None;
+        for pv in &pool_vecs {
+            if strictly_above(pv, tv) {
+                acc = Some(match acc {
+                    None => (*pv).clone(),
+                    Some(prev) => combine(&prev, pv),
+                });
+            }
+        }
+        let is_irred = acc.as_ref() != Some(tv);
+        irreducibles[ti] = is_irred;
+        if is_irred {
+            irred_count += 1;
+        }
+    }
+
+    // For each target row `r`, compute the BitSet of target rows unlocked directly by `r` + `base_mask`.
+    let mut direct_masks: Vec<BitSet> = Vec::with_capacity(total_target);
+    for (ti, &r) in target_rows.iter().enumerate() {
+        let mut m = BitSet::empty(table.num_rows);
+        m.set(r);
+        let tv = &target_vecs[ti];
+        for bv in &base_vecs {
+            let comb = combine(tv, bv);
+            if let Some(&hit_r) = target_bits_to_idx.get(&comb) {
+                m.set(hit_r);
+            }
+        }
+        direct_masks.push(m);
+    }
+
+    let varying: Vec<usize> = (0..table.num_props())
+        .filter(|&i| {
+            let c = target_mask.and_count(&table.pos[i]);
+            c > 0 && c < total_target
+        })
+        .collect();
+
+    let build_row = |ti: usize, marginal: usize, cum: usize| -> GeneratorRow {
+        let r = target_rows[ti];
+        let true_props = (0..table.num_props())
+            .filter(|&p| table.row_prop(r, p))
+            .map(|p| table.properties[p].clone())
+            .collect();
+        let diff_props = varying
+            .iter()
+            .map(|&p| (table.properties[p].clone(), table.row_prop(r, p)))
+            .collect();
+        GeneratorRow {
+            index: r,
+            pattern: table.row_pattern(r),
+            true_props,
+            diff_props,
+            irreducible: irreducibles[ti],
+            direct_unlock: direct_masks[ti].count(),
+            marginal_unlock: marginal,
+            cumulative_unlock: cum,
+            cumulative_frac: cum as f64 / total_target as f64,
+        }
+    };
+
+    let rows_out = if cover {
+        // Greedy cover with full closure: each chosen seed joins `covered_vecs`, so subsequent
+        // seeds can also combine with previously unlocked rows!
+        let mut covered_target = BitSet::empty(table.num_rows);
+        let mut covered_vecs: Vec<Vec<u64>> = base_vecs.clone();
+        let mut out = Vec::new();
+        while out.len() < top && covered_target.count() < total_target {
+            let mut best_ti: Option<usize> = None;
+            let mut best_gain = 0usize;
+            let mut best_newly: Vec<usize> = Vec::new();
+            for (ti, &r) in target_rows.iter().enumerate() {
+                if covered_target.get(r) {
+                    continue;
+                }
+                let tv = &target_vecs[ti];
+                let mut newly: Vec<usize> = vec![r];
+                let mut seen: HashSet<usize> = HashSet::new();
+                seen.insert(r);
+                for cv in &covered_vecs {
+                    let comb = combine(tv, cv);
+                    if let Some(&hit_r) = target_bits_to_idx.get(&comb) {
+                        if !covered_target.get(hit_r) && seen.insert(hit_r) {
+                            newly.push(hit_r);
+                        }
+                    }
+                }
+                let gain = newly.len();
+                let better = match best_ti {
+                    None => true,
+                    Some(bti) => {
+                        (gain, irreducibles[ti], std::cmp::Reverse(r))
+                            > (best_gain, irreducibles[bti], std::cmp::Reverse(target_rows[bti]))
+                    }
+                };
+                if better {
+                    best_ti = Some(ti);
+                    best_gain = gain;
+                    best_newly = newly;
+                }
+            }
+            let Some(bti) = best_ti else { break };
+            for &nr in &best_newly {
+                covered_target.set(nr);
+                covered_vecs.push(row_vec(nr));
+            }
+            out.push(build_row(bti, best_gain, covered_target.count()));
+        }
+        out
+    } else {
+        let mut order: Vec<usize> = (0..total_target).collect();
+        order.sort_by(|&a, &b| {
+            irreducibles[b]
+                .cmp(&irreducibles[a])
+                .then_with(|| direct_masks[b].count().cmp(&direct_masks[a].count()))
+                .then_with(|| target_rows[a].cmp(&target_rows[b]))
+        });
+        order.truncate(top);
+        order
+            .into_iter()
+            .map(|ti| {
+                let d = direct_masks[ti].count();
+                build_row(ti, d, d)
+            })
+            .collect()
+    };
+
+    Ok(GeneratorsReport {
+        op: if use_and { "and" } else { "or" }.into(),
+        total_target,
+        total_base: base_rows.len(),
+        irreducible_count: irred_count,
+        rows: rows_out,
+    })
+}
+
+/// Evaluate a hypothetical forbidden combination / filter expression against a study.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CheckClauseReport {
+    pub study: String,
+    pub study_unresolved: usize,
+    pub counts: StatusCounts,
+    pub unresolved_frac: f64,
+    pub zfc_safe: bool,
+    pub all_witnesses_safe: bool,
+    pub zfc_counterexamples: Vec<RowDetail>,
+    pub cond_counterexamples: Vec<RowDetail>,
+}
+
+pub fn check_clause(
+    table: &StudyTable,
+    matched_mask: &BitSet,
+    witness_limit: usize,
+) -> CheckClauseReport {
+    let counts = StatusCounts::from_mask(table, matched_mask);
+    let study_unresolved = table.status_bits[RowStatus::Unresolved.as_index()].count();
+    let unresolved_frac = if study_unresolved > 0 {
+        counts.unresolved as f64 / study_unresolved as f64
+    } else {
+        0.0
+    };
+    let zfc_hit = matched_mask.and(&table.status_bits[RowStatus::ZfcWitness.as_index()]);
+    let mut cond_hit = table.status_bits[RowStatus::Independent.as_index()].clone();
+    cond_hit.or_assign(&table.status_bits[RowStatus::CondWitnessOnly.as_index()]);
+    cond_hit.and_assign(matched_mask);
+
+    CheckClauseReport {
+        study: table.id.clone(),
+        study_unresolved,
+        counts,
+        unresolved_frac,
+        zfc_safe: counts.zfc_witness == 0,
+        all_witnesses_safe: counts.zfc_witness == 0
+            && counts.independent == 0
+            && counts.cond_witness_only == 0,
+        zfc_counterexamples: list_rows(table, &zfc_hit, Some(witness_limit), 0, None),
+        cond_counterexamples: list_rows(table, &cond_hit, Some(witness_limit), 0, None),
+    }
 }
 
 #[cfg(test)]
@@ -970,7 +1836,8 @@ mod tests {
             ("111", RowStatus::CondWitnessOnly),
         ]);
         let u = t.status_preset("unresolved").unwrap();
-        let ps = pairs(&t, &u, None, None, "index", false, None).unwrap();
+        let (ps, total_pairs) = pairs(&t, &u, None, None, None, "index", false, None).unwrap();
+        assert_eq!(total_pairs, 3);
         assert_eq!(ps.len(), 3);
         // p0, p1 on unresolved rows: {001, 011, 110} -> TT=1(110), TF=0, FT=1(011), FF=1(001)
         assert_eq!((ps[0].tt, ps[0].tf, ps[0].ft, ps[0].ff), (1, 0, 1, 1));
@@ -981,10 +1848,16 @@ mod tests {
         assert_eq!(ps[1].ref_ft, 0);
         assert_eq!(ps[1].max_missing_witness_count, 2);
         assert_eq!(ps[1].max_missing_witness_cell, Some((false, true)));
+
+        // --with filter: only pairs involving p2 -> (p0, p2) and (p1, p2)
+        let (ps_w, total_w) = pairs(&t, &u, None, None, Some(&[2]), "index", false, None).unwrap();
+        assert_eq!(total_w, 2);
+        assert_eq!(ps_w.len(), 2);
+        assert!(ps_w.iter().all(|p| p.idx_a == 2 || p.idx_b == 2));
     }
 
     #[test]
-    fn test_minimal_gaps() {
+    fn test_minimal_gaps_dedup_cover_and_witness_targets() {
         let t = make_study(&[
             ("000", RowStatus::ZfcWitness),
             ("010", RowStatus::ZfcWitness),
@@ -994,13 +1867,51 @@ mod tests {
         ]);
         let u = t.status_preset("unresolved").unwrap();
         let w = t.status_preset("zfc_witness").unwrap();
-        let gaps = minimal_gaps(&t, &u, &w, 3, false, None);
-        // Singletons: p2=true never occurs in witnesses -> size-1 gap (p2=true) covering both unresolved rows!
-        // Size-2: (p0=true, p1=true) occurs in 111, never in witnesses, and both p0=true and p1=true are witnessed!
+        let (gaps, eff, total) = minimal_gaps(&t, &u, &w, 3, false, true, false, false, None);
+        assert_eq!(eff, 3);
+        assert_eq!(total, 2);
         assert_eq!(gaps.len(), 2);
         assert_eq!(gaps[0].literals, vec![("p2".into(), true)]);
         assert_eq!(gaps[0].target_count, 2);
         assert_eq!(gaps[1].literals, vec![("p0".into(), true), ("p1".into(), true)]);
         assert_eq!(gaps[1].target_count, 1);
+
+        // Cover mode: single gap (p2=true) covers BOTH unresolved rows!
+        let (cov, _, _) = minimal_gaps(&t, &u, &w, 3, true, true, true, false, None);
+        assert_eq!(cov.len(), 1);
+        assert_eq!(cov[0].marginal_count, 2);
+        assert_eq!(cov[0].cumulative_count, 2);
+
+        // Witness targets: 111 closes BOTH minimal gaps (p2=true AND p0=true,p1=true)!
+        let (wts, _, tg) = witness_targets(&t, &u, &w, 3, true, 10);
+        assert_eq!(tg, 2);
+        assert_eq!(wts.len(), 1);
+        assert_eq!(wts[0].pattern, "111");
+        assert_eq!(wts[0].gaps_closed, 2);
+    }
+
+    #[test]
+    fn test_neighbors_and_generators() {
+        // ZFC witnesses: 100, 010. Unresolved: 110 (meet-irreducible!), 000 (= 100 & 010? Wait: 100 & 010 = 000 -> reducible!).
+        // Better: ZFC witnesses 101, 011; unresolved 111 (irreducible) and 110 (irreducible) and 001 (= 101 & 011 -> reducible).
+        let t = make_study(&[
+            ("101", RowStatus::ZfcWitness),
+            ("011", RowStatus::ZfcWitness),
+            ("111", RowStatus::Unresolved),
+            ("001", RowStatus::Unresolved),
+        ]);
+        let u = t.status_preset("unresolved").unwrap();
+        let w = t.status_preset("zfc_witness").unwrap();
+
+        let nb = neighbors(&t, &u, &w, 1, 10, 2);
+        assert_eq!(nb.total_target, 2);
+        assert_eq!(nb.within_max_dist, 2);
+        assert_eq!(nb.distance_histogram, vec![(1, 2)]);
+
+        // Under AND: 001 = 101 & 011 is reducible (not irreducible); 111 is irreducible!
+        let gen = generators(&t, &u, &w, "and", false, 10).unwrap();
+        assert_eq!(gen.irreducible_count, 1);
+        assert_eq!(gen.rows[0].pattern, "111");
+        assert!(gen.rows[0].irreducible);
     }
 }

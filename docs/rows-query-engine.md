@@ -63,23 +63,43 @@ uv run python -m topology_by_example.rows summary --sparse-only --format md
 
 # 2. Per-property fraction of unresolved rows where each property holds
 uv run python -m topology_by_example.rows marginals polish-spaces --sort true_frac
-uv run python -m topology_by_example.rows marginals compact-hausdorff --status zfc_open
+uv run python -m topology_by_example.rows marginals compact-hausdorff --hide-forced --sort entropy
 
 # 3. Pairwise property-assignment breakdown (TT/TF/FT/FF counts, fractions, MI, theorem impact)
 uv run python -m topology_by_example.rows pairs polish-spaces --sort impact --top 25
+uv run python -m topology_by_example.rows pairs compact-hausdorff --with scattered --top 0
 uv run python -m topology_by_example.rows pairs polish-spaces --where "connected & ~compact" --only-missing-witness
 
-# 4. Slicing, grouping, and search guidance
+# 4. Slicing, grouping, deduplicated gaps, greedy theorem covers, and readable row inspection
 uv run python -m topology_by_example.rows group-by compact-hausdorff connected,separable
 uv run python -m topology_by_example.rows splits polish-spaces --k 2 --metric forced
-uv run python -m topology_by_example.rows gaps homeomorphism-groups --max-size 3
-uv run python -m topology_by_example.rows implications polish-spaces --max-premises 2
-uv run python -m topology_by_example.rows list compact-hausdorff --status independent --limit 20
+uv run python -m topology_by_example.rows gaps polish-spaces --max-size 3 --cover --auto
+uv run python -m topology_by_example.rows implications other-properties --cover --show-aliases
+uv run python -m topology_by_example.rows list homeomorphism-groups --diff --nearest --limit 20
 
-# 5. Ad-hoc property sets (Rust SAT projection or exact projected #SAT count)
+# 5. Gap-lowering search: what-if checks, axiom impact, Hamming-1 frontier, super-witnesses, generators
+uv run python -m topology_by_example.rows check compact-hausdorff "completely-normal & ~hereditarily-paracompact"
+uv run python -m topology_by_example.rows check --all "completely-normal & ~hereditarily-paracompact"
+uv run python -m topology_by_example.rows axioms compact-hausdorff
+uv run python -m topology_by_example.rows neighbors non-hausdorff-domain-theory --max-dist 1
+uv run python -m topology_by_example.rows witness-targets other-properties --diff --top 10
+uv run python -m topology_by_example.rows generators weak-separation --status cond_witness_only --diff
+
+# 6. Ad-hoc property sets (Rust SAT projection or exact projected #SAT count)
 uv run python -m topology_by_example.rows project --properties t0,t1,t2,regular,normal,compact,connected
 uv run python -m topology_by_example.rows project --properties t0,t1,t2,compact,connected,metrizable --count-only
 ```
+
+### Notable Ergonomic Flags
+- `marginals --hide-forced`: omit constant properties (forced constants are still summarized in the header line).
+- `pairs --with p1,p2`: keep every pair touching at least one listed property; `--top 0` disables truncation.
+- `gaps` / `implications`: deduplicate equivalent combinations hitting the exact same row set by default (`--no-dedup` for raw clauses, `--show-aliases` to print equivalent aliases); `--cover` orders by greedy set-cover with `marg` and `cum%`; `--auto` bumps size automatically when empty.
+- `list`: shows human-readable `true_props` by default; `--diff` shows only varying literals relative to forced constants; `--bits` adds the raw binary pattern; `--nearest [STATUS]` reports Hamming distance, flipped properties, and nearest witness recipe.
+- `check <study> <expr>` / `check --all <expr>`: what-if impact oracle reporting exact status counts, unresolved fraction, `zfc_safe`/`all_witnesses_safe`, and concrete ZFC/conditional counterexample recipes.
+- `axioms <study>`: exact per-axiom-context breakdown (`wit`, `wit_only`, `wit_ind`, `wit_excl`, `ref`, `ref_only`, `ref_ind`, `ref_excl`) with zero double-counting.
+- `neighbors <study>`: Hamming-distance histogram to witnesses plus aggregated single-property flips (`F->T` / `T->F`) with concrete witness recipes.
+- `witness-targets <study>`: ranks unresolved rows by how many minimal unwitnessed gaps a single space realizing that row closes (with greedy cover by default; `--no-cover` for raw ranking).
+- `generators <study>`: bitwise `AND` (product-like, default) or `OR` irreducibility and greedy unlock cover relative to a base witness pool (`--base-status zfc_witness`).
 
 ### Filter DSL (`--where` / `rowset.where(...)`)
 
@@ -124,11 +144,16 @@ print("Forced:", sub.forced_literals())
 for p in sub.pairs(sort="impact", top=15):
     print(p["prop_a"], p["prop_b"], p["tt"], p["tf"], p["ft"], p["ff"], p["max_missing_witness_count"])
 
-# 5. Partitioning, gaps, and ad-hoc projections
+# 5. Partitioning, deduplicated covers, what-if checks, and frontier analysis
 sub.best_splits(k=2, metric="forced")
-sub.minimal_gaps(max_size=3, witness_status="witnessed")
-sub.candidate_implications(max_premises=2)
+sub.minimal_gaps(max_size=3, witness_status="witnessed", dedup=True, cover=True, auto_size=True)
+sub.candidate_implications(max_premises=2, cover=True)
 sub.project_onto(["connected", "homogeneous", "rigid"])
+sub.neighbors(ref_status="zfc_witness", max_dist=1)
+sub.witness_targets(max_gap_size=3, cover=True)
+sub.generators(base_status="zfc_witness", op="and", cover=True)
+eng.study("compact-hausdorff").axioms()
+eng.check_all("completely-normal & ~hereditarily-paracompact")
 
 # 6. Ad-hoc property set via Rust SAT / #SAT
 custom = eng.project(["t0", "t1", "t2", "compact", "connected"], ambient=["t0"])

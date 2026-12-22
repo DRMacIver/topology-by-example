@@ -100,3 +100,37 @@ def test_warm_cache_and_query_speed(tmp_path, engine):
     assert len(ps) == 25
     assert t_query < 1.0, f"in-process marginals+pairs too slow: {t_query:.3f}s"
     assert fp
+
+
+def test_real_data_ergonomic_queries(engine):
+    """Spot-check new ergonomic queries on live studies."""
+    # 1. Compact Hausdorff axioms breakdown has diamond witnesses and MA/PFA refutations.
+    ch = engine.study("compact-hausdorff")
+    ax = {tuple(a["axioms"]): a for a in ch.axioms()}
+    assert ("diamond",) in ax and ax[("diamond",)]["witness_total"] >= 100
+    assert ("martins-axiom-aleph-one",) in ax and ax[("martins-axiom-aleph-one",)]["refute_total"] >= 100
+
+    # 2. Check across studies finds Compact Hausdorff with ZFC counterexamples and 100% unresolved hit.
+    chk = engine.check_all("completely-normal & ~hereditarily-paracompact")
+    by_study = {r["study"]: r for r in chk}
+    assert "compact-hausdorff" in by_study
+    assert by_study["compact-hausdorff"]["zfc_safe"] is False
+    assert by_study["compact-hausdorff"]["counts"]["unresolved"] == ch.counts()["unresolved"]
+
+    # 3. Other-properties deduplicates identical 76-row Ostaszewski gaps cleanly.
+    op_u = engine.study("other-properties").unresolved()
+    raw_gaps = op_u.minimal_gaps(max_size=3, dedup=False)
+    dedup_gaps = op_u.minimal_gaps(max_size=3, dedup=True)
+    assert len(dedup_gaps) < len(raw_gaps)
+    assert any(len(g["aliases"]) >= 4 for g in dedup_gaps)
+
+    # 4. Non-Hausdorff domain theory unresolved rows are all Hamming distance 1 from ZFC witnesses.
+    nh_nb = engine.study("non-hausdorff-domain-theory").unresolved().neighbors()
+    assert nh_nb["total_target"] > 0
+    assert nh_nb["within_max_dist"] == nh_nb["total_target"]
+
+    # 5. Weak separation conditional-only rows decompose into a tiny set of AND-irreducible seeds.
+    ws_gen = engine.study("weak-separation").rows("cond_witness_only").generators()
+    assert ws_gen["total_target"] > 0
+    assert ws_gen["irreducible_count"] <= ws_gen["total_target"]
+    assert ws_gen["rows"][-1]["cumulative_unlock"] == ws_gen["total_target"]
