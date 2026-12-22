@@ -395,6 +395,7 @@ def _parallel_site_checks(request, built, content) -> dict[str, str] | None:
             tasks.append((k, lambda ch=ch: _check_native_scan_chunk(ch)))
 
     markup_keys: list[str] = []
+    warm_tids: set[str] = set()
     if "test_cell_markup_matches_python_builders" in session_names:
         from topology_by_example.site import views
 
@@ -402,6 +403,7 @@ def _parallel_site_checks(request, built, content) -> dict[str, str] | None:
             from test_native_site import _build_cell_markup_tasks
 
             sp_ids, prop_ids, thm_ids = _cell_markup_inputs(built)
+            warm_tids.update(thm_ids)
             for idx, fn in enumerate(_build_cell_markup_tasks(built.site, sp_ids, prop_ids, thm_ids, n_chunks)):
                 k = f"__markup_{idx}"
                 markup_keys.append(k)
@@ -410,11 +412,21 @@ def _parallel_site_checks(request, built, content) -> dict[str, str] | None:
     pages_keys: list[str] = []
     if "test_native_pages_match_python" in session_names:
         pages_sample = _native_pages_sample(built)
+        for path, template, _ in pages_sample:
+            if template == "theorem.html" and path.startswith("theorems/") and path.endswith(".html"):
+                warm_tids.add(path[len("theorems/") : -len(".html")])
         for idx in range(n_chunks):
             ch = pages_sample[idx::n_chunks]
             k = f"__pages_{idx}"
             pages_keys.append(k)
             tasks.append((k, lambda ch=ch: _check_native_pages_chunk(built, ch)))
+
+    # Warm theorem subset indexes and Lean resolver tails ONCE in parent before fork so all 4
+    # workers share them via copy-on-write instead of rebuilding 3.7M-entry indexes per worker.
+    if warm_tids and hasattr(built.site, "_warm_theorem_subset"):
+        built.site._warm_theorem_subset(warm_tids)
+    if pages_keys:
+        built.site.lean_resolver("../")
 
     # Schedule remaining Rust disk scans after initial wave to avoid oversubscribing 4-vCPU CI.
     tasks.append(("references_sections", lambda: _check_references_sections(built, content)))

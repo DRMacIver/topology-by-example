@@ -81,8 +81,7 @@ def _documents(seed, count):
         yield "".join(rng.choice(_ALPHABET) for _ in range(rng.randint(1, 14)))
 
 
-def test_differential_fuzz():
-    """Random small documents (as text and as UTF-8 bytes) load alike, or fail alike."""
+def _run_differential_fuzz(*, max_workers: int = 4) -> None:
     docs = list(_documents(20261204, 1000))
 
     def _check_docs(chunk):
@@ -91,7 +90,17 @@ def test_differential_fuzz():
                 assert outcome(safe_load_yaml, form) == outcome(yaml.safe_load, form), form
         return len(chunk)
 
-    _fork_count(docs, _check_docs)
+    _fork_count(docs, _check_docs, max_workers=max_workers)
+
+
+def test_differential_fuzz(_bg_yaml_heavy):
+    """Random small documents (as text and as UTF-8 bytes) load alike, or fail alike."""
+    if _bg_yaml_heavy is not None and "diff" in _bg_yaml_heavy:
+        ok, err = _bg_yaml_heavy["diff"]
+        if not ok:
+            raise AssertionError(err)
+        return
+    _run_differential_fuzz()
 
 
 def test_stream_is_read_once():
@@ -371,6 +380,8 @@ def _bg_yaml_heavy(request, tmp_path_factory):
         ("subset", lambda: _run_native_subset_real_and_mutations(max_workers=1)),
         ("fuzz", lambda: _run_front_matter_tree_fuzz(fuzz_dir, max_workers=1)),
     ]
+    if "test_differential_fuzz" in names:
+        tasks.append(("diff", lambda: _run_differential_fuzz(max_workers=1)))
     children = []
     for key, fn in tasks:
         r_fd, w_fd = os.pipe()

@@ -607,6 +607,15 @@
   url: https://www1.essex.ac.uk/maths/people/fremlin/n90l18.pdf
   notes: Lemma 3A on p. 454 was checked directly. It states the Mazurkiewicz–Moore–Menger theorem for connected locally connected G-delta subsets of complete metric spaces.
 
+- id: fremlin-2008-measure-theory-5
+  kind: reference
+  authors: [David H. Fremlin]
+  title: 'Measure Theory, Vol. 5: Set-theoretic Measure Theory'
+  year: 2008
+  publisher: Torres Fremlin
+  url: https://www1.essex.ac.uk/maths/people/fremlin/chap52.pdf
+  notes: Chapter 52, §522S(b) checked directly for the characterization of the covering number of category by agreement of functions.
+
 - id: engelking-dimension-1978
   kind: reference
   authors: [Ryszard Engelking]

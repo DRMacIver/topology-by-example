@@ -22,85 +22,53 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 David R. MacIver.
 -/
 
-public noncomputable section
+noncomputable section
+
+open Set Cardinal
 
 namespace TopologyByExample.Forcing
 
-open CardinalCharacteristics Set
-open scoped Cardinal
+open CantorTree CardinalCharacteristics TransitiveModel
 
-namespace CantorCover
+local instance : PolishSpace C := {}
 
-private theorem cantor_uniformity : meagreUniformityNumberOf Cantor = meagreUniformityNumber := by
-  have : PolishSpace Cantor := {}
-  exact meagreUniformityNumberOf_eq_baire _ PolishSpaces.piNat_not_hasIsolatedPoint
+private theorem isMeagre_iff_trees {A : Set C} :
+    IsMeagre A ↔ ∃ F : Z, IsCountableIn univ F ∧ (∀ T ∈ F, IsNowhereDenseTree T) ∧
+      ∀ x ∈ A, ∃ T ∈ F, InTreeBody (cantor.enc x) T := by
+  simp_rw [isCountableIn_univ_iff]
+  rw [small_trees_iff le_rfl]
+  constructor
+  · exact fun h ↦ ⟨{A}, mk_le_aleph0, by simpa, by simp⟩
+  rintro ⟨G, hg, hm, hcov⟩
+  have hc := countable_coe_iff.mp (mk_le_aleph0_iff.mp hg)
+  rw [sUnion_eq_biUnion] at hcov
+  exact (isMeagre_biUnion hc hm).mono hcov
 
-private theorem code_bound {α : Type} (f : α → ZFSet.{0}) : (ZFSet.range f).card ≤ #α := by
-  simpa only [Cardinal.lift_id] using ZFSet.lift_card_range_le (f := f)
+private theorem escape_iff (A : Set C) :
+    (∀ F ∈ (univ : Set Z), IsCountableIn univ F → (∀ T ∈ F, IsNowhereDenseTree T) →
+      ∃ x ∈ cantor.subsetCode A, ∀ T ∈ F, ¬InTreeBody x T) ↔ ¬IsMeagre A := by
+  rw [isMeagre_iff_trees]
+  simp only [mem_univ, forall_const, cantor.ex_subset_iff]
+  push Not
+  rfl
 
-private theorem uniformity_of_internal (h : MeagreUniformityEqAleph1In U) :
-    meagreUniformityNumber = ℵ₁ := by
-  obtain ⟨X, _, hcard, hx, hescape⟩ := h
-  rw [hasInjectionIn_univ_iff, card_aleph1In_univ] at hcard
-  choose! decode hd using fun y (hy : y ∈ X) ↦
-    extend (fun _ h ↦ h) (mem_cantorRealsIn.mp (hx hy)).2
-  let A := decode '' (X : Set ZFSet.{0})
-  have hc : #A ≤ X.card := by
-    have he : #(X : Set ZFSet.{0}) = Cardinal.lift.{1} X.card := ZFSet.cardinalMk_coe_sort
-    have hl := Cardinal.mk_image_le_lift (f := decode) (s := (X : Set ZFSet.{0}))
-    rw [Cardinal.lift_id', he] at hl
-    exact Cardinal.lift_le.mp hl
-  have hn : ¬ IsMeagre A := by
-    intro hm
-    obtain ⟨F, hF, hcount, hcov⟩ := isMeagre_iff_countable_union_isNowhereDense.mp hm
-    let f (i : F) := tree i.val
-    have hcf : IsCountableIn U (ZFSet.range f) :=
-      isCountableIn_univ_iff.mpr ((code_bound f).trans
-        (Cardinal.le_aleph0_iff_set_countable.mpr hcount))
-    obtain ⟨y, hy, hmiss⟩ := hescape _ (mem_univ _) hcf (by
-      intro T hT
-      obtain ⟨i, rfl⟩ := ZFSet.mem_range.mp hT
-      exact tree_sparse (hF i.val i.property))
-    obtain ⟨B, hb, hyb⟩ := mem_sUnion.mp (hcov ⟨y, hy, rfl⟩)
-    refine hmiss (tree B) (ZFSet.mem_range.mpr ⟨⟨B, hb⟩, rfl⟩) (fun s hs hsy ↦ ?_)
-    exact ZFSet.mem_sep.mpr ⟨hs, decode y, hyb, fun _ h ↦ hd y hy (hsy h)⟩
-  have hle : meagreUniformityNumberOf Cantor ≤ #A := csInf_le' ⟨A, hn, rfl⟩
-  rw [cantor_uniformity] at hle
-  exact le_antisymm (hle.trans (hc.trans hcard)) aleph_one_le_meagreUniformityNumber
-
-private theorem uniformity_to_internal (h : meagreUniformityNumber = ℵ₁) :
-    MeagreUniformityEqAleph1In U := by
-  have : PolishSpace Cantor := {}
-  have hne : {κ | ∃ A : Set Cantor, ¬ IsMeagre A ∧ #A = κ}.Nonempty :=
-    ⟨_, univ, not_isMeagre_of_isGδ_of_dense isOpen_univ.isGδ dense_univ, rfl⟩
-  obtain ⟨A, hn, hc⟩ := csInf_mem hne
-  change #A = meagreUniformityNumberOf Cantor at hc
-  rw [cantor_uniformity, h] at hc
-  let f (x : A) := encode x.val
-  refine ⟨ZFSet.range f, mem_univ _, ?_, ?_, ?_⟩
-  · rw [hasInjectionIn_univ_iff, card_aleph1In_univ]
-    exact (code_bound f).trans_eq hc
-  · intro y hy
-    obtain ⟨x, rfl⟩ := ZFSet.mem_range.mp hy
-    exact encoded x.val
-  intro F _ hcount hF
-  have : Countable F := by
-    rw [← Cardinal.mk_le_aleph0_iff, ZFSet.cardinalMk_coe_sort]
-    simpa using (isCountableIn_univ_iff.mp hcount)
-  have hm : IsMeagre (⋃ i : F, body i.val) :=
-    isMeagre_iUnion (fun i ↦ (body_sparse (hF i.val i.property)).isMeagre)
-  obtain ⟨x, hx, hmiss⟩ := not_subset.mp (fun hsub ↦ hn (hm.mono hsub))
-  refine ⟨encode x, ZFSet.mem_range.mpr ⟨⟨x, hx⟩, rfl⟩, ?_⟩
-  exact fun T ht hbody ↦ hmiss (mem_iUnion.mpr ⟨⟨T, ht⟩, hbody⟩)
-
-end CantorCover
-
-/-- In the full universe, a family of at most ℵ₁ binary reals escaping every
-countable union of nowhere dense tree bodies expresses the usual equation
-for the uniformity number of the meagre ideal. -/
-theorem meagreUniformityEqAleph1In_univ_iff :
-    MeagreUniformityEqAleph1In (Set.univ : Set ZFSet.{0}) ↔
-      meagreUniformityNumber = Cardinal.aleph 1 :=
-  ⟨CantorCover.uniformity_of_internal, CantorCover.uniformity_to_internal⟩
+/-- The internal uniformity assertion has its usual meaning on Baire space. -/
+public theorem meagreUniformityEqAleph1In_univ_iff :
+    MeagreUniformityEqAleph1In (univ : Set ZFSet.{0}) ↔ meagreUniformityNumber = ℵ₁ := by
+  have e : meagreUniformityNumberOf C = meagreUniformityNumber :=
+    meagreUniformityNumberOf_eq_baire _ noIsolated
+  constructor
+  · rintro ⟨X, _, hx, hs, h⟩
+    obtain ⟨A, rfl⟩ := (cantor.pow.mem_iff _).mp (mem_powersetIn_univ.mpr hs)
+    refine le_antisymm ?_ aleph_one_le_meagreUniformityNumber
+    rw [← e]
+    have hle : meagreUniformityNumberOf C ≤ #A := csInf_le' ⟨A, (escape_iff A).mp h, rfl⟩
+    exact hle.trans (cantor.small_iff.mp hx)
+  intro he
+  have hne : {κ | ∃ A : Set C, ¬IsMeagre A ∧ #A = κ}.Nonempty :=
+    ⟨_, univ, not_isMeagre_of_isOpen isOpen_univ univ_nonempty, rfl⟩
+  obtain ⟨A, hn, ha⟩ := csInf_mem hne
+  exact ⟨_, mem_univ _, cantor.small_iff.mpr (ha.trans (e.trans he)).le,
+    mem_powersetIn_univ.mp (cantor.pow.mem A), (escape_iff A).mpr hn⟩
 
 end TopologyByExample.Forcing

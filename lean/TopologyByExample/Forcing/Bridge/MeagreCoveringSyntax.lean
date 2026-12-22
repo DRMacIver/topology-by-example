@@ -7,83 +7,141 @@ module
 
 public import TopologyByExample.Forcing.Examples.CichonInternal
 import all TopologyByExample.Forcing.Bridge.AgreementInSyntax
+import TopologyByExample.Forcing.Layer007
 
 /-!
-# A first-order sentence for the covering number of category
+# Sentences for category on Cantor space
 
-Bind the set of finite binary strings by its closure under extending a
-string by one bit. The test that a family of nowhere dense trees covers
-Cantor space then quantifies over the binary sequences in the model.
+Bind ω, its successor cardinal, the binary alphabet and the sets of finite and infinite
+binary sequences. Membership in a tree body and nowhere density are then bounded tests.
+For the Luzin sentence we also bind the intersection with each such body.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver.
+This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 noncomputable section
 
-universe u
+namespace TopologyByExample.Forcing.CichonSyntax
+
+open PureDelta0 SparseAgreementIn TransitiveModel
+
+private abbrev Z := ZFSet.{0}
+
+private abbrev Body := Set Z → Z → Z → Z → Z → Prop
+
+private def Expanded (E : Body) (M : Set Z) : Prop :=
+  ∃ w ∈ M, w = ZFSet.omega ∧ ∃ κ ∈ M, AlephAt M w κ ∧ ∃ b ∈ M, b = zfNat 2 ∧
+    ∃ C ∈ M, (∀ f ∈ M, f ∈ C ↔ ZFSet.IsFunc w b f) ∧
+    ∃ S ∈ M, (∀ s ∈ M, s ∈ S ↔ ∃ n ∈ w, ZFSet.IsFunc n b s) ∧ E M w κ C S
+
+private def Expressible (E : Body) : Prop :=
+  PureFormula fun M ρ ↦ E M (ρ 4) (ρ 3) (ρ 1) (ρ 0)
+
+private theorem expanded_def {E : Body} (hE : Expressible E) :
+    PureFormula (fun M _ ↦ Expanded E M) := by
+  have hS := (PureFormula.all ((mem 0 1).iff (bex 5 (isFunc 0 4 1))).toPureFormula).and
+    (show PureFormula _ from hE)
+  have hC := (PureFormula.all ((mem 0 1).iff (isFunc 4 2 0)).toPureFormula).and (PureFormula.ex hS)
+  have hb := (isNat 2 0).toPureFormula.and (PureFormula.ex hC)
+  exact PureFormula.ex ((isOmega 0).toPureFormula.and
+    (PureFormula.ex ((aleph_def 1 0).and (PureFormula.ex hb))))
+
+private theorem expanded_iff (E : Body) (M : Set Z) [TransitiveModel M] :
+    Expanded E M ↔ E M ZFSet.omega (aleph1In M) (cantorRealsIn M) rndBinSeqs := by
+  have hw : ZFSet.omega ∈ M := omega_mem
+  constructor
+  · rintro ⟨_, _, rfl, κ, _, ⟨ho, hn, hm⟩, _, _, rfl, C, hc, ec, S, hs, es, h⟩
+    have ek : κ = aleph1In M := eq_cardSuccIn_of_char hw ho hn hm
+    have eC : C = cantorRealsIn M := by
+      ext x
+      rw [mem_cantorRealsIn]
+      exact ⟨fun hx ↦ ⟨trans hc hx, (ec _ (trans hc hx)).mp hx⟩,
+        fun ⟨hx, hf⟩ ↦ (ec _ hx).mpr hf⟩
+    have eS : S = rndBinSeqs := by
+      ext x
+      exact ⟨fun hx ↦ mem_finSeqs.mpr ((es _ (trans hs hx)).mp hx),
+        fun hx ↦ (es _ (trans rndBinSeqs_mem hx)).mpr (mem_finSeqs.mp hx)⟩
+    rwa [ek, eC, eS] at h
+  · intro h
+    exact ⟨_, hw, rfl, _, aleph1In_mem, ⟨isOrdinal_cardSuccIn hw, not_hasInjectionIn_cardSuccIn hw,
+      fun _ hβ ↦ hasInjectionIn_of_mem_cardSuccIn hw hβ⟩,
+      _, trans hw (zfNat_mem_omega 2), rfl, _, cantorRealsIn_mem,
+      fun _ hx ↦ by rw [mem_cantorRealsIn, and_iff_right hx],
+      _, rndBinSeqs_mem, fun _ _ ↦ mem_finSeqs, h⟩
+
+private theorem closed {E : Body} (hE : Expressible E)
+    (P : ∀ M : Set Z, ∀ [TransitiveModel M], Prop)
+    (hp : ∀ (M : Set Z) [TransitiveModel M],
+      E M ZFSet.omega (aleph1In M) (cantorRealsIn M) rndBinSeqs ↔ P M) :
+    ∃ φ : ZFFormula, φ.IsSentence ∧
+      ∀ M : Set Z, ∀ [TransitiveModel M], (Satisfies M φ ↔ P M) := by
+  obtain ⟨φ, hφ⟩ := (expanded_def hE).exists_formula
+  refine ⟨_, isSentence_closeAll φ, fun M _ ↦ ?_⟩
+  exact (realize_closeAll (nonempty (M := M)) φ.freeBound φ (Expanded E M)
+    (hφ M trans) (fun _ ↦ ∅) (fun _ ↦ empty_mem M)).trans
+    ((expanded_iff E M).trans (hp M))
+
+private def Sparse (S T : Z) : Prop :=
+  T ⊆ S ∧ ∀ s ∈ S, ∃ t ∈ S, s ⊆ t ∧ t ∉ T
+
+private def Branch (S x T : Z) : Prop := ∀ s ∈ S, s ⊆ x → s ∈ T
+
+private theorem sparse_def (S T : ℕ) :
+    PureDelta0 (fun ρ : ℕ → Z ↦ Sparse (ρ S) (ρ T)) :=
+  (subset T S).and (ball S (bex (S + 1) ((subset 1 0).and (mem 0 (T + 2)).not)))
+
+private theorem branch_def (S x T : ℕ) :
+    PureDelta0 (fun ρ : ℕ → Z ↦ Branch (ρ S) (ρ x) (ρ T)) :=
+  ball S ((subset 0 (x + 1)).imp (mem 0 (T + 1)))
+
+private def Covering : Body := fun M _ κ C S ↦
+  ∃ F ∈ M, HasInjectionIn M F κ ∧ (∀ T ∈ F, Sparse S T) ∧ ∀ x ∈ C, ∃ T ∈ F, Branch S x T
+
+private theorem covering_def : Expressible Covering :=
+  PureFormula.ex ((hasInjection_def 0 4).and
+    ((ball 0 (sparse_def 2 0)).and (ball 2 (bex 1 (branch_def 3 1 0)))).toPureFormula)
+
+private def Luzin : Body := fun M w _ C S ↦
+  ∃ L ∈ M, ¬HasInjectionIn M L w ∧ L ⊆ C ∧
+    ∀ T ∈ M, Sparse S T →
+      ∃ A ∈ M, (A ⊆ L ∧ ∀ x ∈ L, x ∈ A ↔ Branch S x T) ∧ HasInjectionIn M A w
+
+private theorem luzin_def : Expressible Luzin :=
+  PureFormula.ex ((hasInjection_def 0 5).not.and ((subset 0 2).toPureFormula.and
+    (PureFormula.all ((sparse_def 2 0).toPureFormula.imp (PureFormula.ex
+      (((subset 0 2).and (ball 2 ((mem 0 1).iff (branch_def 4 0 2)))).toPureFormula.and
+        (hasInjection_def 0 7)))))))
+
+private theorem luzin_iff (M : Set Z) [TransitiveModel M] :
+    Luzin M ZFSet.omega (aleph1In M) (cantorRealsIn M) rndBinSeqs ↔ ExistsLuzinSetIn M := by
+  refine exists_congr fun L ↦ and_congr_right fun hL ↦ and_congr_right fun _ ↦
+    and_congr_right fun _ ↦ forall_congr' fun T ↦ imp_congr_right fun hT ↦
+      imp_congr_right fun _ ↦ ?_
+  constructor
+  · rintro ⟨A, _, ⟨has, ha⟩, h⟩
+    have he : ZFSet.sep (fun x ↦ InTreeBody x T) L = A := by
+      ext x
+      rw [ZFSet.mem_sep]
+      exact ⟨fun ⟨hx, hb⟩ ↦ (ha _ hx).mpr hb, fun hx ↦ ⟨has hx, (ha _ (has hx)).mp hx⟩⟩
+    rw [he]
+    exact h
+  exact fun h ↦ ⟨_, sep_inTreeBody_mem hL hT,
+    ⟨ZFSet.sep_subset, fun _ hx ↦ ZFSet.mem_sep.trans (and_iff_right hx)⟩, h⟩
+
+end TopologyByExample.Forcing.CichonSyntax
 
 namespace TopologyByExample.Forcing
 
-open TransitiveModel
+open CichonSyntax
 
-namespace MeagreCoveringSyntax
+/-- A closed sentence for a cover by at most ℵ₁ nowhere dense trees. -/
+public theorem exists_meagreCovering_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
+    ∀ M : Set ZFSet.{0}, ∀ [TransitiveModel M], (Satisfies M φ ↔ MeagreCoveringEqAleph1In M) :=
+  closed covering_def MeagreCoveringEqAleph1In (fun _ ↦ Iff.rfl)
 
-open PureDelta0
-open SparseAgreementIn (AlephAt aleph_def hasInjection_def)
-
-private def CoverAt (M : Set ZFSet.{u}) (w κ b B : ZFSet.{u}) : Prop :=
-  ∃ F ∈ M, HasInjectionIn M F κ ∧
-    (∀ T ∈ F, T ⊆ B ∧ ∀ s ∈ B, ∃ t ∈ B, s ⊆ t ∧ t ∉ T) ∧
-    ∀ x ∈ M, ZFSet.IsFunc w b x → ∃ T ∈ F, ∀ s ∈ B, s ⊆ x → s ∈ T
-
-private theorem cover_def (w κ b B : ℕ) :
-    PureFormula (fun M : Set ZFSet.{u} ↦ fun ρ ↦ CoverAt M (ρ w) (ρ κ) (ρ b) (ρ B)) := by
-  have trees := ball 0 ((subset.{u} 0 (B + 2)).and
-    (ball (B + 2) (bex (B + 3) ((subset 1 0).and (mem 0 2).not))))
-  have cover := PureFormula.all ((isFunc.{u} (w + 2) (b + 2) 0).imp
-    (bex 1 (ball (B + 3) ((subset 0 2).imp (mem 0 1))))).toPureFormula
-  exact PureFormula.ex ((hasInjection_def 0 (κ + 1)).and (trees.toPureFormula.and cover))
-
-private def Expanded (M : Set ZFSet.{u}) : Prop :=
-  ∃ w ∈ M, w = ZFSet.omega ∧ ∃ κ ∈ M, AlephAt M w κ ∧
-    ∃ b ∈ M, b = zfNat 2 ∧ ∃ B ∈ M, IsFinSeqs w b B ∧ CoverAt M w κ b B
-
-private theorem expanded_def : PureFormula (fun M : Set ZFSet.{u} ↦ fun _ ↦ Expanded M) :=
-  PureFormula.ex ((isOmega 0).toPureFormula.and
-    (PureFormula.ex ((aleph_def 1 0).and
-      (PureFormula.ex ((isNat 2 0).toPureFormula.and
-        (PureFormula.ex ((pureDelta0_isFinSeqs 3 1 0).toPureFormula.and (cover_def 3 2 1 0))))))))
-
-private theorem expanded_iff (M : Set ZFSet.{u}) [TransitiveModel M] :
-    Expanded M ↔ MeagreCoveringEqAleph1In M := by
-  have hw : ZFSet.omega.{u} ∈ M := omega_mem
-  have hb := trans hw (zfNat_mem_omega 2)
-  have h : Expanded M ↔ CoverAt M ZFSet.omega (aleph1In M) (zfNat 2) rndBinSeqs := by
-    constructor
-    · rintro ⟨_, _, rfl, κ, _, ⟨ho, hn, hm⟩, _, _, rfl, B, _, hs, hc⟩
-      have eκ : κ = aleph1In M := eq_cardSuccIn_of_char hw ho hn hm
-      have eB : B = rndBinSeqs := isFinSeqs_iff.mp hs
-      exact eκ ▸ eB ▸ hc
-    · exact fun hc ↦ ⟨_, hw, rfl, _, aleph1In_mem,
-        ⟨isOrdinal_cardSuccIn hw, not_hasInjectionIn_cardSuccIn hw,
-          fun _ hβ ↦ hasInjectionIn_of_mem_cardSuccIn hw hβ⟩,
-        _, hb, rfl, _, rndBinSeqs_mem, isFinSeqs_iff.mpr rfl, hc⟩
-  rw [h]
-  simp only [CoverAt, MeagreCoveringEqAleph1In, IsNowhereDenseTree, InTreeBody,
-    cantorRealsIn, mem_funsIn hw hb, and_imp]
-
-end MeagreCoveringSyntax
-
-open MeagreCoveringSyntax
-
-/-- A closed sentence expressing that the covering number of category is ℵ₁
-in each transitive model. -/
-public theorem exists_meagreCovering_sentence : ∃ σ : ZFFormula, σ.IsSentence ∧
-    ∀ M : Set ZFSet.{0}, ∀ [TransitiveModel M], (Satisfies M σ ↔ MeagreCoveringEqAleph1In M) := by
-  obtain ⟨φ, hφ⟩ := expanded_def.{0}.exists_formula
-  refine ⟨_, isSentence_closeAll φ, fun M _ ↦ ?_⟩
-  exact (realize_closeAll (nonempty (M := M)) φ.freeBound φ (Expanded M)
-    (hφ M trans) (fun _ ↦ ∅) (fun _ ↦ empty_mem M)).trans (expanded_iff M)
+/-- A closed sentence for the existence of a Luzin set. -/
+public theorem ExistsLuzinSetIn.exists_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
+    ∀ M : Set ZFSet.{0}, ∀ [TransitiveModel M], (Satisfies M φ ↔ ExistsLuzinSetIn M) :=
+  closed luzin_def ExistsLuzinSetIn luzin_iff
 
 end TopologyByExample.Forcing

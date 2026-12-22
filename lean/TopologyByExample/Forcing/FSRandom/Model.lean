@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FSRandom.Cichon
-public import TopologyByExample.Forcing.FSRandom.Bounding
+public import TopologyByExample.Forcing.FSRandom.Splitting
 public import TopologyByExample.Forcing.Constructible.Axioms
 import all TopologyByExample.Forcing.Examples.SigmaCentredPart2Base
 import all TopologyByExample.Forcing.FSRandom.TreeSpec
@@ -33,10 +33,11 @@ existence theorem (`exists_ctm_modelA_fsRandom`):
    * `¬ CH`, `𝔠 = 2^{ℵ₁} = ℵ₂`, `¬ (ℵ_ω ≤ 2^𝔠)`,
    * `¬ (cov(ℳ) = ℵ₁)`, `¬ (𝔡 = ℵ₁)`, `¬ ExistsSierpinskiSet`,
    * `¬ (non(ℳ) = ℵ₁)`, `¬ ExistsLuzinSet`,
-   * `𝔟 = ℵ₁`, `𝔱 = ℵ₁`,
+   * `𝔟 = 𝔰 = 𝔱 = ℵ₁`,
    * `ExistsBinarySouslinTree`.
 
 This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
+Codex (OpenAI's AI model) added the splitting number under the same direction.
 -/
 
 @[expose] public section
@@ -620,7 +621,7 @@ diagonal corner `(cov(ℳ) > ℵ₁, non(ℳ) > ℵ₁)` while preserving the fu
 * **Cardinal arithmetic**: `¬ CH`, `𝔠 = ℵ₂`, `2^{ℵ₁} = 𝔠`, `¬ (ℵ_ω ≤ 2^𝔠)`.
 * **High meagre / random invariants**: `¬ (cov(ℳ) = ℵ₁)`, `¬ (𝔡 = ℵ₁)`, `¬ ExistsSierpinskiSet`,
   `¬ (non(ℳ) = ℵ₁)`, `¬ ExistsLuzinSet`.
-* **Low bounding and tower invariants**: `𝔟 = ℵ₁`, `𝔱 = ℵ₁`.
+* **Low bounding, splitting and tower invariants**: `𝔟 = 𝔰 = 𝔱 = ℵ₁`.
 * **Souslin tree**: `ExistsBinarySouslinTree`. -/
 theorem exists_ctm_modelA_fsRandom :
     ∃ M : CTM.{u},
@@ -634,6 +635,7 @@ theorem exists_ctm_modelA_fsRandom :
       ¬ MeagreUniformityEqAleph1In M.carrier ∧
       ¬ ExistsLuzinSetIn M.carrier ∧
       BoundingNumberEqAleph1In M.carrier ∧
+      SplittingNumberEqAleph1In M.carrier ∧
       TowerNumberEqAleph1In M.carrier ∧
       ExistsBinarySouslinTreeIn M.carrier := by
   obtain ⟨M₀, _, hGCH, _, hDiam⟩ := exists_ctm_constructible.{u}
@@ -666,6 +668,7 @@ theorem exists_ctm_modelA_fsRandom :
     fsRandom_not_existsLuzinSetIn M₀ hBookM hBookFunc heBookFunc hAllStageWith hAllGood
       hBitM hBitFunc hBitSpec hG,
     fsRandom_boundingNumberEqAleph1In M₀ hCH hBookM hBookFunc heBookM hAllStageWith hG,
+    fsRandom_splittingNumberEqAleph1In M₀ hCH hBookM hBookFunc heBookM hAllStageWith hG,
     fsRandom_towerNumberEqAleph1In M₀ hCH hBookM hBookFunc heBookM hAllStageWith hG,
     ⟨T, hSubMG hTM,
       fsRandom_preserves_binarySouslinTree M₀ hBookM hBookFunc hAllStage hω2Ins hG hTM hST⟩⟩

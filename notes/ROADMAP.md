@@ -126,6 +126,9 @@ witnesses are computed and have no Lean certificates.
 
 ### Later plans
 
+- **Full cubes (paused 2026-12-22).** The largest set of properties on which every true/false assignment has
+  a ZFC example has size between 34 and 42. The [frontier note](full-cubes/frontier.md) says where the
+  search stopped and what is missing.
 - **_Group Theory by Example_ companion (owner, 2026-12-11; not started).** An example-driven,
   Lean-verified companion on finitely presented groups: properties (finite, abelian,
   torsion-free, residually finite, Hopfian, one-relator, hyperbolic, amenable, linear, …), example

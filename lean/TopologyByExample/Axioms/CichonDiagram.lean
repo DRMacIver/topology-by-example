@@ -1196,18 +1196,23 @@ theorem dominatingNumber_eq_aleph_one_implies_meagreCoveringNumber_eq_aleph_one
   le_antisymm (meagreCoveringNumber_le_dominatingNumber.trans_eq hD)
     aleph_one_le_meagreCoveringNumber
 
-/-- `MA(ℵ₁) → cov(ℳ) > ℵ₁` (via countable Cohen forcing `Add(ω, 1)`). -/
-theorem maAlephOne_implies_not_meagreCoveringNumber_eq_aleph_one
-    (hMA : SetTheory.MartinsAxiomKappa ℵ₁) : meagreCoveringNumber ≠ ℵ₁ := by
+/-- Meeting all families of at most κ dense open sets on countable posets forces the
+covering number of the meagre ideal to exceed κ. Only Cohen forcing is needed. -/
+theorem lt_meagreCoveringNumber_of_countable_forcing {κ : Cardinal.{0}}
+    (hMA : ∀ (P : Type) [Preorder P] [Nonempty P] [Countable P], ∀ D : Set (Set P),
+      (∀ d ∈ D, IsUpperSet d ∧ IsCofinal d) → #D ≤ κ →
+        ∃ G : Set P, SetTheory.IsGenericFilter D G) :
+    κ < meagreCoveringNumber := by
   classical
-  intro hCov
+  by_contra! hCov
+  have hk := (Cardinal.aleph0_le_aleph 1).trans (aleph_one_le_meagreCoveringNumber.trans hCov)
   have hne :
       {κ | ∃ ℱ : Set (Set (ℕ → ℕ)), (∀ M ∈ ℱ, IsMeagre M) ∧ ⋃₀ ℱ = univ ∧ #ℱ = κ}.Nonempty :=
     ⟨_, (fun f : ℕ → ℕ ↦ ({f} : Set (ℕ → ℕ))) '' univ,
       by rintro _ ⟨f, _, rfl⟩; exact (baire_singleton_isNowhereDense f).isMeagre,
       by ext f; simp, rfl⟩
   obtain ⟨ℱ, hℱm, hℱcov, hℱcard⟩ := csInf_mem hne
-  have hℱeq : #ℱ = ℵ₁ := hℱcard.trans hCov
+  have hℱle : #ℱ ≤ κ := hℱcard.trans_le hCov
   have hDecomp : ∀ M : ℱ, ∃ S : Set (Set (ℕ → ℕ)),
       (∀ F ∈ S, IsNowhereDense F) ∧ S.Countable ∧ M.val ⊆ ⋃₀ S := fun M ↦
     isMeagre_iff_countable_union_isNowhereDense.mp (hℱm M.val M.property)
@@ -1215,20 +1220,17 @@ theorem maAlephOne_implies_not_meagreCoveringNumber_eq_aleph_one
   let 𝒩 : Set (Set (ℕ → ℕ)) := ⋃ M : ℱ, S M
   have h𝒩nd : ∀ F ∈ 𝒩, IsNowhereDense F := by
     rintro F hF; obtain ⟨M, hFM⟩ := mem_iUnion.mp hF; exact hSnd M F hFM
-  have h𝒩card : #𝒩 ≤ ℵ₁ := by
+  have h𝒩card : #𝒩 ≤ κ := by
     calc #𝒩 ≤ Cardinal.sum (fun M : ℱ ↦ #(S M)) := Cardinal.mk_iUnion_le_sum_mk
       _ ≤ Cardinal.sum (fun _M : ℱ ↦ (ℵ₀ : Cardinal.{0})) :=
         Cardinal.sum_le_sum _ _ fun M ↦ Cardinal.mk_le_aleph0_iff.mpr (hScnt M)
       _ = #ℱ * ℵ₀ := by simp
-      _ = ℵ₁ * ℵ₀ := by rw [hℱeq]
-      _ = ℵ₁ := Cardinal.mul_eq_left (Cardinal.aleph0_le_aleph 1)
-          (Cardinal.aleph0_le_aleph 1) Cardinal.aleph0_ne_zero
-  have hCCC : SetTheory.CCC CohenOneCond := fun A _ ↦
-    Set.countable_iff_exists_injective.mpr
-      ⟨(Encodable.encode : List ℕ → ℕ) ∘ (fun a : A ↦ a.val.val),
-        Encodable.encode_injective.comp fun a b h ↦ by
-          rcases a with ⟨⟨av⟩, ha⟩; rcases b with ⟨⟨bv⟩, hb⟩
-          dsimp at h; subst h; rfl⟩
+      _ ≤ κ * ℵ₀ := by gcongr
+      _ = κ := Cardinal.mul_eq_left hk hk Cardinal.aleph0_ne_zero
+  have : Countable CohenOneCond :=
+    Function.Injective.countable (f := CohenOneCond.val) (by
+      rintro ⟨a⟩ ⟨b⟩ h
+      exact congrArg CohenOneCond.mk h)
   let D_avoid (F : Set (ℕ → ℕ)) : Set CohenOneCond :=
     {p | ∀ f : ℕ → ℕ, (∀ i : Fin p.val.length, f i.val = p.val[i.val]) → f ∉ closure F}
   let D_len (n : ℕ) : Set CohenOneCond := {p | n ≤ p.val.length}
@@ -1287,15 +1289,15 @@ theorem maAlephOne_implies_not_meagreCoveringNumber_eq_aleph_one
     rintro d (⟨F, hF, rfl⟩ | ⟨n, rfl⟩)
     · exact ⟨hD_avoid_upper F, hD_avoid_cofinal F hF⟩
     · exact ⟨hD_len_upper n, hD_len_cofinal n⟩
-  have h𝒟card : #𝒟 ≤ ℵ₁ := by
+  have h𝒟card : #𝒟 ≤ κ := by
     calc #𝒟 ≤ #(D_avoid '' 𝒩) + #(range D_len) := Cardinal.mk_union_le _ _
       _ ≤ #𝒩 + ℵ₀ := by
         gcongr
         · exact Cardinal.mk_image_le
         · exact Cardinal.mk_range_le.trans (by simp)
-      _ ≤ ℵ₁ + ℵ₀ := by gcongr
-      _ = ℵ₁ := Cardinal.add_eq_left (Cardinal.aleph0_le_aleph 1) (Cardinal.aleph0_le_aleph 1)
-  obtain ⟨G, hG⟩ := hMA CohenOneCond hCCC 𝒟 h𝒟spec h𝒟card
+      _ ≤ κ + ℵ₀ := by gcongr
+      _ = κ := Cardinal.add_eq_left hk hk
+  obtain ⟨G, hG⟩ := hMA CohenOneCond 𝒟 h𝒟spec h𝒟card
   have hexAt : ∀ n : ℕ, ∃ p ∈ G, n < p.val.length := fun n ↦ by
     obtain ⟨p, hpG, hplen⟩ := hG.2 (D_len (n + 1)) (Or.inr ⟨n + 1, rfl⟩)
     exact ⟨p, hpG, Nat.lt_of_succ_le hplen⟩
@@ -1316,6 +1318,12 @@ theorem maAlephOne_implies_not_meagreCoveringNumber_eq_aleph_one
   have hF𝒩 : F ∈ 𝒩 := mem_iUnion.mpr ⟨⟨M, hMℱ⟩, hFS⟩
   obtain ⟨p, hpG, hpAvoid⟩ := hG.2 (D_avoid F) (Or.inl ⟨F, hF𝒩, rfl⟩)
   exact hpAvoid f (hf_agree p hpG) (subset_closure hfF)
+
+/-- `MA(ℵ₁) → cov(ℳ) > ℵ₁` (via countable Cohen forcing `Add(ω, 1)`). -/
+theorem maAlephOne_implies_not_meagreCoveringNumber_eq_aleph_one
+    (hMA : SetTheory.MartinsAxiomKappa ℵ₁) : meagreCoveringNumber ≠ ℵ₁ :=
+  (lt_meagreCoveringNumber_of_countable_forcing (κ := ℵ₁)
+    (fun P _ _ _ ↦ hMA P (fun _ _ ↦ Set.to_countable _))).ne'
 
 /-- `CH → non(ℳ) = ℵ₁`. -/
 theorem ch_implies_meagreUniformityNumber_eq_aleph_one (hCH : Cardinal.continuum.{0} = ℵ₁) :
