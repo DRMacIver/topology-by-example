@@ -2547,11 +2547,9 @@ def compile_kb(
         for tr in RELATIONAL_TRANSFERS
         if tr["premise_prop"] in content.properties and tr["conclusion_prop"] in content.properties
     ]
-    if lean_dir is not None:
-        rel_transfers = _merge_discovered_relational_transfers(content, rel_transfers, decl_to_mods)
-        operator_relations = _discover_operator_relations(content, decl_to_mods)
-    else:
-        operator_relations = []
+    rel_transfers = _merge_discovered_relational_transfers(content, rel_transfers, decl_to_mods)
+
+    operator_relations = _discover_operator_relations(content, decl_to_mods)
     universal_relations = _universal_relations(content)
 
     construction_cardinal_laws = []
