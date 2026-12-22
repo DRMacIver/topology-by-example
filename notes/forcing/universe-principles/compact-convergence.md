@@ -1,10 +1,25 @@
 # Parcel compact-convergence: T, A, B, J, V, I
 
-Labels: PROVED HERE, PUBLISHED (read / not read), LEAN, GUESS, OPEN. "OPEN" means that I did not settle it;
-the searches made are listed at the end. MHD = Moore, Hrusak, Dzamonja, *Parametrized diamond principles*,
-arXiv math/0608641 (read: 4.2-5.2, 6.1-6.17).
+* T: every compact Hausdorff space of size at most c is sequentially compact (negation of TBE-OP-4944).
+* A: every countably tight compact Hausdorff space is sequential (Moore-Mrowka; negation of 1340).
+* B: every completely normal compact Hausdorff space is sequentially compact (negation of 1343).
+* J: every separable completely normal compact Hausdorff space is countably tight.
+* V: every separable sequentially compact compact Hausdorff space has size at most c (negation of 4999).
+* I: every infinite compact Hausdorff space contains beta N, a point of countable pi-character or a nontrivial convergent sequence (0562).
 
-## 1. Table
+Labels. PROVED HERE: full informal proof below (not a Lean proof). PUBLISHED (read): I read the statement, and the proof where I say so.
+PUBLISHED (not read): known from memory, an abstract or a citation in another paper. LEAN: the named declaration states this. GUESS: no
+proof. HEURISTIC: a reason for doubt or expectation; no value or rule depends on it.
+
+**Realised and LEAD.** A row or a model value counts as *realised* only by a model constructed in the library (large cardinals allowed when the
+library derives the model from them, as model 12 from a supercompact). A value given by a published model that the library does not construct is a
+**LEAD**; for each lead I say what would have to be formalised.
+
+Abbreviations. MHD = Moore, Hrusak, Dzamonja, *Parametrized diamond principles*, arXiv math/0608641 (read: Definitions 4.2-4.4,
+Proposition 5.1, Theorem 5.2 with proof, Theorems 6.1 and 6.6 with proofs, 6.15-6.16 statements). h is the distributivity number of
+P(omega)/fin; n = n(omega*) is the least number of nowhere dense sets covering omega* = beta omega \ omega. All spaces are Hausdorff.
+
+## 1. Table (library models)
 
 `+` holds, `-` fails, `?` not settled.
 
@@ -19,7 +34,7 @@ arXiv math/0608641 (read: 4.2-5.2, 6.1-6.17).
 | 6 | + | ? | ? | - | - | ? |
 | 6b | + | ? | ? | - | - | ? |
 | 7a | + | ? | ? | ? | - | ? |
-| 7b | + | ? | ? | + | - | ? |
+| 7b | + | - | ? | + | - | ? |
 | 8 | + | ? | ? | + | - | ? |
 | 9, 9b, 9d | - | - | ? | + | ? | - |
 | 9a, 9c, 9e | + | - | ? | + | - | - |
@@ -35,233 +50,331 @@ arXiv math/0608641 (read: 4.2-5.2, 6.1-6.17).
 | B1 | + | - | ? | + | - | - |
 
 Reasons.
-* **T**: `+` from 2^aleph1 > c or t = c; `-` from s = aleph1 and 2^aleph1 = c (LEAN: `TopologicalAlternatives.lean`,
-  `continuumSizeSequences_of_lt_two_pow_towerNumber`, `ContinuumSizeSequences.lt_two_pow_splittingNumber`).
-  Model 10: section 2.4. The table's asterisks at 11 and 13 rest on s = aleph1 there.
-* **A**: `-` from diamond (LEAN, 1340) in 1, 5a; elsewhere from diamond(s^omega), section 4. `+` in 12 (LEAN, 1340).
-* **B**: `-` from diamond (LEAN, 1343), `+` in 12 (LEAN).
-* **J**: `+` in all the plain models from E (section 5), using the values of E already in the table; from
-  2^aleph1 > c (LEAN) in the power models; from OCA(aleph1) in 8. `-` in 6 and 6b from the NSV towers (LEAN).
-* **V**: `-` wherever 2^t > c (section 3); `+` in 2 (LEAN, or 3.3), 3 (3.3), 13 and B (3.4).
-* **I**: `+` under CH, `-` when s = aleph1 and CH fails (LEAN, `MultiCatLayer045.lean`).
+* **T.** `+` from 2^aleph1 > c or t = c; `-` from s = aleph1 and 2^aleph1 = c. LEAN, `Theorems/TopologicalAlternatives.lean`:
+  `continuumSizeSequences_of_lt_two_pow_towerNumber`, `ContinuumSizeSequences.lt_two_pow_splittingNumber`. Model 10: section 2.4.
+* **A.** `-` in 1, 5a from diamond (LEAN, award file of 1340, `op1340_of_diamond`); elsewhere from diamond(s^omega) (4.1) or, in 7b,
+  from the Ostaszewski space of 11.2. `+` in 12 (LEAN, `not_op1340_of_pfa_tower`; PFA from a supercompact).
+* **B.** `-` from diamond (LEAN, 1343, `fedorchuk-compactum`); `+` in 12 (LEAN, `CompactOpposingModels.not_op1343`).
+* **J.** `+` in the plain models from E (5.2), using the values of E in the table of `universe-properties.md`; from 2^aleph1 > c in the power models
+  (LEAN, `compact_t2_separable_completelyNormal_countablyTight_of_not_two_pow_aleph_one_eq_continuum`); from OCA(aleph1) in 8 (5.3).
+  `-` in 6 and 6b from the NSV towers (LEAN: `NsvGammaNCompact.Space`, `NsvGammaNCompactSigmaCentred.Space`).
+* **V.** `-` wherever 2^t > c (3.1); `+` in 2, 3 (3.3) and 13, B (3.4). Model 2 also by LEAN (`FrontierConsequences.not_op4999`).
+* **I.** `+` under CH; `-` when s = aleph1 and CH fails (LEAN, `OpenProblems/Resolved/MultiCatLayer045.lean`, TBE-OP-0562).
 
-## 2. T and the distributivity number h
+Models 9b and 9d are the plain random extensions of `exists_ctm_random_over_cohen` and `exists_ctm_random_over_large_bounding`.
 
-h is the least number of maximal almost disjoint (MAD) families in [omega]^omega such that every infinite set
-has infinite intersection with two members of one of them (a shattering family). t <= h <= s and h <= b (standard,
-Balcar-Pelant-Simon 1980, PUBLISHED, not read).
+## 2. T and the distributivity number
+
+h is the least height of a shattering matrix of MAD families. t <= h <= s and h <= b (Balcar, Pelant, Simon 1980; PUBLISHED, not read; only these standard facts are used).
 
 ### 2.1 Theorem (PROVED HERE). T implies c < 2^h.
-Fewer than h MAD families have a common MAD refinement. So there are MAD families M_a (a < h), each refining
-all earlier ones, which shatter. Let T = union of the M_a and let B be the subalgebra of P(omega) generated by T and
-the finite sets. X = Stone space of B is compact Hausdorff.
-*Size.* Let u be a nonprincipal ultrafilter of B. At most one member of each M_a is in u. If a member of M_a
-is in u, then so is the member of each earlier family which almost contains it. So u is determined by a chain of length at
-most h with at most c choices at each step. Hence |X| <= c^h = 2^h (and X contains only omega more points).
-*Not sequentially compact.* An infinite C in omega meets two members of some M_a in infinite sets. One of these is a clopen
-set that splits the sequence C, so C does not converge. No subsequence of 0,1,2,... converges.
-If 2^h = c this refutes T. QED
-
-This is stronger than the library bound c < 2^s. The library's sufficient condition is c < 2^t.
+There are MAD families M_a (a < h), each refining all earlier ones, that together shatter: every infinite C meets two members of some M_a in
+infinite sets (fewer than h MAD families have a common refinement, and one can refine a shattering family at the same steps).
+Let B be the subalgebra of P(omega) generated by the union of the M_a and the finite sets, and X its Stone space.
+*Size.* A nonprincipal ultrafilter u on B contains at most one member of each M_a, and if it contains a member of M_a it contains the member of each
+earlier family that almost contains it. So the levels met by u form an initial segment b of h, and u is determined by a chain through them. There are at
+most the sum over b <= h of c^|b|, that is 2^h, such ultrafilters, and countably many principal ones.
+*Not sequentially compact.* For infinite C some member of some M_a splits C, so (n)_{n in C} does not converge in X.
+If 2^h = c, X refutes T. QED
 
 ### 2.2 Corollaries (PROVED HERE)
-* If b = aleph1 (more generally h = aleph1), T <=> 2^aleph1 > c.
-* Let n be the least number of nowhere dense sets covering omega* = beta omega \ omega. **c < n implies T**: if (x_k) has no convergent subsequence
-  in X, then for x in X the set N_x = {p : p-lim x_k = x} is closed nowhere dense, and these |X| sets cover omega*.
-  (Dow remarks the bound |X| >= n in *Compact C-closed spaces need not be sequential*, section 2. PUBLISHED, read.)
-* **If c <= aleph2: T <=> 2^aleph1 > c or n > c.** Only c = aleph2 = 2^aleph1 with n <= c needs an argument. If h = aleph1 use 2.1.
-  Otherwise h = c. Let N_a (a < c) be nowhere dense sets covering omega*, and choose the matrix of 2.1 so that also
-  no member A of M_{a+1} has A* meeting N_a. A chain through all levels would extend to an ultrafilter outside every N_a.
-  So every chain has length < c, and |X| <= 2^{<c} = c. So T fails.
-* Equivalently for h = c = 2^{<c}: T holds iff every refining shattering matrix of height c has a branch through all levels.
-  (Compare Nyikos, *Sequential extensions of countably compact spaces*, Theorem D, quoted there from [Ny2]: if every splitting tree
-  has a chain of length h, compact spaces of size at most h are sequentially compact. PUBLISHED, read the statement.)
+* If h = aleph1 (in particular if b = aleph1), then T <=> 2^aleph1 > c.
+* **c < n implies T.** If (x_k) has no convergent subsequence in X, then for each x the set N_x of p in omega* with p-lim x_k = x is closed nowhere
+  dense, and these |X| sets cover omega*; so |X| >= n. (Dow remarks the bound after Proposition 2.1 of *Compact C-closed spaces need not be sequential*; PUBLISHED, read.)
+* **If c <= aleph2, then T <=> (2^aleph1 > c or n > c).** Only the case c = aleph2 = 2^aleph1, n <= c, needs proof. If h = aleph1 use the first point. Otherwise
+  h = c = aleph2. Let N_a (a < c) be nowhere dense sets covering omega*. Build the matrix of 2.1 so that also no member A of M_{a+1} has A* meeting N_a (possible
+  as N_a is nowhere dense). A chain through all levels would give an ultrafilter outside every N_a. So every chain has length < c, there are at most
+  c^aleph1 = 2^aleph1 = c of them, |X| <= c and T fails.
+* If h = c = 2^{<c}: T holds iff every shattering refining matrix of height c has a branch through all levels (same proof).
+  Compare Nyikos, *Sequential extensions of countably compact spaces*, Theorem D (PUBLISHED, read the statement in the author's version).
 
-### 2.3 T with t = aleph1 and 2^aleph1 = c
-**T holds after forcing with a Souslin tree S over a model of t = c = 2^aleph1 = aleph2 (model 7a, or the coherent
-tree model).** PROVED HERE. So cell 1 plain T and plain S (as constructed in `universe-combinations.md`) satisfy T, although
-2^t = c there. Proof. Let x_a (a < c) list a compact X of size at most c in V[S], and let (z_k) have no convergent subsequence.
-D_a = {A : x_a is not a cluster point of (z_k)_{k in A}} is open dense. Let D'_a in V be the set of A forced by all
-of S into D_a. It is dense in V: go through the aleph1 nodes s of S, at each step shrinking A (possible at limits since t > aleph1)
-and choosing t >= s that forces the current A into D_a; a pseudointersection of all the steps lies in D'_a. As t = c in V, recursion gives a
-decreasing sequence A_a (a < c) with A_a in D'_a. The cluster sets of the A_a are nonempty, closed and decreasing, and
-their intersection contains no x_a. Contradiction. (S is ccc, adds no reals and keeps c, 2^aleph1.) QED
+### 2.3 T after forcing with a Souslin tree (PROVED HERE)
+**Let V satisfy t = c = 2^aleph1 = aleph2 and let S be a Souslin tree. Then T holds in V[S].** Work below a node forcing the assumptions. List a compact X of
+size at most c in V[S] as x_a (a < c) and let (z_k) have no convergent subsequence. D_a = {A : x_a is not a cluster point of (z_k)_{k in A}} is open dense under
+almost inclusion. Let D'_a be the set of A in V forced into D_a by every node. It is dense: given A, go through the aleph1 nodes s of S, at each step shrinking A (at limits
+using t > aleph1) and choosing t >= s which forces the current A into D_a; a pseudointersection of all the steps is forced into D_a by a dense set of nodes, so by all of S.
+As t = c, recursion gives a decreasing sequence A_a (a < c) with A_a in D'_a. The cluster sets of (z_k)_{k in A_a} are nonempty, closed and decreasing, and their
+intersection contains no x_a. Contradiction. (S is ccc, adds no reals and keeps c and 2^aleph1.) QED
+This applies to model 7a (`exists_ctm_model7a_st_ma_sigma_centred`: t = c = aleph2 = 2^aleph1) and to the coherent tree model, which realise cell 1 plain T and plain S.
 
-### 2.4 Model 10
-c = aleph_{omega+1}, 2^aleph2 = c (GCH in L and a ccc poset of size aleph_{omega+1}). non(M) <= aleph2: the iteration adds aleph2
-Cohen reals by a stage below its length, forming a set each meagre subset of which has size < aleph2. This is preserved
-by a poset Q of size aleph1 (a name for a meagre set M gives, for each q in Q, the meagre set of x that q forces into M)
-and by finite-support limits. MA(aleph1) gives t >= aleph2. So t = h = s = aleph2, 2^s = c and T fails. PROVED HERE.
+### 2.4 Model 10 (PROVED HERE)
+Model 10 is a finite-support ccc iteration of length aleph_{omega+1} over L (`LargeMAModel.lean`), so c = aleph_{omega+1} = 2^aleph2. It adds aleph2 Cohen reals by an early stage.
+For q in a poset of size aleph1 and a name for a closed nowhere dense K, the set of ground reals forced by q into K is closed nowhere dense; at limits of cofinality omega use for each
+earlier stage the set of reals which that stage forces into K. So every meagre set contains at most aleph1 of those Cohen reals and non(M) <= aleph2. MA(aleph1) gives t >= aleph2.
+So t = h = s = aleph2, 2^s = c, and T fails.
 
 ### 2.5 Rows
-Power rows: T. Cells 5-12P, plain and Q: not T (s = aleph1). Cells 3 and 4, plain and Q: **not T** (b = aleph1, so h = aleph1; new).
-CH: T. t > aleph1 (all three columns): T if c = aleph2; for MA(aleph1) both values occur (8 and 10).
-Cells 1, 2, 2B plain and Q: not decided by the cell data as far as I can prove. T holds in cell 1 plain by 2.3.
-With c = aleph2 it is equivalent to n > c.
+T holds in the power rows and under CH, and fails in cells 3 to 12P, plain and Q (cells 5-12P: s = aleph1; cells 3, 4: b = aleph1, so h = aleph1).
+With t > aleph1 and c = aleph2 it holds. See section 12 for the rest.
 
 ## 3. V
 
-### 3.1 Theorem (PROVED HERE, ZFC). There is a separable, sequentially compact, compact Hausdorff space with at least 2^t points.
-So **V implies 2^t = c**. In particular each of CH, t = c, MA(sigma-centred), p = c and 2^aleph1 > c refutes V.
-For s in 2^{<t} choose infinite A_s in omega: A_s is the disjoint union of A_{s0} and A_{s1}, and at limits A_s is a
-pseudointersection of the A_{s|a}. For s extending r, A_s is almost contained in A_r; for incomparable s, r the sets are almost
-disjoint. Let X be the Stone space of the algebra generated by the A_s and the finite sets. omega is dense. Each f in 2^t gives a
-nonprincipal ultrafilter containing all A_{f|a}, and different f give different ones. So |X| >= 2^t.
-*Sequential compactness.* Let (x_n) be distinct points and E_s = {n : x_n in [A_s]}. Again E_s is almost contained in E_r for s extending r, and
-E_s, E_r are almost disjoint for s, r incomparable. We need an infinite C with C almost contained in or almost disjoint from each E_s, for then (x_n)_{n in C}
-converges. Suppose there is none. Put C_0 = omega. Given C_n take s_n such that C_n meets E_{s_n} and its complement in infinite sets, and
-C_{n+1} = C_n cap E_{s_n}. Then s_{n+1} is comparable with s_n (it has infinite intersection with C_{n+1}, inside E_{s_n}) and not an initial segment
-of it, so it properly extends s_n. Let s be the union of the s_n, **the only node directly above all of them**. Pick distinct
-c_n in C_n \ (E_{s_n} u E_s). This is possible since C_n \ E_{s_n} is infinite and E_s \ E_{s_n} finite. C = {c_n} is almost contained in each E_{s_n}
-and disjoint from E_s. A node r is an initial segment of some s_n, or incomparable with some s_n, or extends s, so C is not split by any
-E_r. Contradiction. QED
+### 3.1 Theorem (PROVED HERE, ZFC). There is a separable, sequentially compact compact Hausdorff space with at least 2^t points.
+So **V implies 2^t = c**; each of CH, t = c, MA(sigma-centred), p = c and 2^aleph1 > c refutes V.
+For s in 2^{<t} choose infinite A_s: A_s is the disjoint union of A_{s0} and A_{s1}, and for s of limit length A_s is a pseudointersection of the A_{s|a} (the length of s is
+below t, which is regular, so it exists). For s extending r, A_s is almost contained in A_r; for incomparable s, r they are almost disjoint. Let X be the Stone space of the
+algebra generated by the A_s and the finite sets. omega is dense. Each f in 2^t gives a nonprincipal ultrafilter containing all A_{f|a}; different f give different ones.
+*Sequential compactness.* Let (x_n) be distinct points and E_s = {n : x_n in [A_s]}. For s extending r, E_s is almost contained in E_r; for incomparable s, r they are almost disjoint
+(a finite set of naturals is the point set of finitely many x_n). It suffices to find an infinite C almost contained in or almost disjoint from each E_s. Suppose none exists. Put
+C_0 = omega. Given C_n take s_n with C_n meeting E_{s_n} and its complement in infinite sets, and let C_{n+1} = C_n cap E_{s_n}. Then s_{n+1} properly extends s_n. Let s be the union
+of the s_n, the only node directly above all of them. Pick distinct c_n in C_n \ (E_{s_n} u E_s) (C_n \ E_{s_n} is infinite and E_s \ E_{s_n} finite). C = {c_n} is almost contained in each
+E_{s_n} and disjoint from E_s. Every node r is an initial segment of some s_n, incomparable with some s_n, or extends s, so no E_r splits C. Contradiction. QED
 
-### 3.2 Second necessary condition (PROVED HERE). V implies 2^k = c for every infinite k < s.
-2^k is compact, separable as k <= c, and sequentially compact as k < s.
+### 3.2 (PROVED HERE). V implies 2^k = c for every infinite k < s.
+2^k is compact, separable for k <= c, and sequentially compact for k < s (LEAN, `seqCompactSpace_of_basis_lt_splittingNumber`).
 
-### 3.3 V in Cohen models, any number of reals (PROVED HERE)
-**If CH holds in the ground, at least aleph2 Cohen reals are added and 2^{<c} = c afterwards with c regular, then V holds.** Covers models 2 and 3
-(in 3, c = aleph_{omega+1} and 2^{aleph_omega} = c). The library's two-column principle is certified in model 2 only.
-Let X be compact Hausdorff with countable dense D = omega and |X| > c. For x in X let L(x) be the filter of sets U cap D, U a neighbourhood, and supersets.
-Let C_i be the first i reals. Some x has, for each i < c, a y_i != x with L(x), L(y_i) agreeing on C_i; otherwise
-x -> (i, L(x) cap C_i) is an injection of X into a set of size c. Take A_i in L(x), B_i in L(y_i) with disjoint closures. Their names have
-countable supports. Choose i_v (v < omega2) increasing so that i_v is above the indices of all reals of the model given by the earlier supports.
-By CH pass to a Delta-system with root R of isomorphic names, over W = V[G_R]. For p in the (countable) Cohen poset let
-A*_p = {n : some p' <= p forces n in A}, and similarly B*_p. For some v the copy of p is in G. Then A_{i_v} is a subset of A*_p, so
-A*_p is in L(x), and B*_p is in L(y_{i_v}) cap C_{i_v}, so in L(x). So these countably many sets have the finite intersection property with infinite
-intersections (a finite set in L(x) would make x isolated and equal to a y_i). Let M0 in W be an infinite pseudointersection.
-Let M be an infinite subset of M0. Take v with the support of A_{i_v}, B_{i_v} off R disjoint from that of M. By genericity over W[M]
-both A_{i_v} and B_{i_v} meet M in infinite sets. So M does not converge in X. Hence M0 has no convergent subsequence. QED
+### 3.3 V in Cohen models (PROVED HERE)
+**Suppose V satisfies CH, at least aleph2 Cohen reals are added by the product, and in the extension c is regular and 2^{<c} = c. Then V holds.**
+This covers models 2 and 3 (in 3, c = aleph_{omega+1} = 2^{aleph_omega}). Fix an enumeration of the reals of length c and let C_i be its first i members.
+Let X be compact Hausdorff with dense set D = omega and |X| > c. For x in X let L(x) be the filter generated by the sets U cap D, U a neighbourhood of x.
+*Choice of x.* There are x not in D and, for each i < c, y_i != x with L(x) and L(y_i) agreeing on C_i: otherwise x -> (i, L(x) cap C_i) is injective on X \ D into a set of size
+c (by 2^{<c} = c). As x is not in D and D is dense, L(x) is free (contains no finite set). Take A_i in L(x), B_i in L(y_i) with disjoint closures.
+*Names.* Choose in V, by recursion on v < omega2, names i_v, A_v, B_v (for i_v, A_{i_v}, B_{i_v}) and countable sets S_v of coordinates containing the supports of A_v and B_v, such that
+i_v is forced to exceed the indices of all reals of V[G restricted to the union of the S_w, w < v] (at most aleph1 reals, by CH in V; c is regular above aleph1). By CH pass to a set of
+aleph2 indices v for which the S_v form a Delta-system with root R, the names are isomorphic over R, and R lies in the union of the S_w for w below the least v used. Let W = V[G restricted to R].
+*Pseudointersection.* For p in the countable Cohen poset on R let A*_p be the set of n for which some extension of the copy of p forces n in A (for the common pattern), and B*_p likewise. For each
+p there are unboundedly many v with the copy of p in G. For such v, A_v is a subset of A*_p, so A*_p is in L(x); B_v is a subset of B*_p, so B*_p is in L(y_{i_v}), and as B*_p is in W, hence in
+C_{i_v}, it is in L(x). So these countably many sets of W lie in the free filter L(x), and W has an infinite pseudointersection M0.
+*No convergent subsequence.* Let M be an infinite subset of M0. For some v the coordinates of A_v, B_v off R avoid the support of M. Over W[M] that copy is generic, and the sets {p : p forces some
+n > j of M into A} (and into B) are dense, as M is almost contained in A*_p and B*_p. So M meets A_v and B_v in infinite sets, whose closures are disjoint; (x_n)_{n in M} does not converge. QED
 
-*Combinatorial form.* **Splitting columns (SC)**: the library's `Hypothesis` with the conclusion of `TwoColumns` weakened to "there is an infinite M0 such that
-every infinite M in M0 has infinite intersection with both A_i and B_i for some i". SC gives V by the same proof.
+**Splitting columns (SC)**, a sufficient principle. Let (C_i)_{i<c} be an increasing sequence of sets of reals of size < c with union all reals. SC says: for every free filter L on omega,
+filters L_i agreeing with L on C_i, and A_i in L, B_i in L_i (i < c), there is an infinite M0 such that every infinite M contained in M0 meets some A_i and B_i in infinite sets. SC implies V
+(take L = L(x), L_i = L(y_i)). The proof above shows SC in models 2 and 3 for an enumeration of length c, since it uses only these properties of the data and only aleph2 indices.
+I have not compared SC with the library's two-column `Hypothesis`.
 
-### 3.4 V in the Sacks and Miller models (13 and B) (PROVED HERE; the preservation step is a sketch and needs an independent check)
-Say that P has (*) if for every countable N elementary in H(theta) with P in N, every p in P cap N, and any countably many dense subsets D_j of P cap N (**not
-assumed to be in N**) some q <= p forces G to meet every D_j. Sacks and Miller forcing have (*): do the usual fusion with all trees taken from N, at each
-new node choosing a tree of N in the required D_j. (*) passes to countable-support iterations by the usual proof for properness. Keep a
-countable family of dense sets closed under projection: for a dense D in P_z cap N and a name r in N, the set of s in P_x cap N such that some d in D has d|x = s
-and s forces d(x) <= r is again dense.
-*Claim.* Over CH, let P be the countable-support iteration of length omega2 of posets of size c with (*), and suppose c = 2^aleph1 = aleph2 after it. Then V.
-Take X, x, y_i, A_i, B_i as in 3.3 with C_i the reals of V[G_i]. For i of cofinality omega1 choose in V[G_i] a countable N_i containing the tail poset and the names A_i, B_i. Its transitive
-collapse is coded by a real, which appears before stage i. By pressing down it is a fixed t in some V[G_h] for stationary many i. In V[G_h]
-define A*_p, B*_p from t for the countably many p in the collapsed poset. By genericity each p has some such i for which its copy is in G, so as before all
-these sets are in L(x), and there is a pseudointersection M0. Given an infinite M in M0, lying in V[G_d], the sets {p : p forces some n > j of M into A} (and into B) are
-dense. By (*) and genericity some i > d has A_i cap M and B_i cap M infinite. QED
+### 3.4 V in the Sacks and Miller models, 13 and B (PROVED HERE)
+*Property (*).* P has (*) if for every countable N elementary in H(theta) with P in N, every p in P cap N, and countably many dense subsets D_j of P cap N (not necessarily in N),
+some q <= p forces G to meet every D_j. (With the sets D cap N for dense D in N, this includes N-genericity.)
+* *Sacks.* Build p_0 = p, p_1, ... in N. At step j, for each of the finitely many nodes s just above the j-th splitting level of p_j, replace the cone p_j|s by a member of D_j below it; the
+  union is in N, being finite. The fusion q forces that G contains one of finitely many members of D_j, for each j.
+* *Miller.* Choose t in D_0 below p with first splitting node a. For each successor a^n in t choose t_{a^n} in D_1 below the cone of t at a^n, and continue. The choices are made one at a time,
+  each in N; the tree of choices need not be in N. Let q consist of the nodes surviving all choices. A splitting node of a chosen tree keeps all its successors, so q is a Miller tree. Each branch of q
+  passes through a chosen tree of level j whose cone in q lies below it, so q forces G to meet D_j.
+* *Iterations.* Let P_z be a countable-support iteration in N, each iterand forced to have (*). For w < w' in N cap (z+1), D dense in P_{w'} cap N and r in P_{w'} cap N put
+  D[w,r] = {d|w : d in D, d <= r} u {s in P_w cap N : s incompatible with r|w}. It is dense in P_w cap N: if s_0 is compatible with r|w take s_1 in N below both, then d in D below s_1
+  followed by r on [w,w'); then d|w <= s_0. Close the D_j under D -> D[w,r]; this gives countable families F_w of dense subsets of P_w cap N.
+  *Claim (induction on w' in N).* Let w < w' be in N, q_w in P_w force that G_w meets every member of F_w, and q_w force that rho denotes an element of P_{w'} cap N with rho|w in G_w.
+  Then some q in P_{w'} with q|w = q_w forces rho in G_{w'} and forces G_{w'} to meet every member of F_{w'}.
+  - *w' = u+1.* Take w = u. In V[G_u], N[G_u] is elementary in H(theta)[G_u]. For D in F_{u+1} let D/G_u be the set of d(u)[G_u] with d in D, d|u in G_u. It is dense in Q_u cap N[G_u]: an element is the
+    value of a name r' in N, and as G_u meets D[u,(1,r')], some d in D with d|u in G_u has d(u)[G_u] below it. Apply (*) for Q_u to N[G_u], rho(u)[G_u] and these sets.
+  - *w' limit.* Take w = w_0 < w_1 < ... in N cofinal in sup(N cap w'), and list F_{w'} as D_0, D_1, .... Build q_n in P_{w_n} with q_{n+1}|w_n = q_n and names rho_n (rho_0 = rho) for elements of
+    P_{w'} cap N such that q_n forces rho_n|w_n in G_{w_n} and G_{w_n} meets F_{w_n}. In V[G_{w_n}], G_{w_n} meets D_n[w_n,rho_n] but not in an element incompatible with rho_n|w_n, so some d in D_n has
+    d <= rho_n and d|w_n in G_{w_n}; let rho_{n+1} name it, and apply the induction hypothesis to w_n < w_{n+1}. Let q be the union of the q_n. For m >= n it forces rho_n|w_m in G_{w_m}, since rho_m <= rho_n;
+    the support of rho_n is countable and in N, so below sup(N cap w'). So q forces rho_n in G_{w'}, and G_{w'} meets each D_n.
+  With w = 0 this is (*) for P_z; it also applies in V[G_i] to the tail of the iteration.
 
-### 3.5 Not settled: 9, 9b, 9d, 10, 11, A
-Here 2^t = c and 2^k = c for k < s, so the two obstructions vanish. *Random reals*: (*) fails. The names A_i may be sparse, with P(n in A_i) summable on
-infinite subsets of any candidate M0, and then those subsets are not split. *Laver*: (*) fails for sets such as {trees of N deciding an element of M}, where M has one element per tree. *Model A* has both
-Cohen and random coordinates, and the names may use the latter. *Model 10*: names at different stages are not isomorphic. For not V one would need a tree
-as in 3.1 with more than c branches of length c, although towers of length aleph1 exist.
+*Theorem.* Over L, the countable-support iterations of length omega2 of Sacks or Miller forcing (`Forcing/Sacks/Tree.lean`, `Forcing/Miller/Tree.lean`) satisfy V. All intermediate models
+have CH, and c = 2^aleph1 = aleph2 at the end. Let C_i be the reals of V[G_i].
+* Fix in V names for X, the dense set omega, x, and y_i, A_i, B_i as in 3.3. For i of cofinality omega1, A_i and B_i become names for the tail P_{i,omega2} in V[G_i]. Let N_i and an enumeration of it
+  be chosen in V[G_i] by names fixed in V. The real t_i coding the transitive collapse of N_i with the images of the tail and of the two names depends only on G_i, and by properness lies in V[G_{i'}] for some i' < i.
+* Pressing down in V[G], and CH in the V[G_h], give h and t in V[G_h] with T = {i : t_i = t} stationary. Whether i is in T is decided in V[G_i].
+* *Genericity.* Let d >= h and let q in P_{d,omega2} force T stationary. Its support is bounded by some e < omega2. Extend q to q' forcing i in T for some i > e; then q'|i already forces it, so q'|i may be followed by
+  any condition of the tail P_{i,omega2}. Hence in V[G], for every p of the collapsed poset there are unboundedly many i in T with the copy of p in G.
+* Define A*_p, B*_p in V[G_h] from t. If the copy of p is in G and n is in A_i, some condition of G below the copy forces it, so by elementarity n is in A*_p. So A_i is a subset of A*_p, and A*_p is in L(x); likewise B*_p
+  is in L(y_i), and, lying in C_i, in L(x). L(x) is free, so these sets have a pseudointersection M0 in V[G_h].
+* Let M be an infinite subset of M0 in V[G_d], d >= h. For i > d in T the sets of p in P_{i,omega2} cap N_i forcing some n > j of M into A_i (or into B_i) are dense in P_{i,omega2} cap N_i. They are in V[G_i], not in N_i.
+  By (*) in V[G_i] some condition of the tail forces G to meet all of them, and by the genericity argument this happens for some i in T above d. Then M meets A_i and B_i in infinite sets, so (x_n)_{n in M} does not converge. QED
+SC holds in 13 and B by the same proof.
 
-### 3.6 Rows
-CH, all power rows and (with c = aleph2) all rows with t > aleph1: not V. Plain rows: V occurs in 8, 10 and 12P. Q rows: unsettled.
+### 3.5 Rows
+V fails under CH, in all power rows, and in the rows with t > aleph1 and c = aleph2. In the plain rows V is realised in cells 8, 10 and 12P (plain T). The rest are open (11.3).
 
 ## 4. A (the Moore-Mrowka statement)
 
-### 4.1 diamond(s^omega) refutes A, and also N
-s^omega is the invariant "infinite A in omega / partitions of omega into infinitely many infinite pieces / A is split by all pieces". MHD Theorem 5.2 (PUBLISHED, read):
-diamond(s^omega) gives a perfectly normal, countably compact, noncompact space in which closed sets are compact or co-countable. The proof makes it locally
-compact, locally countable and hereditarily separable (their remark after 5.2). *So A fails* (PROVED HERE from that): its one-point compactification is hereditarily separable, so countably tight. The space is countably compact and
-first countable, so it is sequentially closed but not closed. **N fails as well** (for the parcel that has N).
-MHD 5.1: s^omega is Borel-Tukey below non(M) and non(N). So diamond(non(M)) or diamond(non(N)) suffices.
-
-* **Cohen (2, 3, 5b)**. MHD 6.1: adding aleph1 Cohen reals to *any* model gives diamond(non(M)). Adding k >= aleph1 is adding k and then aleph1.
-* **Random (9, 9a-9e)**. MHD 6.1 gives diamond(non(N)); the last aleph1 random reals are random over the rest. It holds over any ground, so also over
-  Cohen or MA(sigma-centred) grounds, and over a model of PFA. So A never survives adding aleph1 Cohen or random reals.
-* **Sacks, Miller, Laver (B, B1, 13, 13a, 11, 11a)**. MHD 6.6: for these iterations diamond(A,B,E) holds iff the invariant is at most aleph1. In B and 13
-  non(M) = aleph1. In the Laver model non(N) = aleph1 (Judah-Shelah, PUBLISHED, not read).
-* **A, A1** (PROVED HERE). `fsRandom_ground_bound` (LEAN) says that each new function g has a ground bound b for all ground functions eventually below g. As in
-  `FSRandom/Splitting.lean`, but colouring the intervals with infinitely many colours, for each name of an infinite set a ground partition is split by it piece by piece (by ccc one b serves a
-  name). A name for a subset of omega1 and the subiteration it uses are coded by a subset of omega1, using CH. Ground diamond guesses these codes. At stage d use in Theorem 5.2 the partition good for the guessed name
-  of D cap d. The space so built in the ground works in the extension.
+### 4.1 diamond(s^omega) refutes A (and N)
+s^omega is the invariant (infinite subsets of omega, partitions of omega into infinitely many infinite pieces, "is split by every piece"). MHD Theorem 5.2 (read with proof): diamond(s^omega) gives
+a space on omega1 which is locally compact, locally countable (countable compact open sets form a base), has open initial segments, is countably compact and not compact, and in which every closed
+set is compact or co-countable. It is hereditarily separable: if D has noncompact closure, a countable D cap d is dense in a final segment of that closure, and a set with compact closure is countable (PROVED HERE from the cited proof).
+*Not A* (PROVED HERE). The one-point compactification is hereditarily separable, hence countably tight. The space is countably compact, so no sequence of it converges to the added point, and first countable;
+so it is sequentially closed and not closed. **N fails** for the same space.
+MHD Proposition 5.1: s^omega lies below non(M) and non(N) in the Borel Tukey order (in their proof the map on infinite sets should send A to the complement of the set printed; this does not affect the statement).
+So diamond(non(M)) or diamond(non(N)) suffices.
+* **Cohen (2, 3, 5b).** MHD 6.1 (proof read; no hypothesis on the ground): aleph1 Cohen reals give diamond(non(M)). Adding k >= aleph1 by the product is adding k and then aleph1.
+* **Random (9, 9a-9e).** MHD 6.1: aleph1 random reals give diamond(non(N)) over any ground; the measure algebra on k >= aleph1 coordinates factors the same way.
+* **Sacks, Miller, Laver (B, B1, 13, 13a, 11, 11a).** MHD 6.6 (proof read): for a proper countable-support iteration of length omega2 of Borel posets each equivalent to its product with P(2)+,
+  diamond(A,B,E) holds iff the invariant is at most aleph1; no hypothesis on the ground. non(M) = aleph1 in B, B1, 13, 13a (library). In the Laver models non(N) = aleph1: Judah-Shelah, *The Kunen-Miller chart*
+  (PUBLISHED, abstract read through a search: old reals keep outer measure one); the perfect-normality parcel gives a direct proof that s^omega = aleph1 there.
+* **A and A1 (PROVED HERE).**
+  - *The iteration.* In Lean the iterand is a copy of random forcing given by an enumeration (`FSRandomStageWith`); the iteration is equivalent to the finite-support iteration of the random forcing of each stage.
+  - *Subiterations.* For S a subset of omega2 let P_S use only the stages in S, with the random forcing of the P_{S cap a}-extension at stage a. P_S is a complete suborder, because random forcing is Suslin ccc and a
+    countable maximal antichain of the smaller random algebra stays maximal (Judah-Shelah, *Souslin forcing*; PUBLISHED, not read). P_S is isomorphic to the iteration of length the order type of S.
+  - *Codes.* Let D name a subset of omega1. By ccc there are S of size aleph1, a bijection e: omega1 -> S, and for each x < omega1 a hereditarily countable P_{S_x}-name for "x in D", with S_x a countable subset of S.
+    Code the order that e induces on omega1 and these names (e(a) replaced by a) by a subset of omega1, using CH. For club many d, S_x lies in e[d] for all x < d, and the code up to d determines the order type g < omega1
+    of e[d] and a P_g-name for D cap d.
+  - *Partitions.* P_g is an initial segment of the iteration, so `fsRandom_ground_bound` (LEAN: every new function g has a ground b bounding all ground functions eventually below g) applies. For a P_g-name Y of an infinite set,
+    ccc gives countably many possible bounds for its next-point function and one ground b above them all. Take b strictly increasing with b(n) > n, cut omega into intervals whose right ends exceed the value of b at their
+    left ends, and colour them so that each of infinitely many colours occurs infinitely often. If Y met colour k finitely, the next-point function of the complement of colour k would be eventually below that of Y, hence
+    eventually below b; it exceeds b at the left ends of the intervals of colour k. So every piece splits Y.
+  - *Construction.* The ground has diamond: L for A; for A1, the ground of `exists_ctm_ch_large_power` is model 5a, whose theorem `exists_ctm_model5a_full` includes `DiamondIn`. At a limit d decode the guess; if it is a name
+    for a subset of d, let Y name the set F(d, B|d, D cap d) of MHD 5.2 (or omega where that set is not infinite) and use the partition of the previous step as g(d).
+  - *In the extension.* Stationary sets stay stationary (ccc) and compactness of countable open sets is absolute. If D does not have compact closure, then D cap d does not have compact closure in d for club many d;
+    otherwise, by pressing down, D cap d lies below a fixed bound for stationarily many d, and D is countable with compact closure. So at some d the guess is right, D cap d accumulates at every d+n, and as in MHD the
+    closure of D is co-bounded. The space is as in 4.1, and A fails.
 
 ### 4.2 What decides A
-* A holds: PFA (Balogh; LEAN with t = c). CH is consistent with A: Dow-Eisworth, *CH and the Moore-Mrowka problem* (PUBLISHED, read the introduction). So **CH does not decide A**, and "BN => not A" is not available.
-* **MA(aleph1) + c = aleph2 does not decide A.** Not A is consistent with it: Dow, *Generalized side-conditions and Moore-Mrowka*, abstract and Theorem 0.1 (PUBLISHED, read the statements). A holds in model 12.
-* Dow-Pichardo-Mendoza, *Efimov's problem and Boolean algebras*: a countably tight Efimov space in the Hechler model (b = c = aleph2) (PUBLISHED, read the introduction).
-  So b = c does not give A.
-* Open values: 4, 6, 6b, 7a, 7b, 8, 10. The hypotheses recorded for 4 and 8 with c = aleph2 leave A open; the values depend on the actual iterations. Dow's
-  space under MA is added by a special proper poset, and the ccc iterations over L have no evident reason either to add or to destroy one. In 7b, s > aleph1 so diamond(s^omega) is not available.
+* PFA gives A (Balogh; LEAN as `not_op1340_of_pfa_tower`, model 12, from a supercompact). Realised in the MA(aleph1) row.
+* **LEAD: PFA(S)[S] gives A.** Todorcevic proved Moore-Mrowka from PFA(S)[S] (supercompact cardinal); Tall, *PFA(S)[S]: more mutually consistent topological consequences of PFA and V = L* (arXiv 1607.04370), p. 7,
+  reports this, notes a fixable gap, and points to a stand-alone proof in Dow, *On the consistency of the Moore-Mrowka solution* (PUBLISHED: Tall's report read; Todorcevic and Dow not read). That model has t = aleph1, no uncountable
+  Q-set (MHD 6.15-6.16), 2^aleph1 = c = aleph2, and b, s, d, cov(M) equal to aleph2 (they are aleph2 in PFA(S), which gives MA for sigma-centred posets, and forcing with S adds no reals). Whether it has a Souslin tree other than S
+  I have not settled (GUESS: none, so the row is cell 1 plain S; otherwise plain T). *To formalise:* the axiom PFA(S) for a coherent Souslin tree S, the consistency of PFA(S) from a supercompact (countable-support iteration of proper posets
+  preserving S, with a Laver function), forcing with S over it, and Todorcevic's or Dow's proof of Moore-Mrowka there.
+* **LEAD: CH does not decide A.** Diamond refutes it; Dow-Eisworth, *CH and the Moore-Mrowka problem*, give CH with A without large cardinals (PUBLISHED, read abstract and introduction). Which CH row (with or without a Souslin tree) is not
+  determined by me. *To formalise:* their countable-support iteration of proper posets not adding reals, and the preservation theorems it uses.
+* **LEAD: MA + c = aleph2 with not A.** Dow, *Generalized side-conditions and Moore-Mrowka*, Theorem 0.1(1): consistently with MA + c = aleph2 there is a separable countably tight compactum of size 2^c, which is therefore not sequential
+  (PUBLISHED, read the statement). *To formalise:* Dow's side-condition forcing and his construction.
+* **b = c does not give A.** Dow, Pichardo-Mendoza, *Efimov's problem and Boolean algebras*, Theorem 6.2: a countably tight Efimov space in the Hechler model over CH (PUBLISHED, read the statement).
 
 ## 5. J
 
-### 5.1 Exact translation
-**J fails iff there is an increasing omega1-tower A with gamma(A) completely normal.** One direction is LEAN:
-`exists_compact_t2_separable_completelyNormal_with_onePointOmegaOne_of_not_countablyTight` followed by `exists_completelyNormal_gammaN_of_compact_t2_separable_with_onePointOmegaOne`,
-both without extra axioms. Conversely (PROVED HERE; NSV 0.10 states an equivalence, PUBLISHED, not read) let gamma(A) be completely normal, with one-point compactification Y. If H, K are separated
-in Y with infinity in H, then infinity is not in the closure of K, so K lies in a compact open countable metrizable set C. Separate K and H cap C inside C by disjoint
-open U, V; then U and V u (Y \ C) separate K and H. If infinity is in neither set, separate in gamma(A). So Y is separable and completely normal, and it contains omega1 + 1, so it is not countably tight.
+### 5.1 Exact translation (PROVED HERE; LEAN for one direction)
+**J fails iff there is an increasing omega1-tower A with gamma(A) completely normal.**
+If J fails, LEAN gives the tower: `exists_compact_t2_separable_completelyNormal_with_onePointOmegaOne_of_not_countablyTight` and then
+`exists_completelyNormal_gammaN_of_compact_t2_separable_with_onePointOmegaOne` (`Theorems/CompactHausdorffBatch13NSVOCA.lean`), without axioms.
+Conversely let gamma(A) be completely normal and Y its one-point compactification. Let H, K be separated in Y. If the added point is in H, it is not in the closure of K, so K lies in a compact open countable metrizable C;
+separate K and H cap C inside C by disjoint open U, V; then U and V u (Y \ C) separate K and H. If the added point is in neither, separate in gamma(A). So Y is separable and completely normal and contains omega1 + 1,
+so it is not countably tight. (Nyikos-Soukup-Velickovic, Theorem 0.10, state an equivalence of this kind; PUBLISHED, not read.)
 
-### 5.2 Theorem (PROVED HERE). E implies J.
-If J fails take A as in 5.1. For a successor ordinal e = a+1 let a_e = A_{a+1} \ A_a, an infinite set converging to e in gamma(A). They are almost disjoint. For a set S of
-successors, S and Succ \ S are separated in gamma(A), as each successor is isolated in omega1. Disjoint open sets around them give B in omega that almost contains a_e for e in S and
-is almost disjoint from a_e otherwise. So {a_e : e in S} = {x : x \ n is in B for some n}, relative to Z = {a_e}. This is F_sigma in Z. Hence Z is an uncountable Q-set. QED
-This replaces 2^aleph1 > c by the weaker exact property E. It settles J in all plain models, and
-**J is decided (true) in every power and plain row and under CH**. Only the Q rows and the rows with t > aleph1 remain.
+### 5.2 Theorem (PROVED HERE). A completely normal gamma(A) gives an uncountable Q-set; so E implies J.
+For a successor e = a+1 let a_e = A_{a+1} \ A_a, an infinite set converging to e. These are almost disjoint, hence distinct. Successors are isolated in omega1, so the closure of a set of successors adds only limits; so
+for a set S of successors, S and Succ \ S are separated. Disjoint open sets around them give B in omega almost containing a_e for e in S and almost disjoint from a_e otherwise. Relative to Z = {a_e},
+{a_e : e in S} = {z : z \ n is a subset of B for some n}, an F_sigma set. So Z is an uncountable Q-set. QED
+So **J holds in all CH, power and plain rows**.
 
-### 5.3 OCA(aleph1) suffices for J (LEAN proof, read)
-`oca_not_completelyNormal_gammaN` applies OCA once, to `S := range (tripleCode A)`. This is indexed by omega1 and so has size at most aleph1. The reductions of 5.1 use no axiom. So
-the version for sets of size aleph1 is enough, and J holds in model 8. (A restatement in Lean only needs the hypothesis weakened.)
+### 5.3 OCA(aleph1) implies J (PROVED HERE, from the Lean proof)
+In `Theorems/CompactHausdorffBatch13NSVOCA.lean`, `oca_compact_t2_separable_completelyNormal_countablyTight` (and the two other theorems using OCA) passes the hypothesis to `oca_not_completelyNormal_gammaN`
+(`Spaces/CompactHausdorffBatch10NSVGammaN.lean`) after reductions without axioms. That theorem applies OCA once, to S = range (tripleCode A), indexed by omega1; the lemmas `oca_half1_contradiction` and
+`oca_half2_contradiction` use only the resulting set H or cover C. So OCA for a set of size aleph1 suffices. To use `SetTheory.OCAAleph1` (subsets of omega^omega, colourings open in the whole square): an injection of
+Bool^3 into omega gives a closed embedding j of omega -> Bool^3 into omega^omega. The colouring is an open set U of the square; {(x,y) : x, y not both in the range of j} u (j x j)[U] is open, symmetric, and agrees with the colouring on j[S].
+Apply OCA(aleph1) to j[S] and pull back. So J holds in model 8 (`exists_ctm_model8_oca_aleph1_ma_aleph1`).
 
-### 5.4 The other side
-MA(aleph1) with an NSV tower, or MA(sigma-centred) with a sigma-centred one, refutes J (LEAN; models 6, 6b).
-So MA(aleph1) + c = aleph2 does not decide J (6 against 8), and its value in **4** is not determined by the certified profile. The same goes for **10**. In **7a** the profile is shared with 6b, where J fails.
-I expect J to be consistent with it too, from OCA(aleph1) under PFA(S) (GUESS). Whether these particular iterations contain a completely normal gamma(A) depends on the bookkeeping. I did not settle it.
-I do not know whether not J implies t > aleph1. So the Q rows of the sixteen cells are unsettled.
+### 5.4 Failures
+MA(aleph1) with an NSV tower, or MA(sigma-centred) with a sigma-centred NSV tower, refutes J (LEAN; models 6, 6b).
 
 ## 6. B
+* **A and J give B** (LEAN: `compact_t2_completelyNormal_sequentiallyCompact_of_tightness_and_mooreMrowka`): a failure of B gives a separable completely normal compactum (the closure of the sequence) which is not sequentially
+  compact; under J it is countably tight, and sequential compacta are sequentially compact. Hence A and E give B, and A with OCA(aleph1) gives B.
+* Diamond refutes B (Fedorchuk's compactum, LEAN). PFA gives B (model 12).
+* **LEAD: PFA(S)[S] gives B**, by A there (4.2) and E (no uncountable Q-set). *To formalise:* as for A in 4.2, plus MHD 6.15-6.16 (no Q-sets) in that model.
+* The Ostaszewski compactification of 4.1 does not refute B: it is sequentially compact.
+* Under E, a discrete set of G_delta points in a separable completely normal compactum is countable (PROVED HERE, as in 5.2).
 
-* **A and J give B** (LEAN: `compact_t2_completelyNormal_sequentiallyCompact_of_tightness_and_mooreMrowka`). Hence **A and E give B**, and A with OCA(aleph1) gives B.
-* Diamond refutes B (Fedorchuk's compactum, LEAN).
-* If E holds (or OCA(aleph1)), a separable completely normal compactum is countably tight, so a failure of B gives a failure of A.
-* The Ostaszewski compactification of section 4 does *not* refute B, because it is sequentially compact.
-* Under E a discrete set of G_delta points in a separable completely normal compactum is countable (PROVED HERE, as 5.2). I tried to
-  extend this to all points using countable local pi-bases. That argument fails: a member of a local pi-base of e need not be near e.
-* Attempts at not B outside diamond: with diamond(non(N)) one can resolve every point of the Cantor set at each of omega1 stages. The result has no convergent sequences but contains an uncountable
-  discrete set at stage one, and Jones's lemma then spoils complete normality in the power models. Resolving one point at a time, as Fedorchuk does, keeps metrizable stages but
-  misses new points of the extension. Keeping Fedorchuk's ground space does not work in Cohen models: by Dow (*C-closed*, Corollary 2.3) the closure of a ground countably tight compactum
-  is sequentially compact.
-* So B is open in all models except 1, 5a and 12. What is missing is either a completely normal non-sequentially-compact compactum from a parametrized diamond, or
-  a proof that B holds in the Cohen model. Under PFA(S)[S] B holds (search result only, PUBLISHED, not read).
+## 7. I
+CH gives I; s = aleph1 with not CH refutes it (LEAN). Equivalent form (LEAN, 0562): if a compact space without nontrivial convergent sequences has a closed subspace mapping onto 2^{omega1}, it has one mapping onto 2^c.
+For s > aleph1 see 11.5.
 
-## 7. I when s > aleph1
-
-I is decided by CH when s = aleph1. For s > aleph1 (4, 6, 6b, 7a, 7b, 8, 10, 12) I settled nothing. Equivalent form (LEAN, 0562): if a compact Hausdorff space without nontrivial convergent sequences has a
-closed subspace mapping onto 2^{omega1}, it has one mapping onto 2^c.
-* Dow-Shelah's Efimov space from b = c (PUBLISHED, not read in detail) does not refute I as it stands: it is built by simple extensions, so its algebra has no uncountable independent family
-  (Koppelberg, quoted in Dow-Pichardo-Mendoza) and I holds for it through a point of countable pi-character.
-* To refute I with c = aleph2 it would suffice to have an inverse limit of length omega1 of spaces X_d without convergent sequences, X_{d+1} = X_d x 2, with no closed subset of X_d mapping onto 2^{omega2}. Such a limit
-  has no convergent sequences and maps onto 2^{omega1}, and by regularity of omega2 has no closed subset mapping onto 2^{omega2}. The gap is at limits d of cofinality omega: the limit
-  of the earlier X_e has new convergent sequences s_n -> z, with s_n eventually equal to z in each X_e. No simple extension at z separates them, as the points z|e are not limits of sequences.
-  One has to double closed sets, and I cannot stop aleph2 such steps from producing an independent family of size aleph2.
-* s > aleph1 alone does not help, since 2^{omega1} is then sequentially compact and gives no counterexample.
-I searched for Efimov spaces with all points of uncountable pi-character and found nothing. It looks comparable with cell 2: neither side is known to me in any model with s > aleph1.
-
-## 8. Rules for the list (ZFC)
-
-1. `~X, ~Hu => ~T` (2.2). Known already: `X => T`; `~X, D => ~T`.
-2. `E => J` (5.2). It contains `X => J`.
+## 8. Rules (ZFC)
+1. `~X, ~Hu => ~T` (2.2). Known: `X => T`, `~X, D => ~T`.
+2. `E => J` (5.2); it contains `X => J`.
 3. `A, J => B` (LEAN), hence `A, E => B`.
-4. `X => ~V` (3.1). Also t = c, so CH and MA(sigma-centred), gives `~V`; BN => ~V is contained in it.
+4. `X => ~V` (3.1); also t = c (so CH, MA(sigma-centred)) gives ~V.
 5. diamond(s^omega) => ~A, ~N (4.1).
 6. OCA(aleph1) => J (5.3).
+7. N => the one-point compactification of every sub-Ostaszewski space is sequential (11.2).
 
 ## 9. Candidate principles
+* n(omega*) > c (with c <= aleph2: T <=> X or n > c), and h = aleph1 on the negative side.
+* 2^t = c (necessary for V) and SC (sufficient for V).
+* diamond(s^omega).
+* OCA(aleph1), separate from OCA.
+* "Some gamma(A) is completely normal" (exactly not J).
+* PFA(S)[S] (a lead for A and B with t = aleph1; would need formalising, 4.2).
 
-* **n(omega*) > c** (with c <= aleph2, T <=> X or n > c), and h = aleph1 as its simple negative side.
-* **2^t = c** (necessary for V) and **SC** (sufficient for V).
-* **diamond(s^omega)** (refutes A and N in the Cohen, random, Sacks, Miller, Laver and FS-random models).
-* **OCA(aleph1)**, separate from OCA.
-* **A completely normal gamma(A) exists** (exactly not J).
+## 10. Points for an independent check
+3.3 and 3.4 (genericity and the limit step of (*)); 4.1 for A and A1; 11.1 (Cohen reflection); the lemma of 11.2; the placement of PFA(S)[S] in 4.2.
 
-## 10. Open values
-A: 4, 6, 6b, 7a, 7b, 8, 10. B: all except 1, 5a, 12. J: 4, 7a, 10. V: 9, 9b, 9d, 10, 11, A. I: 4, 6, 6b, 7a, 7b, 8, 10, 12.
-I do not claim that A, J or V are as hard as cell 2 in these models. For 4, 7a, 10 the question is about one particular iteration, and another model of the same
-profile can be chosen: J holds in 8 and fails in 6; A holds in 12.
+## 11. Attempts at the open values
 
-Searches: Moore-Mrowka with Cohen/random/Laver/Miller; Efimov with pi-character; hereditarily normal and sequentially compact; Minami's paper on Suslin forcing and parametrized diamonds (not obtained).
+### 11.1 B
+A failure of B needs a failure of A or of J (section 6). In the Cohen, random, Sacks, Miller and Laver models J holds (E or 2^aleph1 > c), so **a counterexample to B there is a separable,
+completely normal, countably tight compactum which is not sequential** (a completely normal Moore-Mrowka space). The diamond(s^omega) space of 4.1 is not one, being sequentially compact.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+**Theorem (PROVED HERE, from Dow).** Let V[G] add k Cohen reals by the product, and let K be a countably tight compactum of weight lambda < k. Then K is sequentially compact.
+Dow, *Compact C-closed spaces need not be sequential*, Corollary 2.3 (proof read): if K is a countably tight compact subset of [0,1]^I in a ground W, then after adding more than |I| Cohen reals the closure of K
+in [0,1]^I is sequentially compact. Apply it with W = V[G restricted to J]: embed K in [0,1]^lambda; K is the closure of a dense set of size at most lambda whose points have names on a set J of lambda coordinates, so the
+closure K' in W of that set is in W, and K is the closure of K' in V[G]. K' is countably tight in W: an uncountable free sequence of K' in W stays free in V[G], since disjoint compact sets of W are separated by finite unions of
+basic boxes with disjoint closures, an absolute fact; and a compactum is countably tight iff it has no uncountable free sequence. QED
+*Consequence.* In models 2 and 5b (c = aleph2) a counterexample to B has weight exactly c; in model 3, weight at least aleph_omega.
+
+What is missing for not B: a construction from a parametrized diamond of a completely normal, countably tight, non-sequential compactum of weight c. Fedorchuk's construction under diamond guesses all pairs of separated sets
+to secure hereditary normality; diamond(A,B,E) guesses only Borel functions of the construction so far by a partition-type object, and I see no way to secure the separation of two arbitrary subsets of omega1 with it (HEURISTIC).
+What is missing for B: a reflection in the other direction. One would apply the theorem to the quotient K_M of weight aleph1 given by the continuous functions in an elementary submodel M of size aleph1, and pull a convergent subsequence back
+to K. The subsequence comes from a Cohen real over the model containing K_M, so it is not in M, and elementarity does not apply. I could not get round this. For random, Sacks, Miller and Laver models I have no analogue of Dow's corollary.
+Dow-Fremlin (*Compact sets without converging sequences in the random real model*, Theorem 1.1, statement read) give, after random reals over CH, a compactum of weight aleph1 without convergent sequences: the extension of the ground beta N, which I expect
+not to be countably tight (HEURISTIC), so it does not bear on B.
+
+### 11.2 A in 6b, 7a, 7b, then 4, 6, 8, 10
+A *sub-Ostaszewski* space is a locally compact space on omega1 with countable open initial segments in which every uncountable set has co-countable closure (perfect-normality parcel, section 3; such spaces are hereditarily
+separable). Its one-point compactification aX is countably tight.
+**Lemma (PROVED HERE).** aX is sequential iff X has no closed, noncompact, countably compact subset; and such a subset is perfectly normal, countably compact and not compact. So **if N holds, aX is sequential for every sub-Ostaszewski X.**
+Proof. X is first countable, so only sequences converging to the added point matter. A set S closed in X has that point in its closure iff S is not compact, and no sequence of S converges to it iff S has no infinite closed discrete subset,
+that is, S is countably compact. For the second part: closed sets of X are countable or co-countable, and a countable closed countably compact set is compact; so closed subsets of S are compact or co-countable in S. Co-countable closed sets are
+G_delta; a compact set lies in a countable compact open metrizable set, so is G_delta; of two disjoint closed sets one is compact, so they can be separated. QED
+* **7b: A fails (PROVED HERE).** The perfect-normality parcel (section 6, Theorem G) gives in 7b a sub-Ostaszewski space which is countably compact and not compact. By the lemma its one-point compactification is countably tight and not sequential.
+* **6b, 7a: open.** N holds there (t > aleph1; perfect-normality section 1), so by the lemma sub-Ostaszewski spaces give sequential compactifications. Dow's MA model (4.2) shows that t = c does not prevent a Moore-Mrowka space, but his space is added by a special
+  proper poset, and I see no reason why the ccc iterations of 6b and 7a should add or exclude one. In their row (t > aleph1 with a Souslin tree) neither value of A is realised or led to by anything I found.
+* **4, 6, 8, 10.** All have MA(aleph1). Their row is realised with A (model 12) and has a lead for not A (Dow's model). The values in these particular ccc iterations are open; a failure of A in model 4 would need a Moore-Mrowka
+  space added by a ccc iteration of length omega2 treating all ccc posets of size aleph1, and I found no candidate.
+
+### 11.3 V in 9, 9b, 9d, 10, 11, A
+In all of them 2^t = c and 2^k = c for k < s, so 3.1 and 3.2 give nothing. The method of 3.3-3.4 reduces V to finding one countable family in an intermediate model whose pseudointersections are split by generic copies of the names A_i, B_i.
+* *Random reals (9, 9b, 9d).* With the notation of 3.3, the Delta-system gives names A_v, B_v which over W are independent and identically distributed random subsets of omega. For an infinite M in the final model, all but countably many v are independent of M, so the events
+  "M meets A_v and B_v in infinite sets" are independent with a common probability q(M). If q(M) > 0, some v works. So **V holds in the random model provided every such configuration has an infinite M0 with q(M) > 0 for all infinite M contained in M0** (PROVED HERE).
+  The natural candidates for M0 are pseudointersections of F_A u F_B, F_A = {Y in W : A is almost contained in Y with probability 1}, which lies in L(x) as in 3.3. Unlike the Cohen case this family need not be countably generated, and t = aleph1 in W.
+  A pseudointersection of a countable subfamily need not have q(M) > 0: the events "n in A" can have summable measures along M while meeting every condition (HEURISTIC). I could not prove either value.
+* *Laver (11).* (*) fails for dense sets such as "trees of N deciding an element of a set with one element per tree" (HEURISTIC). The Laver property approximates new sets by ground slaloms, the kind of statement needed to replace (*); I have no proof.
+* *Model A.* Each name lives on a countable subiteration (4.1), so the Delta-system works, but the copies are not independent over W in the sense used for the measure algebra. Open.
+* *Model 10.* Names at different stages of the MA iteration are not isomorphic. For not V one needs a separable sequentially compact compactum of size more than c; the tree of 3.1 has only 2^t = c branches. Open.
+
+### 11.4 J in 7a, 4 and 10, and over the Q rows
+By 5.1-5.2, not J means a completely normal gamma(A), which requires an uncountable Q-set. The converse fails: in model 8 every set of size aleph1 is a Q-set and J holds.
+* *How failures arise.* The library makes gamma(A) completely normal by Martin's axiom for the posets P(A,C) (C a club), A an NSV tower (P(A,C) ccc for all clubs) or a sigma-centred one (LEAN: `completelyNormalSpace_gammaN_of_maAlephOne_ccc`,
+  `completelyNormalSpace_gammaN_of_maSigmaCentred`).
+* *Models 4 and 10.* Model 4 (Solovay-Tennenbaum over L) does not specify whether an NSV tower is added. Its row is realised with J by model 8 (bookkeeping that also forces OCA(aleph1)) and without J by model 6 (the three-step NSV forcing followed by MA(aleph1)).
+  Model 10 is in the same row. For a model with c = aleph_{omega+1} and not J, a long MA iteration after an NSV tower would have to keep every P(A,C) ccc for the new clubs; I did not check this (GUESS: possible, by restricting to posets whose products with the P(A,C) are ccc).
+* *Model 7a.* 6b shows MA(sigma-centred) with a Souslin tree and c = aleph2 consistent with not J. Whether 7a has a sigma-centred NSV tower depends on whether some tower in L keeps all its posets P(A,C) sigma-centred for the new clubs. Open. In this row (t > aleph1 with a Souslin tree) not J is realised (6b) and J is not known to me.
+  The other t > aleph1 row (mixed iteration) is open for J.
+* *Q rows (t = aleph1 and an uncountable Q-set).* GUESS: not J can be added to the Q-set iterations of cell 8 by inserting stages forcing with P(A,C) for a sigma-centred NSV tower of the ground. Conditions of P(A,C) are compatible iff their union is a condition, the property used in
+  `universe-combinations.md` to keep the first Cohen reals nonmeagre, so s, b and non(M) would stay aleph1. Not checked. For J in a Q row one needs a Q-set and no completely normal gamma(A); no value is proved in any Q row.
+
+### 11.5 I with s > aleph1
+* If s > aleph1, compacta of weight aleph1 are sequentially compact (LEAN, `seqCompactSpace_of_basis_lt_splittingNumber`), so a counterexample to I, and each of its infinite closed subspaces, has weight at least s.
+* With c = aleph2, Sapirovskii's theorem on maps onto Tychonoff cubes (PUBLISHED, not read: X maps onto [0,1]^k iff a closed subspace has pi-character at least k at each point) would reduce not I to a compact X without convergent sequences, with uncountable
+  pi-character at every point, none of whose closed subspaces has pi-character aleph2 at every point (GUESS: I have not checked the theorem for k = aleph2).
+* Among Todorcevic's consequences of PFA(S)[S] listed by Tall is that every countably tight compactum has a point of countable character (8.5; PUBLISHED, Tall's list read). This settles I only for countably tight spaces, so it gives no lead for I.
+* In models with b = c (4, 6, 6b, 7a, 7b, 8, 10, 12) Dow-Shelah's Efimov space exists (PUBLISHED, not read in detail). Whether it has a point of countable pi-character I do not know.
+* An inverse limit of length omega1 of spaces without convergent sequences, doubling at successors, has no convergent sequences and maps onto 2^{omega1}; at limits of cofinality omega new convergent sequences appear, and doubling closed sets may create independent families of size aleph2 (HEURISTIC).
+No value is known in any model with s > aleph1.
+
+## 12. The 101 rows
+The rows: 5 special rows (CH with a Souslin tree; CH with Souslin's hypothesis; MA(aleph1); t > aleph1 with a Souslin tree; t > aleph1 with Souslin's hypothesis and without MA(aleph1), the mixed iteration, with c = aleph2) and
+16 cells x 6 columns (power, plain, Q, each with a Souslin tree "T" or without "S"). "Decided": fixed in ZFC by the hypotheses above. "Realised": by a library model. Leads are listed separately and are not counted as realised.
+
+| | decided | both realised | one realised | unknown |
+|---|---|---|---|---|
+| T | 86: + in 32 power and 2 CH rows; - in 52 rows of cells 3-12P plain and Q | MA(aleph1) (8 +, 10 -) | + in cell 1 plain T and plain S (2.3), and in the two t > aleph1 rows | 10: cell 1 Q (2), cell 2 (4), cell 2B plain and Q (4) |
+| A | none | none | + in MA(aleph1) (12); - in 22 rows: CH with tree (1, 5a); cells 6 and 9, power and plain, T and S (9b-9e and the random models over MA or restricted MA); cell 1 power T (7b); cells 6B, 7, 8, 10, 11P, 12P power T and plain T | 78 |
+| B | none | none | - in CH with tree (1, 5a); + in MA(aleph1) (12) | 98 |
+| J | 66: + in all CH, power and plain rows | MA(aleph1) (8 +, 6 -) | - in t > aleph1 with tree (6b) | 33: 32 Q rows and the mixed row |
+| V | 34: - in power and CH rows | none | - in MA(aleph1) (4, 6, 8, 12) and both t > aleph1 rows; + in cells 8, 10, 12P plain T (2, 3, 13, B) | 61: the other 29 plain rows and the 32 Q rows |
+| I | 68: + in 2 CH rows; - in 66 rows of cells 5-12P | none | none | 33: cells 1, 2, 2B, 3, 4 (30 rows) and the 3 special rows with s > aleph1 |
+
+Leads (not realised; what to formalise is in 4.2 and section 6):
+* A, not A in MA(aleph1): Dow's side-condition model. With it A would be "both" in that row.
+* A in a CH row: Dow-Eisworth (row with or without a Souslin tree undetermined).
+* A and B in cell 1 plain S (or plain T): PFA(S)[S], from a supercompact.
+
+Cell 2 is not realised at all, so its rows are only "decided" or "unknown".
+
+## 13. Comparison with the obstruction for cell 2
+Cells 2 and 6 Q stop at one missing preservation lemma: a proper forcing adding a dominating real which keeps a strong measure zero set captured along every function and a Q-set avoiding narrow sets, with preservation at
+limits (`universe-combinations.md`, "Constraints on the open cells"). The open values here are of four kinds.
+* *Values in particular library models whose row is otherwise settled* (A in 4, 6, 8, 10; J in 4, 10). They concern one iteration, not a row.
+* *Rows with a published model not in the library* (the three leads above). These need formalisation, not new mathematics; PFA(S)[S] needs a new forcing axiom and its consistency proof, the largest of the three.
+* *Preservation questions* (V in the random, Laver and FS-random models; J in the Q rows). Of the same kind as cell 2. For V the missing statement is a random or Laver analogue of (*) (11.3), about one fixed pattern of names;
+  I expect it to be easier than the cell 2 lemma (HEURISTIC).
+* *Construction questions* (B outside diamond, PFA and PFA(S)[S]; I with s > aleph1; A in 6b, 7a). These ask for compacta not known in any model of the row. B in Cohen models reduces to a completely normal Moore-Mrowka space of weight c (11.1).
+  I with s > aleph1 is close to the Efimov problem. I regard B and I as at least as hard as cell 2.
+
+Searches made (web): Moore-Mrowka with Cohen, random, Laver and Miller models; Efimov spaces and pi-character; hereditarily normal and sequentially compact compacta; Minami on Suslin forcing and parametrized diamonds (not obtained);
+Dow-Fremlin on the random real model; Tall on PFA(S)[S] (arXiv 1607.04370, read pp. 2-8).
