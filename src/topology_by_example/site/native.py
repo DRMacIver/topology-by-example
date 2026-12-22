@@ -910,35 +910,34 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
         threads.append(t)
         return t
 
-    # On small runners (<= 6 vCPUs, e.g. 4-vCPU CI), run 2 pools concurrently across distinct
-    # directories (lean + catalogue, then theorem + space) at 2 threads each (<= 4 total) to avoid
-    # both 12-thread oversubscription and 4-way ext4 directory inode contention on problems/theorems.
+    # On small runners (<= 6 vCPUs, e.g. 4-vCPU CI), run 2 balanced independent lanes across
+    # distinct directories (`lean -> space` and `catalogue -> theorem`) at 2 threads each (<= 4
+    # total) without a cross-lane barrier so `theorem` starts as soon as `catalogue` finishes and
+    # `space` starts as soon as `lean` finishes.
     cpus = os.cpu_count() or 4
     paired_pools = cpus <= 6
     per_pool = max(1, cpus // 2) if paired_pools else 0
-    wave1: list[threading.Thread] = []
+    lean_thread: threading.Thread | None = None
+    cat_thread: threading.Thread | None = None
     if include_lean:
         proofs = site.__dict__.get("_native_lean_proofs")
         if proofs is None:
             raise SiteError("the Lean modules' proofs were released before the native renderer had them")
-        t = launch("lean-pages", lean_pages(site, proofs), [], max_threads=per_pool)
-        if paired_pools:
-            wave1.append(t)
+        lean_thread = launch("lean-pages", lean_pages(site, proofs), [], max_threads=per_pool)
     if include_catalogue:
         with HOST_LOCK:
             cat_obj = catalogue_pages(site)
-        t = launch("catalogue-pages", cat_obj, [], max_threads=per_pool)
-        if paired_pools:
-            wave1.append(t)
-    wave2_wait = list(wave1) if paired_pools else []
+        cat_thread = launch("catalogue-pages", cat_obj, [], max_threads=per_pool)
     if include_theorems:
         with HOST_LOCK:
             thm_obj = theorem_pages(site)
-        launch("theorem-pages", thm_obj, wave2_wait, has_excluded=True, max_threads=per_pool)
+        thm_wait = [cat_thread] if (paired_pools and cat_thread is not None) else []
+        launch("theorem-pages", thm_obj, thm_wait, has_excluded=True, max_threads=per_pool)
     if include_spaces:
         with HOST_LOCK:
             sp_obj = space_pages(site)
-        launch("space-pages", sp_obj, wave2_wait, has_excluded=True, max_threads=per_pool)
+        sp_wait = [lean_thread] if (paired_pools and lean_thread is not None) else []
+        launch("space-pages", sp_obj, sp_wait, has_excluded=True, max_threads=per_pool)
 
     def finish() -> tuple[dict[str, PageScan | None], list[tuple[str, str]]]:
         for t in threads:

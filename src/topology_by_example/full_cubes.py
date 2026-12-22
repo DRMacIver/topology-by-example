@@ -256,7 +256,9 @@ class Pool:
                         cut = [i, *_empty_intersection(changes[i], others, neutral)]
                     sat.add_clause([-i - 1 for i in cut])
 
-            def visit(cube, chosen, remaining):
+            fast_pool = type(self) is Pool
+
+            def visit(cube, chosen, remaining, chosen_neutral):
                 nonlocal visited, best
                 size = len(cube.properties)
                 if layer == size:
@@ -276,12 +278,29 @@ class Pool:
                     return False
                 visited += 1
                 children = []
-                for i in remaining:
-                    child = self.append(cube, axes[i])
-                    if all(child.witnesses):
-                        children.append(i)
-                    else:
-                        learn((*chosen, i), child.witnesses)
+                child_cubes = {}
+                witnesses = cube.witnesses
+                if fast_pool:
+                    for i in remaining:
+                        ni = neutral[i]
+                        chg = changes[i] & chosen_neutral
+                        if chg:
+                            nw = tuple(w & ni for w in witnesses)
+                            if all(nw):
+                                children.append(i)
+                                child_cubes[i] = (*nw, chg)
+                                continue
+                            learn((*chosen, i), (*nw, chg))
+                        else:
+                            learn((*chosen, i), (*(w & ni for w in witnesses), 0))
+                else:
+                    for i in remaining:
+                        child = self.append(cube, axes[i])
+                        if all(child.witnesses):
+                            children.append(i)
+                            child_cubes[i] = child
+                        else:
+                            learn((*chosen, i), child.witnesses)
                 # Every descendant must use a subset of these validated
                 # children. Never read a model or expand an unverified set.
                 assumptions = [i + 1 for i in chosen]
@@ -290,14 +309,18 @@ class Pool:
                     if not sat.solve(assumptions=assumptions):
                         break
                     i = children.pop()
-                    if not visit(self.append(cube, axes[i]), (*chosen, i), children):
+                    if fast_pool:
+                        child_cube = Cube((*cube.properties, axes[i]), child_cubes[i])
+                    else:
+                        child_cube = child_cubes[i]
+                    if not visit(child_cube, (*chosen, i), children, chosen_neutral & neutral[i]):
                         return False
                     assumptions.append(-i - 1)
                 return True
 
             improve()
             order = sorted(range(len(axes)), key=lambda i: -len(conflicts[i]))
-            complete = visit(root, (), order[::-1])
+            complete = visit(root, (), order[::-1], self.suppliers)
         return self.build(sorted(best.properties)), visited, complete
 
 

@@ -154,6 +154,58 @@ impl SimScratch {
     }
 }
 
+struct PackScratch {
+    unbuilt_start: Vec<u32>,
+    unbuilt_data: Vec<u32>,
+    wnodes_mask: Vec<Vec<bool>>,
+    wfcp: Vec<Vec<f64>>,
+    owner: Vec<i32>,
+    in_wave_rem: Vec<bool>,
+    in_pq: Vec<bool>,
+    pq: BinaryHeap<PackItem>,
+    cand_workers: Vec<usize>,
+    req_owners: Vec<usize>,
+    sim_nodes: Vec<u32>,
+    dfs_stack: Vec<u32>,
+    dup_costs: Vec<f64>,
+}
+
+impl PackScratch {
+    fn new(n: usize) -> Self {
+        Self {
+            unbuilt_start: vec![0u32; n + 1],
+            unbuilt_data: Vec::new(),
+            wnodes_mask: Vec::new(),
+            wfcp: Vec::new(),
+            owner: vec![-1; n],
+            in_wave_rem: vec![false; n],
+            in_pq: vec![false; n],
+            pq: BinaryHeap::new(),
+            cand_workers: Vec::new(),
+            req_owners: Vec::new(),
+            sim_nodes: Vec::new(),
+            dfs_stack: Vec::new(),
+            dup_costs: Vec::new(),
+        }
+    }
+
+    fn reset(&mut self, n: usize, k: usize, rem_mask: &[bool]) {
+        if self.wnodes_mask.len() < k {
+            self.wnodes_mask.resize_with(k, || vec![false; n]);
+            self.wfcp.resize_with(k, || vec![0.0f64; n]);
+        }
+        for i in 0..k {
+            self.wnodes_mask[i].fill(false);
+            self.wfcp[i].fill(0.0);
+        }
+        self.owner.fill(-1);
+        self.in_wave_rem.copy_from_slice(rem_mask);
+        self.in_pq.fill(false);
+        self.pq.clear();
+        self.unbuilt_data.clear();
+    }
+}
+
 /// Compact integer DAG over `0..n` (module names sorted lexicographically by the caller).
 pub struct ShardGraph {
     pub n: usize,
@@ -339,15 +391,17 @@ impl ShardGraph {
             return Ok((0.0, 0.0, 0.0));
         }
         let mut scratch = SimScratch::new(self.n);
-        self.sim_4cpu_with(&mut scratch, nodes, topo_rank)
+        self.sim_4cpu_with(&mut scratch, nodes, topo_rank, false)
     }
 
     /// Reusable-scratch variant of [`Self::sim_4cpu`] with O(|nodes| + |edges|) work per call.
+    /// When `already_topo` is true, `nodes` is already in a valid topological order and sorting is skipped.
     fn sim_4cpu_with(
         &self,
         sc: &mut SimScratch,
         nodes: &[u32],
         topo_rank: Option<&[u32]>,
+        already_topo: bool,
     ) -> Result<(f64, f64, f64), String> {
         if nodes.is_empty() {
             return Ok((0.0, 0.0, 0.0));
@@ -380,7 +434,9 @@ impl ShardGraph {
         }
 
         sc.order.clear();
-        if let Some(tr) = topo_rank {
+        if already_topo {
+            sc.order.extend_from_slice(nodes);
+        } else if let Some(tr) = topo_rank {
             sc.order.extend_from_slice(nodes);
             sc.order.sort_unstable_by_key(|&u| tr[u as usize]);
         } else {
@@ -532,6 +588,7 @@ impl ShardGraph {
         topo_rank_in: Option<&[u32]>,
     ) -> Result<(Vec<Vec<u32>>, Vec<u32>), String> {
         let mut sim_scratch = SimScratch::new(self.n);
+        let mut pack_scratch = PackScratch::new(self.n);
         let mut visited_gen = vec![0u32; self.n];
         let mut gen_id = 0u32;
         self.pack_wave_cp_first_with(
@@ -542,6 +599,7 @@ impl ShardGraph {
             max_dup,
             topo_rank_in,
             &mut sim_scratch,
+            &mut pack_scratch,
             &mut visited_gen,
             &mut gen_id,
         )
@@ -557,6 +615,7 @@ impl ShardGraph {
         max_dup: f64,
         topo_rank_in: Option<&[u32]>,
         sim_scratch: &mut SimScratch,
+        ps: &mut PackScratch,
         visited_gen: &mut [u32],
         gen_id: &mut u32,
     ) -> Result<(Vec<Vec<u32>>, Vec<u32>), String> {
@@ -569,13 +628,11 @@ impl ShardGraph {
             }
         };
         let k = speeds.len();
+        ps.reset(self.n, k, rem_mask);
         let mut wnodes_list: Vec<Vec<u32>> = vec![Vec::new(); k];
-        let mut wnodes_mask: Vec<Vec<bool>> = vec![vec![false; self.n]; k];
         let mut wcpu = vec![0.0f64; k];
         let mut wheavy = vec![0.0f64; k];
-        let mut wfcp: Vec<Vec<f64>> = vec![vec![0.0f64; self.n]; k];
         let mut wmax_cp = vec![0.0f64; k];
-        let mut owner: Vec<i32> = vec![-1; self.n];
         let mut owned_list: Vec<u32> = Vec::new();
 
         let mut heavy_key: Vec<(bool, OrdF64, i64, usize)> = Vec::with_capacity(k);
@@ -586,79 +643,77 @@ impl ShardGraph {
             light_key.push((load, OrdF64(speeds[i]), i));
         }
 
-        let mut unbuilt: Vec<Vec<u32>> = vec![Vec::new(); self.n];
-        let mut in_wave_rem = rem_mask.to_vec();
-        let mut pq: BinaryHeap<PackItem> = BinaryHeap::new();
-        let mut in_pq = vec![false; self.n];
-
         for u in 0..self.n {
+            ps.unbuilt_start[u] = ps.unbuilt_data.len() as u32;
             if !rem_mask[u] {
                 continue;
             }
             for &v in &self.deps[u] {
                 if !done_mask[v as usize] {
-                    unbuilt[u].push(v);
+                    ps.unbuilt_data.push(v);
                 }
             }
-            if unbuilt[u].is_empty() {
-                pq.push(PackItem(OrdF64(-self.rcp[u]), OrdF64(-self.cpu[u]), u as u32));
-                in_pq[u] = true;
+            if ps.unbuilt_data.len() as u32 == ps.unbuilt_start[u] {
+                ps.pq.push(PackItem(OrdF64(-self.rcp[u]), OrdF64(-self.cpu[u]), u as u32));
+                ps.in_pq[u] = true;
             }
         }
+        ps.unbuilt_start[self.n] = ps.unbuilt_data.len() as u32;
 
-        let mut cand_workers: Vec<usize> = Vec::with_capacity(k);
-        let mut req_owners: Vec<usize> = Vec::new();
-        let mut sim_nodes: Vec<u32> = Vec::new();
-        let mut dfs_stack: Vec<u32> = Vec::new();
-        let mut dup_costs: Vec<f64> = Vec::new();
-
-        while let Some(PackItem(_, _, u)) = pq.pop() {
+        while let Some(PackItem(_, _, u)) = ps.pq.pop() {
             let uu = u as usize;
-            if !in_wave_rem[uu] {
+            if !ps.in_wave_rem[uu] {
                 continue;
             }
-            if unbuilt[uu].iter().any(|&v| owner[v as usize] < 0) {
+            let u_s = ps.unbuilt_start[uu] as usize;
+            let u_e = ps.unbuilt_start[uu + 1] as usize;
+            let u_unbuilt = &ps.unbuilt_data[u_s..u_e];
+            if u_unbuilt.iter().any(|&v| ps.owner[v as usize] < 0) {
                 continue;
             }
-            req_owners.clear();
-            for &v in &unbuilt[uu] {
-                let ow = owner[v as usize] as usize;
-                if !req_owners.contains(&ow) {
-                    req_owners.push(ow);
+            ps.req_owners.clear();
+            for &v in u_unbuilt {
+                let ow = ps.owner[v as usize] as usize;
+                if !ps.req_owners.contains(&ow) {
+                    ps.req_owners.push(ow);
                 }
             }
 
-            if req_owners.len() > 1 {
+            if ps.req_owners.len() > 1 {
                 if max_dup <= 0.0 {
                     continue;
                 }
-                req_owners.sort_unstable_by(|&a, &b| {
+                ps.req_owners.sort_unstable_by(|&a, &b| {
                     OrdF64(speeds[a]).cmp(&OrdF64(speeds[b])).then_with(|| a.cmp(&b))
                 });
                 let mut best_cand: Option<((OrdF64, OrdF64, usize), usize, Vec<u32>)> = None;
-                for &i in &req_owners {
-                    let missing = self.closure_missing_with(
-                        &unbuilt[uu],
+                for &i in &ps.req_owners {
+                    let mut missing = self.closure_missing_with(
+                        &ps.unbuilt_data[u_s..u_e],
                         rem_mask,
-                        &wnodes_mask[i],
+                        &ps.wnodes_mask[i],
                         visited_gen,
                         gen_id,
-                        &mut dfs_stack,
+                        &mut ps.dfs_stack,
                     );
-                    if missing.iter().any(|&x| owner[x as usize] < 0) {
+                    if missing.iter().any(|&x| ps.owner[x as usize] < 0) {
                         continue;
                     }
-                    dup_costs.clear();
+                    ps.dup_costs.clear();
                     let mut dup_heavy = 0.0f64;
                     for &x in &missing {
                         let c = self.cpu[x as usize];
-                        dup_costs.push(c);
+                        ps.dup_costs.push(c);
                         if c >= 25.0 {
                             dup_heavy += c;
                         }
                     }
-                    let dup_cost = fsum(&dup_costs);
+                    let dup_cost = fsum(&ps.dup_costs);
                     if dup_cost > max_dup {
+                        continue;
+                    }
+                    let dup_weighted = dup_cost * speeds[i];
+                    if best_cand.as_ref().is_some_and(|(bsc, _, _)| dup_weighted > bsc.0.0) {
                         continue;
                     }
                     let tot_cpu = wcpu[i] + dup_cost + self.cpu[uu];
@@ -671,16 +726,17 @@ impl ShardGraph {
                     if eff_lb * speeds[i] > budget + 1e-6 {
                         continue;
                     }
-                    sim_nodes.clear();
-                    sim_nodes.extend_from_slice(&wnodes_list[i]);
-                    sim_nodes.extend_from_slice(&missing);
-                    if !wnodes_mask[i][uu] {
-                        sim_nodes.push(u);
+                    missing.sort_unstable_by_key(|&x| topo_rank[x as usize]);
+                    ps.sim_nodes.clear();
+                    ps.sim_nodes.extend_from_slice(&wnodes_list[i]);
+                    ps.sim_nodes.extend_from_slice(&missing);
+                    if !ps.wnodes_mask[i][uu] {
+                        ps.sim_nodes.push(u);
                     }
-                    let (_, _, est_w_raw) = self.sim_4cpu_with(sim_scratch, &sim_nodes, Some(topo_rank))?;
+                    let (_, _, est_w_raw) = self.sim_4cpu_with(sim_scratch, &ps.sim_nodes, Some(topo_rank), true)?;
                     let est_w = est_w_raw * speeds[i];
                     if est_w <= budget {
-                        let sc = (OrdF64(dup_cost * speeds[i]), OrdF64(est_w), i);
+                        let sc = (OrdF64(dup_weighted), OrdF64(est_w), i);
                         if best_cand.as_ref().map_or(true, |(bsc, _, _)| sc < *bsc) {
                             best_cand = Some((sc, i, missing));
                         }
@@ -692,11 +748,10 @@ impl ShardGraph {
                 if !missing.contains(&u) {
                     missing.push(u);
                 }
-                missing.sort_unstable_by_key(|&x| topo_rank[x as usize]);
                 for x in missing {
                     let xx = x as usize;
-                    if !wnodes_mask[i][xx] {
-                        wnodes_mask[i][xx] = true;
+                    if !ps.wnodes_mask[i][xx] {
+                        ps.wnodes_mask[i][xx] = true;
                         wnodes_list[i].push(x);
                         wcpu[i] += self.cpu[xx];
                         if self.cpu[xx] >= 25.0 {
@@ -704,12 +759,12 @@ impl ShardGraph {
                         }
                         let mut dep_max = 0.0f64;
                         for &v in &self.deps[xx] {
-                            if wnodes_mask[i][v as usize] && wfcp[i][v as usize] > dep_max {
-                                dep_max = wfcp[i][v as usize];
+                            if ps.wnodes_mask[i][v as usize] && ps.wfcp[i][v as usize] > dep_max {
+                                dep_max = ps.wfcp[i][v as usize];
                             }
                         }
                         let xf = self.cpu[xx] + dep_max;
-                        wfcp[i][xx] = xf;
+                        ps.wfcp[i][xx] = xf;
                         if xf > wmax_cp[i] {
                             wmax_cp[i] = xf;
                         }
@@ -718,28 +773,28 @@ impl ShardGraph {
                 let load = (wmax_cp[i].max(wcpu[i] / EFF_CORES_PER_RUNNER) * speeds[i]).round_ties_even() as i64;
                 heavy_key[i] = (wmax_cp[i] >= 28.0, OrdF64(speeds[i]), load, i);
                 light_key[i] = (load, OrdF64(speeds[i]), i);
-                owner[uu] = i as i32;
+                ps.owner[uu] = i as i32;
                 owned_list.push(u);
-                in_wave_rem[uu] = false;
+                ps.in_wave_rem[uu] = false;
             } else {
-                cand_workers.clear();
-                if req_owners.len() == 1 {
-                    cand_workers.push(req_owners[0]);
+                ps.cand_workers.clear();
+                if ps.req_owners.len() == 1 {
+                    ps.cand_workers.push(ps.req_owners[0]);
                 } else {
-                    cand_workers.extend(0..k);
+                    ps.cand_workers.extend(0..k);
                     if self.cpu[uu] >= 28.0 {
-                        cand_workers.sort_unstable_by_key(|&idx| heavy_key[idx]);
+                        ps.cand_workers.sort_unstable_by_key(|&idx| heavy_key[idx]);
                     } else {
-                        cand_workers.sort_unstable_by_key(|&idx| light_key[idx]);
+                        ps.cand_workers.sort_unstable_by_key(|&idx| light_key[idx]);
                     }
                 }
 
                 let mut chosen: Option<(usize, f64, f64, f64)> = None;
-                for &i in &cand_workers {
+                for &i in &ps.cand_workers {
                     let mut dep_max = 0.0f64;
-                    for &v in &unbuilt[uu] {
-                        if wfcp[i][v as usize] > dep_max {
-                            dep_max = wfcp[i][v as usize];
+                    for &v in &ps.unbuilt_data[u_s..u_e] {
+                        if ps.wfcp[i][v as usize] > dep_max {
+                            dep_max = ps.wfcp[i][v as usize];
                         }
                     }
                     let uf = self.cpu[uu] + dep_max;
@@ -755,12 +810,12 @@ impl ShardGraph {
                             }
                             let bound = ncp.max(eff).max(ncpu / 4.0 + 0.75 * ncp);
                             if bound * speeds[i] > budget - 1e-6 {
-                                sim_nodes.clear();
-                                sim_nodes.extend_from_slice(&wnodes_list[i]);
-                                if !wnodes_mask[i][uu] {
-                                    sim_nodes.push(u);
+                                ps.sim_nodes.clear();
+                                ps.sim_nodes.extend_from_slice(&wnodes_list[i]);
+                                if !ps.wnodes_mask[i][uu] {
+                                    ps.sim_nodes.push(u);
                                 }
-                                let (_, _, sim_w) = self.sim_4cpu_with(sim_scratch, &sim_nodes, Some(topo_rank))?;
+                                let (_, _, sim_w) = self.sim_4cpu_with(sim_scratch, &ps.sim_nodes, Some(topo_rank), true)?;
                                 if sim_w * speeds[i] > budget {
                                     continue;
                                 }
@@ -771,7 +826,7 @@ impl ShardGraph {
                     }
                 }
 
-                if chosen.is_none() && req_owners.is_empty() {
+                if chosen.is_none() && ps.req_owners.is_empty() {
                     let mut empty: Vec<usize> = (0..k).filter(|&j| wnodes_list[j].is_empty()).collect();
                     empty.sort_unstable_by(|&a, &b| {
                         OrdF64(speeds[a]).cmp(&OrdF64(speeds[b])).then_with(|| a.cmp(&b))
@@ -784,11 +839,11 @@ impl ShardGraph {
                 let Some((i, uf, ncp, ncpu)) = chosen else {
                     continue;
                 };
-                wnodes_mask[i][uu] = true;
+                ps.wnodes_mask[i][uu] = true;
                 wnodes_list[i].push(u);
-                owner[uu] = i as i32;
+                ps.owner[uu] = i as i32;
                 owned_list.push(u);
-                wfcp[i][uu] = uf;
+                ps.wfcp[i][uu] = uf;
                 wmax_cp[i] = ncp;
                 wcpu[i] = ncpu;
                 let load = (wmax_cp[i].max(wcpu[i] / EFF_CORES_PER_RUNNER) * speeds[i]).round_ties_even() as i64;
@@ -797,21 +852,26 @@ impl ShardGraph {
                 if self.cpu[uu] >= 25.0 {
                     wheavy[i] += self.cpu[uu];
                 }
-                in_wave_rem[uu] = false;
+                ps.in_wave_rem[uu] = false;
             }
 
             for &w in &self.rdeps[uu] {
                 let ww = w as usize;
-                if in_wave_rem[ww] && !in_pq[ww] && unbuilt[ww].iter().all(|&v| owner[v as usize] >= 0) {
-                    let ok = if max_dup > 0.0 {
-                        true
-                    } else {
-                        let first = unbuilt[ww].first().map(|&v| owner[v as usize]);
-                        unbuilt[ww].iter().all(|&v| Some(owner[v as usize]) == first)
-                    };
-                    if ok {
-                        pq.push(PackItem(OrdF64(-self.rcp[ww]), OrdF64(-self.cpu[ww]), w));
-                        in_pq[ww] = true;
+                if ps.in_wave_rem[ww] && !ps.in_pq[ww] {
+                    let ws = ps.unbuilt_start[ww] as usize;
+                    let we = ps.unbuilt_start[ww + 1] as usize;
+                    let w_unbuilt = &ps.unbuilt_data[ws..we];
+                    if w_unbuilt.iter().all(|&v| ps.owner[v as usize] >= 0) {
+                        let ok = if max_dup > 0.0 {
+                            true
+                        } else {
+                            let first = w_unbuilt.first().map(|&v| ps.owner[v as usize]);
+                            w_unbuilt.iter().all(|&v| Some(ps.owner[v as usize]) == first)
+                        };
+                        if ok {
+                            ps.pq.push(PackItem(OrdF64(-self.rcp[ww]), OrdF64(-self.cpu[ww]), w));
+                            ps.in_pq[ww] = true;
+                        }
                     }
                 }
             }
@@ -819,7 +879,10 @@ impl ShardGraph {
 
         if owned_list.is_empty() {
             let mut seeds: Vec<u32> = (0..self.n as u32)
-                .filter(|&x| rem_mask[x as usize] && unbuilt[x as usize].is_empty())
+                .filter(|&x| {
+                    let xu = x as usize;
+                    rem_mask[xu] && ps.unbuilt_start[xu] == ps.unbuilt_start[xu + 1]
+                })
                 .collect();
             seeds.sort_unstable_by(|&a, &b| {
                 OrdF64(-self.rcp[a as usize])
@@ -835,9 +898,9 @@ impl ShardGraph {
                             .then_with(|| a.cmp(&b))
                     })
                     .unwrap();
-                wnodes_mask[i][u as usize] = true;
+                ps.wnodes_mask[i][u as usize] = true;
                 wnodes_list[i].push(u);
-                owner[u as usize] = i as i32;
+                ps.owner[u as usize] = i as i32;
                 owned_list.push(u);
                 wcpu[i] += self.cpu[u as usize];
             }
@@ -919,6 +982,7 @@ impl ShardGraph {
             let mut t_start = elapsed_before_start;
             let mut extra_merge: Vec<u32> = Vec::new();
             let mut sim_scratch = SimScratch::new(self.n);
+            let mut pack_scratch = PackScratch::new(self.n);
             let mut visited_gen = vec![0u32; self.n];
             let mut gen_id = 0u32;
 
@@ -941,7 +1005,7 @@ impl ShardGraph {
                             }
                         }
                     }
-                    let (_, _, mw_cand) = self.sim_4cpu_with(&mut sim_scratch, &cand, None)?;
+                    let (_, _, mw_cand) = self.sim_4cpu_with(&mut sim_scratch, &cand, None, false)?;
                     if mw_cand <= 14.0f64.max(base_mw + 8.0) {
                         extra_merge = rem_vec;
                         rem_mask.fill(false);
@@ -974,13 +1038,14 @@ impl ShardGraph {
                     if wi == 1 { md1 } else { md },
                     Some(&topo_rank0),
                     &mut sim_scratch,
+                    &mut pack_scratch,
                     &mut visited_gen,
                     &mut gen_id,
                 )?;
                 let mut w_wall = 0.0f64;
                 for i in 0..cur_workers.len() {
                     if !wn[i].is_empty() {
-                        let (_, _, sw) = self.sim_4cpu_with(&mut sim_scratch, &wn[i], Some(&topo_rank0))?;
+                        let (_, _, sw) = self.sim_4cpu_with(&mut sim_scratch, &wn[i], Some(&topo_rank0), true)?;
                         let wall = cur_speeds[i] * sw;
                         if wall > w_wall {
                             w_wall = wall;
@@ -1014,7 +1079,7 @@ impl ShardGraph {
                     merge_all.push(u);
                 }
             }
-            let (_, _, mw_tot) = self.sim_4cpu_with(&mut sim_scratch, &merge_all, None)?;
+            let (_, _, mw_tot) = self.sim_4cpu_with(&mut sim_scratch, &merge_all, None, false)?;
             let extra_mw = (mw_tot - base_mw).max(0.0);
             let score = tot_wall + sync + extra_mw;
             let has_rejoin = !rejoin_map.is_empty();
@@ -1054,6 +1119,7 @@ impl ShardGraph {
         let mut done_mask = done0_mask;
         let mut waves_out = Vec::new();
         let mut sim_scratch = SimScratch::new(self.n);
+        let mut pack_scratch = PackScratch::new(self.n);
         let mut visited_gen = vec![0u32; self.n];
         let mut gen_id = 0u32;
         for wi in start_wave..max_waves {
@@ -1069,6 +1135,7 @@ impl ShardGraph {
                 80.0,
                 Some(&topo_rank0),
                 &mut sim_scratch,
+                &mut pack_scratch,
                 &mut visited_gen,
                 &mut gen_id,
             )?;
