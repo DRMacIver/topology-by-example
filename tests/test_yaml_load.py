@@ -222,6 +222,8 @@ def _fork_count(items: list, check_chunk, *, max_workers: int = 4) -> int:
         r_fd, w_fd = os.pipe()
         pid = os.fork()
         if pid == 0:
+            import gc
+            gc.disable()
             os.close(r_fd)
             try:
                 n = check_chunk(chunk)
@@ -376,28 +378,42 @@ def _bg_yaml_heavy(request, tmp_path_factory):
     # Warm the directory listing once before forking so all children share it copy-on-write.
     files = _content_md_files()
     fuzz_dir = tmp_path_factory.mktemp("yaml_fuzz")
-    tasks = [
-        ("subset", lambda: _run_native_subset_real_and_mutations(max_workers=1)),
-        ("fuzz", lambda: _run_front_matter_tree_fuzz(fuzz_dir, max_workers=1)),
-    ]
-    if "test_differential_fuzz" in names:
-        tasks.append(("diff", lambda: _run_differential_fuzz(max_workers=1)))
+    # Combine the short `fuzz` (0.19s) and `diff` (0.07s) jobs into one worker so only 2 children
+    # compete with Rust's parallel `front_matter_tree_with_dirs` on 4-vCPU runners.
+    run_diff = "test_differential_fuzz" in names
+    def _run_fuzz_and_diff():
+        res = {}
+        for k, fn in (
+            [("fuzz", lambda: _run_front_matter_tree_fuzz(fuzz_dir, max_workers=1))]
+            + ([("diff", lambda: _run_differential_fuzz(max_workers=1))] if run_diff else [])
+        ):
+            try:
+                fn()
+                res[k] = [True, ""]
+            except BaseException:
+                res[k] = [False, _tb.format_exc()]
+        return res
+
+    def _run_subset():
+        try:
+            _run_native_subset_real_and_mutations(max_workers=1)
+            return {"subset": [True, ""]}
+        except BaseException:
+            return {"subset": [False, _tb.format_exc()]}
+
     children = []
-    for key, fn in tasks:
+    for fn in (_run_subset, _run_fuzz_and_diff):
         r_fd, w_fd = os.pipe()
         pid = os.fork()
         if pid == 0:
+            import gc
+            gc.disable()
             os.close(r_fd)
-            try:
-                fn()
-                payload = _json.dumps([True, ""]).encode("utf-8")
-            except BaseException:
-                payload = _json.dumps([False, _tb.format_exc()]).encode("utf-8")
-            exit_child(w_fd, payload)
+            exit_child(w_fd, _json.dumps(fn()).encode("utf-8"))
         os.close(w_fd)
-        children.append((key, pid, r_fd))
+        children.append((pid, r_fd))
 
-    # Build the Rust front_matter_tree while `subset` and `fuzz` run in parallel.
+    # Build the Rust front_matter_tree while `subset` and `fuzz+diff` run in parallel.
     tree = None
     content_err = ""
     try:
@@ -406,7 +422,7 @@ def _bg_yaml_heavy(request, tmp_path_factory):
         content_err = _tb.format_exc()
 
     out: dict[str, tuple[bool, str]] = {}
-    for key, pid, r_fd in children:
+    for pid, r_fd in children:
         parts = []
         while data := os.read(r_fd, 65536):
             parts.append(data)
@@ -414,10 +430,13 @@ def _bg_yaml_heavy(request, tmp_path_factory):
         _, status = os.waitpid(pid, 0)
         raw = b"".join(parts).decode("utf-8", errors="replace")
         try:
-            ok, err = _json.loads(raw)
-            out[key] = (ok, err)
+            for k, (ok, err) in _json.loads(raw).items():
+                out[k] = (ok, err)
         except Exception:
-            out[key] = (False, raw or f"worker exited with status {status}")
+            out.setdefault("subset", (False, raw or f"worker exited with status {status}"))
+            out.setdefault("fuzz", (False, raw or f"worker exited with status {status}"))
+            if run_diff:
+                out.setdefault("diff", (False, raw or f"worker exited with status {status}"))
 
     # Now all 4 cores are free for the 35k-file split_front_matter comparison.
     if content_err:

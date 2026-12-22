@@ -8225,10 +8225,9 @@ def prefetch_axiom_rows(c: Content, targets_by_ax: Mapping[str, Iterable[str]]) 
             for arg in known[sid].args:
                 if arg in known:
                     stack.append(arg)
-    zfc_facts_cache: dict[str, tuple[dict[tuple[str, str], Derivation], list[tuple[str, Any]]]] = {}
+    #: space: what it asserts under any axioms, or None if that depends on them
+    zfc_facts_cache: dict[str, dict[tuple[str, str], Derivation] | None] = {}
     prefact_cache: dict[tuple[str, int], tuple[tuple[list, list, list, list], dict[str, Derivation]]] = {}
-    ranks = STATUS_RANK
-    Deriv = Derivation
     for tasks in level_tasks:
         if not tasks:
             continue
@@ -8240,30 +8239,14 @@ def prefetch_axiom_rows(c: Content, targets_by_ax: Mapping[str, Iterable[str]]) 
             try:
                 sp = known[sid]
                 args = [space_row(c, arg, axioms) for arg in sp.args if arg in known]
-                cached_zfc = zfc_facts_cache.get(sid)
-                if cached_zfc is None:
-                    zfc_own = _asserted_facts(sp, (), c)
-                    ind_vals = [(p, v) for p, v in sp.values.items() if v.value == "independent"]
-                    cached_zfc = zfc_facts_cache[sid] = (zfc_own, ind_vals)
-                zfc_own, ind_vals = cached_zfc
-                if not ind_vals:
-                    own = zfc_own
-                    pf_cache = prefact_cache
-                else:
-                    allowed = set(axioms)
-                    own = None
-                    for p, v in ind_vals:
-                        for cs in v.cases:
-                            if cs.axioms and cs.status in ranks and allowed.issuperset(cs.axioms):
-                                if own is None:
-                                    own = dict(zfc_own)
-                                own[(sid, p)] = Deriv(cs.value, cs.status, recorded=True, case=cs.axioms)
-                                break
-                    if own is None:
-                        own = zfc_own
-                        pf_cache = prefact_cache
-                    else:
-                        pf_cache = None
+                if sid not in zfc_facts_cache:
+                    varies = any(v.value == "independent" for v in sp.values.values())
+                    zfc_facts_cache[sid] = None if varies else _asserted_facts(sp, (), c)
+                own = zfc_facts_cache[sid]
+                pf_cache = prefact_cache
+                if own is None:
+                    own = _asserted_facts(sp, axioms, c)
+                    pf_cache = None
                 out = _combine(sid, own, args, sp.operator, c, axioms, True, defer=True, _zfc_prefact=pf_cache)
             except Exception:  # noqa: BLE001
                 continue

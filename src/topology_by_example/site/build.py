@@ -8891,6 +8891,8 @@ def _aside(task: Callable[[], Any]) -> Callable[[], tuple[Any] | None]:
         warnings.simplefilter("ignore", DeprecationWarning)
         pid = os.fork()
     if pid == 0:
+        import gc
+        gc.disable()
         code = 1
         try:
             from .parallel import die_with_parent
