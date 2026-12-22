@@ -1357,8 +1357,10 @@ public import TopologyByExample.Theorems.ArtinianContractions
 public import TopologyByExample.Theorems.ArtinianCovers
 public import TopologyByExample.Theorems.ArtinianCoversBase
 public import TopologyByExample.Theorems.ArtinianDimension
+public import TopologyByExample.Theorems.ArtinianDimensionEuler
 public import TopologyByExample.Theorems.ArtinianExtensions
 public import TopologyByExample.Theorems.ArtinianFibres
+public import TopologyByExample.Theorems.ArtinianFiniteUnit
 public import TopologyByExample.Theorems.ArtinianFiniteness
 public import TopologyByExample.Theorems.ArtinianHSpace
 public import TopologyByExample.Theorems.ArtinianHomotopy
@@ -1366,6 +1368,9 @@ public import TopologyByExample.Theorems.ArtinianIdeals
 public import TopologyByExample.Theorems.ArtinianInjective
 public import TopologyByExample.Theorems.ArtinianLongChains
 public import TopologyByExample.Theorems.ArtinianOrdinal
+public import TopologyByExample.Theorems.ArtinianOrdinalFibres
+public import TopologyByExample.Theorems.ArtinianOrdinalFibresPoints
+public import TopologyByExample.Theorems.ArtinianOrdinalFibresSize
 public import TopologyByExample.Theorems.ArtinianOrdinalModels
 public import TopologyByExample.Theorems.ArtinianPaths
 public import TopologyByExample.Theorems.ArtinianSize

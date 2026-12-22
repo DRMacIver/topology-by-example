@@ -132,8 +132,14 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   components of normal P-spaces and extremally disconnected quasi-sober spaces.
   `ArtinianIdeals` obtains a finite ultraconnected cover. `ArtinianDimension`
   and `ArtinianTorsion` use this cover to study fundamental groups.
+  `ArtinianDimensionEuler` computes the first Betti number in the aspherical case
+  with vanishing Euler characteristic.
   `ArtinianOrdinalModels` constructs lower set topologies of prescribed size.
+  `ArtinianOrdinalFibres`, `ArtinianOrdinalFibresPoints` and `ArtinianOrdinalFibresSize`
+  describe the hereditarily connected case by ordinals with indiscrete fibres.
   `ArtinianContractions` and `ArtinianLongChains` give criteria for pointed contractions.
+  `ArtinianFiniteUnit` proves the existence of homotopy units for contractible
+  spaces with finitely many opens.
   `PseudonormalClosedPoints` and `ArtinianHSpace` use clopen neighbourhoods to obtain focal points and homotopy units.
   `Theorems/AlphaSelection` treats products, open extensions and two examples.
   `Theorems/CozeroProducts` and `Theorems/FiniteSumMarker` supply product laws for the
