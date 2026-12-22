@@ -478,6 +478,7 @@ rules:
 - {rule: 'diamond => ~V', kind: lean}
 - {rule: 'diamond-for-stationary-systems => Hp', kind: lean}
 - {rule: 'binary-souslin-tree, martins-axiom-sigma-centred, continuum-aleph-two => ~Hp', kind: lean}
+- {rule: '~O, ~E => ~Hp', kind: lean}
 - {rule: 'diamond-for-stationary-systems => F', kind: lean}
 - {rule: 'martins-axiom-sigma-centred, ~ch => ~F', kind: lean}
 - {rule: 'miller-principles => Mp', kind: lean}

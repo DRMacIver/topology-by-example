@@ -181,7 +181,7 @@ from the hypothesis, and the hypothesis is what the forcing library certifies.
 | J | Every separable completely normal compact Hausdorff space is countably tight. | $2^{\aleph_1}>\mathfrak c$, or OCA | $\mathrm{MA}(\aleph_1)$ with an NSV tower | pages |
 | V | Every separable sequentially compact Hausdorff compactum has size at most $\mathfrak c$. | the two-column principle | $\diamondsuit$ | 4999 |
 | I | Every infinite compact Hausdorff space contains $\beta\mathbb N$, a point of countable $\pi$-character or a nontrivial convergent sequence. | CH | $\mathfrak s=\aleph_1$ without CH | 0562 |
-| Hp | Every completely normal Corson compactum is hereditarily paracompact. | $\diamondsuit$ for stationary systems | $\sigma$-centred axiom, $\mathfrak c=\aleph_2$, a Souslin tree | 4813 |
+| Hp | Every completely normal Corson compactum is hereditarily paracompact. | $\diamondsuit$ for stationary systems | [a Souslin tree and an uncountable $Q$-set](../../lean/TopologyByExample/OpenProblems/Resolved/CorsonSouslinQ/Answers.lean) | 4813 |
 | F | Every normal first countable $T_1$ space is $\aleph_1$-collectionwise Hausdorff. | $\diamondsuit$ for stationary systems | $\sigma$-centred axiom without CH | 3688 |
 | Mp | The product of two Menger subspaces of $\mathbb R$ is Menger. | the Miller principles | CH | 0145 |
 | Al | Every $\alpha_2$ space is $\alpha_1$. | the Laver principles | CH | 11573 |
