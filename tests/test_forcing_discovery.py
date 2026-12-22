@@ -170,6 +170,8 @@ def test_category_bridges_and_model_mentions():
         ("exists-luzin-set", "existsLuzinSetIndependentOfZFC"),
     ]:
         assert bridges[aid].declaration == f"TopologyByExample.Forcing.{declaration}"
+        spec = next(a for a in FORCING_AXIOMS if a.id == aid)
+        assert bridges[aid].file == "lean/" + spec.forcing_module.replace(".", "/") + ".lean"
     hits = detect_axioms_in_text(r"cov(\mathcal{M}), non(ℳ), and a Luzin set")
     assert set(hits) == {
         "meagre-covering-aleph-one", "meagre-uniformity-aleph-one", "exists-luzin-set"

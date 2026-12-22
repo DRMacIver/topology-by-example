@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.CichonBridge
+public import TopologyByExample.Forcing.Bridge.MeagreCovering
 public import TopologyByExample.Forcing.Bridge.MillerPrinciplesSentence
 public import TopologyByExample.Forcing.Miller.Model
 public import TopologyByExample.Axioms.Independence.CardinalCharacteristics

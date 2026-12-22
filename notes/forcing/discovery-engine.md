@@ -7,8 +7,10 @@ and the open-problem certificates discovered and verified in Lean 4 during its i
 
 **Update on 22 December.** The matrix now covers 18 models and 29 hypotheses.
 Models A and B are the finite-support random iteration and the countable-support
-Sacks iteration respectively. [Three new bridges](../../lean/TopologyByExample/Axioms/Independence/Cichon.lean)
-cover $\operatorname{cov}(\mathcal M)=\aleph_1$,
+Sacks iteration respectively. The three additional hypotheses are
+[the covering equation](../../lean/TopologyByExample/Axioms/Independence/MeagreCovering.lean)
+$\operatorname{cov}(\mathcal M)=\aleph_1$ and
+[the uniformity equation and Luzin sets](../../lean/TopologyByExample/Axioms/Independence/Cichon.lean),
 $\operatorname{non}(\mathcal M)=\aleph_1$ and the existence of a Luzin set.
 At the same two powers and with a Souslin tree, the four combinations of the
 category equations distinguish Models 2, 9, A and B. The

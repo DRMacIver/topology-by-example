@@ -126,9 +126,9 @@ private theorem category_witness {M : CTM.{0}} {r m : Bool}
       satisfies_existsBinarySouslinTreeSentence_iff.mpr ho⟩
   · cases r
     · exact ⟨meagreCoveringEqAleph1IndependentOfZFC.toConsistentWithZFC,
-        satisfies_meagreCoveringEqAleph1Sentence_iff.mpr hr⟩
+        (meagreCoveringEqAleph1Sentence_iff _).mpr hr⟩
     exact ⟨meagreCoveringEqAleph1IndependentOfZFC.consistentNot,
-      fun h ↦ hr (satisfies_meagreCoveringEqAleph1Sentence_iff.mp h)⟩
+      fun h ↦ hr ((meagreCoveringEqAleph1Sentence_iff _).mp h)⟩
   cases m
   · exact ⟨meagreUniformityEqAleph1IndependentOfZFC.toConsistentWithZFC,
       satisfies_meagreUniformityEqAleph1Sentence_iff.mpr hm⟩

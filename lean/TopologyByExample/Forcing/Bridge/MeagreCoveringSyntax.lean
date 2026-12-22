@@ -144,7 +144,7 @@ namespace TopologyByExample.Forcing
 open CichonSyntax
 
 /-- A closed sentence for a cover by at most ℵ₁ nowhere dense trees. -/
-public theorem MeagreCoveringEqAleph1In.exists_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
+public theorem exists_meagreCovering_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
     ∀ M : Set ZFSet.{0}, ∀ [TransitiveModel M], (Satisfies M φ ↔ MeagreCoveringEqAleph1In M) :=
   closed covering_def MeagreCoveringEqAleph1In (fun _ ↦ Iff.rfl)
 

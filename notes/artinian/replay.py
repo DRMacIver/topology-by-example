@@ -7,6 +7,7 @@ import json
 from collections import Counter, defaultdict
 from functools import cache
 from hashlib import sha256
+from itertools import batched
 from pathlib import Path
 
 from pysat.solvers import Solver
@@ -19,7 +20,14 @@ from topology_by_example.profile_dag import (
 )
 
 import chains
+import ends
 import finite
+import marked
+import marked_bounded
+import marked_infinite
+import marked_layers
+import marked_more
+import products
 
 HERE = Path(__file__).resolve().parent
 START = "37b6da041b75f9dd77461b9b5ca03848955ac97c"
@@ -79,6 +87,7 @@ def frozen(th):
     assert out.nvars == 312
     assert out.count_zfc()[0] == count(312, clauses) == 146_618_411
     assert out.count_zfc(ambient=["finite"])[0] == 30_857
+    assert out.count_zfc(ambient=["finite", "t0"])[0] == 5_623
     return out
 
 
@@ -130,6 +139,14 @@ def finite_facts(th, table=None, *, refine=False, proofs=False):
             assert matches, (rule, inputs, v, cut, stab)
             label = f"{rule}({','.join(map(str, inputs))},{v},{int(cut)},{int(stab)})"
             facts[label] = frozenset.intersection(*matches)
+        for v, cut, stab, pointed in finite.pointed_models():
+            signs = {th.lit("has-cut-point", cut), th.lit("nontrivial-point-stabilizers", stab),
+                     th.lit("pointed-contractions", pointed)}
+            matches = [m for m in words[v] if signs <= m]
+            assert matches, (v, cut, stab, pointed)
+            label = f"unitWord({v},{int(cut)},{int(stab)},{int(pointed)})"
+            facts[label] = frozenset.intersection(*matches)
+        facts.update(finite.order_facts(th, words))
     return facts
 
 
@@ -256,10 +273,37 @@ def chain_results(th, path):
         params = [e["kind"], e["choice"], a.get("level_count", "-"), a.get("tail", "-"),
                   e["default"] or "-", *e["sizes"]]
         result[k] = guard, "chain(" + ",".join(map(str, params)) + ")"
-    return result
+    return result, evidence
+
+
+def verify_decisions(th, decisions):
+    """Check the necessary hypothesis and every unconditional clause on every output."""
+    checks = products.Decisions(th)
+    for k, (guard, witness) in decisions.items():
+        assert 0 <= k < 1 << th.nvars and checks.needed(k) == guard, (witness, guard)
+    width = (th.nvars + 7) // 8
+    for keys in batched(decisions, 65536):
+        # Use one bit per byte to check all the assignments in parallel.
+        raw = b"".join(k.to_bytes(width, "little") for k in keys)
+        all_set = int.from_bytes(b"\x01" * len(keys), "little")
+        columns = {}
+        for i in range(width):
+            byte = int.from_bytes(raw[i::width], "little")
+            for b in range(8):
+                j = 8 * i + b + 1
+                columns[j] = byte >> b & all_set
+                columns[-j] = all_set ^ columns[j]
+        assert columns[th.var["artinian"]] == all_set
+        for clause in th.zfc_clauses:
+            valid = 0
+            for lit in clause:
+                valid |= columns[lit]
+            assert valid == all_set, (clause, keys[(valid ^ all_set).bit_length() // 8])
 
 
 def main():
+    if not __debug__:
+        raise RuntimeError("The replay requires assertions to be enabled")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--table", type=Path, help="JSONL from export_finite_t0_catalogue --profiles")
     parser.add_argument("--at-start", action="store_true", help=f"check both inclusions at {START}")
@@ -295,17 +339,44 @@ def main():
         (entry,) = v.items()
         decisions[packed(row)] = entry
     assert len(decisions) == len(rows) + len(conditional)
-    chain = chain_results(th, args.chains)
+    mask = sum(1 << (th.var[p] - 1) for p in ("finite", "t0"))
+    finite_t0 = sum(k & mask == mask for k, (g, _) in decisions.items() if g == "zfc")
+    assert finite_t0 == th.count_zfc(ambient=["artinian", "finite", "t0"])[0]
+    print(f"{finite_t0:,} finite T₀ profiles, all realised")
+    chain, evidence = chain_results(th, args.chains)
     print(f"{len(chain):,} hereditarily connected cases", dict(Counter(g for g, _ in chain.values())))
     for k, (guard, witness) in chain.items():
         assert k not in decisions or decisions[k][0] == guard, (guard, witness, decisions.get(k))
         decisions[k] = guard, witness
+    prod = products.products(c, th, decisions, evidence)
+    print(f"{len(prod):,} product results including {len(prod.keys() - decisions.keys()):,} further cases")
+    for k, v in prod.items():
+        old = decisions.setdefault(k, v)
+        assert old[0] == v[0]
+    for label, fn in [
+        ("products with initial chains", ends.end_products),
+        ("uniform products", products.uniform),
+        ("marked fibres", marked.marked),
+        ("other finite quotient markings", marked_more.marked_more),
+        ("infinite quotient markings", marked_infinite.marked_infinite),
+        ("retaining closed points", marked_layers.marked_layers),
+        ("bounded finite fibres", marked_bounded.marked_bounded),
+    ]:
+        extra = fn(c, th, decisions)
+        print(f"{len(extra.keys() - decisions.keys()):,} further cases from {label}")
+        for k, v in extra.items():
+            old = decisions.setdefault(k, v)
+            assert old[0] == v[0]
+    verify_decisions(th, decisions)
     totals = Counter(g for g, _ in decisions.values())
     print(f"{totals.pop('zfc'):,} distinct complete unconditional witnesses after compositions")
     print(f"{sum(totals.values()):,} exact conditional decisions", dict(totals))
     print(f"{remaining - len(decisions):,} further candidates")
     if args.export:
-        args.export.write_text("".join(f"{k:078x} {g} {w}\n" for k, (g, w) in sorted(decisions.items())))
+        with args.export.open("w") as out:
+            for k in sorted(decisions):
+                g, w = decisions[k]
+                print(f"{k:078x} {g} {w}", file=out)
 
 
 if __name__ == "__main__":

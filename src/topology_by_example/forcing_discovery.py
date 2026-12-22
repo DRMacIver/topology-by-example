@@ -450,7 +450,7 @@ FORCING_AXIOMS: tuple[ForcingAxiomSpec, ...] = (
         name="Covering number of category equals ℵ₁",
         group="B: Cardinal characteristics",
         forcing_sentence="meagreCoveringEqAleph1Sentence",
-        forcing_module="TopologyByExample.Axioms.Independence.Cichon",
+        forcing_module="TopologyByExample.Axioms.Independence.MeagreCovering",
         lean_prop="TopologyByExample.CardinalCharacteristics.meagreCoveringNumber = Cardinal.aleph 1",
         patterns=(
             r"\bcov\s*\(\s*(?:[Mℳ]|\\mathcal\s*\{M\})\s*\)",

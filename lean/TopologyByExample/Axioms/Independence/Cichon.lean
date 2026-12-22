@@ -5,14 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Bridge.Basic
-public import TopologyByExample.Forcing.Bridge.CichonBridge
-public import TopologyByExample.Forcing.Bridge.CichonSyntax
+public import TopologyByExample.Axioms.Independence.MeagreCovering
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import TopologyByExample.Forcing.Sacks.Model
 
 /-!
-# Independence of two category equations and the existence of a Luzin set
+# Category in the σ-centred models and independence of small uniformity and Luzin sets
 
 Models A and B give opposite answers to the three questions at the same continuum.
 The covering and uniformity equations can also be separated from each other by
@@ -30,9 +28,6 @@ namespace TopologyByExample.Forcing
 open CardinalCharacteristics SetTheory
 open scoped Cardinal
 
-/-- At most ℵ₁ nowhere dense trees cover Cantor space. -/
-def meagreCoveringEqAleph1Sentence : ZFFormula := MeagreCoveringEqAleph1In.exists_sentence.choose
-
 /-- Some set of at most ℵ₁ reals escapes every countable cover by nowhere dense trees. -/
 def meagreUniformityEqAleph1Sentence : ZFFormula :=
   MeagreUniformityEqAleph1In.exists_sentence.choose
@@ -41,10 +36,6 @@ def meagreUniformityEqAleph1Sentence : ZFFormula :=
 def existsLuzinSetSentence : ZFFormula := ExistsLuzinSetIn.exists_sentence.choose
 
 variable {M : Set ZFSet.{0}} [TransitiveModel M]
-
-theorem satisfies_meagreCoveringEqAleph1Sentence_iff :
-    Satisfies M meagreCoveringEqAleph1Sentence ↔ MeagreCoveringEqAleph1In M :=
-  MeagreCoveringEqAleph1In.exists_sentence.choose_spec.2 M
 
 theorem satisfies_meagreUniformityEqAleph1Sentence_iff :
     Satisfies M meagreUniformityEqAleph1Sentence ↔ MeagreUniformityEqAleph1In M :=
@@ -64,19 +55,6 @@ theorem martinAxiomSigmaCentredIn_not_chIn_implies_not_meagreCoveringEqAleph1In
   exact h P (isSigmaCentredIn_of_isCountableIn P hp) D hd fun he ↦
     hn (hasInjectionIn_trans (TransitiveModel.powersetIn_mem TransitiveModel.omega_mem)
       hd aleph1In_mem he hi)
-
-/-- The sentence for cov(ℳ) = ℵ₁ is independent of ZFC. -/
-def meagreCoveringEqAleph1IndependentOfZFC :
-    IndependentOfZFC (meagreCoveringNumber = ℵ₁) where
-  sentence := meagreCoveringEqAleph1Sentence
-  isSentence := MeagreCoveringEqAleph1In.exists_sentence.choose_spec.1
-  faithful := satisfies_meagreCoveringEqAleph1Sentence_iff.trans meagreCoveringEqAleph1In_univ_iff
-  model := by
-    obtain ⟨N, -, -, -, -, -, -, -, -, h, -⟩ := exists_ctm_modelB_sacks.{0}
-    exact ⟨N, satisfies_meagreCoveringEqAleph1Sentence_iff.mpr h⟩
-  model_not := by
-    obtain ⟨N, -, -, -, -, h, -⟩ := exists_ctm_modelA_fsRandom.{0}
-    exact ⟨N, fun hs ↦ h (satisfies_meagreCoveringEqAleph1Sentence_iff.mp hs)⟩
 
 /-- The sentence for non(ℳ) = ℵ₁ is independent of ZFC. -/
 def meagreUniformityEqAleph1IndependentOfZFC :

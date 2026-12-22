@@ -2,12 +2,26 @@
 
 ## Scope
 
-The Lean theorem `LabelledLadders.StationaryEscape.counterexample`
-uses stationary escape and the strict inequality between the bounding
-and dominating numbers. The implication from stationary escape to
-the bounding number being ℵ₁ is also formalised. The argument below
-about forcing is informal. It supplies motivation for the hypotheses,
-with no entry in the consistency catalogue.
+The [finite observation argument](../../content/theorems/cohen-finite-tests.md)
+now has a Lean proof. It gives a single countable transitive model of
+escape from finite positive observations and cov(ℳ) > ℵ₁. The conjunction
+has a closed sentence, proved faithful and independent in
+`Forcing.CohenEscape.independent`. Its negative model satisfies CH.
+
+The [singleton test argument](forcing/research.md#separating-prediction-at-fixed-large-covering-number)
+also separates finite observation escape itself. In
+`Forcing.CohenEscape.escapeIndependent` both models have cov(ℳ) > ℵ₁.
+The negative model satisfies MA(ℵ₁), which makes 𝔟 too large for escape.
+
+The [translation to tables](../../content/theorems/finite-tests-stationary-escape.md)
+proves stationary escape from this form of prediction. The resulting
+[space](../../content/theorems/stationary-escape-k-rothberger.md) has size
+and compact cofinality ℵ₁. The alternative assumption MA(ℵ₁) also
+raises cov(ℳ) but precludes such a space. The certificate
+`Forcing.CohenEscape.smallCounterexampleSplit` concerns these two
+hypotheses. The implications about spaces are proved separately in Lean.
+The direct product argument below gives the original motivation and
+allows any κ ≥ ℵ₂. The formal proof uses κ = ℵ₂ and binary Cohen reals.
 
 ## Why the dependence on the stage matters
 
