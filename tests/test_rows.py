@@ -552,12 +552,14 @@ def test_discover_near_misses_and_eval_synthetic(tmp_path, monkeypatch, capsys):
     hits = {h["pattern"]: h for h in disc["hits"]}
     assert "010" in hits and hits["010"]["recipe"] == "s003" and hits["010"]["source"] == "named"
 
-    # 2. near_misses finds s002 as a 1-fact near-miss for 010 (missing ~gamma).
+    # 2. near_misses finds s002 as a 1-fact near-miss for 010 (missing ~gamma),
+    # and reports flip_status='cond_witness_only' (since the opposite sign 011 is cond_witness_only).
     nm = u.near_misses(qe, max_unknown=1, timeout_ms=2000)
     assert nm["study"] == "toy" and nm["timed_out"] is False
     obligs = {(o["recipe"], tuple(o["missing_facts"])): o for o in nm["obligations"]}
     assert ("s002", ("~gamma",)) in obligs
     assert obligs[("s002", ("~gamma",))]["unlock_count"] == 1
+    assert obligs[("s002", ("~gamma",))]["flip_status"] == "cond_witness_only"
 
     # 3. eval_recipe reports exact status and nearest target diff.
     ev_hit = st.eval_recipe(qe, "s003")
@@ -580,9 +582,51 @@ def test_discover_near_misses_and_eval_synthetic(tmp_path, monkeypatch, capsys):
 
     assert rows_cli([*base, "near-misses", "toy", "--max-unknown", "1", "--timeout-ms", "2000"]) == 0
     out_nm = capsys.readouterr().out
-    assert "s002" in out_nm and "~gamma" in out_nm
+    assert "s002" in out_nm and "~gamma" in out_nm and "cond_witness_only" in out_nm
 
     assert rows_cli([*base, "eval", "toy", "s002"]) == 0
     out_ev = capsys.readouterr().out
     assert "incomplete" in out_ev and "gamma" in out_ev
+
+
+def test_ambient_aware_where_and_check_all(tmp_path, monkeypatch):
+    """Ambient properties evaluate as True in where/check and allow check_all to match studies."""
+    root, _ = _build_synthetic_sparse_content(tmp_path, monkeypatch)
+    # Add an ambient property 'amb' to the toy slice (beta => amb or simply an ambient property).
+    (root / "properties/amb.md").write_text(
+        "---\n"
+        "name: Ambient\n"
+        "role: secondary\n"
+        "lean: Toy.Amb X\n"
+        "forms:\n"
+        "  adjective: ambient\n"
+        "  predicate: is ambient\n"
+        "  negation: is not ambient\n"
+        "  plural: are ambient\n"
+        "  plural_negation: are not ambient\n"
+        "---\n"
+        "Ambient property.\n"
+    )
+    for sp_dir in (root / "spaces").iterdir():
+        if sp_dir.is_dir():
+            (sp_dir / "amb.md").write_text("---\nvalue: true\nstatus: lean\nlean: Toy.decl\n---\nYes.\n")
+    slice_path = root / "slices/toy.md"
+    raw = slice_path.read_text()
+    meta_str, body = raw.split("---", 2)[1:]
+    meta = yaml.safe_load(meta_str)
+    meta["ambient"] = ["amb"]
+    slice_path.write_text("---\n" + yaml.safe_dump(meta) + "---" + body)
+
+    eng = RowEngine.from_content(load_content(root))
+    st = eng.study("toy")
+    assert st.candidates().where("amb & alpha & gamma").patterns() == ["111"]
+    assert st.candidates().where("~amb").patterns() == []
+    # check_all matches studies where every referenced prop is in properties U ambient
+    # (and at least one is a study property).
+    hits = eng.check_all("amb & alpha & gamma")
+    assert [h["study"] for h in hits] == ["toy"]
+    assert hits[0]["counts"]["unresolved"] == 1
+    # Purely ambient-only queries do not trivially match.
+    with pytest.raises(ValueError, match="no canonical study"):
+        eng.check_all("amb")
 

@@ -14804,6 +14804,102 @@
     {
       "pattern": "00000010011100000010000001",
       "recipe": "product(nested-interval, product(open-extension(cofinite-reals), omega-one-tail-kirch))"
+    },
+    {
+      "pattern": "11110000011110001111000000",
+      "recipe": "one-dense-hilbert-cube"
+    },
+    {
+      "pattern": "11111100011100001000000001",
+      "recipe": "aronszajn-window-cone"
+    },
+    {
+      "pattern": "11110000000110001111000000",
+      "recipe": "sum(one-dense-hilbert-cube, circle)"
+    },
+    {
+      "pattern": "11110000000100001111000000",
+      "recipe": "sum(one-dense-hilbert-cube, dense-segment-fan)"
+    },
+    {
+      "pattern": "11110000011100001111000000",
+      "recipe": "wedge(one-dense-hilbert-cube, dense-segment-fan)"
+    },
+    {
+      "pattern": "11111111011000001001011111",
+      "recipe": "wedge(connected-eberlein-comb, closed-infinite-broom)"
+    },
+    {
+      "pattern": "11110000010100001111000000",
+      "recipe": "wedge(sine-continuum-network, one-dense-hilbert-cube)"
+    },
+    {
+      "pattern": "00001111011000001001011111",
+      "recipe": "indiscrete-double(wedge(connected-eberlein-comb, closed-infinite-broom))"
+    },
+    {
+      "pattern": "11111111011000001001001001",
+      "recipe": "wedge(real-line, wedge(connected-eberlein-comb, closed-infinite-broom))"
+    },
+    {
+      "pattern": "11111110011000001001001001",
+      "recipe": "product(real-line, wedge(connected-eberlein-comb, closed-infinite-broom))"
+    },
+    {
+      "pattern": "11000000011000001001001001",
+      "recipe": "wedge(line-countably-many-origins, wedge(connected-eberlein-comb, closed-infinite-broom))"
+    },
+    {
+      "pattern": "11111111011000000001001001",
+      "recipe": "wedge(wedge(closed-half-plane, long-circle), wedge(connected-eberlein-comb, closed-infinite-broom))"
+    },
+    {
+      "pattern": "00001110011000001001001001",
+      "recipe": "product(product(double-pointed-reals, helly-space), wedge(connected-eberlein-comb, closed-infinite-broom))"
+    },
+    {
+      "pattern": "00001111011000001001001001",
+      "recipe": "indiscrete-double(wedge(real-line, wedge(connected-eberlein-comb, closed-infinite-broom)))"
+    },
+    {
+      "pattern": "00001111011000000001001001",
+      "recipe": "indiscrete-double(wedge(wedge(closed-half-plane, long-circle), wedge(connected-eberlein-comb, closed-infinite-broom)))"
+    },
+    {
+      "pattern": "00001100011100001000000001",
+      "recipe": "indiscrete-double(aronszajn-window-cone)"
+    },
+    {
+      "pattern": "11111100000100001000000001",
+      "recipe": "sum(aronszajn-window-cone, circle)"
+    },
+    {
+      "pattern": "00001100000100001000000001",
+      "recipe": "sum(aronszajn-window-cone, deleted-integer)"
+    },
+    {
+      "pattern": "11111100011000001000000001",
+      "recipe": "wedge(closed-infinite-broom, aronszajn-window-cone)"
+    },
+    {
+      "pattern": "11111100010100001000000001",
+      "recipe": "wedge(lexicographic-hilbert-cube, aronszajn-window-cone)"
+    },
+    {
+      "pattern": "11111100010000001000000001",
+      "recipe": "wedge(arcless-hereditarily-decomposable-continuum, aronszajn-window-cone)"
+    },
+    {
+      "pattern": "00001100011000001000000001",
+      "recipe": "indiscrete-double(wedge(closed-infinite-broom, aronszajn-window-cone))"
+    },
+    {
+      "pattern": "00001100010100001000000001",
+      "recipe": "indiscrete-double(wedge(lexicographic-hilbert-cube, aronszajn-window-cone))"
+    },
+    {
+      "pattern": "00001100010000001000000001",
+      "recipe": "indiscrete-double(wedge(arcless-hereditarily-decomposable-continuum, aronszajn-window-cone))"
     }
   ]
 }

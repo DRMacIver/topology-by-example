@@ -110,12 +110,16 @@ def test_real_data_ergonomic_queries(engine):
     assert ("diamond",) in ax and ax[("diamond",)]["witness_total"] >= 100
     assert ("martins-axiom-aleph-one",) in ax and ax[("martins-axiom-aleph-one",)]["refute_total"] >= 100
 
-    # 2. Check across studies finds Compact Hausdorff with ZFC counterexamples and 100% unresolved hit.
+    # 2. Check across studies finds Compact Hausdorff with ZFC counterexamples and 100% unresolved hit,
+    # and respects ambient properties (matching biconnected-polish-spaces and lipham-spaces too).
     chk = engine.check_all("completely-normal & ~hereditarily-paracompact")
     by_study = {r["study"]: r for r in chk}
     assert "compact-hausdorff" in by_study
     assert by_study["compact-hausdorff"]["zfc_safe"] is False
     assert by_study["compact-hausdorff"]["counts"]["unresolved"] == ch.counts()["unresolved"]
+
+    chk_amb = {r["study"] for r in engine.check_all("biconnected & completely-metrizable & homogeneous")}
+    assert {"polish-spaces", "biconnected-polish-spaces", "lipham-spaces"}.issubset(chk_amb)
 
     # 3. Polish spaces deduplicates equivalent minimal gaps cleanly and covers unresolved rows.
     ps_u = engine.study("polish-spaces").unresolved()

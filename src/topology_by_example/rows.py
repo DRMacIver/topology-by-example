@@ -1823,6 +1823,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         applied_counts: dict[str, int] = {}
         rejected_notes: dict[str, list[str]] = {}
+        problem_notes: dict[str, list[str]] = {}
         if args.apply and not raw_axioms:
             from .sparse_studies import (
                 WITNESSES_FORMAT,
@@ -1860,8 +1861,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                     settled = row_problems(c_apply, sl, sparse_word(h["pattern"]))
                     if settled:
                         pids = ", ".join(sorted({pid for pid, _ in settled}))
-                        rejected_notes.setdefault(sid, []).append(
-                            f"NOTE: {h['recipe']} settles open problem(s) [{pids}] — update content/problems/!"
+                        problem_notes.setdefault(sid, []).append(
+                            f"{h['recipe']} settles open problem(s) [{pids}] — update content/problems/"
                         )
                 if added > 0:
                     write_witnesses_config(
@@ -1940,6 +1941,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 )
                 for note in rej_list[:5]:
                     print(f"  skipped by check_witness: {note}")
+                for note in problem_notes.get(sid, [])[:5]:
+                    print(f"  open-problem note: {note}")
             for h in rep["hits"]:
                 r_out = [rep["study"], h["source"], h["depth"], h["pattern"], h["recipe"]] if scan_all else [
                     h["source"], h["depth"], h["pattern"], h["recipe"]
@@ -1987,8 +1990,25 @@ def main(argv: Sequence[str] | None = None) -> int:
             reports.append(rep)
             for o in rep["obligations"]:
                 merged_obligs.append({"study": st.id, **o})
+        def _flip_prio(o: dict[str, Any]) -> int:
+            fs = o.get("flip_status")
+            if fs == "unresolved":
+                return 0
+            if fs in ("cond_refuted_only", "cond_witness_only"):
+                return 1
+            if fs in ("zfc_witness", "independent"):
+                return 3
+            return 2
+
         merged_obligs.sort(
-            key=lambda o: (-o["unlock_count"], len(o["missing_facts"]), len(o["requires"]), o["study"], o["recipe"])
+            key=lambda o: (
+                -o["unlock_count"],
+                len(o["missing_facts"]),
+                _flip_prio(o),
+                len(o["requires"]),
+                o["study"],
+                o["recipe"],
+            )
         )
         shown = merged_obligs[: args.top] if args.top > 0 else merged_obligs
         if args.format == "table":
@@ -2001,7 +2021,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             if not shown:
                 print("No 0-contradiction near-misses found within limits.")
                 return 0
-        headers = (["study"] if scan_all else []) + ["unlocks", "missing", "recipe", "missing_facts", "requires"]
+        headers = (["study"] if scan_all else []) + ["unlocks", "missing", "flip", "recipe", "missing_facts", "requires"]
         ra = {1, 2} if scan_all else {0, 1}
         rows = [
             (
@@ -2009,6 +2029,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 + [
                     o["unlock_count"],
                     len(o["missing_facts"]),
+                    o.get("flip_status") or "",
                     o["recipe"],
                     ", ".join(o["missing_facts"]),
                     ", ".join(o["requires"]),

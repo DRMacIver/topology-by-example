@@ -928,87 +928,150 @@ pub fn near_misses_study<'py>(
         requires: Vec<String>,
     }
 
-    let result = py
+        let result = py
         .detach(|| -> Result<_, String> {
             let t0 = Instant::now();
             let deadline = Deadline::from_ms(timeout_ms);
-            let mut scanned = 0usize;
-            let mut timed_out = false;
-            let mut row_matches: Vec<RowNear> = Vec::new();
-            let mut by_obligation: BTreeMap<(String, Vec<String>, Vec<String>), Vec<String>> =
-                BTreeMap::new();
-
             let limit = if max_rows == 0 {
                 target_mask.count()
             } else {
                 max_rows
             };
+            let target_rows: Vec<usize> = target_mask.iter_ones().take(limit).collect();
 
-            for r in target_mask.iter_ones().take(limit) {
-                if deadline.is_expired() {
-                    timed_out = true;
-                    break;
-                }
-                scanned += 1;
-                let pat = table.row_pattern(r);
-                let mut targets: Vec<String> =
-                    Vec::with_capacity(table.ambient.len() + table.num_props());
-                for a in &table.ambient {
-                    targets.push(a.clone());
-                }
-                for p in 0..table.num_props() {
-                    if table.row_prop(r, p) {
-                        targets.push(table.properties[p].clone());
-                    } else {
-                        targets.push(format!("~{}", table.properties[p]));
-                    }
-                }
-                let rep = qe.inner.partial_matches(
-                    &targets,
-                    &[],
-                    0,
-                    Some(max_unknown),
-                    per_row_limit,
-                    include_constructions,
-                )?;
-                for m in rep.matches {
-                    if m.contradicted_count > 0 || m.unknown_count > max_unknown {
-                        continue;
-                    }
-                    let mut min_miss = m.minimal_missing_facts.clone();
-                    if min_miss.is_empty() {
-                        min_miss = m.unknown.clone();
-                    }
-                    min_miss.sort();
-                    let mut reqs = m.requires.clone();
-                    reqs.sort();
-                    by_obligation
-                        .entry((m.recipe.clone(), min_miss.clone(), reqs.clone()))
-                        .or_default()
-                        .push(pat.clone());
-                    row_matches.push(RowNear {
-                        pattern: pat.clone(),
-                        recipe: m.recipe,
-                        is_construction: m.is_construction,
-                        unknown: m.unknown,
-                        minimal_missing: min_miss,
-                        requires: reqs,
-                    });
-                }
+            // Build pattern -> status lookup for instant `flip_status` classification on 1-fact obligations.
+            let mut pat_status: HashMap<String, &'static str> =
+                HashMap::with_capacity(table.num_rows);
+            for r in 0..table.num_rows {
+                pat_status.insert(table.row_pattern(r), table.row_statuses[r].as_str());
             }
 
-            let mut aggregated: Vec<(String, Vec<String>, Vec<String>, Vec<String>)> = by_obligation
+            let scanned_atomic = AtomicUsize::new(0);
+            let timed_out_atomic = AtomicBool::new(false);
+
+            let chunk_results: Result<Vec<Vec<RowNear>>, String> = target_rows
+                .par_chunks(16)
+                .map(|chunk| -> Result<Vec<RowNear>, String> {
+                    let mut local = Vec::new();
+                    for &r in chunk {
+                        if deadline.is_expired() {
+                            timed_out_atomic.store(true, Ordering::Relaxed);
+                            break;
+                        }
+                        scanned_atomic.fetch_add(1, Ordering::Relaxed);
+                        let pat = table.row_pattern(r);
+                        let mut targets: Vec<String> =
+                            Vec::with_capacity(table.ambient.len() + table.num_props());
+                        for a in &table.ambient {
+                            targets.push(a.clone());
+                        }
+                        for p in 0..table.num_props() {
+                            if table.row_prop(r, p) {
+                                targets.push(table.properties[p].clone());
+                            } else {
+                                targets.push(format!("~{}", table.properties[p]));
+                            }
+                        }
+                        let rep = qe.inner.partial_matches(
+                            &targets,
+                            &[],
+                            0,
+                            Some(max_unknown),
+                            per_row_limit,
+                            include_constructions,
+                        )?;
+                        for m in rep.matches {
+                            if m.contradicted_count > 0 || m.unknown_count > max_unknown {
+                                continue;
+                            }
+                            let mut min_miss = m.minimal_missing_facts.clone();
+                            if min_miss.is_empty() {
+                                min_miss = m.unknown.clone();
+                            }
+                            min_miss.sort();
+                            let mut reqs = m.requires.clone();
+                            reqs.sort();
+                            local.push(RowNear {
+                                pattern: pat.clone(),
+                                recipe: m.recipe,
+                                is_construction: m.is_construction,
+                                unknown: m.unknown,
+                                minimal_missing: min_miss,
+                                requires: reqs,
+                            });
+                        }
+                    }
+                    Ok(local)
+                })
+                .collect();
+
+            let mut row_matches: Vec<RowNear> = Vec::new();
+            for part in chunk_results? {
+                row_matches.extend(part);
+            }
+            let scanned = scanned_atomic.load(Ordering::Relaxed);
+            let timed_out = timed_out_atomic.load(Ordering::Relaxed);
+
+            let mut by_obligation: BTreeMap<(String, Vec<String>, Vec<String>), Vec<String>> =
+                BTreeMap::new();
+            for rm in &row_matches {
+                by_obligation
+                    .entry((
+                        rm.recipe.clone(),
+                        rm.minimal_missing.clone(),
+                        rm.requires.clone(),
+                    ))
+                    .or_default()
+                    .push(rm.pattern.clone());
+            }
+
+            let compute_flip_status = |miss: &[String], pats: &[String]| -> Option<&'static str> {
+                if miss.len() != 1 || pats.is_empty() {
+                    return None;
+                }
+                let raw = miss[0].as_str();
+                let pname = raw.strip_prefix('~').unwrap_or(raw);
+                let &pidx = table.prop_index.get(pname)?;
+                let mut bytes = pats[0].as_bytes().to_vec();
+                if pidx >= bytes.len() {
+                    return None;
+                }
+                bytes[pidx] = if bytes[pidx] == b'1' { b'0' } else { b'1' };
+                let flipped = String::from_utf8(bytes).ok()?;
+                Some(pat_status.get(&flipped).copied().unwrap_or("refuted"))
+            };
+
+            let mut aggregated: Vec<(
+                String,
+                Vec<String>,
+                Vec<String>,
+                Vec<String>,
+                Option<&'static str>,
+            )> = by_obligation
                 .into_iter()
                 .map(|((rec, miss, reqs), mut pats)| {
                     pats.sort();
                     pats.dedup();
-                    (rec, miss, reqs, pats)
+                    let fs = compute_flip_status(&miss, &pats);
+                    (rec, miss, reqs, pats, fs)
                 })
                 .collect();
+
+            let flip_priority = |fs: Option<&'static str>| -> u8 {
+                match fs {
+                    Some("unresolved") => 0,
+                    Some("cond_refuted_only") | Some("cond_witness_only") => 1,
+                    Some("refuted") => 2,
+                    None => 2,
+                    Some("independent") | Some("zfc_witness") => 3,
+                    _ => 2,
+                }
+            };
             aggregated.sort_by(|a, b| {
                 b.3.len()
                     .cmp(&a.3.len())
                     .then_with(|| a.1.len().cmp(&b.1.len()))
+                    .then_with(|| flip_priority(a.4).cmp(&flip_priority(b.4)))
                     .then_with(|| a.2.len().cmp(&b.2.len()))
                     .then_with(|| a.0.cmp(&b.0))
             });
@@ -1027,12 +1090,13 @@ pub fn near_misses_study<'py>(
     d.set_item("elapsed_ms", elapsed_ms)?;
 
     let agg_list = PyList::empty(py);
-    for (rec, miss, reqs, pats) in aggregated {
+    for (rec, miss, reqs, pats, flip_st) in aggregated {
         let ad = PyDict::new(py);
         ad.set_item("recipe", rec)?;
         ad.set_item("missing_facts", miss)?;
         ad.set_item("requires", reqs)?;
         ad.set_item("unlock_count", pats.len())?;
+        ad.set_item("flip_status", flip_st)?;
         ad.set_item("patterns", pats)?;
         agg_list.append(ad)?;
     }
