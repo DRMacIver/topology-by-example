@@ -1,0 +1,17 @@
+---
+value: independent
+cases:
+- axioms:
+  - continuum-power-aleph-one
+  value: true
+  status: lean
+  lean: TopologyByExample.LiphamUniformPort.cardinality_continuum
+  lean_proof: "TopologyByExample.LiphamUniformPort.cardinality_continuum _ TopologyByExample.ConeBlowUpValues.arens_le"
+- axioms:
+  - ~continuum-power-aleph-one
+  value: false
+  status: lean
+  lean: TopologyByExample.LiphamUniformPort.not_cardinality_continuum
+  lean_proof: "TopologyByExample.LiphamUniformPort.not_cardinality_continuum _ TopologyByExample.ConeBlowUpValues.arens_le"
+---
+The space $B$ is [countable](../arens-square/countable.md). So the bouquet $X$ [has exactly $2^{\aleph_1}$ points](../../theorems/uniform-metric-bridge-bouquet-cardinality.md). This equals $\mathfrak c$ if and only if [$2^{\aleph_1}=\mathfrak c$](../../axioms/continuum-power-aleph-one.md). $\blacksquare$

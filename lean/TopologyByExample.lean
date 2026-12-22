@@ -799,6 +799,7 @@ public import TopologyByExample.Slices.Sparse
 public import TopologyByExample.Slices.SparseBounds
 public import TopologyByExample.Slices.SparseDecision
 public import TopologyByExample.Spaces.AmalgamBouquetValues
+public import TopologyByExample.Spaces.AntichainStrataBases
 public import TopologyByExample.Spaces.AnticompactCorkscrew
 public import TopologyByExample.Spaces.AnticompactCorkscrewValues
 public import TopologyByExample.Spaces.ArensStrata
@@ -825,6 +826,7 @@ public import TopologyByExample.Spaces.FedorchukCardinalities
 public import TopologyByExample.Spaces.FedorchukNotLocallyConnected
 public import TopologyByExample.Spaces.FoldedLines
 public import TopologyByExample.Spaces.FranklinRajagopalanChainValues
+public import TopologyByExample.Spaces.GolombFanValues
 public import TopologyByExample.Spaces.HausdorffBranchSpaceValues
 public import TopologyByExample.Spaces.IteratedBingValues
 public import TopologyByExample.Spaces.IvanovNotLocallyConnected
@@ -834,6 +836,7 @@ public import TopologyByExample.Spaces.LayeredMooreValues
 public import TopologyByExample.Spaces.LongDispersionCone
 public import TopologyByExample.Spaces.ManyOrigins
 public import TopologyByExample.Spaces.MetricAmalgamSize
+public import TopologyByExample.Spaces.MetricBridgeBouquetValues
 public import TopologyByExample.Spaces.MisraLimitDispersion
 public import TopologyByExample.Spaces.OddThreeSphere
 public import TopologyByExample.Spaces.DescendingTree
@@ -3613,6 +3616,7 @@ public import TopologyByExample.Theorems.RothbergerArcs
 public import TopologyByExample.Theorems.DiagonalStrategies
 public import TopologyByExample.Theorems.SubparacompactPaths
 public import TopologyByExample.Theorems.TwoShrinkings
+public import TopologyByExample.Theorems.UniformBridgeSize
 public import TopologyByExample.Theorems.UniformUltrafilterDoubledExtra
 public import TopologyByExample.Theorems.UniformConeReflections
 public import TopologyByExample.Theorems.UnitCommutativity
