@@ -3365,6 +3365,7 @@ public import TopologyByExample.Theorems.CpOrdinalLinear
 public import TopologyByExample.Theorems.CpOrdinalRestriction
 public import TopologyByExample.Theorems.CpSeparable
 public import TopologyByExample.Theorems.CpTightness
+public import TopologyByExample.Theorems.CpWeight
 public import TopologyByExample.Theorems.CpTransfers
 public import TopologyByExample.Theorems.CrookedPlaneRefinement
 public import TopologyByExample.Theorems.Crossing.CompactLift
@@ -4118,6 +4119,8 @@ public import TopologyByExample.Theorems.ParaLindelofShrinking
 public import TopologyByExample.Theorems.ParacompactClosedPoints
 public import TopologyByExample.Theorems.ParacompactRealcompactness
 public import TopologyByExample.Theorems.ParacompactRelative
+public import TopologyByExample.Theorems.ParameterizedHL.CompactEscape
+public import TopologyByExample.Theorems.ParameterizedHL.CpMADPsi
 public import TopologyByExample.Theorems.ParacompactScattered
 public import TopologyByExample.Theorems.ParacompactStrategy
 public import TopologyByExample.Theorems.Paracompactness

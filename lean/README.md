@@ -2456,6 +2456,15 @@ of the chosen levels contains infinitely many monochromatic levels with
 its own initial segment as parameter, all of one fixed colour.
 `ParameterizedHL/Grid` and `Limits` give simultaneous decisions on products
 of cylinders. `Ranks` and `Fusion` prove recurrence and perfectness.
+`Diagonal`, `PositiveLevels` and `PrescribedHits` retain positivity for a
+specified ideal and allow the successful indices to be prescribed exactly.
+`TraceLevels`, `CompactEscape` and `MadLevels` treat compact traces, selective
+ultrafilters and almost disjoint families. `BaireLevels` and `UniformLevels`
+give uniform convergence on a perfect rectangle. `AnalyticTests` proves
+simultaneous convergence for analytic families under a subsequence hypothesis.
+`PsiHits`, `AnalyticPsi` and `CpMADPsi` apply these results to Mrówka spaces
+and to the pointwise topology on their continuous functions. `Theorems/CpWeight`
+bounds the weight of a pointwise function space.
 
 `Theorems/RealIntervalOperations.lean`, `RealSubspaceEmbeddings.lean`,
 `ReciprocalMetricExamples.lean`, `HarmonicSequenceIllustrations.lean`,
