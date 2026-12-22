@@ -1012,8 +1012,13 @@ public import TopologyByExample.Forcing.RandomGuess.CodeBranch
 public import TopologyByExample.Forcing.RandomGuess.CodeCatch
 public import TopologyByExample.Forcing.RandomGuess.CodeFusion
 public import TopologyByExample.Forcing.RandomGuess.CodeGeneric
+public import TopologyByExample.Forcing.RandomGuess.CodeGood
+public import TopologyByExample.Forcing.RandomGuess.CodeNames
+public import TopologyByExample.Forcing.RandomGuess.CodeOneStep
 public import TopologyByExample.Forcing.RandomGuess.CodePoset
 public import TopologyByExample.Forcing.RandomGuess.CodeProper
+public import TopologyByExample.Forcing.RandomGuess.CodeRead
+public import TopologyByExample.Forcing.RandomGuess.CodeSelect
 public import TopologyByExample.Forcing.RandomGuess.CodeSouslin
 public import TopologyByExample.Forcing.RandomGuess.CodeStep
 public import TopologyByExample.Forcing.RandomGuess.Coordinate

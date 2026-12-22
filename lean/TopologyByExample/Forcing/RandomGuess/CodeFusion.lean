@@ -75,12 +75,16 @@ theorem IsGround.stage_mem (h : IsGround V ι r U) (hm : ArithModel W θ N) (hr 
   obtain rfl := hf.2 _ _ _ (ZFSet.mem_sep.mp h3).2 hpt
   exact hw
 
-/-- **The enumerations for the fusion.** The points outside `Y` are treated at odd times. -/
-theorem exists_lists (h : IsGround V ι r U) (hVW : V ⊆ W) (hc : Catching V W U)
-    (hm : ArithModel W θ N) (hr : r ∈ N) (h1 : aleph1In V ∈ N) (hPV : powersetIn V ZFSet.omega ∈ N)
-    (hP : P ∈ W) (hY : Y ∈ W) : ∃ S z z' f e e' b,
-      Lists V W N P (points V U) (indices V Y) S z z' f e e' b ∧
-      ∀ j, e' j → j % 2 = 1 ∧ ∃ l ∈ aleph1In V, l ∈ N ∧ l ∉ Y ∧ z' j = ptX (U l) := by
+/-- **The enumerations for the fusion at a stage** whose set of strings catches the sequences of the
+submodel. The points outside `Y` are treated at odd times. -/
+theorem exists_lists_at (h : IsGround V ι r U) (hVW : V ⊆ W)
+    (hm : ArithModel W θ N) (hr : r ∈ N) (hPV : powersetIn V ZFSet.omega ∈ N)
+    (hP : P ∈ W) (hY : Y ∈ W) {δ : ZFSet.{u}} (hδ : δ ∈ aleph1In V)
+    (hcatch : ∀ (z : ℕ → ℕ → Bool) (f : ℕ → Prop), (∀ j, f j → ∃ β ∈ δ, β ∉ N ∧
+      z j = ptX (U β)) → Catches V (reals N) (setS (U δ)) z f) : ∃ z z' f e e' b,
+      Lists V W N P (points V U) (indices V Y) (setS (U δ)) z z' f e e' b ∧
+      (∀ j, e' j → j % 2 = 1 ∧ ∃ l ∈ aleph1In V, l ∈ N ∧ l ∉ Y ∧ z' j = ptX (U l)) ∧
+      ∀ j, f j → ∃ β ∈ δ, β ∉ N := by
   have hAN := hm.arithClosed
   have hAW := arithClosed_reals (V := W)
   have hω := omega_mem (M := W)
@@ -93,7 +97,6 @@ theorem exists_lists (h : IsGround V ι r U) (hVW : V ⊆ W) (hc : Catching V W 
   have hpt {β : ZFSet.{u}} (hβ : β ∈ aleph1In V) : ZFSet.pair β (natSet (U β)) ∈ r := by
     have := pair_apply_mem hf (a := β) (by rwa [dom_eq_of_isFunc h.func])
     rwa [(h.real β hβ).2] at this
-  obtain ⟨δ, hδ, hcatch⟩ := exists_catches h hVW hc hm hr h1 hPV
   have hδW : δ ∈ W := trans (hVW (aleph1In_mem (M := V))) hδ
   obtain ⟨b, hb, hbN⟩ := exists_rows_eq (W := W) (X := ZFSet.sep (fun w ↦ w ⊆ ZFSet.omega) N)
     (sep_mem_of_definable (by zfdef) hNW) (fun w hw ↦ (ZFSet.mem_sep.mp hw).2)
@@ -123,9 +126,10 @@ theorem exists_lists (h : IsGround V ι r U) (hVW : V ⊆ W) (hc : Catching V W 
   have hE := hset (D := E) (by unfold E; zfdef)
   have hE' := hset (D := E') (by unfold E'; zfdef)
   have hδ1 {β : ZFSet.{u}} (hβ : β ∈ δ) : β ∈ aleph1In V := ho.isTransitive.mem_trans hβ hδ
-  refine ⟨setS (U δ), fun j ↦ ptX (row g j), fun j ↦ ptX (row g (j / 2)),
+  refine ⟨fun j ↦ ptX (row g j), fun j ↦ ptX (row g (j / 2)),
     fun j ↦ F (natSet (row g j)), fun j ↦ E (natSet (row g (j / 2))),
-    fun j ↦ j % 2 = 1 ∧ E' (natSet (row g (j / 2))), b, ?_, ?_⟩
+    fun j ↦ j % 2 = 1 ∧ E' (natSet (row g (j / 2))), b, ?_, ?_,
+    fun j ⟨β, hβ, _, hβN⟩ ↦ ⟨β, hβ, hβN⟩⟩
   · refine ⟨hb, fun G ↦ ?_, ?_, ?_, hpoint,
       hpoint.comp hAW (f := fun p : ℕ × ℕ ↦ (p.1 / 2, p.2)) (Primrec.pair (hdiv.comp .fst) .snd),
       hF, hE.comp hAW hdiv, ?_, ?_, ?_, ⟨h.ar_setS hδ, h.small hδ⟩, hcatch _ _ ?_, ?_⟩
@@ -166,6 +170,16 @@ theorem exists_lists (h : IsGround V ι r U) (hVW : V ⊆ W) (hc : Catching V W 
   · rintro j ⟨hj, β, hβ, h2, hβN, hβY⟩
     exact ⟨hj, β, hδ1 hβ, hβN, hβY, by simp only [hval (hδ1 hβ) h2]⟩
 
+/-- **The enumerations for the fusion.** The points outside `Y` are treated at odd times. -/
+theorem exists_lists (h : IsGround V ι r U) (hVW : V ⊆ W) (hc : Catching V W U)
+    (hm : ArithModel W θ N) (hr : r ∈ N) (h1 : aleph1In V ∈ N) (hPV : powersetIn V ZFSet.omega ∈ N)
+    (hP : P ∈ W) (hY : Y ∈ W) : ∃ S z z' f e e' b,
+      Lists V W N P (points V U) (indices V Y) S z z' f e e' b ∧
+      ∀ j, e' j → j % 2 = 1 ∧ ∃ l ∈ aleph1In V, l ∈ N ∧ l ∉ Y ∧ z' j = ptX (U l) := by
+  obtain ⟨δ, hδ, hcatch⟩ := exists_catches h hVW hc hm hr h1 hPV
+  obtain ⟨z, z', f, e, e', b, hL, he', -⟩ := exists_lists_at h hVW hm hr hPV hP hY hδ hcatch
+  exact ⟨_, z, z', f, e, e', b, hL, he'⟩
+
 /-- Avoiding the point of a stage is arithmetical. -/
 theorem par_avoid : PAr.{u} fun G F (_ : ℕ) ↦
     ∃ m : ℕ, treeOf F ⊆ avoid (treeOf F) (ptX G) m := by
@@ -180,6 +194,33 @@ theorem par_avoid : PAr.{u} fun G F (_ : ℕ) ↦
   · parith [hQ, primrec_len]
   · simp only [← h G F, ← eq_lab_iff, forall_eq]
     exact exists_congr fun m ↦ forall₂_congr fun t ht ↦ (and_iff_right ht).symm
+
+/-- Each condition has a stronger condition which avoids a given point outside `Y`. -/
+theorem exists_avoiding (h : IsGround V ι r U) (hP : IsCodes V W (points V U) (indices V Y) P)
+    {F : Set ℕ} (hF : natSet F ∈ P) {l : ZFSet.{u}} (hl : l ∈ aleph1In V) (hlY : l ∉ Y) :
+    ∃ F' ⊆ F, natSet F' ∈ P ∧ ∃ m, treeOf F' ⊆ avoid (treeOf F') (ptX (U l)) m := by
+  have hAW := arithClosed_reals (V := W)
+  have hAV := arithClosed_reals (V := V)
+  obtain ⟨hFW, -, hFc⟩ := (hP.mem F).mp hF
+  obtain ⟨n, hn⟩ := hFc.exists_avoid hAV hP.point h.injective (l := ⟨l, hl⟩) hlY
+  let F' : Set ℕ := {m | ∃ s ∈ avoid (treeOf F) (ptX (U l)) n, encode s = m}
+  have hF't : treeOf F' = avoid (treeOf F) (ptX (U l)) n := by
+    ext s
+    exact ⟨fun ⟨_, h, he⟩ ↦ encode_injective he ▸ h, fun h ↦ ⟨s, h, rfl⟩⟩
+  refine ⟨F', ?_, (hP.mem F').mpr ⟨?_, fun m ⟨s, _, hs⟩ ↦ ⟨s, hs⟩, hF't ▸ hn n le_rfl⟩, n,
+    fun s hs ↦ ⟨hs, (hF't ▸ hs).2⟩⟩
+  · rintro _ ⟨s, hs, rfl⟩
+    exact hs.1
+  have h2 := ar_mem hFW
+  have h3 : Ar (reals W) fun p : (ℕ × ℕ) × Str ↦ p.2 = lab (ptX (U l)) p.1.2 :=
+    ar_lab hAW (z := fun _ : ℕ ↦ ptX (U l)) ((ar_mono hP.sub (hP.point ⟨l, hl⟩)).comp hAW
+      (f := fun p : ℕ × ℕ ↦ p.2) .snd)
+  obtain ⟨Q, hQ, hQl⟩ : ∃ Q : (ℕ × ℕ) × Str → Prop, Ar (reals W) Q ∧ ∀ j m v,
+    v = lab (ptX (U l)) m ↔ Q ((j, m), v) := ⟨_, h3, fun _ _ _ ↦ Iff.rfl⟩
+  have : Ar (reals W) fun m : ℕ ↦ ∃ s : Seq, (encode s ∈ F ∧ ∀ i : ℕ, n ≤ i → ∀ v : Str,
+      Q ((0, i), v) → ¬ s[i]? = some v) ∧ encode s = m := by arith hAW [h2, hQ]
+  simp only [← hQl, forall_eq] at this
+  exact mem_of_ar this
 
 /-- **Fusion.** Let `R k` be requirements such that below all nodes of each condition in the
 submodel there are conditions with a stronger property which is definable in the submodel. Then
@@ -243,24 +284,8 @@ theorem exists_fusion (h : IsGround V ι r U) (hc : Catching V W U)
         obtain ⟨K, hK, hKa⟩ := par_avoid.bdef hm (h.stage_mem hm hr hPV hl hlN)
         refine ⟨K, hK, fun i t ht ↦ ?_, fun i _ F _ h2 ↦ ⟨fun h ↦ (hk h).elim, fun _ ↦ ?_⟩⟩
         · obtain ⟨F, hF, hFt⟩ := hP.exists_restrict hGP ht
-          obtain ⟨hFW, -, hFc⟩ := (hP.mem F).mp hF
-          obtain ⟨n, hn⟩ := hFc.exists_avoid hAV hP.point h.injective (l := ⟨l, hl⟩) hlY
-          let F' : Set ℕ := {m | ∃ s ∈ avoid (treeOf F) (ptX (U l)) n, encode s = m}
-          have hF't : treeOf F' = avoid (treeOf F) (ptX (U l)) n := by
-            ext s
-            exact ⟨fun ⟨_, h, he⟩ ↦ encode_injective he ▸ h, fun h ↦ ⟨s, h, rfl⟩⟩
-          refine ⟨F', (hP.mem F').mpr ⟨?_, fun m ⟨s, _, hs⟩ ↦ ⟨s, hs⟩, hF't ▸ hn n le_rfl⟩,
-            hF't ▸ fun s hs ↦ hFt ▸ hs.1, (hKa i F').mpr ⟨n, fun s hs ↦ ⟨hs, (hF't ▸ hs).2⟩⟩⟩
-          have h2 := ar_mem hFW
-          have h3 : Ar (reals W) fun p : (ℕ × ℕ) × Str ↦ p.2 = lab (ptX (U l)) p.1.2 :=
-            ar_lab hAW (z := fun _ : ℕ ↦ ptX (U l)) ((ar_mono hP.sub (hP.point ⟨l, hl⟩)).comp hAW
-              (f := fun p : ℕ × ℕ ↦ p.2) .snd)
-          obtain ⟨Q, hQ, hQl⟩ : ∃ Q : (ℕ × ℕ) × Str → Prop, Ar (reals W) Q ∧ ∀ j m v,
-            v = lab (ptX (U l)) m ↔ Q ((j, m), v) := ⟨_, h3, fun _ _ _ ↦ Iff.rfl⟩
-          have : Ar (reals W) fun m : ℕ ↦ ∃ s : Seq, (encode s ∈ F ∧ ∀ i : ℕ, n ≤ i → ∀ v : Str,
-              Q ((0, i), v) → ¬ s[i]? = some v) ∧ encode s = m := by arith hAW [h2, hQ]
-          simp only [← hQl, forall_eq] at this
-          exact mem_of_ar this
+          obtain ⟨F', hFF, hFP, m, hm'⟩ := exists_avoiding h hP hF hl hlY
+          exact ⟨F', hFP, fun s hs ↦ hFt ▸ hFF hs, (hKa i F').mpr ⟨m, hm'⟩⟩
         · rw [hz]
           exact (hKa i F).mp h2
       · refine ⟨fun i _ ↦ i = i, by bdef hne, fun i t ht ↦ hP.dense_restrict hGP
