@@ -223,6 +223,14 @@ public import TopologyByExample.Forcing.FSRandom.Model
 public import TopologyByExample.Forcing.FSRandom.Real
 public import TopologyByExample.Forcing.FSRandom.Spec
 public import TopologyByExample.Forcing.FSRandom.TreeSpec
+public import TopologyByExample.Forcing.HechlerIteration.Book
+public import TopologyByExample.Forcing.HechlerIteration.Cond
+public import TopologyByExample.Forcing.HechlerIteration.Ground
+public import TopologyByExample.Forcing.HechlerIteration.Model
+public import TopologyByExample.Forcing.HechlerIteration.Poset
+public import TopologyByExample.Forcing.HechlerIteration.Preserve
+public import TopologyByExample.Forcing.HechlerIteration.Reals
+public import TopologyByExample.Forcing.HechlerIteration.Step
 public import TopologyByExample.Forcing.Internal.DependentChoice
 public import TopologyByExample.Forcing.Internal.ElementarySeparation
 public import TopologyByExample.Forcing.Internal.HTheta
@@ -632,6 +640,7 @@ public import TopologyByExample.Forcing.Universe.Partition
 public import TopologyByExample.Forcing.Universe.Properties
 public import TopologyByExample.Forcing.Universe.QSet
 public import TopologyByExample.Forcing.Universe.Realised
+public import TopologyByExample.Forcing.Universe.RealisedHechler
 public import TopologyByExample.Forcing.Universe.RealisedMixed
 public import TopologyByExample.Forcing.Universe.RealisedRandom
 public import TopologyByExample.Forcing.Universe.RealisedSacks

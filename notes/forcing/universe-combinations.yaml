@@ -44,8 +44,8 @@ realised:
 - {cell: '2B', row: plain, souslin: true, by: [Mathias]}
 - {cell: '3', row: power, souslin: true, by: [Fischer-Steprans]}
 - {cell: '3', row: plain, souslin: true, by: [Fischer-Steprans and a Souslin tree]}
-- {cell: '5', row: power, souslin: true, by: [Hechler]}
-- {cell: '5', row: plain, souslin: true, by: [Hechler]}
+- {cell: '5', row: power, souslin: true, by: [Hechler], lean: realised_hechler_power}
+- {cell: '5', row: plain, souslin: true, by: [Hechler], lean: realised_hechler}
 - {cell: '6', row: power, souslin: true, by: [9e], lean: realised_random_bounding_power}
 - {cell: '6', row: plain, souslin: true, by: [9d], lean: realised_random_bounding}
 - {cell: '6', row: power, souslin: false, by: [random over MA]}
