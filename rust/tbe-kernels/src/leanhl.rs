@@ -1076,7 +1076,11 @@ impl Highlighter {
                 i = j;
                 continue;
             }
-            let (c, clen) = char_at(code, i);
+            let (c, clen) = if x < 0x80 {
+                (x as char, 1)
+            } else {
+                char_at(code, i)
+            };
             if pygments {
                 let rest = &code[i..];
                 if x == b'/' && rest.starts_with("/-") {
@@ -1179,14 +1183,22 @@ impl Highlighter {
                     let (next_j, seg_pure) = self.name_run_pure(code, j);
                     j = next_j;
                     all_pure &= seg_pure;
-                    if j + 1 < n && b[j] == b'.' && self.name_first_no_us(char_at(code, j + 1).0) {
-                        dots.push(j - i);
+                    if j + 1 < n && b[j] == b'.' {
                         let nb = b[j + 1];
-                        all_pure &= nb < 0x80;
-                        j += 1 + char_at(code, j + 1).1;
-                    } else {
-                        break;
+                        let (next_ok, next_len) = if nb < 0x80 {
+                            (self.ascii[nb as usize] & A_NAME_FIRST != 0, 1)
+                        } else {
+                            let (nc, ncl) = char_at(code, j + 1);
+                            (name_first_no_us(nc), ncl)
+                        };
+                        if next_ok {
+                            dots.push(j - i);
+                            all_pure &= nb < 0x80;
+                            j += 1 + next_len;
+                            continue;
+                        }
                     }
+                    break;
                 }
                 let v = &code[i..j];
                 let start = i;
