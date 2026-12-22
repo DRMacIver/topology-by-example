@@ -6,18 +6,14 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.FiniteSubsetOrder.CodedProperties
-public import TopologyByExample.Theorems.CWComplexProperties
-public import TopologyByExample.Spaces.Pseudocircle
-import TopologyByExample.Theorems.FiniteCovers
+public import TopologyByExample.Theorems.PseudocircleRetractions
 
 /-!
 # Infinitely many independent loops in the coded space
 
 For each top point there is a retraction onto a four-point circle which sends only that point
-to one of the two open points. A path meets only finitely many members of a suitable infinite
-family of top points. A path missing the distinguished open point is null-homotopic in the
-circle. If finitely many loops generated the fundamental group, a sufficiently late retraction
-would therefore induce the trivial map while fixing a nontrivial loop.
+to one of the two open points. Every point has a neighbourhood containing at most one member of a
+suitable infinite family of top points, so the fundamental group is not finitely generated.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -34,49 +30,6 @@ variable {I : Type} [LinearOrder I] [Coding I]
 
 open Pseudocircle
 
-private theorem circle_specializes {x y : Pseudocircle} (h : x ≤ y) : y ⤳ x :=
-  specializes_iff_forall_open.mpr fun _ ho hx ↦ Pseudocircle.isOpen_iff.mp ho h hx
-
-/-- A path avoiding one of the open points of the four-point circle is null-homotopic. -/
-private theorem null_of_avoid {x : Pseudocircle} (p : Path x x) (h : ∀ t, p t ≠ b₀) :
-    p.Homotopic (Path.refl x) := by
-  let Y := {y : Pseudocircle // y ≠ b₀}
-  let c : Y := ⟨b₁, by decide⟩
-  have hle (y : Y) : y.val ≤ b₁ := by
-    obtain ⟨y, hy⟩ := y
-    revert hy
-    cases y <;> decide
-  have hY : ContractibleSpace Y := by
-    rw [contractible_iff_id_nullhomotopic]
-    refine ⟨c, ⟨⟨⟨fun q ↦ if q.1 = 0 then q.2 else c, ?_⟩,
-      fun y ↦ by simp, fun y ↦ by simp⟩⟩⟩
-    refine ⟨fun U hU ↦ ?_⟩
-    obtain ⟨W, hW, rfl⟩ := isOpen_induced_iff.mp hU
-    rcases W.eq_empty_or_nonempty with rfl | hne
-    · simp
-    by_cases hc : (b₁ : Pseudocircle) ∈ W
-    · have : (fun q : unitInterval × Y ↦ if q.1 = 0 then q.2 else c) ⁻¹' (Subtype.val ⁻¹' W) =
-          {q | q.1 ≠ 0} ∪ {q | q.2.val ∈ W} := by
-        ext q
-        by_cases hq : q.1 = 0 <;> simp [hq, c, hc]
-      rw [this]
-      exact (isOpen_ne.preimage continuous_fst).union
-        (hW.preimage (continuous_subtypeVal.comp continuous_snd))
-    · have : (fun q : unitInterval × Y ↦ if q.1 = 0 then q.2 else c) ⁻¹' (Subtype.val ⁻¹' W) =
-          ∅ := by
-        ext q
-        have hq2 : q.2.val ∉ W := fun h ↦ hc (Pseudocircle.isOpen_iff.mp hW (hle q.2) h)
-        by_cases hq : q.1 = 0 <;> simp [hq, c, hc, hq2]
-      rw [this]
-      exact isOpen_empty
-  let q : Path (⟨x, by simpa using h 0⟩ : Y) ⟨x, by simpa using h 0⟩ :=
-    { toFun := fun t ↦ ⟨p t, h t⟩
-      continuous_toFun := p.continuous.subtype_mk _
-      source' := Subtype.ext p.source
-      target' := Subtype.ext p.target }
-  have hq : q.Homotopic (Path.refl _) := SimplyConnectedSpace.paths_homotopic _ _
-  exact hq.map ⟨Subtype.val, continuous_subtypeVal⟩
-
 /-- The retraction determined by a top point and a pair of indices below it. -/
 noncomputable def retract (y c : Subsets I) : Coded I → Pseudocircle
   | isolated _ => b₁
@@ -85,7 +38,8 @@ noncomputable def retract (y c : Subsets I) : Coded I → Pseudocircle
     exact if q = ⟨y, 3⟩ then b₀ else if q = ⟨y ∆ c, 0⟩ then a₀ else if q ≤ ⟨y, 3⟩ then a₁ else b₁
 
 omit [Coding I] in
-private theorem retract_mono {y c : Subsets I} (hc : IsPair c) {p q : Point I} (h : p ≤ q) :
+/-- The retraction preserves the order. -/
+theorem retract_mono {y c : Subsets I} (hc : IsPair c) {p q : Point I} (h : p ≤ q) :
     retract y c (ordered p) ≤ retract y c (ordered q) := by
   classical
   rcases h.eq_or_lt with rfl | hlt
@@ -220,24 +174,33 @@ def circle (y : Subsets I) (i j : I) : Pseudocircle → Coded I
   | b₀ => ordered ⟨y, 3⟩
   | b₁ => ordered ⟨y ∆ {Sum.inl i}, 3⟩
 
+omit [Coding I] in
+/-- The two lower points of the circle lie below both of its upper points. -/
+theorem circle_le (y : Subsets I) {i j : I} (hij : i ≤ j) :
+    (⟨y ∆ {Sum.inl i, Sum.inr j}, 0⟩ : Point I) ≤ ⟨y, 3⟩ ∧
+      (⟨y ∆ {Sum.inl i, Sum.inr j}, 0⟩ : Point I) ≤ ⟨y ∆ {Sum.inl i}, 3⟩ ∧
+      (⟨y, 0⟩ : Point I) ≤ ⟨y, 3⟩ ∧ (⟨y, 0⟩ : Point I) ≤ ⟨y ∆ {Sum.inl i}, 3⟩ := by
+  have hd : (y ∆ {Sum.inl i, Sum.inr j}) ∆ (y ∆ {Sum.inl i}) = ({Sum.inr j} : Subsets I) := by
+    rw [symmDiff_translate]
+    ext x
+    by_cases h1 : x = Sum.inl i <;> by_cases h2 : x = Sum.inr j <;>
+      simp_all [Finset.mem_symmDiff]
+  have h00 : (⟨y ∆ {Sum.inl i, Sum.inr j}, 0⟩ : Point I) ≤ ⟨y, 3⟩ :=
+    zero_le_iff.mpr (Or.inr (Or.inr (Or.inr ⟨rfl, rfl, i, j, hij, by
+      rw [symmDiff_comm, symmDiff_left_cancel']⟩)))
+  have h01 : (⟨y ∆ {Sum.inl i, Sum.inr j}, 0⟩ : Point I) ≤ ⟨y ∆ {Sum.inl i}, 3⟩ :=
+    zero_le_iff.mpr (Or.inr (Or.inr (Or.inl ⟨show (0 : Fin 4) ≤ 1 by decide, rfl, j, hd⟩)))
+  have h11 : (⟨y, 0⟩ : Point I) ≤ ⟨y ∆ {Sum.inl i}, 3⟩ :=
+    zero_le_iff.mpr (Or.inr (Or.inl ⟨rfl, show (2 : Fin 4) ≤ 3 by decide, i,
+      symmDiff_left_cancel' _ _⟩))
+  have h10 : (⟨y, 0⟩ : Point I) ≤ ⟨y, 3⟩ := Point.same_le y (by decide)
+  exact ⟨h00, h01, h10, h11⟩
+
 /-- The four-point circle is embedded continuously. -/
 theorem continuous_circle (y : Subsets I) {i j : I} (hij : i ≤ j) :
     Continuous (circle y i j) := by
   have hmono {a b : Pseudocircle} (h : a ≤ b) : circle y i j b ⤳ circle y i j a := by
-    have hd : (y ∆ {Sum.inl i, Sum.inr j}) ∆ (y ∆ {Sum.inl i}) = ({Sum.inr j} : Subsets I) := by
-      rw [symmDiff_translate]
-      ext x
-      by_cases h1 : x = Sum.inl i <;> by_cases h2 : x = Sum.inr j <;>
-        simp_all [Finset.mem_symmDiff]
-    have h00 : (⟨y ∆ {Sum.inl i, Sum.inr j}, 0⟩ : Point I) ≤ ⟨y, 3⟩ :=
-      zero_le_iff.mpr (Or.inr (Or.inr (Or.inr ⟨rfl, rfl, i, j, hij, by
-        rw [symmDiff_comm, symmDiff_left_cancel']⟩)))
-    have h01 : (⟨y ∆ {Sum.inl i, Sum.inr j}, 0⟩ : Point I) ≤ ⟨y ∆ {Sum.inl i}, 3⟩ :=
-      zero_le_iff.mpr (Or.inr (Or.inr (Or.inl ⟨show (0 : Fin 4) ≤ 1 by decide, rfl, j, hd⟩)))
-    have h11 : (⟨y, 0⟩ : Point I) ≤ ⟨y ∆ {Sum.inl i}, 3⟩ :=
-      zero_le_iff.mpr (Or.inr (Or.inl ⟨rfl, show (2 : Fin 4) ≤ 3 by decide, i,
-        symmDiff_left_cancel' _ _⟩))
-    have h10 : (⟨y, 0⟩ : Point I) ≤ ⟨y, 3⟩ := Point.same_le y (by decide)
+    obtain ⟨h00, h01, h10, h11⟩ := circle_le y hij
     rcases Pseudocircle.le_def.mp h with rfl | hlow
     · exact specializes_rfl
     cases a <;> cases b <;> simp only [IsLow, not_true, not_false_eq_true, and_self,
@@ -282,134 +245,71 @@ theorem joined (p q : Point I) : Joined (ordered p : Coded I) (ordered q) := by
       ((specializes_iff.mpr h).joinedIn (mem_univ _) (mem_univ _)).joined.symm) p q
   exact Quotient.exact this
 
-private theorem homotopic_cast {X : Type} [TopologicalSpace X] {a b : X} (h : a = b)
-    {p : Path b b} (hp : p.Homotopic (Path.refl b)) :
-    (p.cast h h).Homotopic (Path.refl a) := by
-  subst h
-  exact hp
+/-- An infinite family of finite sets, any two of which differ in at least three left elements. -/
+noncomputable def separated (e : ℕ ↪ I) (n : ℕ) : Subsets I :=
+  ((Finset.range (3 * n)).map e).map ⟨Sum.inl, Sum.inl_injective⟩
 
-/-- If a retraction kills all loops at one point, it also kills those at the endpoint of a path. -/
-private theorem null_of_conjugates {X K : Type} [TopologicalSpace X] [TopologicalSpace K]
-    (i : C(K, X)) (r : C(X, K)) (hi : LeftInverse r i) {x : X} {k : K} (γ : Path x (i k))
-    (h : ∀ p : Path x x, (p.map r.continuous).Homotopic (Path.refl _)) (q : Path k k) :
-    q.Homotopic (Path.refl k) := by
-  let u := Path.Homotopic.Quotient.mk (γ.map r.continuous)
-  let v := Path.Homotopic.Quotient.mk ((q.map i.continuous).map r.continuous)
-  have hp := h ((γ.trans (q.map i.continuous)).trans γ.symm)
-  rw [Path.map_trans, Path.map_trans] at hp
-  have he : (u.trans v).trans u.symm = Path.Homotopic.Quotient.refl _ := Quotient.sound hp
-  have hv : v = Path.Homotopic.Quotient.refl _ := by
-    have h1 : (u.trans v) = u := by
-      calc
-        u.trans v = ((u.trans v).trans u.symm).trans u := by
-          rw [Path.Homotopic.Quotient.trans_assoc (u.trans v), Path.Homotopic.Quotient.symm_trans,
-            Path.Homotopic.Quotient.trans_refl]
-        _ = u := by rw [he, Path.Homotopic.Quotient.refl_trans]
-    calc
-      v = (u.symm.trans u).trans v := by
-        rw [Path.Homotopic.Quotient.symm_trans, Path.Homotopic.Quotient.refl_trans]
-      _ = u.symm.trans u := by rw [Path.Homotopic.Quotient.trans_assoc, h1]
-      _ = _ := Path.Homotopic.Quotient.symm_trans u
-  have hv' : ((q.map i.continuous).map r.continuous).Homotopic (Path.refl _) := Quotient.exact hv
-  convert homotopic_cast (hi k).symm hv' using 1
-  ext t
-  exact (hi (q t)).symm
+omit [Coding I] in
+/-- At most one top point over the separated family lies above sets with given left elements. -/
+theorem separated_unique (e : ℕ ↪ I) {u v : Subsets I} (huv : SameLeft u v) {n m : ℕ}
+    {a b a' b' : Fin 4} (h₁ : Link a b (u ∆ separated e n))
+    (h₂ : Link a' b' (v ∆ separated e m)) : n = m := by
+  have hy (n k : ℕ) : Sum.inl (e k) ∈ separated e n ↔ k < 3 * n := by simp [separated]
+  have key {u v : Subsets I} (huv : SameLeft u v) {n m : ℕ} {a b a' b' : Fin 4}
+      (hl1 : Link a b (u ∆ separated e n)) (hl2 : Link a' b' (v ∆ separated e m))
+      (hnm : n < m) : False := by
+    have hcase (k : ℕ) (h1 : 3 * n ≤ k) (h2 : k < 3 * m) :
+        Sum.inl (e k) ∈ u ∆ separated e n ∨ Sum.inl (e k) ∈ v ∆ separated e m := by
+      have h3 : Sum.inl (e k) ∉ separated e n := by rw [hy]; omega
+      have h4 : Sum.inl (e k) ∈ separated e m := (hy m k).mpr h2
+      simp only [Finset.mem_symmDiff, h3, h4, huv (e k)]
+      tauto
+    have hinj {a b : ℕ} (h : e a = e b) : a = b := e.injective h
+    rcases hcase (3 * n) (by omega) (by omega) with h0 | h0 <;>
+    rcases hcase (3 * n + 1) (by omega) (by omega) with h1 | h1 <;>
+    rcases hcase (3 * n + 2) (by omega) (by omega) with h2 | h2 <;>
+    first
+    | exact absurd (hinj (hl1.left_unique h0 h1)) (by omega)
+    | exact absurd (hinj (hl1.left_unique h0 h2)) (by omega)
+    | exact absurd (hinj (hl1.left_unique h1 h2)) (by omega)
+    | exact absurd (hinj (hl2.left_unique h0 h1)) (by omega)
+    | exact absurd (hinj (hl2.left_unique h0 h2)) (by omega)
+    | exact absurd (hinj (hl2.left_unique h1 h2)) (by omega)
+  rcases lt_trichotomy n m with h | h | h
+  · exact (key huv h₁ h₂ h).elim
+  · exact h
+  · exact (key (fun i ↦ (huv i).symm) h₂ h₁ h).elim
+
+omit [Coding I] in
+/-- The retraction sends only its own top point to the distinguished open point. -/
+theorem eq_top_of_retract {y c : Subsets I} {q : Point I} (h : retract y c (ordered q) = b₀) :
+    q = ⟨y, 3⟩ := by
+  by_contra hq
+  simp only [retract, hq, ite_false] at h
+  split_ifs at h
 
 /-- No finite set of loops generates the fundamental group at a point of the ordered part. -/
 theorem not_finitelyGeneratedFundamentalGroup [Uncountable I] :
     ¬FinitelyGeneratedFundamentalGroupSpace (Coded I) := by
-  classical
-  intro hfg
   have : Infinite I := inferInstance
   let e : ℕ ↪ I := Infinite.natEmbedding I
-  let y (n : ℕ) : Subsets I := (Finset.range (3 * n)).image fun k ↦ Sum.inl (e k)
-  have hy (n k : ℕ) : Sum.inl (e k) ∈ y n ↔ k < 3 * n := by simp [y]
   let i : I := e 0
-  let r (n : ℕ) : C(Coded I, Pseudocircle) :=
-    ⟨retract (y n) {Sum.inl i, Sum.inr i}, continuous_retract ⟨i, i, le_rfl, rfl⟩⟩
-  let c (n : ℕ) : C(Pseudocircle, Coded I) := ⟨circle (y n) i i, continuous_circle _ le_rfl⟩
-  have hrc (n : ℕ) : LeftInverse (r n) (c n) := retract_circle (y n) i i
-  let x : Coded I := ordered ⟨∅, 0⟩
-  have hnear (z : Coded I) : ∃ U, IsOpen U ∧ z ∈ U ∧ {n | ordered ⟨y n, 3⟩ ∈ U}.Finite := by
-    rcases z with ⟨z, k⟩ | d
+  refine PseudocircleRetractions.not_finitelyGenerated (ordered ⟨∅, 0⟩)
+    (fun n ↦ ⟨retract (separated e n) {Sum.inl i, Sum.inr i},
+      continuous_retract ⟨i, i, le_rfl, rfl⟩⟩)
+    (fun n ↦ ⟨circle (separated e n) i i, continuous_circle _ le_rfl⟩)
+    (fun n ↦ retract_circle (separated e n) i i) (fun n ↦ joined ⟨∅, 0⟩ ⟨separated e n, 0⟩)
+    (fun n ↦ ordered ⟨separated e n, 3⟩) (fun n z h ↦ ?_) fun z ↦ ?_
+  · rcases z with q | d
+    · exact congrArg ordered (eq_top_of_retract h)
+    · exact absurd h (by simp [retract])
+  · rcases z with ⟨z, k⟩ | d
     · refine ⟨_, isOpen_column z, ordered_mem_column z k, Set.Subsingleton.finite ?_⟩
-      have key {n m : ℕ} (hn : ordered ⟨y n, 3⟩ ∈ column z) (hm : ordered ⟨y m, 3⟩ ∈ column z)
-          (hnm : n < m) : False := by
-        obtain ⟨u, hu, hlu⟩ := hn _ rfl
-        obtain ⟨v, hv, hlv⟩ := hm _ rfl
-        have hl1 := zero_le_iff.mp hlu
-        have hl2 := zero_le_iff.mp hlv
-        have huv (k : ℕ) : Sum.inl (e k) ∈ u ↔ Sum.inl (e k) ∈ v := (hu _).trans (hv _).symm
-        have hcase (k : ℕ) (h1 : 3 * n ≤ k) (h2 : k < 3 * m) :
-            Sum.inl (e k) ∈ u ∆ y n ∨ Sum.inl (e k) ∈ v ∆ y m := by
-          have h3 : Sum.inl (e k) ∉ y n := by rw [hy]; omega
-          have h4 : Sum.inl (e k) ∈ y m := (hy m k).mpr h2
-          simp only [Finset.mem_symmDiff, h3, h4, huv k]
-          tauto
-        have hinj {a b : ℕ} (h : e a = e b) : a = b := e.injective h
-        rcases hcase (3 * n) (by omega) (by omega) with h0 | h0 <;>
-        rcases hcase (3 * n + 1) (by omega) (by omega) with h1 | h1 <;>
-        rcases hcase (3 * n + 2) (by omega) (by omega) with h2 | h2 <;>
-        first
-        | exact absurd (hinj (hl1.left_unique h0 h1)) (by omega)
-        | exact absurd (hinj (hl1.left_unique h0 h2)) (by omega)
-        | exact absurd (hinj (hl1.left_unique h1 h2)) (by omega)
-        | exact absurd (hinj (hl2.left_unique h0 h1)) (by omega)
-        | exact absurd (hinj (hl2.left_unique h0 h2)) (by omega)
-        | exact absurd (hinj (hl2.left_unique h1 h2)) (by omega)
       intro n hn m hm
-      rcases lt_trichotomy n m with h | h | h
-      · exact (key hn hm h).elim
-      · exact h
-      · exact (key hm hn h).elim
+      obtain ⟨u, hu, hlu⟩ := hn _ rfl
+      obtain ⟨v, hv, hlv⟩ := hm _ rfl
+      exact separated_unique e (fun i ↦ (hv i).trans (hu i).symm) (zero_le_iff.mp hlu)
+        (zero_le_iff.mp hlv)
     · exact ⟨_, isOpen_singleton_isolated d, rfl, by simp⟩
-  have havoid (p : Path x x) : ∀ᶠ n in atTop, ∀ t, p t ≠ ordered ⟨y n, 3⟩ := by
-    choose U hU hzU hfin using hnear
-    obtain ⟨s, -, hs⟩ := (isCompact_range p.continuous).elim_nhds_subcover U
-      fun z _ ↦ (hU z).mem_nhds (hzU z)
-    have hf : (⋃ z ∈ s, {n | ordered ⟨y n, 3⟩ ∈ U z}).Finite :=
-      s.finite_toSet.biUnion fun z _ ↦ hfin z
-    rw [← Nat.cofinite_eq_atTop]
-    refine hf.subset fun n hn ↦ ?_
-    simp only [mem_compl_iff, mem_ofPred_eq, not_forall, not_not] at hn
-    obtain ⟨t, ht⟩ := hn
-    obtain ⟨z, hz, hz'⟩ := mem_iUnion₂.mp (hs ⟨t, rfl⟩)
-    exact mem_iUnion₂.mpr ⟨z, hz, by change ordered _ ∈ U z; rwa [← ht]⟩
-  have hnull (p : Path x x) : ∀ᶠ n in atTop, (p.map (r n).continuous).Homotopic (Path.refl _) := by
-    filter_upwards [havoid p] with n hn
-    refine null_of_avoid _ fun t h ↦ ?_
-    change retract _ _ (p t) = b₀ at h
-    have hpt := hn t
-    generalize p t = z at h hpt
-    rcases z with q | d
-    · have hq : q ≠ ⟨y n, 3⟩ := fun h ↦ hpt (congrArg ordered h)
-      simp only [retract, hq, ite_false] at h
-      split_ifs at h
-    · simp [retract] at h
-  obtain ⟨s, hs, hsf⟩ := Group.fg_iff.mp (hfg.out x)
-  have hall : ∀ᶠ n in atTop, ∀ g ∈ s, FundamentalGroup.map (r n) x g = 1 := by
-    refine (eventually_all_finite hsf).mpr fun g _ ↦ ?_
-    rcases g with ⟨q⟩
-    refine Quotient.inductionOn q fun p ↦ ?_
-    filter_upwards [hnull p] with n hn
-    exact congrArg End.of (Quotient.sound hn)
-  obtain ⟨n, hn⟩ := hall.exists
-  have hker : Subgroup.closure s ≤ (FundamentalGroup.map (r n) x).ker :=
-    (Subgroup.closure_le _).mpr fun {g} hg ↦ hn g hg
-  rw [hs] at hker
-  have htriv (p : Path x x) : (p.map (r n).continuous).Homotopic (Path.refl _) := by
-    have := hker (Subgroup.mem_top (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p)))
-    exact Path.Homotopic.Quotient.eq.mp (congrArg End.asHom this)
-  have hloop (q : Path a₁ a₁) : q.Homotopic (Path.refl a₁) :=
-    null_of_conjugates (c n) (r n) (hrc n) (joined ⟨∅, 0⟩ ⟨y n, 0⟩).somePath htriv q
-  have hsub : Subsingleton (FundamentalGroup Pseudocircle a₁) := by
-    refine ⟨fun a b ↦ ?_⟩
-    have hone (a : FundamentalGroup Pseudocircle a₁) : a = 1 := by
-      rcases a with ⟨q⟩
-      exact Quotient.inductionOn q fun p ↦ congrArg End.of (Quotient.sound (hloop p))
-    rw [hone a, hone b]
-  obtain ⟨f⟩ := fundamentalGroup a₁
-  have := f.symm.injective.subsingleton
-  exact not_subsingleton (Multiplicative ℤ) this
 
 end TopologyByExample.FiniteSubsetOrder.Coded

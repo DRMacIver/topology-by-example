@@ -247,40 +247,147 @@ impl PyCellTable {
         let mut reasons: Vec<(u32, cells::ReasonSupply)> = Vec::with_capacity(reason_cells.len());
         // (the reasons this call has asked for, by what names them for other spaces)
         let mut asked: FxHashMap<Box<[u32]>, usize> = FxHashMap::default();
-        let mut lexicon = self.lexicon.lock().unwrap();
-        for cell in reason_cells {
-            let (s, p) = self.table.cell_of(cell);
-            let c = self.table.cells[cell as usize];
-            if c.flags & cells::PRESENT == 0 || c.theorem == cells::NONE {
-                return Err(PyKeyError::new_err(format!(
-                    "no derived value of {} for {}",
-                    self.properties[p as usize], self.spaces[s as usize]
-                )));
+        if let Some(held) = self.reasons.get().filter(|_| reason_cells.len() >= 128) {
+            enum Plan {
+                Alias(u32, usize),
+                Known(u32, u32),
+                Native(u32, usize, Option<Box<[u32]>>),
+                Py(u32, [String; 2], Option<Box<[u32]>>),
             }
-            let key = self.table.reason_key(cell);
-            if let Some(key) = &key {
-                if let Some(&k) = asked.get(key) {
-                    reasons.push((cell, cells::ReasonSupply::Alias(k)));
-                    continue;
+            let mut plans: Vec<Plan> = Vec::with_capacity(reason_cells.len());
+            let mut native_jobs: Vec<(u32, u32, Vec<(u32, Vec<reasons::Item>)>)> = Vec::new();
+            let mut lexicon = self.lexicon.lock().unwrap();
+            for cell in reason_cells {
+                let (s, p) = self.table.cell_of(cell);
+                let c = self.table.cells[cell as usize];
+                if c.flags & cells::PRESENT == 0 || c.theorem == cells::NONE {
+                    return Err(PyKeyError::new_err(format!(
+                        "no derived value of {} for {}",
+                        self.properties[p as usize], self.spaces[s as usize]
+                    )));
                 }
-                if let Some(n) = self.table.known_reason(key) {
-                    reasons.push((cell, cells::ReasonSupply::Known(n)));
-                    continue;
+                let key = self.table.reason_key(cell);
+                if let Some(key) = &key {
+                    if let Some(&k) = asked.get(key) {
+                        plans.push(Plan::Alias(cell, k));
+                        continue;
+                    }
+                    if let Some(n) = self.table.known_reason(key) {
+                        plans.push(Plan::Known(cell, n));
+                        continue;
+                    }
+                    asked.insert(key.clone(), plans.len());
                 }
-                asked.insert(key.clone(), reasons.len());
+                if let Some(groups) = held.model.groups(&self.table, cell) {
+                    let theorem = c.theorem;
+                    if !lexicon.theorems.contains_key(&theorem) {
+                        let name = host.call_method1(intern!(py, "theorem_name"), (&self.theorems[theorem as usize],))?;
+                        lexicon.theorems.insert(theorem, text(&name)?.to_owned());
+                    }
+                    for (subject, items) in &groups {
+                        if *subject != s && !lexicon.subjects.contains_key(subject) {
+                            let id = match self.spaces.get(*subject as usize) {
+                                Some(id) => id,
+                                None => &held.others[*subject as usize - self.spaces.len()],
+                            };
+                            let name = host.call_method1(intern!(py, "subject"), (id,))?;
+                            lexicon.subjects.insert(*subject, text(&name)?.to_owned());
+                        }
+                        for item in items {
+                            let wkey = (item.condition, item.id);
+                            if lexicon.words.contains_key(&wkey) {
+                                continue;
+                            }
+                            let id = if item.condition {
+                                &held.conditions[item.id as usize]
+                            } else {
+                                &self.properties[item.id as usize]
+                            };
+                            type Forms = (String, bool, bool, String, String, String, String, bool, bool);
+                            let (adjective, lacks, has, not_one, not_many, one, many, negative_one, negative_many): Forms =
+                                host.call_method1(intern!(py, "words"), (item.condition, id))?.extract()?;
+                            lexicon.words.insert(
+                                wkey,
+                                reasons::Words {
+                                    adjective,
+                                    copular: [lacks, has],
+                                    verb: [[not_one, not_many], [one, many]],
+                                    negative: [negative_one, negative_many],
+                                },
+                            );
+                        }
+                    }
+                    let job_idx = native_jobs.len();
+                    native_jobs.push((s, theorem, groups));
+                    plans.push(Plan::Native(cell, job_idx, key));
+                } else {
+                    let (plain, capital): (String, String) = host
+                        .call_method1(
+                            reason_attr,
+                            (&self.spaces[s as usize], &self.properties[p as usize]),
+                        )?
+                        .extract()?;
+                    plans.push(Plan::Py(cell, [plain, capital], key));
+                }
             }
-            let (plain, capital): (String, String) = match self.native_reason_locked(host, cell, &mut lexicon)? {
-                Some(words) => words,
-                None => host
-                    .call_method1(
-                        reason_attr,
-                        (&self.spaces[s as usize], &self.properties[p as usize]),
-                    )?
-                    .extract()?,
-            };
-            reasons.push((cell, cells::ReasonSupply::New([plain, capital], key)));
+            let lex_ref: &Lexicon = &lexicon;
+            let mut rendered: Vec<Option<[String; 2]>> = py.detach(|| {
+                tbe_kernels::par::map_indexed(&native_jobs, 0, 256, |(space, theorem, groups)| {
+                    let plain = reasons::reason(groups, *space, &lex_ref.theorems[theorem], lex_ref);
+                    let capital = reasons::cap_html(&plain);
+                    Some([plain, capital])
+                })
+            });
+            drop(lexicon);
+            for plan in plans {
+                match plan {
+                    Plan::Alias(cell, k) => reasons.push((cell, cells::ReasonSupply::Alias(k))),
+                    Plan::Known(cell, n) => reasons.push((cell, cells::ReasonSupply::Known(n))),
+                    Plan::Native(cell, idx, key) => {
+                        let pair = rendered[idx].take().unwrap();
+                        reasons.push((cell, cells::ReasonSupply::New(pair, key)));
+                    }
+                    Plan::Py(cell, pair, key) => {
+                        reasons.push((cell, cells::ReasonSupply::New(pair, key)));
+                    }
+                }
+            }
+        } else {
+            let mut lexicon = self.lexicon.lock().unwrap();
+            for cell in reason_cells {
+                let (s, p) = self.table.cell_of(cell);
+                let c = self.table.cells[cell as usize];
+                if c.flags & cells::PRESENT == 0 || c.theorem == cells::NONE {
+                    return Err(PyKeyError::new_err(format!(
+                        "no derived value of {} for {}",
+                        self.properties[p as usize], self.spaces[s as usize]
+                    )));
+                }
+                let key = self.table.reason_key(cell);
+                if let Some(key) = &key {
+                    if let Some(&k) = asked.get(key) {
+                        reasons.push((cell, cells::ReasonSupply::Alias(k)));
+                        continue;
+                    }
+                    if let Some(n) = self.table.known_reason(key) {
+                        reasons.push((cell, cells::ReasonSupply::Known(n)));
+                        continue;
+                    }
+                    asked.insert(key.clone(), reasons.len());
+                }
+                let (plain, capital): (String, String) = match self.native_reason_locked(host, cell, &mut lexicon)? {
+                    Some(words) => words,
+                    None => host
+                        .call_method1(
+                            reason_attr,
+                            (&self.spaces[s as usize], &self.properties[p as usize]),
+                        )?
+                        .extract()?,
+                };
+                reasons.push((cell, cells::ReasonSupply::New([plain, capital], key)));
+            }
+            drop(lexicon);
         }
-        drop(lexicon);
         self.table.supply_with_aliases(slots, reasons);
         Ok(())
     }
@@ -330,7 +437,32 @@ impl PyCellTable {
                 .collect();
             specs.push(Spec::Proofs { space: *s, own });
         }
-        let missing = self.table.missing_batch(&specs, root_number);
+        let missing = py.detach(|| self.table.missing_batch(&specs, root_number));
+        self.supply_missing(py, missing, root)?;
+        Ok(root_number)
+    }
+
+    pub(crate) fn warm_properties_root(
+        &self,
+        py: Python<'_>,
+        root: &str,
+        props: &[(u32, bool, bool, bool)],
+    ) -> PyResult<u8> {
+        let root_number = self.root(root)?;
+        let mut specs = Vec::with_capacity(props.len() * 2);
+        for &(p, is_main, has_t, has_f) in props {
+            if is_main {
+                specs.push(Spec::Column { property: p });
+            } else {
+                if has_t {
+                    specs.push(Spec::FactSpaces { property: p, value: true });
+                }
+                if has_f {
+                    specs.push(Spec::FactSpaces { property: p, value: false });
+                }
+            }
+        }
+        let missing = py.detach(|| self.table.missing_batch(&specs, root_number));
         self.supply_missing(py, missing, root)?;
         Ok(root_number)
     }
@@ -348,7 +480,7 @@ impl PyCellTable {
             .filter(|&t| !self.table.derived[t].is_empty())
             .map(|t| Spec::Derived { theorem: t as u32 })
             .collect();
-        let missing = self.table.missing_batch(&specs, root_number);
+        let missing = py.detach(|| self.table.missing_batch(&specs, root_number));
         self.supply_missing(py, missing, root)?;
         Ok(root_number)
     }
@@ -835,6 +967,186 @@ impl PyCellTable {
     fn native_reason_of(&self, py: Python<'_>, space: &str, property: &str) -> PyResult<Option<(String, String)>> {
         let cell = self.table.cell_index(self.space(space)?, self.property(property)?);
         self.native_reason(self.host.bind(py), cell)
+    }
+
+    /// Compute native reasons for every derived cell of `spaces` (filtered to `properties` when
+    /// provided) in one batch call, returning `(unique_reasons, [(space, property, reason_idx)])`.
+    /// Each cell is worded directly by `native_reason_locked` with zero shortcutting.
+    #[pyo3(signature = (spaces, properties=None, threads=None))]
+    fn native_reasons_for_spaces(
+        &self,
+        py: Python<'_>,
+        spaces: Vec<String>,
+        properties: Option<Vec<String>>,
+        threads: Option<usize>,
+    ) -> PyResult<Py<PyAny>> {
+        let Some(held) = self.reasons.get() else {
+            let empty_u = pyo3::types::PyList::empty(py);
+            let empty_e = pyo3::types::PyList::empty(py);
+            return Ok(PyTuple::new(py, [empty_u.as_any(), empty_e.as_any()])?.into_any().unbind());
+        };
+        let host = self.host.bind(py);
+        let prop_indices: Vec<u32> = match properties {
+            Some(ps) => ps
+                .iter()
+                .filter_map(|p| self.property_index.get(p).copied())
+                .collect(),
+            None => (0..self.properties.len() as u32).collect(),
+        };
+        let space_indices: Vec<u32> = spaces
+            .iter()
+            .filter_map(|s| self.space_index.get(s).copied())
+            .collect();
+        let mut lexicon = self.lexicon.lock().unwrap();
+        // Deduplicate by `reason_key(cell)` first so ~330k own-space duplicates skip group
+        // construction and string formatting entirely; warm lexicon entries under the GIL, then
+        // render all remaining unique jobs in parallel outside the GIL.
+        let mut key_to_job: FxHashMap<Box<[u32]>, usize> = FxHashMap::default();
+        let mut jobs: Vec<(u32, u32, Vec<(u32, Vec<reasons::Item>)>)> = Vec::new();
+        let mut cell_jobs: Vec<(u32, u32, usize)> = Vec::new();
+        for &s in &space_indices {
+            for &p in &prop_indices {
+                let cell = self.table.cell_index(s, p);
+                let c = self.table.cells[cell as usize];
+                if c.flags & cells::PRESENT == 0
+                    || c.flags & cells::DERIVATION == 0
+                    || c.flags & cells::ASSERTED != 0
+                    || c.value == cells::INDEPENDENT
+                {
+                    continue;
+                }
+                let rkey = self.table.reason_key(cell);
+                if let Some(ref k) = rkey {
+                    if let Some(&jidx) = key_to_job.get(k) {
+                        cell_jobs.push((s, p, jidx));
+                        continue;
+                    }
+                }
+                let Some(groups) = held.model.groups(&self.table, cell) else {
+                    continue;
+                };
+                let theorem = c.theorem;
+                if !lexicon.theorems.contains_key(&theorem) {
+                    let name = host.call_method1(intern!(py, "theorem_name"), (&self.theorems[theorem as usize],))?;
+                    lexicon.theorems.insert(theorem, text(&name)?.to_owned());
+                }
+                for (subject, items) in &groups {
+                    if *subject != s && !lexicon.subjects.contains_key(subject) {
+                        let id = match self.spaces.get(*subject as usize) {
+                            Some(id) => id,
+                            None => &held.others[*subject as usize - self.spaces.len()],
+                        };
+                        let name = host.call_method1(intern!(py, "subject"), (id,))?;
+                        lexicon.subjects.insert(*subject, text(&name)?.to_owned());
+                    }
+                    for item in items {
+                        let key = (item.condition, item.id);
+                        if lexicon.words.contains_key(&key) {
+                            continue;
+                        }
+                        let id = if item.condition {
+                            &held.conditions[item.id as usize]
+                        } else {
+                            &self.properties[item.id as usize]
+                        };
+                        type Forms = (String, bool, bool, String, String, String, String, bool, bool);
+                        let (adjective, lacks, has, not_one, not_many, one, many, negative_one, negative_many): Forms =
+                            host.call_method1(intern!(py, "words"), (item.condition, id))?.extract()?;
+                        lexicon.words.insert(
+                            key,
+                            reasons::Words {
+                                adjective,
+                                copular: [lacks, has],
+                                verb: [[not_one, not_many], [one, many]],
+                                negative: [negative_one, negative_many],
+                            },
+                        );
+                    }
+                }
+                let jidx = jobs.len();
+                jobs.push((s, theorem, groups));
+                if let Some(k) = rkey {
+                    key_to_job.insert(k, jidx);
+                }
+                cell_jobs.push((s, p, jidx));
+            }
+        }
+        let lex_ref: &Lexicon = &lexicon;
+        let max_threads = threads.unwrap_or(0);
+        let rendered_plains: Vec<String> = py.detach(|| {
+            if max_threads == 1 {
+                jobs.iter()
+                    .map(|(space, theorem, groups)| {
+                        reasons::reason(groups, *space, &lex_ref.theorems[theorem], lex_ref)
+                    })
+                    .collect()
+            } else {
+                tbe_kernels::par::map_indexed(&jobs, max_threads, 256, |(space, theorem, groups)| {
+                    reasons::reason(groups, *space, &lex_ref.theorems[theorem], lex_ref)
+                })
+            }
+        });
+        drop(lexicon);
+        let mut unique: Vec<(String, String)> = Vec::new();
+        let mut unique_map: FxHashMap<String, u32> = FxHashMap::default();
+        let mut job_to_unique: Vec<u32> = Vec::with_capacity(rendered_plains.len());
+        for plain in rendered_plains {
+            let idx = match unique_map.get(&plain) {
+                Some(&i) => i,
+                None => {
+                    let capital = reasons::cap_html(&plain);
+                    let i = unique.len() as u32;
+                    unique.push((plain.clone(), capital));
+                    unique_map.insert(plain, i);
+                    i
+                }
+            };
+            job_to_unique.push(idx);
+        }
+        let py_unique = pyo3::types::PyList::empty(py);
+        for (plain, capital) in &unique {
+            let tup = PyTuple::new(py, [PyString::new(py, plain), PyString::new(py, capital)])?;
+            py_unique.append(tup)?;
+        }
+        let mut py_spaces: Vec<Option<Bound<'_, PyString>>> = vec![None; self.spaces.len()];
+        for &s in &space_indices {
+            py_spaces[s as usize] = Some(PyString::new(py, &self.spaces[s as usize]));
+        }
+        let mut py_props: Vec<Option<Bound<'_, PyString>>> = vec![None; self.properties.len()];
+        for &p in &prop_indices {
+            py_props[p as usize] = Some(PyString::new(py, &self.properties[p as usize]));
+        }
+        // Build entries list directly via CPython C-API to reuse interned space/property PyStrings.
+        let py_entries = unsafe {
+            let list_ptr = pyo3::ffi::PyList_New(cell_jobs.len() as pyo3::ffi::Py_ssize_t);
+            if list_ptr.is_null() {
+                return Err(PyErr::fetch(py));
+            }
+            for (k, &(s, p, jidx)) in cell_jobs.iter().enumerate() {
+                let idx = job_to_unique[jidx];
+                let tup = pyo3::ffi::PyTuple_New(3);
+                if tup.is_null() {
+                    pyo3::ffi::Py_DECREF(list_ptr);
+                    return Err(PyErr::fetch(py));
+                }
+                let s_ptr = py_spaces[s as usize].as_ref().unwrap().as_ptr();
+                let p_ptr = py_props[p as usize].as_ref().unwrap().as_ptr();
+                let i_ptr = pyo3::ffi::PyLong_FromUnsignedLong(idx as std::os::raw::c_ulong);
+                if i_ptr.is_null() {
+                    pyo3::ffi::Py_DECREF(tup);
+                    pyo3::ffi::Py_DECREF(list_ptr);
+                    return Err(PyErr::fetch(py));
+                }
+                pyo3::ffi::Py_INCREF(s_ptr);
+                pyo3::ffi::Py_INCREF(p_ptr);
+                pyo3::ffi::PyTuple_SET_ITEM(tup, 0, s_ptr);
+                pyo3::ffi::PyTuple_SET_ITEM(tup, 1, p_ptr);
+                pyo3::ffi::PyTuple_SET_ITEM(tup, 2, i_ptr);
+                pyo3::ffi::PyList_SET_ITEM(list_ptr, k as pyo3::ffi::Py_ssize_t, tup);
+            }
+            Bound::from_owned_ptr(py, list_ptr)
+        };
+        Ok(PyTuple::new(py, [py_unique.as_any(), py_entries.as_any()])?.into_any().unbind())
     }
 
     /// The rows of the table of a space's properties (`views._SpaceCells.rows`).

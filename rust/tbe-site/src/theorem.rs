@@ -8,7 +8,7 @@
 
 use std::fmt::Write as _;
 use std::path::Path;
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 
 use rustc_hash::{FxHashMap, FxHashSet};
@@ -22,8 +22,8 @@ use crate::direct::{
     take_body_buffer, write_base_footer, write_escaped,
 };
 use crate::engine::{
-    can_dedup_dir, dedup_want_href, ensure_parent_dirs_fds, page_dir, recycle, with_dir_dedup,
-    write_and_scan_in_dir_fd, MathJax, NavCache, VouchedNav, Written,
+    can_dedup_dir, dedup_want_href, ensure_parent_dirs_fds, page_dir, recycle,
+    with_dir_dedup_shared, write_and_scan_in_dir_fd, MathJax, NavCache, VouchedNav, Written,
 };
 use crate::examples::{self, List as ExampleList};
 use crate::mathtext::{extract_math, plain_tokens, restore_math_with, TexLint};
@@ -960,9 +960,26 @@ impl TheoremSite {
         }
 
         let name_html = self.render_inline_name(t, host)?;
-        out.push_str("\n\n<h1>");
+        out.push_str("\n\n");
+        let h1_start = out.len();
+        out.push_str("<h1>");
         out.push_str(&name_html);
-        out.push_str("</h1>\n\n");
+        out.push_str("</h1>");
+        if !name_html
+            .bytes()
+            .any(|b| matches!(b, b'<' | b'>' | b'&' | b'{' | b'%' | b'\r' | b'\\' | b'$'))
+        {
+            regions.push(Region {
+                start: h1_start,
+                end: out.len(),
+                links: Vec::new(),
+                ids: Vec::new(),
+                landmarks: Vec::new(),
+                whole: true,
+            });
+            push_skip_math(h1_start, out.len());
+        }
+        out.push_str("\n\n");
 
         if let Some(stmt) = self.statement_html(t) {
             out.push_str("<p class=\"statement\">");
@@ -992,7 +1009,26 @@ impl TheoremSite {
                 push_skip_math(sl_start, out.len());
             }
         }
-        out.push_str("\n<dl class=\"facts\">\n");
+        out.push('\n');
+        let facts_start = out.len();
+        let plain_zfc_facts = t.status == "lean"
+            && t.axioms.is_empty()
+            && t.kind != ThmKind::Transfer
+            && !(t.kind == ThmKind::General && (!t.concerns_props.is_empty() || t.has_concerns_ops_raw));
+        if plain_zfc_facts {
+            out.push_str("<dl class=\"facts\">\n  <div><dt>Axioms</dt><dd>ZFC only</dd></div>\n</dl>");
+            regions.push(Region {
+                start: facts_start,
+                end: out.len(),
+                links: Vec::new(),
+                ids: Vec::new(),
+                landmarks: Vec::new(),
+                whole: true,
+            });
+            push_skip_math(facts_start, out.len());
+            out.push_str("\n\n<div class=\"prose\">\n");
+        } else {
+        out.push_str("<dl class=\"facts\">\n");
         if t.status != "lean" {
             if let Some(d) = self.draft_html.get(&t.status) {
                 out.push_str("<div><dt>Status</dt><dd>");
@@ -1048,6 +1084,7 @@ impl TheoremSite {
             out.push_str("</dd></div>");
         }
         out.push_str("</dl>\n\n<div class=\"prose\">\n");
+        }
         let (body_html, excluded) = self.render_body(t, root, tex_lint, host)?;
         out.push_str(&body_html);
         out.push_str("\n</div>\n\n");
@@ -1208,7 +1245,7 @@ impl TheoremSite {
         if total == 0 {
             return Ok((Vec::new(), Vec::new()));
         }
-        let env = crate::engine::environment(templates.to_path_buf());
+        let env = crate::engine::environment_arc(templates.to_path_buf());
         let site_val = crate::pages::value(&self.site_json, &Default::default());
         let nav_items: Vec<(&str, &str, bool, Vec<&str>)> = self
             .site_json
@@ -1240,6 +1277,38 @@ impl TheoremSite {
             .map_err(|e| RenderError::Site(format!("{first_path}: {e}")))?
             .0;
         let tex_lint = TexLint::default();
+        let cap = if max_threads == 0 { 4 } else { max_threads };
+        let threads = if total < 64 {
+            1
+        } else {
+            std::thread::available_parallelism()
+                .map_or(1, |n| n.get())
+                .min(cap)
+                .min(total)
+        };
+        let (shared_derived, shared_space) = if compact_links == 2 && !check_scan && threads > 1 {
+            if let Some(ref ct) = self.cell_table {
+                let ct_ptr = Arc::as_ptr(ct) as usize;
+                let d_bits: Arc<Vec<AtomicU64>> = Arc::new(
+                    (0..ct.cells.len().div_ceil(64))
+                        .map(|_| AtomicU64::new(0))
+                        .collect(),
+                );
+                let s_bits: Arc<Vec<AtomicU64>> = Arc::new(
+                    (0..ct.spaces.len().div_ceil(64))
+                        .map(|_| AtomicU64::new(0))
+                        .collect(),
+                );
+                (
+                    Some((ct_ptr, self.cell_root, d_bits)),
+                    Some((ct_ptr, self.cell_root, s_bits)),
+                )
+            } else {
+                (None, None)
+            }
+        } else {
+            (None, None)
+        };
 
         let render_idx = |i: usize| -> Result<(Written, Vec<(String, String)>), RenderError> {
             let t = &self.theorems[i];
@@ -1262,7 +1331,12 @@ impl TheoremSite {
             let nav_ref: &VouchedNav = nav_arc.as_deref().unwrap_or(&default_nav);
             let dir = can_dedup_dir(&t.page_path, compact_links, check_scan)
                 .then(|| page_dir(&t.page_path));
-            with_dir_dedup(dir, || {
+            let (sd, ss) = if dir == Some("theorems") {
+                (shared_derived.clone(), shared_space.clone())
+            } else {
+                (None, None)
+            };
+            with_dir_dedup_shared(dir, sd, ss, || {
                 let (buf, buf_start, mut regions, excluded) = self.render_one(t, nav_ref, &tex_lint, host)?;
                 let w = write_and_scan_in_dir_fd(
                     &dir_fds,
@@ -1279,15 +1353,6 @@ impl TheoremSite {
             })
         };
 
-        let cap = if max_threads == 0 { 4 } else { max_threads };
-        let threads = if total < 64 {
-            1
-        } else {
-            std::thread::available_parallelism()
-                .map_or(1, |n| n.get())
-                .min(cap)
-                .min(total)
-        };
         if threads <= 1 {
             let mut out_written = Vec::with_capacity(total);
             let mut out_excluded = Vec::new();

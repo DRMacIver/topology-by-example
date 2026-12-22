@@ -107,11 +107,53 @@ end S
 
 
 def test_checks_every_award():
+    import os
+
     records = gen.load_records()
-    expected = 0
-    for path in sorted(gen.SOLUTIONS.glob("*.yaml")):
-        raw = safe_load_yaml(path.read_text(encoding="utf-8"))  # (what ``yaml.safe_load`` gives)
-        expected += len(raw["awards"]) if "awards" in raw else 1
+    paths = sorted(gen.SOLUTIONS.glob("*.yaml"))
+    n_workers = min(4, os.process_cpu_count() or 1)
+    if n_workers > 1 and len(paths) >= 256 and hasattr(os, "fork") and not os.environ.get("PYTEST_XDIST_WORKER"):
+        children: list[tuple[int, int]] = []
+        for idx in range(n_workers):
+            chunk = paths[idx::n_workers]
+            r_fd, w_fd = os.pipe()
+            pid = os.fork()
+            if pid == 0:
+                os.close(r_fd)
+                try:
+                    n = 0
+                    for path in chunk:
+                        raw = safe_load_yaml(path.read_text(encoding="utf-8"))
+                        n += len(raw["awards"]) if "awards" in raw else 1
+                    os.write(w_fd, f"OK:{n}".encode("ascii"))
+                    os.close(w_fd)
+                    os._exit(0)
+                except BaseException as exc:
+                    os.write(w_fd, f"ERR:{type(exc).__name__}: {exc}".encode("utf-8", errors="replace"))
+                    os.close(w_fd)
+                    os._exit(1)
+            os.close(w_fd)
+            children.append((pid, r_fd))
+        expected = 0
+        errors: list[str] = []
+        for pid, r_fd in children:
+            parts = []
+            while data := os.read(r_fd, 65536):
+                parts.append(data)
+            os.close(r_fd)
+            _, status = os.waitpid(pid, 0)
+            msg = b"".join(parts).decode("utf-8", errors="replace")
+            if status != 0 or not msg.startswith("OK:"):
+                errors.append(msg or f"worker exited with status {status}")
+            else:
+                expected += int(msg[3:])
+        if errors:
+            raise AssertionError("; ".join(errors))
+    else:
+        expected = 0
+        for path in paths:
+            raw = safe_load_yaml(path.read_text(encoding="utf-8"))  # (what ``yaml.safe_load`` gives)
+            expected += len(raw["awards"]) if "awards" in raw else 1
     assert len(records) == expected > 0
     _, awards = request(*records)
     assert [a["label"] for a in awards] == [r.label for r in records]

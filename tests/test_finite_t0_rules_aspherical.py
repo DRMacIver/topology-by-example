@@ -94,28 +94,73 @@ def _mechanical(gens, rels):
 
 
 def test_random_presentations_agree_with_mechanical_checks():
+    import os
+
     rng = random.Random(7)
-    checked = 0
-    for _ in range(40):
-        gens = rng.choice([2, 2, 3])
-        rels = [A.letters(T.random_word(rng, gens, rng.randint(3, 9)))
-                for _ in range(rng.choice([1, 2, 2, 3]))]
-        # The samples are seeded, but the checks run under wall-clock alarms (SIGALRM), so a loaded CI
-        # machine can raise `Timeout` on a sample that is fast elsewhere. Skip such a sample rather than
-        # fail; `checked > 5` below still requires most samples to have been compared.
-        try:
-            got = A.presentation_facts(gens, rels, seconds=1.0)
-            mech = _mechanical(gens, rels)
-        except R.Timeout:
-            continue
-        if mech.torsion_free is not None and TF in got:
-            assert got[TF][0] == mech.torsion_free, (gens, rels, got, mech)
-            checked += 1
-        if mech.finite and mech.trivial is False:
-            assert got.get(ASPH, (False,))[0] is False and got.get(TF, (False,))[0] is False
-        if got.get(ASPH, (None,))[0] is True:
-            assert got[TF][0] is True
-            assert not (mech.finite and mech.trivial is False)
+    samples = [
+        (gens, [A.letters(T.random_word(rng, gens, rng.randint(3, 9)))
+                for _ in range(rng.choice([1, 2, 2, 3]))])
+        for _ in range(40)
+        for gens in (rng.choice([2, 2, 3]),)
+    ]
+
+    def _run_chunk(chunk):
+        ok = 0
+        for gens, rels in chunk:
+            # The samples are seeded, but the checks run under wall-clock alarms (SIGALRM), so a loaded CI
+            # machine can raise `Timeout` on a sample that is fast elsewhere. Skip such a sample rather than
+            # fail; `checked > 5` below still requires most samples to have been compared.
+            try:
+                got = A.presentation_facts(gens, rels, seconds=1.0)
+                mech = _mechanical(gens, rels)
+            except R.Timeout:
+                continue
+            if mech.torsion_free is not None and TF in got:
+                assert got[TF][0] == mech.torsion_free, (gens, rels, got, mech)
+                ok += 1
+            if mech.finite and mech.trivial is False:
+                assert got.get(ASPH, (False,))[0] is False and got.get(TF, (False,))[0] is False
+            if got.get(ASPH, (None,))[0] is True:
+                assert got[TF][0] is True
+                assert not (mech.finite and mech.trivial is False)
+        return ok
+
+    n_workers = min(4, os.process_cpu_count() or 1)
+    if n_workers > 1 and hasattr(os, "fork") and not os.environ.get("PYTEST_XDIST_WORKER"):
+        children = []
+        for k in range(n_workers):
+            r_fd, w_fd = os.pipe()
+            pid = os.fork()
+            if pid == 0:
+                os.close(r_fd)
+                try:
+                    n = _run_chunk(samples[k::n_workers])
+                    os.write(w_fd, f"OK:{n}".encode("ascii"))
+                    os.close(w_fd)
+                    os._exit(0)
+                except BaseException as exc:
+                    os.write(w_fd, f"ERR:{type(exc).__name__}: {exc}".encode("utf-8", errors="replace"))
+                    os.close(w_fd)
+                    os._exit(1)
+            os.close(w_fd)
+            children.append((pid, r_fd))
+        checked = 0
+        errors = []
+        for pid, r_fd in children:
+            parts = []
+            while data := os.read(r_fd, 65536):
+                parts.append(data)
+            os.close(r_fd)
+            _, status = os.waitpid(pid, 0)
+            msg = b"".join(parts).decode("utf-8", errors="replace")
+            if status != 0 or not msg.startswith("OK:"):
+                errors.append(msg or f"worker exited with status {status}")
+            else:
+                checked += int(msg[3:])
+        if errors:
+            raise AssertionError("; ".join(errors))
+    else:
+        checked = _run_chunk(samples)
     assert checked > 5
 
 

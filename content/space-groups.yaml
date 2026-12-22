@@ -7,7 +7,7 @@
 - id: finite
   name: Finite spaces
   spaces: [empty-space, one-point-space, three-point-discrete, sierpinski-space, sierpinski-square,
-           sierpinski-cube, four-point-crown, nonzero-sign-triples, antipodal-sign-triples, two-pole-antipodal-sign-triples, sign-triple-symmetry-quotient, point-plus-sierpinski,
+           sierpinski-cube, four-point-crown, nonzero-sign-triples, antipodal-sign-triples, two-pole-antipodal-sign-triples, two-pole-sign-triples, sign-triple-symmetry-quotient, point-plus-sierpinski,
            point-plus-indiscrete-pair, two-indiscrete-pairs, indiscrete-pair-closed-extension,
            indiscrete-pair-open-extension, pseudocircle]
 - id: euclidean

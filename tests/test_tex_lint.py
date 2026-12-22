@@ -14,6 +14,10 @@ pytestmark = pytest.mark.skipif(not hasattr(_query, "plain_tex"), reason="needs 
 
 LETTERS = "abcxyzABXYnmk"
 DIGITS = "0123456789"
+_EMPTY_SPACE = ("", " ")
+_SPACES = ("", "", " ")
+_ESCAPED = ("\\{", "\\}", "\\,", "\\;", "\\!", "\\|", "\\ ")
+_TEXT_CHARS = "ab 1,.-"
 
 
 def parses(latex: str) -> bool:
@@ -28,62 +32,67 @@ class Formulas:
 
     def __init__(self, seed: int) -> None:
         self.rng = random.Random(seed)
+        self._random = self.rng.random
+        self._choice = self.rng.choice
+        self._randint = self.rng.randint
         self.symbols, self.one, self.two, self.marks, self.script_marks = _query.plain_tex_tables()
 
     def argument(self, depth: int, digit: bool) -> str:
-        rng = self.rng
-        q = rng.random()
+        choice = self._choice
+        q = self._random()
         if q < 0.25:
-            return " " + rng.choice(LETTERS)
+            return " " + choice(LETTERS)
         if q < 0.4 and digit:
-            return rng.choice(["", " "]) + rng.choice(DIGITS)
-        return rng.choice(["", " "]) + "{" + self.sequence(depth + 1) + "}"
+            return choice(_EMPTY_SPACE) + choice(DIGITS)
+        return choice(_EMPTY_SPACE) + "{" + self.sequence(depth + 1) + "}"
 
     def atom(self, depth: int) -> str:
-        rng = self.rng
-        r = rng.random()
+        choice = self._choice
+        r = self._random()
         if r < 0.25:
-            return rng.choice(LETTERS)
+            return choice(LETTERS)
         if r < 0.35:
-            return rng.choice(DIGITS)
+            return choice(DIGITS)
         if r < 0.47:
-            return rng.choice(self.marks)
+            return choice(self.marks)
         if r < 0.70:
-            return "\\" + rng.choice(self.symbols) + rng.choice(["", " "])
+            return "\\" + choice(self.symbols) + choice(_EMPTY_SPACE)
         if r < 0.74:
-            return rng.choice(["\\{", "\\}", "\\,", "\\;", "\\!", "\\|", "\\ "])
+            return choice(_ESCAPED)
         if depth > 3:
-            return rng.choice(LETTERS)
+            return choice(LETTERS)
         if r < 0.84:
             return "{" + self.sequence(depth + 1) + "}"
         if r < 0.92:
-            return "\\" + rng.choice(self.one) + self.argument(depth, False)
+            return "\\" + choice(self.one) + self.argument(depth, False)
         if r < 0.95:
-            return "\\" + rng.choice(self.two) + self.argument(depth, True) + self.argument(depth, True)
+            return "\\" + choice(self.two) + self.argument(depth, True) + self.argument(depth, True)
         if r < 0.975:
-            return "\\operatorname{" + "".join(rng.choice(LETTERS) for _ in range(rng.randint(1, 4))) + "}"
-        return "\\text{" + "".join(rng.choice("ab 1,.-") for _ in range(rng.randint(1, 6))) + "}"
+            return "\\operatorname{" + "".join(choice(LETTERS) for _ in range(self._randint(1, 4))) + "}"
+        return "\\text{" + "".join(choice(_TEXT_CHARS) for _ in range(self._randint(1, 6))) + "}"
 
     def script(self, depth: int) -> str:
-        rng = self.rng
-        r = rng.random()
+        choice = self._choice
+        r = self._random()
         if r < 0.3:
-            return rng.choice(LETTERS)
+            return choice(LETTERS)
         if r < 0.45:
-            return rng.choice(DIGITS)
+            return choice(DIGITS)
         if r < 0.55:
-            return rng.choice(self.script_marks)
+            return choice(self.script_marks)
         if r < 0.75:
-            return "\\" + rng.choice(self.symbols) + rng.choice(["", " "])
+            return "\\" + choice(self.symbols) + choice(_EMPTY_SPACE)
         return "{" + self.sequence(depth + 1) + "}"
 
     def sequence(self, depth: int = 0) -> str:
-        rng = self.rng
+        choice = self._choice
+        rand = self._random
         out = []
-        for _ in range(rng.randint(1, 5 if depth else 8)):
+        append = out.append
+        for _ in range(self._randint(1, 5 if depth else 8)):
             s = self.atom(depth)
-            r = rng.random()
-            gap = rng.choice(["", " "])
+            r = rand()
+            gap = choice(_EMPTY_SPACE)
             if r < 0.2:
                 s += gap + "_" + gap + self.script(depth)
             elif r < 0.35:
@@ -92,7 +101,7 @@ class Formulas:
                 s += "_" + self.script(depth) + "^" + self.script(depth)
             elif r < 0.5:
                 s += "^" + self.script(depth) + "_" + self.script(depth)
-            out.append(s + rng.choice(["", "", " "]))
+            append(s + choice(_SPACES))
         return "".join(out)
 
 
@@ -108,20 +117,242 @@ def test_refuses_what_the_parser_refuses():
         assert not _query.plain_tex(latex), latex
 
 
+def _read_exact(fd: int, n: int) -> bytes:
+    import os
+
+    buf = bytearray()
+    while len(buf) < n:
+        chunk = os.read(fd, n - len(buf))
+        if not chunk:
+            return bytes(buf)
+        buf.extend(chunk)
+    return bytes(buf)
+
+
+def _write_all(fd: int, data: bytes) -> None:
+    import os
+
+    view = memoryview(data)
+    while view:
+        written = os.write(fd, view)
+        view = view[written:]
+
+
+class _TexPool:
+    """Module-scoped persistent forked workers so repeated checks pay fork cost once."""
+
+    def __init__(self, n_workers: int) -> None:
+        import os
+        import pickle
+        import struct
+
+        self.workers: list[tuple[int, int, int]] = []
+        for idx in range(n_workers):
+            in_r, in_w = os.pipe()
+            out_r, out_w = os.pipe()
+            pid = os.fork()
+            if pid == 0:
+                os.close(in_w)
+                os.close(out_r)
+                for _, p_in_w, p_out_r in self.workers:
+                    os.close(p_in_w)
+                    os.close(p_out_r)
+                try:
+                    while True:
+                        hdr = _read_exact(in_r, 5)
+                        if len(hdr) < 5:
+                            break
+                        tag, size = struct.unpack("!BI", hdr)
+                        err = b""
+                        count = 0
+                        try:
+                            if tag == 0:
+                                payload = _read_exact(in_r, size)
+                                if len(payload) < size:
+                                    break
+                                items = pickle.loads(payload)
+                                for latex in items:
+                                    assert parses(latex), latex
+                                count = len(items)
+                            else:
+                                formulas = Formulas(size)
+                                for _ in range(2500):
+                                    latex = formulas.sequence()
+                                    if _query.plain_tex(latex):
+                                        assert parses(latex), latex
+                                        count += 1
+                        except BaseException as exc:
+                            err = f"{type(exc).__name__}: {exc}".encode("utf-8", errors="replace")
+                        _write_all(out_w, struct.pack("!II", count, len(err)) + err)
+                finally:
+                    os.close(in_r)
+                    os.close(out_w)
+                    os._exit(0)
+            os.close(in_r)
+            os.close(out_w)
+            self.workers.append((pid, in_w, out_r))
+        self._seed_results: dict[int, tuple[int, str]] = {}
+
+    def check(self, items: list[str]) -> None:
+        import pickle
+        import struct
+
+        n_workers = len(self.workers)
+        chunks = [items[i::n_workers] for i in range(n_workers)]
+        for (_, in_w, _), chunk in zip(self.workers, chunks):
+            payload = pickle.dumps(chunk, protocol=pickle.HIGHEST_PROTOCOL)
+            _write_all(in_w, struct.pack("!BI", 0, len(payload)) + payload)
+        self._collect()
+
+    def run_seeds(self, seeds: list[int]) -> None:
+        import struct
+
+        todo = [s for s in seeds if s not in self._seed_results]
+        n = len(self.workers)
+        for off in range(0, len(todo), n):
+            batch = todo[off : off + n]
+            for (_, in_w, _), seed in zip(self.workers, batch):
+                _write_all(in_w, struct.pack("!BI", 1, seed))
+            for (_, _, out_r), seed in zip(self.workers, batch):
+                hdr = _read_exact(out_r, 8)
+                if len(hdr) < 8:
+                    self._seed_results[seed] = (0, "worker exited unexpectedly")
+                    continue
+                count, size = struct.unpack("!II", hdr)
+                err = _read_exact(out_r, size).decode("utf-8", errors="replace") if size else ""
+                self._seed_results[seed] = (count, err)
+
+    def run_seed(self, seed: int) -> int:
+        if seed not in self._seed_results:
+            self.run_seeds([seed])
+        count, err = self._seed_results[seed]
+        if err:
+            raise AssertionError(err)
+        return count
+
+    def _collect(self) -> int:
+        import struct
+
+        total = 0
+        errors: list[str] = []
+        for _, _, out_r in self.workers:
+            hdr = _read_exact(out_r, 8)
+            if len(hdr) < 8:
+                errors.append("worker exited unexpectedly")
+                continue
+            count, size = struct.unpack("!II", hdr)
+            total += count
+            if size:
+                errors.append(_read_exact(out_r, size).decode("utf-8", errors="replace"))
+        if errors:
+            raise AssertionError("; ".join(errors))
+        return total
+
+    def close(self) -> None:
+        import os
+
+        for _, in_w, _ in self.workers:
+            os.close(in_w)
+        for pid, _, out_r in self.workers:
+            os.close(out_r)
+            os.waitpid(pid, 0)
+        self.workers.clear()
+
+
+@pytest.fixture(scope="module")
+def _tex_pool(request):
+    import os
+
+    n_workers = min(4, os.process_cpu_count() or 1)
+    if n_workers <= 1 or not hasattr(os, "fork") or os.environ.get("PYTEST_XDIST_WORKER"):
+        yield None
+        return
+    pool = _TexPool(n_workers)
+    selected_seeds = [
+        item.callspec.params["seed"]
+        for item in request.session.items
+        if item.originalname == "test_parser_takes_random_accepted_formulas"
+        and hasattr(item, "callspec")
+        and "seed" in item.callspec.params
+    ]
+    if len(selected_seeds) > 1:
+        pool.run_seeds(selected_seeds)
+    try:
+        yield pool
+    finally:
+        pool.close()
+
+
+def _fork_check_formulas(items: list[str], *, max_workers: int = 4, pool: _TexPool | None = None) -> None:
+    """Verify ``parses(latex)`` across forked workers when running serially on POSIX."""
+    import os
+
+    if pool is not None and len(items) >= len(pool.workers) * 64:
+        pool.check(items)
+        return
+    n_workers = min(max_workers, os.process_cpu_count() or 1)
+    if (
+        n_workers <= 1
+        or len(items) < n_workers * 64
+        or not hasattr(os, "fork")
+        or os.environ.get("PYTEST_XDIST_WORKER")
+    ):
+        for latex in items:
+            assert parses(latex), latex
+        return
+    chunks = [items[i::n_workers] for i in range(n_workers)]
+    children: list[tuple[int, int]] = []
+    for chunk in chunks:
+        r_fd, w_fd = os.pipe()
+        pid = os.fork()
+        if pid == 0:
+            os.close(r_fd)
+            err = ""
+            try:
+                for latex in chunk:
+                    assert parses(latex), latex
+            except BaseException as exc:
+                err = f"{type(exc).__name__}: {exc}"
+            try:
+                if err:
+                    os.write(w_fd, err.encode("utf-8", errors="replace"))
+            finally:
+                os.close(w_fd)
+                os._exit(1 if err else 0)
+        os.close(w_fd)
+        children.append((pid, r_fd))
+    errors: list[str] = []
+    for pid, r_fd in children:
+        parts = []
+        while data := os.read(r_fd, 65536):
+            parts.append(data)
+        os.close(r_fd)
+        _, status = os.waitpid(pid, 0)
+        if status != 0:
+            msg = b"".join(parts).decode("utf-8", errors="replace")
+            errors.append(msg or f"worker exited with status {status}")
+    if errors:
+        raise AssertionError("; ".join(errors))
+
+
 @pytest.mark.parametrize("seed", range(4))
-def test_parser_takes_random_accepted_formulas(seed):
+def test_parser_takes_random_accepted_formulas(seed, _tex_pool):
+    if _tex_pool is not None:
+        n_accepted = _tex_pool.run_seed(seed)
+        assert n_accepted > 800
+        return
     formulas = Formulas(seed)
-    accepted = 0
+    accepted: list[str] = []
     for _ in range(2500):
         latex = formulas.sequence()
         if _query.plain_tex(latex):
-            accepted += 1
-            assert parses(latex), latex
-    assert accepted > 800  # (the random formulas are mostly of the grammar)
+            accepted.append(latex)
+    assert len(accepted) > 800  # (the random formulas are mostly of the grammar)
+    _fork_check_formulas(accepted, pool=_tex_pool)
 
 
 @pytest.mark.integration
-def test_parser_takes_accepted_real_formulas_and_their_mutations(real_content):
+def test_parser_takes_accepted_real_formulas_and_their_mutations(real_content, _tex_pool):
     from topology_by_example.content import iter_records
     from topology_by_example.site.render import SiteError, extract_math
 
@@ -139,8 +370,7 @@ def test_parser_takes_accepted_real_formulas_and_their_mutations(real_content):
     plain = [f for f in real if _query.plain_tex(f)]
     assert len(plain) > 0.9 * len(real)  # the acceptor spares the parser most of the formulas
     rng = random.Random(0)
-    for latex in rng.sample(plain, 4000):
-        assert parses(latex), latex
+    to_check = list(rng.sample(plain, 4000))
     pieces = ["_", "^", "{", "}", "\\", "'", " ", "x", "1", "\\in", "(", "_x", "^2", "12"]
     taken = 0
     for _ in range(12000):
@@ -149,5 +379,6 @@ def test_parser_takes_accepted_real_formulas_and_their_mutations(real_content):
         mutated = f[:k] + rng.choice(pieces) + f[k if rng.random() < 0.5 else min(len(f), k + 1):]
         if _query.plain_tex(mutated):
             taken += 1
-            assert parses(mutated), mutated
+            to_check.append(mutated)
     assert taken > 1000
+    _fork_check_formulas(to_check, pool=_tex_pool)

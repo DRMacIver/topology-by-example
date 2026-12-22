@@ -59,17 +59,23 @@ def _text(x: Any) -> dict[str, str]:
 #: while this process may be rendering a page of its own (:meth:`.Site.build_pages`), and the
 #: builder (its Markdown converter, its memos) serves one caller at a time.
 HOST_LOCK = threading.RLock()
+_MD_PLAIN_LOCK = threading.Lock()
 
 
 class _Host:
     """What the native renderer asks of Python (see the ``Host`` trait of ``tbe-site``)."""
 
     def __init__(self, site: Site) -> None:
+        import markdown
+
         self.site = site
+        # Dedicated Markdown instance for fallback conversions so Rust worker threads never stall
+        # behind HOST_LOCK while the main thread prepares space/theorem/catalogue page batches.
+        self._md_plain = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists"])
 
     def markdown(self, text: str) -> str:
-        with HOST_LOCK:
-            md = self.site.renderer._md_plain
+        with _MD_PLAIN_LOCK:
+            md = self._md_plain
             md.reset()
             return md.convert(text)
 
@@ -583,6 +589,47 @@ def theorem_pages(site: Site) -> Any:
     )
 
 
+def _legend_html_direct(site: Site, family: bool, members: int, root: str) -> str:
+    """Direct equivalent of ``_macros.html::legend(family, members)`` without instantiating a template engine."""
+    vt = site.value_html("true")
+    vf = site.value_html("false")
+    vi = site.value_html("independent")
+    if family:
+        which = (
+            "the family’s space in the grid inherits those that its condition gives"
+            if members == 1
+            else "each space of the family in the grid inherits those that its own condition gives"
+        )
+        mid = f"Values are proved once for the whole family, each under the conditions it states, and {which}; further values follow from general theorems; other values may remain unknown."
+    else:
+        mid = "Each space page proves a few facts about the space directly; further values follow from general theorems; other values may remain unknown."
+    if site.drafts:
+        tail = " Items labelled “not yet formalised” are not verified in Lean."
+    else:
+        tail = f' Every known value listed is checked in Lean (<a href="{root}about.html#lean">what that means</a>).'
+    return (
+        f'<div class="legend" role="note" aria-label="Legend">\n'
+        f'  <p><strong>Values:</strong> {vt} · {vf} · {vi}.\n'
+        f'{mid}{tail}</p>\n'
+        f'</div>\n'
+    )
+
+
+def _filter_box_html_direct(target: str, what: str) -> str:
+    """Direct equivalent of ``_macros.html::filter_box(target, what)`` without instantiating a template engine."""
+    from markupsafe import escape as html_escape
+
+    t = html_escape(target)
+    w = html_escape(what)
+    return (
+        f'<div class="list-filter js-only" data-filter-target="{t}">\n'
+        f'  <label for="filter-{t}">Filter the {w}</label>\n'
+        f'  <input id="filter-{t}" type="search" autocomplete="off" spellcheck="false" placeholder="Type part of a name">\n'
+        f'  <p class="filter-count" aria-live="polite"></p>\n'
+        f'</div>\n'
+    )
+
+
 def space_pages(site: Site) -> Any:
     """Prepare the native Rust renderer for all standalone space pages (``_query.SpacePages``)."""
     from markupsafe import escape as html_escape
@@ -604,8 +651,8 @@ def space_pages(site: Site) -> Any:
     examples = views.example_table(site)
     assert cells is not None, "SpacePages requires native CellTable"
 
-    general = views.macros(site, "_macros.html", root)
-    legend_html = str(views._legend(site, general, False, 2, root))
+    general: Any = None
+    legend_html = _legend_html_direct(site, False, 2, root)
 
     axiom_keys = set(c.axioms)
     for sp in standalone:
@@ -623,17 +670,6 @@ def space_pages(site: Site) -> Any:
     default_cardinal_tail = ""
     if ct is not None:
         card_macros = None
-        for sp in standalone:
-            sid = sp.id
-            if not (ct.relative[sid] or sid in ct.finite or sid in views._CARDINAL_TAILS or ct.questions.get(sid)):
-                default_cardinal_tail = str(
-                    views._held(
-                        site,
-                        ("cardinal-tail", root),
-                        lambda sid=sid: views.macros(site, "_cardinal_macros.html", root).values_tail(sid, False, "", None),
-                    )
-                )
-                break
 
     # Precompute special _how HTML only for the ~145 independent/case cells
     special_by_space: dict[str, dict[str, str]] = {}
@@ -676,15 +712,13 @@ def space_pages(site: Site) -> Any:
     site_refs = site.references
     site_ref_html = site.reference_html
     proof_refs = views._proof_references
-    similar_map = (
-        cells.similar_spaces_batch(
+    similar_map = site.__dict__.get("_native_similar_batch")
+    if similar_map is None and hasattr(cells, "similar_spaces_batch"):
+        similar_map = site.__dict__["_native_similar_batch"] = cells.similar_spaces_batch(
             [(sid, sp.family) for sid, sp in c.spaces.items()],
             SIMILAR_MAX_DIFF,
             SIMILAR_MAX,
         )
-        if hasattr(cells, "similar_spaces_batch")
-        else None
-    )
     if ct is not None:
         ct_unfloored = ct.unfloored
         ct_used = ct.used
@@ -763,6 +797,8 @@ def space_pages(site: Site) -> Any:
                 ct_relative[sid] or sid in ct_finite or sid in card_tails or ct_questions.get(sid)
             ):
                 tail_override = None
+            elif card_rows_fast:
+                tail_override = views._cardinal_tail_direct(site, sid, False, "", raw, root)
             else:
                 if card_macros is None:
                     card_macros = views.macros(site, "_cardinal_macros.html", root)
@@ -781,7 +817,12 @@ def space_pages(site: Site) -> Any:
             for r in sp.results.values():
                 r_sl = str(site_see_lean("result", r.key, root)) if lean_links_get(("result", r.key)) is not None else None
                 cits = site.citations("result", r.key)
-                used_html = str(general.used_in(cits, sid)) if cits else ""
+                if cits:
+                    if general is None:
+                        general = views.macros(site, "_macros.html", root)
+                    used_html = str(general.used_in(cits, sid))
+                else:
+                    used_html = ""
                 results_meta.append((
                     site.result_anchor(r.id),
                     _html_s(site.result_name(r)),
@@ -873,10 +914,568 @@ def space_pages(site: Site) -> Any:
     )
 
 
+def property_pages(site: Site) -> Any:
+    """Prepare the native Rust renderer for all property pages (``_query.PropertyPages``)."""
+    from markupsafe import escape as html_escape
+
+    from . import views
+    from .build import EXAMPLES_MAX, LIST_SECTIONS_MIN, _is_url, mathjax_config
+    from .render import _VALID_TEX
+
+    c = site.c
+    cfg = site.config
+    src, integrity = cfg.mathjax
+    vendored = not _is_url(src)
+    root = "../"
+
+    cells = views.cell_table(site)
+    assert cells is not None, "PropertyPages requires native CellTable"
+
+    filter_theorems_html = _filter_box_html_direct("prop-theorems", "theorems")
+    filter_col_html = _filter_box_html_direct("col-table", "spaces")
+
+    content_url = _native_content_url(site)
+
+    # Pre-index implication diagrams per property so each property lookup is O(1).
+    diagrams_by_prop: dict[str, list[tuple[str, str, str]]] = {}
+    for d in site.implications.diagrams:
+        rep = d.representative
+        for pid in d.properties:
+            diagrams_by_prop.setdefault(pid, []).append((d.key, rep[pid], d.label))
+
+    # Deduplicated theorem list-item HTML across all property pages.
+    theorem_items: list[str] = []
+    theorem_item_idx: dict[str, int] = {}
+    site_link = site.link
+    site_draft = site.draft_html
+    site_filter_text = site.filter_text
+    site_axiom_lit = site.axiom_literal_html
+
+    def _fast_esc(s: str) -> str:
+        if "&" not in s and "<" not in s and ">" not in s and '"' not in s and "'" not in s:
+            return s
+        return str(html_escape(s))
+
+    draft_by_status = {st: str(site_draft(st)) for st in ("lean", "proved", "claimed", "expected")}
+    axiom_str_cache: dict[str, str] = {}
+
+    def _thm_item_ids(ts_list: list[Any]) -> list[int]:
+        out_ids: list[int] = []
+        append = out_ids.append
+        idx_get = theorem_item_idx.get
+        for t in ts_list:
+            tid = t.id
+            idx = idx_get(tid)
+            if idx is None:
+                axioms = ""
+                if t.axioms:
+                    ax_parts = []
+                    for a in t.axioms:
+                        ax_s = axiom_str_cache.get(a)
+                        if ax_s is None:
+                            ax_s = axiom_str_cache[a] = str(site_axiom_lit(a, root))
+                        ax_parts.append(ax_s)
+                    axioms = f' <span class="req">(assumes {", ".join(ax_parts)})</span>'
+                st = t.status
+                dr = draft_by_status.get(st)
+                if dr is None:
+                    dr = draft_by_status[st] = str(site_draft(st))
+                idx = theorem_item_idx[tid] = len(theorem_items)
+                theorem_items.append(
+                    f'<li data-filter="{_fast_esc(site_filter_text("theorem", tid))}">'
+                    f'{site_link("theorem", tid, root)} {dr}{axioms}</li>\n'
+                )
+            append(idx)
+        return out_ids
+
+    def _thm_groups_pieces(ts: list[Any]) -> list[Any]:
+        pieces: list[Any] = []
+        h = 3
+        hx, hy = "h3", "h4"
+
+        def add_items(xs: list[Any]) -> None:
+            pieces.append('<ul class="theorems">')
+            pieces.extend(_thm_item_ids(xs))
+            pieces.append("</ul>\n")
+
+        def add_section(at: str, level: str, heading: Any, count: int) -> None:
+            pieces.append(
+                f'<section data-filter-group aria-labelledby="{at}">\n'
+                f'<{level} id="{at}">{heading} <span class="group-count">{count}</span></{level}>\n'
+            )
+
+        def by_property(xs: list[Any], prefix: str) -> None:
+            if len(xs) > LIST_SECTIONS_MIN:
+                for key, label, group in site.theorems_by_property_group(xs, root):
+                    add_section(f"{html_escape(prefix)}-{html_escape(key)}-{h}", hy, html_escape(label), len(group))
+                    add_items(group)
+                    pieces.append("</section>\n")
+            else:
+                add_items(xs)
+            pieces.append("\n")
+
+        imps = [t for t in ts if t.kind == "implication"]
+        if imps:
+            add_section(f"tg-imp-{h}", hx, "Implications", len(imps))
+            if len(imps) > LIST_SECTIONS_MIN:
+                for p_id, group in site.implications_by_conclusion(imps):
+                    add_section(
+                        f"tg-imp-{html_escape(p_id or 'none')}-{h}",
+                        hy,
+                        site_link("property", p_id, root) if p_id else "Combinations that never occur",
+                        len(group),
+                    )
+                    add_items(group)
+                    pieces.append("</section>\n")
+            else:
+                add_items(imps)
+            pieces.append("</section>\n")
+        for oid, ots in site.theorems_by_operator(ts):
+            if ots:
+                add_section(f"tg-op-{html_escape(oid)}-{h}", hx, f'Constructions: {site_link("operator", oid, root)}', len(ots))
+                by_property(ots, f"tg-op-{oid}")
+                pieces.append("</section>\n")
+        cts = [t for t in ts if t.kind == "characterisation"]
+        if cts:
+            add_section(f"tg-char-{h}", hx, "Characterisations", len(cts))
+            add_items(cts)
+            pieces.append("</section>\n")
+        gts = [t for t in ts if t.kind == "general"]
+        if gts:
+            add_section(f"tg-gen-{h}", hx, "General results", len(gts))
+            by_property(gts, "tg-gen")
+            pieces.append("</section>\n")
+        return pieces
+
+    site_plain = site.plain
+    site_name = site.name
+    site_pred = site.predicate
+    site_refs = site.references
+    site_ref_html = site.reference_html
+    inline = site.renderer.inline
+    space_links: dict[str, str] = {}
+
+    def _space_link(sid: str) -> str:
+        s = space_links.get(sid)
+        if s is None:
+            s = space_links[sid] = str(site_link("space", sid, root))
+        return s
+
+    def _html_s(x: Any) -> str:
+        return str(x) if isinstance(x, Markup) else str(html_escape(x))
+
+    prop_objs = list(c.properties.values())
+    prop_meta: list[tuple[Any, ...]] = []
+    for p in prop_objs:
+        rid = p.id
+        title_text = site_plain("property", rid)
+        name_html = _html_s(site_name("property", rid))
+        diagrams = diagrams_by_prop.get(rid, [])
+        aliases_html = [_html_s(inline(a, rid)) for a in site.shown_aliases(p.name, p.aliases)] if p.aliases else []
+        sl = views._see_lean(site, "property", rid, root)
+        see_lean_html = str(sl) if sl is not None else None
+
+        examples_list: list[tuple[str, int, list[str], int]] = []
+        if p.main:
+            for val in (True, False):
+                sids, total = cells.property_examples(rid, val, EXAMPLES_MAX)
+                spaces_html = [_space_link(sid) for sid in sids]
+                examples_list.append((
+                    _html_s(site_pred(rid, val, form="plural")),
+                    total,
+                    spaces_html,
+                    total - len(spaces_html),
+                ))
+
+        ts = site.theorems_for_property(rid)
+        theorems_tuple = (len(ts), _thm_groups_pieces(ts)) if ts else None
+
+        if p.main:
+            slices_html = [str(site_link("slice", s.id, root)) for s in site.slices_with_property(rid)]
+            has_pred_html = None
+            lacks_pred_html = None
+        else:
+            slices_html = []
+            has_pred_html = _html_s(site_pred(rid, True, form="plural"))
+            lacks_pred_html = _html_s(site_pred(rid, False, form="plural"))
+
+        references_html = [str(site_ref_html(r, root)) for r in site_refs(p)]
+
+        prop_meta.append((
+            title_text,
+            name_html,
+            diagrams,
+            aliases_html,
+            see_lean_html,
+            examples_list,
+            theorems_tuple,
+            slices_html,
+            has_pred_html,
+            lacks_pred_html,
+            references_html,
+        ))
+
+    head_obj = {
+        "site": _jsonable({"config": {"title": cfg.title}, "drafts": bool(site.drafts),
+                           "nav_groups": site.nav_groups}),
+        "mathjax": {"config_script": mathjax_config(vendored), "src": src, "vendored": vendored,
+                    "sri": f' integrity="{integrity}" crossorigin="anonymous"' if integrity else ""},
+        "filter_theorems_html": filter_theorems_html,
+        "filter_col_html": filter_col_html,
+        "content_url": content_url,
+        "valid_tex": list(_VALID_TEX),
+    }
+    dumped = _query.json_dumps(head_obj, sort_keys=False, ensure_ascii=False, compact=True) if hasattr(_query, "json_dumps") else None
+    head = dumped if dumped is not None else json.dumps(head_obj)
+
+    return _query.PropertyPages(
+        head,
+        prop_objs,
+        prop_meta,
+        theorem_items,
+        str(site.full.root),
+        cells,
+    )
+
+
+def family_pages(site: Site) -> Any:
+    """Prepare the native Rust renderer for all family pages (``_query.FamilyPages``)."""
+    from markupsafe import escape as html_escape
+
+    from . import views
+    from .build import SIMILAR_MAX, SIMILAR_MAX_DIFF, _is_url, mathjax_config
+    from .render import _VALID_TEX
+
+    c = site.c
+    cfg = site.config
+    src, integrity = cfg.mathjax
+    vendored = not _is_url(src)
+    root = "../"
+
+    cells = views.cell_table(site)
+    examples = views.example_table(site)
+    assert cells is not None, "FamilyPages requires native CellTable"
+
+    legend_one_html = _legend_html_direct(site, True, 1, root)
+    legend_many_html = _legend_html_direct(site, True, 2, root)
+
+    fam_objs = list(c.families.values())
+    axiom_keys = set(c.axioms)
+    for fam in fam_objs:
+        for r in fam.results.values():
+            axiom_keys.update(r.axioms)
+        for sid in site.members(fam.id):
+            axiom_keys.update(site.space_requirements(sid))
+            for r in c.spaces[sid].results.values():
+                axiom_keys.update(r.axioms)
+    axioms_map = {a: str(site.axiom_literal_html(a, root)) for a in axiom_keys}
+    content_url = _native_content_url(site)
+
+    ct = site.cardinals
+    cardinal_rows: list[str] = []
+    cardinal_row_map: dict[Any, int] = {}
+    default_cardinal_tail = ""
+    card_macros = None
+    general = None
+
+    def _html_s(x: Any) -> str:
+        return str(x) if isinstance(x, Markup) else str(html_escape(x))
+
+    link, name, inline, draft = site.link, site.name, site.renderer.inline, site.draft_html
+    space_links = {sid: str(link("space", sid, root)) for sid in c.spaces}
+    slice_links = {sid: str(link("slice", sid, root)) for sid in c.slices}
+    prop_links = {pid: str(link("property", pid, root)) for pid in c.properties}
+    ex_holder = site.__dict__.get("_example_table")[1] if examples is not None else None
+    ex_places: dict[str, dict[int, int]] = {}
+    similar_map = site.__dict__.get("_native_similar_batch")
+    if similar_map is None and hasattr(cells, "similar_spaces_batch"):
+        similar_map = site.__dict__["_native_similar_batch"] = cells.similar_spaces_batch(
+            [(sid, sp.family) for sid, sp in c.spaces.items()],
+            SIMILAR_MAX_DIFF,
+            SIMILAR_MAX,
+        )
+
+    family_meta: list[tuple[Any, ...]] = []
+    for fam in fam_objs:
+        rid = fam.id
+        ms = site.members(rid)
+        title_text = site.plain("family", rid)
+        name_html = _html_s(name("family", rid))
+        aliases_html = [_html_s(inline(a, rid)) for a in site.shown_aliases(fam.name, fam.aliases)] if fam.aliases else []
+        parameters_html = _html_s(inline(fam.parameters, f"family {rid}"))
+        sl = views._see_lean(site, "family", rid, root)
+        see_lean_html = str(sl) if sl is not None else None
+
+        res_meta: list[tuple[Any, ...]] = []
+        for r in fam.results.values():
+            r_sl = views._see_lean(site, "result", r.key, root)
+            cits = site.family_page_citations("result", r.key, rid)
+            if cits:
+                if general is None:
+                    general = views.macros(site, "_macros.html", root)
+                r_used = str(general.used_in(cits, rid))
+            else:
+                r_used = ""
+            res_meta.append((
+                site.result_anchor(r.id),
+                _html_s(site.result_name(r)),
+                str(draft(r.status)),
+                _html_s(site.when_html(rid, r.when)) if r.when else None,
+                list(r.axioms),
+                str(r_sl) if r_sl is not None else None,
+                r_used,
+                views._proof_references(site, r, root),
+            ))
+
+        witness_only = bool(site.family_witness_only(rid))
+        columns = [
+            (site.member_title(sid), site.anchor(sid), _html_s(site.member_label(sid)))
+            for sid in ms
+        ]
+        rows_parts: list[str] = []
+        for p, mcells, differs in site.family_members_table(rid):
+            css, mark = (' class="differs"', ' <span class="differs-mark">(differs)</span>') if differs else ("", "")
+            rows_parts.append(f'      <tr{css}><th scope="row">{prop_links[p]}{mark}</th>\n')
+            for cell in mcells:
+                rows_parts.append(
+                    f'<td><a href="#{html_escape(site.anchor(cell.space, "p-" + p))}">{site.value_html(cell.value)}</a>'
+                    f'{site.witness_only_html(cell)}</td>'
+                )
+            rows_parts.append("</tr>\n")
+        rows_html = "".join(rows_parts)
+
+        value_count = len(site.family_values(rid)) if fam.values else None
+        value_groups: list[tuple[str, list[tuple[Any, ...]]]] = []
+        if fam.values:
+            for heading, vs in site.family_values_grouped(rid):
+                v_items: list[tuple[Any, ...]] = []
+                for v in vs:
+                    v_sl = views._see_lean(site, "family-value", v.key, root)
+                    v_items.append((
+                        v,
+                        site.family_value_anchor(v.id),
+                        _html_s(site.family_value_heading(v, root)),
+                        str(draft(v.status)),
+                        _html_s(site.restated_html(v)) if site.restated_condition(v) else None,
+                        str(v_sl) if v_sl is not None else None,
+                        views._proof_references(site, v, root),
+                    ))
+                value_groups.append((_html_s(heading), v_items))
+
+        members_meta: list[tuple[Any, ...]] = []
+        siblings = len(ms) > 1
+        for sid in ms:
+            sp = c.spaces[sid]
+            sc = views._SpaceCells(site, sid, root)
+            a_prefix = sc.a
+            sp_title = site.plain("space", sid)
+            sp_name = _html_s(name("space", sid))
+            sp_aliases = [_html_s(inline(x, sid)) for x in site.shown_aliases(sp.name, sp.aliases)] if sp.aliases else []
+            sp_constr = (
+                _html_s(site.construction_html(sp.operator, sp.args, root, initial=True))
+                if sp.operator
+                else None
+            )
+            sp_reqs = list(site.space_requirements(sid))
+            sp_sl = views._see_lean(site, "space", sid, root)
+            sp_see_lean = str(sp_sl) if sp_sl is not None else None
+
+            card_tuple: tuple[bool, list[int], str | None] | None = None
+            if ct is not None:
+                raw = ct.unfloored.get(sid)
+                t1 = (sid, "t1") in ct.used
+                has_raw = raw is not None
+                raw_vals = raw.values if has_raw else None
+                rids: list[int] = []
+                for k, value in ct.profiles[sid].values.items():
+                    ckey = (
+                        a_prefix,
+                        k,
+                        value,
+                        has_raw,
+                        raw_vals[k] if has_raw else None,
+                        (sid, k) in ct.ch,
+                        (sid, k) in ct.witness,
+                        bool(value.domain) and t1,
+                    )
+                    idx = cardinal_row_map.get(ckey)
+                    if idx is None:
+                        idx = len(cardinal_rows)
+                        cardinal_row_map[ckey] = idx
+                        if views.CARDINAL_ROWS:
+                            cardinal_rows.append(views._cardinal_row(site, sid, a_prefix, k, value, raw, root))
+                        else:
+                            if card_macros is None:
+                                card_macros = views.macros(site, "_cardinal_macros.html", root)
+                            cardinal_rows.append(str(card_macros.value_row(sid, a_prefix, k, value, raw)))
+                    rids.append(idx)
+                if views.CARDINAL_ROWS and not (
+                    ct.relative[sid] or sid in ct.finite or sid in views._CARDINAL_TAILS or ct.questions.get(sid)
+                ):
+                    tail_opt: str | None = None
+                elif views.CARDINAL_ROWS:
+                    tail_opt = views._cardinal_tail_direct(site, sid, True, a_prefix, raw, root)
+                else:
+                    if card_macros is None:
+                        card_macros = views.macros(site, "_cardinal_macros.html", root)
+                    tail_opt = str(card_macros.values_tail(sid, True, a_prefix, raw))
+                card_tuple = (has_raw, rids, tail_opt)
+
+            chars_html = [
+                f'{sentence} ({link("theorem", tid, root, text="theorem")}'
+                + (f'; {site.see_lean("theorem", tid, root)}' if site.lean_href("theorem", tid, root) else "")
+                + ")"
+                for tid, sentence in site.characterisations_of(sid, root)
+            ]
+
+            sp_res_meta: list[tuple[Any, ...]] = []
+            for r in sp.results.values():
+                r_sl = views._see_lean(site, "result", r.key, root)
+                cits = site.citations("result", r.key)
+                if cits:
+                    if general is None:
+                        general = views.macros(site, "_macros.html", root)
+                    r_used = str(general.used_in(cits, sid))
+                else:
+                    r_used = ""
+                sp_res_meta.append((
+                    a_prefix + site.result_anchor(r.id),
+                    _html_s(site.result_name(r)),
+                    str(draft(r.status)),
+                    list(r.axioms),
+                    str(r_sl) if r_sl is not None else None,
+                    r_used,
+                    views._proof_references(site, r, root),
+                ))
+
+            # Own proof sections for member space
+            hows_map: dict[str, str] = {}
+            vrefs_map: dict[str, str] = {}
+            for _place, p in cells.own_sections(sid, list(sp.values)):
+                v = sp.values.get(p)
+                how = sc._how(site.cell[(sid, p)], v)
+                if how is not None:
+                    hows_map[p] = how
+                if v is not None:
+                    vrefs_map[p] = views._proof_references(site, v, root)
+
+            uses_d = site.space_uses(sid)
+            if uses_d["slices"] or uses_d["built"] or uses_d["examples"]:
+                u_slices = [slice_links[s] for s in uses_d["slices"]]
+                u_built = [space_links[b] for b in uses_d["built"]]
+                u_examples: list[tuple[str, int, str, str, list[int]]] = []
+                for x, os_list in uses_d["examples"]:
+                    if ex_holder is not None:
+                        places = ex_places.get(x)
+                        if places is None:
+                            places = ex_places[x] = {o.rv.row: i for i, o in enumerate(site.studies[x].occurring)}
+                        ex_ids = [places[o.rv.row] for o in os_list]
+                    else:
+                        ex_ids = []
+                    u_examples.append((
+                        _html_s(site.combine_words(x)["part"]),
+                        len(os_list),
+                        slice_links[x],
+                        x,
+                        ex_ids,
+                    ))
+                uses_tuple: tuple[list[str], list[str], list[tuple[str, int, str, str, list[int]]]] | None = (
+                    u_slices,
+                    u_built,
+                    u_examples,
+                )
+            else:
+                uses_tuple = None
+
+            if similar_map is not None:
+                sim_list = similar_map.get(sid, ())
+            else:
+                sim_list = site.similar_spaces(sid)
+            similar_html = [
+                f"{space_links[other]}: {site.difference_html(diff, root)}"
+                for other, diff in sim_list
+            ]
+            sp_refs_html = [str(site.reference_html(r, root)) for r in site.references(sp)]
+            has_facts = bool(site.listed_facts[sid])
+
+            sp_meta = (
+                sp_title,
+                sp_name,
+                sp_aliases,
+                sp_constr,
+                sp_reqs,
+                sp_see_lean,
+                card_tuple,
+                chars_html,
+                sp_res_meta,
+                hows_map or None,
+                vrefs_map or None,
+                uses_tuple,
+                similar_html,
+                sp_refs_html,
+                has_facts,
+            )
+            members_meta.append((
+                sp,
+                site.anchor(sid),
+                a_prefix,
+                _html_s(site.hypothesis_html(sid, root)),
+                bool(site.witness_only_count(sid)),
+                _html_s(inline(sp.example, sid)) if sp.example else None,
+                [(_html_s(site.space_subject_link(o, root)), _html_s(pred)) for o, pred in site.member_contrast(sid, root)],
+                siblings,
+                sp_meta,
+            ))
+
+        fam_refs_html = [str(site.reference_html(r, root)) for r in site.references(fam)]
+        family_meta.append((
+            title_text,
+            name_html,
+            aliases_html,
+            parameters_html,
+            see_lean_html,
+            res_meta,
+            witness_only,
+            columns,
+            rows_html,
+            value_count,
+            value_groups,
+            members_meta,
+            fam_refs_html,
+        ))
+
+    head_obj = {
+        "site": _jsonable({"config": {"title": cfg.title}, "drafts": bool(site.drafts),
+                           "nav_groups": site.nav_groups}),
+        "mathjax": {"config_script": mathjax_config(vendored), "src": src, "vendored": vendored,
+                    "sri": f' integrity="{integrity}" crossorigin="anonymous"' if integrity else ""},
+        "legend_one_html": legend_one_html,
+        "legend_many_html": legend_many_html,
+        "default_cardinal_tail": default_cardinal_tail,
+        "axioms": axioms_map,
+        "content_url": content_url,
+        "valid_tex": list(_VALID_TEX),
+    }
+    dumped = _query.json_dumps(head_obj, sort_keys=False, ensure_ascii=False, compact=True) if hasattr(_query, "json_dumps") else None
+    head = dumped if dumped is not None else json.dumps(head_obj)
+
+    return _query.FamilyPages(
+        head,
+        fam_objs,
+        family_meta,
+        cardinal_rows,
+        str(site.full.root),
+        cells,
+        examples,
+    )
+
+
 def start_native_pages(site: Site, out: Path, resources: bool, *,
                        include_lean: bool, include_catalogue: bool,
                        include_theorems: bool = False,
-                       include_spaces: bool = False) -> Callable[[], tuple[dict[str, PageScan | None], list[tuple[str, str]]]]:
+                       include_spaces: bool = False,
+                       include_properties: bool = False,
+                       include_families: bool = False) -> Callable[[], tuple[dict[str, PageScan | None], list[tuple[str, str]]]]:
     """Start rendering, writing (below ``out``) and scanning native Rust page groups (Lean module
     pages, open-problem catalogue pages, and/or theorem pages) in background threads.
 
@@ -911,9 +1510,9 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
         return t
 
     # On small runners (<= 6 vCPUs, e.g. 4-vCPU CI), run 2 balanced independent lanes across
-    # distinct directories (`lean -> space` and `catalogue -> theorem`) at 2 threads each (<= 4
-    # total) without a cross-lane barrier so `theorem` starts as soon as `catalogue` finishes and
-    # `space` starts as soon as `lean` finishes.
+    # distinct directories (`lean -> theorem` ~8.1s and `catalogue -> space` ~7.7s) at 2 threads
+    # each (<= 4 total) without a cross-lane barrier so `theorem` starts as soon as `lean` finishes
+    # and `space` starts as soon as `catalogue` finishes.
     cpus = os.cpu_count() or 4
     paired_pools = cpus <= 6
     per_pool = max(1, cpus // 2) if paired_pools else 0
@@ -931,13 +1530,27 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
     if include_theorems:
         with HOST_LOCK:
             thm_obj = theorem_pages(site)
-        thm_wait = [cat_thread] if (paired_pools and cat_thread is not None) else []
-        launch("theorem-pages", thm_obj, thm_wait, has_excluded=True, max_threads=per_pool)
+        thm_wait = [lean_thread] if (paired_pools and lean_thread is not None) else []
+        # Theorem pages are the largest lane (911 MB); allow full worker parallelism once lean finishes
+        # so the tail never stalls on 2 threads after space/view pages complete.
+        launch("theorem-pages", thm_obj, thm_wait, has_excluded=True, max_threads=0)
+    sp_thread: threading.Thread | None = None
     if include_spaces:
         with HOST_LOCK:
             sp_obj = space_pages(site)
-        sp_wait = [lean_thread] if (paired_pools and lean_thread is not None) else []
-        launch("space-pages", sp_obj, sp_wait, has_excluded=True, max_threads=per_pool)
+        sp_wait = [cat_thread] if (paired_pools and cat_thread is not None) else []
+        sp_thread = launch("space-pages", sp_obj, sp_wait, has_excluded=True, max_threads=per_pool)
+    prop_thread: threading.Thread | None = None
+    if include_properties:
+        with HOST_LOCK:
+            prop_obj = property_pages(site)
+        prop_wait = [sp_thread] if (paired_pools and sp_thread is not None) else ([cat_thread] if (paired_pools and cat_thread is not None) else [])
+        prop_thread = launch("property-pages", prop_obj, prop_wait, has_excluded=True, max_threads=per_pool)
+    if include_families:
+        with HOST_LOCK:
+            fam_obj = family_pages(site)
+        fam_wait = [prop_thread] if (paired_pools and prop_thread is not None) else ([sp_thread] if (paired_pools and sp_thread is not None) else [])
+        launch("family-pages", fam_obj, fam_wait, has_excluded=True, max_threads=per_pool)
 
     def finish() -> tuple[dict[str, PageScan | None], list[tuple[str, str]]]:
         for t in threads:
@@ -1086,21 +1699,64 @@ def write_live_page(site: Site, path: str, template: str, context: dict[str, Any
     return None if scan is None else PageScan.of(native_page(scan))
 
 
-def live_renderer(site: Site) -> Any:
-    """The native renderer, with the environment of the templates that read the builder."""
-    renderer = view_renderer(site)
-    if site.__dict__.get("_live") is not renderer:
+_SHARED_LIVE_FILTERS: tuple[Any, list[str]] | None = None
+
+
+def _shared_live_filters() -> tuple[Any, list[str]]:
+    """Stateless Jinja filter dispatcher shared by native live renderers without constructing a
+    full per-Site Jinja Environment when ``site.env`` has not been accessed."""
+    global _SHARED_LIVE_FILTERS
+    if _SHARED_LIVE_FILTERS is None:
+        from jinja2 import Environment
         from jinja2.runtime import new_context
 
-        env = site.env
+        from .build import SIDE_LABELS, _NUMBER_WORDS, json_script
+        from .render import notation_html, notation_text
+
+        env = Environment()
+        env.filters["json_script"] = json_script
+        env.filters["words"] = lambda k: _NUMBER_WORDS.get(k, str(k))
+        env.filters["notation"] = notation_html
+        env.filters["side_label"] = lambda side: SIDE_LABELS.get(side, side)
+        env.filters["notation_text"] = notation_text
         jinja_context = new_context(env, None, {}, {})
         call_filter = env.call_filter
 
         def apply(name: str, value: Any, args: tuple, kwargs: dict | None) -> Any:
             return call_filter(name, value, args, kwargs, context=jinja_context)
 
-        renderer.start_live(apply, sorted(env.filters), {k: v for k, v in env.globals.items()
-                                                         if k not in _JINJA_GLOBALS})
+        _SHARED_LIVE_FILTERS = (apply, sorted(env.filters))
+    return _SHARED_LIVE_FILTERS
+
+
+def live_renderer(site: Site) -> Any:
+    """The native renderer, with the environment of the templates that read the builder."""
+    renderer = view_renderer(site)
+    if site.__dict__.get("_live") is not renderer:
+        if "env" in site.__dict__:
+            from jinja2.runtime import new_context
+
+            env = site.env
+            jinja_context = new_context(env, None, {}, {})
+            call_filter = env.call_filter
+
+            def apply(name: str, value: Any, args: tuple, kwargs: dict | None) -> Any:
+                return call_filter(name, value, args, kwargs, context=jinja_context)
+
+            filter_names = sorted(env.filters)
+            globals_map = {k: v for k, v in env.globals.items() if k not in _JINJA_GLOBALS}
+        else:
+            from .build import EXPECTED_MARK, LIST_SECTIONS_MIN, OPEN_MARK
+
+            apply, filter_names = _shared_live_filters()
+            globals_map = {
+                "site": site,
+                "Markup": Markup,
+                "OPEN_MARK": OPEN_MARK,
+                "EXPECTED_MARK": EXPECTED_MARK,
+                "LIST_SECTIONS_MIN": LIST_SECTIONS_MIN,
+            }
+        renderer.start_live(apply, filter_names, globals_map)
         site.__dict__["_live"] = renderer
     return renderer
 

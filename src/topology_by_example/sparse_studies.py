@@ -813,16 +813,36 @@ def prefetch_recipes(c, recipes) -> dict:
     return checked
 
 
+_PATTERN_IDX_CACHE: dict[tuple, tuple[list[int | None], list[int | None]]] = {}
+
+
 def recipe_pattern(c, properties, recipe: str, axioms=(), ambient=(), checked=None) -> tuple[int, Any]:
     """``checked``: what :func:`prefetch_recipes` returned for this content as it is, if the
     recipe may be among those it checked."""
-    from .content import evaluate
+    from .content import STATUS_RANK, evaluate
     from .profile_seeds import witness_values
     ax = axioms if type(axioms) is tuple else tuple(axioms)
     expression = None if checked is None else checked.get((recipe, ax))
     if expression is None:
         expression = recipe_expression(c, recipe, ax)
     row = evaluate(c, expression, ax)
+    if not isinstance(expression, str) and not row.contradictions:
+        state = row.__dict__
+        if "derivations" not in state and "_native" in state:
+            given, result, prop_index, _ = state["_native"]
+            if not given and len(properties) <= 64 and hasattr(result, "verified_pattern_bits"):
+                props_t = properties if type(properties) is tuple else tuple(properties)
+                amb_t = ambient if type(ambient) is tuple else tuple(ambient)
+                ckey = (id(prop_index), props_t, amb_t)
+                idxs = _PATTERN_IDX_CACHE.get(ckey)
+                if idxs is None:
+                    if len(_PATTERN_IDX_CACHE) >= 256:
+                        _PATTERN_IDX_CACHE.clear()
+                    idxs = ([prop_index.get(p) for p in props_t], [prop_index.get(p) for p in amb_t])
+                    _PATTERN_IDX_CACHE[ckey] = idxs
+                bits = result.verified_pattern_bits(idxs[0], idxs[1], STATUS_RANK["lean"])
+                if bits is not None:
+                    return bits, expression
     req = (*properties, *ambient) if ambient else properties
     values = witness_values(c, expression, row, req)
     for ap in ambient:
@@ -865,8 +885,8 @@ def check_witness(c, s, witness, checked=None, *, catalogue=None):
 
 
 def decide_sparse(c, s, row, *, checked=False, candidates=None, witnesses=None,
-                  conditional=None, refutations=None, problem_masks=None):
-    from .slices import Refuted, Witness, Independent, Open, Unresolved, row_problems
+                  conditional=None, refutations=None, problem_masks=None, parsed_recipes=None):
+    from .slices import Refuted, Witness, Independent, Open, Unresolved, row_problems, SolutionExpression
     if not 0 <= row < (1 << len(s.properties)):
         raise ValueError("row is outside the study's Boolean cube")
     sp = s.sparse
@@ -880,13 +900,17 @@ def decide_sparse(c, s, row, *, checked=False, candidates=None, witnesses=None,
         return Refuted("SAT", certificate=s.id)
     witness = witnesses.get(row)
     if witness is not None:
-        from .content import parse_expr
         if not checked:
             check_witness(c, s, witness)
-        if solution_ids(witness["recipe"]):
-            from .slices import SolutionExpression
-            return Witness(SolutionExpression(s.id, witness["recipe"]))
-        return Witness(parse_expr(witness["recipe"]))
+        recipe = witness["recipe"]
+        if parsed_recipes is not None:
+            expr = parsed_recipes.get((recipe, ()))
+            if expr is not None:
+                return Witness(expr)
+        if solution_ids(recipe):
+            return Witness(SolutionExpression(s.id, recipe))
+        from .content import parse_expr
+        return Witness(parse_expr(recipe))
     conditional = (conditional_witnesses(c, s) if conditional is None else conditional).get(row, [])
     refutations = (conditional_refutations(c, s) if refutations is None else refutations).get(row, [])
     if conditional and refutations:
@@ -962,7 +986,7 @@ def check_sparse(c, s, *, lean_dir: Path | None = None, prechecked_problems: lis
         try:
             result = decide_sparse(c, s, row, checked=True, candidates=candidates, witnesses=witnesses,
                                    conditional=conditional, refutations=refutations,
-                                   problem_masks=problem_masks)
+                                   problem_masks=problem_masks, parsed_recipes=checked)
         except (ValueError, KeyError) as exc:
             problems.append(f"{pattern}: {exc}")
             continue

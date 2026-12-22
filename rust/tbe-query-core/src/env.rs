@@ -1548,7 +1548,7 @@ impl DpllEnv {
         &mut self,
         kb: &KbIndex,
     ) -> Result<(Vec<Vec<u64>>, Vec<Vec<u64>>), Contradiction> {
-        self.check_consistency_known_inner(kb, false)
+        self.check_consistency_known_inner(kb, false, false)
             .map(|(kt, kf, _)| (kt, kf))
     }
 
@@ -1559,7 +1559,7 @@ impl DpllEnv {
         &mut self,
         kb: &KbIndex,
     ) -> Result<(Vec<Vec<u64>>, Vec<Vec<u64>>, Option<Vec<(Vec<u64>, Vec<u64>)>>), Contradiction> {
-        self.check_consistency_known_inner(kb, true)
+        self.check_consistency_known_inner(kb, true, true)
     }
 
     fn verify_sat_model_bits(
@@ -1649,9 +1649,6 @@ impl DpllEnv {
                     }
                 }
             }
-            if cards.propagate_space_rules_bits(sid, kb, &m_true[sid]).is_err() {
-                return None;
-            }
             if let Some((ref op_id, ref arg_ids)) = self.spaces[sid].op {
                 for (law_idx, law) in kb.kb.construction_cardinal_laws.iter().enumerate() {
                     if law.operator != *op_id
@@ -1682,10 +1679,32 @@ impl DpllEnv {
                 }
             }
         }
-        if rels.propagate_cardinals_bits(&mut cards, &m_true, kb).is_err() {
-            return None;
+        let mut converged = false;
+        for _ in 0..8 {
+            let mut c_changed = false;
+            for sid in 0..n_spaces {
+                match cards.propagate_space_rules_bits(sid, kb, &m_true[sid]) {
+                    Ok(true) => c_changed = true,
+                    Ok(false) => {}
+                    Err(_) => return None,
+                }
+            }
+            match rels.propagate_cardinals_bits(&mut cards, &m_true, kb) {
+                Ok(true) => c_changed = true,
+                Ok(false) => {}
+                Err(_) => return None,
+            }
+            match cards.close_powers_and_unequals() {
+                Ok(true) => c_changed = true,
+                Ok(false) => {}
+                Err(_) => return None,
+            }
+            if !c_changed {
+                converged = true;
+                break;
+            }
         }
-        if cards.close_powers_and_unequals().is_err() {
+        if !converged {
             return None;
         }
         for sid in 0..n_spaces {
@@ -1707,6 +1726,7 @@ impl DpllEnv {
         &mut self,
         kb: &KbIndex,
         capture_model: bool,
+        allow_model_shortcut: bool,
     ) -> Result<(Vec<Vec<u64>>, Vec<Vec<u64>>, Option<Vec<(Vec<u64>, Vec<u64>)>>), Contradiction> {
         #[inline]
         fn has_bit(bits: &[u64], pi: usize) -> bool {
@@ -2067,6 +2087,38 @@ impl DpllEnv {
                     }
                 }
             }
+            if !probe_vars.is_empty() && allow_model_shortcut {
+                // Sound DPLL(T) model shortcut: solve SAT once first. If UNSAT, return the core
+                // immediately; if SAT and the model satisfies all cardinal/relational theory rules
+                // at fixed point, consistency is proven without running ~80-160 forced_literals solves!
+                match self.sat.solve(&self.selectors) {
+                    SolveResult::Unsat(core) => {
+                        let min_core = self.minimize_core_preferring_facts(core);
+                        let labels: Vec<ClauseLabel> = min_core
+                            .iter()
+                            .filter_map(|l| self.label_for(*l))
+                            .collect();
+                        let summary =
+                            format!("propositional/topological contradiction ({} rules)", labels.len());
+                        return Err(Contradiction {
+                            labels,
+                            space_exprs: self.space_exprs_vec(),
+                            cardinal_conflict: None,
+                            summary,
+                        });
+                    }
+                    SolveResult::Sat => {
+                        let model = self.sat.assigns_snapshot();
+                        if let Some(verified) = self.verify_sat_model_bits(kb, &model) {
+                            return Ok((
+                                known_true,
+                                known_false,
+                                if capture_model { Some(verified) } else { None },
+                            ));
+                        }
+                    }
+                }
+            }
             if !probe_vars.is_empty() {
                 let probe_res = if capture_model {
                     self.sat
@@ -2159,7 +2211,7 @@ impl DpllEnv {
 
     /// Run DPLL(T) fixed-point propagation and discard per-space property sets.
     pub fn check_consistency_ok(&mut self, kb: &KbIndex) -> Result<(), Contradiction> {
-        self.check_consistency_bits(kb).map(|_| ())
+        self.check_consistency_known_inner(kb, false, true).map(|_| ())
     }
 
     /// Run DPLL(T) fixed-point propagation across SAT, Relations, and Cardinals.
