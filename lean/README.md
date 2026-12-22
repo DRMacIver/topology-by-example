@@ -3649,6 +3649,8 @@ construction or its results.
 - `Spaces/BernsteinSequenceGames`: covers of compact sets in the Bernstein sequence space.
 - `Spaces/CantorCubeFaceLimits`: the Cantor cube with limit points for faces.
 - `Spaces/CantorCubeFaceSequences`: the Cantor cube with limits of sequences in faces.
+- `Spaces/CellFan`: the cell fan.
+- `Spaces/CellLadders`: ladders through cells.
 - `Spaces/CondensedLuzin`: condensed Luzin sets.
 - `Spaces/CondensedLuzinDeletion`: condensed Luzin sets with countable deletions.
 - `Spaces/CountableClosureGames`: games on the interval refined by deleting sets with countable closure.
@@ -3661,9 +3663,12 @@ construction or its results.
 - `Spaces/IntervalLeaves`: an interval with uncountably many isolated points attached to each point.
 - `Spaces/IntervalTree`: a tree of countable ordinals with limits of the immediate successors.
 - `Spaces/IsolatedLimitCopies`: copies of a compact space with uncountably many isolated points.
+- `Spaces/LadderFanSum`: sums with the ladder fan.
 - `Spaces/LadderTree`: finite sequences of countable ordinals with a branch for each ladder.
 - `Spaces/LadderTreeCopies`: copies of a compactified tree converging along the ladder tree.
 - `Spaces/LineExtension`: the line extension of a countable T₁ space.
+- `Spaces/LuzinLadderSpace`: a Luzin set refined by ladders.
+- `Spaces/LuzinLadders`: ladders on a Luzin set.
 - `Spaces/MadCofinite`: a maximal almost disjoint family with cofinite neighbourhoods.
 - `Spaces/MengerFilterBernsteinExtensions`: Bernstein extensions of a Menger filter with isolated points.
 - `Spaces/OpcArensSpace`: one-point compactification of Arens space.
@@ -3683,6 +3688,7 @@ construction or its results.
 - `Spaces/WideSetLayers`: layers of points attached to wide subsets of a Cantor cube.
 - `Theorems/BaireChoquetProduct`: the product of a Baire space and a strongly Choquet space.
 - `Theorems/BoundedCoversProduct`: groupable ω-subcovers in products with Lindelöf P-spaces.
+- `Theorems/CapturingSums`: sums with a space whose compact sets are captured.
 - `Theorems/CompactProductGames`: compact cover games on products with a compact factor.
 - `Theorems/CompactSemiregularRothberger`: compact semiregular Rothberger spaces.
 - `Theorems/CompactlyAnalyticCountable`: k-analytic spaces in which countable sets are closed.

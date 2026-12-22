@@ -4842,6 +4842,12 @@ public import TopologyByExample.Spaces.RigidLineRows
 public import TopologyByExample.Spaces.RigidLineSpace
 public import TopologyByExample.Spaces.SharedRay
 public import TopologyByExample.Spaces.SpikedHurewiczSet
+public import TopologyByExample.Spaces.CellFan
+public import TopologyByExample.Spaces.CellLadders
+public import TopologyByExample.Spaces.LadderFanSum
+public import TopologyByExample.Spaces.LuzinLadderSpace
+public import TopologyByExample.Theorems.CapturingSums
+public import TopologyByExample.Spaces.LuzinLadders
 public import TopologyByExample.Spaces.SumLuzin
 public import TopologyByExample.Spaces.TaggedRationalCurve
 public import TopologyByExample.Spaces.TaggedSpace.Basic

@@ -25,7 +25,7 @@ changed no count.
 | Realised in ZFC, with a replayed recipe | 3,819 |
 | Without an example in ZFC | 4,459 |
 | of these, realised under CH | 747 |
-| realised under ◇ only | 157 |
+| realised under ◇ only | 699 |
 | failing under the Miller principles | 1,320 |
 | of these, realised under CH or ◇, hence independent | 486 |
 | Gap | 1.12 bits |
@@ -152,6 +152,29 @@ groupable ω-subcovers. 510 remain: 360 with groupable ω-subcovers and 150 with
 Countable deletions preserve the Rothberger, ω-Menger and ω-Rothberger properties of second countable $T_1$ spaces, so every new
 example of this kind among separable metrizable spaces gives a second one with finite compact sets.
 
+## Fans under ◇
+
+Three constructions account for the 542 combinations added after the Luzin sets. All of them need ◇.
+
+- `luzin-ladder-set` is a $T_2$ $k$-space on ℚ and a Luzin set. It is k-Rothberger and ω-Rothberger but has no groupable
+  ω-subcovers.
+- `cell-fan` is a countable $T_2$ fan that is k-Menger but not k-Rothberger. The number of members needed grows along
+  the sequence of covers, so single selections fail.
+- `ladder-fan-plus-cell-fan` is also k-Menger. This is not automatic, since we have no proof that sums of two k-Menger spaces
+  are k-Menger. Here it holds because the compact sets of `ladder-fan` are *captured*
+  (`captured-compact-sets-sum-k-menger`), a condition that also covers k-Lindelöf summands.
+
+Open directions, with the number of combinations that each space would settle together with sums, by simulation:
+
+- Rothberger, ω-Menger and groupable, but not ω-Rothberger: no example is known, and nothing refutes the 600 candidates.
+  Up to 599. A zero-dimensional example seems impossible by an informal argument that has not been written out or
+  checked. A Hausdorff example would then have to be nonregular.
+- k-Menger and σ-compact but not k-Rothberger, with a winning strategy: up to 294.
+- Groupable and k-Rothberger but not strategically Menger, Hausdorff and compactly generated: up to 236. The difficulty is to find
+  ladders converging to a point through labels that all grow fast enough from the same place on.
+- The sum of `luzin-ladder-set` and `cell-fan` would need one recursion for both. Whether the present sum is k-Menger is
+  not known.
+
 ## Core-compact Lindelöf spaces outside $k_1$
 
 There are 360 candidates that are core-compact and Lindelöf but not $k_1$, and none has an example. `lift-hull` has these three
@@ -185,8 +208,8 @@ every selection property and the joint study of the two kinds of game. The proje
 | the six point-cover properties ($k$-games) | 21 | 8,134 | 3,544 | 4,590 |
 
 If every combination listed under "Obligations" were excluded by a theorem, 4,185 candidates would remain. This
-is no longer possible in ZFC, since CH or ◇ realises 904 of the undecided candidates. At least 4,723 candidates
-(3,819 + 904) stay whatever theorems of ZFC are found.
+is no longer possible in ZFC, since CH or ◇ realises 1,446 of the undecided candidates. At least 5,265 candidates
+(3,819 + 1,446) stay whatever theorems of ZFC are found.
 
 ## Order of work
 
