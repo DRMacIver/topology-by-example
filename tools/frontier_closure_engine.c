@@ -671,6 +671,21 @@ static size_t reduce_undominated(State *arr, size_t n, int n_threads) {
 }
 
 /* ==================== MODE 1: VERIFY ==================== */
+typedef struct {
+    const uint32_t *pids;
+    uint32_t count;
+    uint32_t tid;
+    uint32_t nthreads;
+} VerifyCompileArgs;
+
+static void *verify_compile_worker(void *arg) {
+    VerifyCompileArgs *a = (VerifyCompileArgs *)arg;
+    for (uint32_t i = a->tid; i < a->count; i += a->nthreads) {
+        compile_program(&progs[a->pids[i]]);
+    }
+    return NULL;
+}
+
 static void run_verify(void) {
     /* Include the first carrier of each condition mask as well as the initial sample. */
     uint32_t first[16];
@@ -679,6 +694,46 @@ static void run_verify(void) {
         uint32_t cm = state_cm(&base_states[i]);
         if (first[cm] == n_base) first[cm] = i;
     }
+    /* Collect all unique compact programs needed by verify and compile them in parallel. */
+    uint8_t *seen = calloc(n_progs ? n_progs : 1, 1);
+    uint32_t *need = malloc((n_progs ? n_progs : 1) * sizeof(uint32_t));
+    uint32_t n_need = 0;
+    for (uint32_t op_i = 0; op_i < n_ops; op_i++) {
+        if (ops[op_i].arity == 1) {
+            for (uint32_t a_i = 0; a_i < n_base; a_i++) {
+                if (a_i >= 5 && a_i != first[state_cm(&base_states[a_i])]) continue;
+                uint32_t pid = ops[op_i].prog_ids[state_cm(&base_states[a_i])];
+                if (!progs[pid].compiled && !seen[pid]) { seen[pid] = 1; need[n_need++] = pid; }
+            }
+        } else {
+            uint32_t idxs[32], n_idx = 0;
+            for (uint32_t i = 0; i < n_base && n_idx < 32; i++) {
+                if (i < 3 || i == first[state_cm(&base_states[i])]) idxs[n_idx++] = i;
+            }
+            for (uint32_t ia = 0; ia < n_idx; ia++) {
+                uint32_t cm0 = state_cm(&base_states[idxs[ia]]);
+                for (uint32_t ib = 0; ib < n_idx; ib++) {
+                    uint32_t cm1 = state_cm(&base_states[idxs[ib]]);
+                    uint32_t pid = ops[op_i].prog_ids[cm0 * n_masks + cm1];
+                    if (!progs[pid].compiled && !seen[pid]) { seen[pid] = 1; need[n_need++] = pid; }
+                }
+            }
+        }
+    }
+    if (n_need > 1) {
+        uint32_t nt = n_need < 4 ? n_need : 4;
+        pthread_t th[4];
+        VerifyCompileArgs args[4];
+        for (uint32_t t = 0; t < nt; t++) {
+            args[t].pids = need; args[t].count = n_need; args[t].tid = t; args[t].nthreads = nt;
+            pthread_create(&th[t], NULL, verify_compile_worker, &args[t]);
+        }
+        for (uint32_t t = 0; t < nt; t++) pthread_join(th[t], NULL);
+    } else if (n_need == 1) {
+        compile_program(&progs[need[0]]);
+    }
+    free(seen);
+    free(need);
     for (uint32_t op_i = 0; op_i < n_ops; op_i++) {
         if (ops[op_i].arity == 1) {
             for (uint32_t a_i = 0; a_i < n_base; a_i++) {

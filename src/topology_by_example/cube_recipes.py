@@ -500,8 +500,49 @@ def additional_suppliers(engine, recipes):
     """Replay selected nested expressions before admitting their signs to the index."""
     if recipes:
         named = _inputs(engine, recipes)
-        for name in recipes:
-            row, moves, _ = _evaluate(engine, named, parse_expr(name))
+        parsed = [parse_expr(name) for name in recipes]
+        # Pre-evaluate expressions layer-by-layer (bottom-up) so independent SAT backbone
+        # calls of the same operator run in parallel across threads in Rust.
+        if hasattr(engine, "prefetch_result_backbones"):
+            eval_cache = getattr(engine, "_cube_eval_cache", None)
+            if eval_cache is None:
+                eval_cache = {}
+                engine._cube_eval_cache = eval_cache
+            by_depth: dict[int, list] = {}
+            seen_expr: set = set()
+
+            def collect(e) -> int:
+                if isinstance(e, str):
+                    return 0
+                if e in eval_cache:
+                    return 0
+                d = 1 + max((collect(a) for a in e[1]), default=0)
+                if e not in seen_expr:
+                    seen_expr.add(e)
+                    by_depth.setdefault(d, []).append(e)
+                return d
+
+            for e in parsed:
+                collect(e)
+            for depth in sorted(by_depth):
+                grouped: dict[str, list[tuple[dict, dict | None]]] = {}
+                for e in by_depth[depth]:
+                    op, args = e
+                    _operator(engine, op)
+                    ops_args = [
+                        named[a] if isinstance(a, str) else eval_cache[a][0]
+                        for a in args
+                    ]
+                    grouped.setdefault(op, []).append(
+                        (ops_args[0], ops_args[1] if len(ops_args) > 1 else None)
+                    )
+                for op, pairs in grouped.items():
+                    if len(pairs) >= 16:
+                        engine.prefetch_result_backbones(op, pairs)
+                for e in by_depth[depth]:
+                    _evaluate(engine, named, e)
+        for name, expr in zip(recipes, parsed, strict=True):
+            row, moves, _ = _evaluate(engine, named, expr)
             if row.get(EMPTY) is not False:
                 raise ValueError(f"unconfirmed nonempty supplier: {name}")
             yield name, row, moves

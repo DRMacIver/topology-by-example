@@ -133,7 +133,7 @@ def forced_rows(theory: TheoryCNF, rows: Iterable[Mapping[str, bool]]):
     ordered_keys: list[frozenset[int]] = []
     pending: list[tuple[frozenset[int], Mapping[str, bool]]] = []
     for row in rows:
-        key = frozenset(theory.lit(p, v) for p, v in row.items())
+        key = frozenset(var[p] if v else -var[p] for p, v in row.items())
         if key in seen:
             continue
         seen.add(key)
@@ -144,18 +144,31 @@ def forced_rows(theory: TheoryCNF, rows: Iterable[Mapping[str, bool]]):
         base_sat = theory._get_native_zfc_sat() if hasattr(theory, "_get_native_zfc_sat") else None
         if base_sat is not None and hasattr(base_sat, "forced_literals"):
             probe_vars = list(range(1, nvars + 1))
-            for key, row in pending:
-                known = sorted(key)
-                res = base_sat.forced_literals(known, probe_vars)
-                if res is None:
-                    raise ValueError(f"inconsistent sum input: {row}")
-                result = dict(row)
-                for l in res:
-                    idx = l if l > 0 else -l
-                    p = all_props[idx - 1]
-                    if p not in result:
-                        result[p] = l > 0
-                cache[key] = result
+            if len(pending) >= 16 and hasattr(base_sat, "forced_literals_batch"):
+                batch_res = base_sat.forced_literals_batch([sorted(key) for key, _ in pending], probe_vars)
+                for (key, row), res in zip(pending, batch_res, strict=True):
+                    if res is None:
+                        raise ValueError(f"inconsistent sum input: {row}")
+                    result = dict(row)
+                    for l in res:
+                        idx = l if l > 0 else -l
+                        p = all_props[idx - 1]
+                        if p not in result:
+                            result[p] = l > 0
+                    cache[key] = result
+            else:
+                for key, row in pending:
+                    known = sorted(key)
+                    res = base_sat.forced_literals(known, probe_vars)
+                    if res is None:
+                        raise ValueError(f"inconsistent sum input: {row}")
+                    result = dict(row)
+                    for l in res:
+                        idx = l if l > 0 else -l
+                        p = all_props[idx - 1]
+                        if p not in result:
+                            result[p] = l > 0
+                    cache[key] = result
         else:
             import weakref
 

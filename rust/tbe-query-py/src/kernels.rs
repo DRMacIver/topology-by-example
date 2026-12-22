@@ -4165,6 +4165,90 @@ impl PySatSolver {
         })
     }
 
+    /// Compute exact SAT backbones for a batch of assumption lists over the same `probe_vars`,
+    /// running across up to 4 threads via scoped solver clones for larger batches.
+    fn forced_literals_batch(
+        &mut self,
+        py: Python<'_>,
+        assumptions_list: Vec<Vec<i32>>,
+        probe_vars: Vec<i32>,
+    ) -> Vec<Option<Vec<i32>>> {
+        let vars: Vec<usize> = probe_vars.into_iter().map(|v| (v - 1) as usize).collect();
+        let inner = &mut self.inner;
+        py.detach(|| {
+            let n = assumptions_list.len();
+            let threads = if n < 16 {
+                1
+            } else {
+                std::thread::available_parallelism()
+                    .map_or(1, |k| k.get())
+                    .min(4)
+                    .min(n / 4)
+                    .max(1)
+            };
+            if threads <= 1 {
+                return assumptions_list
+                    .into_iter()
+                    .map(|a| {
+                        let assumps: Vec<_> = a.into_iter().map(dimacs_to_lit).collect();
+                        match inner.forced_literals(&assumps, &vars) {
+                            Ok(forced) => Some(
+                                forced
+                                    .into_iter()
+                                    .map(|(v, pos)| {
+                                        let d = (v + 1) as i32;
+                                        if pos { d } else { -d }
+                                    })
+                                    .collect(),
+                            ),
+                            Err(_) => None,
+                        }
+                    })
+                    .collect();
+            }
+            let base: &tbe_query_core::sat::SatSolver = inner;
+            let vars_ref = &vars;
+            let chunk = n.div_ceil(threads);
+            let parts: Vec<Vec<Option<Vec<i32>>>> = std::thread::scope(|s| {
+                let handles: Vec<_> = assumptions_list
+                    .chunks(chunk)
+                    .map(|slice| {
+                        s.spawn(move || {
+                            let mut local_solver = base.clone();
+                            slice
+                                .iter()
+                                .map(|a| {
+                                    let assumps: Vec<_> = a.iter().copied().map(dimacs_to_lit).collect();
+                                    match local_solver.forced_literals(&assumps, vars_ref) {
+                                        Ok(forced) => Some(
+                                            forced
+                                                .into_iter()
+                                                .map(|(v, pos)| {
+                                                    let d = (v + 1) as i32;
+                                                    if pos { d } else { -d }
+                                                })
+                                                .collect(),
+                                        ),
+                                        Err(_) => None,
+                                    }
+                                })
+                                .collect::<Vec<_>>()
+                        })
+                    })
+                    .collect();
+                handles
+                    .into_iter()
+                    .map(|h| h.join().expect("sat batch worker does not panic"))
+                    .collect()
+            });
+            let mut out = Vec::with_capacity(n);
+            for p in parts {
+                out.extend(p);
+            }
+            out
+        })
+    }
+
     /// Enumerate all satisfying projected bitmasks over `target_vars` (at most 64 1-based DIMACS
     /// variable ids), up to optional `limit`. Returns `(profiles, truncated)`.
     #[pyo3(signature = (target_vars, limit=None))]

@@ -487,7 +487,7 @@ class _CandidateEvaluator:
         clauses = self._implication_bits.get(own, _MISSING)
         if clauses is _MISSING:
             clauses = self._implication_bits[own] = self._imp_clause_bits(conditions, roles)
-        more = None if clauses is None else self._clause_bits(self._transfers(op), conditions, roles)
+        more = None if clauses is None else self._transfer_clause_bits(op, conditions, roles, core_key[2])
         if more is None:
             self.programs[key] = None
             self._compiled_core[core_key] = None
@@ -495,6 +495,16 @@ class _CandidateEvaluator:
         prog = self._compile(key, conditions, clauses, more, own)
         self._compiled_core[core_key] = prog
         return prog
+
+    def _transfer_clause_bits(self, op: str, conditions: tuple[frozenset[str], ...], roles, act_mask: int):
+        cache = self.__dict__.setdefault("_transfer_bits_cache", {})
+        tkey = (op, act_mask)
+        hit = cache.get(tkey, _MISSING)
+        if hit is not _MISSING:
+            return hit
+        res = self._clause_bits(self._transfers(op), conditions, roles)
+        cache[tkey] = res
+        return res
 
     def _program_compact(self, op: str, conditions: tuple[frozenset[str], ...]) -> tuple | None:
         """Return compact clause arrays ``(n_lits, unit_lits, bin_edges, long_starts, long_lits)``
@@ -509,7 +519,7 @@ class _CandidateEvaluator:
         clauses = self._implication_bits.get(own, _MISSING)
         if clauses is _MISSING:
             clauses = self._implication_bits[own] = self._imp_clause_bits(conditions, roles)
-        more = None if clauses is None else self._clause_bits(self._transfers(op), conditions, roles)
+        more = None if clauses is None else self._transfer_clause_bits(op, conditions, roles, core_key[2])
         if more is None:
             compact_cache[core_key] = None
             return None
