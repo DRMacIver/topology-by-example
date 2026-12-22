@@ -824,6 +824,7 @@ public import TopologyByExample.Spaces.Fedorchuk77NotLocallyConnected
 public import TopologyByExample.Spaces.FedorchukCardinalities
 public import TopologyByExample.Spaces.FedorchukNotLocallyConnected
 public import TopologyByExample.Spaces.FoldedLines
+public import TopologyByExample.Spaces.FranklinRajagopalanChainValues
 public import TopologyByExample.Spaces.HausdorffBranchSpaceValues
 public import TopologyByExample.Spaces.IteratedBingValues
 public import TopologyByExample.Spaces.IvanovNotLocallyConnected

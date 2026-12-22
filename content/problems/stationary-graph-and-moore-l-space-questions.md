@@ -3,12 +3,9 @@ name: "Covering, convergence, and normality questions on stationary-graph quotie
 origin: here
 literature_search: "We have not found a complete published determination of all covering, convergence, and normality properties for these specific spaces, and we have not searched exhaustively."
 status: open
-properties: [anticompact, cardinality-at-most-2-to-c, completely-normal, countable-tightness, countably-compact, first-countable, frechet-urysohn, limit-point-compact, locally-compact, locally-relatively-compact, metacompact, pseudocompact, second-category, sequential, sequentially-compact, sequentially-discrete, sigma-compact, sigma-locally-compact, weakly-locally-compact]
+properties: [anticompact, cardinality-at-most-2-to-c, completely-normal, countably-compact, first-countable, limit-point-compact, locally-compact, locally-relatively-compact, metacompact, pseudocompact, second-category, sequentially-compact, sequentially-discrete, sigma-compact, sigma-locally-compact, weakly-locally-compact]
 cells:
   - {space: bell-ladder-bounded-space, property: completely-normal}
-  - {space: franklin-rajagopalan-plank, property: countable-tightness}
-  - {space: franklin-rajagopalan-plank, property: frechet-urysohn}
-  - {space: franklin-rajagopalan-plank, property: sequential}
   - {space: moore-zfc-l-space, property: first-countable}
   - {space: moore-zfc-l-space, property: locally-compact}
   - {space: moore-zfc-l-space, property: locally-relatively-compact}
@@ -37,4 +34,4 @@ cells:
 ---
 ## Statement
 
-Which covering, convergence, local compactness, and normality properties hold for the stationary-graph quotients, Moore's ZFC $L$-space, the bounded Bell ladder space, the Franklin–Rajagopalan plank, and the Misra sparse limit space?
+Which covering, convergence, local compactness, and normality properties hold for the stationary-graph quotients, Moore's ZFC $L$-space, and the bounded Bell ladder space?
