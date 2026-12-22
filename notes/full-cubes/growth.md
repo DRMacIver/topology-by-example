@@ -1538,7 +1538,9 @@ There are 65 distinct joint candidates. The theory excludes 55. The ten
 remaining cases replace radiality by pseudoradiality and containing
 a copy of $\beta\mathbb N$. Each requires a pseudoradial space containing
 such a copy and satisfying $\alpha_4$, since every stronger diagonal
-condition used here implies $\alpha_4$. This would settle TBE-OP-11337.
+condition used here implies $\alpha_4$. TBE-OP-11337 asks for such a space,
+and [one now exists in ZFC](../../lean/TopologyByExample/OpenProblems/Resolved/BetaNatPseudoradial.lean).
+The other conditions of these cases remain open.
 The [reviewed deferrals](deferred/alpha.json) can put those cases aside
 in the working search. They remain possible in the global bound.
 
@@ -1899,8 +1901,9 @@ The layer search constructs 684 parents of size 32 in 12,907 nodes.
 Among the 140 joint candidates retaining all old changes on a common
 choice of suppliers it excludes 120. The remaining twenty replace
 radiality by pseudoradiality and containing a copy of $\beta\mathbb N$.
-All still need a witness to TBE-OP-11337 in ZFC. Neither this gap nor
-any other missing construction is used for global pruning.
+All needed a witness to TBE-OP-11337 in ZFC, which has since been found,
+and still need witnesses for their larger assignments. No missing
+construction is used for global pruning.
 
 ### The H-space extension to 34
 
