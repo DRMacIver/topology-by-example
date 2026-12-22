@@ -1153,7 +1153,7 @@ class OperatorEngine:
                 if op.arity == arity:
                     top += 1
                     selector[op_id] = top
-                    clauses.extend((*cl, -top) for cl in op.own_clauses)
+                    clauses.extend((-top, *cl) for cl in op.own_clauses)
             op_given = {
                 op_id: (sel, *(-v for k, v in selector.items() if k != op_id))
                 for op_id, sel in selector.items()
