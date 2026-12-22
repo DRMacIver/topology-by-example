@@ -37,7 +37,16 @@ isomorphic homeomorphism groups. The space $E$ has a
   when $W$ does and $Y$ is [ultraconnected](../properties/ultraconnected.md).
   If $W$ is connected, we can choose whether $E$ has a cut point.
 
+When $W$ is connected, the cut points of $E$ are exactly its closed
+points if $Y$ has a closed point. Otherwise every cut point of $E$
+is isolated and nonclosed. If $Y$ is collectionwise Hausdorff,
+every point of $E$ is [controlled](commuting-marked-indiscrete-fibres.md).
+
 ## Proof
+
+The [predecessor](artinian-predecessor-cut-tests.md) and
+[terminal chain](artinian-terminal-cut-tests.md) tests give these
+last assertions for the two constructions below.
 
 The product is [Artinian](product-artinian.md) and T₀.
 If $Y$ has a closed point, then so does $W$, since a nonempty finite
