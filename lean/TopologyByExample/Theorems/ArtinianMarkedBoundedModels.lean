@@ -41,7 +41,7 @@ points if the quotient fails collectionwise Hausdorffness. -/
 theorem realize_bounded {n : ℕ} (hn : 2 ≤ n) (A B P H : Prop)
     (hbad : P → ¬CollectionwiseHausdorffSpace X) :
     ∃ (Y : Type u) (_ : TopologicalSpace Y), Bounded X Y n ∧
-      (A → IsolatedCuts X → HasCutPoint X → HasCutPoint Y) ∧
+      (A → HasIsolatedCut X → HasCutPoint Y) ∧
       (HasIsolatedPoint Y ↔ A ∨ (B ∧ ∃ x, IsClopen ({x} : Set X))) ∧
       (HasClosedPoint Y ↔ (B ∧ HasClosedPoint X) ∨ P) ∧
       (VanDouwenDSpace Y ↔ B ∧ VanDouwenDSpace X) ∧

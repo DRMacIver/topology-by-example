@@ -67,3 +67,37 @@ def conclusions(x, y, _large):
 def crowns(c, th, decisions):
     fields = ("connected", "rigid", STAB, ABELIAN, HFPP)
     return paired.multiply(c, th, decisions, PAGES, list(models()), fields, conclusions)
+
+
+def thickened_models():
+    """Retain the closed tips, replacing every other point by the same finite space."""
+    for base, _, hyp, tail in models():
+        # The three equators come from tip_examples. Take k = |F|+1 in the model.
+        for kind, rigid, cut in product(("unit", "weak", "torsion"), (False, True), (False, True)):
+            clean = kind != "torsion"
+            unit = kind == "unit"
+            facts = {
+                **base, "connected": True, CUT: cut, "pointed-contractions": False,
+                "contractible": unit, "h-space": unit, "simply-connected": True,
+                "acyclic": clean, "aspherical": clean, "torsion-free-homology": clean,
+                "rationally-acyclic": True, "euler-characteristic-zero": False,
+                "rigid": rigid and base["rigid"], ABELIAN: rigid and base[ABELIAN],
+            }
+            yield facts, hyp, f"thicken({kind},{int(rigid)},{tail},{int(cut)})"
+
+
+def tips(c, th, decisions):
+    import attachments
+
+    names = {
+        **PAGES,
+        "artinian-thickened-pairs": "TipProduct.crown",
+        "artinian-thickened-cuts": "TipProduct.Properties.insert",
+        "finite-two-pole-equators": "FinitePoset.Extended.Poles.tip_examples",
+    }
+    for page, name in names.items():
+        t = c.theorems[page]
+        if (t.kind != "general" or t.status != "lean" or t.axioms
+                or t.lean != "TopologyByExample." + name):
+            raise ValueError("unexpected theorem linkage", page)
+    return attachments.close(th, thickened_models())
