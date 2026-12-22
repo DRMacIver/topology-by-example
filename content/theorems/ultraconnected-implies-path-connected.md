@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [ultraconnected]
 conclusion: path-connected
 status: lean
-lean: instance
+lean: TopologyByExample.UltraconnectedSpace.pathPreconnectedSpace
 cross_ids:
   pi-base: [T000038]
 ---

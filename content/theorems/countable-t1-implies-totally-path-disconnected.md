@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [countable, t1]
 conclusion: totally-path-disconnected
 status: lean
-lean: instance
+lean: TopologyByExample.TotallyPathDisconnectedSpace.of_countable
 cross_ids:
   pi-base: [T000238, T000280]
 ---
