@@ -3118,6 +3118,9 @@ public import TopologyByExample.Spaces.CountableActionsTreeGroup
 public import TopologyByExample.Spaces.CountableActionsTreeLong
 public import TopologyByExample.Spaces.CountableActionsTreeMotions
 public import TopologyByExample.Spaces.CofinalRows
+public import TopologyByExample.Spaces.ConvexVaughanExtension
+public import TopologyByExample.Spaces.CountablyCompactChains
+public import TopologyByExample.Spaces.DenseConvexCubeProduct
 public import TopologyByExample.Spaces.LinedPoset.Basic
 public import TopologyByExample.Spaces.LinedPoset.Collapse
 public import TopologyByExample.Spaces.LinedPoset.Examples
@@ -3125,6 +3128,7 @@ public import TopologyByExample.Spaces.LinedPoset.Properties
 public import TopologyByExample.Spaces.LinedPoset.Star
 public import TopologyByExample.Spaces.LinedPoset.Wings
 public import TopologyByExample.Spaces.DeterminedClassWitnesses
+public import TopologyByExample.Spaces.EventuallyConstantGraph
 public import TopologyByExample.Spaces.OneDenseSet
 public import TopologyByExample.Spaces.UniformSpikes
 public import TopologyByExample.Spaces.UniformSpikesAction
@@ -3317,6 +3321,7 @@ public import TopologyByExample.Theorems.PrespectralHomeomorphisms
 public import TopologyByExample.Theorems.PrimeCoefficientHomology
 public import TopologyByExample.Theorems.PseudoRelative
 public import TopologyByExample.Theorems.PseudocompactCozeroComponents
+public import TopologyByExample.Theorems.PseudocompactSigmaCompact
 public import TopologyByExample.Theorems.PseudocompactSubmetacompact
 public import TopologyByExample.Theorems.PseudonormalLimitPoints
 public import TopologyByExample.Theorems.QuietLadders
@@ -3890,6 +3895,7 @@ public import TopologyByExample.Theorems.PeriodicComparison
 public import TopologyByExample.Theorems.OrbitRestrictions
 public import TopologyByExample.Spaces.PairedFanExtent
 public import TopologyByExample.Spaces.PixleyRoyLine
+public import TopologyByExample.Spaces.PrueferHalfPlane
 public import TopologyByExample.Spaces.ReverseOrdinalComb
 public import TopologyByExample.Spaces.StratifiedCantor
 public import TopologyByExample.Spaces.TwinCube
@@ -4620,3 +4626,5 @@ public import TopologyByExample.Spaces.TaggedSpace.Basic
 public import TopologyByExample.Spaces.TaggedSpace.Homeomorphisms
 public import TopologyByExample.Spaces.TaggedSpace.Properties
 public import TopologyByExample.Theorems.AlphaFiniteFactor
+public import TopologyByExample.Theorems.CountablyCompactJones
+public import TopologyByExample.Theorems.DenseGraphNormal
