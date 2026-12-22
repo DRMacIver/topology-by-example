@@ -1043,11 +1043,20 @@ impl PyRowResult {
             .collect())
     }
 
-    /// Return `True` iff this row and `other` (of the same table) agree on the exact set of
-    /// known properties and their boolean values, without building Python dicts.
-    fn same_values(&self, other: PyRef<'_, PyRowResult>) -> PyResult<bool> {
-        if !Arc::ptr_eq(&self.grounding.get().names, &other.grounding.get().names) {
-            return Err(PyValueError::new_err("the rows are of different tables"));
+    /// Return `True` iff this row and `other` (with the same table properties in order) agree on
+    /// the exact set of known properties and their boolean values, without building Python dicts.
+    fn same_values(&self, py: Python<'_>, other: PyRef<'_, PyRowResult>) -> PyResult<bool> {
+        let a_names = &self.grounding.get().names;
+        let b_names = &other.grounding.get().names;
+        if !Arc::ptr_eq(a_names, b_names) {
+            if a_names.props.len() != b_names.props.len() {
+                return Err(PyValueError::new_err("the rows are of different tables"));
+            }
+            for (pa, pb) in a_names.props.iter().zip(&b_names.props) {
+                if pa.as_ptr() != pb.as_ptr() && pa.bind(py).to_str()? != pb.bind(py).to_str()? {
+                    return Err(PyValueError::new_err("the rows are of different tables"));
+                }
+            }
         }
         Ok(self.truth() == other.truth())
     }
