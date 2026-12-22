@@ -669,9 +669,38 @@ $\alpha<\omega_1$, be distinct reals, and let $b_\xi$ code the sequence of the $
 $r_\xi\notin R_{\zeta(\xi)}$, and let $Y$ contain $x_{\omega\xi+n}$ if and only if $r_\xi(n)=1$. If $d$ codes an $F_\sigma$ set whose trace is $Y$, take $\xi$ with $d\in R_\xi$. Then $r_\xi$ is arithmetical in
 $d$ and $b_\xi$, so it is in $R_{\zeta(\xi)}$, a contradiction. So $\aleph_1$ random reals over a model of Martin's axiom, which give the other rows of cell 6, cannot give the $Q$ rows of cells 2 and 6.
 
-For cell 2 one may try to extend a model of $\mathfrak b,\mathfrak s>\aleph_1$ by $\aleph_1$ reals $x_\xi$ which make $\operatorname{cov}(\mathcal M)=\aleph_1$ but split no more than the old reals. If the last forcing is built together
+**Cell 2 from a model with large $\mathfrak b$ and $\mathfrak s$.** One may try to extend a model of $\mathfrak b,\mathfrak s>\aleph_1$ by $\aleph_1$ reals $x_\xi$ which make
+$\operatorname{cov}(\mathcal M)=\aleph_1$ but split no more than the old reals. If the last forcing is built together
 with an iteration, and does not change at a stage which adds a Cohen real $z$, then $z$ is still Cohen over the model with all the $x_\xi$. If this happens cofinally often, then
-$\operatorname{cov}(\mathcal M)>\aleph_1$.
+$\operatorname{cov}(\mathcal M)>\aleph_1$. Random reals do not help either, because $\aleph_1$ of them make $\mathfrak s=\aleph_1$.
+
+In the rest of this section $\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak b$, and $X'$ is an uncountable set of strong measure zero. A *guess* of $X'$ is a sequence of strings $s_i$ such that every point of $X'$ extends infinitely
+many of them, and $X'$ is *captured* along $f$ if there are sets $S_n$ of at most $n$ strings of length $f(n)$ such that for every $u\in X'$ we have $u\restriction f(n)\in S_n$ for almost all $n$.
+
+**Such sets are thin.** Let $f$ be increasing. Call a set $Y$ *fat* if some initial segment $v$ of a member of $Y$ has this property: every initial segment $w\supseteq v$ of a member of $Y$ has two extensions of length
+$f(|w|)$ which are initial segments of members of $Y$. If $\operatorname{cov}(\mathcal M)<\mathfrak b$ and $|X'|<\mathfrak b$, then $X'$ is covered by countably many closed sets $K_n$ such that no
+$X'\cap K_n$ has a fat subset. Otherwise, counting how often a member of $X'$ meets a fast guess gives a function which agrees infinitely often with every member of a family that witnesses $\operatorname{cov}(\mathcal M)$. This does not refute
+the cells: in the model with $\aleph_1$ random reals over Martin's axiom, the old sets of size $\aleph_1$ are captured along every function.
+
+**A joint condition.** Let $Z$ be a set of fewer than $\mathfrak b$ reals, and for every $u$ let $C_j(u)$ be clopen of measure at most $2^{-j}$ and depend on finitely many bits of $u$. Then the set of $z\in Z$ which, for some $u\in X'$, lie in $C_j(u)$ for
+infinitely many $j$ is null. For each such $z$ choose $u_z$ and the infinite set $D_z$ of these $j$. There is an interval partition $(I_i)$ such that each $D_z$ meets almost all $I_i$. Let $f(i)$ bits of $u$ determine $C_j(u)$ for $j\in I_i$, and take a guess with $|s_i|=f(i)$. Then each $z$ is
+in infinitely many of the sets $\bigcup_{j\in I_i}C_j(s_i)$, whose measures have a finite sum. There is a similar statement for the narrow sets used in the coding of $Q$-sets. So if the $Q$-set $X$ comes from the coding forcings used for the other cells, $X$ has to be generic over $X'$, and not conversely.
+
+**Iterations.** Consider an iteration which adds dominating reals and codes all subsets of a set $X$ of size $\aleph_1$ with the coding forcing of cells 2B and 9.
+
+* Laver forcing alone, or followed by guesses which treat the points of $X'$ uniformly in pairs, does not work. Such guesses at fast enough speeds, repeated cofinally often after Laver steps, make $\operatorname{cov}(\mathcal M)=\aleph_2$.
+* The coding must not come too early. Suppose that, for disjoint blocks $B_j$ of $k_j$ levels each, every narrow sequence of sets is avoided on infinitely many whole blocks by some point of $X'$. After one step of the coding forcing, no
+  extension that preserves $\omega_1$ has $\mathfrak b>\aleph_1$, $X'$ of strong measure zero, and $X$ still avoiding narrow sets. If $X'$ is captured along every function first, then the coding step keeps the joint condition for continuous functions.
+* Creature posets with measures do not capture $X'$ in the following case: the labels are functions, the legal values are inherited by subcreatures, few points are fixed, and every subset of large measure of a creature contains a creature. A condition can then force $X'$ to be captured
+  only if the model already captures it.
+* The obstruction is not general. Let the inner model satisfy Martin's axiom, and let the points of $X$ carry distinct old points on a thin set of places and random reals elsewhere. Then ccc steps add dominating reals, capture $X'$, and code every subset of
+  $X$ indexed by a set of the inner model, while $X$ still avoids narrow sets. But this $X$ is not a $Q$-set. Codes for all its subsets would compute points of $X$ from other points of $X$, and this method gives no such codes.
+
+**The missing lemma** for such an iteration over models of CH is the following. The model contains $X'$, captured along every function, the set $X$, which avoids narrow sets, and the reals coding subsets of $X$. Find a proper forcing which adds a dominating real, captures
+$X'$ along every function of the extension, and leaves $X$ avoiding narrow sets, and show that this persists at limits with countable supports. I know no proof of this and no refutation. It would concern the $Q$ rows of cell 6. For cell 2 one also needs $\mathfrak s>\aleph_1$,
+and I know no approach to that. I also know no proof in ZFC that either cell is empty.
+
+A second reader has checked the statements of this section, but none is formalised.
 
 ## How far each source was checked
 
