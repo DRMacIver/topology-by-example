@@ -53,12 +53,12 @@ def _compiled_engines(tmp_path_factory):
             n_props=est_n_props,
             max_clause_words=default_cw,
             cache_dir=cache_dir,
-            opt_level="-O0",
+            opt_level="-O1",
         )
         if est_n_props > 0
         else None
     )
-    fut_small = pool.submit(fc.compile_engine, n_props=1, cache_dir=cache_dir, opt_level="-O0")
+    fut_small = pool.submit(fc.compile_engine, n_props=1, cache_dir=cache_dir, opt_level="-O1")
     try:
         yield (cache_dir, est_n_props, default_cw, fut_small, fut_real)
     finally:
@@ -89,7 +89,7 @@ def test_c_engine_export_compile_and_verify(tmp_path: Path, real_content, _compi
             n_props=int(meta["n_props"]),
             max_clause_words=int(meta["max_cw"]),
             cache_dir=tmp_path / "bin",
-            opt_level="-O0",
+            opt_level="-O1",
         )
     n_verified = fc.verify_engine(engine_path, data_path, meta)
     assert n_verified == len(meta["samples"])
@@ -155,7 +155,7 @@ def test_normalize_nontrivial_replaces_subsingleton_excluder() -> None:
 
 @pytest.mark.skipif(shutil.which("cc") is None, reason="C compiler not available")
 def test_c_engine_dominance_uses_condition_sets(tmp_path: Path, _compiled_engines) -> None:
-    engine = _compiled_engines[3].result() if _compiled_engines is not None else fc.compile_engine(n_props=1, cache_dir=tmp_path, opt_level="-O0")
+    engine = _compiled_engines[3].result() if _compiled_engines is not None else fc.compile_engine(n_props=1, cache_dir=tmp_path, opt_level="-O1")
     # One property, five conditions, no operators. Code 4 represents {a,b},
     # which dominates codes 1 and 2 but is incomparable with code 3 ({c}).
     data = tmp_path / "closure_data.bin"

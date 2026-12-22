@@ -287,15 +287,72 @@ class _CardSeedPool:
         return count
 
     def run_cases(self, cases: list[tuple[frozenset[str], tuple, bool]]) -> int:
+        import select
         import struct
 
-        if self._bg_in_flight:
-            self.finish_seeds()
+        # Stream case chunks into workers as soon as each worker finishes its current seed,
+        # eliminating any barrier where idle workers wait for a straggler seed.
         n_workers = len(self.workers)
-        for idx, (_, in_w, _) in enumerate(self.workers):
-            payload = pickle.dumps(cases[idx::n_workers], protocol=pickle.HIGHEST_PROTOCOL)
-            _write_all(in_w, struct.pack("!BI", 1, len(payload)) + payload)
-        return self._collect()
+        n_chunks = max(n_workers * 2, 8)
+        case_queue = [
+            pickle.dumps(cases[i::n_chunks], protocol=pickle.HIGHEST_PROTOCOL)
+            for i in range(n_chunks)
+            if i < len(cases)
+        ]
+        seed_todo = self._bg_seeds or []
+        in_flight: dict[int, tuple[int, str, int]] = {
+            out_r: (w_idx, "seed", seed)
+            for out_r, (w_idx, seed) in self._bg_in_flight.items()
+        }
+        self._bg_in_flight = {}
+        self._bg_seeds = None
+
+        def dispatch(w_idx: int) -> None:
+            _, in_w, out_r = self.workers[w_idx]
+            if self._bg_next < len(seed_todo):
+                seed = seed_todo[self._bg_next]
+                self._bg_next += 1
+                _write_all(in_w, struct.pack("!BI", 0, seed))
+                in_flight[out_r] = (w_idx, "seed", seed)
+            elif case_queue:
+                payload = case_queue.pop()
+                _write_all(in_w, struct.pack("!BI", 1, len(payload)) + payload)
+                in_flight[out_r] = (w_idx, "cases", 0)
+
+        busy = {w_idx for w_idx, _, _ in in_flight.values()}
+        for w_idx in range(n_workers):
+            if w_idx not in busy:
+                dispatch(w_idx)
+
+        total = 0
+        errors: list[str] = []
+        while in_flight:
+            ready, _, _ = select.select(list(in_flight), [], [])
+            for out_r in ready:
+                w_idx, kind, seed = in_flight.pop(out_r)
+                hdr = _read_exact(out_r, 4)
+                if len(hdr) < 4:
+                    if kind == "seed":
+                        self._seed_results[seed] = (0, "worker exited unexpectedly")
+                    else:
+                        errors.append("worker exited unexpectedly")
+                else:
+                    (size,) = struct.unpack("!I", hdr)
+                    msg_str = _read_exact(out_r, size).decode("utf-8", errors="replace")
+                    if kind == "seed":
+                        if msg_str.startswith("OK:"):
+                            self._seed_results[seed] = (int(msg_str[3:]), "")
+                        else:
+                            self._seed_results[seed] = (0, msg_str)
+                    else:
+                        if msg_str.startswith("OK:"):
+                            total += int(msg_str[3:])
+                        else:
+                            errors.append(msg_str)
+                dispatch(w_idx)
+        if errors:
+            raise AssertionError("; ".join(errors))
+        return total
 
     def _collect(self) -> int:
         import struct
