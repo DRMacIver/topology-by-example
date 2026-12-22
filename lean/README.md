@@ -168,6 +168,8 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   symmetry groups and covering properties.
   `ArtinianFiniteUnitCuts`, `ArtinianFiniteUnitDoor` and `ArtinianFiniteUnitAlmost`
   restrict cut points and the symmetries of door and almost discrete spaces.
+  `ArtinianFiniteUnitMovingCut` shows when commutativity forces a fixed
+  point in the absence of isolated or closed points.
   `ArtinianFence`, `ArtinianFenceFamily` and `ArtinianDeformation` construct finite
   homotopy models relative to prescribed finite sets. `ArtinianIsolatedUnit`,
   `ArtinianDeformationUnit` and `ArtinianHomotopyAgreement` apply these models
@@ -185,6 +187,9 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianMarkedInfinite`, `ArtinianMarkedInfiniteThree`,
   `ArtinianMarkedInfiniteSize` and `ArtinianMarkedInfiniteModels`
   allow three sizes of fibre on an infinite quotient.
+  `ArtinianMarkedLayers`, `ArtinianMarkedLayersModels`, `ArtinianMarkedBounded`,
+  `ArtinianMarkedBoundedSize` and `ArtinianMarkedBoundedModels` control the
+  isolated and closed points and the effect of bounded finite fibres.
   `ArtinianOrdinalFibres`, `ArtinianOrdinalFibresPoints` and `ArtinianOrdinalFibresSize`
   describe the hereditarily connected case by ordinals with indiscrete fibres.
   `ArtinianOrdinalFibresActions` and `ArtinianOrdinalFibresGroups` compute the

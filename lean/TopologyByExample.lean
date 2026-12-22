@@ -1441,6 +1441,7 @@ public import TopologyByExample.Theorems.ArtinianFiniteUnitDoor
 public import TopologyByExample.Theorems.ArtinianFiniteUnitFibreActions
 public import TopologyByExample.Theorems.ArtinianFiniteUnitFibreGroups
 public import TopologyByExample.Theorems.ArtinianFiniteUnitFibreTorsion
+public import TopologyByExample.Theorems.ArtinianFiniteUnitMovingCut
 public import TopologyByExample.Theorems.ArtinianFiniteness
 public import TopologyByExample.Theorems.ArtinianHSpace
 public import TopologyByExample.Theorems.ArtinianHomotopy
@@ -1461,10 +1462,15 @@ public import TopologyByExample.Theorems.ArtinianLevels
 public import TopologyByExample.Theorems.ArtinianLineActions
 public import TopologyByExample.Theorems.ArtinianLongChains
 public import TopologyByExample.Theorems.ArtinianMarked
+public import TopologyByExample.Theorems.ArtinianMarkedBounded
+public import TopologyByExample.Theorems.ArtinianMarkedBoundedModels
+public import TopologyByExample.Theorems.ArtinianMarkedBoundedSize
 public import TopologyByExample.Theorems.ArtinianMarkedInfinite
 public import TopologyByExample.Theorems.ArtinianMarkedInfiniteModels
 public import TopologyByExample.Theorems.ArtinianMarkedInfiniteSize
 public import TopologyByExample.Theorems.ArtinianMarkedInfiniteThree
+public import TopologyByExample.Theorems.ArtinianMarkedLayers
+public import TopologyByExample.Theorems.ArtinianMarkedLayersModels
 public import TopologyByExample.Theorems.ArtinianMarkedModels
 public import TopologyByExample.Theorems.ArtinianMarkedMore
 public import TopologyByExample.Theorems.ArtinianMarkedMoreClosed

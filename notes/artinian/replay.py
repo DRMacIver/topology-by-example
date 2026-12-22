@@ -23,7 +23,9 @@ import chains
 import ends
 import finite
 import marked
+import marked_bounded
 import marked_infinite
+import marked_layers
 import marked_more
 import products
 
@@ -357,6 +359,8 @@ def main():
         ("marked fibres", marked.marked),
         ("other finite quotient markings", marked_more.marked_more),
         ("infinite quotient markings", marked_infinite.marked_infinite),
+        ("retaining closed points", marked_layers.marked_layers),
+        ("bounded finite fibres", marked_bounded.marked_bounded),
     ]:
         extra = fn(c, th, decisions)
         print(f"{len(extra.keys() - decisions.keys()):,} further cases from {label}")

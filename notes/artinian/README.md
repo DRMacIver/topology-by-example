@@ -218,6 +218,26 @@ quotient size and the ordinary fibre size in $K$. When both sizes
 are in the same cell we may take them equal. For uncountable
 quotients we also try countable fibres to preserve local countability.
 
+In [`layers(X,K,a,b,d)`](../../content/theorems/infinite-endpoint-indiscrete-fibres.md)
+the same code $a$ applies to all non-closed isolated points. The bit $b$
+retains all closed points and $d$ marks one further point neither
+isolated nor closed. In
+[`bounded(X,n,a,b,d)`](../../content/theorems/bounded-marked-indiscrete-fibres.md)
+the ordinary fibre size is two or three, with two used over a rigid
+quotient. Here $a$ is a bit retaining all non-closed isolated points.
+The code $b$ is 0 for no closed points, 1 for one of two closed
+points with a common generisation, and 2 for all closed points.
+The bit $d$ has the same meaning. For $d=0$ we use only invariant
+markings over a quotient admitting a fixed-point-free homeomorphism.
+
+Both [whole layers](marked_layers.py) and [bounded fibres](marked_bounded.py)
+can retain a clopen singleton when retaining all closed points. To
+exclude this possibility when the isolated points should disappear,
+we check [connectedness](../../content/theorems/connected-no-clopen-singleton.md)
+or identify a [nontrivial connected factor](../../content/theorems/product-no-clopen-singleton.md)
+in a product. Both the infinite ordinal chains and the spaces
+beginning with the long initial chains below qualify.
+
 ## Products with longer initial chains
 
 The expression `product(X,end(K,G,L,H,T))` in the [calculation](ends.py)
