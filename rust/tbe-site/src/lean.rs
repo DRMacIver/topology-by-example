@@ -52,19 +52,65 @@ pub struct ItemData {
     pub decl: Option<usize>,
 }
 
-fn write_uses(out: &mut String, root: &str, uses: &[(Text, String)], page_has_math: &mut bool) {
+fn write_uses_noting(
+    out: &mut String,
+    root: &str,
+    uses: &[(Text, String)],
+    page_has_math: &mut bool,
+    base_start: usize,
+    links_out: Option<&mut Vec<(String, u32)>>,
+) -> bool {
     let start = out.len();
+    let is_clean_attr = |s: &str| {
+        !s.is_empty()
+            && !s.bytes().any(|b| {
+                matches!(b, b'&' | b'<' | b'>' | b'"' | b'\'' | b'\r' | b'\n' | b'{' | b'%')
+            })
+    };
+    let is_clean_plain = |s: &str| !s.bytes().any(|b| matches!(b, b'{' | b'%' | b'\r'));
+    let is_clean_html = |s: &str| {
+        !s.bytes().any(|b| matches!(b, b'<' | b'>' | b'{' | b'%' | b'\r'))
+    };
+    let mut clean = links_out.is_some() && !root.bytes().any(|b| {
+        matches!(b, b'&' | b'<' | b'>' | b'"' | b'\'' | b'\r' | b'\n' | b'{' | b'%')
+    });
+    let mut links_out = links_out;
     out.push_str("<p class=\"decl-uses\">On this site: ");
     for (idx, (label, href)) in uses.iter().enumerate() {
+        let a_off = (out.len() - base_start) as u32;
         out.push_str("<a href=\"");
         out.push_str(root);
         escape_into(out, href);
         out.push_str("\">");
         match label {
-            Text::Plain(s) => escape_into(out, s),
-            Text::Html(h) => out.push_str(h),
+            Text::Plain(s) => {
+                if clean && !is_clean_plain(s) {
+                    clean = false;
+                }
+                escape_into(out, s);
+            }
+            Text::Html(h) => {
+                if clean && !is_clean_html(h) {
+                    clean = false;
+                }
+                out.push_str(h);
+            }
         }
         out.push_str("</a>");
+        if clean {
+            if is_clean_attr(href) {
+                let mut full = String::with_capacity(root.len() + href.len());
+                full.push_str(root);
+                full.push_str(href);
+                if crate::engine::dedup_want_href(&full) {
+                    if let Some(lo) = links_out.as_deref_mut() {
+                        lo.push((full, a_off));
+                    }
+                }
+            } else {
+                clean = false;
+            }
+        }
         if idx + 1 < uses.len() {
             out.push_str("; ");
         }
@@ -73,6 +119,11 @@ fn write_uses(out: &mut String, root: &str, uses: &[(Text, String)], page_has_ma
     if !*page_has_math && has_math(&out[start..]) {
         *page_has_math = true;
     }
+    clean
+}
+
+fn write_uses(out: &mut String, root: &str, uses: &[(Text, String)], page_has_math: &mut bool) {
+    let _ = write_uses_noting(out, root, uses, page_has_math, 0, None);
 }
 
 /// Borrowed view over either an owned `DeclData` or a `tbe_kernels::leanparse::ParsedDecl`,
@@ -313,32 +364,6 @@ impl Ctx {
         Ok(None)
     }
 
-    /// Write highlighted code directly into `out` and record its vouched `Region` (when plain).
-    fn write_lean_code(
-        &self,
-        out: &mut String,
-        regions: &mut Vec<Region>,
-        code: &str,
-        root: &str,
-        ns: &str,
-        opens: &[String],
-        self_href: Option<&str>,
-    ) -> Result<(), RenderError> {
-        let start = out.len();
-        if let Some(links) = self.write_lean_code_links(out, code, root, ns, opens, self_href)? {
-            let end = out.len();
-            regions.push(Region {
-                start,
-                end,
-                links,
-                ids: Vec::new(),
-                landmarks: Vec::new(),
-                whole: false,
-            });
-        }
-        Ok(())
-    }
-
     fn decl_heading_ref(&self, out: &mut String, d: DeclRef<'_>, root: &str) {
         if let Some(h) = d.heading {
             if h.contains(ROOT_SENTINEL) {
@@ -402,7 +427,7 @@ impl Ctx {
         self_href_buf.push_str(root);
         self_href_buf.push_str(&m.page);
         self_href_buf.push('#');
-        self_href_buf.push_str(&leanhl::fragment(d.anchor));
+        leanhl::fragment_into(self_href_buf, d.anchor);
 
         let full = !m.certificate_mode || m.compact;
         let uses_opt = page_uses.and_then(|u| u.get(d.anchor)).filter(|u| !u.is_empty());
@@ -416,7 +441,6 @@ impl Ctx {
         let mut can_vouch_decl = d.heading.is_none()
             && d.doc.is_none()
             && full
-            && uses_opt.is_none()
             && is_clean_attr(d.anchor);
         let sec_start = out.len();
         out.push_str("<section class=\"lean-decl\" id=\"");
@@ -463,7 +487,9 @@ impl Ctx {
             && matches!(d.kind, "def" | "abbrev" | "opaque")
             && memchr::memchr_iter(b'\n', d.proof.unwrap_or("").as_bytes()).count() <= 3;
 
-        out.push_str("  <pre class=\"lean lean-statement\"><code>");
+        out.push_str("  ");
+        let pre_start = out.len();
+        out.push_str("<pre class=\"lean lean-statement\"><code>");
         let stmt_start = out.len();
         let stmt_links = if inline {
             combined_buf.clear();
@@ -487,9 +513,10 @@ impl Ctx {
                 Some(self_href_buf),
             )?
         };
-        let stmt_end = out.len();
-        out.push_str("</code></pre>\n");
-        let mut proof_span: Option<(usize, usize, Option<Vec<(String, u32)>>)> = None;
+        out.push_str("</code></pre>");
+        let pre_end = out.len();
+        out.push('\n');
+        let mut proof_span: Option<(usize, usize, usize, Option<Vec<(String, u32)>>)> = None;
         if !full {
             let raw_page = m.raw_page.as_deref().unwrap_or("");
             let _ = write!(out, "  <p class=\"decl-uses\">Source line {} · <a href=\"{}", d.line, root);
@@ -497,7 +524,9 @@ impl Ctx {
             out.push_str("\">Full definition and proof</a></p>\n");
         } else if has_proof && !inline {
             let proof = d.proof.unwrap_or("");
-            out.push_str("  <details class=\"lean-proof\"><summary>");
+            out.push_str("  ");
+            let det_start = out.len();
+            out.push_str("<details class=\"lean-proof\"><summary>");
             out.push_str(if matches!(d.kind, "def" | "abbrev" | "opaque") {
                 "Definition"
             } else {
@@ -513,30 +542,41 @@ impl Ctx {
                 d.opens,
                 Some(self_href_buf),
             )?;
-            let p_end = out.len();
-            proof_span = Some((p_start, p_end, p_links));
-            out.push_str("</code></pre>\n  </details>\n");
+            out.push_str("</code></pre>\n  </details>");
+            let det_end = out.len();
+            proof_span = Some((det_start, p_start, det_end, p_links));
+            out.push('\n');
         }
+        let mut uses_links: Vec<(String, u32)> = Vec::new();
         if let Some(uses) = uses_opt {
-            write_uses(out, root, uses, page_has_math);
+            if can_vouch_decl {
+                if !write_uses_noting(out, root, uses, page_has_math, sec_start, Some(&mut uses_links)) {
+                    can_vouch_decl = false;
+                }
+            } else {
+                write_uses(out, root, uses, page_has_math);
+            }
         }
         out.push_str("</section>");
         let sec_end = out.len();
         out.push('\n');
 
-        let proof_plain = proof_span.as_ref().map_or(true, |(_, _, pl)| pl.is_some());
+        let proof_plain = proof_span.as_ref().map_or(true, |(_, _, _, pl)| pl.is_some());
         if can_vouch_decl && stmt_links.is_some() && proof_plain {
             let mut decl_links = stmt_links.unwrap();
             let stmt_delta = (stmt_start - sec_start) as u32;
             for (_, off) in &mut decl_links {
                 *off += stmt_delta;
             }
-            if let Some((p_start, _, Some(mut pl))) = proof_span {
+            if let Some((_, p_start, _, Some(mut pl))) = proof_span {
                 let p_delta = (p_start - sec_start) as u32;
                 decl_links.reserve(pl.len());
                 for (h, off) in pl.drain(..) {
                     decl_links.push((h, off + p_delta));
                 }
+            }
+            if !uses_links.is_empty() {
+                decl_links.extend(uses_links);
             }
             let mut h3_id = String::with_capacity(d.anchor.len() + 2);
             h3_id.push_str(d.anchor);
@@ -550,24 +590,32 @@ impl Ctx {
                 whole: true,
             });
         } else {
-            if let Some(sl) = stmt_links {
+            if let Some(mut sl) = stmt_links {
+                let delta = (stmt_start - pre_start) as u32;
+                for (_, off) in &mut sl {
+                    *off += delta;
+                }
                 body_regions.push(Region {
-                    start: stmt_start,
-                    end: stmt_end,
+                    start: pre_start,
+                    end: pre_end,
                     links: sl,
                     ids: Vec::new(),
                     landmarks: Vec::new(),
-                    whole: false,
+                    whole: true,
                 });
             }
-            if let Some((p_start, p_end, Some(pl))) = proof_span {
+            if let Some((det_start, p_start, det_end, Some(mut pl))) = proof_span {
+                let delta = (p_start - det_start) as u32;
+                for (_, off) in &mut pl {
+                    *off += delta;
+                }
                 body_regions.push(Region {
-                    start: p_start,
-                    end: p_end,
+                    start: det_start,
+                    end: det_end,
                     links: pl,
                     ids: Vec::new(),
                     landmarks: Vec::new(),
-                    whole: false,
+                    whole: true,
                 });
             }
         }
@@ -639,13 +687,38 @@ impl Ctx {
         let page_uses = uses_map.get(&m.page);
 
         // lean_module.html main block
-        out.push_str("<p class=\"kind\"><a href=\"");
+        let kind_start = out.len();
+        out.push_str("<p class=\"kind\">");
+        let kind_a_off = (out.len() - kind_start) as u32;
+        out.push_str("<a href=\"");
         out.push_str(root);
         out.push_str("lean/index.html\">Lean library</a> · module <span class=\"lean-modname\">");
         escape_into(&mut out, &m.name);
         out.push_str("</span></p>\n<h1>");
         out.push_str(title_inline);
-        out.push_str("</h1>\n");
+        out.push_str("</h1>");
+        let kind_end = out.len();
+        if !root.bytes().any(|b| matches!(b, b'&' | b'<' | b'>' | b'"' | b'\'' | b'\r' | b'\n' | b'{' | b'%'))
+            && !m.name.bytes().any(|b| matches!(b, b'{' | b'%' | b'\r'))
+            && !title_inline.bytes().any(|b| matches!(b, b'<' | b'>' | b'{' | b'%' | b'\r'))
+        {
+            let mut kh = String::with_capacity(root.len() + 15);
+            kh.push_str(root);
+            kh.push_str("lean/index.html");
+            let mut klinks = Vec::with_capacity(1);
+            if crate::engine::dedup_want_href(&kh) {
+                klinks.push((kh, kind_a_off));
+            }
+            body_regions.push(Region {
+                start: kind_start,
+                end: kind_end,
+                links: klinks,
+                ids: Vec::new(),
+                landmarks: Vec::new(),
+                whole: true,
+            });
+        }
+        out.push('\n');
         if let Some(base) = self.source_base_url.as_deref().filter(|s| !s.is_empty()) {
             out.push_str("<p class=\"decl-uses\"><a href=\"");
             escape_into(&mut out, base.trim_end_matches('/'));
@@ -721,9 +794,27 @@ impl Ctx {
                         out.push_str("</div>\n");
                     }
                     ParsedItem::Context { text, namespace, opens, .. } => {
+                        let ctx_start = out.len();
                         out.push_str("<pre class=\"lean lean-context\"><code>");
-                        self.write_lean_code(&mut out, &mut body_regions, text, root, namespace, opens, None)?;
-                        out.push_str("</code></pre>\n");
+                        let code_start = out.len();
+                        let clinks = self.write_lean_code_links(&mut out, text, root, namespace, opens, None)?;
+                        out.push_str("</code></pre>");
+                        let ctx_end = out.len();
+                        if let Some(mut links) = clinks {
+                            let delta = (code_start - ctx_start) as u32;
+                            for (_, off) in &mut links {
+                                *off += delta;
+                            }
+                            body_regions.push(Region {
+                                start: ctx_start,
+                                end: ctx_end,
+                                links,
+                                ids: Vec::new(),
+                                landmarks: Vec::new(),
+                                whole: true,
+                            });
+                        }
+                        out.push('\n');
                     }
                     ParsedItem::Decl(pd) => {
                         let heading = match nat.headings.get(h_pos) {
@@ -774,9 +865,27 @@ impl Ctx {
                     out.push_str(&doc_html);
                     out.push_str("</div>\n");
                 } else if item.kind == "context" && !m.certificate_mode {
+                    let ctx_start = out.len();
                     out.push_str("<pre class=\"lean lean-context\"><code>");
-                    self.write_lean_code(&mut out, &mut body_regions, &item.text, root, &item.namespace, &item.opens, None)?;
-                    out.push_str("</code></pre>\n");
+                    let code_start = out.len();
+                    let clinks = self.write_lean_code_links(&mut out, &item.text, root, &item.namespace, &item.opens, None)?;
+                    out.push_str("</code></pre>");
+                    let ctx_end = out.len();
+                    if let Some(mut links) = clinks {
+                        let delta = (code_start - ctx_start) as u32;
+                        for (_, off) in &mut links {
+                            *off += delta;
+                        }
+                        body_regions.push(Region {
+                            start: ctx_start,
+                            end: ctx_end,
+                            links,
+                            ids: Vec::new(),
+                            landmarks: Vec::new(),
+                            whole: true,
+                        });
+                    }
+                    out.push('\n');
                 } else if item.kind == "decl" {
                     let Some(di) = item.decl else { continue };
                     let d = &m.decls[di];
@@ -1031,6 +1140,8 @@ impl Ctx {
         }
         // identifiers in code: `<code>([^<]*)</code>` -> a link where one resolves
         let scope_opens = opens;
+        let mut scope_opt: Option<leanhl::Scope> = None;
+        let mut lookup_buf = String::new();
         let mut out = String::with_capacity(html.len() + 64);
         let mut i = 0;
         let code_tag = memchr::memmem::Finder::new("<code>");
@@ -1049,7 +1160,8 @@ impl Ctx {
                     let linkable = !ident.is_empty()
                         && !ident.chars().any(|c| py_space(c) || "()[]{}:,".contains(c));
                     let target = if linkable {
-                        self.highlighter.resolver.lookup(&ident, ns, scope_opens)
+                        let scope = scope_opt.get_or_insert_with(|| leanhl::Scope::new(ns, scope_opens));
+                        self.highlighter.lookup_in_scope(scope, &ident, &mut lookup_buf)
                     } else {
                         None
                     };

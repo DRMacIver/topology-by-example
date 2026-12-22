@@ -1175,9 +1175,13 @@ impl CatalogueSite {
                 whole: true,
             });
         }
-        out.push_str("\n  <pre class=\"lean-code\"><code>");
+        out.push_str("\n  ");
+        let lc_pre_start = out.len();
+        out.push_str("<pre class=\"lean-code\"><code>");
         let lc_start = out.len();
+        let mut lc_region_idx: Option<usize> = None;
         if let (Some((hl, _)), Some(chars)) = (&self.highlighter, hl_chars) {
+            let before_r = regions.len();
             write_direct_lean_code_locked(
                 &mut out,
                 &mut regions,
@@ -1190,6 +1194,9 @@ impl CatalogueSite {
                 chars,
                 host,
             )?;
+            if regions.len() == before_r + 1 && regions[before_r].start == lc_start {
+                lc_region_idx = Some(before_r);
+            }
         } else {
             let html = host
                 .highlight(
@@ -1205,7 +1212,21 @@ impl CatalogueSite {
         push_skip_math(lc_start, out.len());
 
         // Skeleton
-        out.push_str("</code></pre>\n  <details class=\"op-skeleton\">\n    <summary>Target theorem signatures (prove <code>P</code> or <code>¬ P</code>)</summary>\n    <pre class=\"op-pre\"><code>");
+        out.push_str("</code></pre>");
+        let lc_pre_end = out.len();
+        if let Some(ri) = lc_region_idx {
+            let delta = (lc_start - lc_pre_start) as u32;
+            let reg = &mut regions[ri];
+            for (_, off) in &mut reg.links {
+                *off += delta;
+            }
+            reg.start = lc_pre_start;
+            reg.end = lc_pre_end;
+            reg.whole = true;
+        }
+        out.push_str("\n  ");
+        let skel_det_start = out.len();
+        out.push_str("<details class=\"op-skeleton\">\n    <summary>Target theorem signatures (prove <code>P</code> or <code>¬ P</code>)</summary>\n    <pre class=\"op-pre\"><code>");
         let skel_start = out.len();
         out.push_str("import ");
         write_escaped(&mut out, &p.lean_module);
@@ -1230,15 +1251,30 @@ impl CatalogueSite {
         }
         let skel_end = out.len();
         push_skip_math(skel_start, skel_end);
-        regions.push(Region {
-            start: skel_start,
-            end: skel_end,
-            links: Vec::new(),
-            ids: Vec::new(),
-            landmarks: Vec::new(),
-            whole: false,
-        });
-        out.push_str("</code></pre>\n  </details>\n</section>\n\n");
+        out.push_str("</code></pre>\n  </details>");
+        let skel_det_end = out.len();
+        if !p.lean_module.bytes().any(|b| matches!(b, b'{' | b'%' | b'\r'))
+            && !p.lean_name.bytes().any(|b| matches!(b, b'{' | b'%' | b'\r'))
+        {
+            regions.push(Region {
+                start: skel_det_start,
+                end: skel_det_end,
+                links: Vec::new(),
+                ids: Vec::new(),
+                landmarks: Vec::new(),
+                whole: true,
+            });
+        } else {
+            regions.push(Region {
+                start: skel_start,
+                end: skel_end,
+                links: Vec::new(),
+                ids: Vec::new(),
+                landmarks: Vec::new(),
+                whole: false,
+            });
+        }
+        out.push_str("\n</section>\n\n");
 
         // Work box + prompt
         let wb_start = out.len();

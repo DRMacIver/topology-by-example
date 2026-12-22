@@ -104,16 +104,25 @@ pub fn escape_into(out: &mut String, s: &str) {
     out.push_str(&s[from..]);
 }
 
+/// Append the URL fragment for an anchor (`urllib.parse.quote(anchor, safe="._-'~")`) into `out`.
+pub fn fragment_into(out: &mut String, anchor: &str) {
+    const HEX: &[u8; 16] = b"0123456789ABCDEF";
+    out.reserve(anchor.len());
+    for &b in anchor.as_bytes() {
+        if b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'-' | b'\'' | b'~') {
+            out.push(b as char);
+        } else {
+            out.push('%');
+            out.push(HEX[(b >> 4) as usize] as char);
+            out.push(HEX[(b & 0xF) as usize] as char);
+        }
+    }
+}
+
 /// The URL fragment for an anchor: `urllib.parse.quote(anchor, safe="._-'~")`.
 pub fn fragment(anchor: &str) -> String {
     let mut out = String::with_capacity(anchor.len());
-    for &b in anchor.as_bytes() {
-        if b.is_ascii_alphanumeric() || b"._-'~".contains(&b) {
-            out.push(b as char);
-        } else {
-            out.push_str(&format!("%{b:02X}"));
-        }
-    }
+    fragment_into(&mut out, anchor);
     out
 }
 
@@ -237,9 +246,9 @@ pub struct Session {
     opens: Vec<String>,
     scope: Option<Scope>,
     buf: String,
-    /// the identifiers asked about, each with its number among `hrefs`
+    /// the identifiers asked about, each with its index in `hrefs` (or `u32::MAX` for none)
     seen: HashMap<Box<str>, u32>,
-    hrefs: Vec<Option<Href>>,
+    hrefs: Vec<Href>,
     dots: Vec<usize>,
     /// optional per-directory link deduplication (`compact_links == 2 && !check_scan`)
     dedup_active: bool,
@@ -263,7 +272,7 @@ impl Session {
                     self.dedup_gen = self.dedup_gen.wrapping_add(1);
                     if self.dedup_gen == 0 {
                         self.dedup_gen = 1;
-                        for h in self.hrefs.iter_mut().flatten() {
+                        for h in self.hrefs.iter_mut() {
                             h.noted_gen = 0;
                         }
                     }
@@ -302,54 +311,67 @@ impl Session {
     }
 
     /// Where `ident` goes at the session's scope, returning its index into `self.hrefs` if any.
-    fn href_idx(&mut self, hl: &Highlighter, ident: &str) -> Option<usize> {
+    #[inline]
+    fn href_idx(&mut self, hl: &Highlighter, tails: &Tails, ident: &str) -> Option<usize> {
         let root_pref = ident.starts_with("_root_.");
         let h = if root_pref {
             0
         } else {
             let h = hash_of(ident);
-            let tails = hl.get_tails();
             if !tails.may_contain(h) {
-                return None;
-            }
-            if !tails.ours.contains(&h) && !tails.mathlib.contains(&h) {
                 return None;
             }
             h
         };
-        let k = match self.seen.get(ident) {
-            Some(&k) => k,
-            None => {
-                let scope = self.scope.as_ref().expect("a session is entered before it is asked");
-                let target = if root_pref {
-                    scope.lookup(&hl.resolver, ident, &mut self.buf)
-                } else {
-                    hl.lookup_with_hash(scope, ident, &mut self.buf, h)
-                };
-                let h_entry = target.map(|t| {
-                    let raw: Box<str> = match t {
-                        Target::Local(p) => {
-                            let mut s = String::with_capacity(self.root.len() + p.len());
-                            s.push_str(&self.root);
-                            s.push_str(p);
-                            s.into()
-                        }
-                        Target::Url(u) => u.into(),
-                    };
-                    let mut open = String::with_capacity(raw.len() + 11);
-                    open.push_str("<a href=\"");
-                    escape_into(&mut open, &raw);
-                    open.push_str("\">");
-                    let plain = raw.bytes().all(|b| (0x20..0x7f).contains(&b)) && &*raw != "#main";
-                    Href { raw, open: open.into(), plain, noted_gen: 0 }
-                });
-                let k = self.hrefs.len() as u32;
-                self.hrefs.push(h_entry);
-                self.seen.insert(ident.into(), k);
-                k
+        if let Some(&k) = self.seen.get(ident) {
+            return (k != u32::MAX).then_some(k as usize);
+        }
+        let target = if root_pref {
+            let scope = self.scope.as_ref().expect("a session is entered before it is asked");
+            scope.lookup(&hl.resolver, ident, &mut self.buf)
+        } else {
+            let in_ours = tails.ours.contains(&h);
+            let in_mathlib = tails.mathlib.contains(&h);
+            if !in_ours && !in_mathlib {
+                self.seen.insert(ident.into(), u32::MAX);
+                return None;
             }
-        } as usize;
-        self.hrefs[k].is_some().then_some(k)
+            let scope = self.scope.as_ref().expect("a session is entered before it is asked");
+            let r = &hl.resolver;
+            if in_ours {
+                if let Some(hit) = scope.lookup_in(&r.decls, ident, &mut self.buf) {
+                    Some(Target::Local(hit))
+                } else if in_mathlib {
+                    scope.lookup_in(&r.mathlib, ident, &mut self.buf).map(Target::Url)
+                } else {
+                    None
+                }
+            } else {
+                scope.lookup_in(&r.mathlib, ident, &mut self.buf).map(Target::Url)
+            }
+        };
+        let Some(t) = target else {
+            self.seen.insert(ident.into(), u32::MAX);
+            return None;
+        };
+        let raw: Box<str> = match t {
+            Target::Local(p) => {
+                let mut s = String::with_capacity(self.root.len() + p.len());
+                s.push_str(&self.root);
+                s.push_str(p);
+                s.into()
+            }
+            Target::Url(u) => u.into(),
+        };
+        let mut open = String::with_capacity(raw.len() + 11);
+        open.push_str("<a href=\"");
+        escape_into(&mut open, &raw);
+        open.push_str("\">");
+        let plain = raw.bytes().all(|b| (0x20..0x7f).contains(&b)) && &*raw != "#main";
+        let k = self.hrefs.len() as u32;
+        self.hrefs.push(Href { raw, open: open.into(), plain, noted_gen: 0 });
+        self.seen.insert(ident.into(), k);
+        Some(k as usize)
     }
 
     /// Record link `k` (if not self_href) into `links` (respecting `dedup_active`) and emit `<a href="...">`.
@@ -363,7 +385,7 @@ impl Session {
         block: usize,
         allow_dedup: bool,
     ) -> bool {
-        let h = self.hrefs[k].as_mut().unwrap();
+        let h = &mut self.hrefs[k];
         if Some(&*h.raw) == self_href {
             return false;
         }
@@ -447,10 +469,10 @@ pub struct Highlighter {
     /// what each ASCII character is (the `A_` flags)
     ascii: [u8; 128],
     /// operators and punctuation of more than one character, or whose first character starts a
-    /// longer one: longest first, by their first character where it is ASCII
-    complex_ascii: Vec<Vec<Box<str>>>,
-    complex_other: HashMap<char, Vec<Box<str>>>,
-    simple_other: HashSet<char>,
+    /// longer one: longest first, by their first character where it is ASCII, paired with pre-escaped HTML
+    complex_ascii: Vec<Vec<(Box<str>, Box<str>)>>,
+    complex_other: HashMap<char, Vec<(Box<str>, Box<str>)>>,
+    simple_other_html: HashMap<char, Box<str>>,
     /// `<span class="lo">c</span>` for each ASCII character `c`
     lo_html: Vec<Box<str>>,
     /// a hash of every name that a declaration's name ends with after a dot (or is), and the
@@ -489,32 +511,36 @@ fn char_at(code: &str, i: usize) -> (char, usize) {
     }
 }
 
-fn push_name(out: &mut String, v: &str) {
-    if memchr::memchr(b'\'', v.as_bytes()).is_some() {
-        escape_into(out, v)
+#[inline]
+fn push_name_pure(out: &mut String, v: &str, pure: bool) {
+    if pure || memchr::memchr(b'\'', v.as_bytes()).is_none() {
+        out.push_str(v);
     } else {
-        out.push_str(v)
+        escape_into(out, v);
     }
 }
 
+#[allow(clippy::too_many_arguments)]
+#[inline]
 fn push_link_idx(
     session: &mut Session,
     out: &mut String,
     idx: Option<usize>,
     self_href: Option<&str>,
     v: &str,
+    pure: bool,
     links: &mut Option<&mut Links>,
     start: usize,
     allow_dedup: bool,
 ) {
     if let Some(k) = idx {
         if session.emit_link_open(k, self_href, out, links, start, allow_dedup) {
-            push_name(out, v);
+            push_name_pure(out, v, pure);
             out.push_str("</a>");
             return;
         }
     }
-    push_name(out, v);
+    push_name_pure(out, v, pure);
 }
 
 enum RunResult {
@@ -561,9 +587,20 @@ impl Highlighter {
                 *f |= A_DIGIT;
             }
         }
-        let mut complex_ascii: Vec<Vec<Box<str>>> = vec![Vec::new(); 128];
-        let mut complex_other: HashMap<char, Vec<Box<str>>> = HashMap::default();
-        let mut simple_other = HashSet::default();
+        let make_lo_html = |op: &str| -> Box<str> {
+            let mut s = String::with_capacity(op.len() + 26);
+            s.push_str("<span class=\"lo\">");
+            escape_into(&mut s, op);
+            s.push_str("</span>");
+            s.into()
+        };
+        let mut complex_ascii: Vec<Vec<(Box<str>, Box<str>)>> = vec![Vec::new(); 128];
+        let mut complex_other: HashMap<char, Vec<(Box<str>, Box<str>)>> = HashMap::default();
+        let mut simple_other_html: HashMap<char, Box<str>> = HashMap::default();
+        for ch in ['«', '»'] {
+            let mut b = [0u8; 4];
+            simple_other_html.insert(ch, make_lo_html(ch.encode_utf8(&mut b)));
+        }
         for w in ops {
             let mut cs = w.chars();
             let c = cs.next().unwrap();
@@ -571,13 +608,15 @@ impl Highlighter {
                 if c.is_ascii() {
                     ascii[c as usize] |= A_SIMPLE_OP;
                 } else {
-                    simple_other.insert(c);
+                    simple_other_html.insert(c, make_lo_html(&w));
                 }
             } else if c.is_ascii() {
                 ascii[c as usize] |= A_COMPLEX_FIRST;
-                complex_ascii[c as usize].push(w.into());
+                let html = make_lo_html(&w);
+                complex_ascii[c as usize].push((w.into(), html));
             } else {
-                complex_other.entry(c).or_default().push(w.into());
+                let html = make_lo_html(&w);
+                complex_other.entry(c).or_default().push((w.into(), html));
             }
         }
         let mut kws: HashMap<Box<str>, u8> = HashMap::default();
@@ -605,7 +644,7 @@ impl Highlighter {
             ascii,
             complex_ascii,
             complex_other,
-            simple_other,
+            simple_other_html,
             lo_html: (0..128u8)
                 .map(|b| {
                     let mut s = String::from("<span class=\"lo\">");
@@ -624,17 +663,28 @@ impl Highlighter {
         self.tails.get_or_init(|| Tails::build(&self.resolver))
     }
 
-    /// `Scope::lookup` when `h = hash_of(ident)` was already computed and passed `Tails`.
-    fn lookup_with_hash(&self, scope: &Scope, ident: &str, buf: &mut String, h: u64) -> Option<Target<'_>> {
-        let r = &self.resolver;
+    /// Fast lookup of `ident` in `scope`, pre-filtered by `Tails` bloom + hash sets.
+    pub fn lookup_in_scope<'a>(
+        &'a self,
+        scope: &Scope,
+        ident: &str,
+        buf: &mut String,
+    ) -> Option<Target<'a>> {
+        if ident.starts_with("_root_.") {
+            return scope.lookup(&self.resolver, ident, buf);
+        }
+        let h = hash_of(ident);
         let t = self.get_tails();
+        if !t.may_contain(h) {
+            return None;
+        }
         if t.ours.contains(&h) {
-            if let Some(hit) = scope.lookup_in(&r.decls, ident, buf) {
+            if let Some(hit) = scope.lookup_in(&self.resolver.decls, ident, buf) {
                 return Some(Target::Local(hit));
             }
         }
         if t.mathlib.contains(&h) {
-            if let Some(hit) = scope.lookup_in(&r.mathlib, ident, buf) {
+            if let Some(hit) = scope.lookup_in(&self.resolver.mathlib, ident, buf) {
                 return Some(Target::Url(hit));
             }
         }
@@ -782,23 +832,46 @@ impl Highlighter {
         j
     }
 
-    /// Python's `_FAST_FALLBACK_RE.search(code)`:
-    /// `@\[|/-|"|\w#|\?[a-z][\w']*:\.|\.\?[a-z][\w']*:`.
-    fn needs_fallback(&self, code: &str, info: &impl CharInfo) -> bool {
+    /// Combined single-pass scan for Python's `_FAST_FALLBACK_RE` (`\w#|\?[a-z][\w']*:\.|\.\?[a-z][\w']*:`)
+    /// and `\r` presence: returns `(needs_fallback, has_cr)`.
+    fn scan_fallback_and_cr(&self, code: &str, info: &impl CharInfo) -> (bool, bool) {
         let b = code.as_bytes();
-        for i in memchr::memchr2_iter(b'#', b'?', b) {
-            if b[i] == b'#' {
-                if i > 0 && self.word_before(code, i, info) {
-                    return true;
+        let mut has_cr = false;
+        for i in memchr::memchr3_iter(b'#', b'?', b'\r', b) {
+            match b[i] {
+                b'\r' => has_cr = true,
+                b'#' => {
+                    if i > 0 && self.word_before(code, i, info) {
+                        return (true, has_cr);
+                    }
                 }
-            } else if i + 1 < b.len() && b[i + 1].is_ascii_lowercase() {
-                let j = self.word_quote_run(code, i + 2, info);
-                if j < b.len() && b[j] == b':' {
-                    // `\?[a-z][\w']*:\.`, backtracking over the run cannot find another ':'
-                    if j + 1 < b.len() && b[j + 1] == b'.' {
+                _ => {
+                    if i + 1 < b.len() && b[i + 1].is_ascii_lowercase() {
+                        let j = self.word_quote_run(code, i + 2, info);
+                        if j < b.len() && b[j] == b':' {
+                            if (j + 1 < b.len() && b[j + 1] == b'.') || (i > 0 && b[i - 1] == b'.') {
+                                return (true, has_cr);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        (false, has_cr)
+    }
+
+    /// Single-pass scan for Pygments-mode triggers (`"`, `@[`, `/-`).
+    fn has_pygments_triggers(b: &[u8]) -> bool {
+        for i in memchr::memchr3_iter(b'"', b'@', b'/', b) {
+            match b[i] {
+                b'"' => return true,
+                b'@' => {
+                    if i + 1 < b.len() && b[i + 1] == b'[' {
                         return true;
                     }
-                    if i > 0 && b[i - 1] == b'.' {
+                }
+                _ => {
+                    if i + 1 < b.len() && b[i + 1] == b'-' {
                         return true;
                     }
                 }
@@ -964,28 +1037,27 @@ impl Highlighter {
         force_pygments: bool,
     ) -> RunResult {
         let block = out.len();
-        if self.needs_fallback(code, info) {
+        let (fallback, has_cr) = self.scan_fallback_and_cr(code, info);
+        if fallback {
             return RunResult::Fallback;
         }
         // Block comments, strings and attributes send Python to Pygments, whose lexer this
         // follows for them (below); it also strips a block's leading newlines and a byte order
         // mark, which the fast path does not.
-        let pygments = force_pygments
-            || memchr::memchr(b'"', code.as_bytes()).is_some()
-            || memchr::memmem::find(code.as_bytes(), b"@[").is_some()
-            || memchr::memmem::find(code.as_bytes(), b"/-").is_some();
+        let pygments = force_pygments || Self::has_pygments_triggers(code.as_bytes());
         if pygments && code.starts_with(['\n', '\r', '\u{feff}']) {
             return RunResult::Fallback;
         }
         // inside `@[ ... ]`, where Pygments reads the declaration keywords as names
         let mut attribute = false;
         let normalised;
-        let code = if memchr::memchr(b'\r', code.as_bytes()).is_some() {
+        let code = if has_cr {
             normalised = code.replace("\r\n", "\n").replace('\r', "\n");
             normalised.as_str()
         } else {
             code
         };
+        let tails = self.get_tails();
         session.enter(self.id, root, namespace, opens);
         let b = code.as_bytes();
         let n = b.len();
@@ -1169,8 +1241,8 @@ impl Highlighter {
                             }
                         }
                     }
-                    let idx = session.href_idx(self, v);
-                    push_link_idx(session, out, idx, self_href, v, links, block, !force_pygments);
+                    let idx = session.href_idx(self, tails, v);
+                    push_link_idx(session, out, idx, self_href, v, all_pure, links, block, !force_pygments);
                     continue;
                 }
                 // Check if any segment in the dotted name is a keyword or kw_prefixed.
@@ -1225,8 +1297,8 @@ impl Highlighter {
                     let prefix_v = &v[..dot_pos];
                     dots.retain(|&d| d < dot_pos);
                     if dots.is_empty() {
-                        let idx = session.href_idx(self, prefix_v);
-                        push_link_idx(session, out, idx, self_href, prefix_v, links, block, !force_pygments);
+                        let idx = session.href_idx(self, tails, prefix_v);
+                        push_link_idx(session, out, idx, self_href, prefix_v, all_pure, links, block, !force_pygments);
                         continue;
                     }
                     let mut head_len = prefix_v.len();
@@ -1238,7 +1310,7 @@ impl Highlighter {
                         } else {
                             session.dots[k - 1]
                         };
-                        if let Some(idx) = session.href_idx(self, &prefix_v[..head_len]) {
+                        if let Some(idx) = session.href_idx(self, tails, &prefix_v[..head_len]) {
                             found = Some(idx);
                             break;
                         }
@@ -1246,14 +1318,14 @@ impl Highlighter {
                     }
                     if let Some(idx) = found {
                         if session.emit_link_open(idx, self_href, out, links, block, !force_pygments) {
-                            push_name(out, &prefix_v[..head_len]);
+                            push_name_pure(out, &prefix_v[..head_len], all_pure);
                             out.push_str("</a>");
-                            push_name(out, &prefix_v[head_len..]);
+                            push_name_pure(out, &prefix_v[head_len..], all_pure);
                         } else {
-                            push_name(out, prefix_v);
+                            push_name_pure(out, prefix_v, all_pure);
                         }
                     } else {
-                        push_name(out, prefix_v);
+                        push_name_pure(out, prefix_v, all_pure);
                     }
                     continue;
                 }
@@ -1263,7 +1335,7 @@ impl Highlighter {
                 let mut found: Option<usize> = None;
                 while k >= 1 {
                     head_len = if k > session.dots.len() { v.len() } else { session.dots[k - 1] };
-                    if let Some(idx) = session.href_idx(self, &v[..head_len]) {
+                    if let Some(idx) = session.href_idx(self, tails, &v[..head_len]) {
                         found = Some(idx);
                         break;
                     }
@@ -1271,14 +1343,14 @@ impl Highlighter {
                 }
                 if let Some(idx) = found {
                     if session.emit_link_open(idx, self_href, out, links, block, !force_pygments) {
-                        push_name(out, &v[..head_len]);
+                        push_name_pure(out, &v[..head_len], all_pure);
                         out.push_str("</a>");
-                        push_name(out, &v[head_len..]);
+                        push_name_pure(out, &v[head_len..], all_pure);
                     } else {
-                        push_name(out, v);
+                        push_name_pure(out, v, all_pure);
                     }
                 } else {
-                    push_name(out, v);
+                    push_name_pure(out, v, all_pure);
                 }
                 continue;
             }
@@ -1288,12 +1360,12 @@ impl Highlighter {
                 i += 1;
                 continue;
             }
-            if x >= 0x80 && (self.simple_other.contains(&c) || matches!(c, '«' | '»')) {
-                out.push_str("<span class=\"lo\">");
-                escape_into(out, &code[i..i + clen]);
-                out.push_str("</span>");
-                i += clen;
-                continue;
+            if x >= 0x80 {
+                if let Some(html) = self.simple_other_html.get(&c) {
+                    out.push_str(html);
+                    i += clen;
+                    continue;
+                }
             }
             let rest = &code[i..];
             // 3: a line comment
@@ -1311,10 +1383,8 @@ impl Highlighter {
             } else {
                 self.complex_other.get(&c)
             };
-            if let Some(op) = complex.and_then(|ops| ops.iter().find(|w| rest.starts_with(&***w))) {
-                out.push_str("<span class=\"lo\">");
-                escape_into(out, op);
-                out.push_str("</span>");
+            if let Some((op, html)) = complex.and_then(|ops| ops.iter().find(|(w, _)| rest.starts_with(&**w))) {
+                out.push_str(html);
                 i += op.len();
                 continue;
             }
@@ -1386,8 +1456,8 @@ impl Highlighter {
                 let j = self.word_quote_run(code, i + 2, info);
                 if j < n && b[j] == b':' {
                     let v = &code[i..j + 1];
-                    let idx = session.href_idx(self, v);
-                    push_link_idx(session, out, idx, self_href, v, links, block, !force_pygments);
+                    let idx = session.href_idx(self, tails, v);
+                    push_link_idx(session, out, idx, self_href, v, false, links, block, !force_pygments);
                     i = j + 1;
                     continue;
                 }
@@ -1400,7 +1470,7 @@ impl Highlighter {
                 out.push_str(&self.lo_html[x as usize]);
             } else {
                 out.push_str("<span class=\"lo\">");
-                escape_into(out, &code[i..i + clen]);
+                out.push_str(&code[i..i + clen]);
                 out.push_str("</span>");
             }
             i += clen;
