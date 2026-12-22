@@ -1785,3 +1785,17 @@ def test_group_markers_cover_every_combination(real_content):
         proof["markers"][1] = proof["markers"][0]
         with pytest.raises(ValueError, match="duplicate group assignment"):
             replay(engine, proof)
+
+
+def test_chain_stars_are_not_weakly_lindelof(real_content):
+    homotopy = {FG: True, "contractible": True, "pseudocompact": True}
+    base = {"torsion-homeomorphism-group": True, "weakly-lindelof": False}
+    expected = {name: {**base, **homotopy, "cardinality-at-most-2-to-c": small}
+                for name, small in (("omega-one-chain-star", True), ("large-chain-star", False))}
+    expected |= {f"sum({name},two-pole-three-point-discrete)":
+                 {**base, FG: True, "pseudocompact": True, EULER: True}
+                 for name in tuple(expected)}
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        rows = {name: row for name, row, _ in additional_suppliers(engine, expected)}
+    for name, values in expected.items():
+        assert {p: rows[name].get(p) for p in values} == values, name
