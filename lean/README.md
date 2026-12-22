@@ -2003,6 +2003,21 @@ and with 2^ℵ₁ > 𝔠.
 cardinal invariants with 𝔠 = ℵ₂ < 2^ℵ₁. `Iteration/Continuum` proves 𝔠 ≤ ℵ₂ using only CH.
 Over GCH, `Iteration/PowerBounds` proves 2^ℵ₁ ≤ ℵ₂.
 
+## Thirteen properties of a universe
+
+`Forcing/Universe/Properties` defines the internal forms of thirteen statements equivalent to
+topological propositions, and `UniverseProfile.Realised` says that some countable transitive
+model gives them prescribed truth values. `Universe/Realised` proves this for the models of
+the library. The implications used there are in `Universe/QSet` (𝔱 > ℵ₁ gives an uncountable
+Q-set), `Universe/Rows` (which makes 2^ℵ₁ = 𝔠), `Universe/Partition` (closed partitions of
+Cantor space, CH and 𝔡), `Universe/Borel` (Borel's conjecture, 𝔟 and cov(ℳ)) and
+`Universe/Splitting` (𝔰 ≤ non(ℳ)).
+
+`Forcing/SouslinExtension` computes the effect of forcing with a Souslin tree. It adds no
+reals, keeps the cardinal invariants and leaves no uncountable Q-set. `Forcing/SouslinPair`
+uses diamond to construct two Souslin trees with ccc product, coded by one Souslin tree.
+Then forcing with one of them keeps the other.
+
 ## Fusion in countable support iterations
 
 `Forcing/TreeIteration/Basic` gives a common interface for the Laver and

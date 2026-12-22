@@ -63,6 +63,15 @@ Cantor space is a union of `ℵ₁` disjoint nonempty closed sets. -/
   souslinHypothesis := false
   closedPartition := partition
 
+/-- The profile `withTree` with Souslin's hypothesis in place of a Souslin tree. -/
+@[expose] def withoutTree (power s b d c n borel partition : Bool) : UniverseProfile :=
+  { withTree power s b d c n borel partition with souslinHypothesis := true }
+
+/-- The profile with an uncountable `Q`-set, in which CH fails, `𝔱 = ℵ₁`, and the remaining values
+are given as in `withTree`. The last argument says whether there are no Souslin trees. -/
+@[expose] def withQSet (s b d c n borel partition sh : Bool) : UniverseProfile :=
+  { withTree false s b d c n borel partition with noQSet := false, souslinHypothesis := sh }
+
 variable {s b d c n B P : Bool}
 
 /-- If `𝔱 > ℵ₁` there is an uncountable `Q`-set. -/
@@ -89,6 +98,41 @@ theorem realised_of_pair (M : CTM.{u}) (h : (withTree false s b d c n B P).Cell 
     (tower hN.noQSet) rfl rfl rfl rfl⟩
   exact not_closedPartitionIn_of_not_dominatingNumberEqAleph1In fun hd ↦
     h.largeDominating.mp (hP hv) (hN.dominating.mp hd)
+
+/-- A cell only concerns the cardinal conditions, Borel's conjecture and the partition. -/
+private theorem holds_of_cell {v : UniverseProfile} {M : Set ZFSet.{u}} [TransitiveModel M]
+    (h : v.Cell M) (hT : v.souslinHypothesis ↔ ¬ ExistsBinarySouslinTreeIn M)
+    (hQ : v.noQSet ↔ ¬ ExistsQSetIn M) (ht : TowerNumberEqAleph1In M)
+    (h1 : v.largeTower = false) (h2 : v.martin = false) : v.Holds M where
+  ch := h.ch
+  largePower := h.largePower
+  smallSplitting := h.smallSplitting
+  largeTower := by simp [h1, ht]
+  largeBounding := h.largeBounding
+  largeDominating := h.largeDominating
+  largeCovering := h.largeCovering
+  largeUniformity := h.largeUniformity
+  noQSet := hQ
+  borel := h.borel
+  martin := by
+    simpa [h2] using fun h ↦ martinAxiomAleph1In_implies_not_towerNumberEqAleph1In h ht
+  souslinHypothesis := hT
+  closedPartition := h.closedPartition
+
+/-- A model with neither a Souslin tree nor an uncountable `Q`-set realises the profile of its
+cell. -/
+theorem realised_withoutTree {power : Bool} (M : CTM.{u})
+    (h : (withoutTree power s b d c n B P).Cell M.carrier)
+    (hT : ¬ ExistsBinarySouslinTreeIn M.carrier) (hQ : ¬ ExistsQSetIn M.carrier) :
+    (withoutTree power s b d c n B P).Realised.{u} :=
+  ⟨M, holds_of_cell h (by simp [withoutTree, hT]) (by simp [withoutTree, withTree, hQ]) (tower hQ)
+    rfl rfl⟩
+
+/-- A model with an uncountable `Q`-set and `𝔱 = ℵ₁` realises the profile of its cell. -/
+theorem realised_withQSet {sh : Bool} (M : CTM.{u}) (h : (withQSet s b d c n B P sh).Cell M.carrier)
+    (hT : sh ↔ ¬ ExistsBinarySouslinTreeIn M.carrier) (hQ : ExistsQSetIn M.carrier)
+    (ht : TowerNumberEqAleph1In M.carrier) : (withQSet s b d c n B P sh).Realised.{u} :=
+  ⟨M, holds_of_cell h hT (by simp [withQSet, hQ]) ht rfl rfl⟩
 
 /-- `𝔰, 𝔟, 𝔡, cov(ℳ), non(ℳ) > ℵ₁`, with `2^ℵ₁ = 𝔠`. -/
 theorem realised_all_large :

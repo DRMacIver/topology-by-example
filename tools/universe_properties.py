@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import itertools
+import re
 from pathlib import Path
 
 import yaml
@@ -20,6 +21,12 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "notes/forcing/universe-properties.yaml"
 COMBINATIONS = ROOT / "notes/forcing/universe-combinations.yaml"
+LEAN = ROOT / "lean/TopologyByExample/Forcing"
+REALISED = re.compile(
+    r"^theorem (realised_\w+)\s*:\s*\(?(withTree|withoutTree|withQSet|continuumHypothesis"
+    r"|largeTowerNumber|martinAxiom)((?:\s+(?:true|false))*)\)?\.Realised",
+    re.MULTILINE,
+)
 RELATIONS = ("equivalent", "negation", "related")
 Literal = tuple[str, bool]
 Rule = tuple[tuple[Literal, ...], Literal, str]
@@ -193,6 +200,39 @@ def count(data: dict) -> int:
     return 0
 
 
+def lean_profile(name: str, arguments: list[bool]) -> dict[str, bool]:
+    """The truth values of a profile definition in ``Universe/Realised.lean``."""
+    if name == "continuumHypothesis":
+        return {"BN": True, "O": arguments[0]}
+    if name == "largeTowerNumber":
+        return {"C": True, "Co": False, "O": arguments[0]}
+    if name == "martinAxiom":
+        return {"Co": True}
+    if name == "withQSet":
+        power, sh, cell = False, arguments[-1], arguments[:-1]
+    else:
+        power, sh, cell = arguments[0], name == "withoutTree", arguments[1:]
+    values = dict(zip(("D", "Hu", "Me", "R", "M", "Z", "Pa"), cell, strict=True))
+    fixed = {"BN": False, "C": False, "Co": False, "E": name != "withQSet"}
+    return values | fixed | {"X": power, "O": sh}
+
+
+def lean_theorems() -> dict[str, dict[str, bool]]:
+    """The theorems saying that some model realises a given profile."""
+    found = {}
+    for path in sorted(LEAN.rglob("*.lean")):
+        text = path.read_text()
+        if ".Realised" not in text:
+            continue
+        for name, profile, arguments in REALISED.findall(text):
+            if name in found:
+                raise ValueError(f"two theorems are called {name}")
+            found[name] = lean_profile(
+                profile, [word == "true" for word in arguments.split()]
+            )
+    return found
+
+
 def coverage(data: dict) -> int:
     codes, allowed = allowed_assignments(data)
     listed = yaml.safe_load(COMBINATIONS.read_text())
@@ -237,6 +277,25 @@ def coverage(data: dict) -> int:
     ]
     extra = min(len(set(choice)) for choice in itertools.product(*groups))
 
+    # The Lean theorems and the entries which name them must agree.
+    theorems = {name: unique(values) for name, values in lean_theorems().items()}
+    named = {
+        item["lean"]: place(item["cell"], item["row"], item["souslin"])
+        for item in listed["realised"]
+        if "lean" in item
+    } | {
+        item["lean"]: unique(item["values"])
+        for item in listed["special"]
+        if "lean" in item
+    }
+    if named != theorems:
+        differ = sorted(
+            name
+            for name in named.keys() | theorems.keys()
+            if named.get(name) != theorems.get(name)
+        )
+        raise ValueError(f"the Lean theorems do not match the entries: {differ}")
+
     # Each library model must be credited to an assignment that it can have.
     by_model = model_values(data)
     for values, sources in done.items():
@@ -253,6 +312,7 @@ def coverage(data: dict) -> int:
     print(
         f"{len(done)} of {len(allowed)} allowed assignments are realised, and at least {extra} more"
     )
+    print(f"{len(theorems)} are proved in Lean")
     for cell in listed["cells"]:
         left = [
             f"{row}/{'tree' if souslin else 'no tree'}"
