@@ -620,6 +620,19 @@ public import TopologyByExample.Forcing.RandomExtension.PartitionGeneric
 public import TopologyByExample.Forcing.RandomExtension.PartitionReading
 public import TopologyByExample.Forcing.RandomExtension.PartitionStage
 public import TopologyByExample.Forcing.RandomExtension.Splitting
+public import TopologyByExample.Forcing.RandomSouslin.Compare
+public import TopologyByExample.Forcing.RandomSouslin.Cross
+public import TopologyByExample.Forcing.RandomSouslin.Destroy
+public import TopologyByExample.Forcing.RandomSouslin.MeasureRep
+public import TopologyByExample.Forcing.RandomSouslin.Models
+public import TopologyByExample.Forcing.RandomSouslin.Points
+public import TopologyByExample.Forcing.RandomSouslin.QSet
+public import TopologyByExample.Forcing.RandomSouslin.Random
+public import TopologyByExample.Forcing.RandomSouslin.RandomMeasure
+public import TopologyByExample.Forcing.RandomSouslin.StrongLimit
+public import TopologyByExample.Forcing.RandomSouslin.Tree
+public import TopologyByExample.Forcing.RandomSouslin.Unbounded
+public import TopologyByExample.Forcing.RandomSouslin.Unrelated
 public import TopologyByExample.Forcing.Sacks.Cardinals
 public import TopologyByExample.Forcing.Sacks.Fusion
 public import TopologyByExample.Forcing.Sacks.Localize
@@ -701,6 +714,7 @@ public import TopologyByExample.Forcing.Universe.RealisedHechler
 public import TopologyByExample.Forcing.Universe.RealisedMixed
 public import TopologyByExample.Forcing.Universe.RealisedQSet
 public import TopologyByExample.Forcing.Universe.RealisedRandom
+public import TopologyByExample.Forcing.Universe.RealisedRandomMartin
 public import TopologyByExample.Forcing.Universe.RealisedSacks
 public import TopologyByExample.Forcing.Universe.Rows
 public import TopologyByExample.Forcing.Universe.Splitting

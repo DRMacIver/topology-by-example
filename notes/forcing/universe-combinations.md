@@ -6,7 +6,8 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 35 of the 101 occur, and Lean proves this for 32 of them.** The other three come from published models.
+**At least 35 of the 101 occur, and Lean proves this for 34 of them.** The other one is CH with
+Souslin's hypothesis, due to Jensen.
 Five more published models are placed only up to a short list of possibilities, and they add at least four
 further combinations. So **at least 39 occur, and 35 of them are identified**. What is left mostly
 involves Souslin's hypothesis without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
@@ -252,6 +253,11 @@ $\aleph_2$ upwards. Again $\mathfrak b>\aleph_1$ and uncountable sets of strong 
 * With $\lambda=\aleph_{\omega_1}$ we have $\mathfrak c=\lambda$ and
   $2^{\aleph_1}=\lambda^{\aleph_1}=\lambda^+$. This is cell 6, power S, so Souslin's hypothesis holds
   with $\aleph_1<\mathfrak c<2^{\aleph_1}$.
+
+Lean proves [both rows](../../lean/TopologyByExample/Forcing/RandomSouslin/Models.lean), including Laver's theorem. For the power row it
+uses the supremum $\lambda$ of an increasing $\omega_1$-sequence of cardinals, each larger than the power set of the
+previous ones. Then $\lambda^{\aleph_0}=\lambda$ without any assumption on cardinal arithmetic, and
+$2^{\aleph_1}>\lambda=\mathfrak c$ by König's theorem.
 
 ### A short iteration giving the partition
 

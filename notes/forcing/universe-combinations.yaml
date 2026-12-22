@@ -48,8 +48,8 @@ realised:
 - {cell: '5', row: plain, souslin: true, by: [Hechler], lean: realised_hechler}
 - {cell: '6', row: power, souslin: true, by: [9e], lean: realised_random_bounding_power}
 - {cell: '6', row: plain, souslin: true, by: [9d], lean: realised_random_bounding}
-- {cell: '6', row: power, souslin: false, by: [random over MA]}
-- {cell: '6', row: plain, souslin: false, by: [random over MA]}
+- {cell: '6', row: power, souslin: false, by: [random over MA], lean: realised_random_martin_power}
+- {cell: '6', row: plain, souslin: false, by: [random over MA], lean: realised_random_martin}
 - {cell: '6B', row: power, souslin: true, by: [11a], lean: realised_laver_power}
 - {cell: '6B', row: plain, souslin: true, by: ['11'], lean: realised_laver}
 - {cell: '7', row: power, souslin: true, by: [A1], lean: realised_fsRandom_power}
