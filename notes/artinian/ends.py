@@ -26,6 +26,10 @@ DEPENDENCIES = {
     "ordinal-lower-closed-tails": "LowerOrdinal.closed_tests",
     "ordinal-lower-countable-sum": "LowerOrdinal.countable_sum_initial",
     "artinian-ordinal-grid": "LowerOrdinal.grid_properties",
+    "artinian-split-end-collectionwise": "ArtinianEnds.End.split_collectionwise",
+    "artinian-split-end-dimension": "ArtinianEnds.End.split_dimension",
+    "artinian-split-end-fixed-point": "ArtinianEnds.End.split_not_fixed",
+    "artinian-split-end-pseudonormal": "ArtinianEnds.End.split_not_pseudo",
     "sum-smaller-rigid-summand": "HomeoGroups.sum_actions_of_smaller",
     "product-initial-chain-actions": "InitialChain.actions",
     "product-collectionwise-hausdorff-closed-point-test": "ProductSeparation.collectionwise_iff",
@@ -38,7 +42,7 @@ TAILS = (
     ("point", True, True, True, True, True, False, False, True),
     ("omega-point", False, False, True, True, False, False, False, True),
     ("omega1-point", False, True, False, True, False, False, True, True),
-    ("omega1-omega-point", False, False, False, True, False, False, True, True),
+    ("grid-point", False, False, False, True, False, False, True, True),
     ("omega", False, False, True, False, True, False, False, True),
     ("omega1-omega", False, False, False, False, False, False, True, True),
     ("omega1", False, True, False, False, True, True, True, True),
@@ -56,6 +60,7 @@ def tails():
             for point in (False, True):
                 yield k, "local-point" if point else "local", True, True, True, (
                     False, False, True, point, not point, False)
+        yield k, "fork", False, k.countable, False, (True, True, True, True, False, False)
         for name, compact, cc, lind, point, ultra, large, unc, lc in TAILS:
             if k.countable and unc:
                 continue
@@ -77,8 +82,11 @@ def models():
                 "locally-finite": lf, "locally-countable": lc, "coherent": coh,
                 "compact": compact, "countably-compact": cc, "lindelof": lind,
                 CLOSED: point, "ultraconnected": ultra, "rigid": rigid,
+                CWH: name != "fork", DIM: True, PSEUDO: ultra,
                 FINITE: rigid, ABELIAN: a, TORSION: t, HFPP: True,
             }
+            if name == "fork":
+                facts["fixed-point-property"] = False
             group = "R" if rigid else f"{int(a)}{int(t)}"
             label = f"end({k.name},{group},{int(lc)},{int(coh)},{name})"
             yield facts, large, marked.guard(k), label
@@ -104,7 +112,7 @@ def conclusions(x, y, large):
     return result
 
 
-def end_products(c, th, decisions):
+def end_products(c, th, decisions, seeds=None):
     """Use each checked ordinal sum with all finite nontrivial T₀ inputs."""
     for page, decl in DEPENDENCIES.items():
         t = c.theorems[page]
@@ -120,7 +128,8 @@ def end_products(c, th, decisions):
         if x["subsingleton"]:
             continue
         assert hyp == "zfc" and x[FINITE] and x[TORSION]
-        sig = tuple(x[p] for p in (PSEUDO, CWH, "rigid", STAB, HFPP, ABELIAN, "connected"))
+        sig = tuple(x[p] for p in (PSEUDO, CWH, "rigid", STAB, HFPP, ABELIAN, "connected",
+                                    "discrete"))
         group[sig].append((key, witness))
     partners = list(models())
     out = products.Decisions(th)
@@ -135,8 +144,13 @@ def end_products(c, th, decisions):
             inputs = [products.literals(key, th.nvars, op.arg1_offset) for key, _ in left]
             matrix = e.evaluate_edge_literals_matrix_indexed("product", inputs, right, plan)
             for (_, wx), outputs in zip(left, matrix, strict=True):
-                for (_, _, hyp, wy), z in zip(partners, outputs, strict=True):
-                    if z is None or z in decisions or z in out.complete:
+                for (y, _, hyp, wy), z in zip(partners, outputs, strict=True):
+                    if z is None:
                         continue
-                    out.offer(z, f"product({wx},{wy})", hyp)
+                    if seeds is not None:
+                        sig = (z, x["discrete"], y[CLOSED], y["ultraconnected"])
+                        if sig not in seeds and out.needed(z) == hyp:
+                            seeds[sig] = hyp, f"product({wx},{wy})"
+                    if z not in decisions and z not in out.complete:
+                        out.offer(z, f"product({wx},{wy})", hyp)
     return out.complete

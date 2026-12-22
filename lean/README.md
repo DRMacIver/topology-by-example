@@ -152,6 +152,10 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianEndActions` and `ArtinianEndModels` control separation, covers and
   symmetry groups of ordinal sums. `ArtinianEndGrid` constructs the ordinal
   grid and `ArtinianEndSplit` treats sums of unequal cardinalities.
+  `ArtinianSplitEnd` computes separation, dimension and fixed point
+  obstructions for an upper summand with two components.
+  `ArtinianClosedProduct` treats collectionwise Hausdorffness and
+  dimension at most one in Alexandrov products.
   `ArtinianProductClosed` and `ArtinianProductDimension` give tests for
   separation and bounds on covering dimension. `ArtinianPoles` characterises
   fixed points in the two-pole extension.

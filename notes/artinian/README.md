@@ -15,7 +15,9 @@ uv run python notes/artinian/replay.py --proofs --export work/artinian-witnesses
 ```
 
 The optional argument `--table PATH` compares every finite word with
-the Lean export described below. The export of witnesses has one line
+the Lean export described below. The option `--t0 PATH` also writes
+the T₀ inputs used for the fibre constructions.
+The export of witnesses has one line
 per distinct complete assignment. The first field is a hexadecimal
 integer whose bit $i$, counting from zero at the right, is the truth
 value of the $i$th property in lexicographic order of identifiers. The
@@ -275,14 +277,16 @@ its finite principal lower sets cover it.
   chain. In both cases $B$ is compact. It is coherent exactly
   in the former case, since $P$ is coherent and noncompact and the
   two summands of $2\sqcup 1$ have no common lower bound there.
-  Put $Y=B+T$ with the indicated final summand.
+  For `fork` use $H=0$ and $Y=B$, taking $L=1$ exactly when $\kappa$
+  is countable. In the remaining cases put $Y=B+T$ with the
+  indicated final summand.
 
 | Code | $T$ |
 |---|---|
 | `point` | $1$ |
 | `omega-point` | $\omega\sqcup 1$ |
 | `omega1-point` | $\omega_1\sqcup 1$ |
-| `omega1-omega-point` | $\omega_1\sqcup(\omega\sqcup 1)$ |
+| `grid-point` | $(\omega\times\omega_1)\sqcup 1$ |
 | `omega` | $\omega$ |
 | `omega1-omega` | $\omega_1\sqcup\omega$ |
 | `omega1` | $\omega_1$ |
@@ -299,7 +303,17 @@ The same argument identifies the group for $Z\sqcup 1$.
 Thus the group of $Y$ is always isomorphic to that of $Z$.
 
 For a split final summand, closed points and nonempty countable
-closed sets can be tested in each component separately. Otherwise
+closed sets can be tested in each component separately. Both
+components are ultraconnected, giving
+[dimension at most one](../../content/theorems/artinian-split-end-dimension.md).
+One component is countable, so [pseudonormality fails](../../content/theorems/artinian-split-end-pseudonormal.md).
+Only `fork` has two closed points, with a common generisation.
+The [single closed point](../../content/theorems/artinian-split-end-collectionwise.md)
+and no-closed-point cases are collectionwise Hausdorff. In `fork`
+the lower summand $P$ has [no closed point](../../content/theorems/fixed-point-property-implies-has-closed-point.md)
+and hence admits a
+[fixed-point-free map extending to the sum](../../content/theorems/artinian-split-end-fixed-point.md).
+For a single upper component
 use the [ordinal tails](../../content/theorems/ordinal-lower-closed-tails.md)
 or the grid. For the product we apply the
 [homeomorphism group calculation](../../content/theorems/product-initial-chain-actions.md)
@@ -307,6 +321,17 @@ and the tests for [collectionwise Hausdorffness](../../content/theorems/product-
 and [pseudonormality](../../content/theorems/product-nonpseudonormal-factor.md).
 The generic point of $Y$ is fixed. An application contributes only
 if propagation determines every sign of the product.
+
+The [attachment calculation](attachments.py) uses the factorisation
+even if the same product profile already has another witness.
+In `attach(product(X,Y),b)` we apply the
+[product extension](../../content/theorems/artinian-product-closed-cut-points.md)
+with cut point parameter $b$. When $Y$ has a closed point this requires
+$b=1$. Otherwise we can take $b=0$ or $1$, obtaining a cut point
+exactly when the product is connected and $b=1$. The calculation
+records whether $X$ is discrete and whether $Y$ is ultraconnected,
+since the resulting extremal disconnectedness and dimension can
+depend on those signs.
 
 ## Constructions and hypotheses
 

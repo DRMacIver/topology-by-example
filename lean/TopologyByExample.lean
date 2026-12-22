@@ -1416,6 +1416,7 @@ public import TopologyByExample.Theorems.ArtinianAttachmentPointed
 public import TopologyByExample.Theorems.ArtinianAttachmentProduct
 public import TopologyByExample.Theorems.ArtinianAttachmentSeparation
 public import TopologyByExample.Theorems.ArtinianChains
+public import TopologyByExample.Theorems.ArtinianClosedProduct
 public import TopologyByExample.Theorems.ArtinianCompactControl
 public import TopologyByExample.Theorems.ArtinianConstructions
 public import TopologyByExample.Theorems.ArtinianContractions
@@ -1519,6 +1520,7 @@ public import TopologyByExample.Theorems.ArtinianProductSeparation
 public import TopologyByExample.Theorems.ArtinianProductUniform
 public import TopologyByExample.Theorems.ArtinianQuotient
 public import TopologyByExample.Theorems.ArtinianSize
+public import TopologyByExample.Theorems.ArtinianSplitEnd
 public import TopologyByExample.Theorems.ArtinianSplits
 public import TopologyByExample.Theorems.ArtinianStabilizers
 public import TopologyByExample.Theorems.ArtinianStem

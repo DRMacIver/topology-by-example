@@ -19,6 +19,7 @@ from topology_by_example.profile_dag import (
     OperatorEngine, TheoryCNF, extract_theory_cnf, precompute_space_rows,
 )
 
+import attachments
 import chains
 import ends
 import finite
@@ -302,6 +303,13 @@ def verify_decisions(th, decisions):
             assert valid == all_set, (clause, keys[(valid ^ all_set).bit_length() // 8])
 
 
+def export(path, decisions):
+    with path.open("w") as out:
+        for k in sorted(decisions):
+            g, w = decisions[k]
+            print(f"{k:078x} {g} {w}", file=out)
+
+
 def main():
     if not __debug__:
         raise RuntimeError("The replay requires assertions to be enabled")
@@ -310,6 +318,7 @@ def main():
     parser.add_argument("--at-start", action="store_true", help=f"check both inclusions at {START}")
     parser.add_argument("--proofs", action="store_true", help="recheck the finite refinements in Lean")
     parser.add_argument("--export", type=Path, help="write all complete witnesses by hexadecimal key")
+    parser.add_argument("--t0", type=Path, help="also write the T₀ inputs before marking fibres")
     parser.add_argument("--chains", type=Path, help="write detailed ordinal witnesses as JSONL")
     args = parser.parse_args()
     c = load_content()
@@ -349,13 +358,25 @@ def main():
     for k, (guard, witness) in chain.items():
         assert k not in decisions or decisions[k][0] == guard, (guard, witness, decisions.get(k))
         decisions[k] = guard, witness
-    prod = products.products(c, th, decisions, evidence)
-    print(f"{len(prod):,} product results including {len(prod.keys() - decisions.keys()):,} further cases")
-    for k, v in prod.items():
-        old = decisions.setdefault(k, v)
-        assert old[0] == v[0]
+
+    def record(label, extra):
+        before = len(decisions)
+        for k, v in extra.items():
+            old = decisions.setdefault(k, v)
+            assert old[0] == v[0]
+        print(f"{len(decisions) - before:,} further cases from {label}")
+
+    record("ordinal products", products.products(c, th, decisions, evidence))
+    initial_products = {}
+    record("products with initial chains", ends.end_products(c, th, decisions, initial_products))
+    record("chain attachments", attachments.extensions(c, th, initial_products))
+    del initial_products
+    if args.t0:
+        inputs = {k: v for k, v in decisions.items() if k >> (th.var["t0"] - 1) & 1}
+        verify_decisions(th, inputs)
+        export(args.t0, inputs)
+        del inputs
     for label, fn in [
-        ("products with initial chains", ends.end_products),
         ("uniform products", products.uniform),
         ("marked fibres", marked.marked),
         ("other finite quotient markings", marked_more.marked_more),
@@ -364,21 +385,14 @@ def main():
         ("bounded finite fibres", marked_bounded.marked_bounded),
         ("finite sets of exceptional fibres", marked_sparse.marked_sparse),
     ]:
-        extra = fn(c, th, decisions)
-        print(f"{len(extra.keys() - decisions.keys()):,} further cases from {label}")
-        for k, v in extra.items():
-            old = decisions.setdefault(k, v)
-            assert old[0] == v[0]
+        record(label, fn(c, th, decisions))
     verify_decisions(th, decisions)
     totals = Counter(g for g, _ in decisions.values())
     print(f"{totals.pop('zfc'):,} distinct complete unconditional witnesses after compositions")
     print(f"{sum(totals.values()):,} exact conditional decisions", dict(totals))
     print(f"{remaining - len(decisions):,} further candidates")
     if args.export:
-        with args.export.open("w") as out:
-            for k in sorted(decisions):
-                g, w = decisions[k]
-                print(f"{k:078x} {g} {w}", file=out)
+        export(args.export, decisions)
 
 
 if __name__ == "__main__":
