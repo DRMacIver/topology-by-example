@@ -2820,6 +2820,7 @@ pub fn find_partial_matches(
     max_unknown: Option<usize>,
     limit: usize,
     include_constructions: bool,
+    deadline: Deadline,
 ) -> Result<PartialMatchesReport, String> {
     let axioms = close_axioms(kb, axiom_lits)?;
     let mut targets: Vec<(usize, bool)> = Vec::with_capacity(target_strs.len());
@@ -3020,14 +3021,17 @@ pub fn find_partial_matches(
         }
     }
 
-    // 2. Optional unary constructions screening
+    // 2. Optional unary constructions screening, until the deadline
     if include_constructions {
-        for op in &kb.kb.operators {
+        'constructions: for op in &kb.kb.operators {
             if op.stub || op.arity != 1 || !kb.transfers_by_op.contains_key(&op.id) {
                 continue;
             }
             let mut seen_sigs: HashSet<(Vec<u64>, Vec<u64>, u64)> = HashSet::new();
             for &(si, ref p, ref n, c) in &avail {
+                if deadline.is_expired() {
+                    break 'constructions;
+                }
                 if !seen_sigs.insert((p.clone(), n.clone(), c)) {
                     continue;
                 }
