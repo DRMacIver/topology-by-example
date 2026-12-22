@@ -3,7 +3,7 @@ name: Making every closed point a cut point with finite chains
 kind: general
 concerns:
   properties: [artinian, t0, finite, connected, has-closed-point, has-cut-point,
-    collectionwise-hausdorff, pseudonormal, normal, extremally-disconnected, dim-at-most-one,
+    collectionwise-hausdorff, pseudonormal, normal, completely-normal, extremally-disconnected, dim-at-most-one,
     locally-countable, locally-finite, countably-compact, compact, lindelof, coherent,
     fixed-point-property, homeomorphism-fixed-point-property, nontrivial-point-stabilizers]
 status: lean
@@ -23,6 +23,7 @@ every closed point of $E$ is a [cut point](../properties/has-cut-point.md).
 The space $E$ fails to be
 [extremally disconnected](../properties/extremally-disconnected.md)
 and agrees with $X$ on [normality](../properties/normal.md),
+[complete normality](../properties/completely-normal.md),
 [pseudonormality](../properties/pseudonormal.md),
 [collectionwise Hausdorffness](../properties/collectionwise-hausdorff.md)
 and [dimension at most one](../properties/dim-at-most-one.md).
@@ -62,7 +63,9 @@ The closure of the first point of a new chain meets $X$ in just its
 mark. If this closure were open, that mark would be isolated in $X$,
 contrary to connectedness. This rules out extremal disconnectedness.
 
-For the separation and dimension comparisons use the retraction that
+Complete normality is preserved by the
+[criterion for predecessor chains](artinian-predecessor-chains-complete-normality.md).
+For the other separation and dimension comparisons use the retraction that
 sends each chain to its mark. Every closed set maps into its trace on
 $X$, and every open set containing a mark contains its whole chain.
 Thus separations of disjoint closed sets pull back from $X$, including
