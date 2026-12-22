@@ -172,6 +172,8 @@ def _fork_run(n_workers: int, work_fns: list) -> list[str]:
         r_fd, w_fd = os.pipe()
         pid = os.fork()
         if pid == 0:
+            import gc
+            gc.disable()
             os.close(r_fd)
             try:
                 res = fn()
@@ -248,6 +250,8 @@ class _SeedPool:
             out_r, out_w = os.pipe()
             pid = os.fork()
             if pid == 0:
+                import gc
+                gc.disable()
                 os.close(in_w)
                 os.close(out_r)
                 for _, p_in_w, p_out_r in self.workers:
@@ -408,14 +412,43 @@ def test_real_content_rows_agree(real_content, shadow, plain_clause_sets, _prop_
         chunks: list[list[tuple[int, str]]] = [[] for _ in range(n_workers)]
         loads = [0] * n_workers
         plain_none = plain_by_op.pop(None, [])
-        large_ops = [op for op, items in plain_by_op.items() if len(items) >= 20]
+        large_ops = [op for op, items in plain_by_op.items() if len(items) >= 4]
         # Pre-warm shared Python reference structures for split large operators before forking so
         # all 4 workers share them copy-on-write instead of rebuilding each operator 4 times.
         for op in large_ops:
             arity = c.operators[op].arity
-            roles = tuple(f"arg{k}" for k in range(1, arity + 1))
+            roles = tuple(f"_a{k}" for k in range(arity))
             content_mod._python_shared(c, (), op, roles, True)
             content_mod._python_shared(c, ("ch",), op, roles, True)
+            if arity == 2:
+                same_roles = ("_a0", "_a0")
+                content_mod._python_shared(c, (), op, same_roles, True)
+                content_mod._python_shared(c, ("ch",), op, same_roles, True)
+        # Pre-compute base spaces referenced as arguments of constructed spaces ONCE before
+        # forking so each of the 4 workers inherits their rows copy-on-write instead of all 4
+        # workers independently recomputing the same shared argument spaces.
+        referenced_args: set[str] = set()
+        for sp in c.spaces.values():
+            if sp.operator:
+                for a in sp.args:
+                    if a in c.spaces and not c.spaces[a].operator and not content_mod.space_requirements(c, a):
+                        referenced_args.add(a)
+        pre_plain: list[tuple[int, str]] = []
+        rest_plain: list[tuple[int, str]] = []
+        for item in plain_none:
+            if item[1] in referenced_args:
+                pre_plain.append(item)
+            else:
+                rest_plain.append(item)
+        for i, sid in pre_plain:
+            space_row(c, sid)
+            if i % 5 == 0:
+                space_row(c, sid, ("ch",))
+        plain_none = rest_plain
+        pre_shadow = len(shadow)
+        pre_comp = plain_clause_sets["compared"]
+        pre_abs = plain_clause_sets["absent"]
+
         for req_items in sorted(by_req.values(), key=len, reverse=True):
             target = min(range(n_workers), key=loads.__getitem__)
             chunks[target].extend(req_items)
@@ -446,13 +479,17 @@ def test_real_content_rows_agree(real_content, shadow, plain_clause_sets, _prop_
                     space_row(c, sid)
                     if i % 5 == 0:
                         space_row(c, sid, ("ch",))
-                return f"{len(shadow)}:{plain_clause_sets['compared']}:{plain_clause_sets['absent']}"
+                return (
+                    f"{len(shadow) - pre_shadow}:"
+                    f"{plain_clause_sets['compared'] - pre_comp}:"
+                    f"{plain_clause_sets['absent'] - pre_abs}"
+                )
             return _run
 
         results = _fork_run(n_workers, [_worker(chunk) for chunk in chunks])
-        n_shadow = sum(int(r.split(":")[0]) for r in results)
-        n_comp = sum(int(r.split(":")[1]) for r in results)
-        n_abs = sum(int(r.split(":")[2]) for r in results)
+        n_shadow = pre_shadow + sum(int(r.split(":")[0]) for r in results)
+        n_comp = pre_comp + sum(int(r.split(":")[1]) for r in results)
+        n_abs = pre_abs + sum(int(r.split(":")[2]) for r in results)
         assert n_shadow > 100
         assert n_comp > 3 and n_abs, (n_comp, n_abs)
         return
@@ -680,6 +717,8 @@ def test_real_content_lazy_rows_agree(real_content, monkeypatch):
             for sid in s_ch:
                 rows += [space_row(c, sid, ("ch",)), space_row(c, sid, ("~ch",))]
             parsed_recs = [parse_expr(r) for r in s_rec]
+            if parsed_recs:
+                content_mod.prefetch_rows(c, [(expr, ()) for expr in parsed_recs])
             rows += [evaluate(c, expr) for expr in parsed_recs]
             out.append(rows)
         lazy_rows, eager_rows = out

@@ -3,11 +3,13 @@ runs in one."""
 
 import contextlib
 import functools
+import gc
 import json
 import os
 import select
 import traceback
-from collections.abc import Callable, Mapping, Sequence
+import types
+from collections.abc import Callable, Iterator, Mapping, Sequence
 from pathlib import Path
 from typing import Any, NoReturn
 
@@ -42,6 +44,7 @@ def run_pool(tasks: Sequence[Callable[[], object]], n_workers: int,
         pid = os.fork()
         if pid == 0:
             try:
+                gc.disable()  # (a collection would touch, and so copy, all that is shared)
                 os.close(task_w)
                 os.close(answer_r)
                 for _, other_w, other_r in workers:  # (or these would not see the parent close them)
@@ -96,46 +99,127 @@ def run_pool(tasks: Sequence[Callable[[], object]], n_workers: int,
     return results
 
 
-def share_module_tests(namespace: dict[str, Any], tests: Mapping[str, Callable[[Path], object]],
+@contextlib.contextmanager
+def running_beside(task: Callable[[], object]) -> Iterator[Callable[[], None]]:
+    """Run ``task`` in a forked process beside the block. The function given waits for it and
+    fails with its traceback if it failed; the process has ended when the block has."""
+    r, w = os.pipe()
+    pid = os.fork()
+    if pid == 0:
+        error = "the task did not report"
+        try:
+            gc.disable()
+            os.close(r)
+            task()
+            error = ""
+        except BaseException:
+            error = traceback.format_exc()
+        finally:
+            exit_child(w, json.dumps(error).encode())
+    os.close(w)
+    ended: list[str] = []  # its traceback, or "" if it passed
+
+    def wait() -> None:
+        if not ended:
+            with os.fdopen(r, "rb") as answer:
+                got = answer.read()
+            os.waitpid(pid, 0)
+            ended.append(json.loads(got) if got else "the forked process ended before it answered")
+
+    def result() -> None:
+        wait()
+        if ended[0]:
+            raise AssertionError(ended[0])
+
+    try:
+        yield result
+    finally:
+        wait()
+
+
+def run_test_beside(namespace: dict[str, Any], name: str, at_least: int = 3) -> None:
+    """Have the test ``name``, whose one fixture is ``tmp_path``, run in a process forked at the
+    start of its module (:func:`running_beside`) while the others run in this one, if a run
+    without pytest-xdist has selected ``at_least`` of the module's tests. Called at the end of
+    a test module with its ``globals()``."""
+    test = namespace[name]
+    running: list[Callable[[], None]] = []
+
+    @functools.wraps(test)
+    def report(tmp_path):
+        if running:
+            running[0]()
+        else:
+            test(tmp_path)
+
+    namespace[name] = report
+
+    @pytest.fixture(scope="module", autouse=True)
+    def _test_beside(request, tmp_path_factory):
+        path = Path(namespace["__file__"])
+        names = [item.originalname for item in request.session.items if item.path == path]
+        if (name in names and len(names) >= at_least and (os.process_cpu_count() or 1) >= 2
+                and hasattr(os, "fork") and not os.environ.get("PYTEST_XDIST_WORKER")):
+            with running_beside(functools.partial(test, tmp_path_factory.mktemp(path.stem))) as result:
+                running.append(result)
+                yield
+                running.clear()
+        else:
+            yield
+
+    namespace["_test_beside"] = _test_beside
+
+
+def share_module_tests(namespace: dict[str, Any], tests: Mapping[str, Callable[..., object]],
                        warm: Callable[[], object], at_least: int = 6) -> None:
     """Have the tests named in ``tests`` run in up to four forked processes when a run without
     pytest-xdist has selected ``at_least`` of them; each reports what its own process found.
 
-    ``tests[name]`` runs the test in a directory of its own, making its fixtures itself, and
+    ``tests[name]`` runs the test in a directory of its own, making its fixtures itself, with the
+    arguments of ``pytest.mark.parametrize`` if it has any (each set of them is a test), and
     ``warm()`` makes before the fork what they all read. Called at the end of a test module with
     its ``globals()``."""
-    found: dict[str, str] = {}  # test: its traceback, or "" if it passed
+    found: dict[str, str] = {}  # test, with the id of its arguments: its traceback, or "" if it passed
+    current = [""]
 
-    def reporting(name, test):
+    def reporting(test):
         @functools.wraps(test)
         def report(*args, **kwargs):
-            if name not in found:
+            if current[0] not in found:
                 return test(*args, **kwargs)
-            if found[name]:
-                raise AssertionError(found[name])
+            if found[current[0]]:
+                raise AssertionError(found[current[0]])
         return report
 
     for name in tests:
-        namespace[name] = reporting(name, namespace[name])
+        namespace[name] = reporting(namespace[name])
+
+    @pytest.fixture(autouse=True)
+    def _shared_test_name(request):
+        current[0] = request.node.name
 
     @pytest.fixture(scope="module", autouse=True)
     def _shared_module_tests(request, tmp_path_factory):
         path = Path(namespace["__file__"])
-        names = [item.originalname for item in request.session.items
-                 if item.path == path and item.originalname in tests]
+        items = [item for item in request.session.items if item.path == path and item.originalname in tests]
         n_workers = min(4, os.process_cpu_count() or 1)
-        if (len(names) >= at_least and n_workers >= 2 and hasattr(os, "fork")
+        if (len(items) >= at_least and n_workers >= 2 and hasattr(os, "fork")
                 and not os.environ.get("PYTEST_XDIST_WORKER")):
             warm()
             base = tmp_path_factory.mktemp(path.stem)
 
-            def run(name):
-                (base / name).mkdir()
-                tests[name](base / name)
+            def run(k):
+                directory = base / f"{items[k].originalname}-{k}"
+                directory.mkdir()
+                tests[items[k].originalname](directory, **getattr(items[k], "callspec", _NO_ARGUMENTS).params)
 
-            results = run_pool([functools.partial(run, name) for name in names], n_workers)
-            found.update((name, error) for name, (error, _) in zip(names, results, strict=True))
+            results = run_pool([functools.partial(run, k) for k in range(len(items))], n_workers)
+            found.update((item.name, error) for item, (error, _) in zip(items, results, strict=True))
         yield
         found.clear()
 
+    namespace["_shared_test_name"] = _shared_test_name
     namespace["_shared_module_tests"] = _shared_module_tests
+
+
+_NO_ARGUMENTS = types.SimpleNamespace(params={})

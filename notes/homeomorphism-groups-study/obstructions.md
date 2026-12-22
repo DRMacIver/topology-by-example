@@ -73,8 +73,32 @@ have a fixed point.
 The two further questions split these profiles by that property. Deleting
 the fixed-point requirement in either case leaves exactly TBE-OP-11560.
 For the other deletions the existing complete examples suffice. The list
-now has 59 numbered questions and 14 unnumbered refinements covering the
+then had 59 numbered questions and 14 unnumbered refinements covering the
 same 882 profiles.
+
+## Refresh for version 0.26.0
+
+The product of the free ultrafilter topology with the long line supplies one
+additional complete profile (`00000011001110101001000`), bringing the count of
+verified ZFC witnesses from 2,090 to 2,091 and the remaining profiles among the
+2,960 candidates from 870 to 869. That profile also satisfies the six
+conditions of TBE-OP-11509.
+
+Twenty-five previously listed questions (21 in `obstructions.json` and 4 in
+`refinements.json`) now have verified Lean solutions in
+`data/open-problems/solutions/`. Retiring all twenty-five leaves 37 questions in
+`obstructions.json` (36 open plus TBE-OP-5793, equivalent to open TBE-OP-1777)
+and 8 funded follow-up questions in `refinements.json`, covering 635 of the 869
+remaining profiles. Twenty-seven new inclusion-minimal study refinements in
+`refinements.json` cover the other 234 profiles, with every refinement disjoint
+from all 2,091 complete witnesses and from the partial ZFC witnesses in the
+library and solved catalogue. Of the latter, 26 are not contained in another
+partial or complete witness: `van-mill-remainder`, `continuum-cube` and the
+solutions of the retired questions other than TBE-OP-11509, whose conclusions
+all hold in the new product. Each of the 385 deletions across the 72
+active questions is verified by a complete witness in the certificate or by an
+explicit ZFC recipe (17 recipe deletions using the solved subproblems and
+`van-mill-remainder`).
 
 ## What was tried
 
@@ -129,12 +153,12 @@ deletion witnesses, all on a single page. A
 question mark leaves the corresponding property free. The entries of
 `deletions` follow the specified positions in order. A binary word
 points to a full example in the [certificate](../../content/certificates/homeomorphism-groups/witnesses.json).
-Four deletions use recipes directly because only the shorter list is
-needed. Two of these use the same solution of TBE-OP-11560, once for
-each fixed-point requirement. These recipes have no bearing on the
+Seventeen deletions use recipes directly because only the shorter list is
+needed. Sixteen of these use solutions of retired questions, one each, and
+the other uses `van-mill-remainder`. These recipes have no bearing on the
 count of complete profiles.
 The test in [test_sparse_study_data.py](../../tests/test_sparse_study_data.py)
-checks all 375 deletions, the match with the problem pages, the catalogue
+checks all 385 deletions, the match with the problem pages, the catalogue
 statements for numbered questions, and equality of the union with the complement of the witnesses
 inside the projection. The ordinary study replay checks the projection
 and complete recipes. No exception allowing unassigned profiles is needed.
@@ -155,9 +179,10 @@ For reproduction, sort each set of distinct binary strings
 lexicographically and append a line feed to each word before hashing.
 The SHA-256 digests are
 
-* candidates `35ce00a4554e2a2f406f00d18ca85fcdabd061fb319bd1926dc2876ce0d665e7`
-* complete witnesses `dba46124b421295f82efddb15f6fe8617ffd7817147d3563ded85bbdac4572b6`
+* candidates `d86155b5789c58d1f82e104ff82628a36de11e7afbdebe37de362c806ca0ba6e`
+* complete witnesses `7e3ad1c0f997f490394747677b7b57bee5cc21ef6dcdb5785340fc1fcdb34f8a`
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 The update for version 0.23.0 was written by Codex under the direction of Deklan Webster.
 The refinement after TBE-OP-11560 was written by Codex under the direction of Deklan Webster.
+The refresh for version 0.26.0 was written by Gemini (Google's AI model) working under the direction of David R. MacIver.

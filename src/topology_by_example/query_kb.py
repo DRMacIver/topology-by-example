@@ -506,7 +506,27 @@ def _catalogue_shapes(meta_by_id: dict[str, dict[str, Any]]) -> list[tuple]:
         except (OSError, ValueError, KeyError, TypeError):
             shapes = None
     if shapes is None:
-        shapes = _problem_shapes(meta_by_id, _catalogue_bodies(meta_by_id))
+        raw_shapes = None
+        if _problem_shapes is _DEFAULT_PROBLEM_SHAPES and not kb_reference():
+            try:
+                from . import _query as _q
+                extract_catalogue_shapes = getattr(_q, "extract_catalogue_shapes", None)
+            except ImportError:
+                extract_catalogue_shapes = None
+            if extract_catalogue_shapes is not None:
+                by_file: dict[str, list[tuple[str, int]]] = {}
+                for qid, meta in meta_by_id.items():
+                    lf = meta.get("lean_file")
+                    if lf:
+                        by_file.setdefault(lf, []).append((qid, int(meta.get("lean_line", 1))))
+                if not by_file:
+                    raw_shapes = []
+                else:
+                    raw_shapes = extract_catalogue_shapes(str(REPO_ROOT), list(by_file.items()))
+        if raw_shapes is not None:
+            shapes = [(qid, meta_by_id[qid], *rest) for qid, *rest in raw_shapes]
+        else:
+            shapes = _problem_shapes(meta_by_id, _catalogue_bodies(meta_by_id))
         # (kept under the digest only if the files read were those the digest is of)
         if store is not None and kept is not None and store.name == f"shapes_{_shapes_key(kept[1], names)}.json":
             try:
@@ -525,10 +545,19 @@ def _catalogue_shapes(meta_by_id: dict[str, dict[str, Any]]) -> list[tuple]:
 
 def _shapes_key(catalogue_digest: bytes, names: list[str]) -> str:
     """A digest of everything the shapes of the catalogue's statements are made from: the
-    catalogue's bytes (by their digest), each Lean file named and its bytes, and this module."""
+    catalogue's bytes (by their digest), each Lean file named and its bytes, this module, and the
+    extension that takes the statements apart (its time and size)."""
     global _OWN_SOURCE_DIGEST
     if _OWN_SOURCE_DIGEST is None:
-        _OWN_SOURCE_DIGEST = hashlib.blake2b(Path(__file__).read_bytes(), digest_size=20).digest()
+        own = hashlib.blake2b(Path(__file__).read_bytes(), digest_size=20)
+        try:
+            from . import _query
+
+            st = Path(_query.__file__).stat()
+            own.update(f"\0{st.st_mtime_ns}\0{st.st_size}".encode())
+        except (ImportError, OSError):
+            pass
+        _OWN_SOURCE_DIGEST = own.digest()
     h = hashlib.blake2b(digest_size=20)
     h.update(_OWN_SOURCE_DIGEST)
     h.update(catalogue_digest)
@@ -714,6 +743,9 @@ def _problem_shapes(meta_by_id: dict[str, dict[str, Any]], bodies: dict[str, str
             if len(parts) == 2:
                 shapes.append((qid, meta, "cell", neg, parts[0], parts[1].strip("() ")))
     return shapes
+
+
+_DEFAULT_PROBLEM_SHAPES = _problem_shapes
 
 
 def _extract_profiles(

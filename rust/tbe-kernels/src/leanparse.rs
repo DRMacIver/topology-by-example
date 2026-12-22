@@ -137,6 +137,7 @@ pub struct ParsedModule {
     pub certificate_mode: bool,
     pub endpoints: Vec<String>,
     pub source_sha256: String,
+    pub non_ascii_chars: Vec<char>,
 }
 
 /// Pure-Rust SHA-256 (FIPS 180-4) returning lowercase 64-char hex.
@@ -1249,6 +1250,18 @@ pub fn parse_module(
         }
     }
 
+    let non_ascii_chars: Vec<char> = if text.is_ascii() {
+        Vec::new()
+    } else {
+        let mut seen: FxHashSet<char> = FxHashSet::default();
+        for c in text.chars() {
+            if !c.is_ascii() {
+                seen.insert(c);
+            }
+        }
+        seen.into_iter().collect()
+    };
+
     Ok(ParsedModule {
         name: name.to_string(),
         path: path.to_string(),
@@ -1258,6 +1271,7 @@ pub fn parse_module(
         certificate_mode,
         endpoints: endpoint_vec,
         source_sha256,
+        non_ascii_chars,
     })
 }
 

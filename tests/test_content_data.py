@@ -277,6 +277,8 @@ def _check_native_kernels(content, digest, *, allow_fork=True):
                 r_fd, w_fd = os.pipe()
                 pid = os.fork()
                 if pid == 0:
+                    import gc
+                    gc.disable()
                     os.close(r_fd)
                     try:
                         for s in chunk:
@@ -405,6 +407,8 @@ def _bg_content_checks(request, content, refs, digest):
         r_fd, w_fd = os.pipe()
         pid = os.fork()
         if pid == 0:
+            import gc
+            gc.disable()
             os.close(r_fd)
             out = {}
             for name, fn in bucket:
@@ -617,6 +621,8 @@ def _parallel_slice_checks(request, content, refs, digest, real_candidate_theory
         r_fd, w_fd = os.pipe()
         pid = os.fork()
         if pid == 0:
+            import gc
+            gc.disable()
             os.close(r_fd)
             _cmod.ROW_THREADS = 1
             out = {}

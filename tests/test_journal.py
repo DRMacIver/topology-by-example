@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from forked import run_test_beside
 from topology_by_example.journal import (
     JournalError,
     check_journal_releases,
@@ -279,3 +280,7 @@ def test_journal_auto_links_open_problem_mentions(tmp_path):
     assert '<a href="../../problems/tbe-op-0021.html">TBE-OP-0021</a>' in out
     assert '<a href="x">TBE-OP-0021</a>' in out
     assert "TBE-OP-9999." in out
+
+
+# (it runs git many times)
+run_test_beside(globals(), "test_check_journal_releases_immutability_and_versioning")

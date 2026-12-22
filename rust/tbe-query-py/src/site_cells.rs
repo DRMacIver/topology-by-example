@@ -217,6 +217,7 @@ impl PyCellTable {
                         cells::SPACE_NAME | cells::SPACE_FILTER | cells::SPACE_LINK | cells::SPACE_PROOFS
                         | cells::ARG_LINK => (&self.spaces[a], "", false),
                         cells::ASKED | cells::CONDITIONS => (&self.spaces[a], &self.properties[b as usize], false),
+                        cells::CONDITIONS_THM => (&self.spaces[a], &self.theorems[b as usize], false),
                         cells::STEP_HEAD => (&self.theorems[a], "", false),
                         _ => (&self.properties[a], "", b != 0),
                     };
@@ -236,6 +237,7 @@ impl PyCellTable {
                     cells::SPACE_NAME | cells::SPACE_FILTER | cells::SPACE_LINK | cells::SPACE_PROOFS
                     | cells::ARG_LINK => (&self.spaces[a], "", false),
                     cells::ASKED | cells::CONDITIONS => (&self.spaces[a], &self.properties[b as usize], false),
+                    cells::CONDITIONS_THM => (&self.spaces[a], &self.theorems[b as usize], false),
                     cells::STEP_HEAD => (&self.theorems[a], "", false),
                     _ => (&self.properties[a], "", b != 0),
                 };
@@ -388,7 +390,7 @@ impl PyCellTable {
             }
             drop(lexicon);
         }
-        self.table.supply_with_aliases(slots, reasons);
+        py.detach(|| self.table.supply_with_aliases(slots, reasons));
         Ok(())
     }
 
@@ -523,7 +525,13 @@ impl PyCellTable {
             theorem_index.insert(id.clone(), theorem_ids.len() as u32);
             theorem_ids.push(id);
             theorem_own.push(flags & 1 != 0);
-            theorem_conditions.push(flags & 2 != 0);
+            theorem_conditions.push(if flags & 2 == 0 {
+                0
+            } else if flags & 4 != 0 {
+                2
+            } else {
+                1
+            });
         }
         let n = properties.len();
         let name = |k: &Bound<'_, PyAny>| -> PyResult<u32> {
