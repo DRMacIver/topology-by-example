@@ -2609,7 +2609,7 @@ def _install_parallel_site_tests():
         if hasattr(fn, "pytestmark"):
             continue
         params = tuple(_inspect.signature(fn).parameters)
-        if params not in (("tmp_path",), ("tmp_path", "monkeypatch")):
+        if params not in (("tmp_path",), ("tmp_path", "monkeypatch"), ("monkeypatch", "tmp_path")):
             continue
         bg_funcs[name] = (fn, params)
 
@@ -2644,57 +2644,115 @@ def _install_parallel_site_tests():
             bg_results = None
             yield
             return
-        # Pre-warm the shared read-only leanified fixture once before forking.
+        # Pre-warm the shared read-only leanified fixture and LeanIndex once before forking so
+        # every worker inherits them copy-on-write instead of rebuilding LeanIndex 4 times.
+        from topology_by_example import content_lean as _cl
+
         _leanified_fixture_dir()
-        # Put the heaviest tests first so LPT/round-robin spreads them across distinct workers.
+        _cl.native_index()
+        # Put the heaviest tests first in a dynamic work queue so long builds never stall a tail.
         heavy = (
             "test_parallel_build_matches_serial",
-            "test_parallel_build_reports_the_first_error",
             "test_parallel_build_with_fork_matches_serial",
+            "test_parallel_build_reports_the_first_error",
+            "test_parallel_check_matches_serial_check",
+            "test_browser_decision_procedure_matches_the_package",
+            "test_example_finder",
         )
         ordered = [n for n in heavy if n in selected] + [n for n in selected if n not in heavy]
         base = tmp_path_factory.mktemp("site_par")
-        buckets = [ordered[i::n_workers] for i in range(n_workers)]
-        children = []
-        for wi, names in enumerate(buckets):
-            if not names:
-                continue
-            r_fd, w_fd = _os.pipe()
+
+        import select as _select
+        import struct as _struct
+
+        def _read_exact(fd: int, n: int) -> bytes:
+            buf = bytearray()
+            while len(buf) < n:
+                ch = _os.read(fd, n - len(buf))
+                if not ch:
+                    return bytes(buf)
+                buf.extend(ch)
+            return bytes(buf)
+
+        def _write_all(fd: int, data: bytes) -> None:
+            view = memoryview(data)
+            while view:
+                written = _os.write(fd, view)
+                view = view[written:]
+
+        workers: list[tuple[int, int, int]] = []
+        for wi in range(n_workers):
+            in_r, in_w = _os.pipe()
+            out_r, out_w = _os.pipe()
             pid = _os.fork()
             if pid == 0:
-                _os.close(r_fd)
-                out = {}
-                for name in names:
-                    fn, params = bg_funcs[name]
-                    try:
-                        tdir = base / f"w{wi}_{name}"
-                        tdir.mkdir(parents=True, exist_ok=True)
-                        if params == ("tmp_path",):
-                            fn(tdir)
-                        else:
-                            with pytest.MonkeyPatch.context() as mp:
-                                fn(tdir, mp)
-                        out[name] = [True, ""]
-                    except BaseException:
-                        out[name] = [False, _tb.format_exc()]
-                payload = json.dumps(out).encode("utf-8")
-                exit_child(w_fd, payload)
-            _os.close(w_fd)
-            children.append((pid, r_fd, names))
+                _os.close(in_w)
+                _os.close(out_r)
+                for _, p_in_w, p_out_r in workers:
+                    _os.close(p_in_w)
+                    _os.close(p_out_r)
+                try:
+                    with _cl.one_module_listing():
+                        while True:
+                            hdr = _read_exact(in_r, 4)
+                            if len(hdr) < 4:
+                                break
+                            (idx,) = _struct.unpack("!I", hdr)
+                            name = ordered[idx]
+                            fn, params = bg_funcs[name]
+                            err_b = b""
+                            try:
+                                tdir = base / f"w{wi}_{name}"
+                                tdir.mkdir(parents=True, exist_ok=True)
+                                if params == ("tmp_path",):
+                                    fn(tdir)
+                                elif params == ("tmp_path", "monkeypatch"):
+                                    with pytest.MonkeyPatch.context() as mp:
+                                        fn(tdir, mp)
+                                else:
+                                    with pytest.MonkeyPatch.context() as mp:
+                                        fn(mp, tdir)
+                            except BaseException:
+                                err_b = _tb.format_exc().encode("utf-8", errors="replace")
+                            _write_all(out_w, _struct.pack("!I", len(err_b)) + err_b)
+                finally:
+                    exit_child(out_w, b"")
+            _os.close(in_r)
+            _os.close(out_w)
+            workers.append((pid, in_w, out_r))
+
         results: dict[str, tuple[bool, str]] = {}
-        for pid, r_fd, names in children:
-            parts = []
-            while data := _os.read(r_fd, 65536):
-                parts.append(data)
-            _os.close(r_fd)
-            _, status = _os.waitpid(pid, 0)
-            raw = b"".join(parts).decode("utf-8", errors="replace")
-            try:
-                for k, v in json.loads(raw).items():
-                    results[k] = (v[0], v[1])
-            except Exception:
-                for k in names:
-                    results[k] = (False, raw or f"worker exited with status {status}")
+        in_flight: dict[int, tuple[int, int]] = {}
+        next_idx = 0
+        for wi in range(min(n_workers, len(ordered))):
+            _, in_w, out_r = workers[wi]
+            _write_all(in_w, _struct.pack("!I", next_idx))
+            in_flight[out_r] = (wi, next_idx)
+            next_idx += 1
+        try:
+            while in_flight:
+                ready, _, _ = _select.select(list(in_flight), [], [])
+                for out_r in ready:
+                    wi, t_idx = in_flight.pop(out_r)
+                    name = ordered[t_idx]
+                    hdr = _read_exact(out_r, 4)
+                    if len(hdr) < 4:
+                        results[name] = (False, "worker exited unexpectedly")
+                    else:
+                        (err_len,) = _struct.unpack("!I", hdr)
+                        err = _read_exact(out_r, err_len).decode("utf-8", errors="replace") if err_len else ""
+                        results[name] = (not err, err)
+                    if next_idx < len(ordered):
+                        _, in_w, next_out_r = workers[wi]
+                        _write_all(in_w, _struct.pack("!I", next_idx))
+                        in_flight[next_out_r] = (wi, next_idx)
+                        next_idx += 1
+        finally:
+            for _, in_w, _ in workers:
+                _os.close(in_w)
+            for pid, _, out_r in workers:
+                _os.close(out_r)
+                _os.waitpid(pid, 0)
         bg_results = results
         try:
             yield
