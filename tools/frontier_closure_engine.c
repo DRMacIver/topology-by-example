@@ -24,9 +24,13 @@
 #define MAX_PROPS N_PROPS
 #define W (2 * N_PROPS)
 /* Number of 64-bit words holding the W literals, and total words in State
-   (reserving bits 60..63 of w[NW - 1] for the condition set index). */
+   (reserving bits 56..63 of w[NW - 1] for the 8-bit condition set index). */
+#define CM_BITS 8
+#define CM_SHIFT (64 - CM_BITS)
+#define CM_MASK ((1ULL << CM_BITS) - 1ULL)
+#define MAX_COND_MASKS (1U << CM_BITS)
 #define NW_LITS ((W + 63) / 64)
-#define NW ((W + 67) / 64)
+#define NW ((W + CM_BITS + 63) / 64)
 #define LIT_LAST_BITS (W - 64 * (NW_LITS - 1))
 #define LIT_LAST_MASK ((LIT_LAST_BITS == 64) ? ~0ULL : ((1ULL << LIT_LAST_BITS) - 1ULL))
 #define LAST_MASK ((NW > NW_LITS) ? 0ULL : LIT_LAST_MASK)
@@ -41,11 +45,11 @@ typedef struct { uint64_t w[NW]; } State;
 
 /* A state and the dispatch table use indices. Dominance and population
    counts must use the underlying sets, even for nonconsecutive masks. */
-static uint64_t condition_sets[16];
+static uint64_t condition_sets[MAX_COND_MASKS];
 
-static inline uint32_t state_cm(const State *s) { return (uint32_t)((s->w[NW - 1] >> 60) & 15ULL); }
+static inline uint32_t state_cm(const State *s) { return (uint32_t)((s->w[NW - 1] >> CM_SHIFT) & CM_MASK); }
 static inline void state_set_cm(State *s, uint32_t cm) {
-    s->w[NW - 1] = (s->w[NW - 1] & LAST_MASK) | ((uint64_t)(cm & 15U) << 60);
+    s->w[NW - 1] = (s->w[NW - 1] & LAST_MASK) | (((uint64_t)cm & CM_MASK) << CM_SHIFT);
 }
 static inline int state_has_lit(const State *s, uint16_t lit) {
     return (int)((s->w[lit >> 6] >> (lit & 63)) & 1ULL);
@@ -610,7 +614,7 @@ static void compile_program(Program *p) {
     p->compiled = 1;
 }
 
-typedef struct { uint32_t arity; uint32_t prog_ids[16 * 16]; } Op;
+typedef struct { uint32_t arity; uint32_t *prog_ids; } Op;
 
 static uint32_t n_props, n_conds, n_base, n_ops, n_progs, nw_file;
 /* Archives with zero to two conditions also contain four mask slots. */
@@ -634,7 +638,7 @@ static void load_data(const char *path) {
         uint64_t w[NW]; uint32_t cm;
         if (fread(w, sizeof(uint64_t), NW, f) != NW) exit(1);
         if (fread(&cm, sizeof(uint32_t), 1, f) != 1) exit(1);
-        if (cm >= 16) exit(1);
+        if (cm >= MAX_COND_MASKS) exit(1);
         memcpy(base_states[i].w, w, sizeof(w));
         state_set_cm(&base_states[i], cm);
     }
@@ -643,14 +647,17 @@ static void load_data(const char *path) {
         for (uint32_t i = 0; i < n_masks; i++) condition_sets[i] = i;
     } else {
         if (n_conds > 64 || fread(&n_masks, sizeof(uint32_t), 1, f) != 1 ||
-            n_masks == 0 || n_masks > 16 ||
+            n_masks == 0 || n_masks > MAX_COND_MASKS ||
             fread(condition_sets, sizeof(uint64_t), n_masks, f) != n_masks) exit(1);
     }
     for (uint32_t i = 0; i < n_base; i++) if (state_cm(&base_states[i]) >= n_masks) exit(1);
     ops = calloc(n_ops, sizeof(Op));
     for (uint32_t i = 0; i < n_ops; i++) {
         if (fread(&ops[i].arity, sizeof(uint32_t), 1, f) != 1) exit(1);
-        if (fread(ops[i].prog_ids, sizeof(uint32_t), n_masks * n_masks, f) != n_masks * n_masks) exit(1);
+        size_t n_pids = (size_t)n_masks * n_masks;
+        ops[i].prog_ids = malloc(n_pids * sizeof(uint32_t));
+        if (!ops[i].prog_ids) exit(1);
+        if (fread(ops[i].prog_ids, sizeof(uint32_t), n_pids, f) != n_pids) exit(1);
     }
     progs = calloc(n_progs, sizeof(Program));
     for (uint32_t i = 0; i < n_progs; i++) {
@@ -861,11 +868,23 @@ static inline int eval_prog(const Program *p, const ArgCache *a0, const ArgCache
     for (int k = 0; k < NW_LITS - 1; k++) out->w[k] = known[k];
     out->w[NW_LITS - 1] = known[NW_LITS - 1] & LIT_LAST_MASK;
     if (NW > NW_LITS) {
-        out->w[NW - 1] = ((uint64_t)(p->res_cm & 15U) << 60);
+        out->w[NW - 1] = (((uint64_t)p->res_cm & CM_MASK) << CM_SHIFT);
     } else {
-        out->w[NW - 1] |= ((uint64_t)(p->res_cm & 15U) << 60);
+        out->w[NW - 1] |= (((uint64_t)p->res_cm & CM_MASK) << CM_SHIFT);
     }
     return 1;
+}
+
+/* Refuse states whose condition set code is not in the table. Files written with
+   4-bit codes in bits 60..63 are caught here, since code c then reads as 16 * c. */
+static void check_state_codes(const char *path, const State *arr, size_t n) {
+    for (size_t i = 0; i < n; i++) {
+        if (state_cm(&arr[i]) >= n_masks || (arr[i].w[NW - 1] & ~(LAST_MASK | (CM_MASK << CM_SHIFT)))) {
+            fprintf(stderr, "%s: invalid condition set code in state %zu; delete old state files and run the closure again\n",
+                    path, i);
+            exit(1);
+        }
+    }
 }
 
 static State *load_states(const char *path, size_t *out_n) {
@@ -876,6 +895,7 @@ static State *load_states(const char *path, size_t *out_n) {
     State *arr = malloc((size_t)(n ? n : 1) * sizeof(State));
     if (n && fread(arr, sizeof(State), (size_t)n, f) != (size_t)n) exit(1);
     fclose(f);
+    check_state_codes(path, arr, (size_t)n);
     *out_n = (size_t)n;
     return arr;
 }
@@ -1117,7 +1137,7 @@ static void *verify_bin_worker(void *arg) {
 
 static void run_verify(void) {
     /* Include the first carrier of each condition mask as well as the initial sample. */
-    uint32_t first[16];
+    uint32_t first[MAX_COND_MASKS];
     for (uint32_t i = 0; i < n_masks; i++) first[i] = n_base;
     for (uint32_t i = 0; i < n_base; i++) {
         uint32_t cm = state_cm(&base_states[i]);
@@ -1135,8 +1155,8 @@ static void run_verify(void) {
                 if (!progs[pid].compiled && !seen[pid]) { seen[pid] = 1; need[n_need++] = pid; }
             }
         } else {
-            uint32_t idxs[32], n_idx = 0;
-            for (uint32_t i = 0; i < n_base && n_idx < 32; i++) {
+            uint32_t idxs[MAX_COND_MASKS + 3], n_idx = 0;
+            for (uint32_t i = 0; i < n_base && n_idx < MAX_COND_MASKS + 3; i++) {
                 if (i < 3 || i == first[state_cm(&base_states[i])]) idxs[n_idx++] = i;
             }
             for (uint32_t ia = 0; ia < n_idx; ia++) {
@@ -1206,9 +1226,9 @@ static void run_verify(void) {
                 }
             }
         } else {
-            uint32_t idxs[32];
+            uint32_t idxs[MAX_COND_MASKS + 3];
             uint32_t n_idx = 0;
-            for (uint32_t i = 0; i < n_base && n_idx < 32; i++) {
+            for (uint32_t i = 0; i < n_base && n_idx < MAX_COND_MASKS + 3; i++) {
                 if (i < 3 || i == first[state_cm(&base_states[i])]) idxs[n_idx++] = i;
             }
             uint32_t total = n_idx * n_idx;
@@ -1954,6 +1974,7 @@ static void run_equiv3(const char *q_path, const char *out_path, int n_threads) 
     State *q_cl = malloc((size_t)(nq ? nq : 1) * sizeof(State));
     if (nq && fread(q_cl, sizeof(State), nq, fq) != nq) exit(1);
     fclose(fq);
+    check_state_codes(q_path, q_cl, nq);
 
     QueryIndex qi;
     build_index(&qi, l2, n2, l3, n3, n2);

@@ -4616,6 +4616,34 @@
     {
       "pattern": "1110000000000001110011100000000",
       "recipe": "countable-power(sphere)"
+    },
+    {
+      "pattern": "0000000000000000001011000001111",
+      "recipe": "product(irrational-coordinate-plane, cantor-set)"
+    },
+    {
+      "pattern": "0000010000000000001011000001111",
+      "recipe": "product(baire-space, pseudo-arc)"
+    },
+    {
+      "pattern": "0000010000010000000000000001111",
+      "recipe": "sum(cantor-set, product(marker-tree-nat-rigid, cantor-set))"
+    },
+    {
+      "pattern": "0000010000010000000100000001111",
+      "recipe": "sum(metric-fan, product(marker-tree-nat-rigid, cantor-set))"
+    },
+    {
+      "pattern": "0000010000010000001000000001111",
+      "recipe": "product(marker-tree-nat-rigid, cantor-set)"
+    },
+    {
+      "pattern": "1110000000000000110011100000000",
+      "recipe": "product(countable-power-circle, integer-punctured-plane)"
+    },
+    {
+      "pattern": "1110000000000000110011110000000",
+      "recipe": "product(countable-power-circle, plane)"
     }
   ]
 }

@@ -122,11 +122,17 @@ DOMAIN_PROPS = {
 }
 
 
+CM_BITS = 8
+CM_SHIFT = 64 - CM_BITS
+CM_MASK = (1 << CM_BITS) - 1
+MAX_COND_MASKS = 1 << CM_BITS
+
+
 def state_layout(n_props: int) -> tuple[int, int, int, int, int]:
     """Return ``(W, NW_LITS, NW, LIT_LAST_MASK, LAST_MASK)`` matching ``frontier_closure_engine.c``."""
     w = 2 * n_props
     nw_lits = (w + 63) // 64
-    nw = (w + 67) // 64
+    nw = (w + CM_BITS + 63) // 64
     lit_last_bits = w - 64 * (nw_lits - 1)
     lit_last_mask = (1 << 64) - 1 if lit_last_bits == 64 else (1 << lit_last_bits) - 1
     last_mask = 0 if nw > nw_lits else lit_last_mask
@@ -178,7 +184,7 @@ def _result_conditions(rules, args):
 
 
 def _condition_table(conds, inputs, operators):
-    """Map four-bit state codes to condition sets, including every operator output."""
+    """Map eight-bit state codes to condition sets, including every operator output."""
     if len(conds) <= 4:
         # Old archives index directly by mask and have at least four slots.
         return [frozenset(cid for i, cid in enumerate(conds) if (m >> i) & 1)
@@ -186,14 +192,14 @@ def _condition_table(conds, inputs, operators):
     if len(conds) > 64:
         raise ValueError("condition sets must fit in a 64-bit word")
     sets = {frozenset(), *inputs}
-    while len(sets) <= 16:
+    while len(sets) <= MAX_COND_MASKS:
         new = {_result_conditions(rules, args)
                for arity, rules in operators if rules is not None
                for args in itertools.product(sets, repeat=arity)}
         if new <= sets:
             return sorted(sets, key=lambda cs: (len(cs), sorted(cs)))
         sets.update(new)
-    raise ValueError("more than 16 reachable condition sets for four-bit state codes")
+    raise ValueError(f"more than {MAX_COND_MASKS} reachable condition sets for {CM_BITS}-bit state codes")
 
 
 def _condition_codes(masks):
@@ -611,7 +617,7 @@ def run_closure(work_dir: Path, threads: int = 12, content: Content | None = Non
         off += rec_sz
         ws = list(vals[:nw])
         cm = vals[nw]
-        ws[nw - 1] = (ws[nw - 1] & last_mask) | ((cm & 15) << 60)
+        ws[nw - 1] = (ws[nw - 1] & last_mask) | ((cm & CM_MASK) << CM_SHIFT)
         d0_buf.extend(struct.pack(f"<{nw}Q", *ws))
     (work_dir / "d0_states.bin").write_bytes(d0_buf)
 
@@ -964,7 +970,7 @@ def run_cluster(
             else:
                 cm = sum(1 << i for i, cid in enumerate(meta["conds"]) if conditions.get(cid) == "lean")
             ws = int_to_u64s(bits, nw)
-            ws[nw - 1] = (ws[nw - 1] & last_mask) | (cm << 60)
+            ws[nw - 1] = (ws[nw - 1] & last_mask) | ((cm & CM_MASK) << CM_SHIFT)
             buf.extend(struct.pack(f"<{nw}Q", *ws))
             cnt += 1
         if cnt == 0:
