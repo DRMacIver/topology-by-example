@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.QuotientImplications
+public import TopologyByExample.Theorems.SparseTwin007
 
 /-!
 # Further separation theorems without `T₀`
@@ -366,6 +368,17 @@ theorem proximalSpace_of_compact_embedsInWGroup [CompactSpace X] [EmbedsInWGroup
   have := EmbedsInWGroup.completelyRegular (X := SeparationQuotient X)
   have := CorsonGames.group (X := SeparationQuotient X)
   exact (KolmogorovQuotient.proximal_iff (X := X)).1 PointGames.corson_proximal
+
+/-- A weakly locally compact, locally connected pseudometrizable space is locally path connected. -/
+theorem locallyPathConnectedSpace_of_pseudoMetrizable [PseudoMetrizableSpace X]
+    [WeaklyLocallyCompactSpace X] [LocallyConnectedSpace X] : LocallyPathConnectedSpace X := by
+  have := (metrizableSpace_iff_pseudoMetrizableSpace (X := X)).2 ‹_›
+  have := (KolmogorovQuotient.weaklyLocallyCompactSpace_iff (X := X)).2 ‹_›
+  have := (KolmogorovQuotient.locallyConnectedSpace_iff (X := X)).2 ‹_›
+  have := isCompletelyMetrizableSpace_of_metrizableSpace_of_weaklyLocallyCompactSpace
+    (X := SeparationQuotient X)
+  exact (KolmogorovQuotient.locallyPathConnectedSpace_iff (X := X)).1
+    locallyPathConnectedSpace_of_completelyMetrizable_locallyConnected
 
 end QuotientImplications
 

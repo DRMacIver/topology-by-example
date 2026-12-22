@@ -2468,3 +2468,32 @@ coherent finitely-generated-homology has-countable-dispersion-set ~lc-one locall
 ~2-markov-menger cardinality-at-most-c ~cardinality-c connected countably-compact regular
 admits-topological-group-structure completely-normal k1-space open-path-components ~pseudoradial
 aspherical countably-paracompact finite-dimensional locally-path-connected semilocally-simply-connected sigma-locally-finite-k-network ~torsion-free-fundamental-group
+~acyclic countable-dimensional countably-metacompact dim-at-most-one locally-countable pseudonormal rationally-acyclic
+completely-regular connected ~countable-dense-homogeneous ~countable-network dim-at-most-one finitely-generated-homology homogeneous lc
+acyclic alexandrov baire extremally-disconnected ~has-generic-point locally-countable
+~2-markov-menger admits-topological-group-structure cardinality-aleph-one ~cardinality-c completely-normal ~k-lindelof strategically-menger
+cardinality-aleph-one ~cardinality-c countable-chain-condition countably-compact ~cozero-complemented regular
+baire cardinality-at-most-c ~cardinality-c coherent countable-chain-condition countably-compact ~cozero-complemented first-countable r0
+cardinality-at-most-c ~cardinality-c ~countable-pi-character countable-tightness countably-compact regular
+~2-markov-menger c-space connected countably-metacompact dim-at-most-one extremally-disconnected has-countable-dispersion-set
+countable-dimensional ~countable-k-network noetherian scott
+c-space countably-metacompact dim-at-most-one has-countable-dispersion-set ~torsion-free-fundamental-group
+baire coherent ~hemicompact k2-space open-orbits sigma-compact well-filtered
+~abelian-fundamental-group aspherical countably-paracompact finite-dimensional finite-fundamental-group semilocally-contractible sigma-locally-finite-k-network
+countable-dimensional ~first-countable noetherian w-space
+aspherical connected countably-metacompact dim-at-most-one finitely-generated-fundamental-group ~finitely-generated-homology lc-one sigma-locally-finite-network
+cardinality-2-to-c countable-chain-condition countably-paracompact first-countable locally-countable locally-relatively-compact submetacompact
+~cardinality-at-most-c compact-open-basis countable-chain-condition countably-paracompact first-countable locally-countable submetacompact
+~cardinality-at-most-2-to-c countable-chain-condition countably-paracompact first-countable locally-countable locally-relatively-compact submetacompact
+~basically-disconnected countable-chain-condition countably-paracompact locally-countable locally-relatively-compact open-components submetacompact
+cardinality-c ~countable-dense-homogeneous finite-dimensional has-countable-dispersion-set locally-countable r0 sigma-locally-finite-network
+dim-at-most-one ~finite-fundamental-group finitely-generated-fundamental-group locally-relatively-compact meta-lindelof trivial-first-homology weakly-locally-simply-connected
+~2-markov-menger acyclic coherent ~countable-dense-homogeneous dim-at-most-one gdelta-space homogeneous k2-space lc-one
+~acyclic connected ~countable-dense-homogeneous countably-paracompact locally-countable ~nowhere-locally-compact r1 sigma-locally-finite-network
+abelian-fundamental-group aspherical countably-metacompact dim-at-most-one euler-characteristic-zero finitely-generated-fundamental-group ~finitely-generated-homology sigma-locally-finite-network weakly-locally-simply-connected
+aspherical coherent countable-dimensional countably-compact finite-dimensional homogeneous k2-space semilocally-contractible ~torsion-free-fundamental-group
+2-markov-menger baire contains-beta-nat homogeneous omega-rothberger r0 semiregular
+bihomogeneous coherent connected dim-at-most-one finitely-generated-homology k2-space lc ~semiregular
+2-markov-menger acyclic coherent countably-metacompact dim-at-most-one homogeneous k2-space lc-one ~semiregular
+countable-dimensional ~countably-compact countably-metacompact extremally-disconnected finitely-generated-homology locally-countable pseudonormal
+acyclic baire coherent ~countable-dense-homogeneous dim-at-most-one first-countable homogeneous lc nowhere-locally-compact quasi-sober
