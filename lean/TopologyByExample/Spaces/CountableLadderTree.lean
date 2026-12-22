@@ -110,6 +110,7 @@ instance : ZeroDimensionalSpace Space := by
       · exact hs a (fun h ↦ hn (mem_biUnion h ha)) ha
   · exact ⟨_, ⟨isClosed_singleton, isOpen_branch d⟩, rfl, singleton_subset_iff.mpr hx⟩
 
+/-- The countable ordinals have a least element. -/
 local instance : OrderBot I := WellFoundedLT.toOrderBot I
 
 /-- A limit ordinal below which countably many exceptional sets are closed off: a point is

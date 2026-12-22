@@ -169,7 +169,7 @@ theorem wins_fin_iff : Wins .point .fin m (FiniteLeafExtension X) ↔ Wins .poin
     fun h ↦ h.lift_finite (i := base) (p := proj) finite_exception⟩
 
 /-- The duplicate that the private sequence extension is a retract of. -/
-private abbrev Big (X : Type*) [TopologicalSpace X] :=
+private abbrev Big (X : Type*) :=
   AlexandroffDuplicate (IndiscreteCountableProd X)
 
 /-- Original points go to inner points and leaves to outer points. -/
@@ -182,14 +182,17 @@ private noncomputable def collapse (z : Big X) : FiniteLeafExtension X :=
   if z = .inner (AlexandroffDuplicate.fst z) then .base (AlexandroffDuplicate.fst z).1
   else .leaf ((AlexandroffDuplicate.fst z).1, (AlexandroffDuplicate.fst z).2.val)
 
+omit [TopologicalSpace X] in
 private theorem collapse_inner (y : IndiscreteCountableProd X) :
     collapse (.inner y : Big X) = .base y.1 := by
   simp [collapse]
 
+omit [TopologicalSpace X] in
 private theorem collapse_outer (y : IndiscreteCountableProd X) :
     collapse (.outer y : Big X) = .leaf (y.1, y.2.val) := by
   simp [collapse]
 
+omit [TopologicalSpace X] in
 private theorem collapse_lift : Function.LeftInverse (collapse : Big X → _) lift := by
   rintro (x | q)
   · exact collapse_inner _

@@ -39,7 +39,7 @@ of open sets, $\mathcal V_n$ covers $X$. Choose finite sets $\mathcal F_n\subset
 covers $X$. Select the sets $u_n(W)$ with $W\in\mathcal F_n$ from $\mathcal U_{0,n}$. They cover $X$.
 
 Let $\mathcal J$ be the set of copies that are missed by all these sets $u_n(W)$. A private copy of a point $x$ in $\mathcal J$ is one
-of the countably many copies missed by $u_n(W)$, where $n$ and $W\in\mathcal F_n$ are such that $x\in W$. Every shared copy in
+of the countably many private copies of points of $W$ missed by $u_n(W)$, where $n$ and $W\in\mathcal F_n$ are such that $x\in W$. Every shared copy in
 $\mathcal J$ is missed by one fixed set $u_n(W)$, which exists as $X$ is nonempty. There are countably many pairs $(n,W)$, so
 $\mathcal J$ is countable. List the members of $\mathcal J$ as $N_{j_1},N_{j_2},\dots$, with repetitions if
 necessary. As $N$ is Menger, for each $i\ge1$ finite subsets of the covers $\mathcal U_{i,n}$, $n\in\mathbb N$, can be selected

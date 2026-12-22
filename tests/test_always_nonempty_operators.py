@@ -16,7 +16,8 @@ ALWAYS = ["cofinite-point", "asymmetric-suspension", "s3-decorated-suspension", 
 # Each contains a copy of its argument or is a quotient of it, so its Lean type is nonempty when the
 # argument is.
 FROM_ARGUMENT = ["alexandroff-duplicate", "private-extension", "finite-leaf-extension",
-                 "cofinite-refinement", "kolmogorov-quotient", "cocountable-extension"]
+                 "cofinite-refinement", "kolmogorov-quotient", "cocountable-extension",
+                 "private-cocountable-extension"]
 
 
 @pytest.mark.parametrize("op", ALWAYS)

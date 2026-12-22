@@ -20,7 +20,8 @@ Let $X$ have [at most $\mathfrak c$ points](../properties/cardinality-at-most-c.
 
 Subspaces of KC spaces are KC spaces, and $X$ and $N$ are homeomorphic to subspaces of the extension.
 
-Conversely, let $X$ and $N$ be KC spaces, and let $K$ be a compact subset of the extension. The set $X$ and the copies of $N$ are
+Conversely, let $X$ and $N$ be KC spaces, and let $K$ be a compact subset of the extension. The space $X$ is $T_1$, since points are
+compact. The set $X$ and the copies of $N$ are
 closed, so the traces of $K$ on them are compact and hence closed. So the complement of $K$ has open traces. It remains to check the
 two conditions of the [definition](../operators/bernstein-extension.md) for the complement at a point $x\in X\setminus K$. The copies missed by the
 complement are those that meet $K$. By fact (D) on [compact sets](../operators/bernstein-extension.md), the set of all $\alpha$ for

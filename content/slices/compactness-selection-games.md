@@ -161,9 +161,11 @@ compact Hausdorff space is enlarged by new limits of sequences, and all retracts
 
 ## Attaching copies of a space
 
-Two operators change the compact subsets of a space $X$ while many copies of a second space $N$ control its local
-properties. In both cases the result is [semiregular](../properties/semiregular.md) or
-[strongly Choquet](../properties/strongly-choquet.md) exactly when $N$ is.
+Two operators attach many copies of a second space $N$ to a space $X$. The copies control the local properties of the
+result. The co-countable extension is semiregular exactly when $N$ is, and strongly Choquet
+[exactly when $N$ is](../theorems/cocountable-extension-local-properties.md). The Bernstein extension is also semiregular
+[exactly when $N$ is](../theorems/bernstein-extension-semiregular.md) and strongly Choquet
+[exactly when $N$ is](../theorems/bernstein-extension-strongly-choquet.md).
 
 - In the [co-countable extension](../operators/cocountable-extension.md) an open set containing points of $X$
   contains all but countably many of the nearby copies. A compact subset meets only

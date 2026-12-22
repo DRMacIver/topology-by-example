@@ -32,7 +32,8 @@ and on all copies are open and every $x\in U\cap X$ satisfies the following two 
    and $n\in\mathbb N$.
 2. The set of all $\alpha<\omega_1$ for which $U$ misses $N_\alpha$ is small for $f(x)$.
 
-The intersection $U\cap V$ misses exactly the copies missed by $U$ or by $V$, so these sets form a topology.
+The intersection $U\cap V$ misses exactly the copies missed by $U$ or by $V$, and a union misses only copies missed by each of its
+members. So these sets form a topology.
 
 ## Notes
 
@@ -67,5 +68,6 @@ finitely often among the $\alpha_n$ when $y$ lies in some $P_t$.
   $(K\cap X)\cup A$.
 - **(D)** Let $X$ be $T_1$, and let $x\in X\setminus K$. Then $K$ meets only finitely many private copies of $x$, by (A) with
   $E=\{x\}$. If $X$ has at most $\mathfrak c$ points, the set of all $\alpha$ for which $K$ meets $N_\alpha$ is small for $f(x)$.
-  Otherwise some $y\in P_{f(x)}$ is the limit of codes $r(\alpha_n)$ of such ordinals. Then $y\in P_{f(x')}$ for some
+  Otherwise some $y\in P_{f(x)}$ is the limit of codes $r(\alpha_n)$ of such ordinals. Each value occurs only finitely often
+  among the $\alpha_n$, so infinitely many ordinals occur. Then $y\in P_{f(x')}$ for some
   $x'\in K\cap X$ by (B), and $x'=x$ since the sets $P_c$ are disjoint and $f$ is injective.

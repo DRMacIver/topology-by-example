@@ -44,6 +44,7 @@ inductive IntervalTree
 
 namespace IntervalTree
 
+/-- The countable ordinals have a least element. -/
 local instance : OrderBot I := WellFoundedLT.toOrderBot I
 
 /-- The term of a point at a given position, if there is one. -/

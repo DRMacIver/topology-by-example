@@ -3581,6 +3581,7 @@ CONDITION_TRANSFERS: dict[tuple[str, str], str] = {
     (NONEMPTY, "private-extension"): "all",
     (NONEMPTY, "finite-leaf-extension"): "all",
     (NONEMPTY, "cocountable-extension"): "all",
+    (NONEMPTY, "private-cocountable-extension"): "all",
     (NONEMPTY, "bernstein-extension"): "any",
     ("nontrivial", "bernstein-extension"): "any",
     (NONEMPTY, "cofinite-refinement"): "all",

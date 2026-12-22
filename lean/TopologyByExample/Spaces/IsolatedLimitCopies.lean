@@ -100,7 +100,7 @@ instance [T1Space Z] : T1Space (IsolatedLimit Z) := by
   · refine (Set.Subsingleton.countable (s := (iso ⁻¹' {x}ᶜ)ᶜ) fun a ha b hb ↦ ?_)
     exact iso.inj ((not_not.mp ha).trans (not_not.mp hb).symm)
 
-theorem isInducing_main [T1Space Z] : IsInducing (main : Z → IsolatedLimit Z) := by
+theorem isInducing_main : IsInducing (main : Z → IsolatedLimit Z) := by
   refine ⟨TopologicalSpace.ext (funext fun V ↦ propext ?_)⟩
   rw [isOpen_induced_iff]
   refine ⟨fun hV ↦ ⟨main '' V ∪ range iso, ⟨?_, fun _ _ ↦ ?_, fun h ↦ ?_⟩, ?_⟩, ?_⟩
@@ -253,7 +253,7 @@ open CopiesWithLimit IsolatedLimit CoverGames
 variable {Z : Type} [TopologicalSpace Z]
 
 /-- Copies of the compact space with a limit point along `Z`. -/
-abbrev Copies (Z : Type) [TopologicalSpace Z] : Type :=
+abbrev Copies (Z : Type) : Type :=
   CopiesWithLimit (main : Z → IsolatedLimit Z)
 
 instance [T1Space Z] : T1Space (Copies Z) := by
@@ -267,10 +267,10 @@ instance [T1Space Z] : T1Space (Copies Z) := by
     exact isClosed_empty
   | pt s n => simpa using (isClosedEmbedding_pt n).isClosedMap {s} isClosed_singleton
 
-instance [T1Space Z] : StronglyChoquetSpace (Copies Z) :=
+instance : StronglyChoquetSpace (Copies Z) :=
   CopiesWithLimit.stronglyChoquetSpace Reply reply_step reply_win
 
-theorem not_kcSpace [T1Space Z] [Nonempty Z] : ¬KCSpace (Copies Z) := fun _ ↦ by
+theorem not_kcSpace [Nonempty Z] : ¬KCSpace (Copies Z) := fun _ ↦ by
   let z : Z := Classical.arbitrary Z
   have hK : IsCompact ((fun s ↦ pt s 0) '' {main z}ᶜ : Set (Copies Z)) :=
     (isCompact_of_infty (by simp)).image (continuous_pt 0)
@@ -367,6 +367,7 @@ theorem exists_subset_first {K : Set (Copies Z)} (hK : IsCompact K) (hl : limit 
 theorem isCompact_trace {K : Set (Copies Z)} (hK : IsCompact K) (n : ℕ) :
     IsCompact {s | pt s n ∈ K} := (isClosedEmbedding_pt n).isCompact_preimage hK
 
+omit [TopologicalSpace Z] in
 private theorem eq_iUnion {K : Set (Copies Z)} {m : ℕ} (h : K ⊆ first main m) :
     K = ⋃ n ∈ Iio m, (fun s ↦ pt s n) '' {s | pt s n ∈ K} := by
   ext x

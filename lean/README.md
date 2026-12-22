@@ -3254,6 +3254,7 @@ construction or its results.
 - `Operators/CocountableExtensionGames`: cover games on extensions by uncountably many copies.
 - `Operators/DuplicateSelections`: selection principles lift to the Alexandroff duplicate.
 - `Operators/ExtensionGames`: selection games on extensions by isolated points.
+- `Operators/PrivateCocountableExtension`: extensions by uncountably many private copies of a space.
 - `Spaces/ArensFortTriangle`: the Arens–Fort triangle.
 - `Spaces/BernsteinLadderTree`: the ladder tree with Bernstein exceptional sets.
 - `Spaces/BernsteinLadderTreeCovers`: covers of compact sets in the ladder tree with Bernstein exceptional sets.

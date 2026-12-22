@@ -33,9 +33,9 @@ Choquet](../properties/strongly-choquet.md), [nowhere locally compact](../proper
 
 ## Proof
 
-*From $C(X,N)$ to $N$.* Each copy of $N$ is an open subspace and a continuous retract of $C(X,N)$. Semiregularity,
-nowhere local compactness and the Baire property pass to open subspaces, and the strong Choquet property passes to
-retracts. Conversely, let $N$ have the property.
+*From $C(X,N)$ to $N$.* Each copy of $N$ is an open subspace of $C(X,N)$. Semiregularity,
+nowhere local compactness and the Baire property pass to open subspaces. So does the strong Choquet property, because
+every play in an open subspace is also a play in the whole space. Conversely, let $N$ have the property.
 
 *Semiregular.* Copies are open and closed, so regular open sets of a copy are regular open in $C(X,N)$. Hence it
 suffices to consider a point $x\in X$ and an open $U\ni x$. Let $W=U\cap X$, and let $M$ consist of $W$ and of the

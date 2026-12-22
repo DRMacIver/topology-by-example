@@ -46,7 +46,7 @@ variable {X : Type u} {N : Type v} [TopologicalSpace X] [TopologicalSpace N]
 
 /-! ### Separation -/
 
-/-- If `N` is nonempty, the extension is `T₁` if and only if `X` and `N` are. -/
+/-- The extension is `T₁` if and only if `X` and `N` are. -/
 theorem t1Space_iff : T1Space (BernsteinExtension X N) ↔ T1Space X ∧ T1Space N := by
   refine ⟨fun _ ↦ ⟨(isClosedEmbedding_base (N := N)).isEmbedding.t1Space,
     (isOpenEmbedding_copy (X := X) (.inr (Classical.arbitrary I))).isEmbedding.t1Space⟩,
@@ -173,7 +173,7 @@ theorem semiregularSpace_iff [Nonempty N] :
         (show n ∈ copy j ⁻¹' U from hp) (hU.preimage (continuous_copy j))
       exact ⟨_, (hreg j _ hG.isOpen).mpr hG, mem_image_of_mem _ hn, image_subset_iff.mpr hGU⟩
 
-/-- If `X` is nonempty, the extension is nowhere locally compact if and only if `N` is. -/
+/-- If `N` is nonempty, the extension is nowhere locally compact if and only if `N` is. -/
 theorem nowhereLocallyCompactSpace_iff [Nonempty N] :
     NowhereLocallyCompactSpace (BernsteinExtension X N) ↔ NowhereLocallyCompactSpace N := by
   refine ⟨fun h ↦ ⟨fun K hK ↦ ?_⟩, fun h ↦ ⟨fun K hK ↦ ?_⟩⟩
@@ -414,7 +414,7 @@ theorem wins_right (h : Wins k r m (BernsteinExtension X N)) : Wins k r m N :=
   wins_closed h (isClosedEmbedding_copy (.inr (Classical.arbitrary I)))
 
 /-- The product of which the extension is a continuous image. -/
-private abbrev Cover (X : Type u) (N : Type v) [TopologicalSpace X] [TopologicalSpace N] :=
+private abbrev Cover (X : Type u) (N : Type v) :=
   FiniteLeafExtension X × N × Fortissimo I × Bool
 
 /-- On one half of the product the last-but-one coordinate is ignored, on the other half the
@@ -426,10 +426,12 @@ private def collapse : Cover X N → BernsteinExtension X N
     | .point => base (FiniteLeafExtension.proj y)
     | .some a => copy (.inr a) n
 
+omit [TopologicalSpace X] [TopologicalSpace N] in
 private theorem collapse_point (y : FiniteLeafExtension X) (n : N) :
     collapse (y, n, .point, false) = base (FiniteLeafExtension.proj y) := by
   cases y <;> rfl
 
+omit [TopologicalSpace X] [TopologicalSpace N] in
 private theorem collapse_some (y : FiniteLeafExtension X) (n : N) (a : I) :
     collapse (y, n, .some a, false) = copy (.inr a) n := by
   cases y <;> rfl
@@ -486,6 +488,7 @@ private theorem continuous_collapse : Continuous (collapse : Cover X N → _) :=
       rintro z - m hm _ rfl
       exact (collapse_some z m a).symm ▸ hm
 
+omit [TopologicalSpace X] [TopologicalSpace N] in
 private theorem surjective_collapse [Nonempty X] [Nonempty N] :
     Function.Surjective (collapse : Cover X N → _) := by
   rintro (x | ⟨q | a, n⟩)

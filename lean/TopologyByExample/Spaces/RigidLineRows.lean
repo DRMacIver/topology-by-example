@@ -127,9 +127,10 @@ instance t1Space [T1Space J] : T1Space (Rows J) where
       rintro a ⟨n, hn⟩
       exact ⟨(a, n, i), hn, rfl⟩
 
+omit [TopologicalSpace J] in
 /-- An infinite set of isolated points has an infinite subset with a closed limit. The limit is
 either the point of a sequence that meets the set in an infinite set, or a further point. -/
-theorem exists_limit [T1Space J] {E : Set (J × ℕ × Bool)} (hi : E.Infinite) :
+theorem exists_limit {E : Set (J × ℕ × Bool)} (hi : E.Infinite) :
     (∃ a i, {n | (a, n, i) ∈ E}.Infinite) ∨ ∃ i, ∃ T ⊆ E, T.Infinite ∧ (∀ d ∈ T, d.2.2 = i) ∧
       T.InjOn Prod.fst := by
   by_contra! h
@@ -418,7 +419,7 @@ theorem closedRetracts [T1Space J] [PreirreducibleSpace J] (hJ : ClosedRetracts 
     · rintro _ ⟨_, ⟨a, ha, rfl⟩, rfl⟩
       exact he (hg a ha)
 
-theorem not_kcSpace [T1Space J] [TopologicalSpace.NoetherianSpace J] (a : J)
+theorem not_kcSpace [TopologicalSpace.NoetherianSpace J] (a : J)
     (ha : ¬IsOpen ({a} : Set J)) : ¬KCSpace (Rows J) := by
   intro h
   have := h.isClosed_of_isCompact _

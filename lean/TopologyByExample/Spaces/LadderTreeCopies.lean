@@ -54,6 +54,7 @@ theorem semiregularSpace_of_isolated {X : Type*} [TopologicalSpace X] (E : Set X
 
 namespace IntervalTree
 
+/-- The countable ordinals have a least element. -/
 local instance : OrderBot I := WellFoundedLT.toOrderBot I
 
 theorem isOpen_stop {t : List I} {l : I} (h : (∃ b, b < l) → ∃ b < l, Ioo b l = ∅) :

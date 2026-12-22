@@ -80,7 +80,8 @@ selection.
 *Caught sets.* Let $\mathcal U$ be a cover of $C(X,N)$ presented by the first player, and let $G$ be a finite set of
 copies. For point targets let $G$ have at most one element. We say that $U\in\mathcal U$ *catches* an open set
 $W\sqcup O$ of $X\sqcup N$ if $W\subseteq U$, if $U$ contains the copy of $O$ in each member of $G$, and if in case
-$W\ne\varnothing$ all but countably many copies over $W$ are contained in $U$. Let $\mathcal U_G$ be the family of all
+$W\ne\varnothing$ all but countably many copies over $W$ are contained in $U$. In this case the copies over $W$ that are not
+contained in $U$ are called *exceptional*. If $W=\varnothing$, there are no exceptional copies. Let $\mathcal U_G$ be the family of all
 sets caught by members of $\mathcal U$.
 
 *Claim 1: every target of $X\sqcup N$ lies in a member of $\mathcal U_G$.* Let $K\sqcup L$ be a target. The union of
@@ -116,7 +117,8 @@ $G$. Some set selected in this block on $X\sqcup N$ contains $T'$, and the membe
 strategy on $X\sqcup N$ uses the entire sequence of covers in advance, the same argument applies with the blocks
 treated one after the other. This gives the Menger and Rothberger properties.
 
-*Countable subcovers.* Suppose that every cover of $X\sqcup N$ has a countable subcover for the same targets. Let
+*Countable subcovers.* Suppose that every cover of $X\sqcup N$ has a countable subcover for the same targets. A cover that
+contains the whole space has a subcover with one member, so such covers may be allowed. Let
 $\mathcal U$ be a cover of $C(X,N)$. For each finite $G$ choose a countable subcover of $\mathcal U_G$ and for each of
 its members a member of $\mathcal U$ that catches it. Let $B$ be a countable set of copies that contains the
 exceptional copies for every finite $G\subseteq B$. Such a set is obtained as the union of an increasing sequence of
