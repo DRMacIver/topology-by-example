@@ -752,6 +752,10 @@
     {
       "pattern": "0011001000001100000000000001",
       "recipe": "uniform-cone(product(slalom-compactum, compact-franklin-rajagopalan))"
+    },
+    {
+      "pattern": "0001001000000010000000000001",
+      "recipe": "gated-slalom-continuum"
     }
   ]
 }

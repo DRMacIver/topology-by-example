@@ -85,15 +85,21 @@ class CardinalTables:
             space_data.append((sid, items, facts, only, gen_facts))
         cf.prefetch_profiles(contexts)
         val_cache: dict[int, tuple[cf.Value, str | None, frozenset[str], frozenset[str]]] = {}
+        prof_summary_cache: dict[int, tuple[cf.Profile, tuple[str, ...], frozenset[str], frozenset[str], tuple[tuple[str, bool, str | None, frozenset[str], frozenset[str]], ...]]] = {}
         order_between_cache: dict[int, tuple[cf.Order, set[str]]] = {}
         ch_cov_cache: dict[tuple[str, ...], bool] = {}
         le_eq = {"≤", "="}
         aleph1_c = {"aleph1", "c"}
+        used_add = self.used.add
+        used_update = self.used.update
+        ch_add = self.ch.add
+        witness_add = self.witness.add
+        counts = self.counts
         for sid, items, facts, only, gen_facts in space_data:
-            self.relative[sid] = tuple(item for item in items if not set(item[:3]).intersection(cf.CONSTANTS))
+            self.relative[sid] = tuple(item for item in items if not set(item[:3]).intersection(cf.CONSTANTS)) if items else ()
             if "finite" in facts:
                 self.finite.add(sid)
-                self.used.add((sid, "finite"))
+                used_add((sid, "finite"))
             p = cf.profile(facts, items)
             if gen_facts is not None:
                 # Prefer a proof from the hypotheses of the entire family
@@ -103,7 +109,7 @@ class CardinalTables:
                     key: general.values[key] if v.label(key) == general.values[key].label(key) else v
                     for key, v in p.values.items()})
             self.profiles[sid] = p
-            names = {item[-1] for item in items} if published.spaces[sid].family else set()
+            names = {item[-1] for item in items} if (items and published.spaces[sid].family) else ()
             req = space_requirements(published, sid)
             req_ch = ch_cov_cache.get(req)
             if req_ch is None:
@@ -118,31 +124,52 @@ class CardinalTables:
                     ohit = order_between_cache[oid] = (p.order, bset)
                 between = ohit[1]
             has_not_t1 = "~t1" in facts
-            used_add = self.used.add
-            counts = self.counts
-            for key, v in p.values.items():
-                vid = id(v)
-                vhit = val_cache.get(vid)
-                if vhit is None or vhit[0] is not v:
-                    proof = v.proof
-                    vhit = val_cache[vid] = (
-                        v,
-                        v.exact,
-                        frozenset(f.removeprefix("~") for f in proof.facts),
-                        frozenset(proof.results),
-                    )
-                _, exact, props, results = vhit
-                if exact:
-                    counts[key] += 1
-                if between is not None and not v.domain and exact not in aleph1_c and key in between:
-                    self.ch.add((sid, key))
-                if v.domain and has_not_t1:
-                    if "t1" not in props:
-                        props = props | {"t1"}
-                if (only and not props.isdisjoint(only)) or (names and not names.isdisjoint(results)):
-                    self.witness.add((sid, key))
-                for pid in props:
-                    used_add((sid, pid))
+            pid_p = id(p)
+            phit = prof_summary_cache.get(pid_p)
+            if phit is None or phit[0] is not p:
+                exact_keys: list[str] = []
+                all_props_s: set[str] = set()
+                has_domain = False
+                entries: list[tuple[str, bool, str | None, frozenset[str], frozenset[str]]] = []
+                for key, v in p.values.items():
+                    vid = id(v)
+                    vhit = val_cache.get(vid)
+                    if vhit is None or vhit[0] is not v:
+                        proof = v.proof
+                        vhit = val_cache[vid] = (
+                            v,
+                            v.exact,
+                            frozenset(f.removeprefix("~") for f in proof.facts),
+                            frozenset(proof.results),
+                        )
+                    _, exact, props, results = vhit
+                    if exact:
+                        exact_keys.append(key)
+                    dom = bool(v.domain)
+                    if dom:
+                        has_domain = True
+                    all_props_s.update(props)
+                    entries.append((key, dom, exact, props, results))
+                all_props_f = frozenset(all_props_s)
+                all_props_t1 = (all_props_f | {"t1"}) if has_domain else all_props_f
+                phit = prof_summary_cache[pid_p] = (p, tuple(exact_keys), all_props_f, all_props_t1, tuple(entries))
+            _, exact_keys_t, all_props_f, all_props_t1, entries_t = phit
+            for key in exact_keys_t:
+                counts[key] += 1
+            used_props = all_props_t1 if has_not_t1 else all_props_f
+            if used_props:
+                used_update((sid, pid) for pid in used_props)
+            if between is not None:
+                for key, dom, exact, _, _ in entries_t:
+                    if not dom and exact not in aleph1_c and key in between:
+                        ch_add((sid, key))
+            if only or names:
+                for key, dom, _, props, results in entries_t:
+                    if dom and has_not_t1 and "t1" not in props:
+                        if (only and ("t1" in only or not props.isdisjoint(only))) or (names and not names.isdisjoint(results)):
+                            witness_add((sid, key))
+                    elif (only and not props.isdisjoint(only)) or (names and not names.isdisjoint(results)):
+                        witness_add((sid, key))
 
     def comparisons(self, sid: str) -> str:
         """Row-major matrix. Keep incomparable or inapplicable pairs unknown."""

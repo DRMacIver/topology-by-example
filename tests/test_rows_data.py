@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import time
 
 import pytest
@@ -185,6 +186,23 @@ def test_real_data_discover_near_misses_and_eval(engine):
     assert cc_disc["study"] == "compact-connected-cw-complexes"
     assert cc_disc["evaluated"] > 0
     assert cc_disc["elapsed_ms"] < 4000
+
+    # Near-misses agree with a direct search for each row, up to the same number of matches per row.
+    lipham = engine.study("lipham-spaces")
+    near = lipham.unresolved().near_misses(qe, max_unknown=2, per_row_limit=3, timeout_ms=30000)
+    assert near["timed_out"] is False
+    found = {}
+    for m in near["row_matches"]:
+        found.setdefault(m["pattern"], []).append((m["recipe"], m["minimal_missing"]))
+    assert found
+    for pattern in sorted(found)[:10]:
+        targets = [*lipham.ambient, *(p if b == "1" else f"~{p}" for p, b in zip(lipham.properties, pattern))]
+        direct = json.loads(
+            qe.partial_matches_json(targets, axioms=[], max_contradicted=0, max_unknown=2, limit=3)
+        )["matches"]
+        assert found[pattern] == [
+            (m["recipe"], sorted(m["minimal_missing_facts"])) for m in direct if m["consistent_with_unknowns"]
+        ]
 
     # The limit also holds within a row whose constructions take longer than it to try.
     built = engine.study("homeomorphism-groups").unresolved().near_misses(
