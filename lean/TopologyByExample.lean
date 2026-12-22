@@ -1294,6 +1294,7 @@ public import TopologyByExample.Theorems.AlephOneWeight
 public import TopologyByExample.Theorems.ContactWeight
 public import TopologyByExample.Theorems.CoreCompactWeight
 public import TopologyByExample.Theorems.CutStabilizers
+public import TopologyByExample.Theorems.MovingCutReal
 public import TopologyByExample.Theorems.DisconnectedStabilizers
 public import TopologyByExample.Theorems.ClosedPointNetwork
 public import TopologyByExample.Theorems.CoreCompactFan
@@ -1917,6 +1918,7 @@ public import TopologyByExample.Spaces.RealDirectSumWedge
 public import TopologyByExample.Spaces.RealExtensions
 public import TopologyByExample.Spaces.RealProjectivePlane
 public import TopologyByExample.Spaces.RealWithTwoGenericPoints
+public import TopologyByExample.Spaces.ReciprocalLine
 public import TopologyByExample.Spaces.RealcompactBetaBouquet
 public import TopologyByExample.Spaces.RealsCocountablePoint
 public import TopologyByExample.Spaces.RealsContinuumPower

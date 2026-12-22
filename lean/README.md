@@ -2933,6 +2933,11 @@ Nondegenerate `T₁` biconnected spaces without a dispersion point realising row
 
 ## Homeomorphism groups: rigid slot sums, invariant summands and copies
 
+- `Theorems/MovingCutReal.lean` constructs a continuous real function from a moved cut point
+  when there are no isolated points and the homeomorphism group is abelian with finitely
+  many orbits. Strong connectedness forces every cut point to be fixed.
+  `Spaces/ReciprocalLine.lean` shows that without strong connectedness even a uniquely
+  homogeneous Hausdorff space can have every point a cut point.
 - `Spaces/RigidSlots.lean`: the sums `RigidSlots.Space m` of `m n` copies of the `2n`-th rigid
   dendrite; every homeomorphism permutes the slots of each type, so `Homeo` is the product of the
   symmetric groups (`eq_slotHomeo`); group properties, compact-open group, orbits, separability and
