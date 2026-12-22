@@ -225,19 +225,35 @@ theorem of_maAlephOne (h : MartinsAxiomKappa (aleph 1)) :
   · intro X _ ho hccc
     exact CompactHausdorff.maAlephOne_compact_t2_linearlyOrderable_ccc_separable h ho hccc
 
+/-- At continuum ℵ₂ the tower bound, the compact S-space law and the ordered-space law
+characterise simultaneous validity of the seven conclusions. -/
+theorem simultaneous_iff_of_continuum (hc : continuum.{0} = aleph 2) :
+    (SmallWeightSequences ∧ SmallNormalCompactness ∧ SmallLindelofRothberger ∧
+      HereditarilySeparablePerfectlyNormal ∧ OrderedSeparable ∧ SmallCrowdedMeagre ∧
+      ContinuumSizeSequences) ↔ aleph 1 < towerNumber ∧
+      HereditarilySeparablePerfectlyNormal ∧ OrderedSeparable := by
+  constructor
+  · rintro ⟨-, c, -, k, o, -, -⟩
+    exact ⟨smallNormalCompactness_iff.mp c, k, o⟩
+  rintro ⟨ht, k, o⟩
+  have c := smallNormalCompactness_iff.mpr ht
+  have w := smallWeightSequences_of_smallNormalCompactness c
+  refine ⟨w, c, smallLindelofRothberger_of_smallNormalCompactness c, k, o,
+    w.smallCrowdedMeagre, fun X _ _ _ hx ↦ ?_⟩
+  have ht : towerNumber = 𝔠 := by
+    refine le_antisymm TopologyByExample.towerNumber_le_continuum ?_
+    rw [hc, show (2 : Ordinal) = 1 + 1 by norm_num, ← succ_aleph]
+    exact Order.succ_le_of_lt ht
+  exact CompactHausdorff.towerNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact ht hx
+
 /-- With continuum ℵ₂ the seven compatible conclusions hold together. -/
 theorem of_maAlephOne_continuum (h : MartinsAxiomKappa (aleph 1))
     (hc : continuum.{0} = aleph 2) :
     SmallWeightSequences ∧ SmallNormalCompactness ∧ SmallLindelofRothberger ∧
       HereditarilySeparablePerfectlyNormal ∧ OrderedSeparable ∧ SmallCrowdedMeagre ∧
       ContinuumSizeSequences := by
-  obtain ⟨w, c, r, k, o, m⟩ := of_maAlephOne h
-  refine ⟨w, c, r, k, o, m, fun X _ _ _ hx ↦ ?_⟩
-  have ht : towerNumber = 𝔠 := by
-    refine le_antisymm TopologyByExample.towerNumber_le_continuum ?_
-    rw [hc, show (2 : Ordinal) = 1 + 1 by norm_num, ← succ_aleph]
-    exact Order.succ_le_of_lt (smallNormalCompactness_iff.mp c)
-  exact CompactHausdorff.towerNumber_eq_continuum_compact_t2_cardAtMostContinuum_seqCompact ht hx
+  obtain ⟨-, c, -, k, o, -⟩ := of_maAlephOne h
+  exact (simultaneous_iff_of_continuum hc).mpr ⟨smallNormalCompactness_iff.mp c, k, o⟩
 
 /-- A small bounding family permits a compact S-space. -/
 theorem not_perfectlyNormal_of_boundingNumber_eq (hb : boundingNumber = aleph 1) :
@@ -249,6 +265,49 @@ theorem not_perfectlyNormal_of_boundingNumber_eq (hb : boundingNumber = aleph 1)
   have := h OnePointTodorcevicStrongS
   exact onePoint_todorcevicStrongS_not_firstCountable hb
     firstCountableTopology_of_countablyCompactSpace_of_perfectlyNormalSpace
+
+private theorem power_eq_of_not_lt (h : ¬𝔠 < (2 : Cardinal.{0}) ^ aleph 1) :
+    (2 : Cardinal.{0}) ^ aleph 1 = 𝔠 :=
+  (not_lt.mp h).antisymm (two_power_aleph0.symm.le.trans
+    (power_le_power_left two_ne_zero aleph0_lt_aleph_one.le))
+
+/-- Simultaneous failure of the seven conclusions of Martin's axiom with continuum ℵ₂
+is equivalent to four conditions, without any assumption on the continuum. -/
+theorem simultaneous_failures_iff :
+    (¬SmallWeightSequences ∧ ¬SmallNormalCompactness ∧ ¬SmallLindelofRothberger ∧
+      ¬HereditarilySeparablePerfectlyNormal ∧ ¬OrderedSeparable ∧ ¬SmallCrowdedMeagre ∧
+      ¬ContinuumSizeSequences) ↔
+    ((2 : Cardinal.{0}) ^ aleph 1 = 𝔠 ∧ meagreCoveringNumber = aleph 1 ∧
+      meagreUniformityNumber = aleph 1 ∧ ¬OrderedSeparable) := by
+  rw [smallLindelofRothberger_iff, smallCrowdedMeagre_iff, not_not, not_not]
+  constructor
+  · rintro ⟨-, -, hcov, -, ho, hm, ht⟩
+    exact ⟨power_eq_of_not_lt fun h ↦ ht (of_continuum_lt_two_pow_aleph_one h).2, hcov, hm, ho⟩
+  rintro ⟨hp, hcov, hm, ho⟩
+  have hs := (splittingNumber_le_meagreUniformityNumber.trans_eq hm).antisymm
+    aleph_one_le_splittingNumber
+  have hw : ¬SmallWeightSequences := fun h ↦ (smallWeightSequences_iff.mp h).ne' hs
+  have hb := meagreUniformityNumber_eq_aleph_one_implies_boundingNumber_eq_aleph_one hm
+  refine ⟨hw, fun h ↦ hw (smallWeightSequences_of_smallNormalCompactness h), hcov,
+    not_perfectlyNormal_of_boundingNumber_eq hb, ho, hm, fun h ↦ ?_⟩
+  exact h.lt_two_pow_splittingNumber.ne' (hs.symm ▸ hp)
+
+/-- For nine failures replace the power equality by an uncountable Q-set. The failure of
+the metrizable countability law is already forced by the small category uniformity. -/
+theorem nine_failures_iff :
+    ((¬SmallWeightSequences ∧ ¬SmallNormalCompactness ∧ ¬SmallLindelofRothberger ∧
+      ¬HereditarilySeparablePerfectlyNormal ∧ ¬OrderedSeparable ∧ ¬SmallCrowdedMeagre ∧
+      ¬ContinuumSizeSequences) ∧ ¬SmallNormalExtent ∧ ¬MetrizableRothbergerCountable) ↔
+    ((∃ Q : Set (ℕ → Bool), ¬Q.Countable ∧ IsQSubset Q) ∧ meagreCoveringNumber = aleph 1 ∧
+      meagreUniformityNumber = aleph 1 ∧ ¬OrderedSeparable) := by
+  rw [simultaneous_failures_iff]
+  constructor
+  · rintro ⟨⟨-, hcov, hm, ho⟩, he, -⟩
+    exact ⟨of_not_not fun h ↦ he (smallNormalExtent_iff.mpr h), hcov, hm, ho⟩
+  rintro ⟨hq, hcov, hm, ho⟩
+  have he : ¬SmallNormalExtent := fun h ↦ smallNormalExtent_iff.mp h hq
+  have hp := power_eq_of_not_lt (fun h ↦ he (smallNormalExtent_of_continuum_lt_two_pow_aleph_one h))
+  exact ⟨⟨hp, hcov, hm, ho⟩, he, fun h ↦ smallCrowdedMeagre_iff.mp (threeWayRestriction.2 h) hm⟩
 
 /-- The hypotheses common to the four category models already imply five failures. -/
 theorem of_small_characteristics (hb : boundingNumber = aleph 1)

@@ -101,6 +101,8 @@ available together.
 The Judah–Shelah model does something different. It gives **nine failures**.
 It agrees with PFA on two of them, E and Z. To get as many counterexamples as
 possible, one has to give up being as different from PFA as possible.
+There is an [exact criterion](#what-it-takes-to-reach-each-end) for those
+nine failures, independent of how the model is built.
 
 ## Why one through seven?
 
@@ -167,10 +169,50 @@ Two worlds together can realise at most two of the three. At least one is
 false in both. PFA and B attain the resulting bound of nine disagreements.
 Even Model 4 and B suffice, without assuming a large cardinal.
 
-In fact B and Laver give the **only two possible patterns** at distance
-nine from PFA. The single agreement must be on C, Z or M. Agreement on C
-would force agreement on W as well. Agreeing on Z gives B’s answers, and
-agreeing on M gives Laver’s.
+**What if some questions matter more?** Give each question any strictly
+positive weight. Every universe maximising disagreement with PFA has
+**the pattern of B or Laver**. Indeed PFA affirms M and denies Z.
+Since Z implies M, every universe agrees with PFA on at least one of these
+two. B agrees just on Z and Laver just on M. Thus the most one can gain
+is the total weight less the cheaper of those two agreements. If Z matters
+less, take B. If M matters less, take Laver. If Z and M have equal
+weight, the two tie.
+
+For maximising the weight of theorems the answer is stable too, within
+limits. If W counts at least as much as D and R at least as much as Z,
+one can have the preferred side of both pairs, the preferred side of C
+versus E, and **all four** remaining laws. Choose PFA if C matters more
+and Dow–Tall if E matters more. For minimising the weight of theorems the
+Judah–Shelah example wins whenever D costs at most W and M together. Every
+model without D has both W and M.
+
+## What it takes to reach each end
+
+We can dispense with the names of forcing constructions.
+
+* **All seven PFA successes.** At $\mathfrak c=\aleph_2$ it suffices and is
+  necessary that $\mathfrak t>\aleph_1$ and there be **no compact S-space**.
+  The first condition is C, giving W, R and M. It makes $\mathfrak t=\mathfrak c$,
+  giving T. The second condition is K, and K implies O by the
+  [Souslin-tree argument below](#why-the-souslin-tree-extension-still-satisfies-t).
+* **Counterexamples to all seven.** In arbitrary cardinal arithmetic the
+  exact conditions are
+  $2^{\aleph_1}=\mathfrak c$, $\operatorname{cov}(\mathcal M)=
+  \operatorname{non}(\mathcal M)=\aleph_1$, and a nonseparable ccc ordered
+  space. Indeed the last three conditions are precisely the failures of R,
+  M and O. The small uniformity number forces both $\mathfrak b$ and
+  $\mathfrak s$ down to $\aleph_1$. This rules out W and C. The compactified
+  strong S-space rules out K. The power equality makes $2^{\omega_1}$ small
+  enough to refute T, and a strict inequality would give T.
+* **[All nine counterexamples](../../content/theorems/simultaneous-counterexamples.md).**
+  In the preceding test **replace the power equality by the existence of an
+  uncountable $Q$-set**. The latter already implies the equality and says
+  exactly that E fails. Z fails automatically since M fails.
+
+Thus once the two powers are fixed at $\aleph_2$, the bad end of the
+seven questions needs only the two small category numbers and a Souslin
+line. B and Miller disagree about Luzin and Sierpiński sets. B and the
+Judah–Shelah model agree about both, yet differ over uncountable $Q$-sets.
 
 ## Choosing the good world
 
@@ -783,9 +825,11 @@ many points.
   obstruction to ten disagreements, the exact tests for R and M, the
   seven positive conclusions from Martin’s axiom with continuum $\aleph_2$,
   the common six failures, and the eight failures from small $\mathfrak d$,
-  a Luzin set, a Souslin tree and $2^{\aleph_1}=\mathfrak c$. The [extent
-  equivalence](../../lean/TopologyByExample/Theorems/QSetExtent.lean) decides
-  the remaining question in the last case. The [ultrafilter criterion](../../lean/TopologyByExample/Theorems/CompactUltrafilterSelection.lean)
+  a Luzin set, a Souslin tree and $2^{\aleph_1}=\mathfrak c$. The exact
+  criteria for seven and nine failures are proved as well. For the seven
+  successes the formal criterion retains O alongside K. The implication
+  from K to O uses the external compact S-space theorem.
+  The [ultrafilter criterion](../../lean/TopologyByExample/Theorems/CompactUltrafilterSelection.lean)
   and its proof from the tower number are formalised too.
 * The forcing library supplies [simultaneous internal profiles for the four
   category models](../../lean/TopologyByExample/Forcing/Sacks/Model.lean),
