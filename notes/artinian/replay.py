@@ -20,6 +20,7 @@ from topology_by_example.profile_dag import (
 )
 
 import chains
+import ends
 import finite
 import marked
 import marked_infinite
@@ -351,6 +352,7 @@ def main():
         old = decisions.setdefault(k, v)
         assert old[0] == v[0]
     for label, fn in [
+        ("products with initial chains", ends.end_products),
         ("uniform products", products.uniform),
         ("marked fibres", marked.marked),
         ("other finite quotient markings", marked_more.marked_more),

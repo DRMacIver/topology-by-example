@@ -155,6 +155,17 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianProductClosed` and `ArtinianProductDimension` give tests for
   separation and bounds on covering dimension. `ArtinianPoles` characterises
   fixed points in the two-pole extension.
+  `ArtinianCyclicOrder` realises rotations as order automorphisms.
+  `ArtinianLevels`, `ArtinianLevelActions`, `ArtinianLevelGroups` and
+  `ArtinianLevelModels` build countable ordinal sums with prescribed
+  homeomorphism groups. `ArtinianActionEquiv` transports the group
+  properties and `ArtinianLineActions` treats products that preserve
+  vertical lines.
+  `ArtinianAttachment`, `ArtinianAttachmentActions`, `ArtinianAttachmentCovers`,
+  `ArtinianAttachmentCuts`, `ArtinianAttachmentDimension`,
+  `ArtinianAttachmentSeparation` and `ArtinianAttachmentModels` attach
+  chains at specified points, controlling the closed points, cut points,
+  symmetry groups and covering properties.
   `ArtinianFiniteUnitCuts`, `ArtinianFiniteUnitDoor` and `ArtinianFiniteUnitAlmost`
   restrict cut points and the symmetries of door and almost discrete spaces.
   `ArtinianFence`, `ArtinianFenceFamily` and `ArtinianDeformation` construct finite

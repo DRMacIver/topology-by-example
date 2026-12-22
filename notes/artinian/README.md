@@ -218,6 +218,63 @@ quotient size and the ordinary fibre size in $K$. When both sizes
 are in the same cell we may take them equal. For uncountable
 quotients we also try countable fibres to preserve local countability.
 
+## Products with longer initial chains
+
+The expression `product(X,end(K,G,L,H,T))` in the [calculation](ends.py)
+uses a finite T₀ space $X$ and the following space $Y$. Use lower
+set topologies throughout, with $x\le y$ when $y\in\overline{\{x\}}$.
+Write $+$ for the [ordered sum](../../content/theorems/artinian-ordinal-sum-properties.md)
+and $\sqcup$ for the topological sum. Take $\kappa$ in the cardinal
+cell $K$. The bits $L,H$ prescribe local countability and coherence.
+
+Start with a countably infinite, locally finite ultraconnected space
+$Z$ beginning with a chain of $|X|+2$ points. For `R` take $\omega$.
+Otherwise the bits of $G$ prescribe commutativity and torsion in
+the [infinite group on successive levels](../../content/theorems/artinian-countable-level-actions.md).
+The space $Z$ is coherent by local finiteness and noncompact because
+its finite principal lower sets cover it.
+
+* For `local` take $Y=Z$. For `local-point` use another chain of
+  length $|X|+2$ followed by $Z\sqcup 1$. Both cases are locally finite.
+* Otherwise take $P=Z$ when $L=1$ and $P=Z+\kappa$ when $L=0$
+  (only for uncountable $\kappa$). For $H=1$ put $B=P+1$.
+  For $H=0$ put $B=P+(2\sqcup 1)$, where $2$ denotes a two-point
+  chain. In both cases $B$ is compact. It is coherent exactly
+  in the former case, since $P$ is coherent and noncompact and the
+  two summands of $2\sqcup 1$ have no common lower bound there.
+  Put $Y=B+T$ with the indicated final summand.
+
+| Code | $T$ |
+|---|---|
+| `point` | $1$ |
+| `omega-point` | $\omega\sqcup 1$ |
+| `omega1-point` | $\omega_1\sqcup 1$ |
+| `omega1-omega-point` | $\omega_1\sqcup(\omega\sqcup 1)$ |
+| `omega` | $\omega$ |
+| `omega1-omega` | $\omega_1\sqcup\omega$ |
+| `omega1` | $\omega_1$ |
+| `times-omega` | $\omega_1\cdot\omega$ |
+| `grid` | $\omega\times\omega_1$ |
+
+The [ordinal calculations](../../content/theorems/ordinal-lower-topology-sizes-and-covers.md),
+the [countable sum](../../content/theorems/ordinal-lower-countable-sum.md)
+and the [grid](../../content/theorems/artinian-ordinal-grid.md)
+give the covering properties. Each $T$ is coherent and rigid.
+For rigidity of a topological sum here use the
+[smaller rigid summand](../../content/theorems/sum-smaller-rigid-summand.md).
+The same argument identifies the group for $Z\sqcup 1$.
+Thus the group of $Y$ is always isomorphic to that of $Z$.
+
+For a split final summand, closed points and nonempty countable
+closed sets can be tested in each component separately. Otherwise
+use the [ordinal tails](../../content/theorems/ordinal-lower-closed-tails.md)
+or the grid. For the product we apply the
+[homeomorphism group calculation](../../content/theorems/product-initial-chain-actions.md)
+and the tests for [collectionwise Hausdorffness](../../content/theorems/product-collectionwise-hausdorff-closed-point-test.md)
+and [pseudonormality](../../content/theorems/product-nonpseudonormal-factor.md).
+The generic point of $Y$ is fixed. An application contributes only
+if propagation determines every sign of the product.
+
 ## Constructions and hypotheses
 
 The replay applies unconditional transfer rules to the known signs
