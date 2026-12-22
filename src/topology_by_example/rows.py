@@ -2186,6 +2186,26 @@ def main(argv: Sequence[str] | None = None) -> int:
                     merged_gaps.append({"study": st.id, "axioms": raw_ax, **g})
 
         show_ax = bool(args.sweep_axioms)
+        if show_ax:
+            # Deduplicate identical obligations/gaps across swept axiom contexts, keeping the weakest context first.
+            seen_ob: set[tuple[str, str, tuple[str, ...], tuple[str, ...]]] = set()
+            dedup_ob: list[dict[str, Any]] = []
+            for o in merged_obligs:
+                key = (o["study"], o["recipe"], tuple(o["missing_facts"]), tuple(o["requires"]))
+                if key not in seen_ob:
+                    seen_ob.add(key)
+                    dedup_ob.append(o)
+            merged_obligs = dedup_ob
+
+            seen_tg: set[tuple[str, str, tuple[str, ...], tuple[str, ...]]] = set()
+            dedup_tg: list[dict[str, Any]] = []
+            for g in merged_gaps:
+                key = (g["study"], g["operator"], tuple(g["missing_facts"]), tuple(g["patterns"]))
+                if key not in seen_tg:
+                    seen_tg.add(key)
+                    dedup_tg.append(g)
+            merged_gaps = dedup_tg
+
         if group_by_op:
             merged_gaps.sort(
                 key=lambda g: (
