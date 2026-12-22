@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Order.Filter.Ultrafilter.Basic
 public import Mathlib.Order.Filter.Cofinite
+import Mathlib.Data.Nat.Pairing
+import Mathlib.Order.Interval.Finset.Nat
 
 /-!
 # Positive diagonals for ideals on the natural numbers
@@ -39,6 +41,44 @@ structure DiagonalIdeal (I : Set (Set ℕ)) : Prop where
   finite : ∀ s : Set ℕ, s.Finite → s ∈ I
   /-- Every decreasing sequence of positive sets admits a positive diagonal. -/
   diagonal : ∀ R : ℕ → Set ℕ, Antitone R → (∀ n, R n ∉ I) → ∃ A ∉ I, Diagonal R A
+
+/-- Choose a diagonal meeting each of countably many sets infinitely often,
+provided each meets every term of the sequence infinitely often. -/
+theorem diagonal_meeting {R W : ℕ → Set ℕ} (hm : Antitone R)
+    (hw : ∀ i n, (W i ∩ R n).Infinite) :
+    ∃ A ⊆ ⋃ i, W i, Diagonal R A ∧ ∀ i, (A ∩ W i).Infinite := by
+  choose pick hp ht using fun t n ↦ (hw (Nat.unpair t).1 (n + 1)).exists_gt n
+  let a : ℕ → ℕ := Nat.rec (pick 0 0) fun n x ↦ pick (n + 1) x
+  have hmono : StrictMono a := strictMono_nat_of_lt_succ fun n ↦ ht (n + 1) (a n)
+  have ha (n : ℕ) : a n ∈ W (Nat.unpair n).1 ∩ R 0 := by
+    cases n with
+    | zero => exact ⟨(hp 0 0).1, hm (Nat.zero_le _) (hp 0 0).2⟩
+    | succ n => exact ⟨(hp (n + 1) (a n)).1, hm (Nat.zero_le _) (hp (n + 1) (a n)).2⟩
+  refine ⟨range a, ?_, ⟨?_, ?_⟩, ?_⟩
+  · rintro _ ⟨n, rfl⟩
+    exact mem_iUnion.mpr ⟨_, (ha n).1⟩
+  · rintro _ ⟨n, rfl⟩
+    exact (ha n).2
+  · rintro _ ⟨m, rfl⟩ _ ⟨n, rfl⟩ hmn
+    have hlt := hmono.lt_iff_lt.mp hmn
+    cases n with
+    | zero => exact (Nat.not_lt_zero _ hlt).elim
+    | succ n =>
+      exact hm (Nat.succ_le_succ (hmono.monotone (Nat.le_of_lt_succ hlt))) (hp (n + 1) (a n)).2
+  intro i
+  apply infinite_of_forall_exists_gt
+  intro N
+  let n := Nat.pair i (N + 1)
+  refine ⟨a n, ⟨mem_range_self n, ?_⟩, (Nat.right_le_pair _ _).trans (hmono.id_le n)⟩
+  simpa only [n, Nat.unpair_pair] using (ha n).1
+
+/-- For the finite-set ideal, a positive diagonal is simply an infinite one. -/
+theorem diagonal_finite : DiagonalIdeal {s : Set ℕ | s.Finite} := by
+  refine ⟨fun _ _ h h' ↦ Set.Finite.subset h' h, fun _ _ ↦ Set.Finite.union, fun _ h ↦ h, ?_⟩
+  intro R hm hr
+  obtain ⟨A, _, hd, hi⟩ := diagonal_meeting (W := fun _ ↦ univ) hm
+    (fun _ n ↦ by rw [univ_inter]; exact hr n)
+  exact ⟨A, (hi 0).mono inter_subset_left, hd⟩
 
 /-- A free ultrafilter containing a prescribed positive set and avoiding the ideal. -/
 theorem DiagonalIdeal.support {I : Set (Set ℕ)} (h : DiagonalIdeal I)

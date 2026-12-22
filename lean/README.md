@@ -2466,6 +2466,16 @@ simultaneous convergence for analytic families under a subsequence hypothesis.
 and to the pointwise topology on their continuous functions. `Theorems/CpWeight`
 bounds the weight of a pointwise function space.
 
+`Theorems/IdealForcing/` develops the [ideal applications](../notes/halpern-lauchli/ideal-applications.md).
+`SelectiveBorelTest` characterises selectivity using Borel families on
+Cantor space and `NonselectivePPoint` constructs a separating example under CH.
+`JoinRepresentation` represents Borel hulls of sums of ideals as joins of
+restrictions under CH. `LuzinJoins` treats the case of dense positive
+singletons. `CountableSectionProper` gives the fusion proof for the
+atomless factors used in `CountableSectionJoin`. `CountableSectionTests`
+uses the perfect rectangle theorem to decide a positive set of coordinates
+on one compact condition.
+
 `Theorems/RealIntervalOperations.lean`, `RealSubspaceEmbeddings.lean`,
 `ReciprocalMetricExamples.lean`, `HarmonicSequenceIllustrations.lean`,
 `BoundedMetricExamples.lean` and `CompressedMetricExamples.lean` complete

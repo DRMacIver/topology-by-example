@@ -132,6 +132,19 @@ theorem DiagonalIdeal.baire_levels (h : DiagonalIdeal I) {S : Set ℕ} (hs : S �
     ⟨fun _ _ hk ↦ hk.1, branchHits_take g P e, fun B hba hi ↦ hG B P e (hb _ hba hi)⟩
   exact ⟨A, hd.trans inter_subset_left, ha, e, P, hP, sel, sel.exists_section h ha⟩
 
+/-- With no dependence on the earlier choices, a single positive set of
+indices works everywhere on the same perfect rectangle. -/
+theorem DiagonalIdeal.baire_rectangle (h : DiagonalIdeal I) {S : Set ℕ} (hs : S ∉ I)
+    [Finite D] [Nonempty D] (g : ℕ → (Fin d → Path) → D)
+    (hg : ∀ k e, BaireMeasurableSet {x | g k x = e}) :
+    ∃ T ⊆ S, T ∉ I ∧ ∃ e : D, ∃ P : Fin d → Set Path, (∀ j, (P j).Nonempty ∧ Perfect (P j)) ∧
+      ∀ k ∈ T, ∀ x, (∀ j, x j ∈ P j) → g k x = e := by
+  let G : BranchTest d D := fun k _ ↦ g k
+  obtain ⟨A, ha, _, e, P, hp, _, T, ht, hi, θ, hθ⟩ := h.baire_levels hs G (fun k _ ↦ hg k)
+  refine ⟨T, ht.trans ha, hi, e, P, hp, fun k hk ↦ ?_⟩
+  have hhit : k ∈ branchHits G P e (θ T) := by rwa [hθ.hits T Subset.rfl]
+  exact hhit.2
+
 private def triple (s : Set ℕ) : ℕ × ℕ × ℕ :=
   let i := sInf s
   let j := sInf (s \ {i})
