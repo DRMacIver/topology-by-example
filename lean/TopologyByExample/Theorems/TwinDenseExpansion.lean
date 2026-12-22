@@ -291,7 +291,7 @@ instance [SecondCountableTopology X] : SecondCountableTopology D.Space :=
         by rw [generateFrom_union, ← hb'.eq_generateFrom]⟩) D.forget
 
 include D in
-/-- A T₁ space with two disjoint dense sets has no isolated points. -/
+/-- A space with two disjoint dense sets has no isolated points. -/
 theorem neBot_nhdsNE (x : X) : (𝓝[≠] x).NeBot := by
   refine neBot_iff.2 fun h ↦ ?_
   have hx : ∀ i, x ∈ D.part i := fun i ↦ by

@@ -78,6 +78,9 @@ depends on this assumption. The checker never combines this theorem with one tha
 The checker gives the solver only the theorems named for each pattern. The replay
 is a separate test.
 
+The script checks and searches only the certificate for the thirty cubes. The one for
+the six cubes with countable tightness is checked by its own test.
+
 ```sh
 uv run python tools/maximal_cubes.py
 uv run python tools/maximal_cubes.py --write   # find the patterns again

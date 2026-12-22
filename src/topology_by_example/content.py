@@ -3873,8 +3873,8 @@ def _row_memo(c: Content) -> dict:
 def _established(c: Content, subject: str, memo: dict) -> tuple[dict[str, str], tuple]:
     """:func:`established_conditions` of ``subject`` (not to be changed), and its items sorted."""
     hit = memo.get(subject)
-    if hit is None:
-        est = established_conditions(c, subject, _memo=memo)
+    if not isinstance(hit, tuple):  # (:func:`established_conditions` keeps the bare dict there)
+        est = established_conditions(c, subject, _memo=memo) if hit is None else hit
         hit = memo[subject] = (est, tuple(sorted(est.items())))
     return hit
 
