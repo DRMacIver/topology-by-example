@@ -1,7 +1,7 @@
 # First-countable locally compact Scott dcpos without coherence
 
-Working note, 22 December 2026. **Status: open.** The two propositions below are informal
-and not formalised. A separate agent checked their proofs by hand. The section on what an
+Working note, 22 December 2026. **Status: open.** The propositions below are informal
+and not formalised. A separate agent checked the proofs of Propositions 1 and 2 by hand. The section on what an
 example needs is heuristic where it says so. No claim of novelty is made.
 
 ## The question
@@ -116,17 +116,86 @@ chosen to respect this.
 - A closed relation on a compact space with arbitrarily long finite chains has an infinite chain.
   So the order between successive families of parameters cannot be a closed relation
   if ranks are to prevent infinite chains through the layers.
-- Under CH we can try to index the stages by ω₁ and use He's finite-alphabet arrays.
-  A difficulty found so far is that nearby points of one height may have
+- He's finite-alphabet arrays can control the ranks. A difficulty is that nearby points of one height may have
   unrelated rank markers, so the obvious neighbourhoods need not be open.
+
+## The CH attempt
+
+This section was added after the check mentioned above and **has not been independently checked**.
+The attempt gave no example. It gave an obstruction to the most direct plan, a way to handle ranks
+that does not need CH, and a specific missing step.
+
+### Proposition 3: open families of parameters force a common point
+
+*Let X be a d-space. For each n let P_n be a nonempty compact metrizable space, e_n : P_n → X
+continuous and K_n = ↑e_n(P_n), with K_{n+1} ⊆ K_n. Suppose that ↑e_n(N) ∩ K_{n+1} is open in
+K_{n+1} for every open N ⊆ P_n. Then the K_n have a common point.*
+
+**Proof.** For h ∈ P_{n+1} put A_n(h) = {h' ∈ P_n : e_n(h') ≤ e_{n+1}(h)}. This is nonempty since
+K_{n+1} ⊆ K_n. It is closed, being the preimage under e_n of the closure of e_{n+1}(h). The openness
+hypothesis says that {h : A_n(h) ∩ N ≠ ∅} is open for every open N, so A_n is lower
+semicontinuous. For n ≥ 1 let
+π_n : C_n → P_n be a continuous surjection from a nonempty closed subset of the Cantor set. Michael's zero-dimensional selection
+theorem gives a continuous f_n : C_{n+1} → P_n with f_n(c) ∈ A_n(π_{n+1}(c)). Put
+
+    L = {(c_n)_{n≥1} ∈ ∏ C_n : π_n(c_n) = f_n(c_{n+1}) for all n ≥ 1}.
+
+Finitely many of these equations can be solved: choose the last coordinate freely and work
+downwards using surjectivity. By compactness L is nonempty. A member gives h_n = π_n(c_n) ∈ P_n
+with e_n(h_n) ≤ e_{n+1}(h_{n+1}) for n ≥ 1. The supremum of this increasing sequence lies in every K_n,
+since these are decreasing upper sets. ∎
+
+The Scott topology and first countability are not used. So if the nested compact sets of a
+nonsober example are parametrised in this way, openness must fail infinitely often. In particular,
+one cannot let every point near z inherit lower bounds near those of z.
+Nor can countably many such families supply small lower bounds at all points of X. If each
+↑e_n(N) is open in X, and each x in an open V lies above some e_n(h) ∈ V, then the sets ↑e_n(N),
+for N in countable bases, are a countable base of X, which is excluded for locally
+compact Scott dcpos that are not sober. The parameter spaces should therefore vary with the point x.
+
+### Ranks do not need CH
+
+Suppose each lower bound d carries a tag g in a compact space, each point z has a closed set C_z of
+tags, and z is kept above d only if g ∈ C_z. Ranks strictly drop from d to z if the tag g
+bounds the ranks of all z with g ∈ C_z. Then no tag lies in C_z for points z of unbounded rank, so by
+compactness the sets C_z cannot all have the finite intersection property. We only need this:
+
+> for each x and each sequence (u_i), some tag lies in C_x and in C_{u_i} for infinitely many i.
+
+He's arrays provide it in ZFC. Take tags to be arrays g of exponent below δ, and let C_z consist of
+those containing the marker array of the rank of z. The ranks covered by a fixed g are bounded, by the
+choice of κ. Given x and (u_i), pass to a subsequence whose marker arrays converge coordinatewise,
+fast enough that at each coordinate i the number of exceptional terms is at most a prescribed slowly
+growing function of the weight w_i. The union with the markers of x and with the limit array then
+fits in a slightly larger exponent. Countable stages, the reason for assuming CH, are not needed here.
+
+### The missing step
+
+For each x use lower bounds d = (x, u, k, g), where u_i lies in the i-th compact neighbourhood of x
+and only the u_i with i ≥ k and g ∈ C_{u_i} are kept above d. With x fixed, a compact parameter space
+is a product of these neighbourhoods and the space of tags. Points z near x occur as the coordinate
+u_k. Limits cause the trouble:
+
+- Suppose d_r → d and the coordinate u_i of d_r tends to z, but the limiting tag is not in C_z. Then z
+  must be dropped above d. This is allowed, and is the failure of openness needed by Proposition 3.
+- Neighbourhoods of d still depend on z, and z may have larger rank than d. Hence the points cannot
+  simply be built by recursion on rank. They have to be defined simultaneously, for instance as
+  infinite trees of parameters.
+- Since X is not Hausdorff, coordinates also converge to every point below their limits. This
+  forces a coordinatewise order between lower bounds with the same x, k and g. We have not
+  shown that this order has directed suprema, or that basic neighbourhoods of d intersect in ↑d.
+
+An example would follow from a consistent simultaneous definition with these two properties, the
+closedness of {d : d ≤ z} for each z, and the convergence argument of Proposition 1. None of this is
+established.
 
 ## Next steps
 
-1. Change the construction in Proposition 1 to supply limits for sequences of added points while
-   keeping (1) and (2). Try CH first. A CH example would leave the ZFC
-   question open but show that no ZFC sobriety theorem exists.
-2. If this fails, look for a proof under MA(ℵ₁) replacing the countable set of records in
-   Proposition 2 by a ccc argument.
+1. Give each compact neighbourhood of x a compact Hausdorff parameter space as part of the
+   data, to avoid the coordinatewise order. Then test the two missing properties on trees
+   of depth two before attempting the full definition.
+2. If they fail at depth two, look for a sobriety theorem that weakens the openness hypothesis of
+   Proposition 3 using the Scott topology.
 3. Groups B and C (coherent, and not first countable) are untouched. He's space itself fails
    coherence, so it is not a witness for group B.
 
