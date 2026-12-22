@@ -837,6 +837,7 @@ public import TopologyByExample.Theorems.ClosedExtensionStabilizers
 public import TopologyByExample.Theorems.CompactLayers
 public import TopologyByExample.Theorems.CompactRefinements
 public import TopologyByExample.Theorems.CompletelyNormalHyperconnected
+public import TopologyByExample.Theorems.ContractibleCurveFixedPoints
 public import TopologyByExample.Theorems.CrownStrata
 public import TopologyByExample.Theorems.DenseStrataCovers
 public import TopologyByExample.Theorems.ExtremallyDisconnectedSeqCompactChain
@@ -1854,6 +1855,7 @@ public import TopologyByExample.Theorems.PytkeevSubsequences
 public import TopologyByExample.Theorems.SharpBouquetCovering
 public import TopologyByExample.Theorems.SheetStrata
 public import TopologyByExample.Theorems.SigmaCompactTotallySeparated
+public import TopologyByExample.Theorems.SineInsertionFixedPoints
 public import TopologyByExample.Theorems.SpaceStrata
 public import TopologyByExample.Theorems.StabilizerEvaluation
 public import TopologyByExample.Theorems.StabilizerTransfers
@@ -2008,6 +2010,7 @@ public import TopologyByExample.Theorems.MarkerSpace
 public import TopologyByExample.Theorems.MarkerSpaceDim
 public import TopologyByExample.Theorems.MarkerSpaceFin
 public import TopologyByExample.Theorems.MarkerTree
+public import TopologyByExample.Theorems.MartinsAxiomSpread
 public import TopologyByExample.Theorems.NormInfinityExtension
 public import TopologyByExample.Spaces.ProjectiveWedgeGadgets
 public import TopologyByExample.Spaces.ProjectiveWedgeStick
@@ -2234,6 +2237,7 @@ public import TopologyByExample.Theorems.PathDevelopmentRoutes
 public import TopologyByExample.Theorems.PathDevelopmentTrans
 public import TopologyByExample.Theorems.PerfectFundamentalGroups
 public import TopologyByExample.Theorems.PerfectPartialLifts
+public import TopologyByExample.Theorems.SubcontinuumMaps
 public import TopologyByExample.Theorems.SymmetricOrderTwoLifts
 public import TopologyByExample.Theorems.ExceptionalDimensionSheets
 public import TopologyByExample.Theorems.ExteriorNetworks
@@ -3548,6 +3552,9 @@ public import TopologyByExample.Theorems.StrategicHemicompact
 public import TopologyByExample.Theorems.RothbergerArcs
 public import TopologyByExample.Theorems.DiagonalStrategies
 public import TopologyByExample.Theorems.SubparacompactPaths
+public import TopologyByExample.Theorems.TwoPoleAsphericity
+public import TopologyByExample.Theorems.TychonoffCubeSymmetries
+public import TopologyByExample.Theorems.FibredHomeomorphismGroups
 public import TopologyByExample.Theorems.TwoShrinkings
 public import TopologyByExample.Theorems.UniformUltrafilterDoubledExtra
 public import TopologyByExample.Theorems.UniformConeReflections
@@ -4392,6 +4399,9 @@ public import TopologyByExample.Theorems.Sapirovskii.Splitting
 public import TopologyByExample.Theorems.ScatteredActions
 public import TopologyByExample.Theorems.ScatteredClusters
 public import TopologyByExample.Theorems.ScatteredDispersionFixedPoint
+public import TopologyByExample.Theorems.ExchangedArguments
+public import TopologyByExample.Theorems.HomogeneousSums
+public import TopologyByExample.Theorems.UltraparacompactProducts
 public import TopologyByExample.Theorems.ScatteredDyadic
 public import TopologyByExample.Theorems.ScatteredED
 public import TopologyByExample.Theorems.ScatteredEDCardinal

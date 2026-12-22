@@ -39,27 +39,6 @@ theorem copies_cases' {X Y : Type u} (h : Nontrivial X → Nontrivial Y → Fals
     Subsingleton X ∨ Subsingleton Y :=
   (copies_cases h).imp_right fun h' ↦ h'.elim id False.elim
 
-/-- Catalogue form of the transfer `product-discrete-finite-homeomorphism-group`. -/
-theorem prodDiscrete_finite_homeomorphism_group {X Y : Type u}
-    [TopologicalSpace X] [TopologicalSpace Y] :
-    (DiscreteTopology X → PreconnectedSpace Y → Finite X → FiniteHomeomorphismGroup Y →
-      (Subsingleton X ∨ Subsingleton Y ∨ FiniteHomeomorphismGroup (X × Y))) :=
-  fun _ _ _ _ ↦ copies_cases fun _ _ ↦ Copies.finiteHomeomorphismGroup
-
-/-- Catalogue form of the transfer `product-discrete-countable-homeomorphism-group`. -/
-theorem prodDiscrete_countable_homeomorphism_group {X Y : Type u}
-    [TopologicalSpace X] [TopologicalSpace Y] :
-    (DiscreteTopology X → PreconnectedSpace Y → Finite X → CountableHomeomorphismGroup Y →
-      (Subsingleton X ∨ Subsingleton Y ∨ CountableHomeomorphismGroup (X × Y))) :=
-  fun _ _ _ _ ↦ copies_cases fun _ _ ↦ Copies.countableHomeomorphismGroup
-
-/-- Catalogue form of the transfer `product-discrete-torsion-homeomorphism-group`. -/
-theorem prodDiscrete_torsion_homeomorphism_group {X Y : Type u}
-    [TopologicalSpace X] [TopologicalSpace Y] :
-    (DiscreteTopology X → PreconnectedSpace Y → Finite X → TorsionHomeomorphismGroup Y →
-      (Subsingleton X ∨ Subsingleton Y ∨ TorsionHomeomorphismGroup (X × Y))) :=
-  fun _ _ _ _ ↦ copies_cases fun _ _ ↦ Copies.torsionHomeomorphismGroup
-
 /-- Catalogue form of the transfer `product-discrete-infinite-factor`. -/
 theorem prodDiscrete_infinite_factor {X Y : Type u}
     [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
@@ -134,11 +113,13 @@ theorem prodDiscrete_not_uniquely_homogeneous {X Y : Type u}
       Subsingleton Y)) :=
   fun _ _ h ↦ copies_cases' fun _ _ ↦ Copies.not_uniquelyHomogeneousSpace h
 
-/-- Catalogue form of the transfer `product-discrete-compact-open-homeo-group`. -/
-theorem prodDiscrete_compact_open_homeo_group {X Y : Type u}
-    [TopologicalSpace X] [TopologicalSpace Y] :
-    (DiscreteTopology X → PreconnectedSpace Y → CompactOpenHomeoGroup Y → (Subsingleton X ∨
-      Subsingleton Y ∨ CompactOpenHomeoGroup (X × Y))) :=
-  fun _ _ _ ↦ copies_cases fun _ _ ↦ Copies.compactOpenHomeoGroup
+/-- The transfer for the compact-open topology without a lower bound on the size of either factor:
+the argument for copies of a connected space needs that space only to be nonempty. -/
+theorem prodDiscrete_compactOpenHomeoGroup {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    [DiscreteTopology X] [PreconnectedSpace Y] [CompactOpenHomeoGroup Y] :
+    CompactOpenHomeoGroup (X × Y) := by
+  rcases isEmpty_or_nonempty Y with hY | hY
+  · exact compact_t2_compactOpenHomeoGroup
+  · exact Copies.compactOpenHomeoGroup
 
 end TopologyByExample.HomeoGroups

@@ -49,8 +49,10 @@ theorem locallyPathConnectedSpace_of_pseudoMetrizable_weaklyLocallyCompact
   exact KolmogorovQuotient.locallyPathConnectedSpace_iff.mp
     locallyPathConnectedSpace_of_completelyMetrizable_locallyConnected
 
-private theorem gdeltaSpace_quotient [h : GDeltaSpace X] : GDeltaSpace (SeparationQuotient X) := by
-  refine ⟨fun s hs ↦ ?_⟩
+/-- Closed sets of the Kolmogorov quotient are `Gδ` exactly when closed sets of the space are. -/
+theorem KolmogorovQuotient.gdeltaSpace_iff :
+    GDeltaSpace (SeparationQuotient X) ↔ GDeltaSpace X := by
+  refine ⟨fun h ↦ .of_isInducing SeparationQuotient.isInducing_mk, fun h ↦ ⟨fun s hs ↦ ?_⟩⟩
   obtain ⟨U, hu, he⟩ := isGδ_iff_eq_iInter_nat.mp
     (h.out (hs.preimage SeparationQuotient.continuous_mk))
   have hp n : SeparationQuotient.mk ⁻¹' (SeparationQuotient.mk '' U n) = U n :=
@@ -87,7 +89,7 @@ theorem paracompactSpace_of_locallyCompact_gdelta_metacompact [RegularSpace X]
     KolmogorovQuotient.locallyCompactSpace_iff.mpr ‹_›
   have : MetacompactSpace (SeparationQuotient X) :=
     KolmogorovQuotient.metacompactSpace_iff.mpr ‹_›
-  have : GDeltaSpace (SeparationQuotient X) := gdeltaSpace_quotient
+  have : GDeltaSpace (SeparationQuotient X) := KolmogorovQuotient.gdeltaSpace_iff.mpr ‹_›
   exact KolmogorovQuotient.paracompactSpace_iff.mp paracompact_hausdorff
 
 end TopologyByExample

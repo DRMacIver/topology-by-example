@@ -250,7 +250,7 @@ theorem deleted_cork_bouquet_dim :
   exact dim
 
 open TopologicalSpace in
-theorem second {D : Type} [TopologicalSpace D] [FirstCountableTopology D] [Countable D] :
+theorem second {D : Type*} [TopologicalSpace D] [FirstCountableTopology D] [Countable D] :
     SecondCountableTopology (KnasterDowkerBouquet D) := by
   have : FirstCountableTopology (KnasterDowkerBouquet D) := first
   choose V hv hb using fun x : KnasterDowkerBouquet D ↦

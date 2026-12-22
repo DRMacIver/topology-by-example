@@ -730,6 +730,75 @@ def HomeomorphismObstructionRowMUA11657 : Prop :=
     ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
     ¬(T1Space X)
 
+/-- Transitivity and fixed points on a compact space that is not Hausdorff. -/
+def HomeomorphismObstructionRowMUA11739 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    T0Space X ∧
+    TopologyByExample.HomogeneousSpace X ∧
+    TopologyByExample.HomeomorphismFixedPointProperty X ∧
+    ¬(T2Space X) ∧
+    CompactSpace X
+
+/-- Transitivity and fixed points without continuous group operations on a connected Hausdorff
+space. -/
+def HomeomorphismObstructionRowMUA11740 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    T0Space X ∧
+    ¬(TopologyByExample.CompactOpenHomeoGroup X) ∧
+    TopologyByExample.HomogeneousSpace X ∧
+    TopologyByExample.HomeomorphismFixedPointProperty X ∧
+    T2Space X ∧
+    PreconnectedSpace X
+
+/-- Double transitivity and fixed points on a nonmetrizable compact space. -/
+def HomeomorphismObstructionRowMUA11741 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    T0Space X ∧
+    TopologyByExample.StronglyTwoHomogeneousSpace X ∧
+    TopologyByExample.HomeomorphismFixedPointProperty X ∧
+    CompactSpace X ∧
+    ¬(TopologicalSpace.MetrizableSpace X)
+
+/-- Interchanges and dense set matching without local motions on a connected metric space. -/
+def HomeomorphismObstructionRowMUA11742 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    T0Space X ∧
+    TopologyByExample.CompactOpenHomeoGroup X ∧
+    TopologyByExample.BihomogeneousSpace X ∧
+    ¬(TopologyByExample.StronglyLocallyHomogeneousSpace X) ∧
+    TopologyByExample.CountableDenseHomogeneousSpace X ∧
+    PreconnectedSpace X ∧
+    TopologicalSpace.MetrizableSpace X
+
+/-- Interchanges, local motions and fixed points without double transitivity. -/
+def HomeomorphismObstructionRowMUA11743 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    T0Space X ∧
+    TopologyByExample.BihomogeneousSpace X ∧
+    ¬(TopologyByExample.StronglyTwoHomogeneousSpace X) ∧
+    TopologyByExample.HomeomorphismFixedPointProperty X ∧
+    TopologyByExample.StronglyLocallyHomogeneousSpace X
+
+/-- Transitivity and fixed points without dense set matching on a nonmetrizable compact space. -/
+def HomeomorphismObstructionRowMUA11744 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    T0Space X ∧
+    TopologyByExample.HomogeneousSpace X ∧
+    TopologyByExample.HomeomorphismFixedPointProperty X ∧
+    ¬(TopologyByExample.CountableDenseHomogeneousSpace X) ∧
+    CompactSpace X ∧
+    ¬(TopologicalSpace.MetrizableSpace X)
+
+/-- Open orbits without interchanges on a connected metric space with stabilisers. -/
+def HomeomorphismObstructionRowMUA11745 : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    T0Space X ∧
+    ¬(TopologyByExample.BihomogeneousSpace X) ∧
+    ¬(TopologyByExample.UniquelyHomogeneousSpace X) ∧
+    TopologyByExample.OpenOrbitsSpace X ∧
+    PreconnectedSpace X ∧
+    TopologicalSpace.MetrizableSpace X
+
 /-- Local compactness, countable tightness and uniqueness of sequential limits versus the KC
 property. -/
 def WeakSeparationObstructionRowMUA11658 : Prop :=
