@@ -2914,6 +2914,7 @@ public import TopologyByExample.Spaces.LinedPoset.Properties
 public import TopologyByExample.Spaces.LinedPoset.Star
 public import TopologyByExample.Spaces.LinedPoset.Wings
 public import TopologyByExample.Spaces.DeterminedClassWitnesses
+public import TopologyByExample.Spaces.OneDenseSet
 public import TopologyByExample.Spaces.UniformSpikes
 public import TopologyByExample.Spaces.UniformSpikesAction
 public import TopologyByExample.Spaces.UniformSpikesCompression
@@ -3674,6 +3675,7 @@ public import TopologyByExample.Theorems.OrbitIntervals
 public import TopologyByExample.Theorems.PeriodicComparison
 public import TopologyByExample.Theorems.OrbitRestrictions
 public import TopologyByExample.Spaces.PairedFanExtent
+public import TopologyByExample.Spaces.PixleyRoyLine
 public import TopologyByExample.Spaces.ReverseOrdinalComb
 public import TopologyByExample.Spaces.StratifiedCantor
 public import TopologyByExample.Spaces.TwinCube
