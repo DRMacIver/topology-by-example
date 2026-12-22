@@ -6,7 +6,7 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 81 of the 101 occur, and Lean proves this for all of them.**
+**At least 83 of the 101 occur, and Lean proves this for all of them.**
 What is left mostly involves Souslin's hypothesis
 without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
 
@@ -51,7 +51,7 @@ An entry names a model. A dash marks an assignment not settled here.
 | 2 | > | > | > | 1 | > | not Borel | – | – | – | – | – | – |
 | 2B | > | > | > | 1 | > | Borel | Mathias | Mathias/$R$ | Mathias | Mathias/$R$ | creature, tower | the same, trees |
 | 3 | > | 1 | > | > | > | | FS | big, Cohen/$R$ | FS, tree | big, Cohen/$R$ | $Q$/Canjar | $Q$/Canjar, trees |
-| 4 | > | 1 | > | 1 | > | | big | big/$R$ | big | big/$R$ | – | – |
+| 4 | > | 1 | > | 1 | > | | big | big/$R$ | big | big/$R$ | creature, good | the same, trees |
 | 5 | 1 | > | > | > | > | | Hechler | Hechler/$R$ | Hechler | Hechler, coherent tree | avoiding | avoiding, trees |
 | 6 | 1 | > | > | 1 | > | not Borel | 9e | r/MA | 9d | r/MA | – | – |
 | 6B | 1 | > | > | 1 | > | Borel | 11a | Laver/$R$ | 11 | Laver/$R$ | – | – |
@@ -66,7 +66,7 @@ An entry names a model. A dash marks an assignment not settled here.
 
 Here r/MA means many random reals over a model of Martin's axiom, r/rMA the same over a model of the
 restricted axiom described below, FS is the Fischer–Steprāns model, and
-*big* is the poset with big families, *creature* is the poset of trees with large norms, *lines* is the partition built with a sequence $B_i$, and *tree* and *short* refer to the constructions below.
+*big* is the poset with big families, *creature* is the poset of trees with large norms, *good* is the poset with good families of finite sets, *lines* is the partition built with a sequence $B_i$, and *tree* and *short* refer to the constructions below.
 
 ## Changing one thing at a time
 
@@ -544,6 +544,18 @@ and keeps the choice of the $x_\xi$ good, so the next $Q_Y$ can be used.
 
 In both cases a Souslin tree of $M$ survives. If Souslin trees are also used as iterands, none is left at the end.
 
+### Good families of finite sets
+
+In cell 4 with a $Q$-set we alternate $Q_Y$ with a poset which adds a set not split by any set of the model. This poset must not add Cohen reals, must keep the old functions unbounded, and must
+have the same localization property as $Q_Y$. The norm of a finite family of finite subsets of $\omega$ is defined by recursion. If the norm is large, and the points of the sets and the sets themselves are coloured, there is a subfamily of
+norm only one smaller on which all colours are constant. For a sequence of colourings with a rapidly growing number of colours, the subfamily shows only a few of the colours of each. A family is *good* if it contains finite
+families of arbitrarily large norm arbitrarily far out.
+
+A condition is a good family $Z$ with a tree of finite sets, in which each node can be continued into almost all members of $Z$. The generic set is not split, since one side of any partition of $\omega$ contains a good family.
+For every name of a function there is one function $g$ of the model, such that for every infinite set $A$ some extension of the condition bounds the name by $g$ at infinitely many elements of $A$. So the functions of
+the first model remain unbounded in countable support iterations, and $\mathfrak b=\aleph_1$. The poset is proper and preserves Souslin trees. This gives **cell 4 with a $Q$-set**, with and without
+a Souslin tree, [proved in Lean](../../lean/TopologyByExample/Forcing/FiniteNorm/Instance.lean).
+
 ### Big families of finite sets
 
 For cell 4 we want $\mathfrak s>\aleph_1$ and $\mathfrak b=\operatorname{cov}(\mathcal M)=\aleph_1$. Call a family $Z$ of nonempty finite subsets of $\omega$ *big* if for
@@ -632,15 +644,15 @@ old reals become meagre and $\mathfrak d$ is still $\aleph_1$. This gives **cell
 
 ## What remains
 
-Of the 20 assignments not identified, 12 have Souslin's hypothesis and 8 a Souslin tree. By row, 4 are power,
-4 plain and 12 $Q$. Cell 2 is the only one with no model at all.
+Of the 18 assignments not identified, 11 have Souslin's hypothesis and 7 a Souslin tree. By row, 4 are power,
+4 plain and 10 $Q$. Cell 2 is the only one with no model at all.
 
 I found no new implication, so 101 may still be too large. The open places fall into groups.
 
 1. **Souslin's hypothesis by countable supports** (cells 11P and 12P). The poset $R$ should be alternated with a poset which adds reals.
    What is needed is a theorem that a partition of the ground model survives.
 2. **A $Q$-set with $\mathfrak d=\aleph_1<\operatorname{non}(\mathcal M)$ and a partition** (cell 11P). The partition of cell 12P must survive the wide trees too.
-3. **$Q$-sets with $\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak d$** (cells 2, 4, 6, 6B and 10).
+3. **$Q$-sets with $\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak d$** (cells 2, 6, 6B and 10).
 4. **Can Borel's conjecture fail with $\operatorname{cov}(\mathcal M)=\aleph_1$ and large $\mathfrak b$ and $\mathfrak s$?** This is cell 2. Random reals over a
    model of Martin's axiom make $\mathfrak s=\aleph_1$, iterations with finite supports add Cohen reals, and the Mathias model satisfies Borel's conjecture.
 
