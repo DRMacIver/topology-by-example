@@ -123,9 +123,18 @@ def real_content():
     ``tests/test_sparse_study_data.py`` are sent to one worker for it (``_group``); the other
     files that use it share it when they happen to run in the same worker. A test that changes
     the content, or that has to see its rows being derived, loads its own."""
+    import gc
+
     from topology_by_example.content import CONTENT_DIR, load_content
 
-    return load_content(CONTENT_DIR)
+    c = load_content(CONTENT_DIR)
+    # Keep the ~500k immutable Content objects out of every Gen-2 GC walk and preserve COW pages
+    # across forked test workers for the rest of the session.
+    gc.freeze()
+    try:
+        yield c
+    finally:
+        gc.unfreeze()
 
 
 @pytest.fixture(scope="session")

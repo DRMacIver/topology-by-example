@@ -59,6 +59,14 @@ _SAFE_SPAN = (
     r'(?:[^<]++|<span aria-hidden="true">[^<>\r\n]*+</span>)*+</span>'
 )
 _SAFE_A_HREF = re.compile(r'<a (?:class="[^"<>&\'\r\n]*+" )?href="([^"<>&\'\r\n]++)"')
+# The inside of `<p class="example">` and `<p class="how">`.
+_SAFE_P_INLINE_RE = re.compile(
+    r'(?:[^<]++'
+    r'|' + _SAFE_SPAN +
+    r'|<a (?:class="[^"<>&\'\r\n]*+" )?href="[^"<>&\'\r\n]++"(?: title="[^"<>&\'\r\n]*+")?>'
+    r'(?:[^<]++|' + _SAFE_SPAN + r'|<(sub|sup|em|strong|i|b)>[^<\r\n]*+</\1>)*+</a>'
+    r'|<(sub|sup|em|strong|i|b)>[^<\r\n]*+</\2>)*+\Z'
+)
 # Single-line `<p class="combo-values">...</p>` blocks on monograph pages (zero ids, zero links).
 _COMBO_VALUES_RE = re.compile(
     r'(?:<span class="(?:has|lacks)"><span class="sign" aria-hidden="true">[^<>\r\n]*+</span>'
@@ -1217,6 +1225,19 @@ class _PageAndResources(_Page):
                                                         text_append(_block_text(block))
                                                         i = end_p + 4
                                                         continue
+                                            elif tag == "p" and (rest == 'class="example"' or rest == 'class="how"'):
+                                                end_p = find("</p>", gt + 1)
+                                                if end_p > gt + 1:
+                                                    block = rawdata[gt + 1 : end_p]
+                                                    if _SAFE_P_INLINE_RE.match(block) is not None:
+                                                        blk_links, new_lineno = _scan_safe_block_links(block, lineno)
+                                                        if blk_links is not None:
+                                                            if blk_links:
+                                                                self.links.extend(blk_links)
+                                                            lineno = new_lineno
+                                                            text_append(_block_text(block))
+                                                            i = end_p + 4
+                                                            continue
                                             elif tag == "details" and rest == 'class="derivation"':
                                                 end_det = find("</details>", gt + 1)
                                                 if end_det > gt + 1:

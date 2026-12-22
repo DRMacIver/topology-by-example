@@ -468,6 +468,8 @@ def _bg_kb_reference_check(request, real_content):
         r_fd, w_fd = os.pipe()
         pid = os.fork()
         if pid == 0:
+            import gc
+            gc.disable()
             os.close(r_fd)
             try:
                 if is_ref:
@@ -1874,6 +1876,8 @@ def test_query_data_kernels_match_reference(real_content, monkeypatch, _bg_kb_re
         r_fd, w_fd = os.pipe()
         pid = os.fork()
         if pid == 0:
+            import gc
+            gc.disable()
             os.close(r_fd)
             try:
                 native = compile_kb_json(real_content, lean_only=False, use_cache=False)

@@ -172,6 +172,8 @@ def _fork_run(n_workers: int, work_fns: list) -> list[str]:
         r_fd, w_fd = os.pipe()
         pid = os.fork()
         if pid == 0:
+            import gc
+            gc.disable()
             os.close(r_fd)
             try:
                 res = fn()
@@ -248,6 +250,8 @@ class _SeedPool:
             out_r, out_w = os.pipe()
             pid = os.fork()
             if pid == 0:
+                import gc
+                gc.disable()
                 os.close(in_w)
                 os.close(out_r)
                 for _, p_in_w, p_out_r in self.workers:

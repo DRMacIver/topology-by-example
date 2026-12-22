@@ -3,6 +3,7 @@ runs in one."""
 
 import contextlib
 import functools
+import gc
 import json
 import os
 import select
@@ -42,6 +43,7 @@ def run_pool(tasks: Sequence[Callable[[], object]], n_workers: int,
         pid = os.fork()
         if pid == 0:
             try:
+                gc.disable()  # (a collection would touch, and so copy, all that is shared)
                 os.close(task_w)
                 os.close(answer_r)
                 for _, other_w, other_r in workers:  # (or these would not see the parent close them)

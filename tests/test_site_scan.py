@@ -365,7 +365,7 @@ def _inline(rng: random.Random) -> str:
 def _block(rng: random.Random) -> str:
     """A block of a kind that ``_PageAndResources`` reads at once, or some text."""
     gap = lambda: rng.choice(["", " ", "\n"])
-    kind = rng.randrange(5)
+    kind = rng.randrange(6)
     if kind == 0:
         cells = "".join(f"<{t}>{_inline(rng)}</{t}>{gap()}" for t in rng.choices(["td", "th"], k=rng.randint(0, 3)))
         return f"""<tr{rng.choice(['', ' class="q"', ' data-filter="a b"'])}>{gap()}{cells}</tr>"""
@@ -380,6 +380,8 @@ def _block(rng: random.Random) -> str:
     if kind == 3:
         return "<ul>" + "".join(f'<li><a href="{rng.choice(["a.html", "#main"])}">{_inline(rng)}</a></li>'
                                 for _ in range(rng.randint(1, 3))) + "</ul>"
+    if kind == 4:
+        return f'<p class="{rng.choice(["how", "example"])}">{_inline(rng)}</p>'
     return rng.choice(["{", "{{", "}", "%", "x", "\n"])
 
 
