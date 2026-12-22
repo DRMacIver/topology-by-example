@@ -38,6 +38,9 @@ uv run python -m topology_by_example.remaining --pibase S000063 [--book N] [--as
 uv run python -m topology_by_example.remaining <space-id>      # the same for a space in content/ or staged
 uv run python -m topology_by_example.remaining --all           # progress report over every space and source space
 uv run python -m topology_by_example.remaining --gaps [--properties p,P000022]   # π-Base theorems that would pay
+uv run python -m topology_by_example.property_clamp [literal ...] [--limit 1000] [--show N] [--json]   # literals with few allowed profiles, and what is left to settle
+uv run python -m topology_by_example.property_clamp compact+t2+almost-discrete        # the same for a conjunction of literals
+uv run python -m topology_by_example.property_clamp --at-fixed-size N        # classes nearly determined by cardinality
 uv run tools/lean_index.py build | search | digest | resolve | harvest   # Lean signature index, dialect lookup & theorem harvester
 uv run tools/theory_pipeline.py update --audit         # recheck harvested rules, replay proofs and compare with cold SAT
 uv run tools/theory_pipeline.py prove --from dyadic,radial --want metrizable
