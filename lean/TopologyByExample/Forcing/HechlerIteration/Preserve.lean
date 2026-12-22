@@ -275,7 +275,7 @@ private theorem exists_upper_index {ξ₀ ξ₁ : ZFSet.{u}} (h₀ : ξ₀ ∈ a
   · exact ⟨ξ₀, h₀, fun _ h ↦ h, fun hη ↦ hlt h₁ hη h⟩
 
 /-- The set defined by the restrictions of a code to a stage. -/
-private def Row (M : Set ZFSet.{u}) [TransitiveModel M] (Γ δ : ZFSet.{u}) (G : Set ZFSet.{u})
+private def Row (Γ δ : ZFSet.{u}) (G : Set ZFSet.{u})
     (j : ZFSet.{u}) : Prop :=
   ∃ q, ZFSet.pair j q ∈ Γ ∧ restrict q δ ∈ G
 
@@ -287,7 +287,7 @@ private theorem limit_hit {α Γ B S : ZFSet.{u}}
     (hΓ : IsCode (fsIterPoset M.carrier book hb hbf α hα) Γ)
     (hS : ∀ j q, ZFSet.pair j q ∈ Γ → dom q ⊆ S) (hB : B ∈ M.carrier)
     (h0 : Often fun j ↦ j ∈ B ∧ ∃ q, ZFSet.pair j q ∈ Γ)
-    (h1 : ∀ γ ∈ S, γ ∈ α → Often fun j ↦ j ∈ B ∧ Row M.carrier Γ (insert γ γ) G j) :
+    (h1 : ∀ γ ∈ S, γ ∈ α → Often fun j ↦ j ∈ B ∧ Row Γ (insert γ γ) G j) :
     Often fun j ↦ j ∈ B ∧ ∃ q ∈ G, ZFSet.pair j q ∈ Γ := by
   intro m hm
   by_contra hno
@@ -388,7 +388,7 @@ private theorem limit {A α : ZFSet.{u}} (hA : A ∈ M.carrier)
     · exact hγ
     · exact hoα.isTransitive _ hγ hx
   have hWm {γ j : ZFSet.{u}} (hγ : γ ∈ S) (hj : j ∈ ZFSet.omega.{u}) :
-      ZFSet.pair γ j ∈ W ↔ γ ∈ α ∧ Row M.carrier Γ (insert γ γ) G j := by
+      ZFSet.pair γ j ∈ W ↔ γ ∈ α ∧ Row Γ (insert γ γ) G j := by
     refine ZFSet.mem_sep.trans ⟨?_, ?_⟩
     · rintro ⟨-, γ', -, j', -, hp, hγα, q, -, hq, δ, -, rfl, r, hr, hrq⟩
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hp

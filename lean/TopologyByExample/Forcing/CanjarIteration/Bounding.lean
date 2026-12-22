@@ -213,7 +213,7 @@ private theorem exists_code {α D : ZFSet.{u}}
     exact hΓS k q h
 
 /-- The relation defined by the restrictions of a code to a stage. -/
-private def Row (M : Set ZFSet.{u}) [TransitiveModel M] (Γ δ : ZFSet.{u}) (G : Set ZFSet.{u})
+private def Row (Γ δ : ZFSet.{u}) (G : Set ZFSet.{u})
     (n v : ZFSet.{u}) : Prop :=
   ∃ q, ZFSet.pair (ZFSet.pair n v) q ∈ Γ ∧ restrict q δ ∈ G
 
@@ -242,7 +242,7 @@ private theorem limit_hit {α Γ B S ξ : ZFSet.{u}}
     (hS : ∀ n v q, ZFSet.pair (ZFSet.pair n v) q ∈ Γ → dom q ⊆ S) (hB : B ∈ M.carrier)
     (hξ : ξ ∈ M.carrier)
     (h0 : Hits B ξ fun n v ↦ ∃ q, ZFSet.pair (ZFSet.pair n v) q ∈ Γ)
-    (h1 : ∀ γ ∈ S, γ ∈ α → Hits B ξ (Row M.carrier Γ (insert γ γ) G)) :
+    (h1 : ∀ γ ∈ S, γ ∈ α → Hits B ξ (Row Γ (insert γ γ) G)) :
     Hits B ξ fun n v ↦ ∃ q ∈ G, ZFSet.pair (ZFSet.pair n v) q ∈ Γ := by
   intro m hm
   by_contra hno
@@ -337,7 +337,7 @@ private theorem limit {B α : ZFSet.{u}} (hB : B ∈ M.carrier)
   let S' := S ∩ α
   have hS' : S' ∈ M.carrier := inter_mem hS hαM
   have hrow (γ : ZFSet.{u}) (hγ : γ ∈ S') : ∃ ξ ∈ aleph1In M.carrier,
-      Hits B ξ (Row M.carrier Γ (insert γ γ) G) := by
+      Hits B ξ (Row Γ (insert γ γ) G) := by
     have hγα := (ZFSet.mem_inter.mp hγ).2
     have hδ := FSCond.succ_stage hα hγα
     have hδM := FSCond.stage_mem hδ
@@ -379,7 +379,7 @@ private theorem limit {B α : ZFSet.{u}} (hB : B ∈ M.carrier)
     definable_terms
   have hWm {γ n v : ZFSet.{u}} (hγ : γ ∈ S') (hn : n ∈ ZFSet.omega.{u})
       (hv : v ∈ ZFSet.omega.{u}) : ZFSet.pair γ (ZFSet.pair n v) ∈ W ↔
-        Row M.carrier Γ (insert γ γ) G n v := by
+        Row Γ (insert γ γ) G n v := by
     refine ZFSet.mem_sep.trans ⟨?_, ?_⟩
     · rintro ⟨-, γ', -, n', -, v', -, he, q, -, hq, hr⟩
       obtain ⟨h1, h2⟩ := ZFSet.pair_inj.mp he

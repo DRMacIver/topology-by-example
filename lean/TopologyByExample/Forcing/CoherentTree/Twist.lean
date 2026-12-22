@@ -48,7 +48,7 @@ open TransitiveModel
   le_one := T.le_one
 
 /-- The relation `R` on `W` has no uncountable antichain in `N`. -/
-@[expose] def RelThin (N : Set ZFSet.{u}) [TransitiveModel N] (W R : ZFSet.{u}) : Prop :=
+@[expose] def RelThin (N : Set ZFSet.{u}) (W R : ZFSet.{u}) : Prop :=
   ∀ A ∈ N, A ⊆ W → (∀ ξ ∈ A, ∀ η ∈ A, ξ ≠ η → ∀ ζ ∈ W,
     ¬ (ZFSet.pair ζ ξ ∈ R ∧ ZFSet.pair ζ η ∈ R)) → IsCountableIn N A
 

@@ -55,7 +55,7 @@ private def above (Y D C g x : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun q ↦ ∃ y ∈ Y, ZFSet.pair q y ∈ g ∧ ZFSet.pair x y ∈ D) C
 
 /-- Elements lying below the selected element for uncountably many members of the family. -/
-private def wide (K : Set ZFSet.{u}) [TransitiveModel K] (Y D C g : ZFSet.{u}) : ZFSet.{u} :=
+private def wide (K : Set ZFSet.{u}) (Y D C g : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.sep (fun x ↦ ¬ IsCountableIn K (above Y D C g x)) Y
 
 private theorem above_mem (hY : Y ∈ K) (hD : D ∈ K) (hC : C ∈ K) (hg : g ∈ K) (hx : x ∈ K) :

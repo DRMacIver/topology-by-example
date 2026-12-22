@@ -33,7 +33,7 @@ open TransitiveModel
 
 /-- Every set of pairwise incompatible conditions of `Q` which belongs to `K` is countable in `K`.
 Here `K` may be larger than the model containing `Q`. -/
-@[expose] def ThinIn (K : Set ZFSet.{u}) [TransitiveModel K] {M : Set ZFSet.{u}} [TransitiveModel M]
+@[expose] def ThinIn (K : Set ZFSet.{u}) {M : Set ZFSet.{u}} [TransitiveModel M]
     (Q : ForcingPoset M) : Prop :=
   ∀ A ∈ K, A ⊆ Q.P → (∀ p ∈ A, ∀ q ∈ A, p ≠ q → ¬ Q.Compat p q) → IsCountableIn K A
 
