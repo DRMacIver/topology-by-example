@@ -692,6 +692,12 @@ I found no new implication, so 101 may still be too large. There are two questio
 
 ### Constraints on the open cells
 
+See also [Strong measure zero in cells 2 and 6](open-cell-obstructions.md).
+The union of the countable sections of a closed relation over a strong measure zero
+set of size $\aleph_1$ can meet a $Q$-set only countably in these cells. The note
+gives the Lean results and explains why one forcing that preserves capture and adds
+an unsplit real also adds a Cohen real.
+
 The theorems marked *Lean* are proved in [`OpenCells.lean`](../../lean/TopologyByExample/Forcing/Universe/OpenCells.lean). The rest of this
 section describes attempts at forcing constructions. It rests on paper arguments, which a second reader has checked, but not on Lean proofs.
 
@@ -746,5 +752,5 @@ The [data file](universe-combinations.yaml) lists every entry. `uv run tools/uni
 coverage` checks that the cells contain each of the 101 assignments exactly once, that no assignment
 is counted twice, computes how many more the partial results must add, and that all library models are placed consistently with their known values.
 
-This note was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This note was written by Claude (Anthropic's AI model) and updated by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.

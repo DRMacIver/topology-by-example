@@ -2181,6 +2181,13 @@ every set of fewer than 𝔟 reals (`measure_limsup_strongMeasureZero_eq_zero`).
 Q-set when the reals are an increasing union of ℵ₁ proper subsets with a closure property
 (`not_isQSet_of_increasing_union`).
 
+`Theorems/RothbergerQSet` uses these definitions. Over a strong measure zero set of size
+less than 𝔟, the union of the countable sections of a closed relation has strong measure
+zero. If cov(ℳ) = ℵ₁ < 𝔟 it meets every Q-set countably. If the parameter set also has
+size less than 𝔰, every sequence of continuous maps of Cantor space has a subsequence
+converging on the parameter set with only countably many limits in any given Q-set.
+See [the proofs and the obstruction to forcing a capture](../notes/forcing/open-cell-obstructions.md).
+
 `Forcing/SouslinExtension` computes the effect of forcing with a Souslin tree. It adds no
 reals, keeps the cardinal invariants and leaves no uncountable Q-set. `Forcing/SouslinPair`
 uses diamond to construct two Souslin trees with ccc product, coded by one Souslin tree.
