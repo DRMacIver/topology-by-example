@@ -45,14 +45,15 @@ coordinate, identifying the same face across parents.
 | ---: | ---: | ---: | ---: | ---: |
 | 1 | 1 | 1 | 0 | 0 |
 | 2 | 40 | 40 | 0 | 0 |
-| 3 | 768 | 728 | 40 | 0 |
-| 4 | 9,444 | 6,745 | 1,351 | 1,348 |
+| 3 | 768 | 744 | 24 | 0 |
+| 4 | 9,444 | 7,143 | 1,509 | 792 |
 
 The [private leaves and chains](growth.md#private-leaves-and-rigid-extensions)
 and [five-point correction](growth.md#a-five-point-euler-correction) together
-reduced the number of missing triple assignments from 98 to 42.
-The 1,351 quadruples ready to work on lack 1,946 assignments. The
-other 1,348 become eligible as the missing triples are completed.
+reduced the number of missing triple assignments from 98 to 42. The
+[chain extension](growth.md#the-chain-extension) fills 18 more and leaves 24.
+The 1,509 quadruples ready to work on lack 2,233 assignments. The
+other 792 become eligible as the missing triples are completed.
 
 A separate test starts with 704 cubes of dimension 33 and joins pairs
 of compatible additions. It excludes 120 of 140 joins. The other 20
@@ -63,7 +64,7 @@ settles the consistency direction of TBE-OP-11337. A ZFC construction
 is still needed here. Neither the consistency result nor the lack of
 a ZFC witness excludes these joins from the global search.
 
-## The 42 missing assignments
+## The 24 missing assignments
 
 Every entry requires `+torsion-homeomorphism-group`. Choose the first
 sign in a row and **one** partner in the same row. The signs refer to
@@ -76,22 +77,13 @@ homeomorphism of finite order.
 | --- | --- | ---: |
 | `+finitely-many-orbits` | `-cardinality-at-most-2-to-c`, `-compact-open-homeo-group`, `-countable-pi-character`, `-cozero-complemented`, `-density-at-most-c`, `-finitely-generated-fundamental-group`, `-k2-space`, `-locally-connected`, `-meta-lindelof`, `-radial`, `-weakly-lindelof`, `-countable-extent` | 12 |
 | `-h-space` | `-cardinality-at-most-2-to-c`, `-compact-open-homeo-group`, `-countably-metacompact`, `-density-at-most-c`, `-meta-lindelof`, `-weakly-lindelof`, `-countable-extent`, `-quasi-sober`, `-well-filtered` | 9 |
-| `+euler-characteristic-zero` | `-finitely-generated-fundamental-group`, `-finitely-generated-homology`, `-semilocally-contractible`, `-torsion-free-fundamental-group`, `-weakly-lindelof`, `-weakly-locally-simply-connected` | 6 |
-| `-finitely-generated-fundamental-group` | `+countably-metacompact`, `+cozero-complemented`, `+finitely-generated-homology`, `+pseudocompact`, `+trivial-first-homology` | 5 |
-| `+finitely-generated-homology` | `-semilocally-contractible`, `-weakly-lindelof`, `-weakly-locally-simply-connected` | 3 |
-| `-torsion-free-fundamental-group` | `-euler-characteristic-zero`, `+torsion-free-homology`, `+trivial-first-homology` | 3 |
-| `-coherent` | `+semiregular` | 1 |
-| `+pseudocompact` | `-weakly-lindelof` | 1 |
-| `+semilocally-contractible` | `-weakly-locally-simply-connected` | 1 |
-| `-semilocally-contractible` | `+weakly-locally-simply-connected` | 1 |
+| `-weakly-lindelof` | `+euler-characteristic-zero`, `+finitely-generated-homology`, `+pseudocompact` | 3 |
 
-Thirty-six incomplete triples occur in all twenty extensions. Each
+Twenty incomplete triples occur in all twenty extensions. Each
 of the other four occurs in ten. They are the two involving countable
 extent and the two involving quasi-sobriety or well-filteredness.
-The two signs of the Euler condition with fundamental group torsion
-occur on the same triple. So do the two opposite local homotopy
-assignments. All entries are gaps in the construction search. None
-has been used as a forbidden assignment.
+All entries are gaps in the construction search. None has been used as
+a forbidden assignment.
 
 ## Replay
 
@@ -106,7 +98,7 @@ even when the list of properties is unchanged.
 
 | Run | Revision | Input fingerprint |
 | --- | --- | --- |
-| Torsion faces | `160b90e49` | `6f23e89913336e0642241f1c59907ba1917f8bc458b03abe49dcc8fb7b0bb1b0` |
+| Torsion faces | `f6e21ded` | `d4afbfe612d0e91bc6467f399fc0ffdba145fccc90ab05e711d23702f872ad59` |
 | Global bound | `e60217fab` | `42f5288c6ea7929dc5ea513ae944f58f4094200e9bd94fd86931f89601790c77` |
 
 ```sh
@@ -163,26 +155,19 @@ the counts above.
    structure, which [passes to factors](../../content/theorems/product-h-space.md).
    Try the [rigid cardinal-labelled tree](../../content/spaces/rigid-cardinal-tree/index.md)
    for $Y$ first. Check the required failure on each product separately.
-2. **Use the two Euler signs on one triple.** Apply the
-   [chain construction](../../content/theorems/rigid-retraction.md)
-   to the [real projective plane](../../content/spaces/real-projective-plane/index.md).
-   Collapsing the chains should retain rational acyclicity and the
-   element of order two in the fundamental group. Verify these
-   transfers using the [homotopy equivalence](../../lean/TopologyByExample/Spaces/RigidCountableBouquet.lean).
-   The extension alone should supply the nonzero Euler sign. Adding
-   the five-point space should supply zero. The projective plane's
-   integral homology has torsion, so a different base is needed for
-   the torsion-free homology assignment.
-3. **Test countable metacompactness on the rigid bouquet.**
-   Restrict a countable open cover to the base. Pull a point-finite
-   open refinement back along the collapse. Every open set containing
-   an attachment point contains its entire chain, so the pullback
-   refines the original cover. Check also whether a rigid extension
-   of the [acyclic chain](../../content/spaces/aspherical-higman-chain/index.md)
-   can handle finite generation of homology and trivial first homology.
-   This base need not be Hausdorff. The existing rigidity argument
-   for separable Hausdorff spaces would need replacement.
-4. **For large spaces with finitely many orbits**, try to generalise the
+2. **Find a rigid space that is not weakly Lindelöf.** The three remaining
+   assignments outside the first two rows of the table need this together
+   with pseudocompactness, finitely generated homology or, after
+   adding the five-point space, vanishing Euler characteristic. The
+   [chain extension](growth.md#the-chain-extension) of a separable space is
+   separable, so it cannot help. A candidate is the following order with its
+   upper sets as open sets. Take a point $r$, and for each
+   $\alpha<\omega_1$ a chain of order type $\alpha+1$ whose least point also
+   lies below $r$. The chains have distinct types, which suggests rigidity.
+   Collapsing each chain to its least point and then everything to $r$
+   suggests contractibility. The least neighbourhoods of the least points
+   suggest failure of the weak Lindelöf property.
+3. **For large spaces with finitely many orbits**, try to generalise the
    [incidence construction](../../content/families/incidence-spaces/index.md).
    The countable construction uses finite multiplicities to
    distinguish differences up to inversion. There are too few such
@@ -204,3 +189,4 @@ of extensions of these parents, resume the unrestricted branch and
 bound from smaller validated faces.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+It was updated for the chain extension by Claude (Anthropic's AI model) under the same direction.

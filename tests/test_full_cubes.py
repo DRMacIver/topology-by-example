@@ -812,6 +812,49 @@ def test_finite_euler_correction_with_torsion_homeomorphisms(real_content):
 
 
 @pytest.mark.integration
+def test_chain_extensions_fill_torsion_triples(real_content):
+    fg, homology = "finitely-generated-fundamental-group", FG
+    free, h1 = "torsion-free-fundamental-group", "trivial-first-homology"
+    semi, weak = "semilocally-contractible", "weakly-locally-simply-connected"
+
+    def chain(name):
+        return f"chain-extension({name})"
+
+    def balanced(name):
+        return f"sum({chain(name)},two-pole-three-point-discrete)"
+
+    # Each recipe with the pairs of signs which it realises together with a
+    # torsion homeomorphism group.
+    expected = {
+        chain("real-projective-plane"): [{free: False, EULER: False}],
+        balanced("real-projective-plane"): [{free: False, EULER: True}],
+        chain("icosahedral-ray"): [
+            {free: False, "torsion-free-homology": True}, {free: False, h1: True},
+            {fg: False, homology: True}, {fg: False, h1: True}],
+        balanced("icosahedral-ray"): [{fg: False, EULER: True}],
+        balanced("mixed-complex-ray"): [{homology: False, EULER: True}],
+        chain("twin-cones"): [{semi: False, homology: True}, {semi: False, weak: True}],
+        balanced("twin-cones"): [{semi: False, EULER: True}],
+        chain("earring-torus"): [{weak: False, homology: True}, {weak: False, semi: True}],
+        balanced("earring-torus"): [{weak: False, EULER: True}],
+        chain("countable-power-circle"): [
+            {fg: False, "countably-metacompact": True}, {fg: False, "pseudocompact": True}],
+        chain("aspherical-higman-chain"): [{fg: False, "cozero-complemented": True}],
+        f"private-extension({chain('coded-cylinder-space')})": [
+            {"coherent": False, "semiregular": True}],
+    }
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        rows = {name: row for name, row, _ in additional_suppliers(engine, expected)}
+        # Neither rigidity clause applies without separability.
+        (_, large, _), = additional_suppliers(engine, [chain("discrete-power-set-reals")])
+    for name, pairs in expected.items():
+        assert rows[name]["torsion-homeomorphism-group"], name
+        for pair in pairs:
+            assert {p: rows[name].get(p) for p in pair} == pair, name
+    assert "rigid" not in large
+
+
+@pytest.mark.integration
 def test_private_aspherical_homeomorphism_faces(real_content):
     names = ("eventual-signs-private", "antipodal-incidence-private")
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
