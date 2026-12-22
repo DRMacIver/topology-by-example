@@ -19,10 +19,10 @@ def sparse_content(real_content):
     return real_content
 
 
-def _check_sparse_study_replay(sparse_content, theory, study) -> None:
+def _check_sparse_study_replay(sparse_content, theory, study, candidates: frozenset[int] | None = None) -> None:
     table = study.sparse.manifest
     assert not study.lean and table["external_sat"]
-    report = replay(sparse_content, study, theory=theory)
+    report = replay(sparse_content, study, theory=theory, candidates=candidates)
     assert report.candidates == set(study.sparse.candidates)
     assert report.unconditional == set(study.sparse.witnesses)
     assert report.conditional.isdisjoint(report.unconditional)
@@ -45,12 +45,22 @@ def test_selected_witnesses_match_exact_candidate_projection(sparse_content, rea
     ):
         import json as _json
         import traceback as _tb
-        from topology_by_example.content import prefetch_space_rows
+        from topology_by_example.content import _theory_table, prefetch_space_rows
         from topology_by_example.reconstruction import catalogue_targets
+        from topology_by_example.sparse_studies import candidate_projector, enumerate_candidates_batch
 
-        # Warm shared caches once before fork so children inherit them copy-on-write.
+        # Warm shared caches and batch-enumerate all SAT projections in Rust threads once before
+        # fork so children inherit them copy-on-write instead of duplicating them per worker.
         prefetch_space_rows(sparse_content, sparse_content.spaces)
+        _theory_table(sparse_content, True)
         catalogue_targets(sparse_content)
+        cand_proj = candidate_projector(theory)
+        cand_words = {
+            sid: frozenset(map(word, pats))
+            for sid, pats in enumerate_candidates_batch(
+                sparse_content, sparse_studies, theory=theory, projector=cand_proj
+            ).items()
+        }
 
         # LPT-balance studies heaviest-first.
         def _weight(st) -> int:
@@ -75,7 +85,7 @@ def test_selected_witnesses_match_exact_candidate_projection(sparse_content, rea
                 try:
                     with no_collection():
                         for st in bucket:
-                            _check_sparse_study_replay(sparse_content, theory, st)
+                            _check_sparse_study_replay(sparse_content, theory, st, cand_words.get(st.id))
                 except BaseException:
                     err = _tb.format_exc()
                 payload = _json.dumps(err).encode("utf-8")

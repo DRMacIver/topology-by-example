@@ -614,7 +614,12 @@ def _real_kb_prefetched(request, real_kb_engine: QueryEngine) -> dict[tuple[str,
                 "forall(x, y, k : card, k >= 1 & compact(y) & y homeomorphic to x^k -> compact(x))",
             )
         ])
-    return _run_queries_parallel(real_kb_engine, specs) if specs else {}
+    if not specs:
+        return {}
+    # Submit sweep_axioms=True queries first (LPT) so the heaviest Rust queries start immediately
+    # on worker 0/1 instead of straggling at the tail.
+    specs.sort(key=lambda item: (0 if item[1].get("sweep_axioms") else 1, -len(item[0])))
+    return _run_queries_parallel(real_kb_engine, specs)
 
 
 @pytest.mark.integration
