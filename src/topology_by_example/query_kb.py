@@ -2523,9 +2523,23 @@ def compile_kb(
                     text, digest = res
                     payload["fingerprint"] = digest
                     return text
-        digest = _json_sha256(payload, sort_keys=True, ensure_ascii=True)[:16]
+        # Single-pass reference JSON serialization: dump each top-level key once, hash the
+        # joined object, then replace (or insert) `"fingerprint"` at its sorted key position.
+        sorted_keys = sorted(payload)
+        key_parts = [
+            f'{json.dumps(k, ensure_ascii=True)}:{_json_text(payload[k], sort_keys=True, ensure_ascii=True)}'
+            for k in sorted_keys
+        ]
+        raw_unfingerprinted = "{" + ",".join(key_parts) + "}"
+        digest = hashlib.sha256(raw_unfingerprinted.encode("utf-8")).hexdigest()[:16]
         payload["fingerprint"] = digest
-        return _json_text(payload, sort_keys=True, ensure_ascii=True)
+        fp_part = f'"fingerprint":{json.dumps(digest, ensure_ascii=True)}'
+        if "fingerprint" in payload and "fingerprint" in sorted_keys:
+            key_parts[sorted_keys.index("fingerprint")] = fp_part
+        else:
+            insert_at = sum(1 for k in sorted_keys if k < "fingerprint")
+            key_parts.insert(insert_at, fp_part)
+        return "{" + ",".join(key_parts) + "}"
     digest = _json_sha256(payload, sort_keys=True, ensure_ascii=True)[:16]
     payload["fingerprint"] = digest
     return payload

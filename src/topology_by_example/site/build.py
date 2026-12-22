@@ -7263,14 +7263,8 @@ class Site:
         phrases = phrases_cache.get(sid)
         if phrases is None:
             phrases = phrases_cache[sid] = tuple(self._value_phrases(sid))
-        has: list[str] = []
-        lacks: list[str] = []
-        h_add, l_add = has.append, lacks.append
-        for x, v in zip(phrases, values):
-            if v == True:  # noqa: E712 (as the two lists were chosen)
-                h_add(x)
-            elif v == False:  # noqa: E712
-                l_add(x)
+        has = [x for x, v in zip(phrases, values) if v == True]  # noqa: E712
+        lacks = [x for x, v in zip(phrases, values) if v == False]  # noqa: E712
         if has and lacks:
             return Markup(
                 '<span class="has"><span class="sign" aria-hidden="true">✓</span>'
@@ -8698,8 +8692,10 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
             _ = site.implications
             if not isinstance(site.lean_decl, _LazyDeclMap):
                 _ = site.lean_decl_hrefs
-            if not site._use_native_spaces():
-                _ = site._near_spaces
+            # Warm _near_spaces (read by both family.html workers and native space_pages) and
+            # glossary_items (read by both list_glossary.html/glossary workers and _data_aside).
+            _ = site._near_spaces
+            _ = site.glossary_items
             _ = site._native_highlighter
             _ = site._theorem_impossible_index
             _ = site._induced_by_char

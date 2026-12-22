@@ -215,26 +215,52 @@ class Theory:
 
     def __init__(self, c: Content, min_status: str = "lean", assume: Iterable[str] = ()):
         axioms = axiom_closure(c, assume)
-        self.var: dict[str, int] = {}
-        for p in c.properties:
-            self._v(p)
+        var: dict[str, int] = {p: i + 1 for i, p in enumerate(c.properties)}
+        self.var = var
         self.theorems: list[str] = []
         clauses: list[list[int]] = []
         from .content import induced_implications
 
+        def get_v(name: str) -> int:
+            x = var.get(name)
+            if x is None:
+                x = var[name] = len(var) + 1
+            return x
+
+        min_rank = STATUS_RANK[min_status]
+        rank_get = STATUS_RANK.get
+        theorems_append = self.theorems.append
+        clauses_append = clauses.append
         # the content's implications, and the clauses its characterisations induce
-        for t in list(c.theorems.values()) + induced_implications(c, axioms):
-            if t.kind != "implication" or not _good(t.status, min_status) or not set(t.axioms) <= axioms:
+        for t in (*c.theorems.values(), *induced_implications(c, axioms)):
+            if t.kind != "implication":
                 continue
-            lits = [self._lit(p, v) for p, v in t.implication_clause()]
-            lits += [-self._v("?" + cid) for _role, cid in t.conditions]
-            clauses.append(lits)
-            self.theorems.append(t.id)
+            r = rank_get(t.status)
+            if r is None or r < min_rank:
+                continue
+            t_ax = t.axioms
+            if t_ax and not all(a in axioms for a in t_ax):
+                continue
+            lits = [-(var[p] if p in var else get_v(p)) if v else (var[p] if p in var else get_v(p)) for p, v in t.hypotheses]
+            if t.conclusion is not None:
+                cp, cv = t.conclusion
+                cx = var[cp] if cp in var else get_v(cp)
+                lits.append(cx if cv else -cx)
+            if t.conditions:
+                for _role, cid in t.conditions:
+                    lits.append(-get_v("?" + cid))
+            clauses_append(lits)
+            theorems_append(t.id)
         # A condition's implied_by literals each imply it (Lean-verified by the generated check).
+        props = c.properties
         for cond in c.conditions.values():
+            cid_v = None
             for p, v in cond.implied_by:
-                if p in c.properties:
-                    clauses.append([-self._lit(p, v), self._v("?" + cond.id)])
+                if p in props:
+                    if cid_v is None:
+                        cid_v = get_v("?" + cond.id)
+                    px = var[p]
+                    clauses_append([-px if v else px, cid_v])
         try:
             from ._query import SatSolver as _NativeSat
         except ImportError:
@@ -1645,6 +1671,10 @@ def witness_rows(nodes: Iterable[Node], props: Sequence[str], min_status: str) -
     best: dict[tuple[int, int], Node] = {}
     prop_shifts: list[tuple[int, int, int]] | None = None
     cached_map: dict[str, int] | None = None
+    pmap_cache: tuple[dict[str, int], list[int | None], dict[str, int]] | None = None
+    p_to_out = {p: i for i, p in enumerate(props)}
+    n_props = len(props)
+    min_rank = STATUS_RANK.get(min_status)
     for n in nodes:
         if n._row is None and n._bits_prop is not None:
             if n._bits_prop is not cached_map:
@@ -1664,7 +1694,6 @@ def witness_rows(nodes: Iterable[Node], props: Sequence[str], min_status: str) -
         else:
             row = n.row
             state = row.__dict__
-            min_rank = STATUS_RANK.get(min_status)
             if "derivations" not in state and "_native" in state and min_rank is not None:
                 given, result, prop_index, _ = state["_native"]
                 if not hasattr(result, "frontier_pos_neg"):
@@ -1677,17 +1706,15 @@ def witness_rows(nodes: Iterable[Node], props: Sequence[str], min_status: str) -
                             else:
                                 neg |= 1 << i
                 else:
-                    pmap_cache = state.get("_wp_cache")
                     if pmap_cache is None or pmap_cache[0] is not prop_index:
-                        p_to_out = {p: i for i, p in enumerate(props)}
                         inv = [None] * len(prop_index)
                         for p, ti in prop_index.items():
                             oi = p_to_out.get(p)
                             if oi is not None:
                                 inv[ti] = oi
                         pmap_cache = (prop_index, inv, p_to_out)
-                    _, inv, p_to_out = pmap_cache
-                    pb, nb = result.frontier_pos_neg(inv, len(props), min_rank)
+                    _, inv, _ = pmap_cache
+                    pb, nb = result.frontier_pos_neg(inv, n_props, min_rank)
                     pos = int.from_bytes(pb, "little")
                     neg = int.from_bytes(nb, "little")
                     if given:
