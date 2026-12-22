@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Axioms.MeagreCovering
 public import TopologyByExample.Theorems.CoverGames
 public import TopologyByExample.Theorems.PseudoIntersectionCompactness
 public import TopologyByExample.Theorems.TinyBundle053
@@ -64,17 +65,63 @@ theorem exists_agreement_of_lt_pseudoIntersectionNumber {X : Type}
   simp only [g, Nat.unpair_pair]
   simpa only [read, dite_eq_left j.isLt] using hj
 
+/-- The pseudo-intersection number is bounded by the covering number of the meagre ideal. -/
+theorem CardinalCharacteristics.pseudoIntersectionNumber_le_meagreCoveringNumber :
+    pseudoIntersectionNumber ≤ meagreCoveringNumber := by
+  by_contra! hlt
+  have h : HasCommonMatch meagreCoveringNumber :=
+    fun _ hi ↦ exists_agreement_of_lt_pseudoIntersectionNumber (hi.trans_lt hlt)
+  exact lt_irrefl _ h.lt_meagreCoveringNumber
+
 /-- Lindelöf spaces of size less than the pseudo-intersection number are Rothberger. -/
 theorem rothberger_of_lt_pseudoIntersectionNumber {X : Type} [TopologicalSpace X]
-    [LindelofSpace X] (hc : #X < pseudoIntersectionNumber) : Wins .point .one .sequence X := by
-  apply wins_rothberger_of_choices
-  intro U hU
-  choose u hu hcov using fun n ↦ exists_nat_subcover_of_lindelof (U n) (hU n)
-  choose f hf using fun (x : X) n ↦ hcov n x
-  obtain ⟨g, hg⟩ := exists_agreement_of_lt_pseudoIntersectionNumber hc f
-  refine ⟨fun n ↦ u n (g n), fun n ↦ hu n _, fun x ↦ ?_⟩
-  obtain ⟨n, hn⟩ := hg x
-  exact ⟨n, by simpa only [hn] using hf x n⟩
+    [LindelofSpace X] (hc : #X < pseudoIntersectionNumber) : Wins .point .one .sequence X :=
+  lindelof_rothberger_of_mk_lt_meagreCoveringNumber (by
+    rw [lift_id]
+    exact hc.trans_le pseudoIntersectionNumber_le_meagreCoveringNumber)
+
+/-- The coordinate covers of a Rothberger subspace of Baire space give a single
+function meeting each of its members somewhere. -/
+theorem exists_agreement_of_rothberger {A : Set (ℕ → ℕ)}
+    (h : Wins .point .one .sequence A) : ∃ g : ℕ → ℕ, ∀ f ∈ A, ∃ n, g n = f n := by
+  let U (n k : ℕ) := {f : A | f.val n = k}
+  have hleg (n : ℕ) : Legal .point (range (U n)) := by
+    refine ⟨range_nonempty _, ?_, fun hn ↦ (hn rfl).elim, ?_⟩
+    · rintro _ ⟨k, rfl⟩
+      have hu : Continuous (fun x : A ↦ x.val n) := (continuous_apply n).comp continuous_subtypeVal
+      exact (isOpen_discrete ({k} : Set ℕ)).preimage hu
+    rintro _ ⟨f, rfl⟩
+    exact ⟨_, mem_range_self (f := U n) (f.val n), singleton_subset_iff.mpr rfl⟩
+  obtain ⟨F, -, hF⟩ := h.out
+  obtain ⟨hs, hc⟩ := hF _ hleg
+  have pick (n : ℕ) : ∃ k, F (fun n ↦ range (U n)) n = {U n k} := by
+    obtain ⟨W, hw⟩ := (hs n).2
+    have hmem := (hs n).1 (hw.symm ▸ mem_singleton W)
+    obtain ⟨k, rfl⟩ := hmem
+    exact ⟨k, hw⟩
+  choose g hg using pick
+  refine ⟨g, fun f hf ↦ ?_⟩
+  let x : A := ⟨f, hf⟩
+  obtain ⟨V, hV, hx⟩ := hc {x} ⟨x, rfl⟩
+  obtain ⟨n, hn⟩ := mem_iUnion.mp hV
+  rw [hg n, mem_singleton_iff] at hn
+  subst V
+  exact ⟨n, (show f n = g n from hx (mem_singleton _)).symm⟩
+
+/-- The covering number of the meagre ideal is attained by a non-Rothberger
+subspace of Baire space. -/
+theorem exists_not_rothberger_at_meagreCoveringNumber :
+    ∃ A : Set (ℕ → ℕ), #A = meagreCoveringNumber ∧ ¬Wins .point .one .sequence A := by
+  by_contra! h
+  have hm : HasCommonMatch meagreCoveringNumber := by
+    intro I hi f
+    have hr : Wins .point .one .sequence (range f) := by
+      rcases (mk_range_le.trans hi : #(range f) ≤ _).lt_or_eq with hl | he
+      · exact lindelof_rothberger_of_mk_lt_meagreCoveringNumber (by rwa [lift_id])
+      exact h _ he
+    obtain ⟨g, hg⟩ := exists_agreement_of_rothberger hr
+    exact ⟨g, fun i ↦ hg _ (mem_range_self i)⟩
+  exact lt_irrefl _ hm.lt_meagreCoveringNumber
 
 namespace ScaleSets
 

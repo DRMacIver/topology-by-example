@@ -30,7 +30,7 @@ set theory is separate from the implications proved here.
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 open Cardinal Set TopologicalSpace
 
@@ -194,6 +194,13 @@ theorem smallLindelofRothberger_of_covering (h : meagreCoveringNumber ≠ aleph 
   exact lindelof_rothberger_of_mk_lt_meagreCoveringNumber (by
     rw [lift_id]
     exact hx.trans_lt (aleph_one_le_meagreCoveringNumber.lt_of_ne h.symm))
+
+/-- The covering number is the exact threshold for the small Lindelöf selection law. -/
+theorem smallLindelofRothberger_iff :
+    SmallLindelofRothberger ↔ meagreCoveringNumber ≠ aleph 1 := by
+  refine ⟨fun h hc ↦ ?_, smallLindelofRothberger_of_covering⟩
+  obtain ⟨A, ha, hn⟩ := exists_not_rothberger_at_meagreCoveringNumber
+  exact hn (h A (ha.trans hc).le)
 
 /-- A small dominating family gives a small Lindelöf space which is not even Menger. -/
 theorem not_smallLindelofRothberger_of_dominating (h : dominatingNumber = aleph 1) :

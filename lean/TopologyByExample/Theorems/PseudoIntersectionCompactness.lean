@@ -20,7 +20,7 @@ witnessed by the initial Franklin–Rajagopalan space.
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 open Cardinal Filter Set TopologicalSpace Topology
 

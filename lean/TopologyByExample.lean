@@ -28,6 +28,7 @@ public import TopologyByExample.Axioms.Independence.SparseAgreement
 public import TopologyByExample.Axioms.Independence.SquareOmegaOne
 public import TopologyByExample.Axioms.Independence.TopologicalAlternatives
 public import TopologyByExample.Axioms.LeafBundle001
+public import TopologyByExample.Axioms.MeagreCovering
 public import TopologyByExample.Axioms.OCAReduction
 public import TopologyByExample.Axioms.PFAConsequences
 public import TopologyByExample.Axioms.ProperForcingAxiom

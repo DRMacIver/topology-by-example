@@ -23,7 +23,7 @@ Together with the small-space compactness law they give a topological incompatib
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 open Cardinal Filter Set TopologicalSpace Topology
 

@@ -18,7 +18,7 @@ The tower number gives a sufficient condition for meeting the families.
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
-public section
+@[expose] public section
 
 open Cardinal Filter Set Topology
 

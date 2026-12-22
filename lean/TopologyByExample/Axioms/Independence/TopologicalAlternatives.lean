@@ -97,20 +97,19 @@ public def continuumSizeSequencesSplit : SplitByConsistentHypotheses ContinuumSi
     exact ht
 
 /-- The common arithmetic and small cardinal characteristics of the four category models.
-The two parameters specify whether the covering and uniformity numbers should be large.
-In the small covering case we retain the stronger conclusion about domination. -/
-public def CategoryHypotheses (coveringLarge uniformityLarge : Bool) : Prop :=
+The two parameters specify whether the covering and uniformity numbers should be large. -/
+@[expose] public def CategoryHypotheses (coveringLarge uniformityLarge : Bool) : Prop :=
   ((𝔠 : Cardinal.{0}) = Cardinal.aleph 2 ∧ (2 : Cardinal.{0}) ^ ℵ₁ = 𝔠) ∧
   boundingNumber = ℵ₁ ∧ splittingNumber = ℵ₁ ∧ towerNumber = ℵ₁ ∧
   SuslinLine.ExistsBinarySouslinTree ∧
-  (if coveringLarge then meagreCoveringNumber ≠ ℵ₁ else dominatingNumber = ℵ₁) ∧
+  (if coveringLarge then meagreCoveringNumber ≠ ℵ₁ else meagreCoveringNumber = ℵ₁) ∧
   (if uniformityLarge then meagreUniformityNumber ≠ ℵ₁ else meagreUniformityNumber = ℵ₁)
 
 private theorem category_witness {M : CTM.{0}} {r m : Bool}
     (hc : ContinuumEqAleph2In M.carrier) (hp : PowerAleph1EqContinuumIn M.carrier)
     (hs : SplittingNumberEqAleph1In M.carrier) (hb : BoundingNumberEqAleph1In M.carrier)
     (ht : TowerNumberEqAleph1In M.carrier) (ho : ExistsBinarySouslinTreeIn M.carrier)
-    (hr : if r then ¬MeagreCoveringEqAleph1In M.carrier else DominatingNumberEqAleph1In M.carrier)
+    (hr : if r then ¬MeagreCoveringEqAleph1In M.carrier else MeagreCoveringEqAleph1In M.carrier)
     (hm : if m then ¬MeagreUniformityEqAleph1In M.carrier
       else MeagreUniformityEqAleph1In M.carrier) :
     Nonempty (ConsistentWithZFC (CategoryHypotheses r m)) := by
@@ -126,8 +125,8 @@ private theorem category_witness {M : CTM.{0}} {r m : Bool}
   · exact ⟨binarySouslinTreeIndependentOfZFC.toConsistentWithZFC,
       satisfies_existsBinarySouslinTreeSentence_iff.mpr ho⟩
   · cases r
-    · exact ⟨dominatingNumberEqAleph1IndependentOfZFC.toConsistentWithZFC,
-        satisfies_dominatingNumberEqAleph1Sentence_iff.mpr hr⟩
+    · exact ⟨meagreCoveringEqAleph1IndependentOfZFC.toConsistentWithZFC,
+        satisfies_meagreCoveringEqAleph1Sentence_iff.mpr hr⟩
     exact ⟨meagreCoveringEqAleph1IndependentOfZFC.consistentNot,
       fun h ↦ hr (satisfies_meagreCoveringEqAleph1Sentence_iff.mp h)⟩
   cases m
@@ -143,10 +142,10 @@ public def categoryHypothesesConsistent (r m : Bool) :
   Classical.choice (by
     obtain ⟨cohen, random, fs, sacks⟩ := four_models_diagonal_regrouping.{0}
     cases r <;> cases m
-    · obtain ⟨M, -, hc, hp, -, hs, hb, ht, ho, hd, -, hn, -⟩ := sacks
-      exact category_witness (M := M) hc hp hs hb ht ho hd hn
-    · obtain ⟨M, -, hc, hp, -, hs, hb, ht, ho, hd, -, hn, -⟩ := random
-      exact category_witness (M := M) hc hp hs hb ht ho hd hn
+    · obtain ⟨M, -, hc, hp, -, hs, hb, ht, ho, -, hv, hn, -⟩ := sacks
+      exact category_witness (M := M) hc hp hs hb ht ho hv hn
+    · obtain ⟨M, -, hc, hp, -, hs, hb, ht, ho, -, hv, hn, -⟩ := random
+      exact category_witness (M := M) hc hp hs hb ht ho hv hn
     · obtain ⟨M, -, hc, hp, -, hs, hb, ht, ho, -, hv, hn, -⟩ := cohen
       exact category_witness (M := M) hc hp hs hb ht ho hv hn
     obtain ⟨M, -, hc, hp, -, hs, hb, ht, ho, -, hv, hn, -⟩ := fs
@@ -162,9 +161,10 @@ public theorem CategoryHypotheses.topology {r m : Bool} (h : CategoryHypotheses 
   obtain ⟨⟨-, hp⟩, hb, hs, -, ho, hr, hm⟩ := h
   obtain ⟨d, w, c, k, o, t⟩ := of_small_characteristics hb hs hp ho
   refine ⟨d, w, c, k, o, t, not_metrizableRothbergerCountable_of_bounding hb, ?_, ?_⟩
-  · cases r
-    · exact iff_of_false (not_smallLindelofRothberger_of_dominating hr) (by decide)
-    exact iff_of_true (smallLindelofRothberger_of_covering hr) rfl
+  · rw [smallLindelofRothberger_iff]
+    cases r
+    · exact iff_of_false (fun hn ↦ hn hr) (by decide)
+    exact iff_of_true hr rfl
   rw [smallCrowdedMeagre_iff]
   cases m
   · exact iff_of_false (fun hn ↦ hn hm) (by decide)
