@@ -1,0 +1,128 @@
+# Which assignments to the thirteen exact properties of universe-properties.yaml are
+# realised. Read with universe-combinations.md. Checked by tools/universe_properties.py coverage.
+#
+# In every cell CH and MA(aleph_1) fail and t = aleph_1. A cell fixes the other category and
+# splitting values, and Z or Pa where these are not determined. A row fixes X and E:
+#   power  2^aleph_1 > c
+#   plain  2^aleph_1 = c and no uncountable Q-set
+#   qset   an uncountable Q-set
+# lean names a theorem saying that a countable transitive model realises the assignment.
+# souslin says whether there is a Souslin tree, so O is its negation.
+cells:
+  '1': {D: false, Hu: true, R: true, M: true}
+  '2': {D: false, Hu: true, R: false, M: true, Z: false}
+  '2B': {D: false, Hu: true, R: false, M: true, Z: true}
+  '3': {D: false, Hu: false, Me: true, R: true, M: true}
+  '4': {D: false, Hu: false, Me: true, R: false, M: true}
+  '5': {D: true, Hu: true, R: true, M: true}
+  '6': {D: true, Hu: true, R: false, M: true, Z: false}
+  '6B': {D: true, Hu: true, R: false, M: true, Z: true}
+  '7': {D: true, Hu: false, Me: true, R: true, M: true}
+  '8': {D: true, Hu: false, Me: true, R: true, M: false}
+  '9': {D: true, Hu: false, Me: true, R: false, M: true}
+  '10': {D: true, Hu: false, Me: true, R: false, M: false}
+  '11': {D: true, Me: false, M: true, Pa: false}
+  '11P': {D: true, Me: false, M: true, Pa: true}
+  '12': {D: true, Me: false, M: false, Pa: false}
+  '12P': {D: true, Me: false, M: false, Pa: true}
+rows:
+  power: {X: true}
+  plain: {X: false, E: true}
+  qset: {E: false}
+# Assignments outside the cells, given by enough values to determine them.
+special:
+- {name: CH with a Souslin tree, values: {BN: true, O: false}, by: ['1', 5a], lean: realised_continuumHypothesis_tree}
+- {name: "CH with Souslin's hypothesis", values: {BN: true, O: true}, by: [Jensen, the tree poset iterated], lean: realised_continuumHypothesis_souslinHypothesis}
+- {name: MA(aleph_1), values: {Co: true}, by: ['4', '6', '8', '10', '12'], lean: realised_martinAxiom}
+- {name: t > aleph_1 with a Souslin tree, values: {C: true, O: false}, by: [6b, 7a], lean: realised_largeTowerNumber_tree}
+- {name: "t > aleph_1 with Souslin's hypothesis and no MA(aleph_1)", values: {C: true, Co: false, O: true}, by: [mixed iteration], lean: realised_largeTowerNumber_noTree}
+realised:
+- {cell: '1', row: power, souslin: true, by: [7b], lean: realised_all_large_power}
+- {cell: '1', row: plain, souslin: true, by: [Souslin tree over MA(sigma-centred)], lean: realised_all_large}
+- {cell: '1', row: plain, souslin: false, by: [coherent Souslin tree], lean: realised_all_large_noTree}
+- {cell: '1', row: qset, souslin: true, by: ['Hechler, avoiding and Laver-Prikry posets'], lean: realised_tower_qset_tree}
+- {cell: '1', row: qset, souslin: false, by: ['Hechler, avoiding and Laver-Prikry posets, and Souslin trees'], lean: realised_tower_qset_noTree}
+- {cell: '1', row: power, souslin: false, by: ['Mathias and Cohen reals alternating with the tree poset'], lean: realised_mathias_cohen_noTree_power}
+- {cell: '2B', row: power, souslin: true, by: [Mathias], lean: realised_mathias_power}
+- {cell: '2B', row: plain, souslin: true, by: [Mathias], lean: realised_mathias}
+- {cell: '2B', row: power, souslin: false, by: [Mathias reals alternating with the tree poset], lean: realised_mathias_noTree_power}
+- {cell: '2B', row: plain, souslin: false, by: ['the same, collapsed'], lean: realised_mathias_noTree}
+- {cell: '2B', row: qset, souslin: true, by: [tree posets for Q-sets along a tower], lean: realised_qSet_borel}
+- {cell: '2B', row: qset, souslin: false, by: ['tree posets for Q-sets along a tower, and Souslin trees'], lean: realised_qSet_borel_noSouslin}
+- {cell: '3', row: power, souslin: true, by: [Fischer-Steprans], lean: realised_canjar_power}
+- {cell: '3', row: plain, souslin: true, by: [Fischer-Steprans and a Souslin tree], lean: realised_canjar}
+- {cell: '3', row: qset, souslin: true, by: [Q-set posets and Canjar ultrafilters], lean: realised_qset_largeSplitting_tree}
+- {cell: '3', row: qset, souslin: false, by: ['Q-set posets, Canjar ultrafilters and trees'], lean: realised_qset_largeSplitting_noTree}
+- {cell: '3', row: power, souslin: false, by: ['big families of finite sets, Cohen reals and the tree poset'], lean: realised_bigFamilies_cohen_noTree_power}
+- {cell: '3', row: plain, souslin: false, by: ['the same, collapsed'], lean: realised_bigFamilies_cohen_noTree}
+- {cell: '4', row: power, souslin: true, by: [big families of finite sets], lean: realised_filterMiller_power}
+- {cell: '4', row: plain, souslin: true, by: ['the same, collapsed'], lean: realised_filterMiller}
+- {cell: '4', row: power, souslin: false, by: ['big families alternating with the tree poset'], lean: realised_filterMiller_noTree_power}
+- {cell: '4', row: plain, souslin: false, by: ['the same, collapsed'], lean: realised_filterMiller_noTree}
+- {cell: '4', row: qset, souslin: true, by: [tree posets for Q-sets and good families of finite sets], lean: realised_qSet_unsplit}
+- {cell: '4', row: qset, souslin: false, by: ['tree posets for Q-sets, good families of finite sets, and trees'], lean: realised_qSet_unsplit_noSouslin}
+- {cell: '5', row: power, souslin: true, by: [Hechler], lean: realised_hechler_power}
+- {cell: '5', row: plain, souslin: true, by: [Hechler], lean: realised_hechler}
+- {cell: '5', row: plain, souslin: false, by: [Hechler and coherent tree], lean: realised_hechler_noTree}
+- {cell: '5', row: qset, souslin: true, by: [Hechler and avoiding posets], lean: realised_hechler_qset_tree}
+- {cell: '5', row: qset, souslin: false, by: ['Hechler, avoiding posets and Souslin trees'], lean: realised_hechler_qset_noTree}
+- {cell: '5', row: power, souslin: false, by: [Hechler reals alternating with the tree poset], lean: realised_hechler_noTree_power}
+- {cell: '6', row: power, souslin: true, by: [9e], lean: realised_random_bounding_power}
+- {cell: '6', row: plain, souslin: true, by: [9d], lean: realised_random_bounding}
+- {cell: '6', row: power, souslin: false, by: [random over MA], lean: realised_random_martin_power}
+- {cell: '6', row: plain, souslin: false, by: [random over MA], lean: realised_random_martin}
+- {cell: '6B', row: power, souslin: true, by: [11a], lean: realised_laver_power}
+- {cell: '6B', row: plain, souslin: true, by: ['11'], lean: realised_laver}
+- {cell: '6B', row: power, souslin: false, by: [Laver reals alternating with the tree poset], lean: realised_laver_noTree_power}
+- {cell: '6B', row: plain, souslin: false, by: ['the same, collapsed'], lean: realised_laver_noTree}
+- {cell: '6B', row: qset, souslin: true, by: ['measured creatures, alternating with Laver forcing'], lean: realised_qSet_measured}
+- {cell: '6B', row: qset, souslin: false, by: ['the same, with Souslin trees among the iterands'], lean: realised_qSet_measured_noSouslin}
+- {cell: '7', row: power, souslin: true, by: [A1], lean: realised_fsRandom_power}
+- {cell: '7', row: plain, souslin: true, by: [A], lean: realised_fsRandom}
+- {cell: '7', row: plain, souslin: false, by: [narrow posets and Souslin trees], lean: realised_noSouslin_narrow}
+- {cell: '7', row: qset, souslin: true, by: [narrow posets and Q-set iteration], lean: realised_qset_narrow_tree}
+- {cell: '7', row: qset, souslin: false, by: ['narrow posets, Q-set iteration and Souslin trees'], lean: realised_qset_narrow_noTree}
+- {cell: '7', row: power, souslin: false, by: [narrow sets alternating with the tree poset], lean: realised_narrow_noTree_power}
+- {cell: '8', row: power, souslin: false, by: [Cohen reals alternating with the tree poset], lean: realised_noSouslin_cohen_power}
+- {cell: '8', row: power, souslin: true, by: [5b], lean: realised_cohen_power}
+- {cell: '8', row: plain, souslin: true, by: ['2', '3'], lean: realised_cohen}
+- {cell: '8', row: qset, souslin: true, by: [Cohen and Q-set iteration], lean: realised_qset_tree}
+- {cell: '8', row: qset, souslin: false, by: [Cohen and Q-set iteration with Souslin trees], lean: realised_qset_noTree}
+- {cell: '8', row: plain, souslin: false, by: [Cohen reals and Souslin trees], lean: realised_noSouslin_cohen}
+- {cell: '9', row: power, souslin: true, by: [9c], lean: realised_random_cohen_power}
+- {cell: '9', row: plain, souslin: true, by: [9b], lean: realised_random_cohen}
+- {cell: '9', row: power, souslin: false, by: [random over a restricted Martin's axiom], lean: realised_random_keeping_power}
+- {cell: '9', row: plain, souslin: false, by: [random over a restricted Martin's axiom], lean: realised_random_keeping}
+- {cell: '9', row: qset, souslin: true, by: [tree posets for Q-sets], lean: realised_qSet_splitting}
+- {cell: '9', row: qset, souslin: false, by: [tree posets for Q-sets and Souslin trees], lean: realised_qSet_splitting_noSouslin}
+- {cell: '10', row: power, souslin: true, by: [13a], lean: realised_miller_power}
+- {cell: '10', row: plain, souslin: true, by: ['13'], lean: realised_miller}
+- {cell: '11', row: power, souslin: true, by: ['one poset for all partitions, wide trees and a Souslin tree'], lean: realised_noPartition_uniformity_power}
+- {cell: '11', row: plain, souslin: true, by: ['partition posets, wide trees and a Souslin tree'], lean: realised_noPartition_uniformity}
+- {cell: '11', row: qset, souslin: true, by: ['Judah-Shelah coding, partition posets, wide trees and a Souslin tree'], lean: realised_qSet_noPartition_uniformity}
+- {cell: '11', row: power, souslin: false, by: ['one poset for all partitions, wide trees and the tree poset'], lean: realised_noPartition_uniformity_noTree_power}
+- {cell: '11', row: plain, souslin: false, by: ['the same, collapsed'], lean: realised_noPartition_uniformity_noTree}
+- {cell: '11', row: qset, souslin: false, by: ['Judah-Shelah coding, partition posets, wide trees and all Souslin trees'], lean: realised_qSet_noPartition_noSouslin_uniformity}
+- {cell: '11P', row: power, souslin: true, by: [9a], lean: realised_random_power}
+- {cell: '11P', row: plain, souslin: true, by: ['9'], lean: realised_random}
+- {cell: '11P', row: power, souslin: false, by: [wide trees alternating with the tree poset], lean: realised_partition_uniformity_noTree_power}
+- {cell: '11P', row: plain, souslin: false, by: ['the same, collapsed'], lean: realised_partition_uniformity_noTree}
+- {cell: '11P', row: qset, souslin: true, by: ['Q-set coding, a partition built with it, and wide trees'], lean: realised_qSet_partition_uniformity}
+- {cell: '11P', row: qset, souslin: false, by: ['Q-set coding, a partition built with it, wide trees and Souslin trees'], lean: realised_qSet_partition_noSouslin_uniformity}
+- {cell: '10', row: power, souslin: false, by: [Miller reals alternating with the tree poset], lean: realised_miller_noTree_power}
+- {cell: '10', row: plain, souslin: false, by: ['the same, collapsed'], lean: realised_miller_noTree}
+- {cell: '10', row: qset, souslin: true, by: ['coding with small slaloms, alternating with Miller forcing'], lean: realised_qSet_coding}
+- {cell: '10', row: qset, souslin: false, by: ['the same, with Souslin trees among the iterands'], lean: realised_qSet_coding_noSouslin}
+- {cell: '12', row: power, souslin: true, by: ['one poset for all partitions, and a Souslin tree'], lean: realised_noPartition_power}
+- {cell: '12', row: plain, souslin: true, by: [partition posets and a Souslin tree], lean: realised_noPartition}
+- {cell: '12', row: qset, souslin: true, by: ['Judah-Shelah coding, partition posets and a Souslin tree'], lean: realised_qSet_noPartition}
+- {cell: '12', row: power, souslin: false, by: [one poset for all partitions alternating with the tree poset], lean: realised_noPartition_noTree_power}
+- {cell: '12', row: plain, souslin: false, by: ['the same, collapsed'], lean: realised_noPartition_noTree}
+- {cell: '12', row: qset, souslin: false, by: ['Judah-Shelah coding, partition posets and all Souslin trees'], lean: realised_qSet_noPartition_noSouslin}
+- {cell: '12P', row: power, souslin: true, by: [B1, short partition iteration], lean: realised_sacks_power}
+- {cell: '12P', row: plain, souslin: true, by: [B, short partition iteration], lean: realised_sacks}
+- {cell: '12P', row: qset, souslin: true, by: [Q-set coding and a partition built with it], lean: realised_qSet_partition}
+- {cell: '12P', row: qset, souslin: false, by: ['Q-set coding, a partition built with it, and trees'], lean: realised_qSet_partition_noSouslin}
+- {cell: '12P', row: power, souslin: false, by: [Sacks reals alternating with the tree poset], lean: realised_sacks_noTree_power}
+- {cell: '12P', row: plain, souslin: false, by: ['the same, collapsed'], lean: realised_sacks_noTree}
+undetermined: []
