@@ -130,8 +130,11 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianPaths` joins injective paths in P-spaces and `ArtinianInjective` characterises
   local injective path connectedness. `ArtinianHomotopy` studies weakly contractible
   components of normal P-spaces and extremally disconnected quasi-sober spaces.
-  `PseudonormalClosedPoints`
-  and `ArtinianHSpace` use clopen neighbourhoods to obtain focal points and homotopy units.
+  `ArtinianIdeals` obtains a finite ultraconnected cover. `ArtinianDimension`
+  and `ArtinianTorsion` use this cover to study fundamental groups.
+  `ArtinianOrdinalModels` constructs lower set topologies of prescribed size.
+  `ArtinianContractions` and `ArtinianLongChains` give criteria for pointed contractions.
+  `PseudonormalClosedPoints` and `ArtinianHSpace` use clopen neighbourhoods to obtain focal points and homotopy units.
   `Theorems/AlphaSelection` treats products, open extensions and two examples.
   `Theorems/CozeroProducts` and `Theorems/FiniteSumMarker` supply product laws for the
   finite-sum count.
