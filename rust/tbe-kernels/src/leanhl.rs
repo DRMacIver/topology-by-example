@@ -303,11 +303,30 @@ impl Session {
 
     /// Where `ident` goes at the session's scope, returning its index into `self.hrefs` if any.
     fn href_idx(&mut self, hl: &Highlighter, ident: &str) -> Option<usize> {
+        let root_pref = ident.starts_with("_root_.");
+        let h = if root_pref {
+            0
+        } else {
+            let h = hash_of(ident);
+            let tails = hl.get_tails();
+            if !tails.may_contain(h) {
+                return None;
+            }
+            if !tails.ours.contains(&h) && !tails.mathlib.contains(&h) {
+                return None;
+            }
+            h
+        };
         let k = match self.seen.get(ident) {
             Some(&k) => k,
             None => {
                 let scope = self.scope.as_ref().expect("a session is entered before it is asked");
-                let h = hl.lookup(scope, ident, &mut self.buf).map(|t| {
+                let target = if root_pref {
+                    scope.lookup(&hl.resolver, ident, &mut self.buf)
+                } else {
+                    hl.lookup_with_hash(scope, ident, &mut self.buf, h)
+                };
+                let h_entry = target.map(|t| {
                     let raw: Box<str> = match t {
                         Target::Local(p) => {
                             let mut s = String::with_capacity(self.root.len() + p.len());
@@ -325,7 +344,7 @@ impl Session {
                     Href { raw, open: open.into(), plain, noted_gen: 0 }
                 });
                 let k = self.hrefs.len() as u32;
-                self.hrefs.push(h);
+                self.hrefs.push(h_entry);
                 self.seen.insert(ident.into(), k);
                 k
             }
@@ -377,6 +396,45 @@ const A_SPACE: u8 = 16;
 const A_WORD: u8 = 32;
 const A_DIGIT: u8 = 64;
 
+/// Hash sets of every declaration tail in our library and Mathlib, fronted by a compact 2-bit
+/// Bloom filter so unresolved local variables reject in two L2-cached bit checks without touching
+/// either `HashSet` or `Session::seen`.
+struct Tails {
+    bloom: Box<[u64]>,
+    mask: usize,
+    ours: HashSet<u64>,
+    mathlib: HashSet<u64>,
+}
+
+impl Tails {
+    fn build(r: &Resolver) -> Self {
+        let ours = tails(r.decls.keys());
+        let mathlib = tails(r.mathlib.keys());
+        let total = ours.len() + mathlib.len();
+        // ~16 bits per tail, rounded to a power of two (capped at 4M bits = 512 KB for L2 fit).
+        let bits = (total.saturating_mul(16)).clamp(1024, 1 << 22).next_power_of_two();
+        let mut bloom = vec![0u64; bits >> 6].into_boxed_slice();
+        let mask = bits - 1;
+        for &h in ours.iter().chain(mathlib.iter()) {
+            let b1 = (h as usize) & mask;
+            let b2 = ((h >> 24) as usize) & mask;
+            bloom[b1 >> 6] |= 1u64 << (b1 & 63);
+            bloom[b2 >> 6] |= 1u64 << (b2 & 63);
+        }
+        Self { bloom, mask, ours, mathlib }
+    }
+
+    #[inline]
+    fn may_contain(&self, h: u64) -> bool {
+        let b1 = (h as usize) & self.mask;
+        if (self.bloom[b1 >> 6] & (1u64 << (b1 & 63))) == 0 {
+            return false;
+        }
+        let b2 = ((h >> 24) as usize) & self.mask;
+        (self.bloom[b2 >> 6] & (1u64 << (b2 & 63))) != 0
+    }
+}
+
 /// The highlighter's fixed tables, from Pygments' Lean 4 lexer (supplied by the caller).
 pub struct Highlighter {
     /// which highlighter this is, for a [`Session`]
@@ -397,7 +455,7 @@ pub struct Highlighter {
     lo_html: Vec<Box<str>>,
     /// a hash of every name that a declaration's name ends with after a dot (or is), and the
     /// same of Mathlib's: an identifier that is none of them resolves to nothing at any scope
-    tails: std::sync::OnceLock<(HashSet<u64>, HashSet<u64>)>,
+    tails: std::sync::OnceLock<Tails>,
     pub resolver: Resolver,
 }
 
@@ -561,25 +619,56 @@ impl Highlighter {
         }
     }
 
-    /// `Scope::lookup`, asking the tables only about an identifier that some name ends with.
-    fn lookup(&self, scope: &Scope, ident: &str, buf: &mut String) -> Option<Target<'_>> {
+    #[inline]
+    fn get_tails(&self) -> &Tails {
+        self.tails.get_or_init(|| Tails::build(&self.resolver))
+    }
+
+    /// `Scope::lookup` when `h = hash_of(ident)` was already computed and passed `Tails`.
+    fn lookup_with_hash(&self, scope: &Scope, ident: &str, buf: &mut String, h: u64) -> Option<Target<'_>> {
         let r = &self.resolver;
-        if ident.starts_with("_root_.") {
-            return scope.lookup(r, ident, buf);
-        }
-        let (ours, mathlib) = self.tails.get_or_init(|| (tails(r.decls.keys()), tails(r.mathlib.keys())));
-        let h = hash_of(ident);
-        if ours.contains(&h) {
-            if let Some(t) = scope.lookup_in(&r.decls, ident, buf) {
-                return Some(Target::Local(t));
+        let t = self.get_tails();
+        if t.ours.contains(&h) {
+            if let Some(hit) = scope.lookup_in(&r.decls, ident, buf) {
+                return Some(Target::Local(hit));
             }
         }
-        if mathlib.contains(&h) {
-            if let Some(t) = scope.lookup_in(&r.mathlib, ident, buf) {
-                return Some(Target::Url(t));
+        if t.mathlib.contains(&h) {
+            if let Some(hit) = scope.lookup_in(&r.mathlib, ident, buf) {
+                return Some(Target::Url(hit));
             }
         }
         None
+    }
+
+    /// The end of the run of [`name_rest`] characters from `j`, plus whether every character in
+    /// the run is an ASCII word character (`[A-Za-z0-9_]`, so a segment starting with an ASCII
+    /// letter is guaranteed to satisfy `str.isidentifier()`).
+    #[inline]
+    fn name_run_pure(&self, code: &str, mut j: usize) -> (usize, bool) {
+        let b = code.as_bytes();
+        let mut pure = true;
+        while j < b.len() {
+            let x = b[j];
+            if x < 0x80 {
+                let fl = self.ascii[x as usize];
+                if fl & A_NAME_REST == 0 {
+                    break;
+                }
+                if fl & A_WORD == 0 {
+                    pure = false;
+                }
+                j += 1;
+            } else {
+                let c = code[j..].chars().next().unwrap();
+                if !name_rest(c) {
+                    break;
+                }
+                pure = false;
+                j += c.len_utf8();
+            }
+        }
+        (j, pure)
     }
 
     /// 1 for a word keyword, 2 for an error keyword, 0 for any other word.
@@ -904,8 +993,18 @@ impl Highlighter {
         let mut i = 0;
         while i < n {
             let x = b[i];
-            let (c, clen) = char_at(code, i);
             let class = if x < 0x80 { self.ascii[x as usize] } else { 0 };
+            // Fast path: emit contiguous ASCII whitespace runs in one slice copy.
+            if class & A_SPACE != 0 {
+                let mut j = i + 1;
+                while j < n && b[j] < 0x80 && (self.ascii[b[j] as usize] & A_SPACE) != 0 {
+                    j += 1;
+                }
+                out.push_str(&code[i..j]);
+                i = j;
+                continue;
+            }
+            let (c, clen) = char_at(code, i);
             if pygments {
                 let rest = &code[i..];
                 if x == b'/' && rest.starts_with("/-") {
@@ -1003,10 +1102,15 @@ impl Highlighter {
                 let dots = &mut session.dots;
                 dots.clear();
                 let mut j = i + clen;
+                let mut all_pure = x < 0x80;
                 loop {
-                    j = self.name_run(code, j);
+                    let (next_j, seg_pure) = self.name_run_pure(code, j);
+                    j = next_j;
+                    all_pure &= seg_pure;
                     if j + 1 < n && b[j] == b'.' && self.name_first_no_us(char_at(code, j + 1).0) {
                         dots.push(j - i);
+                        let nb = b[j + 1];
+                        all_pure &= nb < 0x80;
                         j += 1 + char_at(code, j + 1).1;
                     } else {
                         break;
@@ -1037,30 +1141,32 @@ impl Highlighter {
                         out.push_str(v);
                         continue;
                     }
-                    match self.kw_prefix_kind(v, info) {
-                        0 => {}
-                        1 => {
-                            if !pygments {
-                                return RunResult::RetryPygments;
-                            }
-                        }
-                        _ => {
-                            // Common Lean tactic/keyword with trailing `!` (e.g. `using!`):
-                            // Pygments lexes the keyword then `!` as operator.
-                            if !attribute && v.ends_with('!') && v.len() > 1 {
-                                let kw_part = &v[..v.len() - 1];
-                                let k = self.kw(kw_part);
-                                if k == 1 && !(pygments && start > 0 && self.word_before(code, start, info)) {
-                                    if !pygments {
-                                        return RunResult::RetryPygments;
-                                    }
-                                    out.push_str("<span class=\"lk\">");
-                                    out.push_str(kw_part);
-                                    out.push_str("</span><span class=\"lo\">!</span>");
-                                    continue;
+                    if !all_pure {
+                        match self.kw_prefix_kind(v, info) {
+                            0 => {}
+                            1 => {
+                                if !pygments {
+                                    return RunResult::RetryPygments;
                                 }
                             }
-                            return RunResult::Fallback;
+                            _ => {
+                                // Common Lean tactic/keyword with trailing `!` (e.g. `using!`):
+                                // Pygments lexes the keyword then `!` as operator.
+                                if !attribute && v.ends_with('!') && v.len() > 1 {
+                                    let kw_part = &v[..v.len() - 1];
+                                    let k = self.kw(kw_part);
+                                    if k == 1 && !(pygments && start > 0 && self.word_before(code, start, info)) {
+                                        if !pygments {
+                                            return RunResult::RetryPygments;
+                                        }
+                                        out.push_str("<span class=\"lk\">");
+                                        out.push_str(kw_part);
+                                        out.push_str("</span><span class=\"lo\">!</span>");
+                                        continue;
+                                    }
+                                }
+                                return RunResult::Fallback;
+                            }
                         }
                     }
                     let idx = session.href_idx(self, v);
@@ -1081,10 +1187,12 @@ impl Highlighter {
                         need_pygments = true;
                         break;
                     }
-                    match self.kw_prefix_kind(seg, info) {
-                        0 => {}
-                        1 => need_pygments = true,
-                        _ => return RunResult::Fallback,
+                    if !all_pure {
+                        match self.kw_prefix_kind(seg, info) {
+                            0 => {}
+                            1 => need_pygments = true,
+                            _ => return RunResult::Fallback,
+                        }
                     }
                     from = end + 1;
                 }

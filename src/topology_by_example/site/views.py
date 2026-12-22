@@ -1324,23 +1324,41 @@ def _column_rows(site: Site, pid: str, root: str) -> Pieces:
         col_space_cache[root] = space_ids
     ids: list = []
     extend = ids.extend
+    own_cond = site.__dict__.get("_own_conditions")
+    if own_cond is None:
+        own_cond = site._own_conditions = site._memo_table("own_conditions")
+    reasons_1 = site.__dict__.get("_reasons_1")
+    if reasons_1 is None:
+        reasons_1 = site._reasons_1 = site._memo_table("reasons_1")
+    own_get = own_cond.get
+    r1_get = reasons_1.get
     for sid, a, a1, a2 in space_ids:
         cell = cells[(sid, pid)]
-        how = reason(cell)
+        d = cell.derivation
+        val = cell.value
+        how = None
+        if d is not None and not d.asserted and val != "independent":
+            prems = d.premises
+            if len(prems) == 1:
+                p0 = prems[0]
+                if p0[0] == sid and own_get(d.theorem):
+                    how = r1_get((d.theorem, p0[1], p0[2]))
+            if how is None:
+                how = reason(cell)
         if how is None:
             how = how_word(cell)
-        if cell.derivation is None and cell.value != "independent" and not cell.explained:
-            key = ("column-known", cell.value, how)
+        if d is None and val != "independent" and not cell.explained:
+            key = ("column-known", val, how)
             b = get(key)
             if b is None:
-                b = add(key, f'{site.value_html(cell.value)}</td>\n      <td>{site.how_text(cell, True)}\n</td>\n'
+                b = add(key, f'{site.value_html(val)}</td>\n      <td>{site.how_text(cell, True)}\n</td>\n'
                              f'      </tr>\n')
             extend((a, a1, prop, a2, b))
         else:
-            key = ("column-linked", cell.value, how, drafts and cell.status != "lean" and not cell.explained)
+            key = ("column-linked", val, how, drafts and cell.status != "lean" and not cell.explained)
             b = get(key)
             if b is None:
-                b = add(key, f'{site.value_html(cell.value)}</td>\n      <td><a href="')
+                b = add(key, f'{site.value_html(val)}</td>\n      <td><a href="')
                 add((key, 1), f'">{site.how_text(cell, True)}</a>'
                               f'{"" if cell.explained else site.draft_html(cell.status)}\n</td>\n      </tr>\n')
             extend((a, a1, prop, a2, b, a1, prop, b + 1))
