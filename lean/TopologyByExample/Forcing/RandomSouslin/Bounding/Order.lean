@@ -48,8 +48,8 @@ noncomputable def thresholdPoset (h₀ : IsForcedRelation M P p₀ E) (s₀ : ZF
           fun h x hx ↦ ⟨x, h hx, rfl⟩⟩).toDefinablePred
   have hQ : ZFSet.sep (fun s ↦ Adm m p₀ E s ∧ ran s₀ ⊆ ran s) (finSeqs (pointPairs M.carrier)) ∈
       M.carrier := sep_mem' hF (definable_and
-        ((definable1_adm m h₀.mem h₀.mem_P).app (.var 0))
-        (hle.app (.var 0) (.const (trans hF hs₀.1))))
+        ((definable1_adm m h₀.mem h₀.mem_P).app_term (.var 0))
+        (hle.app_term (.var 0) (.const (trans hF hs₀.1))))
   { P := ZFSet.sep (fun s ↦ Adm m p₀ E s ∧ ran s₀ ⊆ ran s) (finSeqs (pointPairs M.carrier))
     le := ZFSet.pairSep (fun s t ↦ ran t ⊆ ran s)
       (ZFSet.sep (fun s ↦ Adm m p₀ E s ∧ ran s₀ ⊆ ran s) (finSeqs (pointPairs M.carrier)))

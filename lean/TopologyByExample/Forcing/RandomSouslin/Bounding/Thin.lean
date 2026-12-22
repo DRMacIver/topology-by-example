@@ -153,14 +153,14 @@ theorem IsForcedRelation.exists_thin (h₀ : IsForcedRelation M P p₀ E) {A F J
   -- the same length
   have hd1 : Definable2 M.carrier (fun ξ n ↦ dom (apply F ξ) = n) := by
     have : Definable2 M.carrier (fun x n ↦ dom x = n) := (pureDelta0_dom_eq 0 1).toDefinablePred
-    exact this.app (termApply (.const hF) (.var 0)) (.var 1)
+    exact this.app_term (termApply (.const hF) (.var 0)) (.var 1)
   obtain ⟨n, hn, hJ₁u⟩ := hJu.exists_fibre hJ hJs omega_mem isCountableIn_omega hd1 fun ξ hξ ↦ by
     obtain ⟨n, hn, hf⟩ := mem_finSeqs.mp (hfs ξ hξ)
     exact ⟨n, hn, dom_eq_of_isFunc hf⟩
   have hnM' := trans (M := M.carrier) omega_mem hn
   obtain ⟨n, rfl⟩ := mem_omega_iff.mp hn
   set J₁ := ZFSet.sep (fun ξ ↦ dom (apply F ξ) = zfNat n) J with hJ₁d
-  have hJ₁ : J₁ ∈ M.carrier := sep_mem' hJ (hd1.app (.var 0) (.const hnM'))
+  have hJ₁ : J₁ ∈ M.carrier := sep_mem' hJ (hd1.app_term (.var 0) (.const hnM'))
   have hJ₁J : J₁ ⊆ J := ZFSet.sep_subset
   have hterm (ξ : ZFSet.{u}) (hξ : ξ ∈ J₁) (i : ℕ) (hi : i < n) : ∃ a ∈ W, ∃ c d : ℕ,
       ZFSet.pair (zfNat i) (ZFSet.pair a (ZFSet.pair (zfNat c) (zfNat d))) ∈ apply F ξ := by
@@ -182,10 +182,10 @@ theorem IsForcedRelation.exists_thin (h₀ : IsForcedRelation M P p₀ E) {A F J
     refine definable_finset_all _ fun i _ ↦ definable_and (Term.bex (Q := fun a ρ ↦
       ZFSet.pair (zfNat i) (ZFSet.pair a (ρ (2 * i + 1))) ∈ apply F (ρ 0) ∧
         Exceeds m p₀ E (apply F (ρ 0)) a (ρ (2 * i + 2))) (.const hW) (definable_and ?_ ?_))
-          (definable2_fracLt.app (.var _) (.var _))
+          (definable2_fracLt.app_term (.var _) (.var _))
     · exact Term.in_ (.pair (.const (hnM i)) (.pair (.var 0) (.var (2 * i + 1 + 1))))
         (termApply (.const hF) (.var 1))
-    · exact (definable_exceeds m h₀.mem h₀.mem_P).app (termApply (.const hF) (.var 1)) (.var 0)
+    · exact (definable_exceeds m h₀.mem h₀.mem_P).app_term (termApply (.const hF) (.var 1)) (.var 0)
         (.var (2 * i + 2 + 1))
   obtain ⟨v, hv, hJ₂u, hJ₂⟩ := hJ₁u.exists_fibre_vector hww hwwc (2 * n) hΦ
     (fun ρ ρ' hρ h i hi ↦ by

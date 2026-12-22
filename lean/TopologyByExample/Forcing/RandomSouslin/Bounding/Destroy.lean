@@ -160,10 +160,10 @@ private theorem exists_unbounded (h₀ : IsForcedTransitive M P p₀ E) (hP : Ha
   -- the dense sets
   have hDd1 : Definable2 M.carrier (fun γ s ↦ ∃ a ∈ W, HasPoint M.carrier a s ∧ γ ∈ a) :=
     Term.bex (Q := fun a ρ ↦ HasPoint M.carrier a (ρ 1) ∧ ρ 0 ∈ a) (.const hW)
-      (definable_and (hpd.app (.var 0) (.var 2)) (Term.in_ (.var 1) (.var 0)))
+      (definable_and (hpd.app_term (.var 0) (.var 2)) (Term.in_ (.var 1) (.var 0)))
   let D (γ : ZFSet.{u}) := ZFSet.sep (fun s ↦ ∃ a ∈ W, HasPoint M.carrier a s ∧ γ ∈ a) Q.P
   have hD (γ : ZFSet.{u}) (hγ : γ ∈ W) : D γ ∈ M.carrier :=
-    sep_mem' Q.P_mem (hDd1.app (.const (trans hW hγ)) (.var 0))
+    sep_mem' Q.P_mem (hDd1.app_term (.const (trans hW hγ)) (.var 0))
   have hDd (γ : ZFSet.{u}) (hγ : γ ∈ W) : Q.IsDense (D γ) := by
     intro r hr
     obtain ⟨hrA, hrs⟩ := hQm.mp hr
@@ -180,7 +180,7 @@ private theorem exists_unbounded (h₀ : IsForcedTransitive M P p₀ E) (hP : Ha
     (P := fun γ d ↦ ∀ s ∈ Q.P, s ∈ d ↔ ∃ a ∈ W, HasPoint M.carrier a s ∧ γ ∈ a)
     (Term.ball (Q := fun s ρ ↦ s ∈ ρ 1 ↔ ∃ a ∈ W, HasPoint M.carrier a s ∧ ρ 0 ∈ a)
       (.const Q.P_mem) (definable_iff (Term.in_ (.var 0) (.var 2))
-        (hDd1.app (.var 1) (.var 0)))) fun γ hγ ↦
+        (hDd1.app_term (.var 1) (.var 0)))) fun γ hγ ↦
           ⟨D γ, (mem_powersetIn Q.P_mem).mpr ⟨hD γ hγ, ZFSet.sep_subset⟩, fun s hs ↦ by
             rw [ZFSet.mem_sep, and_iff_right hs]⟩
   have hφD (γ : ZFSet.{u}) (hγ : γ ∈ W) : apply φ γ = D γ := by
@@ -216,7 +216,7 @@ private theorem exists_unbounded (h₀ : IsForcedTransitive M P p₀ E) (hP : Ha
       exact hDd γ hγ
   let A := ZFSet.sep (fun a ↦ ∃ s ∈ H, HasPoint M.carrier a s) W
   have hA : A ∈ M.carrier := sep_mem' hW (Term.bex (Q := fun s ρ ↦ HasPoint M.carrier (ρ 0) s)
-    (.const hH) (hpd.app (.var 1) (.var 0)))
+    (.const hH) (hpd.app_term (.var 1) (.var 0)))
   refine ⟨A, hA, ZFSet.sep_subset, fun γ hγ ↦ ?_, fun F hF ↦ ?_⟩
   · obtain ⟨s, hs, hsD⟩ := hmeet _ (hφr γ hγ)
     obtain ⟨-, a, ha, has, hγa⟩ := ZFSet.mem_sep.mp hsD

@@ -37,19 +37,19 @@ section Definable
 variable {N : Set ZFSet.{u}}
 
 /-- A definable property of terms is definable. -/
-theorem Definable1.app {Q : ZFSet.{u} → Prop} (hQ : Definable1 N Q)
+theorem Definable1.app_term {Q : ZFSet.{u} → Prop} (hQ : Definable1 N Q)
     {t : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : Term N t) : DefinablePred N (fun ρ ↦ Q (t ρ)) :=
   Term.subst (Q := fun x _ ↦ Q x) ht (hQ.of_iff fun _ _ ↦ Iff.rfl)
 
 /-- A definable relation between terms is definable. -/
-theorem Definable2.app {Q : ZFSet.{u} → ZFSet.{u} → Prop} (hQ : Definable2 N Q)
+theorem Definable2.app_term {Q : ZFSet.{u} → ZFSet.{u} → Prop} (hQ : Definable2 N Q)
     {t s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : Term N t) (hs : Term N s) :
     DefinablePred N (fun ρ ↦ Q (t ρ) (s ρ)) :=
   Term.subst (Q := fun x ρ ↦ Q x (s ρ)) ht (Term.subst (Q := fun y ρ ↦ Q (ρ 0) y) (hs.lift 1)
     ((hQ.reindex (fun | 0 => 1 | _ => 0)).of_iff fun _ _ ↦ Iff.rfl))
 
 /-- A definable ternary relation between terms is definable. -/
-theorem Definable3.app {Q : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop} (hQ : Definable3 N Q)
+theorem Definable3.app_term {Q : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop} (hQ : Definable3 N Q)
     {t s r : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ht : Term N t) (hs : Term N s) (hr : Term N r) :
     DefinablePred N (fun ρ ↦ Q (t ρ) (s ρ) (r ρ)) :=
   Term.subst (Q := fun x ρ ↦ Q x (s ρ) (r ρ)) ht
@@ -64,7 +64,7 @@ theorem definable_inRan [TransitiveModel N] {t s : (ℕ → ZFSet.{u}) → ZFSet
     ((PureDelta0.bex_ran 1 (PureDelta0.eq 0 1)).of_iff (Q := fun ρ : ℕ → ZFSet.{u} ↦
       ρ 0 ∈ ran (ρ 1)) fun ρ ↦ ⟨fun ⟨x, hx, h⟩ ↦ (show x = ρ 0 from h) ▸ hx,
         fun h ↦ ⟨_, h, rfl⟩⟩).toDefinablePred
-  exact h.app ht hs
+  exact h.app_term ht hs
 
 /-- Quantification over the range of a term keeps definability. -/
 theorem definable_ballRan [TransitiveModel N] {s : (ℕ → ZFSet.{u}) → ZFSet.{u}} (hs : Term N s)
@@ -291,7 +291,7 @@ theorem definable_bins {ι : Type*} [Finite ι] (K : ℕ)
   have h1 := P.one_mem
   have hle : Definable1 M.carrier (fun p ↦ ¬ (p ∈ P.P ∧ P.one ∈ P.P ∧
       (K : ℝ) * m.μ.real (m.c p) ≤ j * m.μ.real (m.c P.one))) :=
-    (Definable2.app (m.definable_le K j) (.var 0) (.const h1)).not
+    (Definable2.app_term (m.definable_le K j) (.var 0) (.const h1)).not
   refine (Term.bex (Q := fun p ρ ↦ S i ρ p ∧ ¬ (p ∈ P.P ∧ P.one ∈ P.P ∧
     (K : ℝ) * m.μ.real (m.c p) ≤ j * m.μ.real (m.c P.one))) (.const hP)
       ((hS i).and hle)).of_iff fun ρ hρ ↦ ?_

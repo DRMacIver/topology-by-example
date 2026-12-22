@@ -95,7 +95,8 @@ theorem definable_same (hE : E ∈ M) (hγ : γ ∈ M) {t s r : (ℕ → ZFSet.{
   have hP := P.P_mem
   have hle : Definable2 M P.Le := (P.delta0_le 0 1).toDefinable
   refine definable_and (Term.in_ hr (.const hP)) (Term.ball (Q := fun q ρ ↦ P.Le q (r ρ) → ∀ a ∈ γ,
-    (Rel E a (t ρ) q ↔ Rel E a (s ρ) q)) (.const hP) (definable_imp (hle.app (.var 0) (hr.lift 1))
+    (Rel E a (t ρ) q ↔ Rel E a (s ρ) q)) (.const hP) (definable_imp
+      (hle.app_term (.var 0) (hr.lift 1))
       (Term.ball (Q := fun a ρ ↦ Rel E a (t (fun i ↦ ρ (i + 1))) (ρ 0) ↔
         Rel E a (s (fun i ↦ ρ (i + 1))) (ρ 0)) (.const hγ) (definable_iff
           (definable_rel hE (.var 0) (ht.lift 2) (.var 1))
@@ -167,10 +168,11 @@ theorem IsForcedTransitive.exists_types (h₀ : IsForcedTransitive M P p₀ E)
       ∀ i ∈ b, γ ⊆ i → ∀ q ∈ P.P, P.Le q p → ¬ Same P E γ i b q
     have hR : Definable2 M.carrier R := by
       refine definable_and (Term.in_ (.const hγM) (.var 0)) (definable_and
-        (hle.app (.var 1) (.const hp₀M)) (Term.ball (Q := fun i ρ ↦ γ ⊆ i → ∀ q ∈ P.P,
+        (hle.app_term (.var 1) (.const hp₀M)) (Term.ball (Q := fun i ρ ↦ γ ⊆ i → ∀ q ∈ P.P,
           P.Le q (ρ 1) → ¬ Same P E γ i (ρ 0) q) (.var 0) (definable_imp
             (Term.subset (.const hγM) (.var 0)) (Term.ball (Q := fun q ρ ↦ P.Le q (ρ 2) →
-              ¬ Same P E γ (ρ 0) (ρ 1) q) (.const hPP) (definable_imp (hle.app (.var 0) (.var 3))
+              ¬ Same P E γ (ρ 0) (ρ 1) q) (.const hPP) (definable_imp
+                (hle.app_term (.var 0) (.var 3))
                 (definable_same hE hγM (.var 1) (.var 2) (.var 0)).not)))))
     let Z := ZFSet.pairSep R W P.P
     have hZ : Z ∈ M.carrier := pairSep_mem hR hW hPP

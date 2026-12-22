@@ -133,21 +133,22 @@ theorem keepsFamily_of_hasUniformFamilies {Q : ForcingPoset N} {B : ZFSet.{u}} (
         ¬ Q.Compat (ρ 0) (ρ 3)) (.const hω) ?_
     exact definable_imp (Term.in_ (.pair (.pair (.var 2) (.var 0)) (.var 1)) (.const hV))
       (definable_imp (Term.in_ (.pair (.var 3) (.pair (.var 2) (.var 0))) (.const hB))
-        (hc.app (.var 1) (.var 4)).not)
+        (hc.app_term (.var 1) (.var 4)).not)
   have hex (ρ : ZFSet.{u}) (hρ : ρ ∈ aleph1In N) :
       ∃ m ∈ ZFSet.omega.{u}, ∃ p ∈ Q.P, Bad ρ p m := by
     obtain ⟨p, hp, m, hm, h⟩ := hno ρ hρ
     exact ⟨m, hm, p, hp, fun n hn hmn r hr v hv hrV hρB ↦ h n hn hmn r hr v hv (hVD hrV).2 hρB⟩
   have hd1 : Definable2 N (fun ρ m ↦ ∃ p ∈ Q.P, Bad ρ p m) :=
-    Term.bex (Q := fun p ρ ↦ Bad (ρ 0) p (ρ 1)) (.const hP) (hBad.app (.var 1) (.var 0) (.var 2))
+    Term.bex (Q := fun p ρ ↦ Bad (ρ 0) p (ρ 1)) (.const hP)
+      (hBad.app_term (.var 1) (.var 0) (.var 2))
   obtain ⟨m, hm, hJu⟩ := isCofinalAleph1In_aleph1In.exists_fibre hW (fun _ h ↦ h) hω
     isCountableIn_omega hd1 hex
   have hmN := trans hω hm
   set J := ZFSet.sep (fun ρ ↦ ∃ p ∈ Q.P, Bad ρ p m) (aleph1In N)
-  have hJ : J ∈ N := sep_mem' hW (hd1.app (.var 0) (.const hmN))
+  have hJ : J ∈ N := sep_mem' hW (hd1.app_term (.var 0) (.const hmN))
   obtain ⟨q, hq, hqf, hqs⟩ := exists_selector_of_definable (M := N) hW hP
     (P := fun ρ p ↦ ρ ∈ J → Bad ρ p m) (definable_imp (Term.in_ (.var 0) (.const hJ))
-      (hBad.app (.var 0) (.var 1) (.const hmN))) fun ρ _ ↦ by
+      (hBad.app_term (.var 0) (.var 1) (.const hmN))) fun ρ _ ↦ by
         by_cases h : ρ ∈ J
         · obtain ⟨-, p, hp, h⟩ := ZFSet.mem_sep.mp h
           exact ⟨p, hp, fun _ ↦ h⟩
@@ -167,7 +168,7 @@ theorem keepsFamily_of_hasUniformFamilies {Q : ForcingPoset N} {B : ZFSet.{u}} (
       ∃ z ∈ Q.P, ZFSet.pair (ZFSet.pair (ρ 0) v) z ∈ V ∧ Q.Compat z r) (.const hω) ?_
     refine definable_and (Term.eq (.var 2) (.pair (.var 1) (.var 0))) ?_
     refine Term.bex (Q := fun z ρ ↦ ZFSet.pair (ZFSet.pair (ρ 1) (ρ 0)) z ∈ V ∧ Q.Compat z r)
-      (.const hP) (definable_and ?_ (hc.app (.var 0) (.const hrN)))
+      (.const hP) (definable_and ?_ (hc.app_term (.var 0) (.const hrN)))
     exact Term.in_ (.pair (.pair (.var 2) (.var 1)) (.var 0)) (.const hV)
   obtain ⟨ξ, hξ, hhit⟩ := hu X hX fun n hn ↦ by
     obtain ⟨v, hv, z, hz, hzV, hzr⟩ := hVt n hn r hr

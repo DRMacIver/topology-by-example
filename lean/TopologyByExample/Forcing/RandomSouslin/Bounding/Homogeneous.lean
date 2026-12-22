@@ -60,12 +60,12 @@ private theorem exists_deciding (hP : HasCCC M.carrier P) {F : ZFSet.{u} → ZFS
   have hcp : Definable2 M.carrier P.Compat := (P.delta0_compat 0 1).toDefinable
   have hdec : Definable2 M.carrier (fun s p ↦ ∀ a ∈ ran s, F a p ∨ Perp P (F a) p) :=
     definable_ballRan (Q := fun a ρ ↦ F a (ρ 1) ∨ Perp P (F a) (ρ 1)) (.var 0)
-      (definable_or (hF.app (.var 0) (.var 2)) (hF.perp.app (.var 0) (.var 2)))
+      (definable_or (hF.app_term (.var 0) (.var 2)) (hF.perp.app_term (.var 0) (.var 2)))
   have hR : Definable2 M.carrier R :=
     definable_and (Term.ball (Q := fun p ρ ↦ ∀ a ∈ ran (ρ 0), F a p ∨ Perp P (F a) p) (.var 1)
-      (hdec.app (.var 1) (.var 0)))
+      (hdec.app_term (.var 1) (.var 0)))
       (Term.ball (Q := fun q ρ ↦ ∃ a ∈ ρ 1, P.Compat q a) (.const hPP)
-        (Term.bex (Q := fun a ρ ↦ P.Compat (ρ 0) a) (.var 2) (hcp.app (.var 1) (.var 0))))
+        (Term.bex (Q := fun a ρ ↦ P.Compat (ρ 0) a) (.var 2) (hcp.app_term (.var 1) (.var 0))))
   have hdense (A : Finset ZFSet.{u}) (hAΓ : ∀ a ∈ A, a ∈ Γ) (p : ZFSet.{u}) (hp : p ∈ P.P) :
       ∃ q, P.Le q p ∧ ∀ a ∈ A, F a q ∨ Perp P (F a) q := by
     induction A using Finset.cons_induction with
@@ -93,7 +93,7 @@ private theorem exists_deciding (hP : HasCCC M.carrier P) {F : ZFSet.{u} → ZFS
       obtain ⟨i, hi⟩ := mem_ran.mp (show a ∈ ran s by simpa using ha)
       exact (ZFSet.pair_mem_prod.mp (hf.1 hi)).2
     let D := ZFSet.sep (fun p ↦ ∀ a ∈ ran s, F a p ∨ Perp P (F a) p) P.P
-    have hD : D ∈ M.carrier := sep_mem' hPP (hdec.app (.const hsM) (.var 0))
+    have hD : D ∈ M.carrier := sep_mem' hPP (hdec.app_term (.const hsM) (.var 0))
     obtain ⟨A, hA, hAD, hmax⟩ := exists_max_antichain_in_subset P hD ZFSet.sep_subset
     refine ⟨A, hA, fun p hp ↦ (ZFSet.mem_sep.mp (hAD hp)).2, fun q hq ↦ ?_⟩
     obtain ⟨r, hrq, hr⟩ := hdense hsf.toFinset hsΓ q hq
@@ -258,10 +258,10 @@ theorem exists_homogeneous (hP : HasCCC M.carrier P) {S F : ZFSet.{u} → ZFSet.
     refine m.definable_bins N (fun i ρ ↦ T i (ρ 0) (fun k ↦ ρ (k + 1)))
       (fun i ρ hρ ↦ hreg i _ (hρ 0) _ fun k ↦ hρ (k + 1)) (fun i ↦ definable_and ?_
         (definable_ballRan (Q := fun a ρ ↦ Perp P (F a) (ρ 0)) (.var 1)
-          (hF.perp.app (.var 0) (.var 1)))) Φ
+          (hF.perp.app_term (.var 0) (.var 1)))) Φ
     refine Fin.cases ?_ (fun k ↦ ?_) i
-    · exact hS.app (.var 2) (.var 0)
-    · exact definable2_under.app (.var (k + 1 + 2)) (.var 0)
+    · exact hS.app_term (.var 2) (.var 0)
+    · exact definable2_under.app_term (.var (k + 1 + 2)) (.var 0)
   have hval (ρ : ℕ → ZFSet.{u}) (hρ : ∀ k, ρ k ∈ M.carrier) (s : ZFSet.{u}) (hs : s ∈ finSeqs Γ)
       (A : Finset ZFSet.{u}) (hA : ∀ a, a ∈ ran s ↔ a ∈ A) (i : Fin (N + 1)) :
       m.prob (T i s ρ) = m.μ.real (m.event

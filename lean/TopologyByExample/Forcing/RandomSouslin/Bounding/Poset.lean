@@ -151,7 +151,7 @@ theorem definable2_fracLt : Definable2 N (FracLt N) := by
       ¬ HasInjectionIn N (ZFSet.prod (ρ 0) (ρ 1)) (ZFSet.prod (ρ 2) j')) (.const omega_mem) ?_
   exact definable_and (Term.eq (.var 4) (.pair (.var 3) (.var 2))) (definable_and
     (Term.eq (.var 5) (.pair (.var 1) (.var 0)))
-    (hi.app (termProd (.var 1) (.var 2)) (termProd (.var 3) (.var 0))).not)
+    (hi.app_term (termProd (.var 1) (.var 2)) (termProd (.var 3) (.var 0))).not)
 
 /-- The order of fractions has its usual meaning. -/
 theorem fracLt_iff {i j i' j' : ℕ} : FracLt N (ZFSet.pair (zfNat i) (zfNat j))
@@ -255,8 +255,8 @@ private theorem definable_exceeds (hE : E ∈ M.carrier) (hp₀ : p₀ ∈ P.P) 
         (fun | 0 => 2 | 1 => 0 | _ => 1)).of_iff fun _ _ ↦ Iff.rfl
   refine Term.bex (Q := fun p ρ ↦ P.Le p p₀ ∧ Above m p₀ (ρ 2) p ∧ ∀ y ∈ ran (ρ 0),
     ∀ b ∈ aleph1In M.carrier, ∀ t' ∈ ZFSet.prod ZFSet.omega ZFSet.omega, y = ZFSet.pair b t' →
-      Perp P (Rel E b (ρ 1)) p) (.const hPP) (definable_and (hle.app (.var 0) (.const hp₀M))
-        (definable_and ((definable_above m hp₀).app (.var 3) (.var 0)) (definable_ballRan
+      Perp P (Rel E b (ρ 1)) p) (.const hPP) (definable_and (hle.app_term (.var 0) (.const hp₀M))
+        (definable_and ((definable_above m hp₀).app_term (.var 3) (.var 0)) (definable_ballRan
           (Q := fun y ρ ↦ ∀ b ∈ aleph1In M.carrier, ∀ t' ∈ ZFSet.prod ZFSet.omega ZFSet.omega,
             y = ZFSet.pair b t' → Perp P (Rel E b (ρ 2)) (ρ 0)) (.var 1) ?_)))
   refine Term.ball (Q := fun b ρ ↦ ∀ t' ∈ ZFSet.prod ZFSet.omega ZFSet.omega,
@@ -264,7 +264,7 @@ private theorem definable_exceeds (hE : E ∈ M.carrier) (hp₀ : p₀ ∈ P.P) 
   refine Term.ball (Q := fun t' ρ ↦ ρ 1 = ZFSet.pair (ρ 0) t' → Perp P (Rel E (ρ 0) (ρ 4)) (ρ 2))
     (.const hww) ?_
   exact definable_imp (Term.eq (.var 2) (.pair (.var 1) (.var 0)))
-    (hperp.app (.var 5) (.var 1) (.var 3))
+    (hperp.app_term (.var 5) (.var 1) (.var 3))
 
 /-- The set of conditions is definable in the model. -/
 theorem definable1_adm (hE : E ∈ M.carrier) (hp₀ : p₀ ∈ P.P) :
@@ -279,8 +279,8 @@ theorem definable1_adm (hE : E ∈ M.carrier) (hp₀ : p₀ ∈ P.P) :
   refine Term.ball (Q := fun t ρ ↦ ρ 1 = ZFSet.pair (ρ 0) t → Valid m p₀ t ∧
     Exceeds m p₀ E (ρ 2) (ρ 0) t) (.const hww) ?_
   exact definable_imp (Term.eq (.var 2) (.pair (.var 1) (.var 0))) (definable_and
-    ((definable_valid m hp₀).app (.var 0))
-    ((definable_exceeds m hE hp₀).app (.var 3) (.var 1) (.var 0)))
+    ((definable_valid m hp₀).app_term (.var 0))
+    ((definable_exceeds m hE hp₀).app_term (.var 3) (.var 1) (.var 0)))
 
 end Definable
 

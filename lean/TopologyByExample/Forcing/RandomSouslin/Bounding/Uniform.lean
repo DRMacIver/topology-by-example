@@ -42,7 +42,7 @@ private def Clear (P : ForcingPoset M.carrier) (E t₀ : ZFSet.{u}) (f : ℕ →
 private theorem definable_clear (hE : E ∈ M.carrier) {t₀ : ZFSet.{u}} (ht₀ : t₀ ∈ M.carrier)
     {f : ℕ → ZFSet.{u}} (hf : ∀ i, f i ∈ M.carrier) (n i : ℕ) :
     Definable2 M.carrier (Clear P E t₀ f n i) := by
-  refine definable_and (definable2_under.app (.const ht₀) (.var 1))
+  refine definable_and (definable2_under.app_term (.const ht₀) (.var 1))
     (definable_finset_all _ fun j _ ↦ ?_)
   have h := definable_perp (P := P)
     (S := fun ρ p ↦ Rel E (apply (f j) (ρ 0)) (apply (f i) (ρ 0)) p)
