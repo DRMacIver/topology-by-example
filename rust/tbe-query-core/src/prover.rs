@@ -2708,7 +2708,11 @@ fn solve_in_context(
     let pos_has_exists = has_quantifier(&pos_nnf, Quantifier::Exists);
     let neg_has_exists = has_quantifier(&neg_nnf, Quantifier::Exists);
 
-    if !neg_has_exists && pos_has_exists {
+    let prefer_neg_first = (!neg_has_exists && pos_has_exists)
+        || (matches!(neg_nnf, Formula::Quant { quant: Quantifier::Forall, .. })
+            && matches!(pos_nnf, Formula::Quant { quant: Quantifier::Exists, .. }));
+
+    if prefer_neg_first {
         let mut p_neg = match record_forced.as_deref_mut() {
             Some(sink) => ProverState::new(kb, budget, deadline).with_record_forced(sink),
             None => ProverState::new(kb, budget, deadline),
@@ -2908,20 +2912,6 @@ fn formula_uses_small_chars(f: &Formula) -> bool {
         }
         Formula::Atom(_) => false,
     }
-}
-
-fn kb_spaces_use_small_chars(kb: &KbIndex) -> bool {
-    let is_small = |s: &str| {
-        matches!(
-            s,
-            "bounding" | "splitting" | "tower" | "pseudoIntersection"
-        )
-    };
-    kb.kb.spaces.iter().any(|sp| {
-        sp.cardinals
-            .iter()
-            .any(|cf| is_small(&cf.left) || is_small(&cf.right))
-    })
 }
 
 /// Compute the exact set of axiom-gated KB items activated by `closed` axioms
@@ -3771,13 +3761,27 @@ pub fn evaluate_query(
 
         let include_card_ax =
             !query.card_assumptions.is_empty() || formula_has_card_or_bridge(&query.formula, kb);
+        let small_char_space_relevant = kb.kb.spaces.iter().enumerate().any(|(si, sp)| {
+            let uses_small = sp.cardinals.iter().any(|cf| {
+                matches!(
+                    cf.left.as_str(),
+                    "bounding" | "splitting" | "tower" | "pseudoIntersection"
+                ) || matches!(
+                    cf.right.as_str(),
+                    "bounding" | "splitting" | "tower" | "pseudoIntersection"
+                )
+            });
+            uses_small
+                && (space_passes_filter(kb, si, pos_has_sp, &pos_var_reqs)
+                    || space_passes_filter(kb, si, neg_has_sp, &neg_var_reqs))
+        });
         let include_small_card_ax = include_card_ax
             && (formula_uses_small_chars(&query.formula)
                 || query
                     .card_assumptions
                     .iter()
                     .any(|(l, _, r)| card_expr_uses_small_chars(l) || card_expr_uses_small_chars(r))
-                || kb_spaces_use_small_chars(kb));
+                || small_char_space_relevant);
         let mut query_ops = HashSet::new();
         collect_formula_ops(&query.formula, &mut query_ops);
         let base_sig = effective_theory_signature(

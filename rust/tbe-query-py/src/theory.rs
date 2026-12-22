@@ -36,6 +36,9 @@ pub struct PyTheoryTable {
     inner: Theory,
     tid_index: FxHashMap<String, u32>,
     names: Arc<Names>,
+    /// Cached base groundings (`operator = None, n_roles = 1`) for `induced = false` (0) and
+    /// `induced = true` (1), paired with the `Theory::generation` they were built for.
+    base_cache: std::sync::Mutex<[Option<(u64, Arc<Grounding>)>; 2]>,
 }
 
 impl PyTheoryTable {
@@ -96,6 +99,7 @@ impl PyTheoryTable {
                 props: props.iter().map(|p| PyString::new(py, p).unbind()).collect(),
                 tids: Vec::new(),
             }),
+            base_cache: std::sync::Mutex::new([None, None]),
         };
         for t in implications {
             let t = table.implication(py, t, Vec::new())?;
@@ -127,19 +131,32 @@ impl PyTheoryTable {
         let mut inner = self.inner.clone();
         inner.induced.clear();
         inner.generation = 0;
+        let base0 = self
+            .base_cache
+            .lock()
+            .unwrap()[0]
+            .as_ref()
+            .map(|(_, g)| {
+                let mut g0 = (**g).clone();
+                g0.generation = 0;
+                (0u64, Arc::new(g0))
+            });
         Self {
             inner,
             tid_index: self.tid_index.clone(),
             names: self.names.clone(),
+            base_cache: std::sync::Mutex::new([base0, None]),
         }
     }
 
     /// Clone this table including any installed `induced` clauses, sharing the interned `Names`.
     fn clone_full(&self) -> Self {
+        let cache_clone = self.base_cache.lock().unwrap().clone();
         Self {
             inner: self.inner.clone(),
             tid_index: self.tid_index.clone(),
             names: self.names.clone(),
+            base_cache: std::sync::Mutex::new(cache_clone),
         }
     }
 
@@ -155,6 +172,7 @@ impl PyTheoryTable {
         }
         self.inner.induced = out;
         self.inner.generation += 1;
+        *self.base_cache.lock().unwrap() = [None, None];
         Ok(())
     }
 
@@ -212,12 +230,38 @@ impl PyTheoryTable {
         if n_roles == 0 || arg_roles.iter().any(|&r| r as usize >= n_roles) {
             return Err(PyValueError::new_err("an argument names a role out of range"));
         }
-        let inner = self.inner.ground(&GroundRequest {
-            operator: operator.as_deref(),
-            arg_roles: &arg_roles,
-            n_roles,
-            induced,
-        });
+        let slot = induced as usize;
+        let gen = self.inner.generation;
+        let base_arc = {
+            let guard = self.base_cache.lock().unwrap();
+            match &guard[slot] {
+                Some((g, arc)) if *g == gen => Some(arc.clone()),
+                _ => None,
+            }
+        };
+        let base = match base_arc {
+            Some(arc) => arc,
+            None => {
+                let built = Arc::new(self.inner.ground(&GroundRequest {
+                    operator: None,
+                    arg_roles: &[],
+                    n_roles: 1,
+                    induced,
+                }));
+                let mut guard = self.base_cache.lock().unwrap();
+                guard[slot] = Some((gen, built.clone()));
+                built
+            }
+        };
+        let inner = self.inner.ground_from_base(
+            &base,
+            &GroundRequest {
+                operator: operator.as_deref(),
+                arg_roles: &arg_roles,
+                n_roles,
+                induced,
+            },
+        );
         Ok(PyGrounding { inner, n_roles, names: self.names.clone(), id: GROUNDINGS.fetch_add(1, Ordering::Relaxed) })
     }
 
@@ -285,7 +329,7 @@ impl PyGrounding {
     /// How many clauses there can be (the conditional ones included).
     #[getter]
     fn n_clauses(&self) -> usize {
-        self.inner.clauses.len()
+        self.inner.num_clauses()
     }
 
     /// How many of the clauses are conditional.
@@ -790,9 +834,9 @@ impl PyGrounding {
         // derivations have it
         let mut literals: Vec<Option<Bound<'py, PyTuple>>> = vec![None; 2 * self.n_roles * g.n_props];
         for &(prop, value, status, j) in derived {
-            let clause = &g.clauses[j as usize];
-            let mut premises = Vec::with_capacity(clause.lits.len());
-            for &(a, b, w) in &clause.lits {
+            let clause_lits = g.clause_lits(j as usize);
+            let mut premises = Vec::with_capacity(clause_lits.len());
+            for (a, b, w) in clause_lits {
                 if a == 0 && b == prop && w == value {
                     continue;
                 }
@@ -810,7 +854,7 @@ impl PyGrounding {
             let status = statuses
                 .get(status as usize)
                 .ok_or_else(|| PyKeyError::new_err("a derivation uses a status outside content.STATUSES"))?;
-            let tid = self.names.tids[clause.tid as usize].bind(py);
+            let tid = self.names.tids[g.clause_tid[j as usize] as usize].bind(py);
             let d = match (&blank, fields) {
                 (Some(new), Some((names, rest))) => {
                     let value = pyo3::types::PyBool::new(py, value);
@@ -845,13 +889,12 @@ impl PyGrounding {
         violated
             .iter()
             .map(|&j| {
-                let clause = &self.inner.clauses[j as usize];
+                let tid = self.inner.clause_tid[j as usize] as usize;
                 (
-                    self.names.tids[clause.tid as usize].clone_ref(py),
-                    clause
-                        .lits
-                        .iter()
-                        .map(|&(a, b, w)| {
+                    self.names.tids[tid].clone_ref(py),
+                    self.inner
+                        .clause_lits(j as usize)
+                        .map(|(a, b, w)| {
                             (subjects[a as usize].clone().unbind(), self.names.props[b as usize].clone_ref(py), w)
                         })
                         .collect(),
@@ -978,7 +1021,7 @@ impl PyRowResult {
                 return Err(PyValueError::new_err("the rows are of different tables"));
             }
             for &(.., j) in &row.derived {
-                let tid = grounding.inner.clauses[j as usize].tid as usize;
+                let tid = grounding.inner.clause_tid[j as usize] as usize;
                 bits[tid / 8] |= 1 << (tid % 8);
             }
         }
@@ -1012,7 +1055,7 @@ impl PyRowResult {
         let mut seen = vec![false; grounding.names.tids.len()];
         let mut out = Vec::new();
         for &(.., j) in &self.derived {
-            let tid = grounding.inner.clauses[j as usize].tid as usize;
+            let tid = grounding.inner.clause_tid[j as usize] as usize;
             if !std::mem::replace(&mut seen[tid], true) {
                 out.push(grounding.names.tids[tid].bind(py).clone());
             }
