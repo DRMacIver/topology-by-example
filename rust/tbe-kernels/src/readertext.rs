@@ -232,7 +232,8 @@ impl NonAsciiFilter {
         let mut lead_mask = [false; 128];
         let mut chars = FxHashSet::default();
         for n in names {
-            if !n.is_ascii() {
+            // Only names made entirely of `word_char` can ever be matched by `scan_segment`.
+            if !n.is_ascii() && n.chars().all(word_char) {
                 for ch in n.chars() {
                     if !ch.is_ascii() {
                         let mut buf = [0u8; 4];
@@ -585,6 +586,216 @@ fn scan_segment_bytes(
     Ok(())
 }
 
+/// Fast 16-byte SIMD search for `b'>'` starting at the beginning of `bytes`.
+/// Optimized for short HTML tags (2..64 bytes) where avoiding `memchr` call setup pays off.
+#[inline(always)]
+fn find_gt_fast(bytes: &[u8]) -> Option<usize> {
+    let len = bytes.len();
+    let mut pos = 0usize;
+    #[cfg(target_arch = "aarch64")]
+    unsafe {
+        use std::arch::aarch64::*;
+        let ptr = bytes.as_ptr();
+        let v_gt = vdupq_n_u8(b'>');
+        const WEIGHTS: [u8; 16] = [1, 2, 4, 8, 16, 32, 64, 128, 1, 2, 4, 8, 16, 32, 64, 128];
+        let weights = vld1q_u8(WEIGHTS.as_ptr());
+        while pos + 16 <= len {
+            let v = vld1q_u8(ptr.add(pos));
+            let eq = vceqq_u8(v, v_gt);
+            if vmaxvq_u8(eq) != 0 {
+                let masked = vandq_u8(eq, weights);
+                let lo = vaddv_u8(vget_low_u8(masked)) as u32;
+                let hi = vaddv_u8(vget_high_u8(masked)) as u32;
+                let mask = lo | (hi << 8);
+                return Some(pos + mask.trailing_zeros() as usize);
+            }
+            pos += 16;
+        }
+    }
+    #[cfg(target_arch = "x86_64")]
+    unsafe {
+        use std::arch::x86_64::*;
+        let ptr = bytes.as_ptr();
+        let v_gt = _mm_set1_epi8(b'>' as i8);
+        while pos + 16 <= len {
+            let v = _mm_loadu_si128(ptr.add(pos) as *const __m128i);
+            let mask = _mm_movemask_epi8(_mm_cmpeq_epi8(v, v_gt)) as u32;
+            if mask != 0 {
+                return Some(pos + mask.trailing_zeros() as usize);
+            }
+            pos += 16;
+        }
+    }
+    #[cfg(not(any(target_arch = "aarch64", target_arch = "x86_64")))]
+    {
+        return memchr::memchr(b'>', bytes);
+    }
+    while pos < len {
+        if bytes[pos] == b'>' {
+            return Some(pos);
+        }
+        pos += 1;
+    }
+    None
+}
+
+/// Scan `bytes` from 0 to the first `b'<'` (or `bytes.len()`), simultaneously checking whether
+/// any byte before `<` can trigger an `all_triggered` name or `rule`:
+/// - `b'&'` (HTML character reference)
+/// - `b'.'` (qualified name / namespace rule)
+/// - `0x82` followed by `0x97` (tail of `×ₗ` = `C3 97 E2 82 97`)
+/// - `a..=z` followed by `A..=Z` (`aA` camelCase trigger)
+/// - `A..=Z` followed by `0..=9` (`A0` upper+digit trigger)
+///
+/// When `all_triggered` holds, every name in `names` (including non-ASCII ones such as `IsGδ`)
+/// contains `.`, `aA`, or `A0`, so ordinary UTF-8 prose/math characters (`×`, `⊔`, `–`, `Č`, `✓`,
+/// `“`, `’`) never cause false triggers.
+/// Returns `(lt_offset, has_trigger)`.
+#[inline(always)]
+fn scan_text_to_lt_triggered(bytes: &[u8]) -> (usize, bool) {
+    let len = bytes.len();
+    let mut pos = 0usize;
+
+    #[cfg(target_arch = "aarch64")]
+    unsafe {
+        use std::arch::aarch64::*;
+        let ptr = bytes.as_ptr();
+        let v_lt = vdupq_n_u8(b'<');
+        let v_amp = vdupq_n_u8(b'&');
+        let v_dot = vdupq_n_u8(b'.');
+        let v_82 = vdupq_n_u8(0x82);
+        let v_97 = vdupq_n_u8(0x97);
+        let v_a = vdupq_n_u8(b'a');
+        let v_cap_a = vdupq_n_u8(b'A');
+        let v_0 = vdupq_n_u8(b'0');
+        let v_26 = vdupq_n_u8(26);
+        let v_10 = vdupq_n_u8(10);
+        const WEIGHTS: [u8; 16] = [1, 2, 4, 8, 16, 32, 64, 128, 1, 2, 4, 8, 16, 32, 64, 128];
+        let weights = vld1q_u8(WEIGHTS.as_ptr());
+        let mut prev_lower = vdupq_n_u8(0);
+        let mut prev_upper = vdupq_n_u8(0);
+        let mut prev_82 = vdupq_n_u8(0);
+
+        while pos + 16 <= len {
+            let v = vld1q_u8(ptr.add(pos));
+            let lt = vceqq_u8(v, v_lt);
+            let special = vorrq_u8(vceqq_u8(v, v_amp), vceqq_u8(v, v_dot));
+            let is_82 = vceqq_u8(v, v_82);
+            let is_97 = vceqq_u8(v, v_97);
+            let lex_pair = vandq_u8(vextq_u8(prev_82, is_82, 15), is_97);
+            let lower = vcltq_u8(vsubq_u8(v, v_a), v_26);
+            let upper = vcltq_u8(vsubq_u8(v, v_cap_a), v_26);
+            let digit = vcltq_u8(vsubq_u8(v, v_0), v_10);
+            let shifted_lower = vextq_u8(prev_lower, lower, 15);
+            let shifted_upper = vextq_u8(prev_upper, upper, 15);
+            let trig = vorrq_u8(
+                vorrq_u8(special, lex_pair),
+                vorrq_u8(vandq_u8(shifted_lower, upper), vandq_u8(shifted_upper, digit)),
+            );
+
+            if vmaxvq_u8(lt) != 0 {
+                let lt_masked = vandq_u8(lt, weights);
+                let lt_mask = (vaddv_u8(vget_low_u8(lt_masked)) as u32)
+                    | ((vaddv_u8(vget_high_u8(lt_masked)) as u32) << 8);
+                let tz = lt_mask.trailing_zeros() as usize;
+                let has_trig = if tz == 0 || vmaxvq_u8(trig) == 0 {
+                    false
+                } else {
+                    let t_masked = vandq_u8(trig, weights);
+                    let t_mask = (vaddv_u8(vget_low_u8(t_masked)) as u32)
+                        | ((vaddv_u8(vget_high_u8(t_masked)) as u32) << 8);
+                    (t_mask & ((1u32 << tz) - 1)) != 0
+                };
+                return (pos + tz, has_trig);
+            }
+            if vmaxvq_u8(trig) != 0 {
+                let rest_lt = memchr::memchr(b'<', &bytes[pos + 16..]).map_or(len, |j| pos + 16 + j);
+                return (rest_lt, true);
+            }
+            prev_lower = lower;
+            prev_upper = upper;
+            prev_82 = is_82;
+            pos += 16;
+        }
+    }
+
+    #[cfg(target_arch = "x86_64")]
+    unsafe {
+        use std::arch::x86_64::*;
+        let ptr = bytes.as_ptr();
+        let v_lt = _mm_set1_epi8(b'<' as i8);
+        let v_amp = _mm_set1_epi8(b'&' as i8);
+        let v_dot = _mm_set1_epi8(b'.' as i8);
+        let v_82 = _mm_set1_epi8(0x82u8 as i8);
+        let v_97 = _mm_set1_epi8(0x97u8 as i8);
+        // Unsigned range check via signed `_mm_cmpgt_epi8`:
+        // `v in lo..=lo+w-1` iff `((v - (lo + 128)) as i8) < (-128 + w) as i8`.
+        let v_a_off = _mm_set1_epi8(b'a'.wrapping_add(128) as i8);
+        let v_cap_a_off = _mm_set1_epi8(b'A'.wrapping_add(128) as i8);
+        let v_0_off = _mm_set1_epi8(b'0'.wrapping_add(128) as i8);
+        let v_lim26 = _mm_set1_epi8((-128i8).wrapping_add(26));
+        let v_lim10 = _mm_set1_epi8((-128i8).wrapping_add(10));
+        let mut prev_lower = _mm_setzero_si128();
+        let mut prev_upper = _mm_setzero_si128();
+        let mut prev_82 = _mm_setzero_si128();
+
+        while pos + 16 <= len {
+            let v = _mm_loadu_si128(ptr.add(pos) as *const __m128i);
+            let lt_mask = _mm_movemask_epi8(_mm_cmpeq_epi8(v, v_lt)) as u32;
+            let amp_dot = _mm_or_si128(_mm_cmpeq_epi8(v, v_amp), _mm_cmpeq_epi8(v, v_dot));
+            let is_82 = _mm_cmpeq_epi8(v, v_82);
+            let is_97 = _mm_cmpeq_epi8(v, v_97);
+            let shifted_82 = _mm_or_si128(_mm_slli_si128(is_82, 1), prev_82);
+            let lex_pair = _mm_and_si128(shifted_82, is_97);
+            let lower = _mm_cmpgt_epi8(v_lim26, _mm_sub_epi8(v, v_a_off));
+            let upper = _mm_cmpgt_epi8(v_lim26, _mm_sub_epi8(v, v_cap_a_off));
+            let digit = _mm_cmpgt_epi8(v_lim10, _mm_sub_epi8(v, v_0_off));
+            let shifted_lower = _mm_or_si128(_mm_slli_si128(lower, 1), prev_lower);
+            let shifted_upper = _mm_or_si128(_mm_slli_si128(upper, 1), prev_upper);
+            let trig_vec = _mm_or_si128(
+                _mm_or_si128(amp_dot, lex_pair),
+                _mm_or_si128(_mm_and_si128(shifted_lower, upper), _mm_and_si128(shifted_upper, digit)),
+            );
+            let trig_mask = _mm_movemask_epi8(trig_vec) as u32;
+
+            if lt_mask != 0 {
+                let tz = lt_mask.trailing_zeros() as usize;
+                let has_trig = tz > 0 && (trig_mask & ((1u32 << tz) - 1)) != 0;
+                return (pos + tz, has_trig);
+            }
+            if trig_mask != 0 {
+                let rest_lt = memchr::memchr(b'<', &bytes[pos + 16..]).map_or(len, |j| pos + 16 + j);
+                return (rest_lt, true);
+            }
+            prev_lower = _mm_srli_si128(lower, 15);
+            prev_upper = _mm_srli_si128(upper, 15);
+            prev_82 = _mm_srli_si128(is_82, 15);
+            pos += 16;
+        }
+    }
+
+    // Scalar tail (or portable fallback on non-aarch64/x86_64 architectures).
+    let mut prev = if pos > 0 { bytes[pos - 1] } else { 0 };
+    while pos < len {
+        let b = bytes[pos];
+        if b == b'<' {
+            return (pos, false);
+        }
+        if b == b'&'
+            || b == b'.'
+            || (prev == 0x82 && b == 0x97)
+            || (prev.is_ascii_lowercase() && b.is_ascii_uppercase())
+            || (prev.is_ascii_uppercase() && b.is_ascii_digit())
+        {
+            let rest_lt = memchr::memchr(b'<', &bytes[pos + 1..]).map_or(len, |j| pos + 1 + j);
+            return (rest_lt, true);
+        }
+        prev = b;
+        pos += 1;
+    }
+    (len, false)
+}
+
 #[allow(clippy::too_many_arguments)]
 fn findings_in_main_bytes(
     main: &[u8],
@@ -600,92 +811,122 @@ fn findings_in_main_bytes(
     let mut found: Vec<String> = Vec::new();
     let mut has_code = false;
     let mut rule_hit = false;
-    let mut rest = main;
+    let mut pos = 0usize;
+    let len = main.len();
     let seg_min = min_len.min(5);
-    while let Some(i) = memchr::memchr(b'<', rest) {
-        let seg = &rest[..i];
-        if seg.len() >= seg_min {
+    let fast_text = all_triggered && !names.is_empty();
+
+    while pos < len {
+        let seg_start = pos;
+        let seg_needs_scan = if main[pos] == b'<' {
+            false
+        } else if fast_text {
+            let (lt_off, trig) = scan_text_to_lt_triggered(&main[pos..]);
+            pos += lt_off;
+            trig
+        } else {
+            match memchr::memchr(b'<', &main[pos..]) {
+                Some(i) => {
+                    pos += i;
+                    true
+                }
+                None => {
+                    pos = len;
+                    true
+                }
+            }
+        };
+        let seg = &main[seg_start..pos];
+        if seg_needs_scan && seg.len() >= seg_min {
             scan_segment_bytes(
                 seg, path, names, all_triggered, naf, min_len, finders, text, &mut found, &mut rule_hit,
             )?;
         }
-        let rb = &rest[i..];
-        let skipped = match rb.get(1) {
-            Some(b's') => {
-                if rb.starts_with(b"<script") {
-                    finders.end_script.find(&rb[7..]).map(|j| 7 + j + 9)
-                } else if rb.starts_with(b"<section class=\"references\"") {
-                    finders.end_section.find(&rb[27..]).map(|j| 27 + j + 10)
-                } else {
-                    None
-                }
-            }
-            Some(b'n') => {
-                if rb.starts_with(b"<noscript>") {
-                    finders.end_noscript.find(&rb[10..]).map(|j| 10 + j + 11)
-                } else {
-                    None
-                }
-            }
-            Some(b'd') => {
-                if rb.starts_with(b"<div class=\"proof-refs\">") {
-                    finders.end_div.find(&rb[24..]).map(|j| 24 + j + 6)
-                } else {
-                    None
-                }
-            }
-            _ => None,
+        if pos >= len {
+            break;
+        }
+        // `main[pos] == b'<'`
+        let rb = &main[pos..];
+        let b1 = match rb.get(1) {
+            Some(&b) => b,
+            None => break,
         };
-        if let Some(skip_len) = skipped {
-            if !has_code && finders.code.find(&rb[..skip_len]).is_some() {
-                has_code = true;
-            }
-            rest = &rb[skip_len..];
-            let ends_word = match seg.last().copied() {
-                None => false,
-                Some(b) if b < 128 => is_ascii_word_byte(b),
-                Some(_) => std::str::from_utf8(seg)
-                    .map_err(|e| format!("{path}: {e}"))?
-                    .chars()
-                    .next_back()
-                    .is_some_and(word_char),
-            };
-            if ends_word {
-                let starts_word = match rest.first().copied() {
-                    None => false,
-                    Some(b) if b < 128 => is_ascii_word_byte(b),
-                    Some(_) => std::str::from_utf8(rest)
-                        .map_err(|e| format!("{path}: {e}"))?
-                        .chars()
-                        .next()
-                        .is_some_and(word_char),
+        if matches!(b1, b's' | b'n' | b'd' | b'c') {
+            if !(b1 == b's' && rb.get(2) == Some(&b'p')) {
+                let skipped = match b1 {
+                    b's' => {
+                        if rb.starts_with(b"<script") {
+                            finders.end_script.find(&rb[7..]).map(|j| 7 + j + 9)
+                        } else if rb.starts_with(b"<section class=\"references\"") {
+                            finders.end_section.find(&rb[27..]).map(|j| 27 + j + 10)
+                        } else {
+                            None
+                        }
+                    }
+                    b'n' => {
+                        if rb.starts_with(b"<noscript>") {
+                            finders.end_noscript.find(&rb[10..]).map(|j| 10 + j + 11)
+                        } else {
+                            None
+                        }
+                    }
+                    b'd' => {
+                        if rb.starts_with(b"<div class=\"proof-refs\">") {
+                            finders.end_div.find(&rb[24..]).map(|j| 24 + j + 6)
+                        } else {
+                            None
+                        }
+                    }
+                    _ => None,
                 };
-                if starts_word {
-                    let main_s = std::str::from_utf8(main).map_err(|e| format!("{path}: {e}"))?;
-                    let after_s = std::str::from_utf8(after).map_err(|e| format!("{path}: {e}"))?;
-                    return Ok(findings_slow(
-                        main_s, after_s, names, all_triggered, naf, min_len, finders, text,
-                    ));
+                if let Some(skip_len) = skipped {
+                    if !has_code && finders.code.find(&rb[..skip_len]).is_some() {
+                        has_code = true;
+                    }
+                    pos += skip_len;
+                    let rest = &main[pos..];
+                    let ends_word = match seg.last().copied() {
+                        None => false,
+                        Some(b) if b < 128 => is_ascii_word_byte(b),
+                        Some(_) => std::str::from_utf8(seg)
+                            .map_err(|e| format!("{path}: {e}"))?
+                            .chars()
+                            .next_back()
+                            .is_some_and(word_char),
+                    };
+                    if ends_word {
+                        let starts_word = match rest.first().copied() {
+                            None => false,
+                            Some(b) if b < 128 => is_ascii_word_byte(b),
+                            Some(_) => std::str::from_utf8(rest)
+                                .map_err(|e| format!("{path}: {e}"))?
+                                .chars()
+                                .next()
+                                .is_some_and(word_char),
+                        };
+                        if starts_word {
+                            let main_s = std::str::from_utf8(main).map_err(|e| format!("{path}: {e}"))?;
+                            let after_s = std::str::from_utf8(after).map_err(|e| format!("{path}: {e}"))?;
+                            return Ok(findings_slow(
+                                main_s, after_s, names, all_triggered, naf, min_len, finders, text,
+                            ));
+                        }
+                    }
+                    continue;
+                }
+                if !has_code && b1 == b'c' && rb.starts_with(b"<code>") {
+                    has_code = true;
                 }
             }
-            continue;
         }
-        if !has_code && rb.get(1) == Some(&b'c') && rb.starts_with(b"<code>") {
-            has_code = true;
-        }
-        match memchr::memchr(b'>', &rb[1..]) {
+        match find_gt_fast(&rb[1..]) {
             Some(j) if j > 0 => {
-                rest = &rb[j + 2..];
+                pos += j + 2;
             }
             _ => {
-                rest = &rb[1..];
+                pos += 1;
             }
         }
-    }
-    if rest.len() >= seg_min {
-        scan_segment_bytes(
-            rest, path, names, all_triggered, naf, min_len, finders, text, &mut found, &mut rule_hit,
-        )?;
     }
     if !has_code && after.len() > main.len() {
         has_code = finders.code.find(&after[main.len()..]).is_some();
@@ -722,113 +963,20 @@ fn findings_with_buf(
         Some(end) => &after[..end],
         None => after,
     };
-    Some(findings_in_main(main, after, names, all_triggered, naf, min_len, finders, text))
-}
-
-#[allow(clippy::too_many_arguments)]
-fn findings_in_main(
-    main: &str,
-    after: &str,
-    names: &FxHashSet<String>,
-    all_triggered: bool,
-    naf: &NonAsciiFilter,
-    min_len: usize,
-    finders: &Finders,
-    text: &mut String,
-) -> Findings {
-    let mut found: Vec<String> = Vec::new();
-    let mut has_code = false;
-    let mut rule_hit = false;
-    let mut rest = main;
-    // Fast single-pass zero-copy scan over text runs between HTML tags. Falls back to
-    // `findings_slow` only if a skipped block sits directly adjacent to word chars on both
-    // sides (potentially joining two words across the block).
-    let seg_min = min_len.min(5);
-    while let Some(i) = memchr::memchr(b'<', rest.as_bytes()) {
-        let seg = &rest[..i];
-        if seg.len() >= seg_min {
-            if memchr::memchr(b'&', seg.as_bytes()).is_none() {
-                scan_segment(seg, names, all_triggered, naf, min_len, finders, &mut found, &mut rule_hit, false);
-            } else {
-                decode_entities_into(seg, text);
-                scan_segment(text, names, all_triggered, naf, min_len, finders, &mut found, &mut rule_hit, false);
-            }
-        }
-        rest = &rest[i..];
-        let rb = rest.as_bytes();
-        let skipped = match rb.get(1) {
-            Some(b's') => {
-                if rb.starts_with(b"<script") {
-                    finders.end_script.find(&rb[7..]).map(|j| 7 + j + 9)
-                } else if rb.starts_with(b"<section class=\"references\"") {
-                    finders.end_section.find(&rb[27..]).map(|j| 27 + j + 10)
-                } else {
-                    None
-                }
-            }
-            Some(b'n') => {
-                if rb.starts_with(b"<noscript>") {
-                    finders.end_noscript.find(&rb[10..]).map(|j| 10 + j + 11)
-                } else {
-                    None
-                }
-            }
-            Some(b'd') => {
-                if rb.starts_with(b"<div class=\"proof-refs\">") {
-                    finders.end_div.find(&rb[24..]).map(|j| 24 + j + 6)
-                } else {
-                    None
-                }
-            }
-            _ => None,
-        };
-        if let Some(skip_len) = skipped {
-            if !has_code && finders.code.find(&rb[..skip_len]).is_some() {
-                has_code = true;
-            }
-            rest = &rest[skip_len..];
-            let ends_word = !seg.is_empty() && seg.chars().next_back().is_some_and(word_char);
-            if ends_word && rest.chars().next().is_some_and(word_char) {
-                return findings_slow(main, after, names, all_triggered, naf, min_len, finders, text);
-            }
-            continue;
-        }
-        if !has_code && rb.get(1) == Some(&b'c') && rb.starts_with(b"<code>") {
-            has_code = true;
-        }
-        match memchr::memchr(b'>', &rb[1..]) {
-            Some(j) if j > 0 => {
-                rest = &rest[j + 2..];
-            }
-            _ => {
-                rest = &rest[1..];
-            }
-        }
-    }
-    if rest.len() >= seg_min {
-        if memchr::memchr(b'&', rest.as_bytes()).is_none() {
-            scan_segment(rest, names, all_triggered, naf, min_len, finders, &mut found, &mut rule_hit, false);
-        } else {
-            decode_entities_into(rest, text);
-            scan_segment(text, names, all_triggered, naf, min_len, finders, &mut found, &mut rule_hit, false);
-        }
-    }
-    if !has_code && after.len() > main.len() {
-        has_code = finders.code.find(&after.as_bytes()[main.len()..]).is_some();
-    }
-    let rule_res = if rule_hit {
-        reader_text_into(main, text);
-        rule(text)
-    } else {
-        None
-    };
-    found.sort();
-    found.dedup();
-    Findings {
-        code: has_code,
-        rule: rule_res,
-        names: found,
-    }
+    Some(
+        findings_in_main_bytes(
+            main.as_bytes(),
+            after.as_bytes(),
+            "<str>",
+            names,
+            all_triggered,
+            naf,
+            min_len,
+            finders,
+            text,
+        )
+        .expect("valid UTF-8 str"),
+    )
 }
 
 /// What the page shows of Lean: None for a page without the main element.
@@ -1635,5 +1783,42 @@ mod tests {
         assert!(findings(&page("Counterexamples.Bar"), &names).unwrap().rule.is_some());
         assert!(findings(&page("Counterexamples. In"), &names).unwrap().rule.is_none());
         assert!(findings(&page("a ×ₗ b"), &names).unwrap().rule.is_some());
+    }
+
+    #[test]
+    fn simd_boundary_alignments() {
+        // Case 1: all_triggered == true (exercises the SIMD fast path including non-ASCII triggered names & ×ₗ).
+        let trig_names: FxHashSet<String> = ["isOpen", "Foo.bar", "T0Space", "IsGδ"]
+            .iter()
+            .map(|s| s.to_string())
+            .collect();
+        for pad in 0..48 {
+            let prefix = " ".repeat(pad);
+            // Capitalized English words + UTF-8 math/punctuation (×, ⊔, –, Č, ✓) must never false-positive
+            let clean = page(&format!("<p>{prefix}Stone–Čech × Compact Hausdorff ⊔ ✓ Regular Space</p>"));
+            let f = findings(&clean, &trig_names).unwrap();
+            assert!(f.names.is_empty() && !f.code && f.rule.is_none(), "clean pad={pad}");
+            let camel = page(&format!("<p>{prefix}alpha isOpen beta</p>"));
+            assert_eq!(findings(&camel, &trig_names).unwrap().names, vec!["isOpen".to_string()], "camel pad={pad}");
+            let up_dig = page(&format!("<p>{prefix}T0Space here</p>"));
+            assert_eq!(findings(&up_dig, &trig_names).unwrap().names, vec!["T0Space".to_string()], "A0 pad={pad}");
+            let dotted = page(&format!("<p>{prefix}see Foo.bar end</p>"));
+            assert_eq!(findings(&dotted, &trig_names).unwrap().names, vec!["Foo.bar".to_string()], "dot pad={pad}");
+            let ent = page(&format!("<p>{prefix}is&#79;pen</p>"));
+            assert_eq!(findings(&ent, &trig_names).unwrap().names, vec!["isOpen".to_string()], "ent pad={pad}");
+            let gd = page(&format!("<p>{prefix}a IsGδ b</p>"));
+            assert_eq!(findings(&gd, &trig_names).unwrap().names, vec!["IsGδ".to_string()], "IsGδ pad={pad}");
+            let lex = page(&format!("<p>{prefix}a ×ₗ b</p>"));
+            assert!(findings(&lex, &trig_names).unwrap().rule.is_some(), "lex pad={pad}");
+            let long_tag = page(&format!("<a href=\"{}\">Compact</a><><span>isOpen</span>", "x".repeat(pad + 1)));
+            assert_eq!(findings(&long_tag, &trig_names).unwrap().names, vec!["isOpen".to_string()], "tag pad={pad}");
+        }
+        // Case 2: all_triggered == false (non-ASCII untriggered name).
+        let mixed_names: FxHashSet<String> = ["isOpen", "αBeta"].iter().map(|s| s.to_string()).collect();
+        for pad in 0..32 {
+            let prefix = " ".repeat(pad);
+            let non_ascii = page(&format!("<p>{prefix}x αBeta y</p>"));
+            assert_eq!(findings(&non_ascii, &mixed_names).unwrap().names, vec!["αBeta".to_string()], "na pad={pad}");
+        }
     }
 }
