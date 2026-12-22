@@ -81,7 +81,7 @@ def cmd_check(args: argparse.Namespace) -> int:
         return 1
     if admit:
         print("To admit at next snapshot: " + ", ".join(admit))
-    if pending := sorted(set(c.properties).difference(tracked, admit)):
+    if pending := sorted(set(c.counted_properties).difference(tracked, admit)):
         print("Awaiting scoring review: " + ", ".join(pending))
     snap_ids = [s.id for s in snaps]
     if len(snap_ids) != len(set(snap_ids)):
@@ -336,7 +336,7 @@ def cmd_suggest_bounties(args: argparse.Namespace) -> int:
     c = load_content()
     th = extract_theory_cnf(c)
     rows_cache = precompute_space_rows(c)
-    slice_ids = [args.slice] if args.slice else sorted(c.slices)
+    slice_ids = [args.slice] if args.slice else sorted(k for k, s in c.slices.items() if not s.in_progress)
     with OperatorEngine(c, th) as eng:
         for sid in slice_ids:
             s = c.slices[sid]

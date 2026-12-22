@@ -36,7 +36,7 @@ This module implements the combinatorial bounds-and-scoring infrastructure for
      to 1.0 when the reverse edge closes the SCC).
 
 2. **Reviewed property admissions (`score_award_interval`)**:
-   The public bounds cover every property. Awards track the reviewed set in
+   The public bounds cover every counted property. Awards track the reviewed set in
    data/bounds-history/properties.yaml. An admission measures the same theory
    on both sets. Progress on the old set earns credit, and the new measurement
    starts the next comparison. Dates never affect the score. A change of
@@ -99,9 +99,10 @@ POINTS_PER_BIT: int = 3_000
 #: Compatibility alias for the primary scoring rate.
 POINTS_PER_BIT_MAIN: int = POINTS_PER_BIT
 
-#: Row cap for enumerating a study's candidate rows in a bounds snapshot. It must exceed every
-#: study's U: a truncated enumeration drops witnesses and the partial-profile and meta-DAG
-#: counts. Both enumerations in :meth:`SnapshotMeasurement._measure_study` use it.
+#: Row cap for enumerating a study's candidate rows in a bounds snapshot. It must exceed the U
+#: of every study not marked ``in_progress`` (those are skipped): a truncated enumeration drops
+#: witnesses and the partial-profile and meta-DAG counts. Both enumerations in
+#: :meth:`SnapshotMeasurement._measure_study` use it.
 STUDY_ROW_CAP: int = 10_000
 
 #: Default repository data paths (relative to repo root).
@@ -518,6 +519,8 @@ def scoring_properties(
         raise ValueError("cannot readmit an initial scoring property")
     if missing := approved.difference(c.properties):
         raise ValueError(f"missing scoring properties: {sorted(missing)}")
+    if uncounted := approved.difference(c.counted_properties):
+        raise ValueError(f"scoring properties marked 'counted: false': {sorted(uncounted)}")
     variables = {pid: i for i, pid in enumerate(initial, 1)}
     for pid, entry in zip(additions, entries):
         review = entry.get("review")
@@ -697,7 +700,8 @@ class SnapshotMeasurement:
                  tracked: Sequence[str] | None = None, admit: Sequence[str] = (),
                  include_all: bool = True, include_closure: bool = True,
                  include_studies: bool = True, closure_cap: int = 300_000) -> None:
-        all_ids = tuple(sorted(c.properties))
+        # Uncounted properties stay in the theory and are projected away from every count.
+        all_ids = tuple(sorted(c.counted_properties))
         old = tuple(sorted(tracked)) if tracked is not None else all_ids
         active = tuple(sorted((*old, *admit)))
         self.pending = tuple(sorted(set(all_ids).difference(active)))

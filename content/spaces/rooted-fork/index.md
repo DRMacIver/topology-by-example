@@ -1,6 +1,8 @@
 ---
 name: Rooted fork
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: "⟨by constructor!⟩"}
 lean:
   type: TopologyByExample.RootedFork
   module: TopologyByExample.Spaces.RootedFork

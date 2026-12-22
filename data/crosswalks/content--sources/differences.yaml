@@ -2427,6 +2427,15 @@
     homeomorphism-group and dimension properties of the compact-connected-cw-complexes study have
     no pi-Base cross-id recorded here, so a full column-by-column comparison against pi-Base is not
     defined for this slice.
+- slice: compactness-selection-games
+  source: pi-base
+  kind: columns
+  subject: compactness-selection-games
+  ours: all properties
+  theirs: some property has no pi-base cross-id
+  note: 4 of the 25 properties of the compactness-selection-games study (well-filtered, coherent,
+    core-compact, omega-choose-groupable) have no pi-Base cross-id recorded here, so a full
+    column-by-column comparison against pi-Base is not defined for this slice.
 - slice: weak-separation
   source: pi-base
   kind: columns

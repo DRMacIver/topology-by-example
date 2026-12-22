@@ -2,6 +2,8 @@
 name: 'Stone–Čech compactification of the natural numbers with a free ultrafilter doubled'
 aliases: []
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.DoubleUltrafilter.Space
   module: TopologyByExample.Spaces.DoubleUltrafilter

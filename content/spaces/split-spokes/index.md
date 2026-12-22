@@ -1,6 +1,8 @@
 ---
 name: Split spokes
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.SplitSpokes.Space
   module: TopologyByExample.Spaces.SplitSpokes

@@ -66,12 +66,15 @@ RULES = ("iff-all", "all-implies")
 #: applies to them); ``secondary`` properties carry intermediate facts and appear only in theorems
 #: and in the facts of spaces.
 ROLES = ("main", "secondary")
+#: A secondary property may also be **uncounted** (``counted: false``). It takes part in values,
+#: theorems, transfers and derivations like any other, but the global bounds and the full-cube
+#: results range over :attr:`Content.counted_properties` only, and no slice lists it.
 #: The book layers the ``steen-seebach`` cross-ids resolve against (the cross-id key names the book;
 #: its ids are those of the second edition, the only edition used).
 BOOKS = ("steen-seebach-2e",)
 
 PROPERTY_KEYS = frozenset({"name", "aliases", "role", "cross_ids", "lean", "references", "definition_note", "forms",
-                           "lean_invariant", "book_bundles", "added_date"})
+                           "lean_invariant", "book_bundles", "added_date", "counted"})
 #: The grammatical forms of a property (or a side condition) for the site's generated sentences:
 #: ``predicate`` ("is separable", "satisfies the countable chain condition"), ``negation`` ("is not
 #: separable"), ``plural`` ("are separable") and ``plural_negation`` ("are not separable"), all
@@ -315,6 +318,8 @@ class Property:
     book_bundles: tuple[str, ...] = ()
     #: Optional historical metadata. Scoring uses the reviewed property list.
     added_date: str | None = None
+    #: Whether the property belongs to the vocabulary of the global bounds; see ROLES.
+    counted: bool = True
 
     @property
     def main(self) -> bool:
@@ -1043,6 +1048,11 @@ class Content:
         """The secondary properties (facts only), in content order."""
         return {pid: p for pid, p in self.properties.items() if not p.main}
 
+    @property
+    def counted_properties(self) -> dict[str, Property]:
+        """The properties the global bounds range over, in content order; see ROLES."""
+        return {pid: p for pid, p in self.properties.items() if p.counted}
+
     def members(self, fid: str) -> list[str]:
         """The members of a family, in member order (:func:`member_order_key`)."""
         return sorted((sid for sid, sp in self.spaces.items() if sp.family == fid),
@@ -1456,6 +1466,11 @@ def _load_content(c: Content, root: Path, study_manifests: bool) -> None:
         role = meta.get("role", "main")
         if role not in ROLES:
             raise _Bad(f"'role' must be one of {', '.join(ROLES)}")
+        counted = meta.get("counted", True)
+        if not isinstance(counted, bool):
+            raise _Bad("'counted' must be true or false")
+        if not counted and role == "main":
+            raise _Bad("only a secondary property may have 'counted: false'")
         added_date = _str(meta, "added_date", required=False)
         if added_date is not None and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", added_date):
             raise _Bad("'added_date' must be an ISO date YYYY-MM-DD")
@@ -1463,7 +1478,7 @@ def _load_content(c: Content, root: Path, study_manifests: bool) -> None:
             pid, _str(meta, "name"), _str_list(meta, "aliases"), _mapping(meta, "cross_ids", PROPERTY_XIDS),
             _str(meta, "lean", required=False), body, path, _references(meta), role,
             _definition_note(meta), _forms(meta.get("forms")), _str(meta, "lean_invariant", required=False),
-            tuple(_str_list(meta, "book_bundles")), added_date,
+            tuple(_str_list(meta, "book_bundles")), added_date, counted,
         )
 
     def op(oid, meta, body, path):
@@ -3563,6 +3578,7 @@ def _conditions_status(c: Content | None, t: Theorem, subjects: Mapping[str | No
 #: Other constructors still record their conditions explicitly.
 CONDITION_TRANSFERS: dict[tuple[str, str], str] = {
     (NONEMPTY, "product"): "all", (NONEMPTY, "sum"): "any",
+    ("nontrivial", "sum"): "any",
     (NONEMPTY, "attached-lines"): "all",
     (NONEMPTY, "indiscrete-double"): "all",
     (NONEMPTY, "private-extension"): "all",
@@ -3580,6 +3596,15 @@ CONDITION_TRANSFERS: dict[tuple[str, str], str] = {
     (NONEMPTY, "closed-extension"): "always",
     (NONEMPTY, "open-extension"): "always",
     (NONEMPTY, "one-point-compactification"): "always",
+    (NONEMPTY, "private-star"): "always",
+    (NONEMPTY, "finite-support-extension"): "always",
+    (NONEMPTY, "alexandroff-duplicate"): "all",
+    (NONEMPTY, "finite-leaf-extension"): "all",
+    (NONEMPTY, "cocountable-extension"): "all",
+    (NONEMPTY, "private-cocountable-extension"): "all",
+    (NONEMPTY, "bernstein-extension"): "any",
+    ("nontrivial", "bernstein-extension"): "any",
+    (NONEMPTY, "cofinite-refinement"): "all",
 }
 
 _CONDITION_TRANSFERS_BY_OP: dict[str, tuple[tuple[str, str], ...]] = {}
@@ -6981,6 +7006,8 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
         for pid in s.properties:
             if pid not in c.properties:
                 problems.append(f"{where}: unknown property {pid!r}")
+            elif not c.properties[pid].counted:
+                problems.append(f"{where}: {pid!r} is not a counted property, so a slice cannot list it")
             elif not c.properties[pid].main and not s.ambient:
                 problems.append(f"{where}: {pid!r} is a secondary property; a slice lists only main properties")
         if len(set(s.properties)) != len(s.properties):

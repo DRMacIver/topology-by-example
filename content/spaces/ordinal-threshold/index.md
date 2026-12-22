@@ -32,3 +32,6 @@ gives a neighbourhood contained in both.
 The space is [ω-Rothberger](omega-rothberger.md), yet the second
 player [has no winning strategy in the Menger game](strategically-menger.md).
 [All countable subsets are closed](countable-sets-closed.md).
+The space has [groupable ω-subcovers](omega-choose-groupable.md) and is [strongly Choquet](strongly-choquet.md).
+It is [not Hausdorff](t2.md), has [a retract that is not closed](closed-retracts.md) and is
+[not semiregular](semiregular.md).
