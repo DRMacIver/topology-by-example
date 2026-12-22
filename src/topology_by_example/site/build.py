@@ -9149,13 +9149,22 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
         if config.strict and site.exclusions.unverified:
             raise SiteError("--strict: rows or cells are not verified in Lean:\n  "
                             + "\n  ".join(site.exclusions.lines()))
+        use_parallel = False
         if jobs is None:
             if len(site.page_specs()) >= parallel.PARALLEL_MIN_PAGES:
                 jobs = parallel.default_jobs()
-                if not os.environ.get(parallel.JOBS_ENV, "").strip() and len(site.python_page_specs()) <= 1500:
-                    jobs = min(jobs, 2)
+                n_py = len(site.python_page_specs())
+                if not os.environ.get(parallel.JOBS_ENV, "").strip():
+                    if n_py <= 800 and parallel.start_method() == "fork" and site._has_native_pages():
+                        jobs = 1
+                        use_parallel = True
+                    elif n_py <= 1500:
+                        jobs = min(jobs, 2)
+                use_parallel = use_parallel or jobs != 1
             else:
                 jobs = 1
+        else:
+            use_parallel = jobs != 1
     except BaseException:
         gc.unfreeze()
         raise
@@ -9167,35 +9176,53 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
         # Compact duplicate links in Rust before IPC/check_output: mode 2 (per-dir + self-link
         # verification) for non-cached full builds, mode 1 (per-page dedup) for incremental cache.
         site._compact_links_mode = 1 if use_cache else 2
-        if jobs != 1 and parallel.start_method() == "fork":
+        if use_parallel and parallel.start_method() == "fork":
             # Warm read-only caches once before forking so every rendering worker shares them via
             # copy-on-write instead of rebuilding Lean decl hrefs, near-space rows, implications,
-            # the Lean syntax highlighter, and the native cell/example tables four separate times.
-            _ = site.nav_groups
-            _ = site.implications
-            if not isinstance(site.lean_decl, _LazyDeclMap):
-                _ = site.lean_decl_hrefs
-            # Warm _near_spaces (read by both family.html workers and native space_pages) and
-            # glossary_items (read by both list_glossary.html/glossary workers and _data_aside).
-            _ = site._near_spaces
-            _ = site.glossary_items
-            _ = site._native_highlighter
-            _ = site._theorem_impossible_index
-            _ = site._induced_by_char
-            _ = site._space_examples_index
-            _ = site._axiom_derived_values
-            if site.cardinals is not None:
-                site.cardinals.warm_matrices()
-            ct = views.cell_table(site)
-            if ct is None:
-                _ = site._theorem_uses_index
-            et = views.example_table(site)
-            if et is None:
-                _ = site._theorem_witnessed_index
-            else:
-                for sid, st in site.studies.items():
-                    if st.occurring:
-                        et.items(sid, "../", list(range(len(st.occurring))))
+            # the Lean syntax highlighter, and the native cell/example tables separately.
+            # Build _native_highlighter on a background thread (its Rust construction releases the
+            # GIL) overlapped with glossary/near-spaces/cardinals/cell_table, joining BEFORE fork.
+            hl_err: list[BaseException] = []
+
+            def _warm_hl() -> None:
+                try:
+                    _ = site._native_highlighter
+                except BaseException as exc:  # noqa: BLE001
+                    hl_err.append(exc)
+
+            hl_t = threading.Thread(target=_warm_hl, name="warm-hl") if site.lean_dir is not None else None
+            if hl_t is not None:
+                hl_t.start()
+            try:
+                _ = site.nav_groups
+                _ = site.implications
+                if not isinstance(site.lean_decl, _LazyDeclMap):
+                    _ = site.lean_decl_hrefs
+                # Warm _near_spaces (read by both family.html workers and native space_pages) and
+                # glossary_items (read by both list_glossary.html/glossary workers and _data_aside).
+                _ = site._near_spaces
+                _ = site.glossary_items
+                _ = site._theorem_impossible_index
+                _ = site._induced_by_char
+                _ = site._space_examples_index
+                _ = site._axiom_derived_values
+                if site.cardinals is not None:
+                    site.cardinals.warm_matrices()
+                ct = views.cell_table(site)
+                if ct is None:
+                    _ = site._theorem_uses_index
+                et = views.example_table(site)
+                if et is None:
+                    _ = site._theorem_witnessed_index
+                else:
+                    for sid, st in site.studies.items():
+                        if st.occurring:
+                            et.items(sid, "../", list(range(len(st.occurring))))
+            finally:
+                if hl_t is not None:
+                    hl_t.join()
+            if hl_err:
+                raise hl_err[0]
         try:
             # the model is read, never freed: the collector need not walk it for every page, nor
             # (all of it, at once) before the build is over
@@ -9211,7 +9238,7 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
             frozen.callback(sys.setswitchinterval, sys.getswitchinterval())
             sys.setswitchinterval(RENDER_SWITCH_INTERVAL)
             # (in the parent of rendering processes too: it renders the native pages meanwhile)
-            if jobs == 1:
+            if not use_parallel:
                 # the data files need none of the pages: where the parts of the model had
                 # processes of their own, another writes them while this one renders
                 data_done = _data_aside(site) if validated is not None and parallel.start_method() == "fork" else None

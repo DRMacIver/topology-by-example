@@ -922,6 +922,12 @@ pub struct DirDedup {
     pub space_links: FxHashMap<(usize, u8), Vec<u64>>,
     /// `cells::Table` slots already noted in this `dir` for `(table_ptr, slot)`.
     pub slots: FxHashSet<(usize, u64)>,
+    /// O(1) bitset of `cells::Supplied::slot_entries` indices already noted for `slot_bits_table` in this `dir`.
+    pub slot_bits_table: usize,
+    pub slot_bits: Vec<u64>,
+    /// O(1) bitset of `cells::Supplied::hows` `(how_idx << 1 | capital)` already noted for `how_bits_table` in this `dir`.
+    pub how_bits_table: usize,
+    pub how_bits: Vec<u64>,
     /// Optional cross-thread lock-free bitsets shared across worker threads rendering one directory
     /// (e.g. `theorems/`), avoiding emitting identical derived-cell and space links once per thread.
     pub shared_derived: Option<(usize, u8, Arc<Vec<AtomicU64>>)>,
@@ -943,6 +949,8 @@ impl DirDedup {
             self.derived_cells.clear();
             self.space_links.clear();
             self.slots.clear();
+            self.slot_bits.fill(0);
+            self.how_bits.fill(0);
         }
     }
 
