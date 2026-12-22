@@ -14,20 +14,94 @@ pub enum RelProvenance {
     Composed { via: usize },
 }
 
+impl RelProvenance {
+    /// Whether the relation was given, rather than inferred from other edges by `close`.
+    fn is_asserted(&self) -> bool {
+        !matches!(self, Self::Upgrade { .. } | Self::Composed { .. })
+    }
+}
+
 #[derive(Debug, Clone)]
 pub struct EmbedEdge {
     pub source: usize,
     pub target: usize,
+    /// Everything known about the edge, including qualifiers inferred by `close`.
     pub quals: EmbedQuals,
     pub prov: RelProvenance,
+    /// Qualifiers of each embedding that was given, before any inference.
+    pub asserted: Vec<EmbedQuals>,
+    /// The source is known compact and the target Hausdorff, so every embedding is closed.
+    pub compact_to_t2: bool,
+}
+
+impl EmbedEdge {
+    /// Qualifiers to state in a proof step that needs `req`, and whether the step must
+    /// derive closedness from `COMPACT_TO_T2_GUARDS`.
+    pub fn quals_for(&self, req: EmbedQuals) -> (EmbedQuals, bool) {
+        if let Some(q) = self.asserted.iter().find(|q| q.entails(req)) {
+            return (*q, false);
+        }
+        if self.compact_to_t2 {
+            if let Some(q) = self
+                .asserted
+                .iter()
+                .find(|q| q.union(EmbedQuals::CLOSED).entails(req))
+            {
+                return (*q, true);
+            }
+        }
+        (self.quals, false)
+    }
 }
 
 #[derive(Debug, Clone)]
 pub struct SurjEdge {
     pub source: usize,
     pub target: usize,
+    /// Everything known about the edge, including qualifiers inferred by `close`.
     pub quals: MapQuals,
     pub prov: RelProvenance,
+    /// Qualifiers of each surjection that was given, before any inference.
+    pub asserted: Vec<MapQuals>,
+    /// The source is known compact and the target Hausdorff, so every continuous map is closed.
+    pub compact_to_t2: bool,
+}
+
+impl SurjEdge {
+    /// Qualifiers to state in a proof step that needs `req`, and whether the step must
+    /// derive closedness from `COMPACT_TO_T2_GUARDS`.
+    pub fn quals_for(&self, req: MapQuals) -> (MapQuals, bool) {
+        if let Some(q) = self.asserted.iter().find(|q| q.entails(req)) {
+            return (*q, false);
+        }
+        if self.compact_to_t2 {
+            let closed = MapQuals { closed: true, ..MapQuals::CONTINUOUS };
+            if let Some(q) = self.asserted.iter().find(|q| q.union(closed).entails(req)) {
+                return (*q, true);
+            }
+        }
+        (self.quals, false)
+    }
+}
+
+/// Hypotheses under which a continuous map is closed.
+const COMPACT_TO_T2_GUARDS: [(&str, &str); 2] = [("source", "compact"), ("target", "t2")];
+
+/// Guards of a proof step, with those that justify closedness appended when it is derived.
+pub fn step_guards(
+    guards: &[(String, String, bool)],
+    derive_closed: bool,
+) -> Vec<(String, String, bool)> {
+    let mut out = guards.to_vec();
+    if derive_closed {
+        for (role, prop) in COMPACT_TO_T2_GUARDS {
+            let guard = (role.to_string(), prop.to_string(), true);
+            if !out.contains(&guard) {
+                out.push(guard);
+            }
+        }
+    }
+    out
 }
 
 #[derive(Clone, Default)]
@@ -44,6 +118,9 @@ impl RelationGraph {
 
     pub fn add_embed(&mut self, source: usize, target: usize, quals: EmbedQuals, prov: RelProvenance) -> bool {
         if let Some(existing) = self.embeds.get_mut(&(source, target)) {
+            if prov.is_asserted() && !existing.asserted.contains(&quals) {
+                existing.asserted.push(quals);
+            }
             let merged = existing.quals.union(quals);
             if merged == existing.quals {
                 return false;
@@ -57,6 +134,8 @@ impl RelationGraph {
                 source,
                 target,
                 quals,
+                asserted: if prov.is_asserted() { vec![quals] } else { Vec::new() },
+                compact_to_t2: false,
                 prov,
             },
         );
@@ -66,6 +145,9 @@ impl RelationGraph {
     pub fn add_surject(&mut self, source: usize, target: usize, quals: MapQuals, prov: RelProvenance) -> bool {
         let quals = quals.close();
         if let Some(existing) = self.surjects.get_mut(&(source, target)) {
+            if prov.is_asserted() && !existing.asserted.contains(&quals) {
+                existing.asserted.push(quals);
+            }
             let merged = existing.quals.union(quals);
             if merged == existing.quals {
                 return false;
@@ -79,10 +161,47 @@ impl RelationGraph {
                 source,
                 target,
                 quals,
+                asserted: if prov.is_asserted() { vec![quals] } else { Vec::new() },
+                compact_to_t2: false,
                 prov,
             },
         );
         true
+    }
+
+    /// Record that the embedding `source ↪ target` is closed since `source` is compact and `target` is T₂.
+    fn upgrade_compact_embed(&mut self, source: usize, target: usize) -> bool {
+        let changed = self.add_embed(
+            source,
+            target,
+            EmbedQuals::CLOSED,
+            RelProvenance::Upgrade {
+                desc: "embedding from compact space into Hausdorff space is closed".to_string(),
+                lean: "Continuous.isClosedEmbedding".to_string(),
+            },
+        );
+        if let Some(e) = self.embeds.get_mut(&(source, target)) {
+            e.compact_to_t2 = true;
+        }
+        changed
+    }
+
+    /// Record that the surjection `source ↠ target` is closed (perfect if `source` is T₂) since
+    /// `source` is compact and `target` is T₂.
+    fn upgrade_compact_surject(&mut self, source: usize, target: usize, source_t2: bool) -> bool {
+        let changed = self.add_surject(
+            source,
+            target,
+            MapQuals { closed: true, perfect: source_t2, ..MapQuals::CONTINUOUS },
+            RelProvenance::Upgrade {
+                desc: "continuous surjection from compact space onto Hausdorff space is closed".to_string(),
+                lean: "Continuous.isClosedMap".to_string(),
+            },
+        );
+        if let Some(e) = self.surjects.get_mut(&(source, target)) {
+            e.compact_to_t2 = true;
+        }
+        changed
     }
 
     pub fn add_homeo(&mut self, a: usize, b: usize, prov: RelProvenance) -> bool {
@@ -149,15 +268,7 @@ impl RelationGraph {
                         && has_opt(known_props, e.source, compact_pi)
                         && has_opt(known_props, e.target, t2_pi)
                     {
-                        changed |= self.add_embed(
-                            e.source,
-                            e.target,
-                            e.quals.union(EmbedQuals::CLOSED),
-                            RelProvenance::Upgrade {
-                                desc: "embedding from compact space into Hausdorff space is closed".to_string(),
-                                lean: "Continuous.isClosedEmbedding".to_string(),
-                            },
-                        );
+                        changed |= self.upgrade_compact_embed(e.source, e.target);
                     }
                     if e.quals.closed && e.quals.dense && !self.homeos.contains(&(e.source, e.target)) {
                         changed |= self.add_homeo(
@@ -178,20 +289,8 @@ impl RelationGraph {
                     if has_opt(known_props, e.source, compact_pi)
                         && has_opt(known_props, e.target, t2_pi)
                     {
-                        let mut q = e.quals;
-                        q.closed = true;
-                        if has_opt(known_props, e.source, t2_pi) {
-                            q.perfect = true;
-                        }
-                        changed |= self.add_surject(
-                            e.source,
-                            e.target,
-                            q,
-                            RelProvenance::Upgrade {
-                                desc: "continuous surjection from compact space onto Hausdorff space is closed".to_string(),
-                                lean: "Continuous.isClosedMap".to_string(),
-                            },
-                        );
+                        let source_t2 = has_opt(known_props, e.source, t2_pi);
+                        changed |= self.upgrade_compact_surject(e.source, e.target, source_t2);
                     }
                 }
             }
@@ -288,16 +387,18 @@ impl RelationGraph {
                         }
                         let u = cards.intern(CardKey::Func(e.source, law.func.clone()));
                         let v = cards.intern(CardKey::Func(e.target, law.func.clone()));
+                        let (stated, derive_closed) = e.quals_for(law.embed_quals);
                         let reason = || CardReason::RelationalRule {
                             source: e.source,
                             target: e.target,
                             relation: "embeds".to_string(),
-                            edge_embed_quals: e.quals,
+                            edge_embed_quals: stated,
                             edge_map_quals: MapQuals::CONTINUOUS,
                             req_embed_quals: law.embed_quals,
                             func: law.func.clone(),
                             direction: law.direction.clone(),
-                            guards: law.guards.clone(),
+                            guards: step_guards(&law.guards, derive_closed),
+                            derive_closed,
                             desc: law.desc.clone(),
                             lean: law.lean.clone(),
                             lean_module: law.lean_module.clone(),
@@ -331,16 +432,18 @@ impl RelationGraph {
                         }
                         let u = cards.intern(CardKey::Func(e.source, law.func.clone()));
                         let v = cards.intern(CardKey::Func(e.target, law.func.clone()));
+                        let (stated, derive_closed) = e.quals_for(law.map_quals);
                         let reason = || CardReason::RelationalRule {
                             source: e.source,
                             target: e.target,
                             relation: "surjects".to_string(),
                             edge_embed_quals: EmbedQuals::BARE,
-                            edge_map_quals: e.quals,
+                            edge_map_quals: stated,
                             req_embed_quals: EmbedQuals::BARE,
                             func: law.func.clone(),
                             direction: law.direction.clone(),
-                            guards: law.guards.clone(),
+                            guards: step_guards(&law.guards, derive_closed),
+                            derive_closed,
                             desc: law.desc.clone(),
                             lean: law.lean.clone(),
                             lean_module: law.lean_module.clone(),
@@ -388,15 +491,7 @@ impl RelationGraph {
                     && s_props.is_some_and(|p| p.contains("compact"))
                     && t_props.is_some_and(|p| p.contains("t2"))
                 {
-                    changed |= self.add_embed(
-                        e.source,
-                        e.target,
-                        e.quals.union(EmbedQuals::CLOSED),
-                        RelProvenance::Upgrade {
-                            desc: "embedding from compact space into Hausdorff space is closed".to_string(),
-                            lean: "Continuous.isClosedEmbedding".to_string(),
-                        },
-                    );
+                    changed |= self.upgrade_compact_embed(e.source, e.target);
                 }
                 if e.quals.closed && e.quals.dense && !self.homeos.contains(&(e.source, e.target)) {
                     changed |= self.add_homeo(
@@ -418,20 +513,8 @@ impl RelationGraph {
                 if s_props.is_some_and(|p| p.contains("compact"))
                     && t_props.is_some_and(|p| p.contains("t2"))
                 {
-                    let mut q = e.quals;
-                    q.closed = true;
-                    if s_props.is_some_and(|p| p.contains("t2")) {
-                        q.perfect = true;
-                    }
-                    changed |= self.add_surject(
-                        e.source,
-                        e.target,
-                        q,
-                        RelProvenance::Upgrade {
-                            desc: "continuous surjection from compact space onto Hausdorff space is closed".to_string(),
-                            lean: "Continuous.isClosedMap".to_string(),
-                        },
-                    );
+                    let source_t2 = s_props.is_some_and(|p| p.contains("t2"));
+                    changed |= self.upgrade_compact_surject(e.source, e.target, source_t2);
                 }
             }
 
@@ -518,16 +601,18 @@ impl RelationGraph {
                         }
                         let u = cards.intern(CardKey::Func(e.source, law.func.clone()));
                         let v = cards.intern(CardKey::Func(e.target, law.func.clone()));
+                        let (stated, derive_closed) = e.quals_for(law.embed_quals);
                         let reason = || CardReason::RelationalRule {
                             source: e.source,
                             target: e.target,
                             relation: "embeds".to_string(),
-                            edge_embed_quals: e.quals,
+                            edge_embed_quals: stated,
                             edge_map_quals: MapQuals::CONTINUOUS,
                             req_embed_quals: law.embed_quals,
                             func: law.func.clone(),
                             direction: law.direction.clone(),
-                            guards: law.guards.clone(),
+                            guards: step_guards(&law.guards, derive_closed),
+                            derive_closed,
                             desc: law.desc.clone(),
                             lean: law.lean.clone(),
                             lean_module: law.lean_module.clone(),
@@ -556,16 +641,18 @@ impl RelationGraph {
                         }
                         let u = cards.intern(CardKey::Func(e.source, law.func.clone()));
                         let v = cards.intern(CardKey::Func(e.target, law.func.clone()));
+                        let (stated, derive_closed) = e.quals_for(law.map_quals);
                         let reason = || CardReason::RelationalRule {
                             source: e.source,
                             target: e.target,
                             relation: "surjects".to_string(),
                             edge_embed_quals: EmbedQuals::BARE,
-                            edge_map_quals: e.quals,
+                            edge_map_quals: stated,
                             req_embed_quals: EmbedQuals::BARE,
                             func: law.func.clone(),
                             direction: law.direction.clone(),
-                            guards: law.guards.clone(),
+                            guards: step_guards(&law.guards, derive_closed),
+                            derive_closed,
                             desc: law.desc.clone(),
                             lean: law.lean.clone(),
                             lean_module: law.lean_module.clone(),
@@ -616,12 +703,13 @@ impl RelationGraph {
                         source: e.source,
                         target: e.target,
                         relation: "embeds".to_string(),
-                        edge_embed_quals: e.quals,
+                        edge_embed_quals: e.quals_for(EmbedQuals::BARE).0,
                         edge_map_quals: MapQuals::CONTINUOUS,
                         req_embed_quals: EmbedQuals::BARE,
                         func: func.to_string(),
                         direction: "source_le_target".to_string(),
                         guards: Vec::new(),
+                        derive_closed: false,
                         desc: format!("{func} is monotone under embedding"),
                         lean: lean.to_string(),
                         lean_module: lean_module.to_string(),
@@ -646,11 +734,12 @@ impl RelationGraph {
                         target: e.target,
                         relation: "surjects".to_string(),
                         edge_embed_quals: EmbedQuals::BARE,
-                        edge_map_quals: e.quals,
+                        edge_map_quals: e.quals_for(MapQuals::CONTINUOUS).0,
                         req_embed_quals: EmbedQuals::BARE,
                         func: func.to_string(),
                         direction: "target_le_source".to_string(),
                         guards: Vec::new(),
+                        derive_closed: false,
                         desc: format!("{func} does not increase under continuous surjection"),
                         lean: lean.to_string(),
                         lean_module: String::new(),

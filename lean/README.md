@@ -152,6 +152,10 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianEndActions` and `ArtinianEndModels` control separation, covers and
   symmetry groups of ordinal sums. `ArtinianEndGrid` constructs the ordinal
   grid and `ArtinianEndSplit` treats sums of unequal cardinalities.
+  `ArtinianSplitEnd` computes separation, dimension and fixed point
+  obstructions for an upper summand with two components.
+  `ArtinianClosedProduct` treats collectionwise Hausdorffness and
+  dimension at most one in Alexandrov products.
   `ArtinianProductClosed` and `ArtinianProductDimension` give tests for
   separation and bounds on covering dimension. `ArtinianPoles` characterises
   fixed points in the two-pole extension.
@@ -166,10 +170,24 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianAttachmentSeparation` and `ArtinianAttachmentModels` attach
   chains at specified points, controlling the closed points, cut points,
   symmetry groups and covering properties.
+  `ArtinianAttachmentFixed`, `ArtinianAttachmentPointed`,
+  `ArtinianAttachmentAgreement`, `ArtinianAttachmentMarks` and
+  `ArtinianAttachmentProduct` identify the homotopy and fixed point
+  invariants and give simultaneous choices of marks on products.
+  `ArtinianBranches`, `ArtinianBranchActions`, `ArtinianBranchCovers`,
+  `ArtinianBranchCuts`, `ArtinianBranchPointed`, `ArtinianBranchDimension`
+  and `ArtinianBranchSeparation` attach branches without closed points.
+  `ArtinianBranchProduct` and `ArtinianBranchChoice` apply this construction
+  to products, with a choice of pseudonormality.
   `ArtinianFiniteUnitCuts`, `ArtinianFiniteUnitDoor` and `ArtinianFiniteUnitAlmost`
   restrict cut points and the symmetries of door and almost discrete spaces.
   `ArtinianFiniteUnitMovingCut` shows when commutativity forces a fixed
   point in the absence of isolated or closed points.
+  `ArtinianFiniteUnitMovingMinima` treats moving closed points when
+  no isolated points are present.
+  `ArtinianCountableFixed` uses least upper bounds of sequences to
+  obtain the homeomorphism fixed-point property under countable
+  compactness, coherence and rational acyclicity in the T₀ case.
   `ArtinianFence`, `ArtinianFenceFamily` and `ArtinianDeformation` construct finite
   homotopy models relative to prescribed finite sets. `ArtinianIsolatedUnit`,
   `ArtinianDeformationUnit` and `ArtinianHomotopyAgreement` apply these models
@@ -190,6 +208,16 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianMarkedLayers`, `ArtinianMarkedLayersModels`, `ArtinianMarkedBounded`,
   `ArtinianMarkedBoundedSize` and `ArtinianMarkedBoundedModels` control the
   isolated and closed points and the effect of bounded finite fibres.
+  `ArtinianMarkedSparse`, `ArtinianMarkedSparseSize`, `ArtinianMarkedSparseOrbit`,
+  `ArtinianMarkedSparseModels` and `ArtinianMarkedSparseDouble` arrange a finite
+  set of exceptional fibres over infinite quotients with finite group.
+  `ArtinianMarkedPeriodic` compares periodicity and finiteness across
+  nearly constant fibre assignments. `ArtinianMarkedCommuting`,
+  `ArtinianMarkedCommutingSet`, `ArtinianMarkedCommutingModels` and
+  `ArtinianMarkedCommutingProduct` arrange doubletons invariant under all
+  size-preserving homeomorphisms of a quotient with abelian group.
+  `ArtinianFiniteUnitFrame` and `ArtinianFiniteUnitFrameModels` prescribe fibres
+  over selected points of finite rigid quotients.
   `ArtinianOrdinalFibres`, `ArtinianOrdinalFibresPoints` and `ArtinianOrdinalFibresSize`
   describe the hereditarily connected case by ordinals with indiscrete fibres.
   `ArtinianOrdinalFibresActions` and `ArtinianOrdinalFibresGroups` compute the
@@ -225,6 +253,12 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianFiniteUnitMaps`, `ArtinianFiniteUnitPunctures` and `ArtinianFiniteUnitCodes`
   verify explicit orders with prescribed group actions, cut points, the door
   property and the four-point bound alongside the 32 finite coordinates.
+  `ArtinianFiniteUnitFrameProduct` gives rigid products with short branches
+  for use as quotients.
+  `ArtinianFiniteUnitFrameLower`, `ArtinianFiniteUnitFrameBranch`,
+  `ArtinianFiniteUnitFrameSites`, `ArtinianFiniteUnitFrameExistence` and
+  `ArtinianFiniteUnitFrameFinish` prepare such quotients with prescribed
+  isolated and closed points for fibre markings.
   `ArtinianContractions` and `ArtinianLongChains` give criteria for pointed contractions.
   `ArtinianFiniteUnit` proves the existence of homotopy units for contractible
   spaces with finitely many opens. `ArtinianFiniteUnitBeat` characterises pointed

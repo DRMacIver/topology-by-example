@@ -46,6 +46,12 @@ be closed with a reason, if the owner agrees.
 
 The Python tests do not compile claims, so these faults pass locally and fail only in the Lean job.
 
+- **Monograph versions.** A new theorem about properties that a monograph covers changes its generated appendix, and
+  CI then requires a higher version. Regenerate, raise the version once, and check:
+  ```sh
+  uv run python monographs/build.py --all --check
+  uv run python monographs/build.py --check-versions-against origin/main
+  ```
 - **Claims against the compiled library.** With the whole library built, check each space you added or changed. Leave
   out the arguments to check every claim, theorem pages included. Without a full build, rely on the Lean job of
   the draft and fix what it reports:

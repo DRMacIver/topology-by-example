@@ -57,9 +57,13 @@ private theorem finite_selections (h : boundingNumber < dominatingNumber)
   obtain ⟨hm', hmn⟩ := hsub a n hm
   exact hk m (hn.trans hmn) hm'
 
-/-- Below the dominating number a scale gives the required filter. -/
-theorem exists_menger_filter_of_lt (h : boundingNumber < dominatingNumber) :
-    ∃ F : Filter ℕ, CofiniteBasis F ∧ Gaps F ∧ Menger F := by
+/-- The filter from a scale has a base modulo finite sets of length 𝔟,
+decreasing modulo finite sets. -/
+theorem exists_menger_filter_with_scale (h : boundingNumber < dominatingNumber) :
+    ∃ F : Filter ℕ, CofiniteBasis F ∧ Gaps F ∧ Menger F ∧
+      ∃ B : BoundingIndex → Set ℕ, (∀ a, B a ∈ F) ∧
+        (∀ a b, a ≤ b → ∀ᶠ n in atTop, n ∈ B b → n ∈ B a) ∧
+        ∀ A ∈ F, ∃ a, ∀ᶠ n in atTop, n ∈ B a → n ∈ A := by
   obtain ⟨f, hm, hi, hu⟩ := exists_bounding_scale
   obtain ⟨g, hg⟩ := escape h f
   have hne : Nonempty BoundingIndex := by
@@ -85,7 +89,8 @@ theorem exists_menger_filter_of_lt (h : boundingNumber < dominatingNumber) :
       filter_upwards [ha, hd, dec a _ (le_max_left a d), dec d _ (le_max_right a d)]
         with n hn hk he he' hb
       exact ⟨hn (he hb), hk (he' hb)⟩ }
-  refine ⟨F, ⟨?_, ?_⟩, ?_, finite_selections h F B ?_ (fun _ ha ↦ ha)⟩
+  refine ⟨F, ⟨?_, ?_⟩, ?_, finite_selections h F B ?_ (fun _ ha ↦ ha),
+    B, fun a ↦ ⟨a, Eventually.of_forall fun _ ↦ id⟩, dec, fun _ ha ↦ ha⟩
   · apply forall_mem_nonempty_iff_neBot.mp
     rintro A ⟨a, ha⟩
     obtain ⟨k, hk⟩ := eventually_atTop.mp ha
@@ -112,6 +117,12 @@ theorem exists_menger_filter_of_lt (h : boundingNumber < dominatingNumber) :
     exact (hn.trans_le ((hm a).monotone hmem.1)).not_ge ((le_of_lt hm').trans hle)
   · intro a n
     exact ⟨a, (eventually_ge_atTop n).mono fun _ hm hb ↦ ⟨hb, hm⟩⟩
+
+/-- Below the dominating number a scale gives the required filter. -/
+theorem exists_menger_filter_of_lt (h : boundingNumber < dominatingNumber) :
+    ∃ F : Filter ℕ, CofiniteBasis F ∧ Gaps F ∧ Menger F := by
+  obtain ⟨F, hf, hg, hm, _⟩ := exists_menger_filter_with_scale h
+  exact ⟨F, hf, hg, hm⟩
 
 /-- In ZFC there is a free Menger filter with arbitrarily late prescribed gaps. -/
 theorem exists_menger_filter_zfc : ∃ F : Filter ℕ, CofiniteBasis F ∧ Gaps F ∧ Menger F := by
