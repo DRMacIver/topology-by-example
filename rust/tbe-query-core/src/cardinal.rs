@@ -163,7 +163,43 @@ pub enum CardReason {
         desc: String,
         lean_lines: Vec<String>,
         lean_module: String,
+        /// The property values that the law assumes.
+        guards: Vec<(usize, String, bool)>,
     },
+}
+
+impl CardReason {
+    /// The property values `(space, property, value)` that this step relies on.
+    pub fn properties(&self) -> Vec<(usize, &str, bool)> {
+        match self {
+            CardReason::Bridge { space_id, property, positive, .. } => {
+                vec![(*space_id, property.as_str(), *positive)]
+            }
+            CardReason::GeneralRule { space_id, guards, .. } => {
+                guards.iter().map(|g| (*space_id, g.as_str(), true)).collect()
+            }
+            CardReason::RelationalRule { source, target, guards, deriv, .. } => guards
+                .iter()
+                .map(|(role, prop, positive)| {
+                    let sid = if role == "source" { *source } else { *target };
+                    (sid, prop.as_str(), *positive)
+                })
+                .chain(deriv.guards().into_iter().map(|(sid, prop)| (sid, prop, true)))
+                .collect(),
+            CardReason::ConstructionBound { guards, .. } => guards
+                .iter()
+                .map(|(sid, prop, positive)| (*sid, prop.as_str(), *positive))
+                .collect(),
+            CardReason::BuiltinOrder { .. }
+            | CardReason::AxiomOrder { .. }
+            | CardReason::QueryAssumption { .. }
+            | CardReason::SpaceComputation { .. }
+            | CardReason::Arithmetic { .. }
+            | CardReason::FamilySize { .. }
+            | CardReason::UncountableCardEqSize { .. }
+            | CardReason::NeqUpgrade { .. } => Vec::new(),
+        }
+    }
 }
 
 #[derive(Debug, Clone)]
@@ -1415,6 +1451,35 @@ impl CardinalGraph {
             CmpOp::Ge => self.check_cmp(b, CmpOp::Le, a),
             CmpOp::Gt => self.check_cmp(b, CmpOp::Lt, a),
         }
+    }
+
+    /// The steps that settle `a op b`, whichever value `check_cmp` gives it.
+    pub fn explain_cmp(&self, a: usize, op: CmpOp, b: usize) -> Vec<CardReason> {
+        let mut trail = Trail::default();
+        let mut explain = |x, y, strict| self.explain_path(x, y, strict, usize::MAX, &mut trail);
+        match op {
+            CmpOp::Eq | CmpOp::Ne => {
+                if self.is_equal(a, b) {
+                    explain(a, b, false);
+                    explain(b, a, false);
+                } else if self.is_lt(a, b) {
+                    explain(a, b, true);
+                } else if self.is_lt(b, a) {
+                    explain(b, a, true);
+                } else if let Some((_, _, reason)) =
+                    self.unequals.iter().find(|&&(x, y, _)| (x, y) == (a, b) || (x, y) == (b, a))
+                {
+                    trail.push(reason);
+                }
+            }
+            CmpOp::Le if self.is_le(a, b) => explain(a, b, false),
+            CmpOp::Le => explain(b, a, true),
+            CmpOp::Lt if self.is_lt(a, b) => explain(a, b, true),
+            CmpOp::Lt => explain(b, a, false),
+            CmpOp::Ge => return self.explain_cmp(b, CmpOp::Le, a),
+            CmpOp::Gt => return self.explain_cmp(b, CmpOp::Lt, a),
+        }
+        trail.steps
     }
 
     /// Seed the standard floor edges for a newly registered space `sid`.

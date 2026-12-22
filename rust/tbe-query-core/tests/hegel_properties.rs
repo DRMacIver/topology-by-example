@@ -1292,3 +1292,34 @@ fn relations_derived_from_given_maps_compile() {
     }
     verify_batch(&proofs);
 }
+
+/// A property can be known only through bounds on cardinals and then be used in a propositional
+/// step. The proof derives the bound, with the properties that it relies on, and then the property.
+#[test]
+fn properties_known_from_cardinal_bounds_are_proved() {
+    let yes = |body: &str| yes_proof(&format!("forall(x, forall(y, ({body})))"));
+    let no = |body: &str| no_proof(&format!("exists(x, exists(y, {body}))"));
+    let proofs = [
+        // The bound comes from a map: an embedding upgraded to a homeomorphism, or a given map.
+        yes("(embeds(dense, x, y) & compact(x) & t2(y) & metrizable(x)) -> metrizable(y)"),
+        yes("(density(x) < aleph_1 & surjects(x, y) & (metrizable(y) | discrete(y))) -> second-countable(y)"),
+        yes("(homeo(x, y) & weight(y) <= aleph_0 & (regular(x) | compact(x)) & t2(x)) -> metrizable(x)"),
+        // The bound comes from comparisons with another space.
+        yes("(separable(y) & weight(x) <= density(y) & (regular(x) | compact(x)) & t2(x)) -> metrizable(x)"),
+        yes("(separable(y) & cellularity(x) <= density(y) & (metrizable(x) | discrete(x))) -> second-countable(x)"),
+        yes("(countable(y) & |x| <= |y| & (compact(x) | regular(x)) & t2(x)) -> zero-dimensional(x)"),
+        // The bound shows that a property fails.
+        yes("(~separable(y) & density(y) <= weight(x) & (metrizable(x) | discrete(x))) -> ~compact(x)"),
+        yes("(separable(y) & weight(x) != density(y) & (metrizable(x) | discrete(x))) -> ~separable(x)"),
+        // The equivalence holds only for T₁ spaces, and T₁ is itself derived.
+        yes("(first-countable(y) & pseudocharacter(x) <= character(y) & (t2(x) | metrizable(x)) & (locally-compact(x) | compact(x))) -> first-countable(x)"),
+        // The bound comes from a law for a construction, which assumes that the factors are nonempty.
+        yes("(weight(product(x, y)) <= aleph_0 & ~empty-space-property(x) & ~empty-space-property(y) & (regular(x) | compact(x)) & t2(x)) -> metrizable(x)"),
+        no("embeds(dense, x, y) & compact(x) & t2(y) & metrizable(x) & ~metrizable(y)"),
+        no("lindelof(y) & lindelofDegree(x) <= lindelofDegree(y) & (metrizable(x) | discrete(x)) & ~separable(x)"),
+    ];
+    for (query, lean) in &proofs {
+        assert!(lean.contains("-- Cardinal bounds imply"), "{query}\n{lean}");
+    }
+    verify_batch(&proofs);
+}
