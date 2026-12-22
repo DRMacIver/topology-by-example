@@ -3,6 +3,7 @@ name: Upper half of the Jones chain of Vaughan's space
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance, lean_proof: "by nontrivial_of_literal (TopologyByExample.HalfVaughanChain.not_completelyRegularSpace)"}
 lean:
   type: TopologyByExample.HalfVaughanChain
   module: TopologyByExample.Spaces.CountablyCompactChains

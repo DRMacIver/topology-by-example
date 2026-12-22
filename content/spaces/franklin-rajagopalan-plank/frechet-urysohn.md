@@ -1,5 +1,6 @@
 ---
-value: unknown
-problem: stationary-graph-and-moore-l-space-questions
+value: false
+status: lean
+lean: TopologyByExample.FranklinRajagopalan.not_frechetUrysohnSpace_prod_onePoint
 ---
-Whether this space satisfies [Fréchet–Urysohn](../../properties/frechet-urysohn.md) is recorded as an [open question](../../problems/stationary-graph-and-moore-l-space-questions.md).
+[Fréchet–Urysohn spaces are sequential](../../theorems/frechet-urysohn-implies-sequential.md), and the space is [not sequential](sequential.md). $\blacksquare$

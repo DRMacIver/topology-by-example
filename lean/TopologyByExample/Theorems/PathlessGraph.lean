@@ -152,7 +152,7 @@ private theorem isOpen_tube {U : Set X} {P Q : Set E} (h : IsOpen U) (a : IsOpen
   exact isOpen_const.union ((isOpen_const.inter (a.preimage continuous_subtypeVal)).union
     (isOpen_const.inter (b.preimage continuous_subtypeVal)))
 
-private theorem tube_basis {x : X} {W : Set (PathlessGraph S)} (h : W ∈ 𝓝 (v x)) :
+theorem tube_basis {x : X} {W : Set (PathlessGraph S)} (h : W ∈ 𝓝 (v x)) :
     ∃ U ∈ 𝓝 x, ∃ P ∈ 𝓝 p, ∃ Q ∈ 𝓝 q, tube S U P Q ⊆ W := by
   obtain ⟨V,hV,hVo,hx⟩ := mem_nhds_iff.mp h
   obtain ⟨U,hU,P,hP,Q,hQ,k⟩ := hVo.2 x hx
@@ -579,7 +579,7 @@ private theorem near_end {P : Set E} (h : P ∈ 𝓝 p) : ∃ t : B, t.val ∈ P
     exact hn ⟨⟨y,hp,hq⟩,hy⟩
   exact ⟨p,isOpen_iff_mem_nhds.mpr (by rintro _ rfl; exact he)⟩
 
-private theorem edge_meagre : IsMeagre (univ : Set B) := by
+theorem edge_meagre : IsMeagre (univ : Set B) := by
   let := nowhereLocallyCompact_of_locallyConnected_pathless_noIsolated no_isolated
   let : KCSpace E := ⟨fun _ h ↦ h.isClosed⟩
   have h : IsMeagre (univ : Set E) := meagre_of_sigmaCompact_kc_nowhere
@@ -795,7 +795,7 @@ theorem not_weaklyLocallyCompact [T1Space X] [Nontrivial S] :
 
 open Cardinal hiding univ
 
-private theorem edge_card : #B = 𝔠 := by
+theorem edge_card : #B = 𝔠 := by
   have hc : #E = 𝔠 := by
     refine le_antisymm cardinal_mk_le_continuum_of_secondCountable_t0 ?_
     have h : Icc (0 : ℝ) (dist p q) ⊆ range (dist p) :=

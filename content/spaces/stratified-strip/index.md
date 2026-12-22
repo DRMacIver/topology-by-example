@@ -3,6 +3,7 @@ name: Stratified product of the Cantor set and an interval
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance, lean_proof: "by nontrivial_of_literal (TopologyByExample.StratifiedStrip.not_sigmaCompactSpace)"}
 lean:
   type: TopologyByExample.StratifiedStrip.Space
   module: TopologyByExample.Spaces.StratifiedStrip

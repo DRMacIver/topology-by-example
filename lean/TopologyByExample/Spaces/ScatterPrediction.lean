@@ -11,7 +11,7 @@ import TopologyByExample.Spaces.ScatterPetal
 /-!
 # Predictions in the scattered rank space
 
-At label zero, predict membership in each open input from the predictions at
+At a fixed label, predict membership in each open input from the predictions at
 earlier stages. For a positive prediction we can ensure membership at any
 sufficiently high rank by finite commands avoiding any given countable set
 of tags. The proof uses a single point above a sequence of obstructing ranks.
@@ -31,28 +31,28 @@ def Agrees (p : Tag → ℝ) (i : Tag) (T : Set Tag) (x : X) : Prop :=
   ∀ j ∈ T, j.stage < i.stage → Valid j → test j x = p j
 
 /-- No countable set of earlier observations rules out membership at high ranks. -/
-def Possible (p : Tag → ℝ) (i : Tag) : Prop :=
-  ∀ T : Set Tag, T.Countable → ∀ a : Rank, ∃ x ∈ i.input, a < r x ∧ h x = 0 ∧ Agrees p i T x
+def Possible (t : ℝ) (p : Tag → ℝ) (i : Tag) : Prop :=
+  ∀ T : Set Tag, T.Countable → ∀ a : Rank, ∃ x ∈ i.input, a < r x ∧ h x = t ∧ Agrees p i T x
 
 open Classical in
 /-- Evaluate a generator given its earlier predictions. -/
-def nextValue (i : Tag) (f : ∀ j : Tag, j.stage < i.stage → ℝ) : ℝ :=
-  if i.center = none ∧ Possible (fun j ↦ if hj : j.stage < i.stage then f j hj else 0) i
+def nextValue (t : ℝ) (i : Tag) (f : ∀ j : Tag, j.stage < i.stage → ℝ) : ℝ :=
+  if i.center = none ∧ Possible t (fun j ↦ if hj : j.stage < i.stage then f j hj else 0) i
   then 1 else 0
 
-/-- Predicted generator values at an unbounded rank and label zero. -/
-def prediction : Tag → ℝ :=
-  (InvImage.wf Tag.stage wellFounded_lt).fix (C := fun _ ↦ ℝ) nextValue
+/-- Predicted generator values at an unbounded rank and a fixed label. -/
+def prediction (t : ℝ) : Tag → ℝ :=
+  (InvImage.wf Tag.stage wellFounded_lt).fix (C := fun _ ↦ ℝ) (nextValue t)
 
 open Classical in
-theorem prediction_eq (i : Tag) :
-    prediction i = if i.center = none ∧ Possible prediction i then 1 else 0 := by
+theorem prediction_eq (t : ℝ) (i : Tag) :
+    prediction t i = if i.center = none ∧ Possible t (prediction t) i then 1 else 0 := by
   conv_lhs => rw [prediction, WellFounded.fix_eq]
   unfold nextValue
   congr 1
   apply propext
   refine and_congr_right fun _ ↦ ?_
-  change Possible (fun j ↦ if _ : j.stage < i.stage then prediction j else 0) i ↔ _
+  change Possible t (fun j ↦ if _ : j.stage < i.stage then prediction t j else 0) i ↔ _
   constructor <;> intro hh T hc a <;> obtain ⟨x, hx, hr, hhx, hag⟩ := hh T hc a <;>
     refine ⟨x, hx, hr, hhx, fun j hj hji hv ↦ ?_⟩ <;>
     simpa only [dite_eq_left hji] using hag j hj hji hv
@@ -61,22 +61,22 @@ theorem prediction_eq (i : Tag) :
 def Commands (s : Set (Tag × Cmd)) : Prop := s.Finite ∧ s.InjOn Prod.fst
 
 /-- Membership at the given rank follows from the retained observations and the commands. -/
-def Ensures (i : Tag) (T : Set Tag) (a : Rank) (s : Set (Tag × Cmd)) : Prop :=
-  ∀ x, r x = a → h x = 0 → Agrees prediction i T x →
+def Ensures (t : ℝ) (i : Tag) (T : Set Tag) (a : Rank) (s : Set (Tag × Cmd)) : Prop :=
+  ∀ x, r x = a → h x = t → Agrees (prediction t) i T x →
     (∀ z ∈ s, read x z.1 = z.2) → x ∈ i.input
 
 /-- At each sufficiently high rank, we can reinforce a countable collection of earlier
 observations by a finite prescription completely outside any countably many forbidden tags. -/
-theorem Possible.fresh {i : Tag} (hp : Possible prediction i) (hi : Valid i) :
+theorem Possible.fresh {t : ℝ} {i : Tag} (hp : Possible t (prediction t) i) (hi : Valid i) :
     ∃ T : Set Tag, T.Countable ∧ ∀ᶠ a in atTop, ∀ N : Set Tag, N.Countable →
-      ∃ s, Commands s ∧ (∀ z ∈ s, z.1 ∉ N) ∧ Ensures i T a s := by
+      ∃ s, Commands s ∧ (∀ z ∈ s, z.1 ∉ N) ∧ Ensures t i T a s := by
   classical
   by_contra hn
   let State := {T : Set Tag // T.Countable} × Rank
   have step (p : State) : ∃ q : State, p.1.val ⊆ q.1.val ∧ p.2 < q.2 ∧
-      ∀ s, Commands s → (∀ z ∈ s, z.1 ∉ q.1.val) → ¬ Ensures i p.1.val q.2 s := by
+      ∀ s, Commands s → (∀ z ∈ s, z.1 ∉ q.1.val) → ¬ Ensures t i p.1.val q.2 s := by
     have hf : ∃ᶠ a in atTop, ¬ ∀ N : Set Tag, N.Countable →
-        ∃ s, Commands s ∧ (∀ z ∈ s, z.1 ∉ N) ∧ Ensures i p.1.val a s :=
+        ∃ s, Commands s ∧ (∀ z ∈ s, z.1 ∉ N) ∧ Ensures t i p.1.val a s :=
       not_eventually.mp fun h ↦ hn ⟨_, p.1.property, h⟩
     obtain ⟨a, ha, hl⟩ := (hf.and_eventually (eventually_gt_atTop p.2)).exists
     push Not at ha
@@ -94,7 +94,7 @@ theorem Possible.fresh {i : Tag} (hp : Possible prediction i) (hi : Valid i) :
   obtain ⟨a, ha⟩ := rank_bound (countable_range fun n ↦ (P n).2)
   obtain ⟨b, hb, hrb, hzero, hag⟩ := hp M (countable_iUnion fun n ↦ (P n).1.property) a
   obtain ⟨K, U, s, E, hk, hK, _, hu, hs, hS, hinj, he, hw⟩ :=
-    petal hi hb M (fun j ↦ ContinuousMap.const ℝ (prediction j)) hag
+    petal hi hb M (fun j ↦ ContinuousMap.const ℝ (prediction t j)) hag
   have hret : ∀ᶠ n in atTop, ∀ j ∈ K, j ∈ (P n).1.val := by
     apply (eventually_all_finite hk).mpr
     intro j hj

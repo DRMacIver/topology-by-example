@@ -1,5 +1,6 @@
 ---
-value: unknown
-problem: swingle-dense-filter-expansion-questions
+value: true
+status: lean
+lean: TopologyByExample.SwinglePowerGlobal.separableSpace
 ---
-Whether this space satisfies [Separable](../../properties/separable.md) is recorded as an [open question](../../problems/swingle-dense-filter-expansion-questions.md).
+Let $H_0\in\mathcal F$ be the countable set from the definition. Every nonempty open set contains a nonempty set $O\cap H$, where $O$ is originally open and $H\in\mathcal F$. The set $H\cap H_0$ belongs to $\mathcal F$, so it is originally dense and meets $O$. So $H_0$ meets every nonempty open set, and the space is separable. $\blacksquare$
