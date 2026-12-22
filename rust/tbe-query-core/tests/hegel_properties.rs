@@ -1647,3 +1647,9 @@ fn derivations_pick_the_right_one_of_several_given_maps() {
         yes_proof("forall(x, forall(y, (surjects(x, y) & surjects(open monotone, x, y) & t1(y)) -> density(y) <= density(x)))"),
     ]);
 }
+
+/// The order of two finite cardinals is a step of its own when nothing else gives it.
+#[test]
+fn finite_cardinals_are_compared_in_lean() {
+    verify_batch(&[no_proof("exists(x, exists(y, empty-space-property(x) & ~t0(y) & surjects(x, y)))")]);
+}

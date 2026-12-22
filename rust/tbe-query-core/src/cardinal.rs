@@ -479,7 +479,7 @@ impl CardinalGraph {
                         true,
                         CardReason::BuiltinOrder {
                             desc: format!("{n} < {m}"),
-                            lean: "by norm_num".to_string(),
+                            lean: format!("(by norm_num : ({n} : Cardinal.{{0}}) < {m})"),
                         },
                     );
                 } else if m < n {
@@ -489,7 +489,7 @@ impl CardinalGraph {
                         true,
                         CardReason::BuiltinOrder {
                             desc: format!("{m} < {n}"),
-                            lean: "by norm_num".to_string(),
+                            lean: format!("(by norm_num : ({m} : Cardinal.{{0}}) < {n})"),
                         },
                     );
                 }
