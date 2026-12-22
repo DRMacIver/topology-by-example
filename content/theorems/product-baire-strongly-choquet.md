@@ -9,7 +9,7 @@ status: lean
 lean: TopologyByExample.BaireChoquet.baireSpace_prod
 lean_proof: >-
   ⟨fun h h' ↦ @TopologyByExample.BaireChoquet.baireSpace_prod X Y _ _ h h',
-  fun h h' ↦ (Homeomorph.prodComm Y X).baireSpace_iff.mp (@TopologyByExample.BaireChoquet.baireSpace_prod Y X _ _ h' h)⟩
+  fun h h' ↦ @Homeomorph.baireSpace _ _ _ _ (@TopologyByExample.BaireChoquet.baireSpace_prod Y X _ _ h' h) (Homeomorph.prodComm Y X)⟩
 ---
 ## Statement
 

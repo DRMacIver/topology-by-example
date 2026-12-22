@@ -1,7 +1,7 @@
 ---
 name: K-analytic
 role: secondary
-lean: TopologyByExample.CompactlyAnalytic X
+lean: (TopologyByExample.CompactlyAnalytic X)
 lean_invariant: TopologyByExample.CompactlyAnalytic.invariant
 forms:
   adjective: K-analytic

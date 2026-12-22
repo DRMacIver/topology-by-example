@@ -3,18 +3,19 @@
 There are [thirty 34-cubes](torsion.md#thirty-projections-of-one-family) that come from the
 [orbit construction](growth.md#the-h-space-extension-to-34). No property recorded here can be
 added to any of them. This shows that they are *maximal*, not that 34 is the largest possible
-size. A larger cube could still use a different set of properties. The global upper bound remains 42.
+size. A larger cube could still use a different set of properties. The global upper bound of 42 was computed for
+the 312 properties recorded before [K-analytic](../../content/properties/k-analytic.md).
 
 ## The argument
 
 A set of properties is full if every assignment on it has a ZFC witness. Each cube has 34 of the
-312 recorded properties. For each cube $Q$ and each of the other 278 properties $p$, the
+313 recorded properties. For each cube $Q$ and each of the other 279 properties $p$, the
 [certificate](maximality.json) gives signs on $p$ and some members of $Q$ that have no ZFC witness.
-So $Q\cup\{p\}$ is not full. This covers all 8,340 pairs $(Q,p)$, giving 8,235 distinct
+So $Q\cup\{p\}$ is not full. This covers all 8,370 pairs $(Q,p)$, giving 8,265 distinct
 sets of 35 properties.
 
-There are 443 sign patterns, of which 331 involve just two properties. The largest have nine. Together
-they use 523 theorems. Each is an implication with no side condition, proved in Lean for every
+There are 442 sign patterns, of which 330 involve just two properties. The largest have nine. Together
+they use 522 theorems. Each is an implication with no side condition, proved in Lean for every
 space. All but one hold in ZFC.
 
 ## A torsion homeomorphism group
@@ -29,7 +30,7 @@ Pavlov, who also draws this conclusion about torsion in the [torsion notes](tors
 
 Twenty of the cubes observe countable extent or limit point compactness, and for these no
 set-theoretic axiom is needed. The other ten observe a closed discrete subset of size
-continuum instead. For them, two of the 278 exclusions use the
+continuum instead. For them, two of the 279 exclusions use the
 [continuum hypothesis](../../content/axioms/ch.md). Under CH, a space without such a subset
 [has countable extent](../../content/theorems/ch-uncountable-extent-implies-closed-discrete-continuum.md).
 Then:
@@ -47,8 +48,8 @@ This does not exclude such spaces in a model where CH fails.
 
 ## What is proved in Lean and what is computed
 
-* **Lean:** each of the 523 implications, and the theorems and spaces used by the witnesses.
-* **Computed:** combining the implications into the 443 exclusions, using a SAT solver; checking that
+* **Lean:** each of the 522 implications, and the theorems and spaces used by the witnesses.
+* **Computed:** combining the implications into the 442 exclusions, using a SAT solver; checking that
   they cover every property for every cube; and replaying the witnesses that the cubes are full.
 
 The checker gives the solver only the theorems named for each pattern. The replay

@@ -351,7 +351,7 @@ private theorem eq_or_exists {x y : IntervalTree} (h : ∀ t, x ∈ cone t ↔ y
       have := (h _).mp hc n (by simp)
       simpa [entry] using this.symm
 
-instance : T2Space IntervalTree := by
+instance instT2Space : T2Space IntervalTree := by
   refine ⟨fun x y hxy ↦ ?_⟩
   have sep {A : Set IntervalTree} (hA : IsClopen A) (hx : x ∈ A) (hy : y ∉ A) :
       ∃ u v, IsOpen u ∧ IsOpen v ∧ x ∈ u ∧ y ∈ v ∧ Disjoint u v :=
@@ -573,7 +573,7 @@ private theorem isCompact_transversal (t : List I) (P : Set I) (c : I → Interv
       simp only [List.getElem_map, List.getElem_range] at h1
       exact h1.symm.trans (hcone hx.1 i hi)
 
-instance : CompactlyGeneratedSpace IntervalTree := by
+instance instCompactlyGeneratedSpace : CompactlyGeneratedSpace IntervalTree := by
   classical
   refine compactlyGeneratedSpace_of_isClosed fun A hA ↦ isOpen_compl_iff.mp ?_
   have hK {K : Set IntervalTree} (hK : IsCompact K) : IsClosed (A ∩ K) := by
