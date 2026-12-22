@@ -3572,6 +3572,14 @@ CONDITION_TRANSFERS: dict[tuple[str, str], str] = {
     (NONEMPTY, "s3-decorated-suspension"): "always",
     (NONEMPTY, "two-pole-extension"): "always",
     (NONEMPTY, "closed-extension"): "always",
+    (NONEMPTY, "open-extension"): "always",
+    (NONEMPTY, "one-point-compactification"): "always",
+    (NONEMPTY, "finite-support-extension"): "always",
+    (NONEMPTY, "alexandroff-duplicate"): "all",
+    (NONEMPTY, "private-extension"): "all",
+    (NONEMPTY, "finite-leaf-extension"): "all",
+    (NONEMPTY, "cofinite-refinement"): "all",
+    (NONEMPTY, "kolmogorov-quotient"): "all",
 }
 
 _CONDITION_TRANSFERS_BY_OP: dict[str, tuple[tuple[str, str], ...]] = {}
