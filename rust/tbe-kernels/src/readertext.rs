@@ -1241,34 +1241,71 @@ fn references_inspect_bytes(
     let counts = if check_sections.is_empty() {
         Vec::new()
     } else if check_sections.len() >= 4 {
+        let mut wanted: rustc_hash::FxHashSet<&[u8]> =
+            rustc_hash::FxHashSet::with_capacity_and_hasher(check_sections.len(), Default::default());
+        for opening in check_sections {
+            wanted.insert(opening.as_bytes());
+        }
         let mut by_opening: rustc_hash::FxHashMap<&[u8], usize> =
-            rustc_hash::FxHashMap::with_capacity_and_hasher(check_sections.len(), Default::default());
+            rustc_hash::FxHashMap::with_capacity_and_hasher(wanted.len(), Default::default());
+        // Skip everything before the first `<section class="cell-detail"` or `result-detail`
+        // (avoids scanning <nav>, <table class="detail">, and cardinals tables on space pages).
         let mut pos = 0usize;
+        let mut first_detail: Option<usize> = None;
         while let Some(rel) = rf.sec_open.find(&hb[pos..]) {
             let start = pos + rel;
             let after_cls = &hb[start + 16..];
-            let matched_prefix = if after_cls.starts_with(b"cell-detail\" id=\"") {
-                Some(16 + 17)
-            } else if after_cls.starts_with(b"result-detail\" id=\"") {
-                Some(16 + 19)
-            } else {
-                None
-            };
-            if let Some(id_off) = matched_prefix {
-                let id_start = start + id_off;
-                if let Some(q_rel) = memchr::memchr(b'"', &hb[id_start..]) {
-                    let opening_end = id_start + q_rel + 1;
-                    let opening = &hb[start..opening_end];
-                    if let Some(end_rel) = rf.end_sec.find(&hb[opening_end..]) {
-                        let sec_end = opening_end + end_rel + 10;
-                        let count = rf.proof_refs.find_iter(&hb[start..sec_end]).count();
-                        by_opening.entry(opening).or_insert(count);
-                        pos = sec_end;
+            if after_cls.starts_with(b"cell-detail\" id=\"")
+                || after_cls.starts_with(b"result-detail\" id=\"")
+            {
+                first_detail = Some(start);
+                break;
+            }
+            pos = start + 16;
+        }
+        if let Some(scan_start) = first_detail {
+            let has_any_proof_refs = rf.proof_refs.find(&hb[scan_start..]).is_some();
+            pos = scan_start;
+            while by_opening.len() < wanted.len() {
+                let Some(rel) = rf.sec_open.find(&hb[pos..]) else {
+                    break;
+                };
+                let start = pos + rel;
+                let after_cls = &hb[start + 16..];
+                let matched_prefix = if after_cls.starts_with(b"cell-detail\" id=\"") {
+                    Some(16 + 17)
+                } else if after_cls.starts_with(b"result-detail\" id=\"") {
+                    Some(16 + 19)
+                } else {
+                    None
+                };
+                if let Some(id_off) = matched_prefix {
+                    let id_start = start + id_off;
+                    if let Some(q_rel) = memchr::memchr(b'"', &hb[id_start..]) {
+                        let opening_end = id_start + q_rel + 1;
+                        let opening = &hb[start..opening_end];
+                        if wanted.contains(opening) && !by_opening.contains_key(opening) {
+                            if !has_any_proof_refs {
+                                // Verify the section actually closes (matching original semantics).
+                                if let Some(end_rel) = rf.end_sec.find(&hb[opening_end..]) {
+                                    by_opening.insert(opening, 0);
+                                    pos = opening_end + end_rel + 10;
+                                    continue;
+                                }
+                            } else if let Some(end_rel) = rf.end_sec.find(&hb[opening_end..]) {
+                                let sec_end = opening_end + end_rel + 10;
+                                let count = rf.proof_refs.find_iter(&hb[start..sec_end]).count();
+                                by_opening.insert(opening, count);
+                                pos = sec_end;
+                                continue;
+                            }
+                        }
+                        pos = opening_end;
                         continue;
                     }
                 }
+                pos = start + 16;
             }
-            pos = start + 16;
         }
         check_sections
             .iter()

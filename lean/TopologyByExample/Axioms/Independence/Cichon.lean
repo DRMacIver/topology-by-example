@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.Independence.MeagreCovering
+public import TopologyByExample.Forcing.Bridge.MeagreUniformity
+public import TopologyByExample.Forcing.Bridge.MeagreUniformitySyntax
 import TopologyByExample.Forcing.Examples.SuslinNSVModel
 import TopologyByExample.Forcing.Sacks.Model
 
@@ -30,7 +32,7 @@ open scoped Cardinal
 
 /-- Some set of at most ℵ₁ reals escapes every countable cover by nowhere dense trees. -/
 def meagreUniformityEqAleph1Sentence : ZFFormula :=
-  MeagreUniformityEqAleph1In.exists_sentence.choose
+  exists_meagreUniformity_sentence.choose
 
 /-- An uncountable set meets every nowhere dense tree body countably. -/
 def existsLuzinSetSentence : ZFFormula := ExistsLuzinSetIn.exists_sentence.choose
@@ -39,7 +41,7 @@ variable {M : Set ZFSet.{0}} [TransitiveModel M]
 
 theorem satisfies_meagreUniformityEqAleph1Sentence_iff :
     Satisfies M meagreUniformityEqAleph1Sentence ↔ MeagreUniformityEqAleph1In M :=
-  MeagreUniformityEqAleph1In.exists_sentence.choose_spec.2 M
+  exists_meagreUniformity_sentence.choose_spec.2 M
 
 theorem satisfies_existsLuzinSetSentence_iff :
     Satisfies M existsLuzinSetSentence ↔ ExistsLuzinSetIn M :=
@@ -60,7 +62,7 @@ theorem martinAxiomSigmaCentredIn_not_chIn_implies_not_meagreCoveringEqAleph1In
 def meagreUniformityEqAleph1IndependentOfZFC :
     IndependentOfZFC (meagreUniformityNumber = ℵ₁) where
   sentence := meagreUniformityEqAleph1Sentence
-  isSentence := MeagreUniformityEqAleph1In.exists_sentence.choose_spec.1
+  isSentence := exists_meagreUniformity_sentence.choose_spec.1
   faithful := satisfies_meagreUniformityEqAleph1Sentence_iff.trans
     meagreUniformityEqAleph1In_univ_iff
   model := by

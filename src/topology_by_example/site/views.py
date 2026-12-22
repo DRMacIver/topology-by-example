@@ -1306,16 +1306,26 @@ def _column_rows(site: Site, pid: str, root: str) -> Pieces:
     cells, reason, how_word = site.cell, site.reason, site.how_word
     drafts = bool(site.drafts)
     prop = table.number(("id", pid), lambda: escape(pid))
+    col_space_cache = site.__dict__.get("_col_space_ids")
+    if col_space_cache is None:
+        col_space_cache = site._col_space_ids = {}
+    space_ids = col_space_cache.get(root)
+    if space_ids is None:
+        space_ids = []
+        for sid in site.space_order:
+            key: tuple = ("column-space", sid, root)
+            a = get(key)
+            if a is None:
+                # the start of the row; where the space's proofs are; its name, and the cell begun
+                a = add(key, f'      <tr data-filter="{escape(site.filter_text("space", sid))}"><th scope="row"><a href="')
+                add((key, 1), escape(root + site.href("space", sid, "p-")))
+                add((key, 2), f'">{site.name("space", sid)}</a></th>\n      <td>')
+            space_ids.append((sid, a, a + 1, a + 2))
+        col_space_cache[root] = space_ids
     ids: list = []
-    for sid in site.space_order:
+    extend = ids.extend
+    for sid, a, a1, a2 in space_ids:
         cell = cells[(sid, pid)]
-        key: tuple = ("column-space", sid, root)
-        a = get(key)
-        if a is None:
-            # the start of the row; where the space's proofs are; its name, and the cell begun
-            a = add(key, f'      <tr data-filter="{escape(site.filter_text("space", sid))}"><th scope="row"><a href="')
-            add((key, 1), escape(root + site.href("space", sid, "p-")))
-            add((key, 2), f'">{site.name("space", sid)}</a></th>\n      <td>')
         how = reason(cell)
         if how is None:
             how = how_word(cell)
@@ -1325,7 +1335,7 @@ def _column_rows(site: Site, pid: str, root: str) -> Pieces:
             if b is None:
                 b = add(key, f'{site.value_html(cell.value)}</td>\n      <td>{site.how_text(cell, True)}\n</td>\n'
                              f'      </tr>\n')
-            ids += (a, a + 1, prop, a + 2, b)
+            extend((a, a1, prop, a2, b))
         else:
             key = ("column-linked", cell.value, how, drafts and cell.status != "lean" and not cell.explained)
             b = get(key)
@@ -1333,7 +1343,7 @@ def _column_rows(site: Site, pid: str, root: str) -> Pieces:
                 b = add(key, f'{site.value_html(cell.value)}</td>\n      <td><a href="')
                 add((key, 1), f'">{site.how_text(cell, True)}</a>'
                               f'{"" if cell.explained else site.draft_html(cell.status)}\n</td>\n      </tr>\n')
-            ids += (a, a + 1, prop, a + 2, b, a + 1, prop, b + 1)
+            extend((a, a1, prop, a2, b, a1, prop, b + 1))
     return Pieces(table, ids)
 
 

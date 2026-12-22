@@ -8146,22 +8146,60 @@ def grid(c: Content, refs: References | None = None, books: Mapping | None = Non
         prefetch_case_branches(c, [sid for sid, _ in listed])
         ac = _axiom_cache(c)
         pids, properties = list(main_properties), list(main_properties.values())
+        pid_set = frozenset(pids)
         book_pids = [p.cross_ids.get("steen-seebach") for p in properties] if books is not None else ()
+        pb = refs.pibase
+        pb_spaces = pb.spaces if pb is not None else ()
+        pibase_lits = [p.pibase_literal for p in properties] if pb is not None else ()
+        keep_masks: dict[int, list[bool]] = {}
         for sid, sp in listed:
             row = space_row(c, sid)
             # what the sources say, for a space that some source has
-            pibase = sp.pibase_ids if refs.pibase is not None else ()
+            pibase = sp.pibase_ids if pb is not None else ()
             numbers = (sp.cross_ids.get("steen-seebach") or ()) if books is not None else ()
-            made = _query.row_cells(Cell, _CELL_FIELDS, sid, pids, sp.values, row.derivations,
+            row_dict = row.__dict__
+            if "derivations" in row_dict:
+                row_derivs = row_dict["derivations"]
+            else:
+                native = row_dict.get("_native")
+                if native is not None and hasattr(native[1], "fill_only"):
+                    given, res, prop_index, _ = native
+                    mask = keep_masks.get(id(prop_index))
+                    if mask is None:
+                        mask = [False] * len(prop_index)
+                        for p in pid_set:
+                            pi = prop_index.get(p)
+                            if pi is not None:
+                                mask[pi] = True
+                        keep_masks[id(prop_index)] = mask
+                    row_derivs = {p: d for p, d in given.items() if p in pid_set} if given else {}
+                    res.fill_only(row_derivs, mask, Derivation, STATUSES, _DERIVATION_FIELDS)
+                else:
+                    row_derivs = row.derivations
+            made = _query.row_cells(Cell, _CELL_FIELDS, sid, pids, sp.values, row_derivs,
                                     _case_statuses(_space_cases(c, sid, row, ac)), witness_only(c, sid),
                                     sp.family is not None, False, _VALUE_NAMES, not (pibase or numbers))
             if pibase:
-                for cell, p in zip(made, properties):
-                    for s in pibase:
-                        pv = _pibase_value(refs, s, p, deductions)
-                        if pv is not None:
-                            cell.sources[f"pi-base#{s}"] = pv
-                            _flag(f"pi-base#{s}", pv["value"], cell.value, cell.flags)
+                for s in pibase:
+                    if s not in pb_spaces:
+                        continue
+                    d = deductions.get(s)
+                    if d is None:
+                        d = deductions[s] = pb.deduce(s)
+                    d_vals = d.values
+                    asserted = pb.asserted(s)
+                    src_key = f"pi-base#{s}"
+                    for cell, lit in zip(made, pibase_lits):
+                        if lit is None:
+                            continue
+                        q, positive = lit
+                        v = d_vals.get(q)
+                        if v is None:
+                            pv = {"value": "unknown"}
+                        else:
+                            pv = {"value": "true" if v == positive else "false", "asserted": q in asserted}
+                        cell.sources[src_key] = pv
+                        _flag(src_key, pv["value"], cell.value, cell.flags)
             if numbers:
                 for cell, p, book_pid in zip(made, properties, book_pids):
                     if book_pid is None:

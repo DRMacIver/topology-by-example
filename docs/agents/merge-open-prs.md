@@ -2,7 +2,8 @@
 
 Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). Follow this playbook whenever the owner asks
 to review all non-draft open pull requests, fix minor issues, resolve conflicts, adjudicate open-problem
-priority clashes, and merge them into one unified pull request on top of the latest `main`.
+priority clashes, and merge them into one unified pull request on top of the latest `main`. Never start it on
+your own initiative: only the owner's explicit request authorises the merges it describes.
 
 ## Batch boundaries and handoff
 
@@ -11,6 +12,11 @@ priority clashes, and merge them into one unified pull request on top of the lat
 - **Freeze membership when opening the integration PR.** Save later arrivals and drafts that become
   ready for the next batch. A source update needs fresh review. If it brings in another PR, keep
   that work out of the current batch. Defer a dependent PR whose prerequisite is still a draft.
+- **Expect the queue to move.** Authors follow [`pull-requests.md`](pull-requests.md), but heads and `main` can
+  still change during a batch. Review the next batch while CI runs on the current one.
+- **Report forgotten drafts.** Drafts stay out of the batch, but list them at each round. Tell the owner about any
+  whose Checks are green, or that has had no activity for a few hours, with what seems to be missing. Do not mark
+  someone else's draft ready yourself unless the owner asks.
 - **For recurring maintenance**, recheck the queue immediately after each merge. If CI is pending
   or the queue is empty, return at the next scheduled check. Report merges, failures and decisions
   that need attention. When asked to pause, pause the schedule and verify its status. Leave open
@@ -89,6 +95,11 @@ Before merging a PR, verify that it is mathematically and mechanically sound and
     `uv run python -m topology_by_example.catalogue cardinals --only <space-id>` for the new claims.
   - No hand-edited generated files, no files under `work/` or `references/`.
   - No modified or deleted existing journal release PDFs (`journal/build.py --check-releases`).
+  - Check the evidence for each `value: false`. When the property's own `lean` expression is a negation, as for
+    `second-category`, the claim is a double negation and usually needs an explicit `lean_proof`.
+  - Look for the theorem or test behind each claim of completeness or exact count.
+- **Independent review**: give each pull request, or each stack, to a fresh agent with its exact SHA and this
+  section, read only. Have a different agent check any mathematics or prose written to fix what it finds.
 - **Scope of fixes**:
   - Fix minor mechanical issues directly on the integration branch (stale imports after bundle consolidation,
     minor identifier renames, metadata version conflicts, trivial linter warnings).
@@ -160,16 +171,29 @@ for `main`'s file with `git log --ancestry-path <commit>..origin/main --merges` 
      proposed credit from the new record low with `tools/scoring.py diff`, checking the intervening
      commits for attribution. Preserve all awards already on main and explain any change to proposed
      points in the PR.
-4. Commit any post-merge mechanical fixes as a separate, clearly described commit on the integration branch.
+   - **Expected counts in tests and notes** (for example `tests/test_full_cubes.py`): never pick a side. Recompute
+     the value on the merged tree and update every note that quotes it.
+4. After all merges, search the combined tree for declarations with the same full name in two modules, including
+   work that reached `main` since each source branched. Git merges these cleanly, each module builds alone, and
+   only the import of the library root fails. Keep one definition and import it.
+5. Port a stale pull request with many conflicts in its own worktree. Keep its head as a merge parent so that
+   GitHub closes it, preserve its credits, list what was dropped, and have the result reviewed again. Leave it for
+   a later batch if it is not ready.
+6. Commit any post-merge mechanical fixes as a separate, clearly described commit on the integration branch.
 
 ## 5. Push, open the unified PR, and cancel superseded CI runs
 
 Start CI as soon as the reviewed batch is assembled. Continue local verification while it runs.
 
+In sessions where `gh pr` is refused, use the REST equivalents: `gh api repos/{owner}/{repo}/pulls` to list and
+create, `actions/runs?head_sha=$sha` for checks, `actions/runs/$run_id/cancel` to cancel, and
+`-X PUT .../pulls/$n/merge -f merge_method=merge -f sha=$reviewed` to merge.
+
 1. Commit all conflict resolutions and mechanical fixes. When the batch adds awards, run
    `uv run tools/check_solution_points.py --base origin/main` before pushing to catch catalogue dependencies
    early. Reuse that result in Section 6 if the base and award inputs are unchanged. Push the integration
-   branch and open a pull request against `main` with `gh pr create`.
+   branch and open a pull request against `main` with `gh pr create --draft`. Mark it ready when its Checks are
+   green (Section 7).
 2. Structure the PR description with:
    - A table of all included PRs (`#N`, reviewed SHA, content summary, conflicts/fixes applied, and any priority
      adjudications).
@@ -249,10 +273,13 @@ deadline unchanged. Push the fix and verify the new head.
    Once runners are available, rerun the full Checks workflow for that commit. The workers calibrate
    and redistribute modules together, so retrying individual failed workers can mix assignments.
 2. Refresh `origin/main` and re-read each source's draft status and head SHA. If a head moved,
-   fetch it as in Section 1 and review its commits and prospective tree. Even a merge from
-   `main` with no content change can leave the new source head outside the integration history.
-   Merge reviewed updates for existing members, update the PR description and wait for fresh CI.
-   Stop for review if a source reverted to draft, was rewritten or now includes deferred work.
+   fetch it as in Section 1 and read its new commits.
+   - **By default, do not chase it.** Merge the integration head that was reviewed and tested, and leave the newer
+     commits for the next batch. The source stays open because its new head is not in `main`. Record its reviewed
+     and current SHAs in the integration description.
+   - Take the update into the current batch only if it fixes a fault in the part being merged, or if the
+     integration branch needs another push anyway. Review it, update the description and wait for fresh CI.
+   - Stop for review if a source reverted to draft, was rewritten or says its earlier commits are wrong.
 3. Set `reviewed` to the full integration SHA you verified locally. If `main` advanced, inspect
    the diff. For a snapshot-only append, verify the published history and recheck scoring and
    pins against the updated base. For changed code or content, integrate the new base, review
@@ -275,7 +302,12 @@ deadline unchanged. Push the fix and verify the new head.
    gh pr merge "$unified" --merge --match-head-commit "$reviewed"
    git fetch origin main
    git merge-base --is-ancestor "$reviewed" origin/main
+   git diff --stat "$reviewed" origin/main
    ```
+   The SHA pins the integration head but not `main`. If the last command shows anything beyond changes you
+   already checked, something else landed at the same moment and the combination is untested. At once repeat the
+   search for duplicate declarations, `content check` and the affected tests and Lean modules on `origin/main`,
+   and follow its Checks run to the end.
 6. Verify each source with `gh pr view "$n" --json state,headRefOid,mergedAt` and check
    `git merge-base --is-ancestor "$current_sha" origin/main` using its **current** head.
    GitHub usually marks it merged automatically. Only close a still-open source as superseded

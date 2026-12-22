@@ -15,8 +15,8 @@ import Mathlib.Topology.Baire.Lemmas
 # Category and Luzin sets in the full universe
 
 A cover by an infinite number of meagre sets can be replaced by a cover by the
-same number of nowhere dense trees. This identifies both category invariants
-defined using trees on Cantor space with the invariants on Baire space. Restriction
+same number of nowhere dense trees. This identifies the covering number defined
+using trees on Cantor space with the covering number on Baire space. Restriction
 to a dense Gδ copy of Baire space and transport in the other direction identify
 the two Luzin set assertions as well.
 
@@ -71,18 +71,6 @@ private theorem small_trees_iff {A : Set C} {κ : Cardinal.{0}} (hκ : ℵ₀ �
   exact ⟨_, ZFSet.mem_range.mpr ⟨⟨U, mem_iUnion.mpr ⟨⟨B, hB⟩, hU⟩⟩, rfl⟩,
     subset_body_tree U hu⟩
 
-private theorem isMeagre_iff_trees {A : Set C} :
-    IsMeagre A ↔ ∃ F : Z, IsCountableIn univ F ∧ (∀ T ∈ F, IsNowhereDenseTree T) ∧
-      ∀ x ∈ A, ∃ T ∈ F, InTreeBody (cantor.enc x) T := by
-  simp_rw [isCountableIn_univ_iff]
-  rw [small_trees_iff le_rfl]
-  constructor
-  · exact fun h ↦ ⟨{A}, mk_le_aleph0, by simpa, by simp⟩
-  rintro ⟨G, hg, hm, hcov⟩
-  have hc := countable_coe_iff.mp (mk_le_aleph0_iff.mp hg)
-  rw [sUnion_eq_biUnion] at hcov
-  exact (isMeagre_biUnion hc hm).mono hcov
-
 private theorem noIsolated : ¬HasIsolatedPoint C :=
   PolishSpaces.piNat_not_hasIsolatedPoint
 
@@ -115,33 +103,6 @@ public theorem meagreCoveringEqAleph1In_univ_iff :
       (mk_le_aleph0.trans_lt (h₁.trans_le aleph_one_le_meagreUniformityNumber))
   obtain ⟨G, hm, hcov, hg⟩ := csInf_mem hne
   exact ⟨G, (hg.trans (e.trans he)).le, hm, hcov.ge⟩
-
-private theorem escape_iff (A : Set C) :
-    (∀ F ∈ (univ : Set Z), IsCountableIn univ F → (∀ T ∈ F, IsNowhereDenseTree T) →
-      ∃ x ∈ cantor.subsetCode A, ∀ T ∈ F, ¬InTreeBody x T) ↔ ¬IsMeagre A := by
-  rw [isMeagre_iff_trees]
-  simp only [mem_univ, forall_const, cantor.ex_subset_iff]
-  push Not
-  rfl
-
-/-- The internal uniformity assertion has its usual meaning on Baire space. -/
-public theorem meagreUniformityEqAleph1In_univ_iff :
-    MeagreUniformityEqAleph1In (univ : Set ZFSet.{0}) ↔ meagreUniformityNumber = ℵ₁ := by
-  have e : meagreUniformityNumberOf C = meagreUniformityNumber :=
-    meagreUniformityNumberOf_eq_baire _ noIsolated
-  constructor
-  · rintro ⟨X, _, hx, hs, h⟩
-    obtain ⟨A, rfl⟩ := (cantor.pow.mem_iff _).mp (mem_powersetIn_univ.mpr hs)
-    refine le_antisymm ?_ aleph_one_le_meagreUniformityNumber
-    rw [← e]
-    have hle : meagreUniformityNumberOf C ≤ #A := csInf_le' ⟨A, (escape_iff A).mp h, rfl⟩
-    exact hle.trans (cantor.small_iff.mp hx)
-  intro he
-  have hne : {κ | ∃ A : Set C, ¬IsMeagre A ∧ #A = κ}.Nonempty :=
-    ⟨_, univ, not_isMeagre_of_isOpen isOpen_univ univ_nonempty, rfl⟩
-  obtain ⟨A, hn, ha⟩ := csInf_mem hne
-  exact ⟨_, mem_univ _, cantor.small_iff.mpr (ha.trans (e.trans he)).le,
-    mem_powersetIn_univ.mp (cantor.pow.mem A), (escape_iff A).mpr hn⟩
 
 private theorem countable_iff {A : Set C} :
     IsCountableIn Set.univ (cantor.subsetCode A) ↔ A.Countable := by

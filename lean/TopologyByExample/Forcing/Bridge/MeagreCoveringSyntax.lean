@@ -101,15 +101,6 @@ private theorem covering_def : Expressible Covering :=
   PureFormula.ex ((hasInjection_def 0 4).and
     ((ball 0 (sparse_def 2 0)).and (ball 2 (bex 1 (branch_def 3 1 0)))).toPureFormula)
 
-private def Uniformity : Body := fun M w κ C S ↦
-  ∃ X ∈ M, HasInjectionIn M X κ ∧ X ⊆ C ∧
-    ∀ F ∈ M, HasInjectionIn M F w → (∀ T ∈ F, Sparse S T) → ∃ x ∈ X, ∀ T ∈ F, ¬Branch S x T
-
-private theorem uniformity_def : Expressible Uniformity :=
-  PureFormula.ex ((hasInjection_def 0 4).and ((subset 0 2).toPureFormula.and
-    (PureFormula.all ((hasInjection_def 0 6).imp
-      ((ball 0 (sparse_def 3 0)).imp (bex 1 (ball 1 (branch_def 4 1 0).not))).toPureFormula))))
-
 private def Luzin : Body := fun M w _ C S ↦
   ∃ L ∈ M, ¬HasInjectionIn M L w ∧ L ⊆ C ∧
     ∀ T ∈ M, Sparse S T →
@@ -147,11 +138,6 @@ open CichonSyntax
 public theorem exists_meagreCovering_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
     ∀ M : Set ZFSet.{0}, ∀ [TransitiveModel M], (Satisfies M φ ↔ MeagreCoveringEqAleph1In M) :=
   closed covering_def MeagreCoveringEqAleph1In (fun _ ↦ Iff.rfl)
-
-/-- A closed sentence for a nonmeagre set of size at most ℵ₁. -/
-public theorem MeagreUniformityEqAleph1In.exists_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
-    ∀ M : Set ZFSet.{0}, ∀ [TransitiveModel M], (Satisfies M φ ↔ MeagreUniformityEqAleph1In M) :=
-  closed uniformity_def MeagreUniformityEqAleph1In (fun _ ↦ Iff.rfl)
 
 /-- A closed sentence for the existence of a Luzin set. -/
 public theorem ExistsLuzinSetIn.exists_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧

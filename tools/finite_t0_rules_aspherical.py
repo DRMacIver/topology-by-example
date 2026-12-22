@@ -165,16 +165,6 @@ def torsion_search(gens: int, rels: list[Word], max_len: int = 5, max_k: int = 1
         with R.time_limit(seconds):
             # (only normal forms are read: the system `analyse_factor` completed, if it finished)
             kb, confluent = gc.normal_form_system(gens, rels, max_rules)
-            trie = getattr(kb, "_trie", None)
-            if trie is not None and hasattr(trie, "find_torsion_candidates"):
-                for word, k in trie.find_torsion_candidates(gens, max_len, max_k):
-                    why = nontrivial(word, gens, rels)
-                    if why is None and confluent:
-                        why = "nonempty normal form of a confluent rewriting system"
-                    if why is not None:
-                        return (f"u^{k} = 1 by Knuth–Bendix rules (consequences of the "
-                                f"relators), u = {list(word)} ≠ 1: {why}")
-                return None
             for length in range(1, max_len + 1):
                 for word in itertools.product(range(2 * gens), repeat=length):
                     if any(word[i] == word[i + 1] ^ 1 for i in range(length - 1)):

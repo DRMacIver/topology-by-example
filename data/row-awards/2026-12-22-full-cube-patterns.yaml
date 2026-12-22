@@ -1,0 +1,17 @@
+id: 2026-12-22-full-cube-patterns
+date: "2026-12-22"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code
+model: Claude Opus 5.6
+scope: all
+base_snapshot: 2026-12-22-0909-e3feb07a6
+head_snapshot: 2026-12-22-1001-23f6d890c
+delta_bits_mature: 0.094913
+points: 284
+commit: 23f6d890c
+notes: >-
+  The transfer theorems and spaces of #1560, #1561, #1562 and #1563, merged in
+  #1579, supplied all changes to the counting inputs between the two
+  measurements. The other work in the interval changed general theorems, notes,
+  certificates and tools only.
