@@ -1372,6 +1372,7 @@ public import TopologyByExample.Theorems.ArtinianOrdinal
 public import TopologyByExample.Theorems.ArtinianOrdinalFibres
 public import TopologyByExample.Theorems.ArtinianOrdinalFibresActions
 public import TopologyByExample.Theorems.ArtinianOrdinalFibresGroups
+public import TopologyByExample.Theorems.ArtinianOrdinalFibresModels
 public import TopologyByExample.Theorems.ArtinianOrdinalFibresPoints
 public import TopologyByExample.Theorems.ArtinianOrdinalFibresSize
 public import TopologyByExample.Theorems.ArtinianOrdinalModels
@@ -3252,6 +3253,7 @@ public import TopologyByExample.Theorems.IncidenceNeighbours
 public import TopologyByExample.Theorems.IncidenceRealisation
 public import TopologyByExample.Theorems.IndecomposableHomogeneity
 public import TopologyByExample.Theorems.Indiscrete
+public import TopologyByExample.Theorems.IndiscretePointActions
 public import TopologyByExample.Theorems.IndiscreteProductTransfers
 public import TopologyByExample.Theorems.InseparableActions
 public import TopologyByExample.Theorems.InseparableStabilizers

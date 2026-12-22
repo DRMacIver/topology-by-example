@@ -138,7 +138,9 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianOrdinalFibres`, `ArtinianOrdinalFibresPoints` and `ArtinianOrdinalFibresSize`
   describe the hereditarily connected case by ordinals with indiscrete fibres.
   `ArtinianOrdinalFibresActions` and `ArtinianOrdinalFibresGroups` compute the
-  automorphisms of these spaces.
+  automorphisms of these spaces. `ArtinianOrdinalFibresModels` gives existence for
+  prescribed fibre cardinalities. `IndiscretePointActions` characterises commutativity
+  for the indiscrete double and studies point stabilizers.
   `ArtinianContractions` and `ArtinianLongChains` give criteria for pointed contractions.
   `ArtinianFiniteUnit` proves the existence of homotopy units for contractible
   spaces with finitely many opens. `ArtinianFiniteUnitBeat` characterises pointed
