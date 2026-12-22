@@ -23,8 +23,8 @@ Alternatively use repeated copies of two fixed connected spaces of Euler
 characteristics one and minus one. A marker of characteristic zero avoids
 both. This choice allows aspherical corrections.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -165,6 +165,33 @@ theorem realise_marked_euler [Nontrivial M] [HomeomorphismFixedPointProperty M]
   apply p.realise t rm hm fit _ supply F E
   intro m z em hm ht
   exact p.correction t em hm ht neutral
+
+/-- One neutral marker and one connected supplier for each sum coordinate realise every
+assignment to the sum coordinates, the homeomorphism fixed point property and vanishing Euler
+characteristic. So `n` sum coordinates give a full cube on `n + 2` properties. -/
+theorem realise_marked_euler_of_basis [Finite ι] [Nontrivial M]
+    [HomeomorphismFixedPointProperty M] (rm : FiniteRationalHomology M) (hm : p.admissible M)
+    (nm : ∀ i, ¬ p.changed M i)
+    (neutral : ∀ (X : Type) [TopologicalSpace X] [Nontrivial X] [CWComplexSpace X]
+      [CompactSpace X] [SimplyConnectedSpace X] [TorsionFreeHomologySpace X]
+      [FinitelyManyOrbitsSpace X], ¬ RationallyAcyclicSpace X → ¬ EulerCharacteristicZeroSpace X →
+      p.admissible X ∧ ∀ i, ¬ p.changed X i)
+    (supply : ∀ i, ∃ (X : Type) (_ : TopologicalSpace X), ConnectedSpace X ∧ p.admissible X ∧
+      FiniteRationalHomology X ∧ ∀ j, p.changed X j ↔ j = i)
+    (s : ι → Prop) (F E : Prop) :
+    ∃ (Y : Type) (_ : TopologicalSpace Y), (HomeomorphismFixedPointProperty Y ↔ F) ∧
+      (EulerCharacteristicZeroSpace Y ↔ E) ∧ ∀ i, p.changed Y i ↔ s i := by
+  classical
+  let := Fintype.ofFinite ι
+  obtain ⟨Y, tY, hF, hE, h⟩ := p.realise_marked_euler (Finset.univ.filter s) rm hm
+    (fun i hi ↦ (nm i hi).elim)
+    (fun X _ _ _ _ _ _ _ a b ↦ ⟨(neutral X a b).1, fun i hi ↦ ((neutral X a b).2 i hi).elim⟩)
+    (fun i hi ↦ by
+      obtain ⟨X, tX, c, a, r, h⟩ := supply i
+      exact ⟨X, tX, inferInstance, a, r, Or.inl c, nm i, fun j hj ↦ (h j).mp hj ▸ hi,
+        (h i).mpr rfl⟩)
+    F E
+  exact ⟨Y, tY, hF, hE, fun i ↦ by simpa using h i⟩
 
 private theorem avoidCopies {X : Type} [TopologicalSpace X] [ConnectedSpace X]
     (em : HasEuler M 0) {z : ℤ} (ex : HasEuler X z) (hz : z ≠ 0) (n : ℕ) :
