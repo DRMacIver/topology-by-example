@@ -273,12 +273,20 @@ def _tex_group(latex: str, i: int) -> tuple[str, int]:
     return latex[i], i + 1
 
 
+_TEX_WS_RE = re.compile(r"\s+")
+_TEX_TEXT_CACHE: dict[str, str] = {}
+_PLAIN_TEXT_CACHE: dict[str, str] = {}
+
+
 def tex_to_text(latex: str, where: str = "math") -> str:
     """A readable plain-text rendering of a short TeX formula, for places that cannot hold markup:
     ``G_\\delta`` → "Gδ", ``\\omega_1`` → "ω₁", ``2^{\\mathfrak{t}} \\le \\mathfrak{c}`` → "2^𝔱 ≤ 𝔠",
     ``X^{\\mathbb{N}}`` → "X^ℕ". Subscripts and superscripts become Unicode sub/superscript
     characters where every character has one; otherwise a subscript is written inline and a
     superscript after "^". An unknown command is an error (never a backslash in the output)."""
+    cached = _TEX_TEXT_CACHE.get(latex)
+    if cached is not None:
+        return cached
     out: list[str] = []
     i = 0
     while i < len(latex):
@@ -315,7 +323,10 @@ def tex_to_text(latex: str, where: str = "math") -> str:
             continue
         out.append(ch)
         i += 1
-    return re.sub(r"\s+", " ", "".join(out)).strip()
+    res = _TEX_WS_RE.sub(" ", "".join(out)).strip()
+    if len(_TEX_TEXT_CACHE) < 16384:
+        _TEX_TEXT_CACHE[latex] = res
+    return res
 
 
 _PLAIN_EMPH_RE = re.compile(r"(?<!\w)[*_]{1,2}(?=\S)(.+?)(?<=\S)[*_]{1,2}(?!\w)")
@@ -325,10 +336,17 @@ _PLAIN_SPACE_RE = re.compile(r"[ \t]+")
 def plain_text(text: str, where: str = "text") -> str:
     """A one-line string with inline TeX (a record's name) as plain text: each ``$…$`` span by
     :func:`tex_to_text`, the rest as written (Markdown emphasis markers dropped)."""
+    cached = _PLAIN_TEXT_CACHE.get(text)
+    if cached is not None:
+        return cached
     if "$" not in text and "*" not in text and "_" not in text:
         if "\t" not in text and "  " not in text:
-            return text.strip()
-        return _PLAIN_SPACE_RE.sub(" ", text).strip()
+            res = text.strip()
+        else:
+            res = _PLAIN_SPACE_RE.sub(" ", text).strip()
+        if len(_PLAIN_TEXT_CACHE) < 16384:
+            _PLAIN_TEXT_CACHE[text] = res
+        return res
     stripped, spans = extract_math(text, where)
     if "*" in stripped or "_" in stripped:
         stripped = _PLAIN_EMPH_RE.sub(r"\1", stripped)
@@ -338,8 +356,12 @@ def plain_text(text: str, where: str = "text") -> str:
         else stripped
     )
     if "\t" not in out and "  " not in out:
-        return out.strip()
-    return _PLAIN_SPACE_RE.sub(" ", out).strip()
+        res = out.strip()
+    else:
+        res = _PLAIN_SPACE_RE.sub(" ", out).strip()
+    if len(_PLAIN_TEXT_CACHE) < 16384:
+        _PLAIN_TEXT_CACHE[text] = res
+    return res
 
 
 _ABSOLUTE_URL = re.compile(r"^[a-z][a-z0-9+.-]*:")
@@ -673,6 +695,11 @@ class Renderer:
             html = self._md_plain.convert(stripped)
         return Markup(restore_math(html, spans, where))
 
+    _PLAIN_INLINE = re.compile(
+        r"^(?![0-9]+[.)])[A-Za-z0-9\u00a1-\u1fff\u2010-\u2027\u2030-\u2fff\u3001-\ufffd]"
+        r"[A-Za-z0-9\u00a1-\u1fff\u2010-\u2027\u2030-\u2fff\u3001-\ufffd ,.;:()/+'-]*$"
+    )
+
     def inline(self, text: str, where: str) -> Markup:
         """Render a one-line string (a name) with math; no block elements, no links. Memoised by
         the text (``where`` only names the string in an error, which the first rendering raises):
@@ -681,12 +708,20 @@ class Renderer:
         hit = cache.get(text)
         if hit is not None:
             return hit
+        if not text:
+            out = cache[text] = Markup("")
+            return out
+        if not text.endswith(" ") and self._PLAIN_INLINE.match(text) is not None:
+            out = cache[text] = Markup(text)
+            return out
         stripped, spans = extract_math(text, where)
         html = _query.markdown(stripped) if NATIVE_MARKDOWN else None
         if html is None:
             self._md_inline.reset()
             html = self._md_inline.convert(stripped)
-        html = re.sub(r"^<p>(.*)</p>$", r"\1", html.strip(), flags=re.S)
+        html = html.strip()
+        if html.startswith("<p>") and html.endswith("</p>"):
+            html = html[3:-4]
         out = cache[text] = Markup(restore_math(html, spans, where))
         return out
 

@@ -1,6 +1,6 @@
 # Tools
 
-Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). Read this before using or changing the scripts in `tools/` or the exploratory tools (`enumerate`, `frontier`, `remaining`).
+Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). Read this before using or changing the scripts in `tools/` or the exploratory tools (`enumerate`, `frontier`, `remaining`, `property_clamp`).
 
 ## Scripts in `tools/`
 
@@ -10,6 +10,11 @@ Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
   growing small finite-sum certificates. Use `--replay notes/full-cubes/ray24.json`
   to check a saved construction and add `--frontier --pairs` to bound its extensions.
   See the [search and counting notes](../../notes/full-cubes/README.md).
+- `cube_bound.py --below 44 --warm 60 --common` finds the largest projection on which every sign
+  pattern is consistent with the recorded theorems, an upper bound for full cubes. Pass `--state` with
+  a `grow_cubes.py` checkpoint to bound its untried prefixes.
+  `--deny '+t0 -radial'` adds one model of ZFC without that pattern, which has to be justified separately.
+  See the [method and results](../../notes/full-cubes/projection-bound.md).
 - `solution_witness_search.py --all-pairs --deeper 90 --exclude-ids FILE` checks every ordered
   pair of profiles (including self-pairs) under sum, product and wedge, and every
   implemented unary operator on each profile. The fingerprint contains signed property facts and
@@ -170,6 +175,23 @@ an instance of that family, with the members' hypotheses: if it satisfies one, t
 the comparison agrees, add its id to the member's `cross_ids.pi-base` list; it then counts as imported and is no
 longer listed), otherwise it needs a new member. Source values are predictions to verify;
 the tool never writes `content/`. Tests: `tests/test_remaining.py`.
+
+## Property clamping
+
+`python -m topology_by_example.property_clamp` fixes one property as true or false and enumerates every full
+profile (all main and secondary properties) that the ZFC theorems still allow. Without arguments it tries both
+values of every property and reports those with at most `--limit` profiles (default 1000), the ones small enough
+to settle completely; `discrete` or `~at-least-four-points` as arguments restricts it. An argument may be a
+conjunction such as `partition-topology+homogeneous`. A class can have many profiles only because its properties depend
+on the cardinality; `--at-fixed-size N` finds these by ranking the literals by the largest number of properties left
+undetermined at a fixed cardinality. Each profile is `realised`,
+`independent` (a space under one consistent set of axioms, an exclusion under another), `excluded`, `conditional` or
+`open`; the last three are the work left. `--show N` lists up to N of them by the values in which the profiles
+differ, and `--json` gives everything. An `excluded*` profile has an exclusion that uses only axioms whose negation has no
+cited consistency proof, such as the absence of measurable cardinals: examples there belong in a `kind: general` theorem
+that assumes a large cardinal (`content/theorems/existence-*-above-measurable.md`). Look first for general theorems
+that the open profiles violate, add them, and only then construct spaces for what survives. Tests:
+`tests/test_property_clamp.py`. Results so far: [`notes/property-clamping.md`](../../notes/property-clamping.md).
 
 ## Random-row sampling
 

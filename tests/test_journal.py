@@ -124,14 +124,23 @@ def test_missing_pdf_rejected_when_required(tmp_path: Path):
 
 
 def _git(cwd: Path, *args: str) -> str:
-    res = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, check=True)
+    import os
+
+    env = {
+        "GIT_AUTHOR_NAME": "Test",
+        "GIT_AUTHOR_EMAIL": "test@example.com",
+        "GIT_COMMITTER_NAME": "Test",
+        "GIT_COMMITTER_EMAIL": "test@example.com",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "PATH": os.environ.get("PATH", ""),
+    }
+    res = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, check=True, env=env)
     return res.stdout.strip()
 
 
 def test_check_journal_releases_immutability_and_versioning(tmp_path: Path):
     _git(tmp_path, "init")
-    _git(tmp_path, "config", "user.email", "test@example.com")
-    _git(tmp_path, "config", "user.name", "Test")
 
     jdir = tmp_path / "journal"
     pdir = _make_paper(jdir, paper_id="TBE-J-00001", slug="sample", version="1.0.0")

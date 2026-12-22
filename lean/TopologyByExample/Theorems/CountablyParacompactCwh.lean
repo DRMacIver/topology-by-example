@@ -114,18 +114,18 @@ theorem exists_open_finite_meet_of_isCompact {ι : Type*} {F : ι → Set X} (hF
   obtain ⟨x, hxt, hyWx⟩ := mem_iUnion₂.1 hyW
   exact mem_iUnion₂.2 ⟨x, hxt, y, hyF, hyWx⟩
 
-/-- In a countably paracompact Hausdorff space, a discrete family `C` of compact sets, with the
-indices cut into countably many fibres of `f`, has a locally finite family of open sets `U j`
-containing the compact sets of the fibre `j`. -/
-theorem exists_locallyFinite_open_cover_fibres [CountablyParacompactSpace X] [T2Space X]
-    {I J : Type*} [Countable J] {C : I → Set X} (hCc : ∀ β, IsCompact (C β))
+/-- In a countably paracompact space, a discrete family `C` of closed sets, with the indices cut
+into countably many fibres of `f`, has a locally finite family of open sets `U j` containing the
+closed sets of the fibre `j`. -/
+theorem exists_locallyFinite_open_cover_fibres [CountablyParacompactSpace X]
+    {I J : Type*} [Countable J] {C : I → Set X} (hCc : ∀ β, IsClosed (C β))
     (hCdisc : ∀ x : X, ∃ W : Set X, IsOpen W ∧ x ∈ W ∧
       {β : I | (C β ∩ W).Nonempty}.Subsingleton)
     (f : I → J) :
     ∃ U : J → Set X, (∀ j, IsOpen (U j)) ∧ (∀ β, C β ⊆ U (f β)) ∧ LocallyFinite U := by
   let A : J → Set X := fun j ↦ ⋃ β : {β : I // f β = j}, C β.val
   have hAc : ∀ j, IsClosed (A j) := fun j ↦ by
-    refine isClosed_iUnion_of_discrete (fun β ↦ (hCc β.val).isClosed) fun x ↦ ?_
+    refine isClosed_iUnion_of_discrete (fun β ↦ hCc β.val) fun x ↦ ?_
     obtain ⟨W, hW, hxW, hsub⟩ := hCdisc x
     exact ⟨W, hW, hxW, fun a ha b hb ↦ Subtype.ext (hsub ha hb)⟩
   have hAd : ∀ x : X, ∃ W : Set X, IsOpen W ∧ x ∈ W ∧
@@ -153,10 +153,12 @@ theorem exists_neighbourhood_assignment [CountablyParacompactSpace X] [T2Space X
       (∀ β δ, (N β (g β) ∩ N δ (g δ)).Nonempty → m δ ∈ h β) ∧
       ∀ β, {s : Finset ℕ | ∃ δ, h δ = s ∧ (N β (g β) ∩ N δ (g δ)).Nonempty}.Finite := by
   classical
-  obtain ⟨U, hUo, hCU, hUlf⟩ := exists_locallyFinite_open_cover_fibres hCc hCdisc m
+  obtain ⟨U, hUo, hCU, hUlf⟩ :=
+    exists_locallyFinite_open_cover_fibres (fun β ↦ (hCc β).isClosed) hCdisc m
   choose W₀ hW₀o hCW₀ hW₀fin using fun β ↦ exists_open_finite_meet_of_isCompact hUlf (hCc β)
   let h : I → Finset ℕ := fun β ↦ (hW₀fin β).toFinset
-  obtain ⟨V, hVo, hCV, hVlf⟩ := exists_locallyFinite_open_cover_fibres hCc hCdisc h
+  obtain ⟨V, hVo, hCV, hVlf⟩ :=
+    exists_locallyFinite_open_cover_fibres (fun β ↦ (hCc β).isClosed) hCdisc h
   choose W₁ hW₁o hCW₁ hW₁fin using fun β ↦ exists_open_finite_meet_of_isCompact hVlf (hCc β)
   have hO : ∀ β, IsOpen (U (m β) ∩ W₀ β ∩ V (h β) ∩ W₁ β) := fun β ↦
     (((hUo _).inter (hW₀o β)).inter (hVo _)).inter (hW₁o β)

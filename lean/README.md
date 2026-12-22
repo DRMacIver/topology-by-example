@@ -119,6 +119,58 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   of spaces with few homeomorphism orbits.
   `Theorems/PytkeevSubsequences` proves the Pytkeev property using subsequences.
   `Theorems/StabilizerEvaluation` studies homeomorphism groups by evaluating at a point.
+  `Theorems/ArtinianCoversBase`, `ArtinianCovers`, `ArtinianFiniteness` and `ArtinianSize`
+  use induced topologies and finite dense subsets to study covering properties and cardinality.
+  `ArtinianActions`, `ArtinianActionsFibres` and `ArtinianChains` study orbits and indistinguishable
+  points. `ArtinianConstructions` characterises the spaces by well-quasi-orders and proves
+  the product and sum laws. `ArtinianExtensions` and `ArtinianFibres` treat finite extensions
+  and indiscrete fibres.
+  `ArtinianOrdinal` identifies the scattered hereditarily connected spaces and
+  `ArtinianSplits` exchanges branches in a completely normal space.
+  `ArtinianPaths` joins injective paths in P-spaces and `ArtinianInjective` characterises
+  local injective path connectedness. `ArtinianHomotopy` studies weakly contractible
+  components of normal P-spaces and extremally disconnected quasi-sober spaces.
+  `ArtinianIdeals` obtains a finite ultraconnected cover. `ArtinianDimension`
+  and `ArtinianTorsion` use this cover to study fundamental groups.
+  `ArtinianDimensionEuler` computes the first Betti number in the aspherical case
+  with vanishing Euler characteristic.
+  `ArtinianModel`, `ArtinianModelShrink` and `ArtinianModelTests` construct a finite
+  T₀ retract detected by compact Hausdorff domains. `ArtinianModelHomology` and
+  `ArtinianModelPi` compare homology and homotopy groups. `ArtinianAlgebra`,
+  `ArtinianAlgebraRetraction` and `ArtinianAlgebraFixed` apply the comparisons to
+  covering dimension, H-spaces and fixed points.
+  `ArtinianOrdinalModels` constructs lower set topologies of prescribed size.
+  `ArtinianOrdinalFibres`, `ArtinianOrdinalFibresPoints` and `ArtinianOrdinalFibresSize`
+  describe the hereditarily connected case by ordinals with indiscrete fibres.
+  `ArtinianOrdinalFibresActions` and `ArtinianOrdinalFibresGroups` compute the
+  automorphisms of these spaces. `ArtinianOrdinalFibresModels` gives existence for
+  prescribed fibre cardinalities. `IndiscretePointActions` characterises commutativity
+  for the indiscrete double and studies point stabilizers. `IndiscreteHomotopy`
+  compares spaces with homeomorphic Kolmogorov quotients, and `IndiscretePowerBounds`
+  treats cardinal bounds for products, sums and replacements of a point.
+  `ArtinianOrdinalFibresExceptions` and `ArtinianOrdinalFibresFinite` give
+  explicit size patterns. `ArtinianOrdinalFibresCardinals` treats Toronto spaces
+  in cardinal intervals. `ArtinianOrdinalFibresStabilizers` and `ArtinianStabilizers`
+  study the effect of exceptional indistinguishability classes on separation and
+  dimension. `ArtinianDimensionRational` and `ArtinianUnitEuler`
+  study rational acyclicity and the Euler characteristic. `ArtinianUnitFixed`
+  constructs finite retracts in the compact coherent T₀ case.
+  `Spaces/SingleBeat` gives an eight-point contractible space where one point
+  cannot be fixed during a contraction. `Slices/FiniteT0/ArtinianFiniteUnitExtensions`
+  refines the finite classification by cut points and actions of point stabilizers.
+  In the same directory `ArtinianFiniteUnitDoubles`, `ArtinianFiniteUnitColumns`,
+  `ArtinianFiniteUnitProducts` and `ArtinianFiniteUnitMarkers` extend the examples
+  using doubles and products with finite orders.
+  `ArtinianFiniteUnitCycle`, `ArtinianFiniteUnitLeaves`, `ArtinianFiniteUnitControl`,
+  `ArtinianFiniteUnitPairs` and `ArtinianFiniteUnitSum` vary these actions on
+  connected and disconnected spaces.
+  `ArtinianContractions` and `ArtinianLongChains` give criteria for pointed contractions.
+  `ArtinianFiniteUnit` proves the existence of homotopy units for contractible
+  spaces with finitely many opens. `ArtinianFiniteUnitBeat` characterises pointed
+  contractions by beat point deletions in finite T₀ spaces. `ArtinianUnit`
+  shows that connected Artinian H-spaces are weakly contractible.
+  `ArtinianQuotient` proves invariance results under the Kolmogorov quotient.
+  `PseudonormalClosedPoints` and `ArtinianHSpace` use clopen neighbourhoods to obtain focal points and homotopy units.
   `Theorems/AlphaSelection` treats products, open extensions and two examples.
   `Theorems/CozeroProducts` and `Theorems/FiniteSumMarker` supply product laws for the
   finite-sum count.
@@ -1910,6 +1962,28 @@ combines its first-order sentence and faithfulness proof with this model.
 The conditional topological application is `CompactHausdorff.Cohen.containsBetaNat`
 in `Theorems/Consolidated/GeneralLayer025.lean`.
 
+## Escape in the Cohen extension
+
+`Forcing/CohenEscape/Statement.lean` formulates escape for partial rules
+using finite positive observations. `Records` and `Support` bound the
+coordinates needed by a rule and by individual branch bits. `Gaps` uses
+`Forcing/Examples/CohenGaps` to put the family of functions in the extension.
+`Meeting`, `Witnesses` and `Density` handle definability, finite common
+extensions and escape at a stage. `Model` proves the joint result with
+cov(ℳ) > ℵ₁. `Syntax` supplies the closed sentence. `Bounding` derives
+𝔟 = ℵ₁ internally from singleton observations, and `Bridge` proves the
+implication to stationary escape for tables.
+
+`Forcing/Bridge/MeagreCovering` and `MeagreCoveringSyntax` relate the
+internal cover of Cantor space by nowhere dense trees to the usual
+covering number on Baire space and give its first-order expression.
+`Axioms/Independence/MeagreCovering` checks independence of cov(ℳ) = ℵ₁.
+`Axioms/Independence/CohenEscape` gives the joint certificate. Its
+`escapeIndependent` separates escape itself in two models with
+cov(ℳ) > ℵ₁. `Spaces/PoolRothberger` proves the two
+implications about a k-Rothberger example of compact cofinality ℵ₁.
+As in `Forcing/Bridge/Basic`, the consistency claims concern the hypotheses.
+
 ## The Stone–Čech remainder
 
 `Spaces/StoneCechRemainder.lean` defines the free-ultrafilter subspace of βℕ, proves its clopen classification and finite-difference inclusion criterion, compactness and separation properties, failure of ccc and extremal disconnectedness, absence of isolated points and nontrivial convergent sequences, exact cardinality, and a closed embedding of βℕ yielding failure of complete normality.
@@ -3102,6 +3176,9 @@ realcompactness implies cardinality below every measurable cardinal.
 and size comparisons for constructions. `Theorems/SharpCayley` constructs
 arbitrarily large uniquely homogeneous spaces by encoding a rigid graph
 on the immediate successors of every point.
+`Theorems/CardinalBoundTransfers` carries smallness below measurable cardinals,
+the strict bound by the power of the continuum and size aleph one through
+sums, products and one-point compactifications.
 `Theorems/BranchMarking` selects aleph one branches of the binary tree
 with a simultaneous local constancy property. The branch indicator space
 in `Spaces/LeafBundle012` uses this choice to fail cozero complementation
@@ -3198,3 +3275,26 @@ order complex.
 on filter members. It gives an anticompact ω-Rothberger space
 without groupable ω-subcovers under CH. `Spaces/PairAlphaGapExample`
 gives an anticompact ω-Menger example in ZFC.
+
+## Spaces determined by one restrictive property
+
+`Theorems/SmallSpaceSymmetry` treats homogeneity of spaces with at most three
+points and pointed contractions of door spaces with a focal point.
+`Theorems/OrdinalCovering` proves that an ordinal space that is not Lindelöf is
+ω-bounded and has the homeomorphism fixed-point property.
+`Theorems/OrdinalFirstCountable` identifies the first uncountable ordinal as the
+only uncountable first countable ordinal space.
+`Theorems/OrdinalRank` shows that an ordinal space of finite Cantor–Bendixson rank
+is countable with finitely many homeomorphism orbits.
+`Theorems/OrdinalHomeomorphismGroup` proves that a noncompact ordinal space is
+discrete if its homeomorphism group is topological in the compact-open topology.
+`Theorems/OrdinalSums` gives sums and products of ordinal spaces, and
+`Theorems/OrdinalProfiles` applies them to initial ordinals of many cardinalities.
+`Theorems/CofiniteProfiles` decides the properties of cofinite spaces that depend on
+cardinality, reduces the homotopical ones to the existence of a nonconstant path, and
+relates that to partitions of the unit interval into `ℵ₁` closed sets and to Martin's axiom.
+`Theorems/DeterminedClasses`, `Theorems/CountableRankOrbits` and `Theorems/CountableMetrizableActions` prove
+the implications special to real intervals, one-point compactifications of discrete spaces, homogeneous
+partition spaces and countable metrizable spaces. `Spaces/DeterminedClassWitnesses` has examples for them.
+`Theorems/OneDimensionalManifolds` shows that a manifold of covering dimension at most one is discrete
+or locally homeomorphic to the real line.

@@ -207,6 +207,10 @@ NATIVE_CATALOGUE_PAGES = NATIVE_VIEW_PAGES and hasattr(_query, "CataloguePages")
 NATIVE_THEOREM_PAGES = NATIVE_VIEW_PAGES and hasattr(_query, "TheoremPages")
 #: render standalone space pages natively in Rust (`tbe_site::space`)
 NATIVE_SPACE_PAGES = NATIVE_VIEW_PAGES and hasattr(_query, "SpacePages")
+#: render property pages natively in Rust (`tbe_site::property`)
+NATIVE_PROPERTY_PAGES = NATIVE_VIEW_PAGES and hasattr(_query, "PropertyPages")
+#: render family pages natively in Rust (`tbe_site::family`)
+NATIVE_FAMILY_PAGES = NATIVE_VIEW_PAGES and hasattr(_query, "FamilyPages")
 #: whether the Rust renderer also renders the templates that read the builder itself, asking it
 #: what Jinja would ask (``native.live_html``): then Jinja renders no page of a build (but those
 #: of ``native.JINJA_TEMPLATES``, where the Lean module pages are not the native renderer's)
@@ -550,16 +554,17 @@ def load_sources() -> Sources:
     from ..compare_pibase import load_pinned as load_pibase_disagreements
     from ..crosswalk import STEEN_SEEBACH_PIBASE
 
-    refs = load_references()
+    bib = safe_load_yaml((SOURCES_DIR / "index.yaml").read_text(encoding="utf-8")) or []
+    book_sources = {b: load_source(SOURCES_DIR / b) for b in BOOKS}
+    refs = load_references(book_sources=book_sources, index=bib)
     pinned = load_pinned()
     notes = {d["subject"]: d.get("note", "") for d in pinned if d.get("source") == "grid"}
-    bib = safe_load_yaml((SOURCES_DIR / "index.yaml").read_text(encoding="utf-8")) or []
     pbs = SOURCES_DIR / "pi-base" / "snapshot.yaml"
     mls = REPO_ROOT / "data" / "crosswalks" / "steen-seebach--mathlib" / "snapshot.yaml"
     return Sources(
         refs=refs,
-        books=book_claims(),
-        book_sources={b: load_source(SOURCES_DIR / b) for b in BOOKS},
+        books=book_claims(book_sources=book_sources),
+        book_sources=book_sources,
         bibliography=bib,
         pinned_notes=notes,
         pinned_differences=pinned,
@@ -1134,7 +1139,7 @@ class Site:
         state = dict(self.__dict__)
         for k in ("renderer", "env", "_theorem_uses_index", "_theorem_witnessed_index",
                   "_theorem_impossible_index", "_example_table", "_space_examples_index", "_axiom_derived_values",
-                  "_expr_text_cache", "_lean_lookup_cache", "_lean_resolvers", "_witnessed_li_cache",
+                  "_expr_text_cache", "_lean_lookup_cache", "_lean_lookup_pa_cache", "_lean_prefix_cache", "_lean_resolvers", "_witnessed_li_cache",
                   "_native_lean_proofs", "_native_highlighter", "_cleanup", "_view_renderer", "_live", "_memos", "_lean_decl_hrefs",
                   "_view_strings", "_view_strings_sent", "_view_macros", "_view_legends", "_view_held", "_cell_table",
                   "_proofs_aside", "_conditional_proofs", "_links_aside", "_links_thread"):
@@ -2057,31 +2062,41 @@ class Site:
         result, each proof shown), theorem pages, then the other pages; each group in the order the
         site lists it. (Most bodies cite nothing, so their places are never made.)"""
         c = self.c
+        only_body_ids = {k[0] for k in only} if only is not None else None
         prop_rank: dict[str, int] | None = None
         for sid in self.space_order:
             sp = c.spaces[sid]
             sname = None
-            if (only is None or (id(sp.body), id(sp.path)) in only) and ("](" in sp.body or "]:" in sp.body):
+            if (only_body_ids is not None and id(sp.body) in only_body_ids and (id(sp.body), id(sp.path)) in only) or (
+                only_body_ids is None and ("](" in sp.body or "]:" in sp.body)
+            ):
                 sname = self.name("space", sid)
                 yield ((lambda sid=sid, sname=sname: Citation(
                             "space", self.href("space", sid), sname, sid, Markup("the description of the space"))),
                        sp.body, sp.path, None)
-            for r in sp.results.values():
-                if only is not None and (id(r.body), id(r.path)) not in only:
-                    continue
-                if "](" not in r.body and "]:" not in r.body:
-                    continue
-                if sname is None:
-                    sname = self.name("space", sid)
-                def result_place(sid=sid, sname=sname, r=r) -> Citation:
-                    rname = self.result_name(r)
-                    return Citation("space", self.href("space", sid, self.result_anchor(r.id)),
-                                    Markup(f"{sname} — {rname}"), sid, Markup(f"“{rname}”"))
+            if sp.results:
+                for r in sp.results.values():
+                    if only_body_ids is not None:
+                        if id(r.body) not in only_body_ids or (id(r.body), id(r.path)) not in only:
+                            continue
+                    elif "](" not in r.body and "]:" not in r.body:
+                        continue
+                    if sname is None:
+                        sname = self.name("space", sid)
+                    def result_place(sid=sid, sname=sname, r=r) -> Citation:
+                        rname = self.result_name(r)
+                        return Citation("space", self.href("space", sid, self.result_anchor(r.id)),
+                                        Markup(f"{sname} — {rname}"), sid, Markup(f"“{rname}”"))
 
-                yield result_place, r.body, r.path, ("result", r.key)
+                    yield result_place, r.body, r.path, ("result", r.key)
             if sp.values:
-                if only is not None:
-                    val_links = {p: v for p, v in sp.values.items() if (id(v.body), id(v.path)) in only}
+                if only_body_ids is not None:
+                    val_links = None
+                    for p, v in sp.values.items():
+                        if id(v.body) in only_body_ids and (id(v.body), id(v.path)) in only:
+                            if val_links is None:
+                                val_links = {}
+                            val_links[p] = v
                 else:
                     val_links = {p: v for p, v in sp.values.items() if "](" in v.body or "]:" in v.body}
                 if val_links:
@@ -2167,7 +2182,9 @@ class Site:
 
                 yield family_value_place, v.body, v.path, None
         for t in self.sorted_theorems():
-            if (only is None or (id(t.body), id(t.path)) in only) and ("](" in t.body or "]:" in t.body):
+            if (only_body_ids is not None and id(t.body) in only_body_ids and (id(t.body), id(t.path)) in only) or (
+                only_body_ids is None and ("](" in t.body or "]:" in t.body)
+            ):
                 yield ((lambda t=t: Citation("theorem", self.href("theorem", t.id), self.name("theorem", t.id))),
                        t.body, t.path, ("theorem", t.id))
         others = ([("slice", "Monograph", s, c.slices[s]) for s in self.study_order(c.slices)]
@@ -2304,7 +2321,7 @@ class Site:
                             lst = citations.get(key)
                             if lst is None:
                                 citations[key] = [place]
-                            elif lst[-1] == place:
+                            elif lst[-1] is place or lst[-1] == place:
                                 continue
                             else:
                                 seen = listed.get(key)
@@ -2684,15 +2701,29 @@ class Site:
         if isinstance(e, SolutionExpression):
             return ()
         c = self.c
-        axioms = sorted({a for x in expr_leaves(e) for a in space_requirements(self.full, x)})
-        rows = []
+        full = self.full
+        reqs_cache = self._memo_table("space_reqs")
+        op_nodes = []
+        ax_set: set[str] | None = None
         todo = [e]
         while todo:
             node = todo.pop()
             if isinstance(node, str):
-                continue
-            rows.append(evaluate(c, node, axioms))
-            todo.extend(node[1])
+                r = reqs_cache.get(node)
+                if r is None:
+                    r = reqs_cache[node] = space_requirements(full, node)
+                if r:
+                    if ax_set is None:
+                        ax_set = set(r)
+                    else:
+                        ax_set.update(r)
+            else:
+                op_nodes.append(node)
+                todo.extend(node[1])
+        if not op_nodes:
+            return ()
+        axioms = sorted(ax_set) if ax_set else ()
+        rows = [evaluate(c, node, axioms) for node in op_nodes]
         # (many examples use the same theorems: each set is sorted once)
         sets = self._memo_table("used_theorems")
         # (of every derivation of the rows, hundreds for each of thousands of examples: the
@@ -2701,7 +2732,8 @@ class Site:
         if native is not None:
             ids = sets.get(native)
             if ids is None:
-                ids = tuple(native[1].theorem_ids(native[0]))
+                raw_ids = native[1].theorem_ids(native[0])
+                ids = raw_ids if type(raw_ids) is tuple else tuple(raw_ids)
                 ids = sets[native] = self._theorem_sets.setdefault(ids, ids)
             return ids
         used: set[str] = set()
@@ -3097,9 +3129,16 @@ class Site:
     def space_subject(self, sid: str, initial: bool = False) -> Markup:
         """A space as the subject of a sentence ("the Sorgenfrey line"): its recorded
         ``forms.subject``, else its name."""
-        sp = self.full.spaces[sid]
-        text = sp.subject or sp.name
-        return self.renderer.inline(_cap(text) if initial else text, f"space {sid}")
+        memo = self.__dict__.get("_space_subject_memo")
+        if memo is None:
+            memo = self._space_subject_memo = self._memo_table("space_subject")
+        key = (sid, True) if initial else sid
+        out = memo.get(key)
+        if out is None:
+            sp = self.full.spaces[sid]
+            text = sp.subject or sp.name
+            out = memo[key] = self.renderer.inline(_cap(text) if initial else text, f"space {sid}")
+        return out
 
     def space_subject_link(self, sid: str, root: str) -> Markup:
         if sid in self.c.spaces:
@@ -3117,10 +3156,19 @@ class Site:
     def arg_subject(self, sid: str, initial: bool = False) -> Markup:
         """A space as an argument of a construction, inside a sentence ("the two-point discrete
         space"): a member's ``example_name``, else :meth:`space_subject`."""
-        ex = self._example_name(sid)
-        if ex is None:
-            return self.space_subject(sid, initial)
-        return self.renderer.inline(_cap(ex) if initial else ex, f"space {sid}")
+        memo = self.__dict__.get("_arg_subject_memo")
+        if memo is None:
+            memo = self._arg_subject_memo = self._memo_table("arg_subject")
+        key = (sid, True) if initial else sid
+        out = memo.get(key)
+        if out is None:
+            ex = self._example_name(sid)
+            if ex is None:
+                out = self.space_subject(sid, initial)
+            else:
+                out = self.renderer.inline(_cap(ex) if initial else ex, f"space {sid}")
+            memo[key] = out
+        return out
 
     def arg_subject_link(self, sid: str, root: str, initial: bool = False) -> Markup:
         """:meth:`arg_subject`, linked to the space's page (a member's section of its family's page)."""
@@ -3228,8 +3276,16 @@ class Site:
 
     def _item(self, kind: str, rid: str, value: bool) -> tuple[Forms, bool, str, str]:
         """A literal for :meth:`predicates`: a property or side condition, with its value."""
-        forms = self.full.conditions[rid].forms if kind == "condition" else self.forms(rid)
-        return forms, value, kind, rid
+        try:
+            memo = self._item_memo
+        except AttributeError:
+            memo = self._item_memo = self._memo_table("item")
+        key = (kind, rid, value)
+        out = memo.get(key)
+        if out is None:
+            forms = self.full.conditions[rid].forms if kind == "condition" else self.forms(rid)
+            out = memo[key] = (forms, value, kind, rid)
+        return out
 
     def _form_html(self, item, text: str, root: str | None) -> Markup:
         _, _, kind, rid = item
@@ -3252,8 +3308,18 @@ class Site:
         with ``root``, each property links to its page. Remembered by the literals (the forms are
         those of the property or side condition named): the reasons of thirty thousand values are
         a few thousand predicates of different subjects."""
-        memo = self._memo_table("predicates")
-        key = (tuple([(x[2], x[3], x[1]) for x in items]), plural, root)
+        memo = self.__dict__.get("_predicates_memo")
+        if memo is None:
+            memo = self._predicates_memo = self._memo_table("predicates")
+        n_items = len(items)
+        if n_items == 1:
+            x0 = items[0]
+            key = (((x0[2], x0[3], x0[1]),), plural, root)
+        elif n_items == 2:
+            x0, x1 = items[0], items[1]
+            key = (((x0[2], x0[3], x0[1]), (x1[2], x1[3], x1[1])), plural, root)
+        else:
+            key = (tuple((x[2], x[3], x[1]) for x in items), plural, root)
         out = memo.get(key)
         if out is None:
             out = memo[key] = self._predicates(items, plural, root)
@@ -3294,19 +3360,50 @@ class Site:
         """Literals about several subjects, as clauses joined by "and": ``groups`` is a list of
         (subject, items). Subjects with the same literals share a plural clause ("$X$ and $Y$ are
         nonempty")."""
+        n_groups = len(groups)
+        if n_groups == 1:
+            subj, items = groups[0]
+            word = subject_html(subj) if subject_html else subj
+            pred = self.predicates(items, False, root)
+            return Markup(f"{word} {pred}" if type(word) is Markup or isinstance(word, Markup) else f"{escape(word)} {pred}")
+        if n_groups == 2:
+            s0, it0 = groups[0]
+            s1, it1 = groups[1]
+            same = len(it0) == len(it1)
+            if same:
+                for a, b in zip(it0, it1):
+                    if a[2] != b[2] or a[3] != b[3] or a[1] != b[1]:
+                        same = False
+                        break
+            w0 = subject_html(s0) if subject_html else s0
+            w1 = subject_html(s1) if subject_html else s1
+            if type(w0) is not Markup and not isinstance(w0, Markup):
+                w0 = escape(w0)
+            if type(w1) is not Markup and not isinstance(w1, Markup):
+                w1 = escape(w1)
+            if same:
+                pred = self.predicates(it0, True, root)
+                return Markup(f"{w0} and {w1} {pred}")
+            p0 = self.predicates(it0, False, root)
+            p1 = self.predicates(it1, False, root)
+            return Markup(f"{w0} {p0} and {w1} {p1}")
         merged: list[tuple[list, list]] = []
+        merged_keys: list[list] = []
         for subj, items in groups:
             key = [(x[2], x[3], x[1]) for x in items]
-            for m in merged:
-                if [(x[2], x[3], x[1]) for x in m[1]] == key:
-                    m[0].append(subj)
+            for idx, mkey in enumerate(merged_keys):
+                if mkey == key:
+                    merged[idx][0].append(subj)
                     break
             else:
                 merged.append(([subj], list(items)))
+                merged_keys.append(key)
         out = []
         for subjects, items in merged:
             words = [subject_html(s) if subject_html else s for s in subjects]
-            out.append(Markup(f"{escape(_and_list(words))} {self.predicates(items, len(subjects) > 1, root)}"))
+            pred = self.predicates(items, len(subjects) > 1, root)
+            lhs = _and_list(words)
+            out.append(Markup(f"{lhs} {pred}" if isinstance(lhs, Markup) else f"{escape(lhs)} {pred}"))
         return _and_list(out)
 
     def literal_html(self, pid: str, value: bool, root: str, initial: bool = False) -> Markup:
@@ -3327,20 +3424,38 @@ class Site:
         the full derivation (:meth:`step_conditions`) still lists it."""
         d = cell.derivation
         t = self.full.theorems[d.theorem]
+        premises = d.premises
+        if not t.conditions:
+            if len(premises) == 1:
+                subj, q, val = premises[0]
+                return [(subj, [self._item("property", q, val)])]
+            prem: dict[str, list] = {}
+            for subj, q, val in dict.fromkeys(premises):
+                prem.setdefault(subj, []).append(self._item("property", q, val))
+            return list(prem.items())
         sp = self.full.spaces[cell.space]
-        prem: dict[str, list] = {}
+        prem = {}
         lits: dict[str, set] = {}
-        for subj, q, val in dict.fromkeys(d.premises):
+        for subj, q, val in (premises if len(premises) <= 1 else dict.fromkeys(premises)):
             prem.setdefault(subj, []).append(self._item("property", q, val))
             lits.setdefault(subj, set()).add((q, val))
+        cond_implied = self.__dict__.get("_cond_implied_by")
+        if cond_implied is None:
+            cond_implied = self._cond_implied_by = {
+                cid: frozenset(cond.implied_by) for cid, cond in self.full.conditions.items()
+            }
         conds: dict[str, list] = {}
         for role, cid in self._step_theorem_conditions(cell):
             subj = cell.space if role in (None, "result") else sp.args[int(role[3:]) - 1]
-            if lits.get(subj, set()) & set(self.full.conditions[cid].implied_by):
+            subj_lits = lits.get(subj)
+            if subj_lits is not None and not subj_lits.isdisjoint(cond_implied[cid]):
                 continue
             item = self._item("condition", cid, True)
-            if item not in conds.setdefault(subj, []):
-                conds[subj].append(item)
+            lst = conds.get(subj)
+            if lst is None:
+                conds[subj] = [item]
+            elif item not in lst:
+                lst.append(item)
         order = list(prem) + [s for s in conds if s not in prem]
         return [(s, conds.get(s, []) + prem.get(s, [])) for s in order]
 
@@ -3355,11 +3470,28 @@ class Site:
         sp = self.full.spaces.get(cell.space)
         if t.kind != "transfer" or t.forward_lean is None or t.rule != "iff-all" or sp is None or sp.operator != t.operator:
             return t.conditions
-        roles = {"result": cell.space, **{f"arg{i}": a for i, a in enumerate(sp.args, start=1)}}
-        step = {(s, q, not v) for s, q, v in d.premises} | {(cell.space, cell.property, cell.value == "true")}
-        for cl in t.clauses:
-            if all(r in roles for r, _, _ in cl) and {(roles[r], q, v) for r, q, v in cl} == step:
-                return t.clause_conditions(cl)
+        # Only t.clauses[0] (the forward clause) ever drops conditions in clause_conditions().
+        cl0 = t.clauses[0]
+        if len(d.premises) + 1 > len(cl0):
+            return t.conditions
+        args = sp.args
+        n_args = len(args)
+        sid = cell.space
+        cl0_set = set()
+        for r, q, v in cl0:
+            if r == "result":
+                cl0_set.add((sid, q, v))
+            elif r.startswith("arg"):
+                idx = int(r[3:]) - 1
+                if idx < 0 or idx >= n_args:
+                    return t.conditions
+                cl0_set.add((args[idx], q, v))
+            else:
+                return t.conditions
+        step = {(s, q, not v) for s, q, v in d.premises}
+        step.add((sid, cell.property, cell.value == "true"))
+        if cl0_set == step:
+            return ()
         return t.conditions
 
     def reason(self, cell: Cell) -> Markup | None:
@@ -3373,37 +3505,103 @@ class Site:
             return None
         # (a value's reason is asked for wherever the value is a premise: remembered by the cell,
         # which the memo holds so that its identity stays its own)
-        try:
-            cells = self.__dict__["_memos"]["cell_reason"]
-        except KeyError:
+        memos = self.__dict__.get("_memos")
+        cells = memos.get("cell_reason") if memos is not None else None
+        if cells is None:
             cells = self._cell_reasons
-        hit = cells.get(id(cell))
+        cid = id(cell)
+        hit = cells.get(cid)
         if hit is not None and hit[0] is cell:
             return hit[1]
         out = self._reason_of(cell)
-        cells[id(cell)] = (cell, out)
+        cells[cid] = (cell, out)
         return out
 
     def _reason_of(self, cell: Cell) -> Markup:
         d = cell.derivation
         # A step all about the space itself, by a theorem whose side conditions are the space's,
         # reads the same for every space ("because it is separable"): by its theorem and premises.
+        # Likewise any conditionless step (including transfer theorems) depends only on the theorem
+        # and its premises with own-space normalized to None.
         key = None
         space, premises = cell.space, d.premises
-        for x in premises:
-            if x[0] != space:
-                break
+        n_prem = len(premises)
+        tid = d.theorem
+        if n_prem == 1:
+            p0 = premises[0]
+            if p0[0] == space:
+                try:
+                    own = self._own_conditions
+                except AttributeError:
+                    own = self._own_conditions = self._memo_table("own_conditions")
+                ok = own.get(tid)
+                if ok is None:
+                    t = self.full.theorems[tid]
+                    ok = own[tid] = (t.kind != "transfer"
+                                     and all(role in (None, "result") for role, _ in t.conditions))
+                if ok:
+                    try:
+                        reasons_1 = self._reasons_1
+                    except AttributeError:
+                        reasons_1 = self._reasons_1 = self._memo_table("reasons_1")
+                    k1 = (tid, p0[1], p0[2])
+                    hit = reasons_1.get(k1)
+                    if hit is not None:
+                        return hit
+                    out = self._reason(cell)
+                    reasons_1[k1] = out
+                    return out
+                return self._reason(cell)
+            try:
+                no_cond = self._no_conditions
+            except AttributeError:
+                no_cond = self._no_conditions = self._memo_table("no_conditions")
+            has_no_cond = no_cond.get(tid)
+            if has_no_cond is None:
+                has_no_cond = no_cond[tid] = not self.full.theorems[tid].conditions
+            if has_no_cond:
+                key = (tid, None, (p0,))
+                hit = self._reasons.get(key)
+                if hit is not None:
+                    return hit
+            out = self._reason(cell)
+            if key is not None:
+                self._reasons[key] = out
+            return out
+        if n_prem == 0:
+            all_own = True
         else:
-            own = self._memo_table("own_conditions")  # whether a theorem's side conditions are the space's
-            ok = own.get(d.theorem)
+            all_own = True
+            for x in premises:
+                if x[0] != space:
+                    all_own = False
+                    break
+        if all_own:
+            try:
+                own = self._own_conditions
+            except AttributeError:
+                own = self._own_conditions = self._memo_table("own_conditions")
+            ok = own.get(tid)
             if ok is None:
-                t = self.full.theorems[d.theorem]
-                ok = own[d.theorem] = (t.kind != "transfer"
-                                       and all(role in (None, "result") for role, _ in t.conditions))
+                t = self.full.theorems[tid]
+                ok = own[tid] = (t.kind != "transfer"
+                                 and all(role in (None, "result") for role, _ in t.conditions))
             if ok:
-                key = (d.theorem, tuple([(q, v) for _, q, v in premises]))
-                reasons = self._reasons
-                hit = reasons.get(key)
+                key = (tid, ()) if n_prem == 0 else (tid, tuple((q, v) for _, q, v in premises))
+                hit = self._reasons.get(key)
+                if hit is not None:
+                    return hit
+        else:
+            try:
+                no_cond = self._no_conditions
+            except AttributeError:
+                no_cond = self._no_conditions = self._memo_table("no_conditions")
+            has_no_cond = no_cond.get(tid)
+            if has_no_cond is None:
+                has_no_cond = no_cond[tid] = not self.full.theorems[tid].conditions
+            if has_no_cond:
+                key = (tid, None, tuple((None if s == space else s, q, v) for s, q, v in premises))
+                hit = self._reasons.get(key)
                 if hit is not None:
                     return hit
         out = self._reason(cell)
@@ -3411,18 +3609,329 @@ class Site:
             self._reasons[key] = out
         return out
 
+    def _reasons_batch(self, entries, cell_map) -> list[Markup]:
+        """Same as ``[self._reason_of(cell_map[(sid, pid)]) for sid, pid, _ in entries]``,
+        hoisting memo-table lookups out of the 400k-cell loop."""
+        own = self._memo_table("own_conditions")
+        self._own_conditions = own
+        reasons_1 = self._memo_table("reasons_1")
+        self._reasons_1 = reasons_1
+        no_cond = self._memo_table("no_conditions")
+        self._no_conditions = no_cond
+        reasons = self._reasons
+        theorems = self.full.theorems
+        compute = self._reason
+        own_get = own.get
+        r1_get = reasons_1.get
+        nc_get = no_cond.get
+        r_get = reasons.get
+        out: list[Markup] = []
+        append = out.append
+        for sid, pid, _ in entries:
+            cell = cell_map[(sid, pid)]
+            d = cell.derivation
+            premises = d.premises
+            n_prem = len(premises)
+            tid = d.theorem
+            if n_prem == 1:
+                p0 = premises[0]
+                if p0[0] == sid:
+                    ok = own_get(tid)
+                    if ok is None:
+                        t = theorems[tid]
+                        ok = own[tid] = (t.kind != "transfer"
+                                         and all(role in (None, "result") for role, _ in t.conditions))
+                    if ok:
+                        k1 = (tid, p0[1], p0[2])
+                        hit = r1_get(k1)
+                        if hit is None:
+                            hit = reasons_1[k1] = compute(cell)
+                        append(hit)
+                    else:
+                        append(compute(cell))
+                    continue
+                has_nc = nc_get(tid)
+                if has_nc is None:
+                    has_nc = no_cond[tid] = not theorems[tid].conditions
+                if has_nc:
+                    key = (tid, None, (p0,))
+                    hit = r_get(key)
+                    if hit is None:
+                        hit = reasons[key] = compute(cell)
+                    append(hit)
+                else:
+                    t = theorems[tid]
+                    if t.forward_lean is None or t.rule != "iff-all":
+                        sp_args = self.full.spaces[sid].args
+                        ckey = (tid, "c", (p0,), tuple(
+                            (None if r in (None, "result") else sp_args[int(r[3:]) - 1], cid)
+                            for r, cid in t.conditions
+                        ))
+                        hit = r_get(ckey)
+                        if hit is None:
+                            hit = reasons[ckey] = compute(cell)
+                        append(hit)
+                    else:
+                        append(compute(cell))
+                continue
+            if n_prem == 0:
+                all_own = True
+            else:
+                all_own = True
+                for x in premises:
+                    if x[0] != sid:
+                        all_own = False
+                        break
+            if all_own:
+                ok = own_get(tid)
+                if ok is None:
+                    t = theorems[tid]
+                    ok = own[tid] = (t.kind != "transfer"
+                                     and all(role in (None, "result") for role, _ in t.conditions))
+                if ok:
+                    key = (tid, ()) if n_prem == 0 else (tid, tuple((q, v) for _, q, v in premises))
+                    hit = r_get(key)
+                    if hit is None:
+                        hit = reasons[key] = compute(cell)
+                    append(hit)
+                else:
+                    append(compute(cell))
+            else:
+                has_nc = nc_get(tid)
+                if has_nc is None:
+                    has_nc = no_cond[tid] = not theorems[tid].conditions
+                if has_nc:
+                    key = (tid, None, tuple((None if s == sid else s, q, v) for s, q, v in premises))
+                    hit = r_get(key)
+                    if hit is None:
+                        hit = reasons[key] = compute(cell)
+                    append(hit)
+                else:
+                    t = theorems[tid]
+                    if t.forward_lean is None or t.rule != "iff-all":
+                        sp_args = self.full.spaces[sid].args
+                        ckey = (
+                            tid,
+                            "c",
+                            tuple((None if s == sid else s, q, v) for s, q, v in premises),
+                            tuple(
+                                (None if r in (None, "result") else sp_args[int(r[3:]) - 1], cid)
+                                for r, cid in t.conditions
+                            ),
+                        )
+                        hit = r_get(ckey)
+                        if hit is None:
+                            hit = reasons[ckey] = compute(cell)
+                        append(hit)
+                    else:
+                        append(compute(cell))
+        return out
+
+    def _check_reasons_batch(self, entries, unique, cell_map, cap_cache, cap_html) -> int:
+        """Verify every ``(sid, pid, ridx)`` in ``entries`` against ``self._reason_of(cell)``
+        in a single pass without building a 600k intermediate list."""
+        own = self._memo_table("own_conditions")
+        self._own_conditions = own
+        reasons_1 = self._memo_table("reasons_1")
+        self._reasons_1 = reasons_1
+        no_cond = self._memo_table("no_conditions")
+        self._no_conditions = no_cond
+        reasons = self._reasons
+        theorems = self.full.theorems
+        compute = self._reason
+        own_get = own.get
+        r1_get = reasons_1.get
+        nc_get = no_cond.get
+        r_get = reasons.get
+        cap_by_id: dict[int, tuple[object, tuple[str, str]]] = {}
+        ok_pairs: set[tuple[int, int]] = set()
+        # Fast-path memo for the ~95% 1-premise own-space case: maps (tid, q, val) -> verified ridx.
+        ok_r1: dict[tuple[str, str, bool], int] = {}
+        ok_r1_get = ok_r1.get
+
+        def _verify(r, ridx: int, sid: str, pid: str) -> None:
+            rid = id(r)
+            pair = (rid, ridx)
+            if pair in ok_pairs:
+                hit = cap_by_id.get(rid)
+                if hit is not None and hit[0] is r:
+                    return
+            hit = cap_by_id.get(rid)
+            if hit is not None and hit[0] is r:
+                want = hit[1]
+            else:
+                s = str(r)
+                want = cap_cache.get(s)
+                if want is None:
+                    want = cap_cache[s] = (s, str(cap_html(r)))
+                cap_by_id[rid] = (r, want)
+            assert unique[ridx] == want, (sid, pid)
+            ok_pairs.add(pair)
+
+        for sid, pid, ridx in entries:
+            cell = cell_map[(sid, pid)]
+            d = cell.derivation
+            premises = d.premises
+            n_prem = len(premises)
+            tid = d.theorem
+            if n_prem == 1:
+                p0 = premises[0]
+                if p0[0] == sid:
+                    ok = own_get(tid)
+                    if ok is None:
+                        t = theorems[tid]
+                        ok = own[tid] = (t.kind != "transfer"
+                                         and all(role in (None, "result") for role, _ in t.conditions))
+                    if ok:
+                        k1 = (tid, p0[1], p0[2])
+                        if ok_r1_get(k1) == ridx:
+                            continue
+                        hit = r1_get(k1)
+                        if hit is None:
+                            hit = reasons_1[k1] = compute(cell)
+                        _verify(hit, ridx, sid, pid)
+                        ok_r1[k1] = ridx
+                    else:
+                        _verify(compute(cell), ridx, sid, pid)
+                    continue
+                has_nc = nc_get(tid)
+                if has_nc is None:
+                    has_nc = no_cond[tid] = not theorems[tid].conditions
+                if has_nc:
+                    key = (tid, None, (p0,))
+                    hit = r_get(key)
+                    if hit is None:
+                        hit = reasons[key] = compute(cell)
+                    _verify(hit, ridx, sid, pid)
+                else:
+                    t = theorems[tid]
+                    if t.forward_lean is None or t.rule != "iff-all":
+                        sp_args = self.full.spaces[sid].args
+                        ckey = (tid, "c", (p0,), tuple(
+                            (None if r in (None, "result") else sp_args[int(r[3:]) - 1], cid)
+                            for r, cid in t.conditions
+                        ))
+                        hit = r_get(ckey)
+                        if hit is None:
+                            hit = reasons[ckey] = compute(cell)
+                        _verify(hit, ridx, sid, pid)
+                    else:
+                        _verify(compute(cell), ridx, sid, pid)
+                continue
+            if n_prem == 0:
+                all_own = True
+            else:
+                all_own = True
+                for x in premises:
+                    if x[0] != sid:
+                        all_own = False
+                        break
+            if all_own:
+                ok = own_get(tid)
+                if ok is None:
+                    t = theorems[tid]
+                    ok = own[tid] = (t.kind != "transfer"
+                                     and all(role in (None, "result") for role, _ in t.conditions))
+                if ok:
+                    key = (tid, ()) if n_prem == 0 else (tid, tuple((q, v) for _, q, v in premises))
+                    hit = r_get(key)
+                    if hit is None:
+                        hit = reasons[key] = compute(cell)
+                    _verify(hit, ridx, sid, pid)
+                else:
+                    _verify(compute(cell), ridx, sid, pid)
+            else:
+                has_nc = nc_get(tid)
+                if has_nc is None:
+                    has_nc = no_cond[tid] = not theorems[tid].conditions
+                if has_nc:
+                    key = (tid, None, tuple((None if s == sid else s, q, v) for s, q, v in premises))
+                    hit = r_get(key)
+                    if hit is None:
+                        hit = reasons[key] = compute(cell)
+                    _verify(hit, ridx, sid, pid)
+                else:
+                    t = theorems[tid]
+                    if t.forward_lean is None or t.rule != "iff-all":
+                        sp_args = self.full.spaces[sid].args
+                        ckey = (
+                            tid,
+                            "c",
+                            tuple((None if s == sid else s, q, v) for s, q, v in premises),
+                            tuple(
+                                (None if r in (None, "result") else sp_args[int(r[3:]) - 1], cid)
+                                for r, cid in t.conditions
+                            ),
+                        )
+                        hit = r_get(ckey)
+                        if hit is None:
+                            hit = reasons[ckey] = compute(cell)
+                        _verify(hit, ridx, sid, pid)
+                    else:
+                        _verify(compute(cell), ridx, sid, pid)
+        return len(entries)
+
     def _reason(self, cell: Cell) -> Markup:
         d = cell.derivation
+        premises = d.premises
+        n_prem = len(premises)
+        if not self.full.theorems[d.theorem].conditions:
+            if n_prem == 1:
+                subj, q, val = premises[0]
+                word = _IT_MARKUP if subj == cell.space else self.arg_subject(subj)
+                pred_memo = self.__dict__.get("_predicates_memo")
+                if pred_memo is None:
+                    pred_memo = self._predicates_memo = self._memo_table("predicates")
+                pkey = ((("property", q, val),), False, None)
+                pred = pred_memo.get(pkey)
+                if pred is None:
+                    pred = pred_memo[pkey] = self._predicates((self._item("property", q, val),), False, None)
+                return Markup(f"because {word} {pred}")
+            if n_prem == 2:
+                (s0, q0, v0), (s1, q1, v1) = premises
+                if s0 != s1:
+                    w0 = _IT_MARKUP if s0 == cell.space else self.arg_subject(s0)
+                    w1 = _IT_MARKUP if s1 == cell.space else self.arg_subject(s1)
+                    pred_memo = self.__dict__.get("_predicates_memo")
+                    if pred_memo is None:
+                        pred_memo = self._predicates_memo = self._memo_table("predicates")
+                    if q0 == q1 and v0 == v1:
+                        pkey = ((("property", q0, v0),), True, None)
+                        pred = pred_memo.get(pkey)
+                        if pred is None:
+                            pred = pred_memo[pkey] = self._predicates((self._item("property", q0, v0),), True, None)
+                        return Markup(f"because {w0} and {w1} {pred}")
+                    pk0 = ((("property", q0, v0),), False, None)
+                    p0 = pred_memo.get(pk0)
+                    if p0 is None:
+                        p0 = pred_memo[pk0] = self._predicates((self._item("property", q0, v0),), False, None)
+                    pk1 = ((("property", q1, v1),), False, None)
+                    p1 = pred_memo.get(pk1)
+                    if p1 is None:
+                        p1 = pred_memo[pk1] = self._predicates((self._item("property", q1, v1),), False, None)
+                    return Markup(f"because {w0} {p0} and {w1} {p1}")
+                if q0 != q1 or v0 != v1:
+                    word = _IT_MARKUP if s0 == cell.space else self.arg_subject(s0)
+                    pred_memo = self.__dict__.get("_predicates_memo")
+                    if pred_memo is None:
+                        pred_memo = self._predicates_memo = self._memo_table("predicates")
+                    pkey = ((("property", q0, v0), ("property", q1, v1)), False, None)
+                    pred = pred_memo.get(pkey)
+                    if pred is None:
+                        pred = pred_memo[pkey] = self._predicates(
+                            (self._item("property", q0, v0), self._item("property", q1, v1)), False, None
+                        )
+                    return Markup(f"because {word} {pred}")
         groups = self._step_groups(cell)
         if not groups:
             return Markup("by the theorem “{}”").format(self.full_name("theorem", d.theorem))
-        subject = lambda s: Markup("it") if s == cell.space else self.arg_subject(s)  # noqa: E731
+        subject = lambda s: _IT_MARKUP if s == cell.space else self.arg_subject(s)  # noqa: E731
         clauses = self.clauses_html(groups, subject_html=subject)
         if all(x[2] == "condition" for _, items in groups for x in items):
             # only side conditions ("the summands are nonempty"): name the theorem, or the reason
             # would read as if being nonempty were the cause
-            return Markup(f'by the theorem “{escape(self.full_name("theorem", d.theorem))}”, since {escape(clauses)}')
-        return Markup(f"because {escape(clauses)}")
+            return Markup(f'by the theorem “{escape(self.full_name("theorem", d.theorem))}”, since {clauses}')
+        return Markup(f"because {clauses}")
 
     def how_text(self, cell: Cell, initial: bool = False) -> Markup:
         """How a value is known, for a reader: the reason of a derived value, else "proved
@@ -4153,6 +4662,7 @@ class Site:
 
         lazy_decl = self.lean_decl if isinstance(self.lean_decl, _LazyDeclMap) else None
         pred_phrase = self._predicate_phrase
+        pred_cache: dict[tuple[str, bool], str] = {}
         lean_target = self._lean_target
         decl_uses = self.decl_uses
         lean_links = self.lean_links
@@ -4162,13 +4672,30 @@ class Site:
                 return
             lean_links[key] = target
             pair = (label, href)
+            lst = decl_uses.get(target)
+            if lst is None:
+                decl_uses[target] = [pair]
+                return
             seen = seen_uses.get(target)
             if seen is None:
-                seen_uses[target] = {pair}
-                decl_uses[target] = [pair]
+                if len(lst) < 4:
+                    if pair not in lst:
+                        lst.append(pair)
+                else:
+                    seen = seen_uses[target] = set(lst)
+                    if pair not in seen:
+                        seen.add(pair)
+                        lst.append(pair)
             elif pair not in seen:
                 seen.add(pair)
-                decl_uses[target].append(pair)
+                lst.append(pair)
+
+        def cached_pred(pid: str, pos: bool) -> str:
+            pk = (pid, pos)
+            hit = pred_cache.get(pk)
+            if hit is None:
+                hit = pred_cache[pk] = pred_phrase(pid, pos, None, "singular", True)
+            return hit
 
         for tid, t in c.theorems.items():
             if t.status == "lean":
@@ -4197,7 +4724,7 @@ class Site:
                                 sp_prop_prefix = (f"{self.href('space', sid)}-p-" if sp.family is not None
                                                   else f"{self.href('space', sid)}#p-")
                             key = f"{sid}/{pid}/{k}"
-                            pred = f"{sp_subj_esc} {pred_phrase(pid, cs.value, None, 'singular', True)}"
+                            pred = f"{sp_subj_esc} {cached_pred(pid, bool(cs.value))}"
                             axs = ", ".join(str(self.axiom_literal_markup(a)) for a in cs.axioms)
                             add(("case", key), lean_target(cs.lean, ("case", key), f"spaces/{sid}/{pid} case {k}"),
                                 Markup(f"{pred} (assuming {axs})"),
@@ -4207,7 +4734,7 @@ class Site:
                         sp_subj_esc = escape(self.space_subject(sid, initial=True))
                         sp_prop_prefix = (f"{self.href('space', sid)}-p-" if sp.family is not None
                                           else f"{self.href('space', sid)}#p-")
-                    phrase = pred_phrase(pid, v.bool_value is not False, None, "singular", True)
+                    phrase = cached_pred(pid, v.bool_value is not False)
                     add(("value", f"{sid}/{pid}"),
                         lean_target(v.lean, ("value", f"{sid}/{pid}"), f"spaces/{sid}/{pid}"),
                         Markup(f"{sp_subj_esc} {phrase}"),
@@ -4359,18 +4886,72 @@ class Site:
         res = resolvers.get(root)
         if res is not None:
             return res
-        lookup = self._lean_lookup
         frag_cache: dict[str, str] = {}
+        decls = self.lean_decl
+        if isinstance(decls, _LazyDeclMap):
+            pa_cache = self.__dict__.setdefault("_lean_lookup_pa_cache", {})
+            prefix_cache = self.__dict__.setdefault("_lean_prefix_cache", {})
+            lookup_pa = decls.lookup_page_anchor
+            mathlib_get = self.mathlib_decls.get
+            mathlib_url = self.mathlib_module_url
+            _miss = object()
 
-        def resolve(ident: str, namespace: str, opens: tuple[str, ...]) -> str | None:
-            target = lookup(ident, namespace, opens)
-            if isinstance(target, tuple):
-                m, d = target
-                f = frag_cache.get(d.anchor)
-                if f is None:
-                    f = frag_cache[d.anchor] = fragment(d.anchor)
-                return root + m.page + "#" + f
-            return target
+            def resolve(ident: str, namespace: str, opens: tuple[str, ...]) -> str | None:
+                key = (ident, namespace, opens)
+                target = pa_cache.get(key, _miss)
+                if target is _miss:
+                    if ident.startswith("_root_."):
+                        bare = ident[7:]
+                        target = lookup_pa(bare)
+                        if target is None:
+                            hit = mathlib_get(bare)
+                            if hit is not None:
+                                target = mathlib_url(hit.module) or None
+                    else:
+                        pkey = (namespace, opens)
+                        prefixes = prefix_cache.get(pkey)
+                        if prefixes is None:
+                            ns = namespace.split(".") if namespace else []
+                            prefixes = tuple(
+                                [".".join(ns[:k]) + "." for k in range(len(ns), 0, -1)]
+                                + [f"{o}." for o in reversed(opens)]
+                                + [""]
+                            )
+                            prefix_cache[pkey] = prefixes
+                        target = None
+                        for pre in prefixes:
+                            hit = lookup_pa(pre + ident if pre else ident)
+                            if hit is not None:
+                                target = hit
+                                break
+                        if target is None:
+                            for pre in prefixes:
+                                hit = mathlib_get(pre + ident if pre else ident)
+                                if hit is not None:
+                                    url = mathlib_url(hit.module)
+                                    if url:
+                                        target = url
+                                        break
+                    pa_cache[key] = target
+                if isinstance(target, tuple):
+                    page, anchor = target
+                    f = frag_cache.get(anchor)
+                    if f is None:
+                        f = frag_cache[anchor] = fragment(anchor)
+                    return root + page + "#" + f
+                return target
+        else:
+            lookup = self._lean_lookup
+
+            def resolve(ident: str, namespace: str, opens: tuple[str, ...]) -> str | None:
+                target = lookup(ident, namespace, opens)
+                if isinstance(target, tuple):
+                    m, d = target
+                    f = frag_cache.get(d.anchor)
+                    if f is None:
+                        f = frag_cache[d.anchor] = fragment(d.anchor)
+                    return root + m.page + "#" + f
+                return target
 
         resolvers[root] = resolve
         return resolve
@@ -5380,6 +5961,48 @@ class Site:
         """For each theorem, the values of spaces it gives. (The native cell table,
         ``views.cell_table``, has this index of its own: this one is its reference.)"""
         der_by_tid: dict[str, list[Cell]] = {}
+        n_main = len(self.property_order)
+        c_spaces = list(self.c.spaces)
+        if (
+            n_main
+            and len(self.cells) == len(c_spaces) * n_main
+            and len(self.space_order) == len(c_spaces)
+            and tuple(self.property_order) == tuple(self.c.main_properties)
+        ):
+            # Walk spaces in `space_order` and properties in `property_order` + `secondary_properties`
+            # so every list is built directly in canonical order without sorting 600k cells.
+            space_pos = {sid: i * n_main for i, sid in enumerate(c_spaces)}
+            cells = self.cells
+            shown = self.shown_facts
+            sec_rank = {p: i for i, p in enumerate(self.c.secondary_properties)}
+            get = der_by_tid.get
+            for sid in self.space_order:
+                base = space_pos[sid]
+                for x in cells[base : base + n_main]:
+                    d = x.derivation
+                    if d is not None:
+                        tid = d.theorem
+                        if tid is not None:
+                            lst = get(tid)
+                            if lst is None:
+                                der_by_tid[tid] = [x]
+                            else:
+                                lst.append(x)
+                xs = shown.get(sid)
+                if xs:
+                    if len(xs) > 1:
+                        xs = sorted(xs, key=lambda x: sec_rank[x.property])
+                    for x in xs:
+                        d = x.derivation
+                        if d is not None:
+                            tid = d.theorem
+                            if tid is not None:
+                                lst = get(tid)
+                                if lst is None:
+                                    der_by_tid[tid] = [x]
+                                else:
+                                    lst.append(x)
+            return der_by_tid
         for x in self.cells:
             if x.derivation is not None and x.derivation.theorem is not None:
                 der_by_tid.setdefault(x.derivation.theorem, []).append(x)
@@ -5817,17 +6440,39 @@ class Site:
         """The pages the sidebar's "find a page" box looks through: kind, name, aliases, href (from
         the site root)."""
         out = []
+        fam_label_cache: dict[str, str] = {}
         for kind, label in (("glossary", "Concept"), ("space", "Space"), ("family", "Family of spaces"),
                             ("property", "Property"), ("slice", "Monograph"), ("theorem", "Theorem"),
                             ("operator", "Construction"), ("problem", "Open problem"), ("axiom", "Axiom")):
-            ids = (self.space_order if kind == "space" else self.family_order if kind == "family"
-                   else sorted(self._table(kind), key=lambda r: self.plain(kind, r).lower()))
-            for rid in ids:
-                rec = self.record(kind, rid)
+            table = self._table(kind)
+            monos = self.monograph_by_slice if kind == "slice" else None
+            if kind == "space":
+                items = [(rid, table[rid], plain_text(table[rid].name, f"space {rid}")) for rid in self.space_order]
+            elif kind == "family":
+                items = [(rid, table[rid], plain_text(table[rid].name, f"family {rid}")) for rid in self.family_order]
+            elif monos is not None:
+                items = [
+                    (rid, rec, monos[rid].short_title if rid in monos else plain_text(rec.name, f"slice {rid}"))
+                    for rid, rec in table.items()
+                ]
+                items.sort(key=lambda x: x[2].lower())
+            else:
+                items = [(rid, rec, plain_text(rec.name, f"{kind} {rid}")) for rid, rec in table.items()]
+                items.sort(key=lambda x: x[2].lower())
+            kind_dir = OUT_DIRS[kind] if kind not in ("space", "slice") else None
+            for rid, rec, plain_name in items:
                 fam = getattr(rec, "family", None) if kind == "space" else None
-                out.append({"k": f"Space, in the family “{self.plain('family', fam)}”" if fam else label,
-                            "n": self.plain(kind, rid), "h": self.href(kind, rid),
-                            "a": [plain_text(a, f"{kind} {rid}") for a in getattr(rec, "aliases", ()) or ()]})
+                if fam:
+                    k_label = fam_label_cache.get(fam)
+                    if k_label is None:
+                        k_label = fam_label_cache[fam] = f"Space, in the family “{self.plain('family', fam)}”"
+                else:
+                    k_label = label
+                href = f"{kind_dir}/{rid}.html" if kind_dir is not None else self.href(kind, rid)
+                aliases = getattr(rec, "aliases", ()) or ()
+                out.append({"k": k_label,
+                            "n": plain_name, "h": href,
+                            "a": [plain_text(a, f"{kind} {rid}") for a in aliases] if aliases else []})
         for mono in self.standalone_monographs:
             if mono.page_href:
                 out.append({"k": "Monograph", "n": mono.full_title, "h": mono.page_href,
@@ -6874,14 +7519,8 @@ class Site:
         phrases = phrases_cache.get(sid)
         if phrases is None:
             phrases = phrases_cache[sid] = tuple(self._value_phrases(sid))
-        has: list[str] = []
-        lacks: list[str] = []
-        h_add, l_add = has.append, lacks.append
-        for x, v in zip(phrases, values):
-            if v == True:  # noqa: E712 (as the two lists were chosen)
-                h_add(x)
-            elif v == False:  # noqa: E712
-                l_add(x)
+        has = [x for x, v in zip(phrases, values) if v == True]  # noqa: E712
+        lacks = [x for x, v in zip(phrases, values) if v == False]  # noqa: E712
         if has and lacks:
             return Markup(
                 '<span class="has"><span class="sign" aria-hidden="true">✓</span>'
@@ -7507,12 +8146,31 @@ class Site:
             and sum(1 for sp in self.c.spaces.values() if sp.family is None) >= 64
         )
 
+    def _use_native_properties(self) -> bool:
+        return (
+            NATIVE_VIEW_PAGES
+            and NATIVE_PROPERTY_PAGES
+            and views.NATIVE_CELLS
+            and len(self.c.properties) >= 32
+        )
+
+    def _use_native_families(self) -> bool:
+        return (
+            NATIVE_VIEW_PAGES
+            and NATIVE_FAMILY_PAGES
+            and views.NATIVE_CELLS
+            and views.NATIVE_EXAMPLES
+            and len(self.c.families) >= 8
+        )
+
     def _has_native_pages(self) -> bool:
         return (
             self.__dict__.get("_native_lean_proofs") is not None
             or self._use_native_catalogue()
             or self._use_native_theorems()
             or self._use_native_spaces()
+            or self._use_native_properties()
+            or self._use_native_families()
         )
 
     def python_page_specs(self) -> list[tuple[str, str, Any]]:
@@ -7527,6 +8185,10 @@ class Site:
             skip.add("theorem.html")
         if self._use_native_spaces():
             skip.add("space.html")
+        if self._use_native_properties():
+            skip.add("property.html")
+        if self._use_native_families():
+            skip.add("family.html")
         if skip:
             specs = [s for s in specs if s[1] not in skip]
         return specs
@@ -7554,7 +8216,9 @@ class Site:
         include_catalogue = self._use_native_catalogue()
         include_theorems = self._use_native_theorems()
         include_spaces = self._use_native_spaces()
-        if not include_lean and not include_catalogue and not include_theorems and not include_spaces:
+        include_properties = self._use_native_properties()
+        include_families = self._use_native_families()
+        if not include_lean and not include_catalogue and not include_theorems and not include_spaces and not include_properties and not include_families:
             return lambda: None
         rendered = native.start_native_pages(
             self,
@@ -7564,6 +8228,8 @@ class Site:
             include_catalogue=include_catalogue,
             include_theorems=include_theorems,
             include_spaces=include_spaces,
+            include_properties=include_properties,
+            include_families=include_families,
         )
 
         def finish() -> None:
@@ -7951,9 +8617,14 @@ def _cap(text: str) -> str:
     return text[0].upper() + text[1:] if text and "a" <= text[0] <= "z" else text
 
 
+_IT_MARKUP = Markup("it")
+
+
 def _cap_html(text: Markup) -> Markup:
     """Capitalise the first Latin letter of HTML text, after any leading tags."""
     s = str(text)
+    if s and "a" <= s[0] <= "z":
+        return Markup(s[0].upper() + s[1:])
     m = _CAP_HTML_RE.match(s)
     return Markup(s[:m.start(2)] + m.group(2).upper() + s[m.end(2):]) if m else Markup(s)
 
@@ -8304,8 +8975,10 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
             _ = site.implications
             if not isinstance(site.lean_decl, _LazyDeclMap):
                 _ = site.lean_decl_hrefs
-            if not site._use_native_spaces():
-                _ = site._near_spaces
+            # Warm _near_spaces (read by both family.html workers and native space_pages) and
+            # glossary_items (read by both list_glossary.html/glossary workers and _data_aside).
+            _ = site._near_spaces
+            _ = site.glossary_items
             _ = site._native_highlighter
             _ = site._theorem_impossible_index
             _ = site._induced_by_char

@@ -1,0 +1,27 @@
+---
+name: Points of the countable indiscrete product
+kind: transfer
+operator: indiscrete-countable-prod
+clauses:
+  - [~result.has-isolated-point]
+  - [~result.has-closed-point]
+  - [~result.homeomorphism-fixed-point-property]
+status: lean
+lean: TopologyByExample.IndiscreteProd.point_obstructions
+---
+## Statement
+
+The [countable indiscrete product](../operators/indiscrete-countable-prod.md) $X\times I_{\aleph_0}$
+has no [isolated point](../properties/has-isolated-point.md) or
+[closed point](../properties/has-closed-point.md). It fails the
+[homeomorphism fixed-point property](../properties/homeomorphism-fixed-point-property.md).
+
+## Proof
+
+All points above a given $x\in X$ belong to the same open sets and
+the same closed sets. Since each such fibre has at least two points,
+no singleton is open or closed. Take a
+[fixed-point-free permutation](discrete-hfpp-implies-subsingleton.md)
+of the second factor. Acting by this permutation in every fibre gives
+a fixed-point-free homeomorphism, since every open set is preserved.
+$\blacksquare$

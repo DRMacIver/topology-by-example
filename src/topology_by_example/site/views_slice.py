@@ -78,46 +78,61 @@ def matrix(site: Site, spaces: list[str], props: list[str], root: str) -> dict[s
                 any_open = True
             elif cell.status != "lean":
                 any_expected = True
-    main = {p: site.c.properties[p].main for p in props}
-    plain_p = {p: escape(site.plain("property", p)) for p in props}
-    anchor_p = {p: escape("p-" + p) for p in props}
+    prop_meta = [
+        (p, site.c.properties[p].main, str(escape(site.plain("property", p))), str(escape("p-" + p)))
+        for p in props
+    ]
+    shown_facts = site._shown_fact_keys
     # (what is the same for every cell with a value, made once)
     words = {"unknown": "currently unknown", "independent": "independent of ZFC"}
-    shown = {val: (escape(val), escape(words.get(val, val)), _h(site.value_html(val, compact=True)))
+    shown = {val: (str(escape(val)), str(escape(words.get(val, val))), _h(site.value_html(val, compact=True)))
              for val in ("true", "false", "independent", "unknown")}
     expected_mark = (f'<span class="nv-mark" aria-hidden="true">{escape(EXPECTED_MARK)}</span>'
                      '<span class="sr-only"> (expected, not yet formalised)</span>')
-    root_e = escape(root)
-    out = []
+    root_e = str(escape(root))
+    out: list[str] = []
+    out_append = out.append
+    n_cols = len(props) + 1
+    is_member = site.is_member
+    site_link = site.link
+    site_plain = site.plain
+    site_href = site.href
     for kind, sid in site.grouped_rows(spaces):
         if kind == "family":
-            out.append(f'    <tr class="family-row"><th scope="rowgroup" colspan="{len(props) + 1}">'
-                       f'{_h(site.link("family", sid, root))}</th></tr>\n')
+            out_append(f'    <tr class="family-row"><th scope="rowgroup" colspan="{n_cols}">'
+                       f'{_h(site_link("family", sid, root))}</th></tr>\n')
             continue
-        member = ' class="member-row"' if site.is_member(sid) else ""
-        out.append(f'    <tr{member}>\n      <th scope="row">{_h(site.link("space", sid, root))}</th>\n')
-        plain_s = escape(site.plain("space", sid))
+        member = ' class="member-row"' if is_member(sid) else ""
+        out_append(f'    <tr{member}>\n      <th scope="row">{_h(site_link("space", sid, root))}</th>\n')
+        plain_s = str(escape(site_plain("space", sid)))
         # the address of a section of the space's page is its fragment after the same text
         # (``Site.href``): made once for the row, around a mark no id holds
         bare = None
-        before, _, after = str(escape(site.href("space", sid, "\0"))).partition("\0")
+        before, _, after = str(escape(site_href("space", sid, "\0"))).partition("\0")
         head = f"{root_e}{before}"
-        for p in props:
+        for p, is_main, plain_p_s, anc_p in prop_meta:
             cell = cells[sid, p]
             val = cell.value if cell is not None else "unknown"
-            if main[p] or (cell is not None and site.has_fact_anchor(sid, p)):
-                href = f"{head}{anchor_p[p]}{after}"
+            if is_main or (cell is not None and (sid, p) in shown_facts):
+                href = f"{head}{anc_p}{after}"
             else:
                 if bare is None:
-                    bare = f'{root_e}{escape(site.href("space", sid, None))}'
+                    bare = f'{root_e}{escape(site_href("space", sid, None))}'
                 href = bare
             expected = val != "unknown" and cell.status != "lean"
             v_class, v_word, v_html = shown[val]
-            out.append(
-                f'      <td class="cell v-{v_class}"><a href="{href}" title="{plain_s} — {plain_p[p]}: '
-                f'{v_word}{" (expected, not yet formalised)" if expected else ""}">'
-                f'{v_html}{expected_mark if expected else ""}</a></td>\n')
-        out.append("    </tr>\n")
+            if expected:
+                out_append(
+                    f'      <td class="cell v-{v_class}"><a href="{href}" title="{plain_s} — {plain_p_s}: '
+                    f'{v_word} (expected, not yet formalised)">'
+                    f'{v_html}{expected_mark}</a></td>\n'
+                )
+            else:
+                out_append(
+                    f'      <td class="cell v-{v_class}"><a href="{href}" title="{plain_s} — {plain_p_s}: '
+                    f'{v_word}">{v_html}</a></td>\n'
+                )
+        out_append("    </tr>\n")
     return {"open": any_open, "expected": any_expected, "rows": Markup("".join(out))}
 
 

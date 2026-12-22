@@ -100,11 +100,104 @@ def test_grid_complete(cells):
     assert problems == [], "\n".join(problems)
 
 
+def _check_one_slice(content, digest, theory, slice_id: str) -> str | None:
+    """Run all assertions of ``test_slice_check`` for ``slice_id``; return None on success or an error string."""
+    s = content.slices[slice_id]
+    rep = check_slice(content, s, digest=digest)
+    if rep.problems:
+        return "\n".join(rep.problems)
+    if s.sparse is not None:
+        from topology_by_example.sparse_studies import enumerate_candidates
+
+        got = enumerate_candidates(content, s.properties, ambient=s.ambient, theory=theory)
+        if got != s.sparse.manifest["candidate_patterns"]:
+            return f"{slice_id}: enumerate_candidates mismatch"
+        if set(rep.results) != set(s.sparse.candidates):
+            return f"{slice_id}: rep.results keys mismatch"
+    else:
+        if len(rep.results) != 2 ** len(s.properties):
+            return f"{slice_id}: expected {2 ** len(s.properties)} results, got {len(rep.results)}"
+    return None
+
+
+@pytest.fixture(scope="module")
+def _slice_check_results(content, digest, real_candidate_theory):
+    """Run all slice checks in parallel across forked workers when running serially on POSIX."""
+    import json
+    import os
+    from topology_by_example.content import prefetch_space_rows
+
+    slice_ids = sorted(content.slices)
+    n_workers = min(4, len(slice_ids), os.process_cpu_count() or 1)
+    if (
+        n_workers <= 1
+        or not hasattr(os, "fork")
+        or os.environ.get("PYTEST_XDIST_WORKER")
+    ):
+        return None
+    prefetch_space_rows(content, content.spaces)
+
+    def _weight(sid: str) -> int:
+        s = content.slices[sid]
+        if s.sparse is not None:
+            return len(s.sparse.candidates) * 4 + len(s.properties) * 100
+        return (1 << len(s.properties)) + 10
+
+    bins: list[list[str]] = [[] for _ in range(n_workers)]
+    loads = [0] * n_workers
+    for sid in sorted(slice_ids, key=_weight, reverse=True):
+        j = min(range(n_workers), key=loads.__getitem__)
+        bins[j].append(sid)
+        loads[j] += _weight(sid)
+
+    children: list[tuple[int, int]] = []
+    for chunk in bins:
+        if not chunk:
+            continue
+        r_fd, w_fd = os.pipe()
+        pid = os.fork()
+        if pid == 0:
+            os.close(r_fd)
+            try:
+                res: dict[str, str | None] = {}
+                for sid in chunk:
+                    try:
+                        res[sid] = _check_one_slice(content, digest, real_candidate_theory, sid)
+                    except BaseException as exc:
+                        res[sid] = f"{type(exc).__name__}: {exc}"
+                os.write(w_fd, json.dumps(res).encode("utf-8"))
+                os.close(w_fd)
+                os._exit(0)
+            except BaseException as exc:
+                os.write(w_fd, f"ERR:{type(exc).__name__}: {exc}".encode("utf-8", errors="replace"))
+                os.close(w_fd)
+                os._exit(1)
+        os.close(w_fd)
+        children.append((pid, r_fd))
+
+    combined: dict[str, str | None] = {}
+    for pid, r_fd in children:
+        parts = []
+        while data := os.read(r_fd, 65536):
+            parts.append(data)
+        os.close(r_fd)
+        _, status = os.waitpid(pid, 0)
+        raw = b"".join(parts).decode("utf-8", errors="replace")
+        if status != 0 or raw.startswith("ERR:"):
+            raise AssertionError(raw or f"slice worker exited with status {status}")
+        combined.update(json.loads(raw))
+    return combined
+
+
 # Slice ids are their filenames; defer parsing canonical content until this test runs.
 @pytest.mark.parametrize("slice_id", sorted(
     p.stem for p in (CONTENT_DIR / "slices").glob("*.md") if p.name != "README.md"
 ))
-def test_slice_check(content, digest, real_candidate_theory, slice_id):
+def test_slice_check(content, digest, real_candidate_theory, _slice_check_results, slice_id):
+    if _slice_check_results is not None and slice_id in _slice_check_results:
+        err = _slice_check_results[slice_id]
+        assert err is None, err
+        return
     s = content.slices[slice_id]
     rep = check_slice(content, s, digest=digest)
     assert rep.problems == [], "\n".join(rep.problems)
@@ -205,9 +298,10 @@ def test_dispersion_profiles(content):
     """Every combination counted in the nine disjoint families has a replayable witness."""
     from topology_by_example.profile_dag import count_profile_family, family_witness
 
-    seen = set()
+    seen: set[int] = set()
     props = tuple(dict(content.profile_families["dispersion-bridges"].initial))
     assert len(props) == 16
+    disp_bit = 1 << props.index("has-countable-dispersion-set")
     families = {
         "undispersed": 30720, "bridges": 3968, "local": 84, "global": 40, "sums": 108,
         "open": 32, "closed": 2, "countable": 2, "tiny": 3,
@@ -215,21 +309,28 @@ def test_dispersion_profiles(content):
     for name, size in families.items():
         family = content.profile_families[f"dispersion-{name}"]
         assert tuple(dict(family.initial)) == props
-        changes = {g.lean: frozenset(g.changes) for g in family.active(None)}
-        unions = {frozenset()}
+        changes = {g.lean: sum(1 << (i - 1) for i in g.changes) for g in family.active(None)}
+        unions = {0}
         for term in changes.values():
             unions |= {u | term for u in unions}
         assert len(unions) == count_profile_family(family, props) == size
+        init_mask = sum((1 << idx) for idx, (_, sign) in enumerate(family.initial) if sign)
+        init_items = [(p, 1 << idx, sign) for idx, (p, sign) in enumerate(family.initial)]
+        request = {p: sign for p, _, sign in init_items}
         for u in unions:
-            request = {p: sign != (i in u) for i, (p, sign) in enumerate(family.initial, 1)}
+            pos_mask = init_mask ^ u
+            for p, bit, _ in init_items:
+                request[p] = bool(pos_mask & bit)
             witness = family_witness(family, request)
             assert witness is not None
-            assert set().union(*(changes[term] for term in witness)) == u
-            positive = frozenset(p for p in props if request[p])
-            assert positive not in seen
-            seen.add(positive)
+            got = 0
+            for term in witness:
+                got |= changes[term]
+            assert got == u
+            assert pos_mask not in seen
+            seen.add(pos_mask)
     assert len(seen) == 34959
-    assert sum("has-countable-dispersion-set" in row for row in seen) == 4239
+    assert sum(1 for row in seen if row & disp_bit) == 4239
 
 
 def test_references_render(content):
@@ -340,15 +441,30 @@ def test_skipped_branches_decide_nothing_new(content):
             for sid, literal in skipped:
                 by_ax.setdefault(literal, []).append(sid)
             prefetch_axiom_rows(c, by_ax)
+            base_vals_cache: dict[str, dict[str, bool]] = {}
             for sid, literal in skipped:
                 base, branch = space_row(c, sid), space_row(c, sid, (literal,))
                 assert not branch.contradictions, (sid, literal)
-                assert _row_values(branch) == _row_values(base), (sid, literal)
+                b_nat = base.__dict__.get("_native")
+                br_nat = branch.__dict__.get("_native")
+                if (
+                    b_nat is not None
+                    and br_nat is not None
+                    and b_nat[0] == br_nat[0]
+                    and hasattr(br_nat[1], "same_values")
+                ):
+                    if br_nat[1].same_values(b_nat[1]):
+                        continue
+                b_vals = base_vals_cache.get(sid)
+                if b_vals is None:
+                    b_vals = base_vals_cache[sid] = _row_values(base)
+                assert _row_values(branch) == b_vals, (sid, literal)
 
 
 def test_native_kernels_of_the_loader_agree_with_their_references(content, digest, monkeypatch):
     """The candidates of every sparse study and the digest of the mathematical records, by the
     Rust kernels (as the content was loaded) and by the SAT solver and ``json``."""
+    import os
     from topology_by_example import sparse_studies
 
     if sparse_studies._NATIVE_PROJECTOR is None or sparse_studies._NATIVE_JSON is None:
@@ -357,6 +473,45 @@ def test_native_kernels_of_the_loader_agree_with_their_references(content, diges
     assert studies and all(s.sparse.manifest["input_sha256"] == digest for s in studies)
     monkeypatch.setattr(sparse_studies, "_NATIVE_PROJECTOR", None)
     monkeypatch.setattr(sparse_studies, "_NATIVE_JSON", None)
+    n_workers = min(4, os.process_cpu_count() or 1)
+    if n_workers > 1 and len(studies) >= n_workers and hasattr(os, "fork") and not os.environ.get("PYTEST_XDIST_WORKER"):
+        theory = sparse_studies.candidate_theory(content)
+        # Overlap reference input_digest (parent) with parallel enumerate_candidates across children.
+        children = []
+        for k in range(n_workers):
+            chunk = studies[k::n_workers]
+            r_fd, w_fd = os.pipe()
+            pid = os.fork()
+            if pid == 0:
+                os.close(r_fd)
+                try:
+                    for s in chunk:
+                        assert sparse_studies.enumerate_candidates(
+                            content, s.properties, ambient=s.ambient, theory=theory
+                        ) == s.sparse.manifest["candidate_patterns"], s.id
+                    os.write(w_fd, b"OK")
+                    os.close(w_fd)
+                    os._exit(0)
+                except BaseException as exc:
+                    os.write(w_fd, f"ERR:{type(exc).__name__}: {exc}".encode("utf-8", errors="replace"))
+                    os.close(w_fd)
+                    os._exit(1)
+            os.close(w_fd)
+            children.append((pid, r_fd))
+        assert sparse_studies.input_digest(content) == digest
+        errors = []
+        for pid, r_fd in children:
+            parts = []
+            while data := os.read(r_fd, 65536):
+                parts.append(data)
+            os.close(r_fd)
+            _, status = os.waitpid(pid, 0)
+            msg = b"".join(parts).decode("utf-8", errors="replace")
+            if status != 0 or msg != "OK":
+                errors.append(msg or f"worker exited with status {status}")
+        if errors:
+            raise AssertionError("; ".join(errors))
+        return
     assert sparse_studies.input_digest(content) == digest
     theory = sparse_studies.candidate_theory(content)
     for s in studies:

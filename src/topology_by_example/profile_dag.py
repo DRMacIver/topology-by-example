@@ -59,9 +59,11 @@ from .modelcount import count_models as _fallback_count_models
 try:  # the Rust unit propagation of ``OperatorEngine.evaluate_edge_literals``
     from ._query import UnitPropagator as _NATIVE_UNIT
     from ._query import shift_clauses as _NATIVE_SHIFT_CLAUSES
+    from ._query import arg_literals as _NATIVE_ARG_LITS
 except ImportError:  # no extension, or one built before the kernel
     _NATIVE_UNIT = None
     _NATIVE_SHIFT_CLAUSES = None
+    _NATIVE_ARG_LITS = None
 
 try:
     from ._query import ModelCounter as _NATIVE_MODEL_COUNTER
@@ -221,6 +223,16 @@ class TheoryCNF:
     _native_zfc_counter: Any = field(default=None, init=False, repr=False, compare=False)
     _native_zfc_sat: Any = field(default=None, init=False, repr=False, compare=False)
 
+    def __getstate__(self):
+        return {
+            "all_props": self.all_props,
+            "var": self.var,
+            "zfc_clauses": self.zfc_clauses,
+            "conditional_clauses": self.conditional_clauses,
+            "_native_zfc_counter": None,
+            "_native_zfc_sat": None,
+        }
+
     def _get_native_zfc_counter(self):
         if _NATIVE_MODEL_COUNTER is None:
             return None
@@ -235,7 +247,7 @@ class TheoryCNF:
             return None
         sat = self._native_zfc_sat
         if sat is None:
-            sat = _NATIVE_SAT([list(c) for c in self.zfc_clauses])
+            sat = _NATIVE_SAT(self.zfc_clauses)
             object.__setattr__(self, "_native_zfc_sat", sat)
         return sat
 
@@ -923,7 +935,10 @@ class OperatorEngine:
         solvers = self.theory.__dict__.setdefault("_theory_solvers", {})
         s = solvers.get(arity)
         if s is None:
-            s = solvers[arity] = _NATIVE_SAT([list(cl) for cl in self._theory_copies[arity]])
+            s = _NATIVE_SAT()
+            n = self.theory.nvars
+            s.add_shifted_copies(self.theory.zfc_clauses, [k * n for k in range(arity + 1)])
+            solvers[arity] = s
         return s
 
     def _solver(self, op_id: str) -> Any:
@@ -933,7 +948,7 @@ class OperatorEngine:
             if _NATIVE_SAT is not None:
                 s = self._theory_solver(op.arity).clone_solver()
                 if op.own_clauses:
-                    s.add_clauses([list(cl) for cl in op.own_clauses])
+                    s.add_clauses(op.own_clauses)
             else:
                 s = Solver(name="g4", bootstrap_with=op.clauses)
             self._solvers[op_id] = s
@@ -944,9 +959,15 @@ class OperatorEngine:
         ``offset`` (0 for the first argument, ``theory.nvars`` for the second of a binary
         operator). They depend on the offset only, not on the operator, so a caller applying
         many operators to one row makes them once (:meth:`evaluate_edge_literals`)."""
-        var = self.theory.var
+        if _NATIVE_ARG_LITS is not None and type(vals) is dict:
+            return _NATIVE_ARG_LITS(vals, self.theory.var, offset)
+        var_get = self.theory.var.get
+        if offset == 0:
+            return [idx if v else -idx for p, v in vals.items() if (idx := var_get(p)) is not None]
         return [
-            (offset + var[p]) if v else -(offset + var[p]) for p, v in vals.items() if p in var
+            (offset + idx) if v else -(offset + idx)
+            for p, v in vals.items()
+            if (idx := var_get(p)) is not None
         ]
 
     def slice_plan(
@@ -1129,6 +1150,64 @@ class OperatorEngine:
                 return None
         return bits
 
+    def _backbone_cache(self) -> dict[tuple[str, frozenset[int]], dict[str, bool] | None] | None:
+        c = self.content
+        if not isinstance(c, Content):
+            return None
+        sig = (id(c), len(c.theorems), len(c.properties), len(c.operators))
+        td = self.theory.__dict__
+        bucket = td.get("_forced_op_backbone_cache")
+        if bucket is None or bucket[0] != sig or bucket[1] is not c:
+            bucket = (sig, c, {})
+            td["_forced_op_backbone_cache"] = bucket
+        return bucket[2]
+
+    def prefetch_result_backbones(
+        self,
+        op_id: str,
+        arg_pairs: Sequence[tuple[Mapping[str, bool], Mapping[str, bool] | None]],
+    ) -> None:
+        """Batch-populate the exact SAT backbone cache for ``op_id`` across many independent inputs."""
+        if not arg_pairs:
+            return
+        solver = self._solver(op_id)
+        if not hasattr(solver, "forced_literals_batch"):
+            return
+        cache = self._backbone_cache()
+        if cache is None:
+            return
+        op = self.operators[op_id]
+        pending_keys: list[tuple[str, frozenset[int]]] = []
+        pending_assumps: list[list[int]] = []
+        seen: set[frozenset[int]] = set()
+        for arg1, arg2 in arg_pairs:
+            assumps = self.arg_literals(arg1, op.arg1_offset)
+            if arg2 is not None:
+                assert op.arg2_offset is not None
+                assumps += self.arg_literals(arg2, op.arg2_offset)
+            fkey = frozenset(assumps)
+            ckey = (op_id, fkey)
+            if ckey in cache or fkey in seen:
+                continue
+            seen.add(fkey)
+            pending_keys.append(ckey)
+            pending_assumps.append(assumps)
+        if not pending_keys:
+            return
+        res_off = op.result_offset
+        var = self.theory.var
+        all_props = self.theory.all_props
+        probe_vars = [res_off + var[p] for p in all_props]
+        results = solver.forced_literals_batch(pending_assumps, probe_vars)
+        for ckey, res in zip(pending_keys, results, strict=True):
+            if res is None:
+                cache[ckey] = None
+            else:
+                cache[ckey] = {
+                    all_props[(l if l > 0 else -l) - res_off - 1]: (l > 0)
+                    for l in res
+                }
+
     def forced_result_literals(
         self,
         op_id: str,
@@ -1188,15 +1267,32 @@ class OperatorEngine:
         if full_sat_backbone and hasattr(solver, "forced_literals"):
             var = self.theory.var
             all_props = self.theory.all_props
-            targets = all_props if check_props is None else check_props
+            cache = self._backbone_cache()
+            cache_key = (op_id, frozenset(assumps)) if cache is not None else None
+            if cache_key is not None and cache_key in cache:
+                cached = cache[cache_key]
+                if cached is None:
+                    return None
+                if check_props is None:
+                    return dict(cached)
+                return {p: cached[p] for p in check_props if p in cached}
+            targets = all_props if (check_props is None or cache_key is not None) else check_props
             probe_vars = [res_off + var[p] for p in targets]
             res = solver.forced_literals(assumps, probe_vars)
             if res is None:
+                if cache_key is not None:
+                    cache[cache_key] = None
                 return None
-            return {
+            out = {
                 all_props[(l if l > 0 else -l) - res_off - 1]: (l > 0)
                 for l in res
             }
+            if cache_key is not None:
+                cache[cache_key] = out
+                if check_props is not None:
+                    return {p: out[p] for p in check_props if p in out}
+                return dict(out)
+            return out
 
         ok, prop_lits = solver.propagate(assumptions=assumps)
         if not ok:
@@ -1693,23 +1789,33 @@ def verify_symbolic_reduction(
         # The three shifted copies of `th.zfc_clauses` use pairwise-disjoint variable blocks,
         # and `canonical_op.own_clauses` contains only clauses not already in copies 0/1.
         canon_own = _unary_transfer_clauses(engine, canonical_op, 0, n, own_only=True)
-        zfc_01 = engine._theory_copies.get(1)
-        if zfc_01 is None:
-            zfc_01 = [*th.zfc_clauses, *_shift_clauses_cached(engine, th.zfc_clauses, n)]
-        common: list[Clause] = [
-            *zfc_01,
-            *_shift_clauses_cached(engine, th.zfc_clauses, 2 * n),
-            *amb_units,
-            *canon_own,
-        ]
         t_vars = tuple(th.var[p] for p in target_props)
-        state = engine._reduction_solvers[key] = {
-            "common": common,
-            "t_vars": t_vars,
-            "selectors": {},
-            "extra": {},
-            "solvers": {},
-        }
+        if _NATIVE_SAT is not None:
+            state = engine._reduction_solvers[key] = {
+                "canon_own": canon_own,
+                "amb_units": amb_units,
+                "t_vars": t_vars,
+                "selectors": {},
+                "extra": {},
+                "solvers": {},
+            }
+        else:
+            zfc_01 = engine._theory_copies.get(1)
+            if zfc_01 is None:
+                zfc_01 = [*th.zfc_clauses, *_shift_clauses_cached(engine, th.zfc_clauses, n)]
+            common: list[Clause] = [
+                *zfc_01,
+                *_shift_clauses_cached(engine, th.zfc_clauses, 2 * n),
+                *amb_units,
+                *canon_own,
+            ]
+            state = engine._reduction_solvers[key] = {
+                "common": common,
+                "t_vars": t_vars,
+                "selectors": {},
+                "extra": {},
+                "solvers": {},
+            }
     solvers: dict[str, Solver] = state["solvers"]
     selectors: dict[str, int] = state["selectors"]
     t_vars: tuple[int, ...] = state["t_vars"]
@@ -1731,8 +1837,16 @@ def verify_symbolic_reduction(
             engine, inverse_op, n, 2 * n, own_only=True
         )
         selectors[inverse_op] = sel_base + len(selectors)
+        guard_lit = -selectors[inverse_op]
         for name, held in solvers.items():
-            held.append_formula(guarded(inverse_op, name == "s6"))
+            if _NATIVE_SAT is not None:
+                held.add_shifted_copies(
+                    state["extra"][inverse_op],
+                    [0, 3 * n] if name == "s6" else [0],
+                    guard_lit,
+                )
+            else:
+                held.append_formula(guarded(inverse_op, name == "s6"))
     select = [selectors[inverse_op], *(-v for op, v in selectors.items() if op != inverse_op)]
 
     def solver(name: str) -> Solver:
@@ -1741,6 +1855,57 @@ def verify_symbolic_reduction(
         selector ``tie_q``, and those at offset 0 (and ``3n``) under ``tie_f``."""
         s = solvers.get(name)
         if s is None:
+            if _NATIVE_SAT is not None:
+                s = _NATIVE_SAT()
+                is_s6 = name == "s6"
+                s.add_shifted_copies(
+                    th.zfc_clauses,
+                    [0, n, 2 * n, 3 * n, 4 * n, 5 * n] if is_s6 else [0, n, 2 * n],
+                )
+                base_shifts = [0, 3 * n] if is_s6 else [0]
+                if state["amb_units"]:
+                    s.add_shifted_copies(state["amb_units"], base_shifts)
+                if state["canon_own"]:
+                    s.add_shifted_copies(state["canon_own"], base_shifts)
+                extra_clauses: list[Clause] = []
+                if not is_s6:
+                    if k:
+                        disj = [-any_rt]
+                        for i, vx in enumerate(t_vars):
+                            vy = vx + 2 * n
+                            d = d_rt_base + i
+                            extra_clauses.append((-vx, -vy, -d))
+                            extra_clauses.append((vx, vy, -d))
+                            disj.append(d)
+                        extra_clauses.append(tuple(disj))
+                else:
+                    for tie, tied in ((tie_q, n), (tie_f, 0)):
+                        for v in t_vars:
+                            a, b = v + tied, v + tied + 3 * n
+                            extra_clauses.append((-a, b, -tie))
+                            extra_clauses.append((-b, a, -tie))
+                    if k:
+                        disj_inv = [-any_inv]
+                        disj_fwd = [-any_fwd]
+                        for i, v in enumerate(t_vars):
+                            y1, y2 = v + 2 * n, v + 5 * n
+                            di = d_inv_base + i
+                            extra_clauses.append((-y1, -y2, -di))
+                            extra_clauses.append((y1, y2, -di))
+                            disj_inv.append(di)
+                            q1, q2 = v + n, v + 4 * n
+                            df = d_fwd_base + i
+                            extra_clauses.append((-q1, -q2, -df))
+                            extra_clauses.append((q1, q2, -df))
+                            disj_fwd.append(df)
+                        extra_clauses.append(tuple(disj_inv))
+                        extra_clauses.append(tuple(disj_fwd))
+                if extra_clauses:
+                    s.add_clauses(extra_clauses)
+                for op in selectors:
+                    s.add_shifted_copies(state["extra"][op], base_shifts, -selectors[op])
+                solvers[name] = s
+                return s
             clauses: list[Clause] = list(state["common"])
             if name == "s3":
                 if k:
@@ -1777,10 +1942,7 @@ def verify_symbolic_reduction(
                     clauses.append(tuple(disj_fwd))
             for op in selectors:
                 clauses.extend(guarded(op, name == "s6"))
-            if _NATIVE_SAT is not None:
-                s = solvers[name] = _NATIVE_SAT([list(cl) for cl in clauses])
-            else:
-                s = solvers[name] = Solver(name="g4", bootstrap_with=clauses)
+            s = solvers[name] = Solver(name="g4", bootstrap_with=clauses)
         return s
 
     guard_3 = [*select, *guard_3]

@@ -215,26 +215,52 @@ class Theory:
 
     def __init__(self, c: Content, min_status: str = "lean", assume: Iterable[str] = ()):
         axioms = axiom_closure(c, assume)
-        self.var: dict[str, int] = {}
-        for p in c.properties:
-            self._v(p)
+        var: dict[str, int] = {p: i + 1 for i, p in enumerate(c.properties)}
+        self.var = var
         self.theorems: list[str] = []
         clauses: list[list[int]] = []
         from .content import induced_implications
 
+        def get_v(name: str) -> int:
+            x = var.get(name)
+            if x is None:
+                x = var[name] = len(var) + 1
+            return x
+
+        min_rank = STATUS_RANK[min_status]
+        rank_get = STATUS_RANK.get
+        theorems_append = self.theorems.append
+        clauses_append = clauses.append
         # the content's implications, and the clauses its characterisations induce
-        for t in list(c.theorems.values()) + induced_implications(c, axioms):
-            if t.kind != "implication" or not _good(t.status, min_status) or not set(t.axioms) <= axioms:
+        for t in (*c.theorems.values(), *induced_implications(c, axioms)):
+            if t.kind != "implication":
                 continue
-            lits = [self._lit(p, v) for p, v in t.implication_clause()]
-            lits += [-self._v("?" + cid) for _role, cid in t.conditions]
-            clauses.append(lits)
-            self.theorems.append(t.id)
+            r = rank_get(t.status)
+            if r is None or r < min_rank:
+                continue
+            t_ax = t.axioms
+            if t_ax and not all(a in axioms for a in t_ax):
+                continue
+            lits = [-(var[p] if p in var else get_v(p)) if v else (var[p] if p in var else get_v(p)) for p, v in t.hypotheses]
+            if t.conclusion is not None:
+                cp, cv = t.conclusion
+                cx = var[cp] if cp in var else get_v(cp)
+                lits.append(cx if cv else -cx)
+            if t.conditions:
+                for _role, cid in t.conditions:
+                    lits.append(-get_v("?" + cid))
+            clauses_append(lits)
+            theorems_append(t.id)
         # A condition's implied_by literals each imply it (Lean-verified by the generated check).
+        props = c.properties
         for cond in c.conditions.values():
+            cid_v = None
             for p, v in cond.implied_by:
-                if p in c.properties:
-                    clauses.append([-self._lit(p, v), self._v("?" + cond.id)])
+                if p in props:
+                    if cid_v is None:
+                        cid_v = get_v("?" + cond.id)
+                    px = var[p]
+                    clauses_append([-px if v else px, cid_v])
         try:
             from ._query import SatSolver as _NativeSat
         except ImportError:
@@ -384,6 +410,7 @@ class _CandidateEvaluator:
         self._compiled_core: dict[tuple, tuple | None] = {}
         self._cond_snap: dict | None = None
         self._op_conds: dict[str, tuple[tuple[str, str], ...] | None] = {}
+        self._cond_memo: dict = {}
 
     def _transfers(self, op: str) -> tuple[Theorem, ...]:
         hit = self._transfers_cache.get(op)
@@ -398,6 +425,28 @@ class _CandidateEvaluator:
                 cid for t in self._transfers(op) for _, cid in t.conditions
             )
         return hit
+
+    def _active_transfer_mask(self, op: str, conditions: tuple[frozenset[str], ...]) -> int:
+        """Bitmask of conditional transfer theorems of ``op`` whose side conditions hold under ``conditions``."""
+        cache = self.__dict__.setdefault("_op_cond_specs", {})
+        specs = cache.get(op)
+        if specs is None:
+            role_map = {None: 0, "result": 0, "arg1": 1, "arg2": 2}
+            specs = []
+            for i, t in enumerate(self._transfers(op)):
+                if t.conditions:
+                    specs.append((1 << i, tuple((role_map.get(r, -1), cid) for r, cid in t.conditions)))
+            specs = tuple(specs)
+            cache[op] = specs
+        n_conds = len(conditions)
+        mask = 0
+        for bit, cond_pairs in specs:
+            for r_idx, cid in cond_pairs:
+                if r_idx < 0 or r_idx >= n_conds or cid not in conditions[r_idx]:
+                    break
+            else:
+                mask |= bit
+        return mask
 
     def _cond_rules(self, op: str) -> tuple[tuple[str, str], ...] | None:
         if self._cond_snap != CONDITION_TRANSFERS:
@@ -425,7 +474,7 @@ class _CandidateEvaluator:
             res: tuple[int, frozenset[str]] | None = (state, conds)
         else:
             row = node.row
-            conditions = established_conditions(self.c, row.subject)
+            conditions = established_conditions(self.c, row.subject, _memo=self._cond_memo)
             min_rank = STATUS_RANK[self.min_status]
             supported = all(_good(st, self.min_status) for st in conditions.values())
             if supported:
@@ -445,13 +494,8 @@ class _CandidateEvaluator:
         key = (op, conditions)
         if key in self.programs:
             return self.programs[key]
-        op_need = self._op_needed(op)
         own = (conditions[0] & self._implication_conds) if self._implications_own else conditions
-        core_key = (
-            op,
-            (conditions[0] & (self._implication_conds | op_need),)
-            + tuple(cs & op_need for cs in conditions[1:]),
-        )
+        core_key = (op, own, self._active_transfer_mask(op, conditions))
         core = self._compiled_core.get(core_key, _MISSING)
         if core is not _MISSING:
             if core is None:
@@ -464,13 +508,51 @@ class _CandidateEvaluator:
                 prog = (*core[:9], cond_mask, {})
             self.programs[key] = prog
             return prog
+        delta_cache = self.__dict__.get("_compiled_compact_delta")
+        if delta_cache is not None and core_key in delta_cache:
+            delta = delta_cache[core_key]
+            if delta is None:
+                self.programs[key] = None
+                self._compiled_core[core_key] = None
+                return None
+            n_lits, prefix, extra_units, extra_bin_edges, extra_long_starts, extra_long_lits = delta
+            native_pref = self._native_prefix(prefix)
+            if native_pref is not None:
+                native = native_pref.compile(
+                    n_lits, extra_units, extra_bin_edges, extra_long_starts, extra_long_lits
+                )
+                cond_mask = sum(1 << self.bits.cond[cid] for cid in conditions[0] if cid in self.bits.cond)
+                prog = ("native", native, cond_mask, None, n_lits)
+                self.programs[key] = prog
+                self._compiled_core[core_key] = prog
+                return prog
+        compact_cache = self.__dict__.get("_compiled_compact")
+        if compact_cache is not None and core_key in compact_cache:
+            compact = compact_cache[core_key]
+            if compact is None:
+                self.programs[key] = None
+                self._compiled_core[core_key] = None
+                return None
+            try:
+                from . import _query as _q
+                _native_prog = getattr(_q, "FrontierProgram", None)
+            except Exception:
+                _native_prog = None
+            if _native_prog is not None:
+                n_lits, unit_lits, bin_edges, long_starts, long_lits = compact
+                native = _native_prog(n_lits, unit_lits, bin_edges, long_starts, long_lits)
+                cond_mask = sum(1 << self.bits.cond[cid] for cid in conditions[0] if cid in self.bits.cond)
+                prog = ("native", native, cond_mask, None, n_lits)
+                self.programs[key] = prog
+                self._compiled_core[core_key] = prog
+                return prog
         roles = {None: 0, "result": 0, **{f"arg{i}": i for i in range(1, len(conditions))}}
         # The implications' clauses are about the constructed space alone, so (where their
         # conditions are too) they are the same for every operator and arguments' conditions.
         clauses = self._implication_bits.get(own, _MISSING)
         if clauses is _MISSING:
             clauses = self._implication_bits[own] = self._imp_clause_bits(conditions, roles)
-        more = None if clauses is None else self._clause_bits(self._transfers(op), conditions, roles)
+        more = None if clauses is None else self._transfer_clause_bits(op, conditions, roles, core_key[2])
         if more is None:
             self.programs[key] = None
             self._compiled_core[core_key] = None
@@ -478,6 +560,244 @@ class _CandidateEvaluator:
         prog = self._compile(key, conditions, clauses, more, own)
         self._compiled_core[core_key] = prog
         return prog
+
+    def _encoded_transfers(self, op: str, n_conds: int, roles):
+        """Pre-encode each transfer theorem of ``op`` once for ``n_conds`` roles."""
+        ecache = self.__dict__.setdefault("_encoded_transfers_cache", {})
+        ekey = (op, n_conds)
+        hit = ecache.get(ekey)
+        if hit is not None:
+            return hit
+        prop_get = self.bits.prop.get
+        roles_get = roles.get
+        width = self.width
+        min_rank = STATUS_RANK[self.min_status]
+        rank_get = STATUS_RANK.get
+        encoded = []
+        for i, t in enumerate(self._transfers(op)):
+            bit = (1 << i) if t.conditions else 0
+            t_ok = rank_get(t.status, -1) >= min_rank
+            uncond_lits: list[tuple[int, ...]] | None = []
+            cond_lits: list[tuple[int, ...]] | None = []
+            for clause in t.clauses:
+                is_c = bool(t.clause_conditions(clause))
+                if not t_ok:
+                    if is_c:
+                        cond_lits = None
+                    else:
+                        uncond_lits = None
+                    continue
+                target = cond_lits if is_c else uncond_lits
+                if target is None:
+                    continue
+                n_cl = len(clause)
+                if n_cl == 2:
+                    r0, p0, v0 = clause[0]
+                    r1, p1, v1 = clause[1]
+                    ri0 = roles_get(r0)
+                    pi0 = prop_get(p0)
+                    ri1 = roles_get(r1)
+                    pi1 = prop_get(p1)
+                    if ri0 is None or pi0 is None or ri1 is None or pi1 is None:
+                        if is_c:
+                            cond_lits = None
+                        else:
+                            uncond_lits = None
+                        continue
+                    l0 = ri0 * width + 2 * pi0 + (not v0)
+                    l1 = ri1 * width + 2 * pi1 + (not v1)
+                    if l0 == l1:
+                        if is_c:
+                            cond_lits = None
+                        else:
+                            uncond_lits = None
+                        continue
+                    target.append((l0, l1) if l0 < l1 else (l1, l0))
+                elif n_cl == 1:
+                    r0, p0, v0 = clause[0]
+                    ri0 = roles_get(r0)
+                    pi0 = prop_get(p0)
+                    if ri0 is None or pi0 is None:
+                        if is_c:
+                            cond_lits = None
+                        else:
+                            uncond_lits = None
+                        continue
+                    target.append((ri0 * width + 2 * pi0 + (not v0),))
+                else:
+                    lits: list[int] = []
+                    bad = False
+                    for role, p, v in clause:
+                        r_idx = roles_get(role)
+                        p_idx = prop_get(p)
+                        if r_idx is None or p_idx is None:
+                            bad = True
+                            break
+                        lit = r_idx * width + 2 * p_idx + (not v)
+                        if lit in lits:
+                            bad = True
+                            break
+                        lits.append(lit)
+                    if bad:
+                        if is_c:
+                            cond_lits = None
+                        else:
+                            uncond_lits = None
+                        continue
+                    lits.sort()
+                    target.append(tuple(lits))
+            encoded.append((bit, uncond_lits, cond_lits))
+        # Pre-flatten all unconditional clauses once.
+        base_clauses: list[tuple[int, ...]] | None = []
+        cond_entries: list[tuple[int, list[tuple[int, ...]] | None]] = []
+        for bit, ul, cl in encoded:
+            if ul is None:
+                base_clauses = None
+                break
+            if ul:
+                base_clauses.extend(ul)
+            if cl is None or cl:
+                cond_entries.append((bit, cl))
+        res = (base_clauses, cond_entries)
+        ecache[ekey] = res
+        return res
+
+    def _transfer_clause_bits(self, op: str, conditions: tuple[frozenset[str], ...], roles, act_mask: int):
+        cache = self.__dict__.setdefault("_transfer_bits_cache", {})
+        tkey = (op, act_mask)
+        hit = cache.get(tkey, _MISSING)
+        if hit is not _MISSING:
+            return hit
+        base_clauses, cond_entries = self._encoded_transfers(op, len(conditions), roles)
+        if base_clauses is None:
+            cache[tkey] = None
+            return None
+        if not cond_entries:
+            cache[tkey] = base_clauses
+            return base_clauses
+        res = list(base_clauses)
+        for bit, cl in cond_entries:
+            if bit == 0 or (act_mask & bit):
+                if cl is None:
+                    cache[tkey] = None
+                    return None
+                res.extend(cl)
+        cache[tkey] = res
+        return res
+
+    def _native_prefix(self, prefix: tuple):
+        """Return a cached native ``_query.FrontierPrefix`` for ``prefix``, or None if unavailable."""
+        cache = self.__dict__.setdefault("_native_prefix_cache", {})
+        pid = id(prefix)
+        hit = cache.get(pid, _MISSING)
+        if hit is not _MISSING:
+            return hit
+        try:
+            from . import _query as _q
+            cls = getattr(_q, "FrontierPrefix", None)
+        except Exception:
+            cls = None
+        if cls is None:
+            cache[pid] = None
+            return None
+        _, _, _, p_unit_lits, p_bin_edges, p_long_starts, p_long_lits = prefix
+        res = cls(p_unit_lits, p_bin_edges, p_long_starts, p_long_lits)
+        cache[pid] = res
+        return res
+
+    def _program_compact_delta(self, op: str, conditions: tuple[frozenset[str], ...]) -> tuple | None:
+        """Return ``(n_lits, prefix, extra_units, extra_bin_edges, extra_long_starts, extra_long_lits)``
+        keeping the shared implication ``prefix`` uncopied across operators."""
+        own = (conditions[0] & self._implication_conds) if self._implications_own else conditions
+        core_key = (op, own, self._active_transfer_mask(op, conditions))
+        delta_cache = self.__dict__.setdefault("_compiled_compact_delta", {})
+        hit = delta_cache.get(core_key, _MISSING)
+        if hit is not _MISSING:
+            return hit
+        roles = {None: 0, "result": 0, **{f"arg{i}": i for i in range(1, len(conditions))}}
+        clauses = self._implication_bits.get(own, _MISSING)
+        if clauses is _MISSING:
+            clauses = self._implication_bits[own] = self._imp_clause_bits(conditions, roles)
+        more = None if clauses is None else self._transfer_clause_bits(op, conditions, roles, core_key[2])
+        if more is None:
+            delta_cache[core_key] = None
+            return None
+        prefix = self._implication_prefix(own, clauses)
+        if prefix is None:
+            delta_cache[core_key] = None
+            return None
+        prefix_long = prefix[2]
+        n_lits = len(conditions) * self.width
+        extra_units: list[int] = []
+        extra_bin_edges: list[tuple[int, int]] = []
+        extra_long_starts: list[int] = [0]
+        extra_long_lits: list[int] = []
+        seen_long: set[tuple[int, ...]] = set()
+        for clause in more:
+            n_cl = len(clause)
+            if n_cl == 0:
+                delta_cache[core_key] = None
+                return None
+            if n_cl == 1:
+                extra_units.append(clause[0])
+            elif n_cl == 2:
+                a, b = clause
+                extra_bin_edges.append((a ^ 1, b))
+                extra_bin_edges.append((b ^ 1, a))
+            elif clause not in prefix_long and clause not in seen_long:
+                seen_long.add(clause)
+                extra_long_lits.extend(clause)
+                extra_long_starts.append(len(extra_long_lits))
+        res = (n_lits, prefix, extra_units, extra_bin_edges, extra_long_starts, extra_long_lits)
+        delta_cache[core_key] = res
+        return res
+
+    def _program_compact(self, op: str, conditions: tuple[frozenset[str], ...]) -> tuple | None:
+        """Return compact clause arrays ``(n_lits, unit_lits, bin_edges, long_starts, long_lits)``
+        for ``(op, conditions)`` without materializing dense bitset closure tables."""
+        own = (conditions[0] & self._implication_conds) if self._implications_own else conditions
+        core_key = (op, own, self._active_transfer_mask(op, conditions))
+        compact_cache = self.__dict__.setdefault("_compiled_compact", {})
+        hit = compact_cache.get(core_key, _MISSING)
+        if hit is not _MISSING:
+            return hit
+        roles = {None: 0, "result": 0, **{f"arg{i}": i for i in range(1, len(conditions))}}
+        clauses = self._implication_bits.get(own, _MISSING)
+        if clauses is _MISSING:
+            clauses = self._implication_bits[own] = self._imp_clause_bits(conditions, roles)
+        more = None if clauses is None else self._transfer_clause_bits(op, conditions, roles, core_key[2])
+        if more is None:
+            compact_cache[core_key] = None
+            return None
+        prefix = self._implication_prefix(own, clauses)
+        if prefix is None:
+            compact_cache[core_key] = None
+            return None
+        _, _, prefix_long, p_unit_lits, p_bin_edges, p_long_starts, p_long_lits = prefix
+        n_lits = len(conditions) * self.width
+        unit_lits = list(p_unit_lits)
+        bin_edges = list(p_bin_edges)
+        long_starts = list(p_long_starts)
+        long_lits = list(p_long_lits)
+        seen_long: set[tuple[int, ...]] = set()
+        for clause in more:
+            n_cl = len(clause)
+            if n_cl == 0:
+                compact_cache[core_key] = None
+                return None
+            if n_cl == 1:
+                unit_lits.append(clause[0])
+            elif n_cl == 2:
+                a, b = clause
+                bin_edges.append((a ^ 1, b))
+                bin_edges.append((b ^ 1, a))
+            elif clause not in prefix_long and clause not in seen_long:
+                seen_long.add(clause)
+                long_lits.extend(clause)
+                long_starts.append(len(long_lits))
+        res = (n_lits, unit_lits, bin_edges, long_starts, long_lits)
+        compact_cache[core_key] = res
+        return res
 
     def _imp_clause_bits(self, conditions: tuple[frozenset[str], ...], roles) -> list[int] | None:
         """Bitsets for ``self.implications``, computing unconditional implications once."""
@@ -755,22 +1075,47 @@ class _CandidateEvaluator:
             _native_prog = None
             _native_fc = None
         if _native_prog is not None:
-            for clause in more:
-                n_cl = len(clause)
-                if n_cl == 0:
-                    self.programs[key] = None
-                    return None
-                if n_cl == 1:
-                    unit_lits.append(clause[0])
-                elif n_cl == 2:
-                    a, b = clause
-                    bin_edges.append((a ^ 1, b))
-                    bin_edges.append((b ^ 1, a))
-                elif clause not in prefix_long and clause not in seen_long:
-                    seen_long.add(clause)
-                    long_lits.extend(clause)
-                    long_starts.append(len(long_lits))
-            native = _native_prog(n_lits, unit_lits, bin_edges, long_starts, long_lits)
+            native_pref = self._native_prefix(prefix)
+            if native_pref is not None:
+                extra_units: list[int] = []
+                extra_bin_edges: list[tuple[int, int]] = []
+                extra_long_starts: list[int] = [0]
+                extra_long_lits: list[int] = []
+                for clause in more:
+                    n_cl = len(clause)
+                    if n_cl == 0:
+                        self.programs[key] = None
+                        return None
+                    if n_cl == 1:
+                        extra_units.append(clause[0])
+                    elif n_cl == 2:
+                        a, b = clause
+                        extra_bin_edges.append((a ^ 1, b))
+                        extra_bin_edges.append((b ^ 1, a))
+                    elif clause not in prefix_long and clause not in seen_long:
+                        seen_long.add(clause)
+                        extra_long_lits.extend(clause)
+                        extra_long_starts.append(len(extra_long_lits))
+                native = native_pref.compile(
+                    n_lits, extra_units, extra_bin_edges, extra_long_starts, extra_long_lits
+                )
+            else:
+                for clause in more:
+                    n_cl = len(clause)
+                    if n_cl == 0:
+                        self.programs[key] = None
+                        return None
+                    if n_cl == 1:
+                        unit_lits.append(clause[0])
+                    elif n_cl == 2:
+                        a, b = clause
+                        bin_edges.append((a ^ 1, b))
+                        bin_edges.append((b ^ 1, a))
+                    elif clause not in prefix_long and clause not in seen_long:
+                        seen_long.add(clause)
+                        long_lits.extend(clause)
+                        long_starts.append(len(long_lits))
+                native = _native_prog(n_lits, unit_lits, bin_edges, long_starts, long_lits)
             cond_mask = sum(1 << self.bits.cond[cid] for cid in conditions[0] if cid in self.bits.cond)
             prog = ("native", native, cond_mask, None, n_lits)
             self.programs[key] = prog
@@ -874,6 +1219,116 @@ class _CandidateEvaluator:
         )
         self.programs[key] = prog
         return prog
+
+    def apply_batch(self, tasks: Sequence[tuple[str, Sequence[Node]]]) -> list[int | None]:
+        """Evaluate many ``(op, args)`` pairs, compiling and running native programs in parallel."""
+        if not tasks:
+            return []
+        try:
+            from . import _query as _q
+            eval_fn = getattr(_q, "eval_frontier_samples", None)
+        except Exception:
+            eval_fn = None
+        if eval_fn is None:
+            return [self.apply(op, args) for op, args in tasks]
+
+        # 1. Resolve inputs, condition tuples, and core keys for all tasks.
+        n = len(tasks)
+        results: list[int | None] = [None] * n
+        pending_deltas: dict[int, tuple[Any, list[tuple[tuple, Any]]]] = {}
+        task_info: list[tuple[int, str, tuple[frozenset[str], ...], tuple, list[int]] | None] = [None] * n
+        arg_bytes: list[bytes] = []
+        arg_idx_by_state: dict[int, int] = {}
+        w = self.width
+        wb = (w + 7) // 8 or 1
+        delta_cache = self.__dict__.get("_compiled_compact_delta")
+
+        for idx, (op, args) in enumerate(tasks):
+            ins = [self._input(a) for a in args]
+            if any(x is None for x in ins):
+                continue
+            rules = self._cond_rules(op)
+            if rules is None:
+                continue
+            arg_conds = tuple(x[1] for x in ins)  # type: ignore[index]
+            if not rules:
+                conditions: frozenset[str] = _EMPTY_FS
+            else:
+                conditions = frozenset(
+                    cid for cid, rule in rules
+                    if rule == "always" or (
+                        all(cid in cs for cs in arg_conds) if rule == "all"
+                        else any(cid in cs for cs in arg_conds)
+                    )
+                )
+            cond_tuple = (conditions,) + arg_conds
+            own = (conditions & self._implication_conds) if self._implications_own else cond_tuple
+            core_key = (op, own, self._active_transfer_mask(op, cond_tuple))
+            if core_key not in self._compiled_core:
+                delta = delta_cache.get(core_key, _MISSING) if delta_cache is not None else _MISSING
+                if delta is _MISSING:
+                    delta = self._program_compact_delta(op, cond_tuple)
+                if delta is not None:
+                    native_pref = self._native_prefix(delta[1])
+                    if native_pref is not None and hasattr(native_pref, "compile_batch"):
+                        pid = id(delta[1])
+                        bucket = pending_deltas.get(pid)
+                        if bucket is None:
+                            bucket = pending_deltas[pid] = (native_pref, [])
+                        # Deduplicate core_key within bucket via _compiled_core sentinel
+                        self._compiled_core[core_key] = None  # placeholder overwritten below
+                        bucket[1].append((core_key, delta))
+            aidxs: list[int] = []
+            for x in ins:
+                st = x[0]  # type: ignore[index]
+                ai = arg_idx_by_state.get(st)
+                if ai is None:
+                    ai = len(arg_bytes)
+                    arg_idx_by_state[st] = ai
+                    arg_bytes.append(st.to_bytes(wb, "little"))
+                aidxs.append(ai)
+            task_info[idx] = (idx, op, cond_tuple, core_key, aidxs)
+
+        # 2. Batch-compile all newly needed native programs per shared prefix in parallel.
+        for native_pref, entries in pending_deltas.values():
+            batch_args = [(d[0], d[2], d[3], d[4], d[5]) for _, d in entries]
+            compiled = native_pref.compile_batch(batch_args)
+            for (core_key, delta), nat in zip(entries, compiled, strict=True):
+                self._compiled_core[core_key] = ("native", nat, 0, None, delta[0])
+
+        # 3. Collect native evaluation samples (falling back to self.apply for any non-native).
+        progs: list[Any] = []
+        prog_idx_by_id: dict[int, int] = {}
+        batch_samples: list[tuple[int, list[int]]] = []
+        batch_meta: list[tuple[int, int]] = []  # (task_idx, cond_mask)
+        for info in task_info:
+            if info is None:
+                continue
+            idx, op, cond_tuple, _core_key, aidxs = info
+            program = self._program(op, cond_tuple)
+            if program is None:
+                continue
+            if program[0] == "native":
+                _, nat, cond_mask, _, _ = program
+                pid = id(nat)
+                pi = prog_idx_by_id.get(pid)
+                if pi is None:
+                    pi = len(progs)
+                    prog_idx_by_id[pid] = pi
+                    progs.append(nat)
+                batch_samples.append((pi, aidxs))
+                batch_meta.append((idx, cond_mask))
+            else:
+                results[idx] = self.apply(op, tasks[idx][1])
+
+        if batch_samples:
+            outs = eval_fn(progs, arg_bytes, w, batch_samples)
+            mask = self.mask
+            from_bytes = int.from_bytes
+            for (idx, cond_mask), out_bytes in zip(batch_meta, outs, strict=True):
+                if out_bytes is not None:
+                    results[idx] = (from_bytes(out_bytes, "little") & mask) | cond_mask
+        return results
 
     def apply(self, op: str, args: Sequence[Node]) -> int | None:
         if len(args) == 2:
@@ -1437,6 +1892,10 @@ def witness_rows(nodes: Iterable[Node], props: Sequence[str], min_status: str) -
     best: dict[tuple[int, int], Node] = {}
     prop_shifts: list[tuple[int, int, int]] | None = None
     cached_map: dict[str, int] | None = None
+    pmap_cache: tuple[dict[str, int], list[int | None], dict[str, int]] | None = None
+    p_to_out = {p: i for i, p in enumerate(props)}
+    n_props = len(props)
+    min_rank = STATUS_RANK.get(min_status)
     for n in nodes:
         if n._row is None and n._bits_prop is not None:
             if n._bits_prop is not cached_map:
@@ -1456,7 +1915,6 @@ def witness_rows(nodes: Iterable[Node], props: Sequence[str], min_status: str) -
         else:
             row = n.row
             state = row.__dict__
-            min_rank = STATUS_RANK.get(min_status)
             if "derivations" not in state and "_native" in state and min_rank is not None:
                 given, result, prop_index, _ = state["_native"]
                 if not hasattr(result, "frontier_pos_neg"):
@@ -1469,17 +1927,15 @@ def witness_rows(nodes: Iterable[Node], props: Sequence[str], min_status: str) -
                             else:
                                 neg |= 1 << i
                 else:
-                    pmap_cache = state.get("_wp_cache")
                     if pmap_cache is None or pmap_cache[0] is not prop_index:
-                        p_to_out = {p: i for i, p in enumerate(props)}
                         inv = [None] * len(prop_index)
                         for p, ti in prop_index.items():
                             oi = p_to_out.get(p)
                             if oi is not None:
                                 inv[ti] = oi
                         pmap_cache = (prop_index, inv, p_to_out)
-                    _, inv, p_to_out = pmap_cache
-                    pb, nb = result.frontier_pos_neg(inv, len(props), min_rank)
+                    _, inv, _ = pmap_cache
+                    pb, nb = result.frontier_pos_neg(inv, n_props, min_rank)
                     pos = int.from_bytes(pb, "little")
                     neg = int.from_bytes(nb, "little")
                     if given:

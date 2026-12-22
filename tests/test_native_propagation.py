@@ -145,11 +145,205 @@ def _outcome(f, *args):
         return "KeyError"
 
 
+def _fork_run(n_workers: int, work_fns: list) -> list[str]:
+    """Run independent check callables in forked children; return their OK payloads."""
+    import os
+
+    children: list[tuple[int, int]] = []
+    for fn in work_fns:
+        r_fd, w_fd = os.pipe()
+        pid = os.fork()
+        if pid == 0:
+            os.close(r_fd)
+            try:
+                res = fn()
+                os.write(w_fd, f"OK:{res}".encode("utf-8"))
+                os.close(w_fd)
+                os._exit(0)
+            except BaseException as exc:
+                os.write(w_fd, f"ERR:{type(exc).__name__}: {exc}".encode("utf-8", errors="replace"))
+                os.close(w_fd)
+                os._exit(1)
+        os.close(w_fd)
+        children.append((pid, r_fd))
+    out: list[str] = []
+    errors: list[str] = []
+    for pid, r_fd in children:
+        parts = []
+        while data := os.read(r_fd, 65536):
+            parts.append(data)
+        os.close(r_fd)
+        _, status = os.waitpid(pid, 0)
+        msg = b"".join(parts).decode("utf-8", errors="replace")
+        if status != 0 or not msg.startswith("OK:"):
+            errors.append(msg or f"worker exited with status {status}")
+        else:
+            out.append(msg[3:])
+    if errors:
+        raise AssertionError("; ".join(errors))
+    return out
+
+
+def _can_fork_parallel() -> int:
+    import os
+
+    if not hasattr(os, "fork") or os.environ.get("PYTEST_XDIST_WORKER"):
+        return 1
+    return min(4, os.process_cpu_count() or 1)
+
+
+def _read_exact(fd: int, n: int) -> bytes:
+    import os
+
+    buf = bytearray()
+    while len(buf) < n:
+        chunk = os.read(fd, n - len(buf))
+        if not chunk:
+            return bytes(buf)
+        buf.extend(chunk)
+    return bytes(buf)
+
+
+def _write_all(fd: int, data: bytes) -> None:
+    import os
+
+    view = memoryview(data)
+    while view:
+        written = os.write(fd, view)
+        view = view[written:]
+
+
+class _SeedPool:
+    """Persistent forked workers for parametrized random-seed checks (4 forks total instead of 80)."""
+
+    def __init__(self, n_workers: int) -> None:
+        import os
+        import struct
+
+        self.workers: list[tuple[int, int, int]] = []
+        self._results: dict[int, str] = {}
+        for _ in range(n_workers):
+            in_r, in_w = os.pipe()
+            out_r, out_w = os.pipe()
+            pid = os.fork()
+            if pid == 0:
+                os.close(in_w)
+                os.close(out_r)
+                for _, p_in_w, p_out_r in self.workers:
+                    os.close(p_in_w)
+                    os.close(p_out_r)
+                try:
+                    while True:
+                        hdr = _read_exact(in_r, 4)
+                        if len(hdr) < 4:
+                            break
+                        (seed,) = struct.unpack("!I", hdr)
+                        err = b""
+                        try:
+                            rng = random.Random(seed)
+                            for _ in range(500):
+                                facts, clauses, secondary, order, deferred, subj_of, roles = _random_case(rng)
+                                expected = _outcome(_reference, facts, clauses, secondary, order, deferred, subj_of)
+                                got = _outcome(_native, facts, clauses, secondary, order, deferred, subj_of, roles)
+                                assert got == expected, (facts, clauses, secondary, order, deferred, subj_of)
+                        except BaseException as exc:
+                            err = f"{type(exc).__name__}: {exc}".encode("utf-8", errors="replace")
+                        _write_all(out_w, struct.pack("!I", len(err)) + err)
+                finally:
+                    os.close(in_r)
+                    os.close(out_w)
+                    os._exit(0)
+            os.close(in_r)
+            os.close(out_w)
+            self.workers.append((pid, in_w, out_r))
+
+    def run_seeds(self, seeds: list[int]) -> None:
+        import select
+        import struct
+
+        todo = [s for s in seeds if s not in self._results]
+        if not todo:
+            return
+        in_flight: dict[int, tuple[int, int]] = {}
+        next_idx = 0
+
+        def dispatch(w_idx: int) -> None:
+            nonlocal next_idx
+            if next_idx >= len(todo):
+                return
+            seed = todo[next_idx]
+            next_idx += 1
+            _, in_w, out_r = self.workers[w_idx]
+            _write_all(in_w, struct.pack("!I", seed))
+            in_flight[out_r] = (w_idx, seed)
+
+        for w_idx in range(min(len(self.workers), len(todo))):
+            dispatch(w_idx)
+
+        while in_flight:
+            ready, _, _ = select.select(list(in_flight), [], [])
+            for out_r in ready:
+                w_idx, seed = in_flight.pop(out_r)
+                hdr = _read_exact(out_r, 4)
+                if len(hdr) < 4:
+                    self._results[seed] = "worker exited unexpectedly"
+                    continue
+                (size,) = struct.unpack("!I", hdr)
+                self._results[seed] = (
+                    _read_exact(out_r, size).decode("utf-8", errors="replace") if size else ""
+                )
+                dispatch(w_idx)
+
+    def run_seed(self, seed: int) -> None:
+        if seed not in self._results:
+            self.run_seeds([seed])
+        err = self._results[seed]
+        if err:
+            raise AssertionError(err)
+
+    def close(self) -> None:
+        import os
+
+        for _, in_w, _ in self.workers:
+            os.close(in_w)
+        for pid, _, out_r in self.workers:
+            os.close(out_r)
+            os.waitpid(pid, 0)
+        self.workers.clear()
+
+
+@pytest.fixture(scope="module")
+def _prop_seed_pool(request):
+    n_workers = _can_fork_parallel()
+    if n_workers <= 1:
+        yield None
+        return
+    selected_seeds = [
+        item.callspec.params["seed"]
+        for item in request.session.items
+        if item.originalname == "test_random_clause_sets_agree"
+        and hasattr(item, "callspec")
+        and "seed" in item.callspec.params
+    ]
+    if len(selected_seeds) <= 1:
+        yield None
+        return
+    pool = _SeedPool(n_workers)
+    pool.run_seeds(selected_seeds)
+    try:
+        yield pool
+    finally:
+        pool.close()
+
+
 @pytest.mark.parametrize("seed", range(20))
-def test_random_clause_sets_agree(seed):
+def test_random_clause_sets_agree(seed, _prop_seed_pool):
+    if _prop_seed_pool is not None:
+        _prop_seed_pool.run_seed(seed)
+        return
     rng = random.Random(seed)
-    for _ in range(500):
-        facts, clauses, secondary, order, deferred, subj_of, roles = _random_case(rng)
+    cases = [_random_case(rng) for _ in range(500)]
+    for facts, clauses, secondary, order, deferred, subj_of, roles in cases:
         expected = _outcome(_reference, facts, clauses, secondary, order, deferred, subj_of)
         got = _outcome(_native, facts, clauses, secondary, order, deferred, subj_of, roles)
         assert got == expected, (facts, clauses, secondary, order, deferred, subj_of)
@@ -223,10 +417,20 @@ def plain_clause_sets(monkeypatch):
             assert [cl for cl, here in zip(clauses, there) if here] == content_mod._python_ground(c, *args)
             assert [n for n, here in zip(clause_lens, there) if here] \
                 == [len(cl[2]) for cl, here in zip(clauses, there) if here]
+            ranks = content_mod.STATUS_RANK
             for (level, phase), blocked in phase_blocked.items():
-                assert blocked == [
-                    not here or content_mod._phase_blocks(cl, content_mod.STATUS_RANK[level], phase, deferred)
-                    for cl, here in zip(clauses, there)]
+                threshold = ranks[level]
+                if phase:
+                    expected = [
+                        not here or cl[1] not in ranks or ranks[cl[1]] < threshold
+                        for cl, here in zip(clauses, there)
+                    ]
+                else:
+                    expected = [
+                        not here or cl[1] not in ranks or ranks[cl[1]] < threshold or cl[0] in deferred
+                        for cl, here in zip(clauses, there)
+                    ]
+                assert blocked == expected
             seen["compared"] += 1
             seen["absent"] += there.count(False)
             seen["restated"] += sum(a is not b for a, b in zip(clauses, shared))
@@ -243,7 +447,63 @@ def test_real_content_rows_agree(real_content, shadow, plain_clause_sets):
     # The reference propagation in Python is what takes the time (30 ms a row): a representative
     # sample is compared across ZFC rows (base, family, and constructed) and rows under an axiom
     # (the random clause sets above and the toy content compare every row).
-    for i, sid in enumerate(c.spaces):
+    indexed = list(enumerate(c.spaces))
+    n_workers = _can_fork_parallel()
+    if n_workers > 1:
+        # Warm the compiled native TheoryTable and shared Python reference structures once before
+        # fork so all workers share them copy-on-write instead of rebuilding them per worker.
+        content_mod._theory_table(c, True)
+        content_mod._python_shared(c, (), None, (), True)
+        content_mod._python_shared(c, ("ch",), None, (), True)
+
+        # Partition spaces across workers: split the largest operators (sum/product) evenly and
+        # keep small operators grouped so each small operator's `_python_shared` is built once.
+        by_op: dict[str | None, list[tuple[int, str]]] = {}
+        for item in indexed:
+            by_op.setdefault(c.spaces[item[1]].operator, []).append(item)
+        chunks: list[list[tuple[int, str]]] = [[] for _ in range(n_workers)]
+        loads = [0] * n_workers
+        none_items = by_op.pop(None, [])
+        large_ops = [op for op, items in by_op.items() if len(items) > 100]
+        # Pre-warm shared Python reference structures for split large operators before forking so
+        # all 4 workers share them copy-on-write instead of rebuilding each operator 4 times.
+        for op in large_ops:
+            arity = c.operators[op].arity
+            roles = tuple(f"arg{k}" for k in range(1, arity + 1))
+            content_mod._python_shared(c, (), op, roles, True)
+            content_mod._python_shared(c, ("ch",), op, roles, True)
+        for op in large_ops:
+            items = by_op.pop(op)
+            for k, item in enumerate(items):
+                w = k % n_workers
+                chunks[w].append(item)
+                loads[w] += 1
+        for op_items in sorted(by_op.values(), key=len, reverse=True):
+            target = min(range(n_workers), key=loads.__getitem__)
+            chunks[target].extend(op_items)
+            loads[target] += len(op_items) + 10
+        for item in none_items:
+            target = min(range(n_workers), key=loads.__getitem__)
+            chunks[target].append(item)
+            loads[target] += 1
+
+        def _worker(chunk):
+            def _run():
+                for i, sid in chunk:
+                    space_row(c, sid)
+                    if i % 5 == 0:
+                        space_row(c, sid, ("ch",))
+                return f"{len(shadow)}:{plain_clause_sets['compared']}:{plain_clause_sets['absent']}"
+            return _run
+
+        results = _fork_run(n_workers, [_worker(chunk) for chunk in chunks])
+        n_shadow = sum(int(r.split(":")[0]) for r in results)
+        n_comp = sum(int(r.split(":")[1]) for r in results)
+        n_abs = sum(int(r.split(":")[2]) for r in results)
+        assert n_shadow > 100
+        assert n_comp > 3 and n_abs, (n_comp, n_abs)
+        return
+    for i, sid in indexed:
         space_row(c, sid)
         if i % 5 == 0:
             space_row(c, sid, ("ch",))
@@ -335,30 +595,64 @@ def test_lazy_row_pickles_and_copies():
 @pytest.mark.integration
 @pytest.mark.skipif(not content_mod.LAZY_ROWS, reason="the extension has no RowResult")
 def test_real_content_lazy_rows_agree(real_content, monkeypatch):
+    from topology_by_example.catalogue_recipes import solution_ids
     from topology_by_example.content import evaluate, parse_expr
 
-    def ask(c):
-        rows = []
-        for i, sid in enumerate(c.spaces):
-            if i % 7 == 0:
-                rows.append(space_row(c, sid))
-            if i % 40 == 0:
+    zfc_sids = [sid for i, sid in enumerate(real_content.spaces) if i % 7 == 0]
+    ch_sids = [sid for i, sid in enumerate(real_content.spaces) if i % 40 == 0]
+    all_recipes = []
+    for s in real_content.slices.values():
+        if s.sparse is not None:
+            # (a recipe that names a solution is evaluated on a content with its carrier)
+            recipes = [w["recipe"] for w in s.sparse.manifest["witnesses"]
+                       if "(" in w["recipe"] and not solution_ids(w["recipe"])]
+            all_recipes += recipes[::25]
+
+    def _run_slice(s_zfc, s_ch, s_rec, properties, *, share_theory: bool = False):
+        out = []
+        for lazy in (True, False):
+            content_mod.LAZY_ROWS = lazy
+            c = real_content.scratch_copy()
+            if share_theory:
+                # Read-only row derivation: reuse immutable compiled TheoryTable & induced clauses
+                # while keeping c._rows completely empty so every row is derived fresh.
+                c._combine_cache = real_content._combine_cache
+                c._induced = real_content._induced
+            rows = [space_row(c, sid) for sid in s_zfc]
+            for sid in s_ch:
                 rows += [space_row(c, sid, ("ch",)), space_row(c, sid, ("~ch",))]
-        for s in c.slices.values():
-            if s.sparse is not None:
-                from topology_by_example.catalogue_recipes import solution_ids
+            rows += [evaluate(c, parse_expr(r)) for r in s_rec]
+            out.append(rows)
+        lazy_rows, eager_rows = out
+        if properties is None:
+            properties = list(dict.fromkeys(p for row in eager_rows[:20] for p in row.derivations))
+        _same_rows(lazy_rows, eager_rows, [*properties, "no-such-property"])
+        return sum("(" in row.subject for row in lazy_rows)
 
-                # (a recipe that names a solution is evaluated on a content with its carrier)
-                recipes = [w["recipe"] for w in s.sparse.manifest["witnesses"]
-                           if "(" in w["recipe"] and not solution_ids(w["recipe"])]
-                rows += [evaluate(c, parse_expr(r)) for r in recipes[::25]]
-        return rows
+    n_workers = _can_fork_parallel()
+    if n_workers > 1:
+        # Warm immutable TheoryTable & induced clauses once before fork, and compute the shared
+        # property sample from the first 20 ZFC spaces.
+        content_mod._theory_table(real_content, True)
+        content_mod._theory_table(real_content, False)
+        c0 = real_content.scratch_copy()
+        c0._combine_cache = real_content._combine_cache
+        c0._induced = real_content._induced
+        properties = list(dict.fromkeys(p for sid in zfc_sids[:20] for p in space_row(c0, sid).derivations))
+        saved_lazy = content_mod.LAZY_ROWS
+        try:
+            def _worker(k):
+                return lambda: _run_slice(zfc_sids[k::n_workers], ch_sids[k::n_workers],
+                                          all_recipes[k::n_workers], properties, share_theory=True)
+            counts = _fork_run(n_workers, [_worker(k) for k in range(n_workers)])
+        finally:
+            content_mod.LAZY_ROWS = saved_lazy
+        assert sum(int(x) for x in counts) > 50
+        return
 
-    out = []
-    for lazy in (True, False):
-        monkeypatch.setattr(content_mod, "LAZY_ROWS", lazy)
-        out.append(ask(real_content.scratch_copy()))
-    lazy, eager = out
-    assert sum("(" in row.subject for row in lazy) > 50
-    properties = list(dict.fromkeys(p for row in eager[:20] for p in row.derivations))
-    _same_rows(lazy, eager, [*properties, "no-such-property"])
+    saved_lazy = content_mod.LAZY_ROWS
+    try:
+        n_expr = _run_slice(zfc_sids, ch_sids, all_recipes, None)
+    finally:
+        monkeypatch.setattr(content_mod, "LAZY_ROWS", saved_lazy)
+    assert n_expr > 50

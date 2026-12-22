@@ -167,8 +167,18 @@ impl RewriteTrie {
         out.clear();
         out.extend_from_slice(after);
         todo.clear();
-        todo.extend(word.iter().rev().copied());
-        while let Some(x) = todo.pop() {
+        let mut wi = 0usize;
+        let wlen = word.len();
+        loop {
+            let x = if let Some(t) = todo.pop() {
+                t
+            } else if wi < wlen {
+                let c = unsafe { *word.get_unchecked(wi) };
+                wi += 1;
+                c
+            } else {
+                break;
+            };
             out.push(x);
             let mut entry = unsafe { *nodes.get_unchecked(x as usize) };
             if entry == 0 {
@@ -179,7 +189,9 @@ impl RewriteTrie {
                 if entry < 0 {
                     out.truncate(i);
                     let rhs = unsafe { rev_rhs.get_unchecked((-entry - 1) as usize) };
-                    todo.extend_from_slice(rhs);
+                    if !rhs.is_empty() {
+                        todo.extend_from_slice(rhs);
+                    }
                     break;
                 }
                 if i == 0 {
@@ -320,9 +332,32 @@ pub fn kb_complete(
         h ^ (h >> 33)
     }
 
+    #[inline]
+    fn word_bloom(w: &[u32]) -> u64 {
+        let mut m = 0u64;
+        for &x in w {
+            m |= 1u64 << (x & 63);
+        }
+        for pair in w.windows(2) {
+            let h = pair[0].wrapping_mul(17).wrapping_add(pair[1]).wrapping_add(16);
+            m |= 1u64 << (h & 63);
+        }
+        for tri in w.windows(3) {
+            let h = tri[0]
+                .wrapping_mul(31)
+                .wrapping_add(tri[1].wrapping_mul(7))
+                .wrapping_add(tri[2])
+                .wrapping_add(29);
+            m |= 1u64 << (h & 63);
+        }
+        m
+    }
+
     struct RuleSlot {
         lhs: Vec<u32>,
         rhs: Vec<u32>,
+        lhs_mask: u64,
+        rhs_mask: u64,
         alive: bool,
     }
 
@@ -338,7 +373,14 @@ pub fn kb_complete(
     let mut live_ids: Vec<usize> = Vec::new();
     let mut active_count = 0usize;
     let mut peak_rules = 0usize;
-    // Polynomial rolling-hash prefix/suffix tables over active rule slots (O(L) both directions).
+    // Direct tables for length-1 (and length-2 when alpha <= 8) overlaps avoid hash lookups and
+    // random `slots[oid].lhs` dereferences on the overwhelmingly dominant short overlaps.
+    let mut by_first: Vec<Vec<usize>> = vec![Vec::new(); alpha];
+    let mut by_last: Vec<Vec<usize>> = vec![Vec::new(); alpha];
+    let use_len2 = alpha <= 8;
+    let mut by_first2: Vec<Vec<usize>> = if use_len2 { vec![Vec::new(); alpha * alpha] } else { Vec::new() };
+    let mut by_last2: Vec<Vec<usize>> = if use_len2 { vec![Vec::new(); alpha * alpha] } else { Vec::new() };
+    // Polynomial rolling-hash prefix/suffix tables for longer overlaps (ov >= 3 when use_len2, else ov >= 2).
     let mut by_prefix: FxHashMap<u64, Vec<usize>> = FxHashMap::default();
     let mut by_suffix: FxHashMap<u64, Vec<usize>> = FxHashMap::default();
 
@@ -348,25 +390,46 @@ pub fn kb_complete(
                     slots: &mut Vec<RuleSlot>,
                     live_ids: &mut Vec<usize>,
                     active_count: &mut usize,
+                    by_first: &mut Vec<Vec<usize>>,
+                    by_last: &mut Vec<Vec<usize>>,
+                    by_first2: &mut Vec<Vec<usize>>,
+                    by_last2: &mut Vec<Vec<usize>>,
                     by_prefix: &mut FxHashMap<u64, Vec<usize>>,
                     by_suffix: &mut FxHashMap<u64, Vec<usize>>|
      -> Result<usize, String> {
         trie.set(&lhs, &rhs).map_err(|e| format!("trie set: {e:?}"))?;
         let id = slots.len();
         let l = lhs.len();
-        let mut hp: u64 = 0;
-        for &x in &lhs[..l.saturating_sub(1)] {
-            hp = hp.wrapping_mul(KB_HASH_BASE).wrapping_add(x as u64 + 1);
-            by_prefix.entry(hp).or_default().push(id);
+        if l >= 2 {
+            by_first[lhs[0] as usize].push(id);
+            by_last[lhs[l - 1] as usize].push(id);
         }
-        let mut hs: u64 = 0;
-        let mut pow: u64 = 1;
-        for &x in lhs[1..].iter().rev() {
-            hs = hs.wrapping_add((x as u64 + 1).wrapping_mul(pow));
-            pow = pow.wrapping_mul(KB_HASH_BASE);
-            by_suffix.entry(hs).or_default().push(id);
+        if use_len2 && l >= 3 {
+            by_first2[lhs[0] as usize * alpha + lhs[1] as usize].push(id);
+            by_last2[lhs[l - 2] as usize * alpha + lhs[l - 1] as usize].push(id);
         }
-        slots.push(RuleSlot { lhs, rhs, alive: true });
+        let min_hash_ov = if use_len2 { 3 } else { 2 };
+        if l > min_hash_ov {
+            let mut hp: u64 = 0;
+            for (idx, &x) in lhs[..l - 1].iter().enumerate() {
+                hp = hp.wrapping_mul(KB_HASH_BASE).wrapping_add(x as u64 + 1);
+                if idx + 1 >= min_hash_ov {
+                    by_prefix.entry(hp).or_default().push(id);
+                }
+            }
+            let mut hs: u64 = 0;
+            let mut pow: u64 = 1;
+            for (idx, &x) in lhs[1..].iter().rev().enumerate() {
+                hs = hs.wrapping_add((x as u64 + 1).wrapping_mul(pow));
+                pow = pow.wrapping_mul(KB_HASH_BASE);
+                if idx + 1 >= min_hash_ov {
+                    by_suffix.entry(hs).or_default().push(id);
+                }
+            }
+        }
+        let lhs_mask = word_bloom(&lhs);
+        let rhs_mask = word_bloom(&rhs);
+        slots.push(RuleSlot { lhs, rhs, lhs_mask, rhs_mask, alive: true });
         live_ids.push(id);
         *active_count += 1;
         Ok(id)
@@ -380,6 +443,10 @@ pub fn kb_complete(
             &mut slots,
             &mut live_ids,
             &mut active_count,
+            &mut by_first,
+            &mut by_last,
+            &mut by_first2,
+            &mut by_last2,
             &mut by_prefix,
             &mut by_suffix,
         )?;
@@ -390,24 +457,40 @@ pub fn kb_complete(
     // Exact unordered-pair deduplication against `arena`: once `(u, v)` has been queued,
     // any later identical `(u, v)` or `(v, u)` has a larger `seq` and the same `max_len`, so
     // it is popped after congruence `u == v` already holds and would always reduce to `out1 == out2`.
-    let mut seen_pairs: FxHashMap<u64, Vec<(u32, u16, u32, u16)>> = FxHashMap::default();
+    // Single-slot primary map + rare-collision overflow avoids heap-allocating a Vec per hash entry.
+    let mut seen_first: FxHashMap<u64, (u32, u16, u32, u16)> = FxHashMap::default();
+    let mut seen_overflow: FxHashMap<u64, Vec<(u32, u16, u32, u16)>> = FxHashMap::default();
     let mut seq = 0u64;
     let push_eq = |u: &[u32],
                    v: &[u32],
+                   force: bool,
                    arena: &mut Vec<u32>,
-                   seen: &mut FxHashMap<u64, Vec<(u32, u16, u32, u16)>>,
+                   seen_first: &mut FxHashMap<u64, (u32, u16, u32, u16)>,
+                   seen_overflow: &mut FxHashMap<u64, Vec<(u32, u16, u32, u16)>>,
                    heap: &mut BinaryHeap<Item>,
                    seq: &mut u64| {
         let (a, b) = if (u.len(), u) <= (v.len(), v) { (u, v) } else { (v, u) };
         let h = hash_word(a).rotate_left(17) ^ hash_word(b);
-        let bucket = seen.entry(h).or_default();
-        for &(ao, al, bo, bl) in bucket.iter() {
-            if al as usize == a.len()
-                && bl as usize == b.len()
-                && &arena[ao as usize..ao as usize + al as usize] == a
-                && &arena[bo as usize..bo as usize + bl as usize] == b
-            {
-                return;
+        if !force {
+            if let Some(&(ao, al, bo, bl)) = seen_first.get(&h) {
+                if al as usize == a.len()
+                    && bl as usize == b.len()
+                    && &arena[ao as usize..ao as usize + al as usize] == a
+                    && &arena[bo as usize..bo as usize + bl as usize] == b
+                {
+                    return;
+                }
+                if let Some(bucket) = seen_overflow.get(&h) {
+                    for &(ao, al, bo, bl) in bucket.iter() {
+                        if al as usize == a.len()
+                            && bl as usize == b.len()
+                            && &arena[ao as usize..ao as usize + al as usize] == a
+                            && &arena[bo as usize..bo as usize + bl as usize] == b
+                        {
+                            return;
+                        }
+                    }
+                }
             }
         }
         let u_off = arena.len() as u32;
@@ -416,7 +499,15 @@ pub fn kb_complete(
         arena.extend_from_slice(b);
         let u_len = a.len() as u16;
         let v_len = b.len() as u16;
-        bucket.push((u_off, u_len, v_off, v_len));
+        if !force {
+            let entry = (u_off, u_len, v_off, v_len);
+            if let Some(slot) = seen_first.get(&h) {
+                let _ = slot;
+                seen_overflow.entry(h).or_default().push(entry);
+            } else {
+                seen_first.insert(h, entry);
+            }
+        }
         let max_len = a.len().max(b.len()) as u32;
         let s = *seq;
         *seq += 1;
@@ -424,7 +515,7 @@ pub fn kb_complete(
     };
 
     for r in rels {
-        push_eq(r, &[], &mut arena, &mut seen_pairs, &mut pending, &mut seq);
+        push_eq(r, &[], false, &mut arena, &mut seen_first, &mut seen_overflow, &mut pending, &mut seq);
     }
 
     #[inline]
@@ -451,164 +542,572 @@ pub fn kb_complete(
     let mut out1: Vec<u32> = Vec::with_capacity(64);
     let mut out2: Vec<u32> = Vec::with_capacity(64);
     let mut todo: Vec<u32> = Vec::with_capacity(64);
-    let mut matches: Vec<(usize, u8, usize)> = Vec::new(); // (other_id, dir 0=lhs+other / 1=other+lhs, ov)
+    // Packed `(oid << 17) | (dir << 16) | ov` (dir 0 = lhs+other, 1 = other+lhs).
+    let mut matches: Vec<u64> = Vec::new();
 
-    while let Some(Item { u_off, u_len, v_off, v_len, .. }) = pending.pop() {
-        if active_count > peak_rules {
-            peak_rules = active_count;
-        }
-        if active_count > max_rules {
-            return Err("Knuth-Bendix: too many rules".to_string());
-        }
-        let u = &arena[u_off as usize..u_off as usize + u_len as usize];
-        let v = &arena[v_off as usize..v_off as usize + v_len as usize];
-        trie.normal_form_unchecked(u, &[], &mut out1, &mut todo);
-        trie.normal_form_unchecked(v, &[], &mut out2, &mut todo);
-        if out1 == out2 {
-            continue;
-        }
-        let (lhs, rhs) = if (out1.len(), &out1) > (out2.len(), &out2) {
-            (out1.clone(), out2.clone())
-        } else {
-            (out2.clone(), out1.clone())
-        };
-        let n = lhs.len();
+    // Persistent scoped worker pool for large critical-pair batches (spawned once per
+    // `kb_complete` call instead of per rule, reusing each worker's scratch buffers).
+    let pool_threads = if max_rules >= 256 {
+        std::thread::available_parallelism()
+            .map_or(1, |k| k.get())
+            .min(4)
+            .max(1)
+    } else {
+        1
+    };
 
-        // Interreduce LHS: remove rules strictly longer than lhs containing lhs.
-        let mut removed: Vec<(Vec<u32>, Vec<u32>)> = Vec::new();
-        live_ids.retain(|&id| {
-            let slot = &mut slots[id];
-            if slot.lhs.len() > n && contains_subslice(&slot.lhs, &lhs) {
-                let _ = trie.remove(&slot.lhs);
-                slot.alive = false;
-                active_count -= 1;
-                removed.push((std::mem::take(&mut slot.lhs), std::mem::take(&mut slot.rhs)));
-                false
-            } else {
-                true
-            }
-        });
-        if !removed.is_empty() {
-            seen_pairs.clear();
-            for (other_lhs, other_rhs) in removed {
-                push_eq(&other_lhs, &other_rhs, &mut arena, &mut seen_pairs, &mut pending, &mut seq);
-            }
-        }
-
-        let new_id = add_rule(
-            lhs,
-            rhs,
-            &mut trie,
-            &mut slots,
-            &mut live_ids,
-            &mut active_count,
-            &mut by_prefix,
-            &mut by_suffix,
-        )?;
-
-        // Interreduce RHS
-        for &id in &live_ids {
-            let needs = {
-                let slot = &slots[id];
-                slot.rhs.len() >= n && contains_subslice(&slot.rhs, &slots[new_id].lhs)
-            };
-            if needs {
-                let orhs = slots[id].rhs.clone();
-                trie.normal_form_unchecked(&orhs, &[], &mut out1, &mut todo);
-                trie.set(&slots[id].lhs, &out1)
-                    .map_err(|e| format!("trie set: {e:?}"))?;
-                slots[id].rhs.clear();
-                slots[id].rhs.extend_from_slice(&out1);
-            }
-        }
-
-        // Critical pairs with every active rule (both orders), matching Python's exact order:
-        // outer loop over `other` in insertion order (`id`), then `lhs+other` shortest ov first,
-        // then `other+lhs` shortest ov first.
-        matches.clear();
-        let lhs_len = slots[new_id].lhs.len();
-        let mut hp: u64 = 0;
-        let mut hs: u64 = 0;
-        let mut pow: u64 = 1;
-        for ov in 1..lhs_len {
-            let suf = &slots[new_id].lhs[lhs_len - ov..];
-            hs = hs.wrapping_add((slots[new_id].lhs[lhs_len - ov] as u64 + 1).wrapping_mul(pow));
-            pow = pow.wrapping_mul(KB_HASH_BASE);
-            if let Some(bucket) = by_prefix.get_mut(&hs) {
-                let mut dead = 0usize;
-                for &oid in bucket.iter() {
-                    if !slots[oid].alive {
-                        dead += 1;
-                        continue;
-                    }
-                    let other_lhs = &slots[oid].lhs;
-                    if other_lhs.len() > ov && &other_lhs[..ov] == suf {
-                        matches.push((oid, 0, ov));
-                    }
-                }
-                if dead > 4 && dead * 2 >= bucket.len() {
-                    bucket.retain(|&oid| slots[oid].alive);
-                }
-            }
-            hp = hp
-                .wrapping_mul(KB_HASH_BASE)
-                .wrapping_add(slots[new_id].lhs[ov - 1] as u64 + 1);
-            let pre = &slots[new_id].lhs[..ov];
-            if let Some(bucket) = by_suffix.get_mut(&hp) {
-                let mut dead = 0usize;
-                for &oid in bucket.iter() {
-                    if !slots[oid].alive {
-                        dead += 1;
-                        continue;
-                    }
-                    let other_lhs = &slots[oid].lhs;
-                    let ol = other_lhs.len();
-                    if ol > ov && &other_lhs[ol - ov..] == pre {
-                        matches.push((oid, 1, ov));
-                    }
-                }
-                if dead > 4 && dead * 2 >= bucket.len() {
-                    bucket.retain(|&oid| slots[oid].alive);
-                }
-            }
-        }
-        matches.sort_unstable();
-
-        for &(oid, dir, ov) in &matches {
-            if dir == 0 {
-                // lhs then other
-                let x = &slots[new_id].lhs[..lhs_len - ov];
-                let z = &slots[oid].lhs[ov..];
-                let r_lhs = &slots[new_id].rhs;
-                let r_other = &slots[oid].rhs;
-                trie.normal_form_unchecked(z, r_lhs, &mut out1, &mut todo);
-                trie.normal_form_unchecked(r_other, x, &mut out2, &mut todo);
-            } else {
-                // other then lhs
-                let other_len = slots[oid].lhs.len();
-                let x = &slots[oid].lhs[..other_len - ov];
-                let z = &slots[new_id].lhs[ov..];
-                let r_other = &slots[oid].rhs;
-                let r_lhs = &slots[new_id].rhs;
-                trie.normal_form_unchecked(z, r_other, &mut out1, &mut todo);
-                trie.normal_form_unchecked(r_lhs, x, &mut out2, &mut todo);
-            }
-            if out1 != out2 {
-                push_eq(&out1, &out2, &mut arena, &mut seen_pairs, &mut pending, &mut seq);
-            }
-        }
+    #[derive(Clone, Copy)]
+    struct BatchJob {
+        gen: u64,
+        shutdown: bool,
+        trie: usize,
+        slots: usize,
+        slots_len: usize,
+        matches: usize,
+        matches_len: usize,
+        new_id: usize,
+        lhs_len: usize,
+        n_active: usize,
+    }
+    struct WorkerOut {
+        arena: Vec<u32>,
+        pairs: Vec<(u32, u16, u32, u16)>,
     }
 
-    let out: Vec<(Vec<u32>, Vec<u32>)> = live_ids
-        .into_iter()
-        .map(|id| {
-            (
-                std::mem::take(&mut slots[id].lhs),
-                std::mem::take(&mut slots[id].rhs),
-            )
+    let n_helpers = pool_threads.saturating_sub(1);
+    let job_state = (
+        std::sync::Mutex::new(BatchJob {
+            gen: 0,
+            shutdown: false,
+            trie: 0,
+            slots: 0,
+            slots_len: 0,
+            matches: 0,
+            matches_len: 0,
+            new_id: 0,
+            lhs_len: 0,
+            n_active: 0,
+        }),
+        std::sync::Condvar::new(),
+    );
+    let done_state = (std::sync::Mutex::new(0usize), std::sync::Condvar::new());
+    let helper_outs: Vec<std::cell::UnsafeCell<WorkerOut>> = (0..n_helpers)
+        .map(|_| {
+            std::cell::UnsafeCell::new(WorkerOut {
+                arena: Vec::with_capacity(512),
+                pairs: Vec::new(),
+            })
         })
         .collect();
-    Ok((out, peak_rules))
+    struct SyncOuts<'a>(&'a [std::cell::UnsafeCell<WorkerOut>]);
+    unsafe impl Sync for SyncOuts<'_> {}
+    let sync_outs = SyncOuts(&helper_outs);
+
+    let result: Result<(Vec<(Vec<u32>, Vec<u32>)>, usize), String> = std::thread::scope(|scope| {
+        for hid in 0..n_helpers {
+            let job_ref = &job_state;
+            let done_ref = &done_state;
+            let outs_ref = &sync_outs;
+            scope.spawn(move || {
+                let mut o1: Vec<u32> = Vec::with_capacity(64);
+                let mut o2: Vec<u32> = Vec::with_capacity(64);
+                let mut td: Vec<u32> = Vec::with_capacity(64);
+                let mut last_gen = 0u64;
+                loop {
+                    let job = {
+                        let mut guard = job_ref.0.lock().unwrap();
+                        while guard.gen == last_gen && !guard.shutdown {
+                            guard = job_ref.1.wait(guard).unwrap();
+                        }
+                        if guard.shutdown {
+                            return;
+                        }
+                        last_gen = guard.gen;
+                        *guard
+                    };
+                    if hid + 1 < job.n_active {
+                        let trie_ref = unsafe { &*(job.trie as *const RewriteTrie) };
+                        let slots_ref =
+                            unsafe { std::slice::from_raw_parts(job.slots as *const RuleSlot, job.slots_len) };
+                        let matches_ref =
+                            unsafe { std::slice::from_raw_parts(job.matches as *const u64, job.matches_len) };
+                        let chunk = job.matches_len.div_ceil(job.n_active);
+                        let start = (hid + 1) * chunk;
+                        let end = (start + chunk).min(job.matches_len);
+                        let out = unsafe { &mut *outs_ref.0[hid].get() };
+                        out.arena.clear();
+                        out.pairs.clear();
+                        if start < end {
+                            let new_lhs = &slots_ref[job.new_id].lhs;
+                            let new_rhs = &slots_ref[job.new_id].rhs;
+                            let lhs_len = job.lhs_len;
+                            for &packed in &matches_ref[start..end] {
+                                let oid = (packed >> 17) as usize;
+                                let dir = ((packed >> 16) & 1) as u8;
+                                let ov = (packed & 0xffff) as usize;
+                                if dir == 0 {
+                                    let x = &new_lhs[..lhs_len - ov];
+                                    let z = &slots_ref[oid].lhs[ov..];
+                                    let r_other = &slots_ref[oid].rhs;
+                                    trie_ref.normal_form_unchecked(z, new_rhs, &mut o1, &mut td);
+                                    if r_other.is_empty() {
+                                        if o1.as_slice() != x {
+                                            let u_off = out.arena.len() as u32;
+                                            out.arena.extend_from_slice(&o1);
+                                            let v_off = out.arena.len() as u32;
+                                            out.arena.extend_from_slice(x);
+                                            out.pairs.push((u_off, o1.len() as u16, v_off, x.len() as u16));
+                                        }
+                                        continue;
+                                    }
+                                    trie_ref.normal_form_unchecked(r_other, x, &mut o2, &mut td);
+                                } else {
+                                    let other_lhs = &slots_ref[oid].lhs;
+                                    let x = &other_lhs[..other_lhs.len() - ov];
+                                    let z = &new_lhs[ov..];
+                                    let r_other = &slots_ref[oid].rhs;
+                                    trie_ref.normal_form_unchecked(z, r_other, &mut o1, &mut td);
+                                    if new_rhs.is_empty() {
+                                        if o1.as_slice() != x {
+                                            let u_off = out.arena.len() as u32;
+                                            out.arena.extend_from_slice(&o1);
+                                            let v_off = out.arena.len() as u32;
+                                            out.arena.extend_from_slice(x);
+                                            out.pairs.push((u_off, o1.len() as u16, v_off, x.len() as u16));
+                                        }
+                                        continue;
+                                    }
+                                    trie_ref.normal_form_unchecked(new_rhs, x, &mut o2, &mut td);
+                                }
+                                if o1 != o2 {
+                                    let u_off = out.arena.len() as u32;
+                                    out.arena.extend_from_slice(&o1);
+                                    let v_off = out.arena.len() as u32;
+                                    out.arena.extend_from_slice(&o2);
+                                    out.pairs.push((u_off, o1.len() as u16, v_off, o2.len() as u16));
+                                }
+                            }
+                        }
+                    }
+                    let mut d = done_ref.0.lock().unwrap();
+                    *d += 1;
+                    if *d == n_helpers {
+                        done_ref.1.notify_one();
+                    }
+                }
+            });
+        }
+
+        let mut gen_counter = 0u64;
+        let run_res: Result<(), String> = (|| {
+            while let Some(Item { u_off, u_len, v_off, v_len, .. }) = pending.pop() {
+                if active_count > peak_rules {
+                    peak_rules = active_count;
+                }
+                if active_count > max_rules {
+                    return Err("Knuth-Bendix: too many rules".to_string());
+                }
+                let u = &arena[u_off as usize..u_off as usize + u_len as usize];
+                let v = &arena[v_off as usize..v_off as usize + v_len as usize];
+                trie.normal_form_unchecked(u, &[], &mut out1, &mut todo);
+                trie.normal_form_unchecked(v, &[], &mut out2, &mut todo);
+                if out1 == out2 {
+                    continue;
+                }
+                let (lhs, rhs) = if (out1.len(), &out1) > (out2.len(), &out2) {
+                    (out1.clone(), out2.clone())
+                } else {
+                    (out2.clone(), out1.clone())
+                };
+                let n = lhs.len();
+                let new_lhs_mask = word_bloom(&lhs);
+
+                // Interreduce LHS: remove rules strictly longer than lhs containing lhs.
+                let mut removed: Vec<(Vec<u32>, Vec<u32>)> = Vec::new();
+                live_ids.retain(|&id| {
+                    let slot = &mut slots[id];
+                    if slot.lhs.len() > n
+                        && (slot.lhs_mask & new_lhs_mask) == new_lhs_mask
+                        && contains_subslice(&slot.lhs, &lhs)
+                    {
+                        let _ = trie.remove(&slot.lhs);
+                        slot.alive = false;
+                        active_count -= 1;
+                        removed.push((std::mem::take(&mut slot.lhs), std::mem::take(&mut slot.rhs)));
+                        false
+                    } else {
+                        true
+                    }
+                });
+                if !removed.is_empty() {
+                    for (other_lhs, other_rhs) in removed {
+                        push_eq(
+                            &other_lhs,
+                            &other_rhs,
+                            true,
+                            &mut arena,
+                            &mut seen_first,
+                            &mut seen_overflow,
+                            &mut pending,
+                            &mut seq,
+                        );
+                    }
+                }
+
+                let new_id = add_rule(
+                    lhs,
+                    rhs,
+                    &mut trie,
+                    &mut slots,
+                    &mut live_ids,
+                    &mut active_count,
+                    &mut by_first,
+                    &mut by_last,
+                    &mut by_first2,
+                    &mut by_last2,
+                    &mut by_prefix,
+                    &mut by_suffix,
+                )?;
+                if active_count > max_rules && !pending.is_empty() {
+                    return Err("Knuth-Bendix: too many rules".to_string());
+                }
+
+                // Interreduce RHS
+                for &id in &live_ids {
+                    let needs = {
+                        let slot = &slots[id];
+                        slot.rhs.len() >= n
+                            && (slot.rhs_mask & new_lhs_mask) == new_lhs_mask
+                            && contains_subslice(&slot.rhs, &slots[new_id].lhs)
+                    };
+                    if needs {
+                        out2.clear();
+                        out2.extend_from_slice(&slots[id].rhs);
+                        trie.normal_form_unchecked(&out2, &[], &mut out1, &mut todo);
+                        trie.set(&slots[id].lhs, &out1)
+                            .map_err(|e| format!("trie set: {e:?}"))?;
+                        slots[id].rhs.clear();
+                        slots[id].rhs.extend_from_slice(&out1);
+                        slots[id].rhs_mask = word_bloom(&out1);
+                    }
+                }
+
+                // Critical pairs with every active rule (both orders), matching Python's exact order.
+                matches.clear();
+                let lhs_len = slots[new_id].lhs.len();
+                if lhs_len >= 2 {
+                    let last_ch = slots[new_id].lhs[lhs_len - 1] as usize;
+                    let b1 = &mut by_first[last_ch];
+                    let mut dead = 0usize;
+                    for &oid in b1.iter() {
+                        if slots[oid].alive {
+                            matches.push(((oid as u64) << 17) | 1);
+                        } else {
+                            dead += 1;
+                        }
+                    }
+                    if dead > 4 && dead * 2 >= b1.len() {
+                        b1.retain(|&oid| slots[oid].alive);
+                    }
+                    let first_ch = slots[new_id].lhs[0] as usize;
+                    let b2 = &mut by_last[first_ch];
+                    let mut dead = 0usize;
+                    for &oid in b2.iter() {
+                        if slots[oid].alive {
+                            matches.push(((oid as u64) << 17) | (1u64 << 16) | 1);
+                        } else {
+                            dead += 1;
+                        }
+                    }
+                    if dead > 4 && dead * 2 >= b2.len() {
+                        b2.retain(|&oid| slots[oid].alive);
+                    }
+                }
+                if use_len2 && lhs_len >= 3 {
+                    let k_suf = slots[new_id].lhs[lhs_len - 2] as usize * alpha
+                        + slots[new_id].lhs[lhs_len - 1] as usize;
+                    let b1 = &mut by_first2[k_suf];
+                    let mut dead = 0usize;
+                    for &oid in b1.iter() {
+                        if slots[oid].alive {
+                            matches.push(((oid as u64) << 17) | 2);
+                        } else {
+                            dead += 1;
+                        }
+                    }
+                    if dead > 4 && dead * 2 >= b1.len() {
+                        b1.retain(|&oid| slots[oid].alive);
+                    }
+                    let k_pre = slots[new_id].lhs[0] as usize * alpha
+                        + slots[new_id].lhs[1] as usize;
+                    let b2 = &mut by_last2[k_pre];
+                    let mut dead = 0usize;
+                    for &oid in b2.iter() {
+                        if slots[oid].alive {
+                            matches.push(((oid as u64) << 17) | (1u64 << 16) | 2);
+                        } else {
+                            dead += 1;
+                        }
+                    }
+                    if dead > 4 && dead * 2 >= b2.len() {
+                        b2.retain(|&oid| slots[oid].alive);
+                    }
+                }
+                let min_hash_ov = if use_len2 { 3 } else { 2 };
+                if lhs_len > min_hash_ov {
+                    let mut hp: u64 = 0;
+                    let mut hs: u64 = 0;
+                    let mut pow: u64 = 1;
+                    for ov in 1..lhs_len {
+                        hs = hs.wrapping_add(
+                            (slots[new_id].lhs[lhs_len - ov] as u64 + 1).wrapping_mul(pow),
+                        );
+                        pow = pow.wrapping_mul(KB_HASH_BASE);
+                        hp = hp
+                            .wrapping_mul(KB_HASH_BASE)
+                            .wrapping_add(slots[new_id].lhs[ov - 1] as u64 + 1);
+                        if ov < min_hash_ov {
+                            continue;
+                        }
+                        let suf = &slots[new_id].lhs[lhs_len - ov..];
+                        if let Some(bucket) = by_prefix.get_mut(&hs) {
+                            let mut dead = 0usize;
+                            for &oid in bucket.iter() {
+                                if !slots[oid].alive {
+                                    dead += 1;
+                                    continue;
+                                }
+                                let other_lhs = &slots[oid].lhs;
+                                if other_lhs.len() > ov && &other_lhs[..ov] == suf {
+                                    matches.push(((oid as u64) << 17) | (ov as u64));
+                                }
+                            }
+                            if dead > 4 && dead * 2 >= bucket.len() {
+                                bucket.retain(|&oid| slots[oid].alive);
+                            }
+                        }
+                        let pre = &slots[new_id].lhs[..ov];
+                        if let Some(bucket) = by_suffix.get_mut(&hp) {
+                            let mut dead = 0usize;
+                            for &oid in bucket.iter() {
+                                if !slots[oid].alive {
+                                    dead += 1;
+                                    continue;
+                                }
+                                let other_lhs = &slots[oid].lhs;
+                                let ol = other_lhs.len();
+                                if ol > ov && &other_lhs[ol - ov..] == pre {
+                                    matches.push(((oid as u64) << 17) | (1u64 << 16) | (ov as u64));
+                                }
+                            }
+                            if dead > 4 && dead * 2 >= bucket.len() {
+                                bucket.retain(|&oid| slots[oid].alive);
+                            }
+                        }
+                    }
+                }
+                matches.sort_unstable();
+
+                let n_matches = matches.len();
+                let n_active = if n_helpers > 0 && n_matches >= 128 {
+                    pool_threads.min(n_matches / 64).max(1)
+                } else {
+                    1
+                };
+                if n_active <= 1 {
+                    let new_lhs = &slots[new_id].lhs;
+                    let new_rhs = &slots[new_id].rhs;
+                    for &packed in &matches {
+                        let oid = (packed >> 17) as usize;
+                        let dir = ((packed >> 16) & 1) as u8;
+                        let ov = (packed & 0xffff) as usize;
+                        if dir == 0 {
+                            let x = &new_lhs[..lhs_len - ov];
+                            let z = &slots[oid].lhs[ov..];
+                            let r_other = &slots[oid].rhs;
+                            trie.normal_form_unchecked(z, new_rhs, &mut out1, &mut todo);
+                            if r_other.is_empty() {
+                                if out1.as_slice() != x {
+                                    push_eq(
+                                        &out1,
+                                        x,
+                                        false,
+                                        &mut arena,
+                                        &mut seen_first,
+                                        &mut seen_overflow,
+                                        &mut pending,
+                                        &mut seq,
+                                    );
+                                }
+                                continue;
+                            }
+                            trie.normal_form_unchecked(r_other, x, &mut out2, &mut todo);
+                        } else {
+                            let other_lhs = &slots[oid].lhs;
+                            let x = &other_lhs[..other_lhs.len() - ov];
+                            let z = &new_lhs[ov..];
+                            let r_other = &slots[oid].rhs;
+                            trie.normal_form_unchecked(z, r_other, &mut out1, &mut todo);
+                            if new_rhs.is_empty() {
+                                if out1.as_slice() != x {
+                                    push_eq(
+                                        &out1,
+                                        x,
+                                        false,
+                                        &mut arena,
+                                        &mut seen_first,
+                                        &mut seen_overflow,
+                                        &mut pending,
+                                        &mut seq,
+                                    );
+                                }
+                                continue;
+                            }
+                            trie.normal_form_unchecked(new_rhs, x, &mut out2, &mut todo);
+                        }
+                        if out1 != out2 {
+                            push_eq(
+                                &out1,
+                                &out2,
+                                false,
+                                &mut arena,
+                                &mut seen_first,
+                                &mut seen_overflow,
+                                &mut pending,
+                                &mut seq,
+                            );
+                        }
+                    }
+                } else {
+                    *done_state.0.lock().unwrap() = 0;
+                    gen_counter += 1;
+                    {
+                        let mut g = job_state.0.lock().unwrap();
+                        g.gen = gen_counter;
+                        g.trie = &trie as *const RewriteTrie as usize;
+                        g.slots = slots.as_ptr() as usize;
+                        g.slots_len = slots.len();
+                        g.matches = matches.as_ptr() as usize;
+                        g.matches_len = n_matches;
+                        g.new_id = new_id;
+                        g.lhs_len = lhs_len;
+                        g.n_active = n_active;
+                        job_state.1.notify_all();
+                    }
+                    // Main thread runs chunk 0 directly into pending/arena in exact order.
+                    let chunk = n_matches.div_ceil(n_active);
+                    let end0 = chunk.min(n_matches);
+                    let new_lhs = &slots[new_id].lhs;
+                    let new_rhs = &slots[new_id].rhs;
+                    for &packed in &matches[..end0] {
+                        let oid = (packed >> 17) as usize;
+                        let dir = ((packed >> 16) & 1) as u8;
+                        let ov = (packed & 0xffff) as usize;
+                        if dir == 0 {
+                            let x = &new_lhs[..lhs_len - ov];
+                            let z = &slots[oid].lhs[ov..];
+                            let r_other = &slots[oid].rhs;
+                            trie.normal_form_unchecked(z, new_rhs, &mut out1, &mut todo);
+                            if r_other.is_empty() {
+                                if out1.as_slice() != x {
+                                    push_eq(
+                                        &out1,
+                                        x,
+                                        false,
+                                        &mut arena,
+                                        &mut seen_first,
+                                        &mut seen_overflow,
+                                        &mut pending,
+                                        &mut seq,
+                                    );
+                                }
+                                continue;
+                            }
+                            trie.normal_form_unchecked(r_other, x, &mut out2, &mut todo);
+                        } else {
+                            let other_lhs = &slots[oid].lhs;
+                            let x = &other_lhs[..other_lhs.len() - ov];
+                            let z = &new_lhs[ov..];
+                            let r_other = &slots[oid].rhs;
+                            trie.normal_form_unchecked(z, r_other, &mut out1, &mut todo);
+                            if new_rhs.is_empty() {
+                                if out1.as_slice() != x {
+                                    push_eq(
+                                        &out1,
+                                        x,
+                                        false,
+                                        &mut arena,
+                                        &mut seen_first,
+                                        &mut seen_overflow,
+                                        &mut pending,
+                                        &mut seq,
+                                    );
+                                }
+                                continue;
+                            }
+                            trie.normal_form_unchecked(new_rhs, x, &mut out2, &mut todo);
+                        }
+                        if out1 != out2 {
+                            push_eq(
+                                &out1,
+                                &out2,
+                                false,
+                                &mut arena,
+                                &mut seen_first,
+                                &mut seen_overflow,
+                                &mut pending,
+                                &mut seq,
+                            );
+                        }
+                    }
+                    // Wait for all helper threads to finish before touching trie/slots/helper_outs.
+                    {
+                        let mut d = done_state.0.lock().unwrap();
+                        while *d < n_helpers {
+                            d = done_state.1.wait(d).unwrap();
+                        }
+                    }
+                    for hid in 0..(n_active - 1) {
+                        let out = unsafe { &*helper_outs[hid].get() };
+                        for &(uo, ul, vo, vl) in &out.pairs {
+                            let u = &out.arena[uo as usize..uo as usize + ul as usize];
+                            let v = &out.arena[vo as usize..vo as usize + vl as usize];
+                            push_eq(
+                                u,
+                                v,
+                                false,
+                                &mut arena,
+                                &mut seen_first,
+                                &mut seen_overflow,
+                                &mut pending,
+                                &mut seq,
+                            );
+                        }
+                    }
+                }
+            }
+            Ok(())
+        })();
+
+        if n_helpers > 0 {
+            let mut g = job_state.0.lock().unwrap();
+            g.shutdown = true;
+            job_state.1.notify_all();
+        }
+
+        run_res?;
+        let out: Vec<(Vec<u32>, Vec<u32>)> = live_ids
+            .into_iter()
+            .map(|id| {
+                (
+                    std::mem::take(&mut slots[id].lhs),
+                    std::mem::take(&mut slots[id].rhs),
+                )
+            })
+            .collect();
+        Ok((out, peak_rules))
+    });
+    result
 }
 
 /// A conjugation factor `(conjugator_word, table_index, negated)` in a group presentation derivation.

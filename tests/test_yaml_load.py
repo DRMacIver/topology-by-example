@@ -82,9 +82,15 @@ def _documents(seed, count):
 
 def test_differential_fuzz():
     """Random small documents (as text and as UTF-8 bytes) load alike, or fail alike."""
-    for document in _documents(20261204, 1000):
-        for form in (document, document.encode("utf-8")):
-            assert outcome(safe_load_yaml, form) == outcome(yaml.safe_load, form), form
+    docs = list(_documents(20261204, 1000))
+
+    def _check_docs(chunk):
+        for document in chunk:
+            for form in (document, document.encode("utf-8")):
+                assert outcome(safe_load_yaml, form) == outcome(yaml.safe_load, form), form
+        return len(chunk)
+
+    _fork_count(docs, _check_docs)
 
 
 def test_stream_is_read_once():
@@ -158,17 +164,27 @@ def test_native_subset_declines_the_rest(document):
     assert outcome(safe_load_yaml, document) == outcome(yaml.safe_load, document)
 
 
-def _front_matters(step):
-    import os
-    from topology_by_example.content import CONTENT_DIR
+_CONTENT_MD_FILES: list[str] | None = None
 
-    files = []
-    for root, _, names in os.walk(CONTENT_DIR):
-        for n in names:
-            if n.endswith(".md"):
-                files.append(os.path.join(root, n))
-    files.sort()
-    for path in files[::step]:
+
+def _content_md_files() -> list[str]:
+    global _CONTENT_MD_FILES
+    if _CONTENT_MD_FILES is None:
+        import os
+        from topology_by_example.content import CONTENT_DIR
+
+        files = []
+        for root, _, names in os.walk(CONTENT_DIR):
+            for n in names:
+                if n.endswith(".md"):
+                    files.append(os.path.join(root, n))
+        files.sort()
+        _CONTENT_MD_FILES = files
+    return _CONTENT_MD_FILES
+
+
+def _front_matters(step):
+    for path in _content_md_files()[::step]:
         text = Path(path).read_text(encoding="utf-8")
         end = text.find("\n---\n", 3)
         if text.startswith("---\n") and end > 0:
@@ -176,6 +192,54 @@ def _front_matters(step):
 
 
 _MUTATIONS = list(" \n:-,[]{}\"'#|>&*!%@?~.019abyesno_=<+\\$/") + ["\n  ", "\n- ", ": ", "  ", "null", "|-\n", ">\n"]
+
+
+def _fork_count(items: list, check_chunk, *, max_workers: int = 4) -> int:
+    """Run stateless verification chunks across forked workers when running serially on POSIX."""
+    import os
+
+    n_workers = min(max_workers, os.process_cpu_count() or 1)
+    if (
+        n_workers <= 1
+        or len(items) < n_workers * 8
+        or not hasattr(os, "fork")
+        or os.environ.get("PYTEST_XDIST_WORKER")
+    ):
+        return check_chunk(items)
+    chunks = [items[i::n_workers] for i in range(n_workers)]
+    children: list[tuple[int, int]] = []
+    for chunk in chunks:
+        r_fd, w_fd = os.pipe()
+        pid = os.fork()
+        if pid == 0:
+            os.close(r_fd)
+            try:
+                n = check_chunk(chunk)
+                os.write(w_fd, f"OK:{n}".encode("ascii"))
+                os.close(w_fd)
+                os._exit(0)
+            except BaseException as exc:
+                os.write(w_fd, f"ERR:{type(exc).__name__}: {exc}".encode("utf-8", errors="replace"))
+                os.close(w_fd)
+                os._exit(1)
+        os.close(w_fd)
+        children.append((pid, r_fd))
+    total = 0
+    errors: list[str] = []
+    for pid, r_fd in children:
+        parts = []
+        while data := os.read(r_fd, 65536):
+            parts.append(data)
+        os.close(r_fd)
+        _, status = os.waitpid(pid, 0)
+        msg = b"".join(parts).decode("utf-8", errors="replace")
+        if status != 0 or not msg.startswith("OK:"):
+            errors.append(msg or f"worker exited with status {status}")
+        else:
+            total += int(msg[3:])
+    if errors:
+        raise AssertionError("; ".join(errors))
+    return total
 
 
 @needs_native
@@ -186,25 +250,36 @@ def test_native_subset_agrees_on_real_front_matter_and_its_mutations():
     edits (a good half of which are still in its subset, most of the rest being errors)."""
     native = yaml_load._NATIVE_SUBSET
     documents = list(_front_matters(60))
-    read = 0
-    for document in documents:
-        value = native(document)
-        if value is not NotImplemented:
-            read += 1
-            assert ("value", repr(value)) == outcome(yaml.safe_load, document), document
-    assert read > 0.9 * len(documents) > 300
+
     rng = random.Random(20261219)
-    read = 0
+    mutated = []
     for _ in range(1500):
         d = rng.choice(documents)[:600]
         for _ in range(rng.randint(1, 3)):
             i = rng.randrange(len(d) + 1)
             d = d[:i] + rng.choice(_MUTATIONS) + d[i:] if rng.random() < 0.6 else d[:i] + d[i + rng.randint(1, 3):]
-        value = native(d)
-        if value is not NotImplemented:
-            read += 1
-            assert ("value", repr(value)) == outcome(yaml.safe_load, d), d
-    assert read > 300
+        mutated.append(d)
+
+    tagged = [(False, doc) for doc in documents] + [(True, doc) for doc in mutated]
+
+    def _check_tagged(chunk):
+        n_real = 0
+        n_mut = 0
+        for is_mut, document in chunk:
+            value = native(document)
+            if value is not NotImplemented:
+                if is_mut:
+                    n_mut += 1
+                else:
+                    n_real += 1
+                assert ("value", repr(value)) == outcome(yaml.safe_load, document), document
+        return (n_real << 20) | n_mut
+
+    packed = _fork_count(tagged, _check_tagged)
+    read_real = packed >> 20
+    read_mut = packed & ((1 << 20) - 1)
+    assert read_real > 0.9 * len(documents) > 300
+    assert read_mut > 300
 
 
 # ---------------------------------------------------------------------------
@@ -284,6 +359,9 @@ def test_front_matter_tree_fuzz(tmp_path):
     """Whatever file the tree reader takes, it reads as ``split_front_matter`` does, and it takes
     none that the reference rejects."""
     rng = random.Random(20261220)
+    dirs = [tmp_path / f"d{k}" for k in range(7)]
+    for d in dirs:
+        d.mkdir(exist_ok=True)
     paths = []
     for i in range(1200):
         lines = [rng.choice(_FRONT_LINES) for _ in range(rng.randint(0, 4))]
@@ -292,19 +370,26 @@ def test_front_matter_tree_fuzz(tmp_path):
         text = (rng.choice(["---\n"] * 9 + ["", "--- \n", "\n---\n"]) + "".join(lines)
                 + rng.choice(["---\n"] * 9 + ["", "---", "--\n"])
                 + "".join(rng.choice(_BODY_PIECES) for _ in range(rng.randint(0, 6))))
-        path = tmp_path / f"d{i % 7}" / f"f{i}.md"
-        path.parent.mkdir(exist_ok=True)
+        path = dirs[i % 7] / f"f{i}.md"
         path.write_bytes(text.encode("utf-8"))
         paths.append(path)
     tree = yaml_load.front_matter_tree(tmp_path)
     assert set(tree) <= {str(p) for p in paths}
-    taken = errors = 0
-    for path in paths:
-        expected = _split_outcome(path)
-        errors += expected[0] == "error"
-        if str(path) in tree:
-            taken += 1
-            assert expected == ("value", tree[str(path)]), path.read_bytes()
+
+    def _check_fuzz(chunk):
+        t = e = 0
+        for path in chunk:
+            expected = _split_outcome(path)
+            e += expected[0] == "error"
+            key = str(path)
+            if key in tree:
+                t += 1
+                assert expected == ("value", tree[key]), path.read_bytes()
+        return (t << 20) | e
+
+    packed = _fork_count(paths, _check_fuzz)
+    taken = packed >> 20
+    errors = packed & ((1 << 20) - 1)
     assert taken > 300 and errors > 100
 
 
@@ -315,17 +400,19 @@ def test_front_matter_tree_agrees_on_the_content():
     from topology_by_example.content import CONTENT_DIR, split_front_matter
 
     tree = yaml_load.front_matter_tree(CONTENT_DIR)
-    files = []
-    for root, _, names in os.walk(CONTENT_DIR):
-        for n in names:
-            if n.endswith(".md"):
-                files.append(os.path.join(root, n))
-    files.sort()
+    files = _content_md_files()
     assert set(tree) <= set(files)
     assert len(tree) > 0.95 * len(files) > 1000
-    for path in files:
-        if path in tree:
-            assert tree[path] == split_front_matter(Path(path).read_text(encoding="utf-8")), path
+    present = [path for path in files if path in tree]
+
+    def _check_paths(chunk):
+        for path in chunk:
+            with open(path, encoding="utf-8") as fh:
+                text = fh.read()
+            assert tree[path] == split_front_matter(text), path
+        return len(chunk)
+
+    _fork_count(present, _check_paths)
 
 
 @needs_tree

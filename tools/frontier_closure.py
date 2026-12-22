@@ -230,7 +230,8 @@ def export_closure_data(content: Content, out_dir: Path, *,
     base_nodes = cl0.nodes
     initial = {ev._input(n)[1] for n in base_nodes}
     # Consistency-specific runs may start from additional named spaces.
-    initial.update(frozenset(cid for cid, status in established_conditions(content, sid).items()
+    cond_memo = ev._cond_memo
+    initial.update(frozenset(cid for cid, status in established_conditions(content, sid, _memo=cond_memo).items()
                              if status == "lean") for sid in content.spaces)
     masks = _condition_table(conds, initial, [(o.arity, ev._cond_rules(o.id)) for o in ops])
     n_cond_masks = len(masks)
@@ -243,42 +244,84 @@ def export_closure_data(content: Content, out_dir: Path, *,
     op_meta = []
     max_lw = 0
     max_cw = 0
+    prefix_pack_cache: dict[int, tuple] = {}
     for o in ops:
         rules = ev._cond_rules(o.id)
         if rules is None:
             continue
         prog_ids = []
-        # Input conditions affect the result mask or enable transfer clauses.
-        # Reuse the program for all other differences between input masks.
-        needed = {cid for thm in content.transfers(o.id, ()) for _, cid in thm.conditions}
+        # Input conditions affect the result mask or enable transfer/implication clauses.
+        # Reuse the program whenever the result mask and enabled clause sets match.
         seen = {}
-        raw_buf_cache: dict[int, tuple] = {}
+        imp_conds = ev._implication_conds
+        compact_pack_cache: dict[int, tuple] = {}
         for args in itertools.product(masks, repeat=o.arity):
             result = _result_conditions(rules, args)
-            key = (result, *(cs & needed for cs in args))
-            if key not in seen:
-                prog = ev._program(o.id, key)
-                if prog is not None and prog[0] == "native":
-                    _, native, _, long_clauses, n_lits = prog
-                    nid = id(native)
-                    raw_bufs = raw_buf_cache.get(nid)
-                    if raw_bufs is None:
-                        raw_bufs = raw_buf_cache[nid] = (
-                            native.raw_buffers(),
-                            (native.n_long, native.long_clauses_bytes()) if long_clauses is None else long_clauses,
+            cond_tuple = (result, *args)
+            own = (result & imp_conds) if ev._implications_own else cond_tuple
+            act_mask = ev._active_transfer_mask(o.id, cond_tuple)
+            dedup_key = (code[result], own, act_mask)
+            if dedup_key not in seen:
+                delta = ev._program_compact_delta(o.id, cond_tuple)
+                if delta is not None and delta[0] <= 0xFFFF:
+                    cid_obj = id(delta)
+                    packed = compact_pack_cache.get(cid_obj)
+                    if packed is None:
+                        import array
+                        n_lits_c, pref, e_units, e_bins, e_lstarts, e_llits = delta
+                        # Reuse packed bytes for the shared implication prefix across programs.
+                        pref_id = id(pref)
+                        pp = prefix_pack_cache.get(pref_id)
+                        if pp is None:
+                            _, _, _, pu, pb, pls, pll = pref
+                            pu_a = array.array("H", pu)
+                            pb_a = array.array("H", itertools.chain.from_iterable(pb))
+                            pls_a = array.array("I", pls)
+                            pll_a = array.array("H", pll)
+                            if sys.byteorder != "little":
+                                pu_a.byteswap(); pb_a.byteswap(); pls_a.byteswap(); pll_a.byteswap()
+                            pp = prefix_pack_cache[pref_id] = (
+                                len(pu), len(pb), len(pls) - 1, len(pll),
+                                pu_a.tobytes(), pb_a.tobytes(), pls_a.tobytes(), pll_a.tobytes(),
+                            )
+                        nu_p, nb_p, nlong_p, nll_p, pu_b, pb_b, pls_b, pll_b = pp
+                        if e_units:
+                            u_tail = array.array("H", e_units)
+                            if sys.byteorder != "little":
+                                u_tail.byteswap()
+                            u_bytes = pu_b + u_tail.tobytes()
+                        else:
+                            u_bytes = pu_b
+                        if e_bins:
+                            b_tail = array.array("H", itertools.chain.from_iterable(e_bins))
+                            if sys.byteorder != "little":
+                                b_tail.byteswap()
+                            b_bytes = pb_b + b_tail.tobytes()
+                        else:
+                            b_bytes = pb_b
+                        if len(e_lstarts) > 1:
+                            ls_tail = array.array("I", (nll_p + x for x in e_lstarts[1:]))
+                            ll_tail = array.array("H", e_llits)
+                            if sys.byteorder != "little":
+                                ls_tail.byteswap(); ll_tail.byteswap()
+                            ls_bytes = pls_b + ls_tail.tobytes()
+                            ll_bytes = pll_b + ll_tail.tobytes()
+                        else:
+                            ls_bytes = pls_b
+                            ll_bytes = pll_b
+                        packed = compact_pack_cache[cid_obj] = (
+                            n_lits_c, nlong_p + (len(e_lstarts) - 1),
+                            nu_p + len(e_units), nb_p + len(e_bins), nll_p + len(e_llits),
+                            u_bytes, b_bytes, ls_bytes, ll_bytes,
                         )
-                    seen[key] = len(programs)
-                    programs.append((o.id, o.arity, code[result], True, (n_lits, raw_bufs[1], raw_bufs[0])))
+                    seen[dedup_key] = len(programs)
+                    programs.append((o.id, o.arity, code[result], "compact", packed))
                 else:
-                    raw_prog = ev._program_raw(o.id, key)
-                    if raw_prog is not None:
-                        seen[key] = len(programs)
-                        programs.append((o.id, o.arity, code[result], True, raw_prog))
-                    else:
-                        assert prog is not None
-                        seen[key] = len(programs)
-                        programs.append((o.id, o.arity, code[result], False, prog))
-            prog_ids.append(seen[key])
+                    prog = ev._program(o.id, cond_tuple)
+                    assert prog is not None
+                    seen[dedup_key] = len(programs)
+                    programs.append((o.id, o.arity, code[result], False, prog))
+            prog_ids.append(seen[dedup_key])
         op_meta.append({"id": o.id, "arity": o.arity, "prog_ids": prog_ids})
 
     bin_path = out_dir / "closure_data.bin"
@@ -297,7 +340,19 @@ def export_closure_data(content: Content, out_dir: Path, *,
             f.write(struct.pack(f"<I{n_cond_masks ** 2}I", om["arity"], *pids))
         long_bytes_cache: dict[tuple[int, int], bytes] = {}
         for _op_id, arity, res_cm, is_raw, prog in programs:
-            if is_raw:
+            if is_raw == "compact":
+                n_lits, n_long, n_unit, n_bin, n_ll, u_b, b_b, ls_b, ll_b = prog
+                n_lit_words = (n_lits + 63) // 64
+                n_clause_words = max(1, (n_long + 63) // 64)
+                max_lw = max(max_lw, n_lit_words)
+                max_cw = max(max_cw, n_clause_words)
+                f.write(struct.pack("<6I", arity | 0x80000000, res_cm, n_lits, n_long, n_lit_words, n_clause_words))
+                f.write(struct.pack("<3I", n_unit, n_bin, n_ll))
+                f.write(u_b)
+                f.write(b_b)
+                f.write(ls_b)
+                f.write(ll_b)
+            elif is_raw:
                 n_lits, long_clauses, (lit_b, cl_b, uc_b, us_b, uw_b, bc_b, sc_b, wc_b) = prog
                 is_prepacked_long = (
                     type(long_clauses) is tuple
@@ -368,28 +423,28 @@ def export_closure_data(content: Content, out_dir: Path, *,
     for i, node in enumerate(base_nodes):
         sample_indices.setdefault(ev._input(node)[1], i)
     samples = []
+    sample_tasks = []
+    sample_specs = []
     for op_i, om in enumerate(op_meta):
         op_id = om["id"]
         if om["arity"] == 1:
             for a_i in sorted(set(range(min(5, len(base_nodes)))) | set(sample_indices.values())):
-                res = ev.apply(op_id, (base_nodes[a_i],))
-                if res is not None:
-                    state = res & ((1 << w) - 1)
-                    cm = result_code(res)
-                    samples.append({"op": op_i, "args": [a_i], "words": int_to_u64s(state, nw), "cm": cm})
-                else:
-                    samples.append({"op": op_i, "args": [a_i], "none": True})
+                sample_tasks.append((op_id, (base_nodes[a_i],)))
+                sample_specs.append((op_i, [a_i]))
         else:
             indices = sorted(set(range(min(3, len(base_nodes)))) | set(sample_indices.values()))
             for a_i in indices:
                 for b_i in indices:
-                    res = ev.apply(op_id, (base_nodes[a_i], base_nodes[b_i]))
-                    if res is not None:
-                        state = res & ((1 << w) - 1)
-                        cm = result_code(res)
-                        samples.append({"op": op_i, "args": [a_i, b_i], "words": int_to_u64s(state, nw), "cm": cm})
-                    else:
-                        samples.append({"op": op_i, "args": [a_i, b_i], "none": True})
+                    sample_tasks.append((op_id, (base_nodes[a_i], base_nodes[b_i])))
+                    sample_specs.append((op_i, [a_i, b_i]))
+    state_low_mask = (1 << w) - 1
+    for (op_i, arg_idxs), res in zip(sample_specs, ev.apply_batch(sample_tasks), strict=True):
+        if res is not None:
+            state = res & state_low_mask
+            cm = result_code(res)
+            samples.append({"op": op_i, "args": arg_idxs, "words": int_to_u64s(state, nw), "cm": cm})
+        else:
+            samples.append({"op": op_i, "args": arg_idxs, "none": True})
 
     meta = {
         "n_props": n_props,
