@@ -4,7 +4,7 @@ F: every normal first countable T1 space is aleph1-collectionwise Hausdorff (ale
 Hp: every completely normal Corson compactum is hereditarily paracompact.
 
 Labels: PROVED HERE = a paper proof in this file, not formalised; PUBLISHED (read) = I read the statement in the paper, and the
-proof only where section 10 says so; LEAN = the named declaration. CONDITIONAL and GUESS mean what they say.
+proof only where section 11 says so; LEAN = the named declaration. CONDITIONAL and GUESS mean what they say. LEAD = needs an axiom or a model which is not in Lean, so it does not count as realised.
 The properties of a universe are written with their codes: E (no uncountable Q-set), O (Souslin's hypothesis), Co (MA(aleph1)),
 Hu (b > aleph1), X (2^aleph1 > c), BN (CH).
 
@@ -75,7 +75,7 @@ separated in Y, and so the K_a are separated in X. QED
 *Proof.* An open subspace of a completely normal Corson compactum is normal, locally compact and metalindelof (LEAN `corsonCompact_hereditarilyMetaLindelof`). It is
 paracompact by Lemma 1 and (a), or by (c). A space whose open subspaces are paracompact is hereditarily paracompact. QED
 
-By Theorem 3, diamond for stationary systems at aleph1 alone gives Hp. I do not know whether F gives Hp: the sets K_a have character aleph1.
+By Theorem 3, diamond for stationary systems at aleph1 alone gives Hp. For F => Hp see section 10, D: the sets K_a have character aleph1.
 
 ## 4. Extensions satisfying F+ or F (PROVED HERE)
 
@@ -123,9 +123,9 @@ This does not give F+: neighbourhoods with omega1 many indices are not decided a
 The poset R of `universe-combinations.md` destroys all Souslin trees, so Theorem C cannot be used after it. The following variant keeps one coherent tree S and
 destroys every tree that would be Souslin after forcing with S. Then S is used as the last step.
 
-**Setting.** CH holds, and S is a coherent Souslin tree of sequences, closed under finite modifications, with infinitely many successors at each node. If b is a generic branch and s' in S has the height of some s in b, then exchanging s for s' in b
+**Setting.** CH holds, and S is a coherent Souslin tree of functions from countable ordinals to omega, closed under finite modifications, with infinitely many successors at each node. If b is a generic branch and s' in S has the height of some s in b, then exchanging s for s' in b
 gives a branch b' with V[b'] = V[b]. A *suitable name* T has a root s_T in S which forces T to be a normal Souslin tree of countable binary sequences closed under restriction, and nodes of S of height alpha above s_T
-decide T n 2^alpha. Every S-name for a Souslin tree reduces to a suitable one, by inserting nonbranching levels. A *node* is a triple (T,s,t) with s >= s_T, s forcing t in T, and s, t of the same height. Nodes of the same T are ordered in both coordinates.
+decide T n 2^alpha. Every S-name for a Souslin tree reduces to a suitable one, by inserting nonbranching levels. We code T as the set of pairs (s,t) with s forcing t in T. A *node* is a triple (T,s,t) with s >= s_T, s forcing t in T, and s, t of the same height. Nodes of the same T are ordered in both coordinates.
 They form the tree of S * T. **If a is an antichain of nodes of T, then {t : (T,s,t) in a, s in b} is an antichain of T** for each branch b.
 
 **The poset R_S.** In V[b], a *promise* is a set Z of finite sets of nodes, each of one height, such that each member has members of Z above it at all greater heights. ("w' is above w" means that each node of w' is above one of w.) A set w is *free* for a
@@ -135,11 +135,11 @@ F is a countable set of pairs (y,Z) with y in S forcing Z to be a promise, and
 * there is alpha above the heights of a with y forcing that Z spreads over a at alpha, for all (y,Z) in F;
 * if a has a node of T, then some (s_T,Z) in F is such that each member of Z is forced to have a node (T,b|beta,t).
 
-The order is reverse inclusion. For the promise consisting of all {(T,b|beta,t)} the second clause is clear.
+The order is reverse inclusion. The tree S is a fixed coordinate of the largest element, so every submodel containing the poset contains S. For the promise consisting of all {(T,b|beta,t)} the second clause is clear.
 
 **Lemma 4.** (i) Spreading passes to greater heights. (ii) In V[b] each nonempty promise Z spreads over the empty set at some height.
 (iii) Below each condition, for each T, s >= s_T and beta, there is a condition with a node (T,s',t), s' >= s, of height above beta.
-*Proof.* (i) Restrict e to alpha, choose w there, and go up. (ii) Let M' contain Z and b, with height eps. Let w be in Z n M' and let (T,s',t') be a node of height eps, T in M'. The branch b' through s' got from b is in
+*Proof.* (i) Restrict e to alpha, leaving out nodes whose restriction falls below s_T, choose w there, and go up. (ii) Let M' contain Z and b, with height eps. Let w be in Z n M' and let (T,s',t') be a node of height eps, T in M'. The branch b' through s' got from b is in
 M', and V[b'] = V[b], so T evaluated by b' is Souslin in V[b]. The nodes t of this tree such that some member of Z above w, of the height of t, omits (T,b'|ht(t),t) form an open set. It is dense, since t has
 infinitely many extensions at some height and a finite set omits one. So t' extends such a t in M'. Repeating this for the finitely many nodes of e whose tree occurs in w, and then going up to eps, we miss e.
 (iii) If a has no node of T add the promise above, all of whose members are free for a. Then extend s to a node of S at the height of spreading, let b pass through it, and add a node of a free member. Freeness keeps a an antichain, and spreading for e together with the new node
@@ -159,24 +159,25 @@ This gives w in Bad which is free for q, a contradiction. QED
 *Proof.* Let alpha* >= delta be such that nodes of S of height alpha* decide which finite sets of nodes with trees in M belong to level delta of each promise named in M. This exists as S is omega-distributive. Build p_n = (a_n,F_n) in M and finite sets B_n as in Lemma 5, free for a_n. Treat all pairs of a dense open D in M and an
 s of height delta. Also, for each (y,Z) in some F_n and each s+ >= y of height alpha*, choose infinitely often a w which s+ forces to be in level delta of Z, disjoint from B_n and free for a_n, and put it into B_{n+1}. It exists because Z spreads at a height in M, at which we find a member in M[b]
 and go up. The unions of the a_n and of the F_n form a condition, which spreads at height delta. This is (i). For (ii), a maximal antichain of S named in M gives dense open sets in M, so q forces each s of height delta to be above an element of it in M. So it is countable. (iii) follows from Lemma 4 (iii) and the remark on antichains.
-For (iv), S and countable ordinals are fixed by the isomorphism h. In addition choose members of level delta of the promises h(Z), disjoint from h(B_n) and free for h(a_n), and put their preimages, which are branches as in Lemma 5, into B_{n+1}. A tree in both models is fixed by h, so h(a_n) and
+For (iv), let alpha* also decide the promises named in K2. The isomorphism h fixes the poset, hence S, and it is the identity on hereditarily countable members of K1. A tree is coded by a set of hereditarily countable pairs, so if T and h(T) are both in K1 then h(T) = T. In addition choose members of level delta of the promises h(Z), disjoint from h(B_n) and free for h(a_n), and put their preimages, which are branches as in Lemma 5, into B_{n+1}. So h(a_n) and
 a_n have the same nodes of it. Hence the union of both sequences is a condition. QED
 
 **Theorem 7.** F holds in some model of every **power S** and **plain S** row outside cell 2.
 *Proof.* Cells 6 and 9 are in Theorem A(1), and plain S of cells 1 and 5 in Theorem C. For the other thirteen cells start with CH, diamond and 2^aleph1 = aleph3, and take the iteration given in `universe-combinations.md` for the power S row with
-R_S in place of R. The facts used there about R are that it is proper, adds no reals because every generic sequence for M has a lower bound, and has the property (iv). So the preservation arguments for cardinals, P-points, the Laver property, splitting families and partitions, and the
-aleph2-chain condition, apply without change. The other iterands (Mathias, Cohen, Hechler, Laver, Miller, Sacks, narrow sets, big families, wide trees, partition promises) keep every Souslin tree, and Miyamoto's theorem gives that S is Souslin at the end. Now force with S.
-
-* F holds by Theorem C. There is no uncountable Q-set, t = aleph1, and c, 2^aleph1, the five cardinals of the table, Borel's conjecture when b > aleph1 (or its failure) and a partition of [0,1] into aleph1 closed sets are kept, by the list in "Forcing with one of two Souslin trees".
-* Souslin's hypothesis holds. An S-name for a Souslin tree appears at an intermediate stage, where it is also Souslin after S. The next R_S destroys it.
-* In cells 11 and 12 no partition appears, by Lemma 8.
-
-Theorem D gives the plain rows. QED
-The properties of R which this uses are taken from the descriptions in `universe-combinations.md`. I did not check the Lean proofs of the thirteen rows for other uses of R.
+R_S in place of R. At a stage N the iterand is R_S computed in N if omega1 is preserved, CH holds and S is Souslin in N, and the trivial poset otherwise.
+*Values.* The Lean proofs of these rows use four facts about R (text search by the referee): the isomorphism condition `IsPicIn`, total properness and its consequences, definability of the iterand, and that R destroys Souslin trees. R_S has the first by Proposition 6 (iv), the second by (i), and is definable from S. So
+c = aleph2 < 2^aleph1, the aleph2-chain condition, CH at earlier stages, the five cardinals, Borel's conjecture and the partitions come out as for R.
+*S survives.* The iteration theorem is LEAN (`souslin_of_steps`). Single steps are LEAN for Mathias, Laver, Miller, wide trees, big families and the finitely decisive posets, among them the partition promises. Cohen forcing is countable. Hechler forcing and the narrow-set poset are sigma-centred.
+For R_S use Proposition 6 (ii). For Sacks forcing the step follows by fusion, with finitely many values at each step (LEAN has only the pure iteration).
+*Souslin's hypothesis after S.* An S-name for a Souslin tree is coded by a set of size aleph1, so it is in some stage. It is forced to be Souslin over that stage, as omega1 is preserved later, and it reduces to a suitable name. The next R_S adds, by Lemma 4 (iii) and density in S, nodes of unboundedly many heights with first coordinate in the branch.
+So S forces an uncountable antichain. Hence at the last stage S is Souslin and forces that there is no Souslin tree.
+*Forcing with S.* F holds by Theorem C. By `Forcing/SouslinExtension`, which treats any single binary Souslin tree, there is no uncountable Q-set, t = aleph1, and c, 2^aleph1, the five cardinals, Borel's conjecture when b > aleph1 (or its failure) and a partition of [0,1] into aleph1 closed sets are kept.
+In cells 11 and 12 no partition appears, by Lemma 8. Theorem D gives the plain rows. QED
 
 **Lemma 8.** Over the models with partition promises, forcing with a Souslin tree S of the ground adds no partition of 2^omega into aleph1 closed sets.
-*Proof.* Let s0 force (K_i) to be one. S adds no reals, so some s >= s0 decides the complement T of the union of the basic open sets covered by countably many K_i. T is not empty, and s forces that no K_i contains a nonempty relatively open part of T. Let F be the set of all closed C such that some s' >= s forces C to be some K_i. It has at most aleph1 elements, none
-contains a nonempty relatively open part of T, and by the aleph2-chain condition F and T are in an intermediate model. So (T,F) is a condition at every later stage, and by density some later stage adds a point of T in no element of F. But s forces that point to be in some K_i. QED
+*Proof.* Let s0 force (K_i) to be one. S adds no reals, so some s >= s0 decides the complement T of the union of the basic open sets covered by countably many K_i. T is not empty, because the partition has aleph1 nonempty pieces, and s forces that no K_i contains a nonempty relatively open part of T. Let F be the set of all closed C such that some s' >= s forces C to be some K_i. It has at most aleph1 elements, and none
+contains a nonempty relatively open part of T. So T has no isolated point, and it is a perfect set. The family F is point-countable at each stage: if x is in distinct members C, C' of F, then nodes s_C, s_C' >= s forcing them to be pieces are incompatible, and S is Souslin at that stage, hence ccc.
+By the aleph2-chain condition F and T are in an intermediate model. So (T,F) is a condition at every later stage, and by density some later stage adds a point of T in no element of F. But s forces that point to be in some K_i. QED
 
 **Corollary 9.** F holds in some model of the **power T** rows of cells 11 and 12. *Proof.* Those models keep a pair of Souslin trees with ccc product. Force with one of them and use Theorem C and Lemma 8. QED
 
@@ -202,11 +203,12 @@ converse fails: model 2 satisfies F+, but 2^aleph1 = c there.
 (`not_hereditarilyParacompact`, `completelyNormal`, `corson`). No cardinal hypothesis enters there.
 *Supports.* Subsets of Q-sets are Q-sets, so there is one of size aleph1. Then 2^aleph0 = 2^aleph1, so aleph1 < c, and a separable metrizable space of size less than c is zero-dimensional. So we may take {q_a : a < omega1} in the Cantor set. Let X_a be the set of (codes of) initial segments of q_a. By normality of the space of nodes and branches,
 every partition of omega1 is induced by a set of levels modulo finite sets.
-*Layer.* Let T be a normal Souslin tree of countable sequences with infinitely many successors at each node, and Y the compact space of paths (downward closed chains) of T, a subspace of 2^T. For t in T let C_t be the clopen set of paths containing t. These sets separate points, are not empty, and each path is countable. Enumerate T as (t_a) and let a have the word
+*Layer.* Let T be a normal Souslin tree, closed under limits of its branches at its nodes, with infinitely many successors at each node. From a binary tree T0 take the nodes of height 0 or a limit: antichains stay countable, and a node of height alpha has 2^n extensions
+of height alpha + n, each of which extends to height alpha + omega. Infinite splitting is needed, as in a binary tree each path with a last node is isolated in the path space. Let Y be the compact space of paths (downward closed chains) of T, a subspace of 2^T. For t in T let C_t be the clopen set of paths containing t. These sets, with the whole space under one more label, separate points and are not empty, and each path is countable. Enumerate T as (t_a) and let a have the word
 t_a at every level n in X_a.
-*Y is hereditarily Lindelof.* Let W be the union of a family U of open sets. For t in T let x_t be the path ending with t, and P = {t : x_t in W}. For t in P choose U_t in U and a finite set e(t) of successors of t such that U_t contains all paths which contain t and miss e(t). The set of u such that some t < u in P has u above no element of e(t), or no element of P is above or equal to u, is dense and open. Let M be a countable
+*Y is hereditarily Lindelof.* Let W be the union of a family U of open sets. For t in T let x_t be the path ending with t, and P = {t : x_t in W}. For t in P choose U_t in U and a finite set e(t) of successors of t such that U_t contains all paths which contain t and miss e(t). The set of u such that some t < u in P has u above or equal to no element of e(t), or no element of P is above or equal to u, is dense and open. Let M be a countable
 elementary submodel containing all this, of height delta, and x in W. We show that x is in a member of U n M. If x is in M this is clear. Otherwise x has length at least delta or is a path of limit length without upper bound in T. If x has limit length and no upper bound in T, then C_t is contained in a member of U for some t in x. If t can be taken of height less than delta, it is in M and we are done. If not, x has length greater than delta and x_t is in W for such a t.
-In the remaining cases let u be the node of height delta above x|delta. Then P has elements above or equal to u, or (if x has length delta) arbitrarily high elements below u. Since u is above an element of the dense open set in M, there is t < u in P n M with u above no element of e(t). So x is in U_t.
+In the remaining cases let u be the node of height delta above x|delta. Then P has elements above or equal to u, or (if x has length delta) arbitrarily high elements below u. Since u is above an element of the dense open set in M, there is t < u in P n M with u above or equal to no element of e(t). So x is in U_t.
 Hence Y is compact and perfectly normal, so completely normal.
 *Selections.* Note that C_t is contained in C_{t'} if t' <= t. Let D be a subset of omega1. For each n let m(n,i) (i < omega) enumerate the minimal elements of {t_a : a in D, n in X_a}. They form an antichain, which is countable. Let delta be a countable ordinal greater than the heights of all m(n,i). For each t in T of height at most delta let f_t(n) be the least i with m(n,i) <= t, or 0 if there is none.
 **These are countably many functions**, so some g dominates them all. Let F_n be the set of a with t_a = m(n,i), i <= g(n). It is a finite subset of {a in D : n in X_a}. Let a be in D, and let t be t_a or its restriction to height delta, whichever is shorter. For n in X_a some m(n,i) is below t_a, so it is below t, and for almost all n the least such i = f_t(n) is at most g(n). So the cone of a at level n is contained in that
@@ -226,54 +228,144 @@ In P a condition is a finite set F of indices with, for each alpha in F, a finit
 Let J, J' be uncountable subsets of I, and let E be a uniform ultrafilter on J'. *For all but countably many eta in J, p_eta is compatible with p_xi for E-almost all xi.* Otherwise, as B is point-countable, there are e, i, j and an uncountable set of eta in J such that {xi in J' : y^e(xi,i,j) in L^e_eta} is in E. Then the sets L^e_eta for these eta are centred, a contradiction.
 Remove countably many elements from I so that each set {xi in I : f(xi,n) = v} is empty or uncountable. As f is filling there is n > k such that J_v = {xi in I : f(xi,n) = v} is not empty for v < n. Take uniform ultrafilters E_v on J_v. Choose xi_0, xi_1, ... in turn, with xi_v in J_v compatible with the earlier ones and compatible with E_w-almost all members of J_w for w > v. QED
 
-## 7. Rules in ZFC
+## 7. Uniformising one ladder system: not F and not Hp without a Q-set
 
-* ~E => ~F.  F+ => F.  F+ => Hp.  U => ~F.
-* Co => Hp.
-* **~O, ~E => ~Hp** (Theorem E). No condition on b is needed.
-* BN decides neither F nor Hp. X does not decide F. ~F does not imply ~Hp (model 4). Hp does not imply Co (model 2, or Theorem G).
+Fix a stationary E, a subset of the limit ordinals below omega1, whose complement T is also stationary, and ladders h_d (d in E), increasing and cofinal in d.
+**U_w(E)**: for all functions f_d : ran h_d -> omega (d in E) there is u : omega1 -> omega with u(x) = f_d(x) for all but finitely many x in ran h_d, for each d in E. Clearly U_w(E) => U => ~F.
 
-## 8. The 101 rows
+**The poset U_E (at a given stage).** Take the countable-support product, over all families f = (f_d) of the current model, of the posets Q_f. A condition of Q_f is a function u from a countable ordinal a to omega with u = f_d almost everywhere on ran h_d for all d <= a in E. The order is extension.
 
-* **F is false in 35 rows**, those with an uncountable Q-set: the 32 Q entries, both rows t > aleph1, and MA(aleph1). No rule decides F in the other 66.
-* **F is realised in 61 of these 66 rows.** F+ in 31: CH with a tree; power T and plain T of the thirteen cells other than 2, 11, 12; power S and plain S of cells 6 and 9. F by Theorem C in plain T of cells 11, 12 and plain S of cells 1, 5; by Corollary 9 in power T of cells 11, 12; and by Theorem 7 in the
-  remaining 13 power S and 11 plain S rows outside cell 2.
-  The other five are CH with Souslin's hypothesis (CONDITIONAL, section 4) and the four rows of cell 2, which are not known to occur.
-* **Hp is true in 1 row** (MA(aleph1)) **and false in 17**: t > aleph1 with a tree, and the Q T rows of all sixteen cells. Two of these, the Q T rows of cells 2 and 6, are not known to occur. No rule decides Hp in the other 83: the 16 Q S rows, t > aleph1 with Souslin's hypothesis, and the 66 rows with E.
-  Hp is realised in the 31 rows with F+ and in the row t > aleph1 with Souslin's hypothesis. Its failure is realised in at least one of the two CH rows.
+**Lemma 10 (PROVED HERE).** (i) Each u in Q_f of height a extends to every height a' in (a,omega1), with finitely many values above a prescribed.
+(ii) U_E is totally proper: if M is a countable elementary submodel containing U_E and p, there is q <= p such that each dense set in M has a member in M above q. So U_E adds no countable sequences of ordinals.
+(iii) U_E keeps every Souslin tree. (iv) If the height d of M is not in E, every descending sequence in M that meets all dense sets in M has a lower bound. For isomorphic M1, M2 of this height, by an isomorphism h which is the identity on their intersection, a sequence in M1 and its image have a common lower bound.
+*Proof.* (i) The ladders of the countably many d in (a,a'] become pairwise disjoint and lie above a after removing a finite set from each. Copy f_d on these sets and change finitely many values.
+(ii) Let d be the height of M. If d is not in E use (iv). Let d be in E, and enumerate the dense sets in M as D_n. Given p_n in M and a finite set Phi_n of its coordinates, choose in M a countable elementary submodel N of some H(theta') with p_n, D_n, Phi_n in N, and let b < d be its height.
+The set r = ran h_d n b is finite, so r and the finite functions f_d|r, for f in Phi_n, are in N. By (i) there is p' <= p_n in N whose coordinates in Phi_n have height above max r and agree with f_d on the part of r above their old height. Let p_{n+1} <= p' be in D_n n N. Its heights are below b, so its coordinates in Phi_n make no error
+at points of ran h_d added in this step. Arrange that the Phi_n increase and exhaust the supports. The union q has height d in each coordinate, and in coordinate f it differs from f_d only at points decided before f entered Phi_n, which are finitely many. So q is a condition.
+(iii) Let S be a Souslin tree and A a name for a maximal antichain, both in M. Treat also the countably many nodes t of S of height d. With N and p' as before, the set of x in S such that some r <= p' forces x to be above or equal to a member of A is dense and open in S, and it is in N. As S is Souslin, t|b is above a member of this set in N. Take p_{n+1} below the corresponding r in N.
+In the end q forces each node of height d to be above a member of A of height less than d. (iv) No condition is imposed at d. If f and h(f) are both in M1 then h(f) is in both models, so h(h(f)) = h(f) and f = h(f). Hence the unions of the two sequences agree on common coordinates. QED
 
-## 9. The open items compared with cell 2
+**Iteration (standard, checked only in outline).** Take a countable-support iteration of length omega2 over CH, in which U_E is used cofinally often and the other iterands are proper and satisfy the isomorphism condition. U_E satisfies that condition only for models of height in T. This is enough for the usual proofs of the aleph2-chain condition and of CH at earlier stages: they choose
+countable models with a given parameter, thin out by CH, and use only the common height of the models chosen, which may be taken in T because T is stationary. All iterands are fully proper, so omega1 and the stationarity of E and T are kept. *Not possible with isomorphic models of height in E:* two families f and h(f) may differ at d. This agrees with the
+theorem of Devlin and Shelah that full uniformization on a club gives 2^aleph0 = 2^aleph1. **To formalise:** the iteration theorem in `Forcing/ProperIteration` assumes `IsPicIn` for all models. It has to be stated for models of height in a stationary set.
 
-None of these concerns a library model. **The obstruction for cell 2** is that no model of any kind is known. The known route needs a proper forcing over CH that adds a dominating real, captures a set X' along every function and leaves a set X avoiding narrow sets, all this
-persisting at countable-support limits, and cell 2 needs s > aleph1 as well. So it is a preservation theorem for several requirements that pull against each other.
+**Theorem 11.** *not F* holds in some model of **every power S, plain S, power T and plain T row of the thirteen cells other than 2, 6, 9**, and of the row CH with a Souslin tree.
+*Proof.* Start with CH, diamond and 2^aleph1 = aleph3. For the S rows take the library's iteration with R for the power S row and use U_E at cofinally many further stages. For the T rows do the same without R. Values: by section 4 the proofs for these rows use an added iterand only through total properness, the isomorphism condition and definability. All the iterands other than R keep Souslin trees, and
+so does U_E, so a Souslin tree of the ground survives when R is left out. By the chain condition each family f of the last model is in an earlier stage, and a later U_E uniformises it. So U_w(E) holds, and F fails. The power rows have 2^aleph1 > c, so they have no uncountable Q-set. The collapse of 2^aleph1 to aleph2 adds no omega1-sequences and gives the plain rows. For cells 11 and 12 the partition promises exclude partitions
+directly; no forcing with a tree is needed at the end.
+*CH.* Iterate U_E alone over CH and diamond. For M of height in T every generic sequence in M has a lower bound, found coordinate by coordinate from (iv), so no reals are added. A ground Souslin tree survives. QED
 
-1. **F with CH and Souslin's hypothesis.** Much easier than cell 2. The forcing is given, its single step is proved, and the iteration theorem is a repetition of a proof that exists in Lean for R. I expect it to be true.
-2. **F in the four rows of cell 2.** Contained in cell 2. If a power T or plain T row is realised with a pair of Souslin trees with ccc product, forcing with one gives F by Theorem C.
-3. **Hp in the Q S rows**, that is, with an uncountable Q-set and Souslin's hypothesis. Here models are known (except in cells 2 and 6), and the question is which way Hp goes.
-   * *Failure by Theorem E* needs a tree at the end. If (t_a) is a sequence of distinct nodes with an uncountable antichain, cover fails for that antichain, because F_n is finite. If the tree has an uncountable branch, the compactum is not Corson. So other layers are needed.
-   * *Failure by finite trees.* Gruenhage-Koszmider, Fund. Math. 149 (1996) 143-166 (introduction and Proposition 1 read) use the layers omega1^{<=n} and no Souslin tree, with a countable-support iteration of Judah-Shelah coding over CH. Their condition (iii) gives our `cover`. The authors state that MA(aleph1) and
-     every uncountable finite-support iteration destroy the stronger condition (**) which they use. So their construction suits at most the cells built with countable supports.
-     **Missing for cells 11 and 12:** Souslin trees used as iterands should keep condition (iii). For a new set A in V[b] each set of a decided by one node of the branch is covered, but the uncountably many covers need not be replaced by one. This is one requirement on an iteration that exists, so it looks weaker than cell 2.
-   * *Truth by the method of Theorem G* meets a real obstacle if b = aleph1. **The poset P of Lemma 1 can add a bound for uncountably many members of an unbounded family (b_xi : xi < omega1) of increasing functions.** Take indices g(m,k) and a(xi), and points y(xi,j), with y(xi,j) in B(g(m,k)) iff m >= j and k <= b_xi(m), B(a(xi)) empty, Y_{a(xi)} = {y(xi,j) : j < omega}, and countable sets of new points for the g(m,k). The hypotheses
-     of the lemma hold: a finite set of g(m,k) covers only finitely many points of Y_{a(xi)}. If A is the generic set, every m has some g(m,k) in A by density, and the least such k is a function of m. If a(xi) is in A and y(xi,j) is in the range of its function, then k > b_xi(m) for g(m,k) in A with m >= j. So this function bounds b_xi. By the ccc some condition forces uncountably many a(xi) into A.
-     Hence one would have to treat only those families that come from Corson compacta, or find another proof. The analogous problem with a_xi splitting late reals arises in cell 5.
-   This is one conflict (Q-set coding and Hp against b = aleph1), where cell 2 has at least three requirements. I do not claim that it is as hard as cell 2.
-4. **Hp in the 35 rows with E where F+ is not known**, for instance those of Theorem 7. Forcing with S last gives F and not obviously Hp. A positive answer to item 5 would settle 30 of them. No forcing obstruction is involved.
-5. **F => F+? F => Hp?** ZFC questions about replacing character aleph1 by countable character in Lemma 1. A model of F without Hp would answer both. This is not comparable with cell 2, and I found no obstruction to either answer.
-6. **Not F with neither CH nor a Q-set.** An iteration must uniformize one ladder system and keep a witness against uncountable Q-sets, or avoid adding a final generic object of the kinds in Theorems A, B, C. The form is that of cell 2 (a preservation theorem for an iteration), but with one requirement to be kept. I have made no serious attempt.
-   That adding reals restores F is proved only for the extensions in section 4.
+So **not F with neither CH nor an uncountable Q-set is consistent**, relative to ZFC alone. The Devlin-Shelah model followed by Cohen reals, random reals, or a Souslin branch does not work, by Theorems A and C. The posets U_E must be mixed with the posets which add reals.
 
-I have not searched the literature systematically for any of these items and do not claim that they are open there.
+### Lindelof cones
 
-## 10. Sources
+**LC** (Lindelof cones): there are a compact hereditarily Lindelof space Y and distinct nonempty clopen sets C_a (a < omega1), point-countable and, with countably many further clopen sets, separating the points of Y. Then the union of any subfamily of (C_a) is the union of a countable subfamily.
+
+**Theorem 12 (PROVED HERE).** (i) LC + U_w(E) => ~Hp. (ii) LC + an uncountable Q-set + b > aleph1 => ~Hp.
+*Proof.* (i) We give an `LSys` in the sense of `LadderCones/Space.lean`. Tips are the members of E, levels are the pairs (x,k) in omega1 x omega with rank k, tip d has the levels (h_d(k),k), and each level is a copy of Y in which d has the cone C_d. `low`, `unbounded`, `nonempty`, `inj` are clear. `crowded`: a choice d -> (h_d(k_d),k_d) is regressive, so by Fodor it is constant on a stationary set.
+`select`: let S be a set of tips. For each level i let S_i be the set of members of S with level i, and let b_{i,0}, b_{i,1}, ... in S_i be such that their cones cover the union of the cones of S_i. For d in S and i on its ladder let f_d(i) = 1 + the least m such that C_d is covered by the cones of b_{i,0},...,b_{i,m}; it exists by compactness. For d not in S let f_d(i) = 0.
+Let u uniformise this family, and let F_i be empty if u(i) = 0 and {b_{i,0},...,b_{i,u(i)-1}} otherwise. (A ladder meets x in at most one level, so u may be a function on omega1.) The resulting compactum is completely normal and not hereditarily paracompact (LEAN `LadderCones.completelyNormal`, `not_hereditarilyParacompact`). It is Corson because the cones are point-countable: the Lean
+proof for Eberlein compacta uses finiteness only for the function space, and the version for countable sets is the one in `CorsonCompacta/Compact`.
+(ii) Use `System` as in Theorem E, with the layer Y at every level n < omega. For a set D of indices the functions i_a(n), defined as f_d above, are aleph1 many, and b > aleph1 gives a common bound. QED
+
+A Souslin tree gives LC, by the proof of Theorem E. The next result gives LC without a Souslin tree.
+
+**Theorem 13 (PROVED HERE, in ZFC).** cof(N) = aleph1 implies LC. Moreover **cof(N) = aleph1 + an uncountable Q-set => ~Hp**.
+(The construction follows the pattern of Kunen's compact L-space under CH and of later work by Kunen and van Mill on Corson compacta with measures. I did not read these papers, and do not know whether the statement is in print.)
+*Proof.* *Cofinal family.* Let Z be a compact metrizable zero-dimensional space with a probability measure m. Call an increasing sequence (E_k) of closed sets with m(E_k) -> 1 *full*. There are aleph1 full sequences such that for each full (E_k) one of them, (E'_j), has every E'_j contained in some E_k. To see this choose k_n with m(E_{k_n}) > 1 - 2^-n and write the complement of E_{k_n} as a union of clopen sets c(n,j) of measure less than
+2^-n 4^-j (for j > 0; split the pieces, and choose k_n larger for c(n,0)). By Bartoszynski's theorem aleph1 slaloms S with |S(n,j)| <= n+j+1 capture all such functions c. Let W_n be the union of the members of all S(n,j), which we take of the prescribed measure. The measure of W_n tends to 0, and E'_j is the intersection of the complements of W_n for n >= j. All but finitely many c(n,j) are in S(n,j), so W_n contains the complement of E_{k_n} for almost all n.
+*Space.* Define compact Y_a and measures m_a for omega <= a <= omega1, as an inverse system. Y_omega is the Cantor set with the usual measure. At stage a choose a closed K_a in Y_a, of positive measure, all of whose nonempty relatively open subsets have positive measure, such that for each b < a and each of the first a full sequences chosen for Y_b, K_a is contained in the preimage of one member of the sequence. This is possible, as there are countably many
+requirements, each losing as little measure as we like. Let Y_{a+1} = Y_a x {0} u K_a x {1}, and divide the measure on K_a equally between its two copies. Let C_a be the set of points of Y = Y_{omega1} over K_a x {1}. **So for each full sequence (E_k) of any Y_b there is a' < omega1 such that for all a >= a', C_a lies over some E_k.** (*)
+*Point-countable.* Given y, apply (*) to the sets of points of Y_omega at distance at least 1/k from y|omega.
+*Hereditarily Lindelof.* Let O be open in Y. Choose a union O' of countably many basic clopen subsets of O with the same measure, given at a stage b, and let G be its complement. Write O' as an increasing union of compact L_k. Then (G u L_k) is full, so for a >= a' (which we take >= b) K_a is contained in some G u L_k, and K_a n G is clopen in K_a. We claim that y(a) = 0 for y in O n G and a >= a'. Otherwise some basic clopen B with y in B, contained in O and in C_a, has B n G null.
+Remove the coordinates of B from a' on, starting with the largest, e. If B requires the value 1 at e, then the projection of B n G is a relatively open subset of K_e n G, hence of K_e, and it is null and not empty. This contradicts the choice of K_e. If B requires 0 at e, the projection of B n G to stage e is again null, because half of the measure over K_e is kept. After finitely many steps we reach a, which is a contradiction.
+So O n G is homeomorphic to a subset of Y_{a'}, which is second countable, and O is a union of countably many basic clopen sets. This proves LC.
+*Q-set.* As in Theorem E let X_a (a < omega1) be levels in omega such that every partition is induced. Given D, let b_{n,0}, b_{n,1}, ... in D_n = {a in D : n in X_a} have cones with the same union O_n as all cones of D_n, all at a stage b. Choose g so that the union L_n of the cones of b_{n,i}, i <= g(n), misses less than 2^-n of O_n. The sets E_k = intersection over n >= k of (complement of O_n) u L_n form a full sequence.
+By (*) for each a in D from some a' on there is k with C_a contained in (complement of O_n) u L_n for n >= k. For n in X_a also C_a is contained in O_n, hence in L_n. Increase g so that it works for the countably many a in D below a' too. This is `cover`. QED
+
+**Theorem 14.** *not Hp* holds in some model of
+(a) the **power T and plain T** rows of the thirteen cells other than 2, 6, 9, and CH with a Souslin tree;
+(b) the **power S and plain S** rows of cells **12 and 12P**; (c) the **Q S** rows of cells **12 and 12P**.
+*Proof.* (a) The models of Theorem 11 have a Souslin tree and U_w(E). Use Theorem 12 (i). (b) The iterands in the models of Theorem 11 for these cells are partition promises or Sacks forcing, R, and U_E. The first two have the Sacks property and the others add no reals. The Sacks property is kept by countable supports (published, Shelah; not read), so the slaloms of the ground capture every function and cof(N) = aleph1. Use Theorems 13 and 12 (i).
+(c) The models of the library use the coding posets of Judah and Shelah, partition posets (cell 12), and Souslin trees, all with the Sacks property. So cof(N) = aleph1, and Theorem 13 applies. QED
+In (b) there is no Souslin tree and no uncountable Q-set. So not Hp needs neither.
+
+## 8. Rules in ZFC
+
+* ~E => ~F.  F+ => F.  F+ => Hp.  U => ~F.  Co => Hp.
+* ~O, ~E => ~Hp (Theorem E). cof(N) = aleph1, ~E => ~Hp (Theorem 13). LC, U_w(E) => ~Hp, in particular ~O, U_w(E) => ~Hp and cof(N) = aleph1, U_w(E) => ~Hp (Theorem 12). LC, ~E, Hu => ~Hp.
+* BN decides neither F nor Hp. **E together with ~BN decides neither** (Theorems 11, 14). X decides neither. ~F does not imply ~Hp (model 4). Hp does not imply Co (model 2, or Theorem G).
+* New principles for the working list: **U_w(E)** (or U), **LC**, **cof(N) = aleph1**.
+
+## 9. The 101 rows
+
+"Realised" here means by a proof in this file or a cited one, over models which are in Lean or are described above. No large cardinal is used. The new models of section 7 are not yet in Lean.
+
+| | decided by a rule | both values realised | only one realised | none |
+|---|--:|--:|--:|--:|
+| F | 35 (false) | 53 | 8 (true) | 5 |
+| Hp | 18 (1 true, 17 false) | 23 | 9 true, 10 false | 41 |
+
+* **F.** False by rule: the 32 Q rows, both rows t > aleph1, MA(aleph1). Both values: CH T, and power and plain, T and S, of the thirteen cells other than 2, 6, 9 (1 + 52). Only F: the four rows with E of cell 6 and of cell 9. None: CH S, and the four rows with E of cell 2.
+  F is realised in 61 rows: F+ in 31 (CH T; power T and plain T of the thirteen cells other than 2, 11, 12; power S and plain S of 6 and 9), the others by Theorem C, Corollary 9 and Theorem 7.
+* **Hp.** By rule: true for MA(aleph1); false for t > aleph1 with a tree and the 16 Q T rows (those of cells 2 and 6 are not known to occur). Both values: CH T, and power T and plain T of cells 1, 2B, 3, 4, 5, 6B, 7, 8, 10, 11P, 12P (1 + 22). Only true: the T and S rows with E of cells 6 and 9 (8), and t > aleph1 S.
+  Only false: power T and plain T of 11, 12 (4); power S and plain S of 12, 12P (4); Q S of 12, 12P (2). None: Q S of the other 14 cells; CH S; the four rows with E of cell 2; power S and plain S of 1, 2B, 3, 4, 5, 6B, 7, 8, 10, 11, 11P (22).
+* **The pair (F, Hp).** Decided by rules in 18 rows: (0,1) for MA(aleph1), (0,0) in the 17 others. In the other 17 rows without E, F is false and Hp varies: (0,1) is realised for t > aleph1 S, (0,0) for Q S of 12 and 12P, and nothing is known for the other 14 Q S rows.
+  In the 66 rows with E: (1,1) and (0,0) are both realised in 23, only (1,1) in 8, only (0,0) in 8 (power T, plain T of 11, 12; power S, plain S of 12, 12P), and in 27 no pair is realised. In 22 of these 27 both values of F are realised and Hp is not known in the models.
+  **The pairs (1,0) and (0,1) are not realised in any row with E.** (1,0) would refute F => Hp.
+
+## 10. Remaining items: attempts, where they stop, what to try next
+
+These are records of attempts, not claims about difficulty. No systematic literature search was made for any of them.
+
+**A. not Hp in the S rows of cells other than 12, 12P (22 rows with E, and Q S).** By Theorem 12 it is enough to keep one family with LC while all Souslin trees die, with U_w(E) for the rows with E, or a Q-set and b > aleph1 for Q S of cells 1, 2B, 5, 6B.
+1. *A property kept by every poset without new reals.* For the space of Theorem 13 let (N) say: for each closed set G of a countable stage, only countably many a have K_a n G null and not empty. (N) gives LC, and R, U_E and Souslin trees keep it, because it is about reals. **It stops** at posets which add reals without the Sacks property. A Cohen real gives a closed null set which meets uncountably many K_a.
+   For wide trees, or forcings which keep one point random over N[G], the known preservation arguments give a generic condition for one point at a time, and here one condition is needed for all K_a with a at least the height of N.
+2. *sigma-centred posets keep LC* (proved: if p_x forces a_x into the set, for uncountably many x in one centred piece, finitely many of the cones cover a later one, and a common lower bound gives a contradiction). Finite-support limits keep it too, as for Souslin trees. So for cells 1 and 5 one can iterate as in "coherent tree" with an LC family in place of S. **It stops** at a Souslin tree T that appears later and forces LC to fail for the family. Forcing with T is then not allowed, and I have no ccc
+   poset which kills T and keeps the family. If the cones contain a copy of T no such poset exists.
+3. *The construction of Gruenhage and Koszmider* (whole paper now read) with Souslin trees as further countable-support iterands, for Q S of 11 and 11P. Their Proposition 18 gives one countable ordinal which serves for all tips at once. Its proof handles at each level finitely many possibilities for the names and uses that the first, sigma-closed, stage is generic. A Souslin tree offers one possibility at each step, by extending its node.
+   **It stops** at writing Lemma 19 of that paper for such coordinates: the lower bound for the tree coordinate must be a node at the height of the model, fixed before the fusion starts, and the dense sets then have to be met below this node together with the frame. This looks feasible and I did not complete it.
+   *Next:* complete 3 first. For the rows with E, replace the measure in 1 by a condition adapted to wide trees, for example with K_a slowly branching; one then needs another ccc substitute for the measure. For 2, look for an LC family for which every Souslin tree of every sigma-centred extension keeps it.
+
+**B. Hp true in the Q S rows.** False in some model for 12 and 12P. For the others:
+1. *Fill the posets of Lemma 1 along the iteration.* **It stops** for b = aleph1. These posets can add a bound for uncountably many members of an unbounded family (b_x : x < omega1) of increasing functions. Take indices g(m,k) and a(x), points y(x,j) in B(g(m,k)) iff m >= j and k <= b_x(m), B(a(x)) empty, Y_{a(x)} = {y(x,j) : j < omega}, and countable sets of new points for the g(m,k). A finite set of g(m,k) covers finitely many points of each Y_{a(x)}, so the hypotheses hold.
+   In the generic set A let k(m) be least with g(m,k(m)) in A. If a(x) is in A then k(m) > b_x(m) for almost all m, and by the ccc some condition puts uncountably many a(x) into A. The same coding with splitting sets affects cell 5.
+2. *Filling posets as in Theorem G* keep unbounded families of the ground, but that iteration also gives t > aleph1. **It stops** because the powers of the posets of Lemma 1 are filling only for the function f fixed at the start, while in the cells with t = aleph1 a tower must be kept as well, and I found no argument that a filling poset keeps a tower.
+   *Next:* use only families B, Y coming from Corson compacta. For these, point-countability of the cones may prevent the coding in 1.
+
+**C. Hp true in the S rows with E outside cells 6 and 9.**
+1. *F+ by Theorem A (2) with R among the iterands.* R is definable, so the automorphisms exist. **It stops** at the agreement of G and G' on M*. A condition of R names whole Souslin trees, which may depend on the changed bit although their names are in M*. The two filters then contain nodes of different trees.
+2. *Force with S at the end* (Theorem 7). This gives F. **It stops** at character aleph1: a neighbourhood with an index below omega1 need not be decided by a node of countable height, so the sets K_a of Lemma 1 are not treated.
+3. LEAD: Tall and Larson-Tall derive from PFA(S)[S] that normal locally compact spaces are aleph1-cwH (I recall this and did not read a proof of this form). With Gruenhage-Koszmider (a) this would give Hp in plain S of cell 1. To count it, PFA(S) must be stated in Lean, a model built from a supercompact cardinal by the iteration that keeps S (Model 12 treats PFA), and the consequence proved after forcing with S.
+   *Next:* in 1, change the bits only on a set of stages which the trees in M* do not use, by letting R at each stage treat trees from a fixed list of size aleph1.
+
+**D. F => Hp, or a model of F without Hp.**
+1. *Proof.* If the sets K_a in Lemma 1 have countable character, F suffices: collapse them and isolate all other points. So **F implies hereditary paracompactness for all completely normal Corson compacta where uncountable closed discrete subsets of open subspaces can be expanded to discrete families of compact sets of countable character.** In all spaces from `System` and `LSys` the tips have countable character. **So every known failure of Hp in this file is also a failure of F**, and the pair (1,0)
+   needs a new kind of space. The general proof **stops** where a tip has character aleph1: a compact G_delta neighbourhood of the tip has countable character, but such sets need not form a discrete family.
+2. *Counter-model.* After forcing with a Souslin tree F holds and F+ is not known. One would use tips whose neighbourhoods have indices in omega1 and depend on the branch, so that a separating function can use the branch up to a height chosen after the tip. **It stops** at complete normality: I have such systems normalised for sets A read off from the branch, but not for all A in the extension.
+   *Next:* in 1 use that a Corson compactum has a dense set of points of countable character, and try to replace the tips by such points.
+
+**E. CH with Souslin's hypothesis (both values of F and Hp).** F: iterate R_S and force with S (end of section 4). not F and not Hp: iterate R and U_E, since CH gives cof(N) = aleph1 and Theorems 12, 13 apply. Both are CONDITIONAL on the same thing: that no reals are added.
+1. For U_E alone this is immediate from Lemma 10 (iv). 2. For R alone it is LEAN (`Forcing/NoNewReals`). For the mixture one would run that proof with models of height in T only, where U_E imposes no condition. **It stops** only because I have not gone through the induction of `NoNewReals` with this restriction. *Next:* do that.
+
+**F. not F and not Hp in cells 6 and 9 with E.**
+1. *Add random reals after uniformising* as in the library models. **It fails**: by Theorem A (1) this gives F+.
+2. *Cell 9 by countable supports.* Alternate Miller forcing with the posets PT_{f,g} of Bartoszynski and Judah, R (for S rows) and U_E. All are almost omega^omega-bounding, so b = aleph1. If all keep ground reals non-null, then non(N) = aleph1, and hence s = cov(M) = aleph1. PT_{f,g} makes the old reals meagre and Miller forcing gives d > aleph1. CONDITIONAL on the properties of PT_{f,g} and Miller forcing, which I recall from their book and have not checked, and on PT_{f,g} keeping Souslin trees for the T rows.
+   This would give not F in the four rows with E of cell 9, and not Hp in its T rows.
+3. *Cell 6* needs in addition the failure of Borel's conjecture with b > aleph1 = cov(M). Laver forcing with U_E gives Borel's conjecture, so it realises cell 6B. **It stops** at keeping one uncountable strong measure zero set along an iteration that adds dominating reals and no Cohen reals. *Next:* check 2; for cell 6 try aleph1 random reals only, where Theorem A does not apply.
+
+**G. Cell 2.** Models of its rows are not known, so nothing can be said for F or Hp with E. If a power T row is realised by countable supports over CH, Theorems 11 and 14 (a) apply to the same iteration.
+
+## 11. Sources
 
 * **Gruenhage-Koszmider, Fund. Math. 149 (1996) 275-285.** Whole text read, with the proofs, in the publisher's PDF (matwbn.icm.edu.pl). The proof of Lemma 1 and the use of MA in the main proof were checked for section 6. I did not rederive every other step. It relies on Balogh (Canad. J. Math. 38 (1986)) and Gruenhage-Michael, which I did not read. The library proves
   a statement of Balogh's kind (`normal_locallyCompact_t2_metalindelof_paracompact_of_cwh`).
-* **Gruenhage-Koszmider, the same volume, 143-166.** Abstract, introduction, Proposition 1 with proof, statement of Proposition 2, start of Section 2. The consistency proof was not read.
+* **Gruenhage-Koszmider, the same volume, 143-166.** Whole text read, including the consistency proof (Section 2). I did not rederive it.
 * **Taylor 1981.** Introduction, Theorem 2.1 with proof, the statement of Theorem 3.1 with its proof, statements of 4.1, 4.2, 4.4-4.6, Theorem 5.1 with proof (its ground is V = L).
 * **Devlin-Shelah 1979.** Introduction and Section 3 from Theorem 3.4 on; the middle was only searched.
 * **Larson-Tall 2010, preprint.** Statement of Lemma 14, the paragraph after it and the beginning of the proof. The proof of Theorem C is given above.
+* **Not read, recalled:** Bartoszynski's characterisation of cof(N) by slaloms; Shelah's preservation theorems for countable supports, and the chain condition from isomorphic models; Kunen, and Kunen and van Mill, on compact L-spaces and Corson compacta; Bartoszynski and Judah, *Set Theory*, on PT_{f,g}; Tall on PFA(S)[S].
 * **Not read:** Shelah's paper on Whitehead groups; Yakovlev (the fact used is in Lean); Watson's paper on uniformization and Suslin lines (Proc. Amer. Math. Soc. 98 (1986)), which the Lean file credits with the idea of replacing isolated points; Miyamoto's iteration theorem, used as in `universe-combinations.md`.
-* **Lean files read, nothing run:** `CorsonCompacta/{Selections,Space,Suslin,Answers}`, parts of `LadderCones`, `Forcing/TreePoset/{Poset,Promise,Fusion,Main}` and `Forcing/NoNewReals/Run` in part, `Forcing/MixedIteration/Model`.
+* **Lean files read, nothing run:** `CorsonCompacta/{Selections,Space,Suslin,Answers}`, `LadderCones/{Space,Compact,Raise}` and parts of the rest, `Forcing/TreePoset/{Poset,Promise,Fusion,Main}` and `Forcing/NoNewReals/Run` in part, `Forcing/MixedIteration/Model`.
 
 *This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.*
