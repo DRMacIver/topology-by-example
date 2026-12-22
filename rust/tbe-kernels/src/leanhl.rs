@@ -84,20 +84,118 @@ pub(crate) fn name_rest(c: char) -> bool {
             | '\u{1d62}'..='\u{1d6a}')
 }
 
+/// Find the first byte in `b` that needs HTML escaping (`&`, `<`, `>`, `"`, `'`), using 16-byte
+/// SIMD on aarch64 (NEON) and x86_64 (baseline SSE2).
+#[inline]
+pub fn find_escape_byte(b: &[u8]) -> Option<usize> {
+    let len = b.len();
+    let mut pos = 0usize;
+
+    #[cfg(target_arch = "aarch64")]
+    if len >= 16 {
+        unsafe {
+            use std::arch::aarch64::*;
+            let ptr = b.as_ptr();
+            let v_amp = vdupq_n_u8(b'&');
+            let v_lt = vdupq_n_u8(b'<');
+            let v_gt = vdupq_n_u8(b'>');
+            let v_dq = vdupq_n_u8(b'"');
+            let v_sq = vdupq_n_u8(b'\'');
+            const WEIGHTS: [u8; 16] = [1, 2, 4, 8, 16, 32, 64, 128, 1, 2, 4, 8, 16, 32, 64, 128];
+            let weights = vld1q_u8(WEIGHTS.as_ptr());
+            while pos + 16 <= len {
+                let v = vld1q_u8(ptr.add(pos));
+                let m = vorrq_u8(
+                    vorrq_u8(vceqq_u8(v, v_amp), vceqq_u8(v, v_lt)),
+                    vorrq_u8(
+                        vorrq_u8(vceqq_u8(v, v_gt), vceqq_u8(v, v_dq)),
+                        vceqq_u8(v, v_sq),
+                    ),
+                );
+                if vmaxvq_u8(m) != 0 {
+                    let masked = vandq_u8(m, weights);
+                    let lo = vaddv_u8(vget_low_u8(masked)) as u32;
+                    let hi = vaddv_u8(vget_high_u8(masked)) as u32;
+                    let mask = lo | (hi << 8);
+                    return Some(pos + mask.trailing_zeros() as usize);
+                }
+                pos += 16;
+            }
+        }
+    }
+
+    #[cfg(target_arch = "x86_64")]
+    if len >= 16 {
+        unsafe {
+            use std::arch::x86_64::*;
+            let ptr = b.as_ptr();
+            let v_amp = _mm_set1_epi8(b'&' as i8);
+            let v_lt = _mm_set1_epi8(b'<' as i8);
+            let v_gt = _mm_set1_epi8(b'>' as i8);
+            let v_dq = _mm_set1_epi8(b'"' as i8);
+            let v_sq = _mm_set1_epi8(b'\'' as i8);
+            while pos + 16 <= len {
+                let v = _mm_loadu_si128(ptr.add(pos) as *const __m128i);
+                let m = _mm_or_si128(
+                    _mm_or_si128(_mm_cmpeq_epi8(v, v_amp), _mm_cmpeq_epi8(v, v_lt)),
+                    _mm_or_si128(
+                        _mm_or_si128(_mm_cmpeq_epi8(v, v_gt), _mm_cmpeq_epi8(v, v_dq)),
+                        _mm_cmpeq_epi8(v, v_sq),
+                    ),
+                );
+                let mask = _mm_movemask_epi8(m) as u32;
+                if mask != 0 {
+                    return Some(pos + mask.trailing_zeros() as usize);
+                }
+                pos += 16;
+            }
+        }
+    }
+
+    while pos < len {
+        if matches!(b[pos], b'&' | b'<' | b'>' | b'"' | b'\'') {
+            return Some(pos);
+        }
+        pos += 1;
+    }
+    None
+}
+
 /// markupsafe's escaping (`&<>"'`).
+#[inline]
 pub fn escape_into(out: &mut String, s: &str) {
     let b = s.as_bytes();
+    if b.len() < 16 {
+        let mut from = 0;
+        for (i, &x) in b.iter().enumerate() {
+            let rep = match x {
+                b'&' => "&amp;",
+                b'<' => "&lt;",
+                b'>' => "&gt;",
+                b'"' => "&#34;",
+                b'\'' => "&#39;",
+                _ => continue,
+            };
+            out.push_str(&s[from..i]);
+            out.push_str(rep);
+            from = i + 1;
+        }
+        out.push_str(&s[from..]);
+        return;
+    }
     let mut from = 0;
-    for (i, &x) in b.iter().enumerate() {
-        let rep = match x {
+    while let Some(rel) = find_escape_byte(&b[from..]) {
+        let i = from + rel;
+        if i > from {
+            out.push_str(&s[from..i]);
+        }
+        let rep = match b[i] {
             b'&' => "&amp;",
             b'<' => "&lt;",
             b'>' => "&gt;",
             b'"' => "&#34;",
-            b'\'' => "&#39;",
-            _ => continue,
+            _ => "&#39;",
         };
-        out.push_str(&s[from..i]);
         out.push_str(rep);
         from = i + 1;
     }
@@ -389,27 +487,77 @@ impl Session {
     #[inline]
     fn href_idx(&mut self, hl: &Highlighter, tails: &Tails, ident: &str) -> Option<usize> {
         let root_pref = ident.starts_with("_root_.");
-        let h = if root_pref {
-            0
-        } else {
+        if !root_pref {
             let h = hash_of(ident);
-            if !tails.may_contain(h) {
+            let (may_ours, may_math) = tails.may_contain_split(h);
+            if !may_ours && !may_math {
                 return None;
             }
-            h
-        };
-        if !root_pref && !self.ns_in_mathlib {
-            let in_ours = tails.ours.contains(&h);
-            if !in_ours {
-                let oc_idx = self.active_opens;
-                if let Some(&k) = self.opens_caches[oc_idx].seen.get(ident) {
+            if !self.ns_in_mathlib {
+                if !may_ours {
+                    // Guaranteed not in `ours`: resolve directly from the persistent `(root, opens)` cache
+                    // without ever touching the multi-MB `tails.ours` HashSet.
+                    let oc_idx = self.active_opens;
+                    if let Some(&k) = self.opens_caches[oc_idx].seen.get(ident) {
+                        return (k != u32::MAX).then_some(k as usize);
+                    }
+                    let target = if tails.mathlib.contains(&h) {
+                        self.opens_caches[oc_idx]
+                            .scope
+                            .lookup_in(&hl.resolver.mathlib, ident, &mut self.buf)
+                            .map(Target::Url)
+                    } else {
+                        None
+                    };
+                    let k = match target {
+                        Some(t) => self.push_target(t),
+                        None => u32::MAX,
+                    };
+                    let seen = &mut self.opens_caches[oc_idx].seen;
+                    if seen.len() < SESSION_LIMIT {
+                        seen.insert(ident.into(), k);
+                    }
                     return (k != u32::MAX).then_some(k as usize);
                 }
-                let target = if tails.mathlib.contains(&h) {
-                    self.opens_caches[oc_idx]
-                        .scope
-                        .lookup_in(&hl.resolver.mathlib, ident, &mut self.buf)
-                        .map(Target::Url)
+                // Check the hot per-module `self.seen` cache BEFORE touching `tails.ours` or `tails.mathlib`.
+                if let Some(&k) = self.seen.get(ident) {
+                    return (k != u32::MAX).then_some(k as usize);
+                }
+                let in_ours = tails.ours.contains(&h);
+                if !in_ours {
+                    // Bloom false positive for `ours`: share Mathlib lookup across modules via `opens_caches`,
+                    // and also memoize in `self.seen` so repeat occurrences in this module never re-probe `tails.ours`.
+                    let oc_idx = self.active_opens;
+                    let k = if let Some(&k) = self.opens_caches[oc_idx].seen.get(ident) {
+                        k
+                    } else {
+                        let target = if may_math && tails.mathlib.contains(&h) {
+                            self.opens_caches[oc_idx]
+                                .scope
+                                .lookup_in(&hl.resolver.mathlib, ident, &mut self.buf)
+                                .map(Target::Url)
+                        } else {
+                            None
+                        };
+                        let k = match target {
+                            Some(t) => self.push_target(t),
+                            None => u32::MAX,
+                        };
+                        let seen = &mut self.opens_caches[oc_idx].seen;
+                        if seen.len() < SESSION_LIMIT {
+                            seen.insert(ident.into(), k);
+                        }
+                        k
+                    };
+                    self.seen.insert(ident.into(), k);
+                    return (k != u32::MAX).then_some(k as usize);
+                }
+                let scope = self.scope.as_ref().expect("a session is entered before it is asked");
+                let r = &hl.resolver;
+                let target = if let Some(hit) = scope.lookup_in(&r.decls, ident, &mut self.buf) {
+                    Some(Target::Local(hit))
+                } else if may_math && tails.mathlib.contains(&h) {
+                    scope.lookup_in(&r.mathlib, ident, &mut self.buf).map(Target::Url)
                 } else {
                     None
                 };
@@ -417,23 +565,30 @@ impl Session {
                     Some(t) => self.push_target(t),
                     None => u32::MAX,
                 };
-                let seen = &mut self.opens_caches[oc_idx].seen;
-                if seen.len() < SESSION_LIMIT {
-                    seen.insert(ident.into(), k);
-                }
+                self.seen.insert(ident.into(), k);
                 return (k != u32::MAX).then_some(k as usize);
             }
             if let Some(&k) = self.seen.get(ident) {
                 return (k != u32::MAX).then_some(k as usize);
             }
+            let in_ours = may_ours && tails.ours.contains(&h);
+            let in_mathlib = may_math && tails.mathlib.contains(&h);
+            if !in_ours && !in_mathlib {
+                self.seen.insert(ident.into(), u32::MAX);
+                return None;
+            }
             let scope = self.scope.as_ref().expect("a session is entered before it is asked");
             let r = &hl.resolver;
-            let target = if let Some(hit) = scope.lookup_in(&r.decls, ident, &mut self.buf) {
-                Some(Target::Local(hit))
-            } else if tails.mathlib.contains(&h) {
-                scope.lookup_in(&r.mathlib, ident, &mut self.buf).map(Target::Url)
+            let target = if in_ours {
+                if let Some(hit) = scope.lookup_in(&r.decls, ident, &mut self.buf) {
+                    Some(Target::Local(hit))
+                } else if in_mathlib {
+                    scope.lookup_in(&r.mathlib, ident, &mut self.buf).map(Target::Url)
+                } else {
+                    None
+                }
             } else {
-                None
+                scope.lookup_in(&r.mathlib, ident, &mut self.buf).map(Target::Url)
             };
             let k = match target {
                 Some(t) => self.push_target(t),
@@ -445,30 +600,8 @@ impl Session {
         if let Some(&k) = self.seen.get(ident) {
             return (k != u32::MAX).then_some(k as usize);
         }
-        let target = if root_pref {
-            let scope = self.scope.as_ref().expect("a session is entered before it is asked");
-            scope.lookup(&hl.resolver, ident, &mut self.buf)
-        } else {
-            let in_ours = tails.ours.contains(&h);
-            let in_mathlib = tails.mathlib.contains(&h);
-            if !in_ours && !in_mathlib {
-                self.seen.insert(ident.into(), u32::MAX);
-                return None;
-            }
-            let scope = self.scope.as_ref().expect("a session is entered before it is asked");
-            let r = &hl.resolver;
-            if in_ours {
-                if let Some(hit) = scope.lookup_in(&r.decls, ident, &mut self.buf) {
-                    Some(Target::Local(hit))
-                } else if in_mathlib {
-                    scope.lookup_in(&r.mathlib, ident, &mut self.buf).map(Target::Url)
-                } else {
-                    None
-                }
-            } else {
-                scope.lookup_in(&r.mathlib, ident, &mut self.buf).map(Target::Url)
-            }
-        };
+        let scope = self.scope.as_ref().expect("a session is entered before it is asked");
+        let target = scope.lookup(&hl.resolver, ident, &mut self.buf);
         let k = match target {
             Some(t) => self.push_target(t),
             None => u32::MAX,
@@ -521,11 +654,12 @@ const A_SPACE: u8 = 16;
 const A_WORD: u8 = 32;
 const A_DIGIT: u8 = 64;
 
-/// Hash sets of every declaration tail in our library and Mathlib, fronted by a compact 2-bit
-/// Bloom filter so unresolved local variables reject in two L2-cached bit checks without touching
-/// either `HashSet` or `Session::seen`.
+/// Hash sets of every declaration tail in our library and Mathlib, fronted by a compact
+/// cache-line-interleaved 2-bit split Bloom filter `(ours_word, mathlib_word)` so both
+/// unresolved local variables and Mathlib-only names are classified in one L2-cached read without
+/// touching either multi-MB `HashSet`.
 struct Tails {
-    bloom: Box<[u64]>,
+    bloom: Box<[(u64, u64)]>,
     mask: usize,
     ours: HashSet<u64>,
     mathlib: HashSet<u64>,
@@ -546,28 +680,46 @@ impl Tails {
                 }
             }
         }
-        let total = ours.len() + mathlib.len();
-        // ~16 bits per tail, rounded to a power of two (capped at 4M bits = 512 KB for L2 fit).
-        let bits = (total.saturating_mul(16)).clamp(1024, 1 << 22).next_power_of_two();
-        let mut bloom = vec![0u64; bits >> 6].into_boxed_slice();
+        let max_side = ours.len().max(mathlib.len());
+        // ~16 bits per tail per side, capped at 2M bits/side (512 KB total for L2 fit).
+        let bits = (max_side.saturating_mul(16)).clamp(1024, 1 << 21).next_power_of_two();
+        let mut bloom = vec![(0u64, 0u64); bits >> 6].into_boxed_slice();
         let mask = bits - 1;
-        for &h in ours.iter().chain(mathlib.iter()) {
+        for &h in &ours {
             let b1 = (h as usize) & mask;
             let b2 = ((h >> 24) as usize) & mask;
-            bloom[b1 >> 6] |= 1u64 << (b1 & 63);
-            bloom[b2 >> 6] |= 1u64 << (b2 & 63);
+            bloom[b1 >> 6].0 |= 1u64 << (b1 & 63);
+            bloom[b2 >> 6].0 |= 1u64 << (b2 & 63);
+        }
+        for &h in &mathlib {
+            let b1 = (h as usize) & mask;
+            let b2 = ((h >> 24) as usize) & mask;
+            bloom[b1 >> 6].1 |= 1u64 << (b1 & 63);
+            bloom[b2 >> 6].1 |= 1u64 << (b2 & 63);
         }
         Self { bloom, mask, ours, mathlib, mathlib_prefixes }
     }
 
     #[inline]
-    fn may_contain(&self, h: u64) -> bool {
+    fn may_contain_split(&self, h: u64) -> (bool, bool) {
         let b1 = (h as usize) & self.mask;
-        if (self.bloom[b1 >> 6] & (1u64 << (b1 & 63))) == 0 {
-            return false;
+        let m1 = 1u64 << (b1 & 63);
+        let (o1, x1) = self.bloom[b1 >> 6];
+        let o_ok = (o1 & m1) != 0;
+        let x_ok = (x1 & m1) != 0;
+        if !o_ok && !x_ok {
+            return (false, false);
         }
         let b2 = ((h >> 24) as usize) & self.mask;
-        (self.bloom[b2 >> 6] & (1u64 << (b2 & 63))) != 0
+        let m2 = 1u64 << (b2 & 63);
+        let (o2, x2) = self.bloom[b2 >> 6];
+        (o_ok && (o2 & m2) != 0, x_ok && (x2 & m2) != 0)
+    }
+
+    #[inline]
+    fn may_contain(&self, h: u64) -> bool {
+        let (o, m) = self.may_contain_split(h);
+        o || m
     }
 }
 
@@ -1719,5 +1871,38 @@ mod tests {
             }
         }
         assert!(answered > 1000 && linked > 500, "{answered} {linked}");
+    }
+
+    #[test]
+    fn simd_escape_into_matches_scalar() {
+        let specials = ["&", "<", ">", "\"", "'", "abc", "0123456789abcdef", "αβγ"];
+        let mut state = 0x1234_5678_9abc_def0u64;
+        for len in 0..160 {
+            let mut s = String::new();
+            while s.len() < len {
+                state ^= state << 13;
+                state ^= state >> 7;
+                state ^= state << 17;
+                if state % 11 == 0 {
+                    s.push_str(specials[(state as usize) % specials.len()]);
+                } else {
+                    s.push((b'a' + (state % 26) as u8) as char);
+                }
+            }
+            let mut got = String::new();
+            escape_into(&mut got, &s);
+            let mut expected = String::new();
+            for ch in s.chars() {
+                match ch {
+                    '&' => expected.push_str("&amp;"),
+                    '<' => expected.push_str("&lt;"),
+                    '>' => expected.push_str("&gt;"),
+                    '"' => expected.push_str("&#34;"),
+                    '\'' => expected.push_str("&#39;"),
+                    c => expected.push(c),
+                }
+            }
+            assert_eq!(got, expected, "{s:?}");
+        }
     }
 }

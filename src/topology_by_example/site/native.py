@@ -108,10 +108,16 @@ class _Host:
             return md.convert(text)
 
     def highlight(self, code: str, root: str, namespace: str, opens: list[str], self_href: str | None) -> str:
+        from .build import NATIVE_HIGHLIGHT
         from .lean_pages import highlight
 
         with _HIGHLIGHT_LOCK:
-            resolver = self.site.lean_resolver(root)
+            hl = self.site.__dict__.get("_native_highlighter") if NATIVE_HIGHLIGHT else None
+            if hl is not None and hasattr(hl, "lookup"):
+                lookup = hl.lookup
+                resolver = lambda ident, ns, op: lookup(ident, root, ns, list(op))  # noqa: E731
+            else:
+                resolver = self.site.lean_resolver(root)
             return str(highlight(code, resolver, namespace, tuple(opens), self_href))
 
     def lean_doc(self, text: str, root: str, namespace: str, opens: list[str], top: bool) -> str:
@@ -1622,8 +1628,6 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
             proofs = site.__dict__.get("_native_lean_proofs")
             if proofs is None:
                 raise SiteError("the Lean modules' proofs were released before the native renderer had them")
-            for depth in range(1, 5):
-                site.lean_resolver("../" * depth)
             _enqueue("lean-pages", lean_pages(site, proofs))
         if include_catalogue:
             _enqueue("catalogue-pages", catalogue_pages(site))

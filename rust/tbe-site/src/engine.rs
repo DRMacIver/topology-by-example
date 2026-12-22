@@ -391,8 +391,9 @@ pub fn recycle(html: String) {
 }
 
 /// Whether markupsafe's escaping changes `s`.
+#[inline]
 pub(crate) fn needs_escape(s: &str) -> bool {
-    s.bytes().any(|b| matches!(b, b'&' | b'<' | b'>' | b'"' | b'\''))
+    tbe_kernels::leanhl::find_escape_byte(s.as_bytes()).is_some()
 }
 
 /// What Jinja (with markupsafe) prints for a value.
