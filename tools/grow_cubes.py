@@ -151,6 +151,16 @@ ADDITIONAL += tuple(f"sum({x},two-pole-three-point-discrete)" for x in (
     "opposite-ordinal-product", "chain-hedgehog", "projective-plane-face-order",
     "private-extension(rigid-square)",
 ))
+CHAIN_ACYCLIC = ("real-projective-plane", "icosahedral-ray", "mixed-complex-ray", "twin-cones",
+                 "earring-torus")
+# The chain extension of a separable Hausdorff space or a countable T0 space is
+# rigid and keeps the homotopy type. The rationally acyclic inputs also give
+# Euler characteristic zero after adding the five-point space.
+ADDITIONAL += tuple(f"chain-extension({x})" for x in (
+    *CHAIN_ACYCLIC, "countable-power-circle", "aspherical-higman-chain",
+)) + tuple(f"sum(chain-extension({x}),two-pole-three-point-discrete)" for x in CHAIN_ACYCLIC) + (
+    "private-extension(chain-extension(coded-cylinder-space))",
+)
 # Partners selected from missing rows of the first two layers.
 EXTRA = (("product", "circle"), ("product", "figure-eight"),
          ("sum", "balogh-dowker"), ("sum", "circle-cross-real-projective-plane"),

@@ -2754,6 +2754,62 @@ Of the latter, 1,348 await a smaller face and 1,351 have passed the
 face check but still lack witnesses. The [search notes](frontier.md)
 record all remaining triple assignments and the commands for replay.
 
+### The chain extension
+
+The rigid extensions of the bouquet and the punctured plane are instances
+of one construction, now recorded as the
+[chain extension](../../content/operators/chain-extension.md). Attach
+$2n+1$ points in a chain at term $n$ of a sequence. The extension is
+[rigid](../../content/theorems/chain-extension-rigid.md) if the sequence is
+dense in a Hausdorff space, and also if it exhausts a countable $T_0$
+space. The sizes are odd because the attachment point may
+look like one more point of its chain, so the possible counts for index $n$
+are $2n+1$ and $2n+2$.
+
+Collapsing the chains preserves and reflects
+[homotopy groups](../../content/theorems/chain-extension-homotopy.md),
+[homology](../../content/theorems/chain-extension-homology.md) and
+[semilocal contractibility](../../content/theorems/chain-extension-local-homotopy.md).
+It also preserves and reflects
+[countable metacompactness and pseudocompactness](../../content/theorems/chain-extension-covers.md),
+which answers the question about the rigid bouquet. The Hausdorff case
+cannot help with cozero complementation when the original space is
+connected, perfectly normal and nondegenerate, since a complement of
+$X\setminus\{d_0\}$ would isolate $d_0$. The Alexandrov case can.
+
+Write $N$ for the [five-point space](#a-five-point-euler-correction) of
+Euler characteristic $-1$. Each row lists assignments completed together
+with a torsion homeomorphism group, counting each one once.
+
+| Space | Assignments | Count |
+| --- | --- | ---: |
+| `chain-extension(real-projective-plane)` | `-torsion-free-fundamental-group` with `-euler-characteristic-zero` | 1 |
+| the same plus $N$ | `-torsion-free-fundamental-group` with `+euler-characteristic-zero` | 1 |
+| `chain-extension(icosahedral-ray)` | `-torsion-free-fundamental-group` or `-finitely-generated-fundamental-group` with `+trivial-first-homology`; `-torsion-free-fundamental-group` with `+torsion-free-homology`; `-finitely-generated-fundamental-group` with `+finitely-generated-homology` | 4 |
+| the same plus $N$ | `-finitely-generated-fundamental-group` with `+euler-characteristic-zero` | 1 |
+| `chain-extension(mixed-complex-ray)` plus $N$ | `-finitely-generated-homology` with `+euler-characteristic-zero` | 1 |
+| `chain-extension(twin-cones)` | `-semilocally-contractible` with `+finitely-generated-homology` or `+weakly-locally-simply-connected` | 2 |
+| the same plus $N$ | `-semilocally-contractible` with `+euler-characteristic-zero` | 1 |
+| `chain-extension(earring-torus)` | `-weakly-locally-simply-connected` with `+finitely-generated-homology` or `+semilocally-contractible` | 2 |
+| the same plus $N$ | `-weakly-locally-simply-connected` with `+euler-characteristic-zero` | 1 |
+| `chain-extension(countable-power-circle)` | `-finitely-generated-fundamental-group` with `+countably-metacompact` or `+pseudocompact` | 2 |
+| `chain-extension(aspherical-higman-chain)` | `-finitely-generated-fundamental-group` with `+cozero-complemented` | 1 |
+| `private-extension(chain-extension(coded-cylinder-space))` | `-coherent` with `+semiregular` | 1 |
+
+The last row also uses the fact that coherence passes from a
+[chain extension](../../content/theorems/chain-extension-coherent.md) and a
+[private extension](../../content/theorems/private-extension-coherent-base.md)
+to the original space.
+
+This fills **18** of the 42 missing assignments. Replaying from the empty cube
+validates **744 of 768** triples and **7,143 of 9,444** quadruples. Of the
+remaining quadruples, 1,509 lack witnesses and 792 await a smaller face.
+All twenty extensions remain open, so the best cube still has dimension 34.
+
+```sh
+uv run pytest -n 0 tests/test_full_cubes.py -k chain_extensions
+```
+
 ### Counting the marked sums on 101 properties
 
 The [input list](covers/orbit101.json) specifies the closed square and
@@ -3056,3 +3112,4 @@ and para-Lindelöfness. Replacing para-Lindelöfness by meta-Lindelöfness
 requires a separate argument.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+The section on the chain extension was written by Claude (Anthropic's AI model) under the same direction.

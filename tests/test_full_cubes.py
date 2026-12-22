@@ -812,6 +812,49 @@ def test_finite_euler_correction_with_torsion_homeomorphisms(real_content):
 
 
 @pytest.mark.integration
+def test_chain_extensions_fill_torsion_triples(real_content):
+    fg, homology = "finitely-generated-fundamental-group", FG
+    free, h1 = "torsion-free-fundamental-group", "trivial-first-homology"
+    semi, weak = "semilocally-contractible", "weakly-locally-simply-connected"
+
+    def chain(name):
+        return f"chain-extension({name})"
+
+    def balanced(name):
+        return f"sum({chain(name)},two-pole-three-point-discrete)"
+
+    # Each recipe with the pairs of signs which it realises together with a
+    # torsion homeomorphism group.
+    expected = {
+        chain("real-projective-plane"): [{free: False, EULER: False}],
+        balanced("real-projective-plane"): [{free: False, EULER: True}],
+        chain("icosahedral-ray"): [
+            {free: False, "torsion-free-homology": True}, {free: False, h1: True},
+            {fg: False, homology: True}, {fg: False, h1: True}],
+        balanced("icosahedral-ray"): [{fg: False, EULER: True}],
+        balanced("mixed-complex-ray"): [{homology: False, EULER: True}],
+        chain("twin-cones"): [{semi: False, homology: True}, {semi: False, weak: True}],
+        balanced("twin-cones"): [{semi: False, EULER: True}],
+        chain("earring-torus"): [{weak: False, homology: True}, {weak: False, semi: True}],
+        balanced("earring-torus"): [{weak: False, EULER: True}],
+        chain("countable-power-circle"): [
+            {fg: False, "countably-metacompact": True}, {fg: False, "pseudocompact": True}],
+        chain("aspherical-higman-chain"): [{fg: False, "cozero-complemented": True}],
+        f"private-extension({chain('coded-cylinder-space')})": [
+            {"coherent": False, "semiregular": True}],
+    }
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        rows = {name: row for name, row, _ in additional_suppliers(engine, expected)}
+        # Neither rigidity clause applies without separability.
+        (_, large, _), = additional_suppliers(engine, [chain("discrete-power-set-reals")])
+    for name, pairs in expected.items():
+        assert rows[name]["torsion-homeomorphism-group"], name
+        for pair in pairs:
+            assert {p: rows[name].get(p) for p in pair} == pair, name
+    assert "rigid" not in large
+
+
+@pytest.mark.integration
 def test_private_aspherical_homeomorphism_faces(real_content):
     names = ("eventual-signs-private", "antipodal-incidence-private")
     with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
@@ -1141,8 +1184,8 @@ def test_doubled_star_refinements_and_maxima(real_content):
         coarse_count = 4 * count_cnf(coarse, 0)
         fine_count = 4 * count_cnf(fine, 0)
         overlap = 4 * count_cnf(fine, 0, project=keep)
-        assert (coarse_count, fine_count, overlap) == (10_962_923_520, 11_128_307_712, 10_014_560_256)
-        assert coarse_count + fine_count - overlap == 12_076_670_976
+        assert (coarse_count, fine_count, overlap) == (10_963_726_336, 11_128_946_688, 10_015_199_232)
+        assert coarse_count + fine_count - overlap == 12_077_473_792
 
         parents = verified
         wings = ["window-wings", "sheet-wings", "telescope-wings", "higman-wings"]
@@ -1174,8 +1217,8 @@ def test_doubled_star_refinements_and_maxima(real_content):
         fine_count = 4 * count_cnf(fine, 0)
         coarse_count = 4 * count_cnf(coarse, 0)
         overlap = 4 * count_cnf(fine, 0, project=keep)
-        assert (coarse_count, fine_count, overlap) == (16_123_721_728, 18_526_288_640, 16_090_234_880)
-        assert coarse_count + fine_count - overlap == 18_559_775_488
+        assert (coarse_count, fine_count, overlap) == (16_125_061_120, 18_527_542_016, 16_091_488_256)
+        assert coarse_count + fine_count - overlap == 18_561_114_880
 
 
 @pytest.mark.integration

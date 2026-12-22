@@ -96,6 +96,22 @@ These are research leads. Check the proposed profiles and their estimated gains 
 - **Cocountable coarsening at the apex of the cone over $H$.** Keep the usual open sets missing the apex and those containing it with countable complement. Investigate this as a $T_1$ example for the hypotheses involving coherence, well-filteredness, compactness and dimension at most one. Away from the apex the topology is unchanged. Every loop is still continuous for the original topology. Indeed, for a sequence failing to converge to the apex in the original compact metric cone, choose a subsequence outside a fixed open neighbourhood of the apex and then a convergent subsequence of it. That subsequence and its limit form a countable closed set missing the apex. Its complement rules out convergence in the coarser topology as well. Apply this to sequences in the parameter circle. Each loop therefore contracts in the usual cone and hence also in the coarser space. This gives semilocal simple connectivity. The usual radial contraction is discontinuous on the coarsened product domain. In coordinates with apex at radius zero, it sends $r$ to $(1-t)r$. Fix one ray and remove its point of radius $1/4$ from the target. The complement is open, but for $t$ near $1/2$ the preimages of that point have radii $1/(4(1-t))$. Every neighbourhood of the apex meets the segment swept out in any such time interval. Check local path connectedness and the other proposed hypotheses before using this example to test the role of compact generation.
 - **Nested ellipses in a proposed $T_1$ quotient of the cone.** The aim is a space with a countable dispersion set, local path connectedness and semilocal simple connectivity in which local simple connectivity fails. Collapsing countably many concentric ellipses alone leaves a gap in the argument. An intermediate ellipse disjoint from the collapsed curves still gives a connected set after their images are deleted. A construction using further stages would have to separate these remaining sets as well.
 
+## Formalisation status (2026-12-21)
+
+After auditing all leads against `main` (`fcbacb6c9`) and the existing operator closures:
+
+- **Already redundant on `main`:** `open-extension(hawaiian-earring)` (except `lc-one` and `lc`, now added), `closed-extension(menger-non-sigma-compact-real-set-size-d)`, `open-extension(closed-extension(discrete-supercontinuum))`, `one-point-compactification-pytkeev-reflection`, and the comb/free-abelian/upper-ray/compact-locally-Hausdorff leads already witnessed by named ZFC spaces on `main`.
+- **Formalised as operator transfer theorems:**
+  - `indiscrete-{continuum,power,super}-prod-weakly-first-countable` (§1),
+  - `indiscrete-{double,countable-prod,continuum-prod,power-prod,super-prod}-collectionwise-hausdorff` (§6),
+  - `indiscrete-{continuum-prod,power-prod,super-prod}-pseudonormal` (§6),
+  - `indiscrete-double-finitely-many-orbits` and `indiscrete-double-torsion-homeomorphism-group` (§2),
+  - Kolmogorov-invariant transfers across all five indiscrete-product operators for `r0`, `dim-at-most-one`, `finite-dimensional`, `aspherical`, `submetacompact`, `countable-fan-tightness`, `countable-strong-fan-tightness`, `w-space`, `alpha-3`, plus reflection of `alpha-1`, `alpha-1-5`, `alpha-2`, `alpha-4`,
+  - `open-extension-lc-one` and `open-extension-lc` (§7 / §3),
+  - `cocountable-coarsening-not-arc-connected` and `cocountable-coarsening-not-locally-arc-connected` (§6).
+- **Formalised as existing-space profile completions:** `branch-fan/sequential.md` (§6), `cocountable-axis/hereditarily-lindelof.md` (§6), `point-plus-indiscrete-pair/strongly-locally-homogeneous.md` and `point-plus-indiscrete-pair/nontrivial-point-stabilizers.md` (§4).
+- **Formalised as new base spaces (`TopologyByExample.Spaces.NonHausdorffCounterexamples`):** `origins-of-sequence-large` (§6), `cocountable-unit-interval` (§6), `indiscrete-pair-plus-left-ray-int` (§4), and `rigid-ray-plus-two-points` (§4).
+
 ---
 
 *This note was written by Gemini (Google's AI model) and revised by Codex (OpenAI's AI model), both working under the direction of David R. MacIver.*
