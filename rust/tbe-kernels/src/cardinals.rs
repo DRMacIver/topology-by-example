@@ -603,6 +603,64 @@ impl Closure {
         }
         out
     }
+
+    /// Best constant indices `(lo, hi)` bounding `key` (`NativeOrder.value`), computed directly
+    /// from the packed cells in O(K^2) with zero Python loops.
+    pub fn value_const_pair(&self, key: u16, n_constants: u16, floor: u16) -> (Option<u16>, Option<u16>) {
+        for k in 0..n_constants {
+            if self.get(k, key).is_some() && self.get(key, k).is_some() {
+                return (Some(k), Some(k));
+            }
+        }
+        let cmp = |a: u16, b: u16| -> u8 {
+            match (self.get(a, b), self.get(b, a)) {
+                (Some(_), Some(_)) => 5,
+                (Some((s, _)), None) => 2 - s as u8,
+                (None, Some((s, _))) => 4 - s as u8,
+                (None, None) => 0,
+            }
+        };
+        let mut avail_lo: Vec<(u16, bool)> = Vec::new();
+        for k in 0..n_constants {
+            if let Some((sk, _)) = self.get(k, key) {
+                avail_lo.push((k, sk));
+            }
+        }
+        let mut lo: Option<(u16, bool)> = None;
+        for &(k, sk) in &avail_lo {
+            let dominated = avail_lo.iter().any(|&(j, sj)| {
+                let rel = cmp(k, j);
+                (rel == 1 || rel == 2) && (!sk || sj || rel == 1)
+            });
+            if !dominated {
+                lo = Some((k, sk));
+                break;
+            }
+        }
+        if let Some((term, false)) = lo {
+            if term == floor {
+                lo = None;
+            }
+        }
+        let mut avail_hi: Vec<(u16, bool)> = Vec::new();
+        for k in 0..n_constants {
+            if let Some((sk, _)) = self.get(key, k) {
+                avail_hi.push((k, sk));
+            }
+        }
+        let mut hi: Option<u16> = None;
+        for &(k, sk) in &avail_hi {
+            let dominated = avail_hi.iter().any(|&(j, sj)| {
+                let rel = cmp(j, k);
+                (rel == 1 || rel == 2) && (!sk || sj || rel == 1)
+            });
+            if !dominated {
+                hi = Some(k);
+                break;
+            }
+        }
+        (lo.map(|(k, _)| k), hi)
+    }
 }
 
 #[cfg(test)]

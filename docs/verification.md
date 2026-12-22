@@ -137,6 +137,14 @@ examples and tests their complete profiles and cardinal requirements.
 The finite catalogue input and its archived revision are described in
 the [reproduction instructions](../notes/artinian/README.md#finite-inputs).
 
+For [partition topologies](../notes/partitions/README.md),
+`uv run python -m notes.partitions.classify --proofs` checks the construction
+interfaces and matches each infinite-block signature to a unique full
+assignment. The finite-block cases use the Artinian classification.
+The replay also checks the exclusions and their axiom contexts. It
+keeps assumptions involving measurable cardinals separate from the
+registry of consistency results relative to ZFC.
+
 Lean has no theorem asserting that these external computations are correct.
 They rely on the record interpretation, the Python rules and the counters. The
 study construction lemmas under `StudyCertificates/` take explicit mathematical

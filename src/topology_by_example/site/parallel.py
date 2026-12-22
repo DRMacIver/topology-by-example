@@ -312,6 +312,7 @@ def render_pages(site: Site, jobs: int, method: str | None = None,
         if pid == 0:
             code = 1
             try:  # (whatever happens, this process must not go on with what its parent is doing)
+                gc.disable()  # (it renders some hundreds of pages and ends)
                 os.close(r_fd)
                 payload = _rendered(site, stop)
                 with os.fdopen(w_fd, "wb") as f:

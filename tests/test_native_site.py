@@ -48,6 +48,16 @@ def native():
     return _query.LeanHighlighter(sorted(_FAST_WORD_KWS), sorted(_FAST_ERR_KWS), list(FAST_OPS), DECLS, MATHLIB)
 
 
+_RESOLVER_CACHE: dict[str, Any] = {}
+
+
+def _cached_resolver(root: str):
+    fn = _RESOLVER_CACHE.get(root)
+    if fn is None:
+        fn = _RESOLVER_CACHE[root] = resolver(root)
+    return fn
+
+
 def check(native, code: str, root: str = "../", namespace: str = "", opens: tuple[str, ...] = (),
           self_href: str | None = None) -> bool:
     """The native fast path agrees with Python's (or hands the code back where Python's falls back
@@ -55,7 +65,7 @@ def check(native, code: str, root: str = "../", namespace: str = "", opens: tupl
     got = native.highlight(code, root, namespace, list(opens), self_href)
     if got is None:
         return False
-    assert got == str(highlight(code, resolver(root), namespace, opens, self_href)), code
+    assert got == str(highlight(code, _cached_resolver(root), namespace, opens, self_href)), code
     return True
 
 

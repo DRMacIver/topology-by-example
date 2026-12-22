@@ -427,8 +427,10 @@ def build_reports(
     sources_dir: Path = SOURCES_DIR,
     crosswalk_dir: Path = STEEN_SEEBACH_PIBASE,
     include_uncertain: bool = False,
+    pb: PiBase | None = None,
 ) -> list[Report]:
-    pb = load_pibase(sources_dir / PIBASE_ID)
+    if pb is None:
+        pb = load_pibase(sources_dir / PIBASE_ID)
     cw = load_crosswalk(crosswalk_dir)
     return [compare(load_source(sources_dir / b), pb, cw, include_uncertain) for b in books]
 

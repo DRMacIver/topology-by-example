@@ -1,5 +1,6 @@
 """Data-integrity tests for the real pi-Base snapshot and the Steen & Seebach crosswalk."""
 
+import os
 import subprocess
 import sys
 
@@ -31,6 +32,44 @@ def pb():
     return load_pibase(LAYER)
 
 
+@pytest.fixture(scope="module", autouse=True)
+def _bg_importer_check(pb, request):
+    """Overlap `tools/import_pibase.py --check` subprocess with the in-process pi-Base checks."""
+    want_importer = any(
+        item.fspath.basename == "test_pibase_data.py"
+        and item.originalname == "test_snapshot_matches_importer"
+        for item in request.session.items
+    )
+    if not want_importer or not (CLONE / ".git").exists() or os.environ.get("PYTEST_XDIST_WORKER"):
+        yield None
+        return
+    head = subprocess.run(
+        ["git", "-c", "core.fsmonitor=false", "-C", str(CLONE), "log", "-1", "--format=%H"],
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+    if head != pb.snapshot.commit:
+        yield ("skip", f"the clone is at {head[:12]}, not the snapshot's commit {pb.snapshot.commit[:12]}")
+        return
+    proc = subprocess.Popen(
+        [sys.executable, str(IMPORTER), "--clone", str(CLONE), "--out", str(LAYER), "--check",
+         "--import-date", pb.snapshot.import_date],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    try:
+        yield ("proc", proc)
+    finally:
+        if proc.poll() is None:
+            proc.terminate()
+            try:
+                proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.wait()
+
+
 def test_snapshot_valid(pb):
     problems = validate_pibase(pb)
     assert problems == [], "\n".join(problems)
@@ -46,10 +85,18 @@ def test_no_contradictions(pb):
     assert bad == []
 
 
-def test_snapshot_matches_importer(pb, tmp_path):
+def test_snapshot_matches_importer(pb, tmp_path, _bg_importer_check):
     """The committed snapshot is exactly what the importer writes from the clone."""
-    if not (CLONE / ".git").exists():
-        pytest.skip(f"no pi-Base clone at {CLONE} (clone https://github.com/pi-base/data there to run this check)")
+    if _bg_importer_check is None:
+        if not (CLONE / ".git").exists():
+            pytest.skip(f"no pi-Base clone at {CLONE} (clone https://github.com/pi-base/data there to run this check)")
+    elif _bg_importer_check[0] == "skip":
+        pytest.skip(_bg_importer_check[1])
+    else:
+        proc = _bg_importer_check[1]
+        out, err = proc.communicate()
+        assert proc.returncode == 0, out + err
+        return
     head = subprocess.run(
         ["git", "-c", "core.fsmonitor=false", "-C", str(CLONE), "log", "-1", "--format=%H"],
         capture_output=True,
@@ -72,9 +119,9 @@ def test_crosswalk_valid(pb):
     assert problems == [], "\n".join(problems)
 
 
-def test_pinned_disagreements_match():
+def test_pinned_disagreements_match(pb):
     """disagreements.yaml is exactly the computed set of disagreements and book conflicts."""
-    computed = computed_disagreements(build_reports(list(BOOKS)))
+    computed = computed_disagreements(build_reports(list(BOOKS), pb=pb))
     pinned = load_pinned(STEEN_SEEBACH_PIBASE / DISAGREEMENTS_FILE)
     got = {entry_key(e): strip_ours(e) for e in pinned}
     want = {entry_key(e): e for e in computed}

@@ -833,7 +833,7 @@ Implications among these twenty-six properties restrict every topological space 
 
 ## Examples in ZFC and conditional examples
 
-In ZFC, 3,503 of the 5,226 candidate combinations are realised by the examples listed below,
+In ZFC, 4,027 of the 5,226 candidate combinations are realised by the examples listed below,
 built from individual spaces using [disjoint sums](../operators/sum.md),
 [products](../operators/product.md), [closed-point wedge sums](../operators/wedge.md),
 [uniform-height cones](../operators/uniform-cone.md),
@@ -842,10 +842,11 @@ built from individual spaces using [disjoint sums](../operators/sum.md),
 [graphs with pathless edges](../operators/pathless-graph.md),
 [open extensions](../operators/open-extension.md),
 [closed extensions](../operators/closed-extension.md),
-[Alexandroff duplicates](../operators/alexandroff-duplicate.md) and
-[countable powers](../operators/countable-power.md).
+[Alexandroff duplicates](../operators/alexandroff-duplicate.md),
+[countable powers](../operators/countable-power.md) and
+[indiscrete tail blow-ups](../operators/indiscrete-tail-blowup.md).
 
-A further 241 combinations have examples under additional assumptions.
+A further 312 combinations have examples under additional assumptions.
 For instance, the [Fedorchuk compactum](../spaces/fedorchuk-compactum/index.md)
 under [diamond](../axioms/diamond.md) and the
 [Filippov disk](../spaces/filippov-disk/index.md) under
@@ -861,7 +862,7 @@ locally compact Hausdorff spaces. Countable extent and the $G_\delta$
 property give [countable spread](../theorems/countable-extent-t1-gdelta-space-implies-countable-spread.md).
 First countability gives countable tightness, so
 [separability follows](../theorems/ma-aleph-one-locally-compact-t2-ccc-countably-tight-implies-separable.md).
-For 44 of these 81 combinations there is also an example under another
+For 52 of these 81 combinations there is also an example under another
 assumption.
 
 ## Status of the classification
@@ -872,6 +873,6 @@ of the [dense segment fan](../spaces/dense-segment-fan/index.md) and the
 connected and $\sigma$-compact. It fails local path connectedness and weak
 local compactness.
 
-Of the 5,226 candidate combinations, 1,482 have no example here, including
-817 that require countable compactness without compactness. A gap in this
+Of the 5,226 candidate combinations, 887 have no example here, including
+508 that require countable compactness without compactness. A gap in this
 classification may have a known answer in the literature.

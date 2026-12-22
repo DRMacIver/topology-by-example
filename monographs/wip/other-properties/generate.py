@@ -352,6 +352,7 @@ def generate_operator_table(c, m) -> str:
         "product": "Finite Cartesian product $X \\times Y$; adds projection reflection for $\\mathrm{CC}$",
         "sum": "Finite disjoint union $X \\oplus Y$; preserves/reflects all 24 properties other than $\\mathrm{C}$ and $\\mathrm{P}$ (nonempty summands)",
         "indiscrete-loop-blowup": "Wedge with $S^1$ + doubled antipode; preserves/reflects all 8 new properties",
+        "indiscrete-tail-blowup": "Wedge with $[0,1]$ + doubled free endpoint; preserves/reflects all 8 new properties",
         "wedge": "Closed-point wedge $X \\vee Y$; preserves/reflects all 8 new properties",
         "uniform-cone": "Uniform-height cone $C_u(X)$; preserves/reflects 7 new properties, $\\mathrm{WLC} \\iff \\mathrm{Cmp}(X)$",
         "open-extension": "Open extension $X^{\\triangledown}$; always compact and sequentially compact",

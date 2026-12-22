@@ -2269,6 +2269,8 @@ def test_parallel_build_with_fork_matches_serial(tmp_path):
                 r_fd, w_fd = os.pipe()
                 pid = os.fork()
                 if pid == 0:
+                    import gc
+                    gc.disable()
                     os.close(r_fd)
                     err = ""
                     try:
