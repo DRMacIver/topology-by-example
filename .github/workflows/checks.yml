@@ -70,6 +70,7 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked
 
+      # The Lean library is not built here: the Lean job compiles the proofs that the query engine emits.
       - name: Rust unit tests
         run: cargo test --manifest-path rust/Cargo.toml -p tbe-query-core -p tbe-kernels -p tbe-rows -p tbe-site
 
@@ -134,6 +135,7 @@ jobs:
       artifact_prefix: ${{ steps.plan.outputs.artifact_prefix }}
       build: ${{ steps.scope.outputs.build }}
       library: ${{ steps.scope.outputs.library }}
+      proofs: ${{ steps.scope.outputs.proofs }}
       base: ${{ steps.scope.outputs.base }}
       cold: ${{ steps.mode.outputs.cold }}
       cache_prefix: ${{ steps.keys.outputs.prefix }}
@@ -162,26 +164,33 @@ jobs:
           if [ "$EVENT" != pull_request ] || [ "$CLEAN" = true ] || [ -z "$base" ]; then
             echo "build=true" >> "$GITHUB_OUTPUT"
             echo "library=true" >> "$GITHUB_OUTPUT"
+            echo "proofs=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git fetch --no-tags --depth=1 origin "$base"
           changed=$(git diff --no-renames --name-only "$base" HEAD)
           build_paths='^(lean/|tests/test_compiled_claims\.py$|content/|data/(open-problems|crosswalks|cardinal)|notes/open-problems-survey/catalogue\.json$|src/topology_by_example/[^/]+\.py$|tools/((prune_lean_cache|lean_solution_lint|lean_ci_shards|check_awards)\.py|(check_awards|check_catalogue|lint_modules|study_inputs|RankExport)\.lean)$|\.github/workflows/checks\.yml$|\.github/actions/restore-lean-deps/)'
           not_build='^(lean/(Textbooks/|.*\.md$)|src/topology_by_example/(journal|monograph_bib|field_guides|textbook_import|export)\.py$)'
-          library_paths='^(content/|data/|notes/open-problems-survey/|src/topology_by_example/|tools/lean_env_export\.lean$|tests/test_mathlib_crosswalk_data\.py$|pyproject\.toml$|uv\.lock$)'
+          library_paths='^(rust/(tbe-query-core/|Cargo\.)|content/|data/|notes/open-problems-survey/|src/topology_by_example/|tools/lean_env_export\.lean$|tests/test_mathlib_crosswalk_data\.py$|pyproject\.toml$|uv\.lock$)'
           not_library='^src/topology_by_example/(site/|(journal|monograph_bib|field_guides|textbook_import|export)\.py$)'
+          # The query engine's emitted proofs: a change to the engine alone checks them against
+          # main's library, and a change to the library or the catalogue checks them after its build.
+          proofs=false
+          if grep -Eq '^rust/(tbe-query-core/|Cargo\.)' <<< "$changed"; then proofs=true; fi
           if grep -Ev "$not_build" <<< "$changed" | grep -Eq "$build_paths"; then
+            proofs=true
             echo "build=true" >> "$GITHUB_OUTPUT"
             echo "library=true" >> "$GITHUB_OUTPUT"
           elif grep -Ev "$not_library" <<< "$changed" | grep -Eq "$library_paths"; then
             echo "build=false" >> "$GITHUB_OUTPUT"
             echo "library=true" >> "$GITHUB_OUTPUT"
-            echo "No Lean inputs changed; running only the Counterexamples test, without building or linting."
+            echo "No Lean inputs changed; running only the Counterexamples test and any emitted proofs, without building or linting."
           else
             echo "build=false" >> "$GITHUB_OUTPUT"
             echo "library=false" >> "$GITHUB_OUTPUT"
             echo "No Lean or Counterexamples-test inputs changed in this pull request; skipping the Lean job's steps."
           fi
+          echo "proofs=$proofs" >> "$GITHUB_OUTPUT"
 
       - name: Build cache key
         id: keys
@@ -955,6 +964,7 @@ jobs:
       CLEAN: ${{ github.event_name == 'schedule' || inputs.clean == true }}
       BUILD: ${{ needs.lean-plan.outputs.build }}
       LIBRARY: ${{ needs.lean-plan.outputs.library }}
+      PROOFS: ${{ needs.lean-plan.outputs.proofs }}
       COLD: ${{ needs.lean-plan.outputs.cold }}
       BASE: ${{ needs.lean-plan.outputs.base }}
       CACHE_PREFIX: ${{ needs.lean-plan.outputs.cache_prefix }}
@@ -1698,6 +1708,15 @@ jobs:
 
           git diff --exit-code -- '*.lean'
           test -z "$(git ls-files --others --exclude-standard -- '*.lean')"
+
+      # The query engine's emitted proofs. The Python job runs the same tests without the library,
+      # where they check the answers but compile nothing. The random queries (`hegel_*`) can need
+      # any module and take minutes, so they are run by hand.
+      - name: Compile the query engine's emitted proofs
+        if: env.PROOFS == 'true'
+        env:
+          TBE_VERIFY_LEAN: '1'
+        run: cargo test --manifest-path rust/Cargo.toml -p tbe-query-core --test hegel_properties -- --skip hegel_
 
       # Only main publishes the unified build cache.
       - name: Drop build-setup files before saving
