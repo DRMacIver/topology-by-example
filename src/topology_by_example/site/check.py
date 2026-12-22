@@ -278,7 +278,7 @@ class Ids(Set):
         self._set = None
 
 
-@dataclass
+@dataclass(slots=True)
 class PageScan:
     """What the site check needs of one page: its ids and links (with lines), its own problems
     (malformed HTML, missing landmarks, unrendered template syntax), and, for the external-resource

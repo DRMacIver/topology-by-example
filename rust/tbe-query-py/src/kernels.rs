@@ -4261,13 +4261,37 @@ impl PyFrontierPrefix {
                 &extra_long_lits,
             )
         });
-        PyFrontierProgram { inner }
+        PyFrontierProgram {
+            inner: std::sync::Arc::new(inner),
+        }
+    }
+
+    /// Compile multiple programs sharing this prefix in parallel across threads.
+    fn compile_batch(
+        &self,
+        py: Python<'_>,
+        items: Vec<(usize, Vec<u32>, Vec<(u32, u32)>, Vec<u32>, Vec<u32>)>,
+    ) -> Vec<PyFrontierProgram> {
+        let prefix = &self.inner;
+        let compiled = py.detach(|| {
+            tbe_kernels::par::map_indexed(&items, 0, 1, |(n_lits, eu, eb, els, ell)| {
+                std::sync::Arc::new(
+                    tbe_kernels::unitprop::FrontierProgram::compile_with_prefix(
+                        *n_lits, prefix, eu, eb, els, ell,
+                    ),
+                )
+            })
+        });
+        compiled
+            .into_iter()
+            .map(|inner| PyFrontierProgram { inner })
+            .collect()
     }
 }
 
 #[pyclass(name = "FrontierProgram", module = "topology_by_example._query", frozen)]
 pub struct PyFrontierProgram {
-    inner: tbe_kernels::unitprop::FrontierProgram,
+    inner: std::sync::Arc<tbe_kernels::unitprop::FrontierProgram>,
 }
 
 #[pymethods]
@@ -4290,7 +4314,9 @@ impl PyFrontierProgram {
                 &long_lits,
             )
         });
-        Self { inner }
+        Self {
+            inner: std::sync::Arc::new(inner),
+        }
     }
 
     /// Execute the program on argument little-endian byte masks; returns result bytes or None.
@@ -4348,6 +4374,33 @@ impl PyFrontierProgram {
             pyo3::types::PyBytes::new(py, &fc.wake_closure),
         )
     }
+}
+
+/// Evaluate a batch of `(program_idx, arg_indices)` samples against `programs` and `arg_bytes`
+/// in parallel across threads.
+#[pyfunction]
+pub fn eval_frontier_samples<'py>(
+    py: Python<'py>,
+    programs: Vec<PyRef<'_, PyFrontierProgram>>,
+    arg_bytes: Vec<Vec<u8>>,
+    width: usize,
+    samples: Vec<(usize, Vec<usize>)>,
+) -> Vec<Option<Bound<'py, pyo3::types::PyBytes>>> {
+    let progs: Vec<std::sync::Arc<tbe_kernels::unitprop::FrontierProgram>> =
+        programs.iter().map(|p| std::sync::Arc::clone(&p.inner)).collect();
+    let results = py.detach(|| {
+        tbe_kernels::par::map_indexed(&samples, 0, 8, |(prog_idx, arg_idxs)| {
+            let mut refs: Vec<&[u8]> = Vec::with_capacity(arg_idxs.len());
+            for &ai in arg_idxs {
+                refs.push(arg_bytes[ai].as_slice());
+            }
+            progs[*prog_idx].apply(width, &refs)
+        })
+    });
+    results
+        .into_iter()
+        .map(|opt| opt.map(|o| pyo3::types::PyBytes::new(py, &o)))
+        .collect()
 }
 
 #[inline]

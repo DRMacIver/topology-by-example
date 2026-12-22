@@ -565,12 +565,14 @@ class _CellHost:
                 tid for tid, th in site.full.theorems.items()
                 if th.kind == "transfer" and th.forward_lean is not None
             }
+        step_conds = site._step_theorem_conditions
         cells = site.cell
         out: list[str] = []
         append = out.append
         for kind, a, b, flag in items:
             if kind == 14:
-                d = cells[(a, b)].derivation
+                cell = cells[(a, b)]
+                d = cell.derivation
                 if d is None or d.asserted:
                     append("")
                     continue
@@ -578,11 +580,14 @@ class _CellHost:
                 if tid in no_conds:
                     append("")
                     continue
-                if tid not in fwd_thms:
-                    hit = thm_cache.get((a, tid, root))
-                    if hit is not None:
-                        append(hit)
+                if tid in fwd_thms:
+                    if not step_conds(cell):
+                        append("")
                         continue
+                hit = thm_cache.get((a, tid, root))
+                if hit is not None:
+                    append(hit)
+                    continue
                 append(_conditions_html(site, a, b, root))
             else:
                 append(str(slots[kind](site, a, b, flag, root)))

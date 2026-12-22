@@ -3569,6 +3569,12 @@ CONDITION_TRANSFERS: dict[tuple[str, str], str] = {
     (NONEMPTY, "closed-extension"): "always",
 }
 
+_CONDITION_TRANSFERS_BY_OP: dict[str, tuple[tuple[str, str], ...]] = {}
+for (_ct_cid, _ct_op), _ct_rule in CONDITION_TRANSFERS.items():
+    _CONDITION_TRANSFERS_BY_OP.setdefault(_ct_op, []).append((_ct_cid, _ct_rule))  # type: ignore[arg-type]
+_CONDITION_TRANSFERS_BY_OP = {k: tuple(v) for k, v in _CONDITION_TRANSFERS_BY_OP.items()}
+
+
 #: The suffix :func:`evaluate` gives a repeated argument of a node (``x#2``).
 _COPY_SUFFIX_RE = re.compile(r"#\d+$")
 
@@ -3581,14 +3587,20 @@ def established_conditions(c: Content, subject: str, _stack: tuple[str, ...] = (
     derives from its arguments' (recursively). A derived condition's status is the weakest of the
     statuses it is derived from (for ``any``, the best such argument's); a recorded condition is
     kept unless a derived one has a better status. Unknown subjects have none."""
-    subject = _COPY_SUFFIX_RE.sub("", subject)
+    if "#" in subject:
+        subject = _COPY_SUFFIX_RE.sub("", subject)
+    if _memo is not None and not _stack:
+        hit = _memo.get(subject)
+        if hit is not None:
+            return hit[0] if isinstance(hit, tuple) else hit
     sp = c.spaces.get(subject)
     if sp is not None:
         out = {cid: sc.status for cid, sc in sp.conditions.items() if sc.status in STATUS_RANK}
-        for cid, fv in inherited_conditions(c, subject).items():
-            if fv.status in STATUS_RANK and (cid not in out or STATUS_RANK[fv.status] > STATUS_RANK[out[cid]]):
-                out[cid] = fv.status
-        op, args = sp.operator, [a for a in sp.args]
+        if sp.family is not None:
+            for cid, fv in inherited_conditions(c, subject).items():
+                if fv.status in STATUS_RANK and (cid not in out or STATUS_RANK[fv.status] > STATUS_RANK[out[cid]]):
+                    out[cid] = fv.status
+        op, args = sp.operator, sp.args
     else:
         try:
             e = parse_expr(subject)
@@ -3599,26 +3611,44 @@ def established_conditions(c: Content, subject: str, _stack: tuple[str, ...] = (
         out = {}
         op, args = e[0], [expr_str(a) for a in e[1]]
     if op is None or not args or subject in _stack:
+        if _memo is not None and not _stack and subject not in _memo:
+            _memo[subject] = out
         return out
+    transfers = _CONDITION_TRANSFERS_BY_OP.get(op)
+    if not transfers:
+        if _memo is not None and not _stack and subject not in _memo:
+            _memo[subject] = out
+        return out
+    next_stack = (*_stack, subject)
     if _memo is None:
-        arg_conds = [established_conditions(c, a, _stack + (subject,)) for a in args]
+        arg_conds = [established_conditions(c, a, next_stack) for a in args]
     else:  # (:func:`_combine`'s, which has asked about most arguments before)
-        arg_conds = [hit[0] if (hit := _memo.get(a)) is not None
-                     else established_conditions(c, a, _stack + (subject,), _memo) for a in args]
-    for (cid, o), rule in CONDITION_TRANSFERS.items():
-        if o != op:
-            continue
-        sts = [ac.get(cid) for ac in arg_conds]
+        arg_conds = [
+            (hit[0] if isinstance(hit, tuple) else hit)
+            if (hit := _memo.get(a)) is not None
+            else established_conditions(c, a, next_stack, _memo)
+            for a in args
+        ]
+    ranks = STATUS_RANK
+    for cid, rule in transfers:
         if rule == "always":
             derived = "lean"
-        elif rule == "all" and all(x is not None for x in sts):
-            derived = weakest(x for x in sts if x is not None)
-        elif rule == "any" and any(x is not None for x in sts):
-            derived = max((x for x in sts if x is not None), key=lambda x: STATUS_RANK[x])
+        elif rule == "all":
+            sts = [ac.get(cid) for ac in arg_conds]
+            if not all(x is not None for x in sts):
+                continue
+            derived = weakest(sts)  # type: ignore[arg-type]
+        elif rule == "any":
+            sts = [x for ac in arg_conds if (x := ac.get(cid)) is not None]
+            if not sts:
+                continue
+            derived = max(sts, key=ranks.__getitem__)
         else:
             continue
-        if cid not in out or STATUS_RANK[derived] > STATUS_RANK[out[cid]]:
+        if cid not in out or ranks[derived] > ranks[out[cid]]:
             out[cid] = derived
+    if _memo is not None and not _stack and subject not in _memo:
+        _memo[subject] = out
     return out
 
 
@@ -4904,11 +4934,7 @@ def _python_structures(c: Content, clauses: list[GroundClause], deferred: frozen
                 il_list.append((ki, v))
             il_append(tuple(il_list))
 
-    def _push(arr: list, slot: int, ki: int, val) -> None:
-        if ki < n_base_keys and ki not in copied[slot]:
-            arr[ki] = list(arr[ki])
-            copied[slot].add(ki)
-        arr[ki].append(val)
+    c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11 = copied
 
     # Group consecutive clauses with identical prefix (lits[:-1]) and deferred flag into blocks
     # so shared premises are watched once per block instead of once per clause.
@@ -4918,66 +4944,82 @@ def _python_structures(c: Content, clauses: list[GroundClause], deferred: frozen
         il = int_lits[idx]
         n_l = len(il)
         is_d = in_deferred[idx]
-        if n_l >= 2:
-            pref = il[:-1]
-            pref_keys = {ki for ki, _ in pref}
-            if len(pref_keys) == n_l - 1 and il[-1][0] not in pref_keys:
-                end = idx + 1
-                while (
-                    end < m_cl
-                    and len(int_lits[end]) == n_l
-                    and in_deferred[end] == is_d
-                    and int_lits[end][:-1] == pref
-                    and int_lits[end][-1][0] not in pref_keys
-                ):
-                    end += 1
-                if end - idx >= 2:
+        if n_l >= 2 and idx + 1 < m_cl:
+            il_next = int_lits[idx + 1]
+            if len(il_next) == n_l and in_deferred[idx + 1] == is_d and il_next[:-1] == il[:-1]:
+                pref = il[:-1]
+                pref_keys = {ki for ki, _ in pref}
+                if len(pref_keys) == n_l - 1 and il[-1][0] not in pref_keys and il_next[-1][0] not in pref_keys:
+                    end = idx + 2
+                    while (
+                        end < m_cl
+                        and len(int_lits[end]) == n_l
+                        and in_deferred[end] == is_d
+                        and int_lits[end][:-1] == pref
+                        and int_lits[end][-1][0] not in pref_keys
+                    ):
+                        end += 1
                     b = len(blk_pref_len)
                     blk_pref_len.append(n_l - 1)
                     blk_def.append(is_d)
                     tails = []
+                    tp_arr, tp_c = (tail_pos_df, c10) if is_d else (tail_pos_nd, c8)
+                    tn_arr, tn_c = (tail_neg_df, c11) if is_d else (tail_neg_nd, c9)
                     for k_off in range(idx, end):
                         cl_idx = base_offset + k_off
                         tk, tv = int_lits[k_off][-1]
                         tails.append((cl_idx, tk, tv))
-                        if is_d:
-                            if tv:
-                                _push(tail_pos_df, 10, tk, (b, cl_idx))
-                            else:
-                                _push(tail_neg_df, 11, tk, (b, cl_idx))
+                        if tv:
+                            if tk < n_base_keys and tk not in tp_c:
+                                tp_arr[tk] = list(tp_arr[tk])
+                                tp_c.add(tk)
+                            tp_arr[tk].append((b, cl_idx))
                         else:
-                            if tv:
-                                _push(tail_pos_nd, 8, tk, (b, cl_idx))
-                            else:
-                                _push(tail_neg_nd, 9, tk, (b, cl_idx))
+                            if tk < n_base_keys and tk not in tn_c:
+                                tn_arr[tk] = list(tn_arr[tk])
+                                tn_c.add(tk)
+                            tn_arr[tk].append((b, cl_idx))
                     blk_tails.append(tuple(tails))
-                    if is_d:
-                        for ki, v in pref:
-                            if v:
-                                _push(blk_pos_df, 6, ki, b)
-                            else:
-                                _push(blk_neg_df, 7, ki, b)
-                    else:
-                        for ki, v in pref:
-                            if v:
-                                _push(blk_pos_nd, 4, ki, b)
-                            else:
-                                _push(blk_neg_nd, 5, ki, b)
+                    bp_arr, bp_c = (blk_pos_df, c6) if is_d else (blk_pos_nd, c4)
+                    bn_arr, bn_c = (blk_neg_df, c7) if is_d else (blk_neg_nd, c5)
+                    for ki, v in pref:
+                        if v:
+                            if ki < n_base_keys and ki not in bp_c:
+                                bp_arr[ki] = list(bp_arr[ki])
+                                bp_c.add(ki)
+                            bp_arr[ki].append(b)
+                        else:
+                            if ki < n_base_keys and ki not in bn_c:
+                                bn_arr[ki] = list(bn_arr[ki])
+                                bn_c.add(ki)
+                            bn_arr[ki].append(b)
                     idx = end
                     continue
         cl_idx = base_offset + idx
         if is_d:
             for ki, v in il:
                 if v:
-                    _push(occ_pos_df, 2, ki, cl_idx)
+                    if ki < n_base_keys and ki not in c2:
+                        occ_pos_df[ki] = list(occ_pos_df[ki])
+                        c2.add(ki)
+                    occ_pos_df[ki].append(cl_idx)
                 else:
-                    _push(occ_neg_df, 3, ki, cl_idx)
+                    if ki < n_base_keys and ki not in c3:
+                        occ_neg_df[ki] = list(occ_neg_df[ki])
+                        c3.add(ki)
+                    occ_neg_df[ki].append(cl_idx)
         else:
             for ki, v in il:
                 if v:
-                    _push(occ_pos_nd, 0, ki, cl_idx)
+                    if ki < n_base_keys and ki not in c0:
+                        occ_pos_nd[ki] = list(occ_pos_nd[ki])
+                        c0.add(ki)
+                    occ_pos_nd[ki].append(cl_idx)
                 else:
-                    _push(occ_neg_nd, 1, ki, cl_idx)
+                    if ki < n_base_keys and ki not in c1:
+                        occ_neg_nd[ki] = list(occ_neg_nd[ki])
+                        c1.add(ki)
+                    occ_neg_nd[ki].append(cl_idx)
         idx += 1
 
     phase_blocked = {}
@@ -5053,7 +5095,10 @@ def _python_shared(c: Content, axioms: tuple[str, ...], operator: str | None, ar
     if key in cache:
         return cache[key]
     everything = _AllEstablished()
-    deferred = frozenset(t.id for t in c.theorems.values() if t.kind == "characterisation")
+    def_key = (len(c.theorems), "python-deferred")
+    deferred = cache.get(def_key)
+    if deferred is None:
+        deferred = cache[def_key] = frozenset(t.id for t in c.theorems.values() if t.kind == "characterisation")
     of_all = key[:3] + (None, (), induced, "python-shared")
     try:
         if of_all not in cache:

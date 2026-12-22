@@ -32,7 +32,7 @@ from typing import TYPE_CHECKING, Any, Callable
 from markupsafe import Markup, escape as _markupsafe_escape
 
 from .. import _query
-from .check import PageScan, _UNESCAPE_ATTR, native_page
+from .check import Ids, Links, PageScan, _UNESCAPE_ATTR, native_page
 from .lean_pages import _FAST_ERR_KWS, _FAST_WORD_KWS, FAST_OPS, fragment
 from .render import SiteError, lint_tex
 from .views import LeanCode, Pieces
@@ -1481,6 +1481,13 @@ def family_pages(site: Site) -> Any:
     )
 
 
+def _scan_from_packed(scan: Any) -> PageScan:
+    return PageScan.of(native_page(scan))
+
+
+_SCAN_FACTORY = (PageScan, Ids, Links, _scan_from_packed)
+
+
 def start_native_pages(site: Site, out: Path, resources: bool, *,
                        include_lean: bool, include_catalogue: bool,
                        include_theorems: bool = False,
@@ -1507,11 +1514,15 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
                 prev.join()
             try:
                 if has_excluded:
-                    w, ex = obj.render(TEMPLATES, out, resources, host, SiteError, CHECK_SCANS, compact, max_threads)
+                    w, ex = obj.render(
+                        TEMPLATES, out, resources, host, SiteError, CHECK_SCANS, compact, max_threads, _SCAN_FACTORY
+                    )
                     box["written"] = w
                     box["excluded_links"] = ex
                 else:
-                    box["written"] = obj.render(TEMPLATES, out, resources, host, SiteError, CHECK_SCANS, compact, max_threads)
+                    box["written"] = obj.render(
+                        TEMPLATES, out, resources, host, SiteError, CHECK_SCANS, compact, max_threads, _SCAN_FACTORY
+                    )
             except BaseException as e:  # raised again by ``finish``, in the thread that waits
                 box["error"] = e
 
@@ -1572,8 +1583,7 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
         scans: dict[str, PageScan | None] = {}
         excluded_links: list[tuple[str, str]] = []
         for box in results:
-            for path, scan in box["written"]:
-                scans[path] = None if scan is None else PageScan.of(native_page(scan))
+            scans.update(box["written"])
             if "excluded_links" in box:
                 excluded_links.extend(box["excluded_links"])
         return scans, excluded_links
