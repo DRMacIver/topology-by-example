@@ -11,7 +11,9 @@ they would exclude, leaving out those which a known model refutes. ``definitions
 principles without a definition in Lean or a form for models of ZFC.
 
 ``--level`` chooses the rules: ``lean`` for those proved in Lean, ``ordinary`` to add the short
-consequences and published theorems, and ``paper`` to add the drafts as well.
+consequences and published theorems, ``checked`` to add draft proofs which a second reader has
+confirmed, and ``paper`` to add the other drafts. The files ``values-*.yaml`` of the manuscripts in
+``notes/forcing/universe-principles/`` are included.
 """
 
 from __future__ import annotations
@@ -32,7 +34,8 @@ import universe_properties as properties  # noqa: E402
 from topology_by_example.modelcount import count_models  # noqa: E402
 
 PRINCIPLES = properties.ROOT / "notes/forcing/universe-principles.yaml"
-LEVELS = ("lean", "ordinary", "paper")
+VALUES = properties.ROOT / "notes/forcing/universe-principles"
+LEVELS = ("lean", "ordinary", "checked", "paper")
 Literal = tuple[str, bool]
 Clause = frozenset[Literal]
 
@@ -47,13 +50,28 @@ def implication(clause: Clause) -> str:
     return f"{show((name, not value) for name, value in premises)} => {show([last])}"
 
 
+def level(item: dict) -> int:
+    """How well an entry is established."""
+    return LEVELS.index("checked" if item["kind"] == "paper" and item.get("checked") else item["kind"])
+
+
+def load_principles() -> dict:
+    """The principles and their rules, with the values files of the manuscripts added."""
+    extra = yaml.safe_load(PRINCIPLES.read_text())
+    for path in sorted(VALUES.glob("values-*.yaml")):
+        found = yaml.safe_load(path.read_text()) or {}
+        for part in ("principles", "rules", "recorded", "variants"):
+            extra[part] = (extra.get(part) or []) + (found.get(part) or [])
+    return extra
+
+
 class Universe:
     """The clauses at one level of proof, and the models."""
 
-    def __init__(self, level: str = "paper", data: dict | None = None, extra: dict | None = None):
+    def __init__(self, name: str = "paper", data: dict | None = None, extra: dict | None = None):
         self.data = properties.load() if data is None else data
-        self.extra = yaml.safe_load(PRINCIPLES.read_text()) if extra is None else extra
-        self.level = LEVELS.index(level)
+        self.extra = load_principles() if extra is None else extra
+        self.level = LEVELS.index(name)
         coded = [item for item in self.data["classes"] if "code" in item]
         self.exact = [item["code"] for item in coded if item["tier"] == "exact"]
         self.properties = [item["code"] for item in coded]
@@ -82,7 +100,7 @@ class Universe:
     def clauses(self) -> set[Clause]:
         result = set()
         for item in self.data["rules"] + self.extra["rules"]:
-            if LEVELS.index(item["kind"]) > self.level:
+            if level(item) > self.level:
                 continue
             left, right = item["rule"].split("=>")
             negated = [(name, not value) for name, value in self.literals(left)]
@@ -153,13 +171,13 @@ class Universe:
         for name, profile in properties.lean_theorems().items():
             found[name] = dict(profile)
         for item in self.extra.get("variants", []):
-            if LEVELS.index(item["kind"]) <= self.level:
+            if level(item) <= self.level:
                 if item["id"] in found:
                     raise ValueError(f"two models are called {item['id']}")
                 found[item["id"]] = dict(self.literals(item["values"]))
         recorded = [dict(item, kind="ordinary") for item in self.data["recorded"]]
         for item in recorded + self.extra.get("recorded", []):
-            if LEVELS.index(item["kind"]) > self.level:
+            if level(item) > self.level:
                 continue
             [(name, sign)] = self.literals(item["property"])
             for word, value in (("holds", True), ("fails", False)):
