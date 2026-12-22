@@ -10,7 +10,7 @@
 use crate::ast::{Atom, CardExpr, CmpOp, EmbedQuals, Formula, MapQuals, NatExpr, SpaceExpr};
 use crate::cardinal::{CardConflict, CardKey, CardReason, CardinalGraph};
 use crate::kb::{CardTermSpec, KbIndex};
-use crate::relation::{RelProvenance, RelationGraph};
+use crate::relation::{step_guards, RelProvenance, RelationGraph};
 use crate::sat::{Lit, SatSolver, SolveResult};
 use std::collections::{HashMap, HashSet};
 
@@ -85,6 +85,8 @@ pub enum ClauseLabel {
         premise_prop: String,
         conclusion_prop: String,
         guards: Vec<(String, String, bool)>,
+        /// The step derives closedness of the map from its compact-source and T₂-target guards.
+        derive_closed: bool,
         lean_term: String,
         lean_module: String,
     },
@@ -1207,20 +1209,28 @@ impl DpllEnv {
     ) -> Contradiction {
         let mut seen_sel: HashSet<Lit> = HashSet::new();
         let mut labels: Vec<ClauseLabel> = Vec::new();
-        let mut seen_bridge: HashSet<(usize, String, bool)> = HashSet::new();
+        let mut seen_fact: HashSet<(usize, &str, bool)> = HashSet::new();
         for reason in &conflict.steps {
-            if let CardReason::Bridge {
-                space_id,
-                property,
-                positive,
-                ..
-            } = reason
-            {
-                if !seen_bridge.insert((*space_id, property.clone(), *positive)) {
+            // Property facts that the emitted step takes as hypotheses.
+            let facts: Vec<(usize, &str, bool)> = match reason {
+                CardReason::Bridge { space_id, property, positive, .. } => {
+                    vec![(*space_id, property.as_str(), *positive)]
+                }
+                CardReason::RelationalRule { source, target, guards, .. } => guards
+                    .iter()
+                    .map(|(role, prop, positive)| {
+                        let sid = if role == "source" { *source } else { *target };
+                        (sid, prop.as_str(), *positive)
+                    })
+                    .collect(),
+                _ => Vec::new(),
+            };
+            for (space_id, property, positive) in facts {
+                if !seen_fact.insert((space_id, property, positive)) {
                     continue;
                 }
                 if let Some(&pi) = kb.prop_idx.get(property) {
-                    let neg_lit = Lit::from_signed(self.prop_var(*space_id, pi), !*positive);
+                    let neg_lit = Lit::from_signed(self.prop_var(space_id, pi), !positive);
                     let mut assump = self.selectors.clone();
                     assump.push(neg_lit);
                     if let SolveResult::Unsat(core) = self.sat.solve(&assump) {
@@ -2303,8 +2313,10 @@ impl DpllEnv {
                             Lit::neg(self.prop_var(e.target, pi)),
                             Lit::pos(self.prop_var(e.source, ci)),
                         ];
+                        let (stated, derive_closed) = e.quals_for(tr.embed_quals);
+                        let guards = step_guards(&tr.guards, derive_closed);
                         let mut ok = true;
-                        for (role, gp, gpos) in &tr.guards {
+                        for (role, gp, gpos) in &guards {
                             let gs = if role == "source" { e.source } else { e.target };
                             if let Some(&gpi) = kb.prop_idx.get(gp) {
                                 clause.push(Lit::from_signed(self.prop_var(gs, gpi), !*gpos));
@@ -2324,13 +2336,14 @@ impl DpllEnv {
                                     source_expr,
                                     target_expr,
                                     relation: "embeds".to_string(),
-                                    edge_embed_quals: e.quals,
+                                    edge_embed_quals: stated,
                                     edge_map_quals: MapQuals::CONTINUOUS,
                                     req_embed_quals: tr.embed_quals,
                                     transfer_id: tr.id.clone(),
                                     premise_prop: tr.premise_prop.clone(),
                                     conclusion_prop: tr.conclusion_prop.clone(),
-                                    guards: tr.guards.clone(),
+                                    guards,
+                                    derive_closed,
                                     lean_term: tr.lean_term.clone(),
                                     lean_module: tr.lean_module.clone(),
                                 },
@@ -2362,8 +2375,10 @@ impl DpllEnv {
                             Lit::neg(self.prop_var(e.source, pi)),
                             Lit::pos(self.prop_var(e.target, ci)),
                         ];
+                        let (stated, derive_closed) = e.quals_for(tr.map_quals);
+                        let guards = step_guards(&tr.guards, derive_closed);
                         let mut ok = true;
-                        for (role, gp, gpos) in &tr.guards {
+                        for (role, gp, gpos) in &guards {
                             let gs = if role == "source" { e.source } else { e.target };
                             if let Some(&gpi) = kb.prop_idx.get(gp) {
                                 clause.push(Lit::from_signed(self.prop_var(gs, gpi), !*gpos));
@@ -2384,12 +2399,13 @@ impl DpllEnv {
                                     target_expr,
                                     relation: "surjects".to_string(),
                                     edge_embed_quals: EmbedQuals::BARE,
-                                    edge_map_quals: e.quals,
+                                    edge_map_quals: stated,
                                     req_embed_quals: EmbedQuals::BARE,
                                     transfer_id: tr.id.clone(),
                                     premise_prop: tr.premise_prop.clone(),
                                     conclusion_prop: tr.conclusion_prop.clone(),
-                                    guards: tr.guards.clone(),
+                                    guards,
+                                    derive_closed,
                                     lean_term: tr.lean_term.clone(),
                                     lean_module: tr.lean_module.clone(),
                                 },

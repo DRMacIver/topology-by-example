@@ -819,3 +819,45 @@ fn universal_power_candidates_filtered_and_ranked_compile() {
         verify_result_lean(&result, query);
     }
 }
+
+/// The compact-to-Hausdorff upgrade makes the asserted open surjection perfect as well. The
+/// emitted steps must still take the surjection in the form in which the query states it.
+/// The first query also needs the step showing that the one-point space has nonzero size.
+#[test]
+fn upgraded_surjection_steps_use_the_asserted_qualifiers() {
+    let query = "exists(x, exists(y, ((sigma-compact(x) | t0(x)) -> ~(surjects(open, y, x)))))";
+    let result = load_engine().run(query, SearchBudget::default(), false).unwrap();
+    let QueryResult::Yes { proof, .. } = result else {
+        panic!("Expected a witness for {query}");
+    };
+    verify_lean(&proof.lean, query);
+    for relation in ["surjects(x, y)", "surjects(open, x, y)"] {
+        let query =
+            format!("exists(x, exists(y, compact(x) & t2(x) & t2(y) & {relation} & density(y) > density(x)))");
+        let result = load_engine().run(&query, SearchBudget::default(), false).unwrap();
+        let QueryResult::No { proof, .. } = result else {
+            panic!("Expected a refutation of {query}");
+        };
+        assert!(!proof.lean.contains("IsClosedMap"), "{}", proof.lean);
+        verify_lean(&proof.lean, &query);
+    }
+}
+
+/// When a rule needs a closed map and only the compact-to-Hausdorff upgrade supplies it, the
+/// step takes compactness and the Hausdorff property as hypotheses and derives closedness.
+#[test]
+fn rules_for_closed_maps_derive_closedness_from_compactness() {
+    let engine = load_engine();
+    for body in [
+        "surjects(x, y) & tightness(y) > tightness(x)",
+        "surjects(x, y) & p-space(x) & ~p-space(y)",
+        "embeds(x, y) & lindelofDegree(x) > lindelofDegree(y)",
+        "embeds(x, y) & sequential(y) & ~sequential(x)",
+        "open_embeds(x, y) & sequential(y) & ~sequential(x)",
+    ] {
+        let query = format!("exists(x, exists(y, compact(x) & t2(y) & {body}))");
+        let result = engine.run(&query, SearchBudget::default(), false).unwrap();
+        assert!(matches!(result, QueryResult::No { .. }), "Query: {query}\nResult: {result:?}");
+        verify_result_lean(&result, &query);
+    }
+}

@@ -8,6 +8,7 @@
 use crate::ast::{CardExpr, CmpOp, EmbedQuals, MapQuals};
 use crate::kb::KbIndex;
 use std::collections::{HashMap, HashSet, VecDeque};
+use std::sync::Arc;
 
 /// Interned cardinal node key.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
@@ -68,6 +69,8 @@ pub enum CardReason {
         func: String,
         direction: String,
         guards: Vec<(String, String, bool)>,
+        /// The step derives closedness of the map from its compact-source and T₂-target guards.
+        derive_closed: bool,
         desc: String,
         lean: String,
         lean_module: String,
@@ -82,8 +85,11 @@ pub enum CardReason {
     },
     /// For any space with `ℵ₀ < card(X)`, `card(X) ≤ |X|` (since `card(X) = max ℵ₀ |X|`).
     UncountableCardEqSize { space_id: usize },
-    /// Combined `a ≤ b` and `a ≠ b` into `a < b`.
-    NeqUpgrade { desc: String },
+    /// Combined `a ≤ b` and `a ≠ b` into `a < b`; `because` justifies both premises.
+    NeqUpgrade {
+        desc: String,
+        because: Arc<[CardReason]>,
+    },
     /// Cardinal bound/identity for a topological construction (`X^κ`, `ℕ → X`, `X × Y`, `X ⊕ Y`).
     ConstructionBound {
         desc: String,
@@ -864,9 +870,7 @@ impl CardinalGraph {
         let rev = self.reach[b][a];
         if rev >= 1 && (strict || rev == 2) {
             let mut steps = self.find_path_steps(b, a, !strict).unwrap_or_default();
-            if !steps.contains(&reason) {
-                steps.push(reason);
-            }
+            push_with_premises(&mut steps, reason);
             return Err(CardConflict {
                 summary: format!(
                     "contradictory cardinal inequality involving {} and {}",
@@ -946,11 +950,16 @@ impl CardinalGraph {
         rev_steps.reverse();
         let mut deduped: Vec<CardReason> = Vec::with_capacity(rev_steps.len());
         for s in rev_steps {
-            if !deduped.contains(&s) {
-                deduped.push(s);
-            }
+            push_with_premises(&mut deduped, s);
         }
         Some(deduped)
+    }
+
+    /// Reasons for `a ≤ b`, followed by the reason for `a ≠ b`.
+    fn neq_upgrade_premises(&self, a: usize, b: usize, neq: CardReason) -> Arc<[CardReason]> {
+        let mut steps = self.path_steps(a, b).unwrap_or_default();
+        push_with_premises(&mut steps, neq);
+        steps.into()
     }
 
     pub fn add_cmp(
@@ -1043,6 +1052,7 @@ impl CardinalGraph {
                             true,
                             CardReason::NeqUpgrade {
                                 desc: format!("{} ≤ {} and ≠ gives <", self.display_node(a), self.display_node(b)),
+                                because: self.neq_upgrade_premises(a, b, reason),
                             },
                         )? {
                             changed = true;
@@ -1054,6 +1064,7 @@ impl CardinalGraph {
                             true,
                             CardReason::NeqUpgrade {
                                 desc: format!("{} ≤ {} and ≠ gives <", self.display_node(b), self.display_node(a)),
+                                because: self.neq_upgrade_premises(b, a, reason),
                             },
                         )? {
                             changed = true;
@@ -1600,6 +1611,20 @@ impl CardinalGraph {
             }
         }
         out
+    }
+}
+
+/// Append `reason` to `steps`, preceded by the premises it combines, skipping repeats.
+fn push_with_premises(steps: &mut Vec<CardReason>, reason: CardReason) {
+    if let CardReason::NeqUpgrade { because, .. } = &reason {
+        for premise in because.iter() {
+            if !steps.contains(premise) {
+                steps.push(premise.clone());
+            }
+        }
+    }
+    if !steps.contains(&reason) {
+        steps.push(reason);
     }
 }
 
