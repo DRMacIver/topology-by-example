@@ -1014,6 +1014,7 @@ public import TopologyByExample.Forcing.RandomExtension.PartitionGeneric
 public import TopologyByExample.Forcing.RandomExtension.PartitionReading
 public import TopologyByExample.Forcing.RandomExtension.PartitionStage
 public import TopologyByExample.Forcing.RandomExtension.Splitting
+public import TopologyByExample.Forcing.RandomGuess.Assembly
 public import TopologyByExample.Forcing.RandomGuess.Basic
 public import TopologyByExample.Forcing.RandomGuess.Branching
 public import TopologyByExample.Forcing.RandomGuess.Catching
@@ -1026,6 +1027,7 @@ public import TopologyByExample.Forcing.RandomGuess.CodeNames
 public import TopologyByExample.Forcing.RandomGuess.CodeOneStep
 public import TopologyByExample.Forcing.RandomGuess.CodePoset
 public import TopologyByExample.Forcing.RandomGuess.CodeProper
+public import TopologyByExample.Forcing.RandomGuess.CodeQSet
 public import TopologyByExample.Forcing.RandomGuess.CodeRead
 public import TopologyByExample.Forcing.RandomGuess.CodeSelect
 public import TopologyByExample.Forcing.RandomGuess.CodeSouslin
@@ -1033,11 +1035,13 @@ public import TopologyByExample.Forcing.RandomGuess.CodeStep
 public import TopologyByExample.Forcing.RandomGuess.Coordinate
 public import TopologyByExample.Forcing.RandomGuess.Extension
 public import TopologyByExample.Forcing.RandomGuess.Fatou
+public import TopologyByExample.Forcing.RandomGuess.Final
 public import TopologyByExample.Forcing.RandomGuess.Fusion
 public import TopologyByExample.Forcing.RandomGuess.Ground
 public import TopologyByExample.Forcing.RandomGuess.Heavy
 public import TopologyByExample.Forcing.RandomGuess.Join
 public import TopologyByExample.Forcing.RandomGuess.Labels
+public import TopologyByExample.Forcing.RandomGuess.LastModel
 public import TopologyByExample.Forcing.RandomGuess.LastValue
 public import TopologyByExample.Forcing.RandomGuess.Limit
 public import TopologyByExample.Forcing.RandomGuess.Merge
@@ -1046,6 +1050,7 @@ public import TopologyByExample.Forcing.RandomGuess.MillerFan
 public import TopologyByExample.Forcing.RandomGuess.MillerGame
 public import TopologyByExample.Forcing.RandomGuess.MillerStep
 public import TopologyByExample.Forcing.RandomGuess.Mix
+public import TopologyByExample.Forcing.RandomGuess.Model
 public import TopologyByExample.Forcing.RandomGuess.Names
 public import TopologyByExample.Forcing.RandomGuess.Nonmeagre
 public import TopologyByExample.Forcing.RandomGuess.Plans

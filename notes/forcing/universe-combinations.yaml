@@ -109,6 +109,8 @@ realised:
 - {cell: '11P', row: qset, souslin: false, by: ['Q-set coding, a partition built with it, wide trees and Souslin trees'], lean: realised_qSet_partition_noSouslin_uniformity}
 - {cell: '10', row: power, souslin: false, by: [Miller reals alternating with the tree poset], lean: realised_miller_noTree_power}
 - {cell: '10', row: plain, souslin: false, by: ['the same, collapsed'], lean: realised_miller_noTree}
+- {cell: '10', row: qset, souslin: true, by: ['coding with small slaloms, alternating with Miller forcing'], lean: realised_qSet_coding}
+- {cell: '10', row: qset, souslin: false, by: ['the same, with Souslin trees among the iterands'], lean: realised_qSet_coding_noSouslin}
 - {cell: '12', row: power, souslin: true, by: ['one poset for all partitions, and a Souslin tree'], lean: realised_noPartition_power}
 - {cell: '12', row: plain, souslin: true, by: [partition posets and a Souslin tree], lean: realised_noPartition}
 - {cell: '12', row: qset, souslin: true, by: ['Judah-Shelah coding, partition posets and a Souslin tree'], lean: realised_qSet_noPartition}

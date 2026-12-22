@@ -6,7 +6,7 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 89 of the 101 occur, and Lean proves this for all of them.**
+**At least 91 of the 101 occur, and Lean proves this for all of them.**
 What is left mostly involves Souslin's hypothesis
 without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
 
@@ -58,7 +58,7 @@ An entry names a model. A dash marks an assignment not settled here.
 | 7 | 1 | 1 | > | > | > | | A1 | narrow/$R$ | A | narrow, trees | narrow/$Q$ | narrow/$Q$, trees |
 | 8 | 1 | 1 | > | > | 1 | | 5b | Cohen/$R$ | 2, 3 | Cohen, trees | Cohen/$Q$ | Cohen/$Q$, trees |
 | 9 | 1 | 1 | > | 1 | > | | 9c | r/rMA | 9b | r/rMA | creature, Miller | the same, trees |
-| 10 | 1 | 1 | > | 1 | 1 | | 13a | Miller/$R$ | 13 | Miller/$R$ | – | – |
+| 10 | 1 | 1 | > | 1 | 1 | | 13a | Miller/$R$ | 13 | Miller/$R$ | slaloms, Miller | the same, trees |
 | 11 | 1 | 1 | 1 | 1 | > | no partition | all partitions, wide trees | the same/$R$ | wide trees | all partitions, wide trees/$R$ | coding, wide trees | the same, trees |
 | 11P | 1 | 1 | 1 | 1 | > | partition | 9a | wide trees/$R$ | 9 | wide trees/$R$ | coding, lines, wide trees | the same, trees |
 | 12 | 1 | 1 | 1 | 1 | 1 | no partition | all partitions | all partitions/$R$ | partition posets | all partitions/$R$ | coding | coding, trees |
@@ -577,6 +577,20 @@ $P$-point with a base of size $\aleph_1$, so $\mathfrak b$ and $\operatorname{co
 [Guzmán and Kalajdzievski](https://arxiv.org/abs/2012.02306). Both rows are
 [proved in Lean](../../lean/TopologyByExample/Forcing/FilterMiller/Realised.lean).
 
+### Coding with small slaloms of the ground model
+
+For cell 10 with a $Q$-set we need $\mathfrak d>\aleph_1$ and $\operatorname{non}(\mathcal M)=\aleph_1$. Assume CH in the ground model $V$, and let $k_j=j^2$. A *small slalom* is a sequence $S\in V$ of sets $S(j)\subseteq 2^{k_j}$ with
+$\sum_j|S(j)|2^{-k_j}<\infty$. Choose $X=\{x_\alpha:\alpha<\omega_1\}$ in $V$ such that $x_\alpha$ is random over the model of the earlier points, so that $x_\alpha\restriction k_j\in S(j)$ for only finitely many $j$ if $S$ is an earlier small slalom.
+
+For $Y\subseteq X$ a condition is a tree of finite sequences $s$ with $s(j)\in2^{k_j}$. Some nodes have one successor. The others omit only a part of $2^{k_j}$ whose measure tends to $0$ along the tree, and every branch passes through infinitely many of them. The
+single successors and the omitted points of level $j$ all lie in $S(j)$, for one small slalom $S$. If $x\in Y$, then $x\restriction k_j$ is omitted for only finitely many $j$, and if $x\in X\setminus Y$, it is a single successor for only finitely many $j$. The generic
+sequence $f$ then satisfies $f(j)=x\restriction k_j$ for infinitely many $j$ if $x\in Y$, and for only finitely many $j$ if $x\in X\setminus Y$. So $Y$ is a $G_\delta$ set in $X$. Conditions are ordered by inclusion, and the poset is alternated with Miller forcing.
+
+Let $N$ be a countable elementary submodel. We keep a pair $(y,S)$ of the ground model such that $y$ is random over $N[G]$, and such that every sequence in $N[G][y]$ of small slaloms $T^i\in V$ of weight at most $2^{-i}$ has infinitely many $T^i$ contained in $S$. Miller forcing, the coding poset and
+Souslin trees each preserve this for suitable generic conditions, and so do countable support iterations. The slaloms $S$ of the ground model give a set of $\aleph_1$ reals which is not meagre, so $\operatorname{non}(\mathcal M)=\aleph_1$. The points $y$ show that the old reals are not null, so
+$\operatorname{cov}(\mathcal M)=\aleph_1$. Every subset of $X$ is coded at some stage, and Miller forcing gives $\mathfrak d=\aleph_2$. This gives **cell 10 with a $Q$-set**. If one Souslin tree of the ground model is kept, there is a Souslin tree in the last model, and if Souslin trees are used as iterands there are none
+([proved in Lean](../../lean/TopologyByExample/Forcing/RandomGuess/Final.lean)).
+
 ### Destroying all Souslin trees at once
 
 If $2^{\aleph_1}>\aleph_2$ then a model of CH may have more than $\aleph_2$ Souslin trees, so an iteration of length $\omega_2$ cannot destroy them one at a
@@ -651,12 +665,12 @@ old reals become meagre and $\mathfrak d$ is still $\aleph_1$. This gives **cell
 
 ## What remains
 
-Of the 12 assignments not identified, 6 have Souslin's hypothesis and 6 a Souslin tree. By row, 2 are power,
-2 plain and 8 $Q$. Cell 2 is the only one with no model at all.
+Of the 10 assignments not identified, 5 have Souslin's hypothesis and 5 a Souslin tree. By row, 2 are power,
+2 plain and 6 $Q$. Cell 2 is the only one with no model at all.
 
 I found no new implication, so 101 may still be too large. The open places fall into two groups.
 
-1. **$Q$-sets with $\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak d$** (cells 2, 6, 6B and 10).
+1. **$Q$-sets with $\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak d$** (cells 2, 6 and 6B).
 2. **Can Borel's conjecture fail with $\operatorname{cov}(\mathcal M)=\aleph_1$ and large $\mathfrak b$ and $\mathfrak s$?** This is cell 2. Random reals over a
    model of Martin's axiom make $\mathfrak s=\aleph_1$, iterations with finite supports add Cohen reals, and the Mathias model satisfies Borel's conjecture.
 
