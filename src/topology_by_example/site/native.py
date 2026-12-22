@@ -797,6 +797,8 @@ def space_pages(site: Site) -> Any:
                 ct_relative[sid] or sid in ct_finite or sid in card_tails or ct_questions.get(sid)
             ):
                 tail_override = None
+            elif card_rows_fast:
+                tail_override = views._cardinal_tail_direct(site, sid, False, "", raw, root)
             else:
                 if card_macros is None:
                     card_macros = views.macros(site, "_cardinal_macros.html", root)
@@ -949,22 +951,41 @@ def property_pages(site: Site) -> Any:
     site_filter_text = site.filter_text
     site_axiom_lit = site.axiom_literal_html
 
+    def _fast_esc(s: str) -> str:
+        if "&" not in s and "<" not in s and ">" not in s and '"' not in s and "'" not in s:
+            return s
+        return str(html_escape(s))
+
+    draft_by_status = {st: str(site_draft(st)) for st in ("lean", "proved", "claimed", "expected")}
+    axiom_str_cache: dict[str, str] = {}
+
     def _thm_item_ids(ts_list: list[Any]) -> list[int]:
         out_ids: list[int] = []
+        append = out_ids.append
+        idx_get = theorem_item_idx.get
         for t in ts_list:
             tid = t.id
-            idx = theorem_item_idx.get(tid)
+            idx = idx_get(tid)
             if idx is None:
                 axioms = ""
                 if t.axioms:
-                    literals = ", ".join([str(site_axiom_lit(a, root)) for a in t.axioms])
-                    axioms = f' <span class="req">(assumes {literals})</span>'
+                    ax_parts = []
+                    for a in t.axioms:
+                        ax_s = axiom_str_cache.get(a)
+                        if ax_s is None:
+                            ax_s = axiom_str_cache[a] = str(site_axiom_lit(a, root))
+                        ax_parts.append(ax_s)
+                    axioms = f' <span class="req">(assumes {", ".join(ax_parts)})</span>'
+                st = t.status
+                dr = draft_by_status.get(st)
+                if dr is None:
+                    dr = draft_by_status[st] = str(site_draft(st))
                 idx = theorem_item_idx[tid] = len(theorem_items)
                 theorem_items.append(
-                    f'<li data-filter="{html_escape(site_filter_text("theorem", tid))}">'
-                    f'{site_link("theorem", tid, root)} {site_draft(t.status)}{axioms}</li>\n'
+                    f'<li data-filter="{_fast_esc(site_filter_text("theorem", tid))}">'
+                    f'{site_link("theorem", tid, root)} {dr}{axioms}</li>\n'
                 )
-            out_ids.append(idx)
+            append(idx)
         return out_ids
 
     def _thm_groups_pieces(ts: list[Any]) -> list[Any]:
@@ -1292,6 +1313,8 @@ def family_pages(site: Site) -> Any:
                     ct.relative[sid] or sid in ct.finite or sid in views._CARDINAL_TAILS or ct.questions.get(sid)
                 ):
                     tail_opt: str | None = None
+                elif views.CARDINAL_ROWS:
+                    tail_opt = views._cardinal_tail_direct(site, sid, True, a_prefix, raw, root)
                 else:
                     if card_macros is None:
                         card_macros = views.macros(site, "_cardinal_macros.html", root)

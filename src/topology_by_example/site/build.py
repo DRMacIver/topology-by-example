@@ -3308,10 +3308,16 @@ class Site:
         with ``root``, each property links to its page. Remembered by the literals (the forms are
         those of the property or side condition named): the reasons of thirty thousand values are
         a few thousand predicates of different subjects."""
-        memo = self._memo_table("predicates")
-        if len(items) == 1:
+        memo = self.__dict__.get("_predicates_memo")
+        if memo is None:
+            memo = self._predicates_memo = self._memo_table("predicates")
+        n_items = len(items)
+        if n_items == 1:
             x0 = items[0]
             key = (((x0[2], x0[3], x0[1]),), plural, root)
+        elif n_items == 2:
+            x0, x1 = items[0], items[1]
+            key = (((x0[2], x0[3], x0[1]), (x1[2], x1[3], x1[1])), plural, root)
         else:
             key = (tuple((x[2], x[3], x[1]) for x in items), plural, root)
         out = memo.get(key)
@@ -3359,23 +3365,28 @@ class Site:
             subj, items = groups[0]
             word = subject_html(subj) if subject_html else subj
             pred = self.predicates(items, False, root)
-            return Markup(f"{word} {pred}" if isinstance(word, Markup) else f"{escape(word)} {pred}")
+            return Markup(f"{word} {pred}" if type(word) is Markup or isinstance(word, Markup) else f"{escape(word)} {pred}")
         if n_groups == 2:
             s0, it0 = groups[0]
             s1, it1 = groups[1]
-            if len(it0) == len(it1) and all(a[2] == b[2] and a[3] == b[3] and a[1] == b[1] for a, b in zip(it0, it1)):
-                w0 = subject_html(s0) if subject_html else s0
-                w1 = subject_html(s1) if subject_html else s1
-                pred = self.predicates(it0, True, root)
-                lhs = _and_list([w0, w1])
-                return Markup(f"{lhs} {pred}" if isinstance(lhs, Markup) else f"{escape(lhs)} {pred}")
+            same = len(it0) == len(it1)
+            if same:
+                for a, b in zip(it0, it1):
+                    if a[2] != b[2] or a[3] != b[3] or a[1] != b[1]:
+                        same = False
+                        break
             w0 = subject_html(s0) if subject_html else s0
             w1 = subject_html(s1) if subject_html else s1
+            if type(w0) is not Markup and not isinstance(w0, Markup):
+                w0 = escape(w0)
+            if type(w1) is not Markup and not isinstance(w1, Markup):
+                w1 = escape(w1)
+            if same:
+                pred = self.predicates(it0, True, root)
+                return Markup(f"{w0} and {w1} {pred}")
             p0 = self.predicates(it0, False, root)
             p1 = self.predicates(it1, False, root)
-            c0 = Markup(f"{w0} {p0}" if isinstance(w0, Markup) else f"{escape(w0)} {p0}")
-            c1 = Markup(f"{w1} {p1}" if isinstance(w1, Markup) else f"{escape(w1)} {p1}")
-            return Markup(f"{c0} and {c1}")
+            return Markup(f"{w0} {p0} and {w1} {p1}")
         merged: list[tuple[list, list]] = []
         merged_keys: list[list] = []
         for subj, items in groups:
@@ -3702,17 +3713,54 @@ class Site:
     def _reason(self, cell: Cell) -> Markup:
         d = cell.derivation
         premises = d.premises
-        if len(premises) == 1 and not self.full.theorems[d.theorem].conditions:
-            subj, q, val = premises[0]
-            word = _IT_MARKUP if subj == cell.space else self.arg_subject(subj)
-            pred_memo = self.__dict__.get("_predicates_memo")
-            if pred_memo is None:
-                pred_memo = self._predicates_memo = self._memo_table("predicates")
-            pkey = ((("property", q, val),), False, None)
-            pred = pred_memo.get(pkey)
-            if pred is None:
-                pred = pred_memo[pkey] = self._predicates((self._item("property", q, val),), False, None)
-            return Markup(f"because {word} {pred}")
+        n_prem = len(premises)
+        if not self.full.theorems[d.theorem].conditions:
+            if n_prem == 1:
+                subj, q, val = premises[0]
+                word = _IT_MARKUP if subj == cell.space else self.arg_subject(subj)
+                pred_memo = self.__dict__.get("_predicates_memo")
+                if pred_memo is None:
+                    pred_memo = self._predicates_memo = self._memo_table("predicates")
+                pkey = ((("property", q, val),), False, None)
+                pred = pred_memo.get(pkey)
+                if pred is None:
+                    pred = pred_memo[pkey] = self._predicates((self._item("property", q, val),), False, None)
+                return Markup(f"because {word} {pred}")
+            if n_prem == 2:
+                (s0, q0, v0), (s1, q1, v1) = premises
+                if s0 != s1:
+                    w0 = _IT_MARKUP if s0 == cell.space else self.arg_subject(s0)
+                    w1 = _IT_MARKUP if s1 == cell.space else self.arg_subject(s1)
+                    pred_memo = self.__dict__.get("_predicates_memo")
+                    if pred_memo is None:
+                        pred_memo = self._predicates_memo = self._memo_table("predicates")
+                    if q0 == q1 and v0 == v1:
+                        pkey = ((("property", q0, v0),), True, None)
+                        pred = pred_memo.get(pkey)
+                        if pred is None:
+                            pred = pred_memo[pkey] = self._predicates((self._item("property", q0, v0),), True, None)
+                        return Markup(f"because {w0} and {w1} {pred}")
+                    pk0 = ((("property", q0, v0),), False, None)
+                    p0 = pred_memo.get(pk0)
+                    if p0 is None:
+                        p0 = pred_memo[pk0] = self._predicates((self._item("property", q0, v0),), False, None)
+                    pk1 = ((("property", q1, v1),), False, None)
+                    p1 = pred_memo.get(pk1)
+                    if p1 is None:
+                        p1 = pred_memo[pk1] = self._predicates((self._item("property", q1, v1),), False, None)
+                    return Markup(f"because {w0} {p0} and {w1} {p1}")
+                if q0 != q1 or v0 != v1:
+                    word = _IT_MARKUP if s0 == cell.space else self.arg_subject(s0)
+                    pred_memo = self.__dict__.get("_predicates_memo")
+                    if pred_memo is None:
+                        pred_memo = self._predicates_memo = self._memo_table("predicates")
+                    pkey = ((("property", q0, v0), ("property", q1, v1)), False, None)
+                    pred = pred_memo.get(pkey)
+                    if pred is None:
+                        pred = pred_memo[pkey] = self._predicates(
+                            (self._item("property", q0, v0), self._item("property", q1, v1)), False, None
+                        )
+                    return Markup(f"because {word} {pred}")
         groups = self._step_groups(cell)
         if not groups:
             return Markup("by the theorem “{}”").format(self.full_name("theorem", d.theorem))
