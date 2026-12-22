@@ -362,6 +362,7 @@ def test_real_content_rows_agree(real_content, shadow, plain_clause_sets, _prop_
     # into the scratch copy (whose `_rows` starts completely empty) so workers never rebuild them.
     content_mod._theory_table(real_content, True)
     c = real_content.scratch_copy()
+    c._combine_cache = dict(real_content._combine_cache)
     c._induced = real_content._induced
     # The reference propagation in Python is what takes the time (30 ms a row): a representative
     # sample is compared across ZFC rows (base, family, and constructed) and rows under an axiom
