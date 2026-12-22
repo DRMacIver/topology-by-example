@@ -805,12 +805,13 @@ def _view_pages_both_drafts(request, tmp_path_factory, _view_pages_contents):
                 out_root, dr, fixture, big, conditional, fix_loaded, big_loaded, cond_loaded
             )
             comparers[dr] = cmp_dirs
-            work.append((dr, lambda cn=cn: cn("big", big, big_loaded)))
+            # Balance work evenly across 4 workers: big native + fixture (~0.45s) vs big jinja + conditional (~0.45s).
+            work.append((dr, lambda cn=cn, co=co: cn("big", big, big_loaded) | co("fixture", fixture, fix_loaded)))
             work.append((
                 dr,
                 lambda bj=bj, co=co: (
                     bj("big", big, big_loaded),
-                    co("fixture", fixture, fix_loaded) | co("conditional", conditional, cond_loaded),
+                    co("conditional", conditional, cond_loaded),
                 )[1],
             ))
         live_by_draft = _fork_view_tasks(work)

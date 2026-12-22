@@ -220,29 +220,65 @@ class _CardSeedPool:
             os.close(out_w)
             self.workers.append((pid, in_w, out_r))
         self._seed_results: dict[int, tuple[int, str]] = {}
+        self._bg_seeds: list[int] | None = None
+        self._bg_in_flight: dict[int, tuple[int, int]] = {}
+        self._bg_next: int = 0
 
-    def run_seeds(self, seeds: list[int]) -> None:
+    def start_seeds(self, seeds: list[int]) -> None:
+        """Start running `seeds` asynchronously across the worker pool so the main thread
+        can overlap `real_content` loading and `CardinalTables(c, c)` construction."""
         import struct
 
         todo = [s for s in seeds if s not in self._seed_results]
-        n = len(self.workers)
-        for off in range(0, len(todo), n):
-            batch = todo[off : off + n]
-            for (_, in_w, _), seed in zip(self.workers, batch):
-                _write_all(in_w, struct.pack("!BI", 0, seed))
-            for (_, _, out_r), seed in zip(self.workers, batch):
+        if not todo:
+            return
+        self._bg_seeds = todo
+        self._bg_next = 0
+        self._bg_in_flight = {}
+        for w_idx in range(min(len(self.workers), len(todo))):
+            seed = todo[self._bg_next]
+            self._bg_next += 1
+            _, in_w, out_r = self.workers[w_idx]
+            _write_all(in_w, struct.pack("!BI", 0, seed))
+            self._bg_in_flight[out_r] = (w_idx, seed)
+
+    def finish_seeds(self) -> None:
+        import select
+        import struct
+
+        if not self._bg_in_flight:
+            self._bg_seeds = None
+            return
+        todo = self._bg_seeds or []
+        while self._bg_in_flight:
+            ready, _, _ = select.select(list(self._bg_in_flight), [], [])
+            for out_r in ready:
+                w_idx, seed = self._bg_in_flight.pop(out_r)
                 hdr = _read_exact(out_r, 4)
                 if len(hdr) < 4:
                     self._seed_results[seed] = (0, "worker exited unexpectedly")
-                    continue
-                (size,) = struct.unpack("!I", hdr)
-                msg_str = _read_exact(out_r, size).decode("utf-8", errors="replace")
-                if msg_str.startswith("OK:"):
-                    self._seed_results[seed] = (int(msg_str[3:]), "")
                 else:
-                    self._seed_results[seed] = (0, msg_str)
+                    (size,) = struct.unpack("!I", hdr)
+                    msg_str = _read_exact(out_r, size).decode("utf-8", errors="replace")
+                    if msg_str.startswith("OK:"):
+                        self._seed_results[seed] = (int(msg_str[3:]), "")
+                    else:
+                        self._seed_results[seed] = (0, msg_str)
+                if self._bg_next < len(todo):
+                    next_seed = todo[self._bg_next]
+                    self._bg_next += 1
+                    _, in_w, next_out_r = self.workers[w_idx]
+                    _write_all(in_w, struct.pack("!BI", 0, next_seed))
+                    self._bg_in_flight[next_out_r] = (w_idx, next_seed)
+        self._bg_seeds = None
+
+    def run_seeds(self, seeds: list[int]) -> None:
+        self.start_seeds(seeds)
+        self.finish_seeds()
 
     def run_seed(self, seed: int) -> int:
+        if self._bg_in_flight:
+            self.finish_seeds()
         if seed not in self._seed_results:
             self.run_seeds([seed])
         count, err = self._seed_results[seed]
@@ -253,6 +289,8 @@ class _CardSeedPool:
     def run_cases(self, cases: list[tuple[frozenset[str], tuple, bool]]) -> int:
         import struct
 
+        if self._bg_in_flight:
+            self.finish_seeds()
         n_workers = len(self.workers)
         for idx, (_, in_w, _) in enumerate(self.workers):
             payload = pickle.dumps(cases[idx::n_workers], protocol=pickle.HIGHEST_PROTOCOL)
@@ -307,37 +345,18 @@ def _card_seed_pool(request):
         and "seed" in item.callspec.params
     ]
     if len(selected_seeds) > 1:
-        pool.run_seeds(selected_seeds)
+        # Run seeds asynchronously so they overlap with `real_content` loading and
+        # `CardinalTables(c, c)` construction in `test_real_content_profiles_agree`.
+        pool.start_seeds(selected_seeds)
     try:
         yield pool
     finally:
+        pool.finish_seeds()
         pool.close()
 
 
-@pytest.mark.parametrize("seed", range(8))
-def test_random_contexts_agree(seed, _card_seed_pool):
-    # (pickling is compared on one context in four, 300 in all, and on every documented one: a
-    # round trip makes the native paths twice more, which costs more than the reference does)
-    if _card_seed_pool is not None:
-        consistent = _card_seed_pool.run_seed(seed)
-    else:
-        rng = random.Random(seed)
-        cases = [(*_random_context(rng), k % 4 == 0) for k in range(150)]
-        consistent = _fork_agree(cases)
-    assert 10 < consistent < 150
-
-
-def test_base_order_agrees():
-    """With no premise edge beyond the size's floor, the closure extends the base order."""
-    native = cf.deduce(frozenset())
-    base = cf._base_order()
-    paths = list(native.order.paths.items())
-    assert paths[:len(base.paths)] == list(base.paths.items())
-    assert cf._calculus().n_symbols == len(cf.SYMBOLS)
-
-
 @pytest.mark.integration
-def test_real_content_profiles_agree(monkeypatch, real_content, _card_seed_pool):
+def test_real_content_profiles_agree(monkeypatch, _card_seed_pool, real_content):
     """Every hypothesis context that the content's validation and the site's cardinal tables
     deduce from."""
     from topology_by_example.site.cardinals import CardinalTables
@@ -365,3 +384,25 @@ def test_real_content_profiles_agree(monkeypatch, real_content, _card_seed_pool)
     ]
     got = _card_seed_pool.run_cases(cases) if _card_seed_pool is not None else _fork_agree(cases)
     assert got == len(cases)
+
+
+@pytest.mark.parametrize("seed", range(8))
+def test_random_contexts_agree(seed, _card_seed_pool):
+    # (pickling is compared on one context in four, 300 in all, and on every documented one: a
+    # round trip makes the native paths twice more, which costs more than the reference does)
+    if _card_seed_pool is not None:
+        consistent = _card_seed_pool.run_seed(seed)
+    else:
+        rng = random.Random(seed)
+        cases = [(*_random_context(rng), k % 4 == 0) for k in range(150)]
+        consistent = _fork_agree(cases)
+    assert 10 < consistent < 150
+
+
+def test_base_order_agrees():
+    """With no premise edge beyond the size's floor, the closure extends the base order."""
+    native = cf.deduce(frozenset())
+    base = cf._base_order()
+    paths = list(native.order.paths.items())
+    assert paths[:len(base.paths)] == list(base.paths.items())
+    assert cf._calculus().n_symbols == len(cf.SYMBOLS)

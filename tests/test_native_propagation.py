@@ -443,7 +443,11 @@ def plain_clause_sets(monkeypatch):
 @pytest.mark.integration
 def test_real_content_rows_agree(real_content, shadow, plain_clause_sets):
     shadow.every = 15
+    # Warm immutable TheoryTable & induced clauses on real_content once, then share them
+    # into the scratch copy (whose `_rows` starts completely empty) so workers never rebuild them.
+    content_mod._theory_table(real_content, True)
     c = real_content.scratch_copy()
+    c._induced = real_content._induced
     # The reference propagation in Python is what takes the time (30 ms a row): a representative
     # sample is compared across ZFC rows (base, family, and constructed) and rows under an axiom
     # (the random clause sets above and the toy content compare every row).
@@ -457,7 +461,8 @@ def test_real_content_rows_agree(real_content, shadow, plain_clause_sets):
         content_mod._python_shared(c, ("ch",), None, (), True)
 
         # Partition spaces across workers: split the largest operators (sum/product) evenly and
-        # keep small operators grouped so each small operator's `_python_shared` is built once.
+        # keep small operators and conditional-axiom requirement groups together so each
+        # `_python_shared` entry is built at most once.
         by_op: dict[str | None, list[tuple[int, str]]] = {}
         for item in indexed:
             by_op.setdefault(c.spaces[item[1]].operator, []).append(item)
@@ -482,7 +487,18 @@ def test_real_content_rows_agree(real_content, shadow, plain_clause_sets):
             target = min(range(n_workers), key=loads.__getitem__)
             chunks[target].extend(op_items)
             loads[target] += len(op_items) + 10
+        # Keep non-operator spaces with the same non-empty axiom requirements on the same worker
+        # so conditional-axiom `_python_shared` tables (27k clauses each) are never built twice.
+        by_req: dict[tuple[str, ...], list[tuple[int, str]]] = {}
         for item in none_items:
+            req = content_mod.space_requirements(c, item[1])
+            by_req.setdefault(req, []).append(item)
+        plain_none = by_req.pop((), [])
+        for req_items in sorted(by_req.values(), key=len, reverse=True):
+            target = min(range(n_workers), key=loads.__getitem__)
+            chunks[target].extend(req_items)
+            loads[target] += len(req_items) + 25
+        for item in plain_none:
             target = min(range(n_workers), key=loads.__getitem__)
             chunks[target].append(item)
             loads[target] += 1
