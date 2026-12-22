@@ -732,13 +732,18 @@ public import TopologyByExample.Slices.Sparse
 public import TopologyByExample.Slices.SparseBounds
 public import TopologyByExample.Slices.SparseDecision
 public import TopologyByExample.Spaces.CofiniteDescendingCircles
+public import TopologyByExample.Spaces.CrownSheets
 public import TopologyByExample.Spaces.OddThreeSphere
 public import TopologyByExample.Spaces.DescendingTree
 public import TopologyByExample.Spaces.FiniteSubsetOrder.Stabilizers
 public import TopologyByExample.Spaces.FiniteSubsetOrder.Upper
 public import TopologyByExample.Cardinals.RigidPoset
 public import TopologyByExample.Spaces.RigidPoset
+public import TopologyByExample.Spaces.StratifiedStrip
+public import TopologyByExample.Spaces.UncountableStrata
 public import TopologyByExample.Theorems.ClosedExtensionStabilizers
+public import TopologyByExample.Theorems.CrownStrata
+public import TopologyByExample.Theorems.DenseStrataCovers
 public import TopologyByExample.Theorems.PairedPlaneCompact
 public import TopologyByExample.Spaces.OrdinalChainStar
 public import TopologyByExample.Spaces.ParticularFour
@@ -1456,6 +1461,8 @@ public import TopologyByExample.Theorems.CountableBoxes
 public import TopologyByExample.Theorems.OrbitCcc
 public import TopologyByExample.Theorems.CozeroProducts
 public import TopologyByExample.Theorems.PytkeevSubsequences
+public import TopologyByExample.Theorems.SheetStrata
+public import TopologyByExample.Theorems.SigmaCompactTotallySeparated
 public import TopologyByExample.Theorems.StabilizerEvaluation
 public import TopologyByExample.Theorems.StabilizerTransfers
 public import TopologyByExample.Theorems.AlphaSelection
@@ -2957,6 +2964,7 @@ public import TopologyByExample.Theorems.Crossing.PathAvoidance
 public import TopologyByExample.Theorems.Crossing.Projection
 public import TopologyByExample.Theorems.Crossing.ResidualHeight
 public import TopologyByExample.Theorems.Crossing.Suslinian
+public import TopologyByExample.Theorems.TailStrata
 public import TopologyByExample.Theorems.ThreeSphereProduct
 public import TopologyByExample.Theorems.TwistedPathCover
 public import TopologyByExample.Theorems.TwistedPathLight

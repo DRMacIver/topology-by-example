@@ -94,6 +94,32 @@ theorem isOpen_box {N : ℕ} {V : ℕ → Set A} (hV : ∀ k, IsOpen (V k)) : Is
 def part (N : ℕ) (V : ℕ → Set A) (q : P) : Set D.Space :=
   {x | D.forget x ∈ box N V ∧ q ≤ D.rank (D.forget x)}
 
+/-- A path in a power that immediately enters a given tail set and does not move the first `N`
+coordinates. -/
+theorem exists_path_enter [PathConnectedSpace A] (x w : ℕ → A) (N : ℕ) :
+    ∃ g : I → ℕ → A, Continuous g ∧ g 0 = x ∧ (∀ s, 0 < s → g s ∈ powerTail w) ∧
+      ∀ s, ∀ k < N, g s k = x k := by
+  let c : ∀ k, Path (x k) (w k) := fun k ↦ PathConnectedSpace.somePath _ _
+  let g : I → ℕ → A := fun s k ↦
+    if k < N then x k else (c k).extend ((k + 1) * (s : ℝ))
+  refine ⟨g, ?_, ?_, fun s hs ↦ ?_, fun s k hk ↦ by simp only [g, hk, ite_true]⟩
+  · refine continuous_pi fun k ↦ ?_
+    by_cases hk : k < N
+    · simpa only [g, hk, ite_true] using continuous_const
+    · simp only [g, hk, ite_false]
+      exact (c k).continuous_extend.comp (continuous_const.mul continuous_subtypeVal)
+  · funext k
+    by_cases hk : k < N <;> simp [g, hk]
+  · have hs' : (0 : ℝ) < s := hs
+    obtain ⟨m, hm⟩ := exists_nat_ge (1 / (s : ℝ))
+    refine ⟨max N m, fun k hk ↦ ?_⟩
+    have hmk : (m : ℝ) ≤ k := by exact_mod_cast le_of_max_le_right hk
+    have : 1 ≤ (k + 1) * (s : ℝ) := by
+      rw [div_le_iff₀ hs'] at hm
+      nlinarith
+    simp only [g, not_lt.2 (le_of_max_le_left hk), ite_false]
+    exact (c k).extend_of_one_le this
+
 variable {D} {t : P → ℕ → A} (ht : ∀ p, powerTail (t p) ⊆ D.rank ⁻¹' {p})
   {N : ℕ} {V : ℕ → Set A}
 
@@ -103,30 +129,8 @@ include ht
 theorem joinedIn_enter [PathConnectedSpace A] {x : D.Space} (hx : D.forget x ∈ box N V)
     {p q : P} (hp : D.rank (D.forget x) ≤ p) (hq : q ≤ D.rank (D.forget x)) :
     ∃ z ∈ powerTail (t p), z ∈ box N V ∧ JoinedIn (D.part N V q) x (D.forget.symm z) := by
-  let c : ∀ k, Path (D.forget x k) (t p k) := fun k ↦ PathConnectedSpace.somePath _ _
-  let g : I → ℕ → A := fun s k ↦
-    if k < N then D.forget x k else (c k).extend ((k + 1) * (s : ℝ))
-  have hg : Continuous g := by
-    refine continuous_pi fun k ↦ ?_
-    by_cases hk : k < N
-    · simpa only [g, hk, ite_true] using continuous_const
-    · simp only [g, hk, ite_false]
-      exact (c k).continuous_extend.comp (continuous_const.mul continuous_subtypeVal)
-  have hg0 : g 0 = D.forget x := by
-    funext k
-    by_cases hk : k < N <;> simp [g, hk]
-  have hgt : ∀ s : I, 0 < s → g s ∈ powerTail (t p) := fun s hs ↦ by
-    have hs' : (0 : ℝ) < s := hs
-    obtain ⟨m, hm⟩ := exists_nat_ge (1 / (s : ℝ))
-    refine ⟨max N m, fun k hk ↦ ?_⟩
-    have hmk : (m : ℝ) ≤ k := by exact_mod_cast le_of_max_le_right hk
-    have : 1 ≤ (k + 1) * (s : ℝ) := by
-      rw [div_le_iff₀ hs'] at hm
-      nlinarith
-    simp only [g, not_lt.2 (le_of_max_le_left hk), ite_false]
-    exact (c k).extend_of_one_le this
-  have hgb : ∀ s, g s ∈ box N V := fun s k hk ↦ by
-    simpa only [g, hk, ite_true] using hx k hk
+  obtain ⟨g, hg, hg0, hgt, hgN⟩ := exists_path_enter (D.forget x) (t p) N
+  have hgb : ∀ s, g s ∈ box N V := fun s k hk ↦ (hgN s k hk).symm ▸ hx k hk
   have hr : ∀ s : I, 0 < s → D.rank (g s) = p := fun s hs ↦ ht p (hgt s hs)
   have hge : ∀ s, D.rank (D.forget x) ≤ D.rank (g s) := fun s ↦ by
     rcases (unitInterval.nonneg s).eq_or_lt with h | h
