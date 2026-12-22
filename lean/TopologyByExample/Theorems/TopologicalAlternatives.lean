@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Theorems.CohenAndRandomTopology
 public import TopologyByExample.Theorems.QSetExtent
+public import TopologyByExample.Theorems.RothbergerBounds
+public import TopologyByExample.Theorems.SplittingCategory
 public import TopologyByExample.Theorems.SplittingCompactness
 import TopologyByExample.Spaces.SuslinLine
 import TopologyByExample.Theorems.CompactHausdorffBatch3Harvest
@@ -148,6 +150,42 @@ theorem smallCrowdedMeagre_iff : SmallCrowdedMeagre ↔ meagreUniformityNumber �
   exact not_secondCategory_of_separable_metrizable_noIsolated_mk_lt_nonMeagre hno (by
     rw [lift_id]
     exact hx.trans_lt (aleph_one_le_meagreUniformityNumber.lt_of_ne h.symm))
+
+/-- Large splitting forces the category law as well. -/
+theorem SmallWeightSequences.smallCrowdedMeagre (h : SmallWeightSequences) :
+    SmallCrowdedMeagre :=
+  smallCrowdedMeagre_iff.mpr
+    ((smallWeightSequences_iff.mp h).trans_le splittingNumber_le_meagreUniformityNumber).ne'
+
+/-- The compactness law forces the positive Rothberger law for small spaces. -/
+theorem smallLindelofRothberger_of_smallNormalCompactness (h : SmallNormalCompactness) :
+    SmallLindelofRothberger := by
+  have ht := smallNormalCompactness_iff.mp h
+  have hp : aleph 1 < pseudoIntersectionNumber :=
+    aleph_one_le_pseudoIntersectionNumber.lt_of_ne fun he ↦ ht.ne'
+      (pseudoIntersectionNumber_eq_aleph_one_iff_towerNumber_eq.mp he.symm)
+  intro X _ _ hx
+  exact rothberger_of_lt_pseudoIntersectionNumber (hx.trans_lt hp)
+
+/-- At the small bounding number the scale example contradicts the countability law. -/
+theorem not_metrizableRothbergerCountable_of_bounding (hb : boundingNumber = aleph 1) :
+    ¬MetrizableRothbergerCountable := by
+  obtain ⟨A, ha, hr⟩ := ScaleSets.exists_rothberger_of_boundingNumber_eq hb
+  intro h
+  have := h A hr
+  exact aleph0_lt_aleph_one.not_ge (ha.ge.trans mk_le_aleph0)
+
+/-- Of the compactness law, the countability law and the failure of the category law,
+at most one can hold. Hence no two truth assignments satisfying these restrictions
+can be opposite on all three questions. -/
+theorem threeWayRestriction :
+    (SmallNormalCompactness → ¬MetrizableRothbergerCountable ∧ SmallCrowdedMeagre) ∧
+    (MetrizableRothbergerCountable → SmallCrowdedMeagre) := by
+  refine ⟨fun hc ↦ ⟨restrictions.2.2 (smallLindelofRothberger_of_smallNormalCompactness hc),
+    (smallWeightSequences_of_smallNormalCompactness hc).smallCrowdedMeagre⟩, ?_⟩
+  intro hz
+  exact smallCrowdedMeagre_iff.mpr fun hm ↦ not_metrizableRothbergerCountable_of_bounding
+    (meagreUniformityNumber_eq_aleph_one_implies_boundingNumber_eq_aleph_one hm) hz
 
 /-- A large covering number makes all small Lindelöf spaces Rothberger. -/
 theorem smallLindelofRothberger_of_covering (h : meagreCoveringNumber ≠ aleph 1) :

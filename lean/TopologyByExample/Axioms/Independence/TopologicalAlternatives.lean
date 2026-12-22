@@ -152,15 +152,16 @@ public def categoryHypothesesConsistent (r m : Bool) :
     obtain ⟨M, -, hc, hp, -, hs, hb, ht, ho, -, hv, hn, -⟩ := fs
     exact category_witness (M := M) hc hp hs hb ht ho hv hn)
 
-/-- Each combination has the same five negative conclusions and the dyadic metrization
+/-- Each combination has the same six negative conclusions and the dyadic metrization
 theorem. The two category conclusions take exactly the specified values. -/
 public theorem CategoryHypotheses.topology {r m : Bool} (h : CategoryHypotheses r m) :
     DyadicMetrizability ∧ ¬SmallWeightSequences ∧ ¬SmallNormalCompactness ∧
       ¬HereditarilySeparablePerfectlyNormal ∧ ¬OrderedSeparable ∧ ¬ContinuumSizeSequences ∧
-      (SmallLindelofRothberger ↔ r = true) ∧ (SmallCrowdedMeagre ↔ m = true) := by
+      ¬MetrizableRothbergerCountable ∧ (SmallLindelofRothberger ↔ r = true) ∧
+      (SmallCrowdedMeagre ↔ m = true) := by
   obtain ⟨⟨-, hp⟩, hb, hs, -, ho, hr, hm⟩ := h
   obtain ⟨d, w, c, k, o, t⟩ := of_small_characteristics hb hs hp ho
-  refine ⟨d, w, c, k, o, t, ?_, ?_⟩
+  refine ⟨d, w, c, k, o, t, not_metrizableRothbergerCountable_of_bounding hb, ?_, ?_⟩
   · cases r
     · exact iff_of_false (not_smallLindelofRothberger_of_dominating hr) (by decide)
     exact iff_of_true (smallLindelofRothberger_of_covering hr) rfl

@@ -3123,6 +3123,7 @@ public import TopologyByExample.Theorems.CpReznichenko
 public import TopologyByExample.Theorems.ReznichenkoConverse
 public import TopologyByExample.Theorems.ReznichenkoConverseClopen
 public import TopologyByExample.Theorems.ReznichenkoConversePytkeev
+public import TopologyByExample.Theorems.RothbergerBounds
 public import TopologyByExample.Theorems.RothbergerCompression
 public import TopologyByExample.Theorems.SeparableWeight
 public import TopologyByExample.Theorems.SequentialLayers
@@ -3130,6 +3131,7 @@ public import TopologyByExample.Theorems.SequentialOrbitCodes
 public import TopologyByExample.Theorems.SingleCompactChoices
 public import TopologyByExample.Theorems.SmallCompactSelections
 public import TopologyByExample.Theorems.SmallCoverStrategies
+public import TopologyByExample.Theorems.SplittingCategory
 public import TopologyByExample.Theorems.SplittingCompactness
 public import TopologyByExample.Theorems.SpreadExteriorDensity
 public import TopologyByExample.Theorems.StarFiniteGame
