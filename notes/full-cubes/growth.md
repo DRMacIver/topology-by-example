@@ -3124,9 +3124,23 @@ gives 11,454,467,028 and 57,333,959,728 before switches, for a total of
 The relations for [linear orders with their upper sets as open sets](../countable-chains/README.md)
 settle further signs, for example that the open long ray lacks a compact-open topological
 homeomorphism group. One more input signature is distinguished, and a smaller term makes one term on
-the negative side redundant. With the other signs settled since, there are 1,188 inputs, and 297 and
-611 terms. Settling signs only adds certified combinations, so the counts above remain lower
-bounds. They have not been recomputed.
+the negative side redundant. With the other signs settled since, this gave 1,188 inputs,
+297 terms on the negative side and 611 on the positive side.
+
+The [pointwise weight bound](../../content/theorems/pointwise-function-space-weight-at-most-c.md)
+settles further signs for [$C_p([0,\omega_1])$](../../content/spaces/cp-omega-one-plus-one/index.md)
+and six suppliers built from it. The same 1,188 inputs now compress to
+296 terms on the negative side and 611 on the positive side. Replaying
+the split above gives the following counts before the two switches.
+
+| H-space | Terms | Fixed | Adaptive C++ |
+| --- | ---: | ---: | ---: |
+| No | 296 | 11,473,949,818 | 17,370,799,388 |
+| Yes | 611 | 58,635,270,238 | 79,802,306,481 |
+
+Including the switches gives **280,436,880,224** for the fixed
+projection and **388,692,423,476** for the adaptive C++ calculation.
+The Rust adaptive calculation gives **354,402,557,932** including switches.
 
 The new quasi-sobriety rule also supplies a negative sign on the product
 of the countable Scott lattice with an indiscrete pair. Repeating the
