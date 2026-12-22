@@ -1,25 +1,25 @@
 {
   "schema_version": "2.0",
-  "generated": "2026-12-21",
+  "generated": "2026-12-22",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11688,
-  "total_modules": 74,
+  "total_problems": 11689,
+  "total_modules": 75,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 968,
-      "B": 5552,
+      "B": 5553,
       "C": 5072
     },
     "by_logical_type": {
       "Type C (Consistency)": 892,
       "Type A (ZFC)": 10682,
-      "Type B (Conditional)": 114
+      "Type B (Conditional)": 115
     },
     "by_provenance": {
-      "literature": 4847,
+      "literature": 4848,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 471
@@ -28,7 +28,7 @@
       "Core": 7477,
       "Wave 4 (Recent Progress/EGT/HSTT)": 631,
       "Wave 1 (OPIT I & II)": 1173,
-      "Wave 3 (Monographs)": 1025,
+      "Wave 3 (Monographs)": 1026,
       "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1382
     },
     "by_domain": {
@@ -58,7 +58,7 @@
       },
       "selection-principles-reals": {
         "label": "Selection Principles & Special Sets of Reals",
-        "count": 285
+        "count": 286
       },
       "general-ordered-topology": {
         "label": "General, Ordered & Generalized Metric Spaces",
@@ -443,6 +443,11 @@
         "wave": "Core",
         "lean_module": "TopologyByExample.OpenProblems.FrontierMined.MonographQuestions",
         "count": 149
+      },
+      "IdealPreservation": {
+        "wave": "Wave 3 (Monographs)",
+        "lean_module": "TopologyByExample.OpenProblems.IdealPreservation",
+        "count": 1
       }
     }
   },
@@ -1745,9 +1750,9 @@
     {
       "source_id": "zapletal-2008-forcing-idealized",
       "title": "Forcing Idealized",
-      "problems_cited": 24,
+      "problems_cited": 25,
       "status": "mined-cited",
-      "note": "24 open problem(s) directly formalized and cited from this source."
+      "note": "25 problem(s) directly formalized and cited from this source, including a follow-up on preservation."
     },
     {
       "source_id": "zhao-xu-2026-irreducible-determined-problems",
@@ -40130,14 +40135,14 @@
       "lean_file": "lean/TopologyByExample/OpenProblems/PorterWoodsMonkSetTheory.lean",
       "lean_line": 1771,
       "wave": "Wave 3 (Monographs)",
-      "title": "Under CH, definable proper ideal preserving Ramsey ultrafilters but destroying a P-point",
+      "title": "Separating selective ultrafilters from a P-point by a Borel-family test under CH",
       "domain": "selection-principles-reals",
       "domain_label": "Selection Principles & Special Sets of Reals",
       "provenance": "literature",
       "logical_type": "Type B (Conditional)",
       "importance_score": 84,
       "tier": "B",
-      "statement_prose": "Under CH, does there exist a Borel-generated sigma-ideal I on 2^omega such that P_I is proper, preserves every Ramsey ultrafilter, yet fails to preserve some P-point ultrafilter?",
+      "statement_prose": "Under CH, does some Borel-generated σ-ideal I on Cantor space with proper quotient forcing pass the following test for all selective ultrafilters U and fail it for some P-point? For every I-positive Borel B and Borel map f from B into the subsets of the naturals with f(x) in U for every x in B, there is A in U almost contained in f(x) on an I-positive set of x.",
       "standing_assumptions": [
         "ZFC",
         "CH"
@@ -40146,9 +40151,9 @@
         "Jindrich Zapletal"
       ],
       "source_id": "zapletal-2008-forcing-idealized",
-      "locator": "Question 7.2.2, p. 310",
-      "axioms_or_forcing_note": "Separates preservation of selective ultrafilters from preservation of general P-points among definable proper forcings.",
-      "status_notes": "The implication holds when CH fails. A countermodel must satisfy CH and rule out every ideal with the stated properties.",
+      "locator": "Question 7.2.2, p. 304 (PDF p. 310), Borel-family variant.",
+      "axioms_or_forcing_note": "The test concerns families of members of U. The formal statement does not impose a descriptive complexity bound on the ideal.",
+      "status_notes": "The previous consistency result used failure of CH. Under CH a nonselective P-point exists, and the meagre ideal passes the stated test exactly for selective free ultrafilters. Requiring all values to be in U excludes arbitrary names for subsets. This does not establish preservation in the forcing extension. TBE-OP-11739 asks for preservation in the sense of the source, with an explicit definability condition.",
       "rank": 1320,
       "id": "TBE-OP-1320"
     },
@@ -52566,9 +52571,9 @@
         "Jindrich Zapletal"
       ],
       "source_id": "zapletal-2008-forcing-idealized",
-      "locator": "Question 7.4.5(b), p. 312",
+      "locator": "Question 7.4.5(b), p. 306 (PDF p. 312)",
       "axioms_or_forcing_note": "Tests preservation of omega^omega-bounding under joining sigma-ideals.",
-      "status_notes": "Surviving open problem.",
+      "status_notes": "Under CH the meagre-by-countable Borel hull ideal is a join of two proper bounding non-splitting factors, both containing every singleton. The projection to Baire space is unbounded on every positive Borel set for the join. This gives the negative consistency direction. The same factors witness the failure in TBE-OP-2613.",
       "rank": 1764,
       "id": "TBE-OP-1764"
     },
@@ -76357,9 +76362,9 @@
         "Jindrich Zapletal"
       ],
       "source_id": "zapletal-2008-forcing-idealized",
-      "locator": "Question 7.4.5(c), p. 312",
+      "locator": "Question 7.4.5(c), p. 306 (PDF p. 312)",
       "axioms_or_forcing_note": "Tests preservation of the non-splitting property under joining sigma-ideals.",
-      "status_notes": "Surviving open problem.",
+      "status_notes": "The printed last clause puts P_I and P_K in the hypothesis, apparently a slip since P_K also occurs in the conclusion. The statement here tests the two factors P_I and P_J as in the preceding clause. Under CH the factors of TBE-OP-1764 meet these hypotheses, but the zero sets of the first projection witness splitting for the join. This gives the negative consistency direction.",
       "rank": 2613,
       "id": "TBE-OP-2613"
     },
@@ -334411,6 +334416,39 @@
       "id": "TBE-OP-11738",
       "literature_search": "I checked the Compact Connected CW-Complexes monograph, the recorded examples and the catalogue of problems and solutions. I did not make a systematic search of the wider literature.",
       "bounty": 180
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.IdealPreservation.definableRamseyNotPPoint",
+      "lean_module": "TopologyByExample.OpenProblems.IdealPreservation",
+      "lean_file": "lean/TopologyByExample/OpenProblems/IdealPreservation.lean",
+      "lean_line": 38,
+      "wave": "Wave 3 (Monographs)",
+      "title": "Preserving Ramsey ultrafilters while destroying a P-point under CH",
+      "domain": "selection-principles-reals",
+      "domain_label": "Selection Principles & Special Sets of Reals",
+      "provenance": "literature",
+      "logical_type": "Type B (Conditional)",
+      "importance_score": 84,
+      "tier": "B",
+      "statement_prose": "Under CH, is there a Borel-generated σ-ideal on Cantor space containing all singletons, coanalytic on analytic, with proper quotient forcing that preserves every Ramsey ultrafilter but destroys some P-point? For Ramsey ultrafilters each Borel family of pair colourings must admit a positive Borel refinement on which a single member of the ultrafilter is homogeneous with a fixed colour. Preservation of a P-point asks for a similar decision for arbitrary subsets of the naturals.",
+      "standing_assumptions": [
+        "ZFC",
+        "CH"
+      ],
+      "origin_authors": [
+        "Jindřich Zapletal"
+      ],
+      "source_id": "zapletal-2008-forcing-idealized",
+      "locator": "Question 7.2.2, p. 304. See also Definition 2.1.21, Proposition 2.3.1 and §3.4.",
+      "axioms_or_forcing_note": "Properness gives local Borel reading of names. For the subset test a single ground-model member must be contained in all values or disjoint from all values on a positive Borel refinement.",
+      "status_notes": "A formalisation target. This takes definable to mean Π¹₁ on Σ¹₁. It removes the pointwise membership assumption of TBE-OP-1320 and requires a common homogeneous set for names for colourings of pairs. The meagre ideal fails even the unrestricted subset test for every free ultrafilter.",
+      "rank": 11692,
+      "id": "TBE-OP-11739",
+      "follow_up_to": "TBE-OP-1320",
+      "literature_search": "We checked Zapletal’s Forcing Idealized, §§2.1, 2.3, 3.4 and 4.4, and his Preserving P-points in definable forcing (2009), Proposition 5.2 and pp. 152–153, https://doi.org/10.4064/fm204-2-4. The paper describes the separation under CH using a Ramsey capacity.",
+      "difficulty": "D2",
+      "difficulty_reason": "The literature gives the forcing argument. The remaining work includes verifying definability of a concrete example and translating the preservation and destruction arguments to the Borel tests.",
+      "bounty": 30
     }
   ],
   "legacy_points": {

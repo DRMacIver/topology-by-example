@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2613
+resolution: consistent
+side: consistent_not
+date: "2026-12-22"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealApplications.not_nonsplitting_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH two countable-section ideals with proper, bounding,
+  non-splitting quotients have a nontrivial join. Both contain all
+  singletons. The zero sets of the projection to Baire space witness
+  splitting for the join. This establishes the negative consistency
+  direction for the stated two-factor question. The printed last clause
+  appears to substitute the join for the second factor in the hypothesis.

@@ -3852,7 +3852,7 @@ public import TopologyByExample.Theorems.DoubleJonesLocal
 public import TopologyByExample.Theorems.IdealForcing.CountableSectionJoin
 public import TopologyByExample.Theorems.IdealForcing.LuzinJoins
 public import TopologyByExample.Theorems.IdealForcing.NonselectivePPoint
-public import TopologyByExample.Theorems.IdealForcing.SelectiveBorelTest
+public import TopologyByExample.Theorems.IdealForcing.Preservation
 public import TopologyByExample.Theorems.IdempotentUltrafilter
 public import TopologyByExample.Theorems.PortBouquetSeparation
 public import TopologyByExample.Theorems.SeparableCdhOrbits
