@@ -247,40 +247,147 @@ impl PyCellTable {
         let mut reasons: Vec<(u32, cells::ReasonSupply)> = Vec::with_capacity(reason_cells.len());
         // (the reasons this call has asked for, by what names them for other spaces)
         let mut asked: FxHashMap<Box<[u32]>, usize> = FxHashMap::default();
-        let mut lexicon = self.lexicon.lock().unwrap();
-        for cell in reason_cells {
-            let (s, p) = self.table.cell_of(cell);
-            let c = self.table.cells[cell as usize];
-            if c.flags & cells::PRESENT == 0 || c.theorem == cells::NONE {
-                return Err(PyKeyError::new_err(format!(
-                    "no derived value of {} for {}",
-                    self.properties[p as usize], self.spaces[s as usize]
-                )));
+        if let Some(held) = self.reasons.get().filter(|_| reason_cells.len() >= 128) {
+            enum Plan {
+                Alias(u32, usize),
+                Known(u32, u32),
+                Native(u32, usize, Option<Box<[u32]>>),
+                Py(u32, [String; 2], Option<Box<[u32]>>),
             }
-            let key = self.table.reason_key(cell);
-            if let Some(key) = &key {
-                if let Some(&k) = asked.get(key) {
-                    reasons.push((cell, cells::ReasonSupply::Alias(k)));
-                    continue;
+            let mut plans: Vec<Plan> = Vec::with_capacity(reason_cells.len());
+            let mut native_jobs: Vec<(u32, u32, Vec<(u32, Vec<reasons::Item>)>)> = Vec::new();
+            let mut lexicon = self.lexicon.lock().unwrap();
+            for cell in reason_cells {
+                let (s, p) = self.table.cell_of(cell);
+                let c = self.table.cells[cell as usize];
+                if c.flags & cells::PRESENT == 0 || c.theorem == cells::NONE {
+                    return Err(PyKeyError::new_err(format!(
+                        "no derived value of {} for {}",
+                        self.properties[p as usize], self.spaces[s as usize]
+                    )));
                 }
-                if let Some(n) = self.table.known_reason(key) {
-                    reasons.push((cell, cells::ReasonSupply::Known(n)));
-                    continue;
+                let key = self.table.reason_key(cell);
+                if let Some(key) = &key {
+                    if let Some(&k) = asked.get(key) {
+                        plans.push(Plan::Alias(cell, k));
+                        continue;
+                    }
+                    if let Some(n) = self.table.known_reason(key) {
+                        plans.push(Plan::Known(cell, n));
+                        continue;
+                    }
+                    asked.insert(key.clone(), plans.len());
                 }
-                asked.insert(key.clone(), reasons.len());
+                if let Some(groups) = held.model.groups(&self.table, cell) {
+                    let theorem = c.theorem;
+                    if !lexicon.theorems.contains_key(&theorem) {
+                        let name = host.call_method1(intern!(py, "theorem_name"), (&self.theorems[theorem as usize],))?;
+                        lexicon.theorems.insert(theorem, text(&name)?.to_owned());
+                    }
+                    for (subject, items) in &groups {
+                        if *subject != s && !lexicon.subjects.contains_key(subject) {
+                            let id = match self.spaces.get(*subject as usize) {
+                                Some(id) => id,
+                                None => &held.others[*subject as usize - self.spaces.len()],
+                            };
+                            let name = host.call_method1(intern!(py, "subject"), (id,))?;
+                            lexicon.subjects.insert(*subject, text(&name)?.to_owned());
+                        }
+                        for item in items {
+                            let wkey = (item.condition, item.id);
+                            if lexicon.words.contains_key(&wkey) {
+                                continue;
+                            }
+                            let id = if item.condition {
+                                &held.conditions[item.id as usize]
+                            } else {
+                                &self.properties[item.id as usize]
+                            };
+                            type Forms = (String, bool, bool, String, String, String, String, bool, bool);
+                            let (adjective, lacks, has, not_one, not_many, one, many, negative_one, negative_many): Forms =
+                                host.call_method1(intern!(py, "words"), (item.condition, id))?.extract()?;
+                            lexicon.words.insert(
+                                wkey,
+                                reasons::Words {
+                                    adjective,
+                                    copular: [lacks, has],
+                                    verb: [[not_one, not_many], [one, many]],
+                                    negative: [negative_one, negative_many],
+                                },
+                            );
+                        }
+                    }
+                    let job_idx = native_jobs.len();
+                    native_jobs.push((s, theorem, groups));
+                    plans.push(Plan::Native(cell, job_idx, key));
+                } else {
+                    let (plain, capital): (String, String) = host
+                        .call_method1(
+                            reason_attr,
+                            (&self.spaces[s as usize], &self.properties[p as usize]),
+                        )?
+                        .extract()?;
+                    plans.push(Plan::Py(cell, [plain, capital], key));
+                }
             }
-            let (plain, capital): (String, String) = match self.native_reason_locked(host, cell, &mut lexicon)? {
-                Some(words) => words,
-                None => host
-                    .call_method1(
-                        reason_attr,
-                        (&self.spaces[s as usize], &self.properties[p as usize]),
-                    )?
-                    .extract()?,
-            };
-            reasons.push((cell, cells::ReasonSupply::New([plain, capital], key)));
+            let lex_ref: &Lexicon = &lexicon;
+            let mut rendered: Vec<Option<[String; 2]>> = py.detach(|| {
+                tbe_kernels::par::map_indexed(&native_jobs, 0, 256, |(space, theorem, groups)| {
+                    let plain = reasons::reason(groups, *space, &lex_ref.theorems[theorem], lex_ref);
+                    let capital = reasons::cap_html(&plain);
+                    Some([plain, capital])
+                })
+            });
+            drop(lexicon);
+            for plan in plans {
+                match plan {
+                    Plan::Alias(cell, k) => reasons.push((cell, cells::ReasonSupply::Alias(k))),
+                    Plan::Known(cell, n) => reasons.push((cell, cells::ReasonSupply::Known(n))),
+                    Plan::Native(cell, idx, key) => {
+                        let pair = rendered[idx].take().unwrap();
+                        reasons.push((cell, cells::ReasonSupply::New(pair, key)));
+                    }
+                    Plan::Py(cell, pair, key) => {
+                        reasons.push((cell, cells::ReasonSupply::New(pair, key)));
+                    }
+                }
+            }
+        } else {
+            let mut lexicon = self.lexicon.lock().unwrap();
+            for cell in reason_cells {
+                let (s, p) = self.table.cell_of(cell);
+                let c = self.table.cells[cell as usize];
+                if c.flags & cells::PRESENT == 0 || c.theorem == cells::NONE {
+                    return Err(PyKeyError::new_err(format!(
+                        "no derived value of {} for {}",
+                        self.properties[p as usize], self.spaces[s as usize]
+                    )));
+                }
+                let key = self.table.reason_key(cell);
+                if let Some(key) = &key {
+                    if let Some(&k) = asked.get(key) {
+                        reasons.push((cell, cells::ReasonSupply::Alias(k)));
+                        continue;
+                    }
+                    if let Some(n) = self.table.known_reason(key) {
+                        reasons.push((cell, cells::ReasonSupply::Known(n)));
+                        continue;
+                    }
+                    asked.insert(key.clone(), reasons.len());
+                }
+                let (plain, capital): (String, String) = match self.native_reason_locked(host, cell, &mut lexicon)? {
+                    Some(words) => words,
+                    None => host
+                        .call_method1(
+                            reason_attr,
+                            (&self.spaces[s as usize], &self.properties[p as usize]),
+                        )?
+                        .extract()?,
+                };
+                reasons.push((cell, cells::ReasonSupply::New([plain, capital], key)));
+            }
+            drop(lexicon);
         }
-        drop(lexicon);
         self.table.supply_with_aliases(slots, reasons);
         Ok(())
     }

@@ -104,7 +104,7 @@ def _release_built(result, real_content=None) -> None:
         for row in real_content._rows.values():
             if "_native" in row.__dict__:
                 row.__dict__.pop("derivations", None)
-    gc.collect()
+    gc.collect(0)
     if sys.platform.startswith("linux"):
         try:
             ctypes.CDLL("libc.so.6").malloc_trim(0)

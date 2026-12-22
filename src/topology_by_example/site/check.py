@@ -700,10 +700,12 @@ def _css_problems(out: Path) -> list[str]:
 
 _PLAIN_START_TAGS = frozenset({
     "td", "li", "tr", "th", "p", "ul", "dt", "dd", "div", "span",
-    "summary", "details", "h2", "h3", "h4", "section", "strong", "em",
+    "summary", "details", "h2", "h3", "h4", "h5", "h6", "section", "strong", "em",
+    "b", "i", "sub", "sup", "small", "header", "footer", "aside",
     "tbody", "thead", "table", "dl", "ol", "h1", "caption", "article",
 })
 _PLAIN_END_TAGS = _PLAIN_START_TAGS | frozenset({"a"})
+_STARTTAGOPEN = html.parser.starttagopen
 
 
 class _PageAndResources(_Page):
@@ -719,6 +721,164 @@ class _PageAndResources(_Page):
         self._stack_pop = self.stack.pop
         self._links_append = self.links.append
         self._text_append = self.text.append
+
+    def goahead(self, end):
+        if not self.convert_charrefs:
+            return super().goahead(end)
+        rawdata = self.rawdata
+        n = len(rawdata)
+        i = 0
+        find = rawdata.find
+        lineno = self.lineno
+        stack = self.stack
+        stack_append = self._stack_append
+        stack_pop = self._stack_pop
+        links_append = self._links_append
+        text_append = self._text_append
+        plain_start = _PLAIN_START_TAGS
+        plain_end = _PLAIN_END_TAGS
+        starttagopen = _STARTTAGOPEN
+        in_code = self.in_code
+        in_script = self.in_script
+
+        while i < n:
+            if self.cdata_elem:
+                m = self.interesting.search(rawdata, i)
+                if not m:
+                    break
+                j = m.start()
+                if i < j:
+                    chunk = rawdata[i:j]
+                    self.lineno = lineno
+                    self.handle_data(unescape(chunk) if (self._escapable and "&" in chunk) else chunk)
+                    if "\n" in chunk:
+                        lineno += chunk.count("\n")
+                    i = j
+                self.lineno = lineno
+                k = self.parse_endtag(i)
+                if k < 0:
+                    self.rawdata = rawdata[i:]
+                    return super().goahead(end)
+                if "\n" in rawdata[i:k]:
+                    lineno += rawdata.count("\n", i, k)
+                in_code = self.in_code
+                in_script = self.in_script
+                i = k
+                continue
+            j = find("<", i)
+            if j < 0:
+                if not end:
+                    self.lineno = lineno
+                    self.rawdata = rawdata[i:]
+                    return super().goahead(end)
+                j = n
+            if i < j:
+                chunk = rawdata[i:j]
+                if self._style or self._script:
+                    self.lineno = lineno
+                    self.handle_data(unescape(chunk) if "&" in chunk else chunk)
+                elif not in_script and not in_code:
+                    text_append(unescape(chunk) if "&" in chunk else chunk)
+                if "\n" in chunk:
+                    lineno += chunk.count("\n")
+                i = j
+                if i == n:
+                    break
+            nxt = rawdata[i + 1 : i + 2]
+            if nxt == "/":
+                gt = find(">", i + 2)
+                if gt > i + 2:
+                    tag = rawdata[i + 2 : gt]
+                    if tag in plain_end and stack and stack[-1][0] == tag:
+                        self._style = False
+                        self._script = False
+                        stack_pop()
+                        i = gt + 1
+                        continue
+                self.lineno = lineno
+                k = self.parse_endtag(i)
+                if k < 0:
+                    self.rawdata = rawdata[i:]
+                    return super().goahead(end)
+                if "\n" in rawdata[i:k]:
+                    lineno += rawdata.count("\n", i, k)
+                in_code = self.in_code
+                in_script = self.in_script
+                i = k
+                continue
+            if "a" <= nxt <= "z":
+                gt = find(">", i + 1)
+                if gt > i + 1:
+                    inner = rawdata[i + 1 : gt]
+                    if inner in plain_start:
+                        self._style = False
+                        self._script = False
+                        stack_append((inner, lineno))
+                        i = gt + 1
+                        continue
+                    if inner.startswith('a href="') and inner.endswith('"') and inner.find('"', 8) == len(inner) - 1:
+                        href = inner[8:-1]
+                        if "&" not in href and "<" not in href and "'" not in href and "\n" not in href:
+                            if href == "#main":
+                                self.landmarks.append(("a", None, None, None))
+                            links_append((href, lineno))
+                            self._style = False
+                            self._script = False
+                            stack_append(("a", lineno))
+                            i = gt + 1
+                            continue
+                    sp = inner.find(" ")
+                    if sp > 0:
+                        tag = inner[:sp]
+                        if tag in plain_start:
+                            rest = inner[sp + 1 :]
+                            if (
+                                rest.startswith(('class="', 'scope="', 'data-filter="'))
+                                and rest.endswith('"')
+                                and rest.count('"') == 2
+                                and "<" not in rest
+                                and "'" not in rest
+                                and "\n" not in rest
+                            ):
+                                self._style = False
+                                self._script = False
+                                stack_append((tag, lineno))
+                                i = gt + 1
+                                continue
+                self.lineno = lineno
+                k = self.parse_starttag(i)
+                if k < 0:
+                    self.rawdata = rawdata[i:]
+                    return super().goahead(end)
+                if "\n" in rawdata[i:k]:
+                    lineno += rawdata.count("\n", i, k)
+                in_code = self.in_code
+                in_script = self.in_script
+                i = k
+                continue
+            self.lineno = lineno
+            if starttagopen.match(rawdata, i):
+                k = self.parse_starttag(i)
+            elif rawdata.startswith("<!--", i):
+                k = self.parse_comment(i)
+            elif rawdata.startswith("<?", i):
+                k = self.parse_pi(i)
+            elif rawdata.startswith("<!", i):
+                k = self.parse_html_declaration(i)
+            else:
+                if not in_script and not in_code:
+                    text_append("<")
+                k = i + 1
+            if k < 0:
+                self.rawdata = rawdata[i:]
+                return super().goahead(end)
+            if "\n" in rawdata[i:k]:
+                lineno += rawdata.count("\n", i, k)
+            in_code = self.in_code
+            in_script = self.in_script
+            i = k
+        self.lineno = lineno
+        self.rawdata = rawdata[i:]
 
     def handle_starttag(self, tag, attrs):
         lineno = self.lineno

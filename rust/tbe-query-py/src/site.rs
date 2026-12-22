@@ -444,15 +444,8 @@ impl PyLeanPages {
         let text = |x: &Bound<'_, PyAny>, name: &Bound<'_, PyString>| -> PyResult<String> {
             Ok(x.getattr(name)?.cast::<PyString>()?.to_str()?.to_owned())
         };
-        // Fast path: collect `(site_idx, Arc<Vec<ParsedModule>>, mod_idx, headings)` for modules
-        // whose data is already held in Rust by `PyLeanLibrary` (and unmodified by compact/cert).
-        #[allow(clippy::type_complexity)]
-        let mut native_fill: Vec<(
-            usize,
-            Arc<Vec<tbe_kernels::leanparse::ParsedModule>>,
-            usize,
-            Vec<(usize, String)>,
-        )> = Vec::new();
+        // Fast path: attach `Arc<Vec<ParsedModule>>` zero-copy for modules whose data already
+        // lives in Rust (`PyLeanLibrary`) and is unmodified by compact/certificate mode.
         for (site_idx, (out, m)) in site.modules.iter_mut().zip(modules.iter()).enumerate() {
             let certificate = out.certificate_mode;
             if !certificate && !out.compact {
@@ -480,7 +473,11 @@ impl PyLeanPages {
                                 decl_idx += 1;
                             }
                         }
-                        native_fill.push((site_idx, arc, mod_idx, headings));
+                        out.native = Some(tbe_site::lean::NativeModule {
+                            modules: arc,
+                            mod_idx,
+                            headings,
+                        });
                         continue;
                     }
                 }
@@ -530,74 +527,6 @@ impl PyLeanPages {
                     },
                 });
             }
-        }
-        if !native_fill.is_empty() {
-            py.detach(|| {
-                let built: Vec<(usize, Vec<tbe_site::lean::DeclData>, Vec<tbe_site::lean::ItemData>)> =
-                    tbe_kernels::par::map_indexed(&native_fill, 0, 64, |(site_idx, arc, mod_idx, headings)| {
-                        let pm = &arc[*mod_idx];
-                        let mut out_decls = Vec::new();
-                        let mut out_items = Vec::with_capacity(pm.items.len());
-                        let mut h_iter = headings.iter().peekable();
-                        for it in &pm.items {
-                            match it {
-                                ParsedItem::Doc { text, .. } => {
-                                    out_items.push(tbe_site::lean::ItemData {
-                                        kind: "doc".to_owned(),
-                                        text: text.clone(),
-                                        namespace: String::new(),
-                                        opens: Vec::new(),
-                                        decl: None,
-                                    });
-                                }
-                                ParsedItem::Context { text, namespace, opens, .. } => {
-                                    out_items.push(tbe_site::lean::ItemData {
-                                        kind: "context".to_owned(),
-                                        text: text.clone(),
-                                        namespace: namespace.clone(),
-                                        opens: opens.clone(),
-                                        decl: None,
-                                    });
-                                }
-                                ParsedItem::Decl(d) => {
-                                    let k = out_decls.len();
-                                    let h = match h_iter.peek() {
-                                        Some((idx, s)) if *idx == k => {
-                                            h_iter.next();
-                                            Some(s.clone())
-                                        }
-                                        _ => None,
-                                    };
-                                    out_decls.push(tbe_site::lean::DeclData {
-                                        kind: d.kind.clone(),
-                                        name: d.name.clone(),
-                                        anchor: d.anchor.clone(),
-                                        line: d.line as i64,
-                                        namespace: d.namespace.clone(),
-                                        opens: d.opens.clone(),
-                                        doc: d.doc.clone(),
-                                        statement: d.statement.clone(),
-                                        proof: d.proof.clone(),
-                                        label: d.label.clone(),
-                                        heading: h,
-                                    });
-                                    out_items.push(tbe_site::lean::ItemData {
-                                        kind: "decl".to_owned(),
-                                        text: String::new(),
-                                        namespace: d.namespace.clone(),
-                                        opens: d.opens.clone(),
-                                        decl: Some(k),
-                                    });
-                                }
-                            }
-                        }
-                        (*site_idx, out_decls, out_items)
-                    });
-                for (site_idx, out_decls, out_items) in built {
-                    site.modules[site_idx].decls = out_decls;
-                    site.modules[site_idx].items = out_items;
-                }
-            });
         }
         Ok(PyLeanPages {
             site: Mutex::new(Some(site)),
