@@ -4853,18 +4853,16 @@ def _preferred_derivations_int(
                         first[k] = j
                     dp = 1 + depth[pk]
                     old = best_get(k)
-                    is_def = cl_def[j]
-                    n_sec = is_sec_i[pk]
-                    pos_p = pos_i[pk]
-                    tid = cl_tid[j]
                     if old is None:
-                        best[k] = [dp, is_def, n_sec, 1, (pos_p,), tid, j, target_v, pk, None]
+                        best[k] = [dp, cl_def[j], is_sec_i[pk], 1, (pos_i[pk],), cl_tid[j], j, target_v, pk, None]
                         return
                     if dp > old[0]:
                         return
+                    is_def = cl_def[j]
                     if dp == old[0]:
                         if is_def > old[1]:
                             return
+                        n_sec = is_sec_i[pk]
                         if is_def == old[1]:
                             if n_sec > old[2]:
                                 return
@@ -4872,10 +4870,12 @@ def _preferred_derivations_int(
                                 if 1 > old[3]:
                                     return
                                 if 1 == old[3]:
+                                    pos_p = pos_i[pk]
                                     old_pos0 = old[4][0]
                                     if pos_p > old_pos0:
                                         return
                                     if pos_p == old_pos0:
+                                        tid = cl_tid[j]
                                         if tid > old[5]:
                                             return
                                         if tid == old[5]:
@@ -4888,7 +4888,9 @@ def _preferred_derivations_int(
                                                 return
                                             best[k] = [dp, is_def, n_sec, 1, (pos_p,), tid, j, target_v, pk, new_prem]
                                             return
-                    best[k] = [dp, is_def, n_sec, 1, (pos_p,), tid, j, target_v, pk, None]
+                        best[k] = [dp, is_def, n_sec, 1, (pos_i[pk],), cl_tid[j], j, target_v, pk, None]
+                        return
+                    best[k] = [dp, is_def, is_sec_i[pk], 1, (pos_i[pk],), cl_tid[j], j, target_v, pk, None]
                     return
                 if n_lits == 3:
                     k0, v0 = il[0]
@@ -7909,32 +7911,36 @@ def _reconstructible(c: Content, space: str, prop: str, axioms: tuple[str, ...],
             hit = memo.get(mkey)
             if hit is not None and hit[0] is branch:
                 return hit[1]
-        d = branch.derivation(pid)
-        if branch.contradictions or d is None or ranks[d.status] < minimum:
+        if branch.contradictions:
             ok = False
-        elif d.asserted:
-            ok = True
         else:
-            theorem = theorems_get(d.theorem)
-            if theorem is None or theorem.kind not in ("implication", "transfer"):
+            k = branch.known(pid)
+            if k is None or ranks[k[1]] < minimum:
                 ok = False
             else:
-                active_seen.add(key)
-                ok = True
-                try:
-                    for subj, p, value in d.premises:
-                        if not _rec(subj, p):
-                            ok = False
-                            break
-                        sub_row = rows_cache.get((subj, closed_ax, True)) if closed_ax is not None else None
-                        if sub_row is None:
-                            sub_row = space_row(c, subj, axioms)
-                        k = sub_row.known(p)
-                        if k is None or k[0] != value:
-                            ok = False
-                            break
-                finally:
-                    active_seen.remove(key)
+                d = branch.derivation(pid)
+                if d is None or ranks[d.status] < minimum:
+                    ok = False
+                elif d.asserted:
+                    ok = True
+                else:
+                    theorem = theorems_get(d.theorem)
+                    if theorem is None or theorem.kind not in ("implication", "transfer"):
+                        ok = False
+                    else:
+                        active_seen.add(key)
+                        ok = True
+                        try:
+                            for subj, p, value in d.premises:
+                                sub_row = rows_cache.get((subj, closed_ax, True)) if closed_ax is not None else None
+                                if sub_row is None:
+                                    sub_row = space_row(c, subj, axioms)
+                                sk = sub_row.known(p)
+                                if sk is None or sk[0] != value or not _rec(subj, p):
+                                    ok = False
+                                    break
+                        finally:
+                            active_seen.remove(key)
         if memo is not None and (ok or not active_seen):
             memo[(sp_id, pid, axioms, minimum)] = (branch, ok)
         return ok

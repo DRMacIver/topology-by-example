@@ -28,9 +28,9 @@ def test_reachable_conditions_are_closed_and_keep_legacy_codes() -> None:
     masks = fc._condition_table(list("abcdef"), [frozenset("af"), frozenset("be")],
                                 [(2, (("a", "any"), ("b", "any"), ("e", "all")))])
     assert set(masks) == {frozenset(s) for s in ("", "af", "be", "a", "b", "ab")}
-    with pytest.raises(ValueError, match="16 reachable"):
-        fc._condition_table(list("abcde"), [frozenset(c) for c in "abcde"],
-                            [(2, tuple((c, "any") for c in "abcde"))])
+    with pytest.raises(ValueError, match="256 reachable"):
+        fc._condition_table(list("abcdefghij"), [frozenset(c) for c in "abcdefghij"],
+                            [(2, tuple((c, "any") for c in "abcdefghij"))])
 
 
 @pytest.fixture(scope="module")
@@ -97,10 +97,10 @@ def test_c_engine_export_compile_and_verify(tmp_path: Path, real_content, _compi
 
 
 def test_state_layout_reserves_condition_bits() -> None:
-    for n_props in (1, 5, 30, 31, 32, 33, 64, 302, 350):
+    for n_props in (1, 5, 28, 29, 30, 31, 32, 33, 64, 302, 350):
         *_, last_mask = fc.state_layout(n_props)
-        # Bits 60..63 of the final word must never overlap with LAST_MASK.
-        assert (last_mask & (0xF << 60)) == 0
+        # Bits 56..63 of the final word must never overlap with LAST_MASK.
+        assert (last_mask & (fc.CM_MASK << fc.CM_SHIFT)) == 0
 
 
 def test_tarjan_scc_and_condensation_impacts() -> None:
@@ -159,13 +159,33 @@ def test_c_engine_dominance_uses_condition_sets(tmp_path: Path, _compiled_engine
     # One property, five conditions, no operators. Code 4 represents {a,b},
     # which dominates codes 1 and 2 but is incomparable with code 3 ({c}).
     data = tmp_path / "closure_data.bin"
-    data.write_bytes(struct.pack("<7I5Q", 1, 5, 0, 0, 0, 1, 5, 0, 1, 2, 4, 3))
+    # Use 18 condition-set codes (> 16) to exercise the 8-bit state-code range:
+    # code 17 represents {a,b}, dominating codes 1 and 2, incomparable with code 16 ({c}).
+    cond_masks = [0, 1, 2, *([0] * 13), 4, 3]
+    data.write_bytes(struct.pack(f"<7I{len(cond_masks)}Q", 1, 5, 0, 0, 0, 1, len(cond_masks), *cond_masks))
     states, result = tmp_path / "in.bin", tmp_path / "out.bin"
-    states.write_bytes(struct.pack("<5Q", 4, *(code << 60 for code in range(1, 5))))
+    states.write_bytes(struct.pack("<5Q", 4, *(code << fc.CM_SHIFT for code in (1, 2, 16, 17))))
     subprocess.run([engine, data, "unary_fix", states, result, "1"], check=True)
     count, *kept = struct.unpack("<3Q", result.read_bytes())
     assert count == 2
-    assert {word >> 60 for word in kept} == {3, 4}
+    assert {word >> fc.CM_SHIFT for word in kept} == {16, 17}
+
+
+@pytest.mark.skipif(shutil.which("cc") is None, reason="C compiler not available")
+def test_c_engine_refuses_states_with_four_bit_codes(tmp_path: Path, _compiled_engines) -> None:
+    engine = _compiled_engines[3].result() if _compiled_engines is not None else fc.compile_engine(n_props=1, cache_dir=tmp_path, opt_level="-O0")
+    data = tmp_path / "closure_data.bin"
+    masks = range(16)
+    data.write_bytes(struct.pack("<7I16Q", 1, 5, 0, 0, 0, 1, 16, *masks))
+    states, result = tmp_path / "in.bin", tmp_path / "out.bin"
+    run = [engine, data, "unary_fix", states, result, "1"]
+    # Code 0 has the same meaning in both layouts. Any other old code is out of range.
+    states.write_bytes(struct.pack("<2Q", 1, 0b01))
+    subprocess.run(run, check=True)
+    for code in (1, 15):
+        states.write_bytes(struct.pack("<2Q", 1, code << 60 | 0b01))
+        done = subprocess.run(run, capture_output=True, text=True)
+        assert done.returncode != 0 and "condition set code" in done.stderr
 
 
 def test_admit_preserves_edited_shards(tmp_path, monkeypatch):

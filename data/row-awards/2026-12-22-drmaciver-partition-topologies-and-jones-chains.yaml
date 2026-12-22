@@ -1,0 +1,17 @@
+id: 2026-12-22-drmaciver-partition-topologies-and-jones-chains
+date: "2026-12-22"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex / Claude Code
+model: Claude Opus 5.6 / GPT-6
+scope: all
+base_snapshot: 2026-12-22-1724-cbabfb333
+head_snapshot: 2026-12-22-1816-487bb5680
+delta_bits_mature: 0.001316
+points: 3
+commit: 487bb5680
+notes: >-
+  David R. MacIver directed the partition topology laws of #1657 (Codex) and
+  the Jones chain, countable compactness and dyadic step function laws of #1650
+  (Claude Code), merged in #1663. These supplied every new implication and
+  transfer law between the two measurements.

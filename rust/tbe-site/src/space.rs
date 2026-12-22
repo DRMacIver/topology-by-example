@@ -19,7 +19,7 @@ use tbe_kernels::htmlscan::{vouch_block, Region, VouchedBlock};
 use crate::cells::{self, Spec as CellSpec};
 use crate::direct::{
     assemble_page, clear_skip_math, mark_direct_has_math, push_skip_math, take_body_buffer,
-    write_base_footer, write_escaped,
+    vouch_safe_html, write_base_footer, write_escaped,
 };
 use crate::engine::{
     can_dedup_dir, ensure_parent_dirs_fds, has_math as html_has_math, page_dir, recycle,
@@ -187,6 +187,7 @@ impl PreVouched {
                 links,
                 ids: vb.ids.clone(),
                 landmarks: vb.landmarks.clone(),
+                resources: Vec::new(),
                 whole: true,
             });
         }
@@ -361,7 +362,9 @@ pub(crate) fn write_space_body(
     }
 
     // Body (rendered FIRST for exact excluded-link ordering)
-    out.push_str("\n<div class=\"prose\">\n");
+    out.push('\n');
+    let prose_start = out.len();
+    out.push_str("<div class=\"prose\">\n");
     let (body_html, body_ex) = render_content_body(
         &sp.body,
         &sp.path,
@@ -380,7 +383,11 @@ pub(crate) fn write_space_body(
         }
     }
     out.push_str(&body_html);
-    out.push_str("\n</div>\n\n");
+    out.push_str("\n</div>");
+    if let Some(reg) = vouch_safe_html(out, prose_start, out.len()) {
+        regions.push(reg);
+    }
+    out.push_str("\n\n");
 
     // Cardinals
     if let Some(ref card) = sp.cardinals {
@@ -717,6 +724,7 @@ pub(crate) fn write_space_body(
                     links,
                     ids: Vec::new(),
                     landmarks: Vec::new(),
+                    resources: Vec::new(),
                     whole: true,
                 }));
                 out.push_str("</ul>\n  </details>\n");
@@ -727,6 +735,7 @@ pub(crate) fn write_space_body(
 
     // Similar
     if !sp.similar_html.is_empty() {
+        let sim_start = out.len();
         out.push_str("<section aria-labelledby=\"");
         write_escaped(out, a);
         out.push_str("similar-h\">\n  <");
@@ -745,11 +754,16 @@ pub(crate) fn write_space_body(
             out.push_str(x);
             out.push_str(".</li>");
         }
-        out.push_str("</ul>\n</section>\n");
+        out.push_str("</ul>\n</section>");
+        if let Some(reg) = vouch_safe_html(out, sim_start, out.len()) {
+            regions.push(reg);
+        }
+        out.push('\n');
     }
 
     // References
     if !sp.references_html.is_empty() {
+        let refs_start = out.len();
         out.push_str("<section class=\"references\" aria-labelledby=\"");
         write_escaped(out, a);
         out.push_str("refs-h\">\n  <");
@@ -764,7 +778,11 @@ pub(crate) fn write_space_body(
             out.push_str(x);
             out.push_str("</li>");
         }
-        out.push_str("</ul>\n</section>\n");
+        out.push_str("</ul>\n</section>");
+        if let Some(reg) = vouch_safe_html(out, refs_start, out.len()) {
+            regions.push(reg);
+        }
+        out.push('\n');
     }
     Ok(())
 }

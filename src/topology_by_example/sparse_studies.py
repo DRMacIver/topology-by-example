@@ -1049,6 +1049,8 @@ def check_sparse(c, s, *, lean_dir: Path | None = None, prechecked_problems: lis
     candidates, witnesses = s.sparse.candidates, s.sparse.witnesses
     if catalogue is None:
         catalogue = solution_catalogue(c, witnesses.values())
+    elif not isinstance(catalogue, _SolutionBatch):
+        catalogue = solution_catalogue(c, witnesses.values(), base_catalogue=catalogue)
     # the rows of the examples, thousands that do not depend on one another, are derived
     # together; each is then checked as it would be alone
     if prefetched is not None:

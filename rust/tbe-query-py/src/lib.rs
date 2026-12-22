@@ -111,6 +111,8 @@ impl PyEngine {
     }
 
     /// Execute a query and return the structured `QueryResult` serialized as JSON.
+    /// For an `unknown` answer, `impact.incomplete` is true when `timeout_ms` cut the list of
+    /// affected open problems short.
     #[pyo3(signature = (query, *, max_depth=2, max_nodes=256, max_candidates=120, max_prover_nodes=2000, timeout_ms=1000, sweep_axioms=true, max_witnesses=None, include_partial=false))]
     #[allow(clippy::too_many_arguments)]
     fn run_json(
@@ -413,6 +415,8 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kernels::poset_decoration_flags, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::poset_refinement, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::poset_upper_sets, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::poset_canonical, m)?)?;
+    m.add_function(wrap_pyfunction!(kernels::poset_component_algebra, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::random_transitive_reps, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::simplify_presentation, m)?)?;
     m.add_class::<kernels::PyDistinctSumIndex>()?;
@@ -440,6 +444,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kernels::markdown_links, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::stat_fingerprint, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::tree_digests, m)?)?;
+    m.add_class::<kernels::PyReaderNames>()?;
     m.add_function(wrap_pyfunction!(kernels::reader_page_findings, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::check_pages_contain_terms, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::site_facts_listed, m)?)?;

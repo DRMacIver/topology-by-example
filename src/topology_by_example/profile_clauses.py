@@ -7,6 +7,7 @@ The remaining inputs here are queries. Only their SAT consequences are used.
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 from pysat.solvers import Solver
@@ -87,10 +88,26 @@ kolmogorov-quotient abelian-homeomorphism-group closed-discrete-continuum compac
 """
 
 
-def operator_exclusions(c: Content, theory: TheoryCNF) -> Iterable[tuple[int, ...]]:
+#: Combinations suggested by ``tools/mine_quotient_exclusions.py``: no Kolmogorov quotient of a
+#: space can have them. Most say that a theorem on T0, T1 or Hausdorff spaces holds without T0.
+QUOTIENT_INPUTS = Path(__file__).with_name("quotient_exclusions.txt")
+
+
+def quotient_inputs(known: Iterable[str]) -> str:
+    """The queries of the list, without those naming a property that is not in ``known``."""
+    known = set(known)
+    lines = QUOTIENT_INPUTS.read_text(encoding="utf-8").splitlines() if QUOTIENT_INPUTS.exists() else []
+    return "\n".join(f"kolmogorov-quotient {line}" for line in lines
+                     if all(term.removeprefix("~") in known for term in line.split()))
+
+
+def operator_exclusions(c: Content, theory: TheoryCNF, inputs: str | None = None) -> Iterable[tuple[int, ...]]:
+    """The negations of those ``inputs`` that the operators' transfer laws refute."""
     from .profile_dag import OperatorEngine
 
-    queries = [line.split() for line in _INPUTS.splitlines()]
+    if inputs is None:
+        inputs = _INPUTS
+    queries = [line.split() for line in inputs.splitlines()]
     with OperatorEngine(c, theory, only={q[0] for q in queries}) as engine:
         for name, *terms in queries:
             op = engine.operators[name]

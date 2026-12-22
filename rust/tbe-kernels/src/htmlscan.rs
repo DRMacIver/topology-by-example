@@ -86,6 +86,9 @@ pub struct Region {
     pub ids: Vec<(String, u32)>,
     /// each landmark `(tag, id, aria-label, class)` in the stretch, in order
     pub landmarks: Vec<(String, Option<String>, Option<String>, Option<String>)>,
+    /// optional resources `(resource, offset_in_stretch)` when the vouched stretch includes
+    /// `<link>`, `<script>`, or `<style>` tags (such as `<head>...</head>`)
+    pub resources: Vec<(Resource, u32)>,
     /// whether the stretch is one that [`vouch`] answered for (or several, one after another)
     pub whole: bool,
 }
@@ -224,9 +227,12 @@ pub fn vouch_inline(fragment: &str) -> Option<Vec<(String, u32)>> {
     {
         return None;
     }
-    // Also ensure a `{` or `%` right before a closing tag (e.g. `<span>{</span>`) or right after
-    // an opening tag cannot combine across tag boundaries with adjacent text.
-    if memchr::memmem::find(b, b"{<").is_some()
+    // Reject template syntax and boundary `{`/`%`/`}` across tags so `vouch_inline` is sound
+    // both for inline slots and for `whole: true` balanced blocks.
+    if memchr::memmem::find(b, b"{{").is_some()
+        || memchr::memmem::find(b, b"{%").is_some()
+        || memchr::memmem::find(b, b"%}").is_some()
+        || memchr::memmem::find(b, b"{<").is_some()
         || memchr::memmem::find(b, b"%<").is_some()
         || memchr::memmem::find(b, b">{").is_some()
         || memchr::memmem::find(b, b">%").is_some()
@@ -429,6 +435,107 @@ pub fn fast_unescape(raw: &str) -> Option<String> {
     Some(out)
 }
 
+/// Count `b'\n'` bytes in `bytes` using 64-byte SIMD accumulators on aarch64 (NEON) and x86_64
+/// (baseline SSE2 `_mm_sad_epu8`), with a portable fallback on other architectures.
+#[inline]
+pub fn count_newlines(bytes: &[u8]) -> usize {
+    let len = bytes.len();
+    if len < 16 {
+        let mut n = 0usize;
+        for &b in bytes {
+            n += (b == b'\n') as usize;
+        }
+        return n;
+    }
+
+    #[cfg(target_arch = "aarch64")]
+    unsafe {
+        use std::arch::aarch64::*;
+        let mut ptr = bytes.as_ptr();
+        let end = ptr.add(len);
+        let nl = vdupq_n_u8(b'\n');
+        let mut total = 0usize;
+
+        while (end as usize) - (ptr as usize) >= 64 {
+            // Up to 63 iterations of 4x16 bytes: each lane accumulates at most 63*4 = 252 <= 255.
+            let iters = (((end as usize) - (ptr as usize)) / 64).min(63);
+            let mut acc = vdupq_n_u8(0);
+            for _ in 0..iters {
+                let c0 = vceqq_u8(vld1q_u8(ptr), nl);
+                let c1 = vceqq_u8(vld1q_u8(ptr.add(16)), nl);
+                let c2 = vceqq_u8(vld1q_u8(ptr.add(32)), nl);
+                let c3 = vceqq_u8(vld1q_u8(ptr.add(48)), nl);
+                // Matching lanes are 0xFF (-1 in wrapping u8), so subtracting adds 1 per match.
+                let s = vaddq_u8(vaddq_u8(c0, c1), vaddq_u8(c2, c3));
+                acc = vsubq_u8(acc, s);
+                ptr = ptr.add(64);
+            }
+            let sum16 = vpaddlq_u8(acc);
+            let sum32 = vpaddlq_u16(sum16);
+            let sum64 = vpaddlq_u32(sum32);
+            total += (vgetq_lane_u64(sum64, 0) + vgetq_lane_u64(sum64, 1)) as usize;
+        }
+        while (end as usize) - (ptr as usize) >= 16 {
+            let c = vceqq_u8(vld1q_u8(ptr), nl);
+            let acc = vsubq_u8(vdupq_n_u8(0), c);
+            let sum16 = vpaddlq_u8(acc);
+            let sum32 = vpaddlq_u16(sum16);
+            let sum64 = vpaddlq_u32(sum32);
+            total += (vgetq_lane_u64(sum64, 0) + vgetq_lane_u64(sum64, 1)) as usize;
+            ptr = ptr.add(16);
+        }
+        while ptr < end {
+            total += (*ptr == b'\n') as usize;
+            ptr = ptr.add(1);
+        }
+        total
+    }
+
+    #[cfg(target_arch = "x86_64")]
+    unsafe {
+        use std::arch::x86_64::*;
+        let mut ptr = bytes.as_ptr();
+        let end = ptr.add(len);
+        let nl = _mm_set1_epi8(b'\n' as i8);
+        let zero = _mm_setzero_si128();
+        let mut total = 0usize;
+
+        while (end as usize) - (ptr as usize) >= 64 {
+            // Up to 63 iterations of 4x16 bytes: each unsigned byte lane <= 63*4 = 252 <= 255.
+            let iters = (((end as usize) - (ptr as usize)) / 64).min(63);
+            let mut acc = zero;
+            for _ in 0..iters {
+                let c0 = _mm_cmpeq_epi8(_mm_loadu_si128(ptr as *const __m128i), nl);
+                let c1 = _mm_cmpeq_epi8(_mm_loadu_si128(ptr.add(16) as *const __m128i), nl);
+                let c2 = _mm_cmpeq_epi8(_mm_loadu_si128(ptr.add(32) as *const __m128i), nl);
+                let c3 = _mm_cmpeq_epi8(_mm_loadu_si128(ptr.add(48) as *const __m128i), nl);
+                let s = _mm_add_epi8(_mm_add_epi8(c0, c1), _mm_add_epi8(c2, c3));
+                acc = _mm_sub_epi8(acc, s);
+                ptr = ptr.add(64);
+            }
+            let sad = _mm_sad_epu8(acc, zero);
+            let lo = _mm_cvtsi128_si64(sad) as u64;
+            let hi = _mm_cvtsi128_si64(_mm_srli_si128(sad, 8)) as u64;
+            total += (lo + hi) as usize;
+        }
+        while (end as usize) - (ptr as usize) >= 16 {
+            let c = _mm_cmpeq_epi8(_mm_loadu_si128(ptr as *const __m128i), nl);
+            total += (_mm_movemask_epi8(c) as u32).count_ones() as usize;
+            ptr = ptr.add(16);
+        }
+        while ptr < end {
+            total += (*ptr == b'\n') as usize;
+            ptr = ptr.add(1);
+        }
+        total
+    }
+
+    #[cfg(not(any(target_arch = "aarch64", target_arch = "x86_64")))]
+    {
+        memchr::memchr_iter(b'\n', bytes).count()
+    }
+}
+
 struct Scanner<'s, 'r, U, A> {
     src: &'s str,
     bytes: &'s [u8],
@@ -497,14 +604,14 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, '_, U, 
     /// The line of byte offset `i` (offsets only move forward).
     fn line_at(&mut self, i: usize) -> u32 {
         debug_assert!(i >= self.pos_line_at);
-        self.line += memchr::memchr_iter(b'\n', &self.bytes[self.pos_line_at..i]).count() as u32;
+        self.line += count_newlines(&self.bytes[self.pos_line_at..i]) as u32;
         self.pos_line_at = i;
         self.line
     }
 
     /// The line of byte offset `i`, wherever it is (of an element opened earlier).
     fn line_of(&self, i: usize) -> u32 {
-        1 + memchr::memchr_iter(b'\n', &self.bytes[..i]).count() as u32
+        1 + count_newlines(&self.bytes[..i]) as u32
     }
 
     /// Carry the search for template syntax ([`Scan::unrendered`]) over the next piece of text.
@@ -876,7 +983,7 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, '_, U, 
                         self.seen_ids.reserve(extra);
                         for (id, offset) in reg_ids {
                             if !self.note_seen_id(&id) {
-                                let id_line = 1 + memchr::memchr_iter(b'\n', &b[..i + offset as usize]).count() as u32;
+                                let id_line = 1 + count_newlines(&b[..i + offset as usize]) as u32;
                                 self.scan.problems.push(Problem::DuplicateId {
                                     line: id_line,
                                     id: id.clone(),
@@ -888,12 +995,27 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, '_, U, 
                     if !self.regions[k].landmarks.is_empty() {
                         self.scan.landmarks.extend(self.regions[k].landmarks.drain(..));
                     }
+                    if self.resources && !self.regions[k].resources.is_empty() {
+                        let mut r_line = self.line_at(i);
+                        let mut r_at = i;
+                        for (mut res, offset) in self.regions[k].resources.drain(..) {
+                            let tag = i + offset as usize;
+                            r_line += count_newlines(&b[r_at..tag]) as u32;
+                            r_at = tag;
+                            match &mut res {
+                                Resource::Url { line, .. }
+                                | Resource::Css { line, .. }
+                                | Resource::Script { line, .. } => *line = r_line,
+                            }
+                            self.scan.resources.push(res);
+                        }
+                    }
                     if !self.regions[k].links.is_empty() {
                         let mut line = self.line_at(i);
                         let mut at = i;
                         for (href, offset) in self.regions[k].links.drain(..) {
                             let tag = i + offset as usize;
-                            line += memchr::memchr_iter(b'\n', &b[at..tag]).count() as u32;
+                            line += count_newlines(&b[at..tag]) as u32;
                             at = tag;
                             self.scan.links.push((href, line));
                         }
@@ -1203,7 +1325,7 @@ mod tests {
             let page = format!("{before}{code}{after}{before}{code}{after}");
             let mut regions: Vec<Region> = [before.len(), before.len() * 2 + code.len() + after.len()]
                 .iter()
-                .map(|&start| Region { start, end: start + code.len(), links: links(code), ids: Vec::new(), landmarks: Vec::new(), whole: false })
+                .map(|&start| Region { start, end: start + code.len(), links: links(code), ids: Vec::new(), landmarks: Vec::new(), resources: Vec::new(), whole: false })
                 .collect();
             let un = |t: &str| t.replace("&#39;", "'").replace("&amp;", "&");
             let plain = scan(&page, true, un, un);
@@ -1215,7 +1337,7 @@ mod tests {
         let page = format!("<pre><code>{code}</code></pre>");
         let plain = scan(&page, true, |t| t.to_string(), |t| t.to_string());
         for (start, end) in [(0, 5), (3, 9), (11, 10_000), (11, 11)] {
-            let mut regions = vec![Region { start, end, links: vec![("nowhere".into(), 0)], ids: Vec::new(), landmarks: Vec::new(), whole: false }];
+            let mut regions = vec![Region { start, end, links: vec![("nowhere".into(), 0)], ids: Vec::new(), landmarks: Vec::new(), resources: Vec::new(), whole: false }];
             let got = scan_with(&page, true, |t| t.to_string(), |t| t.to_string(), &mut regions);
             assert_eq!(got, plain, "{start} {end}");
         }
@@ -1262,7 +1384,7 @@ mod tests {
                 for round in 0..3 {
                     for item in &items[round..] {
                         let links = vouch(item).unwrap();
-                        regions.push(Region { start: page.len(), end: page.len() + item.len(), links, ids: Vec::new(), landmarks: Vec::new(), whole: true });
+                        regions.push(Region { start: page.len(), end: page.len() + item.len(), links, ids: Vec::new(), landmarks: Vec::new(), resources: Vec::new(), whole: true });
                         page.push_str(item);
                     }
                     page.push_str("<li>{\n</li>");
@@ -1280,7 +1402,7 @@ mod tests {
         for (before, taken) in [("<div>", true), ("<div>\n\n", true), ("<div>text", true), ("<div>{", false), ("<div>{{ ", false)] {
             let page = format!("{before}{item}\n</div>");
             let start = before.len();
-            let mut regions = vec![Region { start, end: start + item.len(), links: vec![("noted".into(), 3)], ids: Vec::new(), landmarks: Vec::new(), whole: true }];
+            let mut regions = vec![Region { start, end: start + item.len(), links: vec![("noted".into(), 3)], ids: Vec::new(), landmarks: Vec::new(), resources: Vec::new(), whole: true }];
             let got = scan_with(&page, true, |t| t.to_string(), |t| t.to_string(), &mut regions).unwrap();
             let line = 1 + before.matches('\n').count() as u32;
             assert_eq!(got.links, vec![((if taken { "noted" } else { "x" }).to_string(), line)], "{page}");
@@ -1342,5 +1464,58 @@ mod tests {
         assert_eq!(s("<![CDATA[x]]>"), None);
         assert_eq!(s("<a href=\"x"), None);
         assert_eq!(s("<script>never closed"), None);
+    }
+
+    #[test]
+    fn simd_count_newlines_matches_scalar() {
+        // Test all lengths up to 300, around the 63*64=4032 flush boundary, and all-newlines.
+        let mut state = 0x9e37_79b9_7f4a_7c15u64;
+        let mut buf = Vec::with_capacity(9000);
+        for _ in 0..9000 {
+            state ^= state << 13;
+            state ^= state >> 7;
+            state ^= state << 17;
+            buf.push(if state % 7 == 0 { b'\n' } else { b'a' + (state % 26) as u8 });
+        }
+        for len in (0..300).chain(4000..4120).chain([8192, 9000]) {
+            let slice = &buf[..len];
+            let expected = slice.iter().filter(|&&b| b == b'\n').count();
+            assert_eq!(count_newlines(slice), expected, "len={len}");
+        }
+        for off in 0..32 {
+            let slice = &buf[off..4100 + off];
+            let expected = slice.iter().filter(|&&b| b == b'\n').count();
+            assert_eq!(count_newlines(slice), expected, "off={off}");
+        }
+        let all_nl = vec![b'\n'; 8500];
+        assert_eq!(count_newlines(&all_nl), 8500);
+        let no_nl = vec![b'x'; 8500];
+        assert_eq!(count_newlines(&no_nl), 0);
+    }
+
+    #[test]
+    fn whole_region_after_whitespace_is_taken_and_matches_full_scan() {
+        let un = |raw: &str| fast_unescape(raw).unwrap();
+        let frag = "<li><a href=\"../s.html\"><span class=\"math\">\\(\\mathbb{R}\\)</span></a></li>";
+        let links = vouch_inline(frag).unwrap();
+        let mut page = String::from("<!DOCTYPE html>\n<html lang=\"en\">\n<body>\n  ");
+        let start = page.len();
+        page.push_str(frag);
+        let end = page.len();
+        page.push_str("\n</body></html>");
+        let mut regions = vec![Region {
+            start,
+            end,
+            links,
+            ids: Vec::new(),
+            landmarks: Vec::new(),
+            resources: Vec::new(),
+            whole: true,
+        }];
+        let plain = scan(&page, true, un, un);
+        let got = scan_with(&page, true, un, un, &mut regions);
+        assert_eq!(got, plain);
+        // Verify the region's links were actually consumed (not skipped and re-parsed).
+        assert!(regions[0].links.is_empty());
     }
 }
