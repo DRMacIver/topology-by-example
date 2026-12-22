@@ -91,4 +91,3 @@ def marked_frames(c, th, decisions, *, proofs=False):
     if proofs:
         check(models)
     return solve_quotients(c, th, applications(models))
-

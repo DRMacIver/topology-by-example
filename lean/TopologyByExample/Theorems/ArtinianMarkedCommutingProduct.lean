@@ -64,7 +64,7 @@ theorem controlled_isolated_prod [HasGenericPoint Y] [Infinite Y] [ArtinianSpace
 
 /-- A middle point below all closed points in a collectionwise
 Hausdorff second factor controls closed points of the product. -/
-theorem controlled_closed_prod [ArtinianSpace Y] [T0Space Y]
+theorem controlled_closed_prod [ArtinianSpace Y]
     [CollectionwiseHausdorffSpace Y] {z : Y} (hm : Middle z)
     (hl : ∀ y : Y, IsClosed ({y} : Set Y) → z ⤳ y) :
     Controlled {x : X × Y | IsClosed ({x} : Set (X × Y))} := by
@@ -108,7 +108,7 @@ theorem middle_initial {k : ℕ} (hk : 0 < k) (hi : InitialChain Y k) :
 
 /-- For an infinite ultraconnected Artinian second factor every
 middle point lies below every closed point. -/
-theorem controlled_closed_ultra [ArtinianSpace Y] [T0Space Y] [Infinite Y]
+theorem controlled_closed_ultra [ArtinianSpace Y] [Infinite Y]
     [CollectionwiseHausdorffSpace Y] [UltraconnectedSpace Y] :
     Controlled {x : X × Y | IsClosed ({x} : Set (X × Y))} := by
   obtain ⟨z, _, ho, hc, -⟩ := two_middle (X := Y)
@@ -119,7 +119,7 @@ theorem controlled_closed_ultra [ArtinianSpace Y] [T0Space Y] [Infinite Y]
   exact he ▸ hzt
 
 /-- For a long enough initial chain its second member suffices. -/
-theorem controlled_closed_initial [ArtinianSpace Y] [T0Space Y]
+theorem controlled_closed_initial [ArtinianSpace Y]
     [CollectionwiseHausdorffSpace Y] {k : ℕ} (hk : 0 < k) (hi : InitialChain Y k) :
     Controlled {x : X × Y | IsClosed ({x} : Set (X × Y))} := by
   obtain ⟨_, hm, hl⟩ := middle_initial hk hi
