@@ -166,10 +166,8 @@ class _ScanPool:
                             if tag == 0:
                                 rng = random.Random(seed)
                                 handled = total = 0
-                                for k in range(500):
+                                for _ in range(500):
                                     text = "<!DOCTYPE html>\n" + "".join(_element(rng, 0) for _ in range(rng.randint(1, 6)))
-                                    if k % n_workers != idx:
-                                        continue
                                     for resources in (False, True):
                                         total += 1
                                         got = native(text, resources)
@@ -203,6 +201,55 @@ class _ScanPool:
             os.close(in_r)
             os.close(out_w)
             self.workers.append((pid, in_w, out_r))
+        self._page_results: dict[int, tuple[int, int, str]] = {}
+
+    def run_page_seeds(self, seeds: list[int]) -> None:
+        import select
+        import struct
+
+        todo = [s for s in seeds if s not in self._page_results]
+        if not todo:
+            return
+        in_flight: dict[int, tuple[int, int]] = {}
+        next_idx = 0
+
+        def dispatch(w_idx: int) -> None:
+            nonlocal next_idx
+            if next_idx >= len(todo):
+                return
+            seed = todo[next_idx]
+            next_idx += 1
+            _, in_w, out_r = self.workers[w_idx]
+            _scan_write_all(in_w, struct.pack("!BI", 0, seed))
+            in_flight[out_r] = (w_idx, seed)
+
+        for w_idx in range(min(len(self.workers), len(todo))):
+            dispatch(w_idx)
+
+        while in_flight:
+            ready, _, _ = select.select(list(in_flight), [], [])
+            for out_r in ready:
+                w_idx, seed = in_flight.pop(out_r)
+                hdr = _scan_read_exact(out_r, 4)
+                if len(hdr) < 4:
+                    self._page_results[seed] = (0, 0, "worker exited unexpectedly")
+                else:
+                    (size,) = struct.unpack("!I", hdr)
+                    msg_str = _scan_read_exact(out_r, size).decode("utf-8", errors="replace")
+                    if msg_str.startswith("OK:"):
+                        _, x, y = msg_str.split(":")
+                        self._page_results[seed] = (int(x), int(y), "")
+                    else:
+                        self._page_results[seed] = (0, 0, msg_str)
+                dispatch(w_idx)
+
+    def run_page_seed(self, seed: int) -> tuple[int, int]:
+        if seed not in self._page_results:
+            self.run_page_seeds([seed])
+        a, b, err = self._page_results[seed]
+        if err:
+            raise AssertionError(err)
+        return a, b
 
     def run(self, tag: int, seed: int) -> tuple[int, int]:
         import struct
@@ -241,7 +288,7 @@ class _ScanPool:
 
 
 @pytest.fixture(scope="module")
-def _scan_pool():
+def _scan_pool(request):
     import os
 
     n_workers = min(4, os.process_cpu_count() or 1)
@@ -249,6 +296,15 @@ def _scan_pool():
         yield None
         return
     pool = _ScanPool(n_workers)
+    selected_seeds = [
+        item.callspec.params["seed"]
+        for item in request.session.items
+        if item.originalname == "test_random_pages"
+        and hasattr(item, "callspec")
+        and "seed" in item.callspec.params
+    ]
+    if len(selected_seeds) > 1:
+        pool.run_page_seeds(selected_seeds)
     try:
         yield pool
     finally:
@@ -258,7 +314,7 @@ def _scan_pool():
 @pytest.mark.parametrize("seed", range(10))
 def test_random_pages(seed, _scan_pool):
     if _scan_pool is not None:
-        handled, total = _scan_pool.run(0, seed)
+        handled, total = _scan_pool.run_page_seed(seed)
     else:
         rng = random.Random(seed)
         handled = total = 0

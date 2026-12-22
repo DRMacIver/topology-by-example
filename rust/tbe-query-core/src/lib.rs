@@ -771,6 +771,7 @@ mod tests {
                 op: "<=".to_string(),
                 right: "aleph0".to_string(),
                 lean: "Cardinal.mk_le_aleph0_iff".to_string(),
+                lean_modules: vec![],
                 domain: None,
             }],
             cardinal_rules: vec![],

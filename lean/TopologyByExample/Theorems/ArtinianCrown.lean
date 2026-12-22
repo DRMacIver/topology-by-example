@@ -31,7 +31,7 @@ open MinChains (Marks)
 
 /-- Place one closed point above the old space per isolated point,
 together with a point linking it to that isolated point. -/
-inductive Crown (X : Type*) [TopologicalSpace X] where
+inductive TipPair (X : Type*) [TopologicalSpace X] where
   /-- A point in the original space. -/
   | old (x : X)
   /-- A point between a particular isolated point and its closed point. -/
@@ -39,12 +39,12 @@ inductive Crown (X : Type*) [TopologicalSpace X] where
   /-- A new closed point above every old point and one link. -/
   | tip (i : Marks X)
 
-namespace Crown
+namespace TipPair
 
 variable {X : Type*} [TopologicalSpace X]
 
 /-- The underlying disjoint union. -/
-def equivSum : Crown X ≃ X ⊕ Marks X ⊕ Marks X where
+def equivSum : TipPair X ≃ X ⊕ Marks X ⊕ Marks X where
   toFun
     | old x => .inl x
     | link i => .inr (.inl i)
@@ -53,10 +53,10 @@ def equivSum : Crown X ≃ X ⊕ Marks X ⊕ Marks X where
   left_inv := by rintro (_ | _ | _) <;> rfl
   right_inv := by rintro (_ | (_ | _)) <;> rfl
 
-instance [Infinite X] : Infinite (Crown X) :=
+instance [Infinite X] : Infinite (TipPair X) :=
   Infinite.of_injective old (fun _ _ h ↦ old.inj h)
 
-instance : TopologicalSpace (Crown X) where
+instance : TopologicalSpace (TipPair X) where
   IsOpen U := IsOpen (old ⁻¹' U) ∧
     (∀ i, link i ∈ U → old i.val ∈ U) ∧
     (∀ i, tip i ∈ U → link i ∈ U) ∧ ∀ i x, tip i ∈ U → old x ∈ U
@@ -77,21 +77,21 @@ instance : TopologicalSpace (Crown X) where
     exact ⟨U, hu, (h _ hu).2.2.2 i x hi⟩
 
 /-- The original space is open. -/
-theorem old_open : IsOpenEmbedding (old : X → Crown X) := by
-  have hi : Function.Injective (old : X → Crown X) := fun _ _ h ↦ old.inj h
+theorem old_open : IsOpenEmbedding (old : X → TipPair X) := by
+  have hi : Function.Injective (old : X → TipPair X) := fun _ _ h ↦ old.inj h
   refine .of_continuous_injective_isOpenMap (continuous_def.mpr fun _ h ↦ h.1) hi ?_
   intro U hu
   exact ⟨by rwa [preimage_image_eq U hi], by simp, by simp, by simp⟩
 
 /-- A link has exactly two points in its least neighbourhood. -/
-theorem open_link (i : Marks X) : IsOpen ({old i.val, link i} : Set (Crown X)) := by
+theorem open_link (i : Marks X) : IsOpen ({old i.val, link i} : Set (TipPair X)) := by
   refine ⟨?_, ?_, by simp, by simp⟩
-  · rw [show old ⁻¹' ({old i.val, link i} : Set (Crown X)) = {i.val} by ext; simp]
+  · rw [show old ⁻¹' ({old i.val, link i} : Set (TipPair X)) = {i.val} by ext; simp]
     exact i.property
   simp
 
 /-- The least neighbourhood of a tip. -/
-def cone (i : Marks X) : Set (Crown X) := range old ∪ {link i, tip i}
+def cone (i : Marks X) : Set (TipPair X) := range old ∪ {link i, tip i}
 
 /-- The cone of a tip is open. -/
 theorem open_cone (i : Marks X) : IsOpen (cone i) := by
@@ -101,10 +101,10 @@ theorem open_cone (i : Marks X) : IsOpen (cone i) := by
   simp [cone]
 
 /-- Every tip is closed. -/
-theorem closed_tip (i : Marks X) : IsClosed ({tip i} : Set (Crown X)) := by
+theorem closed_tip (i : Marks X) : IsClosed ({tip i} : Set (TipPair X)) := by
   apply isOpen_compl_iff.mp
   refine ⟨?_, by simp, by simp, by simp⟩
-  rw [show old ⁻¹' ({tip i} : Set (Crown X))ᶜ = univ by ext; simp]
+  rw [show old ⁻¹' ({tip i} : Set (TipPair X))ᶜ = univ by ext; simp]
   exact isOpen_univ
 
 /-- A mark specialises to the associated link. -/
@@ -128,14 +128,14 @@ theorem below_link {x : X} {i : Marks X} (h : old x ⤳ link i) : x = i.val := b
   simpa using h.mem_open (open_link i) (by simp)
 
 /-- Continuity can be tested on the old space and the indicated comparisons. -/
-theorem continuous_of_parts {B : Type*} [TopologicalSpace B] {f : Crown X → B}
+theorem continuous_of_parts {B : Type*} [TopologicalSpace B] {f : TipPair X → B}
     (hc : Continuous (f ∘ old)) (hl : ∀ i, f (old i.val) ⤳ f (link i))
     (ht : ∀ i, f (link i) ⤳ f (tip i)) (ha : ∀ x i, f (old x) ⤳ f (tip i)) :
     Continuous f :=
   continuous_def.mpr fun _ hu ↦ ⟨hu.preimage hc, fun i ↦ (hl i).mem_open hu,
     fun i ↦ (ht i).mem_open hu, fun i x ↦ (ha x i).mem_open hu⟩
 
-instance [T0Space X] : T0Space (Crown X) := by
+instance [T0Space X] : T0Space (TipPair X) := by
   refine (t0Space_iff_inseparable _).mpr ?_
   intro x y h
   cases x with
@@ -153,13 +153,13 @@ instance [T0Space X] : T0Space (Crown X) := by
   | tip i =>
     exact (show y = tip i from h.specializes.mem_closed (closed_tip i) (mem_singleton _)).symm
 
-instance [ArtinianSpace X] : ArtinianSpace (Crown X) := by
+instance [ArtinianSpace X] : ArtinianSpace (TipPair X) := by
   have : Finite (Marks X) := MinChains.finite_marks
   let I := Marks X ⊕ Marks X
   let : TopologicalSpace I := ⊥
   have : DiscreteTopology I := ⟨rfl⟩
   have : ArtinianSpace I := inferInstanceAs (WellFoundedLT (TopologicalSpace.Opens I))
-  let f : I → Crown X := Sum.elim link tip
+  let f : I → TipPair X := Sum.elim link tip
   refine ArtinianSpace.of_cover old_open.continuous
     (show Continuous f from continuous_of_discreteTopology) ?_
   rintro (x | i | i)
@@ -167,6 +167,6 @@ instance [ArtinianSpace X] : ArtinianSpace (Crown X) := by
   · exact Or.inr ⟨Sum.inl i, rfl⟩
   exact Or.inr ⟨Sum.inr i, rfl⟩
 
-end Crown
+end TipPair
 
 end TopologyByExample

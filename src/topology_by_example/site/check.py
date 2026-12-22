@@ -31,7 +31,7 @@ _UNRENDERED = re.compile(r"\{\{\s*[A-Za-z_]|\{%|%\}")
 _TRIVIAL_LEAN_SPAN = re.compile(r'<span class="l[cknos]">([^<>\r\n]*)</span>')
 _TRIVIAL_SPAN_CLASS = re.compile(r'<span class="[^<>"\r\n]*">([^<>\r\n]*)</span>')
 _TRIVIAL_TAG = re.compile(
-    r'<(span|td|th|p|li|em|strong|b|i|sub|sup|small|dt|dd|h[2-6])'
+    r'<(span|td|th|tr|div|p|li|em|strong|b|i|sub|sup|small|dt|dd|summary|h[2-6])'
     r'(?:\s+(?:class|aria-hidden|title|colspan|rowspan|scope|data-[a-z-]+)="[^<>"\r\n]*")*'
     r'>([^<>\r\n]*)</\1>'
 )
@@ -163,20 +163,20 @@ def _parse(text: str, parser: type[_Page] | None = None) -> _Page:
             if '<pre class="lean">' in text:
                 if '<span class="l' in text:
                     text = _TRIVIAL_LEAN_SPAN.sub(r"\1", text)
-                if len(text) < 100_000:
-                    if "<code>" in text:
-                        text = _TRIVIAL_CODE.sub("", text)
-                    if '<span class="' in text:
-                        text = _TRIVIAL_SPAN_CLASS.sub(r"\1", text)
-                    text = _TRIVIAL_TAG.sub(r"\2", text)
+                if "<code>" in text:
+                    text = _TRIVIAL_CODE.sub("", text)
+                if '<span class="' in text:
+                    text = _TRIVIAL_SPAN_CLASS.sub(r"\1", text)
+                text = _TRIVIAL_TAG.sub(r"\2", text)
             else:
                 if "<code>" in text:
                     text = _TRIVIAL_CODE.sub("", text)
                 if '<span class="' in text:
                     text = _TRIVIAL_SPAN_CLASS.sub(r"\1", text)
                 text = _TRIVIAL_TAG.sub(r"\2", text)
-                if '<span class="val ' in text or '<span class="has">' in text or '<span class="lacks">' in text:
+                if '<span class="val ' in text or '<span class="has">' in text or '<span class="lacks">' in text or "<td>" in text or "<tr>" in text or "<div>" in text:
                     text = _TRIVIAL_SPAN_CLASS.sub(r"\1", text)
+                    text = _TRIVIAL_TAG.sub(r"\2", text)
     elif '<span class="l' in text:
         text = _TRIVIAL_LEAN_SPAN.sub(r"\1", text)
     p.feed(text)

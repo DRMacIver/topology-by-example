@@ -8,11 +8,13 @@ import json
 import os
 import re
 import time
+import traceback
 from pathlib import Path
 from typing import NamedTuple
 
 import pytest
 
+from forked import exit_child
 from topology_by_example import _query
 from topology_by_example.content import facts, iter_records, no_collection, parse_expr
 from topology_by_example.content_references import load_reference_context, record_references
@@ -87,29 +89,20 @@ def _lock(path: Path, *, wait: bool):
 def _release_built(result, real_content=None) -> None:
     """Drop the built Site model after test_site_data.py finishes so subsequent modules in a
     serial run do not carry ~2 GB of site/scan/cell/Derivation objects across later tests or forks."""
-    import ctypes
-    import gc
-    import sys
-
     _family_page.cache_clear()
-    site = getattr(result, "_site", None)
-    if site is not None:
-        site.__dict__.clear()
-        result._site = None
-    if getattr(result, "pages", None):
-        result.pages.clear()
-    if real_content is not None:
-        # Keep the lightweight native RowResult handles on real_content._rows while releasing
-        # the ~800k materialized Python Derivation objects populated during Site._compute.
-        for row in real_content._rows.values():
-            if "_native" in row.__dict__:
-                row.__dict__.pop("derivations", None)
-    gc.collect(0)
-    if sys.platform.startswith("linux"):
-        try:
-            ctypes.CDLL("libc.so.6").malloc_trim(0)
-        except OSError:
-            pass
+    with no_collection():
+        site = getattr(result, "_site", None)
+        if site is not None:
+            site.__dict__.clear()
+            result._site = None
+        if getattr(result, "pages", None):
+            result.pages.clear()
+        if real_content is not None:
+            # Keep the lightweight native RowResult handles on real_content._rows while releasing
+            # the ~800k materialized Python Derivation objects populated during Site._compute.
+            for row in real_content._rows.values():
+                if "_native" in row.__dict__:
+                    row.__dict__.pop("derivations", None)
 
 
 @pytest.fixture(scope="module")
@@ -307,13 +300,9 @@ def _run_forked_named_checks(groups: list[list[tuple[str, object]]]) -> dict[str
                 try:
                     fn()
                     res[name] = ""
-                except BaseException as exc:
-                    res[name] = f"{type(exc).__name__}: {exc}"
-            try:
-                os.write(w_fd, json.dumps(res).encode("utf-8"))
-            finally:
-                os.close(w_fd)
-                os._exit(0)
+                except BaseException:
+                    res[name] = traceback.format_exc()
+            exit_child(w_fd, json.dumps(res).encode("utf-8"))
         os.close(w_fd)
         children.append((pid, r_fd))
     out: dict[str, str] = {}
@@ -351,36 +340,42 @@ def _parallel_site_checks(request, built, content) -> dict[str, str] | None:
     ):
         return None
     has_node = node() is not None
-    # Balance the 17 read-only checks evenly across 4 workers by measured runtime.
+    # Balance the 18 read-only checks across 4 workers:
+    # - Run the two Node-backed JS checks (`browser_decisions` and `grid_data`) in separate
+    #   workers so they overlap instead of serialising (~0.63s vs ~1.07s).
+    # - Stagger the multi-threaded Rust disk scans (`no_lean_identifiers` in Group 2,
+    #   `references_sections` + `lean_terms` + `facts_section` after Python checks in Group 3)
+    #   so they avoid triple-oversubscribing 4-vCPU runners.
     groups: list[list[tuple[str, object]]] = [
-        [
-            ("references_sections", lambda: _check_references_sections(built, content)),
-            ("bibliography", lambda: _check_bibliography(built)),
-            ("cardinal_examples", lambda: _check_cardinal_examples(built)),
-        ],
-        [
-            ("grid_data", lambda: _check_grid_data(built)),
-            ("every_record", lambda: _check_every_record(built, content)),
-            ("every_lean_field", lambda: _check_every_lean_field(built)),
-        ],
         [
             *(
                 [("browser_decisions", lambda: _check_browser_decisions(built.site))]
                 if has_node
                 else []
             ),
+            ("every_lean_field", lambda: _check_every_lean_field(built)),
+            ("cardinal_examples", lambda: _check_cardinal_examples(built)),
+            ("front_page_nav", lambda: _check_front_page_nav(built, content)),
+            ("bibliography", lambda: _check_bibliography(built)),
+            ("cardinal_questions", lambda: _check_cardinal_questions(built)),
+        ],
+        [
+            ("grid_data", lambda: _check_grid_data(built)),
             ("implications_page", lambda: _check_implications_page(built, content)),
-            ("every_cell", lambda: _check_every_cell(built, content)),
+            ("front_page_lists", lambda: _check_front_page_lists(built, content)),
             ("study_diagrams", lambda: _check_study_diagrams(built, content)),
         ],
         [
-            ("facts_section", lambda: _check_facts_section(built)),
-            ("lean_terms", lambda: _check_lean_terms(built)),
-            ("front_page_lists", lambda: _check_front_page_lists(built, content)),
-            ("front_page_nav", lambda: _check_front_page_nav(built, content)),
-            ("cardinal_functions", lambda: _check_cardinal_functions(built)),
+            ("no_lean_identifiers", lambda: _check_no_lean_identifiers(built, content)),
+            ("every_record", lambda: _check_every_record(built, content)),
             ("cardinal_bridges", lambda: _check_cardinal_bridges(built)),
-            ("cardinal_questions", lambda: _check_cardinal_questions(built)),
+        ],
+        [
+            ("every_cell", lambda: _check_every_cell(built, content)),
+            ("cardinal_functions", lambda: _check_cardinal_functions(built)),
+            ("references_sections", lambda: _check_references_sections(built, content)),
+            ("lean_terms", lambda: _check_lean_terms(built)),
+            ("facts_section", lambda: _check_facts_section(built)),
         ],
     ]
     return _run_forked_named_checks(groups)
@@ -829,10 +824,12 @@ def _check_references_sections(built, content):
         if kind == "Space":
             idx = 0
             for pid, v in rec.values.items():
-                assert counts[idx] == (1 if record_references(v, ctx) else 0), (rec.id, pid)
+                has_ref = bool(v.references or v.sources) and bool(record_references(v, ctx))
+                assert counts[idx] == (1 if has_ref else 0), (rec.id, pid)
                 idx += 1
             for rid, r in rec.results.items():
-                assert counts[idx] == (1 if record_references(r, ctx) else 0), (rec.id, rid)
+                has_ref = bool(r.references or r.sources) and bool(record_references(r, ctx))
+                assert counts[idx] == (1 if has_ref else 0), (rec.id, rid)
                 idx += 1
         refs = record_references(rec, ctx)
         if not refs:
@@ -920,9 +917,17 @@ _IDENT_TRIGGER = re.compile(r"[a-z][A-Z]|[A-Z][0-9]")
 
 
 @pytest.mark.integration
-def test_no_lean_identifiers_on_reader_pages(built, content):
+def test_no_lean_identifiers_on_reader_pages(built, content, _parallel_site_checks):
     """Reader-facing pages name no Lean declaration and show no code: the site links each item to
     its Lean instead."""
+    _assert_parallel_check(
+        _parallel_site_checks,
+        "no_lean_identifiers",
+        lambda: _check_no_lean_identifiers(built, content),
+    )
+
+
+def _check_no_lean_identifiers(built, content):
     site = built.site
     lean_names = site.lean_decl.non_tbe_names() if hasattr(site.lean_decl, "non_tbe_names") else site.lean_decl
     names = set(lean_names) | set(site.mathlib_decls)
@@ -996,27 +1001,31 @@ def _check_grid_data(built):
     assert len(gdata["props"]) == len(built.site.grid_all_properties)
     assert sum(1 for p in gdata["props"] if p["m"] == 1) == len(built.site.property_order)
     assert len(gdata["spaces"]) == len(built.site.space_order)
-    from topology_by_example.site.jscheck import grid_determined_in_node, grid_suggestions_in_node, node
+    from topology_by_example.site.jscheck import grid_determined_and_suggestions_in_node, node
     if node():
         prop_idx = {p["i"]: i for i, p in enumerate(gdata["props"])}
-        det = grid_determined_in_node(gdata, [
-            [[prop_idx["compact"], True], [prop_idx["t2"], True]],
-            [[prop_idx["t2"], False]],
-        ])
+        det, sugs_all = grid_determined_and_suggestions_in_node(
+            gdata,
+            [
+                [[prop_idx["compact"], True], [prop_idx["t2"], True]],
+                [[prop_idx["t2"], False]],
+            ],
+            [{
+                "state": {
+                    "items": gdata["defaults"]["starter"],
+                    "cols": gdata["defaults"]["cols"],
+                    "pins": [[prop_idx["compact"], True], [prop_idx["t2"], True]],
+                },
+                "limit": 5,
+            }],
+        )
         assert det[0]["contradiction"] is False
         assert det[0]["values"][str(prop_idx["normal"])] == 1
         assert det[0]["values"][str(prop_idx["regular"])] == 1
         assert str(prop_idx["connected"]) not in det[0]["values"]
         assert det[1]["contradiction"] is False
         assert det[1]["values"][str(prop_idx["metrizable"])] == 0
-        sugs = grid_suggestions_in_node(gdata, [{
-            "state": {
-                "items": gdata["defaults"]["starter"],
-                "cols": gdata["defaults"]["cols"],
-                "pins": [[prop_idx["compact"], True], [prop_idx["t2"], True]],
-            },
-            "limit": 5,
-        }])[0]
+        sugs = sugs_all[0]
         assert 3 <= len(sugs) <= 5
         excluded = set(gdata["defaults"]["starter"]) | {int(k) for k in det[0]["values"]}
         assert all(s["idx"] not in excluded and s["reason"] for s in sugs)

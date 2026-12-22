@@ -29,7 +29,7 @@ public section
 open Set Topology
 open Cardinal hiding univ
 
-namespace TopologyByExample.Crown
+namespace TopologyByExample.TipPair
 
 open MinChains (Marks)
 
@@ -48,9 +48,9 @@ theorem ker_tip (i : Marks X) : nhdsKer {tip i} = cone i := by
 variable [Nontrivial (Marks X)]
 
 /-- Compactness follows from the finitely many tips. -/
-theorem compact [ArtinianSpace X] : CompactSpace (Crown X) := by
+theorem compact [ArtinianSpace X] : CompactSpace (TipPair X) := by
   have : Finite (Marks X) := MinChains.finite_marks
-  have he : nhdsKer (range (tip : Marks X → Crown X)) = univ := by
+  have he : nhdsKer (range (tip : Marks X → TipPair X)) = univ := by
     apply eq_univ_of_forall
     rintro (x | i | i)
     · exact mem_nhdsKer_iff_specializes.mpr
@@ -61,7 +61,7 @@ theorem compact [ArtinianSpace X] : CompactSpace (Crown X) := by
   exact (finite_range _).isCompact.nhdsKer
 
 /-- Coherence would force compactness of the original space. -/
-theorem not_coherent (hn : ¬CompactSpace X) : ¬CoherentSpace (Crown X) := by
+theorem not_coherent (hn : ¬CompactSpace X) : ¬CoherentSpace (TipPair X) := by
   intro h
   obtain ⟨i, j, hij⟩ := exists_pair_ne (Marks X)
   have hc : IsCompact (cone i ∩ cone j) := by
@@ -80,7 +80,7 @@ theorem not_coherent (hn : ¬CompactSpace X) : ¬CoherentSpace (Crown X) := by
   rwa [← isCompact_univ_iff, (old_open (X := X)).isEmbedding.isCompact_iff, image_univ, ← he]
 
 /-- There is no cut point when at least two old points and two tips are present. -/
-theorem no_cut [Nontrivial X] : ¬HasCutPoint (Crown X) := by
+theorem no_cut [Nontrivial X] : ¬HasCutPoint (TipPair X) := by
   rintro ⟨p, hp⟩
   have h₁ : ∃ x, old x ≠ p := by
     cases p with
@@ -96,7 +96,7 @@ theorem no_cut [Nontrivial X] : ¬HasCutPoint (Crown X) := by
     | _ => exact ⟨Classical.arbitrary _, by simp⟩
   obtain ⟨x, hx⟩ := h₁
   obtain ⟨i, hi⟩ := h₂
-  let D := ({p}ᶜ : Set (Crown X)) ∩ (range old ∪ range tip)
+  let D := ({p}ᶜ : Set (TipPair X)) ∩ (range old ∪ range tip)
   have hd : IsPreconnected D := by
     have ht : tip i ∈ D := ⟨hi, Or.inr (mem_range_self _)⟩
     refine ChainAttachment.preconnected_of_links (singleton_subset_iff.mpr ht)
@@ -116,29 +116,29 @@ theorem no_cut [Nontrivial X] : ¬HasCutPoint (Crown X) := by
 
 
 /-- Having two tips above each old point prevents collectionwise Hausdorffness. -/
-theorem not_collectionwise [ArtinianSpace X] : ¬CollectionwiseHausdorffSpace (Crown X) := by
+theorem not_collectionwise [ArtinianSpace X] : ¬CollectionwiseHausdorffSpace (TipPair X) := by
   intro h
   obtain ⟨i, j, hij⟩ := exists_pair_ne (Marks X)
-  have hi : IndiscreteFibres (fun _ ↦ 1) (id : Crown X → Crown X) :=
+  have hi : IndiscreteFibres (fun _ ↦ 1) (id : TipPair X → TipPair X) :=
     ⟨IsInducing.id, Function.surjective_id, fun x ↦ mk_singleton x⟩
   have he := hi.collectionwiseHausdorff_iff.mp h _ _ _ (across i.val i) (across i.val j)
     (closed_tip i) rfl (closed_tip j) rfl
   exact hij (tip.inj he)
 
 /-- Distinct isolated points still have intersecting closures. -/
-theorem not_extremal : ¬ExtremallyDisconnected (Crown X) := by
+theorem not_extremal : ¬ExtremallyDisconnected (TipPair X) := by
   obtain ⟨i, j, hij⟩ := exists_pair_ne (Marks X)
-  have ho (l : Marks X) : IsOpen ({old l.val} : Set (Crown X)) := by
+  have ho (l : Marks X) : IsOpen ({old l.val} : Set (TipPair X)) := by
     simpa using old_open.isOpenMap _ l.property
   exact MultiMarks.not_extremal (fun h ↦ hij (Subtype.ext (old.inj h))) (ho i) (ho j)
     (across _ i) (across _ i)
 
 omit [Nontrivial (Marks X)] in
 /-- Only finitely many new points have been added. -/
-theorem cardinality [ArtinianSpace X] [Infinite X] : #(Crown X) = #X := by
+theorem cardinality [ArtinianSpace X] [Infinite X] : #(TipPair X) = #X := by
   have : Finite (Marks X) := MinChains.finite_marks
   rw [mk_congr equivSum, mk_sum, lift_id, lift_id]
   exact Cardinal.add_eq_left (aleph0_le_mk X)
     ((mk_lt_aleph0_iff.mpr inferInstance).le.trans (aleph0_le_mk X))
 
-end TopologyByExample.Crown
+end TopologyByExample.TipPair

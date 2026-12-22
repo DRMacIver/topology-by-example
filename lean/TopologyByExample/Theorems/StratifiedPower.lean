@@ -167,7 +167,8 @@ theorem separative (p q : Stratum) (h : ∀ s, q ≤ s → ∃ t, s ≤ t ∧ p 
 
 end Stratum
 
-/-- Pairwise eventually different sequences, none of them eventually zero at the even indices. -/
+/-- Sequences any two of which differ at arbitrarily large indices, each nonzero at arbitrarily
+large even indices. -/
 def marker (n k : ℕ) : Bool := decide (k % 2 = 0 ∧ (Nat.unpair (k / 2)).1 = n)
 
 theorem exists_marker (n m : ℕ) : ∃ j, m ≤ 2 * j ∧ (Nat.unpair j).1 = n :=

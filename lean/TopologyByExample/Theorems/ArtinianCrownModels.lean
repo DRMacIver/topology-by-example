@@ -28,7 +28,7 @@ public section
 open Set Topology ContinuousMap
 open Cardinal hiding univ
 
-namespace TopologyByExample.Crown
+namespace TopologyByExample.TipPair
 
 open ChainAttachment (Stabilizers)
 open MinChains (Marks)
@@ -36,7 +36,7 @@ open MinChains (Marks)
 universe u
 
 /-- Pair the endpoints, then add an initial chain at each minimum. -/
-abbrev Model (X : Type u) [TopologicalSpace X] (k : ℕ) := MinChains.Extension (Crown X) k
+abbrev Model (X : Type u) [TopologicalSpace X] (k : ℕ) := MinChains.Extension (TipPair X) k
 
 /-- The simultaneous conclusions for models with arbitrary initial chain lengths. -/
 structure Properties (X : Type u) [TopologicalSpace X] (k : ℕ) : Prop where
@@ -99,9 +99,9 @@ theorem two_marks [Nonempty X] (h : ¬HomeomorphismFixedPointProperty X) :
 ultraconnected Artinian T₀ space. -/
 theorem properties [Infinite X] [UltraconnectedSpace X] [Nontrivial (Marks X)]
     (hn : ¬CompactSpace X) (k : ℕ) : Properties X k := by
-  have : ContractibleSpace (Crown X) := PointedContractions.contractible all_pointed
+  have : ContractibleSpace (TipPair X) := PointedContractions.contractible all_pointed
   obtain ⟨H, hInit, hclosed, hcuts, _, _, _, _, hcw, hed, hd, _, _, _⟩ :=
-    MinChains.suppression (X := Crown X) k
+    MinChains.suppression (X := TipPair X) k
   obtain ⟨E, -, -⟩ := actions (X := X)
   obtain ⟨hh, hs⟩ := action_tests (X := X)
   have hsize : #(Model X k) = #X := H.size.trans cardinality
@@ -129,4 +129,4 @@ theorem properties [Infinite X] [UltraconnectedSpace X] [Nontrivial (Marks X)]
   obtain ⟨p, _, hp⟩ := hcuts.mp hc'
   exact no_cut ⟨p, hp⟩
 
-end TopologyByExample.Crown
+end TopologyByExample.TipPair

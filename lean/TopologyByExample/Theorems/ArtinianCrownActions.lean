@@ -25,7 +25,7 @@ public section
 
 open Set Topology
 
-namespace TopologyByExample.Crown
+namespace TopologyByExample.TipPair
 
 open MinChains (Marks)
 open ChainAttachment (Stabilizers)
@@ -33,14 +33,14 @@ open ChainAttachment (Stabilizers)
 variable {X : Type*} [TopologicalSpace X]
 
 /-- Collapse each added pair to the associated isolated point. -/
-@[expose] def label : Crown X → X
+@[expose] def label : TipPair X → X
   | old x => x
   | link i | tip i => i.val
 
 private def index (f : X ≃ₜ X) (i : Marks X) : Marks X :=
   ⟨f i.val, by rw [← image_singleton]; exact f.isOpenMap _ i.property⟩
 
-private def move (f : X ≃ₜ X) : Crown X → Crown X
+private def move (f : X ≃ₜ X) : TipPair X → TipPair X
   | old x => old (f x)
   | link i => link (index f i)
   | tip i => tip (index f i)
@@ -54,7 +54,7 @@ private theorem inverse (f : X ≃ₜ X) : Function.LeftInverse (move f.symm) (m
     Subtype.ext (f.symm_apply_apply i.val)
   rintro (x | i | i) <;> simp [move, he]
 
-private def action : (X ≃ₜ X) →* (Crown X ≃ₜ Crown X) where
+private def action : (X ≃ₜ X) →* (TipPair X ≃ₜ TipPair X) where
   toFun f := ⟨⟨move f, move f.symm, inverse f, inverse f.symm⟩,
     continuous_move _, continuous_move _⟩
   map_one' := by apply Homeomorph.ext; rintro (_ | _ | _) <;> rfl
@@ -63,7 +63,7 @@ private def action : (X ≃ₜ X) →* (Crown X ≃ₜ Crown X) where
 variable [Nontrivial (Marks X)]
 
 /-- Only tips are closed. -/
-theorem closed_iff (z : Crown X) : IsClosed ({z} : Set (Crown X)) ↔ ∃ i, z = tip i := by
+theorem closed_iff (z : TipPair X) : IsClosed ({z} : Set (TipPair X)) ↔ ∃ i, z = tip i := by
   constructor
   · intro h
     cases z with
@@ -78,7 +78,7 @@ theorem closed_iff (z : Crown X) : IsClosed ({z} : Set (Crown X)) ↔ ∃ i, z =
   rintro ⟨i, rfl⟩
   exact closed_tip _
 
-private theorem invariant (e : Crown X ≃ₜ Crown X) (x : X) : ∃ y, e (old x) = old y := by
+private theorem invariant (e : TipPair X ≃ₜ TipPair X) (x : X) : ∃ y, e (old x) = old y := by
   have ht (i : Marks X) : ∃ j, e (tip i) = tip j :=
     (closed_iff _).mp (by rw [← image_singleton]; exact e.isClosedMap _ (closed_tip _))
   cases he : e (old x) with
@@ -95,7 +95,7 @@ private theorem invariant (e : Crown X ≃ₜ Crown X) (x : X) : ∃ y, e (old x
     have hx := ((across x i).map e.continuous).mem_closed (closed_tip i) he
     cases e.injective ((show e (tip i) = tip i from hx).trans he.symm)
 
-private theorem acts (e : Crown X ≃ₜ Crown X) : ∃ f, action f = e := by
+private theorem acts (e : TipPair X ≃ₜ TipPair X) : ∃ f, action f = e := by
   obtain ⟨f, hf⟩ := ArtinianEnds.End.restrict old_open.isEmbedding e invariant
   have hl (i : Marks X) : e (link i) = link (index f i) := by
     cases he : e (link i) with
@@ -122,12 +122,12 @@ private theorem acts (e : Crown X ≃ₜ Crown X) : ∃ f, action f = e := by
 
 /-- Extension gives a group isomorphism and matching stabilisers. -/
 theorem actions :
-    ∃ E : (X ≃ₜ X) ≃* (Crown X ≃ₜ Crown X),
+    ∃ E : (X ≃ₜ X) ≃* (TipPair X ≃ₜ TipPair X),
       (∀ f x, E f (old x) = old (f x)) ∧ ∀ f z, E f z = z ↔ f (label z) = label z := by
   have hinj : Function.Injective (action (X := X)) := by
     intro f g h
     exact Homeomorph.ext fun x ↦ old.inj
-      (congrArg (fun d : Crown X ≃ₜ Crown X ↦ d (old x)) h)
+      (congrArg (fun d : TipPair X ≃ₜ TipPair X ↦ d (old x)) h)
   refine ⟨MulEquiv.ofBijective action ⟨hinj, acts⟩, fun _ _ ↦ rfl, ?_⟩
   rintro f (x | i | i)
   · exact ⟨fun h ↦ old.inj h, fun h ↦ congrArg old h⟩
@@ -136,8 +136,8 @@ theorem actions :
 
 /-- Every automorphism test concerning fixed points is inherited from the old space. -/
 theorem action_tests :
-    (HomeomorphismFixedPointProperty (Crown X) ↔ HomeomorphismFixedPointProperty X) ∧
-    (Stabilizers (Crown X) ↔ Stabilizers X) := by
+    (HomeomorphismFixedPointProperty (TipPair X) ↔ HomeomorphismFixedPointProperty X) ∧
+    (Stabilizers (TipPair X) ↔ Stabilizers X) := by
   obtain ⟨E, ho, he⟩ := actions (X := X)
   have hn (f : X ≃ₜ X) : E f ≠ Homeomorph.refl _ ↔ f ≠ Homeomorph.refl _ := by
     change E f ≠ 1 ↔ f ≠ 1
@@ -156,4 +156,4 @@ theorem action_tests :
   obtain ⟨f, hx, hh⟩ := h (label z)
   exact ⟨E f, (he f z).mpr hx, (hn f).mpr hh⟩
 
-end TopologyByExample.Crown
+end TopologyByExample.TipPair

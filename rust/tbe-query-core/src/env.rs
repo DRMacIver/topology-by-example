@@ -10,7 +10,7 @@
 use crate::ast::{Atom, CardExpr, CmpOp, EmbedQuals, Formula, MapQuals, NatExpr, SpaceExpr};
 use crate::cardinal::{ArithLaw, CardConflict, CardKey, CardReason, CardinalGraph};
 use crate::kb::{CardTermSpec, KbIndex};
-use crate::relation::{RelProvenance, RelationGraph};
+use crate::relation::{step_guards, GivenMap, RelProvenance, RelationGraph};
 use crate::sat::{Lit, SatSolver, SolveResult};
 use std::collections::{HashMap, HashSet};
 
@@ -84,7 +84,11 @@ pub enum ClauseLabel {
         transfer_id: String,
         premise_prop: String,
         conclusion_prop: String,
+        /// The given maps of which the map is the composite (just itself if it was given).
+        parts: Vec<GivenMap>,
         guards: Vec<(String, String, bool)>,
+        /// The step derives closedness of the map from its compact-source and T₂-target guards.
+        derive_closed: bool,
         lean_term: String,
         lean_module: String,
     },
@@ -1201,6 +1205,8 @@ impl DpllEnv {
         }
     }
 
+    /// The contradiction of a cardinal conflict: its steps, with the facts and theorems behind
+    /// every property value they use.
     fn card_conflict_contradiction(
         &mut self,
         conflict: CardConflict,
@@ -1208,29 +1214,39 @@ impl DpllEnv {
     ) -> Contradiction {
         let mut seen_sel: HashSet<Lit> = HashSet::new();
         let mut labels: Vec<ClauseLabel> = Vec::new();
-        let mut seen_bridge: HashSet<(usize, String, bool)> = HashSet::new();
+        let mut seen_prop: HashSet<(usize, String, bool)> = HashSet::new();
         for reason in &conflict.steps {
-            if let CardReason::Bridge {
-                space_id,
-                property,
-                positive,
-                ..
-            } = reason
-            {
-                if !seen_bridge.insert((*space_id, property.clone(), *positive)) {
+            // The property values this step relies on: a bridge's own property, or the guards
+            // of a general or relational rule.
+            let used: Vec<(usize, &str, bool)> = match reason {
+                CardReason::Bridge { space_id, property, positive, .. } => {
+                    vec![(*space_id, property.as_str(), *positive)]
+                }
+                CardReason::GeneralRule { space_id, guards, .. } => {
+                    guards.iter().map(|g| (*space_id, g.as_str(), true)).collect()
+                }
+                CardReason::RelationalRule { source, target, guards, .. } => guards
+                    .iter()
+                    .map(|(role, prop, positive)| {
+                        let sid = if role == "source" { *source } else { *target };
+                        (sid, prop.as_str(), *positive)
+                    })
+                    .collect(),
+                _ => continue,
+            };
+            for (space_id, property, positive) in used {
+                if !seen_prop.insert((space_id, property.to_string(), positive)) {
                     continue;
                 }
-                if let Some(&pi) = kb.prop_idx.get(property) {
-                    let neg_lit = Lit::from_signed(self.prop_var(*space_id, pi), !*positive);
-                    let mut assump = self.selectors.clone();
-                    assump.push(neg_lit);
-                    if let SolveResult::Unsat(core) = self.sat.solve(&assump) {
-                        let min_core = self.minimize_core_preferring_facts(core);
-                        for sel in min_core {
-                            if sel != neg_lit && seen_sel.insert(sel) {
-                                if let Some(lbl) = self.label_for(sel) {
-                                    labels.push(lbl);
-                                }
+                let Some(&pi) = kb.prop_idx.get(property) else { continue };
+                let neg_lit = Lit::from_signed(self.prop_var(space_id, pi), !positive);
+                let mut assump = self.selectors.clone();
+                assump.push(neg_lit);
+                if let SolveResult::Unsat(core) = self.sat.solve(&assump) {
+                    for sel in self.minimize_core_preferring_facts(core) {
+                        if sel != neg_lit && seen_sel.insert(sel) {
+                            if let Some(lbl) = self.label_for(sel) {
+                                labels.push(lbl);
                             }
                         }
                     }
@@ -2267,6 +2283,11 @@ impl DpllEnv {
         self.sat.minimize_core(core, &[])
     }
 
+    /// The Lean type of an interned space.
+    pub fn space_lean(&self, id: usize, kb: &KbIndex) -> Option<String> {
+        self.spaces.get(id).map(|s| crate::proof::render_space_lean(&s.expr, kb))
+    }
+
     fn is_cond_forced(&mut self, sid: usize, cond_idx: usize) -> bool {
         let mut trial = self.selectors.clone();
         trial.push(Lit::neg(self.cond_var(sid, cond_idx)));
@@ -2277,16 +2298,12 @@ impl DpllEnv {
         let mut changed = false;
 
         // 1. Embeddings & Surjections
-        let embeds: Vec<_> = self.rels.embeds.values().cloned().collect();
-        let surjs: Vec<_> = self.rels.surjects.values().cloned().collect();
-
         for tr in &kb.kb.relational_transfers {
             if tr.relation == "embeds" {
+                // A single map must carry every qualifier the transfer requires.
+                let embeds: Vec<_> = self.rels.embeds_with(tr.embed_quals).into_iter().cloned().collect();
                 for e in &embeds {
                     if self.rels.homeos.contains(&(e.source, e.target)) {
-                        continue;
-                    }
-                    if !e.quals.entails(tr.embed_quals) {
                         continue;
                     }
                     if !self
@@ -2304,8 +2321,10 @@ impl DpllEnv {
                             Lit::neg(self.prop_var(e.target, pi)),
                             Lit::pos(self.prop_var(e.source, ci)),
                         ];
+                        let (stated, derive_closed) = e.quals_for(tr.embed_quals);
+                        let guards = step_guards(&tr.guards, derive_closed);
                         let mut ok = true;
-                        for (role, gp, gpos) in &tr.guards {
+                        for (role, gp, gpos) in &guards {
                             let gs = if role == "source" { e.source } else { e.target };
                             if let Some(&gpi) = kb.prop_idx.get(gp) {
                                 clause.push(Lit::from_signed(self.prop_var(gs, gpi), !*gpos));
@@ -2325,13 +2344,15 @@ impl DpllEnv {
                                     source_expr,
                                     target_expr,
                                     relation: "embeds".to_string(),
-                                    edge_embed_quals: e.quals,
+                                    edge_embed_quals: stated,
                                     edge_map_quals: MapQuals::CONTINUOUS,
                                     req_embed_quals: tr.embed_quals,
                                     transfer_id: tr.id.clone(),
                                     premise_prop: tr.premise_prop.clone(),
                                     conclusion_prop: tr.conclusion_prop.clone(),
-                                    guards: tr.guards.clone(),
+                                    parts: e.parts.clone(),
+                                    guards,
+                                    derive_closed,
                                     lean_term: tr.lean_term.clone(),
                                     lean_module: tr.lean_module.clone(),
                                 },
@@ -2341,11 +2362,9 @@ impl DpllEnv {
                     }
                 }
             } else if tr.relation == "surjects" {
+                let surjs: Vec<_> = self.rels.surjects_with(tr.map_quals).into_iter().cloned().collect();
                 for e in &surjs {
                     if self.rels.homeos.contains(&(e.source, e.target)) {
-                        continue;
-                    }
-                    if !e.quals.entails(tr.map_quals) {
                         continue;
                     }
                     if !self
@@ -2363,8 +2382,10 @@ impl DpllEnv {
                             Lit::neg(self.prop_var(e.source, pi)),
                             Lit::pos(self.prop_var(e.target, ci)),
                         ];
+                        let (stated, derive_closed) = e.quals_for(tr.map_quals);
+                        let guards = step_guards(&tr.guards, derive_closed);
                         let mut ok = true;
-                        for (role, gp, gpos) in &tr.guards {
+                        for (role, gp, gpos) in &guards {
                             let gs = if role == "source" { e.source } else { e.target };
                             if let Some(&gpi) = kb.prop_idx.get(gp) {
                                 clause.push(Lit::from_signed(self.prop_var(gs, gpi), !*gpos));
@@ -2385,12 +2406,14 @@ impl DpllEnv {
                                     target_expr,
                                     relation: "surjects".to_string(),
                                     edge_embed_quals: EmbedQuals::BARE,
-                                    edge_map_quals: e.quals,
+                                    edge_map_quals: stated,
                                     req_embed_quals: EmbedQuals::BARE,
                                     transfer_id: tr.id.clone(),
                                     premise_prop: tr.premise_prop.clone(),
                                     conclusion_prop: tr.conclusion_prop.clone(),
-                                    guards: tr.guards.clone(),
+                                    parts: e.parts.clone(),
+                                    guards,
+                                    derive_closed,
                                     lean_term: tr.lean_term.clone(),
                                     lean_module: tr.lean_module.clone(),
                                 },
@@ -2403,7 +2426,8 @@ impl DpllEnv {
         }
 
         // 2. Homeomorphism invariance (`P(A) <-> P(B)` for all properties with `lean_invariant`).
-        let homeos: Vec<(usize, usize)> = self.rels.homeos.iter().copied().collect();
+        let mut homeos: Vec<(usize, usize)> = self.rels.homeos.iter().copied().collect();
+        homeos.sort_unstable();
         for (a, b) in homeos {
             if a >= b || !self.wired_homeo.insert((a, b)) {
                 continue;
