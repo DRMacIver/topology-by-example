@@ -509,7 +509,8 @@ def _model_values(row: Sequence[str]) -> dict[str, str]:
 #  cov(ℳ)=ℵ₁, non(ℳ)=ℵ₁, Luzin, GCH]
 # Model 1 has GCHIn. Every other model fails CH except 5a, where
 # PowerContinuumGeAlephOmegaIn contradicts gchIn_implies_not_powerContinuumGeAlephOmegaIn.
-# See four_models_diagonal_regrouping for Models 2, 9, A, B. The Cohen proofs
+# See four_models_diagonal_regrouping for Models 2, 9, A, B, and RandomProfile for
+# most entries of 9a to 9e. The Cohen proofs
 # cohenPoset_not_meagreCoveringEqAleph1In and cohenPoset_existsLuzinSetIn
 # also apply to the last forcing in 3 and 5b. CH gives all three positive
 # answers. MA(ℵ₁), or MA(σ-centred) with ¬CH, gives large cov(ℳ). For the
@@ -687,6 +688,76 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "T", "T", "F", "T", "F", "T",
             "F", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?", "F", "F",
+            "T", "F", "F", "F",
+        ]),
+    ),
+    ForcingModelSpec(
+        id="model9a-random-over-ch-large-power",
+        number="9a",
+        name="Random reals over CH with 2^ℵ₁ > ℵ₂",
+        short_name="Random(ω₂) over CH, 2^ℵ₁ > ℵ₂",
+        lean_module="TopologyByExample.Forcing.RandomExtension.Model",
+        lean_theorem="exists_ctm_random_over_ch_large_power",
+        large_cardinal_assumption="",
+        values=_model_values([
+            "F", "T", "F", "F", "?", "F", "T", "T", "F", "T", "F", "T",
+            "F", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?", "F", "F",
+            "T", "F", "F", "F",
+        ]),
+    ),
+    ForcingModelSpec(
+        id="model9b-random-over-cohen",
+        number="9b",
+        name="Random reals over the Cohen model",
+        short_name="Random(ω₂) over Cohen",
+        lean_module="TopologyByExample.Forcing.RandomExtension.Model",
+        lean_theorem="exists_ctm_random_over_cohen",
+        large_cardinal_assumption="",
+        values=_model_values([
+            "F", "T", "F", "F", "?", "T", "T", "T", "F", "T", "F", "F",
+            "F", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?", "?", "F",
+            "T", "F", "F", "F",
+        ]),
+    ),
+    ForcingModelSpec(
+        id="model9c-random-over-cohen-large-power",
+        number="9c",
+        name="Random reals over the Cohen model with 2^ℵ₁ > ℵ₂",
+        short_name="Random(ω₂) over Cohen, 2^ℵ₁ > ℵ₂",
+        lean_module="TopologyByExample.Forcing.RandomExtension.Model",
+        lean_theorem="exists_ctm_random_over_cohen_large_power",
+        large_cardinal_assumption="",
+        values=_model_values([
+            "F", "T", "F", "F", "?", "F", "T", "T", "F", "T", "F", "F",
+            "F", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?", "?", "F",
+            "T", "F", "F", "F",
+        ]),
+    ),
+    ForcingModelSpec(
+        id="model9d-random-over-ma-sigma-centred",
+        number="9d",
+        name="Random reals over MA(σ-centred) with a Souslin tree",
+        short_name="Random(ω₂) over MA(σ-c)",
+        lean_module="TopologyByExample.Forcing.RandomExtension.Model",
+        lean_theorem="exists_ctm_random_over_large_bounding",
+        large_cardinal_assumption="",
+        values=_model_values([
+            "F", "T", "F", "F", "?", "T", "F", "T", "F", "T", "F", "F",
+            "F", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?", "F", "?",
+            "T", "F", "F", "F",
+        ]),
+    ),
+    ForcingModelSpec(
+        id="model9e-random-over-large-bounding-large-power",
+        number="9e",
+        name="Random reals over b > ℵ₁ with 2^ℵ₁ > ℵ₂",
+        short_name="Random(ω₂) over b > ℵ₁, 2^ℵ₁ > ℵ₂",
+        lean_module="TopologyByExample.Forcing.RandomExtension.Model",
+        lean_theorem="exists_ctm_random_over_large_bounding_large_power",
+        large_cardinal_assumption="",
+        values=_model_values([
+            "F", "T", "F", "F", "?", "F", "F", "T", "F", "T", "F", "F",
+            "F", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?", "F", "?",
             "T", "F", "F", "F",
         ]),
     ),

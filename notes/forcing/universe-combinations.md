@@ -6,13 +6,15 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 33 of the 101 occur.** The library's models give 11 of these. The other 22 come from
+**At least 33 of the 101 occur.** The library's models give 16 of these. The other 17 come from
 published models and from a few general ways of changing one property while keeping the rest.
 Six more models are placed only up to a short list of possibilities, and they add at least five
 further combinations. So **at least 38 occur, and 33 of them are identified**. What is left mostly
 involves Souslin's hypothesis without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
 
-Everything new here is an ordinary mathematical argument or a citation, not a Lean proof. The
+Five of the library models, 9a to 9e, were added for this note. Lean proves most of their
+values, and the [section on random reals](#adding-many-random-reals) says which ones it does not.
+Everything else new here is an ordinary mathematical argument or a citation, not a Lean proof. The
 [sources section](#how-far-each-source-was-checked) says which publications I read.
 
 ## The 101 assignments
@@ -46,18 +48,18 @@ An entry names a model. A dash marks an assignment not settled here.
 | 3 | > | 1 | > | > | > | | FS | – | FS, tree | – | – | – |
 | 4 | > | 1 | > | 1 | > | | d | d | e | e | e | e |
 | 5 | 1 | > | > | > | > | | Hechler | – | Hechler | – | – | – |
-| 6 | 1 | > | > | 1 | > | not Borel | r/Hechler | r/MA | r/Hechler | r/MA | – | – |
+| 6 | 1 | > | > | 1 | > | not Borel | 9e | r/MA | 9d | r/MA | – | – |
 | 6B | 1 | > | > | 1 | > | Borel | Laver | – | 11 | – | – | – |
 | 7 | 1 | 1 | > | > | > | | random it. | – | A | – | – | – |
 | 8 | 1 | 1 | > | > | 1 | | 5b | – | 2, 3 | a | Cohen/$Q$ | a |
-| 9 | 1 | 1 | > | 1 | > | | r/Cohen | – | r/Cohen | – | – | – |
+| 9 | 1 | 1 | > | 1 | > | | 9c | – | 9b | – | – | – |
 | 10 | 1 | 1 | > | 1 | 1 | | Miller | – | 13 | – | – | – |
 | 11 | 1 | 1 | 1 | 1 | > | no partition | – | – | f | f | f | f |
-| 11P | 1 | 1 | 1 | 1 | > | partition | r/CH | – | 9 | – | – | – |
+| 11P | 1 | 1 | 1 | 1 | > | partition | 9a | – | 9 | – | – | – |
 | 12 | 1 | 1 | 1 | 1 | 1 | no partition | – | – | c | c | b, c | c |
 | 12P | 1 | 1 | 1 | 1 | 1 | partition | short | – | B, short | – | b | – |
 
-Here r/V means many random reals over the model V, FS is the Fischer–Steprāns model, and
+Here r/MA means many random reals over a model of Martin's axiom, FS is the Fischer–Steprāns model, and
 *tree* and *short* refer to the constructions below. The letters a to f each mark a
 model which realises **at least one** of the places with that letter. They are not
 counted among the 33.
@@ -197,12 +199,31 @@ Let $\lambda\ge\aleph_2$ and add $\lambda$ random reals to $V$ with the measure 
 
 The result depends only on $\mathfrak b$ and $\mathfrak d$ in the ground.
 
-* **Cell 6**: ground with $\mathfrak b>\aleph_1$. Take the Hechler model for T. All its sets of size $\aleph_1$ have
+* **Cell 6**: ground with $\mathfrak b>\aleph_1$. For T take model 7a for the plain row (9d) and 7b for the
+  power row (9e). All sets of size $\aleph_1$ in these grounds have
   strong measure zero because $\operatorname{cov}(\mathcal M)>\aleph_1$, so Borel's conjecture fails
   after adding the random reals.
-* **Cell 9**: ground with $\mathfrak b=\aleph_1<\mathfrak d$. Take the Cohen model.
-* **Cell 11P**: ground CH. Here $[0,1]$ is a union of $\aleph_1$ disjoint nonempty closed sets by a
+* **Cell 9**: ground with $\mathfrak b=\aleph_1<\mathfrak d$. Take the Cohen model (9b), or add the Cohen reals
+  to model 5a (9c).
+* **Cell 11P**: ground CH. Take $L$ (model 9) or model 5a (9a). Here $[0,1]$ is a union of $\aleph_1$ disjoint nonempty closed sets by a
   [theorem of Miller](../../content/axioms/interval-aleph-one-closed-partition.md).
+
+**In Lean.** [`exists_random_extension`](../../lean/TopologyByExample/Forcing/RandomExtension/Model.lean)
+takes any countable transitive model of $\mathfrak c\le\aleph_2$ with a binary Souslin tree, and adds $\aleph_2$
+random reals. In the extension it proves
+$$
+\mathfrak c=\aleph_2,\quad \mathfrak s=\mathfrak t=\operatorname{cov}(\mathcal M)=\aleph_1<
+\operatorname{non}(\mathcal M),
+$$
+with a Souslin tree and a Sierpiński set. It also proves that $\mathfrak b=\aleph_1$ and
+$\mathfrak d=\aleph_1$ hold exactly when they did before, and that $2^{\aleph_1}=\mathfrak c$ holds
+exactly when the ground has $2^{\aleph_1}\le\aleph_2$. Models 9a to 9e follow. Three facts used to place
+them are not proved in Lean:
+
+* 9b and 9d have no uncountable $Q$-set. In the power row this follows from $2^{\aleph_1}>\mathfrak c$.
+* 9a has the partition of $[0,1]$.
+* Borel's conjecture fails in 9d and 9e. Without this they could be in cell 6B. In the other three it fails
+  because $\mathfrak b=\aleph_1$.
 
 For Souslin's hypothesis use **Laver's theorem** that a measure algebra adds no Souslin tree over
 $\mathrm{MA}(\aleph_1)$. Take the ground with $\mathfrak c=2^{\aleph_1}=\aleph_2$ and GCH from
@@ -343,8 +364,7 @@ I found no new implication, so 101 may still be too large. These steps seem most
    Judah and Shelah note that a $Q$-set need not have strong measure zero, so the obvious refutation
    fails.
 
-For the library, the best first targets are the random extension over Cohen and Hechler models, the short
-partition iteration, and the $Q$-set iteration. They use only ccc posets and finite supports or
+For the library, the best next targets are the short partition iteration and the $Q$-set iteration. They use only ccc posets and finite supports or
 products, which the library already has.
 
 ## How far each source was checked
@@ -362,7 +382,7 @@ products, which the library already has.
 
 The [data file](universe-combinations.yaml) lists every entry. `uv run tools/universe_properties.py
 coverage` checks that the cells contain each of the 101 assignments exactly once, that no assignment
-is counted twice, computes how many more the partial results must add, and that all 18 library models are placed consistently with their known values.
+is counted twice, computes how many more the partial results must add, and that all 23 library models are placed consistently with their known values.
 
 This note was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.

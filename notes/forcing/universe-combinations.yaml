@@ -45,8 +45,8 @@ realised:
 - {cell: '3', row: plain, souslin: true, by: [Fischer-Steprans and a free Souslin tree]}
 - {cell: '5', row: power, souslin: true, by: [Hechler]}
 - {cell: '5', row: plain, souslin: true, by: [Hechler]}
-- {cell: '6', row: power, souslin: true, by: [random over Hechler]}
-- {cell: '6', row: plain, souslin: true, by: [random over Hechler]}
+- {cell: '6', row: power, souslin: true, by: [9e]}
+- {cell: '6', row: plain, souslin: true, by: [9d]}
 - {cell: '6', row: power, souslin: false, by: [random over MA]}
 - {cell: '6', row: plain, souslin: false, by: [random over MA]}
 - {cell: '6B', row: power, souslin: true, by: [Laver]}
@@ -56,11 +56,11 @@ realised:
 - {cell: '8', row: power, souslin: true, by: [5b]}
 - {cell: '8', row: plain, souslin: true, by: ['2', '3']}
 - {cell: '8', row: qset, souslin: true, by: [Cohen and Q-set iteration]}
-- {cell: '9', row: power, souslin: true, by: [random over Cohen]}
-- {cell: '9', row: plain, souslin: true, by: [random over Cohen]}
+- {cell: '9', row: power, souslin: true, by: [9c]}
+- {cell: '9', row: plain, souslin: true, by: [9b]}
 - {cell: '10', row: power, souslin: true, by: [Miller]}
 - {cell: '10', row: plain, souslin: true, by: ['13']}
-- {cell: '11P', row: power, souslin: true, by: [random over CH]}
+- {cell: '11P', row: power, souslin: true, by: [9a]}
 - {cell: '11P', row: plain, souslin: true, by: ['9']}
 - {cell: '12P', row: power, souslin: true, by: [short partition iteration]}
 - {cell: '12P', row: plain, souslin: true, by: [B, short partition iteration]}

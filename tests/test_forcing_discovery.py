@@ -156,8 +156,9 @@ def test_category_models_at_fixed_arithmetic(covering, uniformity, model_id):
         "tower-number-aleph-one",
         "binary-souslin-tree",
     ]
-    # The two equalities separate the four models. The extra literals check
-    # the hypotheses for the topological counterexamples in the same model.
+    # The two equalities separate models 2, 9, A and B. The extra literals check
+    # the hypotheses for the topological counterexamples in the same model. They
+    # also separate 9 from 9b, which has a large dominating number.
     categories = [
         ("" if covering else "~") + "meagre-covering-aleph-one",
         ("" if uniformity else "~") + "meagre-uniformity-aleph-one",
@@ -166,10 +167,11 @@ def test_category_models_at_fixed_arithmetic(covering, uniformity, model_id):
         ("" if covering else "~") + "dominating-number-aleph-one",
         ("" if uniformity else "~") + "exists-luzin-set",
     ]
-    for more in ([], extra):
+    also = ["model9b-random-over-cohen"] if model_id == "model9-random-aleph2" else []
+    for more, expected in (([], [model_id, *also]), (extra, [model_id])):
         res = query_joint_consistency(common + categories + more)
         assert not res.unbridged_axioms
-        assert [m.id for m in res.pure_zfc_models] == [model_id]
+        assert [m.id for m in res.pure_zfc_models] == expected
 
 
 def test_category_bridges_and_model_mentions():

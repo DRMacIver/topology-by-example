@@ -14,8 +14,8 @@ I recommend **27 properties**, in two groups.
 * **Thirteen have exact set-theoretic translations.** For these the first of
   the two planned steps is finished, and the question of which combinations
   occur is already one of pure set theory. The implications I know allow
-  **101 of the 8192** assignments. The 18 library models and the two extra
-  models of the earlier note realise at most 13 of them.
+  **101 of the 8192** assignments. The 23 library models and the two extra
+  models of the earlier note realise at most 18 of them.
 * **Fourteen are known to hold in some universe and fail in another**, with no
   exact translation yet. Here the reduction is the next job.
 
@@ -239,6 +239,11 @@ imply, not Lean proofs of a sentence inside the model. A blank is unknown here.
 | 7b | – | ✓ | – | – | ✓ | ✓ | ✓\* | ✓ | ✓ | –\* | –\* | – | –\* | – |  |  | ✓ |  |  | ✓ |  |  |  |  | –\* |  |  |
 | 8 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  |  | ✓ |  |  |  | – | –\* |  | ✓ |
 | 9 | – | – | ✓ | – | – | – | – | ✓ | ✓\* | – | –\* | – | ✓\* | – |  | – | – |  |  |  |  | – |  |  | –\* |  |  |
+| 9a | – | ✓ | ✓ | – | – | – | – | ✓ | ✓ | – | –\* | – | ✓\* | – |  | – | ✓ |  |  | ✓ |  | – |  |  | –\* |  |  |
+| 9b | – | – | ✓ | – | – | ✓ | – | ✓ | ✓\* | – | –\* | – | –\* | – |  | – | – |  |  |  |  | – |  |  |  |  |  |
+| 9c | – | ✓ | ✓ | – | – | ✓ | – | ✓ | ✓ | – | –\* | – | –\* | – |  | – | ✓ |  |  | ✓ |  | – |  |  |  |  |  |
+| 9d | – | – | ✓ | – | ✓ | ✓ | – | ✓ | ✓\* | –\* | –\* | – | –\* | – |  |  | – |  |  |  |  | – |  |  | –\* |  |  |
+| 9e | – | ✓ | ✓ | – | ✓ | ✓ | – | ✓ | ✓ | –\* | –\* | – | –\* | – |  |  | ✓ |  |  | ✓ |  | – |  |  | –\* |  |  |
 | 10 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | –\* | ✓ | ✓ | ✓ | –\* |  |  |  |  |  |  | –\* |  |  |  |
 | 11 | – | – | ✓\* | – | ✓ | ✓ | – | ✓ | ✓\* | ✓ | –\* | –\* | –\* | –\* |  |  | –\* |  |  |  |  | –\* |  |  | –\* | ✓ |  |
 | 12 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |  |  | – | –\* |  | ✓ |

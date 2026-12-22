@@ -1987,6 +1987,15 @@ prefix metric on sequences over any countable alphabet. The applications
 to integer sequences and to ordinal-length Rothberger games are in
 `OpenProblems/Resolved/BorelFurther` and `BorelSpectrum`.
 
+## Random reals over other models
+
+`Forcing/RandomExtension` adds ℵ₂ random reals to a countable transitive model of
+𝔠 ≤ ℵ₂. `Splitting` proves that a Sierpiński set gives a splitting family of size
+ℵ₁. `Bounding` proves that the truth of 𝔟 = ℵ₁ and of 𝔡 = ℵ₁ does not change.
+`Model` computes 𝔠 and 2^ℵ₁ and preserves a Souslin tree. Applied to six ground
+models, this gives every possible pattern of 𝔟 and 𝔡 at ℵ₁, both with 2^ℵ₁ = 𝔠
+and with 2^ℵ₁ > 𝔠.
+
 ## Fusion in countable support iterations
 
 `Forcing/TreeIteration/Basic` gives a common interface for the Laver and

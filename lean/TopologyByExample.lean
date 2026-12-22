@@ -536,6 +536,9 @@ public import TopologyByExample.Forcing.Proper.LaverSlalomNodes
 public import TopologyByExample.Forcing.Proper.LaverSlalomRequirements
 public import TopologyByExample.Forcing.Proper.LaverSlalomSequence
 public import TopologyByExample.Forcing.Proper.LaverStates
+public import TopologyByExample.Forcing.RandomExtension.Bounding
+public import TopologyByExample.Forcing.RandomExtension.Model
+public import TopologyByExample.Forcing.RandomExtension.Splitting
 public import TopologyByExample.Forcing.Sacks.Cardinals
 public import TopologyByExample.Forcing.Sacks.Fusion
 public import TopologyByExample.Forcing.Sacks.Localize
