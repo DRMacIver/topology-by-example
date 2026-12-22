@@ -6,18 +6,21 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Axioms.Independence.MeagreCovering
+public import TopologyByExample.Forcing.CohenEscape.Bounding
 public import TopologyByExample.Forcing.CohenEscape.Bridge
 public import TopologyByExample.Forcing.CohenEscape.Model
 public import TopologyByExample.Forcing.CohenEscape.Syntax
 public import TopologyByExample.Spaces.PoolRothberger
 public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
+import TopologyByExample.Forcing.Examples.CichonInternal
+import TopologyByExample.Forcing.Examples.MartinAxiom
 
 /-!
 # A joint Cohen hypothesis for stationary escape and large category covering
 
-The first-order certificate concerns the finite tests and the covering
-number together. The implication to stationary escape for tables and the
-application to labelled ladder spaces are separate theorems.
+The two models agree on large category covering and disagree on escape
+from finite tests. The implication to stationary escape for tables and
+the application to labelled ladder spaces are separate theorems.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -29,6 +32,26 @@ namespace TopologyByExample.Forcing.CohenEscape
 
 open CardinalCharacteristics LabelledLadders
 open scoped Cardinal
+
+/-- In the model of Martin's axiom the covering number is still large,
+but the bounding number rules out escape even for singleton tests. -/
+theorem exists_countermodel :
+    ∃ M : CTM.{0}, ¬EscapeIn M.carrier ∧ ¬MeagreCoveringEqAleph1In M.carrier := by
+  obtain ⟨M, h⟩ := exists_ctm_martinAxiomAleph1.{0}
+  exact ⟨M, fun he ↦ martinAxiomAleph1In_implies_not_boundingNumberEqAleph1In h (bounding he),
+    martinAxiomAleph1In_implies_not_meagreCoveringEqAleph1In h⟩
+
+/-- Escape alone is independent, with large category covering on both sides. -/
+def escapeIndependent : IndependentOfZFC (EscapeIn (Set.univ : Set ZFSet.{0})) where
+  sentence := exists_sentence.choose
+  isSentence := exists_sentence.choose_spec.1
+  faithful := exists_sentence.choose_spec.2 Set.univ
+  model := by
+    obtain ⟨M, h, _⟩ := exists_model.{0}
+    exact ⟨M, (exists_sentence.choose_spec.2 M.carrier).mpr h⟩
+  model_not := by
+    obtain ⟨M, h, _⟩ := exists_countermodel
+    exact ⟨M, fun hs ↦ h ((exists_sentence.choose_spec.2 M.carrier).mp hs)⟩
 
 /-- Finite positive tests admit escape on closure points, and more than
 ℵ₁ meagre sets are needed to cover Baire space. -/

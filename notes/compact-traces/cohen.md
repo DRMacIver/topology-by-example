@@ -8,6 +8,11 @@ escape from finite positive observations and cov(ℳ) > ℵ₁. The conjunction
 has a closed sentence, proved faithful and independent in
 `Forcing.CohenEscape.independent`. Its negative model satisfies CH.
 
+The [singleton test argument](forcing/research.md#separating-prediction-at-fixed-large-covering-number)
+also separates finite observation escape itself. In
+`Forcing.CohenEscape.escapeIndependent` both models have cov(ℳ) > ℵ₁.
+The negative model satisfies MA(ℵ₁), which makes 𝔟 too large for escape.
+
 The [translation to tables](../../content/theorems/finite-tests-stationary-escape.md)
 proves stationary escape from this form of prediction. The resulting
 [space](../../content/theorems/stationary-escape-k-rothberger.md) has size

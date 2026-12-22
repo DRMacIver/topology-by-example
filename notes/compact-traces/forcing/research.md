@@ -35,5 +35,16 @@ for the statements checked in the extension and their ambient consequences.
 The [iteration argument](random-iteration.md) investigates Model A
 separately.
 
+## Separating prediction at fixed large covering number
+
+Inside any transitive model, choose an injection π from ω × ω to ω.
+Use the rule offering k at n whenever a finite witness contains π(n,k).
+Given h in Baire space, take X to be the image of its graph under π.
+Choose a stage above ω closed under the bound for X. There the only
+offer at n is h(n). The escaping family therefore has unbounded range
+in eventual domination, witnessed in the model itself, so 𝔟 = ℵ₁.
+The model of MA(ℵ₁) has both 𝔟 and cov(ℳ) above ℵ₁. Thus escape can
+be separated while keeping cov(ℳ) large in both models.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

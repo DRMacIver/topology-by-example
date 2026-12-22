@@ -1918,15 +1918,17 @@ coordinates needed by a rule and by individual branch bits. `Gaps` uses
 `Forcing/Examples/CohenGaps` to put the family of functions in the extension.
 `Meeting`, `Witnesses` and `Density` handle definability, finite common
 extensions and escape at a stage. `Model` proves the joint result with
-cov(ℳ) > ℵ₁. `Syntax` supplies the closed sentence and `Bridge` proves
-the implication to stationary escape for tables.
+cov(ℳ) > ℵ₁. `Syntax` supplies the closed sentence. `Bounding` derives
+𝔟 = ℵ₁ internally from singleton observations, and `Bridge` proves the
+implication to stationary escape for tables.
 
 `Forcing/Bridge/MeagreCovering` and `MeagreCoveringSyntax` relate the
 internal cover of Cantor space by nowhere dense trees to the usual
 covering number on Baire space and give its first-order expression.
 `Axioms/Independence/MeagreCovering` checks independence of cov(ℳ) = ℵ₁.
-`Axioms/Independence/CohenEscape` gives the joint certificate and combines
-it with the MA(ℵ₁) certificate. `Spaces/PoolRothberger` proves the two
+`Axioms/Independence/CohenEscape` gives the joint certificate. Its
+`escapeIndependent` separates escape itself in two models with
+cov(ℳ) > ℵ₁. `Spaces/PoolRothberger` proves the two
 implications about a k-Rothberger example of compact cofinality ℵ₁.
 As in `Forcing/Bridge/Basic`, the consistency claims concern the hypotheses.
 
