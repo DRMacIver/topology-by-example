@@ -87,29 +87,20 @@ def _lock(path: Path, *, wait: bool):
 def _release_built(result, real_content=None) -> None:
     """Drop the built Site model after test_site_data.py finishes so subsequent modules in a
     serial run do not carry ~2 GB of site/scan/cell/Derivation objects across later tests or forks."""
-    import ctypes
-    import gc
-    import sys
-
     _family_page.cache_clear()
-    site = getattr(result, "_site", None)
-    if site is not None:
-        site.__dict__.clear()
-        result._site = None
-    if getattr(result, "pages", None):
-        result.pages.clear()
-    if real_content is not None:
-        # Keep the lightweight native RowResult handles on real_content._rows while releasing
-        # the ~800k materialized Python Derivation objects populated during Site._compute.
-        for row in real_content._rows.values():
-            if "_native" in row.__dict__:
-                row.__dict__.pop("derivations", None)
-    gc.collect(0)
-    if sys.platform.startswith("linux"):
-        try:
-            ctypes.CDLL("libc.so.6").malloc_trim(0)
-        except OSError:
-            pass
+    with no_collection():
+        site = getattr(result, "_site", None)
+        if site is not None:
+            site.__dict__.clear()
+            result._site = None
+        if getattr(result, "pages", None):
+            result.pages.clear()
+        if real_content is not None:
+            # Keep the lightweight native RowResult handles on real_content._rows while releasing
+            # the ~800k materialized Python Derivation objects populated during Site._compute.
+            for row in real_content._rows.values():
+                if "_native" in row.__dict__:
+                    row.__dict__.pop("derivations", None)
 
 
 @pytest.fixture(scope="module")
@@ -351,34 +342,38 @@ def _parallel_site_checks(request, built, content) -> dict[str, str] | None:
     ):
         return None
     has_node = node() is not None
-    # Balance the 17 read-only checks evenly across 4 workers by measured runtime.
+    # Balance the 17 read-only checks across 4 workers:
+    # - Group 0 holds the 3 Rust multi-threaded file-scanning checks so they never oversubscribe
+    #   4-vCPU CI runners by spawning competing Rust thread pools from multiple forked workers.
+    # - Group 1 holds both Node-backed JS checks so they reuse one persistent Node worker instead
+    #   of cold-starting two separate Node processes.
     groups: list[list[tuple[str, object]]] = [
         [
             ("references_sections", lambda: _check_references_sections(built, content)),
-            ("bibliography", lambda: _check_bibliography(built)),
-            ("cardinal_examples", lambda: _check_cardinal_examples(built)),
+            ("facts_section", lambda: _check_facts_section(built)),
+            ("lean_terms", lambda: _check_lean_terms(built)),
         ],
         [
             ("grid_data", lambda: _check_grid_data(built)),
-            ("every_record", lambda: _check_every_record(built, content)),
-            ("every_lean_field", lambda: _check_every_lean_field(built)),
-        ],
-        [
             *(
                 [("browser_decisions", lambda: _check_browser_decisions(built.site))]
                 if has_node
                 else []
             ),
-            ("implications_page", lambda: _check_implications_page(built, content)),
-            ("every_cell", lambda: _check_every_cell(built, content)),
-            ("study_diagrams", lambda: _check_study_diagrams(built, content)),
         ],
         [
-            ("facts_section", lambda: _check_facts_section(built)),
-            ("lean_terms", lambda: _check_lean_terms(built)),
+            ("implications_page", lambda: _check_implications_page(built, content)),
+            ("every_cell", lambda: _check_every_cell(built, content)),
+            ("every_record", lambda: _check_every_record(built, content)),
+            ("every_lean_field", lambda: _check_every_lean_field(built)),
+            ("bibliography", lambda: _check_bibliography(built)),
+        ],
+        [
             ("front_page_lists", lambda: _check_front_page_lists(built, content)),
             ("front_page_nav", lambda: _check_front_page_nav(built, content)),
+            ("study_diagrams", lambda: _check_study_diagrams(built, content)),
             ("cardinal_functions", lambda: _check_cardinal_functions(built)),
+            ("cardinal_examples", lambda: _check_cardinal_examples(built)),
             ("cardinal_bridges", lambda: _check_cardinal_bridges(built)),
             ("cardinal_questions", lambda: _check_cardinal_questions(built)),
         ],

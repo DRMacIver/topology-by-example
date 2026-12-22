@@ -980,7 +980,10 @@ def _assert_cell_markup_matches(site, spaces, properties, theorems):
 
         space_bins = _lpt_bins(spaces, lambda sid: len(site.listed_facts[sid]) + 1)
         prop_bins = _lpt_bins(properties, lambda pid: (1000 if site.c.properties[pid].main else 100))
-        thm_bins = _lpt_bins(theorems, lambda tid: len(site.theorem_uses(tid)["derived"]) + 1)
+        if hasattr(table, "derived_count"):
+            thm_bins = _lpt_bins(theorems, lambda tid: table.derived_count(tid) + 1)
+        else:
+            thm_bins = _lpt_bins(theorems, lambda tid: len(site.theorem_uses(tid)["derived"]) + 1)
         study_bins = _lpt_bins(study_ids, lambda sid: len(site.studies[sid].occurring) + 1)
         # Partition cells by space index across workers so no extra list of 750k pairs is copied.
         space_chunks = [set(space_ids[i::n_workers]) for i in range(n_workers)]

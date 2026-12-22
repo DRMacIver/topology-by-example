@@ -1227,6 +1227,13 @@ impl PyCellTable {
         }
     }
 
+    /// Number of derived cells attributed to `theorem` (O(1) lookup).
+    fn derived_count(&self, theorem: &str) -> usize {
+        self.theorem_index
+            .get(theorem)
+            .map_or(0, |&t| self.table.derived[t as usize].len())
+    }
+
     /// The values a theorem gives, as `(space, property)`, in the order of the list of them.
     fn derived_places(&self, theorem: &str) -> Vec<(&str, &str)> {
         let Some(&t) = self.theorem_index.get(theorem) else {
