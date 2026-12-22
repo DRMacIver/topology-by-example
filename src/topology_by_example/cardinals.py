@@ -854,8 +854,11 @@ class Order:
         offsets = _OFFSETS
         b_off = offsets[bi]
         added_strict = 0
-        proof_empty = proof is _TRAIL_EMPTY or not (proof.facts or proof.results or proof.axioms)
-        after_b_items: list[tuple[int, int, bool, Trail, bool]] | None = None
+        empty_t = _TRAIL_EMPTY
+        if proof is not empty_t and not (proof.facts or proof.results or proof.axioms):
+            proof = empty_t
+        proof_empty = proof is empty_t
+        after_b_items: list[tuple[int, int, bool, Trail]] | None = None
         for x in before_a:
             rx = reach[x]
             stx = strict_m[x]
@@ -866,8 +869,8 @@ class Order:
                     continue
                 x_off = offsets[x]
                 px = paths[x_off + ai][1]
-                px_proof = px if proof_empty else (proof if (px is _TRAIL_EMPTY or not (px.facts or px.results or px.axioms)) else px + proof)
-                px_empty = px_proof is _TRAIL_EMPTY or not (px_proof.facts or px_proof.results or px_proof.axioms)
+                px_proof = px if proof_empty else (proof if px is empty_t else px + proof)
+                px_empty = px_proof is empty_t
                 after_x = after[x]
                 if need & (need - 1) == 0:
                     y = bit_idx[need]
@@ -880,15 +883,15 @@ class Order:
                     strict_m[x] = stx | need
                     added_strict += 1
                     py = paths[b_off + y][1]
-                    paths[idx] = (True, px_proof if (py is _TRAIL_EMPTY or not (py.facts or py.results or py.axioms)) else (py if px_empty else px_proof + py))
+                    paths[idx] = (True, px_proof if py is empty_t else (py if px_empty else px_proof + py))
                     continue
                 if after_b_items is None:
                     after_b_items = [
-                        (y, bits[y], sy, py, py is _TRAIL_EMPTY or not (py.facts or py.results or py.axioms))
+                        (y, bits[y], sy, py)
                         for y in after_b
                         for sy, py in (paths[b_off + y],)
                     ]
-                for y, y_bit, _sy, py, py_empty in after_b_items:
+                for y, y_bit, _sy, py in after_b_items:
                     if not (need & y_bit):
                         continue
                     idx = x_off + y
@@ -899,7 +902,7 @@ class Order:
                         path_order_append(idx)
                     stx |= y_bit
                     added_strict += 1
-                    paths[idx] = (True, px_proof if py_empty else (py if px_empty else px_proof + py))
+                    paths[idx] = (True, px_proof if py is empty_t else (py if px_empty else px_proof + py))
                 reach[x] = rx
                 strict_m[x] = stx
             else:
@@ -908,8 +911,8 @@ class Order:
                     continue
                 x_off = offsets[x]
                 px = paths[x_off + ai][1]
-                px_proof = px if proof_empty else (proof if (px is _TRAIL_EMPTY or not (px.facts or px.results or px.axioms)) else px + proof)
-                px_empty = px_proof is _TRAIL_EMPTY or not (px_proof.facts or px_proof.results or px_proof.axioms)
+                px_proof = px if proof_empty else (proof if px is empty_t else px + proof)
+                px_empty = px_proof is empty_t
                 after_x = after[x]
                 if need & (need - 1) == 0:
                     y = bit_idx[need]
@@ -923,15 +926,15 @@ class Order:
                     if sy:
                         strict_m[x] = stx | need
                         added_strict += 1
-                    paths[idx] = (sy, px_proof if (py is _TRAIL_EMPTY or not (py.facts or py.results or py.axioms)) else (py if px_empty else px_proof + py))
+                    paths[idx] = (sy, px_proof if py is empty_t else (py if px_empty else px_proof + py))
                     continue
                 if after_b_items is None:
                     after_b_items = [
-                        (y, bits[y], sy, py, py is _TRAIL_EMPTY or not (py.facts or py.results or py.axioms))
+                        (y, bits[y], sy, py)
                         for y in after_b
                         for sy, py in (paths[b_off + y],)
                     ]
-                for y, y_bit, sy, py, py_empty in after_b_items:
+                for y, y_bit, sy, py in after_b_items:
                     if not (need & y_bit):
                         continue
                     idx = x_off + y
@@ -943,7 +946,7 @@ class Order:
                     if sy:
                         stx |= y_bit
                         added_strict += 1
-                    paths[idx] = (sy, px_proof if py_empty else (py if px_empty else px_proof + py))
+                    paths[idx] = (sy, px_proof if py is empty_t else (py if px_empty else px_proof + py))
                 reach[x] = rx
                 strict_m[x] = stx
         if added_strict:

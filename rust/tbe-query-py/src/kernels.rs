@@ -4820,6 +4820,99 @@ impl PySatSolver {
         })
     }
 
+    /// Parallel batch evaluation of `finite_sums.sum_laws` for `(a, b, z)` variable triples
+    /// under `guard` assumptions. Returns `Some(true)` (AND), `Some(false)` (OR), or `None` per triple.
+    fn sum_laws_batch(
+        &mut self,
+        py: Python<'_>,
+        guard: Vec<i32>,
+        triples: Vec<(i32, i32, i32)>,
+    ) -> Vec<Option<bool>> {
+        let guard_lits: Vec<_> = guard.into_iter().map(dimacs_to_lit).collect();
+        let inner = &mut self.inner;
+        let eval_one = |solver: &mut tbe_query_core::sat::SatSolver,
+                        g: &[tbe_query_core::sat::Lit],
+                        a: i32,
+                        b: i32,
+                        z: i32|
+         -> Option<bool> {
+            let mut buf = Vec::with_capacity(g.len() + 3);
+            let mut possible = |extra: &[i32]| -> bool {
+                buf.clear();
+                buf.extend_from_slice(g);
+                for &x in extra {
+                    buf.push(dimacs_to_lit(x));
+                }
+                matches!(solver.solve(&buf), tbe_query_core::sat::SolveResult::Sat)
+            };
+            if !(possible(&[z]) && possible(&[-z])) {
+                return None;
+            }
+            for d in [1i32, -1i32] {
+                if !possible(&[d * a, d * b, -d * z])
+                    && !possible(&[-d * a, d * z])
+                    && !possible(&[-d * b, d * z])
+                {
+                    return Some(d == 1);
+                }
+            }
+            None
+        };
+        py.detach(|| {
+            let n = triples.len();
+            let threads = if n < 8 {
+                1
+            } else {
+                std::thread::available_parallelism()
+                    .map_or(1, |k| k.get())
+                    .min(4)
+                    .min(n / 4)
+                    .max(1)
+            };
+            if threads <= 1 {
+                return triples
+                    .iter()
+                    .map(|&(a, b, z)| eval_one(inner, &guard_lits, a, b, z))
+                    .collect();
+            }
+            let base: &tbe_query_core::sat::SatSolver = inner;
+            let g_ref = &guard_lits;
+            let t_ref = &triples;
+            let next_idx = std::sync::atomic::AtomicUsize::new(0);
+            let parts: Vec<Vec<(usize, Option<bool>)>> = std::thread::scope(|s| {
+                let next_ref = &next_idx;
+                let handles: Vec<_> = (0..threads)
+                    .map(|_| {
+                        s.spawn(move || {
+                            let mut local = base.clone();
+                            let mut local_out: Vec<(usize, Option<bool>)> = Vec::new();
+                            loop {
+                                let i = next_ref.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                                if i >= n {
+                                    break;
+                                }
+                                let (a, b, z) = t_ref[i];
+                                local_out.push((i, eval_one(&mut local, g_ref, a, b, z)));
+                            }
+                            local_out
+                        })
+                    })
+                    .collect();
+                handles
+                    .into_iter()
+                    .map(|h| h.join().expect("sum_laws batch worker does not panic"))
+                    .collect()
+            });
+            let mut out = vec![None; n];
+            for part in parts {
+                for (i, v) in part {
+                    out[i] = v;
+                }
+            }
+            out
+        })
+    }
+
     /// Enumerate all satisfying projected bitmasks over `target_vars` (at most 64 1-based DIMACS
     /// variable ids), up to optional `limit`. Returns `(profiles, truncated)`.
     #[pyo3(signature = (target_vars, limit=None))]
