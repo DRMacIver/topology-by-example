@@ -119,6 +119,58 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   of spaces with few homeomorphism orbits.
   `Theorems/PytkeevSubsequences` proves the Pytkeev property using subsequences.
   `Theorems/StabilizerEvaluation` studies homeomorphism groups by evaluating at a point.
+  `Theorems/ArtinianCoversBase`, `ArtinianCovers`, `ArtinianFiniteness` and `ArtinianSize`
+  use induced topologies and finite dense subsets to study covering properties and cardinality.
+  `ArtinianActions`, `ArtinianActionsFibres` and `ArtinianChains` study orbits and indistinguishable
+  points. `ArtinianConstructions` characterises the spaces by well-quasi-orders and proves
+  the product and sum laws. `ArtinianExtensions` and `ArtinianFibres` treat finite extensions
+  and indiscrete fibres.
+  `ArtinianOrdinal` identifies the scattered hereditarily connected spaces and
+  `ArtinianSplits` exchanges branches in a completely normal space.
+  `ArtinianPaths` joins injective paths in P-spaces and `ArtinianInjective` characterises
+  local injective path connectedness. `ArtinianHomotopy` studies weakly contractible
+  components of normal P-spaces and extremally disconnected quasi-sober spaces.
+  `ArtinianIdeals` obtains a finite ultraconnected cover. `ArtinianDimension`
+  and `ArtinianTorsion` use this cover to study fundamental groups.
+  `ArtinianDimensionEuler` computes the first Betti number in the aspherical case
+  with vanishing Euler characteristic.
+  `ArtinianModel`, `ArtinianModelShrink` and `ArtinianModelTests` construct a finite
+  T₀ retract detected by compact Hausdorff domains. `ArtinianModelHomology` and
+  `ArtinianModelPi` compare homology and homotopy groups. `ArtinianAlgebra`,
+  `ArtinianAlgebraRetraction` and `ArtinianAlgebraFixed` apply the comparisons to
+  covering dimension, H-spaces and fixed points.
+  `ArtinianOrdinalModels` constructs lower set topologies of prescribed size.
+  `ArtinianOrdinalFibres`, `ArtinianOrdinalFibresPoints` and `ArtinianOrdinalFibresSize`
+  describe the hereditarily connected case by ordinals with indiscrete fibres.
+  `ArtinianOrdinalFibresActions` and `ArtinianOrdinalFibresGroups` compute the
+  automorphisms of these spaces. `ArtinianOrdinalFibresModels` gives existence for
+  prescribed fibre cardinalities. `IndiscretePointActions` characterises commutativity
+  for the indiscrete double and studies point stabilizers. `IndiscreteHomotopy`
+  compares spaces with homeomorphic Kolmogorov quotients, and `IndiscretePowerBounds`
+  treats cardinal bounds for products, sums and replacements of a point.
+  `ArtinianOrdinalFibresExceptions` and `ArtinianOrdinalFibresFinite` give
+  explicit size patterns. `ArtinianOrdinalFibresCardinals` treats Toronto spaces
+  in cardinal intervals. `ArtinianOrdinalFibresStabilizers` and `ArtinianStabilizers`
+  study the effect of exceptional indistinguishability classes on separation and
+  dimension. `ArtinianDimensionRational` and `ArtinianUnitEuler`
+  study rational acyclicity and the Euler characteristic. `ArtinianUnitFixed`
+  constructs finite retracts in the compact coherent T₀ case.
+  `Spaces/SingleBeat` gives an eight-point contractible space where one point
+  cannot be fixed during a contraction. `Slices/FiniteT0/ArtinianFiniteUnitExtensions`
+  refines the finite classification by cut points and actions of point stabilizers.
+  In the same directory `ArtinianFiniteUnitDoubles`, `ArtinianFiniteUnitColumns`,
+  `ArtinianFiniteUnitProducts` and `ArtinianFiniteUnitMarkers` extend the examples
+  using doubles and products with finite orders.
+  `ArtinianFiniteUnitCycle`, `ArtinianFiniteUnitLeaves`, `ArtinianFiniteUnitControl`,
+  `ArtinianFiniteUnitPairs` and `ArtinianFiniteUnitSum` vary these actions on
+  connected and disconnected spaces.
+  `ArtinianContractions` and `ArtinianLongChains` give criteria for pointed contractions.
+  `ArtinianFiniteUnit` proves the existence of homotopy units for contractible
+  spaces with finitely many opens. `ArtinianFiniteUnitBeat` characterises pointed
+  contractions by beat point deletions in finite T₀ spaces. `ArtinianUnit`
+  shows that connected Artinian H-spaces are weakly contractible.
+  `ArtinianQuotient` proves invariance results under the Kolmogorov quotient.
+  `PseudonormalClosedPoints` and `ArtinianHSpace` use clopen neighbourhoods to obtain focal points and homotopy units.
   `Theorems/AlphaSelection` treats products, open extensions and two examples.
   `Theorems/CozeroProducts` and `Theorems/FiniteSumMarker` supply product laws for the
   finite-sum count.
@@ -1909,6 +1961,28 @@ to a countable transitive model of GCH. `Axioms/Independence/CohenTwoColumns.lea
 combines its first-order sentence and faithfulness proof with this model.
 The conditional topological application is `CompactHausdorff.Cohen.containsBetaNat`
 in `Theorems/Consolidated/GeneralLayer025.lean`.
+
+## Escape in the Cohen extension
+
+`Forcing/CohenEscape/Statement.lean` formulates escape for partial rules
+using finite positive observations. `Records` and `Support` bound the
+coordinates needed by a rule and by individual branch bits. `Gaps` uses
+`Forcing/Examples/CohenGaps` to put the family of functions in the extension.
+`Meeting`, `Witnesses` and `Density` handle definability, finite common
+extensions and escape at a stage. `Model` proves the joint result with
+cov(ℳ) > ℵ₁. `Syntax` supplies the closed sentence. `Bounding` derives
+𝔟 = ℵ₁ internally from singleton observations, and `Bridge` proves the
+implication to stationary escape for tables.
+
+`Forcing/Bridge/MeagreCovering` and `MeagreCoveringSyntax` relate the
+internal cover of Cantor space by nowhere dense trees to the usual
+covering number on Baire space and give its first-order expression.
+`Axioms/Independence/MeagreCovering` checks independence of cov(ℳ) = ℵ₁.
+`Axioms/Independence/CohenEscape` gives the joint certificate. Its
+`escapeIndependent` separates escape itself in two models with
+cov(ℳ) > ℵ₁. `Spaces/PoolRothberger` proves the two
+implications about a k-Rothberger example of compact cofinality ℵ₁.
+As in `Forcing/Bridge/Basic`, the consistency claims concern the hypotheses.
 
 ## The Stone–Čech remainder
 

@@ -1667,6 +1667,65 @@ impl Slots {
         }
     }
 
+    /// The slots of the fields `names` of `class` for reading only, if every one is a
+    /// `Py_T_OBJECT_EX` member descriptor of this class and the class uses default attribute lookup.
+    pub(crate) fn of_read(class: &Bound<'_, PyAny>, names: &[Bound<'_, PyString>]) -> Option<Self> {
+        use pyo3::ffi;
+        let class = class.cast::<pyo3::types::PyType>().ok()?;
+        let tp = class.as_type_ptr();
+        // SAFETY: `tp` is a live type object, and so is `object`; reading their fields needs
+        // the GIL, which a `Bound` shows is held.
+        let plain_get = unsafe {
+            (*tp).tp_getattro.map(|f| f as usize)
+                == (*(&raw mut ffi::PyBaseObject_Type)).tp_getattro.map(|f| f as usize)
+        };
+        if !plain_get {
+            return None;
+        }
+        let mut offsets = Vec::with_capacity(names.len());
+        for name in names {
+            let member = class.getattr(name).ok()?;
+            // SAFETY: an object whose type is `member_descriptor` is a `PyMemberDescrObject`,
+            // whose `d_member` points to the member's definition, alive as long as the class.
+            let offset = unsafe {
+                if ffi::Py_TYPE(member.as_ptr()) != &raw mut ffi::PyMemberDescr_Type {
+                    return None;
+                }
+                let member = member.as_ptr() as *mut ffi::PyMemberDescrObject;
+                let def = (*member).d_member;
+                if (*member).d_common.d_type != tp || (*def).type_code != ffi::Py_T_OBJECT_EX {
+                    return None;
+                }
+                (*def).offset
+            };
+            if offset < std::mem::size_of::<ffi::PyObject>() as isize
+                || offset as usize + std::mem::size_of::<*mut ffi::PyObject>()
+                    > unsafe { (*tp).tp_basicsize } as usize
+            {
+                return None;
+            }
+            offsets.push(offset);
+        }
+        Some(Self { class: tp, offsets })
+    }
+
+    #[inline(always)]
+    pub(crate) fn matches_ptr(&self, obj: *mut pyo3::ffi::PyObject) -> bool {
+        // SAFETY: `obj` is a live Python object and the GIL is held.
+        unsafe { pyo3::ffi::Py_TYPE(obj) == self.class }
+    }
+
+    /// Borrow the raw `PyObject*` in slot `i` of `obj`. Caller must verify `matches_ptr(obj)`.
+    /// Returns null if the slot is unset.
+    #[inline(always)]
+    pub(crate) unsafe fn read_ptr_unchecked(
+        &self,
+        obj: *mut pyo3::ffi::PyObject,
+        i: usize,
+    ) -> *mut pyo3::ffi::PyObject {
+        *((obj as *mut u8).offset(self.offsets[i]) as *mut *mut pyo3::ffi::PyObject)
+    }
+
     /// The first two fields of `d` (the value and the status of a derivation), if it is an
     /// instance of the class itself and has both.
     fn read<'py>(&self, d: &Bound<'py, PyAny>) -> Option<(Bound<'py, PyAny>, Bound<'py, PyAny>)> {

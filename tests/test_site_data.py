@@ -1011,6 +1011,7 @@ def test_cardinal_functions(built):
     assert t.unfloored["sierpinski-space"].values["pseudocharacter"] is None
     assert t.unfloored["finite-discrete"].values["pseudocharacter"] == 1
     assert t.unfloored["disc-face-space"].parameters == (84, 84, 27, 15, 42, 15)
+    assert t.unfloored["eight-point-single-beat"].parameters == (8, 8, 2, 3, 3, 3)
     assert t.unfloored["rigid-nine-point-order"].parameters == (9, 9, 3, 2, 3, 2)
     assert t.unfloored["rigid-six-point-order"].parameters == (6, 6, 3, 3, 3, 3)
     assert t.unfloored["finite-presentation-22851dff"].parameters == (93, 93, 6, 42, 45, 42)

@@ -1162,14 +1162,16 @@ def test_marked_euler_count(real_content):
             replay_euler_matrix(engine, dict(sample, axes=["aspherical"]))
         full = json.loads((directory / "covers/orbit101.json").read_text())
         terms, inputs = replay_euler_matrix(engine, full)
-        assert inputs == 546 and len(terms) == 536 and "0" * 99 in terms
+        # Six suppliers gained known signs. The same inputs now compress
+        # to three fewer terms in the marked family.
+        assert inputs == 546 and len(terms) == 533 and "0" * 99 in terms
         sign = json.loads((directory / "orbit-h34.json").read_text())
         with pytest.raises(ValueError, match="one new"):
             replay_euler_split(engine, sample, sign)
         axis, (neutral, changed), inputs = replay_euler_split(
             engine, full, sign, ("marked-sign-triples", "pointed-sign-triples"))
-        assert axis == "h-space" and inputs == 1188
-        assert len(neutral) == 283 and len(changed) == 603
+        assert axis == "h-space" and inputs == 1189
+        assert len(neutral) == 296 and len(changed) == 610
         assert "0" * 99 in neutral & changed
         # On a common set of coordinates the two faces agree with a direct
         # count that never projects away the H-space axis.
@@ -1879,19 +1881,22 @@ def test_core_patterns_for_stabilizers_and_abelian_groups(real_content):
     order = "rigid-nine-point-order"
     expected = {
         f"sum(real-layered-space,{order})":
-            {EULER: True, abelian: True, compact_open: False, countable: False, torsion: False},
-        f"sum(sharp-layered-space,{order})": {EULER: True, abelian: False},
+            {EULER: True, abelian: True, compact_open: False, countable: False, torsion: False,
+             stabilizers: False},
+        f"sum(sharp-layered-space,{order})":
+            {EULER: True, abelian: False, countable: True, torsion: False, stabilizers: False},
         f"sum(open-extension-rigid-tree-layer,{order})":
-            {EULER: True, abelian: True, "countable-pi-character": False},
+            {EULER: True, abelian: True, "countable-pi-character": False, stabilizers: False},
         f"sum(closed-extension-rigid-tree-layer,{order})":
-            {EULER: True, abelian: True, "k1-space": False},
+            {EULER: True, abelian: True, "k1-space": False, countable: True, torsion: True,
+             stabilizers: False},
         "paired-plane":
             {"nowhere-locally-compact": True, "cozero-complemented": False, stabilizers: False,
              abelian: True, compact_open: True, countable: True, torsion: True},
         "closed-extension(sum(affine-order,one-point-space))":
-            {abelian: False, cut: True},
+            {abelian: False, cut: True, stabilizers: False},
         "closed-extension(sum(right-order-integers,one-point-space))":
-            {compact_open: False, cut: True},
+            {compact_open: False, cut: True, stabilizers: False},
         "finite-subset-order": {compact_open: False, torsion: True, stabilizers: False},
         "closed-extension(finite-subset-order)": {stabilizers: False},
         "finite-subset-upper-sets":
@@ -1901,3 +1906,11 @@ def test_core_patterns_for_stabilizers_and_abelian_groups(real_content):
         rows = {name: row for name, row, _ in additional_suppliers(engine, expected)}
     for name, values in expected.items():
         assert {p: rows[name].get(p) for p in values} == values, name
+
+
+@pytest.mark.integration
+def test_forced_triples(real_content, monkeypatch):
+    monkeypatch.syspath_prepend(Path(__file__).resolve().parents[1] / "tools")
+    from check_triples import CERTIFICATE, check
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        assert not check(engine, json.loads(CERTIFICATE.read_text()))

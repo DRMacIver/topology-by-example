@@ -3067,7 +3067,7 @@ Use the 99 sum coordinates of the previous calculation together with the
 H-space coordinate. The marker is the complex projective plane. Pool the
 old suppliers and marker, the new cube changes, and products of the old
 suppliers with each of the two finite sign spaces. Check every expression
-before counting. There are 1,188 distinct input signatures including the
+before counting. There are 1,187 distinct input signatures including the
 marker eligibility bit. The acyclic factor rules distinguish seven more
 signatures than before. After the split and compression the two families
 of terms are unchanged.
@@ -3108,11 +3108,21 @@ positive side. The fixed projection then gives 10,299,779,132 and
 Adaptive counting in C++ gives 15,872,013,990 and 77,294,239,036, for a total of
 **372,665,012,104**. With Rust the adaptive total is 342,618,231,612.
 
+The coarsened sphere theorems (compact-open group operations, finitely many orbits,
+local connectedness, pseudoradiality) and the transfers of countable tightness and
+$\alpha_1$ to private extensions add one input signature, for 1,188, and leave
+298 terms on the negative side and 612 on the positive side. The fixed projection
+gives 11,454,467,028 and 57,333,959,728 before switches, for a total of
+**275,153,707,024**. Adaptive counting in C++ gives 17,246,960,558 and
+77,968,711,901, for a total of **380,862,689,836**. With Rust the adaptive total is
+349,603,905,072.
+
 The relations for [linear orders with their upper sets as open sets](../countable-chains/README.md)
 settle further signs, for example that the open long ray lacks a compact-open topological
-homeomorphism group. One more input signature is distinguished, and a smaller
-term makes one term on the negative side redundant, leaving 283 and 603. Settling signs only adds
-certified combinations, so the counts above remain lower bounds. They have not been recomputed.
+homeomorphism group. One more input signature is distinguished, for 1,189, and a smaller
+term makes one term on the negative side redundant. With the other signs settled since, this leaves
+296 and 610. Settling signs only adds certified combinations, so the counts above remain lower
+bounds. They have not been recomputed.
 
 The new quasi-sobriety rule also supplies a negative sign on the product
 of the countable Scott lattice with an indiscrete pair. Repeating the
