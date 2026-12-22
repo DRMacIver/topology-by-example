@@ -1475,9 +1475,6 @@ class Site:
             # all _aside processes have forked, so it overlaps with meanwhile()/grid()/cardinals.
             _links_root = self._native_links_root()
             if _links_root is not None:
-                _bodies = list(self._bodies(c))
-                _texts = [text for text, _ in _bodies]
-                _paths = [str(path) for _, path in _bodies]
                 _sf = getattr(c, "_symlink_free_root", None) or getattr(self.all, "_symlink_free_root", None)
                 _symlink_free = _sf is not None and str(_sf) == _links_root
                 _links_box: list[Any] = []
@@ -1485,15 +1482,20 @@ class Site:
 
                 def _run_native_links() -> None:
                     try:
+                        _bodies = list(self._bodies(c))
+                        _texts = [text for text, _ in _bodies]
+                        _paths = [str(path) for _, path in _bodies]
                         n_thr = min(LINK_THREADS, os.process_cpu_count() or 1)
                         if _CONTENT_CITATION_KEYS is not None:
                             _links_box.append((
                                 "keys",
+                                _bodies,
                                 _CONTENT_CITATION_KEYS(_texts, _paths, _links_root, n_thr, _symlink_free),
                             ))
                         else:
                             _links_box.append((
                                 "rels",
+                                _bodies,
                                 _CONTENT_LINKS(_texts, _paths, _links_root, n_thr, _symlink_free),
                             ))
                     except BaseException as exc:  # noqa: BLE001
@@ -1501,7 +1503,7 @@ class Site:
 
                 _links_thread = threading.Thread(target=_run_native_links, name="content-links")
                 _links_thread.start()
-                self._links_thread = (_links_thread, _bodies, _links_box, _links_err)
+                self._links_thread = (_links_thread, _links_box, _links_err)
             meanwhile()
             # Overlap CardinalTables + read-only caches while waiting for derived_case_table
             # and study processes on the other cores (none of these read axiom cases).
@@ -2238,11 +2240,11 @@ class Site:
         if root is not None:
             bg = self.__dict__.pop("_links_thread", None)
             if bg is not None:
-                t, bodies, box, errs = bg
+                t, box, errs = bg
                 t.join()
                 if errs:
                     raise errs[0]
-                mode, found = box[0]
+                mode, bodies, found = box[0]
                 if mode == "keys":
                     # Not expected when called through _body_links directly; fall back to _CONTENT_LINKS
                     found = _CONTENT_LINKS([text for text, _ in bodies], [str(path) for _, path in bodies], root,
@@ -2284,11 +2286,11 @@ class Site:
         if root is not None and _CONTENT_CITATION_KEYS is not None:
             bg = self.__dict__.pop("_links_thread", None)
             if bg is not None:
-                t, bodies, box, errs = bg
+                t, box, errs = bg
                 t.join()
                 if errs:
                     raise errs[0]
-                mode, found = box[0]
+                mode, bodies, found = box[0]
             else:
                 bodies = list(self._bodies(self.c))
                 _sf = getattr(self.c, "_symlink_free_root", None) or getattr(self.all, "_symlink_free_root", None)
@@ -3467,29 +3469,53 @@ class Site:
         premises (negated) and its conclusion make up, about the space and its arguments."""
         d = cell.derivation
         t = self.full.theorems[d.theorem]
+        if t.kind != "transfer" or t.forward_lean is None or t.rule != "iff-all":
+            return t.conditions
         sp = self.full.spaces.get(cell.space)
-        if t.kind != "transfer" or t.forward_lean is None or t.rule != "iff-all" or sp is None or sp.operator != t.operator:
+        if sp is None or sp.operator != t.operator:
             return t.conditions
         # Only t.clauses[0] (the forward clause) ever drops conditions in clause_conditions().
         cl0 = t.clauses[0]
         if len(d.premises) + 1 > len(cl0):
             return t.conditions
+        sd = self.__dict__
+        cl0_cache = sd.get("_cl0_parsed")
+        if cl0_cache is None:
+            cl0_cache = sd["_cl0_parsed"] = {}
+        parsed = cl0_cache.get(d.theorem)
+        if parsed is None:
+            items: list[tuple[int, str, bool]] = []
+            res_lits: list[tuple[str, bool]] = []
+            max_arg = -1
+            valid = True
+            for r, q, v in cl0:
+                if r == "result":
+                    items.append((-1, q, v))
+                    res_lits.append((q, v))
+                elif r.startswith("arg"):
+                    idx = int(r[3:]) - 1
+                    if idx < 0:
+                        valid = False
+                        break
+                    if idx > max_arg:
+                        max_arg = idx
+                    items.append((idx, q, v))
+                else:
+                    valid = False
+                    break
+            parsed = (valid, max_arg, tuple(items), tuple(res_lits))
+            cl0_cache[d.theorem] = parsed
+        valid, max_arg, items, res_lits = parsed
         args = sp.args
-        n_args = len(args)
+        if not valid or max_arg >= len(args):
+            return t.conditions
         sid = cell.space
-        cl0_set = set()
-        for r, q, v in cl0:
-            if r == "result":
-                cl0_set.add((sid, q, v))
-            elif r.startswith("arg"):
-                idx = int(r[3:]) - 1
-                if idx < 0 or idx >= n_args:
-                    return t.conditions
-                cl0_set.add((args[idx], q, v))
-            else:
-                return t.conditions
+        concl_v = cell.value == "true"
+        if res_lits and (cell.property, concl_v) not in res_lits and sid not in args:
+            return t.conditions
+        cl0_set = {(sid if idx < 0 else args[idx], q, v) for idx, q, v in items}
         step = {(s, q, not v) for s, q, v in d.premises}
-        step.add((sid, cell.property, cell.value == "true"))
+        step.add((sid, cell.property, concl_v))
         if cl0_set == step:
             return ()
         return t.conditions
