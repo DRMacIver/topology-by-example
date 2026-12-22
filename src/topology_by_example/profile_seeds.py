@@ -57,13 +57,37 @@ def witness_values(c: Content, expression, row: Row, requested) -> dict[str, boo
 
 def formal_carriers(c: Content) -> set[str]:
     """Named constructions inherit a formal carrier from their operator and arguments."""
-    order = TopologicalSorter({sid: sp.args for sid, sp in c.spaces.items()})
-    formal = set()
-    for sid in order.static_order():
-        sp = c.spaces[sid]
-        op = c.operators.get(sp.operator)
-        if (sp.lean or (op and op.lean and not op.stub)) and formal.issuperset(sp.args):
-            formal.add(sid)
+    spaces = c.spaces
+    operators = c.operators
+    formal: set[str] = set()
+    pending: list[tuple[str, tuple[str, ...]]] = []
+    for sid, sp in spaces.items():
+        if not sp.args:
+            if sp.lean:
+                formal.add(sid)
+            else:
+                op = operators.get(sp.operator)
+                if op and op.lean and not op.stub:
+                    formal.add(sid)
+        else:
+            if sp.lean:
+                pending.append((sid, sp.args))
+            else:
+                op = operators.get(sp.operator)
+                if op and op.lean and not op.stub:
+                    pending.append((sid, sp.args))
+    while pending:
+        next_pending: list[tuple[str, tuple[str, ...]]] = []
+        progressed = False
+        for sid, args in pending:
+            if formal.issuperset(args):
+                formal.add(sid)
+                progressed = True
+            else:
+                next_pending.append((sid, args))
+        if not progressed:
+            break
+        pending = next_pending
     return formal
 
 

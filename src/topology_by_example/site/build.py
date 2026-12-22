@@ -2057,31 +2057,41 @@ class Site:
         result, each proof shown), theorem pages, then the other pages; each group in the order the
         site lists it. (Most bodies cite nothing, so their places are never made.)"""
         c = self.c
+        only_body_ids = {k[0] for k in only} if only is not None else None
         prop_rank: dict[str, int] | None = None
         for sid in self.space_order:
             sp = c.spaces[sid]
             sname = None
-            if (only is None or (id(sp.body), id(sp.path)) in only) and ("](" in sp.body or "]:" in sp.body):
+            if (only_body_ids is not None and id(sp.body) in only_body_ids and (id(sp.body), id(sp.path)) in only) or (
+                only_body_ids is None and ("](" in sp.body or "]:" in sp.body)
+            ):
                 sname = self.name("space", sid)
                 yield ((lambda sid=sid, sname=sname: Citation(
                             "space", self.href("space", sid), sname, sid, Markup("the description of the space"))),
                        sp.body, sp.path, None)
-            for r in sp.results.values():
-                if only is not None and (id(r.body), id(r.path)) not in only:
-                    continue
-                if "](" not in r.body and "]:" not in r.body:
-                    continue
-                if sname is None:
-                    sname = self.name("space", sid)
-                def result_place(sid=sid, sname=sname, r=r) -> Citation:
-                    rname = self.result_name(r)
-                    return Citation("space", self.href("space", sid, self.result_anchor(r.id)),
-                                    Markup(f"{sname} — {rname}"), sid, Markup(f"“{rname}”"))
+            if sp.results:
+                for r in sp.results.values():
+                    if only_body_ids is not None:
+                        if id(r.body) not in only_body_ids or (id(r.body), id(r.path)) not in only:
+                            continue
+                    elif "](" not in r.body and "]:" not in r.body:
+                        continue
+                    if sname is None:
+                        sname = self.name("space", sid)
+                    def result_place(sid=sid, sname=sname, r=r) -> Citation:
+                        rname = self.result_name(r)
+                        return Citation("space", self.href("space", sid, self.result_anchor(r.id)),
+                                        Markup(f"{sname} — {rname}"), sid, Markup(f"“{rname}”"))
 
-                yield result_place, r.body, r.path, ("result", r.key)
+                    yield result_place, r.body, r.path, ("result", r.key)
             if sp.values:
-                if only is not None:
-                    val_links = {p: v for p, v in sp.values.items() if (id(v.body), id(v.path)) in only}
+                if only_body_ids is not None:
+                    val_links = None
+                    for p, v in sp.values.items():
+                        if id(v.body) in only_body_ids and (id(v.body), id(v.path)) in only:
+                            if val_links is None:
+                                val_links = {}
+                            val_links[p] = v
                 else:
                     val_links = {p: v for p, v in sp.values.items() if "](" in v.body or "]:" in v.body}
                 if val_links:
@@ -2167,7 +2177,9 @@ class Site:
 
                 yield family_value_place, v.body, v.path, None
         for t in self.sorted_theorems():
-            if (only is None or (id(t.body), id(t.path)) in only) and ("](" in t.body or "]:" in t.body):
+            if (only_body_ids is not None and id(t.body) in only_body_ids and (id(t.body), id(t.path)) in only) or (
+                only_body_ids is None and ("](" in t.body or "]:" in t.body)
+            ):
                 yield ((lambda t=t: Citation("theorem", self.href("theorem", t.id), self.name("theorem", t.id))),
                        t.body, t.path, ("theorem", t.id))
         others = ([("slice", "Monograph", s, c.slices[s]) for s in self.study_order(c.slices)]
@@ -2684,15 +2696,29 @@ class Site:
         if isinstance(e, SolutionExpression):
             return ()
         c = self.c
-        axioms = sorted({a for x in expr_leaves(e) for a in space_requirements(self.full, x)})
-        rows = []
+        full = self.full
+        reqs_cache = self._memo_table("space_reqs")
+        op_nodes = []
+        ax_set: set[str] | None = None
         todo = [e]
         while todo:
             node = todo.pop()
             if isinstance(node, str):
-                continue
-            rows.append(evaluate(c, node, axioms))
-            todo.extend(node[1])
+                r = reqs_cache.get(node)
+                if r is None:
+                    r = reqs_cache[node] = space_requirements(full, node)
+                if r:
+                    if ax_set is None:
+                        ax_set = set(r)
+                    else:
+                        ax_set.update(r)
+            else:
+                op_nodes.append(node)
+                todo.extend(node[1])
+        if not op_nodes:
+            return ()
+        axioms = sorted(ax_set) if ax_set else ()
+        rows = [evaluate(c, node, axioms) for node in op_nodes]
         # (many examples use the same theorems: each set is sorted once)
         sets = self._memo_table("used_theorems")
         # (of every derivation of the rows, hundreds for each of thousands of examples: the
@@ -2701,7 +2727,8 @@ class Site:
         if native is not None:
             ids = sets.get(native)
             if ids is None:
-                ids = tuple(native[1].theorem_ids(native[0]))
+                raw_ids = native[1].theorem_ids(native[0])
+                ids = raw_ids if type(raw_ids) is tuple else tuple(raw_ids)
                 ids = sets[native] = self._theorem_sets.setdefault(ids, ids)
             return ids
         used: set[str] = set()

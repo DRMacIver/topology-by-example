@@ -1625,6 +1625,10 @@ def test_query_data_kernels_match_reference(real_content, monkeypatch) -> None:
     from topology_by_example import content_lean, query_kb
 
     if hasattr(os, "fork") and not os.environ.get("PYTEST_XDIST_WORKER") and (os.process_cpu_count() or 1) > 1:
+        # Warm shared solution YAML cache once before fork so parent and child share it copy-on-write.
+        from topology_by_example.open_problems import DEFAULT_SOLUTIONS_PATH, load_solutions
+        if DEFAULT_SOLUTIONS_PATH.is_dir():
+            load_solutions(DEFAULT_SOLUTIONS_PATH)
         r_fd, w_fd = os.pipe()
         pid = os.fork()
         if pid == 0:

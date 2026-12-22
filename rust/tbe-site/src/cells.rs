@@ -1351,10 +1351,24 @@ impl<'a> Noter<'a> {
             self.out.push_str("<a href=\"#");
             self.out.push_str(&self.at_buf);
             self.out.push_str("\">");
-            let mut href = String::with_capacity(self.at_buf.len() + 1);
-            href.push('#');
-            href.push_str(&self.at_buf);
-            self.item_links.push((href, a1));
+            let mut emit = true;
+            if let Some(d) = self.dedup.as_deref_mut() {
+                if !self.table.spaces[space as usize].member {
+                    emit = !d.in_standalone_space && d.want_page_self_prop(p);
+                }
+            }
+            if emit {
+                let mut href = String::with_capacity(self.at_buf.len() + 1);
+                href.push('#');
+                href.push_str(&self.at_buf);
+                if self.table.spaces[space as usize].member {
+                    if self.dedup.as_deref_mut().is_none_or(|d| d.want_href(&href)) {
+                        self.item_links.push((href, a1));
+                    }
+                } else {
+                    self.item_links.push((href, a1));
+                }
+            }
             self.slot(Slot::new(PROP_NAME, 0, p, 0));
             self.out.push_str("</a></th>\n      <td>");
             self.fixed_value(cell.value);
@@ -1410,10 +1424,24 @@ impl<'a> Noter<'a> {
             self.out.push_str("<a href=\"#");
             self.out.push_str(&self.at_buf);
             self.out.push_str("\">");
-            let mut href = String::with_capacity(self.at_buf.len() + 1);
-            href.push('#');
-            href.push_str(&self.at_buf);
-            self.item_links.push((href, a1));
+            let mut emit = true;
+            if let Some(d) = self.dedup.as_deref_mut() {
+                if !self.table.spaces[space as usize].member {
+                    emit = !d.in_standalone_space && d.want_page_self_prop(p);
+                }
+            }
+            if emit {
+                let mut href = String::with_capacity(self.at_buf.len() + 1);
+                href.push('#');
+                href.push_str(&self.at_buf);
+                if self.table.spaces[space as usize].member {
+                    if self.dedup.as_deref_mut().is_none_or(|d| d.want_href(&href)) {
+                        self.item_links.push((href, a1));
+                    }
+                } else {
+                    self.item_links.push((href, a1));
+                }
+            }
             self.how(index, false);
             self.out.push_str("</a>");
             self.draft(cell);
@@ -1518,10 +1546,28 @@ impl<'a> Noter<'a> {
                 self.out.push_str("<a href=\"#");
                 self.out.push_str(&self.at_buf);
                 self.out.push_str("\">");
-                let mut href = String::with_capacity(self.at_buf.len() + 1);
-                href.push('#');
-                href.push_str(&self.at_buf);
-                self.item_links.push((href, a));
+                let mut emit = true;
+                let member = self.table.spaces[space as usize].member;
+                if let Some(d) = self.dedup.as_deref_mut() {
+                    if !member {
+                        let guaranteed_on_page = d.in_standalone_space
+                            && ((x.property as usize) < self.table.main
+                                || self.table.listed[space as usize].contains(&x.property));
+                        emit = !guaranteed_on_page && d.want_page_self_prop(x.property);
+                    }
+                }
+                if emit {
+                    let mut href = String::with_capacity(self.at_buf.len() + 1);
+                    href.push('#');
+                    href.push_str(&self.at_buf);
+                    if member {
+                        if self.dedup.as_deref_mut().is_none_or(|d| d.want_href(&href)) {
+                            self.item_links.push((href, a));
+                        }
+                    } else {
+                        self.item_links.push((href, a));
+                    }
+                }
                 self.slot(Slot::new(PRED_THIS, 0, x.property, x.value as u32));
             } else {
                 let pid = &self.table.properties[x.property as usize];

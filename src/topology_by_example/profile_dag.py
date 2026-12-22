@@ -944,9 +944,13 @@ class OperatorEngine:
         ``offset`` (0 for the first argument, ``theory.nvars`` for the second of a binary
         operator). They depend on the offset only, not on the operator, so a caller applying
         many operators to one row makes them once (:meth:`evaluate_edge_literals`)."""
-        var = self.theory.var
+        var_get = self.theory.var.get
+        if offset == 0:
+            return [idx if v else -idx for p, v in vals.items() if (idx := var_get(p)) is not None]
         return [
-            (offset + var[p]) if v else -(offset + var[p]) for p, v in vals.items() if p in var
+            (offset + idx) if v else -(offset + idx)
+            for p, v in vals.items()
+            if (idx := var_get(p)) is not None
         ]
 
     def slice_plan(

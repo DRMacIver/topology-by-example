@@ -899,6 +899,14 @@ pub struct DirDedup {
     pub hrefs: FxHashSet<String>,
     /// Page-local `#fragment` hrefs already noted on the current page (cleared per page).
     pub page_hrefs: FxHashSet<String>,
+    /// Page-local bitset of `#p-<prop>` self-links already noted on a standalone space page
+    /// (cleared per page).
+    pub page_self_props: Vec<u64>,
+    /// True while rendering a standalone space page that always emits `Proofs` for every property
+    /// in `sections(space)` (`0..main` and `listed[space]`), so `#p-<prop>` links to those
+    /// properties are guaranteed to resolve on the same page and would be stripped by mode-2
+    /// compaction anyway.
+    pub in_standalone_space: bool,
     /// Example items already noted in this `dir` for `(table_ptr, study, root)`.
     pub example_items: FxHashMap<(usize, u32, u8), Vec<bool>>,
     /// Cells `derived` indices already noted in this `dir` for `(table_ptr, root)`.
@@ -914,6 +922,8 @@ impl DirDedup {
     /// and always clearing page-local `#fragment` state.
     pub fn switch_dir(&mut self, dir: &str) {
         self.page_hrefs.clear();
+        self.page_self_props.fill(0);
+        self.in_standalone_space = false;
         if self.dir != dir {
             self.dir.clear();
             self.dir.push_str(dir);
@@ -923,6 +933,21 @@ impl DirDedup {
             self.space_links.clear();
             self.slots.clear();
         }
+    }
+
+    /// Zero-allocation per-page deduplication for `#p-<prop>` self-links on standalone space pages.
+    #[inline]
+    pub fn want_page_self_prop(&mut self, prop: u32) -> bool {
+        let w = (prop as usize) >> 6;
+        let m = 1u64 << (prop & 63);
+        if w >= self.page_self_props.len() {
+            self.page_self_props.resize(w + 1, 0);
+        }
+        if self.page_self_props[w] & m != 0 {
+            return false;
+        }
+        self.page_self_props[w] |= m;
+        true
     }
 
     /// Whether `href` should be emitted into a page's `Region::links`.

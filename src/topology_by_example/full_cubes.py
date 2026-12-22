@@ -257,6 +257,7 @@ class Pool:
                     sat.add_clause([-i - 1 for i in cut])
 
             fast_pool = type(self) is Pool
+            all_axis_indices = frozenset(range(len(axes)))
 
             def visit(cube, chosen, remaining, chosen_neutral):
                 nonlocal visited, best
@@ -285,14 +286,18 @@ class Pool:
                         ni = neutral[i]
                         chg = changes[i] & chosen_neutral
                         if chg:
-                            nw = tuple(w & ni for w in witnesses)
+                            nw = [w & ni for w in witnesses]
                             if all(nw):
                                 children.append(i)
-                                child_cubes[i] = (*nw, chg)
+                                nw.append(chg)
+                                child_cubes[i] = tuple(nw)
                                 continue
-                            learn((*chosen, i), (*nw, chg))
+                            nw.append(chg)
+                            learn((*chosen, i), tuple(nw))
                         else:
-                            learn((*chosen, i), (*(w & ni for w in witnesses), 0))
+                            nw = [w & ni for w in witnesses]
+                            nw.append(0)
+                            learn((*chosen, i), tuple(nw))
                 else:
                     for i in remaining:
                         child = self.append(cube, axes[i])
@@ -304,7 +309,7 @@ class Pool:
                 # Every descendant must use a subset of these validated
                 # children. Never read a model or expand an unverified set.
                 assumptions = [i + 1 for i in chosen]
-                assumptions.extend(-i - 1 for i in set(range(len(axes))).difference(chosen, children))
+                assumptions.extend(-i - 1 for i in all_axis_indices.difference(chosen, children))
                 while children and size + len(children) >= target():
                     if not sat.solve(assumptions=assumptions):
                         break

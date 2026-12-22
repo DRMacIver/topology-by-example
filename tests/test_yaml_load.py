@@ -234,24 +234,27 @@ def test_native_subset_agrees_on_real_front_matter_and_its_mutations():
     edits (a good half of which are still in its subset, most of the rest being errors)."""
     native = yaml_load._NATIVE_SUBSET
     documents = list(_front_matters(60))
-    read = 0
-    for document in documents:
-        value = native(document)
-        if value is not NotImplemented:
-            read += 1
-            assert ("value", repr(value)) == outcome(yaml.safe_load, document), document
+
+    def _check_docs(chunk):
+        n = 0
+        for document in chunk:
+            value = native(document)
+            if value is not NotImplemented:
+                n += 1
+                assert ("value", repr(value)) == outcome(yaml.safe_load, document), document
+        return n
+
+    read = _fork_count(documents, _check_docs)
     assert read > 0.9 * len(documents) > 300
     rng = random.Random(20261219)
-    read = 0
+    mutated = []
     for _ in range(1500):
         d = rng.choice(documents)[:600]
         for _ in range(rng.randint(1, 3)):
             i = rng.randrange(len(d) + 1)
             d = d[:i] + rng.choice(_MUTATIONS) + d[i:] if rng.random() < 0.6 else d[:i] + d[i + rng.randint(1, 3):]
-        value = native(d)
-        if value is not NotImplemented:
-            read += 1
-            assert ("value", repr(value)) == outcome(yaml.safe_load, d), d
+        mutated.append(d)
+    read = _fork_count(mutated, _check_docs)
     assert read > 300
 
 

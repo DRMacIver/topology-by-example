@@ -133,7 +133,7 @@ def forced_rows(theory: TheoryCNF, rows: Iterable[Mapping[str, bool]]):
     ordered_keys: list[frozenset[int]] = []
     pending: list[tuple[frozenset[int], Mapping[str, bool]]] = []
     for row in rows:
-        key = frozenset(var[p] if v else -var[p] for p, v in row.items())
+        key = frozenset([var[p] if v else -var[p] for p, v in row.items()])
         if key in seen:
             continue
         seen.add(key)

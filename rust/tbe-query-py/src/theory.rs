@@ -178,7 +178,7 @@ impl PyTheoryTable {
 
     /// The ids of the theorems of a set of bits (``RowResult.theorem_bits``), sorted; a theorem
     /// whose id is empty is left out.
-    fn theorem_ids<'py>(&self, py: Python<'py>, bits: &[u8]) -> PyResult<Vec<Bound<'py, PyString>>> {
+    fn theorem_ids<'py>(&self, py: Python<'py>, bits: &[u8]) -> PyResult<Bound<'py, pyo3::types::PyTuple>> {
         let n_tids = self.inner.tids.len();
         if bits.len() != n_tids.div_ceil(8) {
             return Err(PyValueError::new_err("the bits are not of this table's theorems"));
@@ -212,7 +212,7 @@ impl PyTheoryTable {
             base += 8;
         }
         tids.sort_unstable_by_key(|&t| self.inner.tid_rank[t]);
-        Ok(tids.into_iter().map(|t| self.names.tids[t].bind(py).clone()).collect())
+        pyo3::types::PyTuple::new(py, tids.into_iter().map(|t| self.names.tids[t].bind(py)))
     }
 
     /// The clauses there can be for one kind of subject (see
@@ -1084,6 +1084,41 @@ impl PyRowResult {
 
     /// Return `{prop_id: bool}` for all facts (given and derived) whose status rank equals
     /// `exact_rank` (or `>= 0` when `exact_rank < 0`), without constructing Python `Derivation` objects.
+    /// Fast bitmask extraction for `sparse_studies.recipe_pattern` on compound rows with no
+    /// role-0 `given` facts: verifies every `ambient` property is true at `exact_rank`, and packs
+    /// `props` (<= 64) truth bits at `exact_rank` into a `u64`. Returns `None` if `self.given` is
+    /// non-empty, `props.len() > 64`, or any required property is missing/wrong-rank/false-ambient
+    /// (caller falls back to exact Python error reporting).
+    fn verified_pattern_bits(
+        &self,
+        props: Vec<Option<usize>>,
+        ambient: Vec<Option<usize>>,
+        exact_rank: i8,
+    ) -> Option<u64> {
+        if !self.given.is_empty() || props.len() > 64 {
+            return None;
+        }
+        let true_code = (exact_rank << 1) | 1;
+        for ap in ambient {
+            let idx = ap?;
+            if *self.at.get(idx)? != true_code {
+                return None;
+            }
+        }
+        let mut bits = 0u64;
+        for (i, p) in props.into_iter().enumerate() {
+            let idx = p?;
+            let code = *self.at.get(idx)?;
+            if code == NO_VALUE || (code >> 1) != exact_rank {
+                return None;
+            }
+            if (code & 1) != 0 {
+                bits |= 1u64 << i;
+            }
+        }
+        Some(bits)
+    }
+
     #[pyo3(signature = (exact_rank=-1))]
     fn status_values<'py>(&self, py: Python<'py>, exact_rank: i8) -> PyResult<Bound<'py, PyDict>> {
         let names = &self.grounding.get().names;

@@ -318,7 +318,10 @@ impl SpaceSite {
         if sp.has_facts {
             out.push_str("<section aria-labelledby=\"facts-h\">\n  <h2 id=\"facts-h\">Facts</h2>\n  <ul class=\"facts-list\">\n");
             let before = out.len();
-            let wrote_math = crate::engine::with_active_dedup(|dedup| {
+            let wrote_math = crate::engine::with_active_dedup(|mut dedup| {
+                if let Some(d) = dedup.as_deref_mut() {
+                    d.in_standalone_space = true;
+                }
                 self.cell_table.write_noting_dedup(
                     &CellSpec::Facts { space: sp.space_idx },
                     self.cell_root,
@@ -429,7 +432,10 @@ impl SpaceSite {
         );
         {
             let before = out.len();
-            let wrote_math = crate::engine::with_active_dedup(|dedup| {
+            let wrote_math = crate::engine::with_active_dedup(|mut dedup| {
+                if let Some(d) = dedup.as_deref_mut() {
+                    d.in_standalone_space = true;
+                }
                 self.cell_table.write_noting_dedup(
                     &CellSpec::Rows { space: sp.space_idx },
                     self.cell_root,

@@ -552,6 +552,7 @@ def _assert_cell_markup_matches(site, spaces, properties, theorems):
         listed = set(site.property_order) | set(site.c.secondary_properties)
         # Partition cells by space index across workers so no extra list of 750k pairs is copied.
         space_chunks = [set(space_ids[i::n_workers]) for i in range(n_workers)]
+        study_ids = sorted(site.studies)
 
         def _worker(idx):
             def _run():
@@ -560,7 +561,7 @@ def _assert_cell_markup_matches(site, spaces, properties, theorems):
                 c_part += _check_props(properties[idx::n_workers])
                 c_part += _check_theorems(theorems[idx::n_workers])
                 c_part += _assert_examples_match(site, theorems[idx::n_workers], root,
-                                                 include_studies=(idx == 0), table=ex_table)
+                                                 include_studies=study_ids[idx::n_workers], table=ex_table)
                 c_part += _assert_reasons_match(site, table, only_spaces=space_chunks[idx], listed=listed)
                 return c_part
             return _run
@@ -628,7 +629,12 @@ def _assert_examples_match(site, theorems, root, *, include_studies=True, table=
         assert all(bool(items) for _, _, items in table.witnessed(tid, root)), tid
         compared += len(got)
     if include_studies:
-        for sid, study in site.studies.items():
+        study_iter = (
+            site.studies.items()
+            if include_studies is True
+            else ((sid, site.studies[sid]) for sid in include_studies)
+        )
+        for sid, study in study_iter:
             # a list of the builder's own: every other example, last first, one of them twice
             own = list(study.occurring)[::-2]
             own += own[:1]

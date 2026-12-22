@@ -960,9 +960,26 @@ impl TheoremSite {
         }
 
         let name_html = self.render_inline_name(t, host)?;
-        out.push_str("\n\n<h1>");
+        out.push_str("\n\n");
+        let h1_start = out.len();
+        out.push_str("<h1>");
         out.push_str(&name_html);
-        out.push_str("</h1>\n\n");
+        out.push_str("</h1>");
+        if !name_html
+            .bytes()
+            .any(|b| matches!(b, b'<' | b'>' | b'&' | b'{' | b'%' | b'\r' | b'\\' | b'$'))
+        {
+            regions.push(Region {
+                start: h1_start,
+                end: out.len(),
+                links: Vec::new(),
+                ids: Vec::new(),
+                landmarks: Vec::new(),
+                whole: true,
+            });
+            push_skip_math(h1_start, out.len());
+        }
+        out.push_str("\n\n");
 
         if let Some(stmt) = self.statement_html(t) {
             out.push_str("<p class=\"statement\">");
@@ -992,7 +1009,26 @@ impl TheoremSite {
                 push_skip_math(sl_start, out.len());
             }
         }
-        out.push_str("\n<dl class=\"facts\">\n");
+        out.push('\n');
+        let facts_start = out.len();
+        let plain_zfc_facts = t.status == "lean"
+            && t.axioms.is_empty()
+            && t.kind != ThmKind::Transfer
+            && !(t.kind == ThmKind::General && (!t.concerns_props.is_empty() || t.has_concerns_ops_raw));
+        if plain_zfc_facts {
+            out.push_str("<dl class=\"facts\">\n  <div><dt>Axioms</dt><dd>ZFC only</dd></div>\n</dl>");
+            regions.push(Region {
+                start: facts_start,
+                end: out.len(),
+                links: Vec::new(),
+                ids: Vec::new(),
+                landmarks: Vec::new(),
+                whole: true,
+            });
+            push_skip_math(facts_start, out.len());
+            out.push_str("\n\n<div class=\"prose\">\n");
+        } else {
+        out.push_str("<dl class=\"facts\">\n");
         if t.status != "lean" {
             if let Some(d) = self.draft_html.get(&t.status) {
                 out.push_str("<div><dt>Status</dt><dd>");
@@ -1048,6 +1084,7 @@ impl TheoremSite {
             out.push_str("</dd></div>");
         }
         out.push_str("</dl>\n\n<div class=\"prose\">\n");
+        }
         let (body_html, excluded) = self.render_body(t, root, tex_lint, host)?;
         out.push_str(&body_html);
         out.push_str("\n</div>\n\n");
