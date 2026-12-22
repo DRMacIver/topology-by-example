@@ -6,9 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.SouslinExtension.Basic
-public import TopologyByExample.Forcing.Universe.Properties
+public import TopologyByExample.Forcing.Universe.Rows
 import TopologyByExample.Forcing.Iteration.FiniteSupport
-import TopologyByExample.Forcing.Sacks.Tree
 
 /-!
 # Forcing with a Souslin tree removes the uncountable `Q`-sets
@@ -41,10 +40,6 @@ private def Decides (Z E t ξ x : ZFSet.{u}) : Prop :=
 /-- The node `t` decides the value at `ξ`, or decides that there is none in `C`. -/
 private def Settles (S C Z E ξ t : ZFSet.{u}) : Prop :=
   (∃ x ∈ C, Decides Z E t ξ x) ∨ ∀ y ∈ S, t ⊆ y → ∀ x ∈ C, ¬ Decides Z E y ξ x
-
-/-- The point `x` belongs to the union of the closed sets with trees the rows of `c`. -/
-private def InRows (c x : ZFSet.{u}) : Prop :=
-  ∃ n ∈ ZFSet.omega, ∀ s ∈ rndBinSeqs, s ⊆ x → ZFSet.pair n s ∈ c
 
 /-- The node `t` shows that the bits of the branch along `g` do not agree with the rows of `c`. -/
 private def Refutes (S C Z E g c t : ZFSet.{u}) (w : ZFSet.{u}) : Prop :=
@@ -189,42 +184,6 @@ theorem souslinTree_cantorRealsIn_eq :
       (isCountableIn_of_subset h2 omega_mem (isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2))
         isCountableIn_omega)) hf.1, hf⟩, fun ⟨hx, hf⟩ ↦ ⟨hs hx, hf⟩⟩
 
-/-- A union of countably many closed sets in the extension is coded in the ground model. -/
-private theorem exists_rows {ℱ : ZFSet.{u}}
-    (hℱ : ℱ ∈ (M.extend (b3SouslinTreePoset S hS hT) hG).carrier)
-    (hc : IsCountableIn (M.extend (b3SouslinTreePoset S hS hT) hG).carrier ℱ) :
-    ∃ c ∈ M.carrier, ∀ x, (∃ T ∈ ℱ, InTreeBody x T) ↔ InRows c x := by
-  let N := (M.extend (b3SouslinTreePoset S hS hT) hG).carrier
-  obtain ⟨j, hj, hji⟩ := hc
-  have hB : rndBinSeqs.{u} ∈ N := rndBinSeqs_mem
-  let R (n s : ZFSet.{u}) := ∃ T ∈ ℱ, ZFSet.pair T n ∈ j ∧ s ∈ T
-  have hR : Definable2 N R := by
-    have h : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦
-        ∃ T ∈ ρ 2, ZFSet.pair T (ρ 0) ∈ ρ 3 ∧ ρ 1 ∈ T) :=
-      PureDelta0.bex 2 ((PureDelta0.pair_mem 0 1 4).and (PureDelta0.mem 2 0))
-    exact (h.toDefinable2 (M := N) [ℱ, j] (by simp [N, hℱ, hj])).of_iff fun _ _ ↦ Iff.rfl
-  let c := ZFSet.pairSep R ZFSet.omega rndBinSeqs
-  have hcm (n s : ZFSet.{u}) : ZFSet.pair n s ∈ c ↔ n ∈ ZFSet.omega ∧ s ∈ rndBinSeqs ∧ R n s := by
-    rw [ZFSet.mem_pairSep]
-    exact ⟨fun ⟨a, ha, b, hb, he, h⟩ ↦ by
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-      exact ⟨ha, hb, h⟩, fun ⟨ha, hb, h⟩ ↦ ⟨n, ha, s, hb, rfl, h⟩⟩
-  refine ⟨c, souslinTree_subset_mem M hS hT hG (pairSep_mem hR omega_mem hB)
-    (prod_mem omega_mem rndBinSeqs_mem) (isCountableIn_prod omega_mem rndBinSeqs_mem
-      isCountableIn_omega isCountableIn_rndBinSeqs) (fun z hz ↦ by
-      obtain ⟨n, hn, s, hs, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-      exact ZFSet.pair_mem_prod.mpr ⟨hn, hs⟩), fun x ↦ ⟨?_, ?_⟩⟩
-  · rintro ⟨T, hT, hx⟩
-    obtain ⟨n, hn, -⟩ := hji.1.2 T hT
-    have hnω := (ZFSet.pair_mem_prod.mp (hji.1.1 hn)).2
-    exact ⟨n, hnω, fun s hs hsx ↦ (hcm n s).mpr ⟨hnω, hs, T, hT, hn, hx s hs hsx⟩⟩
-  · rintro ⟨n, hn, h⟩
-    have h0 : (∅ : ZFSet.{u}) ∈ rndBinSeqs.{u} := empty_mem_rndBinSeqs
-    obtain ⟨-, -, T, hT, hTn, -⟩ := (hcm n ∅).mp (h ∅ h0 (ZFSet.empty_subset x))
-    refine ⟨T, hT, fun s hs hsx ↦ ?_⟩
-    obtain ⟨-, -, U, hU, hUn, hsU⟩ := (hcm n s).mp (h s hs hsx)
-    exact hji.2 T hT U hU n hn hTn hUn ▸ hsU
-
 /-- After forcing with a Souslin tree every `Q`-set of reals is countable. -/
 theorem souslinTree_not_existsQSetIn :
     ¬ ExistsQSetIn (M.extend (b3SouslinTreePoset S hS hT) hG).carrier := by
@@ -263,7 +222,10 @@ theorem souslinTree_not_existsQSetIn :
         simp [N, P, hs h1, he, hs hg, hGN, trans (M := N) omega_mem (zfNat_mem_omega 1)])).of_iff
         fun _ _ ↦ Iff.rfl) hX
   obtain ⟨ℱ, hℱ, hℱc, hAℱ⟩ := hQ A hA ZFSet.sep_subset
-  obtain ⟨c, hc, hrow⟩ := exists_rows M hS hT hG hℱ hℱc
+  obtain ⟨c, hcN, hcs, hrow⟩ := exists_rows hℱ hℱc
+  have hc : c ∈ M.carrier := souslinTree_subset_mem M hS hT hG hcN
+    (prod_mem omega_mem rndBinSeqs_mem) (isCountableIn_prod omega_mem rndBinSeqs_mem
+      isCountableIn_omega isCountableIn_rndBinSeqs) hcs
   obtain ⟨t, htG, ⟨ξ, hξ, δ, hδt, hδ, hR⟩, -⟩ := hG.meets_definable_denseBelow hG.one_mem
     (definable1_refutes hS hC hZ hE hg hc h1) fun q hq _ ↦ by
       obtain ⟨t, ht, hqt, h⟩ := exists_refutes hmono hT hgf hgs (c := c) hq
