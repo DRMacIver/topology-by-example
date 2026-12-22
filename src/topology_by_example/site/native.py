@@ -879,10 +879,219 @@ def space_pages(site: Site) -> Any:
     )
 
 
+def property_pages(site: Site) -> Any:
+    """Prepare the native Rust renderer for all property pages (``_query.PropertyPages``)."""
+    from markupsafe import escape as html_escape
+
+    from . import views
+    from .build import EXAMPLES_MAX, LIST_SECTIONS_MIN, _is_url, mathjax_config
+    from .render import _VALID_TEX
+
+    c = site.c
+    cfg = site.config
+    src, integrity = cfg.mathjax
+    vendored = not _is_url(src)
+    root = "../"
+
+    cells = views.cell_table(site)
+    assert cells is not None, "PropertyPages requires native CellTable"
+
+    general = views.macros(site, "_macros.html", root)
+    filter_theorems_html = str(views._held(site, ("filter", "prop-theorems", root),
+                                           lambda: general.filter_box("prop-theorems", "theorems")))
+    filter_col_html = str(views._held(site, ("filter", "col-table", root),
+                                      lambda: general.filter_box("col-table", "spaces")))
+
+    content_url = _native_content_url(site)
+
+    # Pre-index implication diagrams per property so each property lookup is O(1).
+    diagrams_by_prop: dict[str, list[tuple[str, str, str]]] = {}
+    for d in site.implications.diagrams:
+        rep = d.representative
+        for pid in d.properties:
+            diagrams_by_prop.setdefault(pid, []).append((d.key, rep[pid], d.label))
+
+    # Deduplicated theorem list-item HTML across all property pages.
+    theorem_items: list[str] = []
+    theorem_item_idx: dict[str, int] = {}
+    site_link = site.link
+    site_draft = site.draft_html
+    site_filter_text = site.filter_text
+    site_axiom_lit = site.axiom_literal_html
+
+    def _thm_item_ids(ts_list: list[Any]) -> list[int]:
+        out_ids: list[int] = []
+        for t in ts_list:
+            tid = t.id
+            idx = theorem_item_idx.get(tid)
+            if idx is None:
+                axioms = ""
+                if t.axioms:
+                    literals = ", ".join([str(site_axiom_lit(a, root)) for a in t.axioms])
+                    axioms = f' <span class="req">(assumes {literals})</span>'
+                idx = theorem_item_idx[tid] = len(theorem_items)
+                theorem_items.append(
+                    f'<li data-filter="{html_escape(site_filter_text("theorem", tid))}">'
+                    f'{site_link("theorem", tid, root)} {site_draft(t.status)}{axioms}</li>\n'
+                )
+            out_ids.append(idx)
+        return out_ids
+
+    def _thm_groups_pieces(ts: list[Any]) -> list[Any]:
+        pieces: list[Any] = []
+        h = 3
+        hx, hy = "h3", "h4"
+
+        def add_items(xs: list[Any]) -> None:
+            pieces.append('<ul class="theorems">')
+            pieces.extend(_thm_item_ids(xs))
+            pieces.append("</ul>\n")
+
+        def add_section(at: str, level: str, heading: Any, count: int) -> None:
+            pieces.append(
+                f'<section data-filter-group aria-labelledby="{at}">\n'
+                f'<{level} id="{at}">{heading} <span class="group-count">{count}</span></{level}>\n'
+            )
+
+        def by_property(xs: list[Any], prefix: str) -> None:
+            if len(xs) > LIST_SECTIONS_MIN:
+                for key, label, group in site.theorems_by_property_group(xs, root):
+                    add_section(f"{html_escape(prefix)}-{html_escape(key)}-{h}", hy, html_escape(label), len(group))
+                    add_items(group)
+                    pieces.append("</section>\n")
+            else:
+                add_items(xs)
+            pieces.append("\n")
+
+        imps = [t for t in ts if t.kind == "implication"]
+        if imps:
+            add_section(f"tg-imp-{h}", hx, "Implications", len(imps))
+            if len(imps) > LIST_SECTIONS_MIN:
+                for p_id, group in site.implications_by_conclusion(imps):
+                    add_section(
+                        f"tg-imp-{html_escape(p_id or 'none')}-{h}",
+                        hy,
+                        site_link("property", p_id, root) if p_id else "Combinations that never occur",
+                        len(group),
+                    )
+                    add_items(group)
+                    pieces.append("</section>\n")
+            else:
+                add_items(imps)
+            pieces.append("</section>\n")
+        for oid, ots in site.theorems_by_operator(ts):
+            if ots:
+                add_section(f"tg-op-{html_escape(oid)}-{h}", hx, f'Constructions: {site_link("operator", oid, root)}', len(ots))
+                by_property(ots, f"tg-op-{oid}")
+                pieces.append("</section>\n")
+        cts = [t for t in ts if t.kind == "characterisation"]
+        if cts:
+            add_section(f"tg-char-{h}", hx, "Characterisations", len(cts))
+            add_items(cts)
+            pieces.append("</section>\n")
+        gts = [t for t in ts if t.kind == "general"]
+        if gts:
+            add_section(f"tg-gen-{h}", hx, "General results", len(gts))
+            by_property(gts, "tg-gen")
+            pieces.append("</section>\n")
+        return pieces
+
+    site_plain = site.plain
+    site_name = site.name
+    site_pred = site.predicate
+    site_refs = site.references
+    site_ref_html = site.reference_html
+    inline = site.renderer.inline
+    space_links: dict[str, str] = {}
+
+    def _space_link(sid: str) -> str:
+        s = space_links.get(sid)
+        if s is None:
+            s = space_links[sid] = str(site_link("space", sid, root))
+        return s
+
+    def _html_s(x: Any) -> str:
+        return str(x) if isinstance(x, Markup) else str(html_escape(x))
+
+    prop_objs = list(c.properties.values())
+    prop_meta: list[tuple[Any, ...]] = []
+    for p in prop_objs:
+        rid = p.id
+        title_text = site_plain("property", rid)
+        name_html = _html_s(site_name("property", rid))
+        diagrams = diagrams_by_prop.get(rid, [])
+        aliases_html = [_html_s(inline(a, rid)) for a in site.shown_aliases(p.name, p.aliases)] if p.aliases else []
+        sl = views._see_lean(site, "property", rid, root)
+        see_lean_html = str(sl) if sl is not None else None
+
+        examples_list: list[tuple[str, int, list[str], int]] = []
+        if p.main:
+            for val in (True, False):
+                sids, total = cells.property_examples(rid, val, EXAMPLES_MAX)
+                spaces_html = [_space_link(sid) for sid in sids]
+                examples_list.append((
+                    _html_s(site_pred(rid, val, form="plural")),
+                    total,
+                    spaces_html,
+                    total - len(spaces_html),
+                ))
+
+        ts = site.theorems_for_property(rid)
+        theorems_tuple = (len(ts), _thm_groups_pieces(ts)) if ts else None
+
+        if p.main:
+            slices_html = [str(site_link("slice", s.id, root)) for s in site.slices_with_property(rid)]
+            has_pred_html = None
+            lacks_pred_html = None
+        else:
+            slices_html = []
+            has_pred_html = _html_s(site_pred(rid, True, form="plural"))
+            lacks_pred_html = _html_s(site_pred(rid, False, form="plural"))
+
+        references_html = [str(site_ref_html(r, root)) for r in site_refs(p)]
+
+        prop_meta.append((
+            title_text,
+            name_html,
+            diagrams,
+            aliases_html,
+            see_lean_html,
+            examples_list,
+            theorems_tuple,
+            slices_html,
+            has_pred_html,
+            lacks_pred_html,
+            references_html,
+        ))
+
+    head_obj = {
+        "site": _jsonable({"config": {"title": cfg.title}, "drafts": bool(site.drafts),
+                           "nav_groups": site.nav_groups}),
+        "mathjax": {"config_script": mathjax_config(vendored), "src": src, "vendored": vendored,
+                    "sri": f' integrity="{integrity}" crossorigin="anonymous"' if integrity else ""},
+        "filter_theorems_html": filter_theorems_html,
+        "filter_col_html": filter_col_html,
+        "content_url": content_url,
+        "valid_tex": list(_VALID_TEX),
+    }
+    dumped = _query.json_dumps(head_obj, sort_keys=False, ensure_ascii=False, compact=True) if hasattr(_query, "json_dumps") else None
+    head = dumped if dumped is not None else json.dumps(head_obj)
+
+    return _query.PropertyPages(
+        head,
+        prop_objs,
+        prop_meta,
+        theorem_items,
+        str(site.full.root),
+        cells,
+    )
+
+
 def start_native_pages(site: Site, out: Path, resources: bool, *,
                        include_lean: bool, include_catalogue: bool,
                        include_theorems: bool = False,
-                       include_spaces: bool = False) -> Callable[[], tuple[dict[str, PageScan | None], list[tuple[str, str]]]]:
+                       include_spaces: bool = False,
+                       include_properties: bool = False) -> Callable[[], tuple[dict[str, PageScan | None], list[tuple[str, str]]]]:
     """Start rendering, writing (below ``out``) and scanning native Rust page groups (Lean module
     pages, open-problem catalogue pages, and/or theorem pages) in background threads.
 
@@ -941,11 +1150,17 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
         # Theorem pages are the largest lane (911 MB); allow full worker parallelism once lean finishes
         # so the tail never stalls on 2 threads after space/view pages complete.
         launch("theorem-pages", thm_obj, thm_wait, has_excluded=True, max_threads=0)
+    sp_thread: threading.Thread | None = None
     if include_spaces:
         with HOST_LOCK:
             sp_obj = space_pages(site)
         sp_wait = [cat_thread] if (paired_pools and cat_thread is not None) else []
-        launch("space-pages", sp_obj, sp_wait, has_excluded=True, max_threads=per_pool)
+        sp_thread = launch("space-pages", sp_obj, sp_wait, has_excluded=True, max_threads=per_pool)
+    if include_properties:
+        with HOST_LOCK:
+            prop_obj = property_pages(site)
+        prop_wait = [sp_thread] if (paired_pools and sp_thread is not None) else ([cat_thread] if (paired_pools and cat_thread is not None) else [])
+        launch("property-pages", prop_obj, prop_wait, has_excluded=True, max_threads=per_pool)
 
     def finish() -> tuple[dict[str, PageScan | None], list[tuple[str, str]]]:
         for t in threads:

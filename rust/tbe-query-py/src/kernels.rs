@@ -2914,13 +2914,16 @@ fn extract_solution_file(
 /// files directly in Rust without creating intermediate Python dicts.
 /// Returns a list of `(name, mtime_ns, size, hash_bytes, closes, cached, records_tuples, fallback_obj, raw_text)`.
 #[pyfunction]
-#[pyo3(signature = (dir, known=None))]
+#[pyo3(signature = (dir, known=None, record_cls=None, record_fields=None, fp_prefix=None))]
 pub fn load_solutions_dir<'py>(
     py: Python<'py>,
     dir: &str,
     known: Option<Bound<'py, pyo3::types::PyDict>>,
-) -> PyResult<Py<pyo3::types::PyList>> {
-    use pyo3::types::{PyBytes, PyString};
+    record_cls: Option<Bound<'py, PyAny>>,
+    record_fields: Option<Vec<Bound<'py, pyo3::types::PyString>>>,
+    fp_prefix: Option<&str>,
+) -> PyResult<Py<PyAny>> {
+    use pyo3::types::{PyBytes, PyString, PyTuple};
     let mut known_map = rustc_hash::FxHashMap::default();
     if let Some(d) = known {
         for (k, v) in d.iter() {
@@ -2934,13 +2937,30 @@ pub fn load_solutions_dir<'py>(
         }
     }
     let dir_path = std::path::PathBuf::from(dir);
-    let processed = py
+    let fp_prefix_owned = fp_prefix.map(str::to_owned);
+    let (processed, dir_fp) = py
         .detach(|| {
-            tbe_kernels::yamlsubset::read_yaml_dir_mapped(&dir_path, &known_map, |n, stem| {
+            let res = tbe_kernels::yamlsubset::read_yaml_dir_mapped(&dir_path, &known_map, |n, stem| {
                 extract_solution_file(n, stem)
-            })
+            })?;
+            let fp = if let Some(ref pfx) = fp_prefix_owned {
+                let mut known_stats: rustc_hash::FxHashMap<&str, (u128, u64)> =
+                    rustc_hash::FxHashMap::with_capacity_and_hasher(res.len(), Default::default());
+                for (e, _) in &res {
+                    known_stats.insert(e.name.as_str(), (e.mtime_ns.max(0) as u128, e.size));
+                }
+                tbe_kernels::leanscan::stat_fingerprint_dir_with_known(pfx, &dir_path, &known_stats).ok()
+            } else {
+                None
+            };
+            Ok::<_, String>((res, fp))
         })
         .map_err(PyValueError::new_err)?;
+
+    let slots = match (&record_cls, &record_fields) {
+        (Some(cls), Some(fields)) if fields.len() == 16 => crate::theory::Slots::of(cls, fields),
+        _ => None,
+    };
 
     let mut interned: rustc_hash::FxHashMap<String, Py<PyString>> = rustc_hash::FxHashMap::default();
     let mut keys = rustc_hash::FxHashMap::default();
@@ -2982,16 +3002,11 @@ pub fn load_solutions_dir<'py>(
         let (recs_py, fallback_py): (Py<PyAny>, Py<PyAny>) = if e.cached {
             (py.None(), py.None())
         } else if let Some(recs) = parsed {
-            let rlist_ptr = unsafe { pyo3::ffi::PyList_New(recs.len() as pyo3::ffi::Py_ssize_t) };
+            let rlist_ptr = unsafe { pyo3::ffi::PyTuple_New(recs.len() as pyo3::ffi::Py_ssize_t) };
             if rlist_ptr.is_null() {
                 return Err(PyErr::fetch(py));
             }
             for (ri, r) in recs.iter().enumerate() {
-                let tptr = unsafe { pyo3::ffi::PyTuple_New(16) };
-                if tptr.is_null() {
-                    unsafe { pyo3::ffi::Py_DECREF(rlist_ptr) };
-                    return Err(PyErr::fetch(py));
-                }
                 let pts_obj: Py<PyAny> = match r.points {
                     Some(v) => v.into_pyobject(py)?.into_any().unbind(),
                     None => py.None(),
@@ -3014,11 +3029,30 @@ pub fn load_solutions_dir<'py>(
                     str_or_empty(py, &r.equivalent_to),
                     if r.negated { py_true.clone_ref(py) } else { py_false.clone_ref(py) },
                 ];
-                unsafe {
-                    for (ei, elem) in elems.into_iter().enumerate() {
-                        pyo3::ffi::PyTuple_SET_ITEM(tptr, ei as pyo3::ffi::Py_ssize_t, elem.into_ptr());
+                let item_ptr = if let Some(ref s) = slots {
+                    let bound_elems: [Bound<'py, PyAny>; 16] = elems.map(|e| e.into_bound(py));
+                    match s.make(py, bound_elems.iter()) {
+                        Ok(obj) => obj.unbind().into_ptr(),
+                        Err(err) => {
+                            unsafe { pyo3::ffi::Py_DECREF(rlist_ptr) };
+                            return Err(err);
+                        }
                     }
-                    pyo3::ffi::PyList_SET_ITEM(rlist_ptr, ri as pyo3::ffi::Py_ssize_t, tptr);
+                } else {
+                    let tptr = unsafe { pyo3::ffi::PyTuple_New(16) };
+                    if tptr.is_null() {
+                        unsafe { pyo3::ffi::Py_DECREF(rlist_ptr) };
+                        return Err(PyErr::fetch(py));
+                    }
+                    unsafe {
+                        for (ei, elem) in elems.into_iter().enumerate() {
+                            pyo3::ffi::PyTuple_SET_ITEM(tptr, ei as pyo3::ffi::Py_ssize_t, elem.into_ptr());
+                        }
+                    }
+                    tptr
+                };
+                unsafe {
+                    pyo3::ffi::PyTuple_SET_ITEM(rlist_ptr, ri as pyo3::ffi::Py_ssize_t, item_ptr);
                 }
             }
             let rlist_obj = unsafe { Bound::from_owned_ptr(py, rlist_ptr).unbind() };
@@ -3057,7 +3091,15 @@ pub fn load_solutions_dir<'py>(
             pyo3::ffi::PyList_SET_ITEM(out_list.as_ptr(), idx as pyo3::ffi::Py_ssize_t, tptr);
         }
     }
-    Ok(out_list.unbind())
+    if fp_prefix.is_some() {
+        let fp_obj: Py<PyAny> = match dir_fp {
+            Some(s) => PyString::new(py, &s).into_any().unbind(),
+            None => py.None(),
+        };
+        Ok(PyTuple::new(py, [out_list.into_any().unbind(), fp_obj])?.into_any().unbind())
+    } else {
+        Ok(out_list.into_any().unbind())
+    }
 }
 
 /// Convert a ``{prop: bool}`` mapping and ``{prop: var_idx}`` dict into signed SAT literals

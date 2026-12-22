@@ -1002,10 +1002,29 @@ def load_solutions(path: Path | None) -> list[SolutionRecord]:
                 return list(cached_dir[1])
         known = {name: entry[0] for name, entry in dir_cache.items()}
         if _LOAD_SOLUTIONS_DIR is not None:
+            rec_fields = [
+                "problem_id", "resolution", "date", "contributor", "lean_declaration",
+                "github", "agent", "model", "forcing_declaration", "pr_url", "notes",
+                "points_waived", "points", "side", "equivalent_to", "negated",
+            ]
+            fp_from_loader: str | None = None
             try:
-                fast_entries = _LOAD_SOLUTIONS_DIR(directory, known)
-            except ValueError:
-                fast_entries = None
+                fast_res = _LOAD_SOLUTIONS_DIR(
+                    directory,
+                    known,
+                    SolutionRecord,
+                    rec_fields,
+                    "solutions-dir" if dir_fp is None else None,
+                )
+                if dir_fp is None and isinstance(fast_res, tuple) and len(fast_res) == 2:
+                    fast_entries, fp_from_loader = fast_res
+                else:
+                    fast_entries = fast_res
+            except (ValueError, TypeError):
+                try:
+                    fast_entries = _LOAD_SOLUTIONS_DIR(directory, known)
+                except ValueError:
+                    fast_entries = None
             if fast_entries is not None:
                 out = []
                 for name, mtime_ns, size, digest, closes, cached, recs_tuples, fallback, raw_text in fast_entries:
@@ -1013,7 +1032,10 @@ def load_solutions(path: Path | None) -> list[SolutionRecord]:
                     if cached:
                         records = dir_cache[name][1]
                     elif recs_tuples is not None:
-                        records = tuple(SolutionRecord(*t) for t in recs_tuples)
+                        if recs_tuples and type(recs_tuples[0]) is SolutionRecord:
+                            records = recs_tuples
+                        else:
+                            records = tuple(SolutionRecord(*t) for t in recs_tuples)
                         if len(dir_cache) >= 50_000:
                             dir_cache.clear()
                         dir_cache[name] = (digest, records)
@@ -1030,7 +1052,11 @@ def load_solutions(path: Path | None) -> list[SolutionRecord]:
                 resolved = _resolve_contributor_names(out)
                 if _NATIVE_STAT_FP is not None and len(dir_cache) >= 50:
                     try:
-                        fp = dir_fp if dir_fp is not None else _NATIVE_STAT_FP("solutions-dir", [directory])
+                        fp = (
+                            dir_fp
+                            if dir_fp is not None
+                            else (fp_from_loader if fp_from_loader is not None else _NATIVE_STAT_FP("solutions-dir", [directory]))
+                        )
                         if len(_SOLUTION_DIR_FP_CACHE) >= 8:
                             _SOLUTION_DIR_FP_CACHE.clear()
                         _SOLUTION_DIR_FP_CACHE[directory] = (fp, tuple(resolved))

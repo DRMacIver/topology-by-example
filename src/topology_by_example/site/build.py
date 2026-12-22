@@ -207,6 +207,8 @@ NATIVE_CATALOGUE_PAGES = NATIVE_VIEW_PAGES and hasattr(_query, "CataloguePages")
 NATIVE_THEOREM_PAGES = NATIVE_VIEW_PAGES and hasattr(_query, "TheoremPages")
 #: render standalone space pages natively in Rust (`tbe_site::space`)
 NATIVE_SPACE_PAGES = NATIVE_VIEW_PAGES and hasattr(_query, "SpacePages")
+#: render property pages natively in Rust (`tbe_site::property`)
+NATIVE_PROPERTY_PAGES = NATIVE_VIEW_PAGES and hasattr(_query, "PropertyPages")
 #: whether the Rust renderer also renders the templates that read the builder itself, asking it
 #: what Jinja would ask (``native.live_html``): then Jinja renders no page of a build (but those
 #: of ``native.JINJA_TEMPLATES``, where the Lean module pages are not the native renderer's)
@@ -5748,6 +5750,48 @@ class Site:
         """For each theorem, the values of spaces it gives. (The native cell table,
         ``views.cell_table``, has this index of its own: this one is its reference.)"""
         der_by_tid: dict[str, list[Cell]] = {}
+        n_main = len(self.property_order)
+        c_spaces = list(self.c.spaces)
+        if (
+            n_main
+            and len(self.cells) == len(c_spaces) * n_main
+            and len(self.space_order) == len(c_spaces)
+            and tuple(self.property_order) == tuple(self.c.main_properties)
+        ):
+            # Walk spaces in `space_order` and properties in `property_order` + `secondary_properties`
+            # so every list is built directly in canonical order without sorting 600k cells.
+            space_pos = {sid: i * n_main for i, sid in enumerate(c_spaces)}
+            cells = self.cells
+            shown = self.shown_facts
+            sec_rank = {p: i for i, p in enumerate(self.c.secondary_properties)}
+            get = der_by_tid.get
+            for sid in self.space_order:
+                base = space_pos[sid]
+                for x in cells[base : base + n_main]:
+                    d = x.derivation
+                    if d is not None:
+                        tid = d.theorem
+                        if tid is not None:
+                            lst = get(tid)
+                            if lst is None:
+                                der_by_tid[tid] = [x]
+                            else:
+                                lst.append(x)
+                xs = shown.get(sid)
+                if xs:
+                    if len(xs) > 1:
+                        xs = sorted(xs, key=lambda x: sec_rank[x.property])
+                    for x in xs:
+                        d = x.derivation
+                        if d is not None:
+                            tid = d.theorem
+                            if tid is not None:
+                                lst = get(tid)
+                                if lst is None:
+                                    der_by_tid[tid] = [x]
+                                else:
+                                    lst.append(x)
+            return der_by_tid
         for x in self.cells:
             if x.derivation is not None and x.derivation.theorem is not None:
                 der_by_tid.setdefault(x.derivation.theorem, []).append(x)
@@ -7891,12 +7935,21 @@ class Site:
             and sum(1 for sp in self.c.spaces.values() if sp.family is None) >= 64
         )
 
+    def _use_native_properties(self) -> bool:
+        return (
+            NATIVE_VIEW_PAGES
+            and NATIVE_PROPERTY_PAGES
+            and views.NATIVE_CELLS
+            and len(self.c.properties) >= 32
+        )
+
     def _has_native_pages(self) -> bool:
         return (
             self.__dict__.get("_native_lean_proofs") is not None
             or self._use_native_catalogue()
             or self._use_native_theorems()
             or self._use_native_spaces()
+            or self._use_native_properties()
         )
 
     def python_page_specs(self) -> list[tuple[str, str, Any]]:
@@ -7911,6 +7964,8 @@ class Site:
             skip.add("theorem.html")
         if self._use_native_spaces():
             skip.add("space.html")
+        if self._use_native_properties():
+            skip.add("property.html")
         if skip:
             specs = [s for s in specs if s[1] not in skip]
         return specs
@@ -7938,7 +7993,8 @@ class Site:
         include_catalogue = self._use_native_catalogue()
         include_theorems = self._use_native_theorems()
         include_spaces = self._use_native_spaces()
-        if not include_lean and not include_catalogue and not include_theorems and not include_spaces:
+        include_properties = self._use_native_properties()
+        if not include_lean and not include_catalogue and not include_theorems and not include_spaces and not include_properties:
             return lambda: None
         rendered = native.start_native_pages(
             self,
@@ -7948,6 +8004,7 @@ class Site:
             include_catalogue=include_catalogue,
             include_theorems=include_theorems,
             include_spaces=include_spaces,
+            include_properties=include_properties,
         )
 
         def finish() -> None:

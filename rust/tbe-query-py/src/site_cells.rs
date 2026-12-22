@@ -442,6 +442,31 @@ impl PyCellTable {
         Ok(root_number)
     }
 
+    pub(crate) fn warm_properties_root(
+        &self,
+        py: Python<'_>,
+        root: &str,
+        props: &[(u32, bool, bool, bool)],
+    ) -> PyResult<u8> {
+        let root_number = self.root(root)?;
+        let mut specs = Vec::with_capacity(props.len() * 2);
+        for &(p, is_main, has_t, has_f) in props {
+            if is_main {
+                specs.push(Spec::Column { property: p });
+            } else {
+                if has_t {
+                    specs.push(Spec::FactSpaces { property: p, value: true });
+                }
+                if has_f {
+                    specs.push(Spec::FactSpaces { property: p, value: false });
+                }
+            }
+        }
+        let missing = py.detach(|| self.table.missing_batch(&specs, root_number));
+        self.supply_missing(py, missing, root)?;
+        Ok(root_number)
+    }
+
     pub(crate) fn derived_theorem_idx(&self, theorem: &str) -> Option<u32> {
         match self.theorem_index.get(theorem) {
             Some(&t) if !self.table.derived[t as usize].is_empty() => Some(t),

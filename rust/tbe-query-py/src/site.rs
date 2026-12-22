@@ -2001,6 +2001,246 @@ impl PySpacePages {
     }
 }
 
+/// Native parallel renderer for property pages (`tbe_site::property::PropertySite`).
+#[pyclass(name = "PropertyPages", module = "topology_by_example._query")]
+pub struct PyPropertyPages {
+    site: Mutex<Option<tbe_site::property::PropertySite>>,
+}
+
+#[pymethods]
+impl PyPropertyPages {
+    #[new]
+    #[allow(clippy::too_many_arguments)]
+    fn new(
+        py: Python<'_>,
+        head: &str,
+        props: &Bound<'_, PyAny>,
+        prop_meta: &Bound<'_, PyList>,
+        theorem_items: Vec<String>,
+        content_root: &str,
+        cell_table: PyRef<'_, crate::site_cells::PyCellTable>,
+    ) -> PyResult<Self> {
+        use pyo3::exceptions::PyValueError;
+        use pyo3::intern;
+        use rustc_hash::FxHashSet;
+        use tbe_site::property::{
+            PropertyDiagram, PropertyExample, PropertyHead, PropertyRecord, PropertySite,
+            PropertyTheorems, TheoremGroupPiece,
+        };
+
+        let parsed_head: PropertyHead = serde_json::from_str(head)
+            .map_err(|e| PyValueError::new_err(format!("invalid PropertyPages head JSON: {e}")))?;
+
+        let site_title = parsed_head
+            .site
+            .get("config")
+            .and_then(|c| c.get("title"))
+            .and_then(|t| t.as_str())
+            .unwrap_or("")
+            .to_string();
+        let drafts = parsed_head
+            .site
+            .get("drafts")
+            .and_then(|v| v.as_bool())
+            .unwrap_or(false);
+
+        let ct_arc = cell_table.table();
+        let root_prefix = format!("{}/", content_root.trim_end_matches('/'));
+        let rel_paths = |path: &str, fallback_base: &str| -> (String, String) {
+            if let Some(rest) = path.strip_prefix(&root_prefix) {
+                let base = match rest.rfind('/') {
+                    Some(k) => rest[..k].to_string(),
+                    None => String::new(),
+                };
+                (rest.to_string(), base)
+            } else {
+                (path.to_string(), fallback_base.to_string())
+            }
+        };
+
+        let count = prop_meta.len();
+        let mut records: Vec<PropertyRecord> = Vec::with_capacity(count);
+        let mut warm_props: Vec<(u32, bool, bool, bool)> = Vec::with_capacity(count);
+
+        let id_attr = intern!(py, "id");
+        let path_attr = intern!(py, "path");
+        let body_attr = intern!(py, "body");
+        let main_attr = intern!(py, "main");
+
+        for (p_obj, meta_obj) in props.try_iter()?.zip(prop_meta.iter()) {
+            let p = p_obj?;
+            let meta = meta_obj.cast::<PyTuple>()?;
+
+            let id: String = p.getattr(id_attr)?.extract()?;
+            let is_main: bool = p.getattr(main_attr)?.is_truthy()?;
+            let page_path = format!("properties/{id}.html");
+
+            let prop_idx = cell_table
+                .property_idx(&id)
+                .ok_or_else(|| PyValueError::new_err(format!("property {id} not in CellTable")))?;
+
+            let p_body: String = p.getattr(body_attr)?.cast::<PyString>()?.to_str()?.to_owned();
+            let (p_path, p_body_name, p_base_rel) = if p_body.trim().is_empty() {
+                (String::new(), String::new(), String::new())
+            } else {
+                let path_s: String = p.getattr(path_attr)?.str()?.extract()?;
+                let (bn, br) = rel_paths(&path_s, "properties");
+                (path_s, bn, br)
+            };
+
+            let title_text: String = meta.get_item(0)?.extract()?;
+            let name_html: String = meta.get_item(1)?.extract()?;
+            let diagrams_raw: Vec<(String, String, String)> = meta.get_item(2)?.extract()?;
+            let diagrams = diagrams_raw
+                .into_iter()
+                .map(|(key, node, label)| PropertyDiagram { key, node, label })
+                .collect();
+            let aliases_html: Vec<String> = meta.get_item(3)?.extract()?;
+            let see_lean_html: Option<String> = meta.get_item(4)?.extract()?;
+
+            let examples_raw: Vec<(String, usize, Vec<String>, usize)> =
+                meta.get_item(5)?.extract()?;
+            let examples = examples_raw
+                .into_iter()
+                .map(|(predicate_html, total, spaces_html, more)| PropertyExample {
+                    predicate_html,
+                    total,
+                    spaces_html,
+                    more,
+                })
+                .collect();
+
+            let theorems: Option<PropertyTheorems> = {
+                let thm_obj = meta.get_item(6)?;
+                if thm_obj.is_none() {
+                    None
+                } else {
+                    let thm_tup = thm_obj.cast::<PyTuple>()?;
+                    let thm_count: usize = thm_tup.get_item(0)?.extract()?;
+                    let pieces_list = thm_tup.get_item(1)?.cast_into::<PyList>()?;
+                    let mut pieces = Vec::with_capacity(pieces_list.len());
+                    for item in pieces_list.iter() {
+                        if let Ok(idx) = item.extract::<u32>() {
+                            pieces.push(TheoremGroupPiece::Item(idx));
+                        } else {
+                            let s: String = item.cast::<PyString>()?.to_str()?.to_owned();
+                            pieces.push(TheoremGroupPiece::Raw(s));
+                        }
+                    }
+                    Some(PropertyTheorems {
+                        count: thm_count,
+                        pieces,
+                    })
+                }
+            };
+
+            let slices_html: Vec<String> = meta.get_item(7)?.extract()?;
+            let has_predicate_html: Option<String> = meta.get_item(8)?.extract()?;
+            let lacks_predicate_html: Option<String> = meta.get_item(9)?.extract()?;
+            let references_html: Vec<String> = meta.get_item(10)?.extract()?;
+            let (has_true, has_false) = if is_main {
+                (false, false)
+            } else {
+                (
+                    ct_arc.spaces_with_fact(prop_idx, true).next().is_some(),
+                    ct_arc.spaces_with_fact(prop_idx, false).next().is_some(),
+                )
+            };
+
+            warm_props.push((prop_idx, is_main, has_true, has_false));
+
+            records.push(PropertyRecord {
+                id,
+                page_path,
+                prop_idx,
+                is_main,
+                title_text,
+                name_html,
+                diagrams,
+                aliases_html,
+                see_lean_html,
+                body: p_body,
+                path: p_path,
+                body_name: p_body_name,
+                base_rel: p_base_rel,
+                examples,
+                theorems,
+                slices_html,
+                has_true,
+                has_predicate_html,
+                has_false,
+                lacks_predicate_html,
+                references_html,
+            });
+        }
+
+        let ct_root = cell_table.warm_properties_root(py, "../", &warm_props)?;
+        let valid_tex: FxHashSet<String> = parsed_head.valid_tex.into_iter().collect();
+
+        let site = PropertySite {
+            site_title,
+            drafts,
+            site_json: parsed_head.site,
+            mathjax: tbe_site::engine::MathJax {
+                config_script: parsed_head.mathjax.config_script,
+                src: parsed_head.mathjax.src,
+                vendored: parsed_head.mathjax.vendored,
+                sri: parsed_head.mathjax.sri,
+            },
+            filter_theorems_html: parsed_head.filter_theorems_html,
+            filter_col_html: parsed_head.filter_col_html,
+            theorem_items,
+            content_url: parsed_head.content_url,
+            valid_tex,
+            cell_table: ct_arc,
+            cell_root: ct_root,
+            properties: records,
+        };
+
+        Ok(PyPropertyPages {
+            site: Mutex::new(Some(site)),
+        })
+    }
+
+    #[pyo3(signature = (templates, out, resources, host, site_error, check_scan=false, compact_links=0, max_threads=0))]
+    #[allow(clippy::too_many_arguments)]
+    fn render(
+        &self,
+        py: Python<'_>,
+        templates: PathBuf,
+        out: PathBuf,
+        resources: bool,
+        host: Py<PyAny>,
+        site_error: Bound<'_, PyAny>,
+        check_scan: bool,
+        compact_links: u8,
+        max_threads: usize,
+    ) -> PyResult<(Vec<(String, Option<PackedScan>)>, Vec<(String, String)>)> {
+        let site = self.site.lock().unwrap().take().ok_or_else(|| {
+            pyo3::exceptions::PyRuntimeError::new_err("the property pages were rendered already")
+        })?;
+        let host = PyHost {
+            obj: host,
+            lock: Mutex::new(()),
+            error: Mutex::new(None),
+        };
+        let result = py.detach(|| {
+            site.render(&templates, &out, resources, &host, check_scan, compact_links, max_threads)
+                .map(|(written, excluded)| {
+                    (compact_and_pack_written(written, compact_links, None, false), excluded)
+                })
+        });
+        if let Some(e) = host.error.lock().unwrap().take() {
+            return Err(e);
+        }
+        match result {
+            Ok((pages, excluded)) => Ok((prepacked_pages_to_py(py, pages)?, excluded)),
+            Err(RenderError::Host(m)) => Err(pyo3::exceptions::PyRuntimeError::new_err(m)),
+            Err(RenderError::Site(m)) => Err(PyErr::from_value(site_error.call1((m,))?)),
+        }
+    }
+}
+
 /// Pages ready for the native renderer (`PageRenderer.prepare`): their views as template values.
 #[pyclass(name = "ViewBatch")]
 pub struct PyViewBatch {

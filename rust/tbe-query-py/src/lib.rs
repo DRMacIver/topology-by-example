@@ -429,6 +429,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<site::PyCataloguePages>()?;
     m.add_class::<site::PyTheoremPages>()?;
     m.add_class::<site::PySpacePages>()?;
+    m.add_class::<site::PyPropertyPages>()?;
     m.add_class::<site::PyPageRenderer>()?;
     m.add_class::<site_cells::PyCellTable>()?;
     m.add_class::<site_cells::PyCellMarkup>()?;

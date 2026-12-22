@@ -19,6 +19,7 @@ pub mod lean;
 pub mod mathtext;
 pub mod notation;
 pub mod pages;
+pub mod property;
 pub mod reasons;
 pub mod space;
 pub mod theorem;

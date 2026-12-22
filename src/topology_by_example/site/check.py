@@ -793,7 +793,7 @@ class _PageAndResources(_Page):
                     if "\n" in chunk:
                         lineno += chunk.count("\n")
                 else:
-                    if "\n" in rawdata[i:j]:
+                    if find("\n", i, j) >= 0:
                         lineno += rawdata.count("\n", i, j)
                 i = j
                 if i == n:
@@ -847,30 +847,74 @@ class _PageAndResources(_Page):
                         self.in_code = in_code
                         i = gt + 1
                         continue
-                    if inner.startswith('a href="') and inner.endswith('"') and inner.find('"', 8) == len(inner) - 1:
-                        href = inner[8:-1]
-                        if "&" not in href and "<" not in href and "'" not in href and "\n" not in href:
-                            if href == "#main":
-                                self.landmarks.append(("a", None, None, None))
-                            links_append((href, lineno))
-                            self._style = False
-                            self._script = False
-                            body_start = gt + 1
-                            lt2 = find("<", body_start)
-                            if lt2 >= body_start and rawdata.startswith("</a>", lt2):
-                                if not in_script and not in_code:
-                                    if lt2 > body_start:
-                                        chunk = rawdata[body_start:lt2]
-                                        text_append(unescape(chunk) if "&" in chunk else chunk)
-                                        if "\n" in chunk:
-                                            lineno += chunk.count("\n")
-                                elif "\n" in rawdata[body_start:lt2]:
-                                    lineno += rawdata.count("\n", body_start, lt2)
-                                i = lt2 + 4
-                                continue
-                            stack_append(("a", lineno))
-                            i = body_start
-                            continue
+                    if inner == "br":
+                        self._style = False
+                        self._script = False
+                        i = gt + 1
+                        continue
+                    if inner.startswith("a ") and "<" not in inner and "'" not in inner and "\n" not in inner:
+                        if inner.startswith('a href="'):
+                            q2 = inner.find('"', 8)
+                            ok_a = (
+                                q2 == len(inner) - 1
+                                or (
+                                    q2 > 8
+                                    and inner.startswith(' title="', q2 + 1)
+                                    and inner.endswith('"')
+                                    and inner.find('"', q2 + 9) == len(inner) - 1
+                                )
+                            )
+                            if ok_a:
+                                href = inner[8:q2]
+                                if "&" not in href:
+                                    if href == "#main":
+                                        self.landmarks.append(("a", None, None, None))
+                                    links_append((href, lineno))
+                                    self._style = False
+                                    self._script = False
+                                    body_start = gt + 1
+                                    lt2 = find("<", body_start)
+                                    if lt2 >= body_start and rawdata.startswith("</a>", lt2):
+                                        if not in_script and not in_code:
+                                            if lt2 > body_start:
+                                                chunk = rawdata[body_start:lt2]
+                                                text_append(unescape(chunk) if "&" in chunk else chunk)
+                                                if "\n" in chunk:
+                                                    lineno += chunk.count("\n")
+                                        elif find("\n", body_start, lt2) >= 0:
+                                            lineno += rawdata.count("\n", body_start, lt2)
+                                        i = lt2 + 4
+                                        continue
+                                    stack_append(("a", lineno))
+                                    i = body_start
+                                    continue
+                        elif inner.startswith('a class="'):
+                            q2 = inner.find('"', 9)
+                            if q2 > 9 and inner.startswith(' href="', q2 + 1) and inner.endswith('"') and inner.find('"', q2 + 8) == len(inner) - 1:
+                                href = inner[q2 + 8 : -1]
+                                if "&" not in href:
+                                    if href == "#main":
+                                        cls_s = inner[9:q2]
+                                        self.landmarks.append(("a", None, None, cls_s if "&" not in cls_s else unescape(cls_s)))
+                                    links_append((href, lineno))
+                                    self._style = False
+                                    self._script = False
+                                    body_start = gt + 1
+                                    lt2 = find("<", body_start)
+                                    if lt2 >= body_start and rawdata.startswith("</a>", lt2):
+                                        if not in_script and not in_code:
+                                            if lt2 > body_start:
+                                                chunk = rawdata[body_start:lt2]
+                                                text_append(unescape(chunk) if "&" in chunk else chunk)
+                                                if "\n" in chunk:
+                                                    lineno += chunk.count("\n")
+                                        elif find("\n", body_start, lt2) >= 0:
+                                            lineno += rawdata.count("\n", body_start, lt2)
+                                        i = lt2 + 4
+                                        continue
+                                    stack_append(("a", lineno))
+                                    i = body_start
+                                    continue
                     sp = inner.find(" ")
                     if sp > 0:
                         tag = inner[:sp]
@@ -892,6 +936,12 @@ class _PageAndResources(_Page):
                                 i = gt + 1
                                 continue
                         elif tag in plain_start and "<" not in rest and "'" not in rest and "\n" not in rest:
+                            if rest.startswith('data-filter-group aria-labelledby="') and rest.endswith('"') and rest.find('"', 35) == len(rest) - 1:
+                                self._style = False
+                                self._script = False
+                                stack_append((tag, lineno))
+                                i = gt + 1
+                                continue
                             q1 = rest.find('"')
                             if q1 > 0 and rest.endswith('"'):
                                 q2 = rest.find('"', q1 + 1)
@@ -917,48 +967,44 @@ class _PageAndResources(_Page):
                                 elif q2 > q1 and rest[q2 + 1 : q2 + 2] == " ":
                                     a1 = rest[:q1]
                                     part2 = rest[q2 + 2 :]
-                                    if (
-                                        a1 == "class="
-                                        and part2.startswith('id="')
-                                        and part2.find('"', 4) == len(part2) - 1
-                                        and "&" not in part2
-                                    ):
-                                        id_val = part2[4:-1]
-                                        if id_val:
-                                            if id_val in ids:
-                                                problems_append(f"line {lineno}: duplicate id {id_val!r}")
-                                            ids_add(id_val)
-                                        self._style = False
-                                        self._script = False
-                                        stack_append((tag, lineno))
-                                        i = gt + 1
-                                        continue
-                        elif tag == "a" and rest.startswith('class="') and "<" not in rest and "'" not in rest and "\n" not in rest:
-                            q2 = rest.find('"', 7)
-                            if q2 > 7 and rest.startswith(' href="', q2 + 1) and rest.endswith('"') and rest.find('"', q2 + 8) == len(rest) - 1:
-                                href = rest[q2 + 8 : -1]
-                                if "&" not in href:
-                                    if href == "#main":
-                                        self.landmarks.append(("a", None, None, rest[7:q2] if "&" not in rest[7:q2] else unescape(rest[7:q2])))
-                                    links_append((href, lineno))
-                                    self._style = False
-                                    self._script = False
-                                    body_start = gt + 1
-                                    lt2 = find("<", body_start)
-                                    if lt2 >= body_start and rawdata.startswith("</a>", lt2):
-                                        if not in_script and not in_code:
-                                            if lt2 > body_start:
-                                                chunk = rawdata[body_start:lt2]
-                                                text_append(unescape(chunk) if "&" in chunk else chunk)
-                                                if "\n" in chunk:
-                                                    lineno += chunk.count("\n")
-                                        elif "\n" in rawdata[body_start:lt2]:
-                                            lineno += rawdata.count("\n", body_start, lt2)
-                                        i = lt2 + 4
-                                        continue
-                                    stack_append(("a", lineno))
-                                    i = body_start
-                                    continue
+                                    if a1 == "class=" and part2.startswith('id="'):
+                                        q4 = part2.find('"', 4)
+                                        ok_id = (
+                                            q4 == len(part2) - 1
+                                            or (
+                                                q4 > 4
+                                                and part2.startswith(' aria-labelledby="', q4 + 1)
+                                                and part2.find('"', q4 + 19) == len(part2) - 1
+                                            )
+                                        )
+                                        if ok_id and "&" not in part2[:q4]:
+                                            id_val = part2[4:q4]
+                                            if id_val:
+                                                if id_val in ids:
+                                                    problems_append(f"line {lineno}: duplicate id {id_val!r}")
+                                                ids_add(id_val)
+                                            self._style = False
+                                            self._script = False
+                                            stack_append((tag, lineno))
+                                            i = gt + 1
+                                            continue
+                                    elif a1 == "id=" and "&" not in rest[3:q2]:
+                                        q3 = part2.find('"')
+                                        if (
+                                            q3 > 0
+                                            and part2.find('"', q3 + 1) == len(part2) - 1
+                                            and part2[:q3] in ("class=", "data-combo=", "aria-labelledby=")
+                                        ):
+                                            id_val = rest[4:q2]
+                                            if id_val:
+                                                if id_val in ids:
+                                                    problems_append(f"line {lineno}: duplicate id {id_val!r}")
+                                                ids_add(id_val)
+                                            self._style = False
+                                            self._script = False
+                                            stack_append((tag, lineno))
+                                            i = gt + 1
+                                            continue
                 self.lineno = lineno
                 k = self.parse_starttag(i)
                 if k < 0:

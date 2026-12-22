@@ -82,9 +82,15 @@ def _documents(seed, count):
 
 def test_differential_fuzz():
     """Random small documents (as text and as UTF-8 bytes) load alike, or fail alike."""
-    for document in _documents(20261204, 1000):
-        for form in (document, document.encode("utf-8")):
-            assert outcome(safe_load_yaml, form) == outcome(yaml.safe_load, form), form
+    docs = list(_documents(20261204, 1000))
+
+    def _check_docs(chunk):
+        for document in chunk:
+            for form in (document, document.encode("utf-8")):
+                assert outcome(safe_load_yaml, form) == outcome(yaml.safe_load, form), form
+        return len(chunk)
+
+    _fork_count(docs, _check_docs)
 
 
 def test_stream_is_read_once():
