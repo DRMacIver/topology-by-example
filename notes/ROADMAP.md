@@ -62,6 +62,18 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
    - ***Compact Connected CW-Complexes*** (`compact-connected-cw-complexes`, `v0.8.0`): 19 algebraic, dimensional, and symmetry properties under the ambient compact connected CW-complex hypothesis (**443** candidates, **315** ZFC witnesses, top homology of homogeneous complexes, Hurewicz and Mayer–Vietoris homology obstructions, and 1-dimensional finite connected graph classification).
    - ***Other Properties*** (`other-properties`, `v0.5.0`): 26-property merge of the six earlier smaller studies (**3,503** ZFC + **49** conditional out of **5,226** candidates).
 
+### Artinian spaces
+
+The [Artinian classification](artinian/README.md) covers all 312
+properties, including the secondary ones. The 146,618,411 starting
+candidates reduce to 3,909,554 by 98 named implications. The
+constructions give 1,113,395 profiles in ZFC, 2,335,916 with
+opposite outcomes in recorded consistency contexts and 460,243
+equivalent to existence of a measurable cardinal. This includes
+22,682 finite profiles, all realised in ZFC. Use
+`python3 notes/artinian/classify.py` to check a key or to count
+completions of a partial assignment.
+
 ### Finite spaces study
 
 The new [finite $T_0$ study](finite-spaces-study/initial-search.md) has 32 coordinates.

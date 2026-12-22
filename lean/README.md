@@ -275,6 +275,11 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   D-spaces, H-spaces and completely normal semiregular spaces.
   `ArtinianFiniteUnitMovingMinima` treats moving closed points when
   no isolated points are present.
+  `ArtinianEndpointFixed` and `ArtinianMarkedNormalFixed` force fixed
+  points using complete normality, a generic point or a noncompact
+  normal component. `ArtinianHyperPseudo` restricts countable closed
+  sets in hyperconnected pseudonormal spaces. `ArtinianPowerIntervals`
+  constructs Toronto chains between the continuum and its power set.
   `ArtinianCountableFixed` uses least upper bounds of sequences to
   obtain the homeomorphism fixed-point property under countable
   compactness, coherence and rational acyclicity in the T₀ case.
@@ -320,6 +325,14 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianMarkedFiniteGroup`, `ArtinianMarkedMixed` and
   `ArtinianMarkedLift` treat finite groups on quotients and invariant
   subsums in spaces with different types of fibre.
+  `ArtinianLowerMotion` controls exchanges in ordered sums and
+  `ArtinianMovingGrowth` uses finite fibres of unbounded size over an
+  infinite chain. `ArtinianThickGeneric` enlarges the fibres over a
+  space with a generic point. `ArtinianFiniteUnitFanTop` and
+  `ArtinianFiniteUnitFan` give finite spaces with moving closed points,
+  while `ArtinianFiniteUnitCone` varies the isolated fibres with all
+  closed points retained. `ArtinianMovingClosedCuts` retains closed
+  cuts while removing all isolated marks.
   `ArtinianTipProduct`, `ArtinianTipMaps` and `ArtinianTipHomotopy`
   replace each nonclosed point by a copy of a finite space.
   `ArtinianTipMotion`, `ArtinianTipSections`, `ArtinianTipStems`,
