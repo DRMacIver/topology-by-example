@@ -18,8 +18,8 @@ use tbe_kernels::md::{LINK_OPEN, LINK_SEP};
 
 use crate::cells::{self, Spec as CellSpec};
 use crate::direct::{
-    assemble_page, clear_skip_math, is_clean_attr, mark_direct_has_math, push_skip_math,
-    take_body_buffer, write_base_footer, write_escaped,
+    assemble_page, clear_skip_math, has_usual_references, is_clean_attr, mark_direct_has_math,
+    push_skip_math, take_body_buffer, vouch_safe_html, write_base_footer, write_escaped,
 };
 use crate::engine::{
     can_dedup_dir, dedup_want_href, ensure_parent_dirs_fds, page_dir, recycle,
@@ -983,9 +983,13 @@ impl TheoremSite {
         out.push_str("\n\n");
 
         if let Some(stmt) = self.statement_html(t) {
+            let st_start = out.len();
             out.push_str("<p class=\"statement\">");
             out.push_str(&stmt);
             out.push_str("</p>");
+            if let Some(reg) = vouch_safe_html(&out, st_start, out.len()) {
+                regions.push(reg);
+            }
         }
         if let Some(href) = &t.see_lean_href {
             let sl_start = out.len();
@@ -1016,6 +1020,7 @@ impl TheoremSite {
             && t.axioms.is_empty()
             && t.kind != ThmKind::Transfer
             && !(t.kind == ThmKind::General && (!t.concerns_props.is_empty() || t.has_concerns_ops_raw));
+        let prose_start;
         if plain_zfc_facts {
             out.push_str("<dl class=\"facts\">\n  <div><dt>Axioms</dt><dd>ZFC only</dd></div>\n</dl>");
             regions.push(Region {
@@ -1027,7 +1032,9 @@ impl TheoremSite {
                 whole: true,
             });
             push_skip_math(facts_start, out.len());
-            out.push_str("\n\n<div class=\"prose\">\n");
+            out.push_str("\n\n");
+            prose_start = out.len();
+            out.push_str("<div class=\"prose\">\n");
         } else {
         out.push_str("<dl class=\"facts\">\n");
         if t.status != "lean" {
@@ -1084,16 +1091,32 @@ impl TheoremSite {
             }
             out.push_str("</dd></div>");
         }
-        out.push_str("</dl>\n\n<div class=\"prose\">\n");
+        out.push_str("</dl>");
+        if let Some(reg) = vouch_safe_html(&out, facts_start, out.len()) {
+            regions.push(reg);
+        }
+        out.push_str("\n\n");
+        prose_start = out.len();
+        out.push_str("<div class=\"prose\">\n");
         }
         let (body_html, excluded) = self.render_body(t, root, tex_lint, host)?;
         out.push_str(&body_html);
-        out.push_str("\n</div>\n\n");
+        out.push_str("\n</div>");
+        let prose_end = out.len();
+        if let Some(reg) = vouch_safe_html(&out, prose_start, prose_end) {
+            regions.push(reg);
+        }
+        out.push_str("\n\n");
 
         if let Some(conseq) = &t.consequences_html {
+            let c_start = out.len();
             out.push_str("<section aria-labelledby=\"consequences-h\">\n  <h2 id=\"consequences-h\">Consequences</h2>\n  ");
             out.push_str(conseq);
-            out.push_str("\n</section>\n");
+            out.push_str("\n</section>");
+            if let Some(reg) = vouch_safe_html(&out, c_start, out.len()) {
+                regions.push(reg);
+            }
+            out.push('\n');
         }
         out.push('\n');
 
@@ -1114,15 +1137,27 @@ impl TheoremSite {
         if has_uses {
             out.push_str("<section aria-labelledby=\"uses-h\">\n  <h2 id=\"uses-h\">Where it is used</h2>\n");
             for u in &t.impossible {
-                out.push_str("  <h3>Combinations it rules out</h3>\n  <p>In ");
+                out.push_str("  <h3>Combinations it rules out</h3>\n  ");
+                let p_start = out.len();
+                out.push_str("<p>In ");
                 out.push_str(&u.slice_link);
-                out.push_str(", no space is:</p>\n  <ul>");
+                out.push_str(", no space is:</p>");
+                if let Some(reg) = vouch_safe_html(&out, p_start, out.len()) {
+                    regions.push(reg);
+                }
+                out.push_str("\n  ");
+                let ul_start = out.len();
+                out.push_str("<ul>");
                 for e in &u.entries {
                     out.push_str("<li>");
                     out.push_str(e);
                     out.push_str("</li>");
                 }
-                out.push_str("</ul>\n");
+                out.push_str("</ul>");
+                if let Some(reg) = vouch_safe_html(&out, ul_start, out.len()) {
+                    regions.push(reg);
+                }
+                out.push('\n');
             }
             if let (Some(et_idx), Some(et)) = (t.example_thm_idx, &self.example_table) {
                 for &(study_idx, count) in &witnessed_studies {
@@ -1179,30 +1214,67 @@ impl TheoremSite {
             }
             out.push_str("  ");
             for g in &t.cited {
+                let cit_start = out.len();
                 out.push_str("<h3>");
                 write_escaped(&mut out, &g.heading);
                 out.push_str("</h3>\n<ul class=\"citations\">");
+                let mut cit_clean = is_clean_attr(root)
+                    && !g.heading.bytes().any(|b| matches!(b, b'{' | b'%' | b'\r'));
+                let mut cit_links: Vec<(String, u32)> = Vec::with_capacity(g.places.len());
                 for (href, label) in &g.places {
-                    out.push_str("<li><a href=\"");
+                    out.push_str("<li>");
+                    let a_off = (out.len() - cit_start) as u32;
+                    out.push_str("<a href=\"");
                     out.push_str(root);
                     out.push_str(href);
                     out.push_str("\">");
                     out.push_str(label);
                     out.push_str("</a></li>");
+                    if cit_clean {
+                        if is_clean_attr(href)
+                            && !label.contains(['<', '>', '{', '%', '\r'])
+                            && has_usual_references(label)
+                        {
+                            let mut full = String::with_capacity(root.len() + href.len());
+                            full.push_str(root);
+                            full.push_str(href);
+                            if dedup_want_href(&full) {
+                                cit_links.push((full, a_off));
+                            }
+                        } else {
+                            cit_clean = false;
+                        }
+                    }
                 }
-                out.push_str("</ul>\n");
+                out.push_str("</ul>");
+                if cit_clean {
+                    regions.push(Region {
+                        start: cit_start,
+                        end: out.len(),
+                        links: cit_links,
+                        ids: Vec::new(),
+                        landmarks: Vec::new(),
+                        whole: true,
+                    });
+                }
+                out.push('\n');
             }
             out.push_str("\n</section>\n");
         }
 
         if !t.references.is_empty() {
+            let refs_start = out.len();
             out.push_str("<section class=\"references\" aria-labelledby=\"refs-h\">\n  <h2 id=\"refs-h\">References</h2>\n  <ul class=\"refs\">");
             for r in &t.references {
                 out.push_str("<li>");
                 out.push_str(r);
                 out.push_str("</li>");
             }
-            out.push_str("</ul>\n</section>\n");
+            out.push_str("</ul>\n</section>");
+            if let Some(reg) = vouch_safe_html(&out, refs_start, out.len()) {
+                regions.push(reg);
+            }
+            out.push('\n');
         }
         out.push('\n');
         write_base_footer(&mut out, &mut regions, root);

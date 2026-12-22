@@ -7,7 +7,7 @@ clauses:
   - [~result.cardinality-2-to-c, arg1.cardinality-at-most-2-to-c]
   - [~arg1.cardinality-at-most-2-to-c, arg1.empty-space-property, result.cardinality-2-to-c]
 status: lean
-lean: TopologyByExample.IndiscreteFibres.blowPower_powerContinuum
+lean: TopologyByExample.IndiscreteProducts.blowPower_powerContinuum
 ---
 ## Statement
 

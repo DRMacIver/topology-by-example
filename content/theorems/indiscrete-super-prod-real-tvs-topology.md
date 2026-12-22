@@ -5,7 +5,7 @@ operator: indiscrete-super-prod
 clauses:
   - [~arg1.real-tvs-topology, result.real-tvs-topology]
 status: lean
-lean: TopologyByExample.IndiscreteFibres.super_realVectorTopology
+lean: TopologyByExample.IndiscreteProducts.super_realVectorTopology
 ---
 ## Statement
 

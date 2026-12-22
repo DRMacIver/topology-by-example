@@ -5,7 +5,7 @@ operator: single-point-power-blowup
 clauses:
   - [~arg1.collectionwise-hausdorff, result.collectionwise-hausdorff]
 status: lean
-lean: TopologyByExample.IndiscreteFibres.blowBy_collectionwise
+lean: TopologyByExample.IndiscreteProducts.blowBy_collectionwise
 ---
 ## Statement
 

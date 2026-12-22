@@ -5,7 +5,7 @@ operator: indiscrete-double
 rule: iff-all
 property: has-nontrivial-convergent-sequence
 status: lean
-lean: TopologyByExample.IndiscreteFibres.convergent_iff
+lean: TopologyByExample.IndiscreteProducts.convergent_iff
 ---
 ## Statement
 

@@ -17,8 +17,8 @@ use tbe_kernels::htmlscan::Region;
 
 use crate::direct::{
     assemble_page, clear_skip_math, is_clean_attr, is_clean_plain_html, is_clean_vouch_html,
-    push_skip_math, take_body_buffer, write_base_footer, write_direct_lean_code_locked,
-    write_escaped, write_notation_with,
+    push_skip_math, take_body_buffer, vouch_safe_html, write_base_footer,
+    write_direct_lean_code_locked, write_escaped, write_notation_with,
 };
 use crate::engine::{
     can_dedup_dir, dedup_want_href, ensure_parent_dirs_fds, page_dir, recycle, with_dir_dedup,
@@ -678,6 +678,7 @@ impl CatalogueSite {
 
         // Solved banner
         if let Some(ref sol) = p.solution {
+            let sol_start = out.len();
             out.push_str("<section class=\"op-solved-banner\" aria-labelledby=\"solved-h\">\n");
             if is_merged {
                 let surv_idx = p.survivor_idx.expect("merged problem has survivor");
@@ -761,11 +762,16 @@ impl CatalogueSite {
             }
             out.push_str("  <p class=\"muted\">Lean verifies the formal statement below as written; it does not check novelty or guarantee faithfulness to the printed source (see <a href=\"");
             out.push_str(root);
-            out.push_str("about.html#authorship\">verification boundaries</a>). Spot a formalisation mismatch or missing citation? <a href=\"https://github.com/DRMacIver/topology-by-example/issues\">Report it on GitHub</a>.</p>\n</section>\n");
+            out.push_str("about.html#authorship\">verification boundaries</a>). Spot a formalisation mismatch or missing citation? <a href=\"https://github.com/DRMacIver/topology-by-example/issues\">Report it on GitHub</a>.</p>\n</section>");
+            if let Some(reg) = vouch_safe_html(&out, sol_start, out.len()) {
+                regions.push(reg);
+            }
+            out.push('\n');
         }
 
         // Half awards
         if !p.half_awards.is_empty() {
+            let half_start = out.len();
             out.push_str("<section class=\"op-followup-banner\" aria-labelledby=\"half-h\">\n  <h2 id=\"half-h\">");
             if is_half_solved {
                 out.push_str("Half solved");
@@ -805,12 +811,17 @@ impl CatalogueSite {
                     p.remaining_points
                 );
             }
-            out.push_str("</section>\n");
+            out.push_str("</section>");
+            if let Some(reg) = vouch_safe_html(&out, half_start, out.len()) {
+                regions.push(reg);
+            }
+            out.push('\n');
         }
 
         // Merged-in problems
         if let Some(merged) = self.merged_from.get(&idx) {
             if !merged.is_empty() {
+                let m_start = out.len();
                 out.push_str("<section class=\"op-followup-banner\" aria-labelledby=\"merged-h\">\n  <h2 id=\"merged-h\">Equivalent problems merged into this one</h2>\n  <ul>\n");
                 for &(midx, negated) in merged {
                     let m = &self.problems[midx];
@@ -827,13 +838,18 @@ impl CatalogueSite {
                     }
                     out.push_str("</li>\n");
                 }
-                out.push_str("  </ul>\n</section>\n");
+                out.push_str("  </ul>\n</section>");
+                if let Some(reg) = vouch_safe_html(&out, m_start, out.len()) {
+                    regions.push(reg);
+                }
+                out.push('\n');
             }
         }
 
         // Bonus awards
         if let Some(bonuses) = self.bonuses.get(&idx) {
             if !bonuses.is_empty() {
+                let b_start = out.len();
                 out.push_str("<section class=\"op-section\" aria-labelledby=\"bonus-h\">\n  <h2 id=\"bonus-h\">Bonus awards</h2>\n  <ul>\n");
                 for b in bonuses {
                     let _ = write!(out, "    <li><strong>{} points</strong> to ", b.points);
@@ -849,7 +865,11 @@ impl CatalogueSite {
                     write_escaped(&mut out, &b.note);
                     out.push_str("</li>\n");
                 }
-                out.push_str("  </ul>\n</section>\n");
+                out.push_str("  </ul>\n</section>");
+                if let Some(reg) = vouch_safe_html(&out, b_start, out.len()) {
+                    regions.push(reg);
+                }
+                out.push('\n');
             }
         }
         out.push('\n');
@@ -857,6 +877,7 @@ impl CatalogueSite {
         // Follow-up problems
         if let Some(fus) = self.follow_ups.get(&idx) {
             if !fus.is_empty() {
+                let fu_start = out.len();
                 out.push_str("<section class=\"op-followup-banner\" aria-labelledby=\"followup-h\">\n  <h2 id=\"followup-h\">");
                 if fus.len() == 1 {
                     out.push_str("Follow-up problem</h2>\n  <p>We track revised formulations separately. Awards for the original statement stand.</p>\n  <ul>\n");
@@ -878,7 +899,11 @@ impl CatalogueSite {
                     write_escaped(&mut out, self.status_label(&fu.state));
                     out.push_str("</span></li>\n");
                 }
-                out.push_str("  </ul>\n</section>\n");
+                out.push_str("  </ul>\n</section>");
+                if let Some(reg) = vouch_safe_html(&out, fu_start, out.len()) {
+                    regions.push(reg);
+                }
+                out.push('\n');
             }
         }
         out.push('\n');
@@ -1049,6 +1074,7 @@ impl CatalogueSite {
         // Consequences
         if let Some(answers) = self.consequences.get(&idx) {
             if !answers.is_empty() {
+                let cq_start = out.len();
                 out.push_str("<section class=\"op-section\" aria-labelledby=\"consequences-h\">\n  <h2 id=\"consequences-h\">Consequences for other questions</h2>\n  <p>These implications concern the formal statements. For a consistency question,\n    the statement describes a witness in the same model of set theory.\n    Failure in one model leaves open whether a witness exists in another.</p>\n");
                 for group in answers {
                     out.push_str("  <h3>If the answer is ");
@@ -1091,7 +1117,11 @@ impl CatalogueSite {
                     }
                     out.push_str("  </ul>\n");
                 }
-                out.push_str("</section>\n");
+                out.push_str("</section>");
+                if let Some(reg) = vouch_safe_html(&out, cq_start, out.len()) {
+                    regions.push(reg);
+                }
+                out.push('\n');
             }
         }
         out.push('\n');
@@ -1175,9 +1205,13 @@ impl CatalogueSite {
                 whole: true,
             });
         }
-        out.push_str("\n  <pre class=\"lean-code\"><code>");
+        out.push_str("\n  ");
+        let lc_pre_start = out.len();
+        out.push_str("<pre class=\"lean-code\"><code>");
         let lc_start = out.len();
+        let mut lc_region_idx: Option<usize> = None;
         if let (Some((hl, _)), Some(chars)) = (&self.highlighter, hl_chars) {
+            let before_r = regions.len();
             write_direct_lean_code_locked(
                 &mut out,
                 &mut regions,
@@ -1190,6 +1224,9 @@ impl CatalogueSite {
                 chars,
                 host,
             )?;
+            if regions.len() == before_r + 1 && regions[before_r].start == lc_start {
+                lc_region_idx = Some(before_r);
+            }
         } else {
             let html = host
                 .highlight(
@@ -1205,7 +1242,21 @@ impl CatalogueSite {
         push_skip_math(lc_start, out.len());
 
         // Skeleton
-        out.push_str("</code></pre>\n  <details class=\"op-skeleton\">\n    <summary>Target theorem signatures (prove <code>P</code> or <code>¬ P</code>)</summary>\n    <pre class=\"op-pre\"><code>");
+        out.push_str("</code></pre>");
+        let lc_pre_end = out.len();
+        if let Some(ri) = lc_region_idx {
+            let delta = (lc_start - lc_pre_start) as u32;
+            let reg = &mut regions[ri];
+            for (_, off) in &mut reg.links {
+                *off += delta;
+            }
+            reg.start = lc_pre_start;
+            reg.end = lc_pre_end;
+            reg.whole = true;
+        }
+        out.push_str("\n  ");
+        let skel_det_start = out.len();
+        out.push_str("<details class=\"op-skeleton\">\n    <summary>Target theorem signatures (prove <code>P</code> or <code>¬ P</code>)</summary>\n    <pre class=\"op-pre\"><code>");
         let skel_start = out.len();
         out.push_str("import ");
         write_escaped(&mut out, &p.lean_module);
@@ -1230,15 +1281,30 @@ impl CatalogueSite {
         }
         let skel_end = out.len();
         push_skip_math(skel_start, skel_end);
-        regions.push(Region {
-            start: skel_start,
-            end: skel_end,
-            links: Vec::new(),
-            ids: Vec::new(),
-            landmarks: Vec::new(),
-            whole: false,
-        });
-        out.push_str("</code></pre>\n  </details>\n</section>\n\n");
+        out.push_str("</code></pre>\n  </details>");
+        let skel_det_end = out.len();
+        if !p.lean_module.bytes().any(|b| matches!(b, b'{' | b'%' | b'\r'))
+            && !p.lean_name.bytes().any(|b| matches!(b, b'{' | b'%' | b'\r'))
+        {
+            regions.push(Region {
+                start: skel_det_start,
+                end: skel_det_end,
+                links: Vec::new(),
+                ids: Vec::new(),
+                landmarks: Vec::new(),
+                whole: true,
+            });
+        } else {
+            regions.push(Region {
+                start: skel_start,
+                end: skel_end,
+                links: Vec::new(),
+                ids: Vec::new(),
+                landmarks: Vec::new(),
+                whole: false,
+            });
+        }
+        out.push_str("\n</section>\n\n");
 
         // Work box + prompt
         let wb_start = out.len();

@@ -5,7 +5,7 @@ operator: indiscrete-power-prod
 clauses:
   - [~arg1.real-tvs-topology, result.real-tvs-topology]
 status: lean
-lean: TopologyByExample.IndiscreteFibres.power_realVectorTopology
+lean: TopologyByExample.IndiscreteProducts.power_realVectorTopology
 ---
 ## Statement
 

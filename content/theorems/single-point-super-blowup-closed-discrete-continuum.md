@@ -5,7 +5,7 @@ operator: single-point-super-blowup
 rule: iff-all
 property: closed-discrete-continuum
 status: lean
-lean: TopologyByExample.IndiscreteFibres.blowBy_discrete
+lean: TopologyByExample.IndiscreteProducts.blowBy_discrete
 ---
 ## Statement
 

@@ -5,7 +5,7 @@ operator: indiscrete-super-prod
 clauses:
   - [~result.locally-countable, arg1.empty-space-property]
 status: lean
-lean: TopologyByExample.IndiscreteFibres.super_not_locallyCountable
+lean: TopologyByExample.IndiscreteProducts.super_not_locallyCountable
 ---
 ## Statement
 

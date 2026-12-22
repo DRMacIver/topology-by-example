@@ -4612,6 +4612,10 @@
     {
       "pattern": "0000010000011000001000001001111",
       "recipe": "sum(marked-railway(discrete-naturals), marker-tree-nat-rigid)"
+    },
+    {
+      "pattern": "1110000000000001110011100000000",
+      "recipe": "countable-power(sphere)"
     }
   ]
 }

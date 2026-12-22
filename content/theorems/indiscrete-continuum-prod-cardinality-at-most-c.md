@@ -5,7 +5,7 @@ operator: indiscrete-continuum-prod
 rule: iff-all
 property: cardinality-at-most-c
 status: lean
-lean: TopologyByExample.IndiscreteFibres.continuum_atMostContinuum
+lean: TopologyByExample.IndiscreteProducts.continuum_atMostContinuum
 ---
 ## Statement
 

@@ -5,7 +5,7 @@ operator: single-point-blowup
 rule: iff-all
 property: countable-extent
 status: lean
-lean: TopologyByExample.IndiscreteFibres.blowOne_extent
+lean: TopologyByExample.IndiscreteProducts.blowOne_extent
 ---
 ## Statement
 

@@ -5,7 +5,7 @@ operator: single-point-power-blowup
 clauses:
   - [~result.has-closed-point, arg1.has-closed-point]
 status: lean
-lean: TopologyByExample.IndiscreteFibres.blowBy_closedPoint
+lean: TopologyByExample.IndiscreteProducts.blowBy_closedPoint
 ---
 ## Statement
 

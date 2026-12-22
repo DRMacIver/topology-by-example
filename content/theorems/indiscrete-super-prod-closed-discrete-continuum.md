@@ -5,7 +5,7 @@ operator: indiscrete-super-prod
 clauses:
   - [~result.closed-discrete-continuum]
 status: lean
-lean: TopologyByExample.IndiscreteFibres.no_closedDiscreteContinuum
+lean: TopologyByExample.IndiscreteProducts.no_closedDiscreteContinuum
 ---
 ## Statement
 

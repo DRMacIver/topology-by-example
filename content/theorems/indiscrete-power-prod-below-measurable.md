@@ -5,7 +5,7 @@ operator: indiscrete-power-prod
 rule: iff-all
 property: below-measurable
 status: lean
-lean: TopologyByExample.IndiscreteFibres.power_belowMeasurable
+lean: TopologyByExample.IndiscreteProducts.power_belowMeasurable
 ---
 ## Statement
 

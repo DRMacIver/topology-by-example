@@ -5,7 +5,7 @@ operator: single-point-power-blowup
 clauses:
   - [~result.locally-countable, arg1.empty-space-property]
 status: lean
-lean: TopologyByExample.IndiscreteFibres.powerBlow_not_locallyCountable
+lean: TopologyByExample.IndiscreteProducts.powerBlow_not_locallyCountable
 ---
 ## Statement
 

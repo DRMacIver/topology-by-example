@@ -412,18 +412,26 @@ def test_parser_takes_accepted_real_formulas_and_their_mutations(real_content, _
     from topology_by_example.content import iter_records
     from topology_by_example.site.render import SiteError, extract_math
 
-    formulas: set[str] = set()
-    for rec in iter_records(real_content):
-        body = getattr(rec, "body", "")
-        if not body or "$" not in body:
-            continue
-        try:
-            formulas.update(latex for latex, _ in extract_math(body, "test")[1])
-        except SiteError:
-            continue
-    real = sorted(formulas)
+    if hasattr(_query, "extract_real_formulas"):
+        bodies = [
+            body
+            for rec in iter_records(real_content)
+            if (body := getattr(rec, "body", "")) and "$" in body
+        ]
+        real, plain = _query.extract_real_formulas(bodies)
+    else:
+        formulas: set[str] = set()
+        for rec in iter_records(real_content):
+            body = getattr(rec, "body", "")
+            if not body or "$" not in body:
+                continue
+            try:
+                formulas.update(latex for latex, _ in extract_math(body, "test")[1])
+            except SiteError:
+                continue
+        real = sorted(formulas)
+        plain = [f for f in real if _query.plain_tex(f)]
     assert len(real) > 5000
-    plain = [f for f in real if _query.plain_tex(f)]
     assert len(plain) > 0.9 * len(real)  # the acceptor spares the parser most of the formulas
     rng = random.Random(0)
     to_check = list(rng.sample(plain, 4000))

@@ -5,7 +5,7 @@ operator: indiscrete-double
 clauses:
   - [~result.real-tvs-topology, arg1.real-tvs-topology]
 status: lean
-lean: TopologyByExample.IndiscreteFibres.realVectorTopology_of_countable
+lean: TopologyByExample.IndiscreteProducts.realVectorTopology_of_countable
 ---
 ## Statement
 

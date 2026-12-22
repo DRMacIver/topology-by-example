@@ -5,7 +5,7 @@ operator: indiscrete-double
 clauses:
   - [result.countable-extent]
 status: lean
-lean: TopologyByExample.IndiscreteFibres.double_countableExtent
+lean: TopologyByExample.IndiscreteProducts.double_countableExtent
 ---
 ## Statement
 

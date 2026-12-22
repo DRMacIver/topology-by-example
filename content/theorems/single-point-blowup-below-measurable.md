@@ -5,7 +5,7 @@ operator: single-point-blowup
 rule: iff-all
 property: below-measurable
 status: lean
-lean: TopologyByExample.IndiscreteFibres.blowOne_belowMeasurable
+lean: TopologyByExample.IndiscreteProducts.blowOne_belowMeasurable
 ---
 ## Statement
 

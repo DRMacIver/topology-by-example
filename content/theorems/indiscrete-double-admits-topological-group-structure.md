@@ -5,7 +5,7 @@ operator: indiscrete-double
 rule: iff-all
 property: admits-topological-group-structure
 status: lean
-lean: TopologyByExample.IndiscreteFibres.topologicalGroup_iff
+lean: TopologyByExample.IndiscreteProducts.topologicalGroup_iff
 ---
 ## Statement
 

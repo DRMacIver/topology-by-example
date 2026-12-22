@@ -5,7 +5,7 @@ operator: indiscrete-double
 rule: iff-all
 property: cardinality-aleph-one
 status: lean
-lean: TopologyByExample.IndiscreteFibres.double_alephOne
+lean: TopologyByExample.IndiscreteProducts.double_alephOne
 ---
 ## Statement
 

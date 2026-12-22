@@ -5,7 +5,7 @@ operator: indiscrete-countable-prod
 rule: iff-all
 property: cardinality-aleph-one
 status: lean
-lean: TopologyByExample.IndiscreteFibres.countable_alephOne
+lean: TopologyByExample.IndiscreteProducts.countable_alephOne
 ---
 ## Statement
 

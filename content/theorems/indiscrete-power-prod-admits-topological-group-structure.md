@@ -5,7 +5,7 @@ operator: indiscrete-power-prod
 clauses:
   - [~arg1.admits-topological-group-structure, result.admits-topological-group-structure]
 status: lean
-lean: TopologyByExample.IndiscreteFibres.topologicalGroup
+lean: TopologyByExample.IndiscreteProducts.topologicalGroup
 ---
 ## Statement
 

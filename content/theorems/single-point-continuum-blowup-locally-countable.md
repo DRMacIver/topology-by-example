@@ -5,7 +5,7 @@ operator: single-point-continuum-blowup
 clauses:
   - [~result.locally-countable, arg1.empty-space-property]
 status: lean
-lean: TopologyByExample.IndiscreteFibres.continuumBlow_not_locallyCountable
+lean: TopologyByExample.IndiscreteProducts.continuumBlow_not_locallyCountable
 ---
 ## Statement
 

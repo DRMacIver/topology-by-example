@@ -5,7 +5,7 @@ operator: single-point-blowup
 rule: iff-all
 property: cardinality-2-to-c
 status: lean
-lean: TopologyByExample.IndiscreteFibres.blowOne_powerContinuum
+lean: TopologyByExample.IndiscreteProducts.blowOne_powerContinuum
 ---
 ## Statement
 

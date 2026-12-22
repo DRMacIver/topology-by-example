@@ -5,7 +5,7 @@ operator: single-point-countable-blowup
 rule: iff-all
 property: cardinality-aleph-one
 status: lean
-lean: TopologyByExample.IndiscreteFibres.blowCountable_alephOne
+lean: TopologyByExample.IndiscreteProducts.blowCountable_alephOne
 ---
 ## Statement
 

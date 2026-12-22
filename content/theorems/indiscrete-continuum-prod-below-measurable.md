@@ -5,7 +5,7 @@ operator: indiscrete-continuum-prod
 rule: iff-all
 property: below-measurable
 status: lean
-lean: TopologyByExample.IndiscreteFibres.continuum_belowMeasurable
+lean: TopologyByExample.IndiscreteProducts.continuum_belowMeasurable
 ---
 ## Statement
 

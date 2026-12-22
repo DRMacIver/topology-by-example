@@ -5,7 +5,7 @@ operator: single-point-countable-blowup
 rule: iff-all
 property: locally-countable
 status: lean
-lean: TopologyByExample.IndiscreteFibres.blowBy_locallyCountable
+lean: TopologyByExample.IndiscreteProducts.blowBy_locallyCountable
 ---
 ## Statement
 

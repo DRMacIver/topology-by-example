@@ -5,7 +5,7 @@ operator: single-point-countable-blowup
 clauses:
   - [arg1.empty-space-property, result.has-nontrivial-convergent-sequence]
 status: lean
-lean: TopologyByExample.IndiscreteFibres.blowBy_convergent
+lean: TopologyByExample.IndiscreteProducts.blowBy_convergent
 ---
 ## Statement
 

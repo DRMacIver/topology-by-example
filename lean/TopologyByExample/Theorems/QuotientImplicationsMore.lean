@@ -283,7 +283,8 @@ theorem hereditarilyCollectionwiseNormalSpace_of_countablyCompact [CountablyComp
     hereditaryCollectionwiseNormal_of_spread
 
 /-- A completely regular F-space is aspherical. -/
-theorem asphericalSpace_of_completelyRegular_fSpace [CompletelyRegularSpace X] [FSpace X] : AsphericalSpace X := by
+theorem asphericalSpace_of_completelyRegular_fSpace [CompletelyRegularSpace X] [FSpace X] :
+    AsphericalSpace X := by
   have := quotientT1 (X := X)
   have := (KolmogorovQuotient.completelyRegularSpace_iff (X := X)).2 inferInstance
   have := (KolmogorovQuotient.fSpace_iff (X := X)).2 inferInstance
@@ -315,7 +316,8 @@ theorem torsionFreeFundamentalGroupSpace_of_completelyRegular_fSpace [Completely
     TotallyPathDisconnectedSpace.torsionFreeFundamentalGroupSpace
 
 /-- A `k_ω₁` space in which closed sets are `Gδ` has density at most the continuum. -/
-theorem densityAtMostContinuum_of_kOmega_gDelta (h : CompactTests.KOmega false X) [GDeltaSpace X] : Cardinals.density X ≤ 𝔠 := by
+theorem densityAtMostContinuum_of_kOmega_gDelta (h : CompactTests.KOmega false X) [GDeltaSpace X] :
+    Cardinals.density X ≤ 𝔠 := by
   have := GDeltaSpace.r0 (X := X)
   have := quotientT1 (X := X)
   have := (KolmogorovQuotient.gDeltaSpace_iff (X := X)).2 inferInstance

@@ -39,7 +39,9 @@ def test_a_typical_page_is_scanned_natively_and_alike(resources):
 @pytest.mark.parametrize("snippet", [
     "<p id=a><p id=a></p></p>", "</p>", "<div><span></div>", "<b>", "<br/><br><hr/>",
     "<a href=x/>t</a>", "<a href='x'id=\"y\">t</a>", "<a href = \"x\" >t</a>", "<A HREF=X>t</A>",
-    "<input disabled value=\"\">", "<p>a < b</p>", "<p>{{ x }}</p>", "<p>{&#123; x</p>", "<code>{%</code>",
+    "<input disabled value=\"\">", "<p>a < b</p>", "<p>{{ x }}</p>",
+    '<p>%</p><ul><li><a href="x">}a</a></li></ul>', '<p>%</p><ul><li><a href="x">&rbrace;a</a></li></ul>',
+    "<p>{&#123; x</p>", "<code>{%</code>",
     "<script src=\"https://e.com/a.js\"></script>", "<script>var u = 'https://e.com/x';</script>",
     "<script type=\"text/plain\">https://e.com/x</script>", "<style>p { background: url(https://e.com/i.png) }</style>",
     "<p style=\"background:url('x.png')\">t</p>", "<img srcset=\"a.png 1x, https://e.com/b.png 2x\">",

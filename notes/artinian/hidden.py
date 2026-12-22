@@ -42,7 +42,9 @@ def terminal(c, th, selected):
 
     The open end is rigid, so there are infinitely many omissions.
     Two links on the final arm give no cut point. The terminal arm
-    test supplies the marked conflict and the closed point tests.
+    test supplies the marked conflict and the closed point tests. In
+    the collectionwise Hausdorff case we can also add a predecessor
+    at every closed point before removing isolated marks.
     """
     partners = [
         pair for pair in ends.models() if not pair[0][CLOSED] and pair[0]["rigid"]
@@ -67,6 +69,12 @@ def terminal(c, th, selected):
             marked = [((True, True, q[CWH], False, True, False), model)]
             name = f"{op}({label},{code})"
             yield False, True, (marked, q, False, hyp, name, lo, False, key)
+            if q[CWH]:
+                capped = {**q, CUT: True}
+                literals = tuple(th.lit(p, v) for p, v in capped.items())
+                yield False, True, (
+                    marked, capped, False, hyp, f"add-tip({name})", lo, True, literals
+                )
 
 
 def applications(c, th, bases, case):
@@ -112,6 +120,7 @@ def applications(c, th, bases, case):
 
 def check_pages(c):
     pages = {
+        "moving-closed-cuts-no-isolated": "MarkedFibres.Moving.Marks.closed_cuts",
         "product-moving-terminal-arms": "MarkedFibres.Moving.product_arms",
         "artinian-predecessor-cut-tests": "ChainAttachment.existing_tests",
         "infinite-moving-marked-indiscrete-fibres": "MarkedFibres.Moving.Marks.realize",

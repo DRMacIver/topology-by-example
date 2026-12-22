@@ -282,8 +282,13 @@ impl<'a> Parser<'a> {
             "false" => Ok(Expr::False),
             "open_problem" | "open-problem" => Ok(Expr::OpenProblem),
             _ => {
-                let idx = self.table.prop_idx(atom)?;
-                Ok(Expr::Prop(idx))
+                if let Ok(idx) = self.table.prop_idx(atom) {
+                    Ok(Expr::Prop(idx))
+                } else if self.table.ambient.iter().any(|a| a == atom) {
+                    Ok(Expr::True)
+                } else {
+                    Err(self.table.prop_idx(atom).unwrap_err())
+                }
             }
         }
     }

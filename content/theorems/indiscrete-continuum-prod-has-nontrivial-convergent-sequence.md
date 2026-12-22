@@ -5,7 +5,7 @@ operator: indiscrete-continuum-prod
 clauses:
   - [arg1.empty-space-property, result.has-nontrivial-convergent-sequence]
 status: lean
-lean: TopologyByExample.IndiscreteFibres.empty_or_convergent
+lean: TopologyByExample.IndiscreteProducts.empty_or_convergent
 ---
 ## Statement
 

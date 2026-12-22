@@ -1517,6 +1517,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("--all", dest="all_studies", action="store_true", help="Scan across all sparse studies.")
     p.add_argument("--operators", default=None, help="Comma-separated operator IDs (default: all Lean unary + binary).")
     p.add_argument("--axioms", default="", help="Comma-separated active axiom IDs for conditional witness discovery.")
+    p.add_argument("--sweep-axioms", action="store_true", help="Sweep consistency-covered axiom contexts (strictly bounded by --sweep-timeout-ms).")
+    p.add_argument("--sweep-timeout-ms", type=int, default=15000, help="Overall wall-clock cap in ms for --sweep-axioms (default: 15000).")
     p.add_argument("--no-study-seeds", action="store_true", help="Do not seed from existing study witnesses.")
     p.add_argument("--no-expand-unary-seeds", action="store_true", help="Do not retain non-hit depth-1 unary images as binary seeds.")
     p.add_argument("--no-unary", action="store_true", help="Skip unary operator pass.")
@@ -1541,6 +1543,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("--exclude-open-problems", action="store_true", help="Exclude rows tagged with an open problem.")
     p.add_argument("--timeout-ms", type=int, default=5000, help="Hard wall-clock timeout per study in ms (default: 5000).")
     p.add_argument("--top", type=int, default=25, help="Max aggregated obligations to display (default: 25).")
+    p.add_argument("--per-study", type=int, default=0, help="With --all, cap obligations per study before merging (0 = unlimited).")
     _add_common_filter_args(p)
 
     p = sub.add_parser(
@@ -1823,38 +1826,92 @@ def main(argv: Sequence[str] | None = None) -> int:
             else [eng.study(args.study)]
         )
         raw_axioms = _parse_csv_list(args.axioms) if args.axioms else []
-        closed_axioms: list[str] | None = None
-        if raw_axioms:
+        if raw_axioms and args.sweep_axioms:
+            ap.error("discover: --axioms and --sweep-axioms are mutually exclusive")
+        axiom_contexts: list[tuple[list[str], list[str] | None]] = []
+        if args.sweep_axioms:
+            from .content import axiom_closure, consistency_covered
+            c_ax = load_content(args.content)
+            seen_ctx: set[tuple[str, ...]] = set()
+            cand_ctxs: list[tuple[str, ...]] = []
+            for st in target_studies:
+                for ax_info in st.axioms():
+                    ctx = tuple(sorted(ax_info["axioms"]))
+                    if ctx and ctx not in seen_ctx:
+                        seen_ctx.add(ctx)
+                        cand_ctxs.append(ctx)
+            for sp in c_ax.spaces.values():
+                if sp.requires:
+                    ctx = tuple(sorted(sp.requires))
+                    if ctx not in seen_ctx:
+                        seen_ctx.add(ctx)
+                        cand_ctxs.append(ctx)
+            for ctx in sorted(cand_ctxs):
+                if consistency_covered(c_ax, list(ctx)):
+                    axiom_contexts.append((list(ctx), sorted(axiom_closure(c_ax, list(ctx)))))
+            # Weaker contexts come first, so that --apply records an example under one of them.
+            axiom_contexts.sort(key=lambda entry: (len(entry[1] or ()), entry[0]))
+        elif raw_axioms:
             from .content import axiom_closure, consistency_covered
             c_ax = load_content(args.content)
             if args.apply and not consistency_covered(c_ax, raw_axioms):
                 ap.error(f"discover --apply: axioms {raw_axioms!r} have no recorded joint consistency")
-            closed_axioms = sorted(axiom_closure(c_ax, raw_axioms))
+            axiom_contexts.append((raw_axioms, sorted(axiom_closure(c_ax, raw_axioms))))
+        else:
+            axiom_contexts.append(([], None))
+
         reports = []
-        for st in target_studies:
-            rs_d = _select_rowset(st, args.status, args.where)
-            if args.exclude_open_problems:
-                rs_d = rs_d.where("~open_problem")
-            if rs_d.count() == 0:
-                continue
-            rep = rs_d.discover(
-                qe,
-                operators=ops,
-                axioms=closed_axioms,
-                seed_study_witnesses=not args.no_study_seeds,
-                expand_unary_seeds=not args.no_expand_unary_seeds,
-                run_unary=not args.no_unary,
-                run_binary=not args.no_binary,
-                rounds=args.rounds,
-                backward_limit=args.backward_limit,
-                max_depth=args.max_depth,
-                timeout_ms=args.timeout_ms,
+        sweep_start = time.monotonic()
+        sweep_budget_s = (args.sweep_timeout_ms / 1000.0) if (args.sweep_axioms and args.sweep_timeout_ms > 0) else None
+        sweep_timed_out = False
+        for raw_ax, closed_ax in axiom_contexts:
+            if sweep_budget_s is not None and (time.monotonic() - sweep_start) >= sweep_budget_s:
+                sweep_timed_out = True
+                break
+            for st in target_studies:
+                if sweep_budget_s is not None and (time.monotonic() - sweep_start) >= sweep_budget_s:
+                    sweep_timed_out = True
+                    break
+                rs_d = _select_rowset(st, args.status, args.where)
+                if args.exclude_open_problems:
+                    rs_d = rs_d.where("~open_problem")
+                if rs_d.count() == 0:
+                    continue
+                eff_timeout_ms = args.timeout_ms
+                if sweep_budget_s is not None:
+                    rem_ms = int((sweep_budget_s - (time.monotonic() - sweep_start)) * 1000)
+                    if rem_ms < 50:
+                        sweep_timed_out = True
+                        break
+                    eff_timeout_ms = min(eff_timeout_ms, rem_ms)
+                rep = rs_d.discover(
+                    qe,
+                    operators=ops,
+                    axioms=closed_ax,
+                    seed_study_witnesses=not args.no_study_seeds,
+                    expand_unary_seeds=not args.no_expand_unary_seeds,
+                    run_unary=not args.no_unary,
+                    run_binary=not args.no_binary,
+                    rounds=args.rounds,
+                    backward_limit=args.backward_limit,
+                    max_depth=args.max_depth,
+                    timeout_ms=eff_timeout_ms,
+                )
+                rep["axioms"] = raw_ax
+                reports.append(rep)
+
+        cut_short = sum(1 for rep in reports if rep["timed_out"])
+        if args.sweep_axioms and (sweep_timed_out or cut_short):
+            print(
+                f"sweep cut short: {cut_short} of {len(reports)} search(es) hit their time limit"
+                + (f", and --sweep-timeout-ms {args.sweep_timeout_ms} ended the sweep early" if sweep_timed_out else ""),
+                file=sys.stderr,
             )
-            reports.append(rep)
 
         applied_counts: dict[str, int] = {}
         rejected_notes: dict[str, list[str]] = {}
-        if args.apply and not raw_axioms:
+        problem_notes: dict[str, list[str]] = {}
+        if args.apply and not raw_axioms and not args.sweep_axioms:
             from .sparse_studies import (
                 WITNESSES_FORMAT,
                 check_witness,
@@ -1891,30 +1948,30 @@ def main(argv: Sequence[str] | None = None) -> int:
                     settled = row_problems(c_apply, sl, sparse_word(h["pattern"]))
                     if settled:
                         pids = ", ".join(sorted({pid for pid, _ in settled}))
-                        rejected_notes.setdefault(sid, []).append(
-                            f"NOTE: {h['recipe']} settles open problem(s) [{pids}] — update content/problems/!"
+                        problem_notes.setdefault(sid, []).append(
+                            f"{h['recipe']} settles open problem(s) [{pids}] — update content/problems/"
                         )
                 if added > 0:
                     write_witnesses_config(
                         sl.sparse.path, {"format": WITNESSES_FORMAT, "witnesses": existing}
                     )
                 applied_counts[sid] = added
-        elif args.apply and raw_axioms:
+        elif args.apply and (raw_axioms or args.sweep_axioms):
             from .sparse_studies import conditional_witnesses, recipe_pattern, word as sparse_word
             c_apply = load_content(args.content)
-            ax_tuple = tuple(raw_axioms)
-            ax_yaml = "[" + ", ".join(raw_axioms) + "]"
+            by_study: dict[str, list[tuple[list[str], dict[str, Any]]]] = {}
             for rep in reports:
-                if not rep["hits"]:
-                    continue
-                sid = rep["study"]
+                for h in rep["hits"]:
+                    by_study.setdefault(rep["study"], []).append((rep["axioms"], h))
+            for sid, items in by_study.items():
                 sl = c_apply.slices[sid]
                 if sl.sparse is None:
                     continue
                 existing_cond_rows = set(conditional_witnesses(c_apply, sl).keys())
                 existing_recipes = {(e.recipe, e.axioms) for e in sl.sparse.conditional_recipes}
                 new_entries: list[str] = []
-                for h in rep["hits"]:
+                for rep_ax, h in items:
+                    ax_tuple = tuple(rep_ax)
                     w = sparse_word(h["pattern"])
                     if w in existing_cond_rows or (h["recipe"], ax_tuple) in existing_recipes:
                         continue
@@ -1937,13 +1994,21 @@ def main(argv: Sequence[str] | None = None) -> int:
                             f"{h['recipe']}: holds in ZFC, so apply it without --axioms"
                         )
                         continue
+                    # Record only the axioms that the example uses.
+                    for ax in rep_ax:
+                        fewer = tuple(a for a in ax_tuple if a != ax)
+                        try:
+                            if recipe_pattern(c_apply, sl.properties, h["recipe"], fewer, sl.ambient)[0] == w:
+                                ax_tuple = fewer
+                        except (ValueError, KeyError):
+                            pass  # (needs `ax`)
+                    ax_yaml = "[" + ", ".join(ax_tuple) + "]"
                     existing_cond_rows.add(w)
                     existing_recipes.add((h["recipe"], ax_tuple))
                     new_entries.append(f"  - recipe: {h['recipe']}\n    axioms: {ax_yaml}\n")
                 if new_entries:
                     slice_md = args.content / "slices" / f"{sid}.md"
                     text = slice_md.read_text(encoding="utf-8")
-                    # Insert right before the closing YAML front-matter delimiter `---`.
                     end_idx = text.find("\n---\n", 4)
                     if end_idx == -1:
                         rejected_notes.setdefault(sid, []).append(
@@ -1960,38 +2025,57 @@ def main(argv: Sequence[str] | None = None) -> int:
                     applied_counts[sid] = 0
 
         if args.format == "json":
-            out_json: Any = reports if scan_all else (reports[0] if reports else {})
+            out_json: Any = reports if (scan_all or args.sweep_axioms) else (reports[0] if reports else {})
             if args.apply:
-                out_json = {"applied": applied_counts, "rejected": rejected_notes, "reports": reports}
+                out_json = {
+                    "applied": applied_counts,
+                    "rejected": rejected_notes,
+                    "open_problems": problem_notes,
+                    "reports": reports,
+                }
             sys.stdout.write(json.dumps(out_json, indent=2, ensure_ascii=False) + "\n")
             return 0
 
+        show_ax = bool(args.sweep_axioms)
         all_rows = []
         for rep in reports:
             if args.format == "table":
                 to_s = " [TIMED OUT]" if rep["timed_out"] else ""
                 sid = rep["study"]
+                ax_tag = f" axioms={','.join(rep['axioms'])}" if rep.get("axioms") else ""
+                if show_ax and not rep["hits"]:
+                    continue
                 app_s = f", applied={applied_counts.get(sid, 0)}" if args.apply else ""
                 rej_list = rejected_notes.get(sid, [])
                 rej_s = f", rejected={len(rej_list)}" if rej_list else ""
                 print(
-                    f"[{sid}] hits={len(rep['hits'])}/{rep['initial_targets']} "
+                    f"[{sid}{ax_tag}] hits={len(rep['hits'])}/{rep['initial_targets']} "
                     f"(eval={rep['evaluated']}, seeds={rep['seeds']}, {rep['elapsed_ms']} ms{to_s}{app_s}{rej_s})"
                 )
                 for note in rej_list[:5]:
                     print(f"  skipped by check_witness: {note}")
+                for note in problem_notes.get(sid, [])[:5]:
+                    print(f"  open-problem note: {note}")
             for h in rep["hits"]:
-                r_out = [rep["study"], h["source"], h["depth"], h["pattern"], h["recipe"]] if scan_all else [
-                    h["source"], h["depth"], h["pattern"], h["recipe"]
-                ]
+                r_out: list[Any] = []
+                if scan_all:
+                    r_out.append(rep["study"])
+                if show_ax:
+                    r_out.append(",".join(rep.get("axioms") or []))
+                r_out.extend([h["source"], h["depth"], h["pattern"], h["recipe"]])
                 all_rows.append(r_out)
         if all_rows:
-            headers = (["study"] if scan_all else []) + ["source", "depth", "pattern", "recipe"]
-            ra = {2} if scan_all else {1}
-            _emit_tabular(args.format, headers, all_rows, reports, ra)
+            headers = (["study"] if scan_all else []) + (["axioms"] if show_ax else []) + ["source", "depth", "pattern", "recipe"]
+            depth_col = (1 if scan_all else 0) + (1 if show_ax else 0) + 1
+            _emit_tabular(args.format, headers, all_rows, reports, {depth_col})
         elif args.format != "table":
-            headers = (["study"] if scan_all else []) + ["source", "depth", "pattern", "recipe"]
+            headers = (["study"] if scan_all else []) + (["axioms"] if show_ax else []) + ["source", "depth", "pattern", "recipe"]
             _emit_tabular(args.format, headers, [], reports, set())
+        elif show_ax:
+            to_note = " [SWEEP TIMED OUT]" if sweep_timed_out else ""
+            print(f"Swept {len(reports)} (study, axiom) pair(s) across {len(axiom_contexts)} context(s): 0 new hits{to_note}.")
+        if args.format == "table" and show_ax and all_rows and sweep_timed_out:
+            print(f"(Stopped early at --sweep-timeout-ms {args.sweep_timeout_ms}; {len(reports)}/{len(axiom_contexts) * len(target_studies)} pairs checked.)")
         return 0
 
     if args.cmd == "near-misses":
@@ -2025,10 +2109,31 @@ def main(argv: Sequence[str] | None = None) -> int:
                 timeout_ms=args.timeout_ms,
             )
             reports.append(rep)
-            for o in rep["obligations"]:
+            obligs_st = rep["obligations"]
+            if scan_all and args.per_study > 0:
+                obligs_st = obligs_st[: args.per_study]
+            for o in obligs_st:
                 merged_obligs.append({"study": st.id, **o})
+        def _flip_prio(o: dict[str, Any]) -> int:
+            fs = o.get("flip_status")
+            if fs == "unresolved":
+                return 0
+            if fs in ("cond_refuted_only", "cond_witness_only"):
+                return 1
+            if fs in ("zfc_witness", "independent"):
+                return 3
+            return 2
+
         merged_obligs.sort(
-            key=lambda o: (-o["unlock_count"], len(o["missing_facts"]), len(o["requires"]), o["study"], o["recipe"])
+            key=lambda o: (
+                -o["unlock_count"],
+                len(o["missing_facts"]),
+                o.get("raw_unknown_count", len(o["missing_facts"])),
+                _flip_prio(o),
+                len(o["requires"]),
+                o["study"],
+                o["recipe"],
+            )
         )
         shown = merged_obligs[: args.top] if args.top > 0 else merged_obligs
         if args.format == "table":
@@ -2041,14 +2146,25 @@ def main(argv: Sequence[str] | None = None) -> int:
             if not shown:
                 print("No 0-contradiction near-misses found within limits.")
                 return 0
-        headers = (["study"] if scan_all else []) + ["unlocks", "missing", "recipe", "missing_facts", "requires"]
+        headers = (["study"] if scan_all else []) + ["unlocks", "missing", "flip", "recipe", "missing_facts", "requires"]
         ra = {1, 2} if scan_all else {0, 1}
+
+        def _fmt_flip(o: dict[str, Any]) -> str:
+            fs = o.get("flip_status")
+            if fs:
+                return str(fs)
+            raw_u = o.get("raw_unknown_count")
+            if raw_u is not None and raw_u > len(o["missing_facts"]):
+                return f"{raw_u} unk"
+            return ""
+
         rows = [
             (
                 ([o["study"]] if scan_all else [])
                 + [
                     o["unlock_count"],
                     len(o["missing_facts"]),
+                    _fmt_flip(o),
                     o["recipe"],
                     ", ".join(o["missing_facts"]),
                     ", ".join(o["requires"]),
@@ -2090,6 +2206,13 @@ def main(argv: Sequence[str] | None = None) -> int:
                 print(f"Fails ambient: {', '.join(rep['ambient_failed'])}")
             if rep["ambient_unknown"]:
                 print(f"Unknown ambient: {', '.join(rep['ambient_unknown'])}")
+            comps = rep.get("completions") or []
+            if comps:
+                non_ref = [c for c in comps if c["status"] != "refuted"]
+                print(f"Candidate completions ({len(non_ref)}/{len(comps)} not refuted):")
+                for c in non_ref:
+                    assign_s = ", ".join(p if v else f"~{p}" for p, v in c["assignment"])
+                    print(f"  {assign_s:55s} -> {c['status']}")
         return 0
 
     study = eng.study(args.study)

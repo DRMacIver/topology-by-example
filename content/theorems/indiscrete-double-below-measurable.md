@@ -5,7 +5,7 @@ operator: indiscrete-double
 rule: iff-all
 property: below-measurable
 status: lean
-lean: TopologyByExample.IndiscreteFibres.double_belowMeasurable
+lean: TopologyByExample.IndiscreteProducts.double_belowMeasurable
 ---
 ## Statement
 

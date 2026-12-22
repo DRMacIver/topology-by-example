@@ -5,7 +5,7 @@ operator: single-point-blowup
 clauses:
   - [~result.has-isolated-point, arg1.has-isolated-point]
 status: lean
-lean: TopologyByExample.IndiscreteFibres.blowOne_isolated
+lean: TopologyByExample.IndiscreteProducts.blowOne_isolated
 ---
 ## Statement
 

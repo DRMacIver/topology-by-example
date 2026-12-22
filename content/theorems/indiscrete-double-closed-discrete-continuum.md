@@ -5,7 +5,7 @@ operator: indiscrete-double
 clauses:
   - [~result.closed-discrete-continuum]
 status: lean
-lean: TopologyByExample.IndiscreteFibres.double_no_closedDiscreteContinuum
+lean: TopologyByExample.IndiscreteProducts.double_no_closedDiscreteContinuum
 ---
 ## Statement
 

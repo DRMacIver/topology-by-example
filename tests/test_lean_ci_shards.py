@@ -82,7 +82,9 @@ def _run_live_rebalance(tmp_path: Path):
         stderr=subprocess.PIPE,
         text=True,
     )
-    p1 = shards.rebalance_plan(plan_path, lean_dir, build_dir, out1, after_wave=0)
+    timings = shards._load_timings(shards.DEFAULT_TIMINGS_PATH)
+    live_graph = shards._load_graph(lean_dir, timings)
+    p1 = shards.rebalance_plan(plan_path, lean_dir, build_dir, out1, after_wave=0, _graph=live_graph)
     _, stderr = proc.communicate()
     assert proc.returncode == 0, f"rebalance subprocess failed: {stderr}"
     out1_text = out1.read_text(encoding="utf-8")
@@ -105,7 +107,7 @@ def _run_live_rebalance(tmp_path: Path):
             encoding="utf-8",
         )
     out3 = tmp_path / "rebalanced_w1.json"
-    p3 = shards.rebalance_plan(out1, lean_dir, build_dir, out3, after_wave=1)
+    p3 = shards.rebalance_plan(out1, lean_dir, build_dir, out3, after_wave=1, _graph=live_graph)
     return init_plan, speeds, out1_text, out2_text, p1, p3
 
 
@@ -128,11 +130,13 @@ def _run_dual_silos(tmp_path: Path):
             json.dumps({"worker": f"{idx:02d}", "wave_index": 0, "speed_ratio": ratio}),
             encoding="utf-8",
         )
+    timings = shards._load_timings(shards.DEFAULT_TIMINGS_PATH)
+    live_graph = shards._load_graph(lean_dir, timings)
     out0 = tmp_path / "r0.json"
-    p0 = shards.rebalance_plan(plan_path, lean_dir, build_dir, out0, after_wave=0)
+    p0 = shards.rebalance_plan(plan_path, lean_dir, build_dir, out0, after_wave=0, _graph=live_graph)
     silo_workers = [s["worker"] for s in p0["silos"]]
     out1 = tmp_path / "r1.json"
-    p1 = shards.rebalance_plan(out0, lean_dir, build_dir, out1, after_wave=1)
+    p1 = shards.rebalance_plan(out0, lean_dir, build_dir, out1, after_wave=1, _graph=live_graph)
     for wi in (1, 2):
         for idx, ratio in enumerate(speeds):
             w = f"{idx:02d}"
@@ -143,9 +147,9 @@ def _run_dual_silos(tmp_path: Path):
                 encoding="utf-8",
             )
     out2 = tmp_path / "r2.json"
-    p2 = shards.rebalance_plan(out1, lean_dir, build_dir, out2, after_wave=2)
+    p2 = shards.rebalance_plan(out1, lean_dir, build_dir, out2, after_wave=2, _graph=live_graph)
     out2_b = tmp_path / "r2_b.json"
-    p2_b = shards.rebalance_plan(out1, lean_dir, build_dir, out2_b, after_wave=2)
+    p2_b = shards.rebalance_plan(out1, lean_dir, build_dir, out2_b, after_wave=2, _graph=live_graph)
     return init_plan, out0, p0, p1, out2, p2, p2_b
 
 

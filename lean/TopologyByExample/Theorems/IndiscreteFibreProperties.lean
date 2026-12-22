@@ -36,7 +36,7 @@ universe u
 
 namespace TopologyByExample
 
-namespace IndiscreteFibres
+namespace IndiscreteProducts
 
 /-! ### Cardinal arithmetic -/
 
@@ -1216,6 +1216,6 @@ theorem double_no_closedDiscreteContinuum {X : Type u} [TopologicalSpace X] :
     ⟨⟨⟨false⟩, ⟨true⟩, fun h ↦ Bool.false_ne_true (congrArg IndiscreteBool.val h)⟩⟩
   exact no_closedDiscreteContinuum
 
-end IndiscreteFibres
+end IndiscreteProducts
 
 end TopologyByExample

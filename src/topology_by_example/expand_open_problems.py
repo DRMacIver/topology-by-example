@@ -65,9 +65,14 @@ from .open_problems import (
     TYPE_SLUGS,
     is_frontier_module,
     load_open_problems_catalogue,
+    read_catalogue_dedup_fast,
     read_catalogue_json,
     validate_difficulty,
 )
+try:
+    from ._query import parse_frontier_lean_defs as _NATIVE_PARSE_FRONTIER_DEFS
+except ImportError:
+    _NATIVE_PARSE_FRONTIER_DEFS = None
 from .sharpness import _load_pibase_space_rows, analyze_sharpness
 
 ADMISSIONS_MODULE = f"{FRONTIER_NAMESPACE}.Admissions"
@@ -597,12 +602,22 @@ class ExistingOpenProblemsIndex:
                 prop_head_to_id.setdefault(head, pid)
                 prop_head_to_id.setdefault(short_head, pid)
 
-        # Space Lean type -> space_id lookup
+        # Space Lean type -> space_id lookup, indexed by longest Lean identifier token so
+        # non-query definitions only scan the ~1–3 candidate spaces whose anchor token appears.
         space_lean_to_id: dict[str, str] = {
             ty: sid
             for sid, sp in content.spaces.items()
             if (ty := _space_lean_type(sp))
         }
+        space_by_token: dict[str, list[tuple[str, str]]] = {}
+        space_no_token: list[tuple[str, str]] = []
+        for sp_lean, sid in space_lean_to_id.items():
+            toks = _HEAD_TOKEN_RE.findall(sp_lean)
+            if toks:
+                anc = max(toks, key=len)
+                space_by_token.setdefault(anc, []).append((sp_lean, sid))
+            else:
+                space_no_token.append((sp_lean, sid))
 
         if catalogue_path.is_file():
             cat_sig = _stat_sig(catalogue_path)
@@ -613,21 +628,33 @@ class ExistingOpenProblemsIndex:
                 self.existing_short_names.update(c_short)
                 self.existing_sharpness_keys.update(c_sharp)
             else:
-                raw = read_catalogue_json(catalogue_path)  # (shared: only read here)
                 c_full_s: set[str] = set()
                 c_short_s: set[str] = set()
                 c_sharp_s: set[str] = set()
-                for p in raw.get("problems", ()):
-                    ln = str(p.get("lean_name") or "")
-                    if ln:
-                        c_full_s.add(ln)
-                        if is_frontier_module(p.get("lean_module") or ""):
-                            c_short_s.add(ln.rsplit(".", 1)[-1])
-                    notes = str(p.get("status_notes") or "")
-                    if "Mined sharpness candidate from " in notes:
-                        m_sh = _SHARPNESS_NOTE_RE.search(notes)
-                        if m_sh:
-                            c_sharp_s.add(m_sh.group(1))
+                fast_dedup = read_catalogue_dedup_fast(catalogue_path)
+                if fast_dedup is not None:
+                    for ln, lm, notes in fast_dedup:
+                        if ln:
+                            c_full_s.add(ln)
+                            if is_frontier_module(lm):
+                                c_short_s.add(ln.rsplit(".", 1)[-1])
+                        if "Mined sharpness candidate from " in notes:
+                            m_sh = _SHARPNESS_NOTE_RE.search(notes)
+                            if m_sh:
+                                c_sharp_s.add(m_sh.group(1))
+                else:
+                    raw = read_catalogue_json(catalogue_path)  # (shared: only read here)
+                    for p in raw.get("problems", ()):
+                        ln = str(p.get("lean_name") or "")
+                        if ln:
+                            c_full_s.add(ln)
+                            if is_frontier_module(p.get("lean_module") or ""):
+                                c_short_s.add(ln.rsplit(".", 1)[-1])
+                        notes = str(p.get("status_notes") or "")
+                        if "Mined sharpness candidate from " in notes:
+                            m_sh = _SHARPNESS_NOTE_RE.search(notes)
+                            if m_sh:
+                                c_sharp_s.add(m_sh.group(1))
                 self.existing_full_names.update(c_full_s)
                 self.existing_short_names.update(c_short_s)
                 self.existing_sharpness_keys.update(c_sharp_s)
@@ -636,8 +663,21 @@ class ExistingOpenProblemsIndex:
                         _CATALOGUE_META_CACHE.clear()
                     _CATALOGUE_META_CACHE[cat_sig] = (frozenset(c_full_s), frozenset(c_short_s), frozenset(c_sharp_s))
 
-        definitions = list(_frontier_definitions(frontier_lean_path))
-        for path in supp_files:
+        all_def_files = [*frontier_files, *supp_files]
+        if _NATIVE_PARSE_FRONTIER_DEFS is not None and len(all_def_files) >= 2:
+            to_read: list[tuple[str, tuple[str, int, int]]] = []
+            for p in all_def_files:
+                sig = _stat_sig(p)
+                if sig is not None and sig not in _FRONTIER_DEFS_CACHE and p.is_file():
+                    to_read.append((str(p), sig))
+            if to_read:
+                parsed_batch = _NATIVE_PARSE_FRONTIER_DEFS([path_s for path_s, _ in to_read])
+                if len(_FRONTIER_DEFS_CACHE) + len(to_read) >= 128:
+                    _FRONTIER_DEFS_CACHE.clear()
+                for (_, sig), pairs in zip(to_read, parsed_batch):
+                    _FRONTIER_DEFS_CACHE[sig] = tuple(pairs)
+        definitions: list[tuple[str, str]] = []
+        for path in all_def_files:
             definitions.extend(_parse_frontier_lean_defs(path))
         # Precompute a required substring anchor per property (longest non-`X` identifier/token in
         # its Lean expression) so we only render `_expr(content, pid, sp_lean)` for properties
@@ -646,15 +686,13 @@ class ExistingOpenProblemsIndex:
         for pid, prop in content.properties.items():
             if not prop.lean:
                 continue
-            tokens = [tok for tok in re.findall(r"[A-Za-z_][\w.']*", prop.lean) if tok != "X"]
+            tokens = [tok for tok in _HEAD_TOKEN_RE.findall(prop.lean) if tok != "X"]
             anchor = max(tokens, key=len) if tokens else ""
             prop_anchors.append((pid, anchor))
         rendered_expr_cache: dict[tuple[str, str], str] = {}
         atoms: dict[str, tuple[str, bool] | None] = {}
-        head_patterns = [
-            (head, re.compile(rf"(?:^|[\s.(]){re.escape(head)}(?:\s|$|\))"), pid)
-            for head, pid in prop_head_to_id.items()
-        ]
+        head_items = list(prop_head_to_id.items())
+        head_pat_cache = _HEAD_PATTERN_CACHE
         for short_name, body in definitions:
             self.existing_short_names.add(short_name)
             q = _extract_query_from_lean_body(expressions, body, prop_head_to_id, atoms)
@@ -665,7 +703,13 @@ class ExistingOpenProblemsIndex:
                 flat = " ".join(body.split())
                 head_pids: list[str] | None = None
                 matching_prop_ids: list[str] | None = None
-                for sp_lean, sid in space_lean_to_id.items():
+                cand_spaces: list[tuple[str, str]] = list(space_no_token)
+                sbt_get = space_by_token.get
+                for tok in set(_HEAD_TOKEN_RE.findall(flat)):
+                    bucket = sbt_get(tok)
+                    if bucket is not None:
+                        cand_spaces.extend(bucket)
+                for sp_lean, sid in cand_spaces:
                     if sp_lean in flat:
                         if matching_prop_ids is None:
                             matching_prop_ids = [pid for pid, anc in prop_anchors if not anc or anc in flat]
@@ -677,8 +721,16 @@ class ExistingOpenProblemsIndex:
                             if expected == flat:
                                 self.existing_space_props.add((sid, pid))
                         if head_pids is None:
-                            head_pids = [pid for head, pattern, pid in head_patterns
-                                         if head in flat and pattern.search(flat)]
+                            head_pids = []
+                            for head, pid in head_items:
+                                if head in flat:
+                                    pat = head_pat_cache.get(head)
+                                    if pat is None:
+                                        pat = head_pat_cache[head] = re.compile(
+                                            rf"(?:^|[\s.(]){re.escape(head)}(?:\s|$|\))"
+                                        )
+                                    if pat.search(flat):
+                                        head_pids.append(pid)
                         for pid in head_pids:
                             self.existing_space_props.add((sid, pid))
 

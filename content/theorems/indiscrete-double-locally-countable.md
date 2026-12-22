@@ -5,7 +5,7 @@ operator: indiscrete-double
 rule: iff-all
 property: locally-countable
 status: lean
-lean: TopologyByExample.IndiscreteFibres.locallyCountable_iff
+lean: TopologyByExample.IndiscreteProducts.locallyCountable_iff
 ---
 ## Statement
 

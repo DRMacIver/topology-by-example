@@ -5,7 +5,7 @@ operator: indiscrete-continuum-prod
 clauses:
   - [~result.locally-countable, arg1.empty-space-property]
 status: lean
-lean: TopologyByExample.IndiscreteFibres.continuum_not_locallyCountable
+lean: TopologyByExample.IndiscreteProducts.continuum_not_locallyCountable
 ---
 ## Statement
 

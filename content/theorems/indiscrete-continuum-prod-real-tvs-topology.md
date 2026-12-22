@@ -5,7 +5,7 @@ operator: indiscrete-continuum-prod
 clauses:
   - [~arg1.real-tvs-topology, result.real-tvs-topology]
 status: lean
-lean: TopologyByExample.IndiscreteFibres.continuum_realVectorTopology
+lean: TopologyByExample.IndiscreteProducts.continuum_realVectorTopology
 ---
 ## Statement
 

@@ -5,7 +5,7 @@ operator: single-point-blowup
 rule: iff-all
 property: has-nontrivial-convergent-sequence
 status: lean
-lean: TopologyByExample.IndiscreteFibres.blowOne_convergent
+lean: TopologyByExample.IndiscreteProducts.blowOne_convergent
 ---
 ## Statement
 

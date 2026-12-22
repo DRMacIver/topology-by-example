@@ -3886,7 +3886,8 @@ def _established(c: Content, subject: str, memo: dict) -> tuple[dict[str, str], 
 
 
 def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | None, c: Content,
-             axioms: Iterable[str], induced: bool = True, defer: bool = False) -> Row:
+             axioms: Iterable[str], induced: bool = True, defer: bool = False,
+             _zfc_prefact: dict | None = None) -> Row:
     """The row of ``subject`` from its own facts and the rows of its arguments. With ``defer``,
     where the row is the kernel's to derive from its facts and the kernel's rows of its
     arguments, what it is derived from instead (a tuple, for :func:`_derive_deferred`)."""
@@ -3906,8 +3907,8 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
                     cbs.setdefault(sid, []).append(t.id)
         c._char_by_space = {sid: tuple(tids) for sid, tids in cbs.items()}
     excluded = c._char_by_space.get(subject, ()) if induced else ()
-    est_r, est_r_key = _established(c, subject, memo)
     if not args:
+        est_r, est_r_key = _established(c, subject, memo)
         arg_roles_t: tuple[str, ...] = ()
         est_args_key: tuple = ()
         if NATIVE_PROPAGATION:
@@ -3932,10 +3933,19 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
                 established = [{cid: STATUS_RANK[st] for cid, st in est_r.items()}]
                 present = presents[present_key] = table.present(grounding, list(axioms), established,
                                                                 _COPY_SUFFIX_RE.sub("", subject))
-            facts = {("_r" if s == subject else s, p): d for (s, p), d in own.items()} if own else {}
             if defer and LAZY_ROWS and ROW_FACTS:
-                lists, derivations = _fact_lists(facts, role_index, prop_index)
+                if _zfc_prefact is not None:
+                    pf_key = (subject, id(prop_index))
+                    pf = _zfc_prefact.get(pf_key)
+                    if pf is None:
+                        facts = {("_r" if s == subject else s, p): d for (s, p), d in own.items()} if own else {}
+                        pf = _zfc_prefact[pf_key] = _fact_lists(facts, role_index, prop_index)
+                    lists, derivations = pf
+                else:
+                    facts = {("_r" if s == subject else s, p): d for (s, p), d in own.items()} if own else {}
+                    lists, derivations = _fact_lists(facts, role_index, prop_index)
                 return (subject, grounding, [subject], [], present, lists, prop_index, table, derivations)
+            facts = {("_r" if s == subject else s, p): d for (s, p), d in own.items()} if own else {}
             return _combine_native(subject, facts, {"_r": subject}, grounding, roles, role_index, prop_index, present,
                                    arg_rows=None, table=table)
         role_of = {subject: "_r"}
@@ -3970,13 +3980,48 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
                 for p, d in a.derivations.items():
                     facts.setdefault((tag, p), d)
         if operator is not None:
-            est_by_role = {"_r": est_r}
-            est_keys = {"_r": est_r_key}
+            est_by_role: dict[str, dict[str, str]] = {}
+            est_keys: dict[str, tuple] = {}
             for a, tag in zip(args, arg_roles):
                 if tag not in est_by_role:
                     est_by_role[tag], est_keys[tag] = _established(c, a.subject, memo)
             est_args_key = tuple([est_keys[tag] for tag in arg_roles])
+            hit_r = memo.get(subject)
+            if hit_r is not None:
+                est_r, est_r_key = hit_r
+            elif subject in c.spaces or "#" in subject:
+                est_r, est_r_key = _established(c, subject, memo)
+            else:
+                transfers = _CONDITION_TRANSFERS_BY_OP.get(operator)
+                if not transfers:
+                    est_r, est_r_key = {}, ()
+                    memo[subject] = (est_r, est_r_key)
+                else:
+                    arg_conds = [est_by_role[tag] for tag in arg_roles]
+                    ranks = STATUS_RANK
+                    est_r = {}
+                    for cid, rule in transfers:
+                        if rule == "always":
+                            derived = "lean"
+                        elif rule == "all":
+                            sts = [ac.get(cid) for ac in arg_conds]
+                            if not all(x is not None for x in sts):
+                                continue
+                            derived = weakest(sts)  # type: ignore[arg-type]
+                        elif rule == "any":
+                            sts = [x for ac in arg_conds if (x := ac.get(cid)) is not None]
+                            if not sts:
+                                continue
+                            derived = max(sts, key=ranks.__getitem__)
+                        else:
+                            continue
+                        if cid not in est_r or ranks[derived] > ranks[est_r[cid]]:
+                            est_r[cid] = derived
+                    est_r_key = tuple(sorted(est_r.items())) if est_r else ()
+                    memo[subject] = (est_r, est_r_key)
+            est_by_role["_r"] = est_r
         else:
+            est_r, est_r_key = _established(c, subject, memo)
             est_by_role = {"_r": est_r}
             est_args_key = ()
         if NATIVE_PROPAGATION:
@@ -4018,11 +4063,18 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
                             seen_tags[tag] = (role_index[tag], a.derivations)
                 arg_rows = list(seen_tags.values())
                 if defer and LAZY_ROWS and all_native:
-                    if not facts:
+                    if not own:
                         return (subject, grounding, [subj_of[r] for r in roles], arg_rows, present, None, prop_index,
                                 table, {})
                     if ROW_FACTS:
-                        lists, derivations = _fact_lists(facts, role_index, prop_index)
+                        if _zfc_prefact is not None:
+                            pf_key = (subject, id(prop_index))
+                            pf = _zfc_prefact.get(pf_key)
+                            if pf is None:
+                                pf = _zfc_prefact[pf_key] = _fact_lists(facts, role_index, prop_index)
+                            lists, derivations = pf
+                        else:
+                            lists, derivations = _fact_lists(facts, role_index, prop_index)
                         return (subject, grounding, [subj_of[r] for r in roles], arg_rows, present, lists, prop_index,
                                 table, derivations)
             return _combine_native(subject, facts, subj_of, grounding, roles, role_index, prop_index, present,
@@ -5832,24 +5884,39 @@ def witness_only(c: Content, sid: str, axioms: Iterable[str] = ()) -> set[str]:
         return set(hit[1])
     fam_conds = set(inherited_conditions(c, sid))
     memo: dict[str, bool] = {}
+    derivs = row.derivations
+    derivs_get = derivs.get
+    theorems_get = c.theorems.get
 
     def general(p: str) -> bool:
-        if p in memo:
-            return memo[p]
+        hit_g = memo.get(p)
+        if hit_g is not None:
+            return hit_g
         memo[p] = False  # no cycles in a derivation, but be safe
-        d = row.derivation(p)
+        d = derivs_get(p)
         if d is None:
             ok = False
         elif d.asserted:
             ok = d.family is not None
         else:
-            t = c.theorems.get(d.theorem)
-            conds = [cid for role, cid in (t.conditions if t is not None else ()) if role is None]
-            ok = all(cid in fam_conds for cid in conds) and all(general(q) for s, q, _ in d.premises if s == sid)
+            t = theorems_get(d.theorem)
+            if t is not None and t.conditions:
+                ok = True
+                for role, cid in t.conditions:
+                    if role is None and cid not in fam_conds:
+                        ok = False
+                        break
+            else:
+                ok = True
+            if ok:
+                for s, q, _ in d.premises:
+                    if s == sid and not general(q):
+                        ok = False
+                        break
         memo[p] = ok
         return ok
 
-    only = {p for p in row.derivations if not general(p)}
+    only = {p for p in derivs if not general(p)}
     cache[cache_key] = (row, frozenset(only))
     return only
 
@@ -6123,8 +6190,48 @@ def _evaluation_key(c: Content, e: Expr, axioms: tuple[str, ...], memo: dict) ->
     asked = ("evaluate", e, axioms)
     key = memo.get(asked)
     if key is None:
-        closed = tuple(sorted(axiom_closure(c, set(axioms) | _expr_requirements(c, e))))
-        key = memo[asked] = (expr_str(e), closed, "expression")
+        info_key = ("expr_info", e)
+        info = memo.get(info_key)
+        if info is None:
+            op, args = e
+            parts: list[str] = []
+            reqs: set[str] | None = None
+            for a in args:
+                if isinstance(a, str):
+                    parts.append(a)
+                    sr = space_requirements(c, a)
+                    if sr:
+                        if reqs is None:
+                            reqs = set(sr)
+                        else:
+                            reqs.update(sr)
+                else:
+                    sub_key = ("expr_info", a)
+                    sub = memo.get(sub_key)
+                    if sub is None:
+                        sub = (expr_str(a), frozenset(_expr_requirements(c, a)))
+                        memo[sub_key] = sub
+                    parts.append(sub[0])
+                    if sub[1]:
+                        if reqs is None:
+                            reqs = set(sub[1])
+                        else:
+                            reqs.update(sub[1])
+            info = memo[info_key] = (f"{op}({', '.join(parts)})", frozenset(reqs) if reqs else frozenset())
+        estr, ereqs = info
+        if not axioms and not ereqs:
+            closed: tuple[str, ...] = ()
+        elif not ereqs:
+            closed = memo.get(("axioms", axioms))
+            if closed is None:
+                closed = memo[("axioms", axioms)] = tuple(sorted(axiom_closure(c, axioms)))
+        else:
+            all_ax = frozenset(axioms) | ereqs if axioms else ereqs
+            ck = ("ax_close_fset", all_ax)
+            closed = memo.get(ck)
+            if closed is None:
+                closed = memo[ck] = tuple(sorted(axiom_closure(c, all_ax)))
+        key = memo[asked] = (estr, closed, "expression")
     return key
 
 
@@ -7314,6 +7421,7 @@ def _axiom_cache(c: Content) -> dict:
         "space_reqs": {},
         "branch_theorems": {},
         "branch_compiled": {},
+        "branch_transfers": {},
         "ind_spaces": ind_spaces,
     }
     c.__dict__["_axiom_cache"] = cache
@@ -7565,24 +7673,48 @@ def _plain_branch(c: Content, sid: str, lit: str, base: Row, ac: dict) -> bool:
             if ok:
                 qc_cls = getattr(_query, "QuietClauses", None)
                 all_compiled = qc_cls(all_idx) if (qc_cls is not None and all_idx) else all_idx
-                compiled = (all_compiled, scoped, qc_cls is not None)
+                if qc_cls is not None and scoped:
+                    by_spaces: dict[tuple[str, ...], list[list[tuple[int, bool]]]] = {}
+                    scoped_space_set: set[str] = set()
+                    all_plus_scoped_list = list(all_idx)
+                    for cl_idx, spaces in scoped:
+                        by_spaces.setdefault(spaces, []).append(cl_idx)
+                        scoped_space_set.update(spaces)
+                        all_plus_scoped_list.append(cl_idx)
+                    scoped_compiled: Any = [(qc_cls(cls), spaces) for spaces, cls in by_spaces.items()]
+                    all_plus_scoped = qc_cls(all_plus_scoped_list)
+                    scoped_space_fset: frozenset[str] = frozenset(scoped_space_set)
+                else:
+                    scoped_compiled = scoped
+                    all_plus_scoped = all_compiled
+                    scoped_space_fset = frozenset()
+                compiled = (all_compiled, scoped_compiled, qc_cls is not None, all_plus_scoped, scoped_space_fset)
             else:
                 compiled = False
             branch_compiled[idx_key] = compiled
         if compiled is not False:
-            all_compiled, scoped, is_native_qc = compiled
-            if all_compiled:
-                quiet = (
-                    base_res.clauses_quiet_compiled(all_compiled)
-                    if is_native_qc
-                    else base_res.clauses_quiet(all_compiled)
-                )
-                if not quiet:
+            all_compiled, scoped_compiled, is_native_qc, all_plus_scoped, scoped_space_fset = compiled
+            if is_native_qc and plain not in scoped_space_fset:
+                if all_plus_scoped and not base_res.clauses_quiet_compiled(all_plus_scoped):
                     return False
-            if scoped:
-                active = [cl for cl, spaces in scoped if plain not in spaces]
-                if active and not base_res.clauses_quiet(active):
-                    return False
+            else:
+                if all_compiled:
+                    quiet = (
+                        base_res.clauses_quiet_compiled(all_compiled)
+                        if is_native_qc
+                        else base_res.clauses_quiet(all_compiled)
+                    )
+                    if not quiet:
+                        return False
+                if scoped_compiled:
+                    if is_native_qc:
+                        for qc_sc, spaces in scoped_compiled:
+                            if plain not in spaces and not base_res.clauses_quiet_compiled(qc_sc):
+                                return False
+                    else:
+                        active = [cl for cl, spaces in scoped_compiled if plain not in spaces]
+                        if active and not base_res.clauses_quiet(active):
+                            return False
         else:
             base_known = base.known
             for clause, spaces in implications:
@@ -7622,11 +7754,70 @@ def _plain_branch(c: Content, sid: str, lit: str, base: Row, ac: dict) -> bool:
     if sp.operator is not None:
         op_transfers = transfers.get(sp.operator)
         if op_transfers:
-            rows = {"result": (sid, base)}
-            for i, a in enumerate(sp.args, start=1):
-                arow = c._rows.get((a, (), True))
+            arg_rows_list: list[tuple[str, Row]] = []
+            c_rows = c._rows
+            for a in sp_args:
+                arow = c_rows.get((a, (), True))
                 if arow is None:
                     arow = space_row(c, a)
+                arg_rows_list.append((a, arow))
+            qtc_cls = getattr(_query, "QuietTransferClauses", None)
+            if base_native is not None and qtc_cls is not None:
+                prop_index = base_native[2]
+                native_rows = [base_native[1]]
+                all_same_idx = True
+                for _, arow in arg_rows_list:
+                    an = arow.__dict__.get("_native")
+                    if an is not None and an[2] is prop_index:
+                        native_rows.append(an[1])
+                    else:
+                        all_same_idx = False
+                        break
+                if all_same_idx:
+                    t_cache = ac["branch_transfers"]
+                    t_key = (lit, sp.operator, id(prop_index))
+                    compiled_tc = t_cache.get(t_key)
+                    if compiled_tc is None:
+                        tc_clauses: list[list[tuple[int, int, bool]]] = []
+                        ok_tc = True
+                        for t in op_transfers:
+                            for cl in t.clauses:
+                                cl_idx: list[tuple[int, int, bool]] = []
+                                for role, p, v in cl:
+                                    pi = prop_index.get(p)
+                                    if pi is None:
+                                        ok_tc = False
+                                        break
+                                    if role == "result":
+                                        r_idx = 0
+                                    elif role.startswith("arg") and role[3:].isdigit():
+                                        r_idx = int(role[3:])
+                                        if r_idx < 1 or r_idx > 254:
+                                            r_idx = 255
+                                    else:
+                                        r_idx = 255
+                                    cl_idx.append((r_idx, pi, v))
+                                if not ok_tc:
+                                    break
+                                tc_clauses.append(cl_idx)
+                            if not ok_tc:
+                                break
+                        compiled_tc = qtc_cls(tc_clauses) if ok_tc else False
+                        t_cache[t_key] = compiled_tc
+                    if compiled_tc is not False:
+                        if not compiled_tc:
+                            return True
+                        subj_map: dict[str, int] = {sid: 0}
+                        subj_ids = [0]
+                        for a, _ in arg_rows_list:
+                            aid_int = subj_map.get(a)
+                            if aid_int is None:
+                                aid_int = len(subj_map)
+                                subj_map[a] = aid_int
+                            subj_ids.append(aid_int)
+                        return compiled_tc.is_quiet(native_rows, subj_ids)
+            rows = {"result": (sid, base)}
+            for i, (a, arow) in enumerate(arg_rows_list, start=1):
                 rows[f"arg{i}"] = (a, arow)
 
             def quiet(clause: Iterable[tuple[str, str, bool]]) -> bool:
@@ -7669,48 +7860,59 @@ def derived_cases(c: Content, sid: str, pid: str) -> tuple[DerivedCase, ...]:
 
 
 def _reconstructible(c: Content, space: str, prop: str, axioms: tuple[str, ...], minimum: int,
-                     seen: frozenset = frozenset(), memo: dict | None = None,
+                     seen: set | frozenset | None = None, memo: dict | None = None,
                      closed_ax: tuple[str, ...] | None = None) -> bool:
     """Is the value of ``prop`` in the row of ``space`` under ``axioms`` derived, at status rank
     ``minimum`` at least, by implications and transfer theorems from recorded values?"""
-    key = space, prop
-    if key in seen or space not in c.spaces:
-        return False
+    c_spaces = c.spaces
     rows_cache = c._rows
-    branch = rows_cache.get((space, closed_ax, True)) if closed_ax is not None else None
-    if branch is None:
-        branch = space_row(c, space, axioms)
-    if memo is not None:
-        mkey = (space, prop, axioms, minimum)
-        hit = memo.get(mkey)
-        if hit is not None and hit[0] is branch:
-            return hit[1]
-    d = branch.derivation(prop)
-    if branch.contradictions or d is None or STATUS_RANK[d.status] < minimum:
-        ok = False
-    elif d.asserted:
-        ok = True
-    else:
-        theorem = c.theorems.get(d.theorem)
-        if theorem is None or theorem.kind not in ("implication", "transfer"):
+    theorems_get = c.theorems.get
+    ranks = STATUS_RANK
+    active_seen: set[tuple[str, str]] = set(seen) if seen else set()
+
+    def _rec(sp_id: str, pid: str) -> bool:
+        key = (sp_id, pid)
+        if key in active_seen or sp_id not in c_spaces:
+            return False
+        branch = rows_cache.get((sp_id, closed_ax, True)) if closed_ax is not None else None
+        if branch is None:
+            branch = space_row(c, sp_id, axioms)
+        if memo is not None:
+            mkey = (sp_id, pid, axioms, minimum)
+            hit = memo.get(mkey)
+            if hit is not None and hit[0] is branch:
+                return hit[1]
+        d = branch.derivation(pid)
+        if branch.contradictions or d is None or ranks[d.status] < minimum:
             ok = False
-        else:
-            next_seen = seen | {key}
+        elif d.asserted:
             ok = True
-            for subj, p, value in d.premises:
-                if not _reconstructible(c, subj, p, axioms, minimum, next_seen, memo, closed_ax):
-                    ok = False
-                    break
-                sub_row = rows_cache.get((subj, closed_ax, True)) if closed_ax is not None else None
-                if sub_row is None:
-                    sub_row = space_row(c, subj, axioms)
-                k = sub_row.known(p)
-                if k is None or k[0] != value:
-                    ok = False
-                    break
-    if memo is not None and (ok or not seen):
-        memo[(space, prop, axioms, minimum)] = (branch, ok)
-    return ok
+        else:
+            theorem = theorems_get(d.theorem)
+            if theorem is None or theorem.kind not in ("implication", "transfer"):
+                ok = False
+            else:
+                active_seen.add(key)
+                ok = True
+                try:
+                    for subj, p, value in d.premises:
+                        if not _rec(subj, p):
+                            ok = False
+                            break
+                        sub_row = rows_cache.get((subj, closed_ax, True)) if closed_ax is not None else None
+                        if sub_row is None:
+                            sub_row = space_row(c, subj, axioms)
+                        k = sub_row.known(p)
+                        if k is None or k[0] != value:
+                            ok = False
+                            break
+                finally:
+                    active_seen.remove(key)
+        if memo is not None and (ok or not active_seen):
+            memo[(sp_id, pid, axioms, minimum)] = (branch, ok)
+        return ok
+
+    return _rec(space, prop)
 
 
 def _row_cases(c: Content, sid: str, pid: str, row: Row, state: dict) -> tuple[DerivedCase, ...]:
@@ -8023,6 +8225,10 @@ def prefetch_axiom_rows(c: Content, targets_by_ax: Mapping[str, Iterable[str]]) 
             for arg in known[sid].args:
                 if arg in known:
                     stack.append(arg)
+    zfc_facts_cache: dict[str, tuple[dict[tuple[str, str], Derivation], list[tuple[str, Any]]]] = {}
+    prefact_cache: dict[tuple[str, int], tuple[tuple[list, list, list, list], dict[str, Derivation]]] = {}
+    ranks = STATUS_RANK
+    Deriv = Derivation
     for tasks in level_tasks:
         if not tasks:
             continue
@@ -8034,7 +8240,31 @@ def prefetch_axiom_rows(c: Content, targets_by_ax: Mapping[str, Iterable[str]]) 
             try:
                 sp = known[sid]
                 args = [space_row(c, arg, axioms) for arg in sp.args if arg in known]
-                out = _combine(sid, _asserted_facts(sp, axioms, c), args, sp.operator, c, axioms, True, defer=True)
+                cached_zfc = zfc_facts_cache.get(sid)
+                if cached_zfc is None:
+                    zfc_own = _asserted_facts(sp, (), c)
+                    ind_vals = [(p, v) for p, v in sp.values.items() if v.value == "independent"]
+                    cached_zfc = zfc_facts_cache[sid] = (zfc_own, ind_vals)
+                zfc_own, ind_vals = cached_zfc
+                if not ind_vals:
+                    own = zfc_own
+                    pf_cache = prefact_cache
+                else:
+                    allowed = set(axioms)
+                    own = None
+                    for p, v in ind_vals:
+                        for cs in v.cases:
+                            if cs.axioms and cs.status in ranks and allowed.issuperset(cs.axioms):
+                                if own is None:
+                                    own = dict(zfc_own)
+                                own[(sid, p)] = Deriv(cs.value, cs.status, recorded=True, case=cs.axioms)
+                                break
+                    if own is None:
+                        own = zfc_own
+                        pf_cache = prefact_cache
+                    else:
+                        pf_cache = None
+                out = _combine(sid, own, args, sp.operator, c, axioms, True, defer=True, _zfc_prefact=pf_cache)
             except Exception:  # noqa: BLE001
                 continue
             if type(out) is tuple:

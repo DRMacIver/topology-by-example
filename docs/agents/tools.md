@@ -218,6 +218,13 @@ that assumes a large cardinal (`content/theorems/existence-*-above-measurable.md
 that the open profiles violate, add them, and only then construct spaces for what survives. Tests:
 `tests/test_property_clamp.py`. Results so far: [`notes/property-clamping.md`](../../notes/property-clamping.md).
 
+For the [full Artinian classification](../../notes/artinian/README.md),
+use `python3 notes/artinian/classify.py` with optional signed properties or
+`--key` for a complete assignment. This includes constructions beyond the
+named spaces considered by `property_clamp`. The
+[verification guide](../verification.md) gives the cross-check against the
+row engine and the full construction replay.
+
 ## Random-row sampling
 
 `python -m topology_by_example.sampling` (needs the optional dependency `pycmsgen`: `uv sync --extra sampling`) is the frontier's sampling
