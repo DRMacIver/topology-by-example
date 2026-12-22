@@ -97,7 +97,6 @@ def measure(sid: str, work: Path, control: bool) -> None:
     job = {"record": snaps[index], "previous": snaps[index - 1] if index else None, "early": early, "counts": str(work / "counts"),
            "content": str(content), "dropped": [] if control else dropped_properties(), "out": str(out)}
     env = {k: v for k, v in os.environ.items() if k != "VIRTUAL_ENV"}
-    env["CARGO_TARGET_DIR"] = str(work / "target")
     subprocess.run(["uv", "run", "-q", "--locked", "--no-dev", "--python", "3.13", "--with", "pyganak",
                     "python", str(Path(__file__).resolve()), "worker"],
                    cwd=tree, env=env, input=json.dumps(job), text=True, check=True)
