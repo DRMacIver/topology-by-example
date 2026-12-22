@@ -10,6 +10,7 @@ clauses:
   - [~arg1.rationally-acyclic, result.euler-characteristic-zero]
 status: lean
 lean: TopologyByExample.ThreeSphere.prod_eulerZero
+lean_proof: TopologyByExample.ThreeSphere.prod_eulerZero c1
 ---
 ## Statement
 
