@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.RandomGuess.TablesInModel
 import TopologyByExample.Forcing.RandomGuess.Names
 import TopologyByExample.Forcing.NoNewReals.NameChain
 import TopologyByExample.Forcing.ProperModels.TraceReflect
+import TopologyByExample.Forcing.MeasuredModel.Largest
 
 /-!
 # Translation between systems of tests
@@ -120,11 +121,11 @@ theorem _root_.TopologyByExample.Forcing.RandomGuess.OneStepR.translate {M : CTM
     {Q : ForcingPoset M.carrier} {z z' : ZFSet.{u}} (h : OneStepR M T' R' Q z)
     (hQ : IsProperIn M.carrier Q) (hL : Translates T R T' R' L) (hL' : Translates T' R' T R L')
     (hT : Plain T) (hT' : Plain T') (hz : ∀ θ N, Model M.carrier θ N → z' ∈ N →
-      z ∈ N ∧ L ∈ N ∧ L' ∈ N ∧ T'.Mem N ∧ R' ∈ N ∧ Q.one ∈ N) : OneStepR M T R Q z' := by
+      z ∈ N ∧ L ∈ N ∧ L' ∈ N ∧ T'.Mem N ∧ R' ∈ N) : OneStepR M T R Q z' := by
   intro θ N W D r g c n hθ hreg h1 hpow hN hPc hPo hz' hTN hRN hg hDN hWN hD hWR hrN hgN hi hf
   have hm : Model M.carrier θ N := ⟨hθ, hreg, h1, hN⟩
   have hPN : Has N Q := ⟨hPc, hPo⟩
-  obtain ⟨hzN, hLN, hLN', hTN', hRN', ho⟩ := hz θ N hm hz'
+  obtain ⟨hzN, hLN, hLN', hTN', hRN'⟩ := hz θ N hm hz'
   have hω := omega_in hm hPN
   have hne : ∃ a, a ∈ N := ⟨_, hω⟩
   have hgr : grid ∈ N := prod_mem_submodel hm hω hω
@@ -226,9 +227,7 @@ theorem _root_.TopologyByExample.Forcing.RandomGuess.OneStepR.translate {M : CTM
   obtain ⟨h2, h3⟩ := hqG G hG hqGm
   have hmG := NoNewReals.model_extend hG (proper_preserves_aleph1 M _ hQ hG) hm hPc hPo hpow hqN
     hqGm
-  have hsub {x : ZFSet.{u}} (hx : x ∈ N) : x ∈ genericSubmodel Q N G :=
-    (mem_genericSubmodel_iff Q hG.one_mem).mpr
-      ⟨_, hm.check_mem ho hx, isName_check Q.one_mem_P _, val_check hG.one_mem x⟩
+  have hsub {x : ZFSet.{u}} (hx : x ∈ N) := sub_extend' hm hPN hG hx
   refine ⟨goodR_of_translates hmG hL (hsub hLN) (hsub hA) (hsub hA') (hsub hω) hT h2,
     fun e he m hmn p hp a ha hb ↦ ?_⟩
   obtain ⟨b, hbA, hab⟩ := hL.total m a (hD.mem ha).2.2

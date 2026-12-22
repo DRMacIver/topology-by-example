@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.ProperPreservation.Iterate
 public import TopologyByExample.Forcing.RandomGuess.Names
+import TopologyByExample.Forcing.MeasuredModel.Largest
 import Mathlib.Computability.Primrec.Basic
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 import TopologyByExample.Forcing.RandomGuess.TotallyProper
@@ -557,22 +558,17 @@ theorem exists_thinning (hL : HasLaverProperty P) (hm : Model M.carrier θ N) (h
     · exact .inr (by rw [Nat.le_antisymm hmi h])
 
 /-- **The one-step property.** Let all rates have finite sections and let there be no tests to be
-caught. Then proper posets with the Laver property have the one-step property. -/
-theorem exists_oneStepR (hL : HasLaverProperty P) (hprop : IsProperIn M.carrier P)
-    (hT : T.IsIn M.carrier) (hU : T.U = ∅) (hO : O ∈ M.carrier)
+caught. Then proper posets with the Laver property have the one-step property for each parameter
+such that the submodels with this parameter contain `O` and the set of sequences of tests. -/
+theorem oneStepR_of_mem {z : ZFSet.{u}} (hL : HasLaverProperty P) (hprop : IsProperIn M.carrier P)
+    (hT : T.IsIn M.carrier) (hU : T.U = ∅)
     (hup : ∀ a b, ZFSet.pair a b ∈ O → b ∉ T.bad → a ∉ T.bad)
-    (hb : ∀ ρ ∈ R, IsBounded T R O ρ) : ∃ z ∈ M.carrier, OneStepR M T R P z := by
-  have hωM : ZFSet.omega.{u} ∈ M.carrier := omega_mem
-  obtain ⟨z, hz, hzN⟩ := exists_pack (V := M.carrier) (xs := [P.one, O,
-    powersetIn M.carrier (ZFSet.prod ZFSet.omega T.A)]) (by
-      simp [P.one_mem, hO, powersetIn_mem (prod_mem hωM hT.A)])
-  refine ⟨z, hz, fun {θ N W D r g c n} hθ hreg h1 hpow hN hPc hPo hz' hTN hRN hg hDN hWN hD hWR hrN
-    hgN hi hf ↦ ?_⟩
+    (hb : ∀ ρ ∈ R, IsBounded T R O ρ) (hz : ∀ θ N, Model M.carrier θ N → z ∈ N → T.A ∈ N →
+      O ∈ N ∧ powersetIn M.carrier (ZFSet.prod ZFSet.omega T.A) ∈ N) : OneStepR M T R P z := by
+  intro θ N W D r g c n hθ hreg h1 hpow hN hPc hPo hz' hTN hRN hg hDN hWN hD hWR hrN hgN hi hf
   have hm : Model M.carrier θ N := ⟨hθ, hreg, h1, hN⟩
   have hPN : Has N P := ⟨hPc, hPo⟩
-  have hzN := hzN θ N hm hz'
-  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hzN
-  obtain ⟨ho, hON, hF⟩ := hzN
+  obtain ⟨hON, hF⟩ := hz θ N hm hz' hTN.A
   have hne : ∃ a, a ∈ N := ⟨_, hPc⟩
   obtain ⟨s, hsN, hsf, hsr, k, hk⟩ := exists_thinning (c := c) hL hm hPN hTN.A hF hRN hON hup hg
     hD hDN (hm.trans hWN) (fun e m ↦ by
@@ -589,7 +585,7 @@ theorem exists_oneStepR (hL : HasLaverProperty P) (hprop : IsProperIn M.carrier 
     rwa [apply_eq_of_mem (isFunction_of_isFunc hsf) (ZFSet.mem_sep.mp ht).2]
   obtain ⟨q, -, hqs, hq⟩ := hprop θ hθ hreg h1 hpow N hN hPc hPo _ (apply_mem_codomain hsf hkω) hskN
   refine ⟨q, hqs.trans ((hsr k).trans (hi.below k)), hq, fun G hG hqG ↦
-    ⟨goodR_of_goodAt hm hpow hPN ho hTN hT hRN hg.trace hq ⟨fun ρ hρ H hHN hH u hu ↦
+    ⟨goodR_of_goodAt' hm hpow hPN hTN hT hRN hg.trace hq ⟨fun ρ hρ H hHN hH u hu ↦
       avoid_of_isNGenericIn hL hm hPN hTN.A hF hRN hON hup hg hq hρ (hb ρ hρ) hHN hH hu,
       fun t _ ht u hu j ↦ ?_⟩ hG hqG, fun e he m hmn p hpG a ha ↦ ?_⟩⟩
   · obtain ⟨_, _, -, h⟩ := ht.dense u hu.mem_left _ (zfNat_mem_omega j)
@@ -600,6 +596,19 @@ theorem exists_oneStepR (hL : HasLaverProperty P) (hprop : IsProperIn M.carrier 
         (hi.decides k e he m hmk))]
       exact hf e he m hmn
     · exact hk k le_rfl e he m hmk t (htq.trans hqs) a (hD.down htp ha)
+
+/-- **The one-step property for some parameter.** -/
+theorem exists_oneStepR (hL : HasLaverProperty P) (hprop : IsProperIn M.carrier P)
+    (hT : T.IsIn M.carrier) (hU : T.U = ∅) (hO : O ∈ M.carrier)
+    (hup : ∀ a b, ZFSet.pair a b ∈ O → b ∉ T.bad → a ∉ T.bad)
+    (hb : ∀ ρ ∈ R, IsBounded T R O ρ) : ∃ z ∈ M.carrier, OneStepR M T R P z := by
+  obtain ⟨z, hz, hzN⟩ := exists_pack (V := M.carrier) (xs := [O,
+    powersetIn M.carrier (ZFSet.prod ZFSet.omega T.A)]) (by
+      simp [hO, powersetIn_mem (prod_mem (omega_mem (M := M.carrier)) hT.A)])
+  refine ⟨z, hz, oneStepR_of_mem hL hprop hT hU hup hb fun θ N hm hz' _ ↦ ?_⟩
+  have hzN := hzN θ N hm hz'
+  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hzN
+  exact hzN
 
 end Generic
 

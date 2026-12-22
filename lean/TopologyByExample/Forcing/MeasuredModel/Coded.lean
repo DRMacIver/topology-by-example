@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.MeasuredModel.SetsOfNumbers
 public import TopologyByExample.Forcing.MeasuredModel.Transfer
-import TopologyByExample.Forcing.RandomGuess.TotallyProper
+public import TopologyByExample.Forcing.RandomGuess.Merge
 import all TopologyByExample.Forcing.CreatureQSet.Numbers
 import TopologyByExample.Forcing.CreatureQSet.Primitive
 
@@ -61,7 +61,8 @@ open MeasuredQSet Encodable Filter
 
 /-- The indices of the tests which are merged: the test at the place `m` bounds the tests in the
 rows `i ≤ m` at the place `m`. -/
-@[expose] def codedIndices : ZFSet.{u} := triples fun m i n ↦ n = m ∧ i ≤ m
+@[expose] def codedIndices : ZFSet.{u} := ZFSet.sep (fun z ↦ ∃ m ∈ ZFSet.omega, ∃ i ∈ ZFSet.omega,
+    (i ∈ m ∨ i = m) ∧ z = ZFSet.pair m (ZFSet.pair i m)) (ZFSet.prod ZFSet.omega grid)
 
 variable {l : ℕ → ℕ} {x : ℕ → Bool} {e m a b : ℕ} {V : Set ZFSet.{u}} [TransitiveModel V]
 
@@ -87,6 +88,29 @@ theorem codedRates_mem : codedRates.{u} ∈ V := family_mem ar_isCoded
 theorem codedInclusions_mem : codedInclusions.{u} ∈ V := by
   have hA := arithClosed_reals (V := V)
   exact pairs_mem (by arith hA)
+
+/-- The set of indices belongs to every model. -/
+theorem codedIndices_mem : codedIndices.{u} ∈ V := by
+  have hω := omega_mem (M := V)
+  exact sep_mem_of_definable (by zfdef) (prod_mem hω (prod_mem hω hω))
+
+omit [TransitiveModel V] in
+/-- Members of the set of indices. -/
+theorem mem_codedIndices {i n : ℕ} :
+    ZFSet.pair (zfNat m) (ZFSet.pair (zfNat i) (zfNat n)) ∈ codedIndices.{u} ↔ n = m ∧ i ≤ m := by
+  constructor
+  · intro h
+    obtain ⟨-, m', hm, i', hi, h1, h2⟩ := ZFSet.mem_sep.mp h
+    obtain ⟨m', rfl⟩ := mem_omega_iff.mp hm
+    obtain ⟨i', rfl⟩ := mem_omega_iff.mp hi
+    simp only [ZFSet.pair_inj, zfNat_injective.eq_iff] at h2
+    rw [zfNat_mem_iff, zfNat_injective.eq_iff] at h1
+    omega
+  · rintro ⟨rfl, h⟩
+    refine ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨zfNat_mem_omega _, ZFSet.pair_mem_prod.mpr
+      ⟨zfNat_mem_omega _, zfNat_mem_omega _⟩⟩, _, zfNat_mem_omega _, _, zfNat_mem_omega i, ?_, rfl⟩
+    rw [zfNat_mem_iff, zfNat_injective.eq_iff]
+    omega
 
 /-- The system is plain. -/
 theorem plain_codedSystem : Plain (codedSystem.{u} l x) := ⟨rfl, rfl⟩
@@ -184,6 +208,20 @@ theorem coded_merge {ρ : ZFSet.{u}} (hρ : ρ ∈ codedRates) : ∃ ρ' ∈ cod
   exact pair_mem.mpr ⟨m, t i, _, rfl, rfl, fun s hs ↦ Finset.mem_toList.mpr
     (Finset.mem_biUnion.mpr ⟨i, Finset.mem_range.mpr (by omega), List.mem_toFinset.mpr hs⟩)⟩
 
+/-- **Merging for the iteration.** -/
+theorem mergesR_coded :
+    Relative.MergesR (codedSystem.{u} l x) codedRates codedInclusions codedIndices where
+  finite m := ⟨m + 1, fun i n h ↦ by have := mem_codedIndices.mp h; omega⟩
+  cover j := ⟨j, fun n hn i hi ↦ ⟨n, hn, mem_codedIndices.mpr ⟨rfl, hi⟩⟩⟩
+  merge ρ hρ := by
+    obtain ⟨ρ', hρ', k, hk⟩ := coded_merge (l := l) (x := x) hρ
+    refine ⟨ρ', hρ', k, fun m _ ↦ exists_coded_test hρ' m, fun m hm g hg ↦ ?_⟩
+    obtain ⟨b, hb, h1, h2⟩ := hk m hm (fun i ↦ g i m) fun i hi ↦
+      (hg i m (mem_codedIndices.mpr ⟨rfl, hi⟩)).2
+    refine ⟨b, hb, h1, fun i n h ↦ ?_⟩
+    obtain ⟨rfl, hi⟩ := mem_codedIndices.mp h
+    exact h2 i hi
+
 /-! ### Translations -/
 
 /-- The list `b` consists of the strings of length `l m` in the test `a`. -/
@@ -224,14 +262,14 @@ private theorem exists_sel (q : ℕ × List Str) : ∃ b, Sel l m (encode q) b :
 @[expose] def placement : ZFSet.{u} := triples fun m a b ↦
   ∃ t : List Str, encode t = a ∧ encode (m, t) = b
 
-/-- The first translation belongs to a model which contains the lengths. -/
-theorem selection_mem (hl : Ar (reals V) fun p : ℕ × ℕ ↦ l p.1 = p.2) :
-    selection.{u} l ∈ V := by
-  have hA := arithClosed_reals (V := V)
-  obtain ⟨F, hF, hFl⟩ : ∃ F : ℕ × ℕ → Prop, Ar (reals V) F ∧ ∀ m v, l m = v ↔ F (m, v) :=
+/-- The first translation is arithmetical in the lengths. -/
+theorem ar_selection {𝒩 : Set (Set ℕ)} (hA : ArithClosed 𝒩)
+    (hl : Ar 𝒩 fun p : ℕ × ℕ ↦ l p.1 = p.2) : Ar 𝒩 fun p : ℕ × ℕ × ℕ ↦
+      Sel l p.1 p.2.1 p.2.2 ∧ ∀ c < p.2.2, ¬ Sel l p.1 p.2.1 c := by
+  obtain ⟨F, hF, hFl⟩ : ∃ F : ℕ × ℕ → Prop, Ar 𝒩 F ∧ ∀ m v, l m = v ↔ F (m, v) :=
     ⟨_, hl, fun _ _ ↦ Iff.rfl⟩
-  have h1 : Ar (reals V) fun p : ℕ × ℕ × ℕ ↦ Sel l p.1 p.2.1 p.2.2 := by
-    have : Ar (reals V) fun p : ℕ × ℕ × ℕ ↦ ∃ t' : List Str, encode t' = p.2.2 ∧
+  have h1 : Ar 𝒩 fun p : ℕ × ℕ × ℕ ↦ Sel l p.1 p.2.1 p.2.2 := by
+    have : Ar 𝒩 fun p : ℕ × ℕ × ℕ ↦ ∃ t' : List Str, encode t' = p.2.2 ∧
         (∀ i j : ℕ, i < j → j < t'.length → t'[i]? ≠ t'[j]?) ∧
         ∀ s : Str, (s ∈ t' → F (p.1, s.length) ∧ ∃ (m' : ℕ) (t : List Str),
             encode (m', t) = p.2.1 ∧ s ∈ t) ∧
@@ -240,16 +278,14 @@ theorem selection_mem (hl : Ar (reals V) fun p : ℕ × ℕ ↦ l p.1 = p.2) :
     refine this.of_iff fun p ↦ exists_congr fun t' ↦ and_congr_right fun _ ↦ and_congr
       List.nodup_iff_getElem?_ne_getElem?.symm (forall_congr' fun s ↦ ?_)
     rw [← hFl, ← iff_def, eq_comm (a := l p.1)]
-  obtain ⟨S, hS, hSl⟩ : ∃ S : ℕ × ℕ × ℕ → Prop, Ar (reals V) S ∧
+  obtain ⟨S, hS, hSl⟩ : ∃ S : ℕ × ℕ × ℕ → Prop, Ar 𝒩 S ∧
       ∀ m a b, Sel l m a b ↔ S (m, a, b) := ⟨_, h1, fun _ _ _ ↦ Iff.rfl⟩
-  refine triples_mem ?_
   simp only [hSl]
   arith hA [hS]
 
-/-- The second translation belongs to every model. -/
-theorem placement_mem : placement.{u} ∈ V := by
-  have hA := arithClosed_reals (V := V)
-  exact triples_mem (by arith hA)
+/-- The second translation is arithmetical. -/
+theorem ar_placement {𝒩 : Set (Set ℕ)} (hA : ArithClosed 𝒩) : Ar 𝒩 fun p : ℕ × ℕ × ℕ ↦
+    ∃ t : List Str, encode t = p.2.1 ∧ encode (p.1, t) = p.2.2 := by arith hA
 
 /-- The selection translates into the system with fixed lengths. -/
 theorem translates_selection : Translates (codedSystem.{u} l x) codedRates (pointSystem x)
@@ -328,23 +364,5 @@ theorem translates_placement : Translates (pointSystem.{u} x) (rates l) (codedSy
     obtain rfl := encode_injective h3
     rw [mem_bad_coded, PointKept.mem_bad, hits_iff hl]
     exact ⟨fun h ↦ ⟨_, rfl, h⟩, fun ⟨q, hq, h⟩ ↦ by obtain rfl := encode_injective hq; exact h⟩
-
-/-- **The one-step property for the coded system.** -/
-theorem exists_oneStepR_coded {M : CTM.{u}} {Q : ForcingPoset M.carrier}
-    (hQ : IsProperIn M.carrier Q) (hl : Ar (reals M.carrier) fun p : ℕ × ℕ ↦ l p.1 = p.2)
-    (hx : {i | x i = true} ∈ reals M.carrier)
-    (h : ∃ z ∈ M.carrier, OneStepR M (pointSystem x) (rates l) Q z) :
-    ∃ z ∈ M.carrier, OneStepR M (codedSystem l x) codedRates Q z := by
-  obtain ⟨z, hz, h⟩ := h
-  have hI := isIn_pointSystem.{u} hx
-  obtain ⟨z', hz', hN⟩ := exists_pack (V := M.carrier) (xs := [z, selection l, placement,
-    (pointSystem x).A, ∅, rates l, Q.one]) (by
-      simp [hz, selection_mem hl, placement_mem, hI.A, empty_mem, rates_mem hl, Q.one_mem])
-  refine ⟨z', hz', h.translate hQ translates_selection translates_placement plain_codedSystem
-    plain_pointSystem fun θ N hm hzN ↦ ?_⟩
-  have h1 := hN θ N hm hzN
-  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at h1
-  obtain ⟨h1, h2, h3, h4, h5, h6, h7⟩ := h1
-  exact ⟨h1, h2, h3, ⟨h4, h5, h5, h5, h5⟩, h6, h7⟩
 
 end TopologyByExample.Forcing.MeasuredModel
