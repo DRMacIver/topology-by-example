@@ -40,7 +40,7 @@ _TRIVIAL_TAG = re.compile(
 _TRIVIAL_CODE = re.compile(r'<code>[^<>\r\n]*</code>')
 # Inside <pre><code>...</code></pre>, after _TRIVIAL_SPAN_CLASS strips syntax spans, every remaining
 # tag in a Lean code block is typically `<a href="...">ident</a>` or `<a class="ln" href="...">ident</a>`.
-_CODE_A_OR_NL = re.compile(r'(\n)|<a (?:class="[^"<>&\'\r\n]*" )?href="([^"<>&\'\r\n]+)">[^<\r\n]*</a>')
+_CODE_A_ONLY = re.compile(r'<a (?:class="[^"<>&\'\r\n]*" )?href="([^"<>&\'\r\n]+)">[^<\r\n]*</a>')
 
 
 def _scripts_free_of_lt(text: str) -> bool:
@@ -163,6 +163,12 @@ def _parse(text: str, parser: type[_Page] | None = None) -> _Page:
             if '<pre class="lean">' in text:
                 if '<span class="l' in text:
                     text = _TRIVIAL_LEAN_SPAN.sub(r"\1", text)
+                if len(text) < 100_000:
+                    if "<code>" in text:
+                        text = _TRIVIAL_CODE.sub("", text)
+                    if '<span class="' in text:
+                        text = _TRIVIAL_SPAN_CLASS.sub(r"\1", text)
+                    text = _TRIVIAL_TAG.sub(r"\2", text)
             else:
                 if "<code>" in text:
                     text = _TRIVIAL_CODE.sub("", text)
@@ -891,6 +897,54 @@ class _PageAndResources(_Page):
                                                             lineno += chunk2.count("\n")
                                                     i = lt3 + 5
                                                     continue
+                                                # Common 2-link derived-cell list item:
+                                                # `<li><a href="...">X</a>: <a href="...">prop</a> </li>`
+                                                if inner == "li" and lt3 >= after_a and rawdata.startswith('<a href="', lt3):
+                                                    a2_gt = find(">", lt3 + 9)
+                                                    if a2_gt > lt3 + 9:
+                                                        inner_a2 = rawdata[lt3 + 1 : a2_gt]
+                                                        if (
+                                                            inner_a2.endswith('"')
+                                                            and inner_a2.find('"', 8) == len(inner_a2) - 1
+                                                            and "<" not in inner_a2
+                                                            and "'" not in inner_a2
+                                                            and "\n" not in inner_a2
+                                                            and "&" not in inner_a2
+                                                        ):
+                                                            lt4 = find("<", a2_gt + 1)
+                                                            if lt4 >= a2_gt + 1 and rawdata.startswith("</a>", lt4):
+                                                                after_a2 = lt4 + 4
+                                                                lt5 = find("<", after_a2)
+                                                                if lt5 >= after_a2 and rawdata.startswith("</li>", lt5):
+                                                                    href2 = inner_a2[8:-1]
+                                                                    if href == "#main":
+                                                                        self.landmarks.append(("a", None, None, None))
+                                                                    links_append((href, lineno))
+                                                                    if lt2 > a_gt + 1:
+                                                                        chunk = rawdata[a_gt + 1 : lt2]
+                                                                        text_append(unescape(chunk) if "&" in chunk else chunk)
+                                                                        if "\n" in chunk:
+                                                                            lineno += chunk.count("\n")
+                                                                    if lt3 > after_a:
+                                                                        chunk2 = rawdata[after_a:lt3]
+                                                                        text_append(unescape(chunk2) if "&" in chunk2 else chunk2)
+                                                                        if "\n" in chunk2:
+                                                                            lineno += chunk2.count("\n")
+                                                                    if href2 == "#main":
+                                                                        self.landmarks.append(("a", None, None, None))
+                                                                    links_append((href2, lineno))
+                                                                    if lt4 > a2_gt + 1:
+                                                                        chunk3 = rawdata[a2_gt + 1 : lt4]
+                                                                        text_append(unescape(chunk3) if "&" in chunk3 else chunk3)
+                                                                        if "\n" in chunk3:
+                                                                            lineno += chunk3.count("\n")
+                                                                    if lt5 > after_a2:
+                                                                        chunk4 = rawdata[after_a2:lt5]
+                                                                        text_append(unescape(chunk4) if "&" in chunk4 else chunk4)
+                                                                        if "\n" in chunk4:
+                                                                            lineno += chunk4.count("\n")
+                                                                    i = lt5 + 5
+                                                                    continue
                         stack_append((inner, lineno))
                         i = gt + 1
                         continue
@@ -911,18 +965,20 @@ class _PageAndResources(_Page):
                                     cur_line = lineno
                                     found_links: list[tuple[str, int]] = []
                                     ok_block = True
-                                    for m in _CODE_A_OR_NL.finditer(block):
-                                        if m.group(1) is not None:
-                                            cur_line += 1
-                                        else:
-                                            href = m.group(2)
-                                            if href == "#main":
-                                                ok_block = False
+                                    code_a_findall = _CODE_A_ONLY.findall
+                                    for line in block.split("\n"):
+                                        if "<" in line:
+                                            for href in code_a_findall(line):
+                                                if href == "#main":
+                                                    ok_block = False
+                                                    break
+                                                found_links.append((href, cur_line))
+                                            if not ok_block:
                                                 break
-                                            found_links.append((href, cur_line))
+                                        cur_line += 1
                                     if ok_block and len(found_links) * 2 == n_lt:
                                         self.links.extend(found_links)
-                                        lineno = cur_line
+                                        lineno = cur_line - 1
                                         i = end_code + 7
                                         continue
                         stack_append((inner, lineno))

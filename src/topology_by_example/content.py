@@ -449,7 +449,12 @@ class Value:
 
     @property
     def bool_value(self) -> bool | None:
-        return {"true": True, "false": False}.get(self.value)
+        v = self.value
+        if v == "true":
+            return True
+        if v == "false":
+            return False
+        return None
 
 
 @dataclass
@@ -3724,21 +3729,28 @@ def _asserted_facts(sp: Space, axioms: Iterable[str] = (), c: Content | None = N
     literals closed under the axiom implications) when one of its cases assumes only literals among
     them, with that case's value and status. A member of a family also has the values it takes from
     its family (:func:`inherited_values`), asserted like its own."""
-    allowed = set(axioms)
-    out = {}
+    allowed = set(axioms) if axioms else None
+    out: dict[tuple[str, str], Derivation] = {}
+    sid = sp.id
+    ranks = STATUS_RANK
+    Deriv = Derivation
     if c is not None and sp.family is not None:
-        for p, fv in inherited_values(c, sp.id).items():
-            if fv.status in STATUS_RANK:
-                out[(sp.id, p)] = Derivation(fv.value, fv.status, family=fv.key)
+        for p, fv in inherited_values(c, sid).items():
+            if fv.status in ranks:
+                out[(sid, p)] = Deriv(fv.value, fv.status, family=fv.key)
     for p, v in sp.values.items():
-        b = v.bool_value
-        if b is not None and v.status in STATUS_RANK:
-            out[(sp.id, p)] = Derivation(b, v.status, recorded=True)
-        elif v.value == "independent":
-            cs = next((cs for cs in v.cases if cs.axioms and set(cs.axioms) <= allowed and cs.status in STATUS_RANK),
-                      None)
-            if cs is not None:
-                out[(sp.id, p)] = Derivation(cs.value, cs.status, recorded=True, case=cs.axioms)
+        rv = v.value
+        if rv == "true":
+            if v.status in ranks:
+                out[(sid, p)] = Deriv(True, v.status, recorded=True)
+        elif rv == "false":
+            if v.status in ranks:
+                out[(sid, p)] = Deriv(False, v.status, recorded=True)
+        elif allowed and rv == "independent":
+            for cs in v.cases:
+                if cs.axioms and cs.status in ranks and allowed.issuperset(cs.axioms):
+                    out[(sid, p)] = Deriv(cs.value, cs.status, recorded=True, case=cs.axioms)
+                    break
     return out
 
 
