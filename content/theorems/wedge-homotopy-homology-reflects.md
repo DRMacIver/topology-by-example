@@ -17,16 +17,16 @@ clauses:
 status: lean
 lean: TopologyByExample.SatX2.Wedge.torsionFreeHomology_of_wedge
 lean_proof: >-
-  ⟨fun a b h ↦ by let := a; let := b; let := h; exact TopologyByExample.SatX2.Wedge.finitelyGeneratedFundamentalGroup_of_wedge.1,
-  fun a b h ↦ by let := a; let := b; let := h; exact TopologyByExample.SatX2.Wedge.finitelyGeneratedFundamentalGroup_of_wedge.2,
-  fun a b h ↦ by let := a; let := b; let := h; exact TopologyByExample.SatX2.Wedge.torsionFreeFundamentalGroup_of_wedge.1,
-  fun a b h ↦ by let := a; let := b; let := h; exact TopologyByExample.SatX2.Wedge.torsionFreeFundamentalGroup_of_wedge.2,
-  fun a b h ↦ by let := a; let := b; let := h; exact TopologyByExample.SatX2.Wedge.torsionFreeHomology_of_wedge.1,
-  fun a b h ↦ by let := a; let := b; let := h; exact TopologyByExample.SatX2.Wedge.torsionFreeHomology_of_wedge.2,
-  fun a b h ↦ by let := a; let := b; let := h; exact TopologyByExample.SatX2.Wedge.trivialFirstHomology_of_wedge.1,
-  fun a b h ↦ by let := a; let := b; let := h; exact TopologyByExample.SatX2.Wedge.trivialFirstHomology_of_wedge.2,
-  fun a b h ↦ by let := a; let := b; let := h; exact TopologyByExample.SatX2.Wedge.finitelyGeneratedHomology_of_wedge.1,
-  fun a b h ↦ by let := a; let := b; let := h; exact TopologyByExample.SatX2.Wedge.finitelyGeneratedHomology_of_wedge.2⟩
+  ⟨fun a b h ↦ by let := a; let := b; let := h; exact (TopologyByExample.SatX2.Wedge.finitelyGeneratedFundamentalGroup_of_wedge (X := X) (Y := Y)).1,
+  fun a b h ↦ by let := a; let := b; let := h; exact (TopologyByExample.SatX2.Wedge.finitelyGeneratedFundamentalGroup_of_wedge (X := X) (Y := Y)).2,
+  fun a b h ↦ by let := a; let := b; let := h; exact (TopologyByExample.SatX2.Wedge.torsionFreeFundamentalGroup_of_wedge (X := X) (Y := Y)).1,
+  fun a b h ↦ by let := a; let := b; let := h; exact (TopologyByExample.SatX2.Wedge.torsionFreeFundamentalGroup_of_wedge (X := X) (Y := Y)).2,
+  fun a b h ↦ by let := a; let := b; let := h; exact (TopologyByExample.SatX2.Wedge.torsionFreeHomology_of_wedge (X := X) (Y := Y)).1,
+  fun a b h ↦ by let := a; let := b; let := h; exact (TopologyByExample.SatX2.Wedge.torsionFreeHomology_of_wedge (X := X) (Y := Y)).2,
+  fun a b h ↦ by let := a; let := b; let := h; exact (TopologyByExample.SatX2.Wedge.trivialFirstHomology_of_wedge (X := X) (Y := Y)).1,
+  fun a b h ↦ by let := a; let := b; let := h; exact (TopologyByExample.SatX2.Wedge.trivialFirstHomology_of_wedge (X := X) (Y := Y)).2,
+  fun a b h ↦ by let := a; let := b; let := h; exact (TopologyByExample.SatX2.Wedge.finitelyGeneratedHomology_of_wedge (X := X) (Y := Y)).1,
+  fun a b h ↦ by let := a; let := b; let := h; exact (TopologyByExample.SatX2.Wedge.finitelyGeneratedHomology_of_wedge (X := X) (Y := Y)).2⟩
 ---
 ## Statement
 
