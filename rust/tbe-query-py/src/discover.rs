@@ -18,6 +18,8 @@ use pyo3::prelude::*;
 use pyo3::types::{PyDict, PyList};
 use rayon::prelude::*;
 
+use tbe_query_core::env::close_axioms;
+use tbe_query_core::kb::KbIndex;
 use tbe_query_core::research::{
     backward_search_constructions, eval_operator_bits, eval_recipe_bits,
     propagate_single_space_bits, space_bits_under_axioms, Recipe,
@@ -131,6 +133,61 @@ fn row_bits_u64(table: &tbe_rows::table::StudyTable, row_idx: usize) -> u64 {
 
 fn is_symmetric_op(op_id: &str) -> bool {
     matches!(op_id, "product" | "sum" | "wedge")
+}
+
+/// Whether `recipe`, under the axiom literals `lits` (closed here) and with the `missing` facts
+/// added, is known to have every one of the `wanted` facts, with nothing contradictory.
+fn facts_complete_row(
+    kb: &KbIndex,
+    recipe: &Recipe,
+    lits: &[String],
+    missing: &[(usize, bool)],
+    wanted: &[(usize, bool)],
+) -> bool {
+    let Ok(axioms) = close_axioms(kb, lits) else {
+        return false;
+    };
+    let Ok(ev) = eval_recipe_bits(kb, recipe, &axioms) else {
+        return false;
+    };
+    if !ev.consistent {
+        return false;
+    }
+    let (mut pos, mut neg, mut conds) = (ev.verified_pos, ev.verified_neg, ev.conds);
+    for &(pid, want) in missing {
+        set_bit(if want { &mut pos } else { &mut neg }, pid);
+    }
+    propagate_single_space_bits(kb, &mut pos, &mut neg, &mut conds, &axioms)
+        && wanted.iter().all(|&(pid, want)| has_bit(if want { &pos } else { &neg }, pid))
+}
+
+/// The axiom literals that a near-miss uses: a subset of `order` that still works and from which
+/// no literal can be left out. Literals are tried for removal in the order given.
+fn needed_axioms(
+    kb: &KbIndex,
+    order: &[String],
+    recipe: &str,
+    missing: &[(usize, bool)],
+    wanted: &[(usize, bool)],
+) -> Result<Vec<String>, String> {
+    let parsed = parse_recipe_str(recipe)?;
+    if facts_complete_row(kb, &parsed, &[], missing, wanted) {
+        return Ok(Vec::new());
+    }
+    let mut lits = order.to_vec();
+    if !facts_complete_row(kb, &parsed, &lits, missing, wanted) {
+        return Err(format!("`{recipe}` does not give its row again under the active axioms"));
+    }
+    let mut i = 0;
+    while i < lits.len() {
+        let x = lits.remove(i);
+        if !facts_complete_row(kb, &parsed, &lits, missing, wanted) {
+            lits.insert(i, x);
+            i += 1;
+        }
+    }
+    lits.sort();
+    Ok(lits)
 }
 
 struct HitInfo {
@@ -952,8 +1009,10 @@ pub fn discover_study_witnesses<'py>(
 }
 
 /// Scan selected unresolved rows for 0-contradiction partial matches, aggregating missing Lean
-/// facts by how many unresolved rows proving them would close, plus operator-level transfer-theorem
-/// gaps. Strictly bounded by `timeout_ms`. `max_rows = 0` scans all selected rows up to `timeout_ms`.
+/// facts by how many unresolved rows proving them would close, for each recipe and (`transfer_gaps`)
+/// for each operator. A match is not refuted by what is known; its missing facts may be false, and
+/// a transfer gap is a list of open cases, not a law. `requires` names axioms that the match uses,
+/// none of which can be left out. Strictly bounded by `timeout_ms`. `max_rows = 0` scans all selected rows up to `timeout_ms`.
 #[allow(clippy::too_many_arguments)]
 #[pyfunction]
 #[pyo3(signature = (qe, rowset, *, max_unknown=2, max_rows=0, per_row_limit=5, include_constructions=false, include_binary=false, binary_seed_limit=200, binary_operators=None, axioms=None, timeout_ms=5000))]
@@ -974,7 +1033,10 @@ pub fn near_misses_study<'py>(
     let table = &rowset.table;
     let target_mask = &rowset.mask;
 
+    #[derive(Clone)]
     struct RowNear {
+        row: usize,
+        listed: bool,
         pattern: String,
         row_bits: u64,
         recipe: String,
@@ -1010,8 +1072,9 @@ pub fn near_misses_study<'py>(
             } else {
                 per_row_limit
             };
+            let active_axioms: HashSet<String> = close_axioms(kb, axioms.as_deref().unwrap_or(&[]))?;
             let mut row_matches: Vec<RowNear> = Vec::new();
-            let (scanned, timed_out, binary_seeds_used, binary_seed_pool, binary_evaluated) = if n_props <= 64 {
+            let (scanned, mut timed_out, binary_seeds_used, binary_seed_pool, binary_evaluated) = if n_props <= 64 {
                 // Fast pre-bitpacked path: evaluate each eligible named space (and, when
                 // `include_constructions` is set, each Lean unary image of deduplicated spaces)
                 // ONCE, discarding anything that fails ambient or has > max_unknown unknowns
@@ -1036,13 +1099,12 @@ pub fn near_misses_study<'py>(
                             .ok_or_else(|| format!("unknown ambient property `{p}`"))
                     })
                     .collect::<Result<Vec<_>, _>>()?;
-                let active_axioms: HashSet<String> =
-                    axioms.clone().unwrap_or_default().into_iter().collect();
-
                 struct PackedSpace {
                     id: String,
                     is_construction: bool,
                     requires: Vec<String>,
+                    /// Whether matches are listed, and not only counted in the transfer gaps.
+                    listed: bool,
                     pos: Vec<u64>,
                     neg: Vec<u64>,
                     conds: u64,
@@ -1092,6 +1154,7 @@ pub fn near_misses_study<'py>(
                         id,
                         is_construction,
                         requires,
+                        listed: true,
                         pos,
                         neg,
                         conds,
@@ -1119,11 +1182,18 @@ pub fn near_misses_study<'py>(
                         Some((sp.id.clone(), reqs, pos, neg, conds))
                     })
                     .collect();
-                base_evals.sort_by(|a, b| {
-                    a.1.len()
-                        .cmp(&b.1.len())
-                        .then_with(|| a.0.len().cmp(&b.0.len()))
-                        .then_with(|| a.0.cmp(&b.0))
+                // (of spaces with the same known facts, the first below stands for the others in
+                // constructions: prefer one whose facts here need no axiom)
+                let given = |id: &str, pos: &[u64], neg: &[u64]| -> bool {
+                    kb.space_idx.get(id).is_some_and(|&si| {
+                        prop_kb_ids.iter().chain(&amb_kb_ids).all(|&pid| {
+                            has_bit(&kb.space_pos_bits[si], pid) == has_bit(pos, pid)
+                                && has_bit(&kb.space_neg_bits[si], pid) == has_bit(neg, pid)
+                        })
+                    })
+                };
+                base_evals.sort_by_cached_key(|(id, reqs, pos, neg, _)| {
+                    (reqs.len(), !given(id, pos, neg), id.len(), id.clone())
                 });
 
                 let mut packed_spaces: Vec<PackedSpace> = base_evals
@@ -1145,9 +1215,10 @@ pub fn near_misses_study<'py>(
                 );
                 let mut uniq_base: Vec<(&str, &[String], &Vec<u64>, &Vec<u64>, u64)> = Vec::new();
                 if (include_constructions || include_binary) && !deadline.is_expired() {
-                    let mut seen_base: HashSet<(Vec<u64>, Vec<u64>, u64)> = HashSet::new();
+                    // (spaces that exist under different axioms are kept apart)
+                    let mut seen_base: HashSet<(&[String], &[u64], &[u64], u64)> = HashSet::new();
                     for (id, reqs, pos, neg, conds) in &base_evals {
-                        if seen_base.insert((pos.clone(), neg.clone(), *conds)) {
+                        if seen_base.insert((reqs, pos, neg, *conds)) {
                             uniq_base.push((id.as_str(), reqs.as_slice(), pos, neg, *conds));
                         }
                     }
@@ -1211,6 +1282,13 @@ pub fn near_misses_study<'py>(
                         .collect();
                     let bin_ops: Vec<String> = match binary_operators.as_ref() {
                         Some(req) if !req.is_empty() => {
+                            for op_id in req {
+                                if op_id != "all" && !available_bin_ops.contains(op_id.as_str()) {
+                                    return Err(format!(
+                                        "unknown or non-Lean binary operator `{op_id}`"
+                                    ));
+                                }
+                            }
                             if req.iter().any(|s| s == "all") {
                                 let mut all_ops: Vec<String> =
                                     available_bin_ops.iter().map(|s| (*s).to_string()).collect();
@@ -1228,16 +1306,7 @@ pub fn near_misses_study<'py>(
                                 });
                                 all_ops
                             } else {
-                                let mut out = Vec::with_capacity(req.len());
-                                for op_id in req {
-                                    if !available_bin_ops.contains(op_id.as_str()) {
-                                        return Err(format!(
-                                            "unknown or non-Lean binary operator `{op_id}`"
-                                        ));
-                                    }
-                                    out.push(op_id.clone());
-                                }
-                                out
+                                req.clone()
                             }
                         }
                         _ => ["product", "sum"]
@@ -1358,12 +1427,16 @@ pub fn near_misses_study<'py>(
                         Deadline::from_ms((left - left / 4).max(1))
                     };
 
-                    // Keep one recipe for each exact KB state, and only if no named space or unary
-                    // construction has that state. Those are always kept.
-                    let mut seen_packed: HashSet<(Vec<u64>, Vec<u64>, u64)> = packed_spaces
-                        .iter()
-                        .map(|ps| (ps.pos.clone(), ps.neg.clone(), ps.conds))
-                        .collect();
+                    // List one recipe for each exact KB state, and only if no named space or unary
+                    // construction has that state. Those are always kept. Candidates that exist
+                    // under different axioms are kept apart. The transfer gaps are reported for
+                    // each operator, so they count one recipe of each operator for a state.
+                    type State = (Vec<String>, Vec<u64>, Vec<u64>, u64);
+                    let state = |ps: &PackedSpace| -> State {
+                        (ps.requires.clone(), ps.pos.clone(), ps.neg.clone(), ps.conds)
+                    };
+                    let mut seen_packed: HashSet<State> = packed_spaces.iter().map(state).collect();
+                    let mut seen_by_op: HashSet<(String, State)> = HashSet::new();
                     let mut binary_packed: Vec<PackedSpace> = Vec::new();
 
                     // Evaluate binary pairs in shell batches of 16 so deadline checks remain tight.
@@ -1450,8 +1523,11 @@ pub fn near_misses_study<'py>(
                     binary_packed.sort_by(|a, b| {
                         a.id.len().cmp(&b.id.len()).then_with(|| a.id.cmp(&b.id))
                     });
-                    binary_packed.retain(|ps| {
-                        seen_packed.insert((ps.pos.clone(), ps.neg.clone(), ps.conds))
+                    binary_packed.retain_mut(|ps| {
+                        let st = state(ps);
+                        let op = ps.id.split('(').next().unwrap_or_default().to_string();
+                        ps.listed = seen_packed.insert(st.clone());
+                        seen_by_op.insert((op, st))
                     });
                     packed_spaces.extend(binary_packed);
                 }
@@ -1468,7 +1544,7 @@ pub fn near_misses_study<'py>(
                     .par_iter()
                     .map(|sp| {
                         let mut local = Vec::new();
-                        for &(_ridx, rb) in &target_packed {
+                        for &(ridx, rb) in &target_packed {
                             if deadline.is_expired() {
                                 scan_cut.store(true, Ordering::Relaxed);
                                 break;
@@ -1551,6 +1627,8 @@ pub fn near_misses_study<'py>(
                             let raw_unk: Vec<String> =
                                 unk.into_iter().map(|(_, _, s)| s).collect();
                             local.push(RowNear {
+                                row: ridx,
+                                listed: sp.listed,
                                 pattern: bits_to_pattern_str(rb, n_props),
                                 row_bits: rb,
                                 recipe: sp.id.clone(),
@@ -1571,25 +1649,6 @@ pub fn near_misses_study<'py>(
                 for part in per_space_hits {
                     row_matches.extend(part);
                 }
-                // Keep the best matches of each row, in the order `find_partial_matches` ranks them.
-                row_matches.sort_by(|a, b| {
-                    a.pattern
-                        .cmp(&b.pattern)
-                        .then_with(|| a.unknown.len().cmp(&b.unknown.len()))
-                        .then_with(|| a.is_construction.cmp(&b.is_construction))
-                        .then_with(|| a.recipe.len().cmp(&b.recipe.len()))
-                        .then_with(|| a.recipe.cmp(&b.recipe))
-                });
-                let mut previous: Option<u64> = None;
-                let mut kept = 0usize;
-                row_matches.retain(|m| {
-                    if previous != Some(m.row_bits) {
-                        previous = Some(m.row_bits);
-                        kept = 0;
-                    }
-                    kept += 1;
-                    kept <= row_limit
-                });
                 (sc, to, binary_seeds_used, binary_seed_pool, binary_evaluated)
             } else {
                 let active_axioms_vec: Vec<String> = axioms.unwrap_or_default();
@@ -1629,7 +1688,7 @@ pub fn near_misses_study<'py>(
                                 &active_axioms_vec,
                                 0,
                                 Some(max_unknown),
-                                row_limit,
+                                usize::MAX,
                                 include_constructions,
                                 deadline,
                             )?;
@@ -1652,6 +1711,8 @@ pub fn near_misses_study<'py>(
                                 let mut reqs = m.requires.clone();
                                 reqs.sort();
                                 local.push(RowNear {
+                                    row: r,
+                                    listed: true,
                                     pattern: pat.clone(),
                                     row_bits: rb,
                                     recipe: m.recipe,
@@ -1678,23 +1739,98 @@ pub fn near_misses_study<'py>(
                 )
             };
 
+            // Keep the best matches of each row, in the order `find_partial_matches` ranks them.
+            // Transfer gaps count rows, so they use every construction that matches.
+            row_matches.sort_by(|a, b| {
+                a.pattern
+                    .cmp(&b.pattern)
+                    .then_with(|| a.unknown.len().cmp(&b.unknown.len()))
+                    .then_with(|| a.is_construction.cmp(&b.is_construction))
+                    .then_with(|| a.recipe.len().cmp(&b.recipe.len()))
+                    .then_with(|| a.recipe.cmp(&b.recipe))
+            });
+            let mut built: Vec<RowNear> =
+                row_matches.iter().filter(|m| m.is_construction).cloned().collect();
+            row_matches.retain(|m| m.listed);
+            let mut previous: Option<usize> = None;
+            let mut kept = 0usize;
+            row_matches.retain(|m| {
+                if previous != Some(m.row) {
+                    previous = Some(m.row);
+                    kept = 0;
+                }
+                kept += 1;
+                kept <= row_limit
+            });
+
+            // Name the axioms that each match uses. A match is left out if the limit comes first.
+            if !active_axioms.is_empty() {
+                // the literals that imply most of the others are given up first
+                let mut order: Vec<(usize, String)> = active_axioms
+                    .iter()
+                    .map(|x| Ok((close_axioms(kb, std::slice::from_ref(x))?.len(), x.clone())))
+                    .collect::<Result<_, String>>()?;
+                order.sort_by(|a, b| b.0.cmp(&a.0).then_with(|| a.1.cmp(&b.1)));
+                let order: Vec<String> = order.into_iter().map(|(_, x)| x).collect();
+                let id_of = |label: &str| -> Result<(usize, bool), String> {
+                    let name = label.strip_prefix('~').unwrap_or(label);
+                    let &pid = kb
+                        .prop_idx
+                        .get(name)
+                        .ok_or_else(|| format!("unknown property `{name}`"))?;
+                    Ok((pid, name.len() == label.len()))
+                };
+                let name_axioms = |ms: &mut Vec<RowNear>| -> Result<bool, String> {
+                    let named: Vec<Option<RowNear>> = std::mem::take(ms)
+                        .into_par_iter()
+                        .map(|mut m| {
+                            if deadline.is_expired() {
+                                return Ok(None);
+                            }
+                            let missing = m
+                                .minimal_missing
+                                .iter()
+                                .map(|x| id_of(x))
+                                .collect::<Result<Vec<_>, _>>()?;
+                            let mut wanted = table
+                                .ambient
+                                .iter()
+                                .map(|x| id_of(x))
+                                .collect::<Result<Vec<_>, _>>()?;
+                            for (p, name) in table.properties.iter().enumerate() {
+                                wanted.push((id_of(name)?.0, table.row_prop(m.row, p)));
+                            }
+                            m.requires = needed_axioms(kb, &order, &m.recipe, &missing, &wanted)?;
+                            Ok(Some(m))
+                        })
+                        .collect::<Result<_, String>>()?;
+                    let all = named.iter().all(Option::is_some);
+                    ms.extend(named.into_iter().flatten());
+                    Ok(all)
+                };
+                let rows_named = name_axioms(&mut row_matches)?;
+                let built_named = name_axioms(&mut built)?;
+                timed_out |= !rows_named || !built_named;
+            }
+
             // Aggregate by (recipe, minimal_missing, requires), tracking min raw_unknown_count
             // and exact bit patterns so `flip_status` is ONLY reported when raw_unknown_count == 1.
-            let mut by_obligation: BTreeMap<
-                (String, Vec<String>, Vec<String>),
-                (usize, Vec<(String, u64)>),
-            > = BTreeMap::new();
-            for rm in &row_matches {
-                let entry = by_obligation
-                    .entry((
-                        rm.recipe.clone(),
-                        rm.minimal_missing.clone(),
-                        rm.requires.clone(),
-                    ))
-                    .or_insert_with(|| (usize::MAX, Vec::new()));
-                entry.0 = entry.0.min(rm.unknown.len());
-                entry.1.push((rm.pattern.clone(), rm.row_bits));
-            }
+            type Obligations = BTreeMap<(String, Vec<String>, Vec<String>), (usize, Vec<(String, u64)>)>;
+            let by_obligation = |matches: &[RowNear]| -> Obligations {
+                let mut by_obligation = Obligations::new();
+                for rm in matches {
+                    let entry = by_obligation
+                        .entry((
+                            rm.recipe.clone(),
+                            rm.minimal_missing.clone(),
+                            rm.requires.clone(),
+                        ))
+                        .or_insert_with(|| (usize::MAX, Vec::new()));
+                    entry.0 = entry.0.min(rm.unknown.len());
+                    entry.1.push((rm.pattern.clone(), rm.row_bits));
+                }
+                by_obligation
+            };
 
             let compute_flip_status = |miss: &[String],
                                        raw_unk_count: usize,
@@ -1710,23 +1846,21 @@ pub fn near_misses_study<'py>(
                 Some(pat_status.get(&flipped_bits).copied().unwrap_or("refuted"))
             };
 
-            let mut aggregated: Vec<(
-                String,
-                Vec<String>,
-                Vec<String>,
-                Vec<String>,
-                Option<&'static str>,
-                usize,
-            )> = by_obligation
-                .into_iter()
-                .map(|((rec, miss, reqs), (raw_unk_cnt, mut pat_pairs))| {
-                    pat_pairs.sort_by(|a, b| a.0.cmp(&b.0));
-                    pat_pairs.dedup_by(|a, b| a.0 == b.0);
-                    let fs = compute_flip_status(&miss, raw_unk_cnt, &pat_pairs);
-                    let pats = pat_pairs.into_iter().map(|(p, _)| p).collect();
-                    (rec, miss, reqs, pats, fs, raw_unk_cnt)
-                })
-                .collect();
+            type Obligation =
+                (String, Vec<String>, Vec<String>, Vec<String>, Option<&'static str>, usize);
+            let aggregate = |matches: &[RowNear]| -> Vec<Obligation> {
+                by_obligation(matches)
+                    .into_iter()
+                    .map(|((rec, miss, reqs), (raw_unk_cnt, mut pat_pairs))| {
+                        pat_pairs.sort_by(|a, b| a.0.cmp(&b.0));
+                        pat_pairs.dedup_by(|a, b| a.0 == b.0);
+                        let fs = compute_flip_status(&miss, raw_unk_cnt, &pat_pairs);
+                        let pats = pat_pairs.into_iter().map(|(p, _)| p).collect();
+                        (rec, miss, reqs, pats, fs, raw_unk_cnt)
+                    })
+                    .collect()
+            };
+            let mut aggregated = aggregate(&row_matches);
 
             let flip_priority = |fs: Option<&'static str>| -> u8 {
                 match fs {
@@ -1748,58 +1882,55 @@ pub fn near_misses_study<'py>(
                     .then_with(|| a.0.cmp(&b.0))
             });
 
-            // Aggregate construction near-misses by (top-level operator, minimal_missing) to rank
-            // missing general transfer theorems by distinct target rows unlocked.
-            let mut by_transfer: BTreeMap<
-                (String, Vec<String>),
-                (HashSet<String>, HashSet<String>, HashSet<String>),
-            > = BTreeMap::new();
-            for (rec, miss, _reqs, pats, flip_st, _raw_unk) in &aggregated {
+            // Group the constructions by (operator, minimal_missing, requires): which facts, unknown
+            // for the recipes of an operator, would give the most rows.
+            struct TransferGap {
+                patterns: HashSet<String>,
+                recipes: HashSet<String>,
+                dual_open: HashSet<String>,
+            }
+            let mut by_transfer: BTreeMap<(String, Vec<String>, Vec<String>), TransferGap> =
+                BTreeMap::new();
+            for (rec, miss, reqs, pats, flip_st, _raw_unk) in aggregate(&built) {
                 let Some((op_name, _)) = rec.split_once('(') else {
                     continue;
                 };
-                let entry = by_transfer
-                    .entry((op_name.to_string(), miss.clone()))
-                    .or_default();
-                for p in pats {
-                    entry.0.insert(p.clone());
-                }
-                entry.1.insert(rec.clone());
+                let gap = by_transfer
+                    .entry((op_name.to_string(), miss, reqs))
+                    .or_insert_with(|| TransferGap {
+                        patterns: HashSet::new(),
+                        recipes: HashSet::new(),
+                        dual_open: HashSet::new(),
+                    });
+                gap.patterns.extend(pats);
                 if matches!(
                     flip_st,
                     Some("unresolved") | Some("cond_refuted_only") | Some("cond_witness_only")
                 ) {
-                    entry.2.insert(rec.clone());
+                    gap.dual_open.insert(rec.clone());
                 }
+                gap.recipes.insert(rec);
             }
-            let mut transfer_gaps: Vec<(
-                String,
-                Vec<String>,
-                Vec<String>,
-                usize,
-                usize,
-                Vec<String>,
-            )> = by_transfer
+            let mut transfer_gaps: Vec<_> = by_transfer
                 .into_iter()
-                .map(|((op, miss), (pat_set, rec_set, dual_set))| {
-                    let mut pats: Vec<String> = pat_set.into_iter().collect();
+                .map(|((op, miss, reqs), gap)| {
+                    let mut pats: Vec<String> = gap.patterns.into_iter().collect();
                     pats.sort();
-                    let mut recs: Vec<String> = rec_set.into_iter().collect();
+                    let mut recs: Vec<String> = gap.recipes.into_iter().collect();
                     recs.sort_by(|a, b| a.len().cmp(&b.len()).then_with(|| a.cmp(b)));
-                    let rec_cnt = recs.len();
-                    let dual_cnt = dual_set.len();
+                    let recipe_count = recs.len();
                     recs.truncate(5);
-                    (op, miss, pats, rec_cnt, dual_cnt, recs)
+                    (op, miss, reqs, pats, recipe_count, gap.dual_open.len(), recs)
                 })
                 .collect();
             transfer_gaps.sort_by(|a, b| {
-                b.2.len()
-                    .cmp(&a.2.len())
+                b.3.len()
+                    .cmp(&a.3.len())
                     .then_with(|| a.1.len().cmp(&b.1.len()))
+                    .then_with(|| b.5.cmp(&a.5))
                     .then_with(|| b.4.cmp(&a.4))
-                    .then_with(|| b.3.cmp(&a.3))
-                    .then_with(|| a.0.cmp(&b.0))
-                    .then_with(|| a.1.cmp(&b.1))
+                    .then_with(|| a.2.len().cmp(&b.2.len()))
+                    .then_with(|| (&a.0, &a.1, &a.2).cmp(&(&b.0, &b.1, &b.2)))
             });
 
             let elapsed_ms = t0.elapsed().as_millis() as u64;
@@ -1853,10 +1984,11 @@ pub fn near_misses_study<'py>(
     d.set_item("obligations", agg_list)?;
 
     let tg_list = PyList::empty(py);
-    for (op, miss, pats, rec_cnt, dual_cnt, samples) in transfer_gaps {
+    for (op, miss, reqs, pats, rec_cnt, dual_cnt, samples) in transfer_gaps {
         let td = PyDict::new(py);
         td.set_item("operator", op)?;
         td.set_item("missing_facts", miss)?;
+        td.set_item("requires", reqs)?;
         td.set_item("unlock_count", pats.len())?;
         td.set_item("recipe_count", rec_cnt)?;
         td.set_item("dual_open_count", dual_cnt)?;

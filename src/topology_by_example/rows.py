@@ -869,7 +869,13 @@ class RowSet:
         axioms: Sequence[str] | None = None,
         timeout_ms: int = 5000,
     ) -> dict[str, Any]:
-        """Find 0-contradiction partial matches aggregated by missing Lean facts and operator transfer gaps."""
+        """Find 0-contradiction partial matches aggregated by missing Lean facts, bounded by `timeout_ms`.
+
+        A match is only not refuted by what is known: its missing facts may be false. `transfer_gaps`
+        groups the matching constructions by operator and missing facts; it lists open cases, not
+        laws. With `axioms`, `requires` names axioms that suffice for the match and of which none can
+        be left out. Matches whose axioms were not worked out in time are left out and reported as a
+        timeout."""
         raw_qe = qe._engine if hasattr(qe, "_engine") else qe
         return _rows_rs.near_misses_study(
             raw_qe,
@@ -1523,7 +1529,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("--axioms", default="", help="Comma-separated active axiom IDs for conditional near-miss scanning.")
     p.add_argument("--sweep-axioms", action="store_true", help="Sweep consistency-covered axiom contexts (strictly bounded by --sweep-timeout-ms).")
     p.add_argument("--sweep-timeout-ms", type=int, default=15000, help="Overall wall-clock cap in ms for --sweep-axioms (default: 15000).")
-    p.add_argument("--group-by-operator", action="store_true", help="Aggregate construction near-misses by (operator, missing_facts) to rank missing transfer theorems.")
+    p.add_argument("--group-by-operator", action="store_true", help="Group construction near-misses by (operator, missing_facts): open cases, not laws.")
     p.add_argument("--exclude-open-problems", action="store_true", help="Exclude rows tagged with an open problem.")
     p.add_argument("--timeout-ms", type=int, default=5000, help="Hard wall-clock timeout per study in ms (default: 5000).")
     p.add_argument("--top", type=int, default=25, help="Max aggregated obligations to display (default: 25).")
@@ -1532,7 +1538,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     p = sub.add_parser(
         "transfer-gaps",
-        help="Rank missing operator transfer theorems across unary and binary constructions by target rows unlocked.",
+        help="Rank facts still unknown for unary and binary constructions, by operator and target rows (open cases, not laws).",
     )
     p.add_argument("study", nargs="?", default=None, help="Study ID (omit or pass --all for all sparse studies).")
     p.add_argument("--all", dest="all_studies", action="store_true", help="Scan across all sparse studies.")
@@ -2126,8 +2132,18 @@ def main(argv: Sequence[str] | None = None) -> int:
                     axiom_contexts.append((list(ctx), sorted(axiom_closure(c_ax, list(ctx)))))
             axiom_contexts.sort(key=lambda entry: (len(entry[1] or ()), entry[0]))
         elif raw_axioms:
-            from .content import axiom_closure
+            from .content import _contradictory, axiom_closure, consistency_covered
             c_ax = load_content(args.content)
+            unknown_ax = [a for a in raw_axioms if a.lstrip("~") not in c_ax.axioms]
+            if unknown_ax:
+                ap.error(f"{args.cmd}: unknown axiom(s): {', '.join(unknown_ax)}")
+            if _contradictory(c_ax, raw_axioms):
+                ap.error(f"{args.cmd}: the axioms {', '.join(raw_axioms)} contradict each other")
+            if not consistency_covered(c_ax, raw_axioms):
+                print(
+                    f"note: no recorded result shows that {', '.join(raw_axioms)} are consistent together",
+                    file=sys.stderr,
+                )
             axiom_contexts.append((raw_axioms, sorted(axiom_closure(c_ax, raw_axioms))))
         else:
             axiom_contexts.append(([], None))
@@ -2179,13 +2195,20 @@ def main(argv: Sequence[str] | None = None) -> int:
                     obligs_st = obligs_st[: args.per_study]
                 for o in obligs_st:
                     merged_obligs.append({"study": st.id, "axioms": raw_ax, **o})
-                gaps_st = rep.get("transfer_gaps", [])
+                gaps_st = rep["transfer_gaps"]
                 if scan_all and args.per_study > 0:
                     gaps_st = gaps_st[: args.per_study]
                 for g in gaps_st:
                     merged_gaps.append({"study": st.id, "axioms": raw_ax, **g})
 
         show_ax = bool(args.sweep_axioms)
+        cut_short = sum(1 for rep in reports if rep["timed_out"])
+        if show_ax and (sweep_timed_out or cut_short):
+            print(
+                f"sweep cut short: {cut_short} of {len(reports)} search(es) hit their time limit"
+                + (f", and --sweep-timeout-ms {args.sweep_timeout_ms} ended the sweep early" if sweep_timed_out else ""),
+                file=sys.stderr,
+            )
         if show_ax:
             # Deduplicate identical obligations/gaps across swept axiom contexts, keeping the weakest context first.
             seen_ob: set[tuple[str, str, tuple[str, ...], tuple[str, ...]]] = set()
@@ -2197,14 +2220,13 @@ def main(argv: Sequence[str] | None = None) -> int:
                     dedup_ob.append(o)
             merged_obligs = dedup_ob
 
-            seen_tg: set[tuple[str, str, tuple[str, ...], tuple[str, ...]]] = set()
-            dedup_tg: list[dict[str, Any]] = []
+            # (the pairs tried differ between contexts, so keep the report of a gap with most rows)
+            best_tg: dict[tuple[str, str, tuple[str, ...], tuple[str, ...]], dict[str, Any]] = {}
             for g in merged_gaps:
-                key = (g["study"], g["operator"], tuple(g["missing_facts"]), tuple(g["patterns"]))
-                if key not in seen_tg:
-                    seen_tg.add(key)
-                    dedup_tg.append(g)
-            merged_gaps = dedup_tg
+                key = (g["study"], g["operator"], tuple(g["missing_facts"]), tuple(g["requires"]))
+                if key not in best_tg or g["unlock_count"] > best_tg[key]["unlock_count"]:
+                    best_tg[key] = g
+            merged_gaps = list(best_tg.values())
 
         if group_by_op:
             merged_gaps.sort(
@@ -2221,7 +2243,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             shown_g = merged_gaps[: args.top] if args.top > 0 else merged_gaps
             if args.format == "table":
                 for rep in reports:
-                    if show_ax and not rep.get("transfer_gaps"):
+                    if show_ax and not rep["transfer_gaps"] and not rep["timed_out"]:
                         continue
                     to_s = " [TIMED OUT]" if rep["timed_out"] else ""
                     ax_tag = f" axioms={','.join(rep['axioms'])}" if rep.get("axioms") else ""
@@ -2232,16 +2254,17 @@ def main(argv: Sequence[str] | None = None) -> int:
                     )
                     print(
                         f"[{rep['study']}{ax_tag}] scanned {rep['scanned']}/{rep['total_targets']} rows in "
-                        f"{rep['elapsed_ms']} ms{to_s}{bin_s}; found {len(rep.get('transfer_gaps', []))} transfer gaps"
+                        f"{rep['elapsed_ms']} ms{to_s}{bin_s}; found {len(rep['transfer_gaps'])} transfer gaps"
                     )
                 if not shown_g:
                     to_note = " [SWEEP TIMED OUT]" if sweep_timed_out else ""
                     print(f"No construction transfer gaps found within limits{to_note}.")
                     return 0
+                print("Each line lists open cases, not a law: the facts are unknown for these recipes and may be false.")
             headers = (
                 (["study"] if scan_all else [])
                 + (["axioms"] if show_ax else [])
-                + ["unlocks", "dual", "recipes", "operator", "missing_facts", "sample_recipes"]
+                + ["unlocks", "dual", "recipes", "operator", "missing_facts", "requires", "sample_recipes"]
             )
             off = (1 if scan_all else 0) + (1 if show_ax else 0)
             ra = {off, off + 1, off + 2}
@@ -2255,6 +2278,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                         g["recipe_count"],
                         g["operator"],
                         ", ".join(g["missing_facts"]),
+                        ", ".join(g["requires"]),
                         "; ".join(g["sample_recipes"][:3]),
                     ]
                 )
@@ -2288,7 +2312,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         shown = merged_obligs[: args.top] if args.top > 0 else merged_obligs
         if args.format == "table":
             for rep in reports:
-                if show_ax and not rep["obligations"]:
+                if show_ax and not rep["obligations"] and not rep["timed_out"]:
                     continue
                 to_s = " [TIMED OUT]" if rep["timed_out"] else ""
                 ax_tag = f" axioms={','.join(rep['axioms'])}" if rep.get("axioms") else ""
