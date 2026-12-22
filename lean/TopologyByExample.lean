@@ -576,6 +576,8 @@ public import TopologyByExample.Operators.ChainExtension
 public import TopologyByExample.Operators.ChainExtensionCoherence
 public import TopologyByExample.Operators.ChainExtensionCovers
 public import TopologyByExample.Operators.ChainExtensionHomotopy
+public import TopologyByExample.Operators.ChainExtensionSelection
+public import TopologyByExample.Operators.ClosedExtensionGroupable
 public import TopologyByExample.Operators.ClosedExtensionK
 public import TopologyByExample.Operators.ClosedExtensionLimits
 public import TopologyByExample.Operators.AlphaTransfers
@@ -612,6 +614,7 @@ public import TopologyByExample.Operators.CoverRefinementRetracts
 public import TopologyByExample.Operators.DecoratedSuspension
 public import TopologyByExample.Operators.DecoratedSuspensionCDH
 public import TopologyByExample.Operators.DenseAttachment
+public import TopologyByExample.Operators.DenseAttachmentHomotopy
 public import TopologyByExample.Operators.DiscreteProductTransfers
 public import TopologyByExample.Operators.DiscreteProductTransfers.Records
 public import TopologyByExample.Operators.DuplicateTransfers
@@ -1234,6 +1237,7 @@ public import TopologyByExample.Spaces.IncidenceEmbed
 public import TopologyByExample.Spaces.IncidenceExamples
 public import TopologyByExample.Spaces.IncidenceTags
 public import TopologyByExample.Spaces.IndecomposableExamples
+public import TopologyByExample.Spaces.IndependentPowerset
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.InfiniteCage
 public import TopologyByExample.Spaces.InjectiveMADCompact
@@ -1462,6 +1466,7 @@ public import TopologyByExample.Theorems.OrbitCcc
 public import TopologyByExample.Theorems.CozeroProducts
 public import TopologyByExample.Theorems.PytkeevSubsequences
 public import TopologyByExample.Theorems.StabilizerEvaluation
+public import TopologyByExample.Theorems.StabilizerTransfers
 public import TopologyByExample.Theorems.AlphaSelection
 public import TopologyByExample.Theorems.FilteredCompactSequences
 public import TopologyByExample.Theorems.CompactDispersionPieces
@@ -2067,6 +2072,7 @@ public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RayExtensionComb
 public import TopologyByExample.Spaces.RayExtensionRudinArc
 public import TopologyByExample.Spaces.RealDirectSum
+public import TopologyByExample.Spaces.ReflectionTree
 public import TopologyByExample.Spaces.RealDirectSumCountability
 public import TopologyByExample.Spaces.RealDirectSumWedge
 public import TopologyByExample.Spaces.RealExtensions
@@ -3109,6 +3115,7 @@ public import TopologyByExample.Theorems.OmegaGroupable
 public import TopologyByExample.Theorems.GroupableSubcovers
 public import TopologyByExample.Theorems.SigmaCompactGroupable
 public import TopologyByExample.Theorems.OmegaFiniteUnion
+public import TopologyByExample.Theorems.OmegaGroupableImages
 public import TopologyByExample.Theorems.ReznichenkoUltrafilter
 public import TopologyByExample.Theorems.ReznichenkoIndexed
 public import TopologyByExample.Theorems.CpReznichenko
@@ -3670,6 +3677,7 @@ public import TopologyByExample.Theorems.OrdinalSums
 public import TopologyByExample.Theorems.OscillatoryGraphTopology
 public import TopologyByExample.Theorems.PLimitClosure
 public import TopologyByExample.Theorems.PSpaceParacompact
+public import TopologyByExample.Theorems.PSpaceProducts
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PairAlphaGroupable
 public import TopologyByExample.Theorems.PairAlphaMiller
@@ -3916,6 +3924,7 @@ public import TopologyByExample.Theorems.PunctiformActions
 public import TopologyByExample.Theorems.PuncturedLoops
 public import TopologyByExample.Theorems.PuncturedPlane
 public import TopologyByExample.Theorems.QuasiSoberCompactOpenBasis
+public import TopologyByExample.Theorems.RadialDensity
 public import TopologyByExample.Theorems.RadialExtremal
 public import TopologyByExample.Theorems.RadialMore
 public import TopologyByExample.Theorems.RankedTrees
@@ -4319,7 +4328,9 @@ public import TopologyByExample.Theorems.WedgeAndTailProperties
 public import TopologyByExample.Theorems.WedgeCategory
 public import TopologyByExample.Theorems.WedgeDimension
 public import TopologyByExample.Theorems.WedgeGames
+public import TopologyByExample.Theorems.WedgeGroups
 public import TopologyByExample.Theorems.WedgeHomology
+public import TopologyByExample.Theorems.WedgeRetracts
 public import TopologyByExample.Theorems.WeightExamples
 public import TopologyByExample.Theorems.WeissCountablyCompact
 public import TopologyByExample.Theorems.WellBasedPaths

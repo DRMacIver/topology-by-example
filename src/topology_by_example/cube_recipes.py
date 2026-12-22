@@ -161,30 +161,66 @@ def _conditional_extra(engine, op, args, operands):
     rules = getattr(engine, "_cube_conditional", None)
     if rules is None:
         rules = engine._cube_conditional = {}
-    if op not in rules:
-        rules[op] = [t for t in engine.content.transfers(op) if t.status == "lean"
-                     and any(c not in SIDE_CONDITION_LITERAL for _, c in t.conditions)]
-    if not rules[op]:
+    compiled = rules.get(op)
+    if compiled is None:
+        compiled = []
+        for t in engine.content.transfers(op):
+            if t.status != "lean" or not any(c not in SIDE_CONDITION_LITERAL for _, c in t.conditions):
+                continue
+            conds = []
+            for role, c in t.conditions:
+                if c in SIDE_CONDITION_LITERAL:
+                    p, v = SIDE_CONDITION_LITERAL[c]
+                    conds.append((True, role, p, v))
+                else:
+                    conds.append((False, role, c, None))
+            clauses = []
+            for clause in t.clauses:
+                outputs = [(p, v) for role, p, v in clause if role == "result"]
+                if len(outputs) == 1:
+                    premises = tuple((role, p, not v) for role, p, v in clause if role != "result")
+                    clauses.append((outputs[0][0], outputs[0][1], premises))
+            if clauses:
+                compiled.append((t.id, tuple(conds), tuple(clauses)))
+        rules[op] = tuple(compiled)
+    if not compiled:
         return {}
-    subjects = {f"arg{i}": established_conditions(engine.content, name)
-                for i, name in enumerate(args, 1) if isinstance(name, str)}
+    est_cache = getattr(engine, "_cube_established_conds", None)
+    if est_cache is None:
+        est_cache = engine._cube_established_conds = {}
+    subjects = {}
+    for i, name in enumerate(args, 1):
+        if isinstance(name, str):
+            hit = est_cache.get(name)
+            if hit is None:
+                hit = est_cache[name] = established_conditions(engine.content, name)
+            subjects[f"arg{i}"] = hit
     known = {f"arg{i}": r for i, r in enumerate(operands, 1)}
 
-    def established(role, condition):
-        if condition in SIDE_CONDITION_LITERAL:
-            p, v = SIDE_CONDITION_LITERAL[condition]
-            return known.get(role, {}).get(p) == v
-        return subjects.get(role, {}).get(condition) == "lean"
-
     extra = {}
-    for rule in rules[op]:
-        if not all(established(role, c) for role, c in rule.conditions):
+    for tid, conds, clauses in compiled:
+        ok = True
+        for is_lit, role, key, val in conds:
+            if is_lit:
+                kr = known.get(role)
+                if kr is None or kr.get(key) != val:
+                    ok = False
+                    break
+            else:
+                sr = subjects.get(role)
+                if sr is None or sr.get(key) != "lean":
+                    ok = False
+                    break
+        if not ok:
             continue
-        for clause in rule.clauses:
-            outputs = [(p, v) for role, p, v in clause if role == "result"]
-            if len(outputs) == 1 and all(known[role].get(p) == (not v)
-                                         for role, p, v in clause if role != "result"):
-                supplement(extra, *outputs[0], rule.id)
+        for out_p, out_v, premises in clauses:
+            matched = True
+            for role, p, want in premises:
+                if known[role].get(p) != want:
+                    matched = False
+                    break
+            if matched:
+                supplement(extra, out_p, out_v, tid)
     return extra
 
 
@@ -766,6 +802,8 @@ def matrix(engine, laws, *, marked, expanded, preserve=None, repeat=None, groups
     # The zero row represents all the group markers, already checked by
     # group_laws. A singleton supplier must preserve every group sign.
     labels = {"0" * len(laws): None} if groups else {}
+    law_items = tuple(laws.items())
+    preserve_items = tuple(preserve.items()) if preserve else ()
     for name, row, moves in eligible():
         if row.get(EMPTY) is not False or marked and not _usable(row, moves):
             continue
@@ -773,10 +811,13 @@ def matrix(engine, laws, *, marked, expanded, preserve=None, repeat=None, groups
             continue
         if groups and (not row.get("connected") or not all(row.get(p) for p in groups)):
             continue
-        if preserve and any(row.get(p) != v for p, v in preserve.items()):
+        if preserve_items and any(row.get(p) != v for p, v in preserve_items):
             continue
-        bits = "".join("?" if p not in row else "0" if row[p] == v else "1"
-                       for p, v in laws.items())
+        row_get = row.get
+        bits = "".join(
+            "?" if (rv := row_get(p)) is None else ("0" if rv == v else "1")
+            for p, v in law_items
+        )
         if marked:
             eligible_marker = _marker(row) and (not signed or row.get(EULER))
             bits += "1" if eligible_marker else "0"
