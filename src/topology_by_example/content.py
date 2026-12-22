@@ -1018,8 +1018,10 @@ class Content:
     _projection_laws: tuple | None = field(default=None, init=False, repr=False, compare=False)
 
     def __getstate__(self) -> dict:
-        """Pickled without the grounded clauses (Rust objects, rebuilt on demand)."""
-        state = dict(self.__dict__)
+        """Pickled without the grounded clauses (Rust objects) and without the memos that other
+        code keeps on the content (some hold Rust objects too): all are rebuilt on demand."""
+        keep = {f.name for f in fields(self)} | {"_rows", "_derived_case_cache"}
+        state = {k: v for k, v in self.__dict__.items() if k in keep}
         state["_projection_laws"] = None
         state["_combine_cache"] = {}
         state["_front"] = {}
