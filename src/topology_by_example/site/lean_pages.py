@@ -1365,18 +1365,29 @@ _FAST_SIMPLE_OPS = "".join(re.escape(w) for w in _FAST_ALL_OPS if len(w) == 1 an
 _FAST_COMPLEX_OPS = "|".join(re.escape(w) for w in _FAST_ALL_OPS if len(w) > 1 or w in _FAST_PREFIX_CHARS)
 _FAST_DOTTED_NAME = f"[{_FAST_NAME_FIRST_NO_US}][{_FAST_NAME_REST}]*(?:\\.[{_FAST_NAME_FIRST_NO_US}][{_FAST_NAME_REST}]*)*"
 _FAST_SYM_NAME = f"[{_FAST_NAME_FIRST}][{_FAST_NAME_REST}]*(?:\\.[{_FAST_NAME_FIRST}][{_FAST_NAME_REST}]*)*"
+_FAST_LC_PART_RE = re.compile(r"[^/-]+|[/-]")
+_FAST_ATTR_SKIP_KWS = frozenset(("Type", "Prop", "Sort", "sorry", "admit"))
+_FAST_ATTR_TOK_RE = re.compile(r"[a-zA-Z_][a-zA-Z0-9_]*|,|[ \t]+")
 _FAST_TOKEN_RE = re.compile(
     rf"({_FAST_DOTTED_NAME})"
+    rf"|(/--[\s\S]*?-/|/-[\s\S]*?-/|--[^\n]*|@\[(?:[a-zA-Z_][a-zA-Z0-9_]*(?:(?:[ \t]*,[ \t]*|[ \t]+)[a-zA-Z_][a-zA-Z0-9_]*)*)\]|@\[|/-)"
     rf"|([{_FAST_SIMPLE_OPS}])"
-    rf"|(--[^\n]*)"
     rf"|({_FAST_COMPLEX_OPS})"
     rf"|((?<=\.)\d+|\d+\.\d*(?:[eE][+-]?\d+)?|\d+)"
     rf"|(``?{_FAST_SYM_NAME})"
     rf"|(\?[a-z][\w']*?:)"
     rf"|(\S)"
 )
-_FAST_FALLBACK_RE = re.compile(r'@\[|/-|"|\w#|\?[a-z][\w\']*:\.|\.\?[a-z][\w\']*:')
+_FAST_FALLBACK_RE = re.compile(r'"|\w#|\?[a-z][\w\']*:\.|\.\?[a-z][\w\']*:')
 _FAST_KW_PREFIX_RE = re.compile(r"^([a-zA-Z_]+)")
+
+
+def _emit_lc_body(body: str) -> str:
+    """Format the interior of a Lean4Lexer docstring/non-nested block comment identically to Pygments."""
+    if "/" not in body and "-" not in body:
+        return f'<span class="lc">{_escape_token(body)}</span>' if body else ""
+    esc = _escape_token
+    return "".join(f'<span class="lc">{esc(p)}</span>' for p in _FAST_LC_PART_RE.findall(body))
 
 
 Resolver = Callable[[str, str, tuple[str, ...]], "str | None"]
@@ -1480,8 +1491,10 @@ def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ..
     esc = _escape_token
     fallback_needed = False
     # Cache token -> HTML str (operators, keywords, unresolved identifiers) or
-    # (href, plain_escaped, linked_html) per (namespace, opens) on `resolve` (bounded to 32
+    # (href, plain_escaped, linked_html) per (namespace, opens) on `resolve` (bounded to 128
     # scopes) so declarations across modules sharing scopes dispatch ~92% of tokens in one dict.get().
+    # Also share a cross-scope `never_cache` for tokens whose tail is not in `resolve._all_tails`
+    # (local variables, tactics, etc.), so switching modules never re-queries `resolve()`.
     scope_key = (namespace, opens)
     cache_map = getattr(resolve, "_hl_scope_caches", None)
     if cache_map is None:
@@ -1490,10 +1503,19 @@ def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ..
             resolve._hl_scope_caches = cache_map  # type: ignore[attr-defined]
         except AttributeError:
             pass
+    all_tails = getattr(resolve, "_all_tails", None)
+    never_cache = getattr(resolve, "_hl_never_cache", None)
+    if never_cache is None and all_tails is not None:
+        never_cache = {}
+        try:
+            resolve._hl_never_cache = never_cache  # type: ignore[attr-defined]
+        except AttributeError:
+            pass
+    never_get = never_cache.get if never_cache is not None else None
     ident_cache: dict[str, str | tuple[str, str, str]] | None = cache_map.get(scope_key)
     if ident_cache is None:
         ident_cache = dict(_FAST_STATIC_TOK_HTML)
-        if len(cache_map) >= 32:
+        if len(cache_map) >= 128:
             cache_map.pop(next(iter(cache_map)), None)
         cache_map[scope_key] = ident_cache
     ident_cache_get = ident_cache.get
@@ -1507,6 +1529,11 @@ def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ..
                 return hit
             h_href, h_plain, h_linked = hit
             return h_plain if h_href == self_href else h_linked
+        if never_get is not None:
+            nhit = never_get(v)
+            if nhit is not None:
+                ident_cache[v] = nhit
+                return nhit
         idx = m.lastindex
         if idx == 1:
             if "." not in v:
@@ -1515,6 +1542,12 @@ def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ..
                     if km and (km.group(1) in word_kws or km.group(1) in err_kws):
                         fallback_needed = True
                         return ""
+                if all_tails is not None and v not in all_tails:
+                    ev = esc(v) if "'" in v else v
+                    ident_cache[v] = ev
+                    if never_cache is not None:
+                        never_cache[v] = ev
+                    return ev
                 href = resolve(v, namespace, opens)
                 ev = esc(v) if "'" in v else v
                 if href:
@@ -1536,6 +1569,8 @@ def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ..
             href = None
             head = v
             for k in range(len(segs), 0, -1):
+                if all_tails is not None and segs[k - 1] not in all_tails:
+                    continue
                 head = ".".join(segs[:k])
                 href = resolve(head, namespace, opens)
                 if href:
@@ -1549,14 +1584,56 @@ def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ..
                 ident_cache[v] = (href, ev, linked)
                 return ev if href == self_href else linked
             ident_cache[v] = ev
+            if all_tails is not None and never_cache is not None and all(s not in all_tails for s in segs):
+                never_cache[v] = ev
             return ev
+        if idx == 2:
+            c0 = v[0]
+            if c0 == "-":
+                return f'<span class="lc">{esc(v)}</span>'
+            if c0 == "/":
+                if v == "/-":
+                    fallback_needed = True
+                    return ""
+                if v.startswith("/--"):
+                    if len(v) < 5:
+                        fallback_needed = True
+                        return ""
+                    return f'<span class="lc">/--</span>{_emit_lc_body(v[3:-2])}<span class="lc">-/</span>'
+                body = v[2:-2]
+                if "/-" in body:
+                    fallback_needed = True
+                    return ""
+                return f'<span class="lc">/-</span>{_emit_lc_body(body)}<span class="lc">-/</span>'
+            if v == "@[":
+                fallback_needed = True
+                return ""
+            inner = v[2:-1]
+            out_parts: list[str] = ['<span class="lk">@[</span>']
+            for tok in _FAST_ATTR_TOK_RE.findall(inner):
+                t0 = tok[0]
+                if t0 == ",":
+                    out_parts.append('<span class="lo">,</span>')
+                elif t0 == " " or t0 == "\t":
+                    out_parts.append(tok)
+                elif tok in _FAST_ATTR_SKIP_KWS:
+                    fallback_needed = True
+                    return ""
+                elif all_tails is not None and tok not in all_tails:
+                    out_parts.append(tok)
+                else:
+                    href = resolve(tok, namespace, opens)
+                    if href and href != self_href:
+                        out_parts.append(f'<a href="{esc(href)}">{tok}</a>')
+                    else:
+                        out_parts.append(tok)
+            out_parts.append('<span class="lk">]</span>')
+            return "".join(out_parts)
         if idx == 5:
             res = f'<span class="ln">{v}</span>'
             if len(v) <= 4:
                 ident_cache[v] = res
             return res
-        if idx == 3:
-            return f'<span class="lc">{esc(v)}</span>'
         if idx == 6:
             return f'<span class="ls">{esc(v)}</span>'
         if idx == 7:
