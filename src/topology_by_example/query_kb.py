@@ -2466,6 +2466,7 @@ def compile_kb(
             "op": "<=" if b.op == "≤" else b.op,
             "right": b.right,
             "lean": b.proof,
+            "lean_modules": _mods_for(b.proof),
             "domain": b.domain or None,
         })
 
@@ -2477,6 +2478,7 @@ def compile_kb(
             "left": r.left,
             "right": r.right,
             "lean": card_mod.NS + r.theorem,
+            "lean_modules": _mods_for(card_mod.NS + r.theorem),
             "guards": list(r.guards),
             "needs": [[a, b] for a, b in r.needs],
         })
