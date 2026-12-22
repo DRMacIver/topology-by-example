@@ -20,19 +20,43 @@ def select(path, rows):
     sparse.write_witnesses_config(path, config)
 
 
-def fixture(tmp_path, monkeypatch, *, all_witnesses=False, conditional=False,
-            allow_unresolved=None):
-    root = tmp_path / "content"
-    shutil.copytree(Path(__file__).parent / "fixtures/content", root)
+_FIXTURE_CACHE: dict[tuple[bool, bool, bool | None], Path] = {}
+_FIXTURE_CACHE_DIR = None
+
+
+def _copy_dir(src: Path, dest: Path) -> None:
+    from topology_by_example import _query
+
+    copy_tree = getattr(_query, "copy_tree", None)
+    if copy_tree is not None:
+        copy_tree(str(src), str(dest))
+    else:
+        shutil.copytree(src, dest)
+
+
+def _cached_fixture_dir(all_witnesses: bool, conditional: bool, allow_unresolved) -> Path:
+    global _FIXTURE_CACHE_DIR
+    key = (all_witnesses, conditional, allow_unresolved)
+    cached = _FIXTURE_CACHE.get(key)
+    if cached is not None and cached.is_dir():
+        return cached
+    if _FIXTURE_CACHE_DIR is None:
+        import atexit
+        import tempfile
+
+        _FIXTURE_CACHE_DIR = tempfile.TemporaryDirectory(prefix="tbx-sparse-fixtures-")
+        atexit.register(_FIXTURE_CACHE_DIR.cleanup)
+    template = Path(_FIXTURE_CACHE_DIR.name) / f"case_{len(_FIXTURE_CACHE)}"
+    _copy_dir(Path(__file__).parent / "fixtures/content", template)
     if conditional:
         from study_fixtures import conditional_study
-        conditional_study(root)
-    for f in root.rglob("*.md"):
+        conditional_study(template)
+    for f in template.rglob("*.md"):
         text = f.read_text().replace("lean: null", "lean: {type: Toy, module: Toy}")
         text = re.sub(r"^status: (proved|claimed)$", "status: lean\nlean: Toy.decl", text, flags=re.M)
         text = re.sub(r"status: (proved|claimed)\}", "status: lean, lean: Toy.decl}", text)
         f.write_text(text)
-    c = load_content(root)
+    c = load_content(template)
     s = c.slices["toy"]
     rows = []
     for r in range(8):
@@ -40,14 +64,22 @@ def fixture(tmp_path, monkeypatch, *, all_witnesses=False, conditional=False,
         if isinstance(res, Witness) and (all_witnesses or r == 3):
             rows.append({"pattern": "".join(str((r >> i) & 1) for i in range(3)),
                          "verified_witnesses": [expr_str(res.expression)]})
-    select(root / "certificates/toy.json", rows)
+    select(template / "certificates/toy.json", rows)
     metadata = {"name": "Toy sparse study", "properties": list(s.properties),
                 "sparse": {"witnesses": "certificates/toy.json"}}
     if conditional:
         metadata["sparse"]["conditional_recipes"] = [{"recipe": "s001", "axioms": ["toy-axiom"]}]
     if allow_unresolved is not None:
         metadata["sparse"]["allow_unresolved"] = allow_unresolved
-    (root / "slices/toy.md").write_text("---\n" + yaml.safe_dump(metadata) + "---\nStudy of three properties.\n")
+    (template / "slices/toy.md").write_text("---\n" + yaml.safe_dump(metadata) + "---\nStudy of three properties.\n")
+    _FIXTURE_CACHE[key] = template
+    return template
+
+
+def fixture(tmp_path, monkeypatch, *, all_witnesses=False, conditional=False,
+            allow_unresolved=None):
+    root = tmp_path / "content"
+    _copy_dir(_cached_fixture_dir(all_witnesses, conditional, allow_unresolved), root)
     c = load_content(root)
     return root, c, None, c.slices["toy"].sparse.manifest
 

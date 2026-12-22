@@ -391,7 +391,75 @@ why it is useful to keep track of each theorem's hypotheses.
 
 ---
 
-## 7. Index of Verified Artifacts
+## 7. Regrouping the Split: Main Diagonal vs. Anti-Diagonal (Models A and B)
+
+Comparing the Cohen and Random models raises a structural question: is the Cohen–Random split the most
+natural division of the topological phenomena on which they disagree, or is there a cleaner regrouping
+that preserves everything true in *both* Cohen and Random while sorting their disagreements into two
+more coherent packages?
+
+The answer is **yes**. Over the shared **Cohen+Random core** —
+$$\neg\mathrm{CH},\quad \mathfrak{c} = 2^{\aleph_1} = \aleph_2,\quad 2^{\mathfrak{c}} < \aleph_\omega,\quad \mathfrak{b} = \mathfrak{t} = \aleph_1,\quad \text{a binary Souslin tree}$$
+— the Cohen and Random models sit on the **anti-diagonal** of $(\mathrm{cov}(\mathcal{M}) = \aleph_1,\; \mathrm{non}(\mathcal{M}) = \aleph_1)$:
+each one mixes one "small/pathological" category invariant at $\aleph_1$ (with its singular set of reals)
+with one "large/tame" category invariant above $\aleph_1$. Moving to the **main diagonal** while keeping
+the exact same Cohen+Random core produces two cleaner forcing universes:
+
+- **Model A (Length-$\omega_2$ finite-support iteration of single-real random forcing over $L$):**
+  realises the **tame-at-$\aleph_1$ corner**
+  $$\mathrm{cov}(\mathcal{M}) > \aleph_1,\quad \mathfrak{d} > \aleph_1,\quad \mathrm{non}(\mathcal{M}) > \aleph_1,\quad \text{no Luzin set},\quad \text{no Sierpiński set}$$
+  while preserving the full Cohen+Random core ($\neg\mathrm{CH}$, $\mathfrak{c} = 2^{\aleph_1} = \aleph_2$,
+  $2^{\mathfrak{c}} < \aleph_\omega$, $\mathfrak{b} = \mathfrak{t} = \aleph_1$, and a binary Souslin tree).
+  Topologically, every Lindelöf space of size $\aleph_1$ is Rothberger (hence Menger), the $\aleph_1$-Baire
+  category theorem holds for crowded Polish spaces, and every crowded separable metrizable space of size
+  $\aleph_1$ is meagre in itself — yet Todorčević's strong $S$-spaces ($\mathfrak{b} = \aleph_1$),
+  first-countable sequential Franklin–Rajagopalan spaces ($\mathfrak{t} = \aleph_1 < \mathfrak{c}$), and
+  Suslin lines all still exist. (Formalised in
+  [`FSRandom/Model.lean`](../../lean/TopologyByExample/Forcing/FSRandom/Model.lean) as
+  `TopologyByExample.Forcing.exists_ctm_modelA_fsRandom`; canonical page
+  [`fs-iterated-random-model.md`](../../content/theorems/fs-iterated-random-model.md).)
+
+- **Model B (Length-$\omega_2$ countable-support iteration of Sacks forcing over $L$):**
+  realises the **pathological-at-$\aleph_1$ corner**
+  $$\mathfrak{d} = \mathfrak{b} = \mathfrak{s} = \mathfrak{t} = \mathrm{cov}(\mathcal{M}) = \mathrm{non}(\mathcal{M}) = \aleph_1,\quad \text{Luzin set},\quad \text{Sierpiński set}$$
+  while preserving the full Cohen+Random core ($\neg\mathrm{CH}$, $\mathfrak{c} = 2^{\aleph_1} = \aleph_2$,
+  $2^{\mathfrak{c}} < \aleph_\omega$, and a binary Souslin tree).
+  Topologically, Model B retains the following $\aleph_1$-combinatorial and singular-set counterexamples from $V = L$
+  (Luzin sets, Sierpiński sets, non-Menger and crowded second-category subspaces of $\mathbb{N}^{\mathbb{N}}$
+  of size $\aleph_1$, failure of $\aleph_1$-Baire, Suslin lines, strong $S$-spaces, non-sequentially-compact
+  $2^{\omega_1}$ of size $\mathfrak{c}$, Fedorchuk's 1977 compacta), while still satisfying $\neg\mathrm{CH}$
+  and $2^{\aleph_1} = \mathfrak{c} = \aleph_2$ (so every Hausdorff space of size $\aleph_1$ is totally path
+  disconnected and has weight $\le \mathfrak{c}$). (Formalised in
+  [`Sacks/Model.lean`](../../lean/TopologyByExample/Forcing/Sacks/Model.lean) as
+  `TopologyByExample.Forcing.exists_ctm_modelB_sacks`; canonical page
+  [`sacks-model.md`](../../content/theorems/sacks-model.md).)
+
+Together with Models 2 and 9, these establish the Lean-verified **Four-Model Diagonal Regrouping Theorem**
+(`TopologyByExample.Forcing.four_models_diagonal_regrouping` in
+[`Sacks/Model.lean`](../../lean/TopologyByExample/Forcing/Sacks/Model.lean); canonical page
+[`four-models-diagonal-regrouping.md`](../../content/theorems/four-models-diagonal-regrouping.md)):
+holding the shared core ($\neg\mathrm{CH}$, $\mathfrak{c} = \aleph_2$,
+$\mathfrak{b} = \mathfrak{t} = \aleph_1$, binary Souslin tree) fixed, all four corners of
+$(\mathrm{cov}(\mathcal{M}) = \aleph_1,\; \mathrm{non}(\mathcal{M}) = \aleph_1)$ and the matching
+Luzin/Sierpiński existence patterns are realised by countable transitive models of $\mathrm{ZFC}$:
+
+| Property / Principle | **Cohen** (Model 2) | **Random** (Model 9) | **Model A** (FS Random) | **Model B** (CS Sacks) |
+|---|:---:|:---:|:---:|:---:|
+| Diagonal position | Anti-diagonal | Anti-diagonal | Main diagonal (tame) | Main diagonal (pathological) |
+| $\neg\mathrm{CH},\; \mathfrak{c} = 2^{\aleph_1} = \aleph_2,\; 2^{\mathfrak{c}} < \aleph_\omega$ | **T (Lean)** | **T (Lean)** | **T (Lean)** | **T (Lean)** |
+| $\mathfrak{b} = \aleph_1,\; \mathfrak{t} = \aleph_1$, binary Souslin tree | **T (Lean)** | **T (Lean)** | **T (Lean)** | **T (Lean)** |
+| $\mathfrak{s} = \aleph_1$ | **T (Lean)** | **T (Lean)** | ? | **T (Lean)** |
+| $\mathfrak{d} = \aleph_1$ | **F (Lean)** | **T (Lean)** | **F (Lean)** | **T (Lean)** |
+| $\mathrm{cov}(\mathcal{M}) = \aleph_1$ | **F (Lean)** | **T (Lean)** | **F (Lean)** | **T (Lean)** |
+| $\mathrm{non}(\mathcal{M}) = \aleph_1$ | **T (Lean)** | **F (Lean)** | **F (Lean)** | **T (Lean)** |
+| Luzin set exists | **T (Lean)** | **F (Lean)** | **F (Lean)** | **T (Lean)** |
+| Sierpiński set exists | **F (Lean)** | **T (Lean)** | **F (Lean)** | **T (Lean)** |
+| Every Lindelöf space of size $\aleph_1$ is Rothberger; $\aleph_1$-Baire | **T** | **F** | **T** | **F** |
+| Every crowded sep. metrizable space of size $\aleph_1$ is meagre | **F** | **T** | **T** | **F** |
+
+---
+
+## 8. Index of Verified Artifacts
 
 ### Lean 4 modules
 
@@ -401,6 +469,8 @@ why it is useful to keep track of each theorem's hypotheses.
 - [`lean/TopologyByExample/Forcing/Examples/CichonCohen.lean`](../../lean/TopologyByExample/Forcing/Examples/CichonCohen.lean) — Internal CH constructions (`CHIn → ExistsLuzinSetIn ∧ ExistsSierpinskiSetIn`) and Cohen Model 2 certifications (`¬MeagreCoveringEqAleph1In`, `¬ExistsSierpinskiSetIn`, `ExistsLuzinSetIn`, `MeagreUniformityEqAleph1In`).
 - [`lean/TopologyByExample/Forcing/Examples/RandomCichonBase.lean`](../../lean/TopologyByExample/Forcing/Examples/RandomCichonBase.lean) — Random forcing base: binary Souslin tree preservation (`randomPoset_preserves_binarySouslinTree`), random real coding, support bounds, tree measure algebra, cylinder trees, product measure, and fixed-support finite exhaustion.
 - [`lean/TopologyByExample/Forcing/Examples/CohenAndRandomTheory.lean`](../../lean/TopologyByExample/Forcing/Examples/CohenAndRandomTheory.lean) — Random Model 9 certifications (`randomPoset_existsSierpinskiSetIn`, `randomPoset_not_meagreUniformityEqAleph1In`, `randomPoset_not_existsLuzinSetIn`), full CTM profiles for Models 1, 2, 4, and 9, and `four_universes_cichon_separation`.
+- [`lean/TopologyByExample/Forcing/FSRandom/`](../../lean/TopologyByExample/Forcing/FSRandom/Model.lean) — **Model A** (length-$\omega_2$ finite-support iteration of single-real random forcing over $L$): tree-name bookkeeping, random real coding, cardinal arithmetic, $\mathrm{cov}(\mathcal{M}) > \aleph_1$ via $0$-th-bit Cohen reals, $\mathrm{non}(\mathcal{M}) > \aleph_1$ via Rothberger-XOR covering, $\mathfrak{b} = \mathfrak{t} = \aleph_1$ via countable Skolem-closure $(3/4)$-cylinder covering, productive ccc and binary Souslin tree preservation, and `exists_ctm_modelA_fsRandom`.
+- [`lean/TopologyByExample/Forcing/Sacks/`](../../lean/TopologyByExample/Forcing/Sacks/Model.lean) — **Model B** (length-$\omega_2$ countable-support iteration of Sacks forcing over $L$): perfect binary trees, fusion, finite antichain narrowing and the Sacks slalom property, cardinal arithmetic, $\mathfrak{d} = \mathfrak{b} = \mathfrak{s} = \mathfrak{t} = \mathrm{cov}(\mathcal{M}) = \aleph_1$, Luzin and Sierpiński set preservation (yielding $\mathrm{non}(\mathcal{M}) = \aleph_1$), binary Souslin tree preservation, `exists_ctm_modelB_sacks`, and `four_models_diagonal_regrouping`.
 
 ### Canonical Content Records (`content/`)
 
@@ -410,9 +480,12 @@ why it is useful to keep track of each theorem's hypotheses.
   `cohen-two-columns.md` and joint consistency entry in `content/consistency.yaml`).
 - **New Theorems (`content/theorems/`):**
   12 pages with axiom implication metadata, 3 conditional `implication` pages (Menger, Rothberger, and
-  second-category obstructions at $\aleph_1$), and 9 general theorems covering the crowded Polish
+  second-category obstructions at $\aleph_1$), and 12 general theorems covering the crowded Polish
   Baire embedding, Rothberger nullness, $\aleph_1$-Baire category, sharpness witnesses, Luzin and
-  Sierpiński topological profiles, and the four-universe Cichoń separation.
+  Sierpiński topological profiles, the four-universe Cichoń separation, the finite-support iterated
+  random forcing model (`fs-iterated-random-model.md`), the iterated Sacks forcing model
+  (`sacks-model.md`), and the four-model diagonal regrouping theorem
+  (`four-models-diagonal-regrouping.md`).
 
 ---
 
