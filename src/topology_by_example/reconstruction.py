@@ -58,6 +58,10 @@ def _read_bodies_cached(path: Path) -> dict[str, str]:
 
 def _literal_tokens(content):
     """Each property literal's generated text, and the pattern consuming one of them."""
+    prop_sig = tuple((pid, prop.lean) for pid, prop in content.properties.items() if prop.lean)
+    cached = content.__dict__.get("_recon_literal_tokens")
+    if cached is not None and cached[0] == prop_sig:
+        return cached[1]
     literals = {}
     for pid, prop in content.properties.items():
         if prop.lean:
@@ -66,12 +70,45 @@ def _literal_tokens(content):
                 literals[lit.removeprefix(EXISTS)] = (pid, sign)
     # The ccc predicate itself contains a conjunction. Consume entire generated
     # literals instead of splitting those predicates at their internal connective.
-    compound = tuple(k for k in literals if " ∧ " in k)
-    token = (
-        re.compile("(" + "|".join(map(re.escape, sorted(literals, key=len, reverse=True))) + r")(?= ∧ |$)")
-        if compound else None
-    )
-    return literals, token, compound
+    # Sort compound literals longest-first so greedy prefix matching is exact without compiling
+    # a 500-branch regex.
+    compound = tuple(sorted((k for k in literals if " ∧ " in k), key=len, reverse=True))
+    token_box: list = [None]
+    res = (literals, token_box, compound)
+    content.__dict__["_recon_literal_tokens"] = (prop_sig, res)
+    return res
+
+
+def _split_with_compound(rest: str, literals: dict, compound: tuple[str, ...]) -> list | None:
+    """Greedy left-to-right split of ``rest`` on ``" ∧ "`` keeping any ``compound`` literal whole."""
+    out = []
+    pos = 0
+    n = len(rest)
+    while pos < n:
+        matched = None
+        for c in compound:
+            clen = len(c)
+            if rest.startswith(c, pos):
+                end = pos + clen
+                if end == n or rest.startswith(" ∧ ", end):
+                    matched = literals[c]
+                    pos = end + 3 if end < n else n
+                    break
+        if matched is not None:
+            out.append(matched)
+            continue
+        sep = rest.find(" ∧ ", pos)
+        if sep < 0:
+            part = rest[pos:]
+            pos = n
+        else:
+            part = rest[pos:sep]
+            pos = sep + 3
+        lit = literals.get(part)
+        if lit is None:
+            return None
+        out.append(lit)
+    return out if out else None
 
 
 def targets(content, problems, source, tokens=None, *, _bodies=None):
@@ -81,10 +118,10 @@ def targets(content, problems, source, tokens=None, *, _bodies=None):
     bodies = _bodies if _bodies is not None else _parse_bodies(source)
     tok = tokens or _literal_tokens(content)
     if len(tok) == 2:
-        literals, token = tok
-        compound = tuple(k for k in literals if " ∧ " in k)
+        literals, _ = tok
+        compound = tuple(sorted((k for k in literals if " ∧ " in k), key=len, reverse=True))
     else:
-        literals, token, compound = tok
+        literals, _, compound = tok
     rows, cells, skipped = {}, {}, []
     for item in problems:
         name = item["lean_name"].split(".")[-1]
@@ -97,15 +134,16 @@ def targets(content, problems, source, tokens=None, *, _bodies=None):
                 continue
         elif "RowMUA" in name or name.startswith(PROFILE_PREFIXES):
             if body.startswith(EXISTS):
-                raw_parts = body[len(EXISTS):].split(" ∧ ")
+                rest = body[len(EXISTS):]
+                raw_parts = rest.split(" ∧ ")
                 mapped = [literals.get(p) for p in raw_parts]
                 if mapped and all(m is not None for m in mapped):
                     rows[pid] = mapped
                     continue
-                if token is not None and any(c in body for c in compound):
-                    parts = token.findall(body)
-                    if parts and body == EXISTS + " ∧ ".join(parts):
-                        rows[pid] = [literals[p] for p in parts]
+                if compound and any(c in rest for c in compound):
+                    split = _split_with_compound(rest, literals, compound)
+                    if split is not None:
+                        rows[pid] = split
                         continue
         else:
             continue

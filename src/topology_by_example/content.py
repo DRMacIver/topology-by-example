@@ -1028,8 +1028,10 @@ class Content:
     _projection_laws: tuple | None = field(default=None, init=False, repr=False, compare=False)
 
     def __getstate__(self) -> dict:
-        """Pickled without the grounded clauses (Rust objects, rebuilt on demand)."""
-        state = dict(self.__dict__)
+        """Pickled without the grounded clauses (Rust objects) and without the memos that other
+        code keeps on the content (some hold Rust objects too): all are rebuilt on demand."""
+        keep = {f.name for f in fields(self)} | {"_rows", "_derived_case_cache"}
+        state = {k: v for k, v in self.__dict__.items() if k in keep}
         state["_projection_laws"] = None
         state["_combine_cache"] = {}
         state["_front"] = {}
@@ -3578,6 +3580,10 @@ CONDITION_TRANSFERS: dict[tuple[str, str], str] = {
     (NONEMPTY, "product"): "all", (NONEMPTY, "sum"): "any",
     ("nontrivial", "sum"): "any",
     (NONEMPTY, "attached-lines"): "all",
+    (NONEMPTY, "indiscrete-double"): "all",
+    (NONEMPTY, "private-extension"): "all",
+    (NONEMPTY, "countable-power"): "all",
+    (NONEMPTY, "kolmogorov-quotient"): "all",
     (NONEMPTY, "uniform-cone"): "always",
     (NONEMPTY, "wedge"): "always",
     (NONEMPTY, "indiscrete-tail-blowup"): "always",
@@ -3593,14 +3599,12 @@ CONDITION_TRANSFERS: dict[tuple[str, str], str] = {
     (NONEMPTY, "private-star"): "always",
     (NONEMPTY, "finite-support-extension"): "always",
     (NONEMPTY, "alexandroff-duplicate"): "all",
-    (NONEMPTY, "private-extension"): "all",
     (NONEMPTY, "finite-leaf-extension"): "all",
     (NONEMPTY, "cocountable-extension"): "all",
     (NONEMPTY, "private-cocountable-extension"): "all",
     (NONEMPTY, "bernstein-extension"): "any",
     ("nontrivial", "bernstein-extension"): "any",
     (NONEMPTY, "cofinite-refinement"): "all",
-    (NONEMPTY, "kolmogorov-quotient"): "all",
 }
 
 _CONDITION_TRANSFERS_BY_OP: dict[str, tuple[tuple[str, str], ...]] = {}
@@ -3900,14 +3904,15 @@ def _row_memo(c: Content) -> dict:
 def _established(c: Content, subject: str, memo: dict) -> tuple[dict[str, str], tuple]:
     """:func:`established_conditions` of ``subject`` (not to be changed), and its items sorted."""
     hit = memo.get(subject)
-    if hit is None:
-        est = established_conditions(c, subject, _memo=memo)
+    if not isinstance(hit, tuple):  # (:func:`established_conditions` keeps the bare dict there)
+        est = established_conditions(c, subject, _memo=memo) if hit is None else hit
         hit = memo[subject] = (est, tuple(sorted(est.items())))
     return hit
 
 
 def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | None, c: Content,
-             axioms: Iterable[str], induced: bool = True, defer: bool = False) -> Row:
+             axioms: Iterable[str], induced: bool = True, defer: bool = False,
+             _zfc_prefact: dict | None = None) -> Row:
     """The row of ``subject`` from its own facts and the rows of its arguments. With ``defer``,
     where the row is the kernel's to derive from its facts and the kernel's rows of its
     arguments, what it is derived from instead (a tuple, for :func:`_derive_deferred`)."""
@@ -3927,8 +3932,8 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
                     cbs.setdefault(sid, []).append(t.id)
         c._char_by_space = {sid: tuple(tids) for sid, tids in cbs.items()}
     excluded = c._char_by_space.get(subject, ()) if induced else ()
-    est_r, est_r_key = _established(c, subject, memo)
     if not args:
+        est_r, est_r_key = _established(c, subject, memo)
         arg_roles_t: tuple[str, ...] = ()
         est_args_key: tuple = ()
         if NATIVE_PROPAGATION:
@@ -3953,10 +3958,19 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
                 established = [{cid: STATUS_RANK[st] for cid, st in est_r.items()}]
                 present = presents[present_key] = table.present(grounding, list(axioms), established,
                                                                 _COPY_SUFFIX_RE.sub("", subject))
-            facts = {("_r" if s == subject else s, p): d for (s, p), d in own.items()} if own else {}
             if defer and LAZY_ROWS and ROW_FACTS:
-                lists, derivations = _fact_lists(facts, role_index, prop_index)
+                if _zfc_prefact is not None:
+                    pf_key = (subject, id(prop_index))
+                    pf = _zfc_prefact.get(pf_key)
+                    if pf is None:
+                        facts = {("_r" if s == subject else s, p): d for (s, p), d in own.items()} if own else {}
+                        pf = _zfc_prefact[pf_key] = _fact_lists(facts, role_index, prop_index)
+                    lists, derivations = pf
+                else:
+                    facts = {("_r" if s == subject else s, p): d for (s, p), d in own.items()} if own else {}
+                    lists, derivations = _fact_lists(facts, role_index, prop_index)
                 return (subject, grounding, [subject], [], present, lists, prop_index, table, derivations)
+            facts = {("_r" if s == subject else s, p): d for (s, p), d in own.items()} if own else {}
             return _combine_native(subject, facts, {"_r": subject}, grounding, roles, role_index, prop_index, present,
                                    arg_rows=None, table=table)
         role_of = {subject: "_r"}
@@ -3991,13 +4005,48 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
                 for p, d in a.derivations.items():
                     facts.setdefault((tag, p), d)
         if operator is not None:
-            est_by_role = {"_r": est_r}
-            est_keys = {"_r": est_r_key}
+            est_by_role: dict[str, dict[str, str]] = {}
+            est_keys: dict[str, tuple] = {}
             for a, tag in zip(args, arg_roles):
                 if tag not in est_by_role:
                     est_by_role[tag], est_keys[tag] = _established(c, a.subject, memo)
             est_args_key = tuple([est_keys[tag] for tag in arg_roles])
+            hit_r = memo.get(subject)
+            if hit_r is not None:
+                est_r, est_r_key = hit_r
+            elif subject in c.spaces or "#" in subject:
+                est_r, est_r_key = _established(c, subject, memo)
+            else:
+                transfers = _CONDITION_TRANSFERS_BY_OP.get(operator)
+                if not transfers:
+                    est_r, est_r_key = {}, ()
+                    memo[subject] = (est_r, est_r_key)
+                else:
+                    arg_conds = [est_by_role[tag] for tag in arg_roles]
+                    ranks = STATUS_RANK
+                    est_r = {}
+                    for cid, rule in transfers:
+                        if rule == "always":
+                            derived = "lean"
+                        elif rule == "all":
+                            sts = [ac.get(cid) for ac in arg_conds]
+                            if not all(x is not None for x in sts):
+                                continue
+                            derived = weakest(sts)  # type: ignore[arg-type]
+                        elif rule == "any":
+                            sts = [x for ac in arg_conds if (x := ac.get(cid)) is not None]
+                            if not sts:
+                                continue
+                            derived = max(sts, key=ranks.__getitem__)
+                        else:
+                            continue
+                        if cid not in est_r or ranks[derived] > ranks[est_r[cid]]:
+                            est_r[cid] = derived
+                    est_r_key = tuple(sorted(est_r.items())) if est_r else ()
+                    memo[subject] = (est_r, est_r_key)
+            est_by_role["_r"] = est_r
         else:
+            est_r, est_r_key = _established(c, subject, memo)
             est_by_role = {"_r": est_r}
             est_args_key = ()
         if NATIVE_PROPAGATION:
@@ -4039,11 +4088,18 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
                             seen_tags[tag] = (role_index[tag], a.derivations)
                 arg_rows = list(seen_tags.values())
                 if defer and LAZY_ROWS and all_native:
-                    if not facts:
+                    if not own:
                         return (subject, grounding, [subj_of[r] for r in roles], arg_rows, present, None, prop_index,
                                 table, {})
                     if ROW_FACTS:
-                        lists, derivations = _fact_lists(facts, role_index, prop_index)
+                        if _zfc_prefact is not None:
+                            pf_key = (subject, id(prop_index))
+                            pf = _zfc_prefact.get(pf_key)
+                            if pf is None:
+                                pf = _zfc_prefact[pf_key] = _fact_lists(facts, role_index, prop_index)
+                            lists, derivations = pf
+                        else:
+                            lists, derivations = _fact_lists(facts, role_index, prop_index)
                         return (subject, grounding, [subj_of[r] for r in roles], arg_rows, present, lists, prop_index,
                                 table, derivations)
             return _combine_native(subject, facts, subj_of, grounding, roles, role_index, prop_index, present,
@@ -4111,20 +4167,45 @@ def _unit_propagate_int(
     known_rank = [-2] * n_keys
     known_st: list[str] = [""] * n_keys
     rank_get = STATUS_RANK.get
+    n_clauses = len(clauses)
     unknown = list(clause_lens)
-    satisfied = [False] * len(clauses)
+    satisfied = [False] * n_clauses
     blk_unk = list(blk_pref_len)
     blk_sat = [False] * len(blk_pref_len)
     cand_pending: list[int] = list(unit_init)
     cand_append = cand_pending.append
     k2i_get = key_to_id.get
     no_clause = _NO_CLAUSE
+    has_deferred = any(_cl_def)
 
-    def _assign_init(ki: int, dv: bool) -> None:
+    def _assign_init(
+        ki: int,
+        dv: bool,
+        satisfied=satisfied,
+        unknown=unknown,
+        blk_sat=blk_sat,
+        blk_unk=blk_unk,
+        clause_lens=clause_lens,
+        known_val=known_val,
+        occ_pos_nd=occ_pos_nd,
+        occ_neg_nd=occ_neg_nd,
+        occ_pos_df=occ_pos_df,
+        occ_neg_df=occ_neg_df,
+        blk_pos_nd=blk_pos_nd,
+        blk_neg_nd=blk_neg_nd,
+        blk_pos_df=blk_pos_df,
+        blk_neg_df=blk_neg_df,
+        tail_pos_nd=tail_pos_nd,
+        tail_neg_nd=tail_neg_nd,
+        tail_pos_df=tail_pos_df,
+        tail_neg_df=tail_neg_df,
+        blk_tails=blk_tails,
+        cand_append=cand_append,
+        no_clause=no_clause,
+        has_deferred=has_deferred,
+    ) -> None:
         if dv:
             for j in occ_pos_nd[ki]:
-                satisfied[j] = True
-            for j in occ_pos_df[ki]:
                 satisfied[j] = True
             for j in occ_neg_nd[ki]:
                 if not satisfied[j]:
@@ -4132,29 +4213,9 @@ def _unit_propagate_int(
                     unknown[j] = u
                     if u <= 1:
                         cand_append(j)
-            for j in occ_neg_df[ki]:
-                if not satisfied[j]:
-                    u = unknown[j] - 1
-                    unknown[j] = u
-                    if u <= 1:
-                        cand_append(j)
             for b in blk_pos_nd[ki]:
                 blk_sat[b] = True
-            for b in blk_pos_df[ki]:
-                blk_sat[b] = True
             for b in blk_neg_nd[ki]:
-                if not blk_sat[b]:
-                    u = blk_unk[b] - 1
-                    blk_unk[b] = u
-                    if u == 1:
-                        for j, tk, tv in blk_tails[b]:
-                            if clause_lens[j] != no_clause and not satisfied[j] and known_val[tk] == (0 if tv else 1):
-                                cand_append(j)
-                    elif u == 0:
-                        for j, tk, tv in blk_tails[b]:
-                            if clause_lens[j] != no_clause and not satisfied[j] and known_val[tk] != (1 if tv else 0):
-                                cand_append(j)
-            for b in blk_neg_df[ki]:
                 if not blk_sat[b]:
                     u = blk_unk[b] - 1
                     blk_unk[b] = u
@@ -4169,13 +4230,34 @@ def _unit_propagate_int(
             for b, j in tail_neg_nd[ki]:
                 if not blk_sat[b] and blk_unk[b] <= 1 and clause_lens[j] != no_clause and not satisfied[j]:
                     cand_append(j)
-            for b, j in tail_neg_df[ki]:
-                if not blk_sat[b] and blk_unk[b] <= 1 and clause_lens[j] != no_clause and not satisfied[j]:
-                    cand_append(j)
+            if has_deferred:
+                for j in occ_pos_df[ki]:
+                    satisfied[j] = True
+                for j in occ_neg_df[ki]:
+                    if not satisfied[j]:
+                        u = unknown[j] - 1
+                        unknown[j] = u
+                        if u <= 1:
+                            cand_append(j)
+                for b in blk_pos_df[ki]:
+                    blk_sat[b] = True
+                for b in blk_neg_df[ki]:
+                    if not blk_sat[b]:
+                        u = blk_unk[b] - 1
+                        blk_unk[b] = u
+                        if u == 1:
+                            for j, tk, tv in blk_tails[b]:
+                                if clause_lens[j] != no_clause and not satisfied[j] and known_val[tk] == (0 if tv else 1):
+                                    cand_append(j)
+                        elif u == 0:
+                            for j, tk, tv in blk_tails[b]:
+                                if clause_lens[j] != no_clause and not satisfied[j] and known_val[tk] != (1 if tv else 0):
+                                    cand_append(j)
+                for b, j in tail_neg_df[ki]:
+                    if not blk_sat[b] and blk_unk[b] <= 1 and clause_lens[j] != no_clause and not satisfied[j]:
+                        cand_append(j)
         else:
             for j in occ_neg_nd[ki]:
-                satisfied[j] = True
-            for j in occ_neg_df[ki]:
                 satisfied[j] = True
             for j in occ_pos_nd[ki]:
                 if not satisfied[j]:
@@ -4183,29 +4265,9 @@ def _unit_propagate_int(
                     unknown[j] = u
                     if u <= 1:
                         cand_append(j)
-            for j in occ_pos_df[ki]:
-                if not satisfied[j]:
-                    u = unknown[j] - 1
-                    unknown[j] = u
-                    if u <= 1:
-                        cand_append(j)
             for b in blk_neg_nd[ki]:
                 blk_sat[b] = True
-            for b in blk_neg_df[ki]:
-                blk_sat[b] = True
             for b in blk_pos_nd[ki]:
-                if not blk_sat[b]:
-                    u = blk_unk[b] - 1
-                    blk_unk[b] = u
-                    if u == 1:
-                        for j, tk, tv in blk_tails[b]:
-                            if clause_lens[j] != no_clause and not satisfied[j] and known_val[tk] == (0 if tv else 1):
-                                cand_append(j)
-                    elif u == 0:
-                        for j, tk, tv in blk_tails[b]:
-                            if clause_lens[j] != no_clause and not satisfied[j] and known_val[tk] != (1 if tv else 0):
-                                cand_append(j)
-            for b in blk_pos_df[ki]:
                 if not blk_sat[b]:
                     u = blk_unk[b] - 1
                     blk_unk[b] = u
@@ -4220,11 +4282,35 @@ def _unit_propagate_int(
             for b, j in tail_pos_nd[ki]:
                 if not blk_sat[b] and blk_unk[b] <= 1 and clause_lens[j] != no_clause and not satisfied[j]:
                     cand_append(j)
-            for b, j in tail_pos_df[ki]:
-                if not blk_sat[b] and blk_unk[b] <= 1 and clause_lens[j] != no_clause and not satisfied[j]:
-                    cand_append(j)
+            if has_deferred:
+                for j in occ_neg_df[ki]:
+                    satisfied[j] = True
+                for j in occ_pos_df[ki]:
+                    if not satisfied[j]:
+                        u = unknown[j] - 1
+                        unknown[j] = u
+                        if u <= 1:
+                            cand_append(j)
+                for b in blk_neg_df[ki]:
+                    blk_sat[b] = True
+                for b in blk_pos_df[ki]:
+                    if not blk_sat[b]:
+                        u = blk_unk[b] - 1
+                        blk_unk[b] = u
+                        if u == 1:
+                            for j, tk, tv in blk_tails[b]:
+                                if clause_lens[j] != no_clause and not satisfied[j] and known_val[tk] == (0 if tv else 1):
+                                    cand_append(j)
+                        elif u == 0:
+                            for j, tk, tv in blk_tails[b]:
+                                if clause_lens[j] != no_clause and not satisfied[j] and known_val[tk] != (1 if tv else 0):
+                                    cand_append(j)
+                for b, j in tail_pos_df[ki]:
+                    if not blk_sat[b] and blk_unk[b] <= 1 and clause_lens[j] != no_clause and not satisfied[j]:
+                        cand_append(j)
 
     init_keys: list[tuple[int, bool]] = []
+    init_append = init_keys.append
     for k, d in facts.items():
         ki = k2i_get(k)
         if ki is None:
@@ -4233,12 +4319,14 @@ def _unit_propagate_int(
         known_val[ki] = 1 if dv else 0
         known_rank[ki] = rank_get(d.status, -1)
         known_st[ki] = d.status
-        init_keys.append((ki, dv))
+        init_append((ki, dv))
     for ki, dv in init_keys:
         _assign_init(ki, dv)
     pending = sorted({j for j in cand_pending if not satisfied[j] and clause_lens[j] != no_clause})
     queued = set(pending)
+    queued_add = queued.add
     later: set[int] = set()
+    later_add = later.add
     problems: list[str] = []
     derived_order: list[tuple[int, bool, str, int]] = []
     derived_append = derived_order.append
@@ -4249,101 +4337,135 @@ def _unit_propagate_int(
             j = heappop(pending)
             if satisfied[j]:
                 continue
-            open_ki = -1
-            open_v = False
-            n_open = 0
             il = int_lits[j]
-            for ki, lv in il:
-                kv = known_val[ki]
-                if kv < 0:
-                    n_open += 1
-                    open_ki = ki
-                    open_v = lv
-                elif kv == lv:
+            if len(il) == 2:
+                k0, v0 = il[0]
+                k1, v1 = il[1]
+                kv0 = known_val[k0]
+                kv1 = known_val[k1]
+                if kv0 == v0 or kv1 == v1:
                     satisfied[j] = True
-                    break
+                    continue
+                if kv0 < 0:
+                    if kv1 < 0:
+                        continue
+                    open_ki = k0
+                    open_v = v0
+                    n_open = 1
+                    pk = k1
+                elif kv1 < 0:
+                    open_ki = k1
+                    open_v = v1
+                    n_open = 1
+                    pk = k0
+                else:
+                    n_open = 0
+                    pk = -1
             else:
-                if n_open == 0:
-                    tid, _, lits = clauses[j]
-                    premises = (
-                        tuple((subj_of[s], p, not v) for s, p, v in lits)
-                        if subj_of is not None else tuple((s, p, not v) for s, p, v in lits)
-                    )
-                    msg = f"{tid} is violated by " + ", ".join(f"{s}:{literal_str((p, v))}" for s, p, v in premises)
-                    if msg not in problems:
-                        problems.append(msg)
-                elif n_open == 1:
-                    satisfied[j] = True
-                    st = clauses[j][1]
-                    st_r = cl_rank[j]
-                    if len(il) == 2:
-                        k0, v0 = il[0]
-                        pk = il[1][0] if (k0 == open_ki and v0 == open_v) else k0
-                        pr = known_rank[pk]
+                open_ki = -1
+                open_v = False
+                n_open = 0
+                pk = -1
+                for ki, lv in il:
+                    kv = known_val[ki]
+                    if kv < 0:
+                        n_open += 1
+                        open_ki = ki
+                        open_v = lv
+                    elif kv == lv:
+                        satisfied[j] = True
+                        break
+                else:
+                    pass
+                if satisfied[j]:
+                    continue
+            if n_open == 0:
+                tid, _, lits = clauses[j]
+                premises = (
+                    tuple((subj_of[s], p, not v) for s, p, v in lits)
+                    if subj_of is not None else tuple((s, p, not v) for s, p, v in lits)
+                )
+                msg = f"{tid} is violated by " + ", ".join(f"{s}:{literal_str((p, v))}" for s, p, v in premises)
+                if msg not in problems:
+                    problems.append(msg)
+            elif n_open == 1:
+                satisfied[j] = True
+                st = clauses[j][1]
+                st_r = cl_rank[j]
+                if pk >= 0:
+                    pr = known_rank[pk]
+                    if pr < st_r:
+                        st = known_st[pk]
+                        st_r = pr
+                else:
+                    for ki, lv in il:
+                        if ki == open_ki and lv == open_v:
+                            continue
+                        pr = known_rank[ki]
                         if pr < st_r:
-                            st = known_st[pk]
+                            st = known_st[ki]
                             st_r = pr
-                    else:
-                        for ki, lv in il:
-                            if ki == open_ki and lv == open_v:
-                                continue
-                            pr = known_rank[ki]
-                            if pr < st_r:
-                                st = known_st[ki]
-                                st_r = pr
-                    known_val[open_ki] = 1 if open_v else 0
-                    known_rank[open_ki] = st_r
-                    known_st[open_ki] = st
-                    derived_append((open_ki, open_v, st, j))
-                    if open_v:
-                        for q in occ_pos_nd[open_ki]:
-                            satisfied[q] = True
+                known_val[open_ki] = 1 if open_v else 0
+                known_rank[open_ki] = st_r
+                known_st[open_ki] = st
+                derived_append((open_ki, open_v, st, j))
+                if open_v:
+                    for q in occ_pos_nd[open_ki]:
+                        satisfied[q] = True
+                    for q in occ_neg_nd[open_ki]:
+                        if not satisfied[q]:
+                            u = unknown[q] - 1
+                            unknown[q] = u
+                            if u <= 1:
+                                if q <= j:
+                                    later_add(q)
+                                elif q not in queued:
+                                    queued_add(q)
+                                    heappush(pending, q)
+                    for b in blk_pos_nd[open_ki]:
+                        blk_sat[b] = True
+                    for b in blk_neg_nd[open_ki]:
+                        if not blk_sat[b]:
+                            u = blk_unk[b] - 1
+                            blk_unk[b] = u
+                            if u == 1:
+                                for q, tk, tv in blk_tails[b]:
+                                    if clause_lens[q] != no_clause and not satisfied[q] and known_val[tk] == (0 if tv else 1):
+                                        if q <= j:
+                                            later_add(q)
+                                        elif q not in queued:
+                                            queued_add(q)
+                                            heappush(pending, q)
+                            elif u == 0:
+                                for q, tk, tv in blk_tails[b]:
+                                    if clause_lens[q] != no_clause and not satisfied[q] and known_val[tk] != (1 if tv else 0):
+                                        if q <= j:
+                                            later_add(q)
+                                        elif q not in queued:
+                                            queued_add(q)
+                                            heappush(pending, q)
+                    for b, q in tail_neg_nd[open_ki]:
+                        if not blk_sat[b] and blk_unk[b] <= 1 and clause_lens[q] != no_clause and not satisfied[q]:
+                            if q <= j:
+                                later_add(q)
+                            elif q not in queued:
+                                queued_add(q)
+                                heappush(pending, q)
+                    if has_deferred:
                         for q in occ_pos_df[open_ki]:
                             satisfied[q] = True
-                        for q in occ_neg_nd[open_ki]:
-                            if not satisfied[q]:
-                                u = unknown[q] - 1
-                                unknown[q] = u
-                                if u <= 1:
-                                    if q <= j:
-                                        later.add(q)
-                                    elif q not in queued:
-                                        queued.add(q)
-                                        heappush(pending, q)
                         for q in occ_neg_df[open_ki]:
                             if not satisfied[q]:
                                 u = unknown[q] - 1
                                 unknown[q] = u
                                 if u <= 1:
                                     if q <= j:
-                                        later.add(q)
+                                        later_add(q)
                                     elif q not in queued:
-                                        queued.add(q)
+                                        queued_add(q)
                                         heappush(pending, q)
-                        for b in blk_pos_nd[open_ki]:
-                            blk_sat[b] = True
                         for b in blk_pos_df[open_ki]:
                             blk_sat[b] = True
-                        for b in blk_neg_nd[open_ki]:
-                            if not blk_sat[b]:
-                                u = blk_unk[b] - 1
-                                blk_unk[b] = u
-                                if u == 1:
-                                    for q, tk, tv in blk_tails[b]:
-                                        if clause_lens[q] != no_clause and not satisfied[q] and known_val[tk] == (0 if tv else 1):
-                                            if q <= j:
-                                                later.add(q)
-                                            elif q not in queued:
-                                                queued.add(q)
-                                                heappush(pending, q)
-                                elif u == 0:
-                                    for q, tk, tv in blk_tails[b]:
-                                        if clause_lens[q] != no_clause and not satisfied[q] and known_val[tk] != (1 if tv else 0):
-                                            if q <= j:
-                                                later.add(q)
-                                            elif q not in queued:
-                                                queued.add(q)
-                                                heappush(pending, q)
                         for b in blk_neg_df[open_ki]:
                             if not blk_sat[b]:
                                 u = blk_unk[b] - 1
@@ -4352,81 +4474,82 @@ def _unit_propagate_int(
                                     for q, tk, tv in blk_tails[b]:
                                         if clause_lens[q] != no_clause and not satisfied[q] and known_val[tk] == (0 if tv else 1):
                                             if q <= j:
-                                                later.add(q)
+                                                later_add(q)
                                             elif q not in queued:
-                                                queued.add(q)
+                                                queued_add(q)
                                                 heappush(pending, q)
                                 elif u == 0:
                                     for q, tk, tv in blk_tails[b]:
                                         if clause_lens[q] != no_clause and not satisfied[q] and known_val[tk] != (1 if tv else 0):
                                             if q <= j:
-                                                later.add(q)
+                                                later_add(q)
                                             elif q not in queued:
-                                                queued.add(q)
+                                                queued_add(q)
                                                 heappush(pending, q)
-                        for b, q in tail_neg_nd[open_ki]:
-                            if not blk_sat[b] and blk_unk[b] <= 1 and clause_lens[q] != no_clause and not satisfied[q]:
-                                if q <= j:
-                                    later.add(q)
-                                elif q not in queued:
-                                    queued.add(q)
-                                    heappush(pending, q)
                         for b, q in tail_neg_df[open_ki]:
                             if not blk_sat[b] and blk_unk[b] <= 1 and clause_lens[q] != no_clause and not satisfied[q]:
                                 if q <= j:
-                                    later.add(q)
+                                    later_add(q)
                                 elif q not in queued:
-                                    queued.add(q)
+                                    queued_add(q)
                                     heappush(pending, q)
-                    else:
-                        for q in occ_neg_nd[open_ki]:
-                            satisfied[q] = True
+                else:
+                    for q in occ_neg_nd[open_ki]:
+                        satisfied[q] = True
+                    for q in occ_pos_nd[open_ki]:
+                        if not satisfied[q]:
+                            u = unknown[q] - 1
+                            unknown[q] = u
+                            if u <= 1:
+                                if q <= j:
+                                    later_add(q)
+                                elif q not in queued:
+                                    queued_add(q)
+                                    heappush(pending, q)
+                    for b in blk_neg_nd[open_ki]:
+                        blk_sat[b] = True
+                    for b in blk_pos_nd[open_ki]:
+                        if not blk_sat[b]:
+                            u = blk_unk[b] - 1
+                            blk_unk[b] = u
+                            if u == 1:
+                                for q, tk, tv in blk_tails[b]:
+                                    if clause_lens[q] != no_clause and not satisfied[q] and known_val[tk] == (0 if tv else 1):
+                                        if q <= j:
+                                            later_add(q)
+                                        elif q not in queued:
+                                            queued_add(q)
+                                            heappush(pending, q)
+                            elif u == 0:
+                                for q, tk, tv in blk_tails[b]:
+                                    if clause_lens[q] != no_clause and not satisfied[q] and known_val[tk] != (1 if tv else 0):
+                                        if q <= j:
+                                            later_add(q)
+                                        elif q not in queued:
+                                            queued_add(q)
+                                            heappush(pending, q)
+                    for b, q in tail_pos_nd[open_ki]:
+                        if not blk_sat[b] and blk_unk[b] <= 1 and clause_lens[q] != no_clause and not satisfied[q]:
+                            if q <= j:
+                                later_add(q)
+                            elif q not in queued:
+                                queued_add(q)
+                                heappush(pending, q)
+                    if has_deferred:
                         for q in occ_neg_df[open_ki]:
                             satisfied[q] = True
-                        for q in occ_pos_nd[open_ki]:
-                            if not satisfied[q]:
-                                u = unknown[q] - 1
-                                unknown[q] = u
-                                if u <= 1:
-                                    if q <= j:
-                                        later.add(q)
-                                    elif q not in queued:
-                                        queued.add(q)
-                                        heappush(pending, q)
                         for q in occ_pos_df[open_ki]:
                             if not satisfied[q]:
                                 u = unknown[q] - 1
                                 unknown[q] = u
                                 if u <= 1:
                                     if q <= j:
-                                        later.add(q)
+                                        later_add(q)
                                     elif q not in queued:
-                                        queued.add(q)
+                                        queued_add(q)
                                         heappush(pending, q)
-                        for b in blk_neg_nd[open_ki]:
-                            blk_sat[b] = True
                         for b in blk_neg_df[open_ki]:
                             blk_sat[b] = True
-                        for b in blk_pos_nd[open_ki]:
-                            if not blk_sat[b]:
-                                u = blk_unk[b] - 1
-                                blk_unk[b] = u
-                                if u == 1:
-                                    for q, tk, tv in blk_tails[b]:
-                                        if clause_lens[q] != no_clause and not satisfied[q] and known_val[tk] == (0 if tv else 1):
-                                            if q <= j:
-                                                later.add(q)
-                                            elif q not in queued:
-                                                queued.add(q)
-                                                heappush(pending, q)
-                                elif u == 0:
-                                    for q, tk, tv in blk_tails[b]:
-                                        if clause_lens[q] != no_clause and not satisfied[q] and known_val[tk] != (1 if tv else 0):
-                                            if q <= j:
-                                                later.add(q)
-                                            elif q not in queued:
-                                                queued.add(q)
-                                                heappush(pending, q)
                         for b in blk_pos_df[open_ki]:
                             if not blk_sat[b]:
                                 u = blk_unk[b] - 1
@@ -4435,36 +4558,30 @@ def _unit_propagate_int(
                                     for q, tk, tv in blk_tails[b]:
                                         if clause_lens[q] != no_clause and not satisfied[q] and known_val[tk] == (0 if tv else 1):
                                             if q <= j:
-                                                later.add(q)
+                                                later_add(q)
                                             elif q not in queued:
-                                                queued.add(q)
+                                                queued_add(q)
                                                 heappush(pending, q)
                                 elif u == 0:
                                     for q, tk, tv in blk_tails[b]:
                                         if clause_lens[q] != no_clause and not satisfied[q] and known_val[tk] != (1 if tv else 0):
                                             if q <= j:
-                                                later.add(q)
+                                                later_add(q)
                                             elif q not in queued:
-                                                queued.add(q)
+                                                queued_add(q)
                                                 heappush(pending, q)
-                        for b, q in tail_pos_nd[open_ki]:
-                            if not blk_sat[b] and blk_unk[b] <= 1 and clause_lens[q] != no_clause and not satisfied[q]:
-                                if q <= j:
-                                    later.add(q)
-                                elif q not in queued:
-                                    queued.add(q)
-                                    heappush(pending, q)
                         for b, q in tail_pos_df[open_ki]:
                             if not blk_sat[b] and blk_unk[b] <= 1 and clause_lens[q] != no_clause and not satisfied[q]:
                                 if q <= j:
-                                    later.add(q)
+                                    later_add(q)
                                 elif q not in queued:
-                                    queued.add(q)
+                                    queued_add(q)
                                     heappush(pending, q)
         if not later:
             break
         pending = sorted(q for q in later if not satisfied[q] and clause_lens[q] != no_clause)
         queued = set(pending)
+        queued_add = queued.add
         later.clear()
     return derived_order, known_val, problems
 
@@ -4529,7 +4646,32 @@ def _preferred_derivations_int(
             init_blk_ready: list[tuple[int, int, int, bool]] = []
             init_blk_append = init_blk_ready.append
 
-            def _prop_key(ki: int, ready_list: list[int], blk_ready_list: list[tuple[int, int, int, bool]]) -> None:
+            def _prop_key(
+                ki: int,
+                ready_list: list[int],
+                blk_ready_list: list[tuple[int, int, int, bool]],
+                known_rank=known_rank,
+                known_val=known_val,
+                threshold=threshold,
+                phase=phase,
+                blocked=blocked,
+                unknown=unknown,
+                blk_blk=blk_blk,
+                blk_unk=blk_unk,
+                blk_tails=blk_tails,
+                occ_pos_nd=occ_pos_nd,
+                occ_neg_nd=occ_neg_nd,
+                occ_pos_df=occ_pos_df,
+                occ_neg_df=occ_neg_df,
+                blk_pos_nd=blk_pos_nd,
+                blk_neg_nd=blk_neg_nd,
+                blk_pos_df=blk_pos_df,
+                blk_neg_df=blk_neg_df,
+                tail_pos_nd=tail_pos_nd,
+                tail_neg_nd=tail_neg_nd,
+                tail_pos_df=tail_pos_df,
+                tail_neg_df=tail_neg_df,
+            ) -> None:
                 r_app = ready_list.append
                 br_app = blk_ready_list.append
                 if known_rank[ki] < threshold:
@@ -4657,10 +4799,40 @@ def _preferred_derivations_int(
 
             for ki in known_ids:
                 _prop_key(ki, init_ready, init_blk_ready)
-            best: dict[int, tuple[tuple, int, Derivation, int]] = {}
+            # best[k] = (dp, is_def, n_sec, n_prem, pos_tup, tid, j, target_v, pk_or_neg1, premises_or_None)
+            best: dict[int, list] = {}
+            best_get = best.get
             first: dict[int, int] = {}
+            first_get = first.get
 
-            def consider(j: int) -> None:
+            def _make_premises(j: int, k: int, target_v: bool, pk: int) -> tuple:
+                if pk >= 0:
+                    il = int_lits[j]
+                    pv = not (il[1][1] if il[1][0] == pk else il[0][1])
+                    ps, pp = id_to_key[pk]
+                    return ((subj_of[ps], pp, pv),) if subj_of is not None else ((ps, pp, pv),)
+                lits = clauses[j][2]
+                target_s, target_p = id_to_key[k]
+                if subj_of is not None:
+                    return tuple((subj_of[a], b, not w) for a, b, w in lits if (a, b, w) != (target_s, target_p, target_v))
+                return tuple((a, b, not w) for a, b, w in lits if (a, b, w) != (target_s, target_p, target_v))
+
+            def consider(
+                j: int,
+                int_lits=int_lits,
+                known_val=known_val,
+                target_val=target_val,
+                depth=depth,
+                cl_def=cl_def,
+                is_sec_i=is_sec_i,
+                pos_i=pos_i,
+                cl_tid=cl_tid,
+                best=best,
+                best_get=best_get,
+                first=first,
+                first_get=first_get,
+                _make_premises=_make_premises,
+            ) -> None:
                 il = int_lits[j]
                 n_lits = len(il)
                 if n_lits == 2:
@@ -4670,54 +4842,109 @@ def _preferred_derivations_int(
                         k = k0
                         target_v = v0
                         pk = k1
-                        pv = not v1
                     else:
                         k = k1
                         target_v = v1
                         pk = k0
-                        pv = not v0
                     if target_val[k] != target_v:
                         return
-                    if k not in first or j < first[k]:
+                    fk = first_get(k)
+                    if fk is None or j < fk:
                         first[k] = j
                     dp = 1 + depth[pk]
-                    old = best.get(k)
+                    old = best_get(k)
                     is_def = cl_def[j]
                     n_sec = is_sec_i[pk]
                     pos_p = pos_i[pk]
                     tid = cl_tid[j]
-                    if old is not None:
-                        old_key = old[0]
-                        if dp > old_key[0]:
+                    if old is None:
+                        best[k] = [dp, is_def, n_sec, 1, (pos_p,), tid, j, target_v, pk, None]
+                        return
+                    if dp > old[0]:
+                        return
+                    if dp == old[0]:
+                        if is_def > old[1]:
                             return
-                        if dp == old_key[0]:
-                            if is_def > old_key[1]:
+                        if is_def == old[1]:
+                            if n_sec > old[2]:
                                 return
-                            if is_def == old_key[1]:
-                                if n_sec > old_key[2]:
+                            if n_sec == old[2]:
+                                if 1 > old[3]:
                                     return
-                                if n_sec == old_key[2]:
-                                    if 1 > old_key[3]:
+                                if 1 == old[3]:
+                                    old_pos0 = old[4][0]
+                                    if pos_p > old_pos0:
                                         return
-                                    if 1 == old_key[3]:
-                                        old_pos0 = old_key[4][0]
-                                        if pos_p > old_pos0:
+                                    if pos_p == old_pos0:
+                                        if tid > old[5]:
                                             return
-                                        if pos_p == old_pos0 and tid > old_key[5]:
+                                        if tid == old[5]:
+                                            old_prem = old[9]
+                                            if old_prem is None:
+                                                old_prem = _make_premises(old[6], k, old[7], old[8])
+                                                old[9] = old_prem
+                                            new_prem = _make_premises(j, k, target_v, pk)
+                                            if new_prem > old_prem or (new_prem == old_prem and j >= old[6]):
+                                                return
+                                            best[k] = [dp, is_def, n_sec, 1, (pos_p,), tid, j, target_v, pk, new_prem]
                                             return
-                    ps, pp = id_to_key[pk]
-                    premises = ((subj_of[ps], pp, pv),) if subj_of is not None else ((ps, pp, pv),)
-                    key = (dp, is_def, n_sec, 1, (pos_p,), tid, premises)
-                    if old is None or key < old[0] or (key == old[0] and j < old[1]):
-                        cr = cl_rank[j]
-                        pr = known_rank[pk]
-                        if cr <= pr:
-                            st = clauses[j][1]
-                            st_r = cr
-                        else:
-                            st = known_st[pk]
-                            st_r = pr
-                        best[k] = (key, j, Derivation(target_v, st, tid, premises), st_r)
+                    best[k] = [dp, is_def, n_sec, 1, (pos_p,), tid, j, target_v, pk, None]
+                    return
+                if n_lits == 3:
+                    k0, v0 = il[0]
+                    k1, v1 = il[1]
+                    k2, v2 = il[2]
+                    if known_val[k0] < 0:
+                        k, target_v, ka, kb = k0, v0, k1, k2
+                    elif known_val[k1] < 0:
+                        k, target_v, ka, kb = k1, v1, k0, k2
+                    elif known_val[k2] < 0:
+                        k, target_v, ka, kb = k2, v2, k0, k1
+                    else:
+                        return
+                    if target_val[k] != target_v:
+                        return
+                    fk = first_get(k)
+                    if fk is None or j < fk:
+                        first[k] = j
+                    da = depth[ka]
+                    db = depth[kb]
+                    dp = 1 + (da if da >= db else db)
+                    old = best_get(k)
+                    is_def = cl_def[j]
+                    n_sec = is_sec_i[ka] + is_sec_i[kb]
+                    if old is not None:
+                        if dp > old[0]:
+                            return
+                        if dp == old[0]:
+                            if is_def > old[1]:
+                                return
+                            if is_def == old[1]:
+                                if n_sec > old[2]:
+                                    return
+                                if n_sec == old[2] and 2 > old[3]:
+                                    return
+                    pa = pos_i[ka]
+                    pb = pos_i[kb]
+                    pos_tup = (pa, pb) if pa <= pb else (pb, pa)
+                    tid = cl_tid[j]
+                    if old is not None and dp == old[0] and is_def == old[1] and n_sec == old[2] and 2 == old[3]:
+                        if pos_tup > old[4]:
+                            return
+                        if pos_tup == old[4]:
+                            if tid > old[5]:
+                                return
+                            if tid == old[5]:
+                                old_prem = old[9]
+                                if old_prem is None:
+                                    old_prem = _make_premises(old[6], k, old[7], old[8])
+                                    old[9] = old_prem
+                                new_prem = _make_premises(j, k, target_v, -1)
+                                if new_prem > old_prem or (new_prem == old_prem and j >= old[6]):
+                                    return
+                                best[k] = [dp, is_def, n_sec, 2, pos_tup, tid, j, target_v, -1, new_prem]
+                                return
+                    best[k] = [dp, is_def, n_sec, 2, pos_tup, tid, j, target_v, -1, None]
                     return
                 k = -1
                 target_v = False
@@ -4734,60 +4961,48 @@ def _preferred_derivations_int(
                         n_sec += is_sec_i[ki]
                 if k < 0 or target_val[k] != target_v:
                     return
-                if k not in first or j < first[k]:
+                fk = first_get(k)
+                if fk is None or j < fk:
                     first[k] = j
                 dp = 1 + max_dp
-                old = best.get(k)
+                old = best_get(k)
                 is_def = cl_def[j]
                 n_prem = n_lits - 1
                 if old is not None:
-                    old_key = old[0]
-                    if dp > old_key[0]:
+                    if dp > old[0]:
                         return
-                    if dp == old_key[0]:
-                        if is_def > old_key[1]:
+                    if dp == old[0]:
+                        if is_def > old[1]:
                             return
-                        if is_def == old_key[1]:
-                            if n_sec > old_key[2]:
+                        if is_def == old[1]:
+                            if n_sec > old[2]:
                                 return
-                            if n_sec == old_key[2] and n_prem > old_key[3]:
+                            if n_sec == old[2] and n_prem > old[3]:
                                 return
-                tid, status, lits = clauses[j]
-                target_s, target_p = id_to_key[k]
-                raw_premises = tuple([(a, b, not w) for a, b, w in lits if (a, b, w) != (target_s, target_p, target_v)])
-                if n_prem == 2:
-                    pa = pos_i[k2i_get((raw_premises[0][0], raw_premises[0][1]))]
-                    pb = pos_i[k2i_get((raw_premises[1][0], raw_premises[1][1]))]
-                    pos_tup = (pa, pb) if pa <= pb else (pb, pa)
-                elif n_prem == 0:
-                    pos_tup = ()
+                if n_prem == 0:
+                    pos_tup: tuple[int, ...] = ()
                 elif n_prem == 1:
-                    pos_tup = (pos_i[k2i_get((raw_premises[0][0], raw_premises[0][1]))],)
+                    pos_tup = tuple(pos_i[ki] for ki, lv in il if ki != k or lv != target_v)
                 else:
-                    pos_tup = tuple(sorted([pos_i[k2i_get((a, b))] for a, b, _ in raw_premises]))
-                if old is not None:
-                    old_key = old[0]
-                    if dp == old_key[0] and is_def == old_key[1] and n_sec == old_key[2] and n_prem == old_key[3]:
-                        if pos_tup > old_key[4]:
+                    pos_tup = tuple(sorted(pos_i[ki] for ki, lv in il if ki != k or lv != target_v))
+                tid = cl_tid[j]
+                if old is not None and dp == old[0] and is_def == old[1] and n_sec == old[2] and n_prem == old[3]:
+                    if pos_tup > old[4]:
+                        return
+                    if pos_tup == old[4]:
+                        if tid > old[5]:
                             return
-                        if pos_tup == old_key[4] and tid > old_key[5]:
+                        if tid == old[5]:
+                            old_prem = old[9]
+                            if old_prem is None:
+                                old_prem = _make_premises(old[6], k, old[7], old[8])
+                                old[9] = old_prem
+                            new_prem = _make_premises(j, k, target_v, -1)
+                            if new_prem > old_prem or (new_prem == old_prem and j >= old[6]):
+                                return
+                            best[k] = [dp, is_def, n_sec, n_prem, pos_tup, tid, j, target_v, -1, new_prem]
                             return
-                premises = (
-                    tuple([(subj_of[a], b, w) for a, b, w in raw_premises])
-                    if subj_of is not None else raw_premises
-                )
-                key = (dp, is_def, n_sec, n_prem, pos_tup, tid, premises)
-                if old is None or key < old[0] or (key == old[0] and j < old[1]):
-                    st = status
-                    st_r = cl_rank[j]
-                    for ki, lv in il:
-                        if ki == k and lv == target_v:
-                            continue
-                        pr = known_rank[ki]
-                        if pr < st_r:
-                            st = known_st[ki]
-                            st_r = pr
-                    best[k] = (key, j, Derivation(target_v, st, tid, premises), st_r)
+                best[k] = [dp, is_def, n_sec, n_prem, pos_tup, tid, j, target_v, -1, None]
 
             for j in init_ready:
                 if not blocked[j] and unknown[j] == 1:
@@ -4802,17 +5017,40 @@ def _preferred_derivations_int(
                     return out
                 if not best:
                     break
-                least = min(key[0] for key, _, _, _ in best.values())
-                chosen = sorted((first[k], k) for k, (key, _, _, _) in best.items() if key[0] == least)
+                least = min(entry[0] for entry in best.values())
+                chosen = sorted((first[k], k) for k, entry in best.items() if entry[0] == least)
                 ready: list[int] = []
                 blk_ready: list[tuple[int, int, int, bool]] = []
                 for _, k in chosen:
-                    _, _, d, d_rank = best.pop(k)
+                    entry = best.pop(k)
                     del first[k]
+                    tid = entry[5]
+                    j = entry[6]
+                    target_v = entry[7]
+                    pk = entry[8]
+                    premises = entry[9]
+                    if premises is None:
+                        premises = _make_premises(j, k, target_v, pk)
+                    st = clauses[j][1]
+                    st_r = cl_rank[j]
+                    if pk >= 0:
+                        pr = known_rank[pk]
+                        if pr < st_r:
+                            st = known_st[pk]
+                            st_r = pr
+                    else:
+                        for ki, lv in int_lits[j]:
+                            if ki == k and lv == target_v:
+                                continue
+                            pr = known_rank[ki]
+                            if pr < st_r:
+                                st = known_st[ki]
+                                st_r = pr
+                    d = Derivation(target_v, st, tid, premises)
                     out[k] = d
-                    known_val[k] = 1 if d.value else 0
-                    known_rank[k] = d_rank
-                    known_st[k] = d.status
+                    known_val[k] = 1 if target_v else 0
+                    known_rank[k] = st_r
+                    known_st[k] = st
                     depth[k] = least
                     known_ids_append(k)
                     n_known_derived += 1
@@ -5671,24 +5909,39 @@ def witness_only(c: Content, sid: str, axioms: Iterable[str] = ()) -> set[str]:
         return set(hit[1])
     fam_conds = set(inherited_conditions(c, sid))
     memo: dict[str, bool] = {}
+    derivs = row.derivations
+    derivs_get = derivs.get
+    theorems_get = c.theorems.get
 
     def general(p: str) -> bool:
-        if p in memo:
-            return memo[p]
+        hit_g = memo.get(p)
+        if hit_g is not None:
+            return hit_g
         memo[p] = False  # no cycles in a derivation, but be safe
-        d = row.derivation(p)
+        d = derivs_get(p)
         if d is None:
             ok = False
         elif d.asserted:
             ok = d.family is not None
         else:
-            t = c.theorems.get(d.theorem)
-            conds = [cid for role, cid in (t.conditions if t is not None else ()) if role is None]
-            ok = all(cid in fam_conds for cid in conds) and all(general(q) for s, q, _ in d.premises if s == sid)
+            t = theorems_get(d.theorem)
+            if t is not None and t.conditions:
+                ok = True
+                for role, cid in t.conditions:
+                    if role is None and cid not in fam_conds:
+                        ok = False
+                        break
+            else:
+                ok = True
+            if ok:
+                for s, q, _ in d.premises:
+                    if s == sid and not general(q):
+                        ok = False
+                        break
         memo[p] = ok
         return ok
 
-    only = {p for p in row.derivations if not general(p)}
+    only = {p for p in derivs if not general(p)}
     cache[cache_key] = (row, frozenset(only))
     return only
 
@@ -5962,8 +6215,48 @@ def _evaluation_key(c: Content, e: Expr, axioms: tuple[str, ...], memo: dict) ->
     asked = ("evaluate", e, axioms)
     key = memo.get(asked)
     if key is None:
-        closed = tuple(sorted(axiom_closure(c, set(axioms) | _expr_requirements(c, e))))
-        key = memo[asked] = (expr_str(e), closed, "expression")
+        info_key = ("expr_info", e)
+        info = memo.get(info_key)
+        if info is None:
+            op, args = e
+            parts: list[str] = []
+            reqs: set[str] | None = None
+            for a in args:
+                if isinstance(a, str):
+                    parts.append(a)
+                    sr = space_requirements(c, a)
+                    if sr:
+                        if reqs is None:
+                            reqs = set(sr)
+                        else:
+                            reqs.update(sr)
+                else:
+                    sub_key = ("expr_info", a)
+                    sub = memo.get(sub_key)
+                    if sub is None:
+                        sub = (expr_str(a), frozenset(_expr_requirements(c, a)))
+                        memo[sub_key] = sub
+                    parts.append(sub[0])
+                    if sub[1]:
+                        if reqs is None:
+                            reqs = set(sub[1])
+                        else:
+                            reqs.update(sub[1])
+            info = memo[info_key] = (f"{op}({', '.join(parts)})", frozenset(reqs) if reqs else frozenset())
+        estr, ereqs = info
+        if not axioms and not ereqs:
+            closed: tuple[str, ...] = ()
+        elif not ereqs:
+            closed = memo.get(("axioms", axioms))
+            if closed is None:
+                closed = memo[("axioms", axioms)] = tuple(sorted(axiom_closure(c, axioms)))
+        else:
+            all_ax = frozenset(axioms) | ereqs if axioms else ereqs
+            ck = ("ax_close_fset", all_ax)
+            closed = memo.get(ck)
+            if closed is None:
+                closed = memo[ck] = tuple(sorted(axiom_closure(c, all_ax)))
+        key = memo[asked] = (estr, closed, "expression")
     return key
 
 
@@ -7116,16 +7409,28 @@ def _axiom_cache(c: Content) -> dict:
     if cache is not None:
         # (asked hundreds of thousands of times in a build. CPython's dict/list equality checks
         # element identity first in C with zero allocations.)
-        n_theorems, n_axioms, token, axioms_snap, consistency_snap = cache["key"]
-        if (n_theorems == len(c.theorems) and n_axioms == len(c.axioms) and token is row_tok
-                and consistency_snap == c.consistency and axioms_snap == c.axioms):
+        n_theorems, n_axioms, n_spaces, token, axioms_snap, consistency_snap = cache["key"]
+        if (n_theorems == len(c.theorems) and n_axioms == len(c.axioms) and n_spaces == len(c.spaces)
+                and token is row_tok and consistency_snap == c.consistency and axioms_snap == c.axioms):
             return cache
-    key = (len(c.theorems), len(c.axioms), row_tok, dict(c.axioms), list(c.consistency))
+    key = (len(c.theorems), len(c.axioms), len(c.spaces), row_tok, dict(c.axioms), list(c.consistency))
     impl = [t.axiom_implication for t in c.theorems.values()
             if t.kind == "general" and t.axiom_implication is not None and t.status == "lean"]
     thm_axiom_sets = [frozenset(t.axioms) for t in c.theorems.values()
                       if t.axioms and t.kind in ("implication", "transfer", "characterisation")]
     thm_aids = frozenset(a.lstrip("~") for t in c.theorems.values() for a in t.axioms)
+    ind_spaces: dict[str, tuple[frozenset[str], ...]] = {}
+    for sid, sp in c.spaces.items():
+        if sp.values:
+            ind_ax = tuple(
+                frozenset(cs.axioms)
+                for v in sp.values.values()
+                if v.value == "independent"
+                for cs in v.cases
+                if cs.axioms
+            )
+            if ind_ax:
+                ind_spaces[sid] = ind_ax
     cache = {
         "key": key,
         "impl": impl,
@@ -7138,6 +7443,13 @@ def _axiom_cache(c: Content) -> dict:
         "valid_pair": {},
         "branch_has_thm": {},
         "space_info": {},
+        "space_tree_ax": {},
+        "plain_viable": None,
+        "space_reqs": {},
+        "branch_theorems": {},
+        "branch_compiled": {},
+        "branch_transfers": {},
+        "ind_spaces": ind_spaces,
     }
     c.__dict__["_axiom_cache"] = cache
     return cache
@@ -7330,13 +7642,20 @@ def _plain_branch(c: Content, sid: str, lit: str, base: Row, ac: dict) -> bool:
     sp = c.spaces[sid]
     if base.contradictions:
         return False
-    reqs_cache = ac.setdefault("space_reqs", {})
+    reqs_cache = ac["space_reqs"]
     reqs = reqs_cache.get(sid)
     if reqs is None:
         reqs = reqs_cache[sid] = space_requirements(c, sid)
-    if reqs or any(a not in c.spaces or a == sid for a in sp.args):
+    if reqs:
         return False
-    extra = ac.setdefault("branch_theorems", {}).get(lit)
+    sp_args = sp.args
+    if sp_args:
+        c_spaces = c.spaces
+        for a in sp_args:
+            if a not in c_spaces or a == sid:
+                return False
+    branch_thms = ac["branch_theorems"]
+    extra = branch_thms.get(lit)
     if extra is None:
         allowed = axiom_consequences(c, lit)
         implications = [(t.implication_clause(), ()) for t in c.implications(allowed) if t.axioms]
@@ -7346,32 +7665,20 @@ def _plain_branch(c: Content, sid: str, lit: str, base: Row, ac: dict) -> bool:
         for t in c.theorems.values():
             if t.kind == "transfer" and t.axioms and set(t.axioms) <= allowed:
                 transfers.setdefault(t.operator, []).append(t)
-        extra = ac["branch_theorems"][lit] = (allowed, implications, transfers)
+        extra = branch_thms[lit] = (allowed, implications, transfers)
     allowed, implications, transfers = extra
-    ind_cache = ac.setdefault("ind_case_axioms", {})
-    ind_ax = ind_cache.get(sid)
-    if ind_ax is None:
-        ind_ax = tuple(
-            frozenset(cs.axioms)
-            for v in sp.values.values()
-            if v.value == "independent"
-            for cs in v.cases
-            if cs.axioms
-        )
-        ind_cache[sid] = ind_ax
-    if ind_ax and any(ax <= allowed for ax in ind_ax):
+    ind_ax = ac["ind_spaces"].get(sid)
+    if ind_ax is not None and any(ax <= allowed for ax in ind_ax):
         return False
-    if not all(_branch_adds_nothing(c, a, lit, ac) for a in sp.args):
+    if sp_args and not all(_branch_adds_nothing(c, a, lit, ac) for a in sp_args):
         return False
-    plain_cache = ac.setdefault("plain_id", {})
-    plain = plain_cache.get(sid)
-    if plain is None:
-        plain = plain_cache[sid] = _COPY_SUFFIX_RE.sub("", sid)
+    plain = sid if "#" not in sid else _COPY_SUFFIX_RE.sub("", sid)
     base_native = base.__dict__.get("_native")
     if base_native is not None and implications:
         _, base_res, prop_index, _ = base_native
+        branch_compiled = ac["branch_compiled"]
         idx_key = (lit, id(prop_index))
-        compiled = ac.setdefault("branch_compiled", {}).get(idx_key)
+        compiled = branch_compiled.get(idx_key)
         if compiled is None:
             all_idx: list[list[tuple[int, bool]]] = []
             scoped: list[tuple[list[tuple[int, bool]], tuple[str, ...]]] = []
@@ -7393,24 +7700,48 @@ def _plain_branch(c: Content, sid: str, lit: str, base: Row, ac: dict) -> bool:
             if ok:
                 qc_cls = getattr(_query, "QuietClauses", None)
                 all_compiled = qc_cls(all_idx) if (qc_cls is not None and all_idx) else all_idx
-                compiled = (all_compiled, scoped, qc_cls is not None)
+                if qc_cls is not None and scoped:
+                    by_spaces: dict[tuple[str, ...], list[list[tuple[int, bool]]]] = {}
+                    scoped_space_set: set[str] = set()
+                    all_plus_scoped_list = list(all_idx)
+                    for cl_idx, spaces in scoped:
+                        by_spaces.setdefault(spaces, []).append(cl_idx)
+                        scoped_space_set.update(spaces)
+                        all_plus_scoped_list.append(cl_idx)
+                    scoped_compiled: Any = [(qc_cls(cls), spaces) for spaces, cls in by_spaces.items()]
+                    all_plus_scoped = qc_cls(all_plus_scoped_list)
+                    scoped_space_fset: frozenset[str] = frozenset(scoped_space_set)
+                else:
+                    scoped_compiled = scoped
+                    all_plus_scoped = all_compiled
+                    scoped_space_fset = frozenset()
+                compiled = (all_compiled, scoped_compiled, qc_cls is not None, all_plus_scoped, scoped_space_fset)
             else:
                 compiled = False
-            ac["branch_compiled"][idx_key] = compiled
+            branch_compiled[idx_key] = compiled
         if compiled is not False:
-            all_compiled, scoped, is_native_qc = compiled
-            if all_compiled:
-                quiet = (
-                    base_res.clauses_quiet_compiled(all_compiled)
-                    if is_native_qc
-                    else base_res.clauses_quiet(all_compiled)
-                )
-                if not quiet:
+            all_compiled, scoped_compiled, is_native_qc, all_plus_scoped, scoped_space_fset = compiled
+            if is_native_qc and plain not in scoped_space_fset:
+                if all_plus_scoped and not base_res.clauses_quiet_compiled(all_plus_scoped):
                     return False
-            if scoped:
-                active = [cl for cl, spaces in scoped if plain not in spaces]
-                if active and not base_res.clauses_quiet(active):
-                    return False
+            else:
+                if all_compiled:
+                    quiet = (
+                        base_res.clauses_quiet_compiled(all_compiled)
+                        if is_native_qc
+                        else base_res.clauses_quiet(all_compiled)
+                    )
+                    if not quiet:
+                        return False
+                if scoped_compiled:
+                    if is_native_qc:
+                        for qc_sc, spaces in scoped_compiled:
+                            if plain not in spaces and not base_res.clauses_quiet_compiled(qc_sc):
+                                return False
+                    else:
+                        active = [cl for cl, spaces in scoped_compiled if plain not in spaces]
+                        if active and not base_res.clauses_quiet(active):
+                            return False
         else:
             base_known = base.known
             for clause, spaces in implications:
@@ -7450,11 +7781,70 @@ def _plain_branch(c: Content, sid: str, lit: str, base: Row, ac: dict) -> bool:
     if sp.operator is not None:
         op_transfers = transfers.get(sp.operator)
         if op_transfers:
-            rows = {"result": (sid, base)}
-            for i, a in enumerate(sp.args, start=1):
-                arow = c._rows.get((a, (), True))
+            arg_rows_list: list[tuple[str, Row]] = []
+            c_rows = c._rows
+            for a in sp_args:
+                arow = c_rows.get((a, (), True))
                 if arow is None:
                     arow = space_row(c, a)
+                arg_rows_list.append((a, arow))
+            qtc_cls = getattr(_query, "QuietTransferClauses", None)
+            if base_native is not None and qtc_cls is not None:
+                prop_index = base_native[2]
+                native_rows = [base_native[1]]
+                all_same_idx = True
+                for _, arow in arg_rows_list:
+                    an = arow.__dict__.get("_native")
+                    if an is not None and an[2] is prop_index:
+                        native_rows.append(an[1])
+                    else:
+                        all_same_idx = False
+                        break
+                if all_same_idx:
+                    t_cache = ac["branch_transfers"]
+                    t_key = (lit, sp.operator, id(prop_index))
+                    compiled_tc = t_cache.get(t_key)
+                    if compiled_tc is None:
+                        tc_clauses: list[list[tuple[int, int, bool]]] = []
+                        ok_tc = True
+                        for t in op_transfers:
+                            for cl in t.clauses:
+                                cl_idx: list[tuple[int, int, bool]] = []
+                                for role, p, v in cl:
+                                    pi = prop_index.get(p)
+                                    if pi is None:
+                                        ok_tc = False
+                                        break
+                                    if role == "result":
+                                        r_idx = 0
+                                    elif role.startswith("arg") and role[3:].isdigit():
+                                        r_idx = int(role[3:])
+                                        if r_idx < 1 or r_idx > 254:
+                                            r_idx = 255
+                                    else:
+                                        r_idx = 255
+                                    cl_idx.append((r_idx, pi, v))
+                                if not ok_tc:
+                                    break
+                                tc_clauses.append(cl_idx)
+                            if not ok_tc:
+                                break
+                        compiled_tc = qtc_cls(tc_clauses) if ok_tc else False
+                        t_cache[t_key] = compiled_tc
+                    if compiled_tc is not False:
+                        if not compiled_tc:
+                            return True
+                        subj_map: dict[str, int] = {sid: 0}
+                        subj_ids = [0]
+                        for a, _ in arg_rows_list:
+                            aid_int = subj_map.get(a)
+                            if aid_int is None:
+                                aid_int = len(subj_map)
+                                subj_map[a] = aid_int
+                            subj_ids.append(aid_int)
+                        return compiled_tc.is_quiet(native_rows, subj_ids)
+            rows = {"result": (sid, base)}
+            for i, (a, arow) in enumerate(arg_rows_list, start=1):
                 rows[f"arg{i}"] = (a, arow)
 
             def quiet(clause: Iterable[tuple[str, str, bool]]) -> bool:
@@ -7497,48 +7887,59 @@ def derived_cases(c: Content, sid: str, pid: str) -> tuple[DerivedCase, ...]:
 
 
 def _reconstructible(c: Content, space: str, prop: str, axioms: tuple[str, ...], minimum: int,
-                     seen: frozenset = frozenset(), memo: dict | None = None,
+                     seen: set | frozenset | None = None, memo: dict | None = None,
                      closed_ax: tuple[str, ...] | None = None) -> bool:
     """Is the value of ``prop`` in the row of ``space`` under ``axioms`` derived, at status rank
     ``minimum`` at least, by implications and transfer theorems from recorded values?"""
-    key = space, prop
-    if key in seen or space not in c.spaces:
-        return False
+    c_spaces = c.spaces
     rows_cache = c._rows
-    branch = rows_cache.get((space, closed_ax, True)) if closed_ax is not None else None
-    if branch is None:
-        branch = space_row(c, space, axioms)
-    if memo is not None:
-        mkey = (space, prop, axioms, minimum)
-        hit = memo.get(mkey)
-        if hit is not None and hit[0] is branch:
-            return hit[1]
-    d = branch.derivation(prop)
-    if branch.contradictions or d is None or STATUS_RANK[d.status] < minimum:
-        ok = False
-    elif d.asserted:
-        ok = True
-    else:
-        theorem = c.theorems.get(d.theorem)
-        if theorem is None or theorem.kind not in ("implication", "transfer"):
+    theorems_get = c.theorems.get
+    ranks = STATUS_RANK
+    active_seen: set[tuple[str, str]] = set(seen) if seen else set()
+
+    def _rec(sp_id: str, pid: str) -> bool:
+        key = (sp_id, pid)
+        if key in active_seen or sp_id not in c_spaces:
+            return False
+        branch = rows_cache.get((sp_id, closed_ax, True)) if closed_ax is not None else None
+        if branch is None:
+            branch = space_row(c, sp_id, axioms)
+        if memo is not None:
+            mkey = (sp_id, pid, axioms, minimum)
+            hit = memo.get(mkey)
+            if hit is not None and hit[0] is branch:
+                return hit[1]
+        d = branch.derivation(pid)
+        if branch.contradictions or d is None or ranks[d.status] < minimum:
             ok = False
-        else:
-            next_seen = seen | {key}
+        elif d.asserted:
             ok = True
-            for subj, p, value in d.premises:
-                if not _reconstructible(c, subj, p, axioms, minimum, next_seen, memo, closed_ax):
-                    ok = False
-                    break
-                sub_row = rows_cache.get((subj, closed_ax, True)) if closed_ax is not None else None
-                if sub_row is None:
-                    sub_row = space_row(c, subj, axioms)
-                k = sub_row.known(p)
-                if k is None or k[0] != value:
-                    ok = False
-                    break
-    if memo is not None and (ok or not seen):
-        memo[(space, prop, axioms, minimum)] = (branch, ok)
-    return ok
+        else:
+            theorem = theorems_get(d.theorem)
+            if theorem is None or theorem.kind not in ("implication", "transfer"):
+                ok = False
+            else:
+                active_seen.add(key)
+                ok = True
+                try:
+                    for subj, p, value in d.premises:
+                        if not _rec(subj, p):
+                            ok = False
+                            break
+                        sub_row = rows_cache.get((subj, closed_ax, True)) if closed_ax is not None else None
+                        if sub_row is None:
+                            sub_row = space_row(c, subj, axioms)
+                        k = sub_row.known(p)
+                        if k is None or k[0] != value:
+                            ok = False
+                            break
+                finally:
+                    active_seen.remove(key)
+        if memo is not None and (ok or not active_seen):
+            memo[(sp_id, pid, axioms, minimum)] = (branch, ok)
+        return ok
+
+    return _rec(space, prop)
 
 
 def _row_cases(c: Content, sid: str, pid: str, row: Row, state: dict) -> tuple[DerivedCase, ...]:
@@ -7684,28 +8085,75 @@ def _case_axioms(c: Content, sid: str, row: Row, ac: dict | None = None) -> tupl
         ac = _axiom_cache(c)
     sp_info = ac["space_info"].get(sid)
     if sp_info is None or sp_info[0] is not row:
-        seen = set()
-        requirements = set()
-        case_sets: set[frozenset[str]] = set()
-        case_aids: set[str] = set()
+        tree_cache = ac["space_tree_ax"]
+        tree_info = tree_cache.get(sid)
+        if tree_info is None:
+            c_spaces = c.spaces
 
-        def visit(space):
-            if space in seen or space not in c.spaces:
-                return
-            seen.add(space)
-            sp = c.spaces[space]
-            requirements.update(sp.requires)
-            for value in sp.values.values():
-                for case in value.cases:
-                    if case.axioms:
-                        case_sets.add(frozenset(case.axioms))
-                        case_aids.update(a.lstrip('~') for a in case.axioms)
-            for arg in sp.args:
-                visit(arg)
+            def _compute_tree(space: str, visiting: set[str]) -> tuple[bool, frozenset[frozenset[str]], frozenset[str]]:
+                hit = tree_cache.get(space)
+                if hit is not None:
+                    return hit
+                if space in visiting or space not in c_spaces:
+                    return (False, frozenset(), frozenset())
+                visiting.add(space)
+                sp = c_spaces[space]
+                has_reqs = bool(sp.requires)
+                csets: set[frozenset[str]] = set()
+                caids: set[str] = set()
+                for value in sp.values.values():
+                    if value.cases:
+                        for case in value.cases:
+                            if case.axioms:
+                                csets.add(frozenset(case.axioms))
+                                caids.update(a.lstrip("~") for a in case.axioms)
+                for arg in sp.args:
+                    a_reqs, a_sets, a_aids = _compute_tree(arg, visiting)
+                    if a_reqs:
+                        has_reqs = True
+                    if a_sets:
+                        csets.update(a_sets)
+                        caids.update(a_aids)
+                visiting.remove(space)
+                res = (has_reqs, frozenset(csets), frozenset(caids))
+                if not visiting:
+                    tree_cache[space] = res
+                return res
 
-        visit(sid)
-        if requirements:
+            tree_info = _compute_tree(sid, set())
+            tree_cache[sid] = tree_info
+        has_reqs, case_sets, case_aids = tree_info
+        if has_reqs:
             viable: tuple[str, ...] = ()
+        elif not case_sets:
+            plain_viable = ac["plain_viable"]
+            if plain_viable is None:
+                valid_pair = ac["valid_pair"]
+                branch_has_thm = ac["branch_has_thm"]
+                thm_axiom_sets = ac["thm_axiom_sets"]
+                pv_list: list[str] = []
+                for aid in sorted(ac["thm_aids"]):
+                    ok = valid_pair.get(aid)
+                    if ok is None:
+                        ok = all(consistency_covered(c, (a,)) and not _contradictory(c, (a,))
+                                 for a in (aid, "~" + aid))
+                        valid_pair[aid] = ok
+                    if not ok:
+                        continue
+                    both_active = True
+                    for a in (aid, "~" + aid):
+                        has_thm = branch_has_thm.get(a)
+                        if has_thm is None:
+                            cl = axiom_consequences(c, a)
+                            has_thm = any(req <= cl for req in thm_axiom_sets)
+                            branch_has_thm[a] = has_thm
+                        if not has_thm:
+                            both_active = False
+                            break
+                    if both_active:
+                        pv_list.append(aid)
+                plain_viable = ac["plain_viable"] = tuple(pv_list)
+            viable = plain_viable
         else:
             candidates = sorted(case_aids | ac["thm_aids"])
             valid_pair = ac["valid_pair"]
@@ -7720,9 +8168,6 @@ def _case_axioms(c: Content, sid: str, row: Row, ac: dict | None = None) -> tupl
                     valid_pair[aid] = ok
                 if not ok:
                     continue
-                # Since pid is not derivable in ZFC (checked above), a branch (a,) can derive pid
-                # only if its axiom closure activates at least one conditional theorem or at least
-                # one conditional value case in sid's construction tree.
                 both_active = True
                 for a in (aid, '~' + aid):
                     has_thm = branch_has_thm.get(a)
@@ -7731,9 +8176,6 @@ def _case_axioms(c: Content, sid: str, row: Row, ac: dict | None = None) -> tupl
                         has_thm = any(req <= cl for req in thm_axiom_sets)
                         branch_has_thm[a] = has_thm
                     if not has_thm:
-                        if not case_sets:
-                            both_active = False
-                            break
                         cl = axiom_consequences(c, a)
                         if not any(req <= cl for req in case_sets):
                             both_active = False
@@ -7810,6 +8252,10 @@ def prefetch_axiom_rows(c: Content, targets_by_ax: Mapping[str, Iterable[str]]) 
             for arg in known[sid].args:
                 if arg in known:
                     stack.append(arg)
+    zfc_facts_cache: dict[str, tuple[dict[tuple[str, str], Derivation], list[tuple[str, Any]]]] = {}
+    prefact_cache: dict[tuple[str, int], tuple[tuple[list, list, list, list], dict[str, Derivation]]] = {}
+    ranks = STATUS_RANK
+    Deriv = Derivation
     for tasks in level_tasks:
         if not tasks:
             continue
@@ -7821,7 +8267,31 @@ def prefetch_axiom_rows(c: Content, targets_by_ax: Mapping[str, Iterable[str]]) 
             try:
                 sp = known[sid]
                 args = [space_row(c, arg, axioms) for arg in sp.args if arg in known]
-                out = _combine(sid, _asserted_facts(sp, axioms, c), args, sp.operator, c, axioms, True, defer=True)
+                cached_zfc = zfc_facts_cache.get(sid)
+                if cached_zfc is None:
+                    zfc_own = _asserted_facts(sp, (), c)
+                    ind_vals = [(p, v) for p, v in sp.values.items() if v.value == "independent"]
+                    cached_zfc = zfc_facts_cache[sid] = (zfc_own, ind_vals)
+                zfc_own, ind_vals = cached_zfc
+                if not ind_vals:
+                    own = zfc_own
+                    pf_cache = prefact_cache
+                else:
+                    allowed = set(axioms)
+                    own = None
+                    for p, v in ind_vals:
+                        for cs in v.cases:
+                            if cs.axioms and cs.status in ranks and allowed.issuperset(cs.axioms):
+                                if own is None:
+                                    own = dict(zfc_own)
+                                own[(sid, p)] = Deriv(cs.value, cs.status, recorded=True, case=cs.axioms)
+                                break
+                    if own is None:
+                        own = zfc_own
+                        pf_cache = prefact_cache
+                    else:
+                        pf_cache = None
+                out = _combine(sid, own, args, sp.operator, c, axioms, True, defer=True, _zfc_prefact=pf_cache)
             except Exception:  # noqa: BLE001
                 continue
             if type(out) is tuple:
@@ -7993,22 +8463,85 @@ def grid(c: Content, refs: References | None = None, books: Mapping | None = Non
         prefetch_case_branches(c, [sid for sid, _ in listed])
         ac = _axiom_cache(c)
         pids, properties = list(main_properties), list(main_properties.values())
+        pid_set = frozenset(pids)
         book_pids = [p.cross_ids.get("steen-seebach") for p in properties] if books is not None else ()
+        pb = refs.pibase
+        pb_spaces = pb.spaces if pb is not None else ()
+        pibase_lits = [p.pibase_literal for p in properties] if pb is not None else ()
+        pb_values_map: dict[str, dict[str, bool]] = (
+            pb.deduce_values_batch(
+                s for _, sp in listed for s in sp.pibase_ids if s in pb_spaces
+            )
+            if pb is not None and hasattr(pb, "deduce_values_batch")
+            else {}
+        )
+        keep_masks: dict[int, list[bool]] = {}
+        prop_idx_cache: dict[int, list[int | None]] = {}
         for sid, sp in listed:
             row = space_row(c, sid)
             # what the sources say, for a space that some source has
-            pibase = sp.pibase_ids if refs.pibase is not None else ()
+            pibase = sp.pibase_ids if pb is not None else ()
             numbers = (sp.cross_ids.get("steen-seebach") or ()) if books is not None else ()
-            made = _query.row_cells(Cell, _CELL_FIELDS, sid, pids, sp.values, row.derivations,
-                                    _case_statuses(_space_cases(c, sid, row, ac)), witness_only(c, sid),
-                                    sp.family is not None, False, _VALUE_NAMES, not (pibase or numbers))
+            row_dict = row.__dict__
+            cases_arg = _case_statuses(_space_cases(c, sid, row, ac))
+            only_arg = witness_only(c, sid)
+            shared_empty = not (pibase or numbers)
+            if "derivations" not in row_dict:
+                native = row_dict.get("_native")
+                if native is not None and hasattr(native[1], "row_cells"):
+                    given, res, prop_index, _ = native
+                    p_indices = prop_idx_cache.get(id(prop_index))
+                    if p_indices is None:
+                        p_indices = [prop_index.get(p) for p in pids]
+                        prop_idx_cache[id(prop_index)] = p_indices
+                    made = res.row_cells(
+                        Cell, _CELL_FIELDS, Derivation, STATUSES, _DERIVATION_FIELDS,
+                        sid, pids, p_indices, given, sp.values, cases_arg, only_arg,
+                        sp.family is not None, False, _VALUE_NAMES, shared_empty,
+                    )
+                elif native is not None and hasattr(native[1], "fill_only"):
+                    given, res, prop_index, _ = native
+                    mask = keep_masks.get(id(prop_index))
+                    if mask is None:
+                        mask = [False] * len(prop_index)
+                        for p in pid_set:
+                            pi = prop_index.get(p)
+                            if pi is not None:
+                                mask[pi] = True
+                        keep_masks[id(prop_index)] = mask
+                    row_derivs = {p: d for p, d in given.items() if p in pid_set} if given else {}
+                    res.fill_only(row_derivs, mask, Derivation, STATUSES, _DERIVATION_FIELDS)
+                    made = _query.row_cells(Cell, _CELL_FIELDS, sid, pids, sp.values, row_derivs,
+                                            cases_arg, only_arg, sp.family is not None, False, _VALUE_NAMES, shared_empty)
+                else:
+                    made = _query.row_cells(Cell, _CELL_FIELDS, sid, pids, sp.values, row.derivations,
+                                            cases_arg, only_arg, sp.family is not None, False, _VALUE_NAMES, shared_empty)
+            else:
+                made = _query.row_cells(Cell, _CELL_FIELDS, sid, pids, sp.values, row_dict["derivations"],
+                                        cases_arg, only_arg, sp.family is not None, False, _VALUE_NAMES, shared_empty)
             if pibase:
-                for cell, p in zip(made, properties):
-                    for s in pibase:
-                        pv = _pibase_value(refs, s, p, deductions)
-                        if pv is not None:
-                            cell.sources[f"pi-base#{s}"] = pv
-                            _flag(f"pi-base#{s}", pv["value"], cell.value, cell.flags)
+                for s in pibase:
+                    if s not in pb_spaces:
+                        continue
+                    d_vals = pb_values_map.get(s)
+                    if d_vals is None:
+                        d = deductions.get(s)
+                        if d is None:
+                            d = deductions[s] = pb.deduce(s)
+                        d_vals = d.values
+                    asserted = pb.asserted(s)
+                    src_key = f"pi-base#{s}"
+                    for cell, lit in zip(made, pibase_lits):
+                        if lit is None:
+                            continue
+                        q, positive = lit
+                        v = d_vals.get(q)
+                        if v is None:
+                            pv = {"value": "unknown"}
+                        else:
+                            pv = {"value": "true" if v == positive else "false", "asserted": q in asserted}
+                        cell.sources[src_key] = pv
+                        _flag(src_key, pv["value"], cell.value, cell.flags)
             if numbers:
                 for cell, p, book_pid in zip(made, properties, book_pids):
                     if book_pid is None:
@@ -8065,7 +8598,8 @@ def grid(c: Content, refs: References | None = None, books: Mapping | None = Non
     return cells
 
 
-def facts(c: Content, sid: str, axioms: Iterable[str] = (), *, _secondary: Iterable[str] | None = None) -> list[Cell]:
+def facts(c: Content, sid: str, axioms: Iterable[str] = (), *, _secondary: Iterable[str] | None = None,
+          _ac: Any = None, _idx_cache: dict[int, list[int | None]] | None = None) -> list[Cell]:
     """The facts of a space: every secondary property whose value for it is known (asserted in a
     value file of the space, or derived through the theorems), as cells (``sources`` and ``flags``
     empty), positive values first, then negative and independent ones, each group in content
@@ -8078,10 +8612,28 @@ def facts(c: Content, sid: str, axioms: Iterable[str] = (), *, _secondary: Itera
     member = sp.family is not None
     if NATIVE_GRID:
         # (the derived cases are asked of the row in ZFC, which ``row`` is without axioms)
-        cases = _case_statuses(_space_cases(c, sid, row)) if not axioms else _NO_CASES
-        return _query.row_cells(Cell, _CELL_FIELDS, sid,
-                                _secondary if type(_secondary) is list else list(
-                                    c.secondary_properties if _secondary is None else _secondary),
+        cases = _case_statuses(_space_cases(c, sid, row, _ac)) if not axioms else _NO_CASES
+        sec_pids = _secondary if type(_secondary) is list else list(
+            c.secondary_properties if _secondary is None else _secondary
+        )
+        row_dict = row.__dict__
+        if "derivations" not in row_dict:
+            native = row_dict.get("_native")
+            if native is not None and hasattr(native[1], "row_cells"):
+                given, res, prop_index, _ = native
+                if _idx_cache is not None:
+                    p_indices = _idx_cache.get(id(prop_index))
+                    if p_indices is None:
+                        p_indices = [prop_index.get(p) for p in sec_pids]
+                        _idx_cache[id(prop_index)] = p_indices
+                else:
+                    p_indices = [prop_index.get(p) for p in sec_pids]
+                return res.row_cells(
+                    Cell, _CELL_FIELDS, Derivation, STATUSES, _DERIVATION_FIELDS,
+                    sid, sec_pids, p_indices, given, sp.values, cases, only,
+                    member, True, _VALUE_NAMES, True,
+                )
+        return _query.row_cells(Cell, _CELL_FIELDS, sid, sec_pids,
                                 sp.values, row.derivations, cases, only, member, True, _VALUE_NAMES, True)
     state: dict = {}  # of _row_cases, for this space (row is its row in ZFC where it is asked)
     out = []
@@ -8108,7 +8660,9 @@ def all_facts(c: Content) -> list[Cell]:
     """:func:`facts` of every space, in content order (for looking up the premises of derivations
     that pass through secondary properties, together with :func:`grid`)."""
     secondary = list(c.secondary_properties)
-    return [x for sid in c.spaces for x in facts(c, sid, _secondary=secondary)]
+    ac = _axiom_cache(c) if NATIVE_GRID else None
+    idx_cache: dict[int, list[int | None]] = {}
+    return [x for sid in c.spaces for x in facts(c, sid, _secondary=secondary, _ac=ac, _idx_cache=idx_cache)]
 
 
 def book_notion(c: Content, row: Any, p: Property, value: str) -> str:

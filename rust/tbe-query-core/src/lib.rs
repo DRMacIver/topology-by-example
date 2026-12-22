@@ -6,6 +6,7 @@ pub mod cube_pool;
 pub mod env;
 pub mod impact;
 pub mod kb;
+pub mod maps;
 pub mod parser;
 pub mod proof;
 pub mod prover;
@@ -159,6 +160,30 @@ impl QueryEngine {
         limit: usize,
         include_constructions: bool,
     ) -> Result<PartialMatchesReport, String> {
+        self.partial_matches_within(
+            targets,
+            axioms,
+            max_contradicted,
+            max_unknown,
+            limit,
+            include_constructions,
+            search::Deadline::from_ms(0),
+        )
+    }
+
+    /// [`Self::partial_matches`], which stops trying constructions once `deadline` has passed and
+    /// reports the best matches found by then.
+    #[allow(clippy::too_many_arguments)]
+    pub fn partial_matches_within(
+        &self,
+        targets: &[String],
+        axioms: &[String],
+        max_contradicted: usize,
+        max_unknown: Option<usize>,
+        limit: usize,
+        include_constructions: bool,
+        deadline: search::Deadline,
+    ) -> Result<PartialMatchesReport, String> {
         research::find_partial_matches(
             &self.index,
             targets,
@@ -167,6 +192,7 @@ impl QueryEngine {
             max_unknown,
             limit,
             include_constructions,
+            deadline,
         )
     }
 
@@ -771,6 +797,7 @@ mod tests {
                 op: "<=".to_string(),
                 right: "aleph0".to_string(),
                 lean: "Cardinal.mk_le_aleph0_iff".to_string(),
+                lean_modules: vec![],
                 domain: None,
             }],
             cardinal_rules: vec![],

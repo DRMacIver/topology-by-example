@@ -244,7 +244,7 @@ def export_closure_data(content: Content, out_dir: Path, *,
     op_meta = []
     max_lw = 0
     max_cw = 0
-    prefix_pack_cache: dict[int, tuple] = {}
+    prefix_prog_map: dict[int, tuple[int, int, int, bytes]] = {}
     for o in ops:
         rules = ev._cond_rules(o.id)
         if rules is None:
@@ -269,10 +269,11 @@ def export_closure_data(content: Content, out_dir: Path, *,
                     if packed is None:
                         import array
                         n_lits_c, pref, e_units, e_bins, e_lstarts, e_llits = delta
-                        # Reuse packed bytes for the shared implication prefix across programs.
+                        # Emit each unique shared implication prefix once as an arity-0 compact program,
+                        # and encode operator programs as tiny deltas referencing that prefix program.
                         pref_id = id(pref)
-                        pp = prefix_pack_cache.get(pref_id)
-                        if pp is None:
+                        pinfo = prefix_prog_map.get(pref_id)
+                        if pinfo is None:
                             _, _, _, pu, pb, pls, pll = pref
                             pu_a = array.array("H", pu)
                             pb_a = array.array("H", itertools.chain.from_iterable(pb))
@@ -280,11 +281,15 @@ def export_closure_data(content: Content, out_dir: Path, *,
                             pll_a = array.array("H", pll)
                             if sys.byteorder != "little":
                                 pu_a.byteswap(); pb_a.byteswap(); pls_a.byteswap(); pll_a.byteswap()
-                            pp = prefix_pack_cache[pref_id] = (
-                                len(pu), len(pb), len(pls) - 1, len(pll),
-                                pu_a.tobytes(), pb_a.tobytes(), pls_a.tobytes(), pll_a.tobytes(),
-                            )
-                        nu_p, nb_p, nlong_p, nll_p, pu_b, pb_b, pls_b, pll_b = pp
+                            pu_b = pu_a.tobytes()
+                            pref_pid = len(programs)
+                            nlong_p = len(pls) - 1
+                            programs.append((
+                                "__prefix__", 0, 0, "compact",
+                                (w, nlong_p, len(pu), len(pb), len(pll), pu_b, pb_a.tobytes(), pls_a.tobytes(), pll_a.tobytes()),
+                            ))
+                            pinfo = prefix_prog_map[pref_id] = (pref_pid, len(pu), nlong_p, pu_b)
+                        pref_pid, nu_p, nlong_p, pu_b = pinfo
                         if e_units:
                             u_tail = array.array("H", e_units)
                             if sys.byteorder != "little":
@@ -293,29 +298,23 @@ def export_closure_data(content: Content, out_dir: Path, *,
                         else:
                             u_bytes = pu_b
                         if e_bins:
-                            b_tail = array.array("H", itertools.chain.from_iterable(e_bins))
+                            eb_a = array.array("H", itertools.chain.from_iterable(e_bins))
                             if sys.byteorder != "little":
-                                b_tail.byteswap()
-                            b_bytes = pb_b + b_tail.tobytes()
+                                eb_a.byteswap()
+                            eb_bytes = eb_a.tobytes()
                         else:
-                            b_bytes = pb_b
-                        if len(e_lstarts) > 1:
-                            ls_tail = array.array("I", (nll_p + x for x in e_lstarts[1:]))
-                            ll_tail = array.array("H", e_llits)
-                            if sys.byteorder != "little":
-                                ls_tail.byteswap(); ll_tail.byteswap()
-                            ls_bytes = pls_b + ls_tail.tobytes()
-                            ll_bytes = pll_b + ll_tail.tobytes()
-                        else:
-                            ls_bytes = pls_b
-                            ll_bytes = pll_b
+                            eb_bytes = b""
+                        ls_a = array.array("I", e_lstarts)
+                        ll_a = array.array("H", e_llits)
+                        if sys.byteorder != "little":
+                            ls_a.byteswap(); ll_a.byteswap()
                         packed = compact_pack_cache[cid_obj] = (
-                            n_lits_c, nlong_p + (len(e_lstarts) - 1),
-                            nu_p + len(e_units), nb_p + len(e_bins), nll_p + len(e_llits),
-                            u_bytes, b_bytes, ls_bytes, ll_bytes,
+                            pref_pid, n_lits_c, nlong_p + (len(e_lstarts) - 1),
+                            nu_p + len(e_units), len(e_bins), len(e_llits),
+                            u_bytes, eb_bytes, ls_a.tobytes(), ll_a.tobytes(),
                         )
                     seen[dedup_key] = len(programs)
-                    programs.append((o.id, o.arity, code[result], "compact", packed))
+                    programs.append((o.id, o.arity, code[result], "delta", packed))
                 else:
                     prog = ev._program(o.id, cond_tuple)
                     assert prog is not None
@@ -340,7 +339,19 @@ def export_closure_data(content: Content, out_dir: Path, *,
             f.write(struct.pack(f"<I{n_cond_masks ** 2}I", om["arity"], *pids))
         long_bytes_cache: dict[tuple[int, int], bytes] = {}
         for _op_id, arity, res_cm, is_raw, prog in programs:
-            if is_raw == "compact":
+            if is_raw == "delta":
+                pref_pid, n_lits, n_long, n_unit, n_bin, n_ll, u_b, b_b, ls_b, ll_b = prog
+                n_lit_words = (n_lits + 63) // 64
+                n_clause_words = max(1, (n_long + 63) // 64)
+                max_lw = max(max_lw, n_lit_words)
+                max_cw = max(max_cw, n_clause_words)
+                f.write(struct.pack("<6I", arity | 0xC0000000, res_cm, n_lits, n_long, n_lit_words, n_clause_words))
+                f.write(struct.pack("<4I", pref_pid, n_unit, n_bin, n_ll))
+                f.write(u_b)
+                f.write(b_b)
+                f.write(ls_b)
+                f.write(ll_b)
+            elif is_raw == "compact":
                 n_lits, n_long, n_unit, n_bin, n_ll, u_b, b_b, ls_b, ll_b = prog
                 n_lit_words = (n_lits + 63) // 64
                 n_clause_words = max(1, (n_long + 63) // 64)

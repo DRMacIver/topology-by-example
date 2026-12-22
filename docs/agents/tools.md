@@ -6,6 +6,13 @@ Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). Read this befo
 
 Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
 
+- `forcing_discovery.py compare` compares conditional implications across the registered
+  forcing models. Give two model numbers (`compare 12 B`) for the assignments excluded on
+  one side and witnessed on the other. Only Lean-backed space facts, with all construction
+  requirements met, can give a counterexample. Different proofs of the same clause count
+  once. The output is a search result relative to known hypotheses and witnesses.
+  `--format json` includes the SAT cores, source pages, all matching spaces and bounds on
+  the number of examples needed. See [the comparison](../../notes/forcing/topological-extremes.md).
 - `full_cubes.py --expanded --marked --frontier` searches for full ZFC projections by
   growing small finite-sum certificates. Use `--replay notes/full-cubes/ray24.json`
   to check a saved construction and add `--frontier --pairs` to bound its extensions.
@@ -70,6 +77,24 @@ Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
   workflow in `content/README.md`, "Adding a space"). `--family F --hypothesis c,d --witness X=… --example "…"` scaffolds a
   member of a family; `<id> --new-family --name "…"` a new family in `staging/families/<id>/`, which moves into
   `content/families/` with its first member.
+
+## Unresolved-rows query engine (Rust + Python)
+
+Use `python -m topology_by_example.rows` (or the Python API `topology_by_example.rows.open_engine`)
+for **all** unresolved-row counts, per-property marginals, pairwise property-assignment breakdowns,
+boolean slicing (`--where`), split ranking, minimal unwitnessed gaps, candidate implications,
+SAT-simplifying pockets (`pockets`), what-if checks (`check`), axiom impact (`axioms`), frontier
+analysis (`neighbors`, `witness-targets`, `generators`), timeout-bounded parallel Rust witness
+discovery (`discover`, with optional `--axioms` and `--apply`), near-miss Lean obligation ranking
+(`near-misses`), instant recipe evaluation (`eval`), and ad-hoc SAT projection / projected
+`#SAT` counting. It is backed by the Rust crate `rust/tbe-rows/` (compiled via `maturin`/PyO3 into
+`topology_by_example._query`) with an automatically invalidated binary cache under
+`work/rows-index/snapshot.bin`, and tracks the exact 5-way resolution partition (`zfc_witness`,
+`independent`, `cond_witness_only`, `cond_refuted_only`, `unresolved`) plus orthogonal
+`open_problem` tags. **Never** read `manifest.json` directly or write bespoke scripts to count
+unresolved rows (which silently drops independence and conditional resolutions). Full guide:
+[docs/rows-query-engine.md](../rows-query-engine.md). Tests: `tests/test_rows.py`,
+`tests/test_rows_data.py`, and `cargo test --manifest-path rust/Cargo.toml -p tbe-rows`.
 
 ## Ambient surveys, redundant values and conditional row witnesses
 
@@ -192,6 +217,13 @@ cited consistency proof, such as the absence of measurable cardinals: examples t
 that assumes a large cardinal (`content/theorems/existence-*-above-measurable.md`). Look first for general theorems
 that the open profiles violate, add them, and only then construct spaces for what survives. Tests:
 `tests/test_property_clamp.py`. Results so far: [`notes/property-clamping.md`](../../notes/property-clamping.md).
+
+For the [full Artinian classification](../../notes/artinian/README.md),
+use `python3 notes/artinian/classify.py` with optional signed properties or
+`--key` for a complete assignment. This includes constructions beyond the
+named spaces considered by `property_clamp`. The
+[verification guide](../verification.md) gives the cross-check against the
+row engine and the full construction replay.
 
 ## Random-row sampling
 
@@ -645,7 +677,7 @@ project files, the Rust sources and built extension, `tests/` data, templates an
 files of `src/` and `tools/`); a module seen (by an audit hook) to read other code is keyed on all
 the code, one that reads `content/`, `data/`, `lean/`, `notes/`, `monographs/`, `journal/` or
 `staging/` (or has `integration` tests) is keyed on the data as well, one that starts another
-program is keyed on everything, and one that reads other untracked files under `work/` or
+program or forks (the hook does not see what a child reads) is keyed on everything, and one that reads other untracked files under `work/` or
 `references/` is never cached. Results live in `work/test-cache/` for at most a week, the last
 four passing input states of each test, so undoing an edit does not run its tests again. `--no-test-cache` or `TBX_TEST_CACHE=0` runs everything;
 continuous integration (`CI` set) always does. So after an edit, `uv run pytest` runs what the

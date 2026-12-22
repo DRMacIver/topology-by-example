@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [countably-compact]
 conclusion: pseudocompact
 status: lean
-lean: instance
+lean: TopologyByExample.PseudocompactSpace.of_countablyCompactSpace
 cross_ids:
   pi-base: [T000004]
 ---

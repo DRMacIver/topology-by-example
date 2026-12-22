@@ -1,9 +1,13 @@
 """Unit and integration tests for profile reachability DAG, SCC condensation, and meta-#SAT."""
 from __future__ import annotations
 
+import json
 import math
+import os
+import traceback
 
 import pytest
+from forked import exit_child
 
 from topology_by_example.profile_dag import (
     OperatorEngine,
@@ -209,8 +213,98 @@ def real(real_content):
         yield c, theory, engine
 
 
+def _run_forked_dag_checks(groups: list[list[tuple[str, object]]]) -> dict[str, str]:
+    children: list[tuple[int, int]] = []
+    for group in groups:
+        if not group:
+            continue
+        r_fd, w_fd = os.pipe()
+        pid = os.fork()
+        if pid == 0:
+            os.close(r_fd)
+            res: dict[str, str] = {}
+            for name, fn in group:
+                try:
+                    fn()
+                    res[name] = ""
+                except BaseException:
+                    res[name] = traceback.format_exc()
+            exit_child(w_fd, json.dumps(res).encode("utf-8"))
+        os.close(w_fd)
+        children.append((pid, r_fd))
+    out: dict[str, str] = {}
+    for pid, r_fd in children:
+        parts = []
+        while data := os.read(r_fd, 65536):
+            parts.append(data)
+        os.close(r_fd)
+        _, status = os.waitpid(pid, 0)
+        if status != 0 or not parts:
+            raise AssertionError(f"forked dag worker exited with status {status}")
+        out.update(json.loads(b"".join(parts).decode("utf-8")))
+    return out
+
+
+def _assert_dag_check(results: dict[str, str] | None, name: str, fn) -> None:
+    if results is None:
+        fn()
+        return
+    err = results[name]
+    if err:
+        raise AssertionError(err)
+
+
+@pytest.fixture(scope="module")
+def _parallel_dag_checks(request, real) -> dict[str, str] | None:
+    """Run the independent heavy read-only DAG checks (and unit-propagation fuzz seeds)
+    concurrently across 4 forked workers, splitting `weak_sep` into DAG + reductions."""
+    n_workers = min(4, os.process_cpu_count() or 1)
+    if (
+        n_workers <= 1
+        or not hasattr(os, "fork")
+        or os.environ.get("PYTEST_XDIST_WORKER")
+        or len(request.session.items) < 4
+    ):
+        return None
+    from topology_by_example import profile_dag
+
+    has_native = profile_dag._NATIVE_UNIT is not None
+    selected_seeds = [
+        item.callspec.params["seed"]
+        for item in request.session.items
+        if item.originalname == "test_native_unit_propagation_is_the_sat_solvers"
+        and hasattr(item, "callspec")
+        and "seed" in item.callspec.params
+    ]
+    groups: list[list[tuple[str, object]]] = [
+        [("weak_sep_dag", lambda: _check_weak_sep_dag(real))],
+        [*([("native_edge", lambda: _check_native_edge(real))] if has_native else [])],
+        [
+            ("main_68", lambda: _check_main_68(real)),
+            *([
+                (f"unit_seed_{s}", lambda s=s: _check_unit_prop_seed(s))
+                for s in selected_seeds[::2]
+            ] if has_native else []),
+        ],
+        [
+            ("weak_sep_reds", lambda: _check_weak_sep_reds(real)),
+            *([
+                (f"unit_seed_{s}", lambda s=s: _check_unit_prop_seed(s))
+                for s in selected_seeds[1::2]
+            ] if has_native else []),
+        ],
+    ]
+    groups = [g for g in groups if g]
+    return _run_forked_dag_checks(groups)
+
+
 @pytest.mark.integration
-def test_profile_dag_on_real_weak_separation_slice(real):
+def test_profile_dag_on_real_weak_separation_slice(real, _parallel_dag_checks):
+    _assert_dag_check(_parallel_dag_checks, "weak_sep_dag", lambda: _check_weak_sep_dag(real))
+    _assert_dag_check(_parallel_dag_checks, "weak_sep_reds", lambda: _check_weak_sep_reds(real))
+
+
+def _check_weak_sep_dag(real):
     c, theory, engine = real
     s = c.slices["weak-separation"]
     rep = build_profile_dag(
@@ -221,20 +315,29 @@ def test_profile_dag_on_real_weak_separation_slice(real):
         theory=theory,
         engine=engine,
     )
-    reds = discover_symbolic_reductions(engine, s.properties, s.ambient, count_collapsed=False)
     assert not rep.truncated
     assert rep.u_zfc == 249
     assert rep.witnessed_zfc_closure >= 200
     assert rep.scc_count <= rep.unresolved_count
     assert rep.effective_independent_rows is not None
     assert rep.effective_independent_rows <= rep.scc_count + 1e-9
-    assert any(r.verified and r.canonical_op == "kolmogorov-quotient" for r in reds)
     summary = rep.to_summary_dict()
     assert summary["u_zfc"] == 249
 
 
+def _check_weak_sep_reds(real):
+    c, _theory, engine = real
+    s = c.slices["weak-separation"]
+    reds = discover_symbolic_reductions(engine, s.properties, s.ambient, count_collapsed=False)
+    assert any(r.verified and r.canonical_op == "kolmogorov-quotient" for r in reds)
+
+
 @pytest.mark.integration
-def test_compile_bitwise_sum_and_symbolic_reductions_on_main_68(real):
+def test_compile_bitwise_sum_and_symbolic_reductions_on_main_68(real, _parallel_dag_checks):
+    _assert_dag_check(_parallel_dag_checks, "main_68", lambda: _check_main_68(real))
+
+
+def _check_main_68(real):
     c, theory, engine = real
     main_props = tuple(sorted(pid for pid, p in c.properties.items() if p.main))
     compiled = compile_bitwise_sum(engine, main_props)
@@ -267,16 +370,11 @@ def _solver_propagation(clauses, assumptions):
     return ok, (set(lits) if ok else None)
 
 
-@pytest.mark.parametrize("seed", range(4))
-def test_native_unit_propagation_is_the_sat_solvers(seed):
-    """The Rust unit propagator (``_query.UnitPropagator``) against Glucose's ``propagate``, on
-    random clause sets with unit clauses, contradictions, repeated literals and tautologies."""
+def _check_unit_prop_seed(seed: int) -> None:
     import random
 
     from topology_by_example import profile_dag
 
-    if profile_dag._NATIVE_UNIT is None:
-        pytest.skip("the extension lacks the unit propagation kernel")
     rng = random.Random(seed)
     failed = 0
     for _ in range(150):
@@ -303,6 +401,21 @@ def test_native_unit_propagation_is_the_sat_solvers(seed):
     assert 100 < failed < 1100
 
 
+@pytest.mark.parametrize("seed", range(4))
+def test_native_unit_propagation_is_the_sat_solvers(seed, _parallel_dag_checks):
+    """The Rust unit propagator (``_query.UnitPropagator``) against Glucose's ``propagate``, on
+    random clause sets with unit clauses, contradictions, repeated literals and tautologies."""
+    from topology_by_example import profile_dag
+
+    if profile_dag._NATIVE_UNIT is None:
+        pytest.skip("the extension lacks the unit propagation kernel")
+    key = f"unit_seed_{seed}"
+    if _parallel_dag_checks is not None and key in _parallel_dag_checks:
+        _assert_dag_check(_parallel_dag_checks, key, lambda: _check_unit_prop_seed(seed))
+        return
+    _check_unit_prop_seed(seed)
+
+
 def _without_solvers(engine: OperatorEngine) -> OperatorEngine:
     """An engine with the compiled operators of ``engine`` and no solver or propagator yet."""
     import copy
@@ -313,17 +426,23 @@ def _without_solvers(engine: OperatorEngine) -> OperatorEngine:
 
 
 @pytest.mark.integration
-def test_native_edge_evaluation_is_the_reference(real, monkeypatch):
+def test_native_edge_evaluation_is_the_reference(real, _parallel_dag_checks):
     """``OperatorEngine.evaluate_edge_literals`` with the shared Rust propagator against the
     reference (a solver of the operator's own clauses, which has solved nothing yet), for a
     sample of operators and rows; and ``evaluate_edge_literals_each`` against the single calls."""
+    from topology_by_example import profile_dag
+
+    if profile_dag._NATIVE_UNIT is None:
+        pytest.skip("the extension lacks the unit propagation kernel")
+    _assert_dag_check(_parallel_dag_checks, "native_edge", lambda: _check_native_edge(real))
+
+
+def _check_native_edge(real):
     import random
 
     from topology_by_example import profile_dag
     from topology_by_example.content import space_row
 
-    if profile_dag._NATIVE_UNIT is None:
-        pytest.skip("the extension lacks the unit propagation kernel")
     c, theory, engine = real
     rng = random.Random(5)
     s = c.slices["weak-separation"]
@@ -364,15 +483,17 @@ def test_native_edge_evaluation_is_the_reference(real, monkeypatch):
         assert answers > 20
         assert not native._solvers and not reference._propagators
         # an operator that has a solver is answered by it
-        lits = engine.arg_literals(rows[0])
-        answer = native.evaluate_edge_literals(unary[0], lits, plans[1])
-        solver = native._solver(unary[0])
-        monkeypatch.setattr(solver, "propagate", lambda assumptions: (False, []))
-        assert native.evaluate_edge_literals(unary[0], lits, plans[1]) is None
-        assert native.evaluate_edge_literals_each(unary[0], lits, [[]], plans[1]) == [None]
+        with pytest.MonkeyPatch.context() as monkeypatch:
+            lits = engine.arg_literals(rows[0])
+            answer = native.evaluate_edge_literals(unary[0], lits, plans[1])
+            solver = native._solver(unary[0])
+            monkeypatch.setattr(solver, "propagate", lambda assumptions: (False, []))
+            assert native.evaluate_edge_literals(unary[0], lits, plans[1]) is None
+            assert native.evaluate_edge_literals_each(unary[0], lits, [[]], plans[1]) == [None]
     # and so is every operator when the extension lacks the kernel
-    monkeypatch.setattr(profile_dag, "_NATIVE_UNIT", None)
-    with _without_solvers(engine) as plain:
-        assert plain.evaluate_edge_literals(unary[0], lits, plans[1]) == answer
-        assert plain.evaluate_edge_literals_each(unary[0], lits, [[]], plans[1]) == [answer]
-        assert not plain._propagators and unary[0] in plain._solvers
+    with pytest.MonkeyPatch.context() as monkeypatch:
+        monkeypatch.setattr(profile_dag, "_NATIVE_UNIT", None)
+        with _without_solvers(engine) as plain:
+            assert plain.evaluate_edge_literals(unary[0], lits, plans[1]) == answer
+            assert plain.evaluate_edge_literals_each(unary[0], lits, [[]], plans[1]) == [answer]
+            assert not plain._propagators and unary[0] in plain._solvers

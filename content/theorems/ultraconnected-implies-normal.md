@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [ultraconnected]
 conclusion: normal
 status: lean
-lean: instance
+lean: TopologyByExample.UltraconnectedSpace.normalSpace
 cross_ids:
   pi-base: [T000072, T000213]
 ---

@@ -355,6 +355,65 @@ def enumerate_candidates(content, properties, *, ambient=(), candidate_limit=100
     return patterns
 
 
+def enumerate_candidates_batch(
+    content,
+    studies,
+    *,
+    candidate_limit: int = 100000,
+    theory=None,
+    projector=None,
+) -> dict[str, list[str]]:
+    """Batch-enumerate canonical SAT-projected candidate patterns across ``studies`` in parallel
+    using Rust ``Projector.project_many`` when available, falling back per study to
+    :func:`enumerate_candidates`."""
+    study_list = list(studies)
+    if not study_list:
+        return {}
+    if theory is None:
+        theory = candidate_theory(content)
+    if projector is None:
+        projector = candidate_projector(theory)
+    out: dict[str, list[str]] = {}
+    if (
+        projector is not None
+        and hasattr(projector, "project_many")
+        and type(candidate_limit) is int
+        and 0 <= candidate_limit < 2**62
+    ):
+        var = theory[0]
+        jobs = []
+        job_studies = []
+        for s in study_list:
+            if all(p in var for p in s.properties) and all(p in var for p in s.ambient):
+                coords = [var[p] for p in s.properties]
+                amb = [var[p] for p in s.ambient]
+                jobs.append((coords, amb, candidate_limit, _PROJECTION_BUDGET))
+                job_studies.append(s)
+        if jobs:
+            try:
+                results = projector.project_many(jobs)
+            except (TypeError, ValueError, OverflowError):
+                results = None
+            if results is not None:
+                for s, found in zip(job_studies, results, strict=True):
+                    if found == "limit":
+                        raise ValueError("candidate limit exceeded; projection is not sparse enough")
+                    if isinstance(found, list):
+                        found.sort()
+                        out[s.id] = found
+    for s in study_list:
+        if s.id not in out:
+            out[s.id] = enumerate_candidates(
+                content,
+                s.properties,
+                ambient=s.ambient,
+                candidate_limit=candidate_limit,
+                theory=theory,
+                projector=projector,
+            )
+    return out
+
+
 def build_manifest(content, properties, config: dict, *, ambient=(), lean_dir: Path | None = None,
                    digest: str | None = None, theory=None, projector=None) -> dict:
     """Build a complete sparse study manifest on demand from witnesses.json and current content."""
@@ -800,15 +859,45 @@ def prefetch_recipes(c, recipes) -> dict:
     """Derive together the rows of these recipes, each ``(recipe, axioms)``, that pass
     :func:`recipe_expression` (``content.prefetch_rows``): :func:`recipe_pattern` then finds
     them. Returns the expressions of those, by ``(recipe, axioms)``, for its ``checked``."""
-    from .content import prefetch_rows
+    from .content import axiom_closure, consistency_covered, parse_expr, prefetch_rows
+    from .recipe_validation import validate_recipe
+
     checked = {}
+    ax_info: dict[tuple[str, ...], tuple[frozenset[str], set[str]] | None] = {}
+    c_axioms = c.axioms
     for recipe, axioms in recipes:
-        key = (recipe, tuple(axioms))
-        if key not in checked:
-            try:
-                checked[key] = recipe_expression(c, recipe, key[1])
-            except (ValueError, KeyError):
-                pass  # (recipe_pattern says what is wrong with it)
+        ax = axioms if type(axioms) is tuple else tuple(axioms)
+        key = (recipe, ax)
+        if key in checked:
+            continue
+        info = ax_info.get(ax)
+        if info is None and ax not in ax_info:
+            ok = True
+            for literal in ax:
+                axiom = c_axioms.get(literal.lstrip("~"))
+                if axiom is None or axiom.lean is None:
+                    ok = False
+                    break
+            if ok:
+                try:
+                    ok = consistency_covered(c, ax)
+                except (ValueError, KeyError):
+                    ok = False
+            if ok:
+                closed = axiom_closure(c, ax) if ax else frozenset()
+                info = (closed, set())
+            else:
+                info = None
+            ax_info[ax] = info
+        if info is None:
+            continue  # (recipe_pattern says what is wrong with it)
+        closed_ax, done_spaces = info
+        try:
+            expression = parse_expr(recipe)
+            validate_recipe(c, expression, ax, _done=done_spaces, _axioms=closed_ax)
+            checked[key] = expression
+        except (ValueError, KeyError):
+            pass  # (recipe_pattern says what is wrong with it)
     prefetch_rows(c, [(expression, key[1]) for key, expression in checked.items()])
     return checked
 
@@ -1010,28 +1099,193 @@ def sparse_spaces(c, s) -> list[str]:
                               if x in c.spaces))
 
 
-def conditional_refutations(c, s) -> dict[int, list]:
-    """Applicable formal conditional clauses, retaining every recorded context.
-
-    Only the finite candidate table is visited. These are deductions under their
-    explicit assumptions, not claims of unconditional impossibility or independence.
-    Resolution credit also requires the explicitly recorded consistency evidence;
-    the helper never infers consistency from the deduction itself.
-    """
-    from .slices import Refuted, study_clauses, violates
+def _eligible_conditional_implications(c) -> list:
+    """Return formal Lean-verified non-ZFC implication theorems with cited consistent axioms."""
     from .content import consistency_covered
-    out = {}
-    for clause in study_clauses(c, s, zfc=False):
-        if clause.status != 'lean' or any(not c.theorems[t].lean for t in clause.theorems):
+
+    out = []
+    for t in sorted(c.theorems.values(), key=lambda th: th.id):
+        if t.kind != "implication" or t.zfc or t.status != "lean" or not t.lean:
             continue
-        if any((axiom := c.axioms.get(a.lstrip('~'))) is None or axiom.lean is None
+        if any((ax := c.axioms.get(a.lstrip("~"))) is None or ax.lean is None for a in t.axioms):
+            continue
+        if not consistency_covered(c, t.axioms):
+            continue
+        out.append(t)
+    return out
+
+
+def _consistent_axiom_contexts(c, cond_theorems) -> list[tuple[tuple[str, ...], frozenset[str]]]:
+    """Return deduplicated jointly consistent axiom contexts enabling at least one conditional theorem."""
+    from .content import axiom_closure, consistency_covered
+
+    raw_bases: list[tuple[str, ...]] = []
+    seen_bases: set[tuple[str, ...]] = set()
+
+    def add_base(lits) -> None:
+        key = tuple(sorted(set(lits)))
+        if not key or key in seen_bases:
+            return
+        if any((ax := c.axioms.get(a.lstrip("~"))) is None or ax.lean is None for a in key):
+            return
+        if not consistency_covered(c, key):
+            return
+        seen_bases.add(key)
+        raw_bases.append(key)
+
+    for t in cond_theorems:
+        add_base(t.axioms)
+    for rec in c.consistency:
+        add_base(rec.axioms)
+
+    raw_bases.sort(key=lambda b: (len(b), b))
+    by_closure: dict[frozenset[str], tuple[str, ...]] = {}
+    for base in raw_bases:
+        cl = frozenset(axiom_closure(c, base))
+        if not any(set(t.axioms) <= cl for t in cond_theorems):
+            continue
+        if cl not in by_closure:
+            by_closure[cl] = base
+    return sorted(((base, cl) for cl, base in by_closure.items()), key=lambda item: (len(item[0]), item[0]))
+
+
+def conditional_refutations(c, s) -> dict[int, list]:
+    """Applicable formal conditional refutations, retaining every recorded consistent context.
+
+    Includes:
+    1. Direct formal conditional implications (and slice chains) over ``s.properties`` and
+       ``s.ambient`` (where any ambient literal in the forbidden assignment is positive);
+    2. Multi-step formal conditional refutations under any jointly consistent axiom context
+       (combining ZFC implications, induced clauses, side-condition implications, ambient
+       hypotheses, and conditional implications through secondary/auxiliary properties).
+
+    Only the finite candidate table is visited. These are deductions under their explicit
+    assumptions, not claims of unconditional impossibility or independence. Resolution credit
+    always requires explicitly recorded consistency evidence (``consistency_covered``).
+    """
+    from pysat.solvers import Solver
+    from .content import axiom_closure, consistency_covered, induced_implications
+    from .frontier import Theory
+    from .slices import Refuted, study_clauses, violates
+
+    out: dict[int, list] = {}
+    seen_keys: dict[int, set[str]] = {}
+    # Track closures already refuting each row so multi-step SAT skips redundant stronger contexts.
+    refuted_closures: dict[int, list[frozenset[str]]] = {}
+
+    props = set(s.properties)
+    ambient = set(s.ambient)
+    idx = {p: i for i, p in enumerate(s.properties)}
+
+    def record(row: int, theorem_key: str, axioms: tuple[str, ...]) -> None:
+        if theorem_key in seen_keys.setdefault(row, set()):
+            return
+        seen_keys[row].add(theorem_key)
+        out.setdefault(row, []).append(Refuted(theorem_key, axioms))
+        refuted_closures.setdefault(row, []).append(frozenset(axiom_closure(c, axioms)))
+
+    # 1. Direct slice clauses (existing behaviour, preserving clause priority order).
+    for clause in study_clauses(c, s, zfc=False):
+        if clause.status != "lean" or any(not c.theorems[t].lean for t in clause.theorems):
+            continue
+        if any((axiom := c.axioms.get(a.lstrip("~"))) is None or axiom.lean is None
                for a in clause.axioms):
             continue
         if not consistency_covered(c, clause.axioms):
             continue
         for row in s.sparse.candidates:
             if violates(clause, s, row):
-                out.setdefault(row, []).append(Refuted(clause.id, clause.axioms))
+                record(row, clause.id, clause.axioms)
+
+    # 2. Direct conditional implications that also reference ambient properties.
+    eligible = _eligible_conditional_implications(c)
+    if not eligible:
+        return out
+
+    direct_ambient = []
+    for t in eligible:
+        if not t.unconditional:
+            continue
+        tprops = t.properties()
+        if not (tprops <= props | ambient) or not (tprops & ambient):
+            continue
+        forb = t.forbidden()
+        if any(not v for p, v in forb if p in ambient):
+            continue
+        restricted = tuple((idx[p], v) for p, v in sorted(forb) if p in props)
+        direct_ambient.append((len(restricted), t.id, t.axioms, restricted))
+    direct_ambient.sort(key=lambda item: (item[0], item[1]))
+    for _, tid, axioms, restricted in direct_ambient:
+        for row in s.sparse.candidates:
+            if all(bool((row >> i) & 1) == v for i, v in restricted):
+                record(row, tid, axioms)
+
+    # 3. Multi-step SAT refutations combining ZFC + conditional implications (including secondary
+    #    properties and side conditions) per jointly consistent axiom context.
+    contexts = _consistent_axiom_contexts(c, eligible)
+    if not contexts or not s.sparse.candidates:
+        return out
+
+    theory = Theory(c)
+    try:
+        base_clauses = []
+        for th in list(c.theorems.values()) + induced_implications(c, ()):
+            if th.kind != "implication" or th.status != "lean" or th.axioms:
+                continue
+            base_clauses.append(
+                [theory._lit(p, v) for p, v in th.implication_clause()]
+                + [-theory._v("?" + cid) for _, cid in th.conditions]
+            )
+        for cond in c.conditions.values():
+            for p, v in cond.implied_by:
+                if p in c.properties:
+                    base_clauses.append([-theory._lit(p, v), theory._v("?" + cond.id)])
+        for p in s.properties:
+            theory._v(p)
+        for p in s.ambient:
+            base_clauses.append([theory._lit(p, True)])
+
+        # Pre-encode all eligible conditional implications with per-theorem selector variables.
+        cond_encoded: list[tuple[Any, int, list[int]]] = []
+        sel_to_thm: dict[int, Any] = {}
+        for t in eligible:
+            sel = theory._v("$cond_sel:" + t.id)
+            cl = (
+                [theory._lit(p, v) for p, v in t.implication_clause()]
+                + [-theory._v("?" + cid) for _, cid in t.conditions]
+                + [-sel]
+            )
+            cond_encoded.append((t, sel, cl))
+            sel_to_thm[sel] = t
+
+        coords = [theory.var[p] for p in s.properties]
+        cand_assumptions = [
+            (row, [v if (row >> i) & 1 else -v for i, v in enumerate(coords)])
+            for row in s.sparse.candidates
+        ]
+    finally:
+        theory.close()
+
+    with Solver(bootstrap_with=base_clauses) as solver:
+        for _, _, cl in cond_encoded:
+            solver.add_clause(cl)
+        for _, cl_closure in contexts:
+            active_sels = [sel for t, sel, _ in cond_encoded if set(t.axioms) <= cl_closure]
+            if not active_sels:
+                continue
+            for row, row_lits in cand_assumptions:
+                if any(prev <= cl_closure for prev in refuted_closures.get(row, ())):
+                    continue
+                if not solver.solve(assumptions=row_lits + active_sels):
+                    core = set(solver.get_core() or ())
+                    core_thms = [sel_to_thm[s_var] for s_var in active_sels if s_var in core]
+                    if not core_thms:
+                        continue
+                    used_axioms = tuple(sorted({a for th in core_thms for a in th.axioms}))
+                    if not used_axioms or not consistency_covered(c, used_axioms):
+                        continue
+                    key = "--".join(sorted(th.id for th in core_thms))
+                    record(row, key, used_axioms)
     return out
 
 

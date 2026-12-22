@@ -26,26 +26,41 @@ $X \vee Y$ as disjoint open subspaces.
 
 ## Notes
 
-When both summands have closed points, $X \vee Y$ preserves and reflects every
-separation property from [T₀](../properties/t0.md) through
-[perfectly normal](../properties/perfectly-normal.md), as well as
-[connectedness](../properties/connected.md),
-[path connectedness](../properties/path-connected.md),
-[injective path connectedness](../properties/injectively-path-connected.md),
-[local connectedness](../properties/locally-connected.md),
-[local path connectedness](../properties/locally-path-connected.md),
-[local injective path connectedness](../properties/locally-injectively-path-connected.md),
-[ultraconnectedness](../properties/ultraconnected.md),
-[strong connectedness](../properties/strongly-connected.md),
-[total path disconnectedness](../properties/totally-path-disconnected.md),
-[total disconnectedness](../properties/totally-disconnected.md),
-[total separation](../properties/totally-separated.md),
-[zero-dimensionality](../properties/zero-dimensional.md),
-[scatteredness](../properties/scattered.md),
-[discreteness](../properties/discrete.md),
-[metrizability](../properties/metrizable.md),
-[complete metrizability](../properties/completely-metrizable.md), and
-[countable metacompactness](../properties/countably-metacompact.md).
+When both summands have closed points, $X \vee Y$ preserves and reflects the
+properties
+[T₀](../theorems/wedge-t0.md),
+[T₁](../theorems/wedge-t1.md),
+[Hausdorff](../theorems/wedge-t2.md),
+[Urysohn](../theorems/wedge-urysohn.md),
+[functionally Hausdorff](../theorems/wedge-functionally-hausdorff.md),
+[regular](../theorems/wedge-regular.md),
+[completely regular](../theorems/wedge-completely-regular.md),
+[normal](../theorems/wedge-normal.md),
+[completely normal](../theorems/wedge-completely-normal.md)
+and [perfectly normal](../theorems/wedge-perfectly-normal.md), as well as
+[connectedness](../theorems/wedge-connected.md),
+[path connectedness](../theorems/wedge-path-connected.md),
+[injective path connectedness](../theorems/wedge-injectively-path-connected.md),
+[local connectedness](../theorems/wedge-locally-connected.md),
+[local path connectedness](../theorems/wedge-locally-path-connected.md),
+[local injective path connectedness](../theorems/wedge-locally-injectively-path-connected.md),
+[ultraconnectedness](../theorems/wedge-ultraconnected.md),
+[strong connectedness](../theorems/wedge-strongly-connected.md),
+[total path disconnectedness](../theorems/wedge-totally-path-disconnected.md),
+[total disconnectedness](../theorems/wedge-totally-disconnected.md),
+[total separation](../theorems/wedge-totally-separated.md),
+[zero-dimensionality](../theorems/wedge-zero-dimensional.md),
+[scatteredness](../theorems/wedge-scattered.md),
+[discreteness](../theorems/wedge-discrete.md),
+[metrizability](../theorems/wedge-metrizable.md),
+[complete metrizability](../theorems/wedge-completely-metrizable.md),
+[pseudocompactness](../theorems/wedge-pseudocompact.md),
+[metacompactness](../theorems/wedge-metacompact.md),
+[countable paracompactness](../theorems/wedge-countably-paracompact.md),
+[having a σ-locally finite base](../theorems/wedge-sigma-locally-finite-base.md), and
+[countable metacompactness](../theorems/wedge-countably-metacompact.md). It
+preserves [semiregularity](../theorems/wedge-semiregular.md), and a Hausdorff summand of a semiregular
+wedge [is semiregular](../theorems/wedge-semiregular-reflects.md).
 
 If both summands have at least two points, the wedge is never
 [hyperconnected](../properties/hyperconnected.md). When both summands are

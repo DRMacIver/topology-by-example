@@ -697,7 +697,7 @@ class Renderer:
 
     _PLAIN_INLINE = re.compile(
         r"^(?![0-9]+[.)])[A-Za-z0-9\u00a1-\u1fff\u2010-\u2027\u2030-\u2fff\u3001-\ufffd]"
-        r"[A-Za-z0-9\u00a1-\u1fff\u2010-\u2027\u2030-\u2fff\u3001-\ufffd ,.;:()/+'-]*$"
+        r"[A-Za-z0-9\u00a1-\u1fff\u2010-\u2027\u2030-\u2fff\u3001-\ufffd ,.;:()/+'-]*\Z"
     )
 
     def inline(self, text: str, where: str) -> Markup:

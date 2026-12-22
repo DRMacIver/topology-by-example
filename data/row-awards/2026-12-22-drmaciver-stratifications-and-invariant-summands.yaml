@@ -1,0 +1,17 @@
+id: 2026-12-22-drmaciver-stratifications-and-invariant-summands
+date: "2026-12-22"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Claude Code / Codex
+model: Claude Opus 5.6 / GPT-6
+scope: all
+base_snapshot: 2026-12-22-1248-8524d800e
+head_snapshot: 2026-12-22-1338-da6ea4b54
+delta_bits_mature: 0.002478
+points: 7
+commit: da6ea4b54
+notes: >-
+  David R. MacIver directed the uncountable stratifications and crowns of
+  #1607 (Claude Code) and the Artinian theorems on invariant summands of #1621
+  (Codex). These supplied every new implication, transfer law and space between
+  the two measurements.

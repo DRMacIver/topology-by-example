@@ -5,6 +5,7 @@ mathematical verification evidence; the coordinator runs the real Lean acceptanc
 """
 from dataclasses import replace
 import importlib.util
+import inspect
 from itertools import product
 from pathlib import Path
 import sys
@@ -12,6 +13,7 @@ import sys
 import pytest
 import yaml
 
+from forked import share_module_tests
 from topology_by_example.content import Axiom, ConsistencyRecord, Reference, load_content
 
 TOOLS = Path(__file__).parents[1] / 'tools'
@@ -23,12 +25,21 @@ spec.loader.exec_module(module)
 PROPS = ['alpha', 'beta', 'gamma']
 
 
-@pytest.fixture
-def toy():
-    content = load_content(Path(__file__).parent / 'fixtures/content')
-    content.spaces = {sid: content.spaces[sid] for sid in ('s001', 's011', 's110')}
+_BASE_TOY_RAW = None
+
+
+def _make_toy():
+    global _BASE_TOY_RAW
+    if _BASE_TOY_RAW is None:
+        _BASE_TOY_RAW = load_content(Path(__file__).parent / 'fixtures/content')
+    base = _BASE_TOY_RAW
+    content = base.scratch_copy()
+    content.spaces = {sid: replace(base.spaces[sid], values=dict(base.spaces[sid].values),
+                                   conditions=dict(base.spaces[sid].conditions),
+                                   results=dict(base.spaces[sid].results))
+                      for sid in ('s001', 's011', 's110')}
     content.theorems = {tid: replace(t, status='lean', lean='Toy.' + tid.replace('-', '_'))
-                        for tid, t in content.theorems.items() if t.kind == 'transfer'}
+                        for tid, t in base.theorems.items() if t.kind == 'transfer'}
     template = next(v for s in content.spaces.values() for v in s.values.values())
     for sid, bits in {'s001': '101', 's011': '011', 's110': '110'}.items():
         space = content.spaces[sid]
@@ -36,6 +47,7 @@ def toy():
         space.values = {p: replace(template, space=sid, property=p, value='true' if b == '1' else 'false',
                                   status='lean', lean='Toy.' + sid + '_' + p, lean_proof=None)
                         for p, b in zip(PROPS, bits)}
+    content.axioms = dict(base.axioms)
     for a in ('a', 'b'):
         content.axioms[a] = Axiom(a, a, a, 'Relative consistency of both signs, cited.', '', Path('/tmp/axiom'),
             lean='Toy.Axiom' + a.upper(), references=(
@@ -48,19 +60,32 @@ def toy():
 
 
 @pytest.fixture
-def study(tmp_path):
+def toy():
+    return _make_toy()
+
+
+def _make_study(tmp_path):
     path = tmp_path / 'study.yaml'
     path.write_text(yaml.safe_dump({'id': 'toy-study', 'properties': PROPS}))
     return path
 
 
 @pytest.fixture
-def lean(tmp_path):
+def study(tmp_path):
+    return _make_study(tmp_path)
+
+
+def _make_lean(tmp_path):
     path = tmp_path / 'lean'
     path.mkdir()
     for name in ('lean-toolchain', 'lake-manifest.json', 'lakefile.toml'):
         (path / name).write_text('toy')
     return path
+
+
+@pytest.fixture
+def lean(tmp_path):
+    return _make_lean(tmp_path)
 
 
 def run(study, output, toy, lean, **kwargs):
@@ -292,10 +317,14 @@ def test_zero_selected_contexts_still_reports_honest_baseline(study, tmp_path, t
     assert all(row['status'] == 'unresolved' for row in result['outcomes'])
 
 
-@pytest.fixture
-def zfc_baseline():
+def _zfc_baseline():
     import study_update
     return study_update
+
+
+@pytest.fixture
+def zfc_baseline():
+    return _zfc_baseline()
 
 
 def test_checked_zfc_evidence_is_consumed_without_recompilation(study, tmp_path, toy, lean, zfc_baseline):
@@ -702,3 +731,30 @@ def test_priority_cursor_is_bound_to_ordered_jobs_and_study_inputs(tmp_path, toy
             module._priority_state(search, PROPS, {'101'}, directory)
     finally:
         search.close()
+
+
+def _share_tests() -> None:
+    def in_directory(test, parameters):
+        def run(directory):
+            with pytest.MonkeyPatch.context() as monkeypatch:
+                make = {"tmp_path": lambda: directory, "toy": _make_toy, "monkeypatch": lambda: monkeypatch,
+                        "study": lambda: _make_study(directory), "lean": lambda: _make_lean(directory),
+                        "zfc_baseline": _zfc_baseline}
+                test(*(make[p]() for p in parameters))
+        return run
+
+    def warm():
+        _make_toy()
+        _zfc_baseline()
+
+    tests = {}
+    for name, test in globals().items():
+        if name.startswith("test_") and not hasattr(test, "pytestmark"):
+            parameters = tuple(inspect.signature(test).parameters)
+            if {"tmp_path", "toy"} <= set(parameters) <= {"study", "tmp_path", "toy", "lean", "monkeypatch",
+                                                          "zfc_baseline"}:
+                tests[name] = in_directory(test, parameters)
+    share_module_tests(globals(), tests, warm)
+
+
+_share_tests()

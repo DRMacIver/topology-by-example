@@ -161,7 +161,8 @@ def finite_sum_claims(c):
         yield claim(f"group-axis/{pid}", spaces(level="Type"),
                     ["iff", c.properties[pid].lean, holds], "Iff.rfl")
     for name in ("realise_without_hfpp", "realise_with_hfpp",
-                 "markedProfiles_eq_univ", "ncard_markedProfiles", "realise_group_profile"):
+                 "markedProfiles_eq_univ", "ncard_markedProfiles", "realise_marked_euler",
+                 "realise_marked_signed", "realise_marked_euler_of_basis", "realise_group_profile"):
         yield declaration(namespace + name)
     for pid, meaning in (
         ("empty-space-property", "IsEmpty X"),

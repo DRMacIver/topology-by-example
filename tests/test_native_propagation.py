@@ -102,40 +102,58 @@ def _native(facts, clauses, secondary, order, deferred, subj_of, roles):
     return out, problems
 
 
+_ROLE_POOLS = (("_r",), ("_r", "_a0"), ("_r", "_a0", "_a1"))
+_PROP_POOLS = tuple(tuple(f"p{i}" for i in range(k)) for k in range(2, 8))
+_TID_POOLS = tuple(tuple(f"t{i}" for i in range(k)) for k in range(1, 7))
+_STATUSES_BASE = tuple(STATUSES)
+_STATUSES_EXT = (*STATUSES, "expected")
+_CLAUSE_LENS = (1, 2, 2, 3, 3, 3, 4)
+_SHARED_LENS = (1, 2, 2, 3)
+
+
 def _random_case(rng: random.Random):
     """Small clause sets over few roles, properties and theorems, so that derivations tie often."""
-    roles = ["_r", "_a0", "_a1"][: rng.randint(1, 3)]
+    rand = rng.random
+    roles_t = _ROLE_POOLS[int(rand() * 3)]
+    n_roles = len(roles_t)
     # subjects whose names sort in a random order relative to the roles
-    subj_of = {r: rng.choice("xyz") + str(i) for i, r in enumerate(roles)}
-    props = [f"p{i}" for i in range(rng.randint(2, 7))]
-    tids = [f"t{i}" for i in range(rng.randint(1, 6))]
-    statuses = list(STATUSES) + (["expected"] if rng.random() < 0.1 else [])
+    subj_of = {r: "xyz"[int(rand() * 3)] + str(i) for i, r in enumerate(roles_t)}
+    props = _PROP_POOLS[int(rand() * 6)]
+    n_props = len(props)
+    tids = _TID_POOLS[int(rand() * 6)]
+    n_tids = len(tids)
+    statuses = _STATUSES_EXT if rand() < 0.1 else _STATUSES_BASE
+    n_statuses = len(statuses)
     clauses = []
-    for _ in range(rng.randint(1, 25)):
-        n = rng.choice([1, 2, 2, 3, 3, 3, 4])
-        lits = tuple((rng.choice(roles), rng.choice(props), rng.random() < 0.5) for _ in range(n))
-        clauses.append((rng.choice(tids), rng.choice(statuses), lits))
-        if rng.random() < 0.2:
+    append = clauses.append
+    n_clauses = 1 + int(rand() * 25)
+    for _ in range(n_clauses):
+        n = _CLAUSE_LENS[int(rand() * 7)]
+        lits = tuple((roles_t[int(rand() * n_roles)], props[int(rand() * n_props)], rand() < 0.5) for _ in range(n))
+        tid0 = tids[int(rand() * n_tids)]
+        append((tid0, statuses[int(rand() * n_statuses)], lits))
+        if rand() < 0.2:
             # the same clause again, perhaps with another status: only the clause order breaks the tie
-            clauses.append((clauses[-1][0], rng.choice(statuses), lits))
-        if rng.random() < 0.15:
+            append((tid0, statuses[int(rand() * n_statuses)], lits))
+        if rand() < 0.15:
             # a run of clauses with the same hypotheses and one conclusion each, as a
             # characterisation induces (the kernel keeps such a run as one block)
-            shared = tuple((rng.choice(roles), rng.choice(props), rng.random() < 0.5)
-                           for _ in range(rng.choice([1, 2, 2, 3])))
-            tid = rng.choice(tids)
-            for _ in range(rng.randint(2, 7)):
-                last = (rng.choice(roles), rng.choice(props), rng.random() < 0.5)
-                clauses.append((tid if rng.random() < 0.8 else rng.choice(tids), rng.choice(statuses),
-                                shared + (last,)))
+            sn = _SHARED_LENS[int(rand() * 4)]
+            shared = tuple((roles_t[int(rand() * n_roles)], props[int(rand() * n_props)], rand() < 0.5)
+                           for _ in range(sn))
+            tid = tids[int(rand() * n_tids)]
+            for _ in range(2 + int(rand() * 6)):
+                last = (roles_t[int(rand() * n_roles)], props[int(rand() * n_props)], rand() < 0.5)
+                append((tid if rand() < 0.8 else tids[int(rand() * n_tids)],
+                        statuses[int(rand() * n_statuses)], shared + (last,)))
     facts = {}
-    for _ in range(rng.randint(0, 5)):
-        k = (rng.choice(roles), rng.choice(props))
-        facts[k] = Derivation(rng.random() < 0.5, rng.choice(statuses))
-    secondary = frozenset(p for p in props if rng.random() < 0.3)
-    order = tuple(rng.sample(props, rng.randint(0, len(props))))
-    deferred = frozenset(t for t in tids if rng.random() < 0.3)
-    return facts, clauses, secondary, order, deferred, subj_of, roles
+    for _ in range(int(rand() * 6)):
+        k = (roles_t[int(rand() * n_roles)], props[int(rand() * n_props)])
+        facts[k] = Derivation(rand() < 0.5, statuses[int(rand() * n_statuses)])
+    secondary = frozenset(p for p in props if rand() < 0.3)
+    order = tuple(rng.sample(props, int(rand() * (n_props + 1))))
+    deferred = frozenset(t for t in tids if rand() < 0.3)
+    return facts, clauses, secondary, order, deferred, subj_of, list(roles_t)
 
 
 def _outcome(f, *args):
@@ -222,6 +240,9 @@ class _SeedPool:
 
         self.workers: list[tuple[int, int, int]] = []
         self._results: dict[int, str] = {}
+        self._bg_seeds: list[int] | None = None
+        self._bg_in_flight: dict[int, tuple[int, int]] = {}
+        self._bg_next: int = 0
         for _ in range(n_workers):
             in_r, in_w = os.pipe()
             out_r, out_w = os.pipe()
@@ -257,44 +278,59 @@ class _SeedPool:
             os.close(out_w)
             self.workers.append((pid, in_w, out_r))
 
-    def run_seeds(self, seeds: list[int]) -> None:
-        import select
+    def start_seeds(self, seeds: list[int]) -> None:
+        """Start running `seeds` asynchronously across the worker pool so the main thread
+        can overlap `test_real_content_rows_agree` pre-fork warm-up with the random seeds."""
         import struct
 
         todo = [s for s in seeds if s not in self._results]
         if not todo:
             return
-        in_flight: dict[int, tuple[int, int]] = {}
-        next_idx = 0
-
-        def dispatch(w_idx: int) -> None:
-            nonlocal next_idx
-            if next_idx >= len(todo):
-                return
-            seed = todo[next_idx]
-            next_idx += 1
+        self._bg_seeds = todo
+        self._bg_next = 0
+        self._bg_in_flight = {}
+        for w_idx in range(min(len(self.workers), len(todo))):
+            seed = todo[self._bg_next]
+            self._bg_next += 1
             _, in_w, out_r = self.workers[w_idx]
             _write_all(in_w, struct.pack("!I", seed))
-            in_flight[out_r] = (w_idx, seed)
+            self._bg_in_flight[out_r] = (w_idx, seed)
 
-        for w_idx in range(min(len(self.workers), len(todo))):
-            dispatch(w_idx)
+    def finish_seeds(self) -> None:
+        import select
+        import struct
 
-        while in_flight:
-            ready, _, _ = select.select(list(in_flight), [], [])
+        if not self._bg_in_flight:
+            self._bg_seeds = None
+            return
+        todo = self._bg_seeds or []
+        while self._bg_in_flight:
+            ready, _, _ = select.select(list(self._bg_in_flight), [], [])
             for out_r in ready:
-                w_idx, seed = in_flight.pop(out_r)
+                w_idx, seed = self._bg_in_flight.pop(out_r)
                 hdr = _read_exact(out_r, 4)
                 if len(hdr) < 4:
                     self._results[seed] = "worker exited unexpectedly"
-                    continue
-                (size,) = struct.unpack("!I", hdr)
-                self._results[seed] = (
-                    _read_exact(out_r, size).decode("utf-8", errors="replace") if size else ""
-                )
-                dispatch(w_idx)
+                else:
+                    (size,) = struct.unpack("!I", hdr)
+                    self._results[seed] = (
+                        _read_exact(out_r, size).decode("utf-8", errors="replace") if size else ""
+                    )
+                if self._bg_next < len(todo):
+                    next_seed = todo[self._bg_next]
+                    self._bg_next += 1
+                    _, in_w, next_out_r = self.workers[w_idx]
+                    _write_all(in_w, struct.pack("!I", next_seed))
+                    self._bg_in_flight[next_out_r] = (w_idx, next_seed)
+        self._bg_seeds = None
+
+    def run_seeds(self, seeds: list[int]) -> None:
+        self.start_seeds(seeds)
+        self.finish_seeds()
 
     def run_seed(self, seed: int) -> None:
+        if self._bg_in_flight:
+            self.finish_seeds()
         if seed not in self._results:
             self.run_seeds([seed])
         err = self._results[seed]
@@ -329,11 +365,103 @@ def _prop_seed_pool(request):
         yield None
         return
     pool = _SeedPool(n_workers)
-    pool.run_seeds(selected_seeds)
+    pool.start_seeds(selected_seeds)
     try:
         yield pool
     finally:
+        pool.finish_seeds()
         pool.close()
+
+
+@pytest.mark.integration
+def test_real_content_rows_agree(real_content, shadow, plain_clause_sets, _prop_seed_pool):
+    shadow.every = 15
+    # Warm immutable TheoryTable & induced clauses on real_content once, then share them
+    # into the scratch copy (whose `_rows` starts completely empty) so workers never rebuild them.
+    content_mod._theory_table(real_content, True)
+    c = real_content.scratch_copy()
+    c._combine_cache = dict(real_content._combine_cache)
+    c._induced = real_content._induced
+    # The reference propagation in Python is what takes the time (30 ms a row): a representative
+    # sample is compared across ZFC rows (base, family, and constructed) and rows under an axiom
+    # (the random clause sets above and the toy content compare every row).
+    indexed = list(enumerate(c.spaces))
+    n_workers = _can_fork_parallel()
+    if n_workers > 1:
+        # Warm the compiled native TheoryTable and shared Python reference structures once before
+        # fork so all workers share them copy-on-write instead of rebuilding them per worker.
+        content_mod._theory_table(c, True)
+        content_mod._python_shared(c, (), None, (), True)
+        content_mod._python_shared(c, ("ch",), None, (), True)
+
+        # Group ALL spaces with non-empty axiom requirements by requirement tuple so each
+        # conditional-axiom `_python_shared` table (27k clauses) is built on at most one worker
+        # (including operator spaces whose leaves require axioms).
+        by_req: dict[tuple[str, ...], list[tuple[int, str]]] = {}
+        plain_by_op: dict[str | None, list[tuple[int, str]]] = {}
+        for item in indexed:
+            req = content_mod.space_requirements(c, item[1])
+            if req:
+                by_req.setdefault(req, []).append(item)
+            else:
+                plain_by_op.setdefault(c.spaces[item[1]].operator, []).append(item)
+        chunks: list[list[tuple[int, str]]] = [[] for _ in range(n_workers)]
+        loads = [0] * n_workers
+        plain_none = plain_by_op.pop(None, [])
+        large_ops = [op for op, items in plain_by_op.items() if len(items) >= 20]
+        # Pre-warm shared Python reference structures for split large operators before forking so
+        # all 4 workers share them copy-on-write instead of rebuilding each operator 4 times.
+        for op in large_ops:
+            arity = c.operators[op].arity
+            roles = tuple(f"arg{k}" for k in range(1, arity + 1))
+            content_mod._python_shared(c, (), op, roles, True)
+            content_mod._python_shared(c, ("ch",), op, roles, True)
+        for req_items in sorted(by_req.values(), key=len, reverse=True):
+            target = min(range(n_workers), key=loads.__getitem__)
+            chunks[target].extend(req_items)
+            loads[target] += len(req_items) + 30
+        for op in large_ops:
+            items = plain_by_op.pop(op)
+            for k, item in enumerate(items):
+                w = k % n_workers
+                chunks[w].append(item)
+                loads[w] += 1
+        for op_items in sorted(plain_by_op.values(), key=len, reverse=True):
+            target = min(range(n_workers), key=loads.__getitem__)
+            chunks[target].extend(op_items)
+            loads[target] += len(op_items) + 10
+        for item in plain_none:
+            target = min(range(n_workers), key=loads.__getitem__)
+            chunks[target].append(item)
+            loads[target] += 1
+
+        # Wait for the background random-seed workers before forking our own 4 workers so we never
+        # oversubscribe 4-vCPU runners (they ran concurrently with the pre-fork warm-up above).
+        if _prop_seed_pool is not None:
+            _prop_seed_pool.finish_seeds()
+
+        def _worker(chunk):
+            def _run():
+                for i, sid in chunk:
+                    space_row(c, sid)
+                    if i % 5 == 0:
+                        space_row(c, sid, ("ch",))
+                return f"{len(shadow)}:{plain_clause_sets['compared']}:{plain_clause_sets['absent']}"
+            return _run
+
+        results = _fork_run(n_workers, [_worker(chunk) for chunk in chunks])
+        n_shadow = sum(int(r.split(":")[0]) for r in results)
+        n_comp = sum(int(r.split(":")[1]) for r in results)
+        n_abs = sum(int(r.split(":")[2]) for r in results)
+        assert n_shadow > 100
+        assert n_comp > 3 and n_abs, (n_comp, n_abs)
+        return
+    for i, sid in indexed:
+        space_row(c, sid)
+        if i % 5 == 0:
+            space_row(c, sid, ("ch",))
+    assert len(shadow) > 100
+    assert plain_clause_sets["compared"] > 3 and plain_clause_sets["absent"], plain_clause_sets
 
 
 @pytest.mark.parametrize("seed", range(20))
@@ -438,77 +566,6 @@ def plain_clause_sets(monkeypatch):
 
     monkeypatch.setattr(content_mod, "_python_clause_set", checked)
     return seen
-
-
-@pytest.mark.integration
-def test_real_content_rows_agree(real_content, shadow, plain_clause_sets):
-    shadow.every = 15
-    c = real_content.scratch_copy()
-    # The reference propagation in Python is what takes the time (30 ms a row): a representative
-    # sample is compared across ZFC rows (base, family, and constructed) and rows under an axiom
-    # (the random clause sets above and the toy content compare every row).
-    indexed = list(enumerate(c.spaces))
-    n_workers = _can_fork_parallel()
-    if n_workers > 1:
-        # Warm the compiled native TheoryTable and shared Python reference structures once before
-        # fork so all workers share them copy-on-write instead of rebuilding them per worker.
-        content_mod._theory_table(c, True)
-        content_mod._python_shared(c, (), None, (), True)
-        content_mod._python_shared(c, ("ch",), None, (), True)
-
-        # Partition spaces across workers: split the largest operators (sum/product) evenly and
-        # keep small operators grouped so each small operator's `_python_shared` is built once.
-        by_op: dict[str | None, list[tuple[int, str]]] = {}
-        for item in indexed:
-            by_op.setdefault(c.spaces[item[1]].operator, []).append(item)
-        chunks: list[list[tuple[int, str]]] = [[] for _ in range(n_workers)]
-        loads = [0] * n_workers
-        none_items = by_op.pop(None, [])
-        large_ops = [op for op, items in by_op.items() if len(items) > 100]
-        # Pre-warm shared Python reference structures for split large operators before forking so
-        # all 4 workers share them copy-on-write instead of rebuilding each operator 4 times.
-        for op in large_ops:
-            arity = c.operators[op].arity
-            roles = tuple(f"arg{k}" for k in range(1, arity + 1))
-            content_mod._python_shared(c, (), op, roles, True)
-            content_mod._python_shared(c, ("ch",), op, roles, True)
-        for op in large_ops:
-            items = by_op.pop(op)
-            for k, item in enumerate(items):
-                w = k % n_workers
-                chunks[w].append(item)
-                loads[w] += 1
-        for op_items in sorted(by_op.values(), key=len, reverse=True):
-            target = min(range(n_workers), key=loads.__getitem__)
-            chunks[target].extend(op_items)
-            loads[target] += len(op_items) + 10
-        for item in none_items:
-            target = min(range(n_workers), key=loads.__getitem__)
-            chunks[target].append(item)
-            loads[target] += 1
-
-        def _worker(chunk):
-            def _run():
-                for i, sid in chunk:
-                    space_row(c, sid)
-                    if i % 5 == 0:
-                        space_row(c, sid, ("ch",))
-                return f"{len(shadow)}:{plain_clause_sets['compared']}:{plain_clause_sets['absent']}"
-            return _run
-
-        results = _fork_run(n_workers, [_worker(chunk) for chunk in chunks])
-        n_shadow = sum(int(r.split(":")[0]) for r in results)
-        n_comp = sum(int(r.split(":")[1]) for r in results)
-        n_abs = sum(int(r.split(":")[2]) for r in results)
-        assert n_shadow > 100
-        assert n_comp > 3 and n_abs, (n_comp, n_abs)
-        return
-    for i, sid in indexed:
-        space_row(c, sid)
-        if i % 5 == 0:
-            space_row(c, sid, ("ch",))
-    assert len(shadow) > 100
-    assert plain_clause_sets["compared"] > 3 and plain_clause_sets["absent"], plain_clause_sets
 
 
 # --- rows that make their derivations when they are read (``content.Row``, ``_query.RowResult``)
@@ -618,10 +675,12 @@ def test_real_content_lazy_rows_agree(real_content, monkeypatch):
                 # while keeping c._rows completely empty so every row is derived fresh.
                 c._combine_cache = real_content._combine_cache
                 c._induced = real_content._induced
+            content_mod.prefetch_space_rows(c, s_zfc)
             rows = [space_row(c, sid) for sid in s_zfc]
             for sid in s_ch:
                 rows += [space_row(c, sid, ("ch",)), space_row(c, sid, ("~ch",))]
-            rows += [evaluate(c, parse_expr(r)) for r in s_rec]
+            parsed_recs = [parse_expr(r) for r in s_rec]
+            rows += [evaluate(c, expr) for expr in parsed_recs]
             out.append(rows)
         lazy_rows, eager_rows = out
         if properties is None:
@@ -634,7 +693,6 @@ def test_real_content_lazy_rows_agree(real_content, monkeypatch):
         # Warm immutable TheoryTable & induced clauses once before fork, and compute the shared
         # property sample from the first 20 ZFC spaces.
         content_mod._theory_table(real_content, True)
-        content_mod._theory_table(real_content, False)
         c0 = real_content.scratch_copy()
         c0._combine_cache = real_content._combine_cache
         c0._induced = real_content._induced
@@ -642,8 +700,11 @@ def test_real_content_lazy_rows_agree(real_content, monkeypatch):
         saved_lazy = content_mod.LAZY_ROWS
         try:
             def _worker(k):
-                return lambda: _run_slice(zfc_sids[k::n_workers], ch_sids[k::n_workers],
-                                          all_recipes[k::n_workers], properties, share_theory=True)
+                def _run():
+                    content_mod.ROW_THREADS = 1
+                    return _run_slice(zfc_sids[k::n_workers], ch_sids[k::n_workers],
+                                      all_recipes[k::n_workers], properties, share_theory=True)
+                return _run
             counts = _fork_run(n_workers, [_worker(k) for k in range(n_workers)])
         finally:
             content_mod.LAZY_ROWS = saved_lazy
@@ -654,5 +715,5 @@ def test_real_content_lazy_rows_agree(real_content, monkeypatch):
     try:
         n_expr = _run_slice(zfc_sids, ch_sids, all_recipes, None)
     finally:
-        monkeypatch.setattr(content_mod, "LAZY_ROWS", saved_lazy)
+        content_mod.LAZY_ROWS = saved_lazy
     assert n_expr > 50

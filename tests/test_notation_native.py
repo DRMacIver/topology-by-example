@@ -42,7 +42,9 @@ def _strings(node):
 def test_catalogue_strings_and_mutations() -> None:
     import os
 
-    catalogue = json.loads((ROOT / "notes/open-problems-survey/catalogue.json").read_text(encoding="utf-8"))
+    from topology_by_example.open_problems import read_catalogue_json
+
+    catalogue = read_catalogue_json(ROOT / "notes/open-problems-survey/catalogue.json")
     real = sorted(set(_strings(catalogue)))
     rng = random.Random(0)
     samples: list[str] = []

@@ -36,7 +36,7 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
    - **Complete** classification of 30 central properties over arbitrary topological spaces.
    - 104 exclusion theorems leave **1,467** candidate profiles: **1,456** realised in ZFC and **11** conditionally realised under $\mathsf{CH}$ or a normal binary Souslin tree.
    - Supersedes the earlier 28-property incomplete seventh study and gives both metrizable biconnected profiles without dispersion points in ZFC (`Spaces/CantorTreeBiconnected`).
-2. **Volume 2 — *Compact Hausdorff Spaces*** (`monographs/02-compact-hausdorff/`, `v0.23.0`, slice `compact-hausdorff`, `ambient: [compact, t2]`):
+2. **Volume 2 — *Compact Hausdorff Spaces*** (`monographs/02-compact-hausdorff/`, `v0.25.0`, slice `compact-hausdorff`, `ambient: [compact, t2]`):
    - Classifies 28 cardinal, convergence, hereditary, Banach-space (Corson, Eberlein, Rosenthal, Valdivia), Stone-duality ($F$-space, extremally disconnected), and structural properties.
    - Of **598** candidates, **192** have unconditional witnesses (188 in the study and ten in `CompactExtraProfiles`, with six in both). Of the **270** other witnessed profiles, **217** have opposing exclusions in certified models, including nine additional cases via the [two-column principle](../content/axioms/cohen-two-columns.md) in the Cohen model. Products with the slalom compactum replace three Suslin-tree constructions. MA(ℵ₁) gives separability for radial ccc compacta and excludes three further profiles. This leaves **53** without a certified exclusion. Models of Dow and of Dow and Tall give **32** further exclusions, including eleven via radiality of completely normal compacta (`CompactRadiality`). This leaves **21** conditional witnesses without exclusions. Model certificates concern the hypotheses, with topological implications proved separately.
    - The separable continuum of `CompactOscillation` admits no nontrivial convergent sequence. Three pointed cones using it give unconditional connected profiles containing a copy of $\beta\mathbb{N}$.
@@ -62,6 +62,18 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
    - ***Compact Connected CW-Complexes*** (`compact-connected-cw-complexes`, `v0.8.0`): 19 algebraic, dimensional, and symmetry properties under the ambient compact connected CW-complex hypothesis (**443** candidates, **315** ZFC witnesses, top homology of homogeneous complexes, Hurewicz and Mayer–Vietoris homology obstructions, and 1-dimensional finite connected graph classification).
    - ***Other Properties*** (`other-properties`, `v0.5.0`): 26-property merge of the six earlier smaller studies (**3,503** ZFC + **49** conditional out of **5,226** candidates).
    - ***Compactness and Selection Games*** (`compactness-selection-games`, `ambient: [t0]`, no monograph yet): a draft study of 25 properties with **3,819** ZFC witnesses among **8,278** candidates. It is `in_progress` until it has a monograph draft, so neither the published site nor the bounds snapshots include it. See the [working note](compactness-selection-games-study/README.md) for the projections and the ranked obligations.
+
+### Artinian spaces
+
+The [Artinian classification](artinian/README.md) covers all 312
+properties, including the secondary ones. The 146,618,411 starting
+candidates reduce to 3,909,554 by 98 named implications. The
+constructions give 1,113,395 profiles in ZFC, 2,335,916 with
+opposite outcomes in recorded consistency contexts and 460,243
+equivalent to existence of a measurable cardinal. This includes
+22,682 finite profiles, all realised in ZFC. Use
+`python3 notes/artinian/classify.py` to check a key or to count
+completions of a partial assignment.
 
 ### Finite spaces study
 
@@ -127,6 +139,9 @@ witnesses are computed and have no Lean certificates.
 
 ### Later plans
 
+- **Full cubes (paused 2026-12-22).** The largest set of properties on which every true/false assignment has
+  a ZFC example has size between 34 and 42. The [frontier note](full-cubes/frontier.md) says where the
+  search stopped and what is missing.
 - **_Group Theory by Example_ companion (owner, 2026-12-11; not started).** An example-driven,
   Lean-verified companion on finitely presented groups: properties (finite, abelian,
   torsion-free, residually finite, Hopfian, one-relator, hyperbolic, amenable, linear, …), example

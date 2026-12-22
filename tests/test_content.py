@@ -13,6 +13,7 @@ from pathlib import Path
 import pytest
 from study_fixtures import forms
 
+from forked import exit_child
 from topology_by_example import _query
 from topology_by_example import content as content_mod
 from topology_by_example.content import (
@@ -169,6 +170,20 @@ def test_scratch_copy_keeps_every_field_and_drops_only_the_memos(toy):
     assert scratch._induced is None
     assert scratch._combine_cache == {} and scratch._char_by_space is None
     assert set(vars(scratch)) - {f.name for f in fields} == set()
+
+
+def test_content_pickles_without_memos(toy):
+    """Other code keeps memos on the content, some with native objects: a site build that starts
+    its workers without ``fork`` pickles the content after such code may have run."""
+    native = _query.QuietClauses([[(0, True)]])
+    vars(toy)["_native_memo"] = native
+    vars(toy)["_theory_cnf", True] = native
+    try:
+        restored = pickle.loads(pickle.dumps(toy))
+    finally:
+        del vars(toy)["_native_memo"], vars(toy)["_theory_cnf", True]
+    assert not {"_native_memo", ("_theory_cnf", True), "_axiom_cache"} & set(vars(restored))
+    assert restored.theorems == toy.theorems
 
 
 def test_status_is_weakest_dependency(toy):
@@ -1777,11 +1792,7 @@ def test_native_cells_agree_on_the_fixture(toy, monkeypatch):
     assert native == reference and len(native[0]) == len(toy.spaces) * len(toy.main_properties)
 
 
-@pytest.mark.integration
-@pytest.mark.skipif(not content_mod.NATIVE_GRID, reason="the extension has no row_cells")
-def test_native_cells_agree_on_real_content(real_content, monkeypatch):
-    # (a sample of the spaces, on a content of its own that reads the rows already derived:
-    # what the kernel's cells keep of their derived cases is not what another test left)
+def _check_native_cells_real(real_content):
     c = dataclasses.replace(real_content)
     c.__dict__["_rows"] = real_content._rows
     sample = list(c.spaces)[::12]
@@ -1793,9 +1804,115 @@ def test_native_cells_agree_on_real_content(real_content, monkeypatch):
                 [_cell_tuples(facts(c, sid, ("ch",))) for sid in sample[::10]],
                 list(content_mod.derived_case_table(c, sample).items()))
 
-    native, reference = _cells_both_ways(monkeypatch, c, ask)
+    with pytest.MonkeyPatch.context() as mp:
+        native, reference = _cells_both_ways(mp, c, ask)
     assert native == reference
     assert native[3] and any(x.value == "independent" for x in native[0])
+
+
+def _check_prefetched_rows_real(real_content):
+    from topology_by_example.catalogue_recipes import solution_ids
+
+    expressions = []
+    for s in real_content.slices.values():
+        if s.sparse is not None and s.sparse.manifest is not None:
+            recipes = [w["recipe"] for w in s.sparse.manifest["witnesses"] if not solution_ids(w["recipe"])]
+            expressions += [(parse_expr(r), ()) for r in recipes[::40]]
+            expressions += [(parse_expr(x.recipe), x.axioms) for x in s.sparse.conditional_recipes[::10]]
+    assert len(expressions) > 100
+
+    content_mod._theory_table(real_content, True)
+    content_mod._theory_table(real_content, False)
+
+    def make():
+        c = dataclasses.replace(real_content)
+        c._combine_cache = real_content._combine_cache
+        c._induced = real_content._induced
+        return c
+
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(content_mod, "ROW_THREADS", 2)
+        mp.setattr(content_mod, "_THREADED_ROWS_MIN", 8)
+        (together, kept), (alone, kept_alone) = _prefetched_and_not(mp, make, expressions)
+    _same_derived_rows(together[::5], alone[::5])
+    assert kept == kept_alone
+    compared = 0
+    for x, y in zip(together, alone):
+        bits = content_mod.theorem_bits([x])
+        if "(" in x.subject and not x.contradictions:
+            assert tuple(bits[1].theorem_ids(bits[0])) == tuple(sorted(y.derived_theorems()))
+            compared += 1
+    assert compared > 100
+
+
+@pytest.fixture(scope="module")
+def _parallel_real_content_checks(request, real_content):
+    import json as _json
+    import os
+    import traceback as _tb
+
+    names = {
+        item.originalname
+        for item in request.session.items
+        if item.fspath.basename == "test_content.py"
+    }
+    if (
+        not content_mod.NATIVE_GRID
+        or not content_mod.BATCH_ROWS
+        or "test_native_cells_agree_on_real_content" not in names
+        or "test_prefetched_rows_agree_on_real_content" not in names
+        or not hasattr(os, "fork")
+        or os.environ.get("PYTEST_XDIST_WORKER")
+        or (os.process_cpu_count() or 1) < 2
+    ):
+        return None
+    # Warm immutable tables once before forking so both children share them copy-on-write.
+    content_mod._theory_table(real_content, True)
+    content_mod._theory_table(real_content, False)
+    content_mod.prefetch_space_rows(real_content, real_content.spaces)
+    tasks = [
+        ("cells", lambda: _check_native_cells_real(real_content)),
+        ("prefetch", lambda: _check_prefetched_rows_real(real_content)),
+    ]
+    children = []
+    for key, fn in tasks:
+        r_fd, w_fd = os.pipe()
+        pid = os.fork()
+        if pid == 0:
+            os.close(r_fd)
+            try:
+                fn()
+                payload = _json.dumps([True, ""]).encode("utf-8")
+            except BaseException:
+                payload = _json.dumps([False, _tb.format_exc()]).encode("utf-8")
+            exit_child(w_fd, payload)
+        os.close(w_fd)
+        children.append((key, pid, r_fd))
+    out: dict[str, tuple[bool, str]] = {}
+    for key, pid, r_fd in children:
+        parts = []
+        while data := os.read(r_fd, 65536):
+            parts.append(data)
+        os.close(r_fd)
+        _, status = os.waitpid(pid, 0)
+        raw = b"".join(parts).decode("utf-8", errors="replace")
+        try:
+            ok, err = _json.loads(raw)
+            out[key] = (ok, err)
+        except Exception:
+            out[key] = (False, raw or f"worker exited with status {status}")
+    return out
+
+
+@pytest.mark.integration
+@pytest.mark.skipif(not content_mod.NATIVE_GRID, reason="the extension has no row_cells")
+def test_native_cells_agree_on_real_content(real_content, _parallel_real_content_checks):
+    if _parallel_real_content_checks is not None:
+        ok, err = _parallel_real_content_checks["cells"]
+        if not ok:
+            raise AssertionError(err)
+        return
+    _check_native_cells_real(real_content)
 
 
 @pytest.mark.skipif(not hasattr(_query, "fact_closure"), reason="the extension has no fact_closure")
@@ -1886,41 +2003,10 @@ def test_prefetched_space_rows_agree_on_the_fixture(monkeypatch):
 
 @pytest.mark.integration
 @pytest.mark.skipif(not content_mod.BATCH_ROWS, reason="the extension has no derive_rows")
-def test_prefetched_rows_agree_on_real_content(real_content, monkeypatch):
-    from topology_by_example.sparse_studies import solution_id
-
-    expressions = []
-    for s in real_content.slices.values():
-        if s.sparse is not None and s.sparse.manifest is not None:
-            from topology_by_example.catalogue_recipes import solution_ids
-
-            # (a recipe that names a solution is evaluated on a content with its carrier)
-            recipes = [w["recipe"] for w in s.sparse.manifest["witnesses"] if not solution_ids(w["recipe"])]
-            expressions += [(parse_expr(r), ()) for r in recipes[::40]]
-            expressions += [(parse_expr(x.recipe), x.axioms) for x in s.sparse.conditional_recipes[::10]]
-    assert len(expressions) > 100
-
-    # Warm immutable TheoryTable & induced clauses once so batch and serial share them
-    # while keeping each run's `_rows` cache completely empty.
-    content_mod._theory_table(real_content, True)
-    content_mod._theory_table(real_content, False)
-
-    def make():  # (the records of the session's content, with rows of its own)
-        c = dataclasses.replace(real_content)
-        c._combine_cache = real_content._combine_cache
-        c._induced = real_content._induced
-        return c
-
-    monkeypatch.setattr(content_mod, "ROW_THREADS", 2)
-    monkeypatch.setattr(content_mod, "_THREADED_ROWS_MIN", 8)
-    (together, kept), (alone, kept_alone) = _prefetched_and_not(monkeypatch, make, expressions)
-    _same_derived_rows(together[::5], alone[::5])
-    assert kept == kept_alone
-    # the theorems of the rows, as the kernel's bits and as the rows say them
-    compared = 0
-    for x, y in zip(together, alone):
-        bits = content_mod.theorem_bits([x])
-        if "(" in x.subject and not x.contradictions:  # (a row the kernel derived, given no fact)
-            assert tuple(bits[1].theorem_ids(bits[0])) == tuple(sorted(y.derived_theorems()))
-            compared += 1
-    assert compared > 100
+def test_prefetched_rows_agree_on_real_content(real_content, _parallel_real_content_checks):
+    if _parallel_real_content_checks is not None:
+        ok, err = _parallel_real_content_checks["prefetch"]
+        if not ok:
+            raise AssertionError(err)
+        return
+    _check_prefetched_rows_real(real_content)

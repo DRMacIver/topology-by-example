@@ -4,7 +4,7 @@
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::{PyBytes, PyTuple};
-use tbe_kernels::cardinals::{BoundOut, Calculus, Closure, EdgeIn, Special, TodoIn, TrailIn};
+use tbe_kernels::cardinals::{BoundOut, Calculus, Closure, EdgeIn, Failure, Special, TodoIn, TrailIn};
 
 type Pairs = Vec<(u16, u16)>;
 type Values = Vec<(Option<BoundOut>, Option<BoundOut>)>;
@@ -68,6 +68,31 @@ impl PyCardinalCalculus {
         py.detach(|| self.inner.close(&edges, &unequal, &todo, &keys))
             .ok()
             .map(|inner| PyCardinalClosure { inner })
+    }
+
+    /// Like ``close``, returning ``(closure, None)`` on success, ``(None, (a, b, proof, rev_strict,
+    /// rev_trail))`` on a strict-cycle inconsistency, or ``(None, None)`` on missing paths.
+    #[allow(clippy::type_complexity)]
+    fn close_or_err(
+        &self,
+        py: Python<'_>,
+        edges: Vec<EdgeIn>,
+        unequal: Vec<(u16, u16, TrailIn)>,
+        todo: Vec<TodoIn>,
+        keys: Vec<u16>,
+    ) -> PyResult<(
+        Option<PyCardinalClosure>,
+        Option<(u16, u16, (Vec<String>, Vec<String>, Vec<String>), bool, (Vec<String>, Vec<String>, Vec<String>))>,
+    )> {
+        match py.detach(|| self.inner.close(&edges, &unequal, &todo, &keys)) {
+            Ok(inner) => Ok((Some(PyCardinalClosure { inner }), None)),
+            Err(Failure::Inconsistent(inc)) => {
+                let [pf, pr, pa] = inc.proof;
+                let [rf, rr, ra] = inc.rev_trail;
+                Ok((None, Some((inc.a, inc.b, (pf, pr, pa), inc.rev_strict, (rf, rr, ra)))))
+            }
+            Err(Failure::Missing) => Ok((None, None)),
+        }
     }
 
     /// Parallel batch version of ``close`` over a list of ``(edges, unequal, todo)`` jobs.
@@ -202,9 +227,18 @@ impl PyCardinalClosure {
         Bound<'py, pyo3::types::PyDict>,
         Bound<'py, pyo3::types::PyDict>,
     )> {
+        use pyo3::intern;
         use pyo3::types::{PyBool, PyDict, PyString};
         let c = &self.inner;
         let n = c.n;
+        let trail_slots = crate::theory::Slots::of(
+            trail_cls,
+            &[
+                intern!(py, "facts").clone(),
+                intern!(py, "results").clone(),
+                intern!(py, "axioms").clone(),
+            ],
+        );
         // Pre-convert all interned strings once.
         let py_strings: Vec<Bound<'py, PyString>> = c
             .strings
@@ -243,7 +277,14 @@ impl PyCardinalClosure {
                     }
                 }
             }
-            let tr = trail_cls.call1((&part_objs[0], &part_objs[1], &part_objs[2]))?;
+            let tr = if let Some(ref sl) = trail_slots {
+                sl.make(
+                    py,
+                    [part_objs[0].as_any(), part_objs[1].as_any(), part_objs[2].as_any()].into_iter(),
+                )?
+            } else {
+                trail_cls.call1((&part_objs[0], &part_objs[1], &part_objs[2]))?
+            };
             trails.push(tr);
         }
 

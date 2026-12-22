@@ -9,6 +9,7 @@ public import TopologyByExample.Spaces.ErdosRim
 public import TopologyByExample.Spaces.SeqBridge
 public import TopologyByExample.Spaces.SeqDispersionFamily
 public import TopologyByExample.Theorems.PortProduct
+public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!
 # Sequentially discrete biconnected spaces without dispersion points (countable dispersion set)
@@ -1673,5 +1674,136 @@ theorem secondCategory : ¬ IsMeagre (Set.univ : Set SeqThinDiscreteLargeBaire) 
   SeqPort.second _ ⟨⟨(∅ : Set (Set ℝ))⟩, isOpen_discrete _⟩ ThinBaire.secondCategory
 
 end SeqThinDiscreteLargeBaire
+
+/-- A shared-port product over a separable base with `OnePointLindelof κ` (`κ` uncountable) is
+not homogeneous: a non-port point over an isolated point of `OnePointLindelof κ` has a separable
+open neighbourhood, whereas a non-port point over `infty` does not. -/
+private theorem not_homogeneous_onePointLindelof {B κ : Type} [TopologicalSpace B]
+    {C : Set (SeqBridgeTree B)} [SeparableSpace C] [ContainsBetaNat C]
+    (hκ_unc : ¬ Countable κ) [Nonempty κ] :
+    ¬ HomogeneousSpace (PortProduct.Space (SeqPort.ports C) (OnePointLindelof κ)) := by
+  intro hHom
+  obtain ⟨y₀, hy₀⟩ := SeqPort.outside (C := C)
+  obtain ⟨a₀⟩ := ‹Nonempty κ›
+  let P := SeqPort.ports C
+  let X := OnePointLindelof κ
+  let z₀ : PortProduct.Space P X := PortProduct.glue P X (y₀, OnePointLindelof.pt a₀)
+  let z₁ : PortProduct.Space P X := PortProduct.glue P X (y₀, OnePointLindelof.infty)
+  obtain ⟨e, he⟩ := hHom.out z₀ z₁
+  let U₀ : Set (PortProduct.Space P X) :=
+    PortProduct.glue P X '' (Pᶜ ×ˢ ({OnePointLindelof.pt a₀} : Set X))
+  have hP_open : IsOpen Pᶜ := (SeqPort.closed C P subset_rfl).isOpen_compl
+  have hU₀_pre : PortProduct.glue P X ⁻¹' U₀ = Pᶜ ×ˢ ({OnePointLindelof.pt a₀} : Set X) := by
+    ext p
+    constructor
+    · rintro ⟨q, ⟨hqP, hqX⟩, hEq⟩
+      have := PortProduct.inj P X hqP hEq
+      exact this ▸ ⟨hqP, hqX⟩
+    · intro hp
+      exact ⟨p, hp, rfl⟩
+  have hU₀_open : IsOpen U₀ := by
+    change IsOpen (PortProduct.glue P X ⁻¹' U₀)
+    rw [hU₀_pre]
+    exact hP_open.prod (OnePointLindelof.isOpen_singleton_pt a₀)
+  have hz₀_mem : z₀ ∈ U₀ := ⟨(y₀, OnePointLindelof.pt a₀), ⟨hy₀, rfl⟩, rfl⟩
+  have hU₀_sep : IsSeparable U₀ := by
+    have : Nonempty C := ⟨y₀⟩
+    have hPc_sep : IsSeparable Pᶜ := by
+      refine ⟨Set.range (denseSeq C) ∩ Pᶜ, (countable_range _).mono Set.inter_subset_left, ?_⟩
+      intro y hy
+      rw [mem_closure_iff]
+      intro O hOo hyO
+      obtain ⟨n, hzO, hzP⟩ :=
+        (denseRange_denseSeq C).exists_mem_open (hOo.inter hP_open) ⟨y, hyO, hy⟩
+      exact ⟨denseSeq C n, hzO, ⟨n, rfl⟩, hzP⟩
+    have hprod_sep : IsSeparable (Pᶜ ×ˢ ({OnePointLindelof.pt a₀} : Set X)) :=
+      hPc_sep.prod (countable_singleton _).isSeparable
+    exact hprod_sep.image (PortProduct.cont P X)
+  let V : Set (PortProduct.Space P X) := e '' U₀
+  have hV_open : IsOpen V := e.isOpenMap _ hU₀_open
+  have hz₁_mem : z₁ ∈ V := ⟨z₀, hz₀_mem, he⟩
+  have hV_sep : IsSeparable V := hU₀_sep.image e.continuous
+  have hpre_open : IsOpen (PortProduct.glue P X ⁻¹' V) := hV_open.preimage (PortProduct.cont P X)
+  have hpre_mem : (y₀, OnePointLindelof.infty) ∈ PortProduct.glue P X ⁻¹' V := hz₁_mem
+  obtain ⟨W, O, hWo, hOo, hy₀W, hinfO, hWOsub⟩ := isOpen_prod_iff.mp hpre_open y₀ _ hpre_mem
+  let W' := W ∩ Pᶜ
+  have hW'o : IsOpen W' := hWo.inter hP_open
+  have hy₀W' : y₀ ∈ W' := ⟨hy₀W, hy₀⟩
+  let S : Set κ := {a : κ | OnePointLindelof.pt a ∈ O}
+  have hSc_cnt : Sᶜ.Countable := by
+    have hOc : Oᶜ.Countable := hOo hinfO
+    refine hOc.preimage ?_
+    intro a b hab
+    exact Option.some_injective _ (congrArg OnePointLindelof.val hab)
+  have hS_unc : ¬ S.Countable := by
+    intro hS
+    have huniv : (Set.univ : Set κ).Countable := by
+      rw [← Set.union_compl_self S]
+      exact hS.union hSc_cnt
+    exact hκ_unc (Set.countable_univ_iff.mp huniv)
+  let piece (a : S) : Set (PortProduct.Space P X) :=
+    PortProduct.glue P X '' (W' ×ˢ ({OnePointLindelof.pt a.val} : Set X))
+  have hpiece_pre (a : S) :
+      PortProduct.glue P X ⁻¹' piece a = W' ×ˢ ({OnePointLindelof.pt a.val} : Set X) := by
+    ext p
+    constructor
+    · rintro ⟨q, ⟨hqW, hqX⟩, hEq⟩
+      have := PortProduct.inj P X hqW.2 hEq
+      exact this ▸ ⟨hqW, hqX⟩
+    · intro hp
+      exact ⟨p, hp, rfl⟩
+  have hpiece_open (a : S) : IsOpen (piece a) := by
+    change IsOpen (PortProduct.glue P X ⁻¹' piece a)
+    rw [hpiece_pre a]
+    exact hW'o.prod (OnePointLindelof.isOpen_singleton_pt a.val)
+  have hpiece_sub (a : S) : piece a ⊆ V := by
+    rintro _ ⟨⟨y, x⟩, ⟨hyW', rfl⟩, rfl⟩
+    exact hWOsub ⟨hyW'.1, a.property⟩
+  have hpiece_ne (a : S) : (piece a).Nonempty :=
+    ⟨PortProduct.glue P X (y₀, OnePointLindelof.pt a.val), ⟨(y₀, _), ⟨hy₀W', rfl⟩, rfl⟩⟩
+  have hpiece_disj : Pairwise (fun a b : S ↦ Disjoint (piece a) (piece b)) := by
+    intro a b hab
+    refine Set.disjoint_left.mpr fun z hza hzb ↦ ?_
+    obtain ⟨p, ⟨hpW, hpX⟩, rfl⟩ := hza
+    obtain ⟨q, ⟨hqW, hqX⟩, hEq⟩ := hzb
+    have hpq : q = p := PortProduct.inj P X hqW.2 hEq
+    have hpt : OnePointLindelof.pt a.val = OnePointLindelof.pt b.val :=
+      hpX.symm.trans ((congrArg Prod.snd hpq).symm.trans hqX)
+    exact hab (Subtype.ext (Option.some_injective _ (congrArg OnePointLindelof.val hpt)))
+  obtain ⟨D, hDcnt, hDsub⟩ := hV_sep
+  have hmeet : ∀ a : S, ∃ d : D, d.val ∈ piece a := by
+    intro a
+    obtain ⟨z, hz⟩ := hpiece_ne a
+    have hz_cl : z ∈ closure D := hDsub (hpiece_sub a hz)
+    obtain ⟨d, hdP, hdD⟩ := mem_closure_iff.mp hz_cl (piece a) (hpiece_open a) hz
+    exact ⟨⟨d, hdD⟩, hdP⟩
+  choose g hg using hmeet
+  have hg_inj : Function.Injective g := by
+    intro a b hab
+    by_contra hne
+    exact Set.disjoint_left.mp (hpiece_disj hne) (hg a) (hab ▸ hg b)
+  have : Countable D := hDcnt.to_subtype
+  have hS_cnt : Countable S := hg_inj.countable
+  exact hS_unc (Set.countable_coe_iff.mp hS_cnt)
+
+theorem SeqThinFortissimoOmegaOneMeagre.not_homogeneous :
+    ¬ HomogeneousSpace SeqThinFortissimoOmegaOneMeagre := by
+  let : ContainsBetaNat ThinMeagre.Space := ThinMeagre.containsBetaNat
+  exact not_homogeneous_onePointLindelof (fun h ↦ not_countable (α := OmegaOne) h)
+
+theorem SeqThinFortissimoOmegaOneBaire.not_homogeneous :
+    ¬ HomogeneousSpace SeqThinFortissimoOmegaOneBaire := by
+  let : ContainsBetaNat ThinBaire.Space := ThinBaire.containsBetaNat
+  exact not_homogeneous_onePointLindelof (fun h ↦ not_countable (α := OmegaOne) h)
+
+theorem SeqThinFortissimoLargeMeagre.not_homogeneous :
+    ¬ HomogeneousSpace SeqThinFortissimoLargeMeagre := by
+  let : ContainsBetaNat ThinMeagre.Space := ThinMeagre.containsBetaNat
+  exact not_homogeneous_onePointLindelof setSetReal_not_countable
+
+theorem SeqThinFortissimoLargeBaire.not_homogeneous :
+    ¬ HomogeneousSpace SeqThinFortissimoLargeBaire := by
+  let : ContainsBetaNat ThinBaire.Space := ThinBaire.containsBetaNat
+  exact not_homogeneous_onePointLindelof setSetReal_not_countable
 
 end TopologyByExample.SeqThinFamily

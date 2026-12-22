@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [strongly-connected]
 conclusion: pseudocompact
 status: lean
-lean: instance
+lean: TopologyByExample.StronglyConnectedSpace.pseudocompactSpace
 cross_ids:
   pi-base: [T000076]
 ---

@@ -33,7 +33,7 @@ Together, these 104 unconditional theorems (over the 30 study properties and the
 17 & $\mathrm{C} \wedge \mathrm{TD} \Rightarrow \mathrm{Disc}$ & \ref{thm:connected-totally-disconnected-implies-discrete} & \texttt{discrete\allowbreak{}Topology\_\allowbreak{}of\_\allowbreak{}preconnected\allowbreak{}Space} \\
 18 & $\mathrm{Disc} \Rightarrow \mathrm{CMet}$ & \ref{thm:discrete-implies-completely-metrizable} & \texttt{is\allowbreak{}Completely\allowbreak{}Metrizable\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}discrete\allowbreak{}Topology} \\
 19 & $\mathrm{Disc} \Rightarrow \mathrm{LA}$ & \ref{thm:discrete-implies-locally-injectively-path-connected} & \texttt{instance} \\
-20 & $\mathrm{Disc} \Rightarrow \mathrm{Sc}$ & \ref{thm:discrete-implies-scattered} & \texttt{instance} \\
+20 & $\mathrm{Disc} \Rightarrow \mathrm{Sc}$ & \ref{thm:discrete-implies-scattered} & \texttt{Discrete\allowbreak{}Topology.\allowbreak{}scattered\allowbreak{}Space} \\
 21 & $\mathrm{DP} \Rightarrow \mathrm{Bic}$ & \ref{thm:dispersion-point-implies-biconnected} & \texttt{instance} \\
 22 & $\mathrm{DP} \wedge \mathrm{LC} \Rightarrow \mathrm{LP}$ & \ref{thm:dispersion-point-locally-connected-implies-locally-path-connected} & \texttt{locally\allowbreak{}Path\allowbreak{}Connected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}has\allowbreak{}Dispersion\allowbreak{}Point\_\allowbreak{}locally\allowbreak{}Connected} \\
 23 & $\mathrm{FH} \Rightarrow T_{2\frac{1}{2}}$ & \ref{thm:functionally-hausdorff-implies-urysohn} & \texttt{t25Space\_\allowbreak{}of\_\allowbreak{}functionally\allowbreak{}Hausdorff\allowbreak{}Space} \\
@@ -60,18 +60,18 @@ Together, these 104 unconditional theorems (over the 30 study properties and the
 44 & $\mathrm{P} \wedge \mathrm{Sc} \Rightarrow \mathrm{SC}$ & \ref{thm:path-connected-scattered-implies-strongly-connected} & \texttt{strongly\allowbreak{}Connected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}path\allowbreak{}Preconnected\allowbreak{}Space\_\allowbreak{}scattered\allowbreak{}Space} \\
 45 & $T_6^* \Rightarrow T_5^*$ & \ref{thm:perfectly-normal-implies-completely-normal} & \texttt{instance} \\
 46 & $T_3^* \wedge \mathrm{P} \wedge \mathrm{LA} \Rightarrow \mathrm{A}$ & \ref{thm:regular-path-connected-locally-injectively-path-connected-implies-injectively-path-connected} & \texttt{injectively\allowbreak{}Path\allowbreak{}Connected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}regular\_\allowbreak{}path\allowbreak{}Preconnected\_\allowbreak{}locally} \\
-47 & $\mathrm{Sc} \Rightarrow T_0$ & \ref{thm:scattered-implies-t0} & \texttt{instance} \\
+47 & $\mathrm{Sc} \Rightarrow T_0$ & \ref{thm:scattered-implies-t0} & \texttt{Scattered\allowbreak{}Space.\allowbreak{}t0Space} \\
 48 & $\mathrm{Sc} \wedge \mathrm{Met} \Rightarrow \mathrm{CMet}$ & \ref{thm:scattered-metrizable-implies-completely-metrizable} & \texttt{is\allowbreak{}Completely\allowbreak{}Metrizable\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}scattered\allowbreak{}Space} \\
-49 & $\mathrm{Sc} \wedge T_1 \Rightarrow \mathrm{TD}$ & \ref{thm:scattered-t1-implies-totally-disconnected} & \texttt{instance} \\
-50 & $\mathrm{SC} \Rightarrow \mathrm{C}$ & \ref{thm:strongly-connected-implies-connected} & \texttt{instance} \\
+49 & $\mathrm{Sc} \wedge T_1 \Rightarrow \mathrm{TD}$ & \ref{thm:scattered-t1-implies-totally-disconnected} & \texttt{Scattered\allowbreak{}Space.\allowbreak{}totally\allowbreak{}Disconnected\allowbreak{}Space} \\
+50 & $\mathrm{SC} \Rightarrow \mathrm{C}$ & \ref{thm:strongly-connected-implies-connected} & \texttt{Strongly\allowbreak{}Connected\allowbreak{}Space.\allowbreak{}preconnected\allowbreak{}Space} \\
 51 & $T_0 \wedge T_4^* \wedge \mathrm{DP} \wedge \mathrm{LC} \Rightarrow T_5^*$ & \ref{thm:t0-normal-dispersion-point-locally-connected-implies-completely-normal} & \texttt{completely\allowbreak{}Normal\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}t0\_\allowbreak{}normal\_\allowbreak{}has\allowbreak{}Dispersion\allowbreak{}Point\_\allowbreak{}locally\allowbreak{}Connected} \\
 52 & $T_0 \wedge T_4^* \wedge \mathrm{DP} \wedge \mathrm{LC} \Rightarrow \mathrm{Sc}$ & \ref{thm:t0-normal-dispersion-point-locally-connected-implies-scattered} & \texttt{scattered\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}t0\_\allowbreak{}normal\_\allowbreak{}has\allowbreak{}Dispersion\allowbreak{}Point\_\allowbreak{}locally\allowbreak{}Connected} \\
 53 & $T_0 \wedge T_3^* \Rightarrow T_{2\frac{1}{2}}$ & \ref{thm:t0-regular-implies-urysohn} & \texttt{t25Space\_\allowbreak{}of\_\allowbreak{}t0Space\_\allowbreak{}of\_\allowbreak{}regular\allowbreak{}Space} \\
 54 & $T_1 \wedge \mathrm{Bic} \Rightarrow \mathrm{TPD}$ & \ref{thm:t1-biconnected-implies-totally-path-disconnected} & \texttt{totally\allowbreak{}Path\allowbreak{}Disconnected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}t1Space\_\allowbreak{}of\_\allowbreak{}biconnected\allowbreak{}Space} \\
 55 & $T_1 \Rightarrow T_0$ & \ref{thm:t1-implies-t0} & \texttt{instance} \\
 56 & $T_2 \Rightarrow T_1$ & \ref{thm:t2-implies-t1} & \texttt{instance} \\
-57 & $\mathrm{TD} \Rightarrow \mathrm{TPD}$ & \ref{thm:totally-disconnected-implies-totally-path-disconnected} & \texttt{instance} \\
-58 & $\mathrm{TPD} \Rightarrow T_1$ & \ref{thm:totally-path-disconnected-implies-t1} & \texttt{instance} \\
+57 & $\mathrm{TD} \Rightarrow \mathrm{TPD}$ & \ref{thm:totally-disconnected-implies-totally-path-disconnected} & \texttt{Totally\allowbreak{}Path\allowbreak{}Disconnected\allowbreak{}Space.\allowbreak{}of\_\allowbreak{}totally\allowbreak{}Disconnected\allowbreak{}Space} \\
+58 & $\mathrm{TPD} \Rightarrow T_1$ & \ref{thm:totally-path-disconnected-implies-t1} & \texttt{Totally\allowbreak{}Path\allowbreak{}Disconnected\allowbreak{}Space.\allowbreak{}t1Space} \\
 59 & $\mathrm{TPD} \wedge \mathrm{LP} \Rightarrow \mathrm{Disc}$ & \ref{thm:totally-path-disconnected-locally-path-connected-implies-discrete} & \texttt{Totally\allowbreak{}Path\allowbreak{}Disconnected\allowbreak{}Space.\allowbreak{}discrete\allowbreak{}Topology} \\
 60 & $\mathrm{TS} \Rightarrow \mathrm{FH}$ & \ref{thm:totally-separated-implies-functionally-hausdorff} & \texttt{functionally\allowbreak{}Hausdorff\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}totally\allowbreak{}Separated\allowbreak{}Space} \\
 61 & $\mathrm{TS} \Rightarrow \mathrm{TD}$ & \ref{thm:totally-separated-implies-totally-disconnected} & \texttt{instance} \\
@@ -105,8 +105,8 @@ Together, these 104 unconditional theorems (over the 30 study properties and the
 8 & $\mathrm{DP} \wedge \neg T_0 \Rightarrow \mathrm{Ind}$ & \ref{thm:dispersion-point-not-t0-implies-indiscrete} & \texttt{indiscrete\allowbreak{}Topology\_\allowbreak{}of\_\allowbreak{}has\allowbreak{}Dispersion\allowbreak{}Point\_\allowbreak{}not\_\allowbreak{}t0} \\
 9 & $\mathrm{Fin} \Rightarrow \mathrm{Alex}$ & \ref{thm:finite-implies-alexandrov} & \texttt{Finite.\allowbreak{}to\allowbreak{}Alexandrov\allowbreak{}Discrete} \\
 10 & $\mathrm{Fin} \Rightarrow \mathrm{Cmp}$ & \ref{thm:finite-implies-compact} & \texttt{Finite.\allowbreak{}compact\allowbreak{}Space} \\
-11 & $\mathrm{Fin} \wedge T_0 \Rightarrow \mathrm{Sc}$ & \ref{thm:finite-t0-implies-scattered} & \texttt{instance} \\
-12 & $\mathrm{Hyp} \Rightarrow \mathrm{SC}$ & \ref{thm:hyperconnected-implies-strongly-connected} & \texttt{instance} \\
+11 & $\mathrm{Fin} \wedge T_0 \Rightarrow \mathrm{Sc}$ & \ref{thm:finite-t0-implies-scattered} & \texttt{Scattered\allowbreak{}Space.\allowbreak{}of\_\allowbreak{}finite} \\
+12 & $\mathrm{Hyp} \Rightarrow \mathrm{SC}$ & \ref{thm:hyperconnected-implies-strongly-connected} & \texttt{Preirreducible\allowbreak{}Space.\allowbreak{}strongly\allowbreak{}Connected\allowbreak{}Space} \\
 13 & $\mathrm{Hyp} \wedge T_2 \Rightarrow |X|\le 1$ & \ref{thm:hyperconnected-t2-implies-subsingleton} & \texttt{subsingleton\_\allowbreak{}of\_\allowbreak{}preirreducible\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}t2Space} \\
 14 & $\mathrm{Ind} \wedge \mathrm{A} \Rightarrow \mathrm{LA}$ & \ref{thm:indiscrete-injectively-path-connected-implies-locally-injectively-path-connected} & \texttt{Arc\allowbreak{}Example\allowbreak{}Coverage.\allowbreak{}indiscrete\_\allowbreak{}local\_\allowbreak{}general} \\
 15 & $\mathrm{Ind} \Rightarrow \mathrm{Hyp}$ & \ref{thm:indiscrete-implies-hyperconnected} & \texttt{preirreducible\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}indiscrete\allowbreak{}Topology} \\
@@ -117,7 +117,7 @@ Together, these 104 unconditional theorems (over the 30 study properties and the
 20 & $\neg T_1 \wedge \mathrm{Bic} \wedge \neg \mathrm{DP} \Rightarrow \mathrm{Fin}$ & \ref{thm:not-t1-biconnected-not-dispersion-implies-finite} & \texttt{finite\_\allowbreak{}of\_\allowbreak{}not\_\allowbreak{}t1\_\allowbreak{}biconnected\_\allowbreak{}not\_\allowbreak{}dispersion} \\
 21 & $\mathrm{Hyp} \Rightarrow \mathrm{LC}$ & \ref{thm:open-sets-meet-locally-connected} & \texttt{locally\allowbreak{}Connected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}preirreducible\allowbreak{}Space} \\
 22 & $\mathrm{Par} \wedge \mathrm{CC} \Rightarrow \mathrm{Cmp}$ & \ref{thm:paracompact-countably-compact-implies-compact} & \texttt{compact\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}paracompact\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}countably\allowbreak{}Compact\allowbreak{}Space} \\
-23 & $\mathrm{Par} \Rightarrow \mathrm{CP}$ & \ref{thm:paracompact-implies-countably-paracompact} & \texttt{instance} \\
+23 & $\mathrm{Par} \Rightarrow \mathrm{CP}$ & \ref{thm:paracompact-implies-countably-paracompact} & \texttt{Countably\allowbreak{}Paracompact\allowbreak{}Space.\allowbreak{}of\_\allowbreak{}paracompact\allowbreak{}Space} \\
 24 & $\mathrm{P} \wedge \mathrm{DP} \wedge \neg \mathrm{Hyp} \Rightarrow \mathrm{Ult}$ & \ref{thm:path-dispersion-not-hyperconnected-implies-ultraconnected} & \texttt{ultraconnected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}path\_\allowbreak{}dispersion\_\allowbreak{}not\_\allowbreak{}preirreducible} \\
 25 & $T_6^* \Rightarrow \mathrm{CP}$ & \ref{thm:perfectly-normal-implies-countably-paracompact} & \texttt{countably\allowbreak{}Paracompact\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}perfectly\allowbreak{}Normal\allowbreak{}Space} \\
 26 & $T_6^* \Rightarrow R_0$ & \ref{thm:perfectly-normal-implies-r0} & \texttt{r0Space\_\allowbreak{}of\_\allowbreak{}perfectly\allowbreak{}Normal\allowbreak{}Space} \\
@@ -132,8 +132,8 @@ Together, these 104 unconditional theorems (over the 30 study properties and the
 35 & $\mathrm{TPD} \wedge \mathrm{P} \Rightarrow |X|\le 1$ & \ref{thm:totally-path-disconnected-path-connected-implies-subsingleton} & \texttt{Totally\allowbreak{}Path\allowbreak{}Disconnected\allowbreak{}Space.\allowbreak{}subsingleton} \\
 36 & $\mathrm{Ult} \wedge \mathrm{CM} \Rightarrow \mathrm{CC}$ & \ref{thm:ultraconnected-countably-metacompact-implies-countably-compact} & \texttt{countably\allowbreak{}Compact\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}ultraconnected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}countably\allowbreak{}Metacompact\allowbreak{}Space} \\
 37 & $\mathrm{Ult} \wedge \mathrm{DP} \Rightarrow \mathrm{Cmp}$ & \ref{thm:ultraconnected-dispersion-implies-compact} & \texttt{compact\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}ultraconnected\allowbreak{}Space\_\allowbreak{}of\_\allowbreak{}has\allowbreak{}Dispersion\allowbreak{}Point} \\
-38 & $\mathrm{Ult} \Rightarrow T_4^*$ & \ref{thm:ultraconnected-implies-normal} & \texttt{instance} \\
-39 & $\mathrm{Ult} \Rightarrow \mathrm{P}$ & \ref{thm:ultraconnected-implies-path-connected} & \texttt{instance} \\
+38 & $\mathrm{Ult} \Rightarrow T_4^*$ & \ref{thm:ultraconnected-implies-normal} & \texttt{Ultraconnected\allowbreak{}Space.\allowbreak{}normal\allowbreak{}Space} \\
+39 & $\mathrm{Ult} \Rightarrow \mathrm{P}$ & \ref{thm:ultraconnected-implies-path-connected} & \texttt{Ultraconnected\allowbreak{}Space.\allowbreak{}path\allowbreak{}Preconnected\allowbreak{}Space} \\
 \end{longtable}
 \endgroup
 

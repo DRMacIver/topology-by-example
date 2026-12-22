@@ -867,8 +867,9 @@ The recorded obstructions exclude 776 pairs.
 | Pseudoradiality | Radiality | 8 |
 
 Eight surviving requests add a copy of $\beta\mathbb N$ in the presence
-of pseudoradiality and $\alpha_3$ or $\alpha_4$. These would solve
-TBE-OP-11337. The other eight need failure of pseudoradiality in a
+of pseudoradiality and $\alpha_3$ or $\alpha_4$. These would have solved
+TBE-OP-11337, since [proved in ZFC](../../lean/TopologyByExample/OpenProblems/Resolved/BetaNatPseudoradial.lean).
+The requests themselves remain open. The other eight need failure of pseudoradiality in a
 countable-dimensional countably tight compactly generated space. Each
 group has the four choices of covering and sobriety coordinates for
 each choice of $\alpha$ property. The Euler-zero report records all
@@ -1538,7 +1539,9 @@ There are 65 distinct joint candidates. The theory excludes 55. The ten
 remaining cases replace radiality by pseudoradiality and containing
 a copy of $\beta\mathbb N$. Each requires a pseudoradial space containing
 such a copy and satisfying $\alpha_4$, since every stronger diagonal
-condition used here implies $\alpha_4$. This would settle TBE-OP-11337.
+condition used here implies $\alpha_4$. TBE-OP-11337 asks for such a space,
+and [one now exists in ZFC](../../lean/TopologyByExample/OpenProblems/Resolved/BetaNatPseudoradial.lean).
+The other conditions of these cases remain open.
 The [reviewed deferrals](deferred/alpha.json) can put those cases aside
 in the working search. They remain possible in the global bound.
 
@@ -1899,8 +1902,9 @@ The layer search constructs 684 parents of size 32 in 12,907 nodes.
 Among the 140 joint candidates retaining all old changes on a common
 choice of suppliers it excludes 120. The remaining twenty replace
 radiality by pseudoradiality and containing a copy of $\beta\mathbb N$.
-All still need a witness to TBE-OP-11337 in ZFC. Neither this gap nor
-any other missing construction is used for global pruning.
+All needed a witness to TBE-OP-11337 in ZFC, which has since been found,
+and still need witnesses for their larger assignments. No missing
+construction is used for global pruning.
 
 ### The H-space extension to 34
 
@@ -3120,6 +3124,13 @@ gives 11,454,467,028 and 57,333,959,728 before switches, for a total of
 **275,153,707,024**. Adaptive counting in C++ gives 17,246,960,558 and
 77,968,711,901, for a total of **380,862,689,836**. With Rust the adaptive total is
 349,603,905,072.
+
+The relations for [linear orders with their upper sets as open sets](../countable-chains/README.md)
+settle further signs, for example that the open long ray lacks a compact-open topological
+homeomorphism group. One more input signature is distinguished, and a smaller term makes one term on
+the negative side redundant. With the other signs settled since, there are 1,188 inputs, and 297 and
+611 terms. Settling signs only adds certified combinations, so the counts above remain lower
+bounds. They have not been recomputed.
 
 The new quasi-sobriety rule also supplies a negative sign on the product
 of the countable Scott lattice with an indiscrete pair. Repeating the

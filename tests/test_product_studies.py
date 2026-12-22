@@ -165,8 +165,9 @@ def test_nonempty_needs_every_factor_but_one_summand(copy):
     assert established_conditions(c, "sum(s110, s001)") == {}
     assert established_conditions(c, "pair") == {}
     assert established_conditions(c, "no-such-space") == {}
-    # other operators pass nothing on
-    assert established_conditions(c, "countable-power(s011)") == {}
+    assert established_conditions(c, "countable-power(s011)") == {"nonempty": "lean"}
+    # unregistered operators pass nothing on
+    assert established_conditions(c, "other-op(s011)") == {}
 
 
 # ---------------------------------------------------------------------------

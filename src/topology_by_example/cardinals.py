@@ -481,6 +481,7 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
                           embed_quals=_eq_quals()),
     RelationalCardinalLaw("embed-card", "embeds", "card", "source_le_target",
                           "card is monotone under embedding", "TopologyByExample.Cardinals.card_le_of_injective hf.injective",
+                          lean_module="TopologyByExample.Cardinals.MapMonotonicity",
                           embed_quals=_eq_quals()),
     RelationalCardinalLaw("embed-weight", "embeds", "weight", "source_le_target",
                           "weight is monotone under embedding",
@@ -494,7 +495,8 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
                           embed_quals=_eq_quals()),
     RelationalCardinalLaw("embed-character", "embeds", "character", "source_le_target",
                           "character is monotone under embedding",
-                          "TopologyByExample.Cardinals.character_le_of_isEmbedding hf",
+                          "TopologyByExample.Cardinals.Standard.character_le_inducing hf.isInducing",
+                          lean_module="TopologyByExample.Cardinals.StandardSequentialFan",
                           embed_quals=_eq_quals()),
     *(
         RelationalCardinalLaw(
@@ -509,6 +511,7 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
     RelationalCardinalLaw("embed-pseudocharacter-t1", "embeds", "pseudocharacter", "source_le_target",
                           "pseudocharacter is monotone under embedding into T₁ space",
                           "TopologyByExample.Cardinals.pseudocharacter_le_of_isEmbedding hf",
+                          lean_module="TopologyByExample.Cardinals.MapMonotonicity",
                           embed_quals=_eq_quals(), guards=(("target", "t1", True),)),
     # Closed embeddings
     RelationalCardinalLaw("closed-embed-extent", "embeds", "extent", "source_le_target",
@@ -518,7 +521,8 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
                           embed_quals=_eq_quals(closed=True)),
     RelationalCardinalLaw("closed-embed-lindelofDegree", "embeds", "lindelofDegree", "source_le_target",
                           "lindelofDegree is monotone under closed embedding",
-                          "TopologyByExample.Cardinals.lindelofDegree_le_of_isClosedEmbedding hf",
+                          "TopologyByExample.Cardinals.Standard.lindelofDegree_le_closedEmbedding hf",
+                          lean_module="TopologyByExample.Cardinals.LeafBundle001",
                           embed_quals=_eq_quals(closed=True)),
     # Open embeddings
     RelationalCardinalLaw("open-embed-cellularity", "embeds", "cellularity", "source_le_target",
@@ -529,6 +533,7 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
     RelationalCardinalLaw("open-embed-piWeight", "embeds", "piWeight", "source_le_target",
                           "piWeight is monotone under open embedding",
                           "TopologyByExample.Cardinals.piWeight_le_of_isOpenEmbedding hf",
+                          lean_module="TopologyByExample.Cardinals.MapMonotonicity",
                           embed_quals=_eq_quals(open_=True)),
     RelationalCardinalLaw("open-embed-piCharacter", "embeds", "piCharacter", "source_le_target",
                           "piCharacter is monotone under open embedding",
@@ -538,11 +543,13 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
     # Dense embeddings
     RelationalCardinalLaw("dense-embed-density", "embeds", "density", "target_le_source",
                           "dense subspace has density ≥ ambient density",
-                          "TopologyByExample.Cardinals.density_le_of_denseRange hf",
+                          "TopologyByExample.Cardinals.density_le_of_denseRange hf.continuous hdense",
+                          lean_module="TopologyByExample.Cardinals.MapMonotonicity",
                           embed_quals=_eq_quals(dense=True)),
     RelationalCardinalLaw("dense-embed-cellularity", "embeds", "cellularity", "eq",
                           "dense subspace has same cellularity",
-                          "TopologyByExample.Cardinals.cellularity_eq_of_isDenseEmbedding hf",
+                          "TopologyByExample.Cardinals.cellularity_eq_of_isDenseEmbedding hf hdense",
+                          lean_module="TopologyByExample.Cardinals.MapMonotonicity",
                           embed_quals=_eq_quals(dense=True)),
     # Continuous surjections: f(Y) ≤ f(X)
     RelationalCardinalLaw("surj-size", "surjects", "size", "target_le_source",
@@ -552,6 +559,7 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
     RelationalCardinalLaw("surj-card", "surjects", "card", "target_le_source",
                           "card does not increase under continuous surjection",
                           "TopologyByExample.Cardinals.card_le_of_surjective hsurj",
+                          lean_module="TopologyByExample.Cardinals.MapMonotonicity",
                           map_quals=_mq_quals()),
     RelationalCardinalLaw("surj-density", "surjects", "density", "target_le_source",
                           "density does not increase under continuous surjection",
@@ -578,9 +586,14 @@ RELATIONAL_CARDINAL_LAWS: tuple[RelationalCardinalLaw, ...] = (
             f"surj-{func}", "surjects", func, "target_le_source",
             f"{func} does not increase under continuous surjection",
             f"TopologyByExample.Cardinals.{func}_le_of_continuous_surjective hf hsurj",
+            lean_module=f"TopologyByExample.Cardinals.{module}",
             map_quals=_mq_quals(),
         )
-        for func in ("lindelofDegree", "hereditaryDensity", "hereditaryLindelof")
+        for func, module in (
+            ("lindelofDegree", "Operators"),
+            ("hereditaryDensity", "MapMonotonicity"),
+            ("hereditaryLindelof", "MapMonotonicity"),
+        )
     ),
     RelationalCardinalLaw("surj-extent-t1", "surjects", "extent", "target_le_source",
                           "extent does not increase under continuous surjection from T₁ space",
@@ -657,7 +670,17 @@ class Trail:
             a = tuple(dict.fromkeys(sa + oa))
         if f is sf and r is sr and a is sa:
             return self
-        return Trail(f, r, a)
+        out = _TRAIL_NEW(Trail)
+        _TRAIL_SET_F(out, f)
+        _TRAIL_SET_R(out, r)
+        _TRAIL_SET_A(out, a)
+        return out
+
+
+_TRAIL_NEW = object.__new__
+_TRAIL_SET_F = Trail.facts.__set__
+_TRAIL_SET_R = Trail.results.__set__
+_TRAIL_SET_A = Trail.axioms.__set__
 
 
 @compact
@@ -738,6 +761,9 @@ _BIT_IDX = {1 << i: i for i in range(_N)}
 _BITS = tuple(1 << i for i in range(_N))
 _OFFSETS = tuple(i * _N for i in range(_N))
 _CONST_IDX = tuple((_INDEX[k], 1 << _INDEX[k], k) for k in CONSTANTS)
+_N_CONSTANTS = len(CONSTANTS)
+_CONST_MASK = (1 << _N_CONSTANTS) - 1
+_CONST_BY_BIT = {cb: (ci, cname) for ci, cb, cname in _CONST_IDX}
 
 
 class Order:
@@ -844,8 +870,11 @@ class Order:
         offsets = _OFFSETS
         b_off = offsets[bi]
         added_strict = 0
-        proof_empty = proof is _TRAIL_EMPTY or not (proof.facts or proof.results or proof.axioms)
-        after_b_items: list[tuple[int, int, bool, Trail, bool]] | None = None
+        empty_t = _TRAIL_EMPTY
+        if proof is not empty_t and not (proof.facts or proof.results or proof.axioms):
+            proof = empty_t
+        proof_empty = proof is empty_t
+        after_b_items: list[tuple[int, int, bool, Trail]] | None = None
         for x in before_a:
             rx = reach[x]
             stx = strict_m[x]
@@ -856,8 +885,8 @@ class Order:
                     continue
                 x_off = offsets[x]
                 px = paths[x_off + ai][1]
-                px_proof = px if proof_empty else (proof if (px is _TRAIL_EMPTY or not (px.facts or px.results or px.axioms)) else px + proof)
-                px_empty = px_proof is _TRAIL_EMPTY or not (px_proof.facts or px_proof.results or px_proof.axioms)
+                px_proof = px if proof_empty else (proof if px is empty_t else px + proof)
+                px_empty = px_proof is empty_t
                 after_x = after[x]
                 if need & (need - 1) == 0:
                     y = bit_idx[need]
@@ -870,15 +899,15 @@ class Order:
                     strict_m[x] = stx | need
                     added_strict += 1
                     py = paths[b_off + y][1]
-                    paths[idx] = (True, px_proof if (py is _TRAIL_EMPTY or not (py.facts or py.results or py.axioms)) else (py if px_empty else px_proof + py))
+                    paths[idx] = (True, px_proof if py is empty_t else (py if px_empty else px_proof + py))
                     continue
                 if after_b_items is None:
                     after_b_items = [
-                        (y, bits[y], sy, py, py is _TRAIL_EMPTY or not (py.facts or py.results or py.axioms))
+                        (y, bits[y], sy, py)
                         for y in after_b
                         for sy, py in (paths[b_off + y],)
                     ]
-                for y, y_bit, _sy, py, py_empty in after_b_items:
+                for y, y_bit, _sy, py in after_b_items:
                     if not (need & y_bit):
                         continue
                     idx = x_off + y
@@ -889,7 +918,7 @@ class Order:
                         path_order_append(idx)
                     stx |= y_bit
                     added_strict += 1
-                    paths[idx] = (True, px_proof if py_empty else (py if px_empty else px_proof + py))
+                    paths[idx] = (True, px_proof if py is empty_t else (py if px_empty else px_proof + py))
                 reach[x] = rx
                 strict_m[x] = stx
             else:
@@ -898,8 +927,8 @@ class Order:
                     continue
                 x_off = offsets[x]
                 px = paths[x_off + ai][1]
-                px_proof = px if proof_empty else (proof if (px is _TRAIL_EMPTY or not (px.facts or px.results or px.axioms)) else px + proof)
-                px_empty = px_proof is _TRAIL_EMPTY or not (px_proof.facts or px_proof.results or px_proof.axioms)
+                px_proof = px if proof_empty else (proof if px is empty_t else px + proof)
+                px_empty = px_proof is empty_t
                 after_x = after[x]
                 if need & (need - 1) == 0:
                     y = bit_idx[need]
@@ -913,15 +942,15 @@ class Order:
                     if sy:
                         strict_m[x] = stx | need
                         added_strict += 1
-                    paths[idx] = (sy, px_proof if (py is _TRAIL_EMPTY or not (py.facts or py.results or py.axioms)) else (py if px_empty else px_proof + py))
+                    paths[idx] = (sy, px_proof if py is empty_t else (py if px_empty else px_proof + py))
                     continue
                 if after_b_items is None:
                     after_b_items = [
-                        (y, bits[y], sy, py, py is _TRAIL_EMPTY or not (py.facts or py.results or py.axioms))
+                        (y, bits[y], sy, py)
                         for y in after_b
                         for sy, py in (paths[b_off + y],)
                     ]
-                for y, y_bit, sy, py, py_empty in after_b_items:
+                for y, y_bit, sy, py in after_b_items:
                     if not (need & y_bit):
                         continue
                     idx = x_off + y
@@ -933,7 +962,7 @@ class Order:
                     if sy:
                         stx |= y_bit
                         added_strict += 1
-                    paths[idx] = (sy, px_proof if py_empty else (py if px_empty else px_proof + py))
+                    paths[idx] = (sy, px_proof if py is empty_t else (py if px_empty else px_proof + py))
                 reach[x] = rx
                 strict_m[x] = stx
         if added_strict:
@@ -970,6 +999,33 @@ class Order:
             return ">" if (self._strict_arr[bi] & am) else "≥"
         return "?"
 
+    def _codes_bytes(self) -> bytes:
+        """Flat N*N relation code table matching ``NativeOrder._codes`` (0='?', 1='<', 2='≤', 3='>', 4='≥', 5='=')."""
+        reach = self._reach_arr
+        if reach is None:
+            self._init_arrays()
+            reach = self._reach_arr
+        strict_m = self._strict_arr
+        after = self._after_arr
+        n = _N
+        bits = _BITS
+        offsets = _OFFSETS
+        out = bytearray(n * n)
+        for ai in range(n):
+            sa = strict_m[ai]
+            am = bits[ai]
+            a_off = offsets[ai]
+            for bi in after[ai]:
+                if reach[bi] & am:
+                    out[a_off + bi] = 5
+                elif sa & bits[bi]:
+                    out[a_off + bi] = 1
+                    out[offsets[bi] + ai] = 3
+                else:
+                    out[a_off + bi] = 2
+                    out[offsets[bi] + ai] = 4
+        return bytes(out)
+
     def value(self, key: str) -> Value:
         reach = self._reach_arr
         if reach is None:
@@ -978,46 +1034,74 @@ class Order:
         paths = self._paths_arr
         strict_m = self._strict_arr
         offsets = _OFFSETS
+        bits = _BITS
         ki = _INDEX[key]
         k_off = offsets[ki]
-        key_bit = _BITS[ki]
+        key_bit = bits[ki]
         reach_key = reach[ki]
         strict_key = strict_m[ki]
-        const_idx = _CONST_IDX
+        const_by_bit = _CONST_BY_BIT
+        n_const = _N_CONSTANTS
+        lo_mask = 0
+        for x in self._before_arr[ki]:
+            if x < n_const:
+                lo_mask |= bits[x]
+        hi_mask = reach_key & _CONST_MASK
         # Under CH, for instance, either name may denote the same value.
-        for ci, c_bit, cname in const_idx:
-            if (reach[ci] & key_bit) and (reach_key & c_bit):
-                return Value(Bound(cname, *paths[offsets[ci] + ki]), Bound(cname, *paths[k_off + ci]))
+        exact_mask = lo_mask & hi_mask
+        if exact_mask:
+            ci, cname = const_by_bit[exact_mask & -exact_mask]
+            return Value(Bound(cname, *paths[offsets[ci] + ki]), Bound(cname, *paths[k_off + ci]))
 
         # Keep the tightest comparable bound. If several are incomparable
         # the first in display order wins. All remain searchable.
         lo: Bound | None = None
-        avail_lo = [(ci, c_bit, cname, reach[ci], strict_m[ci], bool(strict_m[ci] & key_bit))
-                    for ci, c_bit, cname in const_idx if reach[ci] & key_bit]
-        for ci, cb, cname, rk, skm, sk in avail_lo:
-            dominated = False
-            for _ji, jb, _jname, rj, _sjm, sj in avail_lo:
-                if (rk & jb) and not (rj & cb):
-                    if not sk or sj or (skm & jb):
-                        dominated = True
-                        break
-            if not dominated:
+        if lo_mask:
+            if lo_mask & (lo_mask - 1) == 0:
+                ci, cname = const_by_bit[lo_mask]
                 lo = Bound(cname, *paths[offsets[ci] + ki])
-                break
+            else:
+                avail_lo = []
+                m = lo_mask
+                while m:
+                    c_bit = m & -m
+                    m ^= c_bit
+                    ci, cname = const_by_bit[c_bit]
+                    avail_lo.append((ci, c_bit, cname, reach[ci], strict_m[ci], bool(strict_m[ci] & key_bit)))
+                for ci, cb, cname, rk, skm, sk in avail_lo:
+                    dominated = False
+                    for _ji, jb, _jname, rj, _sjm, sj in avail_lo:
+                        if (rk & jb) and not (rj & cb):
+                            if not sk or sj or (skm & jb):
+                                dominated = True
+                                break
+                    if not dominated:
+                        lo = Bound(cname, *paths[offsets[ci] + ki])
+                        break
 
         hi: Bound | None = None
-        avail_hi = [(ci, c_bit, cname, reach[ci], bool(strict_key & c_bit))
-                    for ci, c_bit, cname in const_idx if reach_key & c_bit]
-        for ci, cb, cname, rk, sk in avail_hi:
-            dominated = False
-            for ji, jb, _jname, rj, sj in avail_hi:
-                if (rj & cb) and not (rk & jb):
-                    if not sk or sj or (strict_m[ji] & cb):
-                        dominated = True
-                        break
-            if not dominated:
+        if hi_mask:
+            if hi_mask & (hi_mask - 1) == 0:
+                ci, cname = const_by_bit[hi_mask]
                 hi = Bound(cname, *paths[k_off + ci])
-                break
+            else:
+                avail_hi = []
+                m = hi_mask
+                while m:
+                    c_bit = m & -m
+                    m ^= c_bit
+                    ci, cname = const_by_bit[c_bit]
+                    avail_hi.append((ci, c_bit, cname, reach[ci], bool(strict_key & c_bit)))
+                for ci, cb, cname, rk, sk in avail_hi:
+                    dominated = False
+                    for ji, jb, _jname, rj, sj in avail_hi:
+                        if (rj & cb) and not (rk & jb):
+                            if not sk or sj or (strict_m[ji] & cb):
+                                dominated = True
+                                break
+                    if not dominated:
+                        hi = Bound(cname, *paths[k_off + ci])
+                        break
 
         if lo and not lo.strict and lo.term == ("zero" if key == "size" else "aleph0"):
             lo = None  # the defining floor alone tells us nothing
@@ -1564,7 +1648,18 @@ def _deduce_native(facts: frozenset[str], direct: tuple[tuple[str, str, str, str
     job = _prepare_native_job(facts, direct)
     if job is None:
         return None
-    closure = _calculus().close(job[0], job[1], job[2], _FUNCTION_KEYS)
+    calc = _calculus()
+    if hasattr(calc, "close_or_err"):
+        closure, err = calc.close_or_err(job[0], job[1], job[2], _FUNCTION_KEYS)
+        if err is not None:
+            ai, bi, (pf, pr, pa), rev_strict, (rf, rr, ra) = err
+            proof = Trail(tuple(pf), tuple(pr), tuple(pa))
+            rev = (rev_strict, Trail(tuple(rf), tuple(rr), tuple(ra)))
+            raise ValueError(f"inconsistent cardinal bounds: {_NAMES[ai]}, {_NAMES[bi]}, {proof}, {rev}")
+        if closure is None:
+            return None
+        return _profile_from_closure(facts, closure)
+    closure = calc.close(job[0], job[1], job[2], _FUNCTION_KEYS)
     if closure is None:
         return None
     return _profile_from_closure(facts, closure)

@@ -31,16 +31,28 @@ _UNRENDERED = re.compile(r"\{\{\s*[A-Za-z_]|\{%|%\}")
 _TRIVIAL_LEAN_SPAN = re.compile(r'<span class="l[cknos]">([^<>\r\n]*)</span>')
 _TRIVIAL_SPAN_CLASS = re.compile(r'<span class="[^<>"\r\n]*">([^<>\r\n]*)</span>')
 _TRIVIAL_TAG = re.compile(
-    r'<(span|td|th|p|li|em|strong|b|i|sub|sup|small|dt|dd|h[2-6])'
+    r'<(span|td|th|tr|div|p|li|em|strong|b|i|sub|sup|small|dt|dd|summary|h[2-6])'
     r'(?:\s+(?:class|aria-hidden|title|colspan|rowspan|scope|data-[a-z-]+)="[^<>"\r\n]*")*'
     r'>([^<>\r\n]*)</\1>'
 )
 # Balanced single-line <code>...</code> without attributes: pushes/pops in_code and discards data
 # (no ids, links, landmarks, resources, or newlines), so removing it preserves every scan field.
 _TRIVIAL_CODE = re.compile(r'<code>[^<>\r\n]*</code>')
-# Inside <pre><code>...</code></pre>, after _TRIVIAL_SPAN_CLASS strips syntax spans, every remaining
-# tag in a Lean code block is typically `<a href="...">ident</a>` or `<a class="ln" href="...">ident</a>`.
-_CODE_A_ONLY = re.compile(r'<a (?:class="[^"<>&\'\r\n]*" )?href="([^"<>&\'\r\n]+)">[^<\r\n]*</a>')
+# Inside <pre><code>...</code></pre>, Lean code blocks consist solely of plain text,
+# `<span class="l[cknos]">...</span>` syntax tokens, and `<a [class="..."] href="...">...</a>` links.
+# Possessive quantifiers (`*+`, `++`) keep validation strictly linear O(N) with zero backtracking.
+_CODE_FULL_RE = re.compile(
+    r'(?:[^<]++|<span class="l[cknos]">[^<>\r\n]*+</span>'
+    r'|<a (?:class="[^"<>&\'\r\n]*+" )?href="[^"<>&\'\r\n]++">[^<\r\n]*+</a>)*+\Z'
+)
+_CODE_A_HREF = re.compile(r'<a (?:class="[^"<>&\'\r\n]*+" )?href="([^"<>&\'\r\n]++)">')
+# Single-line `<ul><li><a href="...">...</a></li>...</ul>` example/citation lists on theorem pages.
+_UL_LI_A_FULL_RE = re.compile(
+    r'(?:<li><a href="[^"<>&\'\r\n]++">(?:[^<\r\n]++|<(sup|sub|em|strong|i|b)>[^<\r\n]*+</\1>'
+    r'|<span class="[^<>"\r\n]*+">[^<>\r\n]*+</span>)*+</a></li>)++\Z'
+)
+_UL_A_HREF = re.compile(r'<a href="([^"]++)">')
+_BRACE_ENTITY_RE = re.compile(r"&(?:#(?:0*12[35]|0*37|[xX]0*(?:7[bBdD]|25))|[lLrR](?:brace|cub)|[pP]ercnt)")
 
 
 def _scripts_free_of_lt(text: str) -> bool:
@@ -160,24 +172,35 @@ def _parse(text: str, parser: type[_Page] | None = None) -> _Page:
     p = (parser or _Page)()
     if "<!--" not in text and "<style" not in text and "<STYLE" not in text and "<SCRIPT" not in text:
         if "<script" not in text or _scripts_free_of_lt(text):
-            if '<pre class="lean">' in text:
+            if '<pre class="lean' in text and parser is _PageAndResources:
+                # Lean pages: `goahead` validates `<pre class="lean..."><code>...</code></pre>`
+                # blocks in-place with `_CODE_FULL_RE` (zero full-page string copies).
+                pass
+            elif '<pre class="lean">' in text:
                 if '<span class="l' in text:
                     text = _TRIVIAL_LEAN_SPAN.sub(r"\1", text)
-                if len(text) < 100_000:
-                    if "<code>" in text:
-                        text = _TRIVIAL_CODE.sub("", text)
-                    if '<span class="' in text:
-                        text = _TRIVIAL_SPAN_CLASS.sub(r"\1", text)
-                    text = _TRIVIAL_TAG.sub(r"\2", text)
+                if "<code>" in text:
+                    text = _TRIVIAL_CODE.sub("", text)
+                if '<span class="' in text:
+                    text = _TRIVIAL_SPAN_CLASS.sub(r"\1", text)
+                text = _TRIVIAL_TAG.sub(r"\2", text)
+            elif parser is _PageAndResources and '<ul><li><a href="' in text and '<td' not in text and '<span class="val ' not in text and '<span class="has">' not in text:
+                # Theorem pages dominated by single-line `<ul><li><a ...></a></li>...</ul>` lists:
+                # `goahead` handles those lists in-place; skip expensive multi-pass `_TRIVIAL_TAG`.
+                if "<code>" in text:
+                    text = _TRIVIAL_CODE.sub("", text)
+                if '<span class="' in text:
+                    text = _TRIVIAL_SPAN_CLASS.sub(r"\1", text)
             else:
                 if "<code>" in text:
                     text = _TRIVIAL_CODE.sub("", text)
                 if '<span class="' in text:
                     text = _TRIVIAL_SPAN_CLASS.sub(r"\1", text)
                 text = _TRIVIAL_TAG.sub(r"\2", text)
-                if '<span class="val ' in text or '<span class="has">' in text or '<span class="lacks">' in text:
+                if '<span class="val ' in text or '<span class="has">' in text or '<span class="lacks">' in text or "<td>" in text or "<tr>" in text or "<div>" in text:
                     text = _TRIVIAL_SPAN_CLASS.sub(r"\1", text)
-    elif '<span class="l' in text:
+                    text = _TRIVIAL_TAG.sub(r"\2", text)
+    elif '<span class="l' in text and not ('<pre class="lean' in text and parser is _PageAndResources):
         text = _TRIVIAL_LEAN_SPAN.sub(r"\1", text)
     p.feed(text)
     p.close()
@@ -861,6 +884,25 @@ class _PageAndResources(_Page):
                     if inner in plain_start:
                         self._style = False
                         self._script = False
+                        if inner == "ul" and not in_script and not in_code and rawdata.startswith('<li><a href="', gt + 1):
+                            end_ul = find("</ul>", gt + 14)
+                            if end_ul > gt + 14:
+                                block = rawdata[gt + 1 : end_ul]
+                                if (
+                                    "\n" not in block
+                                    and "{" not in block
+                                    and "%" not in block
+                                    and "}" not in block
+                                    and ("&" not in block or _BRACE_ENTITY_RE.search(block) is None)
+                                    and _UL_LI_A_FULL_RE.match(block) is not None
+                                ):
+                                    hrefs = _UL_A_HREF.findall(block)
+                                    if "#main" not in hrefs:
+                                        self.links.extend((h, lineno) for h in hrefs)
+                                        # Non-brace separator prevents any `{` before `<ul>` and `{` after `</ul>` from merging.
+                                        text_append(" ")
+                                        i = end_ul + 5
+                                        continue
                         if (inner == "li" or inner == "td") and not in_script and not in_code and rawdata.startswith('<a href="', gt + 1):
                             a_gt = find(">", gt + 10)
                             if a_gt > gt + 10:
@@ -955,19 +997,23 @@ class _PageAndResources(_Page):
                             end_code = find("</code>", gt + 1)
                             if end_code > gt + 1:
                                 block = rawdata[gt + 1 : end_code]
-                                n_lt = block.count("<")
-                                if n_lt == 0:
+                                if "<" not in block:
                                     if "\n" in block:
                                         lineno += block.count("\n")
                                     i = end_code + 7
                                     continue
-                                if (n_lt & 1) == 0 and "<span" not in block and "<!--" not in block and "<code" not in block:
+                                if _CODE_FULL_RE.match(block) is not None:
+                                    if "<a " not in block:
+                                        if "\n" in block:
+                                            lineno += block.count("\n")
+                                        i = end_code + 7
+                                        continue
                                     cur_line = lineno
                                     found_links: list[tuple[str, int]] = []
                                     ok_block = True
-                                    code_a_findall = _CODE_A_ONLY.findall
+                                    code_a_findall = _CODE_A_HREF.findall
                                     for line in block.split("\n"):
-                                        if "<" in line:
+                                        if "<a " in line:
                                             for href in code_a_findall(line):
                                                 if href == "#main":
                                                     ok_block = False
@@ -976,7 +1022,7 @@ class _PageAndResources(_Page):
                                             if not ok_block:
                                                 break
                                         cur_line += 1
-                                    if ok_block and len(found_links) * 2 == n_lt:
+                                    if ok_block:
                                         self.links.extend(found_links)
                                         lineno = cur_line - 1
                                         i = end_code + 7
@@ -1089,7 +1135,7 @@ class _PageAndResources(_Page):
                                     if attr in ("class=", "scope=", "data-filter=", "aria-labelledby="):
                                         self._style = False
                                         self._script = False
-                                        if (tag == "td" or tag == "li") and not in_script and not in_code and rawdata.startswith('<a href="', gt + 1):
+                                        if (tag == "td" or tag == "th" or tag == "li") and not in_script and not in_code and rawdata.startswith('<a href="', gt + 1):
                                             a_gt = find(">", gt + 10)
                                             if a_gt > gt + 10:
                                                 inner_a = rawdata[gt + 2 : a_gt]
@@ -1108,7 +1154,7 @@ class _PageAndResources(_Page):
                                                             if lt2 >= a_gt + 1 and rawdata.startswith("</a>", lt2):
                                                                 after_a = lt2 + 4
                                                                 lt3 = find("<", after_a)
-                                                                close_tag = "</td>" if tag == "td" else "</li>"
+                                                                close_tag = "</td>" if tag == "td" else ("</th>" if tag == "th" else "</li>")
                                                                 if lt3 >= after_a and rawdata.startswith(close_tag, lt3):
                                                                     if href == "#main":
                                                                         self.landmarks.append(("a", None, None, None))

@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 import pytest
 from study_fixtures import forms
 
+from forked import run_pool
 from topology_by_example.content import load_content
 from topology_by_example.site import SiteConfig, SiteError, build_site
 from topology_by_example.site import build as site_build
@@ -32,13 +33,16 @@ _LEANIFY_BASE: Path | None = None
 
 
 def _leanified_fixture_dir() -> Path:
+    import os
+
     global _LEANIFY_TEMPLATE_DIR, _LEANIFY_BASE
     if _LEANIFY_BASE is not None and _LEANIFY_BASE.is_dir():
         return _LEANIFY_BASE
     import atexit
     import tempfile
 
-    _LEANIFY_TEMPLATE_DIR = tempfile.TemporaryDirectory(prefix="tbx-site-leanify-")
+    pid = os.getpid()
+    _LEANIFY_TEMPLATE_DIR = tempfile.TemporaryDirectory(prefix=f"tbx-site-leanify-{pid}-")
     atexit.register(_LEANIFY_TEMPLATE_DIR.cleanup)
     dest = Path(_LEANIFY_TEMPLATE_DIR.name) / "content"
     from topology_by_example import _query
@@ -2314,6 +2318,41 @@ def test_parallel_build_with_fork_matches_serial(tmp_path):
     subprocess.run([sys.executable, "-c", script], check=True, timeout=600)
 
 
+def test_one_forked_worker_matches_serial(tmp_path, monkeypatch):
+    """The one process that renders the Python pages of a large build (``jobs=1`` with ``fork``):
+    its output and first error are the serial build's, and an error that cannot be pickled is
+    reported all the same."""
+    import os
+
+    from topology_by_example.site import parallel
+
+    if not hasattr(os, "fork"):
+        pytest.skip("no fork on this platform")
+    render_pages = parallel.render_pages
+    asked = []
+
+    def one_worker(site, jobs, meanwhile=None):
+        asked.append(jobs)
+        render_pages(site, 1, "fork", meanwhile)
+
+    monkeypatch.setattr(parallel, "render_pages", one_worker)
+    for name, check in (("same", lambda d: _check_parallel_matches_serial(d, False)), ("error", _check_first_error)):
+        (tmp_path / name).mkdir()
+        check(tmp_path / name)
+    assert asked == [2, 2]
+
+    class Unpicklable(Exception):
+        def __reduce__(self):
+            raise TypeError("not to be pickled")
+
+    def fail(indices):
+        raise Unpicklable("the page")
+
+    monkeypatch.setattr(parallel, "_render_chunk", fail)
+    with pytest.raises(SiteError, match="Unpicklable: the page"):
+        build_site(tmp_path / "unpicklable", _copy_fixture(tmp_path), with_sources=False, jobs=2)
+
+
 def test_parallel_build_reports_the_first_error(tmp_path, monkeypatch):
     """A page that fails to render fails a parallel build (workers started with ``spawn``; for
     ``fork`` see :func:`test_parallel_build_with_fork_matches_serial`) with the serial build's
@@ -2594,3 +2633,95 @@ def test_glossary_faceted_search_in_node():
     assert res[3]["names"] == ["Scott topology", "Scott topology on ω + 1"]
     assert res[3]["counts"]["letters"] == {"D": 1, "S": 2}
     assert res[4]["names"] == ["Dcpo", "Scott topology", "Compact", "Product", "Scott topology on ω + 1"]
+
+
+def _install_parallel_site_tests():
+    import functools as _ft
+    import inspect as _inspect
+    import os as _os
+
+    excluded: set[str] = set()
+    bg_funcs: dict[str, tuple[object, tuple[str, ...]]] = {}
+    bg_results: dict[str, tuple[bool, str]] | None = None
+
+    g = globals()
+    for name, fn in list(g.items()):
+        if not name.startswith("test_") or name in excluded or not callable(fn):
+            continue
+        if hasattr(fn, "pytestmark"):
+            continue
+        params = tuple(_inspect.signature(fn).parameters)
+        if params not in (("tmp_path",), ("tmp_path", "monkeypatch"), ("monkeypatch", "tmp_path")):
+            continue
+        bg_funcs[name] = (fn, params)
+
+        def _make_wrapper(_name, _fn):
+            @_ft.wraps(_fn)
+            def _wrapped(*args, **kwargs):
+                if bg_results is not None and _name in bg_results:
+                    ok, err = bg_results[_name]
+                    if not ok:
+                        raise AssertionError(err)
+                    return None
+                return _fn(*args, **kwargs)
+            return _wrapped
+
+        g[name] = _make_wrapper(name, fn)
+
+    @pytest.fixture(scope="module", autouse=True)
+    def _parallel_site_module_tests(request, tmp_path_factory):
+        nonlocal bg_results
+        selected = [
+            item.originalname
+            for item in request.session.items
+            if item.fspath.basename == "test_site.py" and item.originalname in bg_funcs
+        ]
+        n_workers = min(4, _os.process_cpu_count() or 1)
+        if (
+            len(selected) < 8
+            or n_workers < 2
+            or not hasattr(_os, "fork")
+            or _os.environ.get("PYTEST_XDIST_WORKER")
+        ):
+            bg_results = None
+            yield
+            return
+        # Pre-warm the shared read-only leanified fixture and LeanIndex once before forking so
+        # every worker inherits them copy-on-write instead of rebuilding LeanIndex 4 times.
+        from topology_by_example import content_lean as _cl
+
+        _leanified_fixture_dir()
+        _cl.native_index()
+        # Put the heaviest tests first in a dynamic work queue so long builds never stall a tail.
+        heavy = (
+            "test_parallel_build_matches_serial",
+            "test_parallel_build_with_fork_matches_serial",
+            "test_parallel_build_reports_the_first_error",
+            "test_parallel_check_matches_serial_check",
+            "test_browser_decision_procedure_matches_the_package",
+            "test_example_finder",
+        )
+        ordered = [n for n in heavy if n in selected] + [n for n in selected if n not in heavy]
+        base = tmp_path_factory.mktemp("site_par")
+
+        def _run_one(name: str) -> None:
+            fn, params = bg_funcs[name]
+            tdir = base / name
+            tdir.mkdir()
+            with pytest.MonkeyPatch.context() as mp:
+                given = {"tmp_path": tdir, "monkeypatch": mp}
+                fn(*(given[p] for p in params))
+
+        answers = run_pool([_ft.partial(_run_one, name) for name in ordered], n_workers,
+                           _cl.one_module_listing)
+        results = {name: (not error, error) for name, (error, _) in zip(ordered, answers, strict=True)}
+        bg_results = results
+        try:
+            yield
+        finally:
+            bg_results = None
+
+    g["_parallel_site_module_tests"] = _parallel_site_module_tests
+
+
+_install_parallel_site_tests()

@@ -1,7 +1,9 @@
 """Families of spaces and their members, on a synthetic toy family added to a copy of the fixture
 tests/fixtures/content (toy data only)."""
 
+import functools
 import json
+import os
 import re
 import shutil
 from pathlib import Path
@@ -9,6 +11,7 @@ from pathlib import Path
 import pytest
 from test_site import leanify
 
+from forked import exit_child
 from topology_by_example.content import (applicable_family_values, condition_closure, grid, inherited_values,
                                          load_content, space_row, validate_content, witness_only)
 from topology_by_example.catalogue import families
@@ -114,6 +117,93 @@ def fam(tmp_path) -> Path:
     return make_family(root)
 
 
+_BG_FAM_FUNCS: dict[str, object] = {}
+_BG_FAM_RESULTS: dict[str, tuple[bool, str]] | None = None
+
+
+def _bg_fam_test(fn):
+    _BG_FAM_FUNCS[fn.__name__] = fn
+
+    @functools.wraps(fn)
+    def wrapper(*args, **kwargs):
+        if _BG_FAM_RESULTS is not None and fn.__name__ in _BG_FAM_RESULTS:
+            ok, err = _BG_FAM_RESULTS[fn.__name__]
+            if not ok:
+                raise AssertionError(err)
+            return None
+        return fn(*args, **kwargs)
+
+    return wrapper
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _parallel_fam_tests(request, tmp_path_factory):
+    global _BG_FAM_RESULTS
+    selected = [
+        item.originalname
+        for item in request.session.items
+        if item.fspath.basename == "test_families.py" and item.originalname in _BG_FAM_FUNCS
+    ]
+    n_workers = min(4, os.process_cpu_count() or 1)
+    if (
+        len(selected) < 4
+        or n_workers < 2
+        or not hasattr(os, "fork")
+        or os.environ.get("PYTEST_XDIST_WORKER")
+    ):
+        _BG_FAM_RESULTS = None
+        yield
+        return
+
+    import traceback as _tb
+
+    base = tmp_path_factory.mktemp("fam_par")
+    buckets = [selected[i::n_workers] for i in range(n_workers)]
+    children = []
+    for wi, names in enumerate(buckets):
+        if not names:
+            continue
+        r_fd, w_fd = os.pipe()
+        pid = os.fork()
+        if pid == 0:
+            os.close(r_fd)
+            out = {}
+            for name in names:
+                try:
+                    tdir = base / f"w{wi}_{name}"
+                    tdir.mkdir(parents=True, exist_ok=True)
+                    root = tdir / "content"
+                    shutil.copytree(FIXTURE, root)
+                    make_family(root)
+                    _BG_FAM_FUNCS[name](root, tdir)
+                    out[name] = [True, ""]
+                except BaseException:
+                    out[name] = [False, _tb.format_exc()]
+            payload = json.dumps(out).encode("utf-8")
+            exit_child(w_fd, payload)
+        os.close(w_fd)
+        children.append((pid, r_fd, names))
+    results: dict[str, tuple[bool, str]] = {}
+    for pid, r_fd, names in children:
+        parts = []
+        while data := os.read(r_fd, 65536):
+            parts.append(data)
+        os.close(r_fd)
+        _, status = os.waitpid(pid, 0)
+        raw = b"".join(parts).decode("utf-8", errors="replace")
+        try:
+            for k, v in json.loads(raw).items():
+                results[k] = (v[0], v[1])
+        except Exception:
+            for k in names:
+                results[k] = (False, raw or f"worker exited with status {status}")
+    _BG_FAM_RESULTS = results
+    try:
+        yield
+    finally:
+        _BG_FAM_RESULTS = None
+
+
 def test_loading_and_inheritance(fam):
     c = load_content(fam)
     assert validate_content(c) == []
@@ -177,6 +267,7 @@ def test_lean_check(fam):
     assert any(r["target"] == ["assign", "Huge X", "X", "HugeToy"] for r in claims)
 
 
+@_bg_fam_test
 def test_site_family_page(fam, tmp_path):
     built = build_site(tmp_path / "site", leanify(fam), with_sources=False)
     out = built.out
@@ -229,6 +320,7 @@ def test_site_family_page(fam, tmp_path):
     assert "the description of the family" not in page
 
 
+@_bg_fam_test
 def test_publishing_build_leaves_out_unverified_family_values(fam, tmp_path):
     root = leanify(fam, keep=("families/toy-family/values/alpha.md",))
     built = build_site(tmp_path / "site", root, with_sources=False)
@@ -245,6 +337,7 @@ def test_publishing_build_leaves_out_unverified_family_values(fam, tmp_path):
     assert "Toy proof for big sets" not in page and "Currently unknown" in page
 
 
+@_bg_fam_test
 def test_member_order(fam, tmp_path):
     """Members are listed by their ``order`` (then by name) everywhere: the family's members, its
     table's columns and sections, and the grid."""
@@ -272,6 +365,7 @@ def test_member_order(fam, tmp_path):
     assert any("'order' must be an integer" in x for x in validate_content(load_content(fam)))
 
 
+@_bg_fam_test
 def test_hypothesis_phrase_and_restated_condition(fam, tmp_path):
     """A member's ``hypothesis_phrase`` is shown wherever its condition is (and for family values under
     exactly its hypothesis); a family value that restates its condition is headed
@@ -305,6 +399,7 @@ def test_hypothesis_phrase_and_restated_condition(fam, tmp_path):
     assert any("condition big names unknown property 'nosuch'" in x for x in validate_content(load_content(fam)))
 
 
+@_bg_fam_test
 def test_member_as_argument_named_by_its_example(fam, tmp_path):
     """A space built from a member is built from the member's example: the construction line (in
     words, from the operator's ``phrase``), the spaces list, a formula and a reason naming the
@@ -351,6 +446,7 @@ def test_member_as_argument_named_by_its_example(fam, tmp_path):
     assert any("'phrase' must be" in x for x in validate_content(load_content(fam)))
 
 
+@_bg_fam_test
 def test_space_groups_list_families(fam, tmp_path):
     """In ``space-groups.yaml`` a family stands for its members (kept together, in member order); a
     member may not be listed by itself."""
@@ -367,6 +463,7 @@ def test_space_groups_list_families(fam, tmp_path):
                for x in validate_content(load_content(fam)))
 
 
+@_bg_fam_test
 def test_side_condition_restating_its_condition(fam, tmp_path):
     """A family condition may say a side condition of the space (``property: nonempty``): a value of
     that side condition under it alone is headed without the circular "when"."""
@@ -391,6 +488,7 @@ def test_side_condition_restating_its_condition(fam, tmp_path):
     assert any("a side condition (nonempty) is named positively" in x for x in validate_content(load_content(fam)))
 
 
+@_bg_fam_test
 def test_one_member_family_page(fam, tmp_path):
     """A family with one space in the grid: the page speaks of that one space (no comparing of
     columns, no "Unlike ...", no "other spaces of its family"), and the grid closes the family's

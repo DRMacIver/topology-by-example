@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+from concurrent.futures import ThreadPoolExecutor
 import functools
 import importlib.util
 import json
@@ -11,6 +12,8 @@ from pathlib import Path
 import subprocess
 import sys
 import urllib.request
+
+import pytest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SHARDS_PATH = REPO_ROOT / "tools" / "lean_ci_shards.py"
@@ -34,78 +37,7 @@ def _live_plan_17_workers() -> dict:
     return _load_shards_module().compute_plan(REPO_ROOT / "lean", workers=17, max_waves=9)
 
 
-def _live_plan(shards, lean_dir: Path) -> dict:
-    """``compute_plan(lean_dir, workers=17, max_waves=9)`` on the repository's Lean tree: the
-    planner is deterministic, so the plan three tests start from is computed once, and each gets
-    its own copy."""
-    assert shards is _load_shards_module() and lean_dir == REPO_ROOT / "lean"
-    return copy.deepcopy(_live_plan_17_workers())
-
-
-def test_simulation_cost_is_independent_of_set_order():
-    """Keep tasks at a wave's exact budget on the same side of the cutoff."""
-    shards = _load_shards_module()
-    cpu = {"a": 0.1, "b": 0.2, "c": 0.3}
-    deps = {key: set() for key in cpu}
-
-    class OrderedSet(set):
-        def __init__(self, order):
-            super().__init__(order)
-            self.order = order
-
-        def __iter__(self):
-            return iter(self.order)
-
-    for order in ("abc", "cba"):
-        total, _, _ = shards._sim_4cpu(OrderedSet(order), deps, cpu)
-        assert total == 0.6
-
-
-def test_live_plan_is_complete_disjoint_and_topologically_valid():
-    shards = _load_shards_module()
-    lean_dir = REPO_ROOT / "lean"
-    plan = shards.compute_plan(lean_dir, workers=19, max_waves=9)
-
-    assert plan["schema_version"] == 3
-    assert plan["total_modules"] > 2000
-    assert 2 <= plan["num_waves"] <= 9
-    assert len(plan["workers"]) == 19
-    assert len(plan["waves"]) == plan["num_waves"]
-    assert plan["merge"]["modules"]
-    assert plan["wave0_planned_cpu"]
-
-    # 19 persistent workers + 1 pipelined Merge+Lint job = 20 concurrent runners.
-    assert len(plan["workers"]) + 1 <= 20
-    for wi, shard_ids in enumerate(plan["waves"]):
-        assert 1 <= len(shard_ids) <= 19
-        for sid in shard_ids:
-            assert plan["shards"][sid]["wave_index"] == wi
-            # Workers do zero linting; Merge lints all waves (w0..W-2 pipelined, W-1 in merge).
-            assert plan["shards"][sid]["lint_modules"] == []
-
-    # Total uploaded + merge modules must equal total_modules with zero overlap.
-    owned: set[str] = set()
-    for s in plan["shards"].values():
-        ups = set(s["upload_modules"])
-        assert not (owned & ups)
-        owned |= ups
-    merge_mods = set(plan["merge"]["modules"])
-    assert not (owned & merge_mods)
-    owned |= merge_mods
-    assert len(owned) == plan["total_modules"]
-
-    # Every TopologyByExample.* module must be linted exactly once across wave_lint + merge.
-    lint_seen: set[str] = set()
-    for mods in plan["wave_lint"].values():
-        assert not (lint_seen & set(mods))
-        lint_seen |= set(mods)
-    assert not (lint_seen & set(plan["merge"]["lint_modules"]))
-    lint_seen |= set(plan["merge"]["lint_modules"])
-    expected_lint = {m for m in owned if m.startswith("TopologyByExample.")}
-    assert lint_seen == expected_lint
-
-
-def test_live_rebalance_deterministic_and_balances_heterogeneous_vms(tmp_path: Path):
+def _run_live_rebalance(tmp_path: Path):
     shards = _load_shards_module()
     lean_dir = REPO_ROOT / "lean"
     plan_path = tmp_path / "plan.json"
@@ -150,12 +82,340 @@ def test_live_rebalance_deterministic_and_balances_heterogeneous_vms(tmp_path: P
         stderr=subprocess.PIPE,
         text=True,
     )
-    p1 = shards.rebalance_plan(plan_path, lean_dir, build_dir, out1, after_wave=0)
+    timings = shards._load_timings(shards.DEFAULT_TIMINGS_PATH)
+    live_graph = shards._load_graph(lean_dir, timings)
+    p1 = shards.rebalance_plan(plan_path, lean_dir, build_dir, out1, after_wave=0, _graph=live_graph)
     _, stderr = proc.communicate()
     assert proc.returncode == 0, f"rebalance subprocess failed: {stderr}"
+    out1_text = out1.read_text(encoding="utf-8")
+    out2_text = out2.read_text(encoding="utf-8")
+
+    silo_w = p1["silo"]["worker"]
+    silo_workers = {s["worker"] for s in p1["silos"]}
+    wave_workers = [w for w in p1["workers"] if w not in silo_workers]
+    fastest_wave_w = min(wave_workers, key=lambda w: p1["worker_speeds"][w])
+    non_silo_idx = int(fastest_wave_w)
+    w1_speeds = [
+        round(1.0 + (0.20 if idx == non_silo_idx else -0.20 if idx == 12 else 0.0), 3)
+        for idx in range(17)
+    ]
+    for idx, ratio in enumerate(w1_speeds):
+        if f"{idx:02d}" == silo_w:
+            continue
+        (speeds_dir / f"w1-{idx:02d}.json").write_text(
+            json.dumps({"worker": f"{idx:02d}", "wave_index": 1, "speed_ratio": ratio}),
+            encoding="utf-8",
+        )
+    out3 = tmp_path / "rebalanced_w1.json"
+    p3 = shards.rebalance_plan(out1, lean_dir, build_dir, out3, after_wave=1, _graph=live_graph)
+    return init_plan, speeds, out1_text, out2_text, p1, p3
+
+
+def _run_dual_silos(tmp_path: Path):
+    shards = _load_shards_module()
+    lean_dir = REPO_ROOT / "lean"
+    plan_path = tmp_path / "plan.json"
+    init_plan = _live_plan(shards, lean_dir)
+    plan_path.write_text(json.dumps(init_plan), encoding="utf-8")
+
+    speeds = [
+        0.74, 0.76, 0.78, 0.80, 0.81, 0.82, 0.83, 0.84, 0.85, 0.86, 0.87, 0.88,
+        1.54, 1.56, 1.58, 1.60, 1.62,
+    ]
+    build_dir = tmp_path / "build"
+    speeds_dir = build_dir / "_ci_speeds"
+    speeds_dir.mkdir(parents=True)
+    for idx, ratio in enumerate(speeds):
+        (speeds_dir / f"w0-{idx:02d}.json").write_text(
+            json.dumps({"worker": f"{idx:02d}", "wave_index": 0, "speed_ratio": ratio}),
+            encoding="utf-8",
+        )
+    timings = shards._load_timings(shards.DEFAULT_TIMINGS_PATH)
+    live_graph = shards._load_graph(lean_dir, timings)
+    out0 = tmp_path / "r0.json"
+    p0 = shards.rebalance_plan(plan_path, lean_dir, build_dir, out0, after_wave=0, _graph=live_graph)
+    silo_workers = [s["worker"] for s in p0["silos"]]
+    out1 = tmp_path / "r1.json"
+    p1 = shards.rebalance_plan(out0, lean_dir, build_dir, out1, after_wave=1, _graph=live_graph)
+    for wi in (1, 2):
+        for idx, ratio in enumerate(speeds):
+            w = f"{idx:02d}"
+            if w in silo_workers:
+                continue
+            (speeds_dir / f"w{wi}-{w}.json").write_text(
+                json.dumps({"worker": w, "wave_index": wi, "speed_ratio": ratio}),
+                encoding="utf-8",
+            )
+    out2 = tmp_path / "r2.json"
+    p2 = shards.rebalance_plan(out1, lean_dir, build_dir, out2, after_wave=2, _graph=live_graph)
+    out2_b = tmp_path / "r2_b.json"
+    p2_b = shards.rebalance_plan(out1, lean_dir, build_dir, out2_b, after_wave=2, _graph=live_graph)
+    return init_plan, out0, p0, p1, out2, p2, p2_b
+
+
+def _run_warm_rebuild(tmp_path: Path):
+    shards = _load_shards_module()
+    repo = tmp_path / "repo"
+    lean_dir = repo / "lean"
+    pkg = lean_dir / "Demo"
+    pkg.mkdir(parents=True)
+
+    (lean_dir / "lakefile.toml").write_text(
+        'name = "Demo"\ndefaultTargets = ["Demo"]\n\n[[lean_lib]]\nname = "Demo"\nglobs = ["Demo.+"]\n',
+        encoding="utf-8",
+    )
+    (pkg / "Core.lean").write_text(
+        "module\npublic section\n\nprivate theorem hidden : True := by\n  trivial\n\n"
+        "theorem pubThm : True := by\n  trivial\n\nend\n",
+        encoding="utf-8",
+    )
+    (pkg / "ImportAllUser.lean").write_text(
+        "module\nimport all Demo.Core\npublic section\ntheorem u : True := by\n  trivial\nend\n",
+        encoding="utf-8",
+    )
+    for i in range(6):
+        (pkg / f"Leaf{i}.lean").write_text(
+            f"module\npublic import Demo.Core\npublic section\ntheorem l{i} : True := by\n  trivial\nend\n",
+            encoding="utf-8",
+        )
+    (pkg / "NonModule.lean").write_text(
+        "theorem nm : True := by\n  trivial\n",
+        encoding="utf-8",
+    )
+    (pkg / "NonModuleUser.lean").write_text(
+        "import Demo.NonModule\ntheorem nmu : True := by\n  trivial\n",
+        encoding="utf-8",
+    )
+
+    def git(*args: str) -> str:
+        return subprocess.check_output(
+            ["git", "-c", "user.email=test@example.com", "-c", "user.name=Test", *args],
+            cwd=repo,
+            text=True,
+        ).strip()
+
+    git("init", "-q")
+    git("add", ".")
+    git("commit", "-q", "-m", "base")
+    base_sha = git("rev-parse", "HEAD")
+
+    timings_path = tmp_path / "timings.json"
+    timings_path.write_text(
+        json.dumps({f"Demo.Leaf{i}": 10.0 for i in range(6)} | {"Demo.Core": 5.0}),
+        encoding="utf-8",
+    )
+    res0 = shards.estimate_warm_rebuild(
+        lean_dir, base_sha, "HEAD", timings_path=timings_path, max_impacted_modules=5, repo_root=repo
+    )
+    (pkg / "Core.lean").write_text(
+        "module\npublic section\n\nprivate theorem hidden : True := by\n  exact True.intro\n\n"
+        "theorem pubThm : True := by\n  exact True.intro\n\nend\n",
+        encoding="utf-8",
+    )
+    git("commit", "-qam", "proof-only")
+    res_proof = shards.estimate_warm_rebuild(
+        lean_dir, base_sha, "HEAD", timings_path=timings_path, max_impacted_modules=5, repo_root=repo
+    )
+    (pkg / "Core.lean").write_text(
+        "module\npublic section\n\ntheorem hidden : True := by\n  exact True.intro\n\n"
+        "theorem pubThm : True := by\n  exact True.intro\n\nend\n",
+        encoding="utf-8",
+    )
+    git("commit", "-qam", "expose-public")
+    res_pub = shards.estimate_warm_rebuild(
+        lean_dir, base_sha, "HEAD", timings_path=timings_path, max_impacted_modules=5, repo_root=repo
+    )
+    head_before_nm = git("rev-parse", "HEAD")
+    (pkg / "NonModule.lean").write_text(
+        "theorem nm : True := by\n  exact True.intro\n",
+        encoding="utf-8",
+    )
+    git("commit", "-qam", "non-module-edit")
+    res_nm = shards.estimate_warm_rebuild(
+        lean_dir, head_before_nm, "HEAD", timings_path=timings_path, max_impacted_modules=5, repo_root=repo
+    )
+    return res0, res_proof, res_pub, res_nm
+
+
+def _run_synthetic_hashseed(tmp_path: Path):
+    lean_dir = tmp_path / "lean"
+    pkg = lean_dir / "Demo"
+    pkg.mkdir(parents=True)
+    (lean_dir / "lakefile.toml").write_text(
+        'name = "Demo"\ndefaultTargets = ["Demo"]\n\n[[lean_lib]]\nname = "Demo"\nglobs = ["Demo.+"]\n',
+        encoding="utf-8",
+    )
+    timings: dict[str, float] = {}
+    for i in range(20):
+        (pkg / f"L0_{i:02d}.lean").write_text("module\n", encoding="utf-8")
+        timings[f"Demo.L0_{i:02d}"] = 2.1 + (i % 7) * 0.3
+    for i in range(20):
+        d1 = f"Demo.L0_{i:02d}"
+        d2 = f"Demo.L0_{(i + 1) % 20:02d}"
+        (pkg / f"L1_{i:02d}.lean").write_text(
+            f"module\npublic import {d1}\npublic import {d2}\n", encoding="utf-8"
+        )
+        timings[f"Demo.L1_{i:02d}"] = 25.1 + (i % 5) * 0.2 if i % 4 == 0 else 4.3 + (i % 6) * 0.1
+    for i in range(20):
+        d1 = f"Demo.L1_{i:02d}"
+        d2 = f"Demo.L1_{(i + 3) % 20:02d}"
+        (pkg / f"L2_{i:02d}.lean").write_text(
+            f"module\npublic import {d1}\npublic import {d2}\n", encoding="utf-8"
+        )
+        timings[f"Demo.L2_{i:02d}"] = 5.7 + (i % 5) * 0.3
+    timings_path = tmp_path / "timings.json"
+    timings_path.write_text(json.dumps(timings), encoding="utf-8")
+    script = f"""
+import importlib.util, json, tempfile
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location("lean_ci_shards", {str(SHARDS_PATH)!r})
+m = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m)
+
+# 1. Non-associative float sums inside _sim_4cpu must be exact across hash seeds.
+nodes = {{f"M{{i:02d}}" for i in range(30)}}
+deps = {{u: set() for u in nodes}}
+cpu = {{f"M{{i:02d}}": (1e16 if i == 0 else 25.1 if i % 3 == 0 else 0.1 * (i + 1)) for i in range(30)}}
+sim_res = m._sim_4cpu(nodes, deps, cpu)
+
+# 2. Synthetic multi-wave compute_plan and rebalance_plan must be byte-identical.
+lean_dir = Path({str(lean_dir)!r})
+timings_path = Path({str(timings_path)!r})
+plan = m.compute_plan(lean_dir, workers=4, max_waves=6, timings_path=timings_path)
+plan_json = json.dumps(plan, indent=2)
+
+with tempfile.TemporaryDirectory() as td:
+    td_p = Path(td)
+    plan_path = td_p / "plan.json"
+    plan_path.write_text(plan_json, encoding="utf-8")
+    bdir = td_p / "build"
+    sdir = bdir / "_ci_speeds"
+    sdir.mkdir(parents=True)
+    for idx, ratio in enumerate((0.77, 0.93, 1.11, 1.37)):
+        (sdir / f"w0-{{idx:02d}}.json").write_text(
+            json.dumps({{"worker": f"{{idx:02d}}", "wave_index": 0, "speed_ratio": ratio}}),
+            encoding="utf-8",
+        )
+    out_path = td_p / "rebalanced.json"
+    m.rebalance_plan(plan_path, lean_dir, bdir, out_path, after_wave=0, timings_path=timings_path)
+    reb_json = out_path.read_text(encoding="utf-8")
+
+print(json.dumps({{"sim": [repr(x) for x in sim_res], "plan": plan_json, "reb": reb_json}}))
+"""
+    return _run_with_hash_seeds(script, seeds=("0", "7", "42"))
+
+
+def _run_live_hashseed():
+    script = f"""
+import importlib.util, json
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location("lean_ci_shards", {str(SHARDS_PATH)!r})
+m = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m)
+
+plan = m.compute_plan(Path({str(REPO_ROOT / "lean")!r}), workers=8, max_waves=9)
+print(json.dumps(plan, indent=2))
+"""
+    return _run_with_hash_seeds(script, seeds=("0", "7"))
+
+
+@pytest.fixture(scope="module")
+def _heavy_shard_runs(tmp_path_factory):
+    """Run the 6 independent subprocess/plan/rebalance tasks concurrently across worker threads."""
+    shards = _load_shards_module()
+    lean_dir = REPO_ROOT / "lean"
+    dirs = {k: tmp_path_factory.mktemp(k) for k in ("rebal", "silos", "warm", "syn")}
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        # Start subprocess tasks immediately (zero GIL contention) while warming the shared
+        # Lean-tree scan + 17-worker plan once on the main thread.
+        futs = {
+            "warm": pool.submit(_run_warm_rebuild, dirs["warm"]),
+            "syn": pool.submit(_run_synthetic_hashseed, dirs["syn"]),
+            "live": pool.submit(_run_live_hashseed),
+        }
+        _live_plan_17_workers()
+        futs["plan19"] = pool.submit(shards.compute_plan, lean_dir, workers=19, max_waves=9)
+        futs["rebal"] = pool.submit(_run_live_rebalance, dirs["rebal"])
+        futs["silos"] = pool.submit(_run_dual_silos, dirs["silos"])
+        return {k: f.result() for k, f in futs.items()}
+
+
+def _live_plan(shards, lean_dir: Path) -> dict:
+    """``compute_plan(lean_dir, workers=17, max_waves=9)`` on the repository's Lean tree: the
+    planner is deterministic, so the plan three tests start from is computed once, and each gets
+    its own copy."""
+    assert shards is _load_shards_module() and lean_dir == REPO_ROOT / "lean"
+    return copy.deepcopy(_live_plan_17_workers())
+
+
+def test_simulation_cost_is_independent_of_set_order():
+    """Keep tasks at a wave's exact budget on the same side of the cutoff."""
+    shards = _load_shards_module()
+    cpu = {"a": 0.1, "b": 0.2, "c": 0.3}
+    deps = {key: set() for key in cpu}
+
+    class OrderedSet(set):
+        def __init__(self, order):
+            super().__init__(order)
+            self.order = order
+
+        def __iter__(self):
+            return iter(self.order)
+
+    for order in ("abc", "cba"):
+        total, _, _ = shards._sim_4cpu(OrderedSet(order), deps, cpu)
+        assert total == 0.6
+
+
+def test_live_plan_is_complete_disjoint_and_topologically_valid(_heavy_shard_runs):
+    plan = _heavy_shard_runs["plan19"]
+
+    assert plan["schema_version"] == 3
+    assert plan["total_modules"] > 2000
+    assert 2 <= plan["num_waves"] <= 9
+    assert len(plan["workers"]) == 19
+    assert len(plan["waves"]) == plan["num_waves"]
+    assert plan["merge"]["modules"]
+    assert plan["wave0_planned_cpu"]
+
+    # 19 persistent workers + 1 pipelined Merge+Lint job = 20 concurrent runners.
+    assert len(plan["workers"]) + 1 <= 20
+    for wi, shard_ids in enumerate(plan["waves"]):
+        assert 1 <= len(shard_ids) <= 19
+        for sid in shard_ids:
+            assert plan["shards"][sid]["wave_index"] == wi
+            # Workers do zero linting; Merge lints all waves (w0..W-2 pipelined, W-1 in merge).
+            assert plan["shards"][sid]["lint_modules"] == []
+
+    # Total uploaded + merge modules must equal total_modules with zero overlap.
+    owned: set[str] = set()
+    for s in plan["shards"].values():
+        ups = set(s["upload_modules"])
+        assert not (owned & ups)
+        owned |= ups
+    merge_mods = set(plan["merge"]["modules"])
+    assert not (owned & merge_mods)
+    owned |= merge_mods
+    assert len(owned) == plan["total_modules"]
+
+    # Every TopologyByExample.* module must be linted exactly once across wave_lint + merge.
+    lint_seen: set[str] = set()
+    for mods in plan["wave_lint"].values():
+        assert not (lint_seen & set(mods))
+        lint_seen |= set(mods)
+    assert not (lint_seen & set(plan["merge"]["lint_modules"]))
+    lint_seen |= set(plan["merge"]["lint_modules"])
+    expected_lint = {m for m in owned if m.startswith("TopologyByExample.")}
+    assert lint_seen == expected_lint
+
+
+def test_live_rebalance_deterministic_and_balances_heterogeneous_vms(_heavy_shard_runs):
+    init_plan, speeds, out1_text, out2_text, p1, p3 = _heavy_shard_runs["rebal"]
 
     # Bit-for-bit identical across independent processes (workers + Merge) and hash seeds.
-    assert out1.read_text(encoding="utf-8") == out2.read_text(encoding="utf-8")
+    assert out1_text == out2_text
     assert p1["rebalanced"] is True
     assert p1["waves"][0] == init_plan["waves"][0]
 
@@ -200,20 +460,6 @@ def test_live_rebalance_deterministic_and_balances_heterogeneous_vms(tmp_path: P
 
     # Wave 1 full-load speed files (w1-*.json) must override w0-*.json, preserve Waves 0..1,
     # and keep the already-running silo worker locked.
-    non_silo_idx = int(fastest_wave_w)
-    w1_speeds = [
-        round(1.0 + (0.20 if idx == non_silo_idx else -0.20 if idx == 12 else 0.0), 3)
-        for idx in range(17)
-    ]
-    for idx, ratio in enumerate(w1_speeds):
-        if f"{idx:02d}" == silo_w:
-            continue
-        (speeds_dir / f"w1-{idx:02d}.json").write_text(
-            json.dumps({"worker": f"{idx:02d}", "wave_index": 1, "speed_ratio": ratio}),
-            encoding="utf-8",
-        )
-    out3 = tmp_path / "rebalanced_w1.json"
-    p3 = shards.rebalance_plan(out1, lean_dir, build_dir, out3, after_wave=1)
     assert p3["waves"][0] == p1["waves"][0]
     assert p3["waves"][1] == p1["waves"][1]
     assert p3["silo"]["worker"] == silo_w
@@ -509,32 +755,10 @@ def test_pack_and_unpack_wave_roundtrip(tmp_path: Path):
     assert not dl_dir.exists()
 
 
-def test_dual_silos_persist_across_rebalances(tmp_path: Path, capsys):
+def test_dual_silos_persist_across_rebalances(_heavy_shard_runs, capsys):
     shards = _load_shards_module()
-    lean_dir = REPO_ROOT / "lean"
-    plan_path = tmp_path / "plan.json"
-    init_plan = _live_plan(shards, lean_dir)
+    init_plan, out0, p0, p1, out2, p2, p2_b = _heavy_shard_runs["silos"]
     assert len(init_plan["silos"]) == 2
-    plan_path.write_text(json.dumps(init_plan), encoding="utf-8")
-
-    # Keep a wide gap between the two groups. As the live tree grows, a worker
-    # at 1.23 can finish HSFormal before Merge but miss the Wave 6 cutoff.
-    # The slower group can still take the lighter Vaught build.
-    speeds = [
-        0.74, 0.76, 0.78, 0.80, 0.81, 0.82, 0.83, 0.84, 0.85, 0.86, 0.87, 0.88,
-        1.54, 1.56, 1.58, 1.60, 1.62,
-    ]
-    build_dir = tmp_path / "build"
-    speeds_dir = build_dir / "_ci_speeds"
-    speeds_dir.mkdir(parents=True)
-    for idx, ratio in enumerate(speeds):
-        (speeds_dir / f"w0-{idx:02d}.json").write_text(
-            json.dumps({"worker": f"{idx:02d}", "wave_index": 0, "speed_ratio": ratio}),
-            encoding="utf-8",
-        )
-
-    out0 = tmp_path / "r0.json"
-    p0 = shards.rebalance_plan(plan_path, lean_dir, build_dir, out0, after_wave=0)
     assert len(p0["silos"]) == 2
     silo_workers = [s["worker"] for s in p0["silos"]]
     assert len(set(silo_workers)) == 2
@@ -553,23 +777,10 @@ def test_dual_silos_persist_across_rebalances(tmp_path: Path, capsys):
     assert shards.main(["is-silo", "--plan", str(out0), "--worker", wave_w]) == 1
 
     # Wave 1 rebalance must keep the exact same 2 silos and workers.
-    out1 = tmp_path / "r1.json"
-    p1 = shards.rebalance_plan(out0, lean_dir, build_dir, out1, after_wave=1)
     assert [s["shard_id"] for s in p1["silos"]] == silo_sids
     assert [set(p1["shards"][sid]["upload_modules"]) for sid in silo_sids] == silo_mod_sets
 
     # Wave 2 rebalance schedules HSFormal to rejoin Wave 6 deterministically.
-    for wi in (1, 2):
-        for idx, ratio in enumerate(speeds):
-            w = f"{idx:02d}"
-            if w in silo_workers:
-                continue
-            (speeds_dir / f"w{wi}-{w}.json").write_text(
-                json.dumps({"worker": w, "wave_index": wi, "speed_ratio": ratio}),
-                encoding="utf-8",
-            )
-    out2 = tmp_path / "r2.json"
-    p2 = shards.rebalance_plan(out1, lean_dir, build_dir, out2, after_wave=2)
     rejoined = {s["worker"]: s["rejoin_wave"] for s in p2["silos"] if s.get("rejoin_wave")}
     assert rejoined == {silo_workers[0]: 6}
     for w, rw in rejoined.items():
@@ -580,8 +791,6 @@ def test_dual_silos_persist_across_rebalances(tmp_path: Path, capsys):
             assert f"w{rw}-{w}" in p2["waves"][rw]
     assert shards.main(["worker-rejoin-wave", "--plan", str(out2), "--worker", wave_w]) == 0
     assert int(capsys.readouterr().out.strip()) == 0
-    out2_b = tmp_path / "r2_b.json"
-    p2_b = shards.rebalance_plan(out1, lean_dir, build_dir, out2_b, after_wave=2)
     assert p2_b == p2
 
 
@@ -946,108 +1155,27 @@ def test_diff_touches_public_interface_distinguishes_proof_vs_interface():
     assert shards._diff_touches_public_interface(doc_diff, base_src) is True
 
 
-def test_estimate_warm_rebuild_fanout_and_proof_only(tmp_path: Path):
-    import subprocess
-
-    shards = _load_shards_module()
-    repo = tmp_path / "repo"
-    lean_dir = repo / "lean"
-    pkg = lean_dir / "Demo"
-    pkg.mkdir(parents=True)
-
-    (lean_dir / "lakefile.toml").write_text(
-        'name = "Demo"\ndefaultTargets = ["Demo"]\n\n[[lean_lib]]\nname = "Demo"\nglobs = ["Demo.+"]\n',
-        encoding="utf-8",
-    )
-    (pkg / "Core.lean").write_text(
-        "module\npublic section\n\nprivate theorem hidden : True := by\n  trivial\n\n"
-        "theorem pubThm : True := by\n  trivial\n\nend\n",
-        encoding="utf-8",
-    )
-    (pkg / "ImportAllUser.lean").write_text(
-        "module\nimport all Demo.Core\npublic section\ntheorem u : True := by\n  trivial\nend\n",
-        encoding="utf-8",
-    )
-    for i in range(6):
-        (pkg / f"Leaf{i}.lean").write_text(
-            f"module\npublic import Demo.Core\npublic section\ntheorem l{i} : True := by\n  trivial\nend\n",
-            encoding="utf-8",
-        )
-    (pkg / "NonModule.lean").write_text(
-        "theorem nm : True := by\n  trivial\n",
-        encoding="utf-8",
-    )
-    (pkg / "NonModuleUser.lean").write_text(
-        "import Demo.NonModule\ntheorem nmu : True := by\n  trivial\n",
-        encoding="utf-8",
-    )
-
-    def git(*args: str) -> str:
-        return subprocess.check_output(
-            ["git", "-c", "user.email=test@example.com", "-c", "user.name=Test", *args],
-            cwd=repo,
-            text=True,
-        ).strip()
-
-    git("init", "-q")
-    git("add", ".")
-    git("commit", "-q", "-m", "base")
-    base_sha = git("rev-parse", "HEAD")
-
-    timings_path = tmp_path / "timings.json"
-    timings_path.write_text(
-        json.dumps({f"Demo.Leaf{i}": 10.0 for i in range(6)} | {"Demo.Core": 5.0}),
-        encoding="utf-8",
-    )
+def test_estimate_warm_rebuild_fanout_and_proof_only(_heavy_shard_runs):
+    res0, res_proof, res_pub, res_nm = _heavy_shard_runs["warm"]
 
     # 1. No Lean changes -> warm (0 direct, 0 impacted).
-    res0 = shards.estimate_warm_rebuild(
-        lean_dir, base_sha, "HEAD", timings_path=timings_path, max_impacted_modules=5, repo_root=repo
-    )
     assert res0["cold"] is False
     assert res0["direct_files"] == 0
     assert res0["impacted_modules"] == 0
 
     # 2. Proof-body-only edit to Demo.Core -> does NOT fan out to Leaf0..Leaf5,
     #    only rebuilds Demo.Core + its direct `import all` caller ImportAllUser.
-    (pkg / "Core.lean").write_text(
-        "module\npublic section\n\nprivate theorem hidden : True := by\n  exact True.intro\n\n"
-        "theorem pubThm : True := by\n  exact True.intro\n\nend\n",
-        encoding="utf-8",
-    )
-    git("commit", "-qam", "proof-only")
-    res_proof = shards.estimate_warm_rebuild(
-        lean_dir, base_sha, "HEAD", timings_path=timings_path, max_impacted_modules=5, repo_root=repo
-    )
     assert res_proof["cold"] is False
     assert res_proof["direct_files"] == 1
     assert res_proof["impacted_modules"] == 2  # Core + ImportAllUser, NOT Leaf0..Leaf5
 
     # 3. Exposing `private theorem hidden` -> invalidates all 7 downstream modules -> cold!
-    (pkg / "Core.lean").write_text(
-        "module\npublic section\n\ntheorem hidden : True := by\n  exact True.intro\n\n"
-        "theorem pubThm : True := by\n  exact True.intro\n\nend\n",
-        encoding="utf-8",
-    )
-    git("commit", "-qam", "expose-public")
-    res_pub = shards.estimate_warm_rebuild(
-        lean_dir, base_sha, "HEAD", timings_path=timings_path, max_impacted_modules=5, repo_root=repo
-    )
     assert res_pub["cold"] is True
     assert res_pub["interface_modules"] == 1
     assert res_pub["impacted_modules"] == 8  # Core + ImportAllUser + Leaf0..Leaf5
     assert res_pub["top_fanout"][0] == {"module": "Demo.Core", "downstream": 7}
 
     # 4. Proof edit in a non-`module` file conservatively invalidates downstream importers.
-    head_before_nm = git("rev-parse", "HEAD")
-    (pkg / "NonModule.lean").write_text(
-        "theorem nm : True := by\n  exact True.intro\n",
-        encoding="utf-8",
-    )
-    git("commit", "-qam", "non-module-edit")
-    res_nm = shards.estimate_warm_rebuild(
-        lean_dir, head_before_nm, "HEAD", timings_path=timings_path, max_impacted_modules=5, repo_root=repo
-    )
     assert res_nm["interface_modules"] == 1
     assert res_nm["impacted_modules"] == 2  # NonModule + NonModuleUser
 
@@ -1075,93 +1203,13 @@ def _run_with_hash_seeds(script: str, seeds: tuple[str, ...] = ("0", "7")) -> di
     return outputs
 
 
-def test_sim_4cpu_and_synthetic_plan_independent_of_pythonhashseed(tmp_path: Path):
+def test_sim_4cpu_and_synthetic_plan_independent_of_pythonhashseed(_heavy_shard_runs):
     """_sim_4cpu, compute_plan, and rebalance_plan must not depend on PYTHONHASHSEED."""
-    lean_dir = tmp_path / "lean"
-    pkg = lean_dir / "Demo"
-    pkg.mkdir(parents=True)
-    (lean_dir / "lakefile.toml").write_text(
-        'name = "Demo"\ndefaultTargets = ["Demo"]\n\n[[lean_lib]]\nname = "Demo"\nglobs = ["Demo.+"]\n',
-        encoding="utf-8",
-    )
-
-    # Multi-layer synthetic DAG with >30 modules and non-associative float timings.
-    timings: dict[str, float] = {}
-    for i in range(20):
-        (pkg / f"L0_{i:02d}.lean").write_text("module\n", encoding="utf-8")
-        timings[f"Demo.L0_{i:02d}"] = 2.1 + (i % 7) * 0.3
-    for i in range(20):
-        d1 = f"Demo.L0_{i:02d}"
-        d2 = f"Demo.L0_{(i + 1) % 20:02d}"
-        (pkg / f"L1_{i:02d}.lean").write_text(
-            f"module\npublic import {d1}\npublic import {d2}\n", encoding="utf-8"
-        )
-        timings[f"Demo.L1_{i:02d}"] = 25.1 + (i % 5) * 0.2 if i % 4 == 0 else 4.3 + (i % 6) * 0.1
-    for i in range(20):
-        d1 = f"Demo.L1_{i:02d}"
-        d2 = f"Demo.L1_{(i + 3) % 20:02d}"
-        (pkg / f"L2_{i:02d}.lean").write_text(
-            f"module\npublic import {d1}\npublic import {d2}\n", encoding="utf-8"
-        )
-        timings[f"Demo.L2_{i:02d}"] = 5.7 + (i % 5) * 0.3
-
-    timings_path = tmp_path / "timings.json"
-    timings_path.write_text(json.dumps(timings), encoding="utf-8")
-
-    script = f"""
-import importlib.util, json, tempfile
-from pathlib import Path
-
-spec = importlib.util.spec_from_file_location("lean_ci_shards", {str(SHARDS_PATH)!r})
-m = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(m)
-
-# 1. Non-associative float sums inside _sim_4cpu must be exact across hash seeds.
-nodes = {{f"M{{i:02d}}" for i in range(30)}}
-deps = {{u: set() for u in nodes}}
-cpu = {{f"M{{i:02d}}": (1e16 if i == 0 else 25.1 if i % 3 == 0 else 0.1 * (i + 1)) for i in range(30)}}
-sim_res = m._sim_4cpu(nodes, deps, cpu)
-
-# 2. Synthetic multi-wave compute_plan and rebalance_plan must be byte-identical.
-lean_dir = Path({str(lean_dir)!r})
-timings_path = Path({str(timings_path)!r})
-plan = m.compute_plan(lean_dir, workers=4, max_waves=6, timings_path=timings_path)
-plan_json = json.dumps(plan, indent=2)
-
-with tempfile.TemporaryDirectory() as td:
-    td_p = Path(td)
-    plan_path = td_p / "plan.json"
-    plan_path.write_text(plan_json, encoding="utf-8")
-    bdir = td_p / "build"
-    sdir = bdir / "_ci_speeds"
-    sdir.mkdir(parents=True)
-    for idx, ratio in enumerate((0.77, 0.93, 1.11, 1.37)):
-        (sdir / f"w0-{{idx:02d}}.json").write_text(
-            json.dumps({{"worker": f"{{idx:02d}}", "wave_index": 0, "speed_ratio": ratio}}),
-            encoding="utf-8",
-        )
-    out_path = td_p / "rebalanced.json"
-    m.rebalance_plan(plan_path, lean_dir, bdir, out_path, after_wave=0, timings_path=timings_path)
-    reb_json = out_path.read_text(encoding="utf-8")
-
-print(json.dumps({{"sim": [repr(x) for x in sim_res], "plan": plan_json, "reb": reb_json}}))
-"""
-    outputs = _run_with_hash_seeds(script, seeds=("0", "7", "42"))
+    outputs = _heavy_shard_runs["syn"]
     assert outputs["0"] == outputs["7"] == outputs["42"]
 
 
-def test_live_plan_independent_of_pythonhashseed():
+def test_live_plan_independent_of_pythonhashseed(_heavy_shard_runs):
     """Live compute_plan (workers=8, issue #1353) must not depend on PYTHONHASHSEED."""
-    script = f"""
-import importlib.util, json
-from pathlib import Path
-
-spec = importlib.util.spec_from_file_location("lean_ci_shards", {str(SHARDS_PATH)!r})
-m = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(m)
-
-plan = m.compute_plan(Path({str(REPO_ROOT / "lean")!r}), workers=8, max_waves=9)
-print(json.dumps(plan, indent=2))
-"""
-    outputs = _run_with_hash_seeds(script, seeds=("0", "7"))
+    outputs = _heavy_shard_runs["live"]
     assert outputs["0"] == outputs["7"]

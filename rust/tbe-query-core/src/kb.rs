@@ -326,6 +326,9 @@ pub struct CardinalBridgeDef {
     pub op: String,
     pub right: String,
     pub lean: String,
+    /// Modules to import for `lean`.
+    #[serde(default)]
+    pub lean_modules: Vec<String>,
     pub domain: Option<String>,
 }
 
@@ -335,6 +338,9 @@ pub struct CardinalRuleDef {
     pub left: String,
     pub right: String,
     pub lean: String,
+    /// Modules to import for `lean`.
+    #[serde(default)]
+    pub lean_modules: Vec<String>,
     #[serde(default)]
     pub guards: Vec<String>,
     /// Additional weak inequalities `(a, b)` meaning `a <= b` required to fire this rule.
@@ -425,6 +431,33 @@ pub struct OperatorRelationDef {
     pub lean_module: String,
     #[serde(default)]
     pub desc: String,
+}
+
+impl OperatorRelationDef {
+    /// The proof term stating an embedding with exactly the qualifiers `q`.
+    pub fn embed_proof(&self, q: EmbedQuals) -> Option<&str> {
+        match (q.closed, q.open, q.dense) {
+            (true, true, false) => self.lean_clopen_proof.as_deref(),
+            (true, false, false) => self.lean_closed_proof.as_deref(),
+            (false, true, false) => self.lean_open_proof.as_deref(),
+            (false, false, false) => self.lean_bare_proof.as_deref(),
+            (_, _, true) => None,
+        }
+    }
+
+    /// The proof term stating a surjection with exactly the qualifiers `q`.
+    pub fn surject_proof(&self, q: MapQuals) -> Option<&str> {
+        let q = q.close();
+        if q == (MapQuals { open: true, ..MapQuals::CONTINUOUS }).close() {
+            self.lean_open_proof.as_deref()
+        } else if q == (MapQuals { closed: true, ..MapQuals::CONTINUOUS }).close() {
+            self.lean_closed_proof.as_deref()
+        } else if q == MapQuals::CONTINUOUS {
+            self.lean_bare_proof.as_deref()
+        } else {
+            None
+        }
+    }
 }
 
 /// Pattern describing the universal space in a `UniversalRelationLaw`.

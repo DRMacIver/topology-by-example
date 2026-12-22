@@ -301,6 +301,18 @@ _FUZZ_KINDS = {
     "md_lists": 3,
     "md_links": 4,
     "extract_math": 5,
+    "body_native": 6,
+    "notation_text": 7,
+}
+_FUZZ_WEIGHT = {
+    "notation_text": 330,
+    "body_native": 120,
+    "md_links": 106,
+    "md_lists": 35,
+    "md_emphasis": 31,
+    "md_random": 27,
+    "token_soup": 8,
+    "extract_math": 3,
 }
 _TEST_TO_FUZZ_KIND = {
     "test_random_token_soup": "token_soup",
@@ -309,6 +321,8 @@ _TEST_TO_FUZZ_KIND = {
     "test_markdown_random_lists": "md_lists",
     "test_markdown_links_random": "md_links",
     "test_extract_math_random": "extract_math",
+    "test_body_native_matches_python_parts": "body_native",
+    "test_notation_text_matches_python": "notation_text",
 }
 
 
@@ -365,6 +379,10 @@ def _run_fuzz_task(native_hl, kind_id: int, seed: int) -> None:
             want = run(lambda t: render._extract_math(t, "here"), text)
             got = run(lambda t: render._NATIVE_EXTRACT(t, "here", render.SiteError), text)
             assert got == want, text
+    elif kind_id == 6:
+        _run_body_native_matches_python_parts(use_fork=False)
+    elif kind_id == 7:
+        _run_notation_text_matches_python(use_fork=False)
     else:
         raise ValueError(f"unknown fuzz kind {kind_id}")
 
@@ -475,11 +493,17 @@ def _native_fuzz_pool(request, native):
     selected: list[tuple[str, int]] = []
     for item in request.session.items:
         kind = _TEST_TO_FUZZ_KIND.get(item.originalname)
-        if kind is not None and hasattr(item, "callspec") and "seed" in item.callspec.params:
+        if kind is None:
+            continue
+        if hasattr(item, "callspec") and "seed" in item.callspec.params:
             selected.append((kind, item.callspec.params["seed"]))
+        elif kind in ("body_native", "notation_text"):
+            selected.append((kind, 0))
     if len(selected) <= 1:
         yield None
         return
+    # Schedule heaviest tasks first (LPT) so notation_text / body_native / md_links never sit at the tail.
+    selected.sort(key=lambda t: (-_FUZZ_WEIGHT.get(t[0], 0), t[0], t[1]))
     pool = _NativeFuzzPool(n_workers, native)
     pool.run_batch(selected)
     try:
@@ -502,10 +526,7 @@ def test_markdown_links_random(seed, _native_fuzz_pool):
         assert _linked(text, True, shift) == _linked(text, False, shift), text
 
 
-def test_body_native_matches_python_parts():
-    """The native body (``_query.body_html``) against the conversion in parts (the native
-    Markdown with Python's links and mathematics), on formulas linted and not, display formulas
-    alone in a paragraph, tokens written out and links to what is not listed."""
+def _run_body_native_matches_python_parts(*, use_fork: bool = True) -> None:
     from topology_by_example.site import render
 
     def parts(text, shift):
@@ -538,11 +559,21 @@ def test_body_native_matches_python_parts():
 
     import os
     n_workers = min(4, os.process_cpu_count() or 1)
-    if n_workers > 1 and hasattr(os, "fork") and not os.environ.get("PYTEST_XDIST_WORKER"):
+    if use_fork and n_workers > 1 and hasattr(os, "fork") and not os.environ.get("PYTEST_XDIST_WORKER"):
         _link_renderer()
         _fork_sum(n_workers, [lambda ch=cases[i::n_workers]: _run_chunk(ch) for i in range(n_workers)])
     else:
         _run_chunk(cases)
+
+
+def test_body_native_matches_python_parts(_native_fuzz_pool):
+    """The native body (``_query.body_html``) against the conversion in parts (the native
+    Markdown with Python's links and mathematics), on formulas linted and not, display formulas
+    alone in a paragraph, tokens written out and links to what is not listed."""
+    if _native_fuzz_pool is not None:
+        _native_fuzz_pool.run("body_native", 0)
+        return
+    _run_body_native_matches_python_parts()
 
 
 _MATH = ["a", " ", "$", "$", "$$", "\\$", "\\(", "\\)", "\\[", "\\]", "x^2", "`", "``", "```", "\n", "\n\n",
@@ -575,12 +606,9 @@ _NOTATION_PIECES = ["http://", "https://", "omega", "aleph_0", "a_b", "foo.bar",
                     *"_^`{}()|.-+−*'<=>!&\"abxAB01 \t\nαω₀é²Ⅷ\u00a0"]
 
 
-def test_notation_text_matches_python():
-    """The native plain-text form of the catalogue's notation (``_query.NotationText``) against
-    ``render._notation_text``, on the catalogue's strings, mutations of them and random pieces;
-    where the reference raises (an empty superscript), the native form hands the text back."""
-    import json
+def _run_notation_text_matches_python(*, use_fork: bool = True) -> None:
     from pathlib import Path
+    from topology_by_example.open_problems import read_catalogue_json
     from topology_by_example.site import render
 
     native = render._NATIVE_NOTATION_TEXT
@@ -606,7 +634,7 @@ def test_notation_text_matches_python():
                 yield from strings(value)
 
     root = Path(__file__).resolve().parents[1]
-    catalogue = json.loads((root / "notes/open-problems-survey/catalogue.json").read_text(encoding="utf-8"))
+    catalogue = read_catalogue_json(root / "notes/open-problems-survey/catalogue.json")
     real = sorted(set(strings(catalogue)))
     rng = random.Random(0)
     samples: list[str] = [
@@ -627,7 +655,7 @@ def test_notation_text_matches_python():
 
     import os
     n_workers = min(4, os.process_cpu_count() or 1)
-    if n_workers > 1 and hasattr(os, "fork") and not os.environ.get("PYTEST_XDIST_WORKER"):
+    if use_fork and n_workers > 1 and hasattr(os, "fork") and not os.environ.get("PYTEST_XDIST_WORKER"):
         def _run_chunk(chunk):
             for t in chunk:
                 same(t)
@@ -637,6 +665,16 @@ def test_notation_text_matches_python():
     else:
         for text in samples:
             same(text)
+
+
+def test_notation_text_matches_python(_native_fuzz_pool):
+    """The native plain-text form of the catalogue's notation (``_query.NotationText``) against
+    ``render._notation_text``, on the catalogue's strings, mutations of them and random pieces;
+    where the reference raises (an empty superscript), the native form hands the text back."""
+    if _native_fuzz_pool is not None:
+        _native_fuzz_pool.run("notation_text", 0)
+        return
+    _run_notation_text_matches_python()
 
 
 # ----- pages rendered from views
@@ -805,12 +843,13 @@ def _view_pages_both_drafts(request, tmp_path_factory, _view_pages_contents):
                 out_root, dr, fixture, big, conditional, fix_loaded, big_loaded, cond_loaded
             )
             comparers[dr] = cmp_dirs
-            work.append((dr, lambda cn=cn: cn("big", big, big_loaded)))
+            # Balance work evenly across 4 workers: big native + fixture (~0.45s) vs big jinja + conditional (~0.45s).
+            work.append((dr, lambda cn=cn, co=co: cn("big", big, big_loaded) | co("fixture", fixture, fix_loaded)))
             work.append((
                 dr,
                 lambda bj=bj, co=co: (
                     bj("big", big, big_loaded),
-                    co("fixture", fixture, fix_loaded) | co("conditional", conditional, cond_loaded),
+                    co("conditional", conditional, cond_loaded),
                 )[1],
             ))
         live_by_draft = _fork_view_tasks(work)
@@ -904,10 +943,9 @@ def _fork_sum(n_workers: int, work_fns: list) -> int:
     return total
 
 
-def _assert_cell_markup_matches(site, spaces, properties, theorems):
-    """The native cell table's markup of the given records' pages is what the builders of
-    ``views.py`` (its reference) join; returns how many parts were compared."""
-    import os
+def _build_cell_markup_tasks(site, spaces, properties, theorems, n_chunks: int):
+    """Build ``n_chunks`` balanced read-only verification tasks comparing the native cell/example
+    tables against the Python reference builders. Each task returns the count of parts compared."""
     from topology_by_example.site import views
 
     table = views.cell_table(site)
@@ -949,6 +987,58 @@ def _assert_cell_markup_matches(site, spaces, properties, theorems):
             n += got is not None
         return n
 
+    ex_table = views.example_table(site)
+    _ = site._reasons
+    study_ids = sorted(site.studies)
+    if ex_table is not None:
+        for sid in study_ids:
+            n_occ = len(site.studies[sid].occurring)
+            if n_occ:
+                ex_table.items(sid, root, list(range(n_occ)))
+    space_ids = list(site.c.spaces)
+    listed = set(site.property_order) | set(site.c.secondary_properties)
+
+    def _lpt_bins(items, weight_fn):
+        bins = [[] for _ in range(n_chunks)]
+        loads = [0] * n_chunks
+        for item in sorted(items, key=weight_fn, reverse=True):
+            j = min(range(n_chunks), key=loads.__getitem__)
+            bins[j].append(item)
+            loads[j] += weight_fn(item)
+        return bins
+
+    space_bins = _lpt_bins(spaces, lambda sid: len(site.listed_facts[sid]) + 1)
+    prop_bins = _lpt_bins(properties, lambda pid: (1000 if site.c.properties[pid].main else 100))
+    if hasattr(table, "derived_count"):
+        thm_bins = _lpt_bins(theorems, lambda tid: table.derived_count(tid) + 1)
+    else:
+        thm_bins = _lpt_bins(theorems, lambda tid: len(site.theorem_uses(tid)["derived"]) + 1)
+    study_bins = _lpt_bins(study_ids, lambda sid: len(site.studies[sid].occurring) + 1)
+    space_chunks = [set(space_ids[i::n_chunks]) for i in range(n_chunks)]
+
+    def _worker(idx):
+        def _run():
+            c_part = 0
+            c_part += _check_spaces(space_bins[idx])
+            c_part += _check_props(prop_bins[idx])
+            c_part += _check_theorems(thm_bins[idx])
+            c_part += _assert_examples_match(site, thm_bins[idx], root,
+                                             include_studies=study_bins[idx], table=ex_table)
+            c_part += _assert_reasons_match(site, table, only_spaces=space_chunks[idx], listed=listed, threads=1)
+            return c_part
+        return _run
+
+    return [_worker(i) for i in range(n_chunks)]
+
+
+def _assert_cell_markup_matches(site, spaces, properties, theorems):
+    """The native cell table's markup of the given records' pages is what the builders of
+    ``views.py`` (its reference) join; returns how many parts were compared."""
+    import os
+    from topology_by_example.site import views
+
+    table = views.cell_table(site)
+    assert table is not None
     n_workers = min(4, os.process_cpu_count() or 1)
     if (
         n_workers > 1
@@ -956,50 +1046,10 @@ def _assert_cell_markup_matches(site, spaces, properties, theorems):
         and hasattr(os, "fork")
         and not os.environ.get("PYTEST_XDIST_WORKER")
     ):
-        # Warm shared tables once before fork so children share them copy-on-write.
-        ex_table = views.example_table(site)
-        _ = site._reasons
-        study_ids = sorted(site.studies)
-        if ex_table is not None:
-            for sid in study_ids:
-                n_occ = len(site.studies[sid].occurring)
-                if n_occ:
-                    ex_table.items(sid, root, list(range(n_occ)))
-        space_ids = list(site.c.spaces)
-        listed = set(site.property_order) | set(site.c.secondary_properties)
-
-        def _lpt_bins(items, weight_fn):
-            bins = [[] for _ in range(n_workers)]
-            loads = [0] * n_workers
-            for item in sorted(items, key=weight_fn, reverse=True):
-                j = min(range(n_workers), key=loads.__getitem__)
-                bins[j].append(item)
-                loads[j] += weight_fn(item)
-            return bins
-
-        space_bins = _lpt_bins(spaces, lambda sid: len(site.listed_facts[sid]) + 1)
-        prop_bins = _lpt_bins(properties, lambda pid: (1000 if site.c.properties[pid].main else 100))
-        thm_bins = _lpt_bins(theorems, lambda tid: len(site.theorem_uses(tid)["derived"]) + 1)
-        study_bins = _lpt_bins(study_ids, lambda sid: len(site.studies[sid].occurring) + 1)
-        # Partition cells by space index across workers so no extra list of 750k pairs is copied.
-        space_chunks = [set(space_ids[i::n_workers]) for i in range(n_workers)]
-
-        def _worker(idx):
-            def _run():
-                c_part = 0
-                c_part += _check_spaces(space_bins[idx])
-                c_part += _check_props(prop_bins[idx])
-                c_part += _check_theorems(thm_bins[idx])
-                c_part += _assert_examples_match(site, thm_bins[idx], root,
-                                                 include_studies=study_bins[idx], table=ex_table)
-                c_part += _assert_reasons_match(site, table, only_spaces=space_chunks[idx], listed=listed, threads=1)
-                return c_part
-            return _run
-
-        return _fork_sum(n_workers, [_worker(i) for i in range(n_workers)])
-
-    compared = _check_spaces(spaces) + _check_props(properties) + _check_theorems(theorems)
-    return compared + _assert_examples_match(site, theorems, root) + _assert_reasons_match(site, table)
+        if theorems and hasattr(site, "_warm_theorem_subset"):
+            site._warm_theorem_subset(theorems)
+        return _fork_sum(n_workers, _build_cell_markup_tasks(site, spaces, properties, theorems, n_workers))
+    return _build_cell_markup_tasks(site, spaces, properties, theorems, 1)[0]()
 
 
 def _assert_reasons_match(site, table, *, only_spaces=None, listed=None, threads=None):
@@ -1018,36 +1068,7 @@ def _assert_reasons_match(site, table, *, only_spaces=None, listed=None, threads
         cell_map = site.cell
         cap_cache = host._reason_cap_cache
         cap_html = host._cap_html
-        if hasattr(site, "_check_reasons_batch"):
-            return site._check_reasons_batch(entries, unique, cell_map, cap_cache, cap_html)
-        # Memoize validated (r_id, ridx) pairs keeping a strong reference to `r` so ids stay unique;
-        # still resolves every single derived cell via `site._reasons_batch` / `site._reason_of`.
-        cap_by_id: dict[int, tuple[object, tuple[str, str]]] = {}
-        ok_pairs: set[tuple[int, int]] = set()
-        reasons_iter = (
-            site._reasons_batch(entries, cell_map)
-            if hasattr(site, "_reasons_batch")
-            else (site._reason_of(cell_map[(sid, pid)]) for sid, pid, _ in entries)
-        )
-        for (sid, pid, ridx), r in zip(entries, reasons_iter):
-            rid = id(r)
-            pair = (rid, ridx)
-            if pair in ok_pairs:
-                hit = cap_by_id.get(rid)
-                if hit is not None and hit[0] is r:
-                    continue
-            hit = cap_by_id.get(rid)
-            if hit is not None and hit[0] is r:
-                want = hit[1]
-            else:
-                s = str(r)
-                want = cap_cache.get(s)
-                if want is None:
-                    want = cap_cache[s] = (s, str(cap_html(r)))
-                cap_by_id[rid] = (r, want)
-            assert unique[ridx] == want, (sid, pid)
-            ok_pairs.add(pair)
-        return len(entries)
+        return site._check_reasons_batch(entries, unique, cell_map, cap_cache, cap_html)
     worded = 0
     for (sid, pid), cell in site.cell.items():
         if sid not in allowed_spaces or pid not in listed:

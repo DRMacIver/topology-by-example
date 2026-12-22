@@ -7,7 +7,9 @@
 
 use crate::ast::{CardExpr, CmpOp, EmbedQuals, MapQuals};
 use crate::kb::KbIndex;
+use crate::maps::MapDeriv;
 use std::collections::{HashMap, HashSet, VecDeque};
+use std::sync::Arc;
 
 /// Interned cardinal node key.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
@@ -21,6 +23,70 @@ pub enum CardKey {
     Max(usize, usize),
     Min(usize, usize),
     Mul(usize, usize),
+}
+
+/// Self-contained cardinal term: a `CardKey` with its node references resolved, so that
+/// proof emission can render it without the graph. Spaces are space node ids.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub enum CardTerm {
+    Const(String),
+    Nat(u64),
+    Var(String),
+    Func(usize, String),
+    Succ(Box<CardTerm>),
+    Pow(Box<CardTerm>, Box<CardTerm>),
+    Max(Box<CardTerm>, Box<CardTerm>),
+    Min(Box<CardTerm>, Box<CardTerm>),
+    Mul(Box<CardTerm>, Box<CardTerm>),
+}
+
+/// Arithmetic laws of the cardinal calculus, each stated in terms of its arguments.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum ArithLaw {
+    /// `[a]`: `a < a⁺`.
+    LtSucc,
+    /// `[a, b]`: `a ≤ max a b`.
+    LeMaxLeft,
+    /// `[a, b]`: `b ≤ max a b`.
+    LeMaxRight,
+    /// `[a, b]`: `min a b ≤ a`.
+    MinLeLeft,
+    /// `[a, b]`: `min a b ≤ b`.
+    MinLeRight,
+    /// `[a]`: `a < 2^a`.
+    Cantor,
+    /// `[s, a, k]` with `s = |A^k|` and `a = |A|`: `s = a^k`.
+    MkPower,
+    /// `[a, b, p, q]` with `p = 2^a` and `q = 2^b`: `a ≤ b → p ≤ q`.
+    PowerMono,
+    /// `[a]`: `a < ℵ₁ → a ≤ ℵ₀`.
+    LtAlephOne,
+    /// `[a, s, b]` with `s = a⁺`: `a < b → s ≤ b`.
+    SuccLe,
+    /// `[a, b, c]`: `a ≤ c → b ≤ c → max a b ≤ c`.
+    MaxLe,
+    /// `[a, b, c]`: `c ≤ a → c ≤ b → c ≤ min a b`.
+    LeMin,
+}
+
+/// What a derived edge was inferred from.
+#[derive(Debug, Clone)]
+enum Premise {
+    /// `a ≤ b`, or `a < b` if the flag is set, as already recorded in the graph.
+    Path(usize, usize, bool),
+    /// A fact that is not an edge (an asserted `≠`).
+    Fact(CardReason),
+}
+
+/// A recorded edge to `to`. `stamp` is its insertion rank: the premises of a derived edge
+/// are explained by older edges only, so explanations are never circular.
+#[derive(Debug, Clone)]
+struct Edge {
+    to: usize,
+    strict: bool,
+    reason: CardReason,
+    premises: Vec<Premise>,
+    stamp: usize,
 }
 
 /// Justification for a single cardinal edge `u ≤ v` or `u < v`.
@@ -48,11 +114,15 @@ pub enum CardReason {
         space_name: Option<String>,
         property: String,
         positive: bool,
+        /// The property under which the equivalence holds, if it is not general.
+        domain: Option<String>,
         lean: String,
     },
     /// General ZFC cardinal inequality rule (`RULES`).
     GeneralRule {
         space_id: usize,
+        /// Index in `cardinal_rules`; `None` for the bounds every space gets when interned.
+        rule: Option<usize>,
         lean: String,
         guards: Vec<String>,
         desc: String,
@@ -67,13 +137,19 @@ pub enum CardReason {
         req_embed_quals: EmbedQuals,
         func: String,
         direction: String,
+        /// How the map follows from the given relations.
+        deriv: Arc<MapDeriv>,
         guards: Vec<(String, String, bool)>,
         desc: String,
         lean: String,
         lean_module: String,
     },
-    /// Arithmetic law (`κ < 2^κ`, `κ < κ⁺`, `a ≤ max(a, b)`, etc.).
-    Arithmetic { desc: String, lean: String },
+    /// Arithmetic law (`κ < 2^κ`, `κ < κ⁺`, `a ≤ max(a, b)`, etc.) applied to `args`.
+    Arithmetic {
+        desc: String,
+        law: ArithLaw,
+        args: Vec<CardTerm>,
+    },
     /// Parametric family cardinality identity (`|discrete-spaces(κ)| = κ`, etc.).
     FamilySize {
         space_id: usize,
@@ -89,7 +165,51 @@ pub enum CardReason {
         desc: String,
         lean_lines: Vec<String>,
         lean_module: String,
+        /// The property values that the law assumes.
+        guards: Vec<(usize, String, bool)>,
     },
+}
+
+impl CardReason {
+    /// The conditions on spaces, such as `nonempty`, that this step relies on.
+    pub fn conditions(&self) -> Vec<(usize, &'static str)> {
+        let CardReason::RelationalRule { deriv, .. } = self else { return Vec::new() };
+        deriv.guards().into_iter().filter(|g| g.is_condition).map(|g| (g.space, g.name)).collect()
+    }
+
+    /// The property values `(space, property, value)` that this step relies on.
+    pub fn properties(&self) -> Vec<(usize, &str, bool)> {
+        match self {
+            CardReason::Bridge { space_id, property, positive, domain, .. } => {
+                std::iter::once((*space_id, property.as_str(), *positive))
+                    .chain(domain.iter().map(|d| (*space_id, d.as_str(), true)))
+                    .collect()
+            }
+            CardReason::GeneralRule { space_id, guards, .. } => {
+                guards.iter().map(|g| (*space_id, g.as_str(), true)).collect()
+            }
+            CardReason::RelationalRule { source, target, guards, deriv, .. } => guards
+                .iter()
+                .map(|(role, prop, positive)| {
+                    let sid = if role == "source" { *source } else { *target };
+                    (sid, prop.as_str(), *positive)
+                })
+                .chain(deriv.guards().into_iter().filter(|g| !g.is_condition).map(|g| (g.space, g.name, true)))
+                .collect(),
+            CardReason::ConstructionBound { guards, .. } => guards
+                .iter()
+                .map(|(sid, prop, positive)| (*sid, prop.as_str(), *positive))
+                .collect(),
+            CardReason::BuiltinOrder { .. }
+            | CardReason::AxiomOrder { .. }
+            | CardReason::QueryAssumption { .. }
+            | CardReason::SpaceComputation { .. }
+            | CardReason::Arithmetic { .. }
+            | CardReason::FamilySize { .. }
+            | CardReason::UncountableCardEqSize { .. }
+            | CardReason::NeqUpgrade { .. } => Vec::new(),
+        }
+    }
 }
 
 #[derive(Debug, Clone)]
@@ -163,7 +283,9 @@ pub struct CardinalGraph {
     nodes: Vec<CardKey>,
     index: HashMap<CardKey, usize>,
     reach: Vec<Vec<u8>>,
-    direct_edges: Vec<Vec<(usize, bool, CardReason)>>,
+    direct_edges: Vec<Vec<Edge>>,
+    /// Number of edges recorded so far (the next `Edge::stamp`).
+    edge_count: usize,
     before: Vec<Vec<usize>>,
     after: Vec<Vec<usize>>,
     unequals: Vec<(usize, usize, CardReason)>,
@@ -187,6 +309,21 @@ pub struct CardinalGraph {
 const STANDARD_NS: &str = "TopologyByExample.Cardinals.Standard.";
 const CHAR_NS: &str = "TopologyByExample.CardinalCharacteristics.";
 
+/// Proof trail under construction: deduplicated reasons, premises before conclusions.
+#[derive(Default)]
+struct Trail {
+    steps: Vec<CardReason>,
+    seen: HashSet<usize>,
+}
+
+impl Trail {
+    fn push(&mut self, reason: &CardReason) {
+        if !self.steps.contains(reason) {
+            self.steps.push(reason.clone());
+        }
+    }
+}
+
 impl CardinalGraph {
     pub fn new_zfc() -> Self {
         let empty = HashSet::new();
@@ -207,6 +344,7 @@ impl CardinalGraph {
             index: HashMap::new(),
             reach: Vec::new(),
             direct_edges: Vec::new(),
+            edge_count: 0,
             before: Vec::new(),
             after: Vec::new(),
             unequals: Vec::new(),
@@ -341,7 +479,7 @@ impl CardinalGraph {
                         true,
                         CardReason::BuiltinOrder {
                             desc: format!("{n} < {m}"),
-                            lean: "by norm_num".to_string(),
+                            lean: format!("(by norm_num : ({n} : Cardinal.{{0}}) < {m})"),
                         },
                     );
                 } else if m < n {
@@ -351,7 +489,7 @@ impl CardinalGraph {
                         true,
                         CardReason::BuiltinOrder {
                             desc: format!("{m} < {n}"),
-                            lean: "by norm_num".to_string(),
+                            lean: format!("(by norm_num : ({m} : Cardinal.{{0}}) < {n})"),
                         },
                     );
                 }
@@ -366,7 +504,8 @@ impl CardinalGraph {
                     true,
                     CardReason::Arithmetic {
                         desc: format!("{} < {}⁺", self.display_node(inner), self.display_node(inner)),
-                        lean: "Order.lt_succ _".to_string(),
+                        law: ArithLaw::LtSucc,
+                        args: self.terms(&[inner]),
                     },
                 );
             }
@@ -377,7 +516,8 @@ impl CardinalGraph {
                     false,
                     CardReason::Arithmetic {
                         desc: format!("{} ≤ max", self.display_node(a)),
-                        lean: "le_max_left _ _".to_string(),
+                        law: ArithLaw::LeMaxLeft,
+                        args: self.terms(&[a, b]),
                     },
                 );
                 let _ = self.add_edge(
@@ -386,7 +526,8 @@ impl CardinalGraph {
                     false,
                     CardReason::Arithmetic {
                         desc: format!("{} ≤ max", self.display_node(b)),
-                        lean: "le_max_right _ _".to_string(),
+                        law: ArithLaw::LeMaxRight,
+                        args: self.terms(&[a, b]),
                     },
                 );
             }
@@ -397,7 +538,8 @@ impl CardinalGraph {
                     false,
                     CardReason::Arithmetic {
                         desc: format!("min ≤ {}", self.display_node(a)),
-                        lean: "min_le_left _ _".to_string(),
+                        law: ArithLaw::MinLeLeft,
+                        args: self.terms(&[a, b]),
                     },
                 );
                 let _ = self.add_edge(
@@ -406,7 +548,8 @@ impl CardinalGraph {
                     false,
                     CardReason::Arithmetic {
                         desc: format!("min ≤ {}", self.display_node(b)),
-                        lean: "min_le_right _ _".to_string(),
+                        law: ArithLaw::MinLeRight,
+                        args: self.terms(&[a, b]),
                     },
                 );
             }
@@ -419,7 +562,8 @@ impl CardinalGraph {
                         true,
                         CardReason::Arithmetic {
                             desc: format!("{} < 2^{}", self.display_node(exp), self.display_node(exp)),
-                            lean: "Cardinal.cantor _".to_string(),
+                            law: ArithLaw::Cantor,
+                            args: self.terms(&[exp]),
                         },
                     );
                 }
@@ -849,6 +993,26 @@ impl CardinalGraph {
         Ok(())
     }
 
+    /// The term denoted by node `id`.
+    pub fn term(&self, id: usize) -> CardTerm {
+        let sub = |i: &usize| Box::new(self.term(*i));
+        match &self.nodes[id] {
+            CardKey::Const(c) => CardTerm::Const(c.clone()),
+            CardKey::Nat(n) => CardTerm::Nat(*n),
+            CardKey::Var(v) => CardTerm::Var(v.clone()),
+            CardKey::Func(sid, f) => CardTerm::Func(*sid, f.clone()),
+            CardKey::Succ(a) => CardTerm::Succ(sub(a)),
+            CardKey::Pow(a, b) => CardTerm::Pow(sub(a), sub(b)),
+            CardKey::Max(a, b) => CardTerm::Max(sub(a), sub(b)),
+            CardKey::Min(a, b) => CardTerm::Min(sub(a), sub(b)),
+            CardKey::Mul(a, b) => CardTerm::Mul(sub(a), sub(b)),
+        }
+    }
+
+    pub fn terms(&self, ids: &[usize]) -> Vec<CardTerm> {
+        ids.iter().map(|&i| self.term(i)).collect()
+    }
+
     /// Add edge `a ≤ b` (or `a < b` if `strict`). Returns `Err(CardConflict)` if this creates a strict cycle.
     pub fn add_edge(
         &mut self,
@@ -857,26 +1021,39 @@ impl CardinalGraph {
         strict: bool,
         reason: CardReason,
     ) -> Result<bool, CardConflict> {
+        self.add_derived_edge(a, b, strict, reason, Vec::new())
+    }
+
+    /// `add_edge` for an edge inferred from `premises`, which join its proof trail.
+    fn add_derived_edge(
+        &mut self,
+        a: usize,
+        b: usize,
+        strict: bool,
+        reason: CardReason,
+        premises: Vec<Premise>,
+    ) -> Result<bool, CardConflict> {
         let want: u8 = if strict { 2 } else { 1 };
         if self.reach[a][b] >= want {
             return Ok(false);
         }
+        let edge = Edge { to: b, strict, reason, premises, stamp: self.edge_count };
         let rev = self.reach[b][a];
         if rev >= 1 && (strict || rev == 2) {
-            let mut steps = self.find_path_steps(b, a, !strict).unwrap_or_default();
-            if !steps.contains(&reason) {
-                steps.push(reason);
-            }
+            let mut trail = Trail::default();
+            self.explain_path(b, a, !strict, edge.stamp, &mut trail);
+            self.explain_edge(&edge, &mut trail);
             return Err(CardConflict {
                 summary: format!(
                     "contradictory cardinal inequality involving {} and {}",
                     self.display_node(a),
                     self.display_node(b)
                 ),
-                steps,
+                steps: trail.steps,
             });
         }
-        self.direct_edges[a].push((b, strict, reason));
+        self.direct_edges[a].push(edge);
+        self.edge_count += 1;
         let mut changed = false;
         let before_a: Vec<(usize, bool)> = self.before[a]
             .iter()
@@ -904,9 +1081,15 @@ impl CardinalGraph {
         Ok(changed)
     }
 
-    /// Shortest-path 2-state BFS over `direct_edges` from `src` to `dst`.
+    /// Shortest-path 2-state BFS over the `direct_edges` older than `before` from `src` to `dst`.
     /// When `require_strict` is true, requires at least one strict (`<`) edge on the path.
-    fn find_path_steps(&self, src: usize, dst: usize, require_strict: bool) -> Option<Vec<CardReason>> {
+    fn find_path(
+        &self,
+        src: usize,
+        dst: usize,
+        require_strict: bool,
+        before: usize,
+    ) -> Option<Vec<&Edge>> {
         if src == dst && !require_strict {
             return Some(Vec::new());
         }
@@ -919,8 +1102,12 @@ impl CardinalGraph {
 
         let mut target_state: Option<(usize, usize)> = None;
         while let Some((u, st)) = queue.pop_front() {
-            for (eidx, &(v, edge_strict, _)) in self.direct_edges[u].iter().enumerate() {
-                let nst = if st == 1 || edge_strict { 1 } else { 0 };
+            for (eidx, edge) in self.direct_edges[u].iter().enumerate() {
+                if edge.stamp >= before {
+                    break;
+                }
+                let v = edge.to;
+                let nst = if st == 1 || edge.strict { 1 } else { 0 };
                 if !visited[v][nst] {
                     visited[v][nst] = true;
                     parent[v][nst] = Some((u, st, eidx));
@@ -937,20 +1124,55 @@ impl CardinalGraph {
         }
 
         let (mut cur_v, mut cur_st) = target_state?;
-        let mut rev_steps: Vec<CardReason> = Vec::new();
+        let mut path: Vec<&Edge> = Vec::new();
         while let Some((pv, pst, eidx)) = parent[cur_v][cur_st] {
-            rev_steps.push(self.direct_edges[pv][eidx].2.clone());
+            path.push(&self.direct_edges[pv][eidx]);
             cur_v = pv;
             cur_st = pst;
         }
-        rev_steps.reverse();
-        let mut deduped: Vec<CardReason> = Vec::with_capacity(rev_steps.len());
-        for s in rev_steps {
-            if !deduped.contains(&s) {
-                deduped.push(s);
+        path.reverse();
+        Some(path)
+    }
+
+    /// Append to `trail` the reasons behind `src ≤ dst` (`<` if `strict`), using edges older than `before`.
+    fn explain_path(&self, src: usize, dst: usize, strict: bool, before: usize, trail: &mut Trail) {
+        for edge in self.find_path(src, dst, strict, before).unwrap_or_default() {
+            self.explain_edge(edge, trail);
+        }
+    }
+
+    /// Append to `trail` the premises of `edge`, recursively, and then its own reason.
+    fn explain_edge(&self, edge: &Edge, trail: &mut Trail) {
+        if !trail.seen.insert(edge.stamp) {
+            return;
+        }
+        for premise in &edge.premises {
+            match premise {
+                Premise::Path(a, b, strict) => {
+                    self.explain_path(*a, *b, *strict, edge.stamp, trail);
+                }
+                Premise::Fact(reason) => trail.push(reason),
             }
         }
-        Some(deduped)
+        trail.push(&edge.reason);
+    }
+
+    /// The conflict between `a = b`, as derived in the graph, and the asserted `a ≠ b`.
+    fn unequal_conflict(&self, a: usize, b: usize, reason: &CardReason) -> CardConflict {
+        let mut trail = Trail::default();
+        self.explain_path(a, b, self.is_lt(a, b), usize::MAX, &mut trail);
+        self.explain_path(b, a, self.is_lt(b, a), usize::MAX, &mut trail);
+        trail.push(reason);
+        CardConflict {
+            summary: format!(
+                "{} = {} contradicts {} != {}",
+                self.display_node(a),
+                self.display_node(b),
+                self.display_node(a),
+                self.display_node(b)
+            ),
+            steps: trail.steps,
+        }
     }
 
     pub fn add_cmp(
@@ -979,19 +1201,7 @@ impl CardinalGraph {
             }
             CmpOp::Ne => {
                 if self.is_equal(a, b) {
-                    let mut steps = self.path_steps(a, b).unwrap_or_default();
-                    steps.extend(self.path_steps(b, a).unwrap_or_default());
-                    steps.push(reason);
-                    return Err(CardConflict {
-                        summary: format!(
-                            "{} = {} contradicts {} != {}",
-                            self.display_node(a),
-                            self.display_node(b),
-                            self.display_node(a),
-                            self.display_node(b)
-                        ),
-                        steps,
-                    });
+                    return Err(self.unequal_conflict(a, b, &reason));
                 }
                 self.unequals.push((a, b, reason));
             }
@@ -1022,39 +1232,29 @@ impl CardinalGraph {
                 let unequals = self.unequals.clone();
                 for (a, b, reason) in unequals {
                     if self.is_equal(a, b) {
-                        let mut steps = self.path_steps(a, b).unwrap_or_default();
-                        steps.extend(self.path_steps(b, a).unwrap_or_default());
-                        steps.push(reason);
-                        return Err(CardConflict {
-                            summary: format!(
-                                "{} = {} contradicts {} != {}",
-                                self.display_node(a),
-                                self.display_node(b),
-                                self.display_node(a),
-                                self.display_node(b)
-                            ),
-                            steps,
-                        });
+                        return Err(self.unequal_conflict(a, b, &reason));
                     }
                     if self.is_le(a, b) && !self.is_lt(a, b) {
-                        if self.add_edge(
+                        if self.add_derived_edge(
                             a,
                             b,
                             true,
                             CardReason::NeqUpgrade {
                                 desc: format!("{} ≤ {} and ≠ gives <", self.display_node(a), self.display_node(b)),
                             },
+                            vec![Premise::Path(a, b, false), Premise::Fact(reason)],
                         )? {
                             changed = true;
                         }
                     } else if self.is_le(b, a) && !self.is_lt(b, a) {
-                        if self.add_edge(
+                        if self.add_derived_edge(
                             b,
                             a,
                             true,
                             CardReason::NeqUpgrade {
                                 desc: format!("{} ≤ {} and ≠ gives <", self.display_node(b), self.display_node(a)),
                             },
+                            vec![Premise::Path(b, a, false), Premise::Fact(reason)],
                         )? {
                             changed = true;
                         }
@@ -1069,14 +1269,16 @@ impl CardinalGraph {
                         continue;
                     }
                     if self.is_le(u1, u2) && !self.is_le(v1, v2) {
-                        if self.add_edge(
+                        if self.add_derived_edge(
                             v1,
                             v2,
                             false,
                             CardReason::Arithmetic {
                                 desc: format!("2^{a1} ≤ 2^{a2} from {a1} ≤ {a2}"),
-                                lean: "Cardinal.power_le_power_left".to_string(),
+                                law: ArithLaw::PowerMono,
+                                args: self.terms(&[u1, u2, v1, v2]),
                             },
+                            vec![Premise::Path(u1, u2, false)],
                         )? {
                             changed = true;
                         }
@@ -1093,10 +1295,13 @@ impl CardinalGraph {
                 }
             }
             for &x in &scratch {
-                changed |= self.add_edge(x, zero, false, CardReason::Arithmetic {
+                changed |= self.add_derived_edge(x, zero, false, CardReason::Arithmetic {
                     desc: format!("{} < ℵ₁ implies {} ≤ ℵ₀", self.display_node(x), self.display_node(x)),
-                    lean: "Cardinal.lt_aleph_one_iff".to_string(),
-                })?;
+                    law: ArithLaw::LtAlephOne,
+                    args: self.terms(&[x]),
+                },
+                vec![Premise::Path(x, one, true)],
+)?;
             }
 
             // Successor law: if x < y then x⁺ ≤ y (for fixed successors)
@@ -1108,14 +1313,16 @@ impl CardinalGraph {
                     }
                 }
                 for &y in &scratch {
-                    if self.add_edge(
+                    if self.add_derived_edge(
                         ns,
                         y,
                         false,
                         CardReason::Arithmetic {
                             desc: format!("{a} < {} ⇒ {s} ≤ {}", self.display_node(y), self.display_node(y)),
-                            lean: "Order.succ_le_of_lt".to_string(),
+                            law: ArithLaw::SuccLe,
+                            args: self.terms(&[na, ns, y]),
                         },
+                        vec![Premise::Path(na, y, true)],
                     )? {
                         changed = true;
                     }
@@ -1137,7 +1344,7 @@ impl CardinalGraph {
                                 }
                             }
                             for &c in &scratch {
-                                if self.add_edge(
+                                if self.add_derived_edge(
                                     m,
                                     c,
                                     false,
@@ -1147,8 +1354,10 @@ impl CardinalGraph {
                                             self.display_node(m),
                                             self.display_node(c)
                                         ),
-                                        lean: "max_le _ _".to_string(),
+                                        law: ArithLaw::MaxLe,
+                                        args: self.terms(&[a, b, c]),
                                     },
+                                    vec![Premise::Path(a, c, false), Premise::Path(b, c, false)],
                                 )? {
                                     changed = true;
                                 }
@@ -1162,7 +1371,7 @@ impl CardinalGraph {
                                 }
                             }
                             for &c in &scratch {
-                                if self.add_edge(
+                                if self.add_derived_edge(
                                     c,
                                     m,
                                     false,
@@ -1172,8 +1381,10 @@ impl CardinalGraph {
                                             self.display_node(c),
                                             self.display_node(m)
                                         ),
-                                        lean: "le_min _ _".to_string(),
+                                        law: ArithLaw::LeMin,
+                                        args: self.terms(&[a, b, c]),
                                     },
+                                    vec![Premise::Path(c, a, false), Premise::Path(c, b, false)],
                                 )? {
                                     changed = true;
                                 }
@@ -1216,13 +1427,6 @@ impl CardinalGraph {
                 .any(|&(x, y, _)| (x == a && y == b) || (x == b && y == a))
     }
 
-    pub fn path_steps(&self, a: usize, b: usize) -> Option<Vec<CardReason>> {
-        if !self.is_le(a, b) {
-            return None;
-        }
-        self.find_path_steps(a, b, self.is_lt(a, b))
-    }
-
     /// Evaluate whether `a op b` is definitively `Some(true)`, `Some(false)`, or `None` (unknown).
     pub fn check_cmp(&self, a: usize, op: CmpOp, b: usize) -> Option<bool> {
         match op {
@@ -1259,6 +1463,35 @@ impl CardinalGraph {
         }
     }
 
+    /// The steps that settle `a op b`, whichever value `check_cmp` gives it.
+    pub fn explain_cmp(&self, a: usize, op: CmpOp, b: usize) -> Vec<CardReason> {
+        let mut trail = Trail::default();
+        let mut explain = |x, y, strict| self.explain_path(x, y, strict, usize::MAX, &mut trail);
+        match op {
+            CmpOp::Eq | CmpOp::Ne => {
+                if self.is_equal(a, b) {
+                    explain(a, b, false);
+                    explain(b, a, false);
+                } else if self.is_lt(a, b) {
+                    explain(a, b, true);
+                } else if self.is_lt(b, a) {
+                    explain(b, a, true);
+                } else if let Some((_, _, reason)) =
+                    self.unequals.iter().find(|&&(x, y, _)| (x, y) == (a, b) || (x, y) == (b, a))
+                {
+                    trail.push(reason);
+                }
+            }
+            CmpOp::Le if self.is_le(a, b) => explain(a, b, false),
+            CmpOp::Le => explain(b, a, true),
+            CmpOp::Lt if self.is_lt(a, b) => explain(a, b, true),
+            CmpOp::Lt => explain(b, a, false),
+            CmpOp::Ge => return self.explain_cmp(b, CmpOp::Le, a),
+            CmpOp::Gt => return self.explain_cmp(b, CmpOp::Lt, a),
+        }
+        trail.steps
+    }
+
     /// Seed the standard floor edges for a newly registered space `sid`.
     pub fn register_space(&mut self, sid: usize) {
         let zero = self.intern(CardKey::Nat(0));
@@ -1280,6 +1513,7 @@ impl CardinalGraph {
             false,
             CardReason::GeneralRule {
                 space_id: sid,
+                rule: None,
                 desc: "|X| ≤ max(ℵ₀, |X|)".to_string(),
                 lean: "TopologyByExample.Cardinals.mk_le_card".to_string(),
                 guards: Vec::new(),
@@ -1310,6 +1544,7 @@ impl CardinalGraph {
                 false,
                 CardReason::GeneralRule {
                     space_id: sid,
+                    rule: None,
                     desc: format!("ℵ₀ ≤ {f}"),
                     lean: format!("TopologyByExample.Cardinals.aleph0_le_{f}"),
                     guards: Vec::new(),
@@ -1420,40 +1655,42 @@ impl CardinalGraph {
                 if self.is_le(nl, nr) {
                     continue;
                 }
-                let needs_ok = cr.needs.iter().all(|(a, b)| {
-                    let Some(na) = self.lookup_sym(sid, a) else {
-                        return false;
-                    };
-                    let Some(nb) = self.lookup_sym(sid, b) else {
-                        return false;
-                    };
-                    self.is_le(na, nb)
-                });
-                if !needs_ok {
+                let premises: Option<Vec<Premise>> = cr
+                    .needs
+                    .iter()
+                    .map(|(a, b)| {
+                        let (na, nb) = (self.lookup_sym(sid, a)?, self.lookup_sym(sid, b)?);
+                        self.is_le(na, nb).then_some(Premise::Path(na, nb, false))
+                    })
+                    .collect();
+                let Some(premises) = premises else {
                     continue;
-                }
+                };
                 let rule = &kb.kb.cardinal_rules[ri];
-                if self.add_edge(
+                if self.add_derived_edge(
                     nl,
                     nr,
                     false,
                     CardReason::GeneralRule {
                         space_id: sid,
+                        rule: Some(ri),
                         lean: rule.lean.clone(),
                         guards: rule.guards.clone(),
                         desc: format!("{} ≤ {}", rule.left, rule.right),
                     },
+                    premises,
                 )? {
                     changed = true;
                 }
             }
             // If ℵ₀ < card(sid), then card(sid) ≤ size(sid).
             if self.is_lt(a0, card) && !self.is_le(card, size) {
-                if self.add_edge(
+                if self.add_derived_edge(
                     card,
                     size,
                     false,
                     CardReason::UncountableCardEqSize { space_id: sid },
+                    vec![Premise::Path(a0, card, true)],
                 )? {
                     changed = true;
                 }
@@ -1517,33 +1754,39 @@ impl CardinalGraph {
         let is_t1 = known_true_props.contains("t1");
         loop {
             let mut changed = false;
-            for rule in &kb.kb.cardinal_rules {
+            for (ri, rule) in kb.kb.cardinal_rules.iter().enumerate() {
                 if (rule.left == "pseudocharacter" || rule.right == "pseudocharacter") && !is_t1 {
                     continue;
                 }
                 if !rule.guards.iter().all(|g| known_true_props.contains(g)) {
                     continue;
                 }
-                let needs_ok = rule.needs.iter().all(|(a, b)| {
-                    let na = self.intern_space_symbol(sid, a);
-                    let nb = self.intern_space_symbol(sid, b);
-                    self.is_le(na, nb)
-                });
-                if !needs_ok {
+                let premises: Option<Vec<Premise>> = rule
+                    .needs
+                    .iter()
+                    .map(|(a, b)| {
+                        let na = self.intern_space_symbol(sid, a);
+                        let nb = self.intern_space_symbol(sid, b);
+                        self.is_le(na, nb).then_some(Premise::Path(na, nb, false))
+                    })
+                    .collect();
+                let Some(premises) = premises else {
                     continue;
-                }
+                };
                 let nl = self.intern_space_symbol(sid, &rule.left);
                 let nr = self.intern_space_symbol(sid, &rule.right);
-                if self.add_edge(
+                if self.add_derived_edge(
                     nl,
                     nr,
                     false,
                     CardReason::GeneralRule {
                         space_id: sid,
+                        rule: Some(ri),
                         lean: rule.lean.clone(),
                         guards: rule.guards.clone(),
                         desc: format!("{} ≤ {}", rule.left, rule.right),
                     },
+                    premises,
                 )? {
                     changed = true;
                 }
@@ -1553,11 +1796,12 @@ impl CardinalGraph {
             let card = self.intern(CardKey::Func(sid, "card".to_string()));
             let size = self.intern(CardKey::Func(sid, "size".to_string()));
             if self.is_lt(a0, card) && !self.is_le(card, size) {
-                if self.add_edge(
+                if self.add_derived_edge(
                     card,
                     size,
                     false,
                     CardReason::UncountableCardEqSize { space_id: sid },
+                    vec![Premise::Path(a0, card, true)],
                 )? {
                     changed = true;
                 }
@@ -1742,4 +1986,52 @@ pub fn card_cmp_to_exact_prop_lit(
     };
 
     check_dir(&l, op, &r).or_else(|| check_dir(&r, flip_cmp(op), &l))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn assume(desc: &str) -> CardReason {
+        CardReason::QueryAssumption { desc: desc.to_string() }
+    }
+
+    fn position(steps: &[CardReason], wanted: &str) -> usize {
+        steps
+            .iter()
+            .position(|s| {
+                matches!(s, CardReason::QueryAssumption { desc }
+                    | CardReason::BuiltinOrder { desc, .. }
+                    | CardReason::Arithmetic { desc, .. }
+                    | CardReason::NeqUpgrade { desc } if desc == wanted)
+            })
+            .unwrap_or_else(|| panic!("no step `{wanted}` in {steps:#?}"))
+    }
+
+    #[test]
+    fn power_monotonicity_is_explained_by_its_premise() {
+        let mut g = CardinalGraph::new_zfc();
+        g.close_powers_and_unequals().unwrap();
+        let d = g.intern(CardKey::Var("d".to_string()));
+        g.add_edge(g.id_power, d, false, assume("2^c ≤ d")).unwrap();
+        let steps = g.add_edge(d, g.id_aleph1, false, assume("d ≤ ℵ₁")).unwrap_err().steps;
+        let mono = position(&steps, "2^aleph1 ≤ 2^c from aleph1 ≤ c");
+        assert!(position(&steps, "ℵ₁ ≤ 𝔠") < mono);
+        let CardReason::Arithmetic { law, args, .. } = &steps[mono] else { unreachable!() };
+        assert_eq!(*law, ArithLaw::PowerMono);
+        assert_eq!(args.len(), 4);
+    }
+
+    #[test]
+    fn strictness_from_inequality_is_explained_by_both_facts() {
+        let mut g = CardinalGraph::new_zfc();
+        let (x, y) = (g.intern(CardKey::Var("x".into())), g.intern(CardKey::Var("y".into())));
+        g.add_edge(x, y, false, assume("x ≤ y")).unwrap();
+        g.add_cmp(x, CmpOp::Ne, y, assume("x ≠ y")).unwrap();
+        g.close_powers_and_unequals().unwrap();
+        let steps = g.add_edge(y, x, false, assume("y ≤ x")).unwrap_err().steps;
+        let lt = position(&steps, "x ≤ y and ≠ gives <");
+        assert!(position(&steps, "x ≤ y") < lt);
+        assert!(position(&steps, "x ≠ y") < lt);
+    }
 }

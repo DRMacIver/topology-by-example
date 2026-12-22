@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [finite, t0]
 conclusion: scattered
 status: lean
-lean: instance
+lean: TopologyByExample.ScatteredSpace.of_finite
 cross_ids:
   pi-base: [T000266, T000307]
 ---

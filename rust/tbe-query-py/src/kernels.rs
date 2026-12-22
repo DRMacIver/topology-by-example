@@ -2202,12 +2202,48 @@ impl PyLeanLibrary {
         }
     }
 
+    fn lookup_anchors_dict(
+        &self,
+        py: Python<'_>,
+        names: Vec<String>,
+        module_pages: Vec<Py<pyo3::types::PyString>>,
+    ) -> PyResult<Py<pyo3::types::PyDict>> {
+        let out = pyo3::types::PyDict::new(py);
+        for name in names {
+            if let Some(&(mod_idx, item_idx)) = self.decl_index.get(&name) {
+                if let tbe_kernels::leanparse::ParsedItem::Decl(d) =
+                    &self.modules[mod_idx].items[item_idx]
+                {
+                    let page = module_pages[mod_idx].bind(py);
+                    let pair = (page, d.anchor.as_str());
+                    out.set_item(&name, pair)?;
+                }
+            }
+        }
+        Ok(out.unbind())
+    }
+
     fn decl_count(&self) -> usize {
         self.decl_index.len()
     }
 
     fn decl_names(&self) -> Vec<&str> {
         self.decl_index.keys().map(String::as_str).collect()
+    }
+
+    /// Unique final dot-separated segments of every declaration name in this library, as a Python
+    /// `frozenset[str]`, for O(1) rejection of unresolved local identifiers in `Site.lean_resolver`.
+    fn decl_tails<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, pyo3::types::PyFrozenSet>> {
+        let mut tails: rustc_hash::FxHashSet<&str> = rustc_hash::FxHashSet::default();
+        tails.reserve(self.decl_index.len() / 2 + 16);
+        for name in self.decl_index.keys() {
+            let tail = match name.rsplit_once('.') {
+                Some((_, t)) => t,
+                None => name.as_str(),
+            };
+            tails.insert(tail);
+        }
+        pyo3::types::PyFrozenSet::new(py, tails)
     }
 
     fn non_tbe_decl_names(&self) -> Vec<&str> {
@@ -4467,7 +4503,9 @@ fn read_dimacs_clauses(py: Python<'_>, obj: &Bound<'_, PyAny>) -> PyResult<Vec<V
                         if val == -1 && !ffi::PyErr_Occurred().is_null() {
                             return Err(PyErr::fetch(py));
                         }
-                        cl.push(val as i32);
+                        cl.push(i32::try_from(val).map_err(|_| {
+                            pyo3::exceptions::PyOverflowError::new_err("literal out of range")
+                        })?);
                     }
                     out.push(cl);
                 } else {
@@ -4776,6 +4814,99 @@ impl PySatSolver {
             for part in parts {
                 for (i, res) in part {
                     out[i] = res;
+                }
+            }
+            out
+        })
+    }
+
+    /// Parallel batch evaluation of `finite_sums.sum_laws` for `(a, b, z)` variable triples
+    /// under `guard` assumptions. Returns `Some(true)` (AND), `Some(false)` (OR), or `None` per triple.
+    fn sum_laws_batch(
+        &mut self,
+        py: Python<'_>,
+        guard: Vec<i32>,
+        triples: Vec<(i32, i32, i32)>,
+    ) -> Vec<Option<bool>> {
+        let guard_lits: Vec<_> = guard.into_iter().map(dimacs_to_lit).collect();
+        let inner = &mut self.inner;
+        let eval_one = |solver: &mut tbe_query_core::sat::SatSolver,
+                        g: &[tbe_query_core::sat::Lit],
+                        a: i32,
+                        b: i32,
+                        z: i32|
+         -> Option<bool> {
+            let mut buf = Vec::with_capacity(g.len() + 3);
+            let mut possible = |extra: &[i32]| -> bool {
+                buf.clear();
+                buf.extend_from_slice(g);
+                for &x in extra {
+                    buf.push(dimacs_to_lit(x));
+                }
+                matches!(solver.solve(&buf), tbe_query_core::sat::SolveResult::Sat)
+            };
+            if !(possible(&[z]) && possible(&[-z])) {
+                return None;
+            }
+            for d in [1i32, -1i32] {
+                if !possible(&[d * a, d * b, -d * z])
+                    && !possible(&[-d * a, d * z])
+                    && !possible(&[-d * b, d * z])
+                {
+                    return Some(d == 1);
+                }
+            }
+            None
+        };
+        py.detach(|| {
+            let n = triples.len();
+            let threads = if n < 8 {
+                1
+            } else {
+                std::thread::available_parallelism()
+                    .map_or(1, |k| k.get())
+                    .min(4)
+                    .min(n / 4)
+                    .max(1)
+            };
+            if threads <= 1 {
+                return triples
+                    .iter()
+                    .map(|&(a, b, z)| eval_one(inner, &guard_lits, a, b, z))
+                    .collect();
+            }
+            let base: &tbe_query_core::sat::SatSolver = inner;
+            let g_ref = &guard_lits;
+            let t_ref = &triples;
+            let next_idx = std::sync::atomic::AtomicUsize::new(0);
+            let parts: Vec<Vec<(usize, Option<bool>)>> = std::thread::scope(|s| {
+                let next_ref = &next_idx;
+                let handles: Vec<_> = (0..threads)
+                    .map(|_| {
+                        s.spawn(move || {
+                            let mut local = base.clone();
+                            let mut local_out: Vec<(usize, Option<bool>)> = Vec::new();
+                            loop {
+                                let i = next_ref.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                                if i >= n {
+                                    break;
+                                }
+                                let (a, b, z) = t_ref[i];
+                                local_out.push((i, eval_one(&mut local, g_ref, a, b, z)));
+                            }
+                            local_out
+                        })
+                    })
+                    .collect();
+                handles
+                    .into_iter()
+                    .map(|h| h.join().expect("sum_laws batch worker does not panic"))
+                    .collect()
+            });
+            let mut out = vec![None; n];
+            for part in parts {
+                for (i, v) in part {
+                    out[i] = v;
                 }
             }
             out
@@ -5443,6 +5574,87 @@ pub fn parse_lean_def_bodies(
         tbe_kernels::par::try_map_indexed(&paths, 0, 2, |p| -> Result<Vec<(String, String)>, String> {
             let text = std::fs::read_to_string(p).map_err(|e| format!("{p}: {e}"))?;
             Ok(parse_lean_def_bodies_text(&text))
+        })
+    })
+    .map_err(pyo3::exceptions::PyOSError::new_err)
+}
+
+fn parse_frontier_lean_defs_text(src: &str) -> Vec<(String, String)> {
+    let mut out = Vec::new();
+    let lines: Vec<&str> = src.lines().collect();
+    let n = lines.len();
+    let mut i = 0usize;
+    while i < n {
+        let line = lines[i];
+        if !line.starts_with("def ") {
+            i += 1;
+            continue;
+        }
+        let rest = line[3..].trim_start();
+        let bytes = rest.as_bytes();
+        if bytes.is_empty() || !(bytes[0].is_ascii_alphabetic() || bytes[0] == b'_') {
+            i += 1;
+            continue;
+        }
+        let mut name_end = 1usize;
+        while name_end < bytes.len()
+            && (bytes[name_end].is_ascii_alphanumeric() || bytes[name_end] == b'_' || bytes[name_end] == b'\'')
+        {
+            name_end += 1;
+        }
+        let name = &rest[..name_end];
+        let after_name = rest[name_end..].trim_start();
+        let Some(after_colon) = after_name.strip_prefix(':') else {
+            i += 1;
+            continue;
+        };
+        let after_colon = after_colon.trim_start();
+        let Some(after_prop) = after_colon.strip_prefix("Prop") else {
+            i += 1;
+            continue;
+        };
+        if after_prop.as_bytes().first().is_some_and(|c| c.is_ascii_alphanumeric() || *c == b'_') {
+            i += 1;
+            continue;
+        }
+        let after_prop = after_prop.trim_start();
+        let Some(first_body) = after_prop.strip_prefix(":=") else {
+            i += 1;
+            continue;
+        };
+        let mut body = String::from(first_body);
+        let mut j = i + 1;
+        while j < n {
+            let s = lines[j];
+            if s.starts_with("/--")
+                || s.starts_with("/-!")
+                || s.starts_with("def ")
+                || s.starts_with("end ")
+                || s.starts_with("theorem ")
+                || s.starts_with("abbrev ")
+            {
+                break;
+            }
+            body.push('\n');
+            body.push_str(s);
+            j += 1;
+        }
+        out.push((name.to_owned(), body.trim().to_owned()));
+        i = j;
+    }
+    out
+}
+
+/// Parallel extractor matching `expand_open_problems._parse_frontier_lean_defs`.
+#[pyfunction]
+pub fn parse_frontier_lean_defs(
+    py: Python<'_>,
+    paths: Vec<String>,
+) -> PyResult<Vec<Vec<(String, String)>>> {
+    py.detach(|| {
+        tbe_kernels::par::try_map_indexed(&paths, 0, 2, |p| -> Result<Vec<(String, String)>, String> {
+            let text = std::fs::read_to_string(p).map_err(|e| format!("{p}: {e}"))?;
+            Ok(parse_frontier_lean_defs_text(&text))
         })
     })
     .map_err(pyo3::exceptions::PyOSError::new_err)

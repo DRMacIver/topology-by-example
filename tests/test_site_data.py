@@ -13,6 +13,7 @@ from typing import NamedTuple
 
 import pytest
 
+from forked import run_pool
 from topology_by_example import _query
 from topology_by_example.content import facts, iter_records, no_collection, parse_expr
 from topology_by_example.content_references import load_reference_context, record_references
@@ -84,32 +85,27 @@ def _lock(path: Path, *, wait: bool):
     return handle
 
 
+_UNIFIED_SITE_RESULTS: dict[tuple[str, str], str] = {}
+
+
 def _release_built(result, real_content=None) -> None:
     """Drop the built Site model after test_site_data.py finishes so subsequent modules in a
     serial run do not carry ~2 GB of site/scan/cell/Derivation objects across later tests or forks."""
-    import ctypes
-    import gc
-    import sys
-
     _family_page.cache_clear()
-    site = getattr(result, "_site", None)
-    if site is not None:
-        site.__dict__.clear()
-        result._site = None
-    if getattr(result, "pages", None):
-        result.pages.clear()
-    if real_content is not None:
-        # Keep the lightweight native RowResult handles on real_content._rows while releasing
-        # the ~800k materialized Python Derivation objects populated during Site._compute.
-        for row in real_content._rows.values():
-            if "_native" in row.__dict__:
-                row.__dict__.pop("derivations", None)
-    gc.collect(0)
-    if sys.platform.startswith("linux"):
-        try:
-            ctypes.CDLL("libc.so.6").malloc_trim(0)
-        except OSError:
-            pass
+    _UNIFIED_SITE_RESULTS.clear()
+    with no_collection():
+        site = getattr(result, "_site", None)
+        if site is not None:
+            site.__dict__.clear()
+            result._site = None
+        if getattr(result, "pages", None):
+            result.pages.clear()
+        if real_content is not None:
+            # Keep the lightweight native RowResult handles on real_content._rows while releasing
+            # the ~800k materialized Python Derivation objects populated during Site._compute.
+            for row in real_content._rows.values():
+                if "_native" in row.__dict__:
+                    row.__dict__.pop("derivations", None)
 
 
 @pytest.fixture(scope="module")
@@ -267,22 +263,86 @@ def _fork_verify(items: list, check_fn, *, max_workers: int = 4) -> None:
         raise AssertionError("; ".join(errors))
 
 
-@pytest.mark.integration
-def test_native_pages_match_python(built, monkeypatch):
-    """Pages the build rendered with its Rust kernels are byte for byte the pages the Python
-    reference implementations render (a sample of every kind of page, and of the Lean pages)."""
-    from topology_by_example.site import render
-
+def _native_pages_sample(built):
     site = built.site
-    monkeypatch.setattr(site_build, "NATIVE_HIGHLIGHT", False)
-    monkeypatch.setattr(render, "NATIVE_MARKDOWN", False)
-    monkeypatch.setattr(site.renderer, "_inline_cache", {}, raising=False)
     specs = site.page_specs()
     sample = specs[::80] + [s for s in specs if s[1] == "lean_module.html"][::50]
     assert len(sample) > 200
     out = built.out
     # Sort descending by rendered file size so strided worker chunks balance heavy pages evenly.
     sample.sort(key=lambda s: os.path.getsize(out / s[0]), reverse=True)
+    return sample
+
+
+def _check_native_pages_chunk(built, chunk) -> None:
+    from topology_by_example.site import render
+
+    site = built.site
+    out = built.out
+    old_hl = site_build.NATIVE_HIGHLIGHT
+    old_md = render.NATIVE_MARKDOWN
+    old_inline = getattr(site.renderer, "_inline_cache", None)
+    site_build.NATIVE_HIGHLIGHT = False
+    render.NATIVE_MARKDOWN = False
+    site.renderer._inline_cache = {}
+    try:
+        for path, template, args in chunk:
+            assert (out / path).read_text(encoding="utf-8") == site.render_html(path, template, **args()), path
+    finally:
+        site_build.NATIVE_HIGHLIGHT = old_hl
+        render.NATIVE_MARKDOWN = old_md
+        if old_inline is not None:
+            site.renderer._inline_cache = old_inline
+
+
+def _native_scan_sample(out: Path) -> list[str]:
+    html_files = []
+    for root, _, names in os.walk(out):
+        for n in names:
+            if n.endswith(".html"):
+                html_files.append(os.path.join(root, n))
+    html_files.sort()
+    sample = html_files[::20]
+    # Sort descending by file size so strided worker chunks balance large pages evenly.
+    sample.sort(key=os.path.getsize, reverse=True)
+    return sample
+
+
+def _check_native_scan_chunk(chunk: list[str]) -> None:
+    from topology_by_example.site import check
+
+    for path in chunk:
+        text = Path(path).read_text(encoding="utf-8")
+        page = check._native_parse(text, True)
+        assert page is not None, path
+        assert check.PageScan.of(page) == check.PageScan.of(check._parse(text, check._PageAndResources)), path
+
+
+def _cell_markup_inputs(built):
+    site = built.site
+    c = site.c
+    spaces = list(c.spaces)[::40] + [s for s, sp in c.spaces.items() if sp.family is not None][::12]
+    spaces += [s for s, sp in c.spaces.items() if sp.operator is not None][::30]
+    return list(dict.fromkeys(spaces)), list(c.properties)[::9], list(c.theorems)[::25]
+
+
+@pytest.mark.integration
+def test_native_pages_match_python(built, monkeypatch, _parallel_site_checks):
+    """Pages the build rendered with its Rust kernels are byte for byte the pages the Python
+    reference implementations render (a sample of every kind of page, and of the Lean pages)."""
+    if _parallel_site_checks is not None and "native_pages_match" in _parallel_site_checks:
+        err = _parallel_site_checks["native_pages_match"]
+        if err:
+            raise AssertionError(err)
+        return
+    from topology_by_example.site import render
+
+    site = built.site
+    monkeypatch.setattr(site_build, "NATIVE_HIGHLIGHT", False)
+    monkeypatch.setattr(render, "NATIVE_MARKDOWN", False)
+    monkeypatch.setattr(site.renderer, "_inline_cache", {}, raising=False)
+    sample = _native_pages_sample(built)
+    out = built.out
 
     def _check_page(spec):
         path, template, args = spec
@@ -291,10 +351,125 @@ def test_native_pages_match_python(built, monkeypatch):
     _fork_verify(sample, _check_page)
 
 
+def _assert_parallel_check(results: dict[str, str] | None, name: str, fn) -> None:
+    if results is None:
+        fn()
+        return
+    err = results[name]
+    if err:
+        raise AssertionError(err)
+
+
+@pytest.fixture(scope="module")
+def _parallel_site_checks(request, built, content) -> dict[str, str] | None:
+    """Run all independent read-only post-build checks (site checks, native-pages parity,
+    cell-markup parity, and HTML-parser scan parity) through ONE persistent 4-worker fork pool
+    during serial full-module runs."""
+    n_workers = min(4, os.process_cpu_count() or 1)
+    if (
+        n_workers <= 1
+        or not hasattr(os, "fork")
+        or os.environ.get("PYTEST_XDIST_WORKER")
+        or len(request.session.items) < 8
+    ):
+        return None
+    session_names = {item.originalname for item in request.session.items}
+    has_node = node() is not None
+    tasks: list[tuple[str, object]] = []
+
+    # Launch the two single-threaded Node JS checks and the heaviest Rust scan first so they
+    # immediately occupy 3 workers while Worker 3 starts burning through HTML/cell chunks.
+    if has_node:
+        tasks.append(("browser_decisions", lambda: _check_browser_decisions(built.site)))
+    tasks.append(("grid_data", lambda: _check_grid_data(built)))
+    tasks.append(("no_lean_identifiers", lambda: _check_no_lean_identifiers(built, content)))
+
+    n_chunks = 8
+    scan_keys: list[str] = []
+    if "test_native_scan_matches_html_parser" in session_names:
+        scan_sample = _native_scan_sample(built.out)
+        for idx in range(n_chunks):
+            ch = scan_sample[idx::n_chunks]
+            k = f"__scan_{idx}"
+            scan_keys.append(k)
+            tasks.append((k, lambda ch=ch: _check_native_scan_chunk(ch)))
+
+    markup_keys: list[str] = []
+    warm_tids: set[str] = set()
+    if "test_cell_markup_matches_python_builders" in session_names:
+        from topology_by_example.site import views
+
+        if views.NATIVE_CELLS:
+            from test_native_site import _build_cell_markup_tasks
+
+            sp_ids, prop_ids, thm_ids = _cell_markup_inputs(built)
+            warm_tids.update(thm_ids)
+            for idx, fn in enumerate(_build_cell_markup_tasks(built.site, sp_ids, prop_ids, thm_ids, n_chunks)):
+                k = f"__markup_{idx}"
+                markup_keys.append(k)
+                tasks.append((k, fn))
+
+    pages_keys: list[str] = []
+    if "test_native_pages_match_python" in session_names:
+        pages_sample = _native_pages_sample(built)
+        for path, template, _ in pages_sample:
+            if template == "theorem.html" and path.startswith("theorems/") and path.endswith(".html"):
+                warm_tids.add(path[len("theorems/") : -len(".html")])
+        for idx in range(n_chunks):
+            ch = pages_sample[idx::n_chunks]
+            k = f"__pages_{idx}"
+            pages_keys.append(k)
+            tasks.append((k, lambda ch=ch: _check_native_pages_chunk(built, ch)))
+
+    # Warm theorem subset indexes and Lean resolver tails ONCE in parent before fork so all 4
+    # workers share them via copy-on-write instead of rebuilding 3.7M-entry indexes per worker.
+    if warm_tids and hasattr(built.site, "_warm_theorem_subset"):
+        built.site._warm_theorem_subset(warm_tids)
+    if pages_keys:
+        built.site.lean_resolver("../")
+
+    # Schedule remaining Rust disk scans after initial wave to avoid oversubscribing 4-vCPU CI.
+    tasks.append(("references_sections", lambda: _check_references_sections(built, content)))
+    tasks.append(("lean_terms", lambda: _check_lean_terms(built)))
+    tasks.append(("facts_section", lambda: _check_facts_section(built)))
+    tasks.append(("implications_page", lambda: _check_implications_page(built, content)))
+    tasks.append(("front_page_lists", lambda: _check_front_page_lists(built, content)))
+    tasks.append(("every_cell", lambda: _check_every_cell(built, content)))
+    tasks.append(("every_record", lambda: _check_every_record(built, content)))
+    tasks.append(("cardinal_functions", lambda: _check_cardinal_functions(built)))
+    tasks.append(("study_diagrams", lambda: _check_study_diagrams(built, content)))
+    tasks.append(("cardinal_bridges", lambda: _check_cardinal_bridges(built)))
+    tasks.append(("every_lean_field", lambda: _check_every_lean_field(built)))
+    tasks.append(("cardinal_examples", lambda: _check_cardinal_examples(built)))
+    tasks.append(("front_page_nav", lambda: _check_front_page_nav(built, content)))
+    tasks.append(("bibliography", lambda: _check_bibliography(built)))
+    tasks.append(("cardinal_questions", lambda: _check_cardinal_questions(built)))
+
+    raw = dict(zip((name for name, _ in tasks), run_pool([fn for _, fn in tasks], n_workers), strict=True))
+    out: dict[str, str] = {k: err for k, (err, _) in raw.items() if not k.startswith("__")}
+    if pages_keys:
+        errs = [raw[k][0] for k in pages_keys if raw[k][0]]
+        out["native_pages_match"] = "; ".join(errs)
+    if markup_keys:
+        errs = [raw[k][0] for k in markup_keys if raw[k][0]]
+        total_compared = sum(raw[k][1] for k in markup_keys)
+        if not errs and total_compared <= 300:
+            errs.append(f"expected > 300 compared cell markup parts, got {total_compared}")
+        out["cell_markup"] = "; ".join(errs)
+    if scan_keys:
+        errs = [raw[k][0] for k in scan_keys if raw[k][0]]
+        _UNIFIED_SITE_RESULTS[(str(built.out), "native_scan")] = "; ".join(errs)
+    return out
+
+
 @pytest.mark.integration
-def test_every_record_has_a_page(built, content):
+def test_every_record_has_a_page(built, content, _parallel_site_checks):
     """Every listed record has a page; archived non-monograph slices stay in content/slices/
     but are hidden from the published site, which exposes monographs/ instead of studies/."""
+    _assert_parallel_check(_parallel_site_checks, "every_record", lambda: _check_every_record(built, content))
+
+
+def _check_every_record(built, content):
     c = built.site.c
     assert not (built.out / "studies").exists()
     spaces = {sid: sp for sid, sp in c.spaces.items() if sp.family is None}
@@ -318,11 +493,15 @@ def test_every_record_has_a_page(built, content):
 
 
 @pytest.mark.integration
-def test_study_diagrams(built, content):
+def test_study_diagrams(built, content, _parallel_site_checks):
     """Each published monograph draws its implications between single properties: one box per
     property, one arrow per implication of its transitive reduction (dashed for a chain), each
     linking to a page or to its entry in the list beneath, which names every implication with its
     "See it in Lean" link."""
+    _assert_parallel_check(_parallel_site_checks, "study_diagrams", lambda: _check_study_diagrams(built, content))
+
+
+def _check_study_diagrams(built, content):
     published = list(built.site.c.slices)
     for sid in published:
         s = content.slices[sid]
@@ -345,8 +524,12 @@ def test_study_diagrams(built, content):
 
 
 @pytest.mark.integration
-def test_implications_page(built, content):
+def test_implications_page(built, content, _parallel_site_checks):
     """All verified single-property arrows, reduced across the entire catalogue."""
+    _assert_parallel_check(_parallel_site_checks, "implications_page", lambda: _check_implications_page(built, content))
+
+
+def _check_implications_page(built, content):
     index = (built.out / "properties/index.html").read_text(encoding="utf-8")
     assert 'href="../implications/index.html"' in index and "dag-properties-" not in index
     page = (built.out / "implications/index.html").read_text(encoding="utf-8")
@@ -415,12 +598,16 @@ def _study_card_counts(block: str) -> dict[str, int]:
 
 
 @pytest.mark.integration
-def test_front_page_lists(built, content):
+def test_front_page_lists(built, content, _parallel_site_checks):
     """The front page introduces the site (from content/home.md), features its chosen items, and
     lists published volumes and companions. The full list is on the monographs index. The front page
     carries no study's lists or decide control. Each study's page lists exactly the combinations
     that occur and its minimal impossible combinations, each example linking the spaces of the
     package's answer (a basic example: the space itself)."""
+    _assert_parallel_check(_parallel_site_checks, "front_page_lists", lambda: _check_front_page_lists(built, content))
+
+
+def _check_front_page_lists(built, content):
     html = (built.out / "index.html").read_text(encoding="utf-8")
     assert set(built.site.front_studies) == set(built.site.c.slices)
     monos_html = (built.out / "monographs/index.html").read_text(encoding="utf-8")
@@ -507,9 +694,9 @@ def _check_browser_decisions(site):
 
 @pytest.mark.skipif(node() is None, reason="node is not installed")
 @pytest.mark.integration
-def test_browser_decision_procedure_matches_decide_on_every_real_study(built):
+def test_browser_decision_procedure_matches_decide_on_every_real_study(built, _parallel_site_checks):
     """The in-browser decide procedure agrees with the package in the publishing build."""
-    _check_browser_decisions(built.site)
+    _assert_parallel_check(_parallel_site_checks, "browser_decisions", lambda: _check_browser_decisions(built.site))
 
 
 @pytest.mark.integration
@@ -559,7 +746,11 @@ def test_sparse_named_witnesses_link_to_their_solution_proofs(built):
 
 
 @pytest.mark.integration
-def test_every_cell_is_on_its_space_page(built, content):
+def test_every_cell_is_on_its_space_page(built, content, _parallel_site_checks):
+    _assert_parallel_check(_parallel_site_checks, "every_cell", lambda: _check_every_cell(built, content))
+
+
+def _check_every_cell(built, content):
     c = built.site.c
     assert {p for st in c.slices.values() if not st.ambient for p in st.properties} <= set(c.main_properties)
     main_props = list(c.main_properties)
@@ -584,10 +775,14 @@ def _facts_listed(html: str) -> list[str]:
 
 
 @pytest.mark.integration
-def test_facts_section_follows_the_scope_rule(built):
+def test_facts_section_follows_the_scope_rule(built, _parallel_site_checks):
     """Each space page's Facts section lists its positive facts (proved directly or following from
     theorems), its directly proved negative and independent facts, and the open questions a recorded problem asks, in
     the order of content.facts."""
+    _assert_parallel_check(_parallel_site_checks, "facts_section", lambda: _check_facts_section(built))
+
+
+def _check_facts_section(built):
     c = built.site.c
     by_space: dict[str, list] = {sid: [] for sid in c.spaces}
     for cell in built.site.fact_cells:
@@ -625,9 +820,13 @@ def test_facts_section_follows_the_scope_rule(built):
 
 
 @pytest.mark.integration
-def test_every_lean_field_resolves(built):
+def test_every_lean_field_resolves(built, _parallel_site_checks):
     """Every lean-status theorem and value, every space with a Lean type and every slice's Lean
     theorems has a "See it in Lean" target: an anchor on a Lean page."""
+    _assert_parallel_check(_parallel_site_checks, "every_lean_field", lambda: _check_every_lean_field(built))
+
+
+def _check_every_lean_field(built):
     site = built.site
     content = site.c
     keys = [("theorem", t) for t, x in content.theorems.items() if x.status == "lean"]
@@ -664,7 +863,11 @@ def _section_at(html: str, opening: str) -> str:
 
 
 @pytest.mark.integration
-def test_references_sections_match_record_references(built, content):
+def test_references_sections_match_record_references(built, content, _parallel_site_checks):
+    _assert_parallel_check(_parallel_site_checks, "references_sections", lambda: _check_references_sections(built, content))
+
+
+def _check_references_sections(built, content):
     ctx = load_reference_context()
     kinds = {"Property": "properties", "Space": "spaces", "Theorem": "theorems", "Operator": "constructions",
              "Axiom": "axioms", "Slice": "studies", "Problem": "problems", "Family": "families",
@@ -702,10 +905,12 @@ def test_references_sections_match_record_references(built, content):
         if kind == "Space":
             idx = 0
             for pid, v in rec.values.items():
-                assert counts[idx] == (1 if record_references(v, ctx) else 0), (rec.id, pid)
+                has_ref = bool(v.references or v.sources) and bool(record_references(v, ctx))
+                assert counts[idx] == (1 if has_ref else 0), (rec.id, pid)
                 idx += 1
             for rid, r in rec.results.items():
-                assert counts[idx] == (1 if record_references(r, ctx) else 0), (rec.id, rid)
+                has_ref = bool(r.references or r.sources) and bool(record_references(r, ctx))
+                assert counts[idx] == (1 if has_ref else 0), (rec.id, rid)
                 idx += 1
         refs = record_references(rec, ctx)
         if not refs:
@@ -793,9 +998,17 @@ _IDENT_TRIGGER = re.compile(r"[a-z][A-Z]|[A-Z][0-9]")
 
 
 @pytest.mark.integration
-def test_no_lean_identifiers_on_reader_pages(built, content):
+def test_no_lean_identifiers_on_reader_pages(built, content, _parallel_site_checks):
     """Reader-facing pages name no Lean declaration and show no code: the site links each item to
     its Lean instead."""
+    _assert_parallel_check(
+        _parallel_site_checks,
+        "no_lean_identifiers",
+        lambda: _check_no_lean_identifiers(built, content),
+    )
+
+
+def _check_no_lean_identifiers(built, content):
     site = built.site
     lean_names = site.lean_decl.non_tbe_names() if hasattr(site.lean_decl, "non_tbe_names") else site.lean_decl
     names = set(lean_names) | set(site.mathlib_decls)
@@ -858,42 +1071,54 @@ def test_holding_directory_is_not_presented(built):
 
 
 @pytest.mark.integration
-def test_grid_data_and_browser_deduction(built):
+def test_grid_data_and_browser_deduction(built, _parallel_site_checks):
     """The grid's data file covers every property and space, and the in-browser deduction and
     suggestions work on it."""
+    _assert_parallel_check(_parallel_site_checks, "grid_data", lambda: _check_grid_data(built))
+
+
+def _check_grid_data(built):
     gdata = json.loads((built.out / "static" / "grid-data.js").read_text(encoding="utf-8")[len("window.TBX_GRID = "):-2])
     assert len(gdata["props"]) == len(built.site.grid_all_properties)
     assert sum(1 for p in gdata["props"] if p["m"] == 1) == len(built.site.property_order)
     assert len(gdata["spaces"]) == len(built.site.space_order)
-    from topology_by_example.site.jscheck import grid_determined_in_node, grid_suggestions_in_node, node
+    from topology_by_example.site.jscheck import grid_determined_and_suggestions_in_node, node
     if node():
         prop_idx = {p["i"]: i for i, p in enumerate(gdata["props"])}
-        det = grid_determined_in_node(gdata, [
-            [[prop_idx["compact"], True], [prop_idx["t2"], True]],
-            [[prop_idx["t2"], False]],
-        ])
+        det, sugs_all = grid_determined_and_suggestions_in_node(
+            gdata,
+            [
+                [[prop_idx["compact"], True], [prop_idx["t2"], True]],
+                [[prop_idx["t2"], False]],
+            ],
+            [{
+                "state": {
+                    "items": gdata["defaults"]["starter"],
+                    "cols": gdata["defaults"]["cols"],
+                    "pins": [[prop_idx["compact"], True], [prop_idx["t2"], True]],
+                },
+                "limit": 5,
+            }],
+        )
         assert det[0]["contradiction"] is False
         assert det[0]["values"][str(prop_idx["normal"])] == 1
         assert det[0]["values"][str(prop_idx["regular"])] == 1
         assert str(prop_idx["connected"]) not in det[0]["values"]
         assert det[1]["contradiction"] is False
         assert det[1]["values"][str(prop_idx["metrizable"])] == 0
-        sugs = grid_suggestions_in_node(gdata, [{
-            "state": {
-                "items": gdata["defaults"]["starter"],
-                "cols": gdata["defaults"]["cols"],
-                "pins": [[prop_idx["compact"], True], [prop_idx["t2"], True]],
-            },
-            "limit": 5,
-        }])[0]
+        sugs = sugs_all[0]
         assert 3 <= len(sugs) <= 5
         excluded = set(gdata["defaults"]["starter"]) | {int(k) for k in det[0]["values"]}
         assert all(s["idx"] not in excluded and s["reason"] for s in sugs)
 
 
 @pytest.mark.integration
-def test_bibliography_states_each_year_once(built):
+def test_bibliography_states_each_year_once(built, _parallel_site_checks):
     """Each entry of the Bibliography page gives its year once (URLs/DOIs aside), and the sidebar links to it."""
+    _assert_parallel_check(_parallel_site_checks, "bibliography", lambda: _check_bibliography(built))
+
+
+def _check_bibliography(built):
     bib_html = (built.out / "bibliography.html").read_text(encoding="utf-8")
     entries = re.findall(r'<li id="bib-([^"]+)"[^>]*>.*?<p class="bib-citation">(.*?)</p>', bib_html, re.S)
     assert len(entries) == len(built.site.src.bibliography)
@@ -912,8 +1137,12 @@ def test_bibliography_states_each_year_once(built):
 
 
 @pytest.mark.integration
-def test_front_page_and_navigation(built, content):
+def test_front_page_and_navigation(built, content, _parallel_site_checks):
     """The real front page has a short selection from content/home.md, with counts in the sidebar and study links in the monographs section."""
+    _assert_parallel_check(_parallel_site_checks, "front_page_nav", lambda: _check_front_page_nav(built, content))
+
+
+def _check_front_page_nav(built, content):
     html = (built.out / "index.html").read_text(encoding="utf-8")
     assert built.exclusions.featured == []
     feat = re.search(r'<ul class="featured-list">(.*?)</ul>', html, re.S).group(1)
@@ -937,7 +1166,11 @@ def test_front_page_and_navigation(built, content):
 
 
 @pytest.mark.integration
-def test_lean_pages_link_to_original_terms(built):
+def test_lean_pages_link_to_original_terms(built, _parallel_site_checks):
+    _assert_parallel_check(_parallel_site_checks, "lean_terms", lambda: _check_lean_terms(built))
+
+
+def _check_lean_terms(built):
     site = built.site
     assert not any(m.name.startswith("TopologyByExample.Generated.") for m in site.lean_modules)
     out_str = str(built.out)
@@ -986,8 +1219,12 @@ def test_catalogue_answer_paths_have_live_lean_proofs(built):
 
 
 @pytest.mark.integration
-def test_cardinal_functions(built):
+def test_cardinal_functions(built, _parallel_site_checks):
     """Members have their own anchors and exact sizes use the underlying type."""
+    _assert_parallel_check(_parallel_site_checks, "cardinal_functions", lambda: _check_cardinal_functions(built))
+
+
+def _check_cardinal_functions(built):
     site = built.site
     t = site.cardinals
     assert len(t.functions) == 15
@@ -1011,6 +1248,7 @@ def test_cardinal_functions(built):
     assert t.unfloored["sierpinski-space"].values["pseudocharacter"] is None
     assert t.unfloored["finite-discrete"].values["pseudocharacter"] == 1
     assert t.unfloored["disc-face-space"].parameters == (84, 84, 27, 15, 42, 15)
+    assert t.unfloored["eight-point-single-beat"].parameters == (8, 8, 2, 3, 3, 3)
     assert t.unfloored["rigid-nine-point-order"].parameters == (9, 9, 3, 2, 3, 2)
     assert t.unfloored["rigid-six-point-order"].parameters == (6, 6, 3, 3, 3, 3)
     assert t.unfloored["finite-presentation-22851dff"].parameters == (93, 93, 6, 42, 45, 42)
@@ -1056,8 +1294,12 @@ def test_classic_six(built):
 
 
 @pytest.mark.integration
-def test_cardinal_bridges_close_in_both_directions(built):
+def test_cardinal_bridges_close_in_both_directions(built, _parallel_site_checks):
     """Every binary consequence in the published profiles reaches the space grid."""
+    _assert_parallel_check(_parallel_site_checks, "cardinal_bridges", lambda: _check_cardinal_bridges(built))
+
+
+def _check_cardinal_bridges(built):
     from topology_by_example.cardinals import BRIDGES, premises
 
     site = built.site
@@ -1072,7 +1314,11 @@ def test_cardinal_bridges_close_in_both_directions(built):
 
 
 @pytest.mark.integration
-def test_cardinal_examples_and_finite_realisation(built):
+def test_cardinal_examples_and_finite_realisation(built, _parallel_site_checks):
+    _assert_parallel_check(_parallel_site_checks, "cardinal_examples", lambda: _check_cardinal_examples(built))
+
+
+def _check_cardinal_examples(built):
     tables = built.site.cardinals
     assert len(tables.keys) == len(set(tables.keys))
     for key in ("uniformWeight", "logPower", "dominatingOne", "dominatingReal", "powerOne"):
@@ -1105,7 +1351,11 @@ def test_cardinal_examples_and_finite_realisation(built):
 
 
 @pytest.mark.integration
-def test_cardinal_questions_and_bounds(built):
+def test_cardinal_questions_and_bounds(built, _parallel_site_checks):
+    _assert_parallel_check(_parallel_site_checks, "cardinal_questions", lambda: _check_cardinal_questions(built))
+
+
+def _check_cardinal_questions(built):
     tables = built.site.cardinals
     fan = tables.profiles["countable-power-real-cofinite-fan"].values["tightness"]
     assert (fan.lower.term, fan.upper.term) == ("boundingStar", "c")
@@ -1158,23 +1408,24 @@ def test_glossary_page_and_concepts(built, content):
     assert 'href="../spaces/nat-top-scott.html"' in scott_page
 
 
-def test_cell_markup_matches_python_builders(built):
+def test_cell_markup_matches_python_builders(built, _parallel_site_checks):
     """The native cell table's markup is what the Python builders of ``views.py`` make, on a
     sample of the real spaces (members of families and constructed spaces among them), of the
     properties and of the theorems. It reads the builder's own site, and runs last: making the
     reference records links in the site's exclusions."""
-    from test_native_site import _assert_cell_markup_matches
-
     from topology_by_example.site import views
 
     if not views.NATIVE_CELLS:
         pytest.skip("the extension has no cell table")
-    site = built.site
-    c = site.c
-    spaces = list(c.spaces)[::40] + [s for s, sp in c.spaces.items() if sp.family is not None][::12]
-    spaces += [s for s, sp in c.spaces.items() if sp.operator is not None][::30]
-    assert _assert_cell_markup_matches(site, list(dict.fromkeys(spaces)), list(c.properties)[::9],
-                                       list(c.theorems)[::25]) > 300
+    if _parallel_site_checks is not None and "cell_markup" in _parallel_site_checks:
+        err = _parallel_site_checks["cell_markup"]
+        if err:
+            raise AssertionError(err)
+        return
+    from test_native_site import _assert_cell_markup_matches
+
+    spaces, props, thms = _cell_markup_inputs(built)
+    assert _assert_cell_markup_matches(built.site, spaces, props, thms) > 300
 
 
 # The tests of the built pages alone (``conftest.SITE_PAGES_GROUP``: see ``site_pages``).
@@ -1183,17 +1434,15 @@ def test_cell_markup_matches_python_builders(built):
 def test_native_scan_matches_html_parser(site_pages):
     """The Rust scanner the build checks its pages with gives the same scan as ``html.parser``
     (its reference) on the real pages, without handing any back (a sample of real pages)."""
+    key = (str(site_pages.out), "native_scan")
+    if key in _UNIFIED_SITE_RESULTS:
+        err = _UNIFIED_SITE_RESULTS[key]
+        if err:
+            raise AssertionError(err)
+        return
     from topology_by_example.site import check
 
-    html_files = []
-    for root, _, names in os.walk(site_pages.out):
-        for n in names:
-            if n.endswith(".html"):
-                html_files.append(os.path.join(root, n))
-    html_files.sort()
-    sample = html_files[::20]
-    # Sort descending by file size so strided worker chunks balance large pages evenly.
-    sample.sort(key=os.path.getsize, reverse=True)
+    sample = _native_scan_sample(site_pages.out)
 
     def _check_scan(path: str) -> None:
         text = Path(path).read_text(encoding="utf-8")

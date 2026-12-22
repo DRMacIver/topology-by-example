@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.Miller.IterSuccessor
 public import TopologyByExample.Forcing.Miller.Approximation
 public import TopologyByExample.Forcing.Miller.Cardinals
 public import TopologyByExample.Forcing.Miller.CardinalsReaping
+public import TopologyByExample.Forcing.Miller.Category
 public import TopologyByExample.Forcing.Constructible.Axioms
 
 /-!
@@ -54,15 +55,16 @@ theorem exists_ctm_millerPrinciples : ∃ N : CTM.{u}, MillerReapingIn N.carrier
   obtain ⟨G, hG, -⟩ := exists_generic M (millerIterPoset M) (millerIterPoset M).one_mem_P
   exact ⟨M.extend _ hG, millerPrinciplesIn_miller M hCH hG⟩
 
-/-- The joint principles hold with 𝔟 = ℵ₁ < 𝔡, failure of CH and failure
+/-- The joint principles hold with 𝔟 = cov(ℳ) = ℵ₁ < 𝔡, failure of CH and failure
 of Martin's axiom at ℵ₁, all in the same extension. -/
 theorem exists_ctm_model13_miller :
     ∃ N : CTM.{u}, (MillerReapingIn N.carrier ∧ MillerGroupingIn N.carrier ∧
       MillerApproximationIn N.carrier) ∧ ¬ CHIn N.carrier ∧
         BoundingNumberEqAleph1In N.carrier ∧ ¬ DominatingNumberEqAleph1In N.carrier ∧
-          ¬ MartinAxiomAleph1In N.carrier := by
+          ¬ MartinAxiomAleph1In N.carrier ∧ MeagreCoveringEqAleph1In N.carrier := by
   obtain ⟨N, h⟩ := exists_ctm_millerPrinciples.{u}
   exact ⟨N, h, h.2.2.not_chIn, h.1.boundingNumberEqAleph1In,
-    h.2.2.not_dominatingNumberEqAleph1In, h.1.not_martinAxiomAleph1In⟩
+    h.2.2.not_dominatingNumberEqAleph1In, h.1.not_martinAxiomAleph1In,
+    h.1.meagreCoveringEqAleph1In⟩
 
 end TopologyByExample.Forcing

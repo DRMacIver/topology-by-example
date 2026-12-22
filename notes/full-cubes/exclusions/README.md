@@ -27,12 +27,15 @@ Both of these looked like the shortest way from 34 to 35.
 * Replace *radial* by *pseudoradial* in a 34-cube and add countable
   tightness. This needs a $k_2$, countably tight, countable-dimensional
   space that is not pseudoradial. PFA excludes it.
-* In a related 34-set replace countable metacompactness by countable
+* In one of the [six 34-cubes with countable
+  tightness](../maximality.md#six-cubes-with-countable-tightness), replace
+  countable metacompactness by countable
   paracompactness and submetacompactness. This needs a space failing only
   meta-Lindelöfness, and others failing only Lindelöf-type properties.
   V = L excludes them.
 
-No other set of 35 is recommended at present. Test the missing patterns of
+The [frontier note](../frontier.md#sets-of-35-one-swap-away) lists the sets one swap away from the six
+cubes with countable tightness that pass the known tests. The closest lacks two spaces. Test the missing patterns of
 a new candidate against PFA and V = L before looking for examples.
 
 ## Effect on the bound
