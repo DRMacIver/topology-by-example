@@ -36,7 +36,8 @@ jobs:
   snapshot:
     runs-on: ubuntu-latest
     # Replay compound witnesses and count both fixed-point classes as well as the upper sets.
-    timeout-minutes: 90
+    # A change of scoring set measures everything twice.
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v7
         with:
