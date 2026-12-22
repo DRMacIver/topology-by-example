@@ -256,7 +256,8 @@ def _assert_dag_check(results: dict[str, str] | None, name: str, fn) -> None:
 
 @pytest.fixture(scope="module")
 def _parallel_dag_checks(request, real) -> dict[str, str] | None:
-    """Run the 3 independent heavy read-only DAG checks concurrently across 3 forked workers."""
+    """Run the independent heavy read-only DAG checks (and unit-propagation fuzz seeds)
+    concurrently across 4 forked workers, splitting `weak_sep` into DAG + reductions."""
     n_workers = min(4, os.process_cpu_count() or 1)
     if (
         n_workers <= 1
@@ -268,20 +269,42 @@ def _parallel_dag_checks(request, real) -> dict[str, str] | None:
     from topology_by_example import profile_dag
 
     has_native = profile_dag._NATIVE_UNIT is not None
-    groups: list[list[tuple[str, object]]] = [
-        [("weak_sep", lambda: _check_weak_sep(real))],
-        [("main_68", lambda: _check_main_68(real))],
-        *([[("native_edge", lambda: _check_native_edge(real))]] if has_native else []),
+    selected_seeds = [
+        item.callspec.params["seed"]
+        for item in request.session.items
+        if item.originalname == "test_native_unit_propagation_is_the_sat_solvers"
+        and hasattr(item, "callspec")
+        and "seed" in item.callspec.params
     ]
+    groups: list[list[tuple[str, object]]] = [
+        [("weak_sep_dag", lambda: _check_weak_sep_dag(real))],
+        [*([("native_edge", lambda: _check_native_edge(real))] if has_native else [])],
+        [
+            ("main_68", lambda: _check_main_68(real)),
+            *([
+                (f"unit_seed_{s}", lambda s=s: _check_unit_prop_seed(s))
+                for s in selected_seeds[::2]
+            ] if has_native else []),
+        ],
+        [
+            ("weak_sep_reds", lambda: _check_weak_sep_reds(real)),
+            *([
+                (f"unit_seed_{s}", lambda s=s: _check_unit_prop_seed(s))
+                for s in selected_seeds[1::2]
+            ] if has_native else []),
+        ],
+    ]
+    groups = [g for g in groups if g]
     return _run_forked_dag_checks(groups)
 
 
 @pytest.mark.integration
 def test_profile_dag_on_real_weak_separation_slice(real, _parallel_dag_checks):
-    _assert_dag_check(_parallel_dag_checks, "weak_sep", lambda: _check_weak_sep(real))
+    _assert_dag_check(_parallel_dag_checks, "weak_sep_dag", lambda: _check_weak_sep_dag(real))
+    _assert_dag_check(_parallel_dag_checks, "weak_sep_reds", lambda: _check_weak_sep_reds(real))
 
 
-def _check_weak_sep(real):
+def _check_weak_sep_dag(real):
     c, theory, engine = real
     s = c.slices["weak-separation"]
     rep = build_profile_dag(
@@ -292,16 +315,26 @@ def _check_weak_sep(real):
         theory=theory,
         engine=engine,
     )
-    reds = discover_symbolic_reductions(engine, s.properties, s.ambient, count_collapsed=False)
     assert not rep.truncated
     assert rep.u_zfc == 249
     assert rep.witnessed_zfc_closure >= 200
     assert rep.scc_count <= rep.unresolved_count
     assert rep.effective_independent_rows is not None
     assert rep.effective_independent_rows <= rep.scc_count + 1e-9
-    assert any(r.verified and r.canonical_op == "kolmogorov-quotient" for r in reds)
     summary = rep.to_summary_dict()
     assert summary["u_zfc"] == 249
+
+
+def _check_weak_sep_reds(real):
+    c, _theory, engine = real
+    s = c.slices["weak-separation"]
+    reds = discover_symbolic_reductions(engine, s.properties, s.ambient, count_collapsed=False)
+    assert any(r.verified and r.canonical_op == "kolmogorov-quotient" for r in reds)
+
+
+def _check_weak_sep(real):
+    _check_weak_sep_dag(real)
+    _check_weak_sep_reds(real)
 
 
 @pytest.mark.integration
@@ -342,16 +375,11 @@ def _solver_propagation(clauses, assumptions):
     return ok, (set(lits) if ok else None)
 
 
-@pytest.mark.parametrize("seed", range(4))
-def test_native_unit_propagation_is_the_sat_solvers(seed):
-    """The Rust unit propagator (``_query.UnitPropagator``) against Glucose's ``propagate``, on
-    random clause sets with unit clauses, contradictions, repeated literals and tautologies."""
+def _check_unit_prop_seed(seed: int) -> None:
     import random
 
     from topology_by_example import profile_dag
 
-    if profile_dag._NATIVE_UNIT is None:
-        pytest.skip("the extension lacks the unit propagation kernel")
     rng = random.Random(seed)
     failed = 0
     for _ in range(150):
@@ -376,6 +404,21 @@ def test_native_unit_propagation_is_the_sat_solvers(seed):
             assert got_ok == ok
             assert not ok or set(got) == lits
     assert 100 < failed < 1100
+
+
+@pytest.mark.parametrize("seed", range(4))
+def test_native_unit_propagation_is_the_sat_solvers(seed, _parallel_dag_checks):
+    """The Rust unit propagator (``_query.UnitPropagator``) against Glucose's ``propagate``, on
+    random clause sets with unit clauses, contradictions, repeated literals and tautologies."""
+    from topology_by_example import profile_dag
+
+    if profile_dag._NATIVE_UNIT is None:
+        pytest.skip("the extension lacks the unit propagation kernel")
+    key = f"unit_seed_{seed}"
+    if _parallel_dag_checks is not None and key in _parallel_dag_checks:
+        _assert_dag_check(_parallel_dag_checks, key, lambda: _check_unit_prop_seed(seed))
+        return
+    _check_unit_prop_seed(seed)
 
 
 def _without_solvers(engine: OperatorEngine) -> OperatorEngine:

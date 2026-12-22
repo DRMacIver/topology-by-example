@@ -367,6 +367,12 @@ def _bg_content_checks(request, content, refs, digest):
     import json as _json
     import traceback as _tb
     from topology_by_example import sparse_studies
+    from topology_by_example.content import _theory_table, prefetch_space_rows
+
+    # Warm ZFC space rows and TheoryTable once before forking so `cells` (main thread),
+    # `content_valid`, `skipped_branches`, and `families_and_members` share them COW.
+    prefetch_space_rows(content, content.spaces)
+    _theory_table(content, True)
 
     has_native = sparse_studies._NATIVE_PROJECTOR is not None and sparse_studies._NATIVE_JSON is not None
     # Keep `cells` and `test_slice_check` on the main thread so `real_content._rows` stays warm.
@@ -458,9 +464,23 @@ def test_grid_complete(cells):
     assert problems == [], "\n".join(problems)
 
 
-def _run_slice_check_one(content, digest, theory, slice_id: str, *, check_enum: bool = True) -> None:
+def _run_slice_check_one(
+    content,
+    digest,
+    theory,
+    slice_id: str,
+    *,
+    check_enum: bool = True,
+    prefetched: dict | None = None,
+    base_catalogue=None,
+) -> None:
     s = content.slices[slice_id]
-    rep = check_slice(content, s, digest=digest)
+    sol_cat = None
+    if s.sparse is not None and base_catalogue is not None:
+        from topology_by_example.sparse_studies import solution_catalogue
+
+        sol_cat = solution_catalogue(content, s.sparse.witnesses.values(), base_catalogue=base_catalogue)
+    rep = check_slice(content, s, digest=digest, prefetched=prefetched, catalogue=sol_cat)
     assert rep.problems == [], "\n".join(rep.problems)
     if s.sparse is not None:
         if check_enum:
@@ -512,28 +532,64 @@ def _parallel_slice_checks(request, content, refs, digest, real_candidate_theory
     ):
         return None
     import json as _json
+    import threading
     import traceback as _tb
+    from topology_by_example import content as _cmod
     from topology_by_example import sparse_studies
+    from topology_by_example.catalogue_recipes import solution_ids
     from topology_by_example.content import _theory_table
-    from topology_by_example.reconstruction import catalogue_targets
+    from topology_by_example.reconstruction import catalogue_rows
 
-    # Warm shared caches/projectors once before forking so children inherit them copy-on-write,
-    # then schedule slice checks AND sparse SAT enumerations as independent LPT tasks across all 4
-    # workers so the heaviest slice (`other-properties`) never blocks on its own SAT enumeration.
-    catalogue_targets(content)
+    # Warm shared caches/projectors and run ONE shared multi-threaded Rust batch for both
+    # sparse SAT enumerations and sparse recipe derivations (sharing subexpressions across all
+    # sparse studies and avoiding 4x4=16-thread contention inside forked workers).
     _theory_table(content, True)
     laws = sparse_studies.laws_of(content, digest)
     sparse_studies._laws_projector(laws, len(content.properties))
-    sparse_studies.candidate_projector(real_candidate_theory)
+    cand_proj = sparse_studies.candidate_projector(real_candidate_theory)
 
-    # Build weighted work items: split sparse studies into ("slice", sid) and ("enum", sid).
+    sparse_selected = [content.slices[sid] for sid in selected if content.slices[sid].sparse is not None]
+    enum_results: dict[str, tuple[bool, str]] = {}
+
+    def _run_batch_enums() -> None:
+        try:
+            got = sparse_studies.enumerate_candidates_batch(
+                content, sparse_selected, theory=real_candidate_theory, projector=cand_proj
+            )
+            for st in sparse_selected:
+                if got[st.id] == st.sparse.manifest["candidate_patterns"]:
+                    enum_results[st.id] = (True, "")
+                else:
+                    enum_results[st.id] = (False, f"AssertionError: {st.id}: candidate_patterns mismatch")
+        except BaseException:
+            tb = _tb.format_exc()
+            for st in sparse_selected:
+                enum_results.setdefault(st.id, (False, tb))
+
+    enum_t = threading.Thread(target=_run_batch_enums, name="slice-enums") if sparse_selected else None
+    if enum_t is not None:
+        enum_t.start()
+    try:
+        base_cat = catalogue_rows(content) if sparse_selected else None
+        all_recipes: list[tuple[str, tuple[str, ...]]] = []
+        for st in sparse_selected:
+            for w in st.sparse.witnesses.values():
+                if not solution_ids(w["recipe"]):
+                    all_recipes.append((w["recipe"], ()))
+            for entry in st.sparse.conditional_recipes:
+                all_recipes.append((entry.recipe, entry.axioms))
+        shared_checked = sparse_studies.prefetch_recipes(content, all_recipes) if all_recipes else None
+    finally:
+        if enum_t is not None:
+            enum_t.join()
+
+    # Build weighted work items for slice checks and differences_pinned.
     items: list[tuple[int, str, str]] = []
     for sid in selected:
         sl = content.slices[sid]
         if sl.sparse is not None:
             w = len(sl.sparse.candidates) * 4 + len(sl.properties) * 10
             items.append((w, "slice", sid))
-            items.append((max(200, w // 3), "enum", sid))
         else:
             items.append((1 << min(len(sl.properties), 16), "slice", sid))
     if include_diffs:
@@ -554,18 +610,22 @@ def _parallel_slice_checks(request, content, refs, digest, real_candidate_theory
         pid = os.fork()
         if pid == 0:
             os.close(r_fd)
+            _cmod.ROW_THREADS = 1
             out = {}
             for kind, sid in bucket:
                 key = f"{kind}:{sid}"
                 try:
                     if kind == "diffs":
                         _check_differences_pinned(content, refs, cells)
-                    elif kind == "enum":
-                        _check_slice_enum_only(content, real_candidate_theory, sid)
                     else:
                         _run_slice_check_one(
-                            content, digest, real_candidate_theory, sid,
+                            content,
+                            digest,
+                            real_candidate_theory,
+                            sid,
                             check_enum=content.slices[sid].sparse is None,
+                            prefetched=shared_checked,
+                            base_catalogue=base_cat,
                         )
                     out[key] = [True, ""]
                 except BaseException:
@@ -595,7 +655,7 @@ def _parallel_slice_checks(request, content, refs, digest, real_candidate_theory
     for sid in selected:
         ok1, err1 = raw_results.get(f"slice:{sid}", (False, "missing slice result"))
         if content.slices[sid].sparse is not None:
-            ok2, err2 = raw_results.get(f"enum:{sid}", (False, "missing enum result"))
+            ok2, err2 = enum_results.get(sid, (False, "missing enum result"))
             results[sid] = (ok1 and ok2, "\n".join(e for e in (err1, err2) if e))
         else:
             results[sid] = (ok1, err1)
