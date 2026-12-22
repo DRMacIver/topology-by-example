@@ -503,7 +503,8 @@ def _model_values(row: Sequence[str]) -> dict[str, str]:
 # answers. MA(ℵ₁), or MA(σ-centred) with ¬CH, gives large cov(ℳ). For the
 # other negative answers use Luzin → small non(ℳ) → small b → small t in
 # CichonInternal and FSRandom.Bounding.
-# In each model MillerReapingIn implies b=ℵ₁ and rules out MA(ℵ₁).
+# MillerReapingIn implies b=cov(ℳ)=ℵ₁ and rules out MA(ℵ₁), by
+# Forcing.Miller.CardinalsReaping and Forcing.Miller.Category.
 # MillerApproximationIn rules out CH and d=ℵ₁. For the negative entries
 # see Forcing.Miller.CardinalsReaping and Forcing.Miller.Cardinals.
 # The Laver principles have ¬ BoundingNumberEqAleph1In as their second conjunct.
@@ -533,7 +534,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "T", "T", "F", "T", "F", "F",
-            "F", "F", "?", "F", "F", "?", "T", "T", "T", "?", "T", "?", "?", "F",
+            "F", "F", "?", "F", "F", "?", "T", "T", "T", "?", "T", "?", "F", "F",
             "F", "T", "T",
         ]),
     ),
@@ -547,7 +548,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "F", "T", "T", "T", "T", "T", "T", "F", "T", "F", "F",
-            "F", "F", "?", "F", "F", "?", "T", "T", "T", "?", "?", "?", "?", "F",
+            "F", "F", "?", "F", "F", "?", "T", "T", "T", "?", "?", "?", "F", "F",
             "F", "T", "T",
         ]),
     ),
@@ -589,7 +590,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "F", "T", "T", "F", "T", "F", "F",
-            "F", "F", "?", "F", "F", "?", "T", "?", "T", "?", "?", "?", "?", "F",
+            "F", "F", "?", "F", "F", "?", "T", "?", "T", "?", "?", "?", "F", "F",
             "F", "T", "T",
         ]),
     ),
@@ -731,7 +732,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         values=_model_values([
             "F", "?", "?", "?", "?", "?", "T", "T", "F", "?", "F", "F",
             "F", "F", "?", "F", "?", "?", "?", "?", "?", "?", "?", "?", "T", "F",
-            "?", "?", "?",
+            "T", "?", "?",
         ]),
     ),
     ForcingModelSpec(
@@ -744,7 +745,7 @@ FORCING_MODELS: tuple[ForcingModelSpec, ...] = (
         large_cardinal_assumption="",
         values=_model_values([
             "F", "T", "F", "F", "F", "T", "T", "T", "F", "T", "F", "F",
-            "F", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?", "?", "F",
+            "F", "F", "?", "F", "F", "?", "T", "?", "?", "?", "?", "?", "F", "F",
             "F", "F", "F",
         ]),
     ),

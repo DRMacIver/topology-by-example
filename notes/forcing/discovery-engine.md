@@ -22,9 +22,12 @@ uv run tools/forcing_discovery.py consistent '~meagre-covering-aleph-one' '~meag
 uv run tools/forcing_discovery.py consistent dominating-number-aleph-one exists-luzin-set binary-souslin-tree continuum-power-aleph-one
 ```
 
-The matrix reports the formal evidence available for the models. For example,
-the Miller model has a separate mathematical analysis in the comparison,
-and an unknown cell does not imply that the mathematical question is open.
+[Miller reaping](../../lean/TopologyByExample/Forcing/Miller/Category.lean)
+gives a cover by at most $\aleph_1$ nowhere dense trees. This decides the
+covering number in Model 13 and excludes the Miller principles in Models
+2, 3, 5b and A. The matrix still leaves the uniformity number undecided
+for Model 13. The comparison gives the ordinary mathematical argument for
+that entry. An unknown cell need not represent an open mathematical question.
 
 **Update on 19 December.** The live matrix adds the
 [two-column principle with coding](../../content/axioms/cohen-two-columns.md)

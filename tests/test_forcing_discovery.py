@@ -47,6 +47,7 @@ def test_miller_principles_and_cardinal_characteristics():
             "bounding-number-aleph-one",
             "~dominating-number-aleph-one",
             "~martins-axiom-aleph-one",
+            "meagre-covering-aleph-one",
         ]
     )
     assert [m.id for m in res.pure_zfc_models] == ["model13-miller"]
@@ -55,6 +56,7 @@ def test_miller_principles_and_cardinal_characteristics():
         "~bounding-number-aleph-one",
         "dominating-number-aleph-one",
         "martins-axiom-aleph-one",
+        "~meagre-covering-aleph-one",
     ):
         assert not query_joint_consistency(["miller-principles", opposite]).certified_with_lc
     assert query_joint_consistency(["~miller-principles", "ch"]).certified_zfc
@@ -187,7 +189,10 @@ def test_category_constraints_and_unknown_cells():
         ["meagre-covering-aleph-one", "martins-axiom-sigma-centred", "~ch"],
     ]:
         assert not query_joint_consistency(hypotheses).certified_with_lc
-    # The present Miller certificate leaves the category columns open.
+    assert not query_joint_consistency(
+        ["miller-principles", "~meagre-covering-aleph-one"]
+    ).compatible_uncertain_models
+    # The present Miller certificate leaves uniformity open.
     res = query_joint_consistency(["miller-principles", "meagre-uniformity-aleph-one"])
     assert not res.certified_with_lc
     assert "model13-miller" in {m.id for m in res.compatible_uncertain_models}

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Bridge.CichonBridge
 public import TopologyByExample.Forcing.Bridge.MillerPrinciplesSentence
 public import TopologyByExample.Forcing.Miller.Model
 public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
@@ -31,6 +32,13 @@ theorem millerPrinciples_cardinals (h : MillerPrinciples) :
   refine ⟨hb, lt_of_le_of_ne (hb ▸ CardinalCharacteristics.boundingNumber_le_dominatingNumber) ?_⟩
   exact fun he ↦ hM.2.2.not_dominatingNumberEqAleph1In
     (dominatingNumberEqAleph1In_univ_iff.mpr he.symm)
+
+/-- The reaping part of the joint principles gives a small cover by meagre sets. -/
+theorem millerPrinciples_meagreCoveringNumber (h : MillerPrinciples) :
+    CardinalCharacteristics.meagreCoveringNumber = Cardinal.aleph 1 := by
+  have hM := (millerPrinciplesSentence_iff Set.univ).mp
+    (millerPrinciplesSentence_univ_iff.mpr h)
+  exact meagreCoveringEqAleph1In_univ_iff.mp hM.1.meagreCoveringEqAleph1In
 
 /-- The Miller extension satisfies the conjunction, while in a model
 of CH even approximation alone fails. -/

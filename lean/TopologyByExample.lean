@@ -403,6 +403,7 @@ public import TopologyByExample.Forcing.Miller.ApproximationSound
 public import TopologyByExample.Forcing.Miller.ApproximationStage
 public import TopologyByExample.Forcing.Miller.Cardinals
 public import TopologyByExample.Forcing.Miller.CardinalsReaping
+public import TopologyByExample.Forcing.Miller.Category
 public import TopologyByExample.Forcing.Miller.Code
 public import TopologyByExample.Forcing.Miller.CodeDecode
 public import TopologyByExample.Forcing.Miller.CodeEncode
