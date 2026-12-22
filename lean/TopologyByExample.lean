@@ -1919,6 +1919,7 @@ public import TopologyByExample.Spaces.RayExtensionBernsteinCone
 public import TopologyByExample.Spaces.RayExtensionComb
 public import TopologyByExample.Spaces.RayExtensionRudinArc
 public import TopologyByExample.Spaces.RealDirectSum
+public import TopologyByExample.Spaces.ReflectionTree
 public import TopologyByExample.Spaces.RealDirectSumCountability
 public import TopologyByExample.Spaces.RealDirectSumWedge
 public import TopologyByExample.Spaces.RealExtensions
