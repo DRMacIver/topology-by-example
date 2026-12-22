@@ -1,6 +1,6 @@
 # V = L: countably paracompact + submetacompact + density ≤ c + countable π-character implies meta-Lindelöf
 
-Status: informal, 2026-12-22, not in Lean. Independent check: passed. A separate agent that saw only this note rederived every step and found no gap; its small repairs are included. Self-contained.
+Status: informal, 2026-12-22, with a Lean proof in pull request #1536 (not merged yet). Independent check: passed. A separate agent that saw only this note rederived every step and found no gap; its small repairs are included. Self-contained.
 
 ## Theorem
 
