@@ -284,7 +284,8 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   obtain the homeomorphism fixed-point property under countable
   compactness, coherence and rational acyclicity in the T₀ case.
   `ArtinianFence`, `ArtinianFenceFamily` and `ArtinianDeformation` construct finite
-  homotopy models relative to prescribed finite sets. `ArtinianIsolatedUnit`,
+  homotopy models relative to prescribed finite sets. `ArtinianOrderRetract` applies
+  this to finite retracts of well-partial-orders and their duals. `ArtinianIsolatedUnit`,
   `ArtinianDeformationUnit` and `ArtinianHomotopyAgreement` apply these models
   to H-spaces, contractions and dimension.
   `ArtinianInflation`, `ArtinianInflationSize`, `ArtinianInflationPoints`,
