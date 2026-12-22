@@ -808,6 +808,7 @@ public import TopologyByExample.Spaces.CompactSheets
 public import TopologyByExample.Spaces.ConvexThickening
 public import TopologyByExample.Spaces.CountableClosureLineProductReals
 public import TopologyByExample.Spaces.CrownSheets
+public import TopologyByExample.Spaces.DenseGraphs
 public import TopologyByExample.Spaces.Dijkstra
 public import TopologyByExample.Spaces.DiscreteSupportExamples
 public import TopologyByExample.Spaces.EvenTails
@@ -841,6 +842,7 @@ public import TopologyByExample.Theorems.CompactLayers
 public import TopologyByExample.Theorems.CompactRefinements
 public import TopologyByExample.Theorems.CompletelyNormalHyperconnected
 public import TopologyByExample.Theorems.CrownStrata
+public import TopologyByExample.Theorems.DenseGraphLaws
 public import TopologyByExample.Theorems.DenseStrataCovers
 public import TopologyByExample.Theorems.ExtremallyDisconnectedSeqCompactChain
 public import TopologyByExample.Theorems.ExtremallyDisconnectedSequential

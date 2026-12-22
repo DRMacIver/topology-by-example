@@ -10,6 +10,8 @@ conditions:
 lean:
   type: TopologyByExample.ArensSquare
   module: TopologyByExample.Spaces.SparseTwin007
+forms:
+  subject: the Arens square
 ---
 ## Definition
 

@@ -14,6 +14,8 @@ references:
 lean:
   type: "TopologyByExample.MichaelLine × (ℕ → ℕ)"
   module: TopologyByExample.Spaces.MichaelLineTimesIrrationals
+forms:
+  subject: the product of the Michael line and the irrationals
 ---
 ## Definition
 
