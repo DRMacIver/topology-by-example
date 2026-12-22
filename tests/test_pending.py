@@ -214,10 +214,77 @@ def test_blow_ups_inherit_the_quotient_transfers(real_content):
 def test_every_suggested_exclusion_is_verified(real_content):
     """Each line of the mined list is refuted by the current transfer theorems."""
     theory = extract_theory_cnf(real_content)
-    lines = quotient_inputs().splitlines()
+    lines = quotient_inputs(theory.var).splitlines()
     assert len(set(lines)) == len(lines) > 1_000
     with OperatorEngine(real_content, theory, only={QUOTIENT}) as engine:
         solver = engine._solver(QUOTIENT)
         bad = [line for line in lines if solver.solve(
             assumptions=[-theory.var[x[1:]] if x[0] == "~" else theory.var[x] for x in line.split()[1:]])]
     assert not bad
+
+
+def test_false_and_stale_suggestions_have_no_effect(tmp_path, monkeypatch):
+    """A line must be refuted by the transfer theorems, and an unknown property drops its line."""
+    from topology_by_example import profile_clauses
+
+    path = tmp_path / "exclusions.txt"
+    path.write_text("compact normal\n~t0\nrenamed-property compact\nt1 ~t0\n")
+    monkeypatch.setattr(profile_clauses, "QUOTIENT_INPUTS", path)
+    inputs = quotient_inputs(["compact", "normal", "t0", "t1"])
+    assert inputs.splitlines() == [
+        "kolmogorov-quotient compact normal", "kolmogorov-quotient ~t0", "kolmogorov-quotient t1 ~t0"]
+
+
+@pytest.mark.integration
+def test_false_exclusions_are_not_yielded(real_content):
+    from topology_by_example.profile_clauses import operator_exclusions
+
+    theory = extract_theory_cnf(real_content)
+    false = "kolmogorov-quotient compact normal\nkolmogorov-quotient ~t0 indiscrete"
+    true = "kolmogorov-quotient t1 ~t0"
+    assert list(operator_exclusions(real_content, theory, false)) == []
+    assert list(operator_exclusions(real_content, theory, true)) == [(-theory.var["t1"], theory.var["t0"])]
+
+
+def test_incomplete_targets_leave_a_row_unresolved(monkeypatch):
+    """A list of T0 rows that was cut short does not state an equivalence."""
+    from topology_by_example import pending, profile_dag, rows
+
+    class Reduction:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_exc):
+            pass
+
+        def literals(self, bits):
+            return bits
+
+        def classify(self, bits):
+            return {0: PENDING, 2: EXCLUDED, 4: PENDING}[bits]
+
+        def targets(self, bits):
+            return [1], bits == 0
+
+    monkeypatch.setattr(pending.T0Reduction, "build", lambda *_: Reduction())
+    monkeypatch.setattr(profile_dag, "OperatorEngine", lambda *_, **__: Reduction())
+    monkeypatch.setattr(profile_dag, "extract_theory_cnf", lambda _: None)
+    found = [dict(pattern=p, status=rows.STATUS_UNRESOLVED) for p in ("000", "010", "001", "100")]
+    study = dict(properties=["t0", "a", "b"], ambient=[], rows=found)
+    rows._mark_pending(type("C", (), dict(operators={QUOTIENT}))(), [study])
+    assert [r["status"] for r in found] == [
+        rows.STATUS_PENDING, rows.STATUS_PENDING, rows.STATUS_UNRESOLVED, rows.STATUS_UNRESOLVED]
+    assert [r.get("pending_on") for r in found] == [["100"], None, None, None]
+
+
+def test_row_cache_depends_on_the_exclusion_list(tmp_path, monkeypatch):
+    from topology_by_example import profile_clauses, rows
+
+    path = tmp_path / "exclusions.txt"
+    path.write_text("")
+    (tmp_path / "content").mkdir()
+    monkeypatch.setattr(profile_clauses, "QUOTIENT_INPUTS", path)
+    before = rows._fingerprint(tmp_path / "content")
+    assert before == rows._fingerprint(tmp_path / "content")
+    path.write_text("t1 ~t0\n")
+    assert before != rows._fingerprint(tmp_path / "content")

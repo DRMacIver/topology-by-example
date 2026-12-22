@@ -637,7 +637,7 @@ def extract_theory_cnf(c: Content, *, include_induced: bool = True,
     )
     extra = set(operator_exclusions(c, premises))
     if any(t.operator == "kolmogorov-quotient" for t in c.theorems.values()):
-        extra.update(operator_exclusions(c, premises, quotient_inputs()))
+        extra.update(operator_exclusions(c, premises, quotient_inputs(premises.var)))
     extra.update(by_cases(c, premises, "ch"))
     out = TheoryCNF(
         all_props=all_props,

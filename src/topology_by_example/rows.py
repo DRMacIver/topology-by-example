@@ -37,6 +37,7 @@ from __future__ import annotations
 import argparse
 import csv
 import fcntl
+import hashlib
 import io
 import json
 import sys
@@ -481,9 +482,12 @@ def _mark_pending(c: Content, studies: Sequence[dict[str, Any]]) -> None:
                     kind = reduction.classify(reduction.literals(bits))
                     if kind is None:
                         continue
-                    row["status"] = STATUS_PENDING
                     if kind == PENDING:
-                        row["pending_on"] = [row_str(q, len(props)) for q in reduction.targets(bits)[0]]
+                        targets, complete = reduction.targets(bits)
+                        if not complete:  # a partial list would misstate the equivalence
+                            continue
+                        row["pending_on"] = [row_str(q, len(props)) for q in targets]
+                    row["status"] = STATUS_PENDING
 
 
 def _compile_content(c: Content, fingerprint: str) -> _rows_rs.RsEngine:
@@ -1157,6 +1161,16 @@ class RowEngine:
         return all_rows, total
 
 
+def _fingerprint(content_dir: Path) -> str:
+    """The content, and the modules and list that decide which rows are pending."""
+    from . import pending, profile_clauses
+
+    h = hashlib.sha256(_rows_rs.py_fingerprint_content(str(content_dir)).encode())
+    for path in (pending.__file__, profile_clauses.__file__, profile_clauses.QUOTIENT_INPUTS):
+        h.update(Path(path).read_bytes())
+    return h.hexdigest()
+
+
 def open_engine(
     *,
     content_dir: Path = CONTENT_DIR,
@@ -1166,7 +1180,7 @@ def open_engine(
 ) -> RowEngine:
     """Open the Rust row query engine, using the automatically invalidated binary cache."""
     content_dir = Path(content_dir)
-    fp = _rows_rs.py_fingerprint_content(str(content_dir))
+    fp = _fingerprint(content_dir)
 
     if not use_cache or cache_path is None:
         c = load_content(content_dir)

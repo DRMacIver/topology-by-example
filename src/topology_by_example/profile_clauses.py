@@ -93,9 +93,12 @@ kolmogorov-quotient abelian-homeomorphism-group closed-discrete-continuum compac
 QUOTIENT_INPUTS = Path(__file__).with_name("quotient_exclusions.txt")
 
 
-def quotient_inputs() -> str:
+def quotient_inputs(known: Iterable[str]) -> str:
+    """The queries of the list, without those naming a property that is not in ``known``."""
+    known = set(known)
     lines = QUOTIENT_INPUTS.read_text(encoding="utf-8").splitlines() if QUOTIENT_INPUTS.exists() else []
-    return "\n".join(f"kolmogorov-quotient {line}" for line in lines)
+    return "\n".join(f"kolmogorov-quotient {line}" for line in lines
+                     if all(term.removeprefix("~") in known for term in line.split()))
 
 
 def operator_exclusions(c: Content, theory: TheoryCNF, inputs: str | None = None) -> Iterable[tuple[int, ...]]:

@@ -84,7 +84,8 @@ def mine(c, suggested: list[str], patience: int, seed: int) -> list[str]:
             kept = [-x for x in clause if x > 0 or -x in invariant]
             any(add(kept + [th.var[p] for p in extra]) for extra in weaker)
         for line in suggested:
-            add([-th.var[x[1:]] if x[0] == "~" else th.var[x] for x in line.split()])
+            if all(x.removeprefix("~") in th.var for x in line.split()):
+                add([-th.var[x[1:]] if x[0] == "~" else th.var[x] for x in line.split()])
 
         misses, variables = 0, list(range(1, n + 1))
         while misses < patience:
