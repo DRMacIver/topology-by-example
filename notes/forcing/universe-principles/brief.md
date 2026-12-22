@@ -49,7 +49,9 @@ CH refutes Tr (`OpenProblems/Resolved/RemainderNontrivialUnderCH.lean`).
 - Do not edit tracked files, run git commands that change state, or run lake build, lake lint or pytest.
   Write only to your own file `work/universe-principles/<parcel>.md`, saving as you go so that you can be resumed.
 - Large cardinal axioms that are widely used in set theory are legitimate hypotheses for a model. State them, and
-  do without them only where that is easy.
+  do without them only where that is easy. A value or row counts as realised only when the axiom is formalised in
+  Lean and the forcing model is constructed there from the large cardinal. Until then a result that uses the axiom
+  is a lead. The library has this for PFA from a supercompact (Model 12), and not for PFA(S)[S].
 
 ## Report format
 A table (property x model: value, hypothesis used, status label); one section per hypothesis with its statement and
