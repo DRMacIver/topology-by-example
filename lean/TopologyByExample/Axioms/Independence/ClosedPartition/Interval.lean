@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.ClosedPartition.Cover
+public import TopologyByExample.Axioms.Independence.ClosedPartition.Cover
 import Mathlib.Analysis.Real.OfDigits
 public import TopologyByExample.Theorems.CofiniteProfiles
 import all TopologyByExample.Theorems.CofiniteProfiles
@@ -27,7 +27,7 @@ David R. MacIver.
 
 open Set Topology Cardinal unitInterval
 
-namespace TopologyByExample.OpenProblems.Solutions.ClosedPartition
+namespace TopologyByExample.ClosedPartition
 
 /-- A binary sequence that is constant from some index on. -/
 def EventuallyConst (x : ℕ → Bool) : Prop := ∃ n b, ∀ i, n ≤ i → x i = b
@@ -182,4 +182,4 @@ theorem intervalAlephOnePartition {K : Set (Set (ℕ → Bool))} (hK : #K ≤ �
   · obtain ⟨t, ht, rfl⟩ := hs
     exact ht.2.image _
 
-end TopologyByExample.OpenProblems.Solutions.ClosedPartition
+end TopologyByExample.ClosedPartition

@@ -36,7 +36,7 @@ David R. MacIver.
 
 open Set Filter Topology TopologicalSpace Cardinal
 
-namespace TopologyByExample.OpenProblems.Solutions.FamilyLimits
+namespace TopologyByExample.FamilyLimits
 
 /-- The finite sequences and continuum many further points. -/
 def Point : Type := List ℕ ⊕ (ℕ → Bool)
@@ -371,13 +371,15 @@ instance t2Space : T2Space (Space L) := by
   refine ⟨_, _, ho true, ho false, ⟨hx, hcx⟩, ⟨hy, hcy⟩, disjoint_left.mpr fun z h₁ h₂ ↦ ?_⟩
   exact Bool.noConfusion (h₁.2.symm.trans h₂.2)
 
-/-- A sequential, sequentially compact Hausdorff space need not be a Baire space. -/
-theorem exists_sequential_seqCompact_t2_not_baire :
-    ∃ (X : Type) (_ : TopologicalSpace X), T2Space X ∧ KCSquare X ∧ SeqCompactSpace X ∧
-      CountablyCompactSpace X ∧ SequentialSpace X ∧ CountablyTightSpace X ∧ ¬ BaireSpace X := by
-  obtain ⟨L⟩ := exists_limits
-  exact ⟨Space L, inferInstance, inferInstance, kcSquare_of_t2Space, inferInstance, inferInstance,
-    inferInstance,
-    CompactHausdorff.sequential_countablyTight, not_baireSpace⟩
+/-- A choice of the family and its limits. -/
+def limits : Limits := exists_limits.some
 
-end TopologyByExample.OpenProblems.Solutions.FamilyLimits
+/-- The space of a chosen family. -/
+abbrev Example : Type := Space limits
+
+instance : Nonempty Example := ⟨seq []⟩
+
+/-- The space of a chosen family is not a Baire space. -/
+theorem not_baireSpace_example : ¬ BaireSpace Example := not_baireSpace
+
+end TopologyByExample.FamilyLimits

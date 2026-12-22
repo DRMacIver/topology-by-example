@@ -47,7 +47,7 @@ David R. MacIver.
 
 open Set Filter Topology TopologicalSpace
 
-namespace TopologyByExample.OpenProblems.Solutions.CorkscrewSequences
+namespace TopologyByExample.CorkscrewSequences
 
 variable {Z : Type*} [TopologicalSpace Z] {u : Prop} {a b : Z}
 
@@ -482,7 +482,8 @@ theorem stronglyConnectedSpace (hab : a ≠ b) (hf : ∀ f : Z → ℝ, Continuo
 
 /-! ### The corkscrew -/
 
-open RegularNotCompletelyRegular.SquareCorkscrew TopologyByExample.DoubleJones
+open OpenProblems.Solutions.RegularNotCompletelyRegular.SquareCorkscrew
+open TopologyByExample.DoubleJones
 
 /-- The upper end of the corkscrew has a countable neighbourhood basis. -/
 instance isCountablyGenerated_nhds_pos : (𝓝 (Space.pos : Corkscrew)).IsCountablyGenerated := by
@@ -492,7 +493,7 @@ instance isCountablyGenerated_nhds_pos : (𝓝 (Space.pos : Corkscrew)).IsCounta
   have hc := gluing.isClosedMap.comap_nhds_eq gluing.isQuotientMap.continuous
     (Space.pos : Corkscrew)
   rw [hfib, nhdsSet_singleton] at hc
-  have := (RegularNotCompletelyRegular.DoubleJones.hasBasis_nhds_pos
+  have := (OpenProblems.Solutions.RegularNotCompletelyRegular.DoubleJones.hasBasis_nhds_pos
     (Y := Plank)).isCountablyGenerated
   rw [← map_comap_of_surjective gluing.surjective_quotient (𝓝 (Space.pos : Corkscrew)), hc]
   infer_instance
@@ -531,12 +532,7 @@ instance : PseudocompactSpace CorkscrewSeqs where
 theorem not_baireSpace_corkscrewSeqs : ¬ BaireSpace CorkscrewSeqs := fun h ↦
   not_baireSpace pos_ne_neg (KolmogorovQuotient.baireSpace_iff.mp h)
 
-/-- A regular, countably paracompact, pseudocompact space need not be a Baire space, even if it is
-also Hausdorff and strongly connected. -/
-theorem exists_t3_countablyParacompact_pseudocompact_not_baire :
-    ∃ (X : Type) (_ : TopologicalSpace X), T3Space X ∧ CountablyParacompactSpace X ∧
-      PseudocompactSpace X ∧ StronglyConnectedSpace X ∧ ¬ BaireSpace X :=
-  ⟨CorkscrewSeqs, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
-    not_baireSpace_corkscrewSeqs⟩
+instance : Nonempty CorkscrewSeqs :=
+  ⟨SeparationQuotient.mk (cut 0 fun _ ↦ Space.pos)⟩
 
-end TopologyByExample.OpenProblems.Solutions.CorkscrewSequences
+end TopologyByExample.CorkscrewSequences

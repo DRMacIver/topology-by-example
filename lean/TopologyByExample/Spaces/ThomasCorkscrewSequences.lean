@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.CorkscrewSequences
+public import TopologyByExample.Spaces.CorkscrewSequences
 public import TopologyByExample.Spaces.ThomasCorkscrew
 public import TopologyByExample.Theorems.Metacompactness
 
@@ -34,7 +34,7 @@ David R. MacIver.
 
 open Set Filter Topology TopologicalSpace OnePoint
 
-namespace TopologyByExample.OpenProblems.Solutions.MetacompactCorkscrew
+namespace TopologyByExample.ThomasCorkscrewSequences
 
 open CorkscrewSequences
 
@@ -232,12 +232,10 @@ instance : PseudocompactSpace ThomasSeqs where
       StronglyConnectedSpace.apply_eq_apply f _ _
     exact ⟨⟨_, forall_mem_range.mpr fun x ↦ (h x).le⟩, ⟨_, forall_mem_range.mpr fun x ↦ (h x).ge⟩⟩
 
-/-- A regular, metacompact, pseudocompact space need not be a Baire space, even if it is also
-Hausdorff and strongly connected. -/
-theorem exists_t3_metacompact_pseudocompact_not_baire :
-    ∃ (X : Type) (_ : TopologicalSpace X), T3Space X ∧ MetacompactSpace X ∧
-      PseudocompactSpace X ∧ StronglyConnectedSpace X ∧ ¬ BaireSpace X :=
-  ⟨ThomasSeqs, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, fun h ↦
-    not_baireSpace pos_ne_neg (KolmogorovQuotient.baireSpace_iff.mp h)⟩
+instance : Nonempty ThomasSeqs := ⟨SeparationQuotient.mk (cut 0 fun _ ↦ Space.pos)⟩
 
-end TopologyByExample.OpenProblems.Solutions.MetacompactCorkscrew
+/-- The space is not a Baire space. -/
+theorem not_baireSpace_thomasSeqs : ¬ BaireSpace ThomasSeqs := fun h ↦
+  not_baireSpace pos_ne_neg (KolmogorovQuotient.baireSpace_iff.mp h)
+
+end TopologyByExample.ThomasCorkscrewSequences

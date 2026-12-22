@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.ClosedPartition.Family
+public import TopologyByExample.Axioms.Independence.ClosedPartition.Family
 import all TopologyByExample.Forcing.Examples.RandomModel
 
 /-!

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.NovakCones
+public import TopologyByExample.Spaces.NovakCones
 public import TopologyByExample.Spaces.TinyBundle012
 import TopologyByExample.Theorems.SparseTwin023
 import TopologyByExample.Theorems.UniformConeCovering
@@ -43,7 +43,7 @@ David R. MacIver.
 
 open Set Filter Topology TopologicalSpace Cardinal
 
-namespace TopologyByExample.OpenProblems.Solutions.NovakSquare
+namespace TopologyByExample.NovakSuffixLevels
 
 open NovakAccumulation
 
@@ -634,24 +634,9 @@ theorem exists_countable_marks : ∃ M : Marks, Countable M.ι ∧ Nonempty M.ι
       (mem_univ 0) isOpen_univ
     exact ⟨⟨b, hb⟩, []⟩
 
-/-- An anticompact, countably compact, semiregular, separable Hausdorff space need not be a Baire
-space. -/
-theorem exists_countablyCompact_semiregular_separable_t2_not_baire :
-    ∃ (X : Type) (_ : TopologicalSpace X), AnticompactSpace X ∧ CountablyCompactSpace X ∧
-      SemiregularSpace X ∧ SeparableSpace X ∧ T2Space X ∧ KCSquare X ∧ KCSpace X ∧
-      UniqueSequentialLimitsSpace X ∧ ¬ BaireSpace X := by
-  obtain ⟨M, _, _⟩ := exists_countable_marks
-  have : Nonempty M.Space := ‹Nonempty M.ι›.map Marks.ofMark
-  have hc : CountablyCompactSpace M.Space :=
-    countablyCompactSpace_of_prod_left (Y := M.Space)
-  have hk : KCSquare M.Space := kcSquare_of_t2Space
-  have hk' : KCSpace M.Space := kcSpace_of_kcSquare
-  exact ⟨M.Space, inferInstance, inferInstance, hc, inferInstance, M.separableSpace, inferInstance,
-    hk, hk', uniqueSequentialLimitsSpace_of_kcSpace, M.not_baireSpace⟩
-
 /-! ### Sets with one or two points -/
 
-open FiniteSubsetsNonBaire NovakCones
+open UltrafilterFiniteSubsets NovakCones
 
 /-- The space given by marks in every set. -/
 abbrev Space : Type := allMarks.Space
@@ -665,7 +650,7 @@ theorem single_mem_twos (x : Space) : single x ∈ Twos :=
 instance : CountablyCompactSpace Twos := by
   have hc : Continuous fun p : Space × Space ↦ two p.1 p.2 := by
     refine continuous_def.mpr fun W hW ↦ isOpen_iff_forall_mem_open.mpr fun p hp ↦ ?_
-    obtain ⟨U, hU, hpU, hUW⟩ := FiniteSubsetsNonBaire.isOpen_iff.mp hW _ hp
+    obtain ⟨U, hU, hpU, hUW⟩ := UltrafilterFiniteSubsets.isOpen_iff.mp hW _ hp
     have h := two_mem_box.mp hpU
     exact ⟨U ×ˢ U, fun q hq ↦ hUW (two_mem_box.mpr ⟨hq.2, hq.1⟩), hU.prod hU, h.2, h.1⟩
   refine isCountablyCompact_iff_countablyCompactSpace.mp ?_
@@ -704,17 +689,37 @@ instance : LocallyPathConnectedSpace Twos := by
   refine isOpen_iff_forall_mem_open.mpr fun t ht ↦ ?_
   have ht : JoinedIn W s t := ht
   obtain ⟨W', hW', rfl⟩ := isOpen_induced_iff.mp hW
-  obtain ⟨U, hU, htU, hUW⟩ := FiniteSubsetsNonBaire.isOpen_iff.mp hW' _ ht.target_mem
+  obtain ⟨U, hU, htU, hUW⟩ := UltrafilterFiniteSubsets.isOpen_iff.mp hW' _ ht.target_mem
   refine ⟨Subtype.val ⁻¹' box U, fun r hr ↦ ?_, (isOpen_box hU).preimage continuous_subtypeVal, htU⟩
   exact ht.trans ((joinedIn htU hr).mono (preimage_mono hUW))
 
-/-- An anticompact, countably compact, locally path connected space need not be a Baire space. -/
-theorem exists_anticompact_locallyPathConnected_not_baire :
-    ∃ (X : Type) (_ : TopologicalSpace X), AnticompactSpace X ∧ CountablyCompactSpace X ∧
-      CountablyParacompactSpace X ∧ CountablyMetacompactSpace X ∧ LocallyPathConnectedSpace X ∧
-      LocallyConnectedSpace X ∧ ¬ BaireSpace X :=
-  ⟨Twos, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
-    inferInstance, fun _ ↦ Marks.not_baireSpace (M := allMarks) <|
-      baireSpace_of_subspace (P := Twos) (by rintro _ ⟨x, rfl⟩; exact single_mem_twos x)⟩
+theorem not_baireSpace_twos : ¬ BaireSpace Twos := fun _ ↦
+  Marks.not_baireSpace (M := allMarks) <|
+    baireSpace_of_subspace (P := Twos) (by rintro _ ⟨x, rfl⟩; exact single_mem_twos x)
 
-end TopologyByExample.OpenProblems.Solutions.NovakSquare
+instance : Nonempty Space := (inferInstance : Nonempty allMarks.ι).map Marks.ofMark
+
+instance : Nonempty Twos :=
+  (inferInstance : Nonempty Space).map fun x ↦ ⟨single x, single_mem_twos x⟩
+
+/-- Countably many marks. -/
+def countableMarks : Marks := exists_countable_marks.choose
+
+instance : Countable countableMarks.ι := exists_countable_marks.choose_spec.1
+
+instance : Nonempty countableMarks.ι := exists_countable_marks.choose_spec.2
+
+/-- The space of countably many marks. -/
+abbrev SeparableExample : Type := countableMarks.Space
+
+instance : Nonempty SeparableExample :=
+  (inferInstance : Nonempty countableMarks.ι).map Marks.ofMark
+
+instance : CountablyCompactSpace SeparableExample :=
+  countablyCompactSpace_of_prod_left (Y := SeparableExample)
+
+instance : SeparableSpace SeparableExample := countableMarks.separableSpace
+
+theorem not_baireSpace_separableExample : ¬ BaireSpace SeparableExample := Marks.not_baireSpace
+
+end TopologyByExample.NovakSuffixLevels

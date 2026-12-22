@@ -41,7 +41,7 @@ David R. MacIver.
 
 open Set Filter Topology TopologicalSpace
 
-namespace TopologyByExample.OpenProblems.Solutions.FilterTreeNonBaire
+namespace TopologyByExample.FilterTree
 
 /-- The finite sequences in `ι`, with a topology depending on the filter `F`. -/
 def Tree {ι : Type} (_F : Filter ι) : Type := List ι
@@ -461,25 +461,6 @@ theorem pytkeevSpace_product : PytkeevSpace (Tree productFilter) := by
     have := hm p.2 hp.2.1
     rwa [← hp.1] at this
 
-/-- A countable sequentially discrete space with countable π-weight, countable fan tightness and
-the Reznichenko property need not be a Baire space. -/
-theorem exists_sequentiallyDiscrete_fanTightness_not_baire :
-    ∃ (X : Type) (_ : TopologicalSpace X), Countable X ∧ SequentiallyDiscreteSpace X ∧
-      CountablePiWeight X ∧ CountablePiCharacter X ∧ FanTightness .fin X ∧ ReznichenkoSpace X ∧
-      ¬ BaireSpace X :=
-  ⟨Tree summableFilter, inferInstance, inferInstance,
-    sequentiallyDiscreteSpace noLimit_summableFilter, inferInstance, CountablePiWeight.character,
-    fanTightness_summable, reznichenkoSpace_summable, not_baireSpace noLimit_summableFilter⟩
-
-/-- A countable sequentially discrete space with the Pytkeev property need not be a Baire
-space. -/
-theorem exists_sequentiallyDiscrete_pytkeev_not_baire :
-    ∃ (X : Type) (_ : TopologicalSpace X), Countable X ∧ SequentiallyDiscreteSpace X ∧
-      CountablePiWeight X ∧ PytkeevSpace X ∧ ¬ BaireSpace X :=
-  ⟨Tree productFilter, inferInstance, inferInstance,
-    sequentiallyDiscreteSpace noLimit_productFilter, inferInstance, pytkeevSpace_product,
-    not_baireSpace noLimit_productFilter⟩
-
 /-! ### The ideal of a maximal almost disjoint family -/
 
 /-- The sets covered by a finite set and finitely many members of a family. -/
@@ -624,15 +605,40 @@ theorem strongFanTightness_family (h𝒜 : IsMaximalAlmostDisjointFamily 𝒜) :
 
 end Mad
 
-/-- A countable sequentially discrete space with countable π-weight and countable strong fan
-tightness need not be a Baire space. -/
-theorem exists_sequentiallyDiscrete_strongFanTightness_not_baire :
-    ∃ (X : Type) (_ : TopologicalSpace X), Countable X ∧ SequentiallyDiscreteSpace X ∧
-      CountablePiWeight X ∧ FanTightness .one X ∧ ¬ BaireSpace X :=
-  have := neBot_familyFilter maximal_infiniteMADFamily infinite_infiniteMADFamily
-  ⟨Tree (familyFilter infiniteMADFamily), inferInstance, inferInstance,
-    sequentiallyDiscreteSpace (noLimit_familyFilter maximal_infiniteMADFamily), inferInstance,
-    strongFanTightness_family maximal_infiniteMADFamily,
-    not_baireSpace (noLimit_familyFilter maximal_infiniteMADFamily)⟩
+/-! ### The examples -/
 
-end TopologyByExample.OpenProblems.Solutions.FilterTreeNonBaire
+instance {ι : Type} {F : Filter ι} : Nonempty (Tree F) := ⟨([] : List ι)⟩
+
+/-- The tree of the filter dual to the summable ideal. -/
+abbrev SummableTree : Type := Tree summableFilter
+
+instance : SequentiallyDiscreteSpace SummableTree :=
+  sequentiallyDiscreteSpace noLimit_summableFilter
+
+theorem not_baireSpace_summableTree : ¬ BaireSpace SummableTree :=
+  not_baireSpace noLimit_summableFilter
+
+/-- The tree of the filter dual to `Fin × Fin`. -/
+abbrev ProductTree : Type := Tree productFilter
+
+instance : SequentiallyDiscreteSpace ProductTree := sequentiallyDiscreteSpace noLimit_productFilter
+
+theorem not_baireSpace_productTree : ¬ BaireSpace ProductTree :=
+  not_baireSpace noLimit_productFilter
+
+/-- The tree of the filter dual to the ideal of an infinite maximal almost disjoint family. -/
+abbrev FamilyTree : Type := Tree (familyFilter infiniteMADFamily)
+
+instance : (familyFilter infiniteMADFamily).NeBot :=
+  neBot_familyFilter maximal_infiniteMADFamily infinite_infiniteMADFamily
+
+instance : SequentiallyDiscreteSpace FamilyTree :=
+  sequentiallyDiscreteSpace (noLimit_familyFilter maximal_infiniteMADFamily)
+
+theorem strongFanTightness_familyTree : FanTightness .one FamilyTree :=
+  strongFanTightness_family maximal_infiniteMADFamily
+
+theorem not_baireSpace_familyTree : ¬ BaireSpace FamilyTree :=
+  not_baireSpace (noLimit_familyFilter maximal_infiniteMADFamily)
+
+end TopologyByExample.FilterTree

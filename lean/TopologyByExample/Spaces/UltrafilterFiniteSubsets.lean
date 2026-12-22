@@ -36,7 +36,7 @@ David R. MacIver.
 
 open Set Filter Topology TopologicalSpace
 
-namespace TopologyByExample.OpenProblems.Solutions.FiniteSubsetsNonBaire
+namespace TopologyByExample.UltrafilterFiniteSubsets
 
 /-- The nonempty finite subsets of a space. -/
 def Fin (E : Type*) : Type _ := {s : Finset E // s.Nonempty}
@@ -197,26 +197,9 @@ instance : AnticompactSpace Example :=
 /-- The example is not a Baire space. -/
 theorem not_baireSpace : ¬ BaireSpace Example := fun _ ↦ not_baireSpace_base baireSpace_of_fin
 
-/-- An anticompact, countable, locally contractible space need not be a Baire space. Countability
-gives separability and countable tightness, and the empty set is a totally disconnected
-complement of a countable set. -/
-theorem exists_anticompact_countable_localContractible_not_baire :
-    ∃ (X : Type) (_ : TopologicalSpace X), AnticompactSpace X ∧ Countable X ∧
-      LocalHomotopy.LocalContractible X ∧ LocallyContractibleSpace X ∧
-      LocalHomotopy.LocalSimple X ∧ LocalHomotopy.LCOne X ∧ LocallyPathConnectedSpace X ∧
-      SeparableSpace X ∧ UltraconnectedSpace X ∧ NormalSpace X ∧ LocallyConnectedSpace X ∧
-      CountablyTightSpace X ∧ HasCountableDispersionSet X ∧
-      (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
-        S.Countable) ∧ ¬ BaireSpace X := by
-  have hc := localContractible (E := Base)
-  have hs := LocalHomotopy.simple_of_local hc
-  have h₁ := LocalHomotopy.one_of_simple hs
-  exact ⟨Example, inferInstance, inferInstance, inferInstance, hc, LocalHomotopy.lc_of_local hc,
-    hs, h₁, LocalHomotopy.local_of_one h₁, inferInstance, inferInstance, inferInstance,
-    have := LocalHomotopy.local_of_one h₁; inferInstance,
-    ⟨fun A _ hx ↦ ⟨A, Subset.rfl, A.to_countable, hx⟩⟩,
-    ⟨univ, countable_univ, by simp [isTotallyDisconnected_empty]⟩,
-    fun S hS hd ↦ hd.countable_of_isOpen (fun s hs ↦ (hS s hs).1) fun s hs ↦ (hS s hs).2,
-    not_baireSpace⟩
+instance : Nonempty Example :=
+  ⟨single ((UltrafilterTopology.equivNat _).symm 0)⟩
 
-end TopologyByExample.OpenProblems.Solutions.FiniteSubsetsNonBaire
+theorem localContractible_example : LocalHomotopy.LocalContractible Example := localContractible
+
+end TopologyByExample.UltrafilterFiniteSubsets

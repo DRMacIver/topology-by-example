@@ -35,7 +35,7 @@ David R. MacIver.
 
 open Set Filter Topology TopologicalSpace
 
-namespace TopologyByExample.OpenProblems.Solutions.SigmaLevels
+namespace TopologyByExample.SigmaLevels
 
 /-- The common value of most coordinates at a given level. -/
 def val : ℕ → ℝ
@@ -318,14 +318,4 @@ theorem ccc (S : Set (Set Space)) (hS : ∀ s ∈ S, IsOpen s ∧ s.Nonempty)
     (fun s ↦ (hVo s).preimage continuous_clamp)
     fun s ↦ ⟨(x s).coord, by rw [mem_preimage, clamp_coord]; exact hxV s⟩)
 
-/-- A sequentially compact, connected, locally connected Hausdorff space with the countable chain
-condition need not be a Baire space. -/
-theorem exists_locallyConnected_countablyCompact_ccc_t2_not_baire :
-    ∃ (X : Type) (_ : TopologicalSpace X), SeqCompactSpace X ∧ CountablyCompactSpace X ∧
-      PreconnectedSpace X ∧ LocallyConnectedSpace X ∧ T2Space X ∧ KCSquare X ∧
-      (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
-        S.Countable) ∧ ¬ BaireSpace X :=
-  ⟨Space, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
-    inferInstance, kcSquare_of_t2Space, ccc, not_baireSpace⟩
-
-end TopologyByExample.OpenProblems.Solutions.SigmaLevels
+end TopologyByExample.SigmaLevels

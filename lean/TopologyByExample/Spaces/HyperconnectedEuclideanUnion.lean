@@ -28,7 +28,7 @@ David R. MacIver.
 
 open Set Filter Topology TopologicalSpace unitInterval
 
-namespace TopologyByExample.OpenProblems.Solutions.ArcUnionNonBaire
+namespace TopologyByExample.HyperconnectedEuclideanUnion
 
 /-- The real sequences whose terms vanish from some index on. -/
 @[ext]
@@ -194,11 +194,6 @@ theorem arcConnectedSpace {W : Set Space} (hW : IsOpen W) : ArcConnectedSpace W 
 instance : LocallyArcConnectedSpace Space :=
   ⟨fun _ U hU hx ↦ ⟨U, hU, hx, Subset.rfl, arcConnectedSpace hU⟩⟩
 
-/-- A hyperconnected, extremally disconnected, locally arc connected space need not be a Baire
-space. -/
-theorem exists_hyperconnected_locallyArcConnected_not_baire :
-    ∃ (X : Type) (_ : TopologicalSpace X), PreirreducibleSpace X ∧ ExtremallyDisconnected X ∧
-      LocallyArcConnectedSpace X ∧ ¬ BaireSpace X :=
-  ⟨Space, inferInstance, inferInstance, inferInstance, inferInstance, not_baireSpace⟩
+instance : Nonempty Space := ⟨unit 0⟩
 
-end TopologyByExample.OpenProblems.Solutions.ArcUnionNonBaire
+end TopologyByExample.HyperconnectedEuclideanUnion

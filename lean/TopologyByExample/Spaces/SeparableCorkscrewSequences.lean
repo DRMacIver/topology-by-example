@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.CorkscrewSequences
+public import TopologyByExample.Spaces.CorkscrewSequences
 public import TopologyByExample.Spaces.MADPsiSpace
 public import TopologyByExample.Theorems.CountablyCompactJones
 
@@ -34,7 +34,7 @@ David R. MacIver.
 
 open Set Filter Topology TopologicalSpace
 
-namespace TopologyByExample.OpenProblems.Solutions.SeparableCorkscrew
+namespace TopologyByExample.SeparableCorkscrewSequences
 
 /-! ### The almost disjoint family -/
 
@@ -277,18 +277,18 @@ abbrev Example : Type := Seqs True (Space.pos : Z) Space.neg
 
 theorem pos_ne_neg : (Space.pos : Z) ≠ Space.neg := by simp
 
-/-- A regular, first countable, separable, pseudocompact space need not be a Baire space. -/
-theorem exists_regular_firstCountable_separable_pseudocompact_not_baire :
-    ∃ (X : Type) (_ : TopologicalSpace X), RegularSpace X ∧ FirstCountableTopology X ∧
-      FrechetUrysohnSpace X ∧ SeparableSpace X ∧ (∀ S : Set (Set X),
-        (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧
-      StronglyConnectedSpace X ∧ PseudocompactSpace X ∧ ¬ BaireSpace X := by
-  have h₁ : FirstCountableTopology Example := firstCountableTopology pos_ne_neg
-  have h₂ : SeparableSpace Example := separableSpace
-  have h₃ : StronglyConnectedSpace Example :=
-    stronglyConnectedSpace pos_ne_neg fun _ hf ↦ (apply_neg_eq_apply_pos hf).symm
-  exact ⟨Example, inferInstance, regularSpace pos_ne_neg, h₁, inferInstance, h₂,
-    fun S hS hd ↦ hd.countable_of_isOpen (fun s hs ↦ (hS s hs).1) fun s hs ↦ (hS s hs).2,
-    h₃, inferInstance, not_baireSpace pos_ne_neg⟩
+instance : RegularSpace Example := regularSpace pos_ne_neg
 
-end TopologyByExample.OpenProblems.Solutions.SeparableCorkscrew
+instance : FirstCountableTopology Example := firstCountableTopology pos_ne_neg
+
+instance : SeparableSpace Example := separableSpace
+
+instance : StronglyConnectedSpace Example :=
+  stronglyConnectedSpace pos_ne_neg fun _ hf ↦ (apply_neg_eq_apply_pos hf).symm
+
+instance : Nonempty Example := ⟨cut 0 fun _ ↦ Space.pos⟩
+
+/-- The example is not a Baire space. -/
+theorem not_baireSpace_example : ¬ BaireSpace Example := not_baireSpace pos_ne_neg
+
+end TopologyByExample.SeparableCorkscrewSequences

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.ClosedPartition.Cover
+public import TopologyByExample.Axioms.Independence.ClosedPartition.Cover
 public import TopologyByExample.Forcing.Examples.CountablyClosedForcing
 public import TopologyByExample.Forcing.Internal.HTheta
 public import TopologyByExample.Forcing.Layer028

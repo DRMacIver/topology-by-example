@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.FiniteSubsetsNonBaire
-public import TopologyByExample.OpenProblems.Resolved.NovakLevels
+public import TopologyByExample.Spaces.UltrafilterFiniteSubsets
+public import TopologyByExample.Spaces.NovakLevels
 public import TopologyByExample.Theorems.KCSquare
 import Mathlib.Analysis.Convex.PathConnected
 import TopologyByExample.Theorems.SparseTwin006
@@ -31,7 +31,7 @@ David R. MacIver.
 
 open Set Filter Topology TopologicalSpace unitInterval
 
-namespace TopologyByExample.OpenProblems.Solutions.NovakCones
+namespace TopologyByExample.NovakCones
 
 variable (E : Type*) [TopologicalSpace E]
 
@@ -141,17 +141,9 @@ theorem baireSpace_of_cone [BaireSpace (Cone E)] : BaireSpace E := by
   rw [preimage_lower] at h
   exact h.1
 
-/-- A path connected, countably compact Hausdorff space need not be a Baire space. -/
-theorem exists_connected_countablyCompact_t2_not_baire :
-    ∃ (X : Type) (_ : TopologicalSpace X), PathConnectedSpace X ∧ PreconnectedSpace X ∧
-      CountablyCompactSpace X ∧ T2Space X ∧ KCSquare X ∧ ¬ BaireSpace X := by
-  have : Nonempty NovakLevels.Space := ⟨(NovakLevels.exists_level_eq infinite_univ 0).choose⟩
-  exact ⟨Cone NovakLevels.Space, inferInstance, inferInstance, inferInstance, inferInstance,
-    inferInstance, kcSquare_of_t2Space, fun _ ↦ NovakLevels.not_baireSpace baireSpace_of_cone⟩
-
 /-! ### The cone of finite sets -/
 
-open FiniteSubsetsNonBaire
+open UltrafilterFiniteSubsets
 
 /-- The set with at most two given elements. -/
 def two (e x : E) : Fin E :=
@@ -222,17 +214,29 @@ theorem baireSpace_of_subspace {P : Set (Fin E)} (hP : range single ⊆ P) [Bair
   obtain ⟨y, hy⟩ := s.val.property
   exact ⟨y, hsU hy, mem_iInter.mpr fun n ↦ mem_iInter.mp hsD n hy⟩
 
-/-- An anticompact, countably compact, strongly connected space need not be a Baire space. -/
-theorem exists_anticompact_stronglyConnected_not_baire :
-    ∃ (X : Type) (_ : TopologicalSpace X), AnticompactSpace X ∧ CountablyCompactSpace X ∧
-      CountablyParacompactSpace X ∧ StronglyConnectedSpace X ∧ PreconnectedSpace X ∧
-      ¬ BaireSpace X := by
-  obtain ⟨e, -⟩ := NovakLevels.exists_level_eq infinite_univ 0
-  have h₁ := anticompactSpace_finCone e
-  have h₂ := countablyCompactSpace_finCone e
-  have h₃ := stronglyConnectedSpace_finCone e
-  exact ⟨FinCone e, inferInstance, h₁, h₂, inferInstance, h₃, inferInstance,
-    fun _ ↦ NovakLevels.not_baireSpace
-      (baireSpace_of_subspace (P := FinCone e) subset_union_left)⟩
+/-! ### The examples -/
 
-end TopologyByExample.OpenProblems.Solutions.NovakCones
+/-- The cone over the space of ultrafilters with levels. -/
+abbrev NovakCone : Type _ := Cone NovakLevels.Space
+
+theorem not_baireSpace_novakCone : ¬ BaireSpace NovakCone :=
+  fun _ ↦ NovakLevels.not_baireSpace baireSpace_of_cone
+
+/-- A chosen ultrafilter in the space of ultrafilters with levels. -/
+def apex : NovakLevels.Space := Classical.arbitrary _
+
+/-- The cone of finite sets over the space of ultrafilters with levels. -/
+abbrev NovakFinCone : Type _ := FinCone apex
+
+instance : Nonempty NovakFinCone := ⟨⟨single apex, Or.inl (mem_range_self _)⟩⟩
+
+instance : CountablyCompactSpace NovakFinCone := countablyCompactSpace_finCone apex
+
+instance : AnticompactSpace NovakFinCone := anticompactSpace_finCone apex
+
+instance : StronglyConnectedSpace NovakFinCone := stronglyConnectedSpace_finCone apex
+
+theorem not_baireSpace_novakFinCone : ¬ BaireSpace NovakFinCone := fun _ ↦
+  NovakLevels.not_baireSpace (baireSpace_of_subspace (P := FinCone apex) subset_union_left)
+
+end TopologyByExample.NovakCones

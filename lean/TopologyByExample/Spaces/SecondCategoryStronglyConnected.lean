@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.GridProperties
 public import Mathlib.Topology.Baire.BaireMeasurable
-public import TopologyByExample.OpenProblems.Resolved.CorkscrewSequences
+public import TopologyByExample.Spaces.CorkscrewSequences
 public import Mathlib.Topology.Baire.CompleteMetrizable
 public import Mathlib.Topology.MetricSpace.PiNat
 
@@ -36,7 +36,7 @@ David R. MacIver.
 
 open Set Filter Topology TopologicalSpace
 
-namespace TopologyByExample.OpenProblems.Solutions.SecondCategoryStronglyConnected
+namespace TopologyByExample.SecondCategoryStronglyConnected
 
 /-- The sequences that start with `0` or are eventually constant. -/
 def Base : Set (ℕ → ℕ) := {x | x 0 = 0 ∨ ∃ c, ∀ᶠ i in atTop, x i = c}
@@ -504,11 +504,6 @@ theorem not_baireSpace : ¬ BaireSpace Space := by
     ⟨_, ⟨fun _ ↦ 1, Or.inr ⟨1, Eventually.of_forall fun _ ↦ rfl⟩⟩, rfl, rfl⟩
   exact mem_iInter₂.mp h x hx rfl
 
-/-- A strongly connected Urysohn space of the second category need not be a Baire space. -/
-theorem exists_t25_stronglyConnected_secondCategory_not_baire :
-    ∃ (X : Type) (_ : TopologicalSpace X), T2Space X ∧ T25Space X ∧ StronglyConnectedSpace X ∧
-      ¬ IsMeagre (univ : Set X) ∧ ¬ BaireSpace X :=
-  ⟨Space, inferInstance, inferInstance, inferInstance, inferInstance, not_isMeagre_univ,
-    not_baireSpace⟩
+instance : Nonempty Space := ⟨copy 0⟩
 
-end TopologyByExample.OpenProblems.Solutions.SecondCategoryStronglyConnected
+end TopologyByExample.SecondCategoryStronglyConnected

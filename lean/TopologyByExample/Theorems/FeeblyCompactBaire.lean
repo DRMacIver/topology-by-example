@@ -24,7 +24,7 @@ David R. MacIver.
 
 open Set Filter Topology
 
-namespace TopologyByExample.OpenProblems.Solutions.FeeblyCompactBaire
+namespace TopologyByExample.FeeblyCompactBaire
 
 variable {X : Type*} [TopologicalSpace X]
 
@@ -41,7 +41,8 @@ theorem quasiRegular_of_regularSpace [RegularSpace X] : QuasiRegular X := by
     (closure_minimal interior_subset hCc).trans hCU⟩
 
 /-- A feebly compact quasi-regular space is a Baire space. -/
-theorem baireSpace (h : KorovinOrbits.FeeblyCompact X) (hq : QuasiRegular X) : BaireSpace X := by
+theorem baireSpace (h : OpenProblems.Solutions.KorovinOrbits.FeeblyCompact X)
+    (hq : QuasiRegular X) : BaireSpace X := by
   refine ⟨fun D hDo hDd ↦ dense_iff_inter_open.mpr fun U hU hUn ↦ ?_⟩
   have hs (n : ℕ) (A : {A : Set X // IsOpen A ∧ A.Nonempty}) :
       ∃ B : {B : Set X // IsOpen B ∧ B.Nonempty}, closure B.val ⊆ A.val ∩ D n := by
@@ -61,4 +62,4 @@ theorem baireSpace (h : KorovinOrbits.FeeblyCompact X) (hq : QuasiRegular X) : B
     exact ⟨y, hyW, hanti hk hyV⟩
   exact ⟨x, (hV 0 (hcl 1)).1, mem_iInter.mpr fun n ↦ (hV n (hcl (n + 1))).2⟩
 
-end TopologyByExample.OpenProblems.Solutions.FeeblyCompactBaire
+end TopologyByExample.FeeblyCompactBaire

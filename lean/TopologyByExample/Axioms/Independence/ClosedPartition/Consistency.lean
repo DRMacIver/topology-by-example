@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.ClosedPartition.Interval
-public import TopologyByExample.OpenProblems.Resolved.ClosedPartition.Model
-public import TopologyByExample.OpenProblems.Resolved.SmallPathsBaire
+public import TopologyByExample.Axioms.Independence.ClosedPartition.Interval
+public import TopologyByExample.Axioms.Independence.ClosedPartition.Model
 public import TopologyByExample.Axioms.Independence.CH
 import all TopologyByExample.Forcing.Bridge.CantorTreeCoding
 import all TopologyByExample.Forcing.Bridge.MeagreCoveringSyntax
@@ -21,10 +20,6 @@ The existence of a partition of the Cantor set into at most `ℵ₁` closed sets
 singletons of the eventually constant sequences, is expressed by a closed sentence of set theory.
 It holds together with the negation of the continuum hypothesis in a countable transitive model of
 ZFC. The partition gives one of the unit interval into `ℵ₁` disjoint nonempty closed sets.
-
-So the statement that every locally path connected `T₁` space of cardinality less than the
-continuum is a Baire space follows from one consistent hypothesis, the continuum hypothesis, and
-its negation follows from another.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -89,7 +84,7 @@ theorem PartitionIn.interval (h : PartitionIn (Set.univ : Set ZFSet.{0})) :
     IntervalAlephOnePartition := by
   obtain ⟨F, _, hF, _, ha, hs, hx⟩ := h
   rw [hasInjectionIn_univ_iff, card_aleph1In_univ] at hF
-  refine OpenProblems.Solutions.ClosedPartition.intervalAlephOnePartition
+  refine ClosedPartition.intervalAlephOnePartition
     (K := body '' (F : Set ZFSet.{0})) ((card_image_zfSet_le body F).trans hF) ?_ ?_ ?_ ?_
   · rintro _ ⟨T, _, rfl⟩
     exact isClosed_body T
@@ -141,16 +136,5 @@ def partitionNotChConsistent : ConsistentWithZFC
     let ⟨N, hn, h⟩ := exists_model.{0}
     ⟨N, (exists_partition_sentence.choose_spec.2 _).mpr h,
       fun hc ↦ hn (satisfies_chSentence_iff.mp hc)⟩
-
-/-- Whether every locally path connected `T₁` space of cardinality less than the continuum is a
-Baire space is settled in opposite ways by two consistent hypotheses. -/
-def smallPathsBaireSplit :
-    SplitByConsistentHypotheses OpenProblems.Solutions.SmallPathsBaire.Statement where
-  pos := continuum.{0} = ℵ₁
-  neg := PartitionIn (Set.univ : Set ZFSet.{0}) ∧ ¬ continuum.{0} = ℵ₁
-  posConsistent := chIndependentOfZFC.toConsistentWithZFC
-  negConsistent := partitionNotChConsistent
-  of_pos := OpenProblems.Solutions.SmallPathsBaire.statement_of_ch
-  not_of_neg h := OpenProblems.Solutions.SmallPathsBaire.not_statement h.1.interval h.2
 
 end TopologyByExample.Forcing.ClosedPartition

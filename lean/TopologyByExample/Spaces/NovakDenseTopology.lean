@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.NovakSquare
+public import TopologyByExample.Spaces.NovakSuffixLevels
 public import TopologyByExample.Spaces.MADPsiSpace
 import TopologyByExample.Theorems.TinyBundle033
 import TopologyByExample.Theorems.UniformConeCovering
@@ -34,14 +34,14 @@ David R. MacIver.
 
 open Set Filter Topology TopologicalSpace
 
-namespace TopologyByExample.OpenProblems.Solutions.NovakDenseTopology
+namespace TopologyByExample.NovakDenseTopology
 
-open NovakSquare NovakSquare.Marks NovakAccumulation
+open NovakSuffixLevels NovakSuffixLevels.Marks NovakAccumulation
 
 /-- The points of the space of ultrafilters with levels, with a coarser topology. -/
 structure Coarse where
   /-- The point of the original space. -/
-  pt : NovakSquare.Space
+  pt : NovakSuffixLevels.Space
 
 instance : TopologicalSpace Coarse where
   IsOpen U := U = ∅ ∨ IsOpen (Coarse.mk ⁻¹' U) ∧ Dense (Coarse.mk ⁻¹' U)
@@ -75,12 +75,12 @@ theorem continuous_mk : Continuous Coarse.mk := continuous_def.mpr fun U hU ↦ 
   · exact h.1
 
 /-- A dense open set of the original space is open. -/
-theorem isOpen_image {U : Set NovakSquare.Space} (hU : IsOpen U) (hd : Dense U) :
+theorem isOpen_image {U : Set NovakSuffixLevels.Space} (hU : IsOpen U) (hd : Dense U) :
     IsOpen (Coarse.pt ⁻¹' U) := isOpen_iff.mpr (Or.inr ⟨hU, hd⟩)
 
-instance : CountablyCompactSpace NovakSquare.Space :=
-  have : Nonempty NovakSquare.Space := ⟨ofMark (Classical.arbitrary allMarks.ι)⟩
-  countablyCompactSpace_of_prod_left (Y := NovakSquare.Space)
+instance : CountablyCompactSpace NovakSuffixLevels.Space :=
+  have : Nonempty NovakSuffixLevels.Space := ⟨ofMark (Classical.arbitrary allMarks.ι)⟩
+  countablyCompactSpace_of_prod_left (Y := NovakSuffixLevels.Space)
 
 instance : CountablyCompactSpace Coarse := by
   refine isCountablyCompact_univ_iff.mp ?_
@@ -125,14 +125,15 @@ theorem not_baireSpace : ¬ BaireSpace Coarse := by
   exact (allMarks.level (point x.pt)).length.not_succ_le_self (mem_iInter.mp hx _)
 
 /-- Every point is a free ultrafilter. -/
-theorem infinite_of_mem {x : NovakSquare.Space} {S : Set ℕ} (hS : S ∈ point x) : S.Infinite := by
+theorem infinite_of_mem {x : NovakSuffixLevels.Space} {S : Set ℕ} (hS : S ∈ point x) :
+    S.Infinite := by
   intro hf
   obtain ⟨n, -, hn⟩ := Ultrafilter.eq_pure_of_finite_mem hf hS
   obtain ⟨t, ht⟩ := x.property
   exact allMarks.eval_notMem_principals t ⟨n, hn.symm.trans ht.symm⟩
 
 /-- An infinite set of naturals has an infinite subset outside countably many given points. -/
-theorem exists_subset_notMem {S : Set ℕ} (hS : S.Infinite) {B : Set NovakSquare.Space}
+theorem exists_subset_notMem {S : Set ℕ} (hS : S.Infinite) {B : Set NovakSuffixLevels.Space}
     (hB : B.Countable) : ∃ T ⊆ S, T.Infinite ∧ ∀ b ∈ B, T ∉ point b := by
   let e := hS.natEmbedding
   let f (n : ℕ) : ℕ := (e n).val
@@ -161,17 +162,17 @@ theorem exists_subset_notMem {S : Set ℕ} (hS : S.Infinite) {B : Set NovakSquar
   exact (e n).property
 
 /-- Countable sets are nowhere dense in the original space. -/
-theorem dense_compl_closure {B : Set NovakSquare.Space} (hB : B.Countable) :
+theorem dense_compl_closure {B : Set NovakSuffixLevels.Space} (hB : B.Countable) :
     Dense (closure B)ᶜ := by
   refine dense_iff_inter_open.mpr fun U hU ⟨x, hx⟩ ↦ ?_
-  obtain ⟨V, hV, hxV, h⟩ := NovakSquare.Marks.isOpen_iff.mp hU x hx
+  obtain ⟨V, hV, hxV, h⟩ := NovakSuffixLevels.Marks.isOpen_iff.mp hU x hx
   obtain ⟨_, ⟨A, rfl⟩, hA, hAV⟩ := ultrafilterBasis_is_basis.exists_subset_of_mem_open hxV hV
   obtain ⟨T, hTA, hT, hTB⟩ := exists_subset_notMem (infinite_of_mem hA) hB
   obtain ⟨i, hi⟩ := codeOf_surjective (⟨T, hT⟩, allMarks.level (point x))
   have hTi : T ∈ mark i := by
     have := (mem_mark i).1
     rwa [hi] at this
-  let z : NovakSquare.Space := ofMark (M := allMarks) i
+  let z : NovakSuffixLevels.Space := ofMark (M := allMarks) i
   have hl : allMarks.level (point z) = allMarks.level (point x) :=
     (allMarks.level_mark i).trans (congrArg Prod.snd hi)
   refine ⟨z, h z (hAV (mem_of_superset hTi hTA)) (hl ▸ List.suffix_refl _), fun hz ↦ ?_⟩
@@ -180,7 +181,7 @@ theorem dense_compl_closure {B : Set NovakSquare.Space} (hB : B.Countable) :
 
 /-- If infinitely many terms of a sequence are different from a point, then some set in the
 ultrafilter of the point is not in infinitely many of the terms. -/
-theorem exists_frequently_notMem {u : ℕ → NovakSquare.Space} {x : NovakSquare.Space}
+theorem exists_frequently_notMem {u : ℕ → NovakSuffixLevels.Space} {x : NovakSuffixLevels.Space}
     (h : ∃ᶠ n in atTop, u n ≠ x) : ∃ S ∈ point x, ∃ᶠ n in atTop, S ∉ point (u n) := by
   let A : Set (Ultrafilter ℕ) := (fun n ↦ point (u n)) '' {n | u n ≠ x}
   by_cases hA : A.Finite
@@ -222,7 +223,7 @@ instance : SequentiallyDiscreteSpace Coarse := by
   have hne : ∃ᶠ n in atTop, (u n).pt ≠ x.pt :=
     (not_eventually.mp hne).mono fun n hn h ↦ hn (congrArg Coarse.mk h)
   obtain ⟨S, hS, hf⟩ := exists_frequently_notMem hne
-  let B : Set NovakSquare.Space := (fun n ↦ (u n).pt) '' {n | S ∉ point (u n).pt}
+  let B : Set NovakSuffixLevels.Space := (fun n ↦ (u n).pt) '' {n | S ∉ point (u n).pt}
   have hx : x.pt ∉ closure B := by
     intro h
     obtain ⟨_, hb, n, hn, rfl⟩ := mem_closure_iff.mp h _ (isOpen_basic S [])
@@ -233,13 +234,7 @@ instance : SequentiallyDiscreteSpace Coarse := by
   obtain ⟨n, hn, hn'⟩ := (hf.and_eventually (hu.eventually (hW.mem_nhds hx))).exists
   exact hn' (subset_closure ⟨n, hn, rfl⟩)
 
-/-- A hyperconnected, countably compact, sequentially discrete `T₁` space need not be a Baire
-space. -/
-theorem exists_hyperconnected_countablyCompact_sequentiallyDiscrete_not_baire :
-    ∃ (X : Type) (_ : TopologicalSpace X), PreirreducibleSpace X ∧ StronglyConnectedSpace X ∧
-      CountablyCompactSpace X ∧ CountablyParacompactSpace X ∧ SequentiallyDiscreteSpace X ∧
-      T1Space X ∧ ¬ BaireSpace X :=
-  ⟨Coarse, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
-    inferInstance, inferInstance, not_baireSpace⟩
+instance : Nonempty Coarse :=
+  (inferInstance : Nonempty NovakSuffixLevels.Space).map Coarse.mk
 
-end TopologyByExample.OpenProblems.Solutions.NovakDenseTopology
+end TopologyByExample.NovakDenseTopology
