@@ -952,7 +952,8 @@ impl<'s, U: FnMut(&str) -> String, A: FnMut(&str) -> String> Scanner<'s, '_, U, 
             if i >= n {
                 break;
             }
-            if stretch.is_some() {
+            // (a stretch that begins here, after text, is looked at above)
+            if stretch.is_some() || self.regions.get(self.behind).is_some_and(|r| r.start == i) {
                 continue;
             }
             let rest = &b[i..];
@@ -1240,6 +1241,10 @@ mod tests {
         for (before, after) in [
             ("<ul id=\"a\">\n", "</ul><a href=\"c\">c</a>"),
             ("<p>text</p><ul>", "</ul>{{ x }}"),
+            ("<ul>text\n", "</ul>"),
+            ("<ul>{", "</ul>"),
+            ("<ul>{{ ", "</ul>"),
+            ("<ul>%", "</ul>"),
             // (where an expression is half open, or the text is not looked at)
             ("<p>{{ </p><ul>", "</ul>"),
             ("<p>{</p><ul>", "</ul><p>%</p>"),
@@ -1266,6 +1271,19 @@ mod tests {
                 let plain = scan(&page, resources, un, un);
                 assert_eq!(scan_with(&page, resources, un, un, &mut regions), plain, "{page}");
             }
+        }
+    }
+
+    #[test]
+    fn a_stretch_after_text_is_taken() {
+        let item = "<p><a href=\"x\">x</a></p>";
+        for (before, taken) in [("<div>", true), ("<div>\n\n", true), ("<div>text", true), ("<div>{", false), ("<div>{{ ", false)] {
+            let page = format!("{before}{item}\n</div>");
+            let start = before.len();
+            let mut regions = vec![Region { start, end: start + item.len(), links: vec![("noted".into(), 3)], ids: Vec::new(), landmarks: Vec::new(), whole: true }];
+            let got = scan_with(&page, true, |t| t.to_string(), |t| t.to_string(), &mut regions).unwrap();
+            let line = 1 + before.matches('\n').count() as u32;
+            assert_eq!(got.links, vec![((if taken { "noted" } else { "x" }).to_string(), line)], "{page}");
         }
     }
 
