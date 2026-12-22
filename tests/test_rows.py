@@ -506,3 +506,33 @@ def test_ergonomic_queries_api_and_cli(tmp_path, monkeypatch, capsys):
 
     assert rows_cli([*base, "generators", "toy", "--diff"]) == 0
     assert "Bitwise AND closure" in capsys.readouterr().out
+
+    # 9. pockets (single-study + --all), pairs --sort min_cell, list --diff newly-forced, check open_pr.
+    pks = u.pockets(max_size=2, max_rows=5)
+    assert len(pks) >= 1
+    assert pks[0]["target_count"] == 1
+    assert len(pks[0]["new_forced"]) >= 2  # removing 010 or 111 leaves 1 row, forcing both alpha and gamma!
+
+    pks_all, pks_total = eng.pockets_all(max_size=2, max_rows=5)
+    assert pks_total == len(pks_all) and len(pks_all) >= 1
+    assert pks_all[0]["study"] == "toy"
+
+    ps_min = u.pairs(sort="min_cell", max_cell_count=1)
+    assert all(0 < p["min_nonzero_count"] <= 1 for p in ps_min)
+
+    assert rows_cli([*base, "pockets", "toy", "--max-rows", "5"]) == 0
+    assert "+vars" in capsys.readouterr().out
+
+    assert rows_cli([*base, "pockets", "--all", "--exclude-open-problems", "--max-rows", "5"]) == 0
+    # Excluding open_problem leaves only 1 unresolved row (010), so 0 pockets remain.
+    assert "No simplifying pockets" in capsys.readouterr().out
+
+    assert rows_cli([*base, "pairs", "toy", "--sort", "min_cell", "--max-cell-count", "1"]) == 0
+    assert "mcell" in capsys.readouterr().out
+
+    assert rows_cli([*base, "list", "toy", "--where", "alpha", "--diff"]) == 0
+    out_nf = capsys.readouterr().out
+    assert "Newly forced" in out_nf and "baseline forced" in out_nf
+
+    assert rows_cli([*base, "check", "toy", "beta & gamma"]) == 0
+    assert "open_pr" in capsys.readouterr().out

@@ -210,6 +210,12 @@ pub struct PairRow {
     pub max_missing_witness_count: usize,
     /// Which `(va, vb)` cell achieves `max_missing_witness_count` (None if 0).
     pub max_missing_witness_cell: Option<(bool, bool)>,
+    /// Smallest strictly positive target cell count among (TT, TF, FT, FF) (0 if empty).
+    pub min_nonzero_count: usize,
+    /// Which `(va, vb)` cell achieves `min_nonzero_count` (None if 0).
+    pub min_nonzero_cell: Option<(bool, bool)>,
+    /// Ratio `min_nonzero_count / min(marginal_a, marginal_b)` for that rare cell (1.0 if inherited).
+    pub min_nonzero_ratio: f64,
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -221,6 +227,7 @@ pub fn pairs(
     with_indices: Option<&[usize]>,
     sort: &str,
     only_missing_witness: bool,
+    max_cell_count: Option<usize>,
     top: Option<usize>,
 ) -> Result<(Vec<PairRow>, usize), String> {
     let total = mask.count();
@@ -280,26 +287,46 @@ pub fn pairs(
             let rff = (ref_total - rci) - rft;
 
             let cells = [
-                (true, true, tt, rtt),
-                (true, false, tf, rtf),
-                (false, true, ft, rft),
-                (false, false, ff, rff),
+                (true, true, tt, rtt, ci, cj),
+                (true, false, tf, rtf, ci, total - cj),
+                (false, true, ft, rft, total - ci, cj),
+                (false, false, ff, rff, total - ci, total - cj),
             ];
             let mut max_miss = 0usize;
             let mut max_miss_cell = None;
+            let mut min_nz = usize::MAX;
+            let mut min_nz_cell = None;
+            let mut min_nz_ratio = 1.0f64;
             let mut zero_cells = 0u8;
-            for (va, vb, cnt, rcnt) in cells {
+            for (va, vb, cnt, rcnt, ca, cb) in cells {
                 if cnt == 0 {
                     zero_cells += 1;
+                } else {
+                    let mm = ca.min(cb);
+                    let ratio = if mm > 0 { cnt as f64 / mm as f64 } else { 1.0 };
+                    if cnt < min_nz || (cnt == min_nz && ratio < min_nz_ratio) {
+                        min_nz = cnt;
+                        min_nz_cell = Some((va, vb));
+                        min_nz_ratio = ratio;
+                    }
                 }
                 if rcnt == 0 && cnt > max_miss {
                     max_miss = cnt;
                     max_miss_cell = Some((va, vb));
                 }
             }
+            if min_nz == usize::MAX {
+                min_nz = 0;
+                min_nz_ratio = 1.0;
+            }
 
             if only_missing_witness && max_miss == 0 {
                 continue;
+            }
+            if let Some(cap) = max_cell_count {
+                if min_nz == 0 || min_nz > cap {
+                    continue;
+                }
             }
 
             let h_joint = multiset_entropy(&[tt, tf, ft, ff], total);
@@ -328,6 +355,9 @@ pub fn pairs(
                 zero_cells,
                 max_missing_witness_count: max_miss,
                 max_missing_witness_cell: max_miss_cell,
+                min_nonzero_count: min_nz,
+                min_nonzero_cell: min_nz_cell,
+                min_nonzero_ratio: min_nz_ratio,
             });
         }
     }
@@ -371,9 +401,22 @@ pub fn pairs(
                     .then_with(|| (a.idx_a, a.idx_b).cmp(&(b.idx_a, b.idx_b)))
             });
         }
+        "min_cell" | "almost_clause" => {
+            // Put genuinely interacting pairs (min_nonzero_ratio < 1.0, i.e., strictly smaller than
+            // both 1-literal marginals) before trivial/inherited pairs, then smallest positive cell.
+            out.sort_by(|a, b| {
+                let a_triv = a.min_nonzero_count == 0 || a.min_nonzero_ratio >= 0.999_999;
+                let b_triv = b.min_nonzero_count == 0 || b.min_nonzero_ratio >= 0.999_999;
+                a_triv
+                    .cmp(&b_triv)
+                    .then_with(|| a.min_nonzero_count.cmp(&b.min_nonzero_count))
+                    .then_with(|| a.min_nonzero_ratio.total_cmp(&b.min_nonzero_ratio))
+                    .then_with(|| (a.idx_a, a.idx_b).cmp(&(b.idx_a, b.idx_b)))
+            });
+        }
         _ => {
             return Err(format!(
-                "unknown pairs sort {sort:?}; expected index, impact, mi, entropy, imbalance, or max_cell"
+                "unknown pairs sort {sort:?}; expected index, impact, mi, entropy, imbalance, max_cell, or min_cell"
             ));
         }
     }
@@ -1788,6 +1831,402 @@ pub fn check_clause(
     }
 }
 
+/// A small combination of 1 or 2 properties whose elimination simplifies the remaining SAT theory
+/// (forcing new unit clauses / variables, or adding new binary implications / zero pair cells).
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PocketRow {
+    pub study: String,
+    pub study_target_total: usize,
+    pub literals: Vec<(String, bool)>,
+    pub aliases: Vec<Vec<(String, bool)>>,
+    pub size: usize,
+    pub target_count: usize,
+    pub target_frac: f64,
+    pub min_marginal: usize,
+    pub new_forced: Vec<(String, bool)>,
+    pub new_zero_pairs: usize,
+    pub d1_count: usize,
+    pub open_problem_count: usize,
+    pub zfc_witness_count: usize,
+    pub all_witness_count: usize,
+    pub zfc_safe: bool,
+    pub all_witnesses_safe: bool,
+    pub score: f64,
+}
+
+/// Find low-count 1- and 2-literal pockets in `target_mask` whose resolution simplifies the
+/// remaining unresolved set `target_mask \ pocket` (dropping variables or adding 2-clauses).
+#[allow(clippy::too_many_arguments)]
+pub fn pockets(
+    table: &StudyTable,
+    target_mask: &BitSet,
+    ref_witness_mask: &BitSet,
+    max_size: usize,
+    max_rows: usize,
+    max_ratio: f64,
+    sort: &str,
+    top: Option<usize>,
+) -> Result<(Vec<PocketRow>, usize), String> {
+    let total = target_mask.count();
+    if total <= 1 || max_size == 0 {
+        return Ok((Vec::new(), 0));
+    }
+    let eff_max_rows = if max_rows == 0 {
+        (total / 10).clamp(10, 25)
+    } else {
+        max_rows
+    };
+    let eff_size = max_size.min(2);
+    let n_props = table.num_props();
+
+    // Active (non-constant) properties on target_mask.
+    let mut pos_counts = vec![0usize; n_props];
+    let mut active = Vec::new();
+    for i in 0..n_props {
+        let c = target_mask.and_count(&table.pos[i]);
+        pos_counts[i] = c;
+        if c > 0 && c < total {
+            active.push(i);
+        }
+    }
+    if active.is_empty() {
+        return Ok((Vec::new(), 0));
+    }
+
+    let zfc_mask = &table.status_bits[RowStatus::ZfcWitness.as_index()];
+    let all_wit_mask = table.status_preset("witnessed").unwrap();
+
+    // Helper: literal code = (prop_idx << 1) | val.
+    let lit_bs = |lit: usize| -> &BitSet {
+        let p = lit >> 1;
+        if lit & 1 == 1 {
+            &table.pos[p]
+        } else {
+            &table.neg[p]
+        }
+    };
+    let name_lits = |lits: &[usize]| -> Vec<(String, bool)> {
+        lits.iter()
+            .map(|&l| (table.properties[l >> 1].clone(), (l & 1) == 1))
+            .collect()
+    };
+
+    // Collect candidate pockets (lits, sub_mask, min_marginal) and deduplicate by sub_mask.
+    let mut groups: HashMap<BitSet, (Vec<Vec<usize>>, usize)> = HashMap::new();
+
+    // Size 1: rare side (or both sides if both <= eff_max_rows) of each active property.
+    for &i in &active {
+        let ct = pos_counts[i];
+        let cf = total - ct;
+        if ct <= eff_max_rows {
+            let sub = target_mask.and(&table.pos[i]);
+            let entry = groups.entry(sub).or_insert_with(|| (Vec::new(), ct));
+            entry.0.push(vec![(i << 1) | 1]);
+            entry.1 = entry.1.min(ct);
+        }
+        if cf <= eff_max_rows {
+            let sub = target_mask.and(&table.neg[i]);
+            let entry = groups.entry(sub).or_insert_with(|| (Vec::new(), cf));
+            entry.0.push(vec![i << 1]);
+            entry.1 = entry.1.min(cf);
+        }
+    }
+
+    // Size 2: non-inherited rare cells among active property pairs.
+    if eff_size >= 2 {
+        for pos_a in 0..active.len() {
+            let i = active[pos_a];
+            let ci = pos_counts[i];
+            for &j in &active[(pos_a + 1)..] {
+                let cj = pos_counts[j];
+                let tt = target_mask.and3_count(&table.pos[i], &table.pos[j]);
+                let tf = ci - tt;
+                let ft = cj - tt;
+                let ff = (total - ci) - ft;
+                let cells = [
+                    (true, true, tt, ci, cj),
+                    (true, false, tf, ci, total - cj),
+                    (false, true, ft, total - ci, cj),
+                    (false, false, ff, total - ci, total - cj),
+                ];
+                for (va, vb, cnt, ca, cb) in cells {
+                    if cnt == 0 || cnt > eff_max_rows {
+                        continue;
+                    }
+                    let mm = ca.min(cb);
+                    // Must strictly refine both 1-literals (otherwise it's just a 1-literal!).
+                    if cnt >= mm {
+                        continue;
+                    }
+                    let ratio = cnt as f64 / mm as f64;
+                    let la = (i << 1) | usize::from(va);
+                    let lb = (j << 1) | usize::from(vb);
+                    // Keep if genuinely rare relative to marginals, OR if it has 0 witnesses.
+                    let all_wit_zero =
+                        all_wit_mask.and3_count(lit_bs(la), lit_bs(lb)) == 0;
+                    if ratio > max_ratio && !all_wit_zero {
+                        continue;
+                    }
+                    let mut sub = target_mask.and(lit_bs(la));
+                    sub.and_assign(lit_bs(lb));
+                    let entry = groups.entry(sub).or_insert_with(|| (Vec::new(), mm));
+                    entry.0.push(vec![la, lb]);
+                    // Prefer larger min_marginal for size-2 context if same mask via size-2.
+                    if entry.0.iter().all(|v| v.len() == 2) {
+                        entry.1 = entry.1.max(mm);
+                    }
+                }
+            }
+        }
+    }
+
+    if groups.is_empty() {
+        return Ok((Vec::new(), 0));
+    }
+
+    // Precompute baseline zero-cell bitmask (4 bits: TT/TF/FT/FF) for all active pairs on target_mask.
+    let na = active.len();
+    let mut base_zero_bits: Vec<u8> = Vec::with_capacity(na * na.saturating_sub(1) / 2);
+    for pa in 0..na {
+        let i = active[pa];
+        let ci = pos_counts[i];
+        for &j in &active[(pa + 1)..] {
+            let cj = pos_counts[j];
+            let tt = target_mask.and3_count(&table.pos[i], &table.pos[j]);
+            let tf = ci - tt;
+            let ft = cj - tt;
+            let ff = (total - ci) - ft;
+            let mut zb = 0u8;
+            if tt == 0 {
+                zb |= 1;
+            }
+            if tf == 0 {
+                zb |= 2;
+            }
+            if ft == 0 {
+                zb |= 4;
+            }
+            if ff == 0 {
+                zb |= 8;
+            }
+            base_zero_bits.push(zb);
+        }
+    }
+
+    // Cache Hamming-distance-1 check against ref_witness_mask for any row appearing in a pocket.
+    let ref_rows: Vec<usize> = ref_witness_mask.iter_ones().collect();
+    let mut d1_cache: HashMap<usize, bool> = HashMap::new();
+    let mut is_row_d1 = |r: usize| -> bool {
+        if let Some(&cached) = d1_cache.get(&r) {
+            return cached;
+        }
+        let mut found = false;
+        for &w in &ref_rows {
+            if hamming_distance(table, r, w) == 1 {
+                found = true;
+                break;
+            }
+        }
+        d1_cache.insert(r, found);
+        found
+    };
+
+    let mut out = Vec::with_capacity(groups.len());
+    for (sub_mask, (mut members, min_marginal)) in groups {
+        members.sort_by(|a, b| a.len().cmp(&b.len()).then_with(|| a.cmp(b)));
+        let rep = members.remove(0);
+        let target_count = sub_mask.count();
+        let rem = target_mask.and_not(&sub_mask);
+        let rem_cnt = rem.count();
+
+        // Newly forced literals on `rem` (relative to `target_mask`).
+        let mut rem_pos = vec![0usize; na];
+        let mut rem_forced_flags = vec![false; na];
+        let mut new_forced = Vec::new();
+        for (idx_a, &p) in active.iter().enumerate() {
+            let c = rem.and_count(&table.pos[p]);
+            rem_pos[idx_a] = c;
+            if c == rem_cnt {
+                rem_forced_flags[idx_a] = true;
+                new_forced.push((table.properties[p].clone(), true));
+            } else if c == 0 {
+                rem_forced_flags[idx_a] = true;
+                new_forced.push((table.properties[p].clone(), false));
+            }
+        }
+
+        // Newly zeroed pair cells on `rem` among properties that remain non-forced in `rem`.
+        let mut new_zero_pairs = 0usize;
+        let mut pair_idx = 0usize;
+        for pa in 0..na {
+            let i = active[pa];
+            let ci = rem_pos[pa];
+            for pb in (pa + 1)..na {
+                let base_zb = base_zero_bits[pair_idx];
+                pair_idx += 1;
+                if rem_forced_flags[pa] || rem_forced_flags[pb] {
+                    continue;
+                }
+                let j = active[pb];
+                let cj = rem_pos[pb];
+                let tt = rem.and3_count(&table.pos[i], &table.pos[j]);
+                let tf = ci - tt;
+                let ft = cj - tt;
+                let ff = (rem_cnt - ci) - ft;
+                let mut zb = 0u8;
+                if tt == 0 {
+                    zb |= 1;
+                }
+                if tf == 0 {
+                    zb |= 2;
+                }
+                if ft == 0 {
+                    zb |= 4;
+                }
+                if ff == 0 {
+                    zb |= 8;
+                }
+                if (zb & !base_zb) != 0 {
+                    new_zero_pairs += 1;
+                }
+            }
+        }
+
+        // Count d=1 rows in pocket.
+        let mut d1_count = 0usize;
+        for r in sub_mask.iter_ones() {
+            if is_row_d1(r) {
+                d1_count += 1;
+            }
+        }
+
+        // Witness counts for the representative clause.
+        let mut z_m = zfc_mask.clone();
+        let mut a_m = all_wit_mask.clone();
+        for &l in &rep {
+            let bs = lit_bs(l);
+            z_m.and_assign(bs);
+            a_m.and_assign(bs);
+        }
+        let zfc_witness_count = z_m.count();
+        let all_witness_count = a_m.count();
+        let zfc_safe = zfc_witness_count == 0;
+        let all_witnesses_safe = all_witness_count == 0;
+        let open_problem_count = sub_mask.and_count(&table.open_problem_bits);
+
+        let payoff = 3.0 * (new_forced.len() as f64) + (new_zero_pairs as f64);
+        let action_bonus = if all_witnesses_safe {
+            1.5
+        } else if zfc_safe {
+            1.3
+        } else if d1_count == target_count {
+            1.2
+        } else {
+            1.0
+        };
+        let open_factor = if open_problem_count == target_count {
+            0.3
+        } else if open_problem_count > 0 {
+            0.7
+        } else {
+            1.0
+        };
+        let score = (payoff * action_bonus * open_factor) / (target_count as f64);
+
+        let named_rep = name_lits(&rep);
+        let named_aliases = members.iter().map(|m| name_lits(m)).collect();
+        let sz = named_rep.len();
+        out.push(PocketRow {
+            study: table.id.clone(),
+            study_target_total: total,
+            literals: named_rep,
+            aliases: named_aliases,
+            size: sz,
+            target_count,
+            target_frac: target_count as f64 / total as f64,
+            min_marginal,
+            new_forced,
+            new_zero_pairs,
+            d1_count,
+            open_problem_count,
+            zfc_witness_count,
+            all_witness_count,
+            zfc_safe,
+            all_witnesses_safe,
+            score,
+        });
+    }
+
+    match sort {
+        "score" => {
+            out.sort_by(|a, b| {
+                b.score
+                    .total_cmp(&a.score)
+                    .then_with(|| a.target_count.cmp(&b.target_count))
+                    .then_with(|| a.size.cmp(&b.size))
+                    .then_with(|| a.literals.cmp(&b.literals))
+            });
+        }
+        "rows" => {
+            out.sort_by(|a, b| {
+                a.target_count
+                    .cmp(&b.target_count)
+                    .then_with(|| b.score.total_cmp(&a.score))
+                    .then_with(|| a.literals.cmp(&b.literals))
+            });
+        }
+        "forced" => {
+            out.sort_by(|a, b| {
+                b.new_forced
+                    .len()
+                    .cmp(&a.new_forced.len())
+                    .then_with(|| a.target_count.cmp(&b.target_count))
+                    .then_with(|| b.new_zero_pairs.cmp(&a.new_zero_pairs))
+                    .then_with(|| a.literals.cmp(&b.literals))
+            });
+        }
+        "clauses" => {
+            out.sort_by(|a, b| {
+                b.new_zero_pairs
+                    .cmp(&a.new_zero_pairs)
+                    .then_with(|| a.target_count.cmp(&b.target_count))
+                    .then_with(|| a.literals.cmp(&b.literals))
+            });
+        }
+        "d1" => {
+            out.sort_by(|a, b| {
+                let da = a.d1_count as f64 / a.target_count as f64;
+                let db = b.d1_count as f64 / b.target_count as f64;
+                db.total_cmp(&da)
+                    .then_with(|| a.target_count.cmp(&b.target_count))
+                    .then_with(|| b.score.total_cmp(&a.score))
+                    .then_with(|| a.literals.cmp(&b.literals))
+            });
+        }
+        "safe" => {
+            out.sort_by(|a, b| {
+                b.all_witnesses_safe
+                    .cmp(&a.all_witnesses_safe)
+                    .then_with(|| b.zfc_safe.cmp(&a.zfc_safe))
+                    .then_with(|| a.target_count.cmp(&b.target_count))
+                    .then_with(|| b.score.total_cmp(&a.score))
+                    .then_with(|| a.literals.cmp(&b.literals))
+            });
+        }
+        _ => {
+            return Err(format!(
+                "unknown pockets sort {sort:?}; expected score, rows, forced, clauses, d1, or safe"
+            ));
+        }
+    }
+
+    let total_matching = out.len();
+    if let Some(limit) = top {
+        out.truncate(limit);
+    }
+    Ok((out, total_matching))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1836,12 +2275,14 @@ mod tests {
             ("111", RowStatus::CondWitnessOnly),
         ]);
         let u = t.status_preset("unresolved").unwrap();
-        let (ps, total_pairs) = pairs(&t, &u, None, None, None, "index", false, None).unwrap();
+        let (ps, total_pairs) =
+            pairs(&t, &u, None, None, None, "index", false, None, None).unwrap();
         assert_eq!(total_pairs, 3);
         assert_eq!(ps.len(), 3);
         // p0, p1 on unresolved rows: {001, 011, 110} -> TT=1(110), TF=0, FT=1(011), FF=1(001)
         assert_eq!((ps[0].tt, ps[0].tf, ps[0].ft, ps[0].ff), (1, 0, 1, 1));
         assert_eq!(ps[0].zero_cells, 1);
+        assert_eq!(ps[0].min_nonzero_count, 1);
         // p0, p2 on unresolved rows: {001, 011, 110} -> TT=0, TF=1(110), FT=2(001,011), FF=0
         assert_eq!((ps[1].tt, ps[1].tf, ps[1].ft, ps[1].ff), (0, 1, 2, 0));
         // Witnessed rows: {000, 010, 100, 111}. For (p0, p2), FT=(0,1) has 0 witnesses!
@@ -1850,10 +2291,45 @@ mod tests {
         assert_eq!(ps[1].max_missing_witness_cell, Some((false, true)));
 
         // --with filter: only pairs involving p2 -> (p0, p2) and (p1, p2)
-        let (ps_w, total_w) = pairs(&t, &u, None, None, Some(&[2]), "index", false, None).unwrap();
+        let (ps_w, total_w) =
+            pairs(&t, &u, None, None, Some(&[2]), "index", false, None, None).unwrap();
         assert_eq!(total_w, 2);
         assert_eq!(ps_w.len(), 2);
         assert!(ps_w.iter().all(|p| p.idx_a == 2 || p.idx_b == 2));
+
+        // min_cell sort & max_cell_count filter
+        let (ps_m, _) = pairs(&t, &u, None, None, None, "min_cell", false, Some(1), None).unwrap();
+        assert_eq!(ps_m.len(), 3);
+        assert_eq!(ps_m[0].min_nonzero_count, 1);
+    }
+
+    #[test]
+    fn test_pockets_cascade_and_binary_clauses() {
+        // 4 unresolved rows: 000, 001, 011, 110 (wait: make p0=1 force p1=1 & p2=0 on a 1-row pocket!)
+        // Better: unresolved = {110, 000, 001, 011, 010}:
+        //  - p0=1 occurs in ONLY 1 row (110) -> removing it forces ~p0!
+        //  - Suppose unresolved = {111, 000, 001, 000? no unique}:
+        //    use 4 props: {1100, 0000, 0001, 0010, 0011} (5 unresolved) + ZFC witness {0100}.
+        //    Removing p0=1 (1 row: 1100) forces BOTH ~p0 AND ~p1 (2 forced literals)!
+        //    And 1100 is Hamming distance 1 from ZFC witness 0100!
+        let t = make_study(&[
+            ("0100", RowStatus::ZfcWitness),
+            ("1100", RowStatus::Unresolved),
+            ("0000", RowStatus::Unresolved),
+            ("0001", RowStatus::Unresolved),
+            ("0010", RowStatus::Unresolved),
+            ("0011", RowStatus::Unresolved),
+        ]);
+        let u = t.status_preset("unresolved").unwrap();
+        let w = t.status_preset("zfc_witness").unwrap();
+        let (pks, total) = pockets(&t, &u, &w, 2, 10, 0.5, "score", None).unwrap();
+        assert!(total >= 1);
+        // Top pocket should be p0 (with alias p1) hitting 1100, forcing 2 vars (~p0, ~p1), d1=1!
+        let top = &pks[0];
+        assert_eq!(top.target_count, 1);
+        assert_eq!(top.new_forced.len(), 2);
+        assert_eq!(top.d1_count, 1);
+        assert_eq!(top.aliases.len(), 1);
     }
 
     #[test]

@@ -134,3 +134,14 @@ def test_real_data_ergonomic_queries(engine):
     assert ws_gen["total_target"] > 0
     assert ws_gen["irreducible_count"] <= ws_gen["total_target"]
     assert ws_gen["rows"][-1]["cumulative_unlock"] == ws_gen["total_target"]
+
+    # 6. Cross-study pockets finds compact-hausdorff's 6-row ~frechet-urysohn 7-variable cascade
+    #    and other-properties' rare-cell pairs via min_cell sort.
+    ch_pks = engine.study("compact-hausdorff").unresolved().pockets(max_size=1, max_rows=10, sort="forced")
+    assert ch_pks and len(ch_pks[0]["new_forced"]) >= 7
+
+    all_pks, _ = engine.pockets_all(exclude_open_problems=True, max_rows=10, top=15)
+    assert all_pks and all(p["open_problem_count"] == 0 for p in all_pks)
+
+    op_min = op_u.pairs(sort="min_cell", max_cell_count=4, top=10)
+    assert op_min and all(0 < p["min_nonzero_count"] <= 4 for p in op_min)

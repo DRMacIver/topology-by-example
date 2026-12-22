@@ -65,8 +65,9 @@ uv run python -m topology_by_example.rows summary --sparse-only --format md
 uv run python -m topology_by_example.rows marginals polish-spaces --sort true_frac
 uv run python -m topology_by_example.rows marginals compact-hausdorff --hide-forced --sort entropy
 
-# 3. Pairwise property-assignment breakdown (TT/TF/FT/FF counts, fractions, MI, theorem impact)
+# 3. Pairwise property-assignment breakdown (TT/TF/FT/FF counts, fractions, MI, rare cells, theorem impact)
 uv run python -m topology_by_example.rows pairs polish-spaces --sort impact --top 25
+uv run python -m topology_by_example.rows pairs other-properties --sort min_cell --max-cell-count 5
 uv run python -m topology_by_example.rows pairs compact-hausdorff --with scattered --top 0
 uv run python -m topology_by_example.rows pairs polish-spaces --where "connected & ~compact" --only-missing-witness
 
@@ -77,7 +78,9 @@ uv run python -m topology_by_example.rows gaps polish-spaces --max-size 3 --cove
 uv run python -m topology_by_example.rows implications other-properties --cover --show-aliases
 uv run python -m topology_by_example.rows list homeomorphism-groups --diff --nearest --limit 20
 
-# 5. Gap-lowering search: what-if checks, axiom impact, Hamming-1 frontier, super-witnesses, generators
+# 5. Gap-lowering search: SAT-simplifying pockets, what-if checks, axiom impact, frontier, super-witnesses, generators
+uv run python -m topology_by_example.rows pockets --all --exclude-open-problems --top 25
+uv run python -m topology_by_example.rows pockets compact-hausdorff --show-aliases
 uv run python -m topology_by_example.rows check compact-hausdorff "completely-normal & ~hereditarily-paracompact"
 uv run python -m topology_by_example.rows check --all "completely-normal & ~hereditarily-paracompact"
 uv run python -m topology_by_example.rows axioms compact-hausdorff
@@ -91,11 +94,12 @@ uv run python -m topology_by_example.rows project --properties t0,t1,t2,compact,
 ```
 
 ### Notable Ergonomic Flags
-- `marginals --hide-forced`: omit constant properties (forced constants are still summarized in the header line).
-- `pairs --with p1,p2`: keep every pair touching at least one listed property; `--top 0` disables truncation.
+- `marginals --hide-forced` / `--show-forced`: omit constant properties while summarizing forced constants positive-first in the header (`--show-forced` prints the full untruncated list).
+- `pairs --with p1,p2`, `--sort min_cell`, `--max-cell-count N`: filter to pairs touching listed properties, or rank by smallest non-zero non-inherited cell (near-2-clauses); `--top 0` disables truncation.
 - `gaps` / `implications`: deduplicate equivalent combinations hitting the exact same row set by default (`--no-dedup` for raw clauses, `--show-aliases` to print equivalent aliases); `--cover` orders by greedy set-cover with `marg` and `cum%`; `--auto` bumps size automatically when empty.
-- `list`: shows human-readable `true_props` by default; `--diff` shows only varying literals relative to forced constants; `--bits` adds the raw binary pattern; `--nearest [STATUS]` reports Hamming distance, flipped properties, and nearest witness recipe.
-- `check <study> <expr>` / `check --all <expr>`: what-if impact oracle reporting exact status counts, unresolved fraction, `zfc_safe`/`all_witnesses_safe`, and concrete ZFC/conditional counterexample recipes.
+- `list`: shows human-readable `true_props` by default; `--diff` shows only varying literals and prints **newly forced** literals relative to the `--status` baseline when `--where` is used (`--show-forced` for all); `--bits` adds the raw binary pattern; `--nearest [STATUS]` reports Hamming distance, flipped properties, and nearest witness recipe.
+- `pockets [<study> | --all]`: finds small 1- and 2-literal pockets whose elimination simplifies the remaining SAT theory (reporting `+vars` newly forced variables, `+2cl` newly zeroed pair cells, `d1` distance-1 ZFC neighbor counts, `open` open-problem counts, and witness safety); supports `--exclude-open-problems`, `--max-size 1|2`, `--max-rows N`, `--sort score|rows|forced|clauses|d1|safe`, and `--show-aliases`.
+- `check <study> <expr>` / `check --all <expr>`: what-if impact oracle reporting exact status counts (including `open_pr`), unresolved fraction, `zfc_safe`/`all_witnesses_safe`, and concrete ZFC/conditional counterexample recipes.
 - `axioms <study>`: exact per-axiom-context breakdown (`wit`, `wit_only`, `wit_ind`, `wit_excl`, `ref`, `ref_only`, `ref_ind`, `ref_excl`) with zero double-counting.
 - `neighbors <study>`: Hamming-distance histogram to witnesses plus aggregated single-property flips (`F->T` / `T->F`) with concrete witness recipes.
 - `witness-targets <study>`: ranks unresolved rows by how many minimal unwitnessed gaps a single space realizing that row closes (with greedy cover by default; `--no-cover` for raw ranking).
@@ -152,6 +156,8 @@ sub.project_onto(["connected", "homogeneous", "rigid"])
 sub.neighbors(ref_status="zfc_witness", max_dist=1)
 sub.witness_targets(max_gap_size=3, cover=True)
 sub.generators(base_status="zfc_witness", op="and", cover=True)
+sub.pockets(max_size=2, max_rows=15, sort="score")
+eng.pockets_all(exclude_open_problems=True, top=25)
 eng.study("compact-hausdorff").axioms()
 eng.check_all("completely-normal & ~hereditarily-paracompact")
 

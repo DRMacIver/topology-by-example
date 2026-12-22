@@ -199,7 +199,7 @@ uv run pytest                                          # unit tests + data-integ
 uv run pytest -m 'not integration'                     # broad synthetic development checks
 uv run python -m topology_by_example.content check     # validate content/, grid, slices, source differences
 uv run python -m topology_by_example.rows summary      # fast Rust-backed unresolved-row counts (with independence) across studies; see docs/rows-query-engine.md
-uv run python -m topology_by_example.rows marginals|pairs|group-by|splits|gaps|implications|check|axioms|neighbors|witness-targets|generators|project <study>  # slice & query unresolved rows
+uv run python -m topology_by_example.rows marginals|pairs|group-by|splits|gaps|implications|pockets|check|axioms|neighbors|witness-targets|generators|project <study>  # slice & query unresolved rows
 uv run python -m topology_by_example.remaining <space-id>      # what remains for a space (--all: progress report)
 uv run tools/gen_content_check.py [--check]            # regenerate (verify) the Lean checks of content/ and the slices
 uv run tools/gen_mathlib_crosswalk_check.py [--check]  # regenerate (verify) the Lean check of the Mathlib crosswalk

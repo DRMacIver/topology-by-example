@@ -13,8 +13,8 @@ use tbe_rows::expr::{eval_expr, eval_status_spec, expr_properties};
 use tbe_rows::project::{count_projected, project_study};
 use tbe_rows::queries::{
     axiom_breakdown, best_splits, check_clause, forced_literals, generators, group_by, list_rows,
-    marginals, minimal_gaps, neighbors, pairs, project_onto, witness_targets, CheckClauseReport,
-    RowDetail, StatusCounts,
+    marginals, minimal_gaps, neighbors, pairs, pockets, project_onto, witness_targets,
+    CheckClauseReport, RowDetail, StatusCounts,
 };
 use tbe_rows::snapshot::{fingerprint_content, Snapshot, SpaceProfile, TheoryData};
 use tbe_rows::table::{RowInput, RowStatus, StudyTable};
@@ -310,7 +310,7 @@ impl PyRowSet {
         Ok(out)
     }
 
-    #[pyo3(signature = (props=None, with_props=None, sort="index", only_missing_witness=false, top=None, ref_status=None))]
+    #[pyo3(signature = (props=None, with_props=None, sort="index", only_missing_witness=false, max_cell_count=None, top=None, ref_status=None))]
     fn pairs<'py>(
         &self,
         py: Python<'py>,
@@ -318,6 +318,7 @@ impl PyRowSet {
         with_props: Option<Vec<String>>,
         sort: &str,
         only_missing_witness: bool,
+        max_cell_count: Option<usize>,
         top: Option<usize>,
         ref_status: Option<&str>,
     ) -> PyResult<(Bound<'py, PyList>, usize)> {
@@ -353,6 +354,7 @@ impl PyRowSet {
             with_indices.as_deref(),
             sort,
             only_missing_witness,
+            max_cell_count,
             top,
         )
         .map_err(to_val_err)?;
@@ -381,6 +383,9 @@ impl PyRowSet {
             d.set_item("zero_cells", r.zero_cells)?;
             d.set_item("max_missing_witness_count", r.max_missing_witness_count)?;
             d.set_item("max_missing_witness_cell", r.max_missing_witness_cell)?;
+            d.set_item("min_nonzero_count", r.min_nonzero_count)?;
+            d.set_item("min_nonzero_cell", r.min_nonzero_cell)?;
+            d.set_item("min_nonzero_ratio", r.min_nonzero_ratio)?;
             out.append(d)?;
         }
         Ok((out, total_matching))
@@ -478,6 +483,54 @@ impl PyRowSet {
             out.append(d)?;
         }
         Ok((out, eff_size, total_before))
+    }
+
+    #[pyo3(signature = (max_size=2, max_rows=15, max_ratio=0.35, ref_status="zfc_witness", sort="score", top=None))]
+    fn pockets<'py>(
+        &self,
+        py: Python<'py>,
+        max_size: usize,
+        max_rows: usize,
+        max_ratio: f64,
+        ref_status: &str,
+        sort: &str,
+        top: Option<usize>,
+    ) -> PyResult<(Bound<'py, PyList>, usize)> {
+        let rmask = eval_status_spec(&self.table, ref_status).map_err(to_val_err)?;
+        let (rows, total_matching) = pockets(
+            &self.table,
+            &self.mask,
+            &rmask,
+            max_size,
+            max_rows,
+            max_ratio,
+            sort,
+            top,
+        )
+        .map_err(to_val_err)?;
+        let out = PyList::empty(py);
+        for r in rows {
+            let d = PyDict::new(py);
+            d.set_item("study", r.study)?;
+            d.set_item("study_target_total", r.study_target_total)?;
+            d.set_item("literals", r.literals)?;
+            d.set_item("aliases", r.aliases)?;
+            d.set_item("size", r.size)?;
+            d.set_item("target_count", r.target_count)?;
+            d.set_item("target_frac", r.target_frac)?;
+            d.set_item("min_marginal", r.min_marginal)?;
+            d.set_item("new_forced", r.new_forced)?;
+            d.set_item("new_zero_pairs", r.new_zero_pairs)?;
+            d.set_item("d1_count", r.d1_count)?;
+            d.set_item("open_problem_count", r.open_problem_count)?;
+            d.set_item("zfc_witness_count", r.zfc_witness_count)?;
+            d.set_item("all_witness_count", r.all_witness_count)?;
+            d.set_item("zfc_safe", r.zfc_safe)?;
+            d.set_item("all_witnesses_safe", r.all_witnesses_safe)?;
+            d.set_item("score", r.score)?;
+            out.append(d)?;
+        }
+        Ok((out, total_matching))
     }
 
     fn axioms<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {

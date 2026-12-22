@@ -531,6 +531,7 @@ class RowSet:
         with_props: Sequence[str] | None = None,
         sort: str = "index",
         only_missing_witness: bool = False,
+        max_cell_count: int | None = None,
         top: int | None = None,
         ref_status: str | None = None,
     ) -> tuple[list[dict[str, Any]], int]:
@@ -541,6 +542,7 @@ class RowSet:
             with_props=with_list,
             sort=sort,
             only_missing_witness=only_missing_witness,
+            max_cell_count=max_cell_count,
             top=top,
             ref_status=ref_status,
         )
@@ -552,15 +554,17 @@ class RowSet:
         with_props: Sequence[str] | None = None,
         sort: str = "index",
         only_missing_witness: bool = False,
+        max_cell_count: int | None = None,
         top: int | None = None,
         ref_status: str | None = None,
     ) -> list[dict[str, Any]]:
-        """Pairwise TT/TF/FT/FF counts, fractions, MI, entropy, and missing-witness impact."""
+        """Pairwise TT/TF/FT/FF counts, fractions, MI, entropy, rare-cell, and theorem impact."""
         rows, _total = self._pairs_with_total(
             props=props,
             with_props=with_props,
             sort=sort,
             only_missing_witness=only_missing_witness,
+            max_cell_count=max_cell_count,
             top=top,
             ref_status=ref_status,
         )
@@ -686,6 +690,46 @@ class RowSet:
             top=top,
         )
         return gaps
+
+    def _pockets_with_total(
+        self,
+        *,
+        max_size: int = 2,
+        max_rows: int = 15,
+        max_ratio: float = 0.35,
+        ref_status: str = "zfc_witness",
+        sort: str = "score",
+        top: int | None = None,
+    ) -> tuple[list[dict[str, Any]], int]:
+        return self._rs.pockets(
+            max_size=max_size,
+            max_rows=max_rows,
+            max_ratio=max_ratio,
+            ref_status=ref_status,
+            sort=sort,
+            top=top,
+        )
+
+    def pockets(
+        self,
+        *,
+        max_size: int = 2,
+        max_rows: int = 15,
+        max_ratio: float = 0.35,
+        ref_status: str = "zfc_witness",
+        sort: str = "score",
+        top: int | None = 25,
+    ) -> list[dict[str, Any]]:
+        """Small 1- or 2-literal pockets whose elimination simplifies the remaining SAT theory."""
+        rows, _total = self._pockets_with_total(
+            max_size=max_size,
+            max_rows=max_rows,
+            max_ratio=max_ratio,
+            ref_status=ref_status,
+            sort=sort,
+            top=top,
+        )
+        return rows
 
     def axioms(self) -> list[dict[str, Any]]:
         """Exact per-axiom-context conditional witness and refutation breakdown (no double-counting)."""
@@ -935,6 +979,73 @@ class RowEngine:
         """Check a hypothetical clause/expression across every study containing its properties."""
         return self._rs.check_all(expr, witness_limit=witness_limit)
 
+    def pockets_all(
+        self,
+        *,
+        status: str = "unresolved",
+        exclude_open_problems: bool = False,
+        sparse_only: bool = False,
+        dense_only: bool = False,
+        max_size: int = 2,
+        max_rows: int = 15,
+        max_ratio: float = 0.35,
+        ref_status: str = "zfc_witness",
+        sort: str = "score",
+        top: int | None = 30,
+    ) -> tuple[list[dict[str, Any]], int]:
+        """Scan all canonical studies for SAT-simplifying low-count pockets, merged and ranked."""
+        all_rows: list[dict[str, Any]] = []
+        for st in self.studies(sparse_only=sparse_only, dense_only=dense_only):
+            rs = st.rows(status)
+            if exclude_open_problems:
+                rs = rs.where("~open_problem")
+            if rs.count() <= 1:
+                continue
+            rows, _ = rs._pockets_with_total(
+                max_size=max_size,
+                max_rows=max_rows,
+                max_ratio=max_ratio,
+                ref_status=ref_status,
+                sort=sort,
+                top=None,
+            )
+            all_rows.extend(rows)
+
+        if sort == "rows":
+            all_rows.sort(key=lambda r: (r["target_count"], -r["score"], r["study"], r["literals"]))
+        elif sort == "forced":
+            all_rows.sort(
+                key=lambda r: (-len(r["new_forced"]), r["target_count"], -r["new_zero_pairs"], r["study"])
+            )
+        elif sort == "clauses":
+            all_rows.sort(key=lambda r: (-r["new_zero_pairs"], r["target_count"], r["study"]))
+        elif sort == "d1":
+            all_rows.sort(
+                key=lambda r: (
+                    -(r["d1_count"] / r["target_count"]),
+                    r["target_count"],
+                    -r["score"],
+                    r["study"],
+                )
+            )
+        elif sort == "safe":
+            all_rows.sort(
+                key=lambda r: (
+                    not r["all_witnesses_safe"],
+                    not r["zfc_safe"],
+                    r["target_count"],
+                    -r["score"],
+                    r["study"],
+                )
+            )
+        else:
+            all_rows.sort(key=lambda r: (-r["score"], r["target_count"], r["size"], r["study"]))
+
+        total = len(all_rows)
+        if top is not None:
+            all_rows = all_rows[:top]
+        return all_rows, total
+
 
 def open_engine(
     *,
@@ -1070,13 +1181,37 @@ def _fmt_flips(flips: Sequence[tuple[str, bool]] | None) -> str:
     return ", ".join(f"+{p}" if v else f"-{p}" for p, v in flips)
 
 
-def _fmt_forced_summary(forced: Sequence[tuple[str, bool]], max_show: int = 8) -> str:
+def _fmt_forced_summary(
+    forced: Sequence[tuple[str, bool]],
+    *,
+    show_all: bool = False,
+    max_pos: int = 24,
+    max_neg: int = 10,
+) -> str:
+    """Format forced literals positive-first so positive facts are never buried behind negations."""
     if not forced:
         return "none"
-    shown = _fmt_lits(forced[:max_show])
-    if len(forced) > max_show:
-        return f"{shown}, ... (+{len(forced) - max_show} more)"
-    return shown
+    pos = [p for p, v in forced if v]
+    neg = [f"~{p}" for p, v in forced if not v]
+    if show_all:
+        parts = []
+        if pos:
+            parts.append(", ".join(pos))
+        if neg:
+            parts.append(", ".join(neg))
+        return ", ".join(parts)
+    parts = []
+    if pos:
+        shown_p = ", ".join(pos[:max_pos])
+        if len(pos) > max_pos:
+            shown_p += f", ... (+{len(pos) - max_pos} more pos)"
+        parts.append(shown_p)
+    if neg:
+        shown_n = ", ".join(neg[:max_neg])
+        if len(neg) > max_neg:
+            shown_n += f", ... (+{len(neg) - max_neg} more neg)"
+        parts.append(shown_n)
+    return " | ".join(parts) if (pos and neg) else "".join(parts)
 
 
 def _add_common_filter_args(p: argparse.ArgumentParser, default_status: str = "unresolved") -> None:
@@ -1122,14 +1257,20 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("--sort", default="index", choices=["index", "true_frac", "true_frac_asc", "entropy", "imbalance", "diff"])
     p.add_argument("--ref-status", default=None, help="Reference status for contrast (default: zfc_witness).")
     p.add_argument("--hide-forced", action="store_true", help="Omit properties that are constant across the selection.")
+    p.add_argument("--show-forced", action="store_true", help="Print the full untruncated list of forced properties in the header.")
     _add_common_filter_args(p)
 
-    p = sub.add_parser("pairs", help="Pairwise TT/TF/FT/FF counts, fractions, MI, and theorem impact.")
+    p = sub.add_parser("pairs", help="Pairwise TT/TF/FT/FF counts, fractions, MI, rare cells, and theorem impact.")
     p.add_argument("study")
     p.add_argument("--props", default=None, help="Restrict both axes to comma-separated subset of properties.")
     p.add_argument("--with", dest="with_props", default=None, help="Keep only pairs touching at least one listed property.")
-    p.add_argument("--sort", default="impact", choices=["index", "impact", "mi", "entropy", "imbalance", "max_cell"])
+    p.add_argument(
+        "--sort",
+        default="impact",
+        choices=["index", "impact", "mi", "entropy", "imbalance", "max_cell", "min_cell"],
+    )
     p.add_argument("--only-missing-witness", action="store_true", help="Keep only pairs with an unwitnessed cell.")
+    p.add_argument("--max-cell-count", type=int, default=None, help="Keep only pairs with a positive cell <= N rows.")
     p.add_argument("--top", type=int, default=30, help="Limit output rows (0 = all).")
     p.add_argument("--ref-status", default=None, help="Reference witness status (default: witnessed).")
     _add_common_filter_args(p)
@@ -1173,6 +1314,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("--limit", type=int, default=50)
     p.add_argument("--offset", type=int, default=0)
     p.add_argument("--diff", action="store_true", help="Show only properties varying across the selected rows.")
+    p.add_argument("--show-forced", action="store_true", help="Print the complete untruncated forced-property list.")
     p.add_argument("--bits", action="store_true", help="Include raw binary pattern column.")
     p.add_argument(
         "--nearest",
@@ -1182,6 +1324,24 @@ def main(argv: Sequence[str] | None = None) -> int:
         metavar="STATUS",
         help="Show nearest witness distance, flipped properties, and recipe (default status: zfc_witness).",
     )
+    _add_common_filter_args(p)
+
+    p = sub.add_parser(
+        "pockets",
+        help="Find tiny 1- or 2-literal pockets whose elimination simplifies the remaining SAT theory.",
+    )
+    p.add_argument("study", nargs="?", default=None, help="Study ID (omit or pass --all to scan all studies).")
+    p.add_argument("--all", dest="all_studies", action="store_true", help="Scan across all canonical studies.")
+    p.add_argument("--sparse-only", action="store_true", help="With --all, scan only sparse studies.")
+    p.add_argument("--dense-only", action="store_true", help="With --all, scan only dense studies.")
+    p.add_argument("--max-size", type=int, choices=[1, 2], default=2, help="Max pocket size (1 or 2; default: 2).")
+    p.add_argument("--max-rows", type=int, default=15, help="Max rows in a pocket (0 = auto; default: 15).")
+    p.add_argument("--max-ratio", type=float, default=0.35, help="For size-2 pockets, max cnt / min_marginal ratio (default: 0.35).")
+    p.add_argument("--ref-status", default="zfc_witness", help="Reference witness pool for d=1 count (default: zfc_witness).")
+    p.add_argument("--sort", default="score", choices=["score", "rows", "forced", "clauses", "d1", "safe"])
+    p.add_argument("--exclude-open-problems", action="store_true", help="Exclude rows tagged with an existing open problem.")
+    p.add_argument("--show-aliases", action="store_true", help="Include equivalent alias clauses in table output.")
+    p.add_argument("--top", type=int, default=25, help="Limit output rows (0 = all).")
     _add_common_filter_args(p)
 
     p = sub.add_parser("check", help="What-if impact and witness counterexample check for a hypothetical clause.")
@@ -1330,7 +1490,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         headers = [
             "study", "match", "zfc", "indep", "cond_w", "cond_r",
-            "unres", "unres%", "zfc_safe", "all_wit_safe",
+            "unres", "open_pr", "unres%", "zfc_safe", "all_wit_safe",
         ]
         rows = [
             [
@@ -1341,6 +1501,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 r["counts"]["cond_witness_only"],
                 r["counts"]["cond_refuted_only"],
                 r["counts"]["unresolved"],
+                r["counts"]["open_problem"],
                 f"{100 * r['unresolved_frac']:.1f}%",
                 r["zfc_safe"],
                 r["all_witnesses_safe"],
@@ -1348,7 +1509,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             for r in reports
         ]
         raw_out: Any = reports if args.all_studies else reports[0]
-        _emit_tabular(args.format, headers, rows, raw_out, {1, 2, 3, 4, 5, 6, 7})
+        _emit_tabular(args.format, headers, rows, raw_out, {1, 2, 3, 4, 5, 6, 7, 8})
         if args.format == "table" and args.witness_limit > 0:
             for r in reports:
                 zfc_ex = r["zfc_counterexamples"]
@@ -1379,6 +1540,103 @@ def main(argv: Sequence[str] | None = None) -> int:
                     print(f"{prefix}Conditional counterexamples: {'; '.join(parts)}{extra}")
         return 0
 
+    if args.cmd == "pockets":
+        scan_all = args.all_studies or args.study is None
+        top_arg = args.top if args.top > 0 else None
+        if scan_all:
+            if args.where:
+                ap.error("pockets --all does not accept --where (property names are study-specific)")
+            pks, total_matching = eng.pockets_all(
+                status=args.status,
+                exclude_open_problems=args.exclude_open_problems,
+                sparse_only=args.sparse_only,
+                dense_only=args.dense_only,
+                max_size=args.max_size,
+                max_rows=args.max_rows,
+                max_ratio=args.max_ratio,
+                ref_status=args.ref_status,
+                sort=args.sort,
+                top=top_arg,
+            )
+        else:
+            st = eng.study(args.study)
+            rs_p = _select_rowset(st, args.status, args.where)
+            if args.exclude_open_problems:
+                rs_p = rs_p.where("~open_problem")
+            pks, total_matching = rs_p._pockets_with_total(
+                max_size=args.max_size,
+                max_rows=args.max_rows,
+                max_ratio=args.max_ratio,
+                ref_status=args.ref_status,
+                sort=args.sort,
+                top=top_arg,
+            )
+
+        if args.format == "table" and not pks:
+            print(
+                f"No simplifying pockets found (max_size={args.max_size}, max_rows={args.max_rows}). "
+                "Try raising --max-rows or --max-ratio."
+            )
+            return 0
+
+        has_aliases = any(p["aliases"] for p in pks)
+        headers: list[str] = []
+        right_align: set[int] = set()
+        if scan_all:
+            headers.append("study")
+        right_align.add(len(headers))
+        headers.extend(["sz", "pocket"])
+        if has_aliases:
+            right_align.add(len(headers))
+            headers.append("equiv")
+        right_align.update({len(headers), len(headers) + 1, len(headers) + 2, len(headers) + 3, len(headers) + 4, len(headers) + 5})
+        headers.extend(["rows", "of", "+vars", "+2cl", "d1", "open", "wit", "score"])
+        right_align.add(len(headers) - 1)
+        if args.show_aliases and has_aliases:
+            headers.append("aliases")
+
+        rows = []
+        for p in pks:
+            r: list[Any] = []
+            if scan_all:
+                r.append(p["study"])
+            r.extend([p["size"], _fmt_lits(p["literals"])])
+            if has_aliases:
+                r.append(f"+{len(p['aliases'])}" if p["aliases"] else "")
+            if p["all_witnesses_safe"]:
+                wit_label = "0 (ALL_SAFE)"
+            elif p["zfc_safe"]:
+                wit_label = f"0z/{p['all_witness_count']}c"
+            else:
+                wit_label = str(p["zfc_witness_count"])
+            of_label = (
+                f"{p['min_marginal']}" if p["size"] == 2 else f"{p['study_target_total']}"
+            )
+            r.extend([
+                p["target_count"],
+                of_label,
+                len(p["new_forced"]),
+                p["new_zero_pairs"],
+                f"{p['d1_count']}/{p['target_count']}",
+                p["open_problem_count"],
+                wit_label,
+                f"{p['score']:.2f}",
+            ])
+            if args.show_aliases and has_aliases:
+                r.append(" | ".join(_fmt_lits(al) for al in p["aliases"]))
+            rows.append(r)
+
+        _emit_tabular(args.format, headers, rows, pks, right_align)
+        if args.format == "table":
+            notes = []
+            if top_arg is not None and len(pks) < total_matching:
+                notes.append(f"showing {len(pks)} of {total_matching} pockets; pass --top 0 for all")
+            if has_aliases and not args.show_aliases:
+                notes.append("pass --show-aliases to inspect equivalent pockets")
+            if notes:
+                print(f"({'; '.join(notes)})")
+        return 0
+
     study = eng.study(args.study)
     rs = _select_rowset(study, args.status, args.where)
 
@@ -1398,7 +1656,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.format == "table":
             print(
                 f"Selected {rs.count()} / {study.num_rows} rows "
-                f"({len(forced)} forced: {_fmt_forced_summary(forced)})"
+                f"({len(forced)} forced: {_fmt_forced_summary(forced, show_all=args.show_forced)})"
             )
             if not ms:
                 if rs.count() == 0:
@@ -1427,25 +1685,40 @@ def main(argv: Sequence[str] | None = None) -> int:
             with_props=with_subset,
             sort=args.sort,
             only_missing_witness=args.only_missing_witness,
+            max_cell_count=args.max_cell_count,
             top=args.top if args.top > 0 else None,
             ref_status=args.ref_status,
         )
-        headers = ["prop_a", "prop_b", "TT", "TF", "FT", "FF", "TT%", "TF%", "FT%", "FF%", "MI", "H", "miss", "cell"]
-        rows = [
-            [
+        show_min = args.sort == "min_cell" or args.max_cell_count is not None
+        headers = ["prop_a", "prop_b", "TT", "TF", "FT", "FF", "TT%", "TF%", "FT%", "FF%", "MI", "H"]
+        right_align = {2, 3, 4, 5, 6, 7, 8, 9, 10, 11}
+        if show_min:
+            right_align.add(len(headers))
+            headers.extend(["min", "mcell"])
+        right_align.add(len(headers))
+        headers.extend(["miss", "cell"])
+        rows = []
+        for p in ps:
+            r: list[Any] = [
                 p["prop_a"], p["prop_b"],
                 p["tt"], p["tf"], p["ft"], p["ff"],
                 f"{100 * p['tt_frac']:.1f}%", f"{100 * p['tf_frac']:.1f}%",
                 f"{100 * p['ft_frac']:.1f}%", f"{100 * p['ff_frac']:.1f}%",
                 f"{p['mutual_info']:.3f}", f"{p['entropy']:.3f}",
-                p["max_missing_witness_count"],
-                "" if p["max_missing_witness_cell"] is None else
-                ("T" if p["max_missing_witness_cell"][0] else "F")
-                + ("T" if p["max_missing_witness_cell"][1] else "F"),
             ]
-            for p in ps
-        ]
-        _emit_tabular(args.format, headers, rows, ps, {2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12})
+            if show_min:
+                mc = p["min_nonzero_cell"]
+                r.extend([
+                    p["min_nonzero_count"],
+                    "" if mc is None else ("T" if mc[0] else "F") + ("T" if mc[1] else "F"),
+                ])
+            mmc = p["max_missing_witness_cell"]
+            r.extend([
+                p["max_missing_witness_count"],
+                "" if mmc is None else ("T" if mmc[0] else "F") + ("T" if mmc[1] else "F"),
+            ])
+            rows.append(r)
+        _emit_tabular(args.format, headers, rows, ps, right_align)
         if args.format == "table" and len(ps) < total_matching:
             print(f"(showing {len(ps)} of {total_matching} pairs; pass --top 0 for all)")
         return 0
@@ -1578,12 +1851,22 @@ def main(argv: Sequence[str] | None = None) -> int:
             offset=args.offset,
             nearest_status=args.nearest,
         )
-        if args.format == "table" and args.diff:
+        if args.format == "table" and (args.diff or args.show_forced):
             forced = rs.forced_literals()
-            print(
-                f"Forced across all {rs.count()} selected rows ({len(forced)}): "
-                f"{_fmt_forced_summary(forced, max_show=12)}"
-            )
+            if args.where and not args.show_forced:
+                base_forced = set(study.rows(args.status).forced_literals())
+                newly = [fl for fl in forced if fl not in base_forced]
+                shared = len(forced) - len(newly)
+                suffix = f" (+{shared} baseline forced; pass --show-forced for all)" if shared else ""
+                print(
+                    f"Newly forced across all {rs.count()} selected rows ({len(newly)}): "
+                    f"{_fmt_forced_summary(newly, show_all=True)}{suffix}"
+                )
+            else:
+                print(
+                    f"Forced across all {rs.count()} selected rows ({len(forced)}): "
+                    f"{_fmt_forced_summary(forced, show_all=args.show_forced)}"
+                )
         headers: list[str] = []
         right_align: set[int] = set()
         if args.bits:
@@ -1692,7 +1975,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
             if args.diff:
                 forced = rs.forced_literals()
-                print(f"Forced ({len(forced)}): {_fmt_forced_summary(forced, max_show=12)}")
+                print(f"Forced ({len(forced)}): {_fmt_forced_summary(forced)}")
             if not items:
                 print("No witness targets found.")
                 return 0
@@ -1745,7 +2028,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
             if args.diff:
                 forced = rs.forced_literals()
-                print(f"Forced ({len(forced)}): {_fmt_forced_summary(forced, max_show=12)}")
+                print(f"Forced ({len(forced)}): {_fmt_forced_summary(forced)}")
             if not items:
                 print("No selected rows.")
                 return 0
