@@ -42,8 +42,9 @@ are excluded. The [two obstructions at size six](growth.md#two-obstructions-at-s
 account for all twenty attempts to add asphericity, even though
 every one of their 83,700 five-property faces containing asphericity is full.
 
-The remaining twenty extensions all add a **torsion homeomorphism
-group**. A space has this property when each of its self-homeomorphisms
+The other twenty extensions all add a **torsion homeomorphism
+group**. They are now [excluded as well](maximality.md), so the counts below
+are a record of the search and not a list of work to do. A space has this property when each of its self-homeomorphisms
 has finite order. The following counts are for faces containing this
 coordinate, identifying the same face across parents.
 
