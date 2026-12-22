@@ -52,7 +52,7 @@ theorem definable_isThin (hI : I ∈ V) (hR : R ∈ V) : Definable1 V (IsThin V 
   exact h.of_iff fun ρ hρ ↦ ⟨fun h ↦ ⟨⟨hρ 0, h.1⟩, h.2⟩, fun h ↦ ⟨h.1.2, h.2⟩⟩
 
 /-- The conditions: the full binary tree, and the thin trees if the family is point-countable. -/
-def IsCond (V : Set ZFSet.{u}) [TransitiveModel V] (I R T : ZFSet.{u}) : Prop :=
+def IsCond (V : Set ZFSet.{u}) (I R T : ZFSet.{u}) : Prop :=
   T = rndBinSeqs.{u} ∨ PointCountable V I R ∧ IsThin V I R T
 
 /-- The set of conditions. -/
@@ -89,6 +89,7 @@ theorem pair_mem_thinLe : ZFSet.pair S T ∈ thinLe V I R ↔
   · exact fun ⟨h₁, h₂, h⟩ ↦ ZFSet.mem_pairSep.mpr
       ⟨_, mem_thinP.mpr h₁, _, mem_thinP.mpr h₂, rfl, h⟩
 
+omit [TransitiveModel V] in
 /-- Conditions consist of finite binary sequences. -/
 theorem IsCond.subset (h : IsCond V I R T) : T ⊆ rndBinSeqs.{u} := by
   rcases h with rfl | ⟨-, h, -⟩
@@ -125,6 +126,7 @@ theorem thinPoset_le : (thinPoset V hI hR).Le S T ↔
 /-- The conditions of the forcing. -/
 theorem thinPoset_mem : T ∈ (thinPoset V hI hR).P ↔ IsCond V I R T := mem_thinP
 
+omit [TransitiveModel V] in
 /-- A condition below a thin tree is a thin tree. -/
 theorem IsThin.mono (h : IsThin V I R T) (hS : IsCond V I R S) (hs : S ⊆ T) : IsThin V I R S := by
   rcases hS with rfl | hS

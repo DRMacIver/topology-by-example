@@ -57,7 +57,7 @@ of `V` of a fixed width from `L`. -/
 /-- Localization for a class of bounds containing the function which gives the number of numbers
 at most the next element of `T`. -/
 theorem CapturesAlong.of_localizesIn {L V W : Set ZFSet.{u}} [TransitiveModel L]
-    [TransitiveModel V] {T : ZFSet.{u}} {𝒲 : WidthClass L} {𝓑 : (ℕ → ℕ) → Prop}
+    {T : ZFSet.{u}} {𝒲 : WidthClass L} {𝓑 : (ℕ → ℕ) → Prop}
     (h : LocalizesIn 𝒲 𝓑 V W) (hT : IsInfiniteSubOmega T) {c : ℕ → ℕ} {γ : ZFSet.{u}}
     (hc : Width L c γ) (hg : Grows c) (h1 : ∀ n, 1 ≤ c n) (hw : 𝒲.Wide c)
     (hb : ∀ b : ℕ → ℕ, (∀ n, ∃ j, Next T (zfNat n) (zfNat j) ∧ b n = j + 1) → 𝓑 b) :
@@ -79,7 +79,7 @@ theorem CapturesAlong.of_localizesIn {L V W : Set ZFSet.{u}} [TransitiveModel L]
 
 /-- Localization in the sense of the Laver property. -/
 theorem CapturesAlong.of_localizes {L V W : Set ZFSet.{u}} [TransitiveModel L]
-    [TransitiveModel V] {T : ZFSet.{u}} (h : Localizes L V W) (hT : IsInfiniteSubOmega T) :
+    {T : ZFSet.{u}} (h : Localizes L V W) (hT : IsInfiniteSubOmega T) :
     CapturesAlong L V W T := by
   obtain ⟨γ, hγ⟩ : ∃ γ, Width L (fun n ↦ n + 1) γ :=
     exists_width (R := fun x y ↦ y = insert x x) (by zfdef) fun n m ↦
