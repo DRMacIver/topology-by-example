@@ -1269,9 +1269,8 @@ def _check_marked_euler_matrix(real_content):
             replay_euler_matrix(engine, dict(sample, axes=["aspherical"]))
         full = json.loads((directory / "covers/orbit101.json").read_text())
         terms, inputs = replay_euler_matrix(engine, full)
-        # Six suppliers gained known signs. The same inputs now compress
-        # to three fewer terms in the marked family.
-        assert inputs == 546 and len(terms) == 533 and "0" * 99 in terms
+        # The size of the compressed family falls when suppliers gain known signs.
+        assert inputs == 546 and len(terms) == 531 and "0" * 99 in terms
         joint = json.loads((directory / "covers/orbit33.json").read_text())
         parent = json.loads((directory / "orbit-euler32.json").read_text())
         assert set(joint["axes"]) == set(parent["changes"]) | {FG}

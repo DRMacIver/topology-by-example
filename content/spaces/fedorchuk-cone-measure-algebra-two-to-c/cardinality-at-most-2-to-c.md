@@ -1,5 +1,6 @@
 ---
-value: unknown
-problem: compact-hausdorff-efimov-and-fedorchuk-questions
+value: false
+status: lean
+lean: TopologyByExample.FedorchukConeMeasureAlgebraTwoToC.not_mk_le
 ---
-Whether this space satisfies [Cardinality at most $2^{\mathfrak{c}}$](../../properties/cardinality-at-most-2-to-c.md) is recorded as an [open question](../../problems/compact-hausdorff-efimov-and-fedorchuk-questions.md).
+Let $y\in Y$ with $y\ne y_0$. The quotient map is injective on $X\times\{y\}$, so the cone has at least as many points as $X$. The space $X$ has [more than $2^{\mathfrak c}$ points](../measure-algebra-two-to-c/cardinality-at-most-2-to-c.md). $\blacksquare$

@@ -16156,6 +16156,58 @@
     {
       "pattern": "11111110011110001010000000",
       "recipe": "wedge(dense-graph-franklin-rajagopalan-initial, product(helly-space, irrational-coordinate-plane))"
+    },
+    {
+      "pattern": "11111110010000000010000001",
+      "recipe": "wedge(chain-gated-beta-fan, rudin-manifold)"
+    },
+    {
+      "pattern": "00001110011000000010000001",
+      "recipe": "wedge(indiscrete-loop-blowup(wedge(closed-half-plane, uniform-cone(rational-sequence-compactification))), rudin-manifold)"
+    },
+    {
+      "pattern": "11111110011000000010000001",
+      "recipe": "wedge(wedge(closed-half-plane, uniform-cone(rational-sequence-compactification)), rudin-manifold)"
+    },
+    {
+      "pattern": "11111110010100000010000001",
+      "recipe": "wedge(chain-gated-continuum, rudin-manifold)"
+    },
+    {
+      "pattern": "11111110011100000010000001",
+      "recipe": "wedge(wedge(uniform-cone(gated-continuum), real-line), rudin-manifold)"
+    },
+    {
+      "pattern": "11111110011110000010000001",
+      "recipe": "wedge(continuum-circle-cylinder, rudin-manifold)"
+    },
+    {
+      "pattern": "11111110010000001010000001",
+      "recipe": "wedge(product(helly-space, topologists-sine-curve-chain), rudin-manifold)"
+    },
+    {
+      "pattern": "00001110011000001010000001",
+      "recipe": "wedge(indiscrete-loop-blowup(product(closed-infinite-broom, helly-space)), rudin-manifold)"
+    },
+    {
+      "pattern": "11111110011000001010000001",
+      "recipe": "wedge(wedge(wedge(closed-half-plane, uniform-cone(double-arrow)), product(closed-half-plane, helly-space)), rudin-manifold)"
+    },
+    {
+      "pattern": "11111110010100001010000001",
+      "recipe": "wedge(punctured-pathless-circle-limit-power, rudin-manifold)"
+    },
+    {
+      "pattern": "00001110011100001010000001",
+      "recipe": "wedge(uniform-cone(indiscrete-double(pathless-circle-limit-cube)), rudin-manifold)"
+    },
+    {
+      "pattern": "11111110011100001010000001",
+      "recipe": "wedge(wedge(product(closed-half-plane, helly-space), uniform-cone(pathless-circle-limit-cube)), rudin-manifold)"
+    },
+    {
+      "pattern": "11111110011110001010000001",
+      "recipe": "wedge(rudin-manifold, product(closed-half-plane, helly-space))"
     }
   ]
 }

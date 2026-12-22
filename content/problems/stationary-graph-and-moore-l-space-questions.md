@@ -16,8 +16,6 @@ cells:
   - {space: moore-zfc-l-space, property: sigma-compact}
   - {space: moore-zfc-l-space, property: sigma-locally-compact}
   - {space: moore-zfc-l-space, property: weakly-locally-compact}
-  - {space: scattered-plane-line-quotient, property: frechet-urysohn}
-  - {space: scattered-plane-two-line-quotient, property: frechet-urysohn}
   - {space: stationary-graph-double-quotient, property: anticompact}
   - {space: stationary-graph-double-quotient, property: cardinality-at-most-2-to-c}
   - {space: stationary-graph-double-quotient, property: completely-normal}
@@ -39,4 +37,4 @@ cells:
 ---
 ## Statement
 
-Which covering, convergence, local compactness, and normality properties hold for the stationary-graph quotients, Moore's ZFC $L$-space, the bounded Bell ladder space, the scattered plane quotients, the Franklin–Rajagopalan plank, and the Misra sparse limit space?
+Which covering, convergence, local compactness, and normality properties hold for the stationary-graph quotients, Moore's ZFC $L$-space, the bounded Bell ladder space, the Franklin–Rajagopalan plank, and the Misra sparse limit space?
