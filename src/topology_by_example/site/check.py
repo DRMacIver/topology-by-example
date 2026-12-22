@@ -52,19 +52,11 @@ _UL_LI_A_FULL_RE = re.compile(
     r'|<span class="[^<>"\r\n]*+">[^<>\r\n]*+</span>)*+</a></li>)++\Z'
 )
 _UL_A_HREF = re.compile(r'<a href="([^"]++)">')
-_BRACE_ENTITY_RE = re.compile(r"&(?:#(?:0*12[35]|0*37|[xX]0*(?:7[bBdD]|25))|[lLrR](?:brace|cub)|[pP]ercnt)")
 # Shared strictly-balanced possessive inline grammar (no `style=`, `src=`, `id=`, `<code>`,
 # `<pre>`, `<script>`, `<nav>`, `<main>`, comments, or `&` in hrefs).
 _SAFE_SPAN = (
     r'<span (?:class|aria-hidden)="[^"<>&\'\r\n]*+">'
     r'(?:[^<]++|<span aria-hidden="true">[^<>\r\n]*+</span>)*+</span>'
-)
-_SAFE_INLINE = (
-    r'(?:[^<]++'
-    r'|' + _SAFE_SPAN +
-    r'|<a (?:class="[^"<>&\'\r\n]*+" )?href="[^"<>&\'\r\n]++"(?: title="[^"<>&\'\r\n]*+")?>'
-    r'(?:[^<]++|' + _SAFE_SPAN + r'|<(sub|sup|em|strong|i|b)>[^<\r\n]*+</\1>)*+</a>'
-    r'|<(sub|sup|em|strong|i|b)>[^<\r\n]*+</\2>)*+'
 )
 _SAFE_A_HREF = re.compile(r'<a (?:class="[^"<>&\'\r\n]*+" )?href="([^"<>&\'\r\n]++)"')
 # Single-line `<p class="combo-values">...</p>` blocks on monograph pages (zero ids, zero links).
@@ -104,6 +96,17 @@ _TR_CELLS_RE = re.compile(
     r'|<(sub|sup|em|strong|i|b)>[^<\r\n]*+</\3>)*+'
     r'</\1>\s*)++\Z'
 )
+
+
+_ANY_TAG = re.compile(r"<[^>]*+>")
+
+
+def _block_text(block: str) -> str:
+    """The text of a block that one of the expressions above matched, as ``html.parser`` gives it
+    to :meth:`_Page.handle_data`: template syntax may be split between it and the text around it."""
+    if "&" in block:  # (each piece on its own: a reference does not go on past a tag)
+        return "".join([unescape(piece) for piece in _ANY_TAG.split(block)])
+    return _ANY_TAG.sub("", block)
 
 
 def _scan_safe_block_links(block: str, lineno: int) -> tuple[list[tuple[str, int]] | None, int]:
@@ -953,38 +956,24 @@ class _PageAndResources(_Page):
                             end_tr = find("</tr>", gt + 1)
                             if end_tr > gt + 1:
                                 block = rawdata[gt + 1 : end_tr]
-                                if (
-                                    "{{" not in block
-                                    and "{%" not in block
-                                    and "%}" not in block
-                                    and ("&" not in block or _BRACE_ENTITY_RE.search(block) is None)
-                                    and _TR_CELLS_RE.match(block) is not None
-                                ):
+                                if _TR_CELLS_RE.match(block) is not None:
                                     blk_links, new_lineno = _scan_safe_block_links(block, lineno)
                                     if blk_links is not None:
                                         if blk_links:
                                             self.links.extend(blk_links)
                                         lineno = new_lineno
-                                        text_append(" ")
+                                        text_append(_block_text(block))
                                         i = end_tr + 5
                                         continue
                         if inner == "ul" and not in_script and not in_code and rawdata.startswith('<li><a href="', gt + 1):
                             end_ul = find("</ul>", gt + 14)
                             if end_ul > gt + 14:
                                 block = rawdata[gt + 1 : end_ul]
-                                if (
-                                    "\n" not in block
-                                    and "{" not in block
-                                    and "%" not in block
-                                    and "}" not in block
-                                    and ("&" not in block or _BRACE_ENTITY_RE.search(block) is None)
-                                    and _UL_LI_A_FULL_RE.match(block) is not None
-                                ):
+                                if "\n" not in block and _UL_LI_A_FULL_RE.match(block) is not None:
                                     hrefs = _UL_A_HREF.findall(block)
                                     if "#main" not in hrefs:
                                         self.links.extend((h, lineno) for h in hrefs)
-                                        # Non-brace separator prevents any `{` before `<ul>` and `{` after `</ul>` from merging.
-                                        text_append(" ")
+                                        text_append(_block_text(block))
                                         i = end_ul + 5
                                         continue
                         if (inner == "li" or inner == "td") and not in_script and not in_code and rawdata.startswith('<a href="', gt + 1):
@@ -1224,59 +1213,40 @@ class _PageAndResources(_Page):
                                                 end_p = find("</p>", gt + 1)
                                                 if end_p > gt + 1:
                                                     block = rawdata[gt + 1 : end_p]
-                                                    if (
-                                                        "\n" not in block
-                                                        and "{{" not in block
-                                                        and "{%" not in block
-                                                        and "%}" not in block
-                                                        and ("&" not in block or _BRACE_ENTITY_RE.search(block) is None)
-                                                        and _COMBO_VALUES_RE.match(block) is not None
-                                                    ):
-                                                        text_append(" ")
+                                                    if "\n" not in block and _COMBO_VALUES_RE.match(block) is not None:
+                                                        text_append(_block_text(block))
                                                         i = end_p + 4
                                                         continue
                                             elif tag == "details" and rest == 'class="derivation"':
                                                 end_det = find("</details>", gt + 1)
                                                 if end_det > gt + 1:
                                                     block = rawdata[gt + 1 : end_det]
-                                                    if (
-                                                        "{{" not in block
-                                                        and "{%" not in block
-                                                        and "%}" not in block
-                                                        and ("&" not in block or _BRACE_ENTITY_RE.search(block) is None)
-                                                    ):
-                                                        dm = _DERIVATION_FULL_RE.match(block)
-                                                        if dm is not None:
-                                                            blk_links, new_lineno = _scan_safe_block_links(block, lineno)
-                                                            if blk_links is not None:
-                                                                hid = dm.group(2)
-                                                                if hid in ids:
-                                                                    h_line = lineno + block.count("\n", 0, dm.start(2))
-                                                                    problems_append(f"line {h_line}: duplicate id {hid!r}")
-                                                                ids_add(hid)
-                                                                if blk_links:
-                                                                    self.links.extend(blk_links)
-                                                                lineno = new_lineno
-                                                                text_append(" ")
-                                                                i = end_det + 10
-                                                                continue
+                                                    dm = _DERIVATION_FULL_RE.match(block)
+                                                    if dm is not None:
+                                                        blk_links, new_lineno = _scan_safe_block_links(block, lineno)
+                                                        if blk_links is not None:
+                                                            hid = dm.group(2)
+                                                            if hid in ids:
+                                                                h_line = lineno + block.count("\n", 0, dm.start(2))
+                                                                problems_append(f"line {h_line}: duplicate id {hid!r}")
+                                                            ids_add(hid)
+                                                            if blk_links:
+                                                                self.links.extend(blk_links)
+                                                            lineno = new_lineno
+                                                            text_append(_block_text(block))
+                                                            i = end_det + 10
+                                                            continue
                                             elif tag == "tr" and (attr == "data-filter=" or attr == "class="):
                                                 end_tr = find("</tr>", gt + 1)
                                                 if end_tr > gt + 1:
                                                     block = rawdata[gt + 1 : end_tr]
-                                                    if (
-                                                        "{{" not in block
-                                                        and "{%" not in block
-                                                        and "%}" not in block
-                                                        and ("&" not in block or _BRACE_ENTITY_RE.search(block) is None)
-                                                        and _TR_CELLS_RE.match(block) is not None
-                                                    ):
+                                                    if _TR_CELLS_RE.match(block) is not None:
                                                         blk_links, new_lineno = _scan_safe_block_links(block, lineno)
                                                         if blk_links is not None:
                                                             if blk_links:
                                                                 self.links.extend(blk_links)
                                                             lineno = new_lineno
-                                                            text_append(" ")
+                                                            text_append(_block_text(block))
                                                             i = end_tr + 5
                                                             continue
                                         if (tag == "td" or tag == "th" or tag == "li") and not in_script and not in_code and rawdata.startswith('<a href="', gt + 1):

@@ -234,24 +234,23 @@ pub fn learn_chars<'a>(
     table: &std::sync::RwLock<leanhl::CharTable>,
     texts: impl IntoIterator<Item = &'a str>,
 ) -> PyResult<()> {
-    let mut missing: Vec<char> = Vec::new();
-    {
+    // Both locks are waited for without the GIL: a thread that renders may hold the table while it
+    // waits for the GIL (to ask Python for a block that the fast highlighter hands back).
+    let texts: Vec<&str> = texts.into_iter().filter(|s| !s.is_ascii()).collect();
+    let missing: Vec<char> = py.detach(|| {
         let t = table.read().unwrap();
-        for s in texts {
-            if s.is_ascii() {
-                continue;
-            }
-            for c in s.chars() {
-                if !c.is_ascii() && !t.0.contains_key(&c) && !missing.contains(&c) {
-                    missing.push(c);
-                }
+        let mut missing = Vec::new();
+        for c in texts.iter().flat_map(|s| s.chars()) {
+            if !c.is_ascii() && !t.0.contains_key(&c) && !missing.contains(&c) {
+                missing.push(c);
             }
         }
-    }
+        missing
+    });
     if missing.is_empty() {
         return Ok(());
     }
-    let mut t = table.write().unwrap();
+    let mut learnt: Vec<(char, u8)> = Vec::with_capacity(missing.len());
     for c in missing {
         let s = pyo3::types::PyString::new(py, &c.to_string());
         let ask = |m: &str| -> PyResult<bool> { s.call_method0(m)?.extract() };
@@ -272,8 +271,9 @@ pub fn learn_chars<'a>(
         if cont.call_method0("isidentifier")?.extract::<bool>()? {
             f |= leanhl::ID_CONTINUE;
         }
-        t.0.insert(c, f);
+        learnt.push((c, f));
     }
+    py.detach(|| table.write().unwrap().0.extend(learnt));
     Ok(())
 }
 

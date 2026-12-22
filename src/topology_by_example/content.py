@@ -8225,10 +8225,9 @@ def prefetch_axiom_rows(c: Content, targets_by_ax: Mapping[str, Iterable[str]]) 
             for arg in known[sid].args:
                 if arg in known:
                     stack.append(arg)
-    zfc_facts_cache: dict[str, tuple[dict[tuple[str, str], Derivation], list[tuple[str, Any]]]] = {}
+    #: space: what it asserts under any axioms, or None if that depends on them
+    zfc_facts_cache: dict[str, dict[tuple[str, str], Derivation] | None] = {}
     prefact_cache: dict[tuple[str, int], tuple[tuple[list, list, list, list], dict[str, Derivation]]] = {}
-    ranks = STATUS_RANK
-    Deriv = Derivation
     for tasks in level_tasks:
         if not tasks:
             continue
@@ -8240,16 +8239,13 @@ def prefetch_axiom_rows(c: Content, targets_by_ax: Mapping[str, Iterable[str]]) 
             try:
                 sp = known[sid]
                 args = [space_row(c, arg, axioms) for arg in sp.args if arg in known]
-                cached_zfc = zfc_facts_cache.get(sid)
-                if cached_zfc is None:
-                    has_ind = sp.family is not None or any(v.value == "independent" for v in sp.values.values())
-                    zfc_own = None if has_ind else _asserted_facts(sp, (), c)
-                    cached_zfc = zfc_facts_cache[sid] = (zfc_own, has_ind)
-                zfc_own, has_ind = cached_zfc
-                if not has_ind:
-                    own = zfc_own
-                    pf_cache = prefact_cache
-                else:
+                if sid not in zfc_facts_cache:
+                    # (a member of a family may take an independent value from it)
+                    fixed = sp.family is None and all(v.value != "independent" for v in sp.values.values())
+                    zfc_facts_cache[sid] = _asserted_facts(sp, (), c) if fixed else None
+                own = zfc_facts_cache[sid]
+                pf_cache = prefact_cache
+                if own is None:
                     own = _asserted_facts(sp, axioms, c)
                     pf_cache = None
                 out = _combine(sid, own, args, sp.operator, c, axioms, True, defer=True, _zfc_prefact=pf_cache)
