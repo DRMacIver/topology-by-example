@@ -1,0 +1,19 @@
+id: 2026-12-21-drmaciver-torsion-euler
+date: "2026-12-21"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+scope: all
+base_snapshot: 2026-12-21-2219-185f0e2fd
+head_snapshot: 2026-12-21-2318-550973bc9
+delta_bits_mature: 0.013885696448774354
+points: 41
+commit: 550973bc9
+notes: >-
+  David R. MacIver directed the diagonal selections and local homotopy
+  properties of the Hilbert cube pair extensions in #1511 (landed in
+  #1512), the finite-dimensional torsion obstructions in #1513, and the
+  private leaves, finite chains and two-pole Euler characteristic
+  extension in #1516. These supplied all changes to the global counting
+  inputs between these measurements (#1501/#1514 left global counting
+  inputs unchanged).
