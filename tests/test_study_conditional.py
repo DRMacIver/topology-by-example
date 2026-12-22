@@ -720,39 +720,34 @@ def test_priority_cursor_is_bound_to_ordered_jobs_and_study_inputs(tmp_path, toy
 
 
 def _install_parallel_study_conditional_tests() -> None:
-    """Run independent non-parametrized tmp_path tests across 4 forked workers during serial
-    module runs so multi-core CI doesn't run ~25 independent conditional-study runs on 1 core."""
+    """Run independent tests (including parametrized cases) across 4 forked workers during serial
+    module runs so multi-core CI doesn't run ~45 independent conditional-study runs on 1 core."""
     import functools as _ft
+    import gc as _gc
     import inspect as _inspect
     import json as _json
     import os as _os
     import traceback as _tb
 
     g = globals()
-    allowed_params = {
-        ("study", "tmp_path", "toy", "lean"),
-        ("study", "tmp_path", "toy", "lean", "monkeypatch"),
-        ("study", "tmp_path", "toy", "lean", "zfc_baseline"),
-        ("tmp_path", "toy"),
-    }
+    known_fixtures = frozenset({"study", "tmp_path", "toy", "lean", "monkeypatch", "zfc_baseline"})
     bg_funcs: dict[str, tuple[object, tuple[str, ...]]] = {}
     for name, obj in list(g.items()):
         if not (name.startswith("test_") and callable(obj)):
             continue
-        if hasattr(obj, "pytestmark"):
-            continue
         params = tuple(_inspect.signature(obj).parameters)
-        if params in allowed_params:
-            bg_funcs[name] = (obj, params)
+        bg_funcs[name] = (obj, params)
 
     bg_results: dict[str, tuple[bool, str]] | None = None
+    current_nodeid: list[str] = [""]
 
     for name, (fn, _) in bg_funcs.items():
         def _make_wrapper(_name, _fn):
             @_ft.wraps(_fn)
             def _wrapped(*args, **kwargs):
-                if bg_results is not None and _name in bg_results:
-                    ok, err = bg_results[_name]
+                nid = current_nodeid[0]
+                if bg_results is not None and nid in bg_results:
+                    ok, err = bg_results[nid]
                     if not ok:
                         raise AssertionError(err)
                     return None
@@ -761,14 +756,25 @@ def _install_parallel_study_conditional_tests() -> None:
 
         g[name] = _make_wrapper(name, fn)
 
+    @pytest.fixture(autouse=True)
+    def _track_study_conditional_nodeid(request):
+        current_nodeid[0] = request.node.nodeid
+
     @pytest.fixture(scope="module", autouse=True)
     def _parallel_study_conditional_module_tests(request, tmp_path_factory):
         nonlocal bg_results
-        selected = [
-            item.originalname
-            for item in request.session.items
-            if item.fspath.basename == "test_study_conditional.py" and item.originalname in bg_funcs
-        ]
+        selected = []
+        for item in request.session.items:
+            if item.fspath.basename != "test_study_conditional.py":
+                continue
+            if item.originalname not in bg_funcs:
+                continue
+            fn, sig_params = bg_funcs[item.originalname]
+            call_params = dict(item.callspec.params) if hasattr(item, "callspec") else {}
+            fix_params = [p for p in sig_params if p not in call_params]
+            if all(p in known_fixtures for p in fix_params):
+                selected.append((item.nodeid, item.originalname, fix_params, call_params))
+
         n_workers = min(4, _os.process_cpu_count() or 1)
         if (
             len(selected) < 6
@@ -779,45 +785,64 @@ def _install_parallel_study_conditional_tests() -> None:
             bg_results = None
             yield
             return
-        # Pre-warm fixture content and study_update module before fork.
+
+        # Pre-warm fixture content, package/source SHA caches, and study_update module ONCE before
+        # fork so every worker inherits them copy-on-write instead of re-hashing ~140 .py files.
         _make_toy()
         import study_update as _zfc_mod
+        from topology_by_example import construct as _construct
+
+        _construct._pkg_py_digest()
+        _zfc_mod._inputs([], _BASE_TOY_RAW.root, None, _BASE_TOY_RAW.root)
+        _zfc_mod._sha(Path(module.__file__))
+        _gc.freeze()
+
         base = tmp_path_factory.mktemp("study_cond_par")
         buckets = [selected[i::n_workers] for i in range(n_workers)]
         children = []
-        for wi, names in enumerate(buckets):
-            if not names:
+        for wi, items in enumerate(buckets):
+            if not items:
                 continue
             r_fd, w_fd = _os.pipe()
             pid = _os.fork()
             if pid == 0:
+                _gc.disable()
                 _os.close(r_fd)
                 out = {}
-                for name in names:
-                    fn, params = bg_funcs[name]
+                for idx, (nid, name, fix_params, call_params) in enumerate(items):
+                    fn, _ = bg_funcs[name]
                     try:
-                        tdir = base / f"w{wi}_{name}"
-                        tdir.mkdir(parents=True, exist_ok=True)
-                        t_toy = _make_toy()
-                        if params == ("tmp_path", "toy"):
-                            fn(tdir, t_toy)
-                        else:
+                        kwargs = dict(call_params)
+                        need_dir = any(p in ("tmp_path", "study", "lean") for p in fix_params)
+                        tdir = None
+                        if need_dir:
+                            tdir = base / f"w{wi}_{idx}_{name}"
+                            tdir.mkdir(parents=True, exist_ok=True)
+                        if "tmp_path" in fix_params:
+                            kwargs["tmp_path"] = tdir
+                        if "toy" in fix_params:
+                            kwargs["toy"] = _make_toy()
+                        if "study" in fix_params:
                             s_path = tdir / "study.yaml"
                             s_path.write_text(yaml.safe_dump({"id": "toy-study", "properties": PROPS}))
+                            kwargs["study"] = s_path
+                        if "lean" in fix_params:
                             l_path = tdir / "lean"
                             l_path.mkdir()
                             for lname in ("lean-toolchain", "lake-manifest.json", "lakefile.toml"):
                                 (l_path / lname).write_text("toy")
-                            if params == ("study", "tmp_path", "toy", "lean"):
-                                fn(s_path, tdir, t_toy, l_path)
-                            elif params == ("study", "tmp_path", "toy", "lean", "monkeypatch"):
-                                with pytest.MonkeyPatch.context() as mp:
-                                    fn(s_path, tdir, t_toy, l_path, mp)
-                            else:
-                                fn(s_path, tdir, t_toy, l_path, _zfc_mod)
-                        out[name] = [True, ""]
+                            kwargs["lean"] = l_path
+                        if "zfc_baseline" in fix_params:
+                            kwargs["zfc_baseline"] = _zfc_mod
+                        if "monkeypatch" in fix_params:
+                            with pytest.MonkeyPatch.context() as mp:
+                                kwargs["monkeypatch"] = mp
+                                fn(**kwargs)
+                        else:
+                            fn(**kwargs)
+                        out[nid] = [True, ""]
                     except BaseException:
-                        out[name] = [False, _tb.format_exc()]
+                        out[nid] = [False, _tb.format_exc()]
                 payload = _json.dumps(out).encode("utf-8")
                 view = memoryview(payload)
                 while view:
@@ -826,9 +851,9 @@ def _install_parallel_study_conditional_tests() -> None:
                 _os.close(w_fd)
                 _os._exit(0)
             _os.close(w_fd)
-            children.append((pid, r_fd, names))
+            children.append((pid, r_fd, [nid for nid, _, _, _ in items]))
         results: dict[str, tuple[bool, str]] = {}
-        for pid, r_fd, names in children:
+        for pid, r_fd, nids in children:
             parts = []
             while data := _os.read(r_fd, 65536):
                 parts.append(data)
@@ -839,7 +864,7 @@ def _install_parallel_study_conditional_tests() -> None:
                 for k, v in _json.loads(raw).items():
                     results[k] = (v[0], v[1])
             except Exception:
-                for k in names:
+                for k in nids:
                     results[k] = (False, raw or f"worker exited with status {status}")
         bg_results = results
         try:
@@ -847,6 +872,7 @@ def _install_parallel_study_conditional_tests() -> None:
         finally:
             bg_results = None
 
+    g["_track_study_conditional_nodeid"] = _track_study_conditional_nodeid
     g["_parallel_study_conditional_module_tests"] = _parallel_study_conditional_module_tests
 
 

@@ -5748,6 +5748,437 @@ pub fn extract_catalogue_bodies(
     Ok(flat)
 }
 
+/// Fast Rust builder for `open_problems._build_catalogue_fast`: constructs all `OpenProblemEntry`
+/// slot instances directly via `Slots::make_borrowed`, populates presized `problems`, `by_id`,
+/// `index_by_id`, `by_slug`, `by_domain`, and `domain_labels`, and collects `half_entries` and
+/// `follow_up_entries` in a single pass. Returns `None` if slot introspection fails so Python can
+/// fall back cleanly.
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+pub fn build_catalogue_entries<'py>(
+    py: Python<'py>,
+    entry_cls: Bound<'py, PyAny>,
+    entry_fields: Vec<Bound<'py, pyo3::types::PyString>>,
+    raw_tuples: Bound<'py, pyo3::types::PyList>,
+    own_state: Bound<'py, pyo3::types::PyDict>,
+    awards_by_id: Bound<'py, pyo3::types::PyDict>,
+    legacy: Bound<'py, pyo3::types::PyDict>,
+    merged_info: Bound<'py, pyo3::types::PyDict>,
+) -> PyResult<Option<Py<PyAny>>> {
+    use pyo3::ffi;
+    use pyo3::types::{PyBool, PyDict, PyList, PyString, PyTuple};
+
+    if entry_fields.len() != 36 {
+        return Ok(None);
+    }
+    let Some(slots) = crate::theory::Slots::of(&entry_cls, &entry_fields) else {
+        return Ok(None);
+    };
+
+    let n = raw_tuples.len();
+    let problems_ptr = unsafe { ffi::PyTuple_New(n as ffi::Py_ssize_t) };
+    if problems_ptr.is_null() {
+        return Err(PyErr::fetch(py));
+    }
+    let problems: Bound<'py, PyTuple> =
+        unsafe { Bound::from_owned_ptr(py, problems_ptr).cast_into_unchecked() };
+    let by_id = PyDict::new(py);
+    let index_by_id = PyDict::new(py);
+    let by_slug = PyDict::new(py);
+    let domain_labels = PyDict::new(py);
+    let domain_lists = PyDict::new(py);
+    let half_entries = PyList::empty(py);
+    let follow_up_entries = PyList::empty(py);
+
+    let py_open = PyString::intern(py, "open");
+    let py_empty = PyString::intern(py, "");
+    let py_empty_tup = PyTuple::empty(py);
+    let py_false = PyBool::new(py, false);
+    let py_none = py.None();
+
+    let raw_list_ptr = raw_tuples.as_ptr();
+    let own_state_ptr = own_state.as_ptr();
+    let awards_ptr = awards_by_id.as_ptr();
+    let legacy_ptr = legacy.as_ptr();
+    let merged_ptr = merged_info.as_ptr();
+    let by_id_ptr = by_id.as_ptr();
+    let idx_by_id_ptr = index_by_id.as_ptr();
+    let by_slug_ptr = by_slug.as_ptr();
+    let dom_labels_ptr = domain_labels.as_ptr();
+    let dom_lists_ptr = domain_lists.as_ptr();
+    let half_ptr = half_entries.as_ptr();
+    let fu_ptr = follow_up_entries.as_ptr();
+
+    for i in 0..n {
+        unsafe {
+            let raw_item = ffi::PyList_GET_ITEM(raw_list_ptr, i as ffi::Py_ssize_t);
+            if ffi::PyTuple_Check(raw_item) == 0 || ffi::PyTuple_GET_SIZE(raw_item) != 28 {
+                return Ok(None);
+            }
+            let pid = ffi::PyTuple_GET_ITEM(raw_item, 0);
+            let slug = ffi::PyTuple_GET_ITEM(raw_item, 2);
+            let dom = ffi::PyTuple_GET_ITEM(raw_item, 4);
+            let dom_label = ffi::PyTuple_GET_ITEM(raw_item, 5);
+            let lit = ffi::PyTuple_GET_ITEM(raw_item, 22);
+            let fu = ffi::PyTuple_GET_ITEM(raw_item, 23);
+
+            if ffi::PyDict_SetItem(dom_labels_ptr, dom, dom_label) < 0 {
+                return Err(PyErr::fetch(py));
+            }
+
+            let state_raw = ffi::PyDict_GetItemWithError(own_state_ptr, pid);
+            let state_p = if !state_raw.is_null() {
+                state_raw
+            } else {
+                if !ffi::PyErr_Occurred().is_null() {
+                    return Err(PyErr::fetch(py));
+                }
+                py_open.as_ptr()
+            };
+
+            let aw_raw = ffi::PyDict_GetItemWithError(awards_ptr, pid);
+            let owned_aw: Option<Bound<'py, PyAny>>;
+            let aw_p = if !aw_raw.is_null() {
+                if ffi::PyTuple_Check(aw_raw) != 0 {
+                    owned_aw = None;
+                    aw_raw
+                } else if ffi::PyList_Check(aw_raw) != 0 {
+                    let tp = ffi::PyList_AsTuple(aw_raw);
+                    if tp.is_null() {
+                        return Err(PyErr::fetch(py));
+                    }
+                    let b = Bound::from_owned_ptr(py, tp);
+                    let p = b.as_ptr();
+                    owned_aw = Some(b);
+                    p
+                } else {
+                    let tp = ffi::PySequence_Tuple(aw_raw);
+                    if tp.is_null() {
+                        return Err(PyErr::fetch(py));
+                    }
+                    let b = Bound::from_owned_ptr(py, tp);
+                    let p = b.as_ptr();
+                    owned_aw = Some(b);
+                    p
+                }
+            } else {
+                if !ffi::PyErr_Occurred().is_null() {
+                    return Err(PyErr::fetch(py));
+                }
+                owned_aw = None;
+                py_empty_tup.as_ptr()
+            };
+
+            let leg_raw = ffi::PyDict_GetItemWithError(legacy_ptr, pid);
+            let leg_p = if !leg_raw.is_null() {
+                leg_raw
+            } else {
+                if !ffi::PyErr_Occurred().is_null() {
+                    return Err(PyErr::fetch(py));
+                }
+                py_none.as_ptr()
+            };
+
+            let m_raw = ffi::PyDict_GetItemWithError(merged_ptr, pid);
+            let (m_into, m_surv, m_neg, m_sstate, m_ssides) = if !m_raw.is_null() {
+                if ffi::PyTuple_Check(m_raw) == 0 || ffi::PyTuple_GET_SIZE(m_raw) != 5 {
+                    return Ok(None);
+                }
+                (
+                    ffi::PyTuple_GET_ITEM(m_raw, 0),
+                    ffi::PyTuple_GET_ITEM(m_raw, 1),
+                    ffi::PyTuple_GET_ITEM(m_raw, 2),
+                    ffi::PyTuple_GET_ITEM(m_raw, 3),
+                    ffi::PyTuple_GET_ITEM(m_raw, 4),
+                )
+            } else {
+                if !ffi::PyErr_Occurred().is_null() {
+                    return Err(PyErr::fetch(py));
+                }
+                (
+                    py_empty.as_ptr(),
+                    py_empty.as_ptr(),
+                    py_false.as_ptr(),
+                    py_empty.as_ptr(),
+                    py_empty_tup.as_ptr(),
+                )
+            };
+
+            let ptrs: [*mut ffi::PyObject; 36] = [
+                pid,
+                ffi::PyTuple_GET_ITEM(raw_item, 1),
+                slug,
+                ffi::PyTuple_GET_ITEM(raw_item, 3),
+                dom,
+                dom_label,
+                ffi::PyTuple_GET_ITEM(raw_item, 6),
+                ffi::PyTuple_GET_ITEM(raw_item, 7),
+                ffi::PyTuple_GET_ITEM(raw_item, 8),
+                ffi::PyTuple_GET_ITEM(raw_item, 9),
+                ffi::PyTuple_GET_ITEM(raw_item, 10),
+                ffi::PyTuple_GET_ITEM(raw_item, 11),
+                ffi::PyTuple_GET_ITEM(raw_item, 12),
+                ffi::PyTuple_GET_ITEM(raw_item, 13),
+                ffi::PyTuple_GET_ITEM(raw_item, 14),
+                ffi::PyTuple_GET_ITEM(raw_item, 15),
+                ffi::PyTuple_GET_ITEM(raw_item, 16),
+                ffi::PyTuple_GET_ITEM(raw_item, 17),
+                ffi::PyTuple_GET_ITEM(raw_item, 18),
+                ffi::PyTuple_GET_ITEM(raw_item, 19),
+                ffi::PyTuple_GET_ITEM(raw_item, 20),
+                ffi::PyTuple_GET_ITEM(raw_item, 21),
+                fu,
+                lit,
+                aw_p,
+                ffi::PyTuple_GET_ITEM(raw_item, 24),
+                ffi::PyTuple_GET_ITEM(raw_item, 25),
+                ffi::PyTuple_GET_ITEM(raw_item, 26),
+                leg_p,
+                state_p,
+                ffi::PyTuple_GET_ITEM(raw_item, 27),
+                m_into,
+                m_surv,
+                m_neg,
+                m_sstate,
+                m_ssides,
+            ];
+
+            let entry = slots.make_borrowed(py, &ptrs)?;
+            drop(owned_aw);
+            let entry_ptr = entry.as_ptr();
+
+            if ffi::PyDict_SetItem(by_id_ptr, pid, entry_ptr) < 0 {
+                return Err(PyErr::fetch(py));
+            }
+            let py_idx = ffi::PyLong_FromSsize_t(i as ffi::Py_ssize_t);
+            if py_idx.is_null() {
+                return Err(PyErr::fetch(py));
+            }
+            let rc_idx = ffi::PyDict_SetItem(idx_by_id_ptr, pid, py_idx);
+            ffi::Py_DECREF(py_idx);
+            if rc_idx < 0 {
+                return Err(PyErr::fetch(py));
+            }
+            if ffi::PyDict_SetItem(by_slug_ptr, slug, entry_ptr) < 0 {
+                return Err(PyErr::fetch(py));
+            }
+
+            let bkt = ffi::PyDict_GetItemWithError(dom_lists_ptr, dom);
+            if !bkt.is_null() {
+                if ffi::PyList_Append(bkt, entry_ptr) < 0 {
+                    return Err(PyErr::fetch(py));
+                }
+            } else {
+                if !ffi::PyErr_Occurred().is_null() {
+                    return Err(PyErr::fetch(py));
+                }
+                let nl = ffi::PyList_New(1);
+                if nl.is_null() {
+                    return Err(PyErr::fetch(py));
+                }
+                ffi::Py_INCREF(entry_ptr);
+                ffi::PyList_SET_ITEM(nl, 0, entry_ptr);
+                let rc = ffi::PyDict_SetItem(dom_lists_ptr, dom, nl);
+                ffi::Py_DECREF(nl);
+                if rc < 0 {
+                    return Err(PyErr::fetch(py));
+                }
+            }
+
+            if ffi::PyUnicode_Check(state_p) != 0
+                && ffi::PyUnicode_CompareWithASCIIString(state_p, c"half".as_ptr()) == 0
+                && ffi::PyList_Append(half_ptr, entry_ptr) < 0
+            {
+                return Err(PyErr::fetch(py));
+            }
+            if ffi::PyObject_IsTrue(fu) > 0 && ffi::PyList_Append(fu_ptr, entry_ptr) < 0 {
+                return Err(PyErr::fetch(py));
+            }
+
+            // Steal `entry` ownership into `problems` tuple.
+            ffi::PyTuple_SET_ITEM(problems_ptr, i as ffi::Py_ssize_t, entry.into_ptr());
+        }
+    }
+
+    let by_domain = PyDict::new(py);
+    for (dom, lst) in domain_lists.iter() {
+        let tup_ptr = unsafe { pyo3::ffi::PyList_AsTuple(lst.as_ptr()) };
+        if tup_ptr.is_null() {
+            return Err(PyErr::fetch(py));
+        }
+        let tup = unsafe { Bound::from_owned_ptr(py, tup_ptr) };
+        by_domain.set_item(dom, tup)?;
+    }
+
+    let out = (
+        problems,
+        by_id,
+        index_by_id,
+        by_slug,
+        by_domain,
+        domain_labels,
+        half_entries,
+        follow_up_entries,
+    )
+        .into_pyobject(py)?
+        .into_any()
+        .unbind();
+    Ok(Some(out))
+}
+
+/// Parallel extractor for `query_kb._catalogue_shapes`: reads each Lean file in parallel,
+/// parses `exists`, `forall`, and `cell` statement shapes directly in Rust, and returns
+/// `(qid, kind, ...)` tuples sorted by `qid`.
+#[pyfunction]
+pub fn extract_catalogue_shapes<'py>(
+    py: Python<'py>,
+    repo_root: String,
+    file_jobs: Vec<(String, Vec<(String, usize)>)>,
+) -> PyResult<Bound<'py, pyo3::types::PyList>> {
+    use pyo3::ffi;
+    use pyo3::types::{PyBool, PyList, PyString};
+    use tbe_kernels::catshape::CatShape;
+
+    let root = std::path::PathBuf::from(repo_root);
+    let parsed = py.detach(|| tbe_kernels::catshape::extract_catalogue_shapes_par(&root, &file_jobs));
+
+    let s_exists = PyString::intern(py, "exists");
+    let s_forall = PyString::intern(py, "forall");
+    let s_cell = PyString::intern(py, "cell");
+    let py_true = PyBool::new(py, true);
+    let py_false = PyBool::new(py, false);
+    let py_none = py.None();
+    let mut atom_intern: rustc_hash::FxHashMap<String, Py<PyString>> =
+        rustc_hash::FxHashMap::with_capacity_and_hasher(2048, Default::default());
+
+    let intern_str = |py: Python<'py>,
+                      map: &mut rustc_hash::FxHashMap<String, Py<PyString>>,
+                      s: &str|
+     -> Py<PyString> {
+        if let Some(hit) = map.get(s) {
+            return hit.clone_ref(py);
+        }
+        let ps = PyString::new(py, s).unbind();
+        if map.len() < 8192 {
+            map.insert(s.to_owned(), ps.clone_ref(py));
+        }
+        ps
+    };
+
+    let build_atoms = |py: Python<'py>,
+                       map: &mut rustc_hash::FxHashMap<String, Py<PyString>>,
+                       atoms: &[(String, Option<String>)]|
+     -> PyResult<*mut ffi::PyObject> {
+        unsafe {
+            let lptr = ffi::PyList_New(atoms.len() as ffi::Py_ssize_t);
+            if lptr.is_null() {
+                return Err(PyErr::fetch(py));
+            }
+            for (ai, (sx, inner)) in atoms.iter().enumerate() {
+                let tptr = ffi::PyTuple_New(2);
+                if tptr.is_null() {
+                    ffi::Py_DECREF(lptr);
+                    return Err(PyErr::fetch(py));
+                }
+                let p_sx = intern_str(py, map, sx).into_ptr();
+                let p_in = match inner {
+                    Some(s) => intern_str(py, map, s).into_ptr(),
+                    None => {
+                        ffi::Py_INCREF(py_none.as_ptr());
+                        py_none.as_ptr()
+                    }
+                };
+                ffi::PyTuple_SET_ITEM(tptr, 0, p_sx);
+                ffi::PyTuple_SET_ITEM(tptr, 1, p_in);
+                ffi::PyList_SET_ITEM(lptr, ai as ffi::Py_ssize_t, tptr);
+            }
+            Ok(lptr)
+        }
+    };
+
+    let out_ptr = unsafe { ffi::PyList_New(parsed.len() as ffi::Py_ssize_t) };
+    if out_ptr.is_null() {
+        return Err(PyErr::fetch(py));
+    }
+    let out: Bound<'py, PyList> = unsafe { Bound::from_owned_ptr(py, out_ptr).cast_into_unchecked() };
+
+    for (i, (qid, shape)) in parsed.iter().enumerate() {
+        let p_qid = PyString::new(py, qid).into_ptr();
+        unsafe {
+            let tup = match shape {
+                CatShape::Exists(atoms) => {
+                    let a_ptr = match build_atoms(py, &mut atom_intern, atoms) {
+                        Ok(p) => p,
+                        Err(e) => {
+                            ffi::Py_DECREF(p_qid);
+                            return Err(e);
+                        }
+                    };
+                    let t = ffi::PyTuple_New(3);
+                    if t.is_null() {
+                        ffi::Py_DECREF(p_qid);
+                        ffi::Py_DECREF(a_ptr);
+                        return Err(PyErr::fetch(py));
+                    }
+                    ffi::PyTuple_SET_ITEM(t, 0, p_qid);
+                    ffi::Py_INCREF(s_exists.as_ptr());
+                    ffi::PyTuple_SET_ITEM(t, 1, s_exists.as_ptr());
+                    ffi::PyTuple_SET_ITEM(t, 2, a_ptr);
+                    t
+                }
+                CatShape::Forall(hyps, concs) => {
+                    let h_ptr = match build_atoms(py, &mut atom_intern, hyps) {
+                        Ok(p) => p,
+                        Err(e) => {
+                            ffi::Py_DECREF(p_qid);
+                            return Err(e);
+                        }
+                    };
+                    let c_ptr = match build_atoms(py, &mut atom_intern, concs) {
+                        Ok(p) => p,
+                        Err(e) => {
+                            ffi::Py_DECREF(p_qid);
+                            ffi::Py_DECREF(h_ptr);
+                            return Err(e);
+                        }
+                    };
+                    let t = ffi::PyTuple_New(4);
+                    if t.is_null() {
+                        ffi::Py_DECREF(p_qid);
+                        ffi::Py_DECREF(h_ptr);
+                        ffi::Py_DECREF(c_ptr);
+                        return Err(PyErr::fetch(py));
+                    }
+                    ffi::PyTuple_SET_ITEM(t, 0, p_qid);
+                    ffi::Py_INCREF(s_forall.as_ptr());
+                    ffi::PyTuple_SET_ITEM(t, 1, s_forall.as_ptr());
+                    ffi::PyTuple_SET_ITEM(t, 2, h_ptr);
+                    ffi::PyTuple_SET_ITEM(t, 3, c_ptr);
+                    t
+                }
+                CatShape::Cell { negated, head, space } => {
+                    let t = ffi::PyTuple_New(5);
+                    if t.is_null() {
+                        ffi::Py_DECREF(p_qid);
+                        return Err(PyErr::fetch(py));
+                    }
+                    ffi::PyTuple_SET_ITEM(t, 0, p_qid);
+                    ffi::Py_INCREF(s_cell.as_ptr());
+                    ffi::PyTuple_SET_ITEM(t, 1, s_cell.as_ptr());
+                    let b_ptr = if *negated { py_true.as_ptr() } else { py_false.as_ptr() };
+                    ffi::Py_INCREF(b_ptr);
+                    ffi::PyTuple_SET_ITEM(t, 2, b_ptr);
+                    ffi::PyTuple_SET_ITEM(t, 3, intern_str(py, &mut atom_intern, head).into_ptr());
+                    ffi::PyTuple_SET_ITEM(t, 4, intern_str(py, &mut atom_intern, space).into_ptr());
+                    t
+                }
+            };
+            ffi::PyList_SET_ITEM(out_ptr, i as ffi::Py_ssize_t, tup);
+        }
+    }
+    Ok(out)
+}
+
 /// Fast SIMD BLAKE3 hex digest of raw bytes (used by `site.lean_pages.Module.raw_bytes`).
 #[pyfunction]
 pub fn blake3_hex(data: &[u8]) -> String {
