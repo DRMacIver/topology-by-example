@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [totally-disconnected]
 conclusion: totally-path-disconnected
 status: lean
-lean: instance
+lean: TopologyByExample.TotallyPathDisconnectedSpace.of_totallyDisconnectedSpace
 cross_ids:
   pi-base: [T000047]
 ---
