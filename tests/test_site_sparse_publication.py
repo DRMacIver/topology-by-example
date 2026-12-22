@@ -258,6 +258,11 @@ def _install_parallel_sparse_pub_tests():
             bg_results = None
             yield
             return
+        # Pre-warm the shared read-only fixture templates before forking so
+        # children never race creating template directories.
+        from test_sparse_studies import _cached_fixture_dir
+        _cached_fixture_dir(False, True, True)
+        _cached_fixture_dir(False, False, True)
         base = tmp_path_factory.mktemp("sparse_pub_par")
         buckets = [selected[i::n_workers] for i in range(n_workers)]
         children = []

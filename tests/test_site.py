@@ -29,16 +29,21 @@ VENDOR = Path(site_build.__file__).parent / "static" / "vendor"
 
 _LEANIFY_TEMPLATE_DIR = None
 _LEANIFY_BASE: Path | None = None
+_LEANIFY_PID: int | None = None
 
 
 def _leanified_fixture_dir() -> Path:
-    global _LEANIFY_TEMPLATE_DIR, _LEANIFY_BASE
+    import os
+
+    global _LEANIFY_TEMPLATE_DIR, _LEANIFY_BASE, _LEANIFY_PID
     if _LEANIFY_BASE is not None and _LEANIFY_BASE.is_dir():
         return _LEANIFY_BASE
     import atexit
     import tempfile
 
-    _LEANIFY_TEMPLATE_DIR = tempfile.TemporaryDirectory(prefix="tbx-site-leanify-")
+    pid = os.getpid()
+    _LEANIFY_TEMPLATE_DIR = tempfile.TemporaryDirectory(prefix=f"tbx-site-leanify-{pid}-")
+    _LEANIFY_PID = pid
     atexit.register(_LEANIFY_TEMPLATE_DIR.cleanup)
     dest = Path(_LEANIFY_TEMPLATE_DIR.name) / "content"
     from topology_by_example import _query
