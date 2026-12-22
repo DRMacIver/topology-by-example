@@ -141,16 +141,4 @@ theorem not_eulerZero : ¬EulerCharacteristicZeroSpace Space := by
 /-- Both poles are joined to the nonempty set of points of the chains. -/
 instance pathConnected : PathPreconnectedSpace Space := DecoratedSuspension.pathConnected
 
-/-- The space has nine points. -/
-theorem card : Nat.card Space = 9 := by
-  have h : Nat.card (Unit ⊕ VPoset 1) = 3 := by
-    rw [Nat.card_congr (Equiv.sumCongr (Equiv.refl _) (VPoset.equivOption 1)),
-      Nat.card_eq_fintype_card]
-    rfl
-  have h' : Nat.card Chains = 6 := by
-    rw [Nat.card_eq_fintype_card]
-    rfl
-  rw [Nat.card_congr (OrdinalSumLeft.equivSum _ _), Nat.card_sum, h',
-    Nat.card_congr (PosetSum.equivSum _ _), h]
-
 end TopologyByExample.RigidPoset
