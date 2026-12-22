@@ -15,12 +15,16 @@ OPEN_FIN = "finitely-many-open-sets"
 CARDINAL = (*chains.SIZE, "countably-infinite")
 
 
-def masks(c, th, countably_infinite=False, *, larger=False):
+def masks(c, th, countably_infinite=False, *, larger=False, by_group=False, both=False):
     """Compile all 312 coordinate laws by SAT except the invariant group and Euler tests."""
     result = defaultdict(int)
     with OperatorEngine(c, th, only={"sum"}) as e:
         op = e.operators["sum"]
-        if larger:
+        if both:
+            left = right = {"artinian": True, OPEN_FIN: False}
+        elif by_group:
+            left = right = {"artinian": True, "finite": False, "t0": True}
+        elif larger:
             left = {"artinian": True, OPEN_FIN: False}
             right = {"artinian": True, OPEN_FIN: True, "finite": False}
         elif countably_infinite:
@@ -33,6 +37,12 @@ def masks(c, th, countably_infinite=False, *, larger=False):
         assumptions += e.arg_literals(right, op.arg2_offset)
         assumptions += e.arg_literals({"homogeneous": False}, op.result_offset)
         with Solver(name="g4", bootstrap_with=op.clauses) as s:
+            if by_group:
+                # Equal comparison signs suffice. Equality of actual sizes is unnecessary.
+                for p in CARDINAL:
+                    x, y = (th.var[p] + j for j in (op.arg1_offset, op.arg2_offset))
+                    s.add_clause([-x, y])
+                    s.add_clause([x, -y])
             assert s.solve(assumptions=assumptions)
             for p in th.all_props:
                 v = th.var[p]
@@ -45,7 +55,7 @@ def masks(c, th, countably_infinite=False, *, larger=False):
                     "and": [[x, y, -z], [-x, z], [-y, z]],
                     "or": [[-x, -y, z], [x, -z], [y, -z]],
                 }
-                if larger and p in CARDINAL:
+                if (both or larger) and p in CARDINAL:
                     rule = "size"
                 elif p in GROUP:
                     rule = {HFPP: "or", STAB: "stab"}.get(p, "and")
@@ -107,16 +117,17 @@ def tables(th, m):
     return a, combine
 
 
-def join(c, th, decisions, *, countably_infinite=False):
+def join(c, th, decisions, *, countably_infinite=False, by_group=False):
     """Group actual inputs by the coordinates that affect a sum.
 
     The shared part is split between algebraic signs and the rest. The
     other properties depend on X alone or are constant. Each combination
     used below retains one original input for each of the two summands.
     """
-    m = masks(c, th, countably_infinite)
+    m = masks(c, th, countably_infinite, by_group=by_group)
     a, combine = tables(th, m)
-    check_doubling(c, th, m, countably_infinite)
+    if not by_group:
+        check_doubling(c, th, m, countably_infinite)
 
     def bit(p):
         return 1 << (th.var[p] - 1)
@@ -141,15 +152,31 @@ def join(c, th, decisions, *, countably_infinite=False):
     assert d & var and closed & var
     left = {}
     right = {}
-    lm = var | con | closed
-    rm = var | m["y"] | d
+    same = sum(map(bit, CARDINAL)) if by_group else 0
+    lm = var | con | closed | same
+    rm = var | m["y"] | d | same
+    t0, fg = bit("t0"), bit(FINITE)
     artinian = bit("artinian")
-    for k in decisions:
+    for k, (hyp, _) in decisions.items():
         if k & empty or not k & artinian:
+            continue
+        # A nontrivial sum is disconnected. Its cardinal signs cannot
+        # require the stronger cofinality assumption of a Toronto chain.
+        # Do not let such a chain displace another representative.
+        if hyp in ("continuum-at-least-aleph-omega", "singular_gap_c_power"):
             continue
         if countably_infinite and k & f:
             continue
-        if k & (ct if countably_infinite else f):
+        if by_group:
+            # Apply sum_invariant_of_lines with a singleton first factor on
+            # the connected side. Both summands lack the homeomorphism FPP.
+            if k & (f | fixed) or not k & t0 or not k & ab:
+                continue
+            if k & fg:
+                right.setdefault(k & rm, {}).setdefault(k & a, k)
+            elif k & con:
+                left.setdefault(k & m["x"], {}).setdefault(k & lm, {}).setdefault(k & a, k)
+        elif k & (ct if countably_infinite else f):
             right.setdefault(k & rm, {}).setdefault(k & a, k)
         elif k & con or (not countably_infinite and not k & closed):
             left.setdefault(k & m["x"], {}).setdefault(k & lm, {}).setdefault(k & a, k)
@@ -160,6 +187,8 @@ def join(c, th, decisions, *, countably_infinite=False):
         seen = set()
         out = []
         for y, ys in rhs:
+            if (x ^ y) & same:
+                continue
             if not x & con and not y & d:
                 continue
             z = (x & y & m["and"]) | ((x | y) & m["or"]) | (y & m["y"])
@@ -170,7 +199,8 @@ def join(c, th, decisions, *, countably_infinite=False):
             # to have the same action signs. The new stabilizer test
             # needs no information about the double since X is nonrigid.
             allow_copy = bool(
-                not x & rigid
+                not by_group
+                and not x & rigid
                 and z & stab
                 and (x & fixed or not y & fixed)
                 and (y & rigid or not z & ab)
@@ -199,11 +229,11 @@ def join(c, th, decisions, *, countably_infinite=False):
                         continue
                     hyp, wx = decisions[terms[xv]]
                     hy, wy = decisions[right[y][yv]]
-                    assert hy == "zfc"
                     if cancel:
+                        assert hy == "zfc"
                         delayed.setdefault((key, hyp), (wx, wy))
                     else:
-                        results.offer(key, f"sum({wx},{wy})", hyp)
+                        results.offer(key, f"sum({wx},{wy})", hyp, hy)
     for (key, hyp), (wx, wy) in delayed.items():
         if key not in results.complete:
             results.offer(key, f"once-or-twice({wx},{wy})", hyp)
@@ -271,34 +301,49 @@ def check_doubling(c, th, m, countably_infinite=False, *, larger=False):
                         assert not s.solve(assumptions=a + [-th.var[p] - op.result_offset]), p
 
 
-def doubles(th, decisions, added):
-    """Apply double_tests to disconnected infinite-quotient inputs."""
+def doubles(c, th, decisions, added):
+    """Two copies of an infinite-quotient space, connected or disconnected.
+
+    The double has the same cardinality and Euler zero test as the input.
+    Its group is finite or torsion precisely when the input group is.
+    Only a connected rigid input gives a point with trivial stabilizer.
+    """
 
     def bit(p):
         return 1 << (th.var[p] - 1)
 
-    forbid = sum(map(bit, ("finitely-many-open-sets", "connected")))
+    forbid = bit(OPEN_FIN)
     need = bit("artinian") | bit("finitely-generated-homology")
-    remove = bit(HFPP) | bit(ABELIAN) | bit("rigid")
-    stab = bit(STAB)
-    rigid = bit("rigid")
+    m = masks(c, th, both=True)
+    # The sum has infinitely many opens, ruling out homogeneity.
+    assert forbid & (m["and"] | m["0"])
+    keep = (m["x"] | m["y"] | m["and"] | m["or"] | m["size"] | m["euler"])
+    keep &= ~sum(map(bit, ("rigid", HFPP, ABELIAN, STAB)))
+    connected, stab, rigid, abelian = map(bit, ("connected", STAB, "rigid", ABELIAN))
+    assert m["0"] & connected
     out = {}
     for inputs in (decisions, added):
         for k, (g, w) in inputs.items():
             if k & forbid or k & need != need:
                 continue
-            z = (k & ~remove) | stab | (bit(ABELIAN) if k & rigid else 0)
+            z = (k & keep) | m["1"]
+            if k & rigid:
+                z |= abelian
+            if not (k & rigid and k & connected):
+                z |= stab
             if z not in decisions and z not in added:
                 out.setdefault(z, (g, f"copies({w})"))
     return out
 
 
-def marked_sums(c, th, decisions):
+def check_links(c):
     pages = {
         "sum-distinguished-summands": "distinguished_summands",
         "sum-avoid-euler-cancellation": "avoid_cancellation",
         "sum-invariant-action-tests": "sum_action_tests",
         "sum-double-action-tests": "double_tests",
+        "sum-connected-double-action-tests": "connected_double_tests",
+        "sum-invariant-connected-lines": "sum_invariant_of_lines",
         "sum-invariant-infinite-quotient-lines": "sum_invariant_of_infinite_quotient_lines",
     }
     names = {p: "HomeoGroups." + name for p, name in pages.items()}
@@ -318,11 +363,32 @@ def marked_sums(c, th, decisions):
             or t.lean != "TopologyByExample." + name
         ):
             raise ValueError("unexpected theorem linkage", page)
+
+
+def marked_sums(c, th, decisions):
+    check_links(c)
     out = join(c, th, decisions)
     out.update(join(c, th, decisions, countably_infinite=True))
     for key, value in infinite_right(c, th, decisions).items():
         out.setdefault(key, value)
-    out.update(doubles(th, decisions, out))
+    out.update(doubles(c, th, decisions, out))
+    return out
+
+
+def t0_sums(c, th, decisions):
+    """Use all T₀ sums as input before the fibre constructions."""
+    check_links(c)
+    t0 = 1 << (th.var["t0"] - 1)
+    base = {k: v for k, v in decisions.items() if k & t0}
+    out = join(c, th, base)
+    # A countable chain together with a finite summand can itself
+    # serve as the countable side of a sum with an uncountable chain.
+    base.update(out)
+    out.update(join(c, th, base, countably_infinite=True))
+    out.update(doubles(c, th, base, out))
+    base.update(out)
+    out.update(join(c, th, base, by_group=True))
+    assert all(k & t0 for k in out)
     return out
 
 

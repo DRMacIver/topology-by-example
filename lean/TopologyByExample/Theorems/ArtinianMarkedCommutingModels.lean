@@ -50,7 +50,7 @@ theorem realize_commuting (A B P : Prop)
       (LocallyCountableSpace Y ↔ LocallyCountableSpace X) ∧
       (PseudonormalSpace Y ↔ PseudonormalSpace X) ∧ (¬HasCutPoint X → ¬HasCutPoint Y) ∧
       ¬LocallyInjectivelyPathConnectedSpace Y ∧
-      (A → IsolatedCuts X → HasCutPoint X → HasCutPoint Y) ∧
+      (A → HasIsolatedCut X → HasCutPoint Y) ∧
       (HasIsolatedPoint Y ↔ A ∨ (B ∧ ∃ x, IsClopen ({x} : Set X))) ∧
       (HasClosedPoint Y ↔ (B ∧ HasClosedPoint X) ∨ P) ∧
       (VanDouwenDSpace Y ↔ B ∧ VanDouwenDSpace X) ∧
@@ -92,7 +92,7 @@ theorem realize_commuting (A B P : Prop)
   have hi (f : X ≃ₜ X) (hsize : ∀ x, m x = m (f x)) (x : X) : x ∈ E ↔ f x ∈ E :=
     not_iff_not.mp (by rw [← hs, ← hs, hsize])
   have hX := aleph0_le_mk X
-  have hcut : A → IsolatedCuts X → HasCutPoint X → HasCutPoint Y := by
+  have hcut : A → HasIsolatedCut X → HasCutPoint Y := by
     apply keep_isolated_cut h
     intro x hA hx hn
     rw [hs, hend _ (fun h' ↦ h'.1 hx)]

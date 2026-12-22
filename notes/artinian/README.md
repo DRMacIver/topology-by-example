@@ -298,6 +298,44 @@ with pseudonormality prescribed by $p$. In `tips(M,Y,h,m,K)` use
 with collectionwise Hausdorffness prescribed by $h$ and a cut for
 $m=0$. Give every unmarked point a fibre of size $K$.
 
+For an infinite space with finite quotient we also use
+[three fibre sizes](../../content/theorems/indiscrete-fibres-three-sizes.md).
+In [`varied`](varied.py) reserve a set of sites for fibres of size
+$\kappa$, keep the marked singletons and give the rest doubletons.
+Over a [rigid frame](../../content/theorems/rigid-frame-three-sizes.md)
+reserve a second isolated point. For the moving examples extend the
+order by upper leaves over the nonmaximal points, keeping the old
+marks and reserving the new leaves. The original motion extends.
+Keep the old cuts or eliminate them by taking a product with a
+nontrivial rooted marker. The last eight bits record isolated points,
+closed points, collectionwise Hausdorffness, the D-space condition,
+cuts, fixed points for homeomorphisms, pseudonormality and local
+injective paths. For the last two tests one may enlarge all unmarked
+closed or all unmarked isolated fibres respectively. The thresholds
+are $\kappa>\aleph_0$ and $\kappa\ge\mathfrak c$.
+
+In [`anchor`](anchor.py) start with a disconnected rigid frame $X$
+admitting an H-space structure. Split off a contractible component,
+writing $X=S\sqcup P$. In $X\sqcup X$ replace the second $P$ by a
+point or by a contractible rooted marker, keeping the homotopy type
+and doubling the original Euler characteristic. Its root supplies
+[one protected closed fibre](../../content/theorems/protected-closed-fibre.md).
+The last six bits encode pointed contractions on the source, the
+isolated point test and the four prescribed properties of that
+construction, in the order stated there. Two copies admit an
+exchange without fixed points.
+
+The [explicit orders](large_masks.tsv) used by [`large_masks`](large_masks.py)
+carry two masks, for singleton fibres and for fibres of size $\kappa$.
+Other fibres have size two. The checks include a permutation or a
+forced fixed point, a disconnection after deleting a marked point
+when needed, and separate tests at the two thresholds above.
+In a partition topology without isolated points, local injective
+paths force all parts to have size at least $\mathfrak c$. At total
+size at most $\mathfrak c$ this [forces homogeneity](../../content/theorems/partition-local-injective-paths-homogeneous.md).
+Above it `two_parts` uses
+[unequal parts](../../content/theorems/partition-two-unequal-large-parts.md).
+
 Over an infinite quotient without a cut point,
 [`middle(X,K,a,b,d)`](../../content/theorems/infinite-marked-indiscrete-fibres.md)
 uses singleton, doubleton or ordinary fibres according as each of
@@ -471,6 +509,41 @@ The [third](marked_caps.py) takes `cap(X)` by
 [attaching a finite chain below each closed point](../../content/theorems/artinian-chains-below-all-closed-points.md).
 It then retains at least one closed point. This last construction only
 needs the implication from closed point to cut point.
+In `spur(X)` [put an isolated cut beside each closed point](../../content/theorems/artinian-isolated-cut-beside-closed-point.md)
+and retain all nonclosed isolated points. This also gives control
+of all closed points for the commuting construction.
+
+In [`twice(X,K,h)`](marked_doubled.py) take a connected quotient
+failing collectionwise Hausdorffness. Use a quotient without cuts,
+a generic point separating two arms or the preceding `spur`.
+[Double every closed point](../../content/theorems/indiscrete-fibres-double-closed-endpoints.md)
+and retain every nonclosed isolated point. Give the remaining
+fibres size $K$, except for a single additional singleton if $h=1$.
+For $h=0$ require a fixed-point-free homeomorphism of $X$.
+
+In [`single-terminal(product(F,R),two,cut)`](marked_single.py) the
+rigid product has no closed points. Add
+[one terminal](../../content/theorems/artinian-rigid-single-terminal.md)
+or [two terminals](../../content/theorems/artinian-rigid-single-fork.md)
+according to the first bit. Take $m=0$ for a cut and $m=1$ otherwise.
+[Double one closed point](../../content/theorems/artinian-double-closed-point.md).
+Only the exchange within that pair remains as a nonidentity symmetry.
+
+The [other single-pair constructions](marked_distinguished.py)
+use a closed point belonging to every pair of distinct closed
+points with a common generisation. For `pole-product` extract it
+from the [finite quotient](../../content/theorems/artinian-distinguished-quotient.md)
+of a `singleWord` or `extraWord` example. Multiply by a rigid end
+with a [unique closed point](../../content/theorems/artinian-generic-unique-closed.md)
+and optionally [insert predecessors](../../content/theorems/product-distinguished-closed-cuts.md)
+to make all closed points cuts. For `double-generic-pair` use the
+[dimension bound](../../content/theorems/artinian-distinguished-generic.md).
+In `one-closed-sum` take a rigid connected summand with a unique
+closed point and a rigid summand without one. The summands are
+[invariant](../../content/theorems/sum-invariant-connected-closed.md),
+so doubling the unique closed point again gives a trivial stabilizer.
+Over a normal `cap` we may also double a point neither isolated nor
+closed, retaining all the closed cuts.
 
 ## Paired intervals
 
@@ -556,6 +629,17 @@ with the indicated commutativity and torsion signs. In the last two
 cases insert a singleton between the prefix and the model if $f=1$.
 This supplies a fixed point without altering the group.
 
+In [`thicken(kind,r,crown(K,mode),cut)`](crowns.py) choose an
+[equator](../../content/theorems/finite-two-pole-equators.md) $F$.
+Its two-pole extension is contractible for `unit`, acyclic but
+noncontractible for `weak`, and rationally acyclic with integral
+torsion for `torsion`. Choose $F$ rigid if $r=1$ and with nonabelian
+group otherwise. Use parameter $|F|+1$ for the paired extension
+and [replace each nonclosed point](../../content/theorems/artinian-thickened-pairs.md)
+by $F$. The two closed tips remain single points. For `cut` equal
+to one [add predecessors](../../content/theorems/artinian-thickened-cuts.md)
+at both tips.
+
 The [generic-point construction](generic.py) uses
 `arms(product(F,Y),V,c)`. Put $U=F\times Y$ for a nonempty connected
 finite T₀ space $F$ without a generic point and an ultraconnected
@@ -571,6 +655,65 @@ the fixed-point property follows from
 when it holds on both arms. It fails when $V$ is the countable
 incoherent end with a fixed-point-free map, by
 [retraction](../../content/theorems/artinian-generic-arm-retract.md).
+
+## Three closed points and moving branches
+
+The [closed triple construction](triple.py) retains $b,c$ sharing a
+generisation and gives a third closed point $d$ a nonsingleton fibre.
+This rules out both collectionwise Hausdorffness and the D-space
+property, while retaining closed points.
+
+* For `triple(X)` take an infinite compact connected Artinian T₀ space
+  with abelian homeomorphism group that is not collectionwise Hausdorff.
+  There are already two closed points sharing a generisation. Attach
+  [a spur beside each closed point](../../content/theorems/artinian-isolated-cut-beside-closed-point.md)
+  to obtain a third one. Insert four predecessors below each isolated
+  point, giving five initial points, then take the product with the
+  three-point chain. The
+  [triple survives](../../content/theorems/closed-triple-product.md).
+  Middle points on the vertical lines give
+  [control over the action](../../content/theorems/product-rigid-lines-control.md).
+  The product has no cut points. Optionally attach the usual cap for
+  a closed cut point. We can also use the compact generic models of
+  dimension greater than one with abelian group. They
+  [have a triple](../../content/theorems/compact-generic-closed-triple.md),
+  and any cut point is the generic point.
+* In `partial(X,a,n)` enlarge the fibre at $d$ and, if $a=0$, the
+  isolated fibres. Enlarge a few more middle fibres so that every
+  symmetry preserving these choices fixes the enlarged sites
+  individually and fixes some remaining singleton. Use the
+  [finite test](../../content/theorems/indiscrete-fibres-finite-closed-triple.md)
+  with $n=2$ or $3$. For rigid inputs we also use `omit(X)` to
+  [double just the third point](../../content/theorems/indiscrete-fibres-single-closed-triple.md)
+  and `part-large(X,k,a,l)` to use [large fibres](../../content/theorems/indiscrete-fibres-large-closed-triple.md).
+  Here $a,l$ specify the isolated point and local injective path
+  connectedness tests. When a cut is required we retain a cut point
+  as a singleton.
+
+The [moving products](marked_motion.py) also use the finite two-pole
+models with some closed point marked and others omitted. The ordinary
+fixed-point sign of the finite quotient is left unspecified, both in
+the input and in the product calculation. The final homeomorphism moves
+every point. In [`hidden`](hidden.py) erase the isolated marks while
+retaining closed marks. Even for large fibres elsewhere, one may
+[use pairs on isolated sites](../../content/theorems/moving-double-isolated-points.md).
+In [`branches-at`](branch_sites.py) attach an unbounded well-ordered
+branch at every marked closed point. The moving permutation extends
+to the branches. The [Sierpiński product](../../content/theorems/product-sierpinski-linear-closures.md)
+removes cut points with no change to the group.
+
+In [`exchange(X,T,n,c)`](marked_twins.py) attach two
+[interchangeable branches](../../content/theorems/artinian-interchangeable-branches.md)
+with rigid tail $T$ at one closed point of a compact space $X$.
+Use a finite connected rigid $X$ or its product with a compact
+countable end with a sufficiently long initial chain. Combine the
+exchange with the identity on a rigid part or a rotation on the
+moving levels. Mark the moved points. For $c=0$ apply the construction
+[removing cuts](../../content/theorems/artinian-moving-marks-without-cuts.md).
+In [`single-motion(X,T,n)`](marked_solo.py) the motion is confined
+to [one branch](../../content/theorems/artinian-single-moving-branch.md)
+with paired intervals or rotating levels. Give all unmarked points
+fibres of the indicated size $n$ in either case.
 
 ## Disconnected spaces
 
@@ -601,6 +744,9 @@ sum](../../content/theorems/sum-invariant-action-tests.md). Finally
 `copies(V)` takes the sum of two copies of the result, using the
 [exchange](../../content/theorems/sum-double-action-tests.md)
 to remove the homeomorphism fixed-point property.
+For a [connected input](../../content/theorems/sum-connected-double-action-tests.md)
+the same exchange works. The stabilizers in the double are then
+nontrivial exactly when the input is nonrigid.
 
 For [mixed doubles](mixed.py) put $V(Y)=(S'\times Y)\sqcup 1$ using
 the same $S'$ in both copies. In `mixed(S',Y,Z)` take $V(Y)\sqcup V(Z)$
@@ -646,6 +792,15 @@ in $X$ and the D-space property of $Y$ instead of connectedness.
 Compute the cardinal signs by the sum laws on each compatible pair
 of input sizes, retaining both hypotheses.
 
+Before choosing fibres we also form T₀ sums of two infinite
+spaces with the same cardinal comparison signs and abelian groups,
+each admitting a fixed-point-free homeomorphism. One summand is
+connected with infinite group, the other has finite group. Use
+[the connected line argument](../../content/theorems/sum-invariant-connected-lines.md)
+with the connected summand as a single line. In particular each
+summand is invariant. We only take a sum when the two Euler
+characteristic tests or the other signs determine vanishing.
+
 In [`substitute(F,R,M,B)`](marked_replace.py) take $F=S'$ as in the
 replacement construction above. Let $R$ be a collectionwise Hausdorff
 end with a generic point and an initial chain of length $|F|+2$.
@@ -657,6 +812,153 @@ $W\sqcup B$ is $(F\times R)\sqcup QB$, where $Q$ denotes the
 Kolmogorov quotient. Thus the replacement theorem still supplies
 the algebraic signs of the original sum, including the Euler test.
 The infinite connected copies of $R$ distinguish the summands.
+
+In [`replace-vertical(R,B,F)`](marked_mixed.py) replace $W$ by
+`vertical(F,R)` and use a finite contractible $B$ with abelian group
+admitting a fixed-point-free homeomorphism. Infinite torsion groups
+are allowed on $R$ by the
+[finite-group test](../../content/theorems/kolmogorov-quotient-artinian-finite-group.md).
+In `vertical-pair(R,P,F)` take
+$(W\sqcup(F\times P))\sqcup D_2$ with $D_2$ discrete on two points.
+Here $P$ is a paired interval model, possibly with rotating levels.
+The products are distinguished by
+[isolated generisations](../../content/theorems/sum-invariant-isolated-generisations.md)
+and their union has no closed point. Regroup the quotient as
+$((F\times R)\sqcup 1)\sqcup((F\times P)\sqcup 1)$ to apply the
+replacement theorem twice.
+
+In [`paired-layers(R1,R2,K,one,F)`](marked_lift.py) use the same
+two-product calculation with rigid ends. Over $F\times R_2$
+use `layers` retaining no closed points. Over $F\times R_1$,
+where $R_1$ is compact, countable and coherent, retain all closed
+points if `one` is zero and just one via `middle` otherwise. In
+the latter case require $R_2$ to have no closed point and use
+[invariance on the quotient](../../content/theorems/sum-invariant-quotient.md).
+The thickened products have no isolated points, distinguishing their sum
+from $D_2$.
+
+[Sums with matching cardinal signs](marked_balanced.py) use two
+infinite quotients and a common cardinal hypothesis. In `non-t0-sum`
+one summand is T₀ and the other is connected and
+[fails T₀](../../content/theorems/sum-invariant-non-t0.md).
+In `lipc-sum` both are locally injectively path connected. We check
+the action signs by the unconditional clauses. If both summands admit
+a fixed-point-free homeomorphism so does the sum. To retain the
+homeomorphism fixed-point property use a connected summand with that
+property. Distinguish it by a closed point absent on the other side
+or by absence of closed points opposite a D-space.
+
+## Completely normal components
+
+In an extremally disconnected, completely normal Artinian T₀
+space, the [components are lower ordinals](../../content/theorems/artinian-forest-components-ordinals.md).
+In the absence of closed points, local finiteness forces the order
+type of each to be $\omega$. Local countability together with
+countable compactness forces $\omega_1$. This explains why some
+requested actions are impossible. For example, a disconnected
+sum of [homeomorphic components](../../content/theorems/equal-components-homeomorphism-fixed.md)
+admits a homeomorphism without fixed points.
+
+The [component constructions](forest.py) start with a lower ordinal
+$Y$ without a greatest element. Where locality permits, use the
+[ordinal sum](../../content/theorems/ordinal-lower-repeated-component.md)
+`repeat-order(Y)` of two copies of $Y$ and repeat this operation
+once more to get three different rigid connected spaces. A second
+choice is to [prepend a finite order](../../content/theorems/artinian-infinite-chain-above-finite-space.md)
+without a generic point to $Y$. This destroys extremal disconnectedness
+and makes the new component distinguishable from $Y$. Choose a
+completely normal prefix, rigid or nonrigid with abelian group.
+In either case all homeomorphisms fix the chain above it pointwise.
+
+In the [disjoint sum](../../content/theorems/sum-invariant-disjoint-components.md)
+homeomorphisms can permute copies of the same component arbitrarily.
+For example, take two copies of each of two distinct rigid types.
+Their two exchanges commute, every point has a nonidentity stabiliser
+and exchanging both pairs leaves no fixed point. A further single
+component of a third rigid type restores the fixed-point property
+for homeomorphisms. For uncountable $Y$ the pairs can instead have
+types $\omega$ and $\omega+\omega$, with $Y$ the single component.
+This last sum fails countable compactness.
+
+## Additional choices of singleton fibres
+
+For an infinite connected Artinian T₀ quotient there are two useful
+ways to force a fixed point while varying the isolated fibres.
+
+* With a generic or focal point, [keep one closed point](generic_marks.py)
+  as a singleton fibre and no other closed point. The unique closed
+  point upstairs must be fixed. It gives a closed discrete kernel for
+  every neighbourhood assignment precisely in the focal case.
+  `keep-closed` and `focal` use the
+  [endpoint tests](../../content/theorems/indiscrete-fibres-retain-one-closed-point.md).
+  Alternatively `double-unique-closed` doubles just the
+  [sole closed point](../../content/theorems/artinian-generic-unique-closed.md)
+  of a rigid collectionwise Hausdorff quotient with a generic point.
+* [Keep a single nonisolated point](middle_marks.py) that is not
+  closed, retaining either all isolated points or none. This
+  [distinguished point](../../content/theorems/indiscrete-fibres-retain-middle.md)
+  is fixed and no closed singleton remains. For `unbounded-middle`
+  use finite fibres attaining every size from two onwards. This
+  preserves local finiteness while permitting a permutation of
+  infinite order. For `keep-middle` use an infinite cardinal bound
+  attained by a fibre.
+
+For the opposite fixed-point sign, [`equator`](marked_equators.py)
+uses 18 checked choices of finite rigid equator. Replace the poles
+of the suspension by [two copies of an end](../../content/theorems/artinian-moving-equators.md)
+with every nonempty closed set uncountable. Exchanging the ends
+moves all marked points and fixes every omitted point. There are
+only finitely many omissions. The three choices of isolated and cut
+marks allow neither, both, or isolated marks alone.
+
+[`erase`](marked_erase.py) starts with moving marks in a product.
+Remove all closed marks, optionally after
+[attaching spurs](../../content/theorems/moving-omit-closed-spurs.md)
+to keep an isolated cut. With no spur, isolated marks can also be
+removed. In the compact case, uncountable fibres at all unmarked
+points force pseudonormality since every point
+[specialises to an omitted point](../../content/theorems/moving-compact-unmarked-endpoints.md).
+The variant `double-closed` instead gives closed points doubletons
+when two such points have a common generisation. Their fibres
+witness failure of pseudonormality. The same fibre choices apply
+to [interchangeable branches](../../content/theorems/moving-twin-omissions.md)
+over a finite rigid space, with cuts either kept or suppressed.
+
+## Extending selected closed points
+
+[`upper-tails(F,T,b)`](marked_tails.py) uses disconnected finite
+quotients with a motion interchanging the marked poles. The chain
+$T$ is an uncountable initial ordinal or ends in $\omega_1$, so
+every nonempty [closed tail](../../content/theorems/ordinal-lower-closed-tails.md)
+is uncountable. Extend [all closed points](../../content/theorems/artinian-moving-all-closed.md)
+when $b=0$, or [leave two marked closed points](../../content/theorems/artinian-moving-some-closed.md)
+with a common generisation when $b=1$. The
+[upper chains](../../content/theorems/artinian-moving-upper-tails.md)
+preserve the algebraic and dimension tests. Double the unmarked
+points. Only finitely many points are doubled and the group is
+finite abelian with a fixed-point-free element.
+
+A third version, `retainedWord`, leaves an entire rigid
+noncontractible second component unmarked and extends the poles of
+the first. A pair of closed points of the second component have a
+common generisation. Doubling unmarked points removes every closed
+singleton while retaining this obstruction to pseudonormality.
+
+In [`cancel-two`](marked_cancel.py) choose suspensions of Euler
+characteristics $-3$ and $1$ and extend every closed point. The
+homotopy equivalences through the extensions and the indiscrete
+fibres preserve the sum $-2$. A discrete pair then gives Euler
+characteristic zero. The seven finite inputs use `negativeTwoWord`
+and the cancellation uses `Poles.cancelTwo`. Absence of closed points
+in one summand and the D-space property in the other ensure
+[invariance](../../content/theorems/sum-invariant-closed-point.md).
+
+Finally [`sum-partner`](marked_partner.py) adds a connected finite
+non-T₀ summand to an infinite T₀ space. Both have abelian group
+and a fixed-point-free homeomorphism. The summands are
+[invariant](../../content/theorems/sum-invariant-non-t0.md) and
+the action in either one fixes the other pointwise. Here the
+replay uses only sums whose Euler sign is determined.
 
 ## Constructions and hypotheses
 

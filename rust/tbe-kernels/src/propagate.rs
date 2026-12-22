@@ -708,12 +708,53 @@ impl ClauseSet {
             .collect()
     }
 
-    /// Which clauses are there when the clauses `present` (clause, status rank) take these
-    /// statuses and the others are as given to [`ClauseSet::new`]: the [`ABSENT`] clauses that
-    /// are there this time. A clause may be given once only. To be made once for the many
-    /// propagations that share it ([`ClauseSet::propagate_present`]).
-    pub fn present(&self, present: &[(u32, i8)]) -> Present {
-        let mut out = self.base.clone();
+    /// The base `Present` of this `ClauseSet` (all unconditional clauses active, conditional absent).
+    #[inline]
+    pub fn base_present(&self) -> &Present {
+        &self.base
+    }
+
+    /// Extend a `Present` created for a prefix `ClauseSet` to this extended `ClauseSet` (whose
+    /// first `prev.status.len()` clauses are unchanged and whose remaining clauses start at
+    /// `self.base`).
+    pub fn extend_present(&self, prev: &Present) -> Present {
+        let prev_n = prev.status.len();
+        let n = self.n_clauses();
+        let mut status = Vec::with_capacity(n);
+        status.extend_from_slice(&prev.status);
+        status.extend_from_slice(&self.base.status[prev_n..]);
+        let mut state = Vec::with_capacity(n);
+        state.extend_from_slice(&prev.state);
+        state.extend_from_slice(&self.base.state[prev_n..]);
+        let mut short = prev.short.clone();
+        for &j in &self.base.short {
+            if (j as usize) >= prev_n {
+                short.push(j);
+            }
+        }
+        Present { status, state, short }
+    }
+
+    /// Like [`ClauseSet::present`], starting from a pre-built `base` [`Present`], turning off the
+    /// clauses in `excluded` (setting them [`ABSENT`]/`GONE`) and turning on `present`.
+    pub fn present_from(&self, base: &Present, present: &[(u32, i8)], excluded: &[u32]) -> Present {
+        let mut out = base.clone();
+        if !excluded.is_empty() {
+            let mut removed_short = false;
+            for &j in excluded {
+                let ju = j as usize;
+                if out.state[ju] & GONE == 0 {
+                    if self.block_of[ju] == NO_BLOCK && out.state[ju] <= 1 {
+                        removed_short = true;
+                    }
+                    out.state[ju] |= GONE;
+                    out.status[ju] = ABSENT;
+                }
+            }
+            if removed_short {
+                out.short.retain(|&j| out.state[j as usize] & GONE == 0);
+            }
+        }
         let mut added_short = false;
         for &(j, st) in present {
             let ju = j as usize;
@@ -729,6 +770,14 @@ impl ClauseSet {
             out.short.sort_unstable();
         }
         out
+    }
+
+    /// Which clauses are there when the clauses `present` (clause, status rank) take these
+    /// statuses and the others are as given to [`ClauseSet::new`]: the [`ABSENT`] clauses that
+    /// are there this time. A clause may be given once only. To be made once for the many
+    /// propagations that share it ([`ClauseSet::propagate_present`]).
+    pub fn present(&self, present: &[(u32, i8)]) -> Present {
+        self.present_from(&self.base, present, &[])
     }
 
     /// Propagate from the given facts (key, value, status rank); a key may be given once only.

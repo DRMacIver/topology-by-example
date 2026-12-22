@@ -40,7 +40,7 @@ choices by retaining just one singleton in a suitable orbit. -/
 theorem realize_sparse {n : ℕ} (hn : 2 ≤ n) (A B P H : Prop)
     (hbad : P → ¬CollectionwiseHausdorffSpace X) :
     ∃ (Y : Type u) (_ : TopologicalSpace Y), Sparse X Y n ∧
-      (A → IsolatedCuts X → HasCutPoint X → HasCutPoint Y) ∧
+      (A → HasIsolatedCut X → HasCutPoint Y) ∧
       (HasIsolatedPoint Y ↔ A ∨ (B ∧ ∃ x, IsClopen ({x} : Set X))) ∧
       (HasClosedPoint Y ↔ (B ∧ HasClosedPoint X) ∨ P) ∧
       (VanDouwenDSpace Y ↔ B ∧ VanDouwenDSpace X) ∧
