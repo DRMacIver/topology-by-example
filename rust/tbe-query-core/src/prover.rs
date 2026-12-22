@@ -2810,6 +2810,7 @@ fn solve_in_context(
     let pos_has_exists = has_quantifier(&pos_nnf, Quantifier::Exists);
     let neg_has_exists = has_quantifier(&neg_nnf, Quantifier::Exists);
 
+    let mut dropped = false;
     let prefer_neg_first = (!neg_has_exists && pos_has_exists)
         || (matches!(neg_nnf, Formula::Quant { quant: Quantifier::Forall, .. })
             && matches!(pos_nnf, Formula::Quant { quant: Quantifier::Exists, .. }));
@@ -2822,6 +2823,7 @@ fn solve_in_context(
         if let Some(proof) = p_neg.prove(&base_env, &neg_nnf, &[], &[])? {
             return Ok(Some((false, proof)));
         }
+        dropped |= p_neg.dropped_by_deadline;
         let mut p_pos = match record_forced.as_deref_mut() {
             Some(sink) => ProverState::new(kb, budget, deadline).with_record_forced(sink),
             None => ProverState::new(kb, budget, deadline),
@@ -2829,6 +2831,7 @@ fn solve_in_context(
         if let Some(proof) = p_pos.prove(&base_env, &pos_nnf, &[], &[])? {
             return Ok(Some((true, proof)));
         }
+        dropped |= p_pos.dropped_by_deadline;
     } else {
         let mut p_pos = match record_forced.as_deref_mut() {
             Some(sink) => ProverState::new(kb, budget, deadline).with_record_forced(sink),
@@ -2837,6 +2840,7 @@ fn solve_in_context(
         if let Some(proof) = p_pos.prove(&base_env, &pos_nnf, &[], &[])? {
             return Ok(Some((true, proof)));
         }
+        dropped |= p_pos.dropped_by_deadline;
         let mut p_neg = match record_forced.as_deref_mut() {
             Some(sink) => ProverState::new(kb, budget, deadline).with_record_forced(sink),
             None => ProverState::new(kb, budget, deadline),
@@ -2844,6 +2848,10 @@ fn solve_in_context(
         if let Some(proof) = p_neg.prove(&base_env, &neg_nnf, &[], &[])? {
             return Ok(Some((false, proof)));
         }
+        dropped |= p_neg.dropped_by_deadline;
+    }
+    if dropped {
+        deadline.check()?;
     }
     Ok(None)
 }

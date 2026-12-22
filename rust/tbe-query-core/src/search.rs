@@ -756,19 +756,18 @@ pub fn generate_space_candidates(
                         max_construction_depth: budget.max_construction_depth.saturating_sub(1).max(1),
                         ..budget
                     };
-                    if let Ok(built) = crate::research::backward_search_constructions(
+                    let built = crate::research::backward_search_constructions(
                         kb,
                         &ap,
                         &an,
                         &env.axioms,
                         sub_budget,
                         deadline,
-                    ) {
-                        for expr in built {
-                            push_cand(&mut candidates, &mut seen, expr);
-                            if candidates.len() >= 16 {
-                                break;
-                            }
+                    )?;
+                    for expr in built {
+                        push_cand(&mut candidates, &mut seen, expr);
+                        if candidates.len() >= 16 {
+                            break;
                         }
                     }
                 }

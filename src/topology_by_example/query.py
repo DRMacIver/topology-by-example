@@ -279,7 +279,10 @@ class QueryEngine:
         hypothetical_transfers: Sequence[dict[str, Any]] | None = None,
     ) -> dict[str, Any]:
         """Find spaces (and optionally unary constructions) closest to satisfying ``targets``,
-        with satisfied / unknown / contradicted breakdowns and minimal missing proof obligations."""
+        with satisfied / unknown / contradicted breakdowns and minimal missing proof obligations.
+
+        ``requires`` lists the axioms that the named space needs to exist. Its facts, or the transfer
+        laws of the construction, may use other members of ``axioms``: those are not listed."""
         eng = self._target_engine(hypothetical_transfers)
         raw = eng.partial_matches_json(
             list(targets),
@@ -306,7 +309,11 @@ class QueryEngine:
         hypothetical_transfers: Sequence[dict[str, Any]] | None = None,
     ) -> dict[str, Any]:
         """Enumerate witnessed property profiles (verified + strictly separated hypothetical
-        coverage) with simplest witness recipes, plus consistent unwitnessed profiles."""
+        coverage) with simplest witness recipes, plus consistent unwitnessed profiles.
+
+        ``witnessed_truncated`` is true when ``timeout_ms`` stopped the constructions: witnessed
+        profiles may then be missing, or listed as unwitnessed. ``unwitnessed_truncated`` is true
+        when the time limit or ``max_unwitnessed`` cut the unwitnessed profiles short."""
         eng = self._target_engine(hypothetical_transfers)
         raw = eng.enumerate_profiles_json(
             list(properties),

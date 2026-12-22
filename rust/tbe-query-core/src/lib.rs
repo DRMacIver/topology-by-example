@@ -1397,6 +1397,71 @@ mod tests {
     }
 
     #[test]
+    fn test_no_verdict_is_lost_silently_in_a_search_for_candidates() {
+        let mut kb = sample_kb();
+        for (op, needs, gives) in [
+            ("double", "t2", vec![("second-countable", true), ("t2", false)]),
+            ("cone", "second-countable", vec![("biconnected", true)]),
+        ] {
+            let mut def = kb.operators[0].clone();
+            def.id = op.to_string();
+            def.arity = 1;
+            def.lean = Some(format!("{op} {{arg1}}"));
+            kb.operators.push(def);
+            let lit = |role: &str, property: &str, positive| TransferLit {
+                role: role.to_string(),
+                property: property.to_string(),
+                positive,
+            };
+            kb.transfers.push(TransferDef {
+                id: format!("{op}-of-{needs}"),
+                name: String::new(),
+                operator: op.to_string(),
+                axioms: vec![],
+                rule: None,
+                rule_property: None,
+                conditions: vec![],
+                clauses: gives
+                    .into_iter()
+                    .map(|(property, value)| TransferClause {
+                        literals: vec![lit("arg1", needs, false), lit("result", property, value)],
+                        conditions: vec![],
+                        lean: Some(format!("{op}_{needs}")),
+                    })
+                    .collect(),
+                lean: Some(format!("{op}_{needs}")),
+                lean_proof: None,
+                lean_expr: None,
+                forward_lean_expr: None,
+                lean_modules: vec![],
+                hypothetical: false,
+            });
+        }
+        let engine = QueryEngine::from_kb(kb);
+        for input in [
+            // Every named space is Hausdorff, so only a construction such as double(I) can be x.
+            "exists(x, biconnected(cone(x)) & ~t2(x))",
+            // No seed space is noncompact, so every member comes from the candidate search.
+            "exists(f : family, forall(x in f, ~compact(x) & t2(x)) & ~metrizable(prod(f)))",
+        ] {
+            let query = engine.parse(input).unwrap();
+            let run = |deadline| {
+                let budget = SearchBudget::default();
+                prover::evaluate_query_within(&query, &engine.index, budget, false, deadline)
+            };
+            let ample = 1_000_000;
+            let deadline = search::Deadline::after_checks(ample);
+            assert!(matches!(run(deadline).unwrap(), QueryResult::Yes { .. }), "{input}");
+            for checks in 0..ample - deadline.checks_left() {
+                // Either a time-out or the full answer.
+                if let Ok(cut) = run(search::Deadline::after_checks(checks)) {
+                    assert!(matches!(cut, QueryResult::Yes { .. }), "{input}: {checks} checks");
+                }
+            }
+        }
+    }
+
+    #[test]
     fn test_ordinary_limits_do_not_mark_the_matches_incomplete() {
         let mut kb = sample_kb();
         for i in 0..150 {

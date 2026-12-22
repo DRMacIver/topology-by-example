@@ -491,6 +491,26 @@ def test_short_time_limits_never_cut_the_answer_silently(
 
 
 @pytest.mark.integration
+def test_short_time_limits_never_cut_the_witnessed_profiles_silently(real_kb_engine: QueryEngine) -> None:
+    props = ["compact", "t2", "normal", "connected", "metrizable", "separable", "first-countable", "lindelof"]
+
+    def run(timeout_ms: int) -> dict:
+        return real_kb_engine.enumerate_profiles(
+            props, operators=["uniform-cone", "alexandroff-duplicate"], max_depth=2, enumerate_unwitnessed=False,
+            timeout_ms=timeout_ms)
+
+    full = run(0)
+    assert not full["witnessed_truncated"]
+    truncated = 0
+    for timeout_ms in (1, 2, 5, 10, 20, 50, 100):
+        res = run(timeout_ms)
+        truncated += res["witnessed_truncated"]
+        if not res["witnessed_truncated"]:
+            assert res["verified_witnessed"] == full["verified_witnessed"]
+    assert truncated
+
+
+@pytest.mark.integration
 def test_short_time_limits_never_cut_the_impact_silently(real_kb_engine: QueryEngine) -> None:
     query = (
         "exists(x, ~finite(x) & compact(x) & t2(x) & not has-nontrivial-convergent-sequence(x)"
