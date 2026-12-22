@@ -44,7 +44,10 @@ separation property from [T₀](../properties/t0.md) through
 [scatteredness](../properties/scattered.md),
 [discreteness](../properties/discrete.md),
 [metrizability](../properties/metrizable.md),
-[complete metrizability](../properties/completely-metrizable.md), and
+[complete metrizability](../properties/completely-metrizable.md),
+[pseudocompactness](../theorems/wedge-pseudocompact.md),
+[metacompactness](../theorems/wedge-metacompact.md),
+[countable paracompactness](../theorems/wedge-countably-paracompact.md), and
 [countable metacompactness](../properties/countably-metacompact.md).
 
 If both summands have at least two points, the wedge is never

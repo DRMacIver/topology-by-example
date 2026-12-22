@@ -4430,6 +4430,7 @@ public import TopologyByExample.Theorems.WeakSphere
 public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WedgeAndTailProperties
 public import TopologyByExample.Theorems.WedgeCategory
+public import TopologyByExample.Theorems.WedgeCovering
 public import TopologyByExample.Theorems.WedgeDimension
 public import TopologyByExample.Theorems.WedgeGames
 public import TopologyByExample.Theorems.WedgeGroups
