@@ -2291,16 +2291,12 @@ impl DpllEnv {
         let mut changed = false;
 
         // 1. Embeddings & Surjections
-        let embeds: Vec<_> = self.rels.embeds.values().cloned().collect();
-        let surjs: Vec<_> = self.rels.surjects.values().cloned().collect();
-
         for tr in &kb.kb.relational_transfers {
             if tr.relation == "embeds" {
+                // A single map must carry every qualifier the transfer requires.
+                let embeds: Vec<_> = self.rels.embeds_with(tr.embed_quals).cloned().collect();
                 for e in &embeds {
                     if self.rels.homeos.contains(&(e.source, e.target)) {
-                        continue;
-                    }
-                    if !e.quals.entails(tr.embed_quals) {
                         continue;
                     }
                     if !self
@@ -2358,11 +2354,9 @@ impl DpllEnv {
                     }
                 }
             } else if tr.relation == "surjects" {
+                let surjs: Vec<_> = self.rels.surjects_with(tr.map_quals).cloned().collect();
                 for e in &surjs {
                     if self.rels.homeos.contains(&(e.source, e.target)) {
-                        continue;
-                    }
-                    if !e.quals.entails(tr.map_quals) {
                         continue;
                     }
                     if !self
