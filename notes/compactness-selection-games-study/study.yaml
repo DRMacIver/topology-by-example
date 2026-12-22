@@ -10,7 +10,6 @@ properties:
   - well-filtered
   - coherent
   - closed-retracts
-  - semiregular
   - k1-space
   - k2-space
   - compact
@@ -18,7 +17,6 @@ properties:
   - lindelof
   - locally-compact
   - core-compact
-  - nowhere-locally-compact
   - menger
   - strategically-menger
   - rothberger
