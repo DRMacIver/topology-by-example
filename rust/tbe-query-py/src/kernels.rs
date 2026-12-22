@@ -2059,6 +2059,8 @@ pub struct PyLeanLibrary {
     pub(crate) decl_index: rustc_hash::FxHashMap<String, (usize, usize)>,
     /// `(subject_kind, subject_key, mod_idx, anchor)` for content-check modules.
     check_anchors: Vec<(String, String, usize, String)>,
+    /// Unique non-ASCII characters across all parsed modules (for pre-learning `CharTable`).
+    pub(crate) non_ascii_chars: String,
 }
 
 fn parsed_decl_to_py(
@@ -2358,14 +2360,18 @@ pub fn parse_lean_library(
             endpoints,
         })
         .collect();
-    let (arc, decl_index, check_anchors) = py
+    let (arc, decl_index, check_anchors, non_ascii_chars) = py
         .detach(|| -> Result<_, String> {
             let parsed = tbe_kernels::leanparse::parse_files_parallel(&rust_jobs)?;
             let mut decl_index: rustc_hash::FxHashMap<String, (usize, usize)> =
                 rustc_hash::FxHashMap::default();
             decl_index.reserve(parsed.len() * 24);
             let mut check_anchors: Vec<(String, String, usize, String)> = Vec::new();
+            let mut seen_non_ascii: rustc_hash::FxHashSet<char> = rustc_hash::FxHashSet::default();
             for (mod_idx, m) in parsed.iter().enumerate() {
+                for &c in &m.non_ascii_chars {
+                    seen_non_ascii.insert(c);
+                }
                 let is_cc = m.name == "TopologyByExample.Generated.ContentCheck"
                     || m.name.starts_with("TopologyByExample.Generated.ContentCheck.");
                 for (item_idx, it) in m.items.iter().enumerate() {
@@ -2386,7 +2392,10 @@ pub fn parse_lean_library(
                     }
                 }
             }
-            Ok((std::sync::Arc::new(parsed), decl_index, check_anchors))
+            let mut chars_vec: Vec<char> = seen_non_ascii.into_iter().collect();
+            chars_vec.sort_unstable();
+            let non_ascii_chars: String = chars_vec.into_iter().collect();
+            Ok((std::sync::Arc::new(parsed), decl_index, check_anchors, non_ascii_chars))
         })
         .map_err(PyValueError::new_err)?;
     let mut out = Vec::with_capacity(arc.len());
@@ -2413,6 +2422,7 @@ pub fn parse_lean_library(
             modules: arc,
             decl_index,
             check_anchors,
+            non_ascii_chars,
         },
     )?;
     Ok((lib, out))
@@ -2433,7 +2443,7 @@ pub fn load_lean_library(
     let certs = certificates.unwrap_or_default();
     let lean_dir_path = std::path::PathBuf::from(lean_dir);
     let repo_root_path = std::path::PathBuf::from(repo_root);
-    let (arc, decl_index, check_anchors, file_paths, has_compact) = py
+    let (arc, decl_index, check_anchors, non_ascii_chars, file_paths, has_compact) = py
         .detach(|| -> Result<_, String> {
             let jobs = tbe_kernels::leanparse::discover_library_jobs(
                 &lean_dir_path,
@@ -2449,7 +2459,11 @@ pub fn load_lean_library(
                 rustc_hash::FxHashMap::default();
             decl_index.reserve(parsed.len() * 24);
             let mut check_anchors: Vec<(String, String, usize, String)> = Vec::new();
+            let mut seen_non_ascii: rustc_hash::FxHashSet<char> = rustc_hash::FxHashSet::default();
             for (mod_idx, m) in parsed.iter().enumerate() {
+                for &c in &m.non_ascii_chars {
+                    seen_non_ascii.insert(c);
+                }
                 let is_cc = m.name == "TopologyByExample.Generated.ContentCheck"
                     || m.name.starts_with("TopologyByExample.Generated.ContentCheck.");
                 for (item_idx, it) in m.items.iter().enumerate() {
@@ -2470,10 +2484,14 @@ pub fn load_lean_library(
                     }
                 }
             }
+            let mut chars_vec: Vec<char> = seen_non_ascii.into_iter().collect();
+            chars_vec.sort_unstable();
+            let non_ascii_chars: String = chars_vec.into_iter().collect();
             Ok((
                 std::sync::Arc::new(parsed),
                 decl_index,
                 check_anchors,
+                non_ascii_chars,
                 file_paths,
                 has_compact,
             ))
@@ -2503,6 +2521,7 @@ pub fn load_lean_library(
             modules: arc,
             decl_index,
             check_anchors,
+            non_ascii_chars,
         },
     )?;
     Ok((lib, out, file_paths, has_compact))
