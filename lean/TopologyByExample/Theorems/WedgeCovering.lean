@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Operators.Wedge
 public import TopologyByExample.Theorems.CompactnessVariants
+public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 import TopologyByExample.Theorems.HomeomorphInvariance
 import TopologyByExample.Theorems.Metacompactness
 import TopologyByExample.Theorems.Paracompactness
@@ -14,8 +15,9 @@ import TopologyByExample.Theorems.Paracompactness
 /-!
 # Pseudocompactness and covering properties of wedges
 
-A wedge of two spaces at closed points is pseudocompact, metacompact or countably paracompact
-exactly when both summands are. For the covering properties, refinements of the traces of a cover
+A wedge of two spaces at closed points is pseudocompact, metacompact or countably paracompact, or
+has a sigma-locally finite base, exactly when the same holds for both summands. For the covering
+properties, refinements of the traces of a cover
 on the two summands are cut down to miss the basepoints, and a single member of the cover is added
 to cover the glued point.
 
@@ -149,25 +151,11 @@ theorem metacompactSpace_iff (hx : IsClosed {x₀}) (hy : IsClosed {y₀}) :
 
 /-! ### Countable paracompactness -/
 
-/-- A wedge of two spaces at closed points is countably paracompact if and only if both summands
-are. -/
-theorem countablyParacompactSpace_iff (hx : IsClosed {x₀}) (hy : IsClosed {y₀}) :
-    CountablyParacompactSpace (WedgeAt X Y x₀ y₀) ↔
-      CountablyParacompactSpace X ∧ CountablyParacompactSpace Y := by
-  refine ⟨fun _ ↦ ⟨(isClosedEmbedding_inl (x₀ := x₀) hy).countablyParacompactSpace,
-    (isClosedEmbedding_inr (y₀ := y₀) hx).countablyParacompactSpace⟩, ?_⟩
-  rintro ⟨hX, hY⟩
-  refine ⟨fun U hUc hUo hU ↦ ?_⟩
-  obtain ⟨u, hu, hg⟩ := mem_sUnion.mp (hU.symm ▸ mem_univ glue : glue ∈ ⋃₀ U)
-  obtain ⟨V, hVo, hV, hVf, hVU⟩ := hX.locallyFinite_refinement (preimage inl '' U)
-    (hUc.image _) (forall_mem_image.mpr fun s hs ↦ (hUo s hs).preimage continuous_inl)
-    (traces_cover inl hU)
-  obtain ⟨W, hWo, hW, hWf, hWU⟩ := hY.locallyFinite_refinement (preimage inr '' U)
-    (hUc.image _) (forall_mem_image.mpr fun s hs ↦ (hUo s hs).preimage continuous_inr)
-    (traces_cover inr hU)
-  refine ⟨glued V W u, isOpen_of_mem_glued hx hy (hUo u hu) hVo hWo, sUnion_glued hg hV hW,
-    locallyFinite_subtype_iff.mpr fun z ↦ ?_,
-    glued_refines hu (fun v hv ↦ by simpa using hVU v hv) fun w hw ↦ by simpa using hWU w hw⟩
+/-- Locally finite families on the two summands give a locally finite family on the wedge. -/
+theorem locallyFinite_glued (hx : IsClosed {x₀}) (hy : IsClosed {y₀})
+    (hVf : LocallyFinite fun v : V ↦ (v : Set X)) (hWf : LocallyFinite fun w : W ↦ (w : Set Y)) :
+    LocallyFinite fun v : glued V W u ↦ (v : Set (WedgeAt X Y x₀ y₀)) := by
+  refine locallyFinite_subtype_iff.mpr fun z ↦ ?_
   cases z with
   | glue =>
     obtain ⟨s, hs, hsf⟩ := locallyFinite_subtype_iff.mp hVf x₀
@@ -202,6 +190,92 @@ theorem countablyParacompactSpace_iff (hx : IsClosed {x₀}) (hy : IsClosed {y�
       simp
     · rw [inr_injective.preimage_image]
       exact fun v hv ↦ ⟨hv.1, hv.2.mono (inter_subset_inter_right _ (sdiff_subset.trans hs'))⟩
+
+/-- A wedge of two spaces at closed points is countably paracompact if and only if both summands
+are. -/
+theorem countablyParacompactSpace_iff (hx : IsClosed {x₀}) (hy : IsClosed {y₀}) :
+    CountablyParacompactSpace (WedgeAt X Y x₀ y₀) ↔
+      CountablyParacompactSpace X ∧ CountablyParacompactSpace Y := by
+  refine ⟨fun _ ↦ ⟨(isClosedEmbedding_inl (x₀ := x₀) hy).countablyParacompactSpace,
+    (isClosedEmbedding_inr (y₀ := y₀) hx).countablyParacompactSpace⟩, ?_⟩
+  rintro ⟨hX, hY⟩
+  refine ⟨fun U hUc hUo hU ↦ ?_⟩
+  obtain ⟨u, hu, hg⟩ := mem_sUnion.mp (hU.symm ▸ mem_univ glue : glue ∈ ⋃₀ U)
+  obtain ⟨V, hVo, hV, hVf, hVU⟩ := hX.locallyFinite_refinement (preimage inl '' U)
+    (hUc.image _) (forall_mem_image.mpr fun s hs ↦ (hUo s hs).preimage continuous_inl)
+    (traces_cover inl hU)
+  obtain ⟨W, hWo, hW, hWf, hWU⟩ := hY.locallyFinite_refinement (preimage inr '' U)
+    (hUc.image _) (forall_mem_image.mpr fun s hs ↦ (hUo s hs).preimage continuous_inr)
+    (traces_cover inr hU)
+  refine ⟨glued V W u, isOpen_of_mem_glued hx hy (hUo u hu) hVo hWo, sUnion_glued hg hV hW,
+    locallyFinite_glued hx hy hVf hWf,
+    glued_refines hu (fun v hv ↦ by simpa using hVU v hv) fun w hw ↦ by simpa using hWU w hw⟩
+
+/-! ### Sigma-locally finite bases -/
+
+/-- A wedge of two spaces at closed points has a sigma-locally finite base if and only if both
+summands do. -/
+theorem sigmaLocallyFiniteBase_iff (hx : IsClosed {x₀}) (hy : IsClosed {y₀}) :
+    SigmaLocallyFiniteBase (WedgeAt X Y x₀ y₀) ↔
+      SigmaLocallyFiniteBase X ∧ SigmaLocallyFiniteBase Y := by
+  refine ⟨fun _ ↦ ⟨sigmaLocallyFiniteBase_of_isInducing
+      (isClosedEmbedding_inl (x₀ := x₀) hy).isEmbedding.isInducing,
+    sigmaLocallyFiniteBase_of_isInducing
+      (isClosedEmbedding_inr (y₀ := y₀) hx).isEmbedding.isInducing⟩, ?_⟩
+  rintro ⟨hX, hY⟩
+  obtain ⟨B, hB, hBf⟩ := hX.exists_basis
+  obtain ⟨C, hC, hCf⟩ := hY.exists_basis
+  have hcB : {b ∈ ⋃ n, B n | x₀ ∈ b}.Countable := by
+    refine (countable_iUnion fun n ↦ ((hBf n).point_finite x₀).countable.image Subtype.val).mono ?_
+    rintro b ⟨hb, hm⟩
+    obtain ⟨n, hn⟩ := mem_iUnion.mp hb
+    exact mem_iUnion.mpr ⟨n, ⟨b, hn⟩, hm, rfl⟩
+  have hcC : {c ∈ ⋃ n, C n | y₀ ∈ c}.Countable := by
+    refine (countable_iUnion fun n ↦ ((hCf n).point_finite y₀).countable.image Subtype.val).mono ?_
+    rintro b ⟨hb, hm⟩
+    obtain ⟨n, hn⟩ := mem_iUnion.mp hb
+    exact mem_iUnion.mpr ⟨n, ⟨b, hn⟩, hm, rfl⟩
+  obtain ⟨b₀, hb₀, hxb, -⟩ := hB.exists_subset_of_mem_open (mem_univ x₀) isOpen_univ
+  obtain ⟨c₀, hc₀, hyc, -⟩ := hC.exists_subset_of_mem_open (mem_univ y₀) isOpen_univ
+  obtain ⟨G, hG⟩ := (hcB.prod hcC).exists_eq_range ⟨(b₀, c₀), ⟨hb₀, hxb⟩, hc₀, hyc⟩
+  have hGm : ∀ n, G n ∈ {b ∈ ⋃ n, B n | x₀ ∈ b} ×ˢ {c ∈ ⋃ n, C n | y₀ ∈ c} := fun n ↦
+    hG ▸ mem_range_self n
+  let D : ℕ → Set (Set (WedgeAt X Y x₀ y₀)) := fun n ↦
+    glued (B n) (C n) (inl '' (G n).1 ∪ inr '' (G n).2)
+  refine ⟨⟨D, isTopologicalBasis_of_isOpen_of_nhds ?_ ?_, fun n ↦
+    locallyFinite_glued hx hy (hBf n) (hCf n)⟩⟩
+  · intro v hv
+    obtain ⟨n, hn⟩ := mem_iUnion.mp hv
+    exact isOpen_of_mem_glued hx hy
+      (isOpen_union_image (hB.isOpen (hGm n).1.1) (hC.isOpen (hGm n).2.1) (hGm n).1.2 (hGm n).2.2)
+      (fun b hb ↦ hB.isOpen (mem_iUnion.mpr ⟨n, hb⟩))
+      (fun c hc ↦ hC.isOpen (mem_iUnion.mpr ⟨n, hc⟩)) v hn
+  · intro z O hz hO
+    obtain ⟨hl, hr⟩ := (isOpen_iff O).mp hO
+    cases z with
+    | glue =>
+      obtain ⟨b, hb, hxb, hbO⟩ := hB.exists_subset_of_mem_open (a := x₀) (by simpa) hl
+      obtain ⟨c, hc, hyc, hcO⟩ := hC.exists_subset_of_mem_open (a := y₀) (by simpa) hr
+      obtain ⟨n, hn⟩ : (b, c) ∈ range G := hG ▸ ⟨⟨hb, hxb⟩, hc, hyc⟩
+      refine ⟨_, mem_iUnion.mpr ⟨n, mem_insert _ _⟩, ?_, ?_⟩
+      · rw [hn]
+        exact .inl ⟨x₀, hxb, inl_base⟩
+      · rw [hn]
+        exact union_subset (image_subset_iff.mpr hbO) (image_subset_iff.mpr hcO)
+    | left x =>
+      obtain ⟨b, hb, hxb, hbO⟩ := hB.exists_subset_of_mem_open (a := x.val)
+        (by rwa [mem_preimage, inl_of_ne x.property]) hl
+      obtain ⟨n, hn⟩ := mem_iUnion.mp hb
+      exact ⟨_, mem_iUnion.mpr ⟨n, .inr (.inl ⟨b, hn, rfl⟩)⟩,
+        ⟨x.val, ⟨hxb, x.property⟩, inl_of_ne x.property⟩,
+        image_subset_iff.mpr (sdiff_subset.trans hbO)⟩
+    | right y =>
+      obtain ⟨c, hc, hyc, hcO⟩ := hC.exists_subset_of_mem_open (a := y.val)
+        (by rwa [mem_preimage, inr_of_ne y.property]) hr
+      obtain ⟨n, hn⟩ := mem_iUnion.mp hc
+      exact ⟨_, mem_iUnion.mpr ⟨n, .inr (.inr ⟨c, hn, rfl⟩)⟩,
+        ⟨y.val, ⟨hyc, y.property⟩, inr_of_ne y.property⟩,
+        image_subset_iff.mpr (sdiff_subset.trans hcO)⟩
 
 /-! ### Semiregularity of the summands -/
 
@@ -283,6 +357,14 @@ theorem countablyParacompactSpace_iff :
       CountablyParacompactSpace X ∧ CountablyParacompactSpace Y :=
   (Homeomorph.countablyParacompactSpace_iff equivWedgeAt).trans
     (WedgeAt.countablyParacompactSpace_iff (isClosed_canonicalBasepoint hX)
+      (isClosed_canonicalBasepoint hY))
+
+/-- A closed-point wedge has a sigma-locally finite base if and only if both summands do. -/
+theorem sigmaLocallyFiniteBase_iff :
+    SigmaLocallyFiniteBase (ClosedPointWedge X Y) ↔
+      SigmaLocallyFiniteBase X ∧ SigmaLocallyFiniteBase Y :=
+  (Homeomorph.sigmaLocallyFiniteBase_iff equivWedgeAt).trans
+    (WedgeAt.sigmaLocallyFiniteBase_iff (isClosed_canonicalBasepoint hX)
       (isClosed_canonicalBasepoint hY))
 
 /-- A Hausdorff left summand of a semiregular closed-point wedge is semiregular. -/

@@ -47,7 +47,8 @@ separation property from [T₀](../properties/t0.md) through
 [complete metrizability](../properties/completely-metrizable.md),
 [pseudocompactness](../theorems/wedge-pseudocompact.md),
 [metacompactness](../theorems/wedge-metacompact.md),
-[countable paracompactness](../theorems/wedge-countably-paracompact.md), and
+[countable paracompactness](../theorems/wedge-countably-paracompact.md),
+[having a σ-locally finite base](../theorems/wedge-sigma-locally-finite-base.md), and
 [countable metacompactness](../properties/countably-metacompact.md).
 
 If both summands have at least two points, the wedge is never
