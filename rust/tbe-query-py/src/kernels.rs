@@ -1270,8 +1270,8 @@ impl PyUnitPropagator {
             .ok_or_else(|| PyValueError::new_err("a literal is zero or of a variable out of range"))
     }
 
-    /// ``(True, literals)`` with the literals the assumptions set and propagate, in the order
-    /// set, or ``(False, [])`` on a conflict. Not among them: the literals the clauses give on
+    /// ``(True, literals)`` with the literals the assumptions set and propagate, in no particular
+    /// order, or ``(False, [])`` on a conflict. Not among them: the literals the clauses give on
     /// their own, and those that ``given`` sets and propagates (the propagation is that of the
     /// clauses with the literals of ``given`` as further unit clauses).
     #[pyo3(signature = (assumptions, given=Vec::new()))]
@@ -1285,8 +1285,8 @@ impl PyUnitPropagator {
 
     /// The distinct ``(signs, flag)`` over all pairs of a member of ``outer`` and one of
     /// ``inner``, each an ``(assumptions, flag)``: a result is flagged if either argument is.
-    /// Character ``i`` of ``signs`` describes the propagation with ``given`` (as in
-    /// ``propagate``) at ``columns[i] = (variable, zero, preset)``: ``0`` if the variable has
+    /// Character ``i`` of ``signs`` describes ``propagate(given + assumptions)`` at
+    /// ``columns[i] = (variable, zero, preset)``: ``0`` if the variable has
     /// the value ``zero``, ``1`` if it has the other one, and else ``?``, or the ``0`` or ``1``
     /// belonging to the value ``preset`` unless that is ``None``. Variable 0 has no value.
     /// ``None`` if a pair is inconsistent.

@@ -3871,13 +3871,25 @@ def _greedy_distinct_count(
     shared settled property, guaranteeing a sound lower bound on the number of
     distinct complete profiles realised.
     """
-    distinct: list[Mapping[str, bool]] = list(seed_profiles)
-    ordered = sorted(profiles, key=len, reverse=True)
-    for prof in ordered:
+    bit: dict[str, int] = {}
+
+    def masks(profile: Mapping[str, bool]) -> tuple[int, int]:
+        """The settled properties and the true ones."""
+        settled = true = 0
+        for p, v in profile.items():
+            b = bit.setdefault(p, 1 << len(bit))
+            settled |= b
+            if v:
+                true |= b
+        return settled, true
+
+    distinct = [masks(prof) for prof in seed_profiles]
+    for prof in sorted(profiles, key=len, reverse=True):
         if not prof:
             continue
-        if all(any(p in other and other[p] != v for p, v in prof.items()) for other in distinct):
-            distinct.append(prof)
+        settled, true = masks(prof)
+        if all(settled & known & (true ^ other) for known, other in distinct):
+            distinct.append((settled, true))
     return len(distinct)
 
 

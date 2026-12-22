@@ -302,6 +302,47 @@ def test_product_propagation_agrees_between_estimates_and_snapshots():
     assert products(full) == products(reduced) == [([{"a": False, sums.EMPTY: False}], set())]
 
 
+def test_native_product_rows_agree_with_the_python_propagation(monkeypatch):
+    from itertools import product
+
+    from topology_by_example import profile_dag
+    from topology_by_example.profile_dag import OperatorEngine
+
+    if profile_dag._NATIVE_UNIT is None:
+        pytest.skip("needs the Rust extension")
+    # "u" is a unit of the theory, and "missing" has no variable in it.
+    props = ("a", "b", "u", sums.EMPTY, "connected", sums.HFPP)
+    theory = TheoryCNF(props, {s: i for i, s in enumerate(props, 1)}, ((3,), (-1, 2)), {})
+    op = SimpleNamespace(arity=2, lean="X × Y", stub=False)
+    clauses = [
+        (("result", sums.EMPTY, False),),
+        (("arg1", "a", False), ("arg2", "b", False), ("result", "a", True)),
+        (("arg1", "a", True), ("result", "b", False)),
+        (("arg1", "connected", False), ("arg2", "connected", False), ("result", "connected", True)),
+        (("arg1", sums.HFPP, True), ("result", sums.HFPP, False)),
+        (("arg2", sums.HFPP, True), ("result", sums.HFPP, False)),
+    ]
+    transfer = SimpleNamespace(kind="transfer", operator="product", status="lean", axioms=(),
+                               conditions=(), rule=None, clauses=clauses)
+    content = SimpleNamespace(operators={"product": op}, theorems={"t": transfer})
+    rows = []
+    for values in product((None, False, True), repeat=4):
+        row = {p: v for p, v in zip(("a", "b", "connected", sums.HFPP), values) if v is not None}
+        if not (row.get("a") and row.get("b") is False):
+            rows.append(row | {sums.EMPTY: False})
+    code = sums.RowCode({"a": True, "u": True, "missing": False}, ("b",))
+
+    def coded():
+        with OperatorEngine(content, theory) as engine:
+            (found,) = sums._product_batches(engine, rows, rows, code=code)
+            return found
+
+    native = coded()
+    monkeypatch.setattr(OperatorEngine, "coded_results", lambda *args: None)
+    assert coded() == native
+    assert len(native) > 5 and {avoids for _, avoids in native} == {False, True}
+
+
 @pytest.mark.parametrize("side", ["left", "right"])
 def test_product_supplier_avoiding_every_marker(monkeypatch, side):
     from topology_by_example.profile_dag import OperatorEngine
