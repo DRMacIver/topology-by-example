@@ -8,7 +8,7 @@ concerns:
     fixed-point-property, homeomorphism-fixed-point-property, nontrivial-point-stabilizers,
     rigid, finite-homeomorphism-group, abelian-homeomorphism-group, torsion-homeomorphism-group]
 status: lean
-lean: TopologyByExample.Crown.properties
+lean: TopologyByExample.TipPair.properties
 ---
 ## Statement
 

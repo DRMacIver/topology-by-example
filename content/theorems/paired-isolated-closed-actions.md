@@ -5,7 +5,7 @@ concerns:
   properties: [has-isolated-point, has-closed-point, rigid,
     nontrivial-point-stabilizers, homeomorphism-fixed-point-property]
 status: lean
-lean: TopologyByExample.Crown.actions
+lean: TopologyByExample.TipPair.actions
 ---
 ## Statement
 

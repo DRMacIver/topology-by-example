@@ -25,7 +25,7 @@ open Set Topology
 open Cardinal hiding univ
 open Ordinal hiding univ
 
-namespace TopologyByExample.Crown
+namespace TopologyByExample.TipPair
 
 open MinChains (Marks)
 
@@ -34,7 +34,7 @@ universe u
 /-- The group action remains free when it was free on the original points. -/
 theorem free {X : Type u} [TopologicalSpace X] [Nontrivial (Marks X)]
     (h : ∀ f : X ≃ₜ X, ∀ x, f x = x → f = Homeomorph.refl _) :
-    ∀ e : Crown X ≃ₜ Crown X, ∀ y, e y = y → e = Homeomorph.refl _ := by
+    ∀ e : TipPair X ≃ₜ TipPair X, ∀ y, e y = y → e = Homeomorph.refl _ := by
   obtain ⟨E, -, he⟩ := actions (X := X)
   intro e y hy
   obtain ⟨f, rfl⟩ := E.surjective e
@@ -74,4 +74,4 @@ theorem intervals {a : Ordinal.{u}} (ha : Order.IsSuccLimit a) (k : ℕ) :
     exact Subtype.ext ((eq i).symm.trans ((congrArg PairedInterval.origin h).trans (eq j)))
   simpa using Nat.card_le_card_of_injective f hinj
 
-end TopologyByExample.Crown
+end TopologyByExample.TipPair

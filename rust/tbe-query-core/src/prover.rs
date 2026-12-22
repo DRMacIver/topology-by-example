@@ -2435,36 +2435,42 @@ impl<'a> ProverState<'a> {
                 return None;
             }
             if probe.check_consistency_ok(self.kb).is_ok() {
-                if let Some(edge) = probe.rels.embeds.get(&(s_id, t_id)) {
-                    if edge.quals.entails(quals) {
-                        let (eng, lean) = match &edge.prov {
-                            RelProvenance::QueryAssumption => (
-                                format!("By assumption, {source} embeds in {target}."),
-                                "by assumption".to_string(),
-                            ),
-                            RelProvenance::Structural { desc, lean }
-                            | RelProvenance::Upgrade { desc, lean } => (desc.clone(), lean.clone()),
-                            RelProvenance::Concrete { lean, .. } => {
-                                (format!("{source} embeds in {target}."), lean.clone())
-                            }
-                            RelProvenance::Composed { .. } => (
-                                format!("{source} embeds in {target} by composition of embeddings."),
-                                "Topology.IsEmbedding.comp".to_string(),
-                            ),
-                            RelProvenance::Reflexive => (
-                                format!("{source} embeds in itself."),
-                                "⟨id, Topology.IsEmbedding.id⟩".to_string(),
-                            ),
-                        };
-                        return Some(ProofNode::DirectAtom {
-                            atom: format!("{source} embeds in {target}"),
-                            english: eng,
-                            lean_term: lean,
-                            imports: Vec::new(),
-                            cited_theorems: Vec::new(),
-                            cited_spaces: Vec::new(),
-                        });
-                    }
+                if let Some(edge) = probe.rels.find_embed(s_id, t_id, quals) {
+                    let (eng, lean) = match &edge.prov {
+                        RelProvenance::QueryAssumption => (
+                            format!("By assumption, {source} embeds in {target}."),
+                            "by assumption".to_string(),
+                        ),
+                        RelProvenance::Structural { desc, lean }
+                        | RelProvenance::Upgrade { desc, lean } => (desc.clone(), lean.clone()),
+                        RelProvenance::Concrete { lean, .. } => {
+                            (format!("{source} embeds in {target}."), lean.clone())
+                        }
+                        RelProvenance::Composed { .. } => (
+                            format!("{source} embeds in {target} by composition of embeddings."),
+                            "Topology.IsEmbedding.comp".to_string(),
+                        ),
+                        RelProvenance::Reflexive => (
+                            format!("{source} embeds in itself."),
+                            "⟨id, Topology.IsEmbedding.id⟩".to_string(),
+                        ),
+                    };
+                    let from_given = match &edge.prov {
+                        RelProvenance::QueryAssumption
+                        | RelProvenance::Upgrade { .. }
+                        | RelProvenance::Composed { .. } => {
+                            crate::proof::embedding_goal_term(edge, quals, |id| probe.space_lean(id, self.kb))
+                        }
+                        _ => None,
+                    };
+                    return Some(ProofNode::DirectAtom {
+                        atom: format!("{source} embeds in {target}"),
+                        english: eng,
+                        lean_term: from_given.unwrap_or(lean),
+                        imports: Vec::new(),
+                        cited_theorems: Vec::new(),
+                        cited_spaces: Vec::new(),
+                    });
                 }
             }
         }
@@ -2501,24 +2507,25 @@ impl<'a> ProverState<'a> {
             env.space_by_expr.get(source),
             env.space_by_expr.get(target),
         ) {
-            if let Some(edge) = env.rels.surjects.get(&(sid, tid)) {
-                if edge.quals.entails(quals) {
-                    return Some(ProofNode::DirectAtom {
-                        atom: format!("{target} is {} image of {source}", quals.label()),
-                        english: format!(
-                            "Follows from the assumed {} surjection from {} onto {} (since {} implies {}).",
-                            edge.quals.label(),
-                            render_space_english(source, self.kb),
-                            render_space_english(target, self.kb),
-                            edge.quals.label(),
-                            quals.label()
-                        ),
-                        lean_term: "(by rcases h_guard with ⟨f, hf⟩; exact ⟨f, by tauto⟩)".to_string(),
-                        imports: Vec::new(),
-                        cited_theorems: Vec::new(),
-                        cited_spaces: Vec::new(),
-                    });
-                }
+            if let Some(edge) = env.rels.find_surject(sid, tid, quals) {
+                return Some(ProofNode::DirectAtom {
+                    atom: format!("{target} is {} image of {source}", quals.label()),
+                    english: format!(
+                        "Follows from the assumed {} surjection from {} onto {} (since {} implies {}).",
+                        edge.quals.label(),
+                        render_space_english(source, self.kb),
+                        render_space_english(target, self.kb),
+                        edge.quals.label(),
+                        quals.label()
+                    ),
+                    lean_term: crate::proof::surjection_goal_term(edge, quals, |id| env.space_lean(id, self.kb))
+                        .unwrap_or_else(|| {
+                            "(by rcases h_guard with ⟨f, hf⟩; exact ⟨f, by tauto⟩)".to_string()
+                        }),
+                    imports: Vec::new(),
+                    cited_theorems: Vec::new(),
+                    cited_spaces: Vec::new(),
+                });
             }
         }
 
@@ -2640,22 +2647,21 @@ impl<'a> ProverState<'a> {
             let s_id = probe.intern_space(source, self.kb);
             let t_id = probe.intern_space(target, self.kb);
             let _ = probe.rels.close(&[]);
-            if let Some(edge) = probe.rels.surjects.get(&(s_id, t_id)) {
-                if edge.quals.entails(quals) {
-                    return Some(ProofNode::DirectAtom {
-                        atom: format!("{target} is image of {source}"),
-                        english: format!(
-                            "{} is a {} image of {}.",
-                            render_space_english(target, self.kb),
-                            quals.label(),
-                            render_space_english(source, self.kb)
-                        ),
-                        lean_term: "by assumption".to_string(),
-                        imports: Vec::new(),
-                        cited_theorems: Vec::new(),
-                        cited_spaces: Vec::new(),
-                    });
-                }
+            if let Some(edge) = probe.rels.find_surject(s_id, t_id, quals) {
+                return Some(ProofNode::DirectAtom {
+                    atom: format!("{target} is image of {source}"),
+                    english: format!(
+                        "{} is a {} image of {}.",
+                        render_space_english(target, self.kb),
+                        quals.label(),
+                        render_space_english(source, self.kb)
+                    ),
+                    lean_term: crate::proof::surjection_goal_term(edge, quals, |id| probe.space_lean(id, self.kb))
+                        .unwrap_or_else(|| "by assumption".to_string()),
+                    imports: Vec::new(),
+                    cited_theorems: Vec::new(),
+                    cited_spaces: Vec::new(),
+                });
             }
         }
         None

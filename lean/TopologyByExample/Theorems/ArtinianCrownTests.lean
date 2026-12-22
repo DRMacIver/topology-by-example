@@ -28,7 +28,7 @@ public section
 
 open Set Topology ContinuousMap
 
-namespace TopologyByExample.Crown
+namespace TopologyByExample.TipPair
 
 open MinChains (Marks)
 
@@ -36,12 +36,12 @@ variable {X : Type*} [TopologicalSpace X]
 
 /-- A fixed-point-free map on the original space gives one on the extension. -/
 theorem not_fixed [Nontrivial (Marks X)] (h : ¬FixedPointProperty X) :
-    ¬FixedPointProperty (Crown X) := by
+    ¬FixedPointProperty (TipPair X) := by
   intro hc
   apply h
   refine ⟨fun f hf ↦ ?_⟩
   choose g hg using fun i : Marks X ↦ exists_ne i
-  let k : Crown X → Crown X
+  let k : TipPair X → TipPair X
     | old x => old (f x)
     | link i => old (f i.val)
     | tip i => tip (g i)
@@ -55,13 +55,13 @@ theorem not_fixed [Nontrivial (Marks X)] (h : ¬FixedPointProperty X) :
 variable [ArtinianSpace X]
 
 /-- Pointed contractions exist throughout the extension of an ultraconnected space. -/
-theorem all_pointed [UltraconnectedSpace X] (z : Crown X) :
+theorem all_pointed [UltraconnectedSpace X] (z : TipPair X) :
     HomotopicRel (ContinuousMap.id _) (ContinuousMap.const _ z) {z} :=
   pointed z (ArtinianSpace.pointed_ultraconnected _)
 
 /-- For each dimension bound the number of tips is the only obstruction. -/
 theorem dimension [Nonempty (Marks X)] (d : ℕ) :
-    CoveringDimLe (Crown X) d ↔ Nat.card (Marks X) ≤ d + 1 := by
+    CoveringDimLe (TipPair X) d ↔ Nat.card (Marks X) ≤ d + 1 := by
   classical
   have : Finite (Marks X) := MinChains.finite_marks
   obtain ⟨i⟩ := ‹Nonempty (Marks X)›
@@ -104,4 +104,4 @@ theorem dimension [Nonempty (Marks X)] (d : ℕ) :
   exact ((ncard_image_le (finite_univ : (univ : Set (Marks X)).Finite)).trans
     (ncard_le_card _)).trans hn
 
-end TopologyByExample.Crown
+end TopologyByExample.TipPair

@@ -85,6 +85,7 @@ pub struct ThmHead {
     pub draft_html: FxHashMap<String, String>,
     /// Content-relative path (e.g. `properties/compact.md`, `spaces/foo/index.md`) ->
     /// `Some(output_page)` if listed, or `None` if excluded (recorded in `exclusions.links`).
+    #[serde(default)]
     pub content_url: FxHashMap<String, Option<String>>,
     /// Already-linted TeX formulas from `render._VALID_TEX`.
     pub valid_tex: Vec<String>,
@@ -159,7 +160,7 @@ pub struct TheoremSite {
     pub cond_words: Vec<Words>,
     pub slices: FxHashMap<String, String>,
     pub draft_html: FxHashMap<String, String>,
-    pub content_url: FxHashMap<String, Option<String>>,
+    pub content_url: Arc<FxHashMap<String, Option<String>>>,
     pub valid_tex: FxHashSet<String>,
     pub theorems: Vec<ThmRecord>,
     pub cell_table: Option<Arc<cells::Table>>,

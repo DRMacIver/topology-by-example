@@ -41,24 +41,24 @@ variable {X : Type u} [TopologicalSpace X]
 theorem crown [Finite F] [T0Space F] [ConnectedSpace F] [HomeomorphismFixedPointProperty F]
     [Infinite X] [ArtinianSpace X] [T0Space X] [UltraconnectedSpace X]
     (h : ¬CompactSpace X) (hn : Nat.card (MinChains.Marks X) = 2) :
-    Properties F (Crown.Model X (Nat.card F + 1)) := by
+    Properties F (TipPair.Model X (Nat.card F + 1)) := by
   let k := Nat.card F + 1
-  let Y := Crown.Model X k
+  let Y := TipPair.Model X k
   have : Finite (MinChains.Marks X) := MinChains.finite_marks
   have : Nontrivial (MinChains.Marks X) := (Finite.one_lt_card_iff_nontrivial
     (α := MinChains.Marks X)).mp (by omega)
   have he : Nonempty (Bool ≃ MinChains.Marks X) :=
     Finite.card_eq.mp (by rw [hn, Nat.card_eq_fintype_card]; decide)
   obtain ⟨b⟩ := he
-  have H := Crown.properties h k
+  have H := TipPair.properties h k
   have : ArtinianSpace Y := H.artinian
   have : T0Space Y := H.t0
   have : CompactSpace Y := H.compact
   have : Infinite Y := aleph0_le_mk_iff.mp (H.size.symm ▸ aleph0_le_mk X)
   have : ContractibleSpace Y := PointedContractions.contractible H.pointed
-  have : UltraconnectedSpace (common Y) := Crown.ultra_common
-  obtain ⟨c⟩ := Crown.has_common (X := X) (k := k)
-  exact properties (b.trans (Crown.endpoints k)) c Crown.lower_links Crown.linked
+  have : UltraconnectedSpace (common Y) := TipPair.ultra_common
+  obtain ⟨c⟩ := TipPair.has_common (X := X) (k := k)
+  exact properties (b.trans (TipPair.endpoints k)) c TipPair.lower_links TipPair.linked
     H.initial H.notCoherent H.notExtremal H.notFixed H.notCut
 
 open ChainAttachment

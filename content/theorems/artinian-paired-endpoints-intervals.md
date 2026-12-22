@@ -6,7 +6,7 @@ concerns:
     pointed-contractions, fixed-point-property, homeomorphism-fixed-point-property,
     finite-homeomorphism-group, nontrivial-point-stabilizers]
 status: lean
-lean: TopologyByExample.Crown.intervals
+lean: TopologyByExample.TipPair.intervals
 ---
 ## Statement
 

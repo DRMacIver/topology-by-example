@@ -1438,7 +1438,18 @@ def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ..
     lo_html = _FAST_LO_HTML
     esc = _escape_token
     fallback_needed = False
-    ident_cache: dict[str, str] = {}
+    # Cache token -> (href_or_none, plain_escaped, linked_html) per (namespace, opens) on `resolve`
+    # so consecutive declarations in the same module/namespace skip redundant `resolve()` lookups.
+    scope_key = (namespace, opens)
+    cache_store = getattr(resolve, "_hl_scope_cache", None)
+    if cache_store is not None and cache_store[0] == scope_key:
+        ident_cache: dict[str, tuple[str | None, str, str]] = cache_store[1]
+    else:
+        ident_cache = {}
+        try:
+            resolve._hl_scope_cache = (scope_key, ident_cache)  # type: ignore[attr-defined]
+        except AttributeError:
+            pass
     ident_cache_get = ident_cache.get
 
     def _repl(m: re.Match[str]) -> str:
@@ -1448,14 +1459,15 @@ def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ..
         if idx == 1:
             hit = ident_cache_get(v)
             if hit is not None:
-                return hit
+                h_href, h_plain, h_linked = hit
+                return h_plain if (h_href is None or h_href == self_href) else h_linked
             if "." not in v:
                 h = kw_html.get(v)
                 if h is not None:
-                    ident_cache[v] = h
+                    ident_cache[v] = (None, h, h)
                     return h
                 if v in err_kws:
-                    ident_cache[v] = v
+                    ident_cache[v] = (None, v, v)
                     return v
                 if not v.isidentifier():
                     km = _FAST_KW_PREFIX_RE.match(v)
@@ -1464,9 +1476,12 @@ def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ..
                         return ""
                 href = resolve(v, namespace, opens)
                 ev = esc(v) if "'" in v else v
-                res = f'<a href="{esc(href)}">{ev}</a>' if href and href != self_href else ev
-                ident_cache[v] = res
-                return res
+                if href:
+                    linked = f'<a href="{esc(href)}">{ev}</a>'
+                    ident_cache[v] = (href, ev, linked)
+                    return ev if href == self_href else linked
+                ident_cache[v] = (None, ev, ev)
+                return ev
             segs = v.split(".")
             for seg in segs:
                 if seg in word_kws or seg in err_kws:
@@ -1484,15 +1499,16 @@ def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ..
                 href = resolve(head, namespace, opens)
                 if href:
                     break
-            if href and href != self_href:
+            ev = esc(v) if "'" in v else v
+            if href:
                 rest = v[len(head):]
                 ehead = esc(head) if "'" in head else head
                 erest = esc(rest) if "'" in rest else rest
-                res = f'<a href="{esc(href)}">{ehead}</a>{erest}'
-            else:
-                res = esc(v) if "'" in v else v
-            ident_cache[v] = res
-            return res
+                linked = f'<a href="{esc(href)}">{ehead}</a>{erest}'
+                ident_cache[v] = (href, ev, linked)
+                return ev if href == self_href else linked
+            ident_cache[v] = (None, ev, ev)
+            return ev
         if idx == 2 or idx == 4:
             return lo_html[v]
         if idx == 5:
@@ -1504,12 +1520,16 @@ def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ..
         if idx == 7:
             hit = ident_cache_get(v)
             if hit is not None:
-                return hit
+                h_href, h_plain, h_linked = hit
+                return h_plain if (h_href is None or h_href == self_href) else h_linked
             href = resolve(v, namespace, opens)
             ev = esc(v) if "'" in v else v
-            res = f'<a href="{esc(href)}">{ev}</a>' if href and href != self_href else ev
-            ident_cache[v] = res
-            return res
+            if href:
+                linked = f'<a href="{esc(href)}">{ev}</a>'
+                ident_cache[v] = (href, ev, linked)
+                return ev if href == self_href else linked
+            ident_cache[v] = (None, ev, ev)
+            return ev
         return f'<span class="lo">{esc(v)}</span>'
 
     rendered = _FAST_TOKEN_RE.sub(_repl, code)

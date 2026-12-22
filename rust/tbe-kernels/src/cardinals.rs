@@ -87,11 +87,22 @@ impl Strings {
     }
 }
 
-/// The two ways a closure can fail; the caller reruns the reference, which raises the error.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+/// Details of a strict cycle (`Order.add` raises `ValueError`) so the Python binding can raise
+/// the exact reference error message without re-running `deduce_reference`.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct InconsistentError {
+    pub a: u16,
+    pub b: u16,
+    pub proof: [Vec<String>; 3],
+    pub rev_strict: bool,
+    pub rev_trail: [Vec<String>; 3],
+}
+
+/// The two ways a closure can fail.
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Failure {
     /// a strict cycle (`Order.add` raises)
-    Inconsistent,
+    Inconsistent(Box<InconsistentError>),
     /// a path the fixed point reads unconditionally is absent, or a symbol is out of range
     Missing,
 }
@@ -189,6 +200,15 @@ impl Graph {
         (self.trails.len() - 1) as u32
     }
 
+    fn extract_trail(&self, t: u32) -> [Vec<String>; 3] {
+        let tr = &self.trails[t as usize];
+        [
+            tr.parts[0].iter().map(|&i| self.strings.list[i as usize].clone()).collect(),
+            tr.parts[1].iter().map(|&i| self.strings.list[i as usize].clone()).collect(),
+            tr.parts[2].iter().map(|&i| self.strings.list[i as usize].clone()).collect(),
+        ]
+    }
+
     /// `Order.add`.
     fn add(&mut self, a: u16, b: u16, proof: u32, strict: bool) -> Result<(), Failure> {
         if let Some((old, _)) = self.get(a, b) {
@@ -196,9 +216,15 @@ impl Graph {
                 return Ok(());
             }
         }
-        if let Some((back, _)) = self.get(b, a) {
+        if let Some((back, rev_trail)) = self.get(b, a) {
             if strict || back {
-                return Err(Failure::Inconsistent);
+                return Err(Failure::Inconsistent(Box::new(InconsistentError {
+                    a,
+                    b,
+                    proof: self.extract_trail(proof),
+                    rev_strict: back,
+                    rev_trail: self.extract_trail(rev_trail),
+                })));
             }
         }
         let n = self.n;
@@ -679,7 +705,7 @@ mod tests {
         let (_, trail) = out.get(9, 4).unwrap();
         assert_eq!(out.part(trail, 1).collect::<Vec<_>>(), ["w.le.c.of.card", "countable"]);
         edges.push((4, 2, t(&["bad"]), false));
-        assert_eq!(c.close(&edges, &[], &todo, &[9]), Err(Failure::Inconsistent));
+        assert!(matches!(c.close(&edges, &[], &todo, &[9]), Err(Failure::Inconsistent(_))));
         assert_eq!(c.close(&[(0, 99, t(&[]), false)], &[], &[], &[]), Err(Failure::Missing));
     }
 }

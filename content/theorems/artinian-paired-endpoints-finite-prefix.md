@@ -6,7 +6,7 @@ concerns:
     has-isolated-point, dim-at-most-one, homeomorphism-fixed-point-property,
     nontrivial-point-stabilizers, rigid]
 status: lean
-lean: TopologyByExample.Crown.prefixed
+lean: TopologyByExample.TipPair.prefixed
 ---
 ## Statement
 

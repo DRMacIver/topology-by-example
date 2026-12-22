@@ -25,7 +25,7 @@ public section
 
 open Set Topology
 
-namespace TopologyByExample.Crown
+namespace TopologyByExample.TipPair
 
 universe u
 
@@ -108,7 +108,7 @@ theorem ultra_common [UltraconnectedSpace X] : UltraconnectedSpace (common (Mode
   exact old_spec.mpr (hz'.map old_open.continuous)
 
 omit [Nontrivial (Marks X)] in
-private theorem mark_original (i : Marks (Crown X)) : ∃ x : X, i.val = old x := by
+private theorem mark_original (i : Marks (TipPair X)) : ∃ x : X, i.val = old x := by
   rcases i with ⟨x | j | j, hi⟩
   · exact ⟨x, rfl⟩
   · have := (to_link j).mem_open hi (mem_singleton _)
@@ -142,4 +142,4 @@ theorem lower_links : TipProduct.HasProjection (Model X k) := by
   rw [hx] at he
   exact base_spec.mpr he
 
-end TopologyByExample.Crown
+end TopologyByExample.TipPair

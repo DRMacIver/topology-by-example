@@ -91,6 +91,17 @@ def test_half_award_leaves_the_problem_open_and_pays_half(tmp_path):
     assert (agent.agent, agent.half, agent.points) == ("M1", 1, 30)
 
 
+def test_a_deleted_solution_no_longer_resolves_its_problem(tmp_path):
+    from topology_by_example.query_kb import _resolved_solution_ids
+
+    fx = Fixture(tmp_path, [_problem("TBE-OP-0001"), _problem("TBE-OP-0002")])
+    for pid in ("TBE-OP-0001", "TBE-OP-0002"):
+        fx.awards(pid, {"resolution": "proved", "points": 60})
+    assert _resolved_solution_ids(fx.sol) == {"TBE-OP-0001", "TBE-OP-0002"}
+    (fx.sol / "TBE-OP-0001.yaml").unlink()
+    assert _resolved_solution_ids(fx.sol) == {"TBE-OP-0002"}
+
+
 def test_catalogue_edit_with_unchanged_size_and_timestamp(tmp_path):
     pid = "TBE-OP-0001"
     fx = Fixture(tmp_path, [_problem(pid)])

@@ -216,6 +216,7 @@ pub struct LeanSite {
     /// Mathlib declaration name -> URL
     pub mathlib_decls: HashMap<String, String>,
     /// (page, anchor) -> [(label HTML, href below the root)]: `Site.decl_uses`
+    #[serde(default)]
     pub uses: Vec<((String, String), Vec<(Text, String)>)>,
     /// module title -> its plain text (`Site.lean_doc_plain`)
     pub title_plain: HashMap<String, String>,
@@ -1282,13 +1283,16 @@ impl Object for SiteObj {
 /// Every character outside ASCII in the code and docstrings of the modules (for the host to
 /// classify before rendering starts).
 pub fn non_ascii_chars(site: &LeanSite) -> Vec<char> {
-    let mut seen: FxHashSet<char> = FxHashSet::default();
-    let mut scan = |t: &str| {
-        if !t.is_ascii() {
-            seen.extend(t.chars().filter(|c| !c.is_ascii()));
-        }
-    };
-    for m in &site.modules {
+    let scan_module = |m: &ModuleData, seen: &mut FxHashSet<char>| {
+        let mut scan = |t: &str| {
+            if !t.is_ascii() {
+                for c in t.chars() {
+                    if !c.is_ascii() {
+                        seen.insert(c);
+                    }
+                }
+            }
+        };
         if let Some(nat) = &m.native {
             for it in &nat.modules[nat.mod_idx].items {
                 match it {
@@ -1311,6 +1315,38 @@ pub fn non_ascii_chars(site: &LeanSite) -> Vec<char> {
                     scan(p);
                 }
             }
+        }
+    };
+    let n = site.modules.len();
+    let threads = tbe_kernels::par::thread_count(n, 4, 64);
+    let mut seen: FxHashSet<char> = FxHashSet::default();
+    if threads <= 1 {
+        for m in &site.modules {
+            scan_module(m, &mut seen);
+        }
+    } else {
+        let chunk = n.div_ceil(threads);
+        let sets: Vec<FxHashSet<char>> = std::thread::scope(|scope| {
+            let handles: Vec<_> = site
+                .modules
+                .chunks(chunk)
+                .map(|slice| {
+                    scope.spawn(move || {
+                        let mut local = FxHashSet::default();
+                        for m in slice {
+                            scan_module(m, &mut local);
+                        }
+                        local
+                    })
+                })
+                .collect();
+            handles
+                .into_iter()
+                .map(|h| h.join().expect("non_ascii_chars worker does not panic"))
+                .collect()
+        });
+        for s in sets {
+            seen.extend(s);
         }
     }
     let mut v: Vec<char> = seen.into_iter().collect();

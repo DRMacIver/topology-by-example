@@ -92,7 +92,7 @@ theorem stabilizers [ArtinianSpace Z] [ArtinianSpace T] :
 
 end ArtinianEnds.End
 
-namespace Crown
+namespace TipPair
 
 open ArtinianEnds
 
@@ -125,6 +125,6 @@ theorem prefixed {F X : Type u} [TopologicalSpace F] [TopologicalSpace X]
       ((mk_lt_aleph0_iff.mpr inferInstance).le.trans (aleph0_le_mk X))
   rw [Nat.card_congr e]
 
-end Crown
+end TipPair
 
 end TopologyByExample

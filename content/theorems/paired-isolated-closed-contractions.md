@@ -4,7 +4,7 @@ kind: general
 concerns:
   properties: [pointed-contractions, has-closed-point, has-isolated-point]
 status: lean
-lean: TopologyByExample.Crown.pointed
+lean: TopologyByExample.TipPair.pointed
 ---
 ## Statement
 

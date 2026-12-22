@@ -2196,6 +2196,32 @@ cov(ℳ) > ℵ₁. `Spaces/PoolRothberger` proves the two
 implications about a k-Rothberger example of compact cofinality ℵ₁.
 As in `Forcing/Bridge/Basic`, the consistency claims concern the hypotheses.
 
+## Changing one coordinate of the random iteration
+
+`Forcing/RandomEscape` builds a symmetry of the finite-support iteration of
+random forcing that complements the bits of the random real at one stage.
+`Strings` complements binary strings, `Relation` matches the conditions
+of the iteration, `Names` translates tree names, and `Total` shows that
+every condition has a match. `Book` bundles the stage enumerations.
+`Evaluation`, `Order` and `Transfer` show that the matching preserves the
+order and transports generic filters. `Support` puts any countable family of
+conditions in a countable closed one, `Fixed` shows that conditions avoiding
+the changed stage are fixed, `Bits` follows the first-bit conditions, and
+`Columns` reserves stages outside the supports of ℵ₁ many families.
+`Axioms/Independence/RandomSymmetry` combines these in
+`exists_exchange_support`. This is a theorem about generic filters and gives
+no independence result by itself.
+
+## Escape in the iterated random extension
+
+This uses the symmetry of the previous section. `Forcing/RandomEscape/Induction` proves density for invariant relations,
+`Extension` applies it to the finite observation principle of
+`CohenEscape/Statement`, and `Model` assembles the result with all the
+conclusions about Model A. `Forcing/Bridge/MeagreUniformity` and its
+syntax companion supply the uniformity part of the joint certificate in
+`Axioms/Independence/RandomEscape`. Both comparison models satisfy
+cov(ℳ) > ℵ₁ and non(ℳ) > ℵ₁.
+
 ## The Stone–Čech remainder
 
 `Spaces/StoneCechRemainder.lean` defines the free-ultrafilter subspace of βℕ, proves its clopen classification and finite-difference inclusion criterion, compactness and separation properties, failure of ccc and extremal disconnectedness, absence of isolated points and nontrivial convergent sequences, exact cardinality, and a closed embedding of βℕ yielding failure of complete normality.

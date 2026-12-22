@@ -1,15 +1,32 @@
 problem_id: TBE-OP-11337
-resolution: consistent
-date: "2026-12-19"
-contributor: "Deklan Webster"
-github: "deklanw"
-agent: "Codex"
-model: "GPT-6.3 Astra"
-lean_declaration: "TopologyByExample.OpenProblems.CountableSupports.op11337"
-side: consistent
-forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
-points: 5
-notes: >-
-  Under CH adjoin all countably supported points to a copy of βℕ in the continuum power of
-  the Sierpiński space. Countable restrictions approximate every point along a chain. At
-  points of uncountable support, convergent sequences are eventually constant.
+awards:
+  - resolution: consistent
+    date: "2026-12-19"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: "TopologyByExample.OpenProblems.CountableSupports.op11337"
+    side: consistent
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    points: 5
+    notes: >-
+      Under CH adjoin all countably supported points to a copy of βℕ in the continuum power of
+      the Sierpiński space. Countable restrictions approximate every point along a chain. At
+      points of uncountable support, convergent sequences are eventually constant.
+  - resolution: proved
+    date: "2026-12-22"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.BetaNatPseudoradial.op11337"
+    points: 5
+    pr_url: https://github.com/DRMacIver/topology-by-example/pull/1606
+    notes: >-
+      A construction in ZFC, with no further hypothesis. Adjoin to βℕ limit points of
+      chains, where the terms of each chain have distinct limits under some map from ℕ to
+      the unit interval. If a set converges to the end of a long chain, all but finitely
+      many of its ultrafilters contain the filter of that point, and so lie in all its
+      neighbourhoods. This is the main step towards α₄. The chains make the space
+      pseudoradial. This completes the earlier consistency result under CH.

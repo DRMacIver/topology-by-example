@@ -77,6 +77,12 @@ const handlers = {
   grid_suggestions({ data, cases }) {
     return cases.map(c => site.suggestGridProperties(data, c.state, c.limit));
   },
+  grid_determined_and_suggestions({ data, detCases, sugCases }) {
+    return {
+      determined: detCases.map(pins => site.computeDeterminedByPins(data, pins)),
+      suggestions: sugCases.map(c => site.suggestGridProperties(data, c.state, c.limit)),
+    };
+  },
   glossary({ entries, queries }) {
     return queries.map(opts => ({
       names: site.filterGlossaryEntries(entries, opts).map(e => e.n),
@@ -188,6 +194,18 @@ def grid_determined_in_node(data: dict, cases: list) -> list[dict]:
 def grid_suggestions_in_node(data: dict, cases: list[dict]) -> list[list[dict]]:
     """The dynamic grid's property suggester (``suggestGridProperties``) on each ``{state, limit}``."""
     return _WORKER.call("grid_suggestions", {"data": data, "cases": cases})
+
+
+def grid_determined_and_suggestions_in_node(
+    data: dict, det_cases: list, sug_cases: list[dict]
+) -> tuple[list[dict], list[list[dict]]]:
+    """Run both ``computeDeterminedByPins`` and ``suggestGridProperties`` in a single Node round-trip
+    so ``grid-data.js`` is serialized and parsed only once."""
+    res = _WORKER.call(
+        "grid_determined_and_suggestions",
+        {"data": data, "detCases": det_cases, "sugCases": sug_cases},
+    )
+    return res["determined"], res["suggestions"]
 
 
 def glossary_filter_in_node(entries: list[dict], queries: list[dict]) -> list[dict]:

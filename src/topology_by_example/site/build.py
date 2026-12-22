@@ -1141,7 +1141,7 @@ class Site:
                   "_theorem_impossible_index", "_example_table", "_space_examples_index", "_axiom_derived_values",
                   "_expr_text_cache", "_lean_lookup_cache", "_lean_lookup_pa_cache", "_lean_prefix_cache", "_lean_resolvers", "_witnessed_li_cache",
                   "_native_lean_proofs", "_native_highlighter", "_cleanup", "_view_renderer", "_live", "_memos", "_lean_decl_hrefs",
-                  "_view_strings", "_view_strings_sent", "_view_macros", "_view_legends", "_view_held", "_cell_table",
+                  "_view_strings", "_view_strings_sent", "_col_space_ids", "_view_macros", "_view_legends", "_view_held", "_cell_table",
                   "_proofs_aside", "_conditional_proofs", "_links_aside", "_links_thread"):
             state.pop(k, None)
         return state
@@ -3645,124 +3645,6 @@ class Site:
             self._reasons[key] = out
         return out
 
-    def _reasons_batch(self, entries, cell_map) -> list[Markup]:
-        """Same as ``[self._reason_of(cell_map[(sid, pid)]) for sid, pid, _ in entries]``,
-        hoisting memo-table lookups out of the 400k-cell loop."""
-        own = self._memo_table("own_conditions")
-        self._own_conditions = own
-        reasons_1 = self._memo_table("reasons_1")
-        self._reasons_1 = reasons_1
-        no_cond = self._memo_table("no_conditions")
-        self._no_conditions = no_cond
-        reasons = self._reasons
-        theorems = self.full.theorems
-        compute = self._reason
-        own_get = own.get
-        r1_get = reasons_1.get
-        nc_get = no_cond.get
-        r_get = reasons.get
-        out: list[Markup] = []
-        append = out.append
-        for sid, pid, _ in entries:
-            cell = cell_map[(sid, pid)]
-            d = cell.derivation
-            premises = d.premises
-            n_prem = len(premises)
-            tid = d.theorem
-            if n_prem == 1:
-                p0 = premises[0]
-                if p0[0] == sid:
-                    ok = own_get(tid)
-                    if ok is None:
-                        t = theorems[tid]
-                        ok = own[tid] = (t.kind != "transfer"
-                                         and all(role in (None, "result") for role, _ in t.conditions))
-                    if ok:
-                        k1 = (tid, p0[1], p0[2])
-                        hit = r1_get(k1)
-                        if hit is None:
-                            hit = reasons_1[k1] = compute(cell)
-                        append(hit)
-                    else:
-                        append(compute(cell))
-                    continue
-                has_nc = nc_get(tid)
-                if has_nc is None:
-                    has_nc = no_cond[tid] = not theorems[tid].conditions
-                if has_nc:
-                    key = (tid, None, (p0,))
-                    hit = r_get(key)
-                    if hit is None:
-                        hit = reasons[key] = compute(cell)
-                    append(hit)
-                else:
-                    t = theorems[tid]
-                    if t.forward_lean is None or t.rule != "iff-all":
-                        sp_args = self.full.spaces[sid].args
-                        ckey = (tid, "c", (p0,), tuple(
-                            (None if r in (None, "result") else sp_args[int(r[3:]) - 1], cid)
-                            for r, cid in t.conditions
-                        ))
-                        hit = r_get(ckey)
-                        if hit is None:
-                            hit = reasons[ckey] = compute(cell)
-                        append(hit)
-                    else:
-                        append(compute(cell))
-                continue
-            if n_prem == 0:
-                all_own = True
-            else:
-                all_own = True
-                for x in premises:
-                    if x[0] != sid:
-                        all_own = False
-                        break
-            if all_own:
-                ok = own_get(tid)
-                if ok is None:
-                    t = theorems[tid]
-                    ok = own[tid] = (t.kind != "transfer"
-                                     and all(role in (None, "result") for role, _ in t.conditions))
-                if ok:
-                    key = (tid, ()) if n_prem == 0 else (tid, tuple((q, v) for _, q, v in premises))
-                    hit = r_get(key)
-                    if hit is None:
-                        hit = reasons[key] = compute(cell)
-                    append(hit)
-                else:
-                    append(compute(cell))
-            else:
-                has_nc = nc_get(tid)
-                if has_nc is None:
-                    has_nc = no_cond[tid] = not theorems[tid].conditions
-                if has_nc:
-                    key = (tid, None, tuple((None if s == sid else s, q, v) for s, q, v in premises))
-                    hit = r_get(key)
-                    if hit is None:
-                        hit = reasons[key] = compute(cell)
-                    append(hit)
-                else:
-                    t = theorems[tid]
-                    if t.forward_lean is None or t.rule != "iff-all":
-                        sp_args = self.full.spaces[sid].args
-                        ckey = (
-                            tid,
-                            "c",
-                            tuple((None if s == sid else s, q, v) for s, q, v in premises),
-                            tuple(
-                                (None if r in (None, "result") else sp_args[int(r[3:]) - 1], cid)
-                                for r, cid in t.conditions
-                            ),
-                        )
-                        hit = r_get(ckey)
-                        if hit is None:
-                            hit = reasons[ckey] = compute(cell)
-                        append(hit)
-                    else:
-                        append(compute(cell))
-        return out
-
     def _check_reasons_batch(self, entries, unique, cell_map, cap_cache, cap_html) -> int:
         """Verify every ``(sid, pid, ridx)`` in ``entries`` against ``self._reason_of(cell)``
         in a single pass without building a 600k intermediate list."""
@@ -3781,9 +3663,13 @@ class Site:
         r_get = reasons.get
         cap_by_id: dict[int, tuple[object, tuple[str, str]]] = {}
         ok_pairs: set[tuple[int, int]] = set()
-        # Fast-path memo for the ~95% 1-premise own-space case: maps (tid, q, val) -> verified ridx.
+        # Fast-path memos for the ~96% 0/1/2-premise own-space cases: map key -> verified ridx.
+        ok_r0: dict[str, int] = {}
+        ok_r0_get = ok_r0.get
         ok_r1: dict[tuple[str, str, bool], int] = {}
         ok_r1_get = ok_r1.get
+        ok_r2: dict[tuple[str, str, bool, str, bool], int] = {}
+        ok_r2_get = ok_r2.get
 
         def _verify(r, ridx: int, sid: str, pid: str) -> None:
             rid = id(r)
@@ -3855,7 +3741,45 @@ class Site:
                         _verify(compute(cell), ridx, sid, pid)
                 continue
             if n_prem == 0:
-                all_own = True
+                if ok_r0_get(tid) == ridx:
+                    continue
+                ok = own_get(tid)
+                if ok is None:
+                    t = theorems[tid]
+                    ok = own[tid] = (t.kind != "transfer"
+                                     and all(role in (None, "result") for role, _ in t.conditions))
+                if ok:
+                    key = (tid, ())
+                    hit = r_get(key)
+                    if hit is None:
+                        hit = reasons[key] = compute(cell)
+                    _verify(hit, ridx, sid, pid)
+                    ok_r0[tid] = ridx
+                else:
+                    _verify(compute(cell), ridx, sid, pid)
+                continue
+            if n_prem == 2:
+                p0, p1 = premises
+                if p0[0] == sid and p1[0] == sid:
+                    ok = own_get(tid)
+                    if ok is None:
+                        t = theorems[tid]
+                        ok = own[tid] = (t.kind != "transfer"
+                                         and all(role in (None, "result") for role, _ in t.conditions))
+                    if ok:
+                        k2 = (tid, p0[1], p0[2], p1[1], p1[2])
+                        if ok_r2_get(k2) == ridx:
+                            continue
+                        key = (tid, ((p0[1], p0[2]), (p1[1], p1[2])))
+                        hit = r_get(key)
+                        if hit is None:
+                            hit = reasons[key] = compute(cell)
+                        _verify(hit, ridx, sid, pid)
+                        ok_r2[k2] = ridx
+                    else:
+                        _verify(compute(cell), ridx, sid, pid)
+                    continue
+                all_own = False
             else:
                 all_own = True
                 for x in premises:
@@ -5076,31 +5000,44 @@ class Site:
             self.__dict__["_lean_decl_hrefs"] = held
         return held
 
+    _LEAN_DOC_BIB_RE = re.compile(r"\[([^\]\[]+)\]\[[\w-]+\]")
+    _LEAN_DOC_TOP_H1_RE = re.compile(r"^\s*#\s+.+\n?")
+    _LEAN_DOC_H1_RE = re.compile(r"<(/?)h1>")
+    _LEAN_DOC_H12_RE = re.compile(r"<(/?)h[12]>")
+    _LEAN_DOC_H36_RE = re.compile(r"<(/?)h[3-6]>")
+    _LEAN_DOC_IDENT_RE = re.compile(r"[^\s()\[\]{}:,]+")
+    _LEAN_DOC_CODE_RE = re.compile(r"<code>([^<]*)</code>")
+
     def lean_doc(self, text: str, root: str, namespace: str = "", opens: tuple[str, ...] = (), top: bool = False) -> Markup:
         """A Lean docstring as prose: Markdown, mathematics typeset, identifiers in code linked.
         For a module's first docstring (``top``), its title heading is dropped (it is the page's
         title); in later module docstrings, headings become section headings."""
-        text = re.sub(r"\[([^\]\[]+)\]\[[\w-]+\]", r"\1", text)  # [text][bibkey]: no bibliography here
-        if top:
-            text = re.sub(r"^\s*#\s+.+\n?", "", text, count=1)
+        if "][" in text:
+            text = self._LEAN_DOC_BIB_RE.sub(r"\1", text)  # [text][bibkey]: no bibliography here
+        if top and "#" in text:
+            text = self._LEAN_DOC_TOP_H1_RE.sub("", text, count=1)
         html = str(self.renderer.markdown(text, f"Lean docstring ({namespace or 'root'})"))
-        if top:
-            html = re.sub(r"<(/?)h1>", r"<\1h2>", html)
-        else:
-            html = re.sub(r"<(/?)h[12]>", r"<\1h2>", html)
-            html = re.sub(r"<(/?)h[3-6]>", r"<\1h3>", html)
+        if "<h" in html:
+            if top:
+                html = self._LEAN_DOC_H1_RE.sub(r"<\1h2>", html)
+            else:
+                html = self._LEAN_DOC_H12_RE.sub(r"<\1h2>", html)
+                html = self._LEAN_DOC_H36_RE.sub(r"<\1h3>", html)
+        if "<code>" not in html:
+            return Markup(html)
         resolve = self.lean_resolver(root)
+        ident_fullmatch = self._LEAN_DOC_IDENT_RE.fullmatch
 
         def link(m: re.Match) -> str:
             inner = m.group(1)
-            ident = html_unescape(inner)
-            if re.fullmatch(r"[^\s()\[\]{}:,]+", ident):
+            ident = html_unescape(inner) if "&" in inner else inner
+            if ident_fullmatch(ident):
                 href = resolve(ident, namespace, opens)
                 if href:
                     return f'<a href="{escape(href)}"><code>{inner}</code></a>'
             return m.group(0)
 
-        return Markup(re.sub(r"<code>([^<]*)</code>", link, html))
+        return Markup(self._LEAN_DOC_CODE_RE.sub(link, html))
 
     def lean_doc_plain(self, text: str) -> str:
         """A one-line Lean docstring fragment (a module title) as plain text, for the ``<title>``
@@ -8929,20 +8866,22 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
                              + "\n  ".join(problems))
 
         if jobs != 1 and len(c.spaces) >= VALIDATE_ASIDE_MIN_SPACES and parallel.start_method() == "fork":
-            # Warm the solutions and reconstruction catalogue-target caches once before forking so
-            # validate_content, _studies_aside, and catalogue() share the parsed awards and mined
-            # targets via copy-on-write instead of each re-reading thousands of files.
-            try:
-                from ..open_problems import DEFAULT_SOLUTIONS_PATH, load_solutions
-                if DEFAULT_SOLUTIONS_PATH.is_dir():
-                    load_solutions(DEFAULT_SOLUTIONS_PATH)
-                from ..reconstruction import catalogue_targets
-                catalogue_targets(c)
-            except Exception:  # noqa: BLE001
-                pass
-            # the rows in ZFC, which validation and every process of the model read, are derived
-            # once, before the processes start (an invalid content may fail here: validation
-            # then says why)
+            # Warm the solutions and reconstruction catalogue-target caches concurrently with
+            # prefetch_space_rows (whose Rust propagation releases the GIL) once before forking so
+            # validate_content, _studies_aside, and catalogue() share parsed awards, mined targets,
+            # and ZFC rows via copy-on-write instead of each re-reading thousands of files.
+            def _warm_solutions_and_targets() -> None:
+                try:
+                    from ..open_problems import DEFAULT_SOLUTIONS_PATH, load_solutions
+                    if DEFAULT_SOLUTIONS_PATH.is_dir():
+                        load_solutions(DEFAULT_SOLUTIONS_PATH)
+                    from ..reconstruction import catalogue_targets
+                    catalogue_targets(c)
+                except Exception:  # noqa: BLE001
+                    pass
+
+            warm_t = threading.Thread(target=_warm_solutions_and_targets, name="warm-sols")
+            warm_t.start()
             try:
                 from ..content import prefetch_space_rows
                 prefetch_space_rows(c, c.spaces)
@@ -8950,6 +8889,8 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
                     space_row(c, sid)
             except Exception:  # noqa: BLE001
                 pass
+            finally:
+                warm_t.join()
             # a large content is validated by another process while this one computes the model
             wait = _aside(lambda: validate_content(c, sources.refs))
             validated = lambda: validate_content(c, sources.refs) if (done := wait()) is None else done[0]  # noqa: E731

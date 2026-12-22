@@ -9,9 +9,9 @@ from attachments import ED, CUT
 from ends import ABELIAN, CLOSED, CWH, DIM, FINITE, HFPP, STAB, TORSION
 
 PAGES = {
-    "artinian-paired-endpoints": "Crown.properties",
-    "artinian-paired-endpoints-finite-prefix": "Crown.prefixed",
-    "artinian-paired-endpoints-intervals": "Crown.intervals",
+    "artinian-paired-endpoints": "TipPair.properties",
+    "artinian-paired-endpoints-finite-prefix": "TipPair.prefixed",
+    "artinian-paired-endpoints-intervals": "TipPair.intervals",
     "artinian-paired-intervals": "PairedInterval.properties",
     "artinian-rotating-levels-paired-intervals": "MinChains.levelled_properties",
     "artinian-ordinal-sum-actions": "ArtinianEnds.End.actions",

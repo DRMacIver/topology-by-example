@@ -28,20 +28,20 @@ public section
 open Set ContinuousMap
 open scoped unitInterval
 
-namespace TopologyByExample.Crown
+namespace TopologyByExample.TipPair
 
 open MinChains (Marks)
 open PointedContractions (relative_of_specializes)
 
-variable {X : Type*} [TopologicalSpace X] (z : Crown X)
+variable {X : Type*} [TopologicalSpace X] (z : TipPair X)
 
 open scoped Classical in
-private noncomputable def extend {B : Type*} (g : X → B) (c : Crown X → B) : Crown X → B
+private noncomputable def extend {B : Type*} (g : X → B) (c : TipPair X → B) : TipPair X → B
   | old x => g x
   | link i => if link i = z then c (link i) else g i.val
   | tip i => c (tip i)
 
-private theorem continuous_extend {B : Type*} [TopologicalSpace B] (g : X → B) (c : Crown X → B)
+private theorem continuous_extend {B : Type*} [TopologicalSpace B] (g : X → B) (c : TipPair X → B)
     (hg : Continuous g) (hc : Continuous c) (he : g (label z) = c (old (label z)))
     (ha : ∀ x i, g x ⤳ c (tip i)) : Continuous (extend z g c) := by
   refine continuous_of_parts hg ?_ ?_ ha
@@ -56,10 +56,10 @@ private theorem continuous_extend {B : Type*} [TopologicalSpace B] (g : X → B)
   · simpa [extend, hi] using (to_tip i).map hc
   simpa [extend, hi] using ha i.val i
 
-private noncomputable def start : C(Crown X, Crown X) :=
+private noncomputable def start : C(TipPair X, TipPair X) :=
   ⟨extend z old id, continuous_extend z _ _ old_open.continuous continuous_id rfl across⟩
 
-private noncomputable def stop : C(Crown X, Crown X) :=
+private noncomputable def stop : C(TipPair X, TipPair X) :=
   ⟨extend z (fun _ ↦ old (label z)) id,
     continuous_extend z _ _ continuous_const continuous_id rfl (fun _ _ ↦ across _ _)⟩
 
@@ -84,9 +84,9 @@ private theorem collapse_old
     (h : HomotopicRel (ContinuousMap.id X) (ContinuousMap.const X (label z)) {label z}) :
     HomotopicRel (start z) (stop z) {z} := by
   obtain ⟨H⟩ := h
-  let G : C(X × I, Crown X) :=
+  let G : C(X × I, TipPair X) :=
     ⟨fun x ↦ old (H (x.2, x.1)), old_open.continuous.comp (H.continuous.comp continuous_swap)⟩
-  let F (x : Crown X) := ContinuousMap.const I x
+  let F (x : TipPair X) := ContinuousMap.const I x
   have he : G.curry (label z) = F (old (label z)) := by
     refine ContinuousMap.ext fun t ↦ ?_
     change old (H (t, label z)) = old (label z)
@@ -95,7 +95,7 @@ private theorem collapse_old
   have ha (x : X) (i : Marks X) : G.curry x ⤳ F (tip i) := by
     rw [← ContinuousMap.specializes_coe, specializes_pi]
     exact fun _ ↦ across _ _
-  let L : C(Crown X, C(I, Crown X)) :=
+  let L : C(TipPair X, C(I, TipPair X)) :=
     ⟨extend z G.curry F, continuous_extend z _ _ G.curry.continuous
       ContinuousMap.continuous_const' he ha⟩
   refine ⟨{
@@ -128,7 +128,7 @@ private theorem finish :
     HomotopicRel (stop z) (ContinuousMap.const _ z) {z} := by
   classical
   let b := old (label z)
-  have hs (y : Crown X) : b ⤳ stop z y := by
+  have hs (y : TipPair X) : b ⤳ stop z y := by
     cases y with
     | old x => exact specializes_rfl
     | link i =>
@@ -138,9 +138,9 @@ private theorem finish :
       simp [b, stop, extend, hi, specializes_rfl]
     | tip i => exact across _ _
   have hb : b ⤳ z := stop_base z ▸ hs z
-  let S := stop z ⁻¹' closure ({z} : Set (Crown X))
+  let S := stop z ⁻¹' closure ({z} : Set (TipPair X))
   have hc : IsClosed S := isClosed_closure.preimage (stop z).continuous
-  let K : C(Crown X, Crown X) :=
+  let K : C(TipPair X, TipPair X) :=
     ⟨S.piecewise (fun _ ↦ z) (fun _ ↦ b),
       hc.continuous_piecewise_of_specializes continuous_const continuous_const (fun _ ↦ hb)⟩
   have hm : z ∈ S := show stop z z ∈ closure {z} by
@@ -163,4 +163,4 @@ theorem pointed (h : HomotopicRel (ContinuousMap.id X)
     HomotopicRel (ContinuousMap.id _) (ContinuousMap.const _ z) {z} :=
   (clamp z).trans ((collapse_old z h).trans (finish z))
 
-end TopologyByExample.Crown
+end TopologyByExample.TipPair
