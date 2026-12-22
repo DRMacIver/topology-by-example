@@ -610,9 +610,22 @@ def test_discover_near_misses_and_eval_synthetic(tmp_path, monkeypatch, capsys):
     out_nm = capsys.readouterr().out
     assert "s002" in out_nm and "~gamma" in out_nm and "cond_witness_only" in out_nm
 
-    assert rows_cli([*base, "near-misses", "toy", "--max-unknown", "1", "--include-binary", "--binary-seed-limit", "10", "--binary-operators", "sum", "--timeout-ms", "2000"]) == 0
+    assert rows_cli([*base, "near-misses", "toy", "--max-unknown", "1", "--include-binary", "--binary-seed-limit", "10", "--binary-operators", "all", "--timeout-ms", "2000"]) == 0
     out_nm_bin = capsys.readouterr().out
     assert "sum(s001, s003)" in out_nm_bin and "binary pairs" in out_nm_bin
+
+    # Transfer-theorem gap aggregation (Python API + CLI subcommand + --axioms / --sweep-axioms).
+    nm_tg = st.unresolved().near_misses(
+        qe, max_unknown=1, include_binary=True, binary_seed_limit=10, binary_operators=["all"], timeout_ms=2000
+    )
+    assert any(g["operator"] == "sum" and g["missing_facts"] == ["beta"] for g in nm_tg["transfer_gaps"])
+    nm_ax = st.unresolved().near_misses(qe, max_unknown=1, axioms=["toy-axiom"], timeout_ms=2000)
+    assert nm_ax["timed_out"] is False
+    assert rows_cli([*base, "transfer-gaps", "toy", "--max-unknown", "1", "--binary-seed-limit", "10", "--timeout-ms", "2000"]) == 0
+    out_tg = capsys.readouterr().out
+    assert "sum" in out_tg and "beta" in out_tg
+    assert rows_cli([*base, "near-misses", "toy", "--max-unknown", "1", "--sweep-axioms", "--timeout-ms", "1000", "--sweep-timeout-ms", "3000"]) == 0
+    capsys.readouterr()
 
     assert rows_cli([*base, "eval", "toy", "s002"]) == 0
     out_ev = capsys.readouterr().out

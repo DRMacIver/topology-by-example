@@ -866,9 +866,10 @@ class RowSet:
         include_binary: bool = False,
         binary_seed_limit: int = 200,
         binary_operators: Sequence[str] | None = None,
+        axioms: Sequence[str] | None = None,
         timeout_ms: int = 5000,
     ) -> dict[str, Any]:
-        """Find 0-contradiction partial matches aggregated by missing Lean facts, bounded by `timeout_ms`."""
+        """Find 0-contradiction partial matches aggregated by missing Lean facts and operator transfer gaps."""
         raw_qe = qe._engine if hasattr(qe, "_engine") else qe
         return _rows_rs.near_misses_study(
             raw_qe,
@@ -880,6 +881,7 @@ class RowSet:
             include_binary=include_binary,
             binary_seed_limit=binary_seed_limit,
             binary_operators=list(binary_operators) if binary_operators is not None else None,
+            axioms=list(axioms) if axioms is not None else None,
             timeout_ms=timeout_ms,
         )
 
@@ -1517,11 +1519,34 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("--include-constructions", action="store_true", help="Also try unary constructions.")
     p.add_argument("--include-binary", action="store_true", help="Also try binary constructions (product/sum by default) over a curated study-diverse shortlist.")
     p.add_argument("--binary-seed-limit", type=int, default=200, help="Max curated shortlist seeds for --include-binary (default: 200; 0 = all).")
-    p.add_argument("--binary-operators", default="", help="Comma-separated Lean binary operators for --include-binary (default: product,sum).")
+    p.add_argument("--binary-operators", default="", help="Comma-separated Lean binary operators for --include-binary (default: product,sum; or 'all').")
+    p.add_argument("--axioms", default="", help="Comma-separated active axiom IDs for conditional near-miss scanning.")
+    p.add_argument("--sweep-axioms", action="store_true", help="Sweep consistency-covered axiom contexts (strictly bounded by --sweep-timeout-ms).")
+    p.add_argument("--sweep-timeout-ms", type=int, default=15000, help="Overall wall-clock cap in ms for --sweep-axioms (default: 15000).")
+    p.add_argument("--group-by-operator", action="store_true", help="Aggregate construction near-misses by (operator, missing_facts) to rank missing transfer theorems.")
     p.add_argument("--exclude-open-problems", action="store_true", help="Exclude rows tagged with an open problem.")
     p.add_argument("--timeout-ms", type=int, default=5000, help="Hard wall-clock timeout per study in ms (default: 5000).")
     p.add_argument("--top", type=int, default=25, help="Max aggregated obligations to display (default: 25).")
     p.add_argument("--per-study", type=int, default=0, help="With --all, cap obligations per study before merging (0 = unlimited).")
+    _add_common_filter_args(p)
+
+    p = sub.add_parser(
+        "transfer-gaps",
+        help="Rank missing operator transfer theorems across unary and binary constructions by target rows unlocked.",
+    )
+    p.add_argument("study", nargs="?", default=None, help="Study ID (omit or pass --all for all sparse studies).")
+    p.add_argument("--all", dest="all_studies", action="store_true", help="Scan across all sparse studies.")
+    p.add_argument("--max-unknown", type=int, default=1, help="Max unknown properties allowed (default: 1).")
+    p.add_argument("--max-rows", type=int, default=0, help="Max selected rows to scan per study (0 = all up to timeout).")
+    p.add_argument("--binary-seed-limit", type=int, default=200, help="Max curated shortlist seeds for binary operators (default: 200; 0 = all).")
+    p.add_argument("--binary-operators", default="all", help="Comma-separated Lean binary operators (default: all).")
+    p.add_argument("--axioms", default="", help="Comma-separated active axiom IDs.")
+    p.add_argument("--sweep-axioms", action="store_true", help="Sweep consistency-covered axiom contexts.")
+    p.add_argument("--sweep-timeout-ms", type=int, default=15000, help="Overall wall-clock cap in ms for --sweep-axioms (default: 15000).")
+    p.add_argument("--exclude-open-problems", action="store_true", help="Exclude rows tagged with an open problem.")
+    p.add_argument("--timeout-ms", type=int, default=5000, help="Hard wall-clock timeout per study in ms (default: 5000).")
+    p.add_argument("--top", type=int, default=25, help="Max transfer gaps to display (default: 25).")
+    p.add_argument("--per-study", type=int, default=0, help="With --all, cap gaps per study before merging (0 = unlimited).")
     _add_common_filter_args(p)
 
     p = sub.add_parser(
@@ -2056,10 +2081,14 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(f"(Stopped early at --sweep-timeout-ms {args.sweep_timeout_ms}; {len(reports)}/{len(axiom_contexts) * len(target_studies)} pairs checked.)")
         return 0
 
-    if args.cmd == "near-misses":
+    if args.cmd in ("near-misses", "transfer-gaps"):
+        is_tg = args.cmd == "transfer-gaps"
+        group_by_op = is_tg or bool(getattr(args, "group_by_operator", False))
+        include_constructions = True if is_tg else bool(args.include_constructions)
+        include_binary = True if is_tg else bool(args.include_binary)
         scan_all = args.all_studies or args.study is None
         if scan_all and args.where:
-            ap.error("near-misses --all does not accept --where")
+            ap.error(f"{args.cmd} --all does not accept --where")
         qe = open_query_engine(
             content_dir=args.content,
             cache_dir=None if args.no_cache else args.cache.parent,
@@ -2071,31 +2100,150 @@ def main(argv: Sequence[str] | None = None) -> int:
             if scan_all
             else [eng.study(args.study)]
         )
+        raw_axioms = _parse_csv_list(args.axioms) if args.axioms else []
+        if raw_axioms and args.sweep_axioms:
+            ap.error(f"{args.cmd}: --axioms and --sweep-axioms are mutually exclusive")
+        axiom_contexts: list[tuple[list[str], list[str] | None]] = []
+        if args.sweep_axioms:
+            from .content import axiom_closure, consistency_covered
+            c_ax = load_content(args.content)
+            seen_ctx: set[tuple[str, ...]] = set()
+            cand_ctxs: list[tuple[str, ...]] = []
+            for st in target_studies:
+                for ax_info in st.axioms():
+                    ctx = tuple(sorted(ax_info["axioms"]))
+                    if ctx and ctx not in seen_ctx:
+                        seen_ctx.add(ctx)
+                        cand_ctxs.append(ctx)
+            for sp in c_ax.spaces.values():
+                if sp.requires:
+                    ctx = tuple(sorted(sp.requires))
+                    if ctx not in seen_ctx:
+                        seen_ctx.add(ctx)
+                        cand_ctxs.append(ctx)
+            for ctx in sorted(cand_ctxs):
+                if consistency_covered(c_ax, list(ctx)):
+                    axiom_contexts.append((list(ctx), sorted(axiom_closure(c_ax, list(ctx)))))
+            axiom_contexts.sort(key=lambda entry: (len(entry[1] or ()), entry[0]))
+        elif raw_axioms:
+            from .content import axiom_closure
+            c_ax = load_content(args.content)
+            axiom_contexts.append((raw_axioms, sorted(axiom_closure(c_ax, raw_axioms))))
+        else:
+            axiom_contexts.append(([], None))
+
         bin_ops = _parse_csv_list(args.binary_operators) if args.binary_operators else None
         reports = []
         merged_obligs: list[dict[str, Any]] = []
-        for st in target_studies:
-            rs_nm = _select_rowset(st, args.status, args.where)
-            if args.exclude_open_problems:
-                rs_nm = rs_nm.where("~open_problem")
-            if rs_nm.count() == 0:
-                continue
-            rep = rs_nm.near_misses(
-                qe,
-                max_unknown=args.max_unknown,
-                max_rows=args.max_rows,
-                include_constructions=args.include_constructions,
-                include_binary=args.include_binary,
-                binary_seed_limit=args.binary_seed_limit,
-                binary_operators=bin_ops,
-                timeout_ms=args.timeout_ms,
+        merged_gaps: list[dict[str, Any]] = []
+        sweep_start = time.monotonic()
+        sweep_budget_s = (
+            (args.sweep_timeout_ms / 1000.0) if (args.sweep_axioms and args.sweep_timeout_ms > 0) else None
+        )
+        sweep_timed_out = False
+        for raw_ax, closed_ax in axiom_contexts:
+            if sweep_budget_s is not None and (time.monotonic() - sweep_start) >= sweep_budget_s:
+                sweep_timed_out = True
+                break
+            for st in target_studies:
+                if sweep_budget_s is not None and (time.monotonic() - sweep_start) >= sweep_budget_s:
+                    sweep_timed_out = True
+                    break
+                rs_nm = _select_rowset(st, args.status, args.where)
+                if args.exclude_open_problems:
+                    rs_nm = rs_nm.where("~open_problem")
+                if rs_nm.count() == 0:
+                    continue
+                eff_timeout_ms = args.timeout_ms
+                if sweep_budget_s is not None:
+                    rem_ms = int((sweep_budget_s - (time.monotonic() - sweep_start)) * 1000)
+                    if rem_ms < 50:
+                        sweep_timed_out = True
+                        break
+                    eff_timeout_ms = min(eff_timeout_ms, rem_ms)
+                rep = rs_nm.near_misses(
+                    qe,
+                    max_unknown=args.max_unknown,
+                    max_rows=args.max_rows,
+                    include_constructions=include_constructions,
+                    include_binary=include_binary,
+                    binary_seed_limit=args.binary_seed_limit,
+                    binary_operators=bin_ops,
+                    axioms=closed_ax,
+                    timeout_ms=eff_timeout_ms,
+                )
+                rep["axioms"] = raw_ax
+                reports.append(rep)
+                obligs_st = rep["obligations"]
+                if scan_all and args.per_study > 0:
+                    obligs_st = obligs_st[: args.per_study]
+                for o in obligs_st:
+                    merged_obligs.append({"study": st.id, "axioms": raw_ax, **o})
+                gaps_st = rep.get("transfer_gaps", [])
+                if scan_all and args.per_study > 0:
+                    gaps_st = gaps_st[: args.per_study]
+                for g in gaps_st:
+                    merged_gaps.append({"study": st.id, "axioms": raw_ax, **g})
+
+        show_ax = bool(args.sweep_axioms)
+        if group_by_op:
+            merged_gaps.sort(
+                key=lambda g: (
+                    -g["unlock_count"],
+                    len(g["missing_facts"]),
+                    -g["dual_open_count"],
+                    -g["recipe_count"],
+                    g["study"],
+                    g["operator"],
+                    g["missing_facts"],
+                )
             )
-            reports.append(rep)
-            obligs_st = rep["obligations"]
-            if scan_all and args.per_study > 0:
-                obligs_st = obligs_st[: args.per_study]
-            for o in obligs_st:
-                merged_obligs.append({"study": st.id, **o})
+            shown_g = merged_gaps[: args.top] if args.top > 0 else merged_gaps
+            if args.format == "table":
+                for rep in reports:
+                    if show_ax and not rep.get("transfer_gaps"):
+                        continue
+                    to_s = " [TIMED OUT]" if rep["timed_out"] else ""
+                    ax_tag = f" axioms={','.join(rep['axioms'])}" if rep.get("axioms") else ""
+                    bin_s = (
+                        f" ({rep['binary_evaluated']} binary pairs from {rep['binary_seeds']} seeds)"
+                        if rep.get("binary_evaluated", 0) > 0
+                        else ""
+                    )
+                    print(
+                        f"[{rep['study']}{ax_tag}] scanned {rep['scanned']}/{rep['total_targets']} rows in "
+                        f"{rep['elapsed_ms']} ms{to_s}{bin_s}; found {len(rep.get('transfer_gaps', []))} transfer gaps"
+                    )
+                if not shown_g:
+                    to_note = " [SWEEP TIMED OUT]" if sweep_timed_out else ""
+                    print(f"No construction transfer gaps found within limits{to_note}.")
+                    return 0
+            headers = (
+                (["study"] if scan_all else [])
+                + (["axioms"] if show_ax else [])
+                + ["unlocks", "dual", "recipes", "operator", "missing_facts", "sample_recipes"]
+            )
+            off = (1 if scan_all else 0) + (1 if show_ax else 0)
+            ra = {off, off + 1, off + 2}
+            rows = [
+                (
+                    ([g["study"]] if scan_all else [])
+                    + ([",".join(g["axioms"])] if show_ax else [])
+                    + [
+                        g["unlock_count"],
+                        g["dual_open_count"],
+                        g["recipe_count"],
+                        g["operator"],
+                        ", ".join(g["missing_facts"]),
+                        "; ".join(g["sample_recipes"][:3]),
+                    ]
+                )
+                for g in shown_g
+            ]
+            raw_out = reports if (scan_all or show_ax) else (reports[0] if reports else {})
+            _emit_tabular(args.format, headers, rows, raw_out, ra)
+            return 0
+
         def _flip_prio(o: dict[str, Any]) -> int:
             fs = o.get("flip_status")
             if fs == "unresolved":
@@ -2120,21 +2268,30 @@ def main(argv: Sequence[str] | None = None) -> int:
         shown = merged_obligs[: args.top] if args.top > 0 else merged_obligs
         if args.format == "table":
             for rep in reports:
+                if show_ax and not rep["obligations"]:
+                    continue
                 to_s = " [TIMED OUT]" if rep["timed_out"] else ""
+                ax_tag = f" axioms={','.join(rep['axioms'])}" if rep.get("axioms") else ""
                 bin_s = (
                     f" ({rep['binary_evaluated']} binary pairs from {rep['binary_seeds']} of {rep['binary_seed_pool']} seeds)"
                     if rep.get("binary_evaluated", 0) > 0
                     else ""
                 )
                 print(
-                    f"[{rep['study']}] scanned {rep['scanned']}/{rep['total_targets']} rows in "
+                    f"[{rep['study']}{ax_tag}] scanned {rep['scanned']}/{rep['total_targets']} rows in "
                     f"{rep['elapsed_ms']} ms{to_s}{bin_s}; found {len(rep['obligations'])} unique obligations"
                 )
             if not shown:
-                print("No 0-contradiction near-misses found within limits.")
+                to_note = " [SWEEP TIMED OUT]" if sweep_timed_out else ""
+                print(f"No 0-contradiction near-misses found within limits{to_note}.")
                 return 0
-        headers = (["study"] if scan_all else []) + ["unlocks", "missing", "flip", "recipe", "missing_facts", "requires"]
-        ra = {1, 2} if scan_all else {0, 1}
+        headers = (
+            (["study"] if scan_all else [])
+            + (["axioms"] if show_ax else [])
+            + ["unlocks", "missing", "flip", "recipe", "missing_facts", "requires"]
+        )
+        off = (1 if scan_all else 0) + (1 if show_ax else 0)
+        ra = {off, off + 1}
 
         def _fmt_flip(o: dict[str, Any]) -> str:
             fs = o.get("flip_status")
@@ -2148,6 +2305,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         rows = [
             (
                 ([o["study"]] if scan_all else [])
+                + ([",".join(o["axioms"])] if show_ax else [])
                 + [
                     o["unlock_count"],
                     len(o["missing_facts"]),
@@ -2159,7 +2317,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
             for o in shown
         ]
-        raw_out = reports if scan_all else (reports[0] if reports else {})
+        raw_out = reports if (scan_all or show_ax) else (reports[0] if reports else {})
         _emit_tabular(args.format, headers, rows, raw_out, ra)
         return 0
 
