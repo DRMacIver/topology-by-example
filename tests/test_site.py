@@ -27,6 +27,56 @@ FIXTURE = Path(__file__).parent / "fixtures" / "content"
 VENDOR = Path(site_build.__file__).parent / "static" / "vendor"
 
 
+_LEANIFY_TEMPLATE_DIR = None
+_LEANIFY_BASE: Path | None = None
+
+
+def _leanified_fixture_dir() -> Path:
+    global _LEANIFY_TEMPLATE_DIR, _LEANIFY_BASE
+    if _LEANIFY_BASE is not None and _LEANIFY_BASE.is_dir():
+        return _LEANIFY_BASE
+    import atexit
+    import tempfile
+
+    _LEANIFY_TEMPLATE_DIR = tempfile.TemporaryDirectory(prefix="tbx-site-leanify-")
+    atexit.register(_LEANIFY_TEMPLATE_DIR.cleanup)
+    dest = Path(_LEANIFY_TEMPLATE_DIR.name) / "content"
+    from topology_by_example import _query
+
+    copy_tree = getattr(_query, "copy_tree", None)
+    if copy_tree is not None:
+        copy_tree(str(FIXTURE), str(dest))
+    else:
+        shutil.copytree(FIXTURE, dest)
+    for f in sorted(dest.rglob("*.md")):
+        rel = f.relative_to(dest).as_posix()
+        text = f.read_text()
+        if rel.startswith("spaces/") and rel.endswith("/index.md"):
+            text = text.replace("lean: null", "lean: {type: Toy, module: Toy}")
+            text = re.sub(r"status: (proved|claimed)\}", "status: lean, lean: Toy.decl}", text)
+        else:
+            text = re.sub(r"^status: (proved|claimed)$", "status: lean\nlean: Toy.decl", text, flags=re.M)
+            text = re.sub(r"status: (proved|claimed)\}", "status: lean, lean: Toy.decl}", text)
+        f.write_text(text)
+    _LEANIFY_BASE = dest
+    return dest
+
+
+def _copy_lean_fixture(tmp_path, name: str = "content", keep: tuple[str, ...] = ()) -> Path:
+    from topology_by_example import _query
+
+    dest = tmp_path / name
+    copy_tree = getattr(_query, "copy_tree", None)
+    src = _leanified_fixture_dir()
+    if copy_tree is not None:
+        copy_tree(str(src), str(dest))
+    else:
+        shutil.copytree(src, dest)
+    for rel in keep:
+        shutil.copy2(FIXTURE / rel, dest / rel)
+    return dest
+
+
 def leanify(root: Path, keep: tuple[str, ...] = ()) -> Path:
     """Mark every theorem and value of a fixture copy as Lean-verified (giving spaces a Lean type),
     except the files named in ``keep`` (paths relative to the content root)."""
@@ -58,7 +108,7 @@ def _copy_fixture(tmp_path, name: str = "content") -> Path:
 
 @pytest.fixture(scope="module")
 def lean_content(tmp_path_factory):
-    return leanify(_copy_fixture(tmp_path_factory.mktemp("lean"), "content"))
+    return _copy_lean_fixture(tmp_path_factory.mktemp("lean"), "content")
 
 
 @pytest.fixture(scope="module")
@@ -213,7 +263,7 @@ def test_computed_mode(tmp_path, lean_content):
 def test_chains_of_theorems(tmp_path, monkeypatch):
     """An impossible combination may be justified by a chain of theorems through properties outside
     the study; it is "expected" until every theorem of the chain is Lean-verified."""
-    content = leanify(_copy_fixture(tmp_path), keep=("theorems/sum-gamma.md",))
+    content = _copy_lean_fixture(tmp_path, keep=("theorems/sum-gamma.md",))
     chain = ImpossibleCombination((("alpha", True), ("beta", False)), ("alpha-implies-beta", "sum-alpha"))
     monkeypatch.setattr(site_build.Site, "impossible_entries", staticmethod(lambda c, s: [chain]))
     res = build_site(tmp_path / "site", content, with_sources=False)
@@ -267,7 +317,7 @@ def test_implication_diagram(built):
 def test_redundant_implication_listed_beneath(tmp_path, monkeypatch):
     """An implication that follows from those drawn (here: a second proof of the same one) is not
     drawn again: it is named beneath the diagram as also proved directly, and keeps its anchor."""
-    content = leanify(_copy_fixture(tmp_path))
+    content = _copy_lean_fixture(tmp_path)
     single = ImpossibleCombination((("alpha", True), ("beta", False)), ("alpha-implies-beta",))
     chain = ImpossibleCombination(single.literals, ("alpha-implies-beta", "sum-alpha"))
     monkeypatch.setattr(site_build.Site, "impossible_entries", staticmethod(lambda c, s: [single, chain]))
@@ -284,7 +334,7 @@ def test_redundant_implication_listed_beneath(tmp_path, monkeypatch):
 def test_results_with_several_hypotheses(tmp_path, monkeypatch):
     """A minimal impossible combination with two hypotheses is not an arrow: it is listed as a
     result, its theorem (or chain) first and the combination it rules out as the consequence."""
-    content = leanify(_copy_fixture(tmp_path), keep=("theorems/sum-gamma.md",))
+    content = _copy_lean_fixture(tmp_path, keep=("theorems/sum-gamma.md",))
     imp = ImpossibleCombination((("alpha", True), ("beta", False), ("gamma", True)), ("alpha-implies-beta", "sum-alpha"))
     single = ImpossibleCombination((("alpha", True), ("beta", False)), ("alpha-implies-beta",))
     monkeypatch.setattr(site_build.Site, "impossible_entries", staticmethod(lambda c, s: [single, imp]))
@@ -320,7 +370,7 @@ def test_reasons_name_parts_and_side_conditions(tmp_path):
     """Summands with the same premises share a plural clause; a step's side conditions are named.
     (The condition is a toy one, "pointed", that no construction passes on: a sum with top is
     nonempty by its construction, and the toy theorem would then contradict s110.)"""
-    content = leanify(_copy_fixture(tmp_path))
+    content = _copy_lean_fixture(tmp_path)
     (content / "spaces" / "both").mkdir()
     (content / "spaces" / "both" / "index.md").write_text(
         "---\nname: both\nconstruction:\n  operator: sum\n  args: [s110, top]\nlean: null\n---\nToy sum.\n")
@@ -348,7 +398,7 @@ def test_reasons_name_parts_and_side_conditions(tmp_path):
 def test_reasons_leave_out_implied_side_conditions(tmp_path):
     """A side condition implied by another premise about the same space (``implied_by``) is left out of
     the short reason, and still listed in the full derivation."""
-    content = leanify(_copy_fixture(tmp_path))
+    content = _copy_lean_fixture(tmp_path)
     s001 = content / "spaces" / "s001" / "index.md"
     s001.write_text(s001.read_text().replace("construction: base\n", "construction: base\n"
                                              "conditions:\n  - {condition: nonempty, status: lean, lean: instance}\n"))
@@ -403,7 +453,7 @@ def test_strict_fails_on_unverified(tmp_path, lean_content):
 
 @needs_node
 def test_partial_profile_keeps_space_and_filters_unproved_values(tmp_path):
-    content = leanify(_copy_fixture(tmp_path), keep=("spaces/s001/beta.md",))
+    content = _copy_lean_fixture(tmp_path, keep=("spaces/s001/beta.md",))
     res = build_site(tmp_path / "site", content, with_sources=False)
     ex = res.exclusions
     assert ex.spaces == []
@@ -433,7 +483,7 @@ def test_partial_profile_keeps_space_and_filters_unproved_values(tmp_path):
 
 @needs_node
 def test_computed_witness_uses_verified_sum_profile_when_a_summand_is_partial(tmp_path):
-    content = leanify(_copy_fixture(tmp_path), keep=("spaces/s011/beta.md",))
+    content = _copy_lean_fixture(tmp_path, keep=("spaces/s011/beta.md",))
     res = build_site(tmp_path / "site", content, with_sources=False)
     _assert_decide_parity(res.site)
     model = res.site.decide_model("toy", "", "computed")
@@ -448,7 +498,7 @@ def test_computed_witness_uses_verified_sum_profile_when_a_summand_is_partial(tm
 
 @needs_node
 def test_computed_named_construction_reports_unproved_argument_values(tmp_path):
-    content = leanify(_copy_fixture(tmp_path), keep=("spaces/s001/beta.md",))
+    content = _copy_lean_fixture(tmp_path, keep=("spaces/s001/beta.md",))
     path = content / "slices" / "toy.md"
     path.write_text(path.read_text().replace("base_spaces: [top, s011, s110, s001]",
                                              "base_spaces: [top, s011, s110, pair]"))
@@ -465,7 +515,7 @@ def _with_open_problem(tmp_path) -> Path:
     """The Lean-verified fixture without the basic example s001, so that two combinations (000 and
     001) are open; an open problem asks about one of them (not alpha, not beta, gamma), and a space
     built under an extra axiom realises it under that axiom."""
-    content = leanify(_copy_fixture(tmp_path, "open"))
+    content = _copy_lean_fixture(tmp_path, "open")
     toy = content / "slices" / "toy.md"
     toy.write_text(toy.read_text().replace("base_spaces: [top, s011, s110, s001]",
                                            "base_spaces: [top, s011, s110, s001ch]"))
@@ -548,7 +598,7 @@ def test_broken_body_link_fails_the_build(tmp_path):
 
 
 def test_body_links_are_rewritten(tmp_path):
-    content = leanify(_copy_fixture(tmp_path))
+    content = _copy_lean_fixture(tmp_path)
     p = content / "properties" / "alpha.md"
     p.write_text(p.read_text() + "\nSee [beta](beta.md) and [pair](../spaces/pair/index.md).\n"
                  "See [the open problems](../problems/index.md) and [the spaces](../spaces/index.md).\n")
@@ -850,7 +900,7 @@ def _toy_lean(root: Path, content: Path) -> Path:
 
 
 def test_lean_pages_and_see_it_in_lean(tmp_path):
-    content = leanify(_copy_fixture(tmp_path))
+    content = _copy_lean_fixture(tmp_path)
     thm = content / "theorems" / "alpha-implies-beta.md"
     thm.write_text(thm.read_text().replace("lean: instance", "lean: TopologyByExample.Toy.alpha_beta"))
     lean = _toy_lean(tmp_path, content)
@@ -881,7 +931,7 @@ def test_lean_pages_and_see_it_in_lean(tmp_path):
 
 
 def test_missing_lean_declaration_fails_the_build(tmp_path):
-    content = leanify(_copy_fixture(tmp_path))
+    content = _copy_lean_fixture(tmp_path)
     thm = content / "theorems" / "alpha-implies-beta.md"
     thm.write_text(thm.read_text().replace("lean: instance", "lean: TopologyByExample.Toy.no_such_theorem"))
     lean = _toy_lean(tmp_path, content)
@@ -892,7 +942,7 @@ def test_missing_lean_declaration_fails_the_build(tmp_path):
 def test_facts(tmp_path):
     """A secondary property is not a column; a space page lists its positive facts and the
     directly proved negative ones, not the negative ones that merely follow from theorems."""
-    content = leanify(_copy_fixture(tmp_path))
+    content = _copy_lean_fixture(tmp_path)
     (content / "properties" / "delta.md").write_text("---\nname: Delta\n" + forms("delta") + "role: secondary\nlean: ToyDelta X\n---\nToy delta.\n")
     (content / "properties" / "epsilon.md").write_text("---\nname: Epsilon\n" + forms("epsilon") + "role: secondary\nlean: ToyEps X\n---\nToy epsilon.\n")
     (content / "theorems" / "delta-implies-alpha.md").write_text(
@@ -919,7 +969,7 @@ def test_facts(tmp_path):
 
 
 def test_references_section(tmp_path):
-    content = leanify(_copy_fixture(tmp_path))
+    content = _copy_lean_fixture(tmp_path)
     p = content / "properties" / "alpha.md"
     p.write_text(p.read_text().replace("lean: ToyAlpha X\n", "lean: ToyAlpha X\nreferences:\n"
                                        "  - {source: pi-base, locator: P000001}\n  - {source: toy, locator: \"p. 3\", note: definition}\n"))
@@ -934,7 +984,7 @@ def test_references_section(tmp_path):
 def _with_study_in_progress(tmp_path) -> Path:
     """The Lean-verified fixture plus a study in progress, over a main property (delta) that only
     it lists and that nothing settles yet."""
-    content = leanify(_copy_fixture(tmp_path))
+    content = _copy_lean_fixture(tmp_path)
     (content / "properties" / "delta.md").write_text("---\nname: Delta\n" + forms("delta") + "---\n## Definition\n\nDelta.\n")
     (content / "slices" / "later.md").write_text(
         "---\nname: Later study\nproperties: [alpha, delta]\nbase_spaces: [top, s011]\ntop_space: top\n"
@@ -991,7 +1041,7 @@ def test_space_results_section(built):
 
 def test_unformalised_results_are_left_out(tmp_path, built_raw):
     assert ("s110/toy-lemma", "status proved") in built_raw.exclusions.results
-    content = leanify(_copy_fixture(tmp_path), keep=("spaces/s110/results/toy-lemma.md",))
+    content = _copy_lean_fixture(tmp_path, keep=("spaces/s110/results/toy-lemma.md",))
     res = build_site(tmp_path / "site", content, with_sources=False)
     html = (res.out / "spaces" / "s110.html").read_text(encoding="utf-8")
     assert 'id="r-toy-first"' in html and 'id="r-toy-lemma"' not in html
@@ -1076,7 +1126,7 @@ def test_citations_from_excluded_material_are_not_listed(tmp_path):
 
 
 def test_link_to_missing_result_fails_the_build(tmp_path):
-    content = leanify(_copy_fixture(tmp_path))
+    content = _copy_lean_fixture(tmp_path)
     p = content / "spaces" / "s001" / "index.md"
     p.write_text(p.read_text() + "\nSee [nothing](../s110/results/no-such-result.md).\n")
     with pytest.raises(SiteError, match="no-such-result"):
@@ -1198,7 +1248,7 @@ def test_product_study_page(tmp_path):
         assert " × " in shown["010"] and "⊔" not in shown["010"]
         assert "for example the toy space s001" not in shown["010"]
     # a sum study's model is as it was (no "combine"), and its answers are written with ⊔
-    plain = build_site(tmp_path / "plain-site", leanify(_copy_fixture(tmp_path, "plain")), with_sources=False)
+    plain = build_site(tmp_path / "plain-site", _copy_lean_fixture(tmp_path, "plain"), with_sources=False)
     pm = plain.site.decide_model("toy", "", "computed")
     assert "combine" not in pm
     if node() is not None:
@@ -1434,7 +1484,7 @@ def test_tex_in_names_is_typeset_everywhere(tmp_path):
     """A name carrying inline TeX is typeset wherever it is shown (headings, lists, links in
     generated sentences, the decide control's data, the Lean "On this site" lists), has a plain-text
     form where markup cannot go (<title>, title= attributes), and makes its page load MathJax."""
-    content = leanify(_copy_fixture(tmp_path))
+    content = _copy_lean_fixture(tmp_path)
 
     def rename(rel: str, old: str, new: str) -> None:
         p = content / rel
@@ -1550,7 +1600,7 @@ def test_front_page_introduces_and_features(built, built_raw):
 
 
 def test_home_record_is_validated(tmp_path):
-    content = leanify(_copy_fixture(tmp_path))
+    content = _copy_lean_fixture(tmp_path)
     home = content / "home.md"
     home.write_text(home.read_text().replace("spaces/s011/index.md", "spaces/nowhere/index.md"))
     with pytest.raises(SiteError, match="featured link 'spaces/nowhere/index.md' is not a page"):
@@ -1606,7 +1656,7 @@ def test_lead_on_links(built):
 def test_characterisation_pages(tmp_path):
     """A characterisation has a page in its own group of the theorems list, stating it with links to
     the listed spaces and listing what it gives; each listed space's page links it."""
-    content = leanify(_copy_fixture(tmp_path))
+    content = _copy_lean_fixture(tmp_path)
     (content / "properties" / "delta.md").write_text(
         f"---\nname: Delta\n{forms('delta')}role: secondary\nlean: ToyDelta X\nlean_invariant: Toy.delta_iff\n"
         "---\nA secondary property.\n")
@@ -1646,7 +1696,7 @@ def _further_property(content: Path, groups: str | None) -> None:
 
 
 def test_property_groups_for_properties_outside_studies(tmp_path):
-    content = leanify(_copy_fixture(tmp_path))
+    content = _copy_lean_fixture(tmp_path)
     _further_property(content, "- {id: further, name: Further toy properties, properties: [delta]}\n")
     c = load_content(content)
     assert [g.id for g in c.property_groups] == ["further"] and not c.problems
@@ -1659,7 +1709,7 @@ def test_property_groups_for_properties_outside_studies(tmp_path):
     assert '<h2 id="pg-group-further">Further toy properties' in props
     assert "those that no monograph covers yet are grouped by subject" in props
     # without a group the property is among "Other properties"
-    content2 = leanify(_copy_fixture(tmp_path, "content2"))
+    content2 = _copy_lean_fixture(tmp_path, "content2")
     _further_property(content2, None)
     res = build_site(tmp_path / "site2", content2, with_sources=False)
     assert [(g.kind, g.name) for g, _ in res.site.property_groups][-1] == ("other", "Other properties")
@@ -1681,7 +1731,7 @@ def test_property_groups_are_validated(tmp_path):
 
 def test_implication_components_ignore_column_groups(tmp_path):
     """An isolated property stays outside the diagram even with a legacy group hint."""
-    content = leanify(_copy_fixture(tmp_path))
+    content = _copy_lean_fixture(tmp_path)
     _further_property(content, "- {id: further, name: Further toy properties, properties: [delta], diagram: toy}\n")
     c = load_content(content)
     assert not c.problems and c.property_groups[0].diagram == "toy"
@@ -1896,7 +1946,7 @@ def test_space_groups(tmp_path):
     ranking; without the file the spaces are not grouped."""
     from topology_by_example.content import load_content, validate_content
 
-    content = leanify(_copy_fixture(tmp_path))
+    content = _copy_lean_fixture(tmp_path)
     res = build_site(tmp_path / "plain", content, with_sources=False)
     assert res.site.space_groups == []
     assert 'id="sl-direct"' in (res.out / "spaces" / "index.html").read_text(encoding="utf-8")
@@ -1997,7 +2047,7 @@ def test_constructed_space_displays_inherited_assumptions(tmp_path):
 
 
 def test_site_monographs(tmp_path):
-    content = leanify(_copy_fixture(tmp_path))
+    content = _copy_lean_fixture(tmp_path)
     mono_src = tmp_path / "monographs_src"
     (mono_src / "01-toy-volume").mkdir(parents=True)
     (mono_src / "01-toy-volume" / "monograph.yaml").write_text(
@@ -2136,7 +2186,7 @@ def _output(out: Path) -> dict[str, bytes]:
 def _excluding_content(tmp_path):
     """The fixture with body links to excluded items on several pages (some to the same item),
     and its featured items, some excluded: what rendering records in the exclusions."""
-    content = leanify(_copy_fixture(tmp_path), keep=("spaces/s110/results/toy-lemma.md",))
+    content = _copy_lean_fixture(tmp_path, keep=("spaces/s110/results/toy-lemma.md",))
     for rel, extra in (("properties/alpha.md", "See [the lemma](../spaces/s110/results/toy-lemma.md)."),
                        ("properties/beta.md", "See [the lemma](../spaces/s110/results/toy-lemma.md) "
                                               "and [alpha](alpha.md)."),
@@ -2317,7 +2367,7 @@ def test_bibliography_page_and_backlinks(tmp_path):
     from topology_by_example.content_references import ReferenceContext
     from topology_by_example.site.build import Sources
 
-    content = leanify(_copy_fixture(tmp_path))
+    content = _copy_lean_fixture(tmp_path)
     p = content / "spaces" / "s001" / "index.md"
     p.write_text(p.read_text(encoding="utf-8").replace(
         "\n---\n",
@@ -2429,7 +2479,7 @@ def test_scan_text_ignores_template_syntax_in_code():
 def test_glossary_pages_backlinks_and_index(tmp_path):
     """Standalone glossary concepts get their own pages with backlinks, appear in quick-find
     search, and join properties, spaces, constructions and axioms in the unified glossary."""
-    content = leanify(_copy_fixture(tmp_path))
+    content = _copy_lean_fixture(tmp_path)
     gdir = content / "glossary"
     gdir.mkdir()
     (gdir / "scott-topology.md").write_text(
