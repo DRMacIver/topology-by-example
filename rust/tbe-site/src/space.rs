@@ -27,6 +27,7 @@ use crate::engine::{
     Written,
 };
 use crate::examples::{self, List as ExampleList};
+use crate::mathtext::TexLint;
 use crate::pages::MathJaxData;
 use crate::theorem::render_content_body;
 use crate::{Host, RenderError};
@@ -192,6 +193,7 @@ impl PreVouched {
 }
 
 impl SpaceSite {
+    #[allow(clippy::too_many_arguments)]
     fn render_one(
         &self,
         sp: &SpaceRecord,
@@ -199,6 +201,7 @@ impl SpaceSite {
         vouched_rows: &[PreVouched],
         vouched_legend: &PreVouched,
         vouched_tail: &PreVouched,
+        tex_lint: &TexLint,
         host: &dyn Host,
     ) -> Result<(String, usize, Vec<Region>, Vec<(String, String)>), RenderError> {
         clear_skip_math();
@@ -271,6 +274,7 @@ impl SpaceSite {
             0,
             &self.content_url,
             &self.valid_tex,
+            tex_lint,
             host,
         )?;
         for pair in body_ex {
@@ -392,6 +396,7 @@ impl SpaceSite {
                     2,
                     &self.content_url,
                     &self.valid_tex,
+                    tex_lint,
                     host,
                 )?;
                 for pair in r_ex {
@@ -476,6 +481,7 @@ impl SpaceSite {
                             2,
                             &self.content_url,
                             &self.valid_tex,
+                            tex_lint,
                             host,
                         )?;
                         for pair in v_ex {
@@ -685,6 +691,7 @@ impl SpaceSite {
             .collect();
         let vouched_legend = PreVouched::new(self.legend_html.clone());
         let vouched_tail = PreVouched::new(self.default_cardinal_tail.clone());
+        let tex_lint = TexLint::default();
 
         let render_idx = |i: usize| -> Result<(Written, Vec<(String, String)>), RenderError> {
             let sp = &self.spaces[i];
@@ -697,6 +704,7 @@ impl SpaceSite {
                     &vouched_rows,
                     &vouched_legend,
                     &vouched_tail,
+                    &tex_lint,
                     host,
                 )?;
                 let w = write_and_scan_in_dir_fd(

@@ -83,27 +83,44 @@ def sum_laws(engine: OperatorEngine, target: Sequence[str]) -> dict[str, bool]:
     if "sum" not in engine.operators or EMPTY not in engine.theory.var:
         return {}
     op = engine.operators["sum"]
-    solver = engine._solver("sum")
     var = engine.theory.var
-    guard = [-op.var_for(role, var[EMPTY]) for role in ("arg1", "arg2")]
+    theory_dict = engine.theory.__dict__
+    cache_bucket = theory_dict.setdefault("_sum_laws_cache", {})
+    cached = cache_bucket.get(id(op))
+    if cached is None or cached[0] is not op:
+        if len(cache_bucket) >= 16:
+            cache_bucket.clear()
+        cached = [op, None, {}]  # [op, valid_bool_or_None, prop -> bool | None]
+        cache_bucket[id(op)] = cached
+    valid: bool | None = cached[1]
+    law_cache: dict[str, bool | None] = cached[2]
 
-    def possible(*lits):
-        return solver.solve(assumptions=guard + list(lits))
-
-    if not possible() or possible(op.var_for("result", var[EMPTY])):
+    if valid is False:
         return {}
-    laws = {}
-    for p in target:
-        if p not in var:
-            continue
-        a, b, z = (op.var_for(role, var[p]) for role in ("arg1", "arg2", "result"))
-        if possible(z) and possible(-z):
-            for d in (1, -1):
-                if (not possible(d*a, d*b, -d*z) and not possible(-d*a, d*z)
-                        and not possible(-d*b, d*z)):
-                    laws[p] = d == 1
-                    break
-    return laws
+    missing = [p for p in target if p in var and p not in law_cache]
+    if valid is None or missing:
+        solver = engine._solver("sum")
+        guard = [-op.var_for(role, var[EMPTY]) for role in ("arg1", "arg2")]
+
+        def possible(*lits):
+            return solver.solve(assumptions=guard + list(lits))
+
+        if valid is None:
+            valid = bool(possible() and not possible(op.var_for("result", var[EMPTY])))
+            cached[1] = valid
+            if not valid:
+                return {}
+        for p in missing:
+            a, b, z = (op.var_for(role, var[p]) for role in ("arg1", "arg2", "result"))
+            found: bool | None = None
+            if possible(z) and possible(-z):
+                for d in (1, -1):
+                    if (not possible(d * a, d * b, -d * z) and not possible(-d * a, d * z)
+                            and not possible(-d * b, d * z)):
+                        found = d == 1
+                        break
+            law_cache[p] = found
+    return {p: val for p in target if (val := law_cache.get(p)) is not None}
 
 
 def forced_rows(theory: TheoryCNF, rows: Iterable[Mapping[str, bool]]):

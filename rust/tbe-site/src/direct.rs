@@ -176,7 +176,7 @@ pub(crate) fn write_notation(
     if text.is_empty() {
         return Ok(());
     }
-    if text.len() <= 128 {
+    if text.len() <= 512 {
         thread_local! {
             static NOTATION_TLS: std::cell::RefCell<rustc_hash::FxHashMap<String, String>> = Default::default();
         }
@@ -215,7 +215,7 @@ pub(crate) fn write_notation_with(
     if text.is_empty() {
         return Ok(());
     }
-    if text.len() <= 128 {
+    if text.len() <= 512 {
         thread_local! {
             static NOTATION_TLS_W: std::cell::RefCell<rustc_hash::FxHashMap<String, String>> = Default::default();
         }

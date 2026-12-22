@@ -161,6 +161,10 @@ ADDITIONAL += tuple(f"chain-extension({x})" for x in (
 )) + tuple(f"sum(chain-extension({x}),two-pole-three-point-discrete)" for x in CHAIN_ACYCLIC) + (
     "private-extension(chain-extension(coded-cylinder-space))",
 )
+# Rigid contractible Alexandrov spaces that are not weakly Lindelof.
+ADDITIONAL += ("omega-one-chain-star", "large-chain-star",
+               "sum(omega-one-chain-star,two-pole-three-point-discrete)",
+               "sum(large-chain-star,two-pole-three-point-discrete)")
 # The 84-point Higman order is rigid and not an H-space. Its product with a T1
 # space keeps the homeomorphism group of the second factor.
 ADDITIONAL += tuple(f"product(acyclic-higman-order,{x})" for x in (

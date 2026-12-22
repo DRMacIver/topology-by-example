@@ -6,7 +6,6 @@ construction:
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
   - {condition: nontrivial, status: lean, lean: instance}
-  - {condition: three-sphere-type, status: lean, lean: ContinuousMap.HomotopyEquiv.refl, lean_proof: "⟨.refl _⟩"}
 lean:
   type: TopologyByExample.ThreeSphere.Model
   module: TopologyByExample.Theorems.ThreeSphereProduct
