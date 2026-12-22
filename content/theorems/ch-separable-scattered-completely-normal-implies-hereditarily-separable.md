@@ -1,14 +1,18 @@
 ---
 name: Under CH, separable scattered completely normal spaces are hereditarily separable
-kind: general
+kind: implication
+hypotheses:
+- separable
+- scattered
+- completely-normal
+conclusion: hereditarily-separable
 status: lean
-axioms: [ch]
+axioms:
+- ch
 lean: TopologyByExample.CompactHausdorff.ch_separable_scattered_completelyNormal_hereditarilySeparable
-concerns:
-  properties: [separable, scattered, completely-normal, hereditarily-separable]
 references:
-  - source: handbook-set-theoretic-topology
-    locator: Chapter 7 (Roitman), §2
+- source: handbook-set-theoretic-topology
+  locator: Chapter 7 (Roitman), §2
 ---
 ## Statement
 

@@ -1,11 +1,18 @@
 ---
-name: Under CH, compact extremally disconnected spaces of weight at most continuum satisfy ccc
-kind: general
+name: Under CH, compact extremally disconnected spaces of weight at most continuum
+  satisfy ccc
+kind: implication
+hypotheses:
+- compact
+- extremally-disconnected
+- weight-at-most-c
+conclusion: countable-chain-condition
 status: lean
-axioms: [ch]
+axioms:
+- ch
 lean: TopologyByExample.CompactHausdorff.ch_compact_t2_extremallyDisconnected_weightAtMostContinuum_ccc
-concerns:
-  properties: [compact, t2, extremally-disconnected, weight-at-most-c, countable-chain-condition]
+lean_proof: TopologyByExample.CompactHausdorff.ch_compact_t2_extremallyDisconnected_weightAtMostContinuum_ccc
+  a1 inferInstance
 ---
 ## Statement
 

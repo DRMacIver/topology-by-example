@@ -20,6 +20,23 @@ from pysat.solvers import Solver
 from .full_cubes import _missing_projection
 
 
+def denied_regime(theory, patterns):
+    """A clause set that also denies sign patterns such as ``+t0 -radial``.
+
+    It stands for one model of ZFC in which none of the patterns occurs, so
+    the caller must justify that model separately.
+    """
+    clauses = []
+    for pattern in patterns:
+        signs = pattern.split()
+        bad = [s for s in signs if s[0] not in "+-" or s[1:] not in theory.var]
+        if bad or not signs:
+            raise ValueError(f"not a signed property: {' '.join(bad) or pattern!r}")
+        clauses.append(tuple(-theory.var[s[1:]] if s[0] == "+" else theory.var[s[1:]]
+                             for s in signs))
+    return ("denied",), tuple(theory.zfc_clauses) + tuple(clauses)
+
+
 def pair_supports(theory, regimes):
     """Supports of size at most three found from pairs of signs.
 

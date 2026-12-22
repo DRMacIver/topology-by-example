@@ -29,16 +29,42 @@ from html import unescape
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Callable
 
-from markupsafe import Markup
+from markupsafe import Markup, escape as _markupsafe_escape
 
 from .. import _query
-from .check import PageScan, _UNESCAPE_ATTR, native_page
+from .check import Ids, Links, PageScan, _UNESCAPE_ATTR, native_page
 from .lean_pages import _FAST_ERR_KWS, _FAST_WORD_KWS, FAST_OPS, fragment
 from .render import SiteError, lint_tex
 from .views import LeanCode, Pieces
 
 if TYPE_CHECKING:
     from .build import Site
+
+def _used_in_direct(groups: Any, sid: str, root: str) -> str:
+    """Direct equivalent of ``_macros.html`` ``used_in(groups, sid)`` without loading Jinja."""
+    if not groups:
+        return ""
+    parts: list[str] = ['<p class="how used-in">Used in: ']
+    root_esc = str(_markupsafe_escape(root))
+    last_text: Any = None
+    first = True
+    for _g, xs in groups:
+        for x in xs:
+            if not first:
+                parts.append("; ")
+            first = False
+            text = x.local if x.space == sid else x.label
+            last_text = text
+            parts.append(f'<a href="{root_esc}{_markupsafe_escape(x.href)}">{_markupsafe_escape(text)}</a>')
+    end_q = False
+    if last_text is not None:
+        if isinstance(last_text, str) and "<" not in last_text:
+            end_q = " ".join(last_text.split()).endswith("?")
+        else:
+            end_q = Markup(last_text).striptags().endswith("?")
+    parts.append("</p>" if end_q else ".</p>")
+    return "".join(parts)
+
 
 #: the templates directory
 TEMPLATES = Path(__file__).parent / "templates"
@@ -817,12 +843,7 @@ def space_pages(site: Site) -> Any:
             for r in sp.results.values():
                 r_sl = str(site_see_lean("result", r.key, root)) if lean_links_get(("result", r.key)) is not None else None
                 cits = site.citations("result", r.key)
-                if cits:
-                    if general is None:
-                        general = views.macros(site, "_macros.html", root)
-                    used_html = str(general.used_in(cits, sid))
-                else:
-                    used_html = ""
+                used_html = _used_in_direct(cits, sid, root) if cits else ""
                 results_meta.append((
                     site.result_anchor(r.id),
                     _html_s(site.result_name(r)),
@@ -835,7 +856,7 @@ def space_pages(site: Site) -> Any:
 
         value_refs: dict[str, str] | None = None
         for pid, v in sp.values.items():
-            if v.references or getattr(v, "sources", ()) or getattr(v, "cross_ids", None):
+            if v.references or v.sources:
                 pr = proof_refs(site, v, root)
                 if pr:
                     if value_refs is None:
@@ -866,7 +887,7 @@ def space_pages(site: Site) -> Any:
             f'{space_links[o]}: {diff_html(diff, root)}'
             for o, diff in sim_entries
         ]
-        if sp.references or getattr(sp, "sources", ()) or getattr(sp, "cross_ids", None):
+        if sp.references or sp.cross_ids:
             references_html = [str(site_ref_html(r, root)) for r in site_refs(sp)]
         else:
             references_html = []
@@ -1210,12 +1231,7 @@ def family_pages(site: Site) -> Any:
         for r in fam.results.values():
             r_sl = views._see_lean(site, "result", r.key, root)
             cits = site.family_page_citations("result", r.key, rid)
-            if cits:
-                if general is None:
-                    general = views.macros(site, "_macros.html", root)
-                r_used = str(general.used_in(cits, rid))
-            else:
-                r_used = ""
+            r_used = _used_in_direct(cits, rid, root) if cits else ""
             res_meta.append((
                 site.result_anchor(r.id),
                 _html_s(site.result_name(r)),
@@ -1332,12 +1348,7 @@ def family_pages(site: Site) -> Any:
             for r in sp.results.values():
                 r_sl = views._see_lean(site, "result", r.key, root)
                 cits = site.citations("result", r.key)
-                if cits:
-                    if general is None:
-                        general = views.macros(site, "_macros.html", root)
-                    r_used = str(general.used_in(cits, sid))
-                else:
-                    r_used = ""
+                r_used = _used_in_direct(cits, sid, root) if cits else ""
                 sp_res_meta.append((
                     a_prefix + site.result_anchor(r.id),
                     _html_s(site.result_name(r)),
@@ -1470,6 +1481,13 @@ def family_pages(site: Site) -> Any:
     )
 
 
+def _scan_from_packed(scan: Any) -> PageScan:
+    return PageScan.of(native_page(scan))
+
+
+_SCAN_FACTORY = (PageScan, Ids, Links, _scan_from_packed)
+
+
 def start_native_pages(site: Site, out: Path, resources: bool, *,
                        include_lean: bool, include_catalogue: bool,
                        include_theorems: bool = False,
@@ -1496,11 +1514,15 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
                 prev.join()
             try:
                 if has_excluded:
-                    w, ex = obj.render(TEMPLATES, out, resources, host, SiteError, CHECK_SCANS, compact, max_threads)
+                    w, ex = obj.render(
+                        TEMPLATES, out, resources, host, SiteError, CHECK_SCANS, compact, max_threads, _SCAN_FACTORY
+                    )
                     box["written"] = w
                     box["excluded_links"] = ex
                 else:
-                    box["written"] = obj.render(TEMPLATES, out, resources, host, SiteError, CHECK_SCANS, compact, max_threads)
+                    box["written"] = obj.render(
+                        TEMPLATES, out, resources, host, SiteError, CHECK_SCANS, compact, max_threads, _SCAN_FACTORY
+                    )
             except BaseException as e:  # raised again by ``finish``, in the thread that waits
                 box["error"] = e
 
@@ -1561,8 +1583,7 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
         scans: dict[str, PageScan | None] = {}
         excluded_links: list[tuple[str, str]] = []
         for box in results:
-            for path, scan in box["written"]:
-                scans[path] = None if scan is None else PageScan.of(native_page(scan))
+            scans.update(box["written"])
             if "excluded_links" in box:
                 excluded_links.extend(box["excluded_links"])
         return scans, excluded_links

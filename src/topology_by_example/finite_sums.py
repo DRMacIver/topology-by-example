@@ -273,6 +273,11 @@ def _compact(rows: set[str]) -> set[str]:
     """
     if not rows:
         return set()
+    from . import _query
+
+    native_compact = getattr(_query, "compact_ternary_rows", None)
+    if native_compact is not None:
+        return set(native_compact(list(rows)))
     width = len(next(iter(rows)))
     grouped = {}
     for row in rows:

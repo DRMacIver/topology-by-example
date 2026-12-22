@@ -1475,9 +1475,6 @@ class Site:
             # all _aside processes have forked, so it overlaps with meanwhile()/grid()/cardinals.
             _links_root = self._native_links_root()
             if _links_root is not None:
-                _bodies = list(self._bodies(c))
-                _texts = [text for text, _ in _bodies]
-                _paths = [str(path) for _, path in _bodies]
                 _sf = getattr(c, "_symlink_free_root", None) or getattr(self.all, "_symlink_free_root", None)
                 _symlink_free = _sf is not None and str(_sf) == _links_root
                 _links_box: list[Any] = []
@@ -1485,15 +1482,20 @@ class Site:
 
                 def _run_native_links() -> None:
                     try:
+                        _bodies = list(self._bodies(c))
+                        _texts = [text for text, _ in _bodies]
+                        _paths = [str(path) for _, path in _bodies]
                         n_thr = min(LINK_THREADS, os.process_cpu_count() or 1)
                         if _CONTENT_CITATION_KEYS is not None:
                             _links_box.append((
                                 "keys",
+                                _bodies,
                                 _CONTENT_CITATION_KEYS(_texts, _paths, _links_root, n_thr, _symlink_free),
                             ))
                         else:
                             _links_box.append((
                                 "rels",
+                                _bodies,
                                 _CONTENT_LINKS(_texts, _paths, _links_root, n_thr, _symlink_free),
                             ))
                     except BaseException as exc:  # noqa: BLE001
@@ -1501,7 +1503,7 @@ class Site:
 
                 _links_thread = threading.Thread(target=_run_native_links, name="content-links")
                 _links_thread.start()
-                self._links_thread = (_links_thread, _bodies, _links_box, _links_err)
+                self._links_thread = (_links_thread, _links_box, _links_err)
             meanwhile()
             # Overlap CardinalTables + read-only caches while waiting for derived_case_table
             # and study processes on the other cores (none of these read axiom cases).
@@ -2238,11 +2240,11 @@ class Site:
         if root is not None:
             bg = self.__dict__.pop("_links_thread", None)
             if bg is not None:
-                t, bodies, box, errs = bg
+                t, box, errs = bg
                 t.join()
                 if errs:
                     raise errs[0]
-                mode, found = box[0]
+                mode, bodies, found = box[0]
                 if mode == "keys":
                     # Not expected when called through _body_links directly; fall back to _CONTENT_LINKS
                     found = _CONTENT_LINKS([text for text, _ in bodies], [str(path) for _, path in bodies], root,
@@ -2284,11 +2286,11 @@ class Site:
         if root is not None and _CONTENT_CITATION_KEYS is not None:
             bg = self.__dict__.pop("_links_thread", None)
             if bg is not None:
-                t, bodies, box, errs = bg
+                t, box, errs = bg
                 t.join()
                 if errs:
                     raise errs[0]
-                mode, found = box[0]
+                mode, bodies, found = box[0]
             else:
                 bodies = list(self._bodies(self.c))
                 _sf = getattr(self.c, "_symlink_free_root", None) or getattr(self.all, "_symlink_free_root", None)
@@ -2564,7 +2566,17 @@ class Site:
         if refuted is not None:
             t = study_clause(self.full, s, refuted.theorem)
             rv.theorem, rv.refutation_axioms = refuted.theorem, refuted.axioms
-            rv.forbidden = frozenset(s.properties.index(p) for p, _ in t.forbidden())
+            if t is not None:
+                rv.forbidden = frozenset(s.properties.index(p) for p, _ in t.forbidden())
+            else:
+                props_idx = {p: i for i, p in enumerate(s.properties)}
+                rv.forbidden = frozenset(
+                    props_idx[p]
+                    for tid in refuted.theorems
+                    if (th := self.full.theorems.get(tid)) is not None
+                    for p, _ in th.forbidden()
+                    if p in props_idx
+                )
         if witness is not None:
             rv.expression, rv.requires = witness.expression, witness.requires
         return rv
@@ -3467,14 +3479,55 @@ class Site:
         premises (negated) and its conclusion make up, about the space and its arguments."""
         d = cell.derivation
         t = self.full.theorems[d.theorem]
-        sp = self.full.spaces.get(cell.space)
-        if t.kind != "transfer" or t.forward_lean is None or t.rule != "iff-all" or sp is None or sp.operator != t.operator:
+        if t.kind != "transfer" or t.forward_lean is None or t.rule != "iff-all":
             return t.conditions
-        roles = {"result": cell.space, **{f"arg{i}": a for i, a in enumerate(sp.args, start=1)}}
-        step = {(s, q, not v) for s, q, v in d.premises} | {(cell.space, cell.property, cell.value == "true")}
-        for cl in t.clauses:
-            if all(r in roles for r, _, _ in cl) and {(roles[r], q, v) for r, q, v in cl} == step:
-                return t.clause_conditions(cl)
+        sp = self.full.spaces.get(cell.space)
+        if sp is None or sp.operator != t.operator:
+            return t.conditions
+        # Only t.clauses[0] (the forward clause) ever drops conditions in clause_conditions().
+        cl0 = t.clauses[0]
+        if len(d.premises) + 1 > len(cl0):
+            return t.conditions
+        sd = self.__dict__
+        cl0_cache = sd.get("_cl0_parsed")
+        if cl0_cache is None:
+            cl0_cache = sd["_cl0_parsed"] = {}
+        parsed = cl0_cache.get(d.theorem)
+        if parsed is None:
+            items: list[tuple[int, str, bool]] = []
+            res_lits: list[tuple[str, bool]] = []
+            max_arg = -1
+            valid = True
+            for r, q, v in cl0:
+                if r == "result":
+                    items.append((-1, q, v))
+                    res_lits.append((q, v))
+                elif r.startswith("arg"):
+                    idx = int(r[3:]) - 1
+                    if idx < 0:
+                        valid = False
+                        break
+                    if idx > max_arg:
+                        max_arg = idx
+                    items.append((idx, q, v))
+                else:
+                    valid = False
+                    break
+            parsed = (valid, max_arg, tuple(items), tuple(res_lits))
+            cl0_cache[d.theorem] = parsed
+        valid, max_arg, items, res_lits = parsed
+        args = sp.args
+        if not valid or max_arg >= len(args):
+            return t.conditions
+        sid = cell.space
+        concl_v = cell.value == "true"
+        if res_lits and (cell.property, concl_v) not in res_lits and sid not in args:
+            return t.conditions
+        cl0_set = {(sid if idx < 0 else args[idx], q, v) for idx, q, v in items}
+        step = {(s, q, not v) for s, q, v in d.premises}
+        step.add((sid, cell.property, concl_v))
+        if cl0_set == step:
+            return ()
         return t.conditions
 
     def reason(self, cell: Cell) -> Markup | None:
@@ -3709,6 +3762,150 @@ class Site:
                     else:
                         append(compute(cell))
         return out
+
+    def _check_reasons_batch(self, entries, unique, cell_map, cap_cache, cap_html) -> int:
+        """Verify every ``(sid, pid, ridx)`` in ``entries`` against ``self._reason_of(cell)``
+        in a single pass without building a 600k intermediate list."""
+        own = self._memo_table("own_conditions")
+        self._own_conditions = own
+        reasons_1 = self._memo_table("reasons_1")
+        self._reasons_1 = reasons_1
+        no_cond = self._memo_table("no_conditions")
+        self._no_conditions = no_cond
+        reasons = self._reasons
+        theorems = self.full.theorems
+        compute = self._reason
+        own_get = own.get
+        r1_get = reasons_1.get
+        nc_get = no_cond.get
+        r_get = reasons.get
+        cap_by_id: dict[int, tuple[object, tuple[str, str]]] = {}
+        ok_pairs: set[tuple[int, int]] = set()
+        # Fast-path memo for the ~95% 1-premise own-space case: maps (tid, q, val) -> verified ridx.
+        ok_r1: dict[tuple[str, str, bool], int] = {}
+        ok_r1_get = ok_r1.get
+
+        def _verify(r, ridx: int, sid: str, pid: str) -> None:
+            rid = id(r)
+            pair = (rid, ridx)
+            if pair in ok_pairs:
+                hit = cap_by_id.get(rid)
+                if hit is not None and hit[0] is r:
+                    return
+            hit = cap_by_id.get(rid)
+            if hit is not None and hit[0] is r:
+                want = hit[1]
+            else:
+                s = str(r)
+                want = cap_cache.get(s)
+                if want is None:
+                    want = cap_cache[s] = (s, str(cap_html(r)))
+                cap_by_id[rid] = (r, want)
+            assert unique[ridx] == want, (sid, pid)
+            ok_pairs.add(pair)
+
+        for sid, pid, ridx in entries:
+            cell = cell_map[(sid, pid)]
+            d = cell.derivation
+            premises = d.premises
+            n_prem = len(premises)
+            tid = d.theorem
+            if n_prem == 1:
+                p0 = premises[0]
+                if p0[0] == sid:
+                    ok = own_get(tid)
+                    if ok is None:
+                        t = theorems[tid]
+                        ok = own[tid] = (t.kind != "transfer"
+                                         and all(role in (None, "result") for role, _ in t.conditions))
+                    if ok:
+                        k1 = (tid, p0[1], p0[2])
+                        if ok_r1_get(k1) == ridx:
+                            continue
+                        hit = r1_get(k1)
+                        if hit is None:
+                            hit = reasons_1[k1] = compute(cell)
+                        _verify(hit, ridx, sid, pid)
+                        ok_r1[k1] = ridx
+                    else:
+                        _verify(compute(cell), ridx, sid, pid)
+                    continue
+                has_nc = nc_get(tid)
+                if has_nc is None:
+                    has_nc = no_cond[tid] = not theorems[tid].conditions
+                if has_nc:
+                    key = (tid, None, (p0,))
+                    hit = r_get(key)
+                    if hit is None:
+                        hit = reasons[key] = compute(cell)
+                    _verify(hit, ridx, sid, pid)
+                else:
+                    t = theorems[tid]
+                    if t.forward_lean is None or t.rule != "iff-all":
+                        sp_args = self.full.spaces[sid].args
+                        ckey = (tid, "c", (p0,), tuple(
+                            (None if r in (None, "result") else sp_args[int(r[3:]) - 1], cid)
+                            for r, cid in t.conditions
+                        ))
+                        hit = r_get(ckey)
+                        if hit is None:
+                            hit = reasons[ckey] = compute(cell)
+                        _verify(hit, ridx, sid, pid)
+                    else:
+                        _verify(compute(cell), ridx, sid, pid)
+                continue
+            if n_prem == 0:
+                all_own = True
+            else:
+                all_own = True
+                for x in premises:
+                    if x[0] != sid:
+                        all_own = False
+                        break
+            if all_own:
+                ok = own_get(tid)
+                if ok is None:
+                    t = theorems[tid]
+                    ok = own[tid] = (t.kind != "transfer"
+                                     and all(role in (None, "result") for role, _ in t.conditions))
+                if ok:
+                    key = (tid, ()) if n_prem == 0 else (tid, tuple((q, v) for _, q, v in premises))
+                    hit = r_get(key)
+                    if hit is None:
+                        hit = reasons[key] = compute(cell)
+                    _verify(hit, ridx, sid, pid)
+                else:
+                    _verify(compute(cell), ridx, sid, pid)
+            else:
+                has_nc = nc_get(tid)
+                if has_nc is None:
+                    has_nc = no_cond[tid] = not theorems[tid].conditions
+                if has_nc:
+                    key = (tid, None, tuple((None if s == sid else s, q, v) for s, q, v in premises))
+                    hit = r_get(key)
+                    if hit is None:
+                        hit = reasons[key] = compute(cell)
+                    _verify(hit, ridx, sid, pid)
+                else:
+                    t = theorems[tid]
+                    if t.forward_lean is None or t.rule != "iff-all":
+                        sp_args = self.full.spaces[sid].args
+                        ckey = (
+                            tid,
+                            "c",
+                            tuple((None if s == sid else s, q, v) for s, q, v in premises),
+                            tuple(
+                                (None if r in (None, "result") else sp_args[int(r[3:]) - 1], cid)
+                                for r, cid in t.conditions
+                            ),
+                        )
+                        hit = r_get(ckey)
+                        if hit is None:
+                            hit = reasons[ckey] = compute(cell)
+                        _verify(hit, ridx, sid, pid)
+                    else:
+                        _verify(compute(cell), ridx, sid, pid)
+        return len(entries)
 
     def _reason(self, cell: Cell) -> Markup:
         d = cell.derivation

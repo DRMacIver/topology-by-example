@@ -1179,7 +1179,21 @@ def derive_state(awards: Iterable[SolutionRecord], model_question: str = "") -> 
     ZFC or both directions are shown consistent (for a model question, once its named side is);
     else ``merged`` after an equivalence award; else ``half`` with one consistent direction; else
     ``open``."""
-    awards = list(awards)
+    if not isinstance(awards, (list, tuple)):
+        awards = list(awards)
+    n = len(awards)
+    if n == 0:
+        return "open"
+    if n == 1:
+        a0 = awards[0]
+        if a0.is_equivalence:
+            return "merged"
+        s = a0.side
+        if s in FULL_SIDES or (model_question and s == model_question):
+            return "solved"
+        if s in HALF_SIDES:
+            return "half"
+        return "open"
     sides = {a.side for a in awards if not a.is_equivalence}
     if sides & FULL_SIDES or HALF_SIDES <= sides or model_question in sides:
         return "solved"
@@ -1192,6 +1206,17 @@ def derive_state(awards: Iterable[SolutionRecord], model_question: str = "") -> 
 
 def validate_awards(pid: str, awards: list[SolutionRecord], model_question: str = "") -> list[str]:
     """Structural problems with one problem's awards, in the order recorded."""
+    if len(awards) == 1:
+        if not model_question:
+            return []
+        s = awards[0].side
+        errors = []
+        if s == NEGATED_SIDE[model_question]:
+            errors.append(f"{pid}: a model question is answered only by `{model_question}` (or a ZFC "
+                          f"proof or refutation); a `{NEGATED_SIDE[model_question]}` award does not count")
+        if s == "equivalent":
+            errors.append(f"{pid}: a model question cannot be merged by an equivalence")
+        return errors
     errors = []
     sides = [a.side for a in awards]
     if model_question:

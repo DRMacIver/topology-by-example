@@ -13,6 +13,7 @@ Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
 - `cube_bound.py --below 44 --warm 60 --common` finds the largest projection on which every sign
   pattern is consistent with the recorded theorems, an upper bound for full cubes. Pass `--state` with
   a `grow_cubes.py` checkpoint to bound its untried prefixes.
+  `--deny '+t0 -radial'` adds one model of ZFC without that pattern, which has to be justified separately.
   See the [method and results](../../notes/full-cubes/projection-bound.md).
 - `solution_witness_search.py --all-pairs --deeper 90 --exclude-ids FILE` checks every ordered
   pair of profiles (including self-pairs) under sum, product and wedge, and every
@@ -69,6 +70,22 @@ Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
   workflow in `content/README.md`, "Adding a space"). `--family F --hypothesis c,d --witness X=… --example "…"` scaffolds a
   member of a family; `<id> --new-family --name "…"` a new family in `staging/families/<id>/`, which moves into
   `content/families/` with its first member.
+
+## Unresolved-rows query engine (Rust + Python)
+
+Use `python -m topology_by_example.rows` (or the Python API `topology_by_example.rows.open_engine`)
+for **all** unresolved-row counts, per-property marginals, pairwise property-assignment breakdowns,
+boolean slicing (`--where`), split ranking, minimal unwitnessed gaps, candidate implications,
+SAT-simplifying pockets (`pockets`), what-if checks (`check`), axiom impact (`axioms`), frontier
+analysis (`neighbors`, `witness-targets`, `generators`), and ad-hoc SAT projection / projected
+`#SAT` counting. It is backed by the Rust crate `rust/tbe-rows/` (compiled via `maturin`/PyO3 into
+`topology_by_example._query`) with an automatically invalidated binary cache under
+`work/rows-index/snapshot.bin`, and tracks the exact 5-way resolution partition (`zfc_witness`,
+`independent`, `cond_witness_only`, `cond_refuted_only`, `unresolved`) plus orthogonal
+`open_problem` tags. **Never** read `manifest.json` directly or write bespoke scripts to count
+unresolved rows (which silently drops independence and conditional resolutions). Full guide:
+[docs/rows-query-engine.md](../rows-query-engine.md). Tests: `tests/test_rows.py`,
+`tests/test_rows_data.py`, and `cargo test --manifest-path rust/Cargo.toml -p tbe-rows`.
 
 ## Ambient surveys, redundant values and conditional row witnesses
 

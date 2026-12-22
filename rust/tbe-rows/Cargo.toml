@@ -1,0 +1,14 @@
+[package]
+name = "tbe-rows"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Fast bitset query engine and SAT projection for Topology by Example row tables."
+
+[dependencies]
+batsat = "0.6"
+bincode = "1"
+blake3 = "1"
+rayon = "1"
+serde.workspace = true
+walkdir = "2"

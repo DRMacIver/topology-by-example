@@ -171,6 +171,20 @@ def test_scratch_copy_keeps_every_field_and_drops_only_the_memos(toy):
     assert set(vars(scratch)) - {f.name for f in fields} == set()
 
 
+def test_content_pickles_without_memos(toy):
+    """Other code keeps memos on the content, some with native objects: a site build that starts
+    its workers without ``fork`` pickles the content after such code may have run."""
+    native = _query.QuietClauses([[(0, True)]])
+    vars(toy)["_native_memo"] = native
+    vars(toy)["_theory_cnf", True] = native
+    try:
+        restored = pickle.loads(pickle.dumps(toy))
+    finally:
+        del vars(toy)["_native_memo"], vars(toy)["_theory_cnf", True]
+    assert not {"_native_memo", ("_theory_cnf", True), "_axiom_cache"} & set(vars(restored))
+    assert restored.theorems == toy.theorems
+
+
 def test_status_is_weakest_dependency(toy):
     # top's gamma is claimed; anything derived from it is at most claimed
     assert space_row(toy, "top").derivations["gamma"].status == "claimed"
