@@ -814,18 +814,42 @@ class SliceReport:
         return not self.problems
 
 
-def check_slice(c: Content, s: Slice, *, digest: str | None = None) -> SliceReport:
+def check_slice(
+    c: Content,
+    s: Slice,
+    *,
+    digest: str | None = None,
+    prefetched: dict | None = None,
+    catalogue=None,
+    prechecked_problems: list[str] | None = None,
+) -> SliceReport:
     """Check a study. ``digest``, for a sparse study: ``sparse_studies.input_digest`` of ``c``,
     when the caller has it (checking several studies of a content it does not change meanwhile);
     hashing the content is otherwise most of the check of a small study."""
     with no_collection():  # (the rows of the examples are made and kept: see its docstring)
-        return _check_slice(c, s, digest)
+        return _check_slice(c, s, digest, prefetched=prefetched, catalogue=catalogue,
+                            prechecked_problems=prechecked_problems)
 
 
-def _check_slice(c: Content, s: Slice, digest: str | None) -> SliceReport:
+def _check_slice(
+    c: Content,
+    s: Slice,
+    digest: str | None,
+    *,
+    prefetched: dict | None = None,
+    catalogue=None,
+    prechecked_problems: list[str] | None = None,
+) -> SliceReport:
     if s.sparse is not None:
         from .sparse_studies import check_sparse
-        return check_sparse(c, s, digest=digest)
+        return check_sparse(
+            c,
+            s,
+            digest=digest,
+            catalogue=catalogue,
+            prefetched=prefetched,
+            prechecked_problems=prechecked_problems,
+        )
     n = len(s.properties)
     top = (1 << n) - 1
     rep = SliceReport(s.id, {})

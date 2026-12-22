@@ -6,6 +6,13 @@ Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). Read this befo
 
 Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
 
+- `forcing_discovery.py compare` compares conditional implications across the registered
+  forcing models. Give two model numbers (`compare 12 B`) for the assignments excluded on
+  one side and witnessed on the other. Only Lean-backed space facts, with all construction
+  requirements met, can give a counterexample. Different proofs of the same clause count
+  once. The output is a search result relative to known hypotheses and witnesses.
+  `--format json` includes the SAT cores, source pages, all matching spaces and bounds on
+  the number of examples needed. See [the comparison](../../notes/forcing/topological-extremes.md).
 - `full_cubes.py --expanded --marked --frontier` searches for full ZFC projections by
   growing small finite-sum certificates. Use `--replay notes/full-cubes/ray24.json`
   to check a saved construction and add `--frontier --pairs` to bound its extensions.
@@ -77,7 +84,9 @@ Use `python -m topology_by_example.rows` (or the Python API `topology_by_example
 for **all** unresolved-row counts, per-property marginals, pairwise property-assignment breakdowns,
 boolean slicing (`--where`), split ranking, minimal unwitnessed gaps, candidate implications,
 SAT-simplifying pockets (`pockets`), what-if checks (`check`), axiom impact (`axioms`), frontier
-analysis (`neighbors`, `witness-targets`, `generators`), and ad-hoc SAT projection / projected
+analysis (`neighbors`, `witness-targets`, `generators`), timeout-bounded parallel Rust witness
+discovery (`discover`, with optional `--axioms` and `--apply`), near-miss Lean obligation ranking
+(`near-misses`), instant recipe evaluation (`eval`), and ad-hoc SAT projection / projected
 `#SAT` counting. It is backed by the Rust crate `rust/tbe-rows/` (compiled via `maturin`/PyO3 into
 `topology_by_example._query`) with an automatically invalidated binary cache under
 `work/rows-index/snapshot.bin`, and tracks the exact 5-way resolution partition (`zfc_witness`,

@@ -1,0 +1,17 @@
+id: 2026-12-22-drmaciver-hausdorff-and-artinian-implications
+date: "2026-12-22"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Antigravity / Claude Code / Codex
+model: Claude Opus 5.6 / GPT-6 / Gemini
+scope: all
+base_snapshot: 2026-12-22-1145-98fe9a5a9
+head_snapshot: 2026-12-22-1248-8524d800e
+delta_bits_mature: 0.019806
+points: 59
+commit: 8524d800e
+notes: >-
+  David R. MacIver directed the implications of #1557 (Antigravity) and #1593
+  (Claude Code), and the Artinian theorems of #1610, #1612 and #1617 (Codex).
+  No other pull request between the two measurements added an implication,
+  a transfer law or a space.

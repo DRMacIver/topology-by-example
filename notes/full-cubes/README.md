@@ -29,7 +29,7 @@ At size six, [two obstructions](growth.md#two-obstructions-at-size-six)
 exclude asphericity from all twenty extensions. In fact
 [no recorded property can be added](maximality.md) to any of them, so these cubes
 are maximal. A larger cube would need a different set of properties.
-The [earlier search notes](frontier.md) record the attempt to add a torsion homeomorphism group.
+The [frontier note](frontier.md) says where the search stopped and what a cube of size 35 still lacks.
 The [finite Euler correction](growth.md#a-five-point-euler-correction)
 accounts for 21 of the latest completed triples.
 

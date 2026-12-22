@@ -512,3 +512,85 @@ def test_ergonomic_queries_api_and_cli(tmp_path, monkeypatch, capsys):
 
     assert rows_cli([*base, "check", "toy", "beta & gamma"]) == 0
     assert "open_pr" in capsys.readouterr().out
+
+
+def test_discover_near_misses_and_eval_synthetic(tmp_path, monkeypatch, capsys):
+    """Exercise Rust parallel `discover`, `near_misses`, and `eval_recipe` (API + CLI + timeout)."""
+    from topology_by_example.rows import open_query_engine
+
+    def write(path: Path, text: str) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+    root, c = _build_synthetic_sparse_content(tmp_path, monkeypatch)
+    # Add a space s002 that has beta=True, alpha=False, gamma=UNKNOWN (1-fact near-miss for 010!)
+    write(
+        root / "spaces/s002/index.md",
+        "---\nname: S002\nconstruction: base\nlean:\n  type: S002\n  module: Toy\n---\nSpace 2.\n",
+    )
+    write(root / "spaces/s002/alpha.md", "---\nvalue: false\nstatus: lean\nlean: Toy.h_s002_na\n---\nNo.\n")
+    write(root / "spaces/s002/beta.md", "---\nvalue: true\nstatus: lean\nlean: Toy.h_s002_b\n---\nYes.\n")
+    # Add a space s003 that completely realizes 010 (alpha=F, beta=T, gamma=F) so `discover` finds it!
+    write(
+        root / "spaces/s003/index.md",
+        "---\nname: S003\nconstruction: base\nlean:\n  type: S003\n  module: Toy\n---\nSpace 3.\n",
+    )
+    write(root / "spaces/s003/alpha.md", "---\nvalue: false\nstatus: lean\nlean: Toy.h_s003_na\n---\nNo.\n")
+    write(root / "spaces/s003/beta.md", "---\nvalue: true\nstatus: lean\nlean: Toy.h_s003_b\n---\nYes.\n")
+    write(root / "spaces/s003/gamma.md", "---\nvalue: false\nstatus: lean\nlean: Toy.h_s003_ng\n---\nNo.\n")
+
+    c2 = load_content(root)
+    eng = RowEngine.from_content(c2)
+    qe = open_query_engine(content_dir=root, use_cache=False)
+    st = eng.study("toy")
+    u = st.unresolved()  # 010 and 111
+
+    # 1. discover finds s003 for unresolved row 010 cleanly within timeout.
+    disc = u.discover(qe, timeout_ms=2000, backward_limit=4)
+    assert disc["study"] == "toy"
+    assert disc["timed_out"] is False
+    hits = {h["pattern"]: h for h in disc["hits"]}
+    assert "010" in hits and hits["010"]["recipe"] == "s003" and hits["010"]["source"] == "named"
+
+    # 2. near_misses finds s002 as a 1-fact near-miss for 010 (missing ~gamma).
+    nm = u.near_misses(qe, max_unknown=1, timeout_ms=2000)
+    assert nm["study"] == "toy" and nm["timed_out"] is False
+    obligs = {(o["recipe"], tuple(o["missing_facts"])): o for o in nm["obligations"]}
+    assert ("s002", ("~gamma",)) in obligs
+    assert obligs[("s002", ("~gamma",))]["unlock_count"] == 1
+
+    # 3. eval_recipe reports exact status and nearest target diff.
+    ev_hit = st.eval_recipe(qe, "s003")
+    assert ev_hit["complete"] is True
+    assert ev_hit["hits_selection"] is True
+    assert ev_hit["study_status"] == "unresolved"
+
+    ev_inc = st.eval_recipe(qe, "s002")
+    assert ev_inc["complete"] is False
+    assert ev_inc["unknown_props"] == ["gamma"]
+    assert ev_inc["nearest_target_dist"] == 1
+
+    # 4. CLI smoke tests for discover, near-misses, eval.
+    cache_file = tmp_path / "cache" / "snapshot.bin"
+    base = ["--content", str(root), "--cache", str(cache_file)]
+
+    assert rows_cli([*base, "discover", "toy", "--timeout-ms", "2000", "--format", "json"]) == 0
+    disc_json = json.loads(capsys.readouterr().out)
+    assert any(h["recipe"] == "s003" for h in disc_json["hits"])
+
+    assert rows_cli([*base, "near-misses", "toy", "--max-unknown", "1", "--timeout-ms", "2000"]) == 0
+    out_nm = capsys.readouterr().out
+    assert "s002" in out_nm and "~gamma" in out_nm
+
+    assert rows_cli([*base, "eval", "toy", "s002"]) == 0
+    out_ev = capsys.readouterr().out
+    assert "incomplete" in out_ev and "gamma" in out_ev
+
+    # 5. --axioms ... --apply does not record an example that holds in ZFC as a conditional one.
+    slice_md = root / "slices/toy.md"
+    before = slice_md.read_text(encoding="utf-8")
+    assert rows_cli([*base, "discover", "toy", "--axioms", "toy-axiom", "--apply", "--format", "json"]) == 0
+    applied = json.loads(capsys.readouterr().out)
+    assert applied["applied"] == {"toy": 0}
+    assert any("s003" in note and "holds in ZFC" in note for note in applied["rejected"]["toy"])
+    assert slice_md.read_text(encoding="utf-8") == before

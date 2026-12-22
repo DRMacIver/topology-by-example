@@ -19,12 +19,12 @@ The topology of $X_r$ is finer than that of $X$, which gives one direction.
 (1) Let $U$ be open in $X$, let $z\in U$ with $r(z)=o$, and let $p\in P$. Then $z$ lies in the closure of $U\cap r^{-1}(p)$ in $X_r$. Indeed, let $V\cap r^{-1}(W)$ be a basic neighbourhood
 of $z$. Then $o\in W$, so $W=P$. By density $V\cap U$ contains a point of $r^{-1}(p)$.
 
-Let $f\colon X_r\to Y$ be continuous with $Y$ regular. Fix $x\in X$ and a closed neighbourhood $N$ of $f(x)$. Choose a closed neighbourhood $M$ of $f(x)$ contained in the interior of $N$.
+Let $f\colon X_r\to Y$ be continuous with $Y$ regular. Fix $x\in X$ and a closed neighbourhood $M$ of $f(x)$.
 By continuity there are an open neighbourhood $U$ of $x$ in $X$ and an open neighbourhood $W$ of $r(x)$ in $P$ with $f(U\cap r^{-1}(W))\subseteq M$. If $z\in U$ and $r(z)=o$, then $z$ lies in the closure of
 $U\cap r^{-1}(r(x))$ in $X_r$ by (1), so $f(z)\in M$.
 
-Let $y\in U$. We show that $f(y)\in N$. Let $K$ be a closed neighbourhood of $f(y)$. There is an open neighbourhood $V$ of $y$ in $X$ with $f(V\cap r^{-1}(r(y)))\subseteq K$. By (1) again, $f(z)\in K$ for every $z\in V$ with
-$r(z)=o$. By density there is $z\in V\cap U$ with $r(z)=o$, and then $f(z)\in K\cap M$. The closed neighbourhoods of $f(y)$ form a neighbourhood base, so $f(y)$ lies in the closed set $M\subseteq N$. Thus
-$f(U)\subseteq N$. $\blacksquare$
+Let $y\in U$. We show that $f(y)\in M$. Let $K$ be a closed neighbourhood of $f(y)$. There is an open neighbourhood $V$ of $y$ in $X$ with $f(V\cap r^{-1}(r(y)))\subseteq K$. By (1) again, $f(z)\in K$ for every $z\in V$ with
+$r(z)=o$. By density there is $z\in V\cap U$ with $r(z)=o$, and then $f(z)\in K\cap M$. The closed neighbourhoods of $f(y)$ form a neighbourhood base, so $f(y)$ lies in the closed set $M$. Thus
+$f(U)\subseteq M$. $\blacksquare$
 
 The real line is regular, so in this situation $X$ and $X_r$ have the same continuous real functions. If $X$ is [pseudocompact](../properties/pseudocompact.md), then so is $X_r$.

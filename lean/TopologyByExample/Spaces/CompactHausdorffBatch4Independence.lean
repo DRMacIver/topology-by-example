@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Axioms.SetTheoryFoundation
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Spaces.SuslinCantorCone
+public import TopologyByExample.Theorems.CantorCubeSequences
 public import TopologyByExample.Theorems.CompactHausdorffClassicalTheorems
 public import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
 public import TopologyByExample.Theorems.CompactHausdorffParacompactOrderTheorems
@@ -371,107 +372,8 @@ theorem not_containsBetaNat_of_two_pow_aleph_one
 /-- `{0, 1}^{ω₁}` is sequentially compact if and only if `ℵ₁ < 𝔰`. -/
 theorem seqCompactSpace_iff_aleph_one_lt_splittingNumber :
     SeqCompactSpace Space ↔ Cardinal.aleph.{0} 1 < splittingNumber := by
-  classical
-  constructor
-  · intro hseq
-    by_contra hle
-    have hsp_le : splittingNumber ≤ Cardinal.aleph.{0} 1 := le_of_not_gt hle
-    obtain ⟨S, ⟨hSinf, hSsplit⟩, hScard⟩ := splittingNumber_exists_witness
-    have hSne : S.Nonempty := by
-      obtain ⟨s, hs, _⟩ := hSsplit Set.univ infinite_univ
-      exact ⟨s, hs⟩
-    have hmkS : #S ≤ #OmegaOne := by rw [hScard, mk_omegaOne]; exact hsp_le
-    obtain ⟨f⟩ := (Cardinal.le_def S OmegaOne).1 hmkS
-    have : Nonempty S := hSne.to_subtype
-    let g : OmegaOne → S := Function.invFun f
-    have hg_surj : Surjective g := Function.invFun_surjective f.injective
-    let x : ℕ → Space := fun n α ↦ decide (n ∈ (g α).val)
-    obtain ⟨y, -, φ, hφ, hx⟩ := hseq.isSeqCompact_univ (x := x) fun _ ↦ mem_univ _
-    let A : Set ℕ := range φ
-    have hAinf : A.Infinite := infinite_range_of_injective hφ.injective
-    obtain ⟨s, hsS, hsA⟩ := hSsplit A hAinf
-    obtain ⟨α, hα⟩ := hg_surj ⟨s, hsS⟩
-    have hcoord : Tendsto (fun k ↦ x (φ k) α) atTop (𝓝 (y α)) :=
-      ((continuous_apply α).tendsto y).comp hx
-    obtain ⟨N, hN⟩ := eventually_atTop.1
-      (hcoord.eventually ((isOpen_discrete ({y α} : Set Bool)).mem_nhds rfl))
-    have hEqs : (g α).val = s := congrArg Subtype.val hα
-    cases hy : y α with
-    | true =>
-      have hsub : A \ s ⊆ φ '' Iio N := by
-        rintro _ ⟨⟨k, rfl⟩, hks⟩
-        refine ⟨k, ?_, rfl⟩
-        by_contra hge
-        have hval : x (φ k) α = true := (hN k (le_of_not_gt hge)).trans hy
-        simp only [x, hEqs, decide_eq_true_eq] at hval
-        exact hks hval
-      exact hsA.2 (((finite_lt_nat N).image φ).subset hsub)
-    | false =>
-      have hsub : A ∩ s ⊆ φ '' Iio N := by
-        rintro _ ⟨⟨k, rfl⟩, hks⟩
-        refine ⟨k, ?_, rfl⟩
-        by_contra hge
-        have hval : x (φ k) α = false := (hN k (le_of_not_gt hge)).trans hy
-        simp only [x, hEqs, decide_eq_false_iff_not] at hval
-        exact hval hks
-      exact hsA.1 (((finite_lt_nat N).image φ).subset hsub)
-  · intro hlt
-    rw [seqCompactSpace_iff]
-    intro x _
-    by_contra hno
-    push Not at hno
-    let T : OmegaOne → Set ℕ := fun α ↦ {n : ℕ | x n α = true}
-    let S : Set (Set ℕ) := {s : Set ℕ | s.Infinite ∧ s ∈ range T}
-    have hSsplit : IsSplittingFamily S := by
-      refine ⟨fun _ hs ↦ hs.1, fun A hAinf ↦ ?_⟩
-      by_contra hnot
-      push Not at hnot
-      let φ : ℕ → ℕ := Nat.nth (· ∈ A)
-      have hφ_mono : StrictMono φ := Nat.nth_strictMono hAinf
-      have hφ_mem : ∀ k, φ k ∈ A := Nat.nth_mem_of_infinite hAinf
-      have hconst : ∀ α : OmegaOne, ∃ b : Bool, ∀ᶠ k in atTop, x (φ k) α = b := by
-        intro α
-        by_cases hTinf : (T α).Infinite
-        · have hns : ¬Splits (T α) A := hnot (T α) ⟨hTinf, ⟨α, rfl⟩⟩
-          unfold Splits at hns
-          rw [not_and_or, Set.not_infinite, Set.not_infinite] at hns
-          rcases hns with hfin | hfin
-          · refine ⟨false, ?_⟩
-            have hpre : (φ ⁻¹' (A ∩ T α)).Finite := hfin.preimage hφ_mono.injective.injOn
-            obtain ⟨N, hN⟩ := hpre.bddAbove
-            refine eventually_atTop.2 ⟨N + 1, fun k hk ↦ ?_⟩
-            by_cases hxt : x (φ k) α = true
-            · have hkN : k ≤ N := hN ⟨hφ_mem k, hxt⟩
-              omega
-            · exact Bool.eq_false_iff.2 hxt
-          · refine ⟨true, ?_⟩
-            have hpre : (φ ⁻¹' (A \ T α)).Finite := hfin.preimage hφ_mono.injective.injOn
-            obtain ⟨N, hN⟩ := hpre.bddAbove
-            refine eventually_atTop.2 ⟨N + 1, fun k hk ↦ ?_⟩
-            by_contra hxt
-            have hkN : k ≤ N := hN ⟨hφ_mem k, hxt⟩
-            omega
-        · rw [Set.not_infinite] at hTinf
-          refine ⟨false, ?_⟩
-          have hpre : (φ ⁻¹' T α).Finite := hTinf.preimage hφ_mono.injective.injOn
-          obtain ⟨N, hN⟩ := hpre.bddAbove
-          refine eventually_atTop.2 ⟨N + 1, fun k hk ↦ ?_⟩
-          by_cases hxt : x (φ k) α = true
-          · have hkN : k ≤ N := hN hxt
-            omega
-          · exact Bool.eq_false_iff.2 hxt
-      choose y hy using hconst
-      have htend : Tendsto (x ∘ φ) atTop (𝓝 y) := by
-        rw [tendsto_pi_nhds]
-        intro α
-        exact tendsto_const_nhds.congr' (by filter_upwards [hy α] with k hk; exact hk.symm)
-      exact hno y (mem_univ y) φ hφ_mono htend
-    have hScard : #S ≤ Cardinal.aleph.{0} 1 := by
-      calc
-        #S ≤ #(range T) := Cardinal.mk_le_mk_of_subset fun _ hs ↦ hs.2
-        _ ≤ #OmegaOne := Cardinal.mk_range_le
-        _ = Cardinal.aleph.{0} 1 := mk_omegaOne
-    exact not_lt_of_ge ((splittingNumber_le_of_witness hSsplit).trans hScard) hlt
+  rw [← mk_omegaOne]
+  exact seqCompactSpace_cantorCube_iff OmegaOne
 
 /-- Under `𝔰 ≠ ℵ₁`, `{0, 1}^{ω₁}` is sequentially compact. -/
 theorem seqCompactSpace_of_splittingNumber_ne_aleph_one
