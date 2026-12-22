@@ -2045,6 +2045,19 @@ cov(ℳ) > ℵ₁. `Spaces/PoolRothberger` proves the two
 implications about a k-Rothberger example of compact cofinality ℵ₁.
 As in `Forcing/Bridge/Basic`, the consistency claims concern the hypotheses.
 
+## Escape in the iterated random extension
+
+`Forcing/RandomEscape/Order` transports conditions and generics by
+complementing the bits at one stage. `Axioms/Independence/RandomSymmetry`
+gives a common countable support for countably many ground-model tests.
+`Forcing/RandomEscape/Induction` proves density for invariant relations,
+`Extension` applies it to the finite observation principle of
+`CohenEscape/Statement`, and `Model` assembles the result with all the
+conclusions about Model A. `Forcing/Bridge/MeagreUniformity` and its
+syntax companion supply the uniformity part of the joint certificate in
+`Axioms/Independence/RandomEscape`. Both comparison models satisfy
+cov(ℳ) > ℵ₁ and non(ℳ) > ℵ₁.
+
 ## The Stone–Čech remainder
 
 `Spaces/StoneCechRemainder.lean` defines the free-ultrafilter subspace of βℕ, proves its clopen classification and finite-difference inclusion criterion, compactness and separation properties, failure of ccc and extremal disconnectedness, absence of isolated points and nontrivial convergent sequences, exact cardinality, and a closed embedding of βℕ yielding failure of complete normality.
