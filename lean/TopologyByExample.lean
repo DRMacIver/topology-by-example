@@ -668,6 +668,16 @@ public import TopologyByExample.Forcing.ProperIteration.Names
 public import TopologyByExample.Forcing.ProperIteration.Pic
 public import TopologyByExample.Forcing.ProperIteration.Souslin
 public import TopologyByExample.Forcing.ProperIteration.Stages
+public import TopologyByExample.Forcing.ProperModels.Assembly
+public import TopologyByExample.Forcing.ProperModels.Bounded
+public import TopologyByExample.Forcing.ProperModels.Cohen
+public import TopologyByExample.Forcing.ProperModels.CohenModel
+public import TopologyByExample.Forcing.ProperModels.HechlerPoset
+public import TopologyByExample.Forcing.ProperModels.NarrowPoset
+public import TopologyByExample.Forcing.ProperModels.Reals
+public import TopologyByExample.Forcing.ProperModels.Stem
+public import TopologyByExample.Forcing.ProperModels.TreeIterand
+public import TopologyByExample.Forcing.ProperModels.TreeReals
 public import TopologyByExample.Forcing.QSetIteration.Apply
 public import TopologyByExample.Forcing.QSetIteration.Bookkeeping
 public import TopologyByExample.Forcing.QSetIteration.Class

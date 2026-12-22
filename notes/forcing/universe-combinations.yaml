@@ -64,6 +64,7 @@ realised:
 - {cell: '7', row: plain, souslin: false, by: [narrow posets and Souslin trees], lean: realised_noSouslin_narrow}
 - {cell: '7', row: qset, souslin: true, by: [narrow posets and Q-set iteration], lean: realised_qset_narrow_tree}
 - {cell: '7', row: qset, souslin: false, by: ['narrow posets, Q-set iteration and Souslin trees'], lean: realised_qset_narrow_noTree}
+- {cell: '8', row: power, souslin: false, by: [Cohen reals alternating with the tree poset], lean: realised_noSouslin_cohen_power}
 - {cell: '8', row: power, souslin: true, by: [5b], lean: realised_cohen_power}
 - {cell: '8', row: plain, souslin: true, by: ['2', '3'], lean: realised_cohen}
 - {cell: '8', row: qset, souslin: true, by: [Cohen and Q-set iteration], lean: realised_qset_tree}

@@ -6,10 +6,10 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 48 of the 101 occur, and Lean proves this for 47 of them.** The other one is CH with
+**At least 49 of the 101 occur, and Lean proves this for 48 of them.** The other one is CH with
 Souslin's hypothesis, due to Jensen.
 Four more published models are placed only up to a short list of possibilities, and they add at least four
-further combinations. So **at least 52 occur, and 48 of them are identified**. What is left mostly
+further combinations. So **at least 53 occur, and 49 of them are identified**. What is left mostly
 involves Souslin's hypothesis without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
 
 Nine of the library models were added for this note. Models 9a to 9e add
@@ -58,7 +58,7 @@ An entry names a model. A dash marks an assignment not settled here.
 | 6 | 1 | > | > | 1 | > | not Borel | 9e | r/MA | 9d | r/MA | – | – |
 | 6B | 1 | > | > | 1 | > | Borel | 11a | – | 11 | – | – | – |
 | 7 | 1 | 1 | > | > | > | | A1 | – | A | narrow, trees | narrow/$Q$ | narrow/$Q$, trees |
-| 8 | 1 | 1 | > | > | 1 | | 5b | – | 2, 3 | Cohen, trees | Cohen/$Q$ | Cohen/$Q$, trees |
+| 8 | 1 | 1 | > | > | 1 | | 5b | Cohen/$R$ | 2, 3 | Cohen, trees | Cohen/$Q$ | Cohen/$Q$, trees |
 | 9 | 1 | 1 | > | 1 | > | | 9c | r/rMA | 9b | r/rMA | – | – |
 | 10 | 1 | 1 | > | 1 | 1 | | 13a | – | 13 | – | – | – |
 | 11 | 1 | 1 | 1 | 1 | > | no partition | – | – | f | f | f | f |
@@ -70,7 +70,7 @@ Here r/MA means many random reals over a model of Martin's axiom, r/rMA the same
 restricted axiom described below, FS is the Fischer–Steprāns model, and
 *tree* and *short* refer to the constructions below. The letters b, d, e and f each mark a
 model which realises **at least one** of the places with that letter. They are not
-counted among the 48.
+counted among the 49.
 
 * **b** is the [Judah–Shelah model](https://shelah.logic.at/files/95365/336.pdf), with a
   $Q$-set, the Sacks property and, by the [earlier note](topological-extremes.md), a Souslin
@@ -502,6 +502,26 @@ the avoiding posets, with this property in place of the ideal of small sets, sho
 The other posets keep it as well. This gives **cell 1, $Q$ T**, and with stages forcing with Souslin trees it gives **cell 1, $Q$ S**. Both are
 [proved in Lean](../../lean/TopologyByExample/Forcing/TowerQSet/Realised.lean).
 
+### Destroying all Souslin trees at once
+
+If $2^{\aleph_1}>\aleph_2$ then a model of CH may have more than $\aleph_2$ Souslin trees, so an iteration of length $\omega_2$ cannot destroy them one at a
+time. We use a single proper poset $R$ which destroys all of them. A *node* is a pair $(T,x)$ with $T$ a Souslin tree and $x\in T$. Two nodes are
+related if they belong to the same tree and are comparable in it. A condition is a countable set $a$ of pairwise unrelated
+nodes with a countable set of promises. A promise is a family of finite sets of nodes, in which each member has extensions at all higher
+levels. The condition must leave room for it: at some level above $a$ it has members which avoid any given finite set and are unrelated
+to the nodes in $a$. Each tree with a node in $a$ must be covered by a promise. The order is reverse inclusion.
+
+The generic set contains an uncountable antichain of each Souslin tree of the model. Given a countable elementary submodel $K$ and
+$\delta=K\cap\omega_1$, a generic sequence of conditions in $K$ can avoid countably many given branches of length $\delta$, and then it has a lower
+bound. So $R$ is proper and adds no reals. For isomorphic $K_1$, $K_2$ one lower bound serves both sequences. By Shelah's argument, a
+countable-support iteration of length $\omega_2$ over CH, in which $R$ alternates with proper posets satisfying the same isomorphism condition,
+has the $\aleph_2$-chain condition. If the other posets add reals then $\mathfrak c=\aleph_2$ in the end. There are no Souslin trees, and $2^{\aleph_1}$ is still larger
+than $\aleph_2$ if it was at the start.
+
+Take Cohen forcing for the other posets. A nonmeagre set of reals stays nonmeagre, both for Cohen forcing and for $R$, and this is preserved by
+countable supports. This gives **cell 8, power S**, which is
+[proved in Lean](../../lean/TopologyByExample/Forcing/ProperModels/CohenModel.lean).
+
 ### Lowering the power of $\aleph_1$
 
 Suppose that $\mathfrak c=\aleph_2<2^{\aleph_1}$. Force with the partial functions of size at most $\aleph_1$ from $\omega_2$ to the power
@@ -512,7 +532,7 @@ Souslin tree. This is [proved in Lean](../../lean/TopologyByExample/Forcing/Powe
 
 ## What remains
 
-Of the 53 assignments not identified, 35 have Souslin's hypothesis and 18 a Souslin tree. By row, 18 are power,
+Of the 52 assignments not identified, 34 have Souslin's hypothesis and 18 a Souslin tree. By row, 17 are power,
 13 plain and 22 $Q$. Cell 2 is the only one with no model at all.
 
 I found no new implication, so 101 may still be too large. These steps seem most useful.
