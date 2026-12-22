@@ -13,7 +13,7 @@ and $D_1$ are open. If $X$ is nonempty, then $X^*$ is not [regular](../propertie
 
 ## Proof
 
-Since $D_1$ is dense, it has a point $x$. Suppose that $F\subseteq D_1$ is a closed
+Since $X$ is nonempty and $D_1$ is dense, there is a point $x\in D_1$. Suppose that $F\subseteq D_1$ is a closed
 neighbourhood of $x$ in $X^*$. There is an open neighbourhood $V$ of $x$ in $X$ with
 $V\cap D_1\subseteq F$. Choose $z\in V\cap R$. The point $z$ has the same neighbourhoods
 in $X$ and in $X^*$, and each of them meets $V\cap D_1$. Hence $z\in F\subseteq D_1$,

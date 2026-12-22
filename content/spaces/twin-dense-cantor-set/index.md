@@ -16,14 +16,18 @@ be the set of sequences that are eventually equal to $i$. The points are those o
 and the topology is the coarsest one that contains the topology of $C$ and in which
 $D_0$ and $D_1$ are open.
 
-The sets $D_0$ and $D_1$ are countable, disjoint and dense in $C$. Their complement
-$R=C\setminus(D_0\cup D_1)$ is dense as well, since it contains every sequence that is
-eventually alternating. A point of $R$ has the same neighbourhoods as in $C$. A point of
+The sets $D_0$ and $D_1$ are disjoint. They are countable, since an element of $D_i$ is
+determined by a finite initial segment after which it equals $i$. Let
+$R=C\setminus(D_0\cup D_1)$, which contains every eventually alternating sequence.
+The sets $D_0$, $D_1$ and $R$ are dense in $C$, since every finite binary sequence extends
+to an element of each of them. A point of $R$ has the same neighbourhoods as in $C$. A point of
 $D_i$ has a neighbourhood base of sets $U\cap D_i$ with $U$ open in $C$.
 
 ## Description
 
-The space has the same continuous real functions as the Cantor set, so it is
+The space has
+[the same continuous real functions](../../theorems/twin-dense-refinement-continuous-maps.md)
+as the Cantor set, so it is
 [pseudocompact](pseudocompact.md) and [totally separated](totally-separated.md).
 It is [semiregular](semiregular.md) and [not regular](regular.md). It is
 [second countable](second-countable.md) and [metacompact](metacompact.md), but

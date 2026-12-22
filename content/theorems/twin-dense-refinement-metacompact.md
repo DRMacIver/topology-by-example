@@ -19,7 +19,8 @@ contained in some member of $\mathcal U$. Points of $R$ have the same neighbourh
 and $X^*$, so $R\subseteq W$.
 
 The subspaces $W$, $D_0$ and $D_1$ of $X$ are metrizable, hence
-[metacompact](metrizable-implies-paracompact.md). Every open subset of $W$ is open in $X$, and
+[paracompact](metrizable-implies-paracompact.md) and so
+[metacompact](paracompact-implies-metacompact.md). Every open subset of $W$ is open in $X$, and
 so in $X^*$. If $O$ is open in $X$ then $O\cap D_i$ is open in $X^*$, so every open
 subset of the subspace $D_i$ of $X$ is open in $X^*$. A point of $D_i$ has a neighbourhood in
 this subspace contained in a member of $\mathcal U$. Thus each of $W$, $D_0$ and $D_1$ has a

@@ -15,8 +15,8 @@ import Mathlib.Topology.Baire.LocallyCompactRegular
 # The Cantor set with two dense countable sets declared open
 
 Declare open the set of eventually zero binary sequences and the set of eventually one binary
-sequences. The same construction on the countable space of sequences which are eventually
-constant or eventually alternating gives a countable space.
+sequences. The same construction on the countable set of sequences which are eventually
+constant or eventually equal to a fixed alternating sequence gives a countable space.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -101,7 +101,8 @@ theorem mk_space : Cardinal.mk Space = Cardinal.continuum := by
   rw [Cardinal.mk_congr data.forget]
   simp
 
-/-- The countable set of eventually constant or eventually alternating sequences. -/
+/-- The countable set of eventually constant sequences and
+those eventually equal to `alternating`. -/
 def points : Set (ℕ → Bool) := tail alternating ∪ ⋃ i, tail fun _ ↦ i
 
 theorem dense_preimage {s : Set (ℕ → Bool)} (hs : Dense s) (h : s ⊆ points) :

@@ -12,10 +12,6 @@ the coarsest topology that contains the topology of $X$ and in which $D_0$
 and $D_1$ are open. Then a map from $X^*$ to a [regular](../properties/regular.md) space
 is continuous if and only if it is continuous on $X$.
 
-In particular $X$ and $X^*$ have the same continuous real functions. Hence $X^*$ is
-[pseudocompact](../properties/pseudocompact.md) if and only if $X$ is, and every
-continuous real function on $X^*$ is constant if and only if the same holds for $X$.
-
 ## Proof
 
 The topology of $X^*$ is finer than that of $X$, which gives one direction. A point
@@ -41,3 +37,7 @@ $f(V\cap D_j)\subseteq K$. As before $f(V\cap R)\subseteq K$. Since $R$ is dense
 there is $z\in V\cap R$, and $f(z)\in K\cap M$. The closed neighbourhoods of $f(y)$
 form a base, so $f(y)$ lies in the closure of $M$, which is contained in $N$.
 Thus $f(U)\subseteq N$. $\blacksquare$
+
+Since the real line is regular, $X$ and $X^*$ have the same continuous real functions. Hence $X^*$ is
+[pseudocompact](../properties/pseudocompact.md) if and only if $X$ is, and every
+continuous real function on $X^*$ is constant if and only if the same holds for $X$.
