@@ -51,6 +51,8 @@ realised:
 - {cell: '3', row: plain, souslin: true, by: [Fischer-Steprans and a Souslin tree], lean: realised_canjar}
 - {cell: '3', row: qset, souslin: true, by: [Q-set posets and Canjar ultrafilters], lean: realised_qset_largeSplitting_tree}
 - {cell: '3', row: qset, souslin: false, by: ['Q-set posets, Canjar ultrafilters and trees'], lean: realised_qset_largeSplitting_noTree}
+- {cell: '4', row: power, souslin: true, by: [big families of finite sets], lean: realised_filterMiller_power}
+- {cell: '4', row: plain, souslin: true, by: ['the same, collapsed'], lean: realised_filterMiller}
 - {cell: '5', row: power, souslin: true, by: [Hechler], lean: realised_hechler_power}
 - {cell: '5', row: plain, souslin: true, by: [Hechler], lean: realised_hechler}
 - {cell: '5', row: plain, souslin: false, by: [Hechler and coherent tree], lean: realised_hechler_noTree}
@@ -92,11 +94,3 @@ realised:
 undetermined:
 - by: Judah-Shelah
   one_of: [{cell: '12', row: qset, souslin: true}, {cell: '12P', row: qset, souslin: true}]
-- by: small ultrafilter number and large splitting number, over a large power of aleph_1
-  one_of: [{cell: '4', row: power, souslin: true}, {cell: '4', row: power, souslin: false}]
-- by: small ultrafilter number and large splitting number, over GCH
-  one_of:
-  - {cell: '4', row: plain, souslin: true}
-  - {cell: '4', row: plain, souslin: false}
-  - {cell: '4', row: qset, souslin: true}
-  - {cell: '4', row: qset, souslin: false}

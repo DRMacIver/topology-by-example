@@ -6,11 +6,10 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 55 of the 101 occur, and Lean proves this for 54 of them.** The other one is CH with
+**At least 57 of the 101 occur, and Lean proves this for 56 of them.** The other one is CH with
 Souslin's hypothesis, due to Jensen.
-Three more published models are placed only up to a short list of possibilities, and they add at least three
-further combinations. So **at least 58 occur, and 54 of them are identified**. What is left mostly
-involves Souslin's hypothesis without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
+The published [Judah–Shelah model](https://shelah.logic.at/files/95365/336.pdf) gives one more, so **at least 58 occur, and
+57 of them are identified**. What is left mostly involves Souslin's hypothesis without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
 
 Nine of the library models were added for this note. Models 9a to 9e add
 [random reals](#adding-many-random-reals), and 11a, 13a, A1 and B1
@@ -53,7 +52,7 @@ An entry names a model. A dash marks an assignment not settled here.
 | 2 | > | > | > | 1 | > | not Borel | – | – | – | – | – | – |
 | 2B | > | > | > | 1 | > | Borel | Mathias | Mathias/$R$ | Mathias | Mathias/$R$ | – | – |
 | 3 | > | 1 | > | > | > | | FS | – | FS, tree | – | $Q$/Canjar | $Q$/Canjar, trees |
-| 4 | > | 1 | > | 1 | > | | d | d | e | e | e | e |
+| 4 | > | 1 | > | 1 | > | | big trees | – | big trees | – | – | – |
 | 5 | 1 | > | > | > | > | | Hechler | – | Hechler | Hechler, coherent tree | avoiding | avoiding, trees |
 | 6 | 1 | > | > | 1 | > | not Borel | 9e | r/MA | 9d | r/MA | – | – |
 | 6B | 1 | > | > | 1 | > | Borel | 11a | – | 11 | – | – | – |
@@ -68,18 +67,13 @@ An entry names a model. A dash marks an assignment not settled here.
 
 Here r/MA means many random reals over a model of Martin's axiom, r/rMA the same over a model of the
 restricted axiom described below, FS is the Fischer–Steprāns model, and
-*tree* and *short* refer to the constructions below. The letters b, d and e each mark a
-model which realises **at least one** of the places with that letter. They are not
-counted among the 55.
+*tree* and *short* refer to the constructions below. The letter b marks a
+model which realises **at least one** of the places with that letter. It is not
+counted among the 57.
 
 * **b** is the [Judah–Shelah model](https://shelah.logic.at/files/95365/336.pdf), with a
   $Q$-set, the Sacks property and, by the [earlier note](topological-extremes.md), a Souslin
   tree. What is missing is whether $[0,1]$ has the partition.
-* **d** and **e** are the model of $\mathfrak u=\aleph_1<\mathfrak s=\aleph_2$, due to Blass and Shelah, in the form given
-  by [Guzmán and Kalajdzievski, Section 5](https://arxiv.org/abs/2012.02306). As $\mathfrak b$ and
-  $\operatorname{cov}(\mathcal M)$ are at most $\mathfrak r\le\mathfrak u$, both are $\aleph_1$. Also
-  $\mathfrak d$ and $\operatorname{non}(\mathcal M)$ are at least $\mathfrak s$. For d the ground has
-  $2^{\aleph_1}=\aleph_3$, and for e it satisfies GCH.
 
 ## Changing one thing at a time
 
@@ -503,6 +497,20 @@ the avoiding posets, with this property in place of the ideal of small sets, sho
 The other posets keep it as well. This gives **cell 1, $Q$ T**, and with stages forcing with Souslin trees it gives **cell 1, $Q$ S**. Both are
 [proved in Lean](../../lean/TopologyByExample/Forcing/TowerQSet/Realised.lean).
 
+### Big families of finite sets
+
+For cell 4 we want $\mathfrak s>\aleph_1$ and $\mathfrak b=\operatorname{cov}(\mathcal M)=\aleph_1$. Call a family $Z$ of nonempty finite subsets of $\omega$ *big* if for
+each finite colouring of $\omega$ it has members with arbitrarily large minimum on which the colouring is constant. A condition is a
+pair $(Z,S)$, where $Z$ is big and $S$ is a tree of finite sets ordered by end-extension, with a stem. For each $s\in S$ and each $z\in Z$ above $s$ some nonempty $x\subseteq z$ must
+satisfy $s\cup x\in S$. In a stronger condition $S$ is smaller, and each member of the new family contains a member of the old one. The union of the
+stems is a new set which no old set splits.
+
+The poset is proper, keeps Souslin trees and preserves $P$-points. An iteration of length $\omega_2$ with countable supports over CH then keeps a
+$P$-point with a base of size $\aleph_1$, so $\mathfrak b$ and $\operatorname{cov}(\mathcal M)$ stay $\aleph_1$, while $\mathfrak s$ becomes $\aleph_2$. This gives **cell 4, power T**, and
+**plain T** by the collapse below. The method is close to the models of $\mathfrak u<\mathfrak s$ of Blass and Shelah and of
+[Guzmán and Kalajdzievski](https://arxiv.org/abs/2012.02306). Both rows are
+[proved in Lean](../../lean/TopologyByExample/Forcing/FilterMiller/Realised.lean).
+
 ### Destroying all Souslin trees at once
 
 If $2^{\aleph_1}>\aleph_2$ then a model of CH may have more than $\aleph_2$ Souslin trees, so an iteration of length $\omega_2$ cannot destroy them one at a
@@ -545,30 +553,20 @@ Souslin tree. This is [proved in Lean](../../lean/TopologyByExample/Forcing/Powe
 
 ## What remains
 
-Of the 46 assignments not identified, 29 have Souslin's hypothesis and 17 a Souslin tree. By row, 14 are power,
-10 plain and 22 $Q$. Cell 2 is the only one with no model at all.
+Of the 44 assignments not identified, 29 have Souslin's hypothesis and 15 a Souslin tree. By row, 13 are power,
+9 plain and 22 $Q$. Cell 2 is the only one with no model at all.
 
-I found no new implication, so 101 may still be too large. These steps seem most useful.
+I found no new implication, so 101 may still be too large. The open places fall into groups.
 
-1. **Settle the partial results.** For d and e the likely answer is that a ground Souslin tree survives. One would adapt the
-   Laver argument of the [earlier note](topological-extremes.md) to Miller forcing guided by a filter, ranking its
-   splitting nodes by positive sets of successors. That would fill the power T place in cell 4. Over diamond the pair of trees above would
-   then survive too, and forcing with one of them would fill plain T. It also remains to decide whether the Judah–Shelah model has the
-   partition.
-2. **Destroy Souslin trees inside the iterations.** A Souslin tree which appears at an intermediate stage can be
-   destroyed by forcing with it. This is ccc and adds no reals, so it does not disturb the preservation theorems at that
-   step. An iteration of length $\omega_2$ over GCH which treats every Souslin tree in this way ends with Souslin's hypothesis.
-   It should give an S model with $2^{\aleph_1}=\mathfrak c$ in every cell with a model of this kind. Deciding whether there
-   is an uncountable $Q$-set needs a separate argument, as the trees are not definable from reals.
-3. **Can Borel's conjecture fail with $\operatorname{cov}(\mathcal M)=\aleph_1$ and large
-   $\mathfrak b$ and $\mathfrak s$?** This is cell 2. One would modify the Mathias model to keep one uncountable set
-   of strong measure zero.
-4. **Can an uncountable $Q$-set coexist with Borel's conjecture?** A refutation would remove four assignments.
-   Judah and Shelah note that a $Q$-set need not have strong measure zero, so the obvious refutation
-   fails.
-
-For the library, the best next targets are the short partition iteration and the $Q$-set iteration. They use only ccc posets and finite supports or
-products, which the library already has.
+1. **Souslin's hypothesis by countable supports** (cells 3 to 7 and 11 to 12P). The poset $R$ below should be alternated with a poset for
+   each cell. What is needed each time is a preservation theorem for the small cardinals. In cells 11P and 12P the partition must survive as well.
+2. **CH with Souslin's hypothesis.** This needs a theorem that an iteration of $R$ adds no reals at limit stages.
+3. **$Q$-sets with $\mathfrak d=\aleph_1$** (cells 11 to 12P), by the posets of Judah and Shelah.
+4. **$Q$-sets with $\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak d$** (cells 2, 2B, 4, 6, 6B, 9 and 10).
+5. **Can Borel's conjecture fail with $\operatorname{cov}(\mathcal M)=\aleph_1$ and large $\mathfrak b$ and $\mathfrak s$?** This is cell 2. Random reals over a
+   model of Martin's axiom make $\mathfrak s=\aleph_1$, iterations with finite supports add Cohen reals, and the Mathias model satisfies Borel's conjecture.
+6. **Can $[0,1]$ fail to split into $\aleph_1$ closed sets when $\mathfrak d=\aleph_1$ and $2^{\aleph_1}>\mathfrak c$?** These are the power places of cells 11 and 12.
+   There are $2^{\aleph_1}$ partitions to destroy in an iteration of length $\omega_2$.
 
 ## How far each source was checked
 
@@ -583,7 +581,7 @@ products, which the library already has.
 
 The [data file](universe-combinations.yaml) lists every entry. `uv run tools/universe_properties.py
 coverage` checks that the cells contain each of the 101 assignments exactly once, that no assignment
-is counted twice, computes how many more the partial results must add, and that all 27 library models are placed consistently with their known values.
+is counted twice, computes how many more the partial results must add, and that all library models are placed consistently with their known values.
 
 This note was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
