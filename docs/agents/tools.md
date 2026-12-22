@@ -19,7 +19,9 @@ Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
   See the [search and counting notes](../../notes/full-cubes/README.md).
 - `cube_bound.py --below 44 --warm 60 --common` finds the largest projection on which every sign
   pattern is consistent with the recorded theorems, an upper bound for full cubes. Pass `--state` with
-  a `grow_cubes.py` checkpoint to bound its untried prefixes.
+  a `grow_cubes.py` checkpoint to bound its untried prefixes. By default the cube tools choose axes among
+  the counted properties only (`Content.counted_properties`). A checkpoint from before a property was
+  marked `counted: false` is refused.
   `--deny '+t0 -radial'` adds one model of ZFC without that pattern, which has to be justified separately.
   See the [method and results](../../notes/full-cubes/projection-bound.md).
 - `solution_witness_search.py --all-pairs --deeper 90 --exclude-ids FILE` checks every ordered

@@ -777,7 +777,7 @@ def relaxed_matrices(engine):
     marker change each group sign independently. No marker from either
     relaxation is evidence for the actual existence of a space.
     """
-    laws = sum_laws(engine, engine.theory.all_props)
+    laws = sum_laws(engine, sorted(engine.content.counted_properties))
     if HFPP in laws or laws.keys() & GROUP_AXES.keys():
         raise ValueError("review marker bounds after changes to the sum laws")
     width = len(laws)

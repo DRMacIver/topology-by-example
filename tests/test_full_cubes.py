@@ -305,6 +305,9 @@ def test_independent_contexts_hidden_variables_and_minimal_cores():
         assert sat.obstruction({"a": False, "b": True}) is None
         result = sat.probe({"a": True}, samples=5, seed=7)
         assert result["excluded"]["b"] == bad and "c" in result["pending"]
+        # Leave uncounted properties out of the possible additions, but not out of the theory.
+        result = sat.probe({"a": True}, samples=5, seed=7, properties=["a", "b", "c"])
+        assert result["excluded"] == {"b": bad} and result["pending"] == ["c"]
     with pytest.raises(ValueError, match="inconsistent"):
         Frontier(th, [((), [(1,), (-1,)])])
 

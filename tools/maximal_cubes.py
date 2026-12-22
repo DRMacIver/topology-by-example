@@ -1,4 +1,4 @@
-"""Check that no recorded property extends the 34-cubes. See notes/full-cubes/maximality.md.
+"""Check that no counted property extends the 34-cubes. See notes/full-cubes/maximality.md.
 
 Each entry of the certificate forbids signs on at most one property outside
 a cube and names the theorems that exclude them. The checker reads these
