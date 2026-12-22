@@ -10,7 +10,7 @@
 use crate::ast::{Atom, CardExpr, CmpOp, EmbedQuals, Formula, MapQuals, NatExpr, SpaceExpr};
 use crate::cardinal::{ArithLaw, CardConflict, CardKey, CardReason, CardinalGraph};
 use crate::kb::{CardTermSpec, KbIndex};
-use crate::maps::MapDeriv;
+use crate::maps::{MapDeriv, MapProof, SpaceGuard};
 use crate::relation::{RelProvenance, RelationGraph};
 use crate::sat::{Lit, SatSolver, SolveResult};
 use std::collections::{HashMap, HashSet};
@@ -894,29 +894,18 @@ impl DpllEnv {
                 continue;
             };
             let proof = if orel.relation == "embeds" {
-                match (orel.embed_quals.closed, orel.embed_quals.open, orel.embed_quals.dense) {
-                    (true, true, false) => &orel.lean_clopen_proof,
-                    (true, false, false) => &orel.lean_closed_proof,
-                    (false, true, false) => &orel.lean_open_proof,
-                    (false, false, false) => &orel.lean_bare_proof,
-                    _ => &None,
-                }
+                orel.embed_proof(orel.embed_quals)
             } else {
-                let quals = orel.map_quals.close();
-                if quals == (MapQuals { open: true, ..MapQuals::CONTINUOUS }).close() {
-                    &orel.lean_open_proof
-                } else if quals == (MapQuals { closed: true, ..MapQuals::CONTINUOUS }).close() {
-                    &orel.lean_closed_proof
-                } else if quals == MapQuals::CONTINUOUS {
-                    &orel.lean_bare_proof
-                } else {
-                    &None
-                }
+                orel.surject_proof(orel.map_quals)
             };
             let prov = RelProvenance::Structural {
                 desc: orel.desc.clone(),
                 lean: orel.lean_embed_expr.clone(),
-                proof: proof.clone().map(|lean| (lean, orel.lean_module.clone())),
+                proof: proof.map(|lean| MapProof {
+                    lean: lean.to_string(),
+                    module: orel.lean_module.clone(),
+                    guards: Vec::new(),
+                }),
             };
             if orel.relation == "embeds" {
                 self.rels.add_embed(arg_sid, sid, orel.embed_quals, prov);
@@ -1261,14 +1250,13 @@ impl DpllEnv {
     ) -> Contradiction {
         let mut seen_sel: HashSet<Lit> = HashSet::new();
         let mut core_sels: Vec<Lit> = Vec::new();
-        let mut seen_prop: HashSet<(usize, String, bool)> = HashSet::new();
+        let mut seen_premise: HashSet<Lit> = HashSet::new();
         for reason in &conflict.steps {
-            for (space_id, property, positive) in reason.properties() {
-                if !seen_prop.insert((space_id, property.to_string(), positive)) {
+            for premise in self.card_reason_premises(reason, kb) {
+                if !seen_premise.insert(premise) {
                     continue;
                 }
-                let Some(&pi) = kb.prop_idx.get(property) else { continue };
-                let neg_lit = Lit::from_signed(self.prop_var(space_id, pi), !positive);
+                let neg_lit = premise.not();
                 let mut assump = self.selectors.clone();
                 assump.push(neg_lit);
                 if let SolveResult::Unsat(core) = self.sat.solve(&assump) {
@@ -1288,8 +1276,38 @@ impl DpllEnv {
         }
     }
 
+    /// The literals stating the properties and conditions that a cardinal step relies on.
+    fn card_reason_premises(&self, reason: &CardReason, kb: &KbIndex) -> Vec<Lit> {
+        let conditions = reason.conditions();
+        let conditions = conditions
+            .iter()
+            .filter_map(|&(sid, cond)| Some(Lit::pos(self.cond_var(sid, *kb.cond_idx.get(cond)?))));
+        reason
+            .properties()
+            .into_iter()
+            .filter_map(|(sid, prop, positive)| {
+                Some(Lit::from_signed(self.prop_var(sid, *kb.prop_idx.get(prop)?), positive))
+            })
+            .chain(conditions)
+            .collect()
+    }
+
+    /// The literals stating `guards`.
+    fn space_guard_lits(&self, guards: &[SpaceGuard], kb: &KbIndex) -> Vec<Lit> {
+        guards
+            .iter()
+            .filter_map(|g| {
+                Some(Lit::pos(if g.is_condition {
+                    self.cond_var(g.space, *kb.cond_idx.get(g.name)?)
+                } else {
+                    self.prop_var(g.space, *kb.prop_idx.get(g.name)?)
+                }))
+            })
+            .collect()
+    }
+
     /// Assert the property that the cardinal graph implies by bridge `bi`, as a clause whose other
-    /// literals are the properties that the bounds rely on.
+    /// literals are the properties and conditions that the bounds rely on.
     fn assert_implied_bridge(&mut self, sid: usize, bi: usize, pi: usize, val: bool, kb: &KbIndex) {
         let cb = &kb.compiled_cardinal_bridges[bi];
         let (Some(nl), Some(nr)) =
@@ -1301,11 +1319,10 @@ impl DpllEnv {
         let mut clause = vec![Lit::from_signed(self.prop_var(sid, pi), val)];
         let used = steps
             .iter()
-            .flat_map(CardReason::properties)
-            .filter_map(|(s, prop, positive)| Some((s, *kb.prop_idx.get(prop)?, positive)))
-            .chain(cb.domain_pi.map(|dom| (sid, dom, true)));
-        for (s, guard, positive) in used {
-            let lit = Lit::from_signed(self.prop_var(s, guard), !positive);
+            .flat_map(|reason| self.card_reason_premises(reason, kb))
+            .chain(cb.domain_pi.map(|dom| Lit::pos(self.prop_var(sid, dom))));
+        for premise in used {
+            let lit = premise.not();
             if !clause.contains(&lit) {
                 clause.push(lit);
             }
@@ -1718,6 +1735,7 @@ impl DpllEnv {
                                 space_name: None,
                                 property: b.property.clone(),
                                 positive: val,
+                                domain: b.domain.clone(),
                                 lean: b.lean.clone(),
                             },
                         )
@@ -1892,59 +1910,64 @@ impl DpllEnv {
                     if let Some((ref op, ref args)) = self.spaces[sid].op.clone() {
                         if op == "product" && args.len() == 2 {
                             let (a, b) = (args[0], args[1]);
-                            let a_ne = self.is_cond_forced(a, ne_ci);
-                            let b_ne = self.is_cond_forced(b, ne_ci);
-                            if b_ne {
-                                let quals = if kb.prop_t1.is_some_and(|pi| has_bit(&known_true[b], pi)) {
-                                    EmbedQuals::CLOSED
+                            // The factor `f` maps to and from the product through a point of `other`.
+                            for (f, other, mk, embedding, closed_map, projection, section) in [
+                                (
+                                    a,
+                                    b,
+                                    "fun z ↦ (z, p)",
+                                    "isEmbedding_prodMkLeft p",
+                                    "isClosedMap_prodMk_right p",
+                                    "Prod.fst, continuous_fst, isOpenMap_fst",
+                                    "(z, p)",
+                                ),
+                                (
+                                    b,
+                                    a,
+                                    "Prod.mk p",
+                                    "isEmbedding_prodMkRight p",
+                                    "isClosedMap_prodMk_left p",
+                                    "Prod.snd, continuous_snd, isOpenMap_snd",
+                                    "(p, z)",
+                                ),
+                            ] {
+                                if !self.is_cond_forced(other, ne_ci) {
+                                    continue;
+                                }
+                                let nonempty = SpaceGuard::condition(other, "nonempty");
+                                let t1 = kb.prop_t1.is_some_and(|pi| has_bit(&known_true[other], pi));
+                                let (quals, lean, guards) = if t1 {
+                                    (
+                                        EmbedQuals::CLOSED,
+                                        format!("fun ⟨p⟩ _ ↦ ⟨{mk}, .of_isEmbedding_isClosedMap ({embedding}) ({closed_map})⟩"),
+                                        vec![nonempty, SpaceGuard::property(other, "t1")],
+                                    )
                                 } else {
-                                    EmbedQuals::BARE
+                                    (EmbedQuals::BARE, format!("fun ⟨p⟩ ↦ ⟨{mk}, {embedding}⟩"), vec![nonempty])
                                 };
                                 changed |= self.rels.add_embed(
-                                    a,
+                                    f,
                                     sid,
                                     quals,
                                     RelProvenance::Structural {
-                                        desc: "first factor embeds in product with nonempty second factor".to_string(),
-                                        lean: "IsEmbedding.prodMk_const".to_string(),
-                                        proof: None,
+                                        desc: "a factor embeds in a product whose other factor is nonempty".to_string(),
+                                        lean: lean.clone(),
+                                        proof: Some(MapProof { lean, module: String::new(), guards }),
                                     },
                                 );
+                                let lean = format!("fun ⟨p⟩ ↦ ⟨{projection}, fun z ↦ ⟨{section}, rfl⟩⟩");
                                 changed |= self.rels.add_surject(
                                     sid,
-                                    a,
-                                    MapQuals { open: true, ..MapQuals::CONTINUOUS }.close(),
+                                    f,
+                                    MapQuals { open: true, ..MapQuals::CONTINUOUS },
                                     RelProvenance::Structural {
-                                        desc: "first projection A × B ↠ A".to_string(),
-                                        lean: "continuous_fst".to_string(),
-                                        proof: None,
-                                    },
-                                );
-                            }
-                            if a_ne {
-                                let quals = if kb.prop_t1.is_some_and(|pi| has_bit(&known_true[a], pi)) {
-                                    EmbedQuals::CLOSED
-                                } else {
-                                    EmbedQuals::BARE
-                                };
-                                changed |= self.rels.add_embed(
-                                    b,
-                                    sid,
-                                    quals,
-                                    RelProvenance::Structural {
-                                        desc: "second factor embeds in product with nonempty first factor".to_string(),
-                                        lean: "IsEmbedding.const_prodMk".to_string(),
-                                        proof: None,
-                                    },
-                                );
-                                changed |= self.rels.add_surject(
-                                    sid,
-                                    b,
-                                    MapQuals { open: true, ..MapQuals::CONTINUOUS }.close(),
-                                    RelProvenance::Structural {
-                                        desc: "second projection A × B ↠ B".to_string(),
-                                        lean: "continuous_snd".to_string(),
-                                        proof: None,
+                                        desc: "a product projects onto a factor when the other is nonempty".to_string(),
+                                        lean: lean.clone(),
+                                        proof: Some(MapProof {
+                                            lean,
+                                            module: String::new(),
+                                            guards: vec![nonempty],
+                                        }),
                                     },
                                 );
                             }
@@ -2078,6 +2101,7 @@ impl DpllEnv {
                                 space_name,
                                 property: b.property.clone(),
                                 positive: val,
+                                domain: b.domain.clone(),
                                 lean: b.lean.clone(),
                             },
                         ) {
@@ -2138,6 +2162,9 @@ impl DpllEnv {
                     if self.asserted_bridges.insert((sid, pi, val)) {
                         self.assert_implied_bridge(sid, bi, pi, val, kb);
                     }
+                    // A premise may be known only by probing, out of reach of unit propagation.
+                    let known = if val { &mut known_true[sid] } else { &mut known_false[sid] };
+                    changed |= set_bit(known, pi);
                 }
             }
 
@@ -2377,8 +2404,9 @@ impl DpllEnv {
                             .map(|(role, prop, positive)| {
                                 let sid = if role == "source" { e.source } else { e.target };
                                 (sid, prop.as_str(), *positive)
-                            })
-                            .chain(e.deriv.guards().into_iter().map(|(sid, prop)| (sid, prop, true)));
+                            });
+                        let derived = self.space_guard_lits(&e.deriv.guards(), kb);
+                        clause.extend(derived.iter().map(|l| l.not()));
                         let mut ok = true;
                         for (gs, gp, gpos) in guards {
                             if let Some(&gpi) = kb.prop_idx.get(gp) {
@@ -2442,8 +2470,9 @@ impl DpllEnv {
                             .map(|(role, prop, positive)| {
                                 let sid = if role == "source" { e.source } else { e.target };
                                 (sid, prop.as_str(), *positive)
-                            })
-                            .chain(e.deriv.guards().into_iter().map(|(sid, prop)| (sid, prop, true)));
+                            });
+                        let derived = self.space_guard_lits(&e.deriv.guards(), kb);
+                        clause.extend(derived.iter().map(|l| l.not()));
                         let mut ok = true;
                         for (gs, gp, gpos) in guards {
                             if let Some(&gpi) = kb.prop_idx.get(gp) {
@@ -2497,9 +2526,8 @@ impl DpllEnv {
             // The homeomorphism may itself depend on properties of the spaces.
             let guards: Vec<Lit> = deriv
                 .iter()
-                .flat_map(|d| d.guards())
-                .filter_map(|(sid, prop)| kb.prop_idx.get(prop).map(|&pi| (sid, pi)))
-                .map(|(sid, pi)| Lit::neg(self.prop_var(sid, pi)))
+                .flat_map(|d| self.space_guard_lits(&d.guards(), kb))
+                .map(|l| l.not())
                 .collect();
             for (pi, prop) in kb.kb.properties.iter().enumerate() {
                 if let Some(ref inv) = prop.lean_invariant {

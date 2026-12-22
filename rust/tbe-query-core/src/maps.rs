@@ -19,8 +19,33 @@ pub enum MapShape {
     Surjection(MapQuals),
 }
 
-/// A property of a space that a derivation relies on.
-pub type SpaceGuard = (usize, &'static str);
+/// A property of a space, or a condition such as `nonempty`, that a derivation relies on.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct SpaceGuard {
+    pub space: usize,
+    pub name: &'static str,
+    pub is_condition: bool,
+}
+
+impl SpaceGuard {
+    pub fn property(space: usize, name: &'static str) -> Self {
+        Self { space, name, is_condition: false }
+    }
+
+    pub fn condition(space: usize, name: &'static str) -> Self {
+        Self { space, name, is_condition: true }
+    }
+}
+
+/// A proof that a map with known qualifiers exists: `lean` is a function from proofs of `guards`,
+/// in order, to `∃ f : source → target, …`.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub struct MapProof {
+    pub lean: String,
+    /// Empty if Mathlib's topology library is enough.
+    pub module: String,
+    pub guards: Vec<SpaceGuard>,
+}
 
 /// The derivation of a single map from the maps that the query gives.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
@@ -29,8 +54,8 @@ pub enum MapDeriv {
     Given { source: usize, target: usize, shape: MapShape },
     /// A given homeomorphism `left ≃ₜ right`, or its inverse.
     Homeo { left: usize, right: usize, inverse: bool },
-    /// A map with a closed Lean proof of `∃ f : source → target, …`.
-    Known { source: usize, target: usize, shape: MapShape, lean: String, module: String },
+    /// A map of a construction, such as a factor of a product, with a proof that it exists.
+    Known { source: usize, target: usize, shape: MapShape, proof: MapProof },
     /// A map for which no Lean proof is available.
     Unproved { source: usize, target: usize },
     /// The homeomorphism given by a closed embedding with dense range, or its inverse.
@@ -102,20 +127,27 @@ impl MapDeriv {
 
     /// Properties of spaces that the derivation relies on.
     pub fn guards(&self) -> Vec<SpaceGuard> {
+        fn add(guards: &[SpaceGuard], out: &mut Vec<SpaceGuard>) {
+            for guard in guards {
+                if !out.contains(guard) {
+                    out.push(*guard);
+                }
+            }
+        }
         fn walk(d: &MapDeriv, out: &mut Vec<SpaceGuard>) {
             match d {
-                MapDeriv::Given { .. }
-                | MapDeriv::Homeo { .. }
-                | MapDeriv::Known { .. }
-                | MapDeriv::Unproved { .. } => {}
+                MapDeriv::Given { .. } | MapDeriv::Homeo { .. } | MapDeriv::Unproved { .. } => {}
+                MapDeriv::Known { proof, .. } => add(&proof.guards, out),
                 MapDeriv::ClosedDense { embedding, .. } => walk(embedding, out),
                 MapDeriv::CompactToT2(inner) => {
                     walk(inner, out);
-                    for guard in [(inner.source(), "compact"), (inner.target(), "t2")] {
-                        if !out.contains(&guard) {
-                            out.push(guard);
-                        }
-                    }
+                    add(
+                        &[
+                            SpaceGuard::property(inner.source(), "compact"),
+                            SpaceGuard::property(inner.target(), "t2"),
+                        ],
+                        out,
+                    );
                 }
                 MapDeriv::Comp(f, g) => {
                     walk(f, out);
@@ -482,6 +514,8 @@ struct Replay<'a> {
     patterns: Vec<String>,
     tactics: Vec<String>,
     modules: Vec<String>,
+    /// The guards of the whole derivation; the replay names the `i`-th of them `hg{i}`.
+    guards: Vec<SpaceGuard>,
     counter: usize,
 }
 
@@ -528,10 +562,15 @@ impl Replay<'_> {
                 self.patterns.push(pattern);
                 Some(facts)
             }
-            MapDeriv::Known { source, target, shape, lean, module } => {
+            MapDeriv::Known { source, target, shape, proof: MapProof { lean, module, guards } } => {
                 let known = self.exists(*source, *target, *shape)?;
                 let (pattern, facts) = self.unpack(*shape);
-                self.tactics.push(format!("obtain {pattern} : {known} := {lean}"));
+                let mut term = if guards.is_empty() { lean.clone() } else { format!("({lean})") };
+                for guard in guards {
+                    let i = self.guards.iter().position(|g| g == guard)?;
+                    term.push_str(&format!(" hg{i}"));
+                }
+                self.tactics.push(format!("obtain {pattern} : {known} := {term}"));
                 if !module.is_empty() {
                     self.modules.push(module.clone());
                 }
@@ -585,14 +624,14 @@ impl Replay<'_> {
 }
 
 impl MapDeriv {
-    /// Prove `goal` of this map from the given relations. `space` renders a space and `property`
-    /// a property of a space; `None` if the derivation uses a map without a proof or does not
+    /// Prove `goal` of this map from the given relations. `space` renders a space and `state`
+    /// states a guard of a rendered space; `None` if the derivation uses a map without a proof or does not
     /// give all that `goal` asks for.
     pub fn replay(
         &self,
         goal: MapGoal,
         space: impl Fn(usize) -> Option<String>,
-        property: impl Fn(&str, &str) -> String,
+        state: impl Fn(&SpaceGuard, &str) -> String,
     ) -> Option<ReplayedMap> {
         let mut replay = Replay {
             space: &space,
@@ -600,6 +639,7 @@ impl MapDeriv {
             patterns: Vec::new(),
             tactics: Vec::new(),
             modules: Vec::new(),
+            guards: self.guards(),
             counter: 0,
         };
         let (conclusion, proof) = match goal {
@@ -616,12 +656,11 @@ impl MapDeriv {
                 (replay.homeo(self.source(), self.target())?, format!("exact ⟨{term}⟩"))
             }
         };
-        let guards = self.guards();
-        let Replay { givens, mut patterns, tactics: prepare, mut modules, .. } = replay;
+        let Replay { givens, mut patterns, tactics: prepare, mut modules, guards, .. } = replay;
         let mut statement: String = givens.iter().map(|g| format!("({g}) → ")).collect();
         let mut tactics = Vec::new();
-        for (i, (sid, prop)) in guards.iter().enumerate() {
-            statement.push_str(&format!("({}) → ", property(prop, &space(*sid)?)));
+        for (i, guard) in guards.iter().enumerate() {
+            statement.push_str(&format!("({}) → ", state(guard, &space(guard.space)?)));
             patterns.push(format!("hg{i}"));
             tactics.push(format!("have := hg{i}"));
         }

@@ -3,7 +3,7 @@
 use crate::ast::{EmbedQuals, MapQuals};
 use crate::cardinal::{CardConflict, CardKey, CardReason, CardinalGraph};
 use crate::kb::RelationalCardinalLaw;
-use crate::maps::{DerivCost, MapDeriv, MapShape};
+use crate::maps::{DerivCost, MapDeriv, MapProof, MapShape};
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
@@ -12,8 +12,7 @@ pub enum RelProvenance {
     QueryAssumption,
     Reflexive,
     Concrete { id: String, lean: String, module: String },
-    /// `proof` is a closed proof of the relation, as `(term, module)`.
-    Structural { desc: String, lean: String, proof: Option<(String, String)> },
+    Structural { desc: String, lean: String, proof: Option<MapProof> },
     Upgrade { desc: String, lean: String },
     Composed { via: usize },
 }
@@ -23,13 +22,9 @@ impl RelProvenance {
     fn derivation(&self, source: usize, target: usize, shape: MapShape) -> Arc<MapDeriv> {
         Arc::new(match self {
             Self::QueryAssumption => MapDeriv::Given { source, target, shape },
-            Self::Structural { proof: Some((lean, module)), .. } => MapDeriv::Known {
-                source,
-                target,
-                shape,
-                lean: lean.clone(),
-                module: module.clone(),
-            },
+            Self::Structural { proof: Some(proof), .. } => {
+                MapDeriv::Known { source, target, shape, proof: proof.clone() }
+            }
             _ => MapDeriv::Unproved { source, target },
         })
     }

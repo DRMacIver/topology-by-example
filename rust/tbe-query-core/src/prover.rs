@@ -2118,8 +2118,8 @@ impl<'a> ProverState<'a> {
         None
     }
 
-    /// Prove a goal about a map or homeomorphism from its derivation, with the compactness and
-    /// Hausdorff properties that the derivation relies on proved first.
+    /// Prove a goal about a map or homeomorphism from its derivation, with the properties
+    /// and conditions that the derivation relies on proved first.
     fn prove_from_deriv(
         &self,
         env: &DpllEnv,
@@ -2130,10 +2130,12 @@ impl<'a> ProverState<'a> {
     ) -> Option<ProofNode> {
         let proof = crate::proof::map_goal_proof(deriv, goal, |id| env.space_lean(id, self.kb), self.kb)?;
         let mut lemmas = Vec::new();
-        for (sid, prop) in proof.guards {
-            let formula = Formula::Atom(Atom::Prop {
-                prop: prop.to_string(),
-                space: env.spaces.get(sid)?.expr.clone(),
+        for guard in proof.guards {
+            let space = env.spaces.get(guard.space)?.expr.clone();
+            let formula = Formula::Atom(if guard.is_condition {
+                Atom::Cond { cond: guard.name.to_string(), space }
+            } else {
+                Atom::Prop { prop: guard.name.to_string(), space }
             });
             let proof = self.prove_qf_by_dpll(env, &formula)?;
             lemmas.push(LocalLemma { formula, is_class: false, proof });

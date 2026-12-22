@@ -133,7 +133,9 @@ fn verify_lean(lean_source: &str, context_query: &str) {
             .expect("failed to write Lean source to stdin");
     }
     let output = child.wait_with_output().expect("failed waiting for lean");
-    if !output.status.success() {
+    // Lean only warns about a proof that is left out.
+    let incomplete = String::from_utf8_lossy(&output.stdout).contains("declaration uses");
+    if !output.status.success() || incomplete {
         let stdout = String::from_utf8_lossy(&output.stdout);
         let stderr = String::from_utf8_lossy(&output.stderr);
         let detail = format!(
@@ -1321,5 +1323,139 @@ fn properties_known_from_cardinal_bounds_are_proved() {
     for (query, lean) in &proofs {
         assert!(lean.contains("-- Cardinal bounds imply"), "{query}\n{lean}");
     }
+    verify_batch(&proofs);
+}
+
+/// The refutation of `query`, which must be the same each time the engine is asked afresh.
+fn stable_no_proof(query: &str) -> (String, String) {
+    let budget = SearchBudget { timeout_ms: 20000, ..Default::default() };
+    let mut proofs = Vec::new();
+    for _ in 0..4 {
+        let result = load_engine().run(query, budget, false).unwrap();
+        let QueryResult::No { proof, .. } = result else {
+            panic!("Expected a refutation of {query}, got {result:?}");
+        };
+        proofs.push(proof.lean);
+    }
+    assert!(proofs.iter().all(|p| *p == proofs[0]), "the proof of {query} varies between runs");
+    (query.to_string(), proofs.swap_remove(0))
+}
+
+/// Check that each query is refuted by the same proof each time, and compile the proofs.
+fn assert_all_refuted(queries: &[String]) {
+    let proofs: Vec<_> = queries.iter().map(|query| stable_no_proof(query)).collect();
+    verify_batch(&proofs);
+}
+
+/// The composite of two surjections is not itself a hypothesis, so it must be avoided or derived.
+#[test]
+fn chained_relations_compile_deterministically() {
+    let chain = "exists(x, exists(y, exists(z, ";
+    assert_all_refuted(&[
+        format!("{chain}surjects(x, y) & surjects(y, z) & density(z) > density(x))))"),
+        format!("{chain}embeds(x, y) & embeds(y, z) & weight(x) > weight(z))))"),
+        format!("{chain}surjects(x, y) & surjects(y, z) & compact(x) & ~compact(z))))"),
+        format!("{chain}embeds(x, y) & embeds(y, z) & t2(z) & ~t2(x))))"),
+        format!("{chain}embeds(closed, x, y) & homeo(y, z) & compact(z) & ~compact(x))))"),
+    ]);
+}
+
+/// Laws that hold for the composite but not along each map: only `x` is assumed T₁, or `z` Hausdorff.
+#[test]
+fn laws_applied_to_a_composite_map_compile() {
+    let extent = "exists(x, exists(y, exists(z, surjects(x, y) & surjects(y, z) & t1(x) & extent(z) > extent(x))))";
+    let (query, lean) = stable_no_proof(extent);
+    assert!(lean.contains(" ∘ "), "expected a composite map in\n{lean}");
+    verify_batch(&[(query, lean)]);
+    assert_all_refuted(&[
+        "exists(x, exists(y, exists(z, surjects(closed, x, y) & surjects(closed, y, z) & t1(x) & extent(z) > extent(x))))".into(),
+        "exists(x, exists(y, exists(z, embeds(x, y) & embeds(y, z) & compact(x) & t2(z) & extent(x) > extent(z))))".into(),
+        "exists(x, exists(y, exists(z, homeo(x, y) & surjects(y, z) & t1(x) & extent(z) > extent(x))))".into(),
+    ]);
+}
+
+#[test]
+fn homeomorphisms_and_upgraded_embeddings_compile() {
+    assert_all_refuted(&[
+        "exists(x, exists(y, homeo(x, y) & density(y) > density(x)))".into(),
+        "exists(x, exists(y, homeo(x, y) & density(x) > density(y)))".into(),
+        "exists(x, exists(y, homeo(x, y) & tightness(x) > tightness(y)))".into(),
+        "exists(x, exists(y, compact(x) & t2(y) & embeds(x, y) & extent(x) > extent(y)))".into(),
+        "exists(x, exists(y, finite(x) & metrizable(y) & embeds(x, y) & lindelofDegree(x) > lindelofDegree(y)))".into(),
+        "exists(x, exists(y, compact(x) & t2(y) & surjects(x, y) & tightness(y) > tightness(x)))".into(),
+        "exists(x, exists(y, compact(x) & t2(y) & embeds(dense, x, y) & metrizable(x) & ~metrizable(y)))".into(),
+    ]);
+}
+
+#[test]
+fn product_factor_maps_compile() {
+    assert_all_refuted(&[
+        "exists(x, exists(y, ~empty-space-property(y) & weight(x) > weight(product(x, y))))".into(),
+        "exists(x, exists(y, ~empty-space-property(x) & density(y) > density(product(x, y))))".into(),
+        "exists(x, exists(y, ~empty-space-property(y) & t1(y) & extent(x) > extent(product(x, y))))".into(),
+        "exists(x, weight(x) > weight(countable-power(x)))".into(),
+        "exists(x, exists(y, extent(y) > extent(sum(x, y))))".into(),
+    ]);
+}
+
+/// Every relational cardinal law names an existing theorem in the module it gives.
+#[test]
+fn every_relational_cardinal_law_compiles() {
+    let laws = &load_engine().index.kb.relational_cardinal_laws;
+    assert!(laws.len() > 20);
+    let mut queries = Vec::new();
+    for law in laws {
+        let quals = if law.relation == "embeds" { law.embed_quals.label() } else { law.map_quals.label() };
+        let quals = match quals.as_str() {
+            "" | "continuous" => String::new(),
+            q => format!("{q}, "),
+        };
+        let mut lits = vec![format!("{}({quals}x, y)", law.relation)];
+        for (role, prop, positive) in &law.guards {
+            lits.push(format_lit(prop, *positive, if role == "source" { "x" } else { "y" }));
+        }
+        let func = |v: &str| if law.func == "size" { format!("|{v}|") } else { format!("{}({v})", law.func) };
+        let body = lits.join(" & ");
+        let (fx, fy) = (func("x"), func("y"));
+        if law.direction != "target_le_source" {
+            queries.push(format!("exists(x, exists(y, {body} & {fx} > {fy}))"));
+        }
+        if law.direction != "source_le_target" {
+            queries.push(format!("exists(x, exists(y, {body} & {fy} > {fx}))"));
+        }
+    }
+    assert_all_refuted(&queries);
+}
+
+/// Every cardinal bridge names an existing theorem in the modules it gives.
+#[test]
+fn every_cardinal_bridge_compiles() {
+    let queries: Vec<String> = load_engine()
+        .index
+        .kb
+        .cardinal_bridges
+        .iter()
+        .filter(|b| b.right == "aleph0" && b.op == "=" && b.lean != "Iff.rfl")
+        .map(|b| {
+            let domain = b.domain.as_ref().map(|d| format!("{d}(x) & ")).unwrap_or_default();
+            format!("exists(x, {domain}{}(x) & {}(x) > aleph_0)", b.property, b.left)
+        })
+        .collect();
+    assert!(queries.len() > 10);
+    assert_all_refuted(&queries);
+}
+
+/// Relations that hold because of a homeomorphism, an upgraded embedding or a product factor.
+#[test]
+fn relations_from_homeomorphisms_and_factors_are_proved() {
+    let proofs = [
+        "forall(x, forall(y, homeo(x, y) -> embeds(closed, y, x)))",
+        "forall(x, forall(y, homeo(x, y) -> surjects(monotone, y, x)))",
+        "forall(x, forall(y, homeo(x, y) -> surjects(open, x, y)))",
+        "forall(x, forall(y, forall(z, (homeo(x, y) & surjects(open, y, z)) -> surjects(open, x, z))))",
+        "forall(x, forall(y, (compact(x) & t2(y) & embeds(dense, x, y)) -> surjects(open, y, x)))",
+        "forall(x, forall(y, ~empty-space-property(y) -> embeds(x, product(x, y))))",
+    ]
+    .map(yes_proof);
     verify_batch(&proofs);
 }

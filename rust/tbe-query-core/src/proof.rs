@@ -10,7 +10,7 @@ use crate::ast::{
 use crate::cardinal::{ArithLaw, CardReason, CardTerm, CARD_FUNCS};
 use crate::env::{ClauseLabel, Contradiction, PowerEquivKind};
 use crate::kb::{CardinalRuleDef, ImplicationDef, KbIndex};
-use crate::maps::{MapDeriv, MapGoal, MapShape, SpaceGuard};
+use crate::maps::{MapDeriv, MapGoal, MapShape, ReplayedMap, SpaceGuard};
 use crate::parser::{
     subst_card_formula, subst_family_const_formula, subst_nat_formula, subst_space_formula,
 };
@@ -426,6 +426,7 @@ impl<'a> CardinalSteps<'a> {
                 property,
                 positive,
                 lean,
+                ..
             } => {
                 let mut lean_lines = Vec::new();
                 if let Some(sp_expr) = self.space_exprs.get(*space_id) {
@@ -2664,9 +2665,27 @@ pub fn surject_refl_lean(q: MapQuals) -> String {
     MapShape::Surjection(q).identity_term()
 }
 
-/// Lean statement that `property` holds of the space `space`.
-fn guard_lean(kb: &KbIndex, property: &str, space: &str) -> String {
-    prop_lean_at(kb, property, space, true)
+/// Lean statement that `guard` holds of the space `space`.
+fn guard_lean(kb: &KbIndex, guard: &SpaceGuard, space: &str) -> String {
+    if guard.is_condition {
+        cond_lean_at(kb, guard.name, space)
+    } else {
+        prop_lean_at(kb, guard.name, space, true)
+    }
+}
+
+/// The modules that a replayed derivation and the statements of its guards need.
+fn replayed_modules(replayed: &ReplayedMap, kb: &KbIndex) -> Vec<String> {
+    let mut modules = replayed.modules.clone();
+    for guard in &replayed.guards {
+        let stated = if guard.is_condition {
+            kb.cond_idx.get(guard.name).map(|&i| &kb.kb.conditions[i].lean_modules)
+        } else {
+            kb.prop_idx.get(guard.name).map(|&i| &kb.kb.properties[i].lean_modules)
+        };
+        modules.extend(stated.into_iter().flatten().cloned());
+    }
+    modules
 }
 
 /// For a map that is not itself given in the form that a rule uses, a step deriving that form
@@ -2689,10 +2708,10 @@ fn derived_map_step(
         return Vec::new();
     }
     let space = |id: usize| spaces.get(id).map(|e| render_space_lean(e, kb));
-    let Some(replayed) = deriv.replay(goal, space, |prop, sp| guard_lean(kb, prop, sp)) else {
+    let Some(replayed) = deriv.replay(goal, space, |guard, sp| guard_lean(kb, guard, sp)) else {
         return Vec::new();
     };
-    imports.extend(replayed.modules);
+    imports.extend(replayed_modules(&replayed, kb));
     let mut lines = vec![format!("have _comp{k} : {} := by", replayed.statement)];
     lines.extend(replayed.tactics.into_iter().map(|t| format!("  {t}")));
     lines
@@ -2713,11 +2732,11 @@ pub fn map_goal_proof(
     space: impl Fn(usize) -> Option<String>,
     kb: &KbIndex,
 ) -> Option<MapGoalProof> {
-    let replayed = deriv.replay(goal, space, |prop, sp| guard_lean(kb, prop, sp))?;
+    let replayed = deriv.replay(goal, space, |guard, sp| guard_lean(kb, guard, sp))?;
     Some(MapGoalProof {
         lean_term: replayed.goal_tactics(),
+        modules: replayed_modules(&replayed, kb),
         guards: replayed.guards,
-        modules: replayed.modules,
     })
 }
 

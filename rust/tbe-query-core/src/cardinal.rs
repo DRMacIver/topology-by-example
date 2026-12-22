@@ -114,6 +114,8 @@ pub enum CardReason {
         space_name: Option<String>,
         property: String,
         positive: bool,
+        /// The property under which the equivalence holds, if it is not general.
+        domain: Option<String>,
         lean: String,
     },
     /// General ZFC cardinal inequality rule (`RULES`).
@@ -169,11 +171,19 @@ pub enum CardReason {
 }
 
 impl CardReason {
+    /// The conditions on spaces, such as `nonempty`, that this step relies on.
+    pub fn conditions(&self) -> Vec<(usize, &'static str)> {
+        let CardReason::RelationalRule { deriv, .. } = self else { return Vec::new() };
+        deriv.guards().into_iter().filter(|g| g.is_condition).map(|g| (g.space, g.name)).collect()
+    }
+
     /// The property values `(space, property, value)` that this step relies on.
     pub fn properties(&self) -> Vec<(usize, &str, bool)> {
         match self {
-            CardReason::Bridge { space_id, property, positive, .. } => {
-                vec![(*space_id, property.as_str(), *positive)]
+            CardReason::Bridge { space_id, property, positive, domain, .. } => {
+                std::iter::once((*space_id, property.as_str(), *positive))
+                    .chain(domain.iter().map(|d| (*space_id, d.as_str(), true)))
+                    .collect()
             }
             CardReason::GeneralRule { space_id, guards, .. } => {
                 guards.iter().map(|g| (*space_id, g.as_str(), true)).collect()
@@ -184,7 +194,7 @@ impl CardReason {
                     let sid = if role == "source" { *source } else { *target };
                     (sid, prop.as_str(), *positive)
                 })
-                .chain(deriv.guards().into_iter().map(|(sid, prop)| (sid, prop, true)))
+                .chain(deriv.guards().into_iter().filter(|g| !g.is_condition).map(|g| (g.space, g.name, true)))
                 .collect(),
             CardReason::ConstructionBound { guards, .. } => guards
                 .iter()

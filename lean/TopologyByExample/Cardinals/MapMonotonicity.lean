@@ -14,7 +14,8 @@ public import TopologyByExample.Cardinals.SparseTwin002
 A continuous map with dense range does not increase density, a dense embedding preserves
 cellularity, and open embeddings and embeddings into `T₁` spaces do not decrease `π`-weight and
 pseudocharacter respectively. Continuous surjections do not increase the hereditary density or
-the hereditary Lindelöf degree.
+the hereditary Lindelöf degree. Injections do not decrease cardinality and
+surjections do not increase it.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -27,6 +28,16 @@ open Set Cardinal Topology
 namespace TopologyByExample.Cardinals
 
 universe u
+
+/-- Cardinality is monotone under injections. -/
+theorem card_le_of_injective {X Y : Type u} {f : X → Y} (hf : Function.Injective f) :
+    card X ≤ card Y :=
+  max_le_max_left _ (mk_le_of_injective hf)
+
+/-- Cardinality does not increase under surjections. -/
+theorem card_le_of_surjective {X Y : Type u} {f : X → Y} (hf : Function.Surjective f) :
+    card Y ≤ card X :=
+  max_le_max_left _ (mk_le_of_surjective hf)
 
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
 
