@@ -908,6 +908,7 @@ public import TopologyByExample.Theorems.ExtremallyDisconnectedSequential
 public import TopologyByExample.Theorems.DuplicateLocallyConnected
 public import TopologyByExample.Theorems.FreeTopologicalGroupValues
 public import TopologyByExample.Theorems.GDeltaTransfers
+public import TopologyByExample.Theorems.MetacompactRegularity
 public import TopologyByExample.Theorems.MetacompactRetracts
 public import TopologyByExample.Theorems.PairedPlaneCompact
 public import TopologyByExample.Spaces.OrdinalChainStar
@@ -3686,6 +3687,7 @@ public import TopologyByExample.Theorems.DispersionFedorchukMainClosures
 public import TopologyByExample.Theorems.DispersionGroups
 public import TopologyByExample.Theorems.DispersionHomotopy
 public import TopologyByExample.Theorems.DispersionIsolatedCardinal
+public import TopologyByExample.Theorems.DispersionLocallyCompact
 public import TopologyByExample.Theorems.DispersionLocallyConnectedObstructions
 public import TopologyByExample.Theorems.DispersionNetwork
 public import TopologyByExample.Theorems.DispersionOpenCovers
