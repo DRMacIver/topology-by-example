@@ -331,6 +331,30 @@ impl PyLeanHighlighter {
         let chars = self.chars.read().unwrap();
         Ok(self.inner.highlight(code, root, namespace, &opens, self_href, &*chars))
     }
+
+    /// Resolve a single Lean identifier at `(root, namespace, opens)` using the Rust resolver
+    /// (used by Pygments fallback blocks without building Python's 550k-string tail sets).
+    fn lookup(
+        &self,
+        ident: &str,
+        root: &str,
+        namespace: &str,
+        opens: Vec<String>,
+    ) -> Option<String> {
+        let scope = leanhl::Scope::new(namespace, &opens);
+        let mut buf = String::new();
+        self.inner
+            .lookup_in_scope(&scope, ident, &mut buf)
+            .map(|t| match t {
+                leanhl::Target::Local(p) => {
+                    let mut out = String::with_capacity(root.len() + p.len());
+                    out.push_str(root);
+                    out.push_str(p);
+                    out
+                }
+                leanhl::Target::Url(u) => u.to_string(),
+            })
+    }
 }
 
 /// For each row of a table of small codes, the later and earlier rows that differ from it in
