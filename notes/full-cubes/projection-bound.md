@@ -67,7 +67,8 @@ negative answer completes the list.
 ## Checks
 
 * CaDiCaL ruled out 43 occupied classes using only the pair and triple
-  supports and the minimal contradictions found in step 2.
+  supports and the minimal contradictions found in step 2. An exploratory
+  script and the final tool did this in separate runs.
 * A separate script, sharing no code with the search apart from the exported
   clauses, checked the 42-set under `checked` in the saved file. It verified
   each subcube clause by clause, and their sizes add up to $2^{42}$ in each
@@ -89,8 +90,9 @@ uv run python tools/cube_bound.py --state work/global.state --below 43 --above 3
 The second command takes a checkpoint from `tools/grow_cubes.py` and uses
 the bound of 42 as its starting point. In the output, `proved` is false
 if the reported bound still depends on that starting point, as it does
-for the empty prefix. The first command is much slower. Most of its
-time goes into excluding 43 and proving the list of common properties complete.
+for the empty prefix. The first command took 35 minutes from
+scratch on a four-core machine. It reported 42 with `proved` and `complete`
+true and the same 21 common properties.
 
 ## Where a new theorem could come from
 
