@@ -75,13 +75,13 @@ def pytest_sessionfinish(session, exitstatus):
     # background `rm -rf` so pytest's own `_pytest.tmpdir.pytest_sessionfinish` (which runs
     # `rmtree(basetemp)` synchronously under `tmp_path_retention_policy = "failed"`) does not
     # race with `rm -rf` to unlink 32,000+ HTML files in pure Python.
-    # (pytest itself removes whatever is called `garbage-*` there at the end of a later run, so
-    # that a site is not left for good if `rm` cannot be started or is killed.)
-    targets: list[str] = []
+    # (pytest does not know these names, so what an earlier run could not remove, its `rm` having
+    # been killed, goes as well. Two runs may remove the same directory at once.)
     parent = Path(base).parent
+    targets = [str(d) for d in parent.glob(".tbx-rm-*")]
     pid = os.getpid()
     for idx, site_dir in enumerate(sites):
-        moved = parent / f"garbage-tbx-{pid}-{idx}-{site_dir.name}"
+        moved = parent / f".tbx-rm-{pid}-{idx}-{site_dir.name}"
         try:
             os.rename(site_dir, moved)
             targets.append(str(moved))
@@ -93,7 +93,7 @@ def pytest_sessionfinish(session, exitstatus):
         subprocess.Popen(remove + targets, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                          stderr=subprocess.DEVNULL, start_new_session=True)
     except OSError:
-        pass  # (a later run of pytest removes them)
+        pass  # (a later run removes them)
 
 
 @pytest.fixture(scope="session")
