@@ -20,6 +20,10 @@ Assume [diamond](../../axioms/diamond.md). The space is the [disjoint sum](../..
 
 ## Description
 
-Both summands are [$k$-Menger](../../properties/k-menger.md), and [so is their sum](k-menger.md). The first summand
-makes the space [not $\sigma$-compact](../ladder-fan/sigma-compact.md), and the second makes it [not
-$k$-Rothberger](../cell-fan/k-rothberger.md).
+The diamond ladder fan is [$k$-Rothberger](../ladder-fan/k-rothberger.md) and hence
+[$k$-Menger](../../theorems/k-rothberger-implies-k-menger.md). The cell fan is [$k$-Menger](../cell-fan/k-menger.md), and
+[so is the sum](k-menger.md). The sum is not $\sigma$-compact, since the ladder fan is [not
+$\sigma$-compact](../ladder-fan/sigma-compact.md) and [$\sigma$-compactness passes to
+summands](../../theorems/sum-sigma-compact.md). It is not $k$-Rothberger, since the cell fan is [not
+$k$-Rothberger](../cell-fan/k-rothberger.md) and [this property passes to
+summands](../../theorems/sum-target-selection-reflection.md).

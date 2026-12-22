@@ -25,9 +25,9 @@ stage one of two kinds of guess.
   meaning and the numbers $k_n=k(n,F^a_n)$ are guessed.
 
 For the second kind, code the meaning and the triples $(n,F,k(n,F))$ by elements of $I$. The set of codes is guessed
-below $a$, and a closure condition on $a$ ensures that the codes of $(n,F,k(n,F))$ for $F\subseteq\{x:x<a\}$ lie below
-$a$. If the guessed set codes no value for $(n,F^a_n)$, put $k_n=0$. If it codes several, choose one of them. The
-coding is the same as in the [coloured ladder fan](../../coloured-ladder-fan/results/system.md).
+below $a$, and a closure condition on $a$ ensures that the code of the meaning
+and the codes of $(n,F,k(n,F))$ for finite $F\subseteq\{x:x<a\}$ lie below $a$. If the guessed set codes no value for $(n,F^a_n)$, put $k_n=0$. If it codes several, choose one of them. Distinct markers for the numbers $n$ separate the
+first kind from the second, as in the [coloured ladder fan](../../coloured-ladder-fan/results/system.md).
 
 *Preserved choices.* At a stage $a$ of the second kind put
 $$
@@ -53,7 +53,7 @@ There are countably many such requirements $(a,E,N)$, and we treat one of them a
 of points chosen before. As $a$ is good up to $b$, there is an $l\ge\max(N,n)$ with $\bigcup_{i\in E\cup
 D}P_i\subseteq S^a_l$. In particular $D\subseteq S^a_l$. From now on choose only points $x\ge a$ with
 $|r_x-q_n|<1/(k_l+1)$. All of them belong to $S^a_l$, because $n\le l$. In all other cases put $A_b=\varnothing$ and
-$c_b=0$. The same requirements then hold because every earlier stage is good up to $b$. At a stage $b$ of the second
+$c_b=0$. The same requirements then hold because every earlier stage of the second kind is good up to $b$. At a stage $b$ of the second
 kind they also hold for $a=b$.
 
 *The number $r_b$.* Let $a\le b$ be a stage of the second kind, let $E\subseteq\{x:x<b\}$ be finite and let

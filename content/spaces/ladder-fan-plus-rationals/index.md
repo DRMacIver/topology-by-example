@@ -20,5 +20,6 @@ Assume [diamond](../../axioms/diamond.md). The space is the [disjoint sum](../..
 
 ## Description
 
-The space is [$k$-Lindelöf](k-lindelof.md). The first summand makes it [not
-$\sigma$-compact](../ladder-fan/sigma-compact.md).
+The space is [$k$-Lindelöf](k-lindelof.md). It is not $\sigma$-compact, since the ladder fan is [not
+$\sigma$-compact](../ladder-fan/sigma-compact.md) and [$\sigma$-compactness passes to
+summands](../../theorems/sum-sigma-compact.md).

@@ -118,7 +118,7 @@ A construction in ZFC would have to work where the dichotomy holds.
 The [Miller principles](../../content/axioms/miller-principles.md) exclude 1,320 candidates, so none of these has an example in
 ZFC. An example under CH or ◇ makes such a candidate independent. The
 condensed Luzin sets do this for most of those without groupable ω-subcovers, and 658 of the 1,320 are now
-independent. The other 834 have no example under any axiom here. They contain one of these.
+independent. The other 662 have no example under any axiom here. They contain one of these.
 
 | Combination | Candidates |
 | --- | ---: |

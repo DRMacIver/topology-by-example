@@ -18,9 +18,8 @@ $A_\alpha$ are $1$-thin.
 *Good families.* Let $\mathcal S$ be a family of subsets of $\mathbb N^3$, let $K\subseteq\mathbb N^3$ and
 $s\in\mathbb N$. Say that $\mathcal S$ is $(s,0)$-*good* for $K$ if some member of $\mathcal S$ is disjoint from $K$.
 Say that $\mathcal S$ is $(s,r+1)$-good for $K$ if for every selector $g$ there are sets $P_k\subseteq C_{k,g(k)}$
-with more than $s$ elements such that $\mathcal S$ is $(s,r)$-good for $K\cup\bigcup_kP_k$. By induction on $r$ this
-property is inherited by larger families, by smaller $s$ and by every set $L$ with $L\cap\bigcup\mathcal S\subseteq
-K$. An $(s,r)$-good family for $K$ is also $(s,r')$-good for $K$ for all $r'\le r$.
+with more than $s$ elements such that $\mathcal S$ is $(s,r)$-good for $K\cup\bigcup_kP_k$. By induction on $r$, goodness for $K$ is preserved when $\mathcal S$ is enlarged,
+when $s$ is decreased, and when $K$ is replaced by a set $L$ with $L\cap\bigcup\mathcal S\subseteq K$. An $(s,r)$-good family for $K$ is also $(s,r')$-good for $K$ for all $r'\le r$.
 
 *Prescribed data.* Diamond implies the [continuum hypothesis](../../../theorems/diamond-implies-ch.md). Enumerate as
 $(g_\alpha,v_\alpha,K_\alpha)_{\alpha<\omega_1}$ all triples of a selector and two subsets of $\mathbb N^3$. Each
@@ -31,9 +30,9 @@ family $\mathcal T(n,F)$ to each $n\in\mathbb N$ and finite $F\subseteq\omega_1$
 S^\alpha_n=\mathcal T(n,F^\alpha_n)$ for all $n$. To see this, fix a diamond sequence $(G_\alpha)$ and an injection
 from the triples $(n,F,\mathcal T)$ to $\omega_1$, and call its values codes. Let $\mathcal S^\alpha_n$ be the family
 $\mathcal T$ such that the code of $(n,F^\alpha_n,\mathcal T)$ lies in $G_\alpha$, if there is exactly one, and
-$\varnothing$ otherwise. Given an assignment, let $G$ be the set of codes of the triples $(n,F,\mathcal T(n,F))$. The
+$\varnothing$ otherwise. Given an assignment, let $Z$ be the set of codes of the triples $(n,F,\mathcal T(n,F))$. The
 limit ordinals $\alpha>0$ such that these codes lie below $\alpha$ for all $n$ and all finite $F\subseteq\alpha$ form
-a closed unbounded set. So $G_\alpha=G\cap\alpha$ for one of them, and this $\alpha$ is as required.
+a closed unbounded set. So $G_\alpha=Z\cap\alpha$ for one of them, and this $\alpha$ is as required.
 
 *Recursion.* We choose $h_\beta$ and $1$-thin sets $D_\beta\subseteq K_\beta$ by recursion on $\beta<\omega_1$. For
 $\alpha\le\beta$ say that $\alpha$ is *active at* $\beta$ if all members of all $\mathcal S^\alpha_n$ are thin and for
@@ -57,8 +56,8 @@ $\alpha<\beta$. In the other case let $D_\beta=\varnothing$.
 *The function $h_\beta$.* We define $h_\beta$ on longer and longer initial segments of $\mathbb N$. After finitely
 many steps we have $h_\beta$ on $\{0,\dots,l-1\}$, and a set $u$ and $s\in\mathbb N$ with $|u\cap C_{k,i}|\le s$ for
 $i\le k$ and $k\ge l$. We demand that $(k,g_\beta(k),h_\beta(k))\notin u$ for all $k\ge l$. We start with $l=s=0$ and
-$u=\varnothing$. In one step we treat one of the sets $D_\alpha$ with $\alpha\le\beta$ and $A_\alpha$ with
-$\alpha<\beta$, and one of the requirements $(\alpha,F,E,r)$ from (d) with $\alpha$ active at $\beta$. There are
+$u=\varnothing$. In one step we treat one set, which is either $D_\alpha$ for some $\alpha\le\beta$ or
+$A_\alpha$ for some $\alpha<\beta$, and one of the requirements $(\alpha,F,E,r)$ from (d) with $\alpha$ active at $\beta$. There are
 countably many of each, and we arrange that each is treated at some step. If no $\alpha\le\beta$ is active at $\beta$,
 omit $\mathcal S^\alpha_n$ below and take $P_k=C_{k,g_\beta(k)}$.
 
