@@ -326,6 +326,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(grid::fact_closure, m)?)?;
     m.add_function(wrap_pyfunction!(grid::compute_facts, m)?)?;
     m.add_function(wrap_pyfunction!(theory::derive_rows, m)?)?;
+    m.add_function(wrap_pyfunction!(theory::row_bits_batch, m)?)?;
     m.add_class::<cardinals::PyCardinalCalculus>()?;
     m.add_class::<cardinals::PyCardinalClosure>()?;
     m.add_class::<piprover::PyPiProver>()?;
@@ -387,6 +388,7 @@ fn _query(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(kernels::scan_reference_index_files, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::check_reference_index_jsonl, m)?)?;
     m.add_function(wrap_pyfunction!(kernels::compile_frontier_closure, m)?)?;
+    m.add_class::<kernels::PyFrontierPrefix>()?;
     m.add_class::<kernels::PyFrontierProgram>()?;
     m.add_class::<kernels::PySatSolver>()?;
     m.add_function(wrap_pyfunction!(kernels::check_conditional_exclusions, m)?)?;

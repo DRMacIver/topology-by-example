@@ -261,55 +261,56 @@ def export_closure_data(content: Content, out_dir: Path, *,
             act_mask = ev._active_transfer_mask(o.id, cond_tuple)
             dedup_key = (code[result], own, act_mask)
             if dedup_key not in seen:
-                compact = ev._program_compact(o.id, cond_tuple)
-                if compact is not None and compact[0] <= 0xFFFF:
-                    cid_obj = id(compact)
+                delta = ev._program_compact_delta(o.id, cond_tuple)
+                if delta is not None and delta[0] <= 0xFFFF:
+                    cid_obj = id(delta)
                     packed = compact_pack_cache.get(cid_obj)
                     if packed is None:
                         import array
-                        n_lits_c, u_lits, b_edges, l_starts, l_lits = compact
+                        n_lits_c, pref, e_units, e_bins, e_lstarts, e_llits = delta
                         # Reuse packed bytes for the shared implication prefix across programs.
-                        pref = ev._implication_prefixes.get(own)
-                        if pref is not None:
-                            pref_id = id(pref)
-                            pp = prefix_pack_cache.get(pref_id)
-                            if pp is None:
-                                _, _, _, pu, pb, pls, pll = pref
-                                pu_a = array.array("H", pu)
-                                pb_a = array.array("H", itertools.chain.from_iterable(pb))
-                                pls_a = array.array("I", pls)
-                                pll_a = array.array("H", pll)
-                                if sys.byteorder != "little":
-                                    pu_a.byteswap(); pb_a.byteswap(); pls_a.byteswap(); pll_a.byteswap()
-                                pp = prefix_pack_cache[pref_id] = (
-                                    len(pu), len(pb), len(pls), len(pll),
-                                    pu_a.tobytes(), pb_a.tobytes(), pls_a.tobytes(), pll_a.tobytes(),
-                                )
-                            nu_p, nb_p, nls_p, nll_p, pu_b, pb_b, pls_b, pll_b = pp
-                            u_tail = array.array("H", u_lits[nu_p:])
-                            b_tail = array.array("H", itertools.chain.from_iterable(b_edges[nb_p:]))
-                            ls_tail = array.array("I", l_starts[nls_p:])
-                            ll_tail = array.array("H", l_lits[nll_p:])
+                        pref_id = id(pref)
+                        pp = prefix_pack_cache.get(pref_id)
+                        if pp is None:
+                            _, _, _, pu, pb, pls, pll = pref
+                            pu_a = array.array("H", pu)
+                            pb_a = array.array("H", itertools.chain.from_iterable(pb))
+                            pls_a = array.array("I", pls)
+                            pll_a = array.array("H", pll)
                             if sys.byteorder != "little":
-                                u_tail.byteswap(); b_tail.byteswap(); ls_tail.byteswap(); ll_tail.byteswap()
-                            u_bytes = pu_b + u_tail.tobytes() if u_tail else pu_b
-                            b_bytes = pb_b + b_tail.tobytes() if b_tail else pb_b
-                            ls_bytes = pls_b + ls_tail.tobytes() if ls_tail else pls_b
-                            ll_bytes = pll_b + ll_tail.tobytes() if ll_tail else pll_b
+                                pu_a.byteswap(); pb_a.byteswap(); pls_a.byteswap(); pll_a.byteswap()
+                            pp = prefix_pack_cache[pref_id] = (
+                                len(pu), len(pb), len(pls) - 1, len(pll),
+                                pu_a.tobytes(), pb_a.tobytes(), pls_a.tobytes(), pll_a.tobytes(),
+                            )
+                        nu_p, nb_p, nlong_p, nll_p, pu_b, pb_b, pls_b, pll_b = pp
+                        if e_units:
+                            u_tail = array.array("H", e_units)
+                            if sys.byteorder != "little":
+                                u_tail.byteswap()
+                            u_bytes = pu_b + u_tail.tobytes()
                         else:
-                            u_arr = array.array("H", u_lits)
-                            b_flat = array.array("H", itertools.chain.from_iterable(b_edges))
-                            ls_arr = array.array("I", l_starts)
-                            ll_arr = array.array("H", l_lits)
+                            u_bytes = pu_b
+                        if e_bins:
+                            b_tail = array.array("H", itertools.chain.from_iterable(e_bins))
                             if sys.byteorder != "little":
-                                u_arr.byteswap(); b_flat.byteswap(); ls_arr.byteswap(); ll_arr.byteswap()
-                            u_bytes = u_arr.tobytes()
-                            b_bytes = b_flat.tobytes()
-                            ls_bytes = ls_arr.tobytes()
-                            ll_bytes = ll_arr.tobytes()
+                                b_tail.byteswap()
+                            b_bytes = pb_b + b_tail.tobytes()
+                        else:
+                            b_bytes = pb_b
+                        if len(e_lstarts) > 1:
+                            ls_tail = array.array("I", (nll_p + x for x in e_lstarts[1:]))
+                            ll_tail = array.array("H", e_llits)
+                            if sys.byteorder != "little":
+                                ls_tail.byteswap(); ll_tail.byteswap()
+                            ls_bytes = pls_b + ls_tail.tobytes()
+                            ll_bytes = pll_b + ll_tail.tobytes()
+                        else:
+                            ls_bytes = pls_b
+                            ll_bytes = pll_b
                         packed = compact_pack_cache[cid_obj] = (
-                            n_lits_c, len(l_starts) - 1,
-                            len(u_lits), len(b_edges), len(l_lits),
+                            n_lits_c, nlong_p + (len(e_lstarts) - 1),
+                            nu_p + len(e_units), nb_p + len(e_bins), nll_p + len(e_llits),
                             u_bytes, b_bytes, ls_bytes, ll_bytes,
                         )
                     seen[dedup_key] = len(programs)

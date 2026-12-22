@@ -507,6 +507,24 @@ class _CandidateEvaluator:
                 prog = (*core[:9], cond_mask, {})
             self.programs[key] = prog
             return prog
+        delta_cache = self.__dict__.get("_compiled_compact_delta")
+        if delta_cache is not None and core_key in delta_cache:
+            delta = delta_cache[core_key]
+            if delta is None:
+                self.programs[key] = None
+                self._compiled_core[core_key] = None
+                return None
+            n_lits, prefix, extra_units, extra_bin_edges, extra_long_starts, extra_long_lits = delta
+            native_pref = self._native_prefix(prefix)
+            if native_pref is not None:
+                native = native_pref.compile(
+                    n_lits, extra_units, extra_bin_edges, extra_long_starts, extra_long_lits
+                )
+                cond_mask = sum(1 << self.bits.cond[cid] for cid in conditions[0] if cid in self.bits.cond)
+                prog = ("native", native, cond_mask, None, n_lits)
+                self.programs[key] = prog
+                self._compiled_core[core_key] = prog
+                return prog
         compact_cache = self.__dict__.get("_compiled_compact")
         if compact_cache is not None and core_key in compact_cache:
             compact = compact_cache[core_key]
@@ -664,6 +682,73 @@ class _CandidateEvaluator:
                     return None
                 res.extend(cl)
         cache[tkey] = res
+        return res
+
+    def _native_prefix(self, prefix: tuple):
+        """Return a cached native ``_query.FrontierPrefix`` for ``prefix``, or None if unavailable."""
+        cache = self.__dict__.setdefault("_native_prefix_cache", {})
+        pid = id(prefix)
+        hit = cache.get(pid, _MISSING)
+        if hit is not _MISSING:
+            return hit
+        try:
+            from . import _query as _q
+            cls = getattr(_q, "FrontierPrefix", None)
+        except Exception:
+            cls = None
+        if cls is None:
+            cache[pid] = None
+            return None
+        _, _, _, p_unit_lits, p_bin_edges, p_long_starts, p_long_lits = prefix
+        res = cls(p_unit_lits, p_bin_edges, p_long_starts, p_long_lits)
+        cache[pid] = res
+        return res
+
+    def _program_compact_delta(self, op: str, conditions: tuple[frozenset[str], ...]) -> tuple | None:
+        """Return ``(n_lits, prefix, extra_units, extra_bin_edges, extra_long_starts, extra_long_lits)``
+        keeping the shared implication ``prefix`` uncopied across operators."""
+        own = (conditions[0] & self._implication_conds) if self._implications_own else conditions
+        core_key = (op, own, self._active_transfer_mask(op, conditions))
+        delta_cache = self.__dict__.setdefault("_compiled_compact_delta", {})
+        hit = delta_cache.get(core_key, _MISSING)
+        if hit is not _MISSING:
+            return hit
+        roles = {None: 0, "result": 0, **{f"arg{i}": i for i in range(1, len(conditions))}}
+        clauses = self._implication_bits.get(own, _MISSING)
+        if clauses is _MISSING:
+            clauses = self._implication_bits[own] = self._imp_clause_bits(conditions, roles)
+        more = None if clauses is None else self._transfer_clause_bits(op, conditions, roles, core_key[2])
+        if more is None:
+            delta_cache[core_key] = None
+            return None
+        prefix = self._implication_prefix(own, clauses)
+        if prefix is None:
+            delta_cache[core_key] = None
+            return None
+        prefix_long = prefix[2]
+        n_lits = len(conditions) * self.width
+        extra_units: list[int] = []
+        extra_bin_edges: list[tuple[int, int]] = []
+        extra_long_starts: list[int] = [0]
+        extra_long_lits: list[int] = []
+        seen_long: set[tuple[int, ...]] = set()
+        for clause in more:
+            n_cl = len(clause)
+            if n_cl == 0:
+                delta_cache[core_key] = None
+                return None
+            if n_cl == 1:
+                extra_units.append(clause[0])
+            elif n_cl == 2:
+                a, b = clause
+                extra_bin_edges.append((a ^ 1, b))
+                extra_bin_edges.append((b ^ 1, a))
+            elif clause not in prefix_long and clause not in seen_long:
+                seen_long.add(clause)
+                extra_long_lits.extend(clause)
+                extra_long_starts.append(len(extra_long_lits))
+        res = (n_lits, prefix, extra_units, extra_bin_edges, extra_long_starts, extra_long_lits)
+        delta_cache[core_key] = res
         return res
 
     def _program_compact(self, op: str, conditions: tuple[frozenset[str], ...]) -> tuple | None:
@@ -989,22 +1074,47 @@ class _CandidateEvaluator:
             _native_prog = None
             _native_fc = None
         if _native_prog is not None:
-            for clause in more:
-                n_cl = len(clause)
-                if n_cl == 0:
-                    self.programs[key] = None
-                    return None
-                if n_cl == 1:
-                    unit_lits.append(clause[0])
-                elif n_cl == 2:
-                    a, b = clause
-                    bin_edges.append((a ^ 1, b))
-                    bin_edges.append((b ^ 1, a))
-                elif clause not in prefix_long and clause not in seen_long:
-                    seen_long.add(clause)
-                    long_lits.extend(clause)
-                    long_starts.append(len(long_lits))
-            native = _native_prog(n_lits, unit_lits, bin_edges, long_starts, long_lits)
+            native_pref = self._native_prefix(prefix)
+            if native_pref is not None:
+                extra_units: list[int] = []
+                extra_bin_edges: list[tuple[int, int]] = []
+                extra_long_starts: list[int] = [0]
+                extra_long_lits: list[int] = []
+                for clause in more:
+                    n_cl = len(clause)
+                    if n_cl == 0:
+                        self.programs[key] = None
+                        return None
+                    if n_cl == 1:
+                        extra_units.append(clause[0])
+                    elif n_cl == 2:
+                        a, b = clause
+                        extra_bin_edges.append((a ^ 1, b))
+                        extra_bin_edges.append((b ^ 1, a))
+                    elif clause not in prefix_long and clause not in seen_long:
+                        seen_long.add(clause)
+                        extra_long_lits.extend(clause)
+                        extra_long_starts.append(len(extra_long_lits))
+                native = native_pref.compile(
+                    n_lits, extra_units, extra_bin_edges, extra_long_starts, extra_long_lits
+                )
+            else:
+                for clause in more:
+                    n_cl = len(clause)
+                    if n_cl == 0:
+                        self.programs[key] = None
+                        return None
+                    if n_cl == 1:
+                        unit_lits.append(clause[0])
+                    elif n_cl == 2:
+                        a, b = clause
+                        bin_edges.append((a ^ 1, b))
+                        bin_edges.append((b ^ 1, a))
+                    elif clause not in prefix_long and clause not in seen_long:
+                        seen_long.add(clause)
+                        long_lits.extend(clause)
+                        long_starts.append(len(long_lits))
+                native = _native_prog(n_lits, unit_lits, bin_edges, long_starts, long_lits)
             cond_mask = sum(1 << self.bits.cond[cid] for cid in conditions[0] if cid in self.bits.cond)
             prog = ("native", native, cond_mask, None, n_lits)
             self.programs[key] = prog

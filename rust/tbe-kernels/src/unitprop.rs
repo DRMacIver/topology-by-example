@@ -1127,21 +1127,34 @@ pub struct FrontierProgram {
     pub long_clauses: Vec<u64>,
 }
 
+/// Pre-stored shared implication prefix for `FrontierProgram::compile_with_prefix`, avoiding
+/// repeated Python-to-Rust extraction of 20k+ shared implication edges across operator programs.
+#[derive(Clone, Debug)]
+pub struct FrontierPrefix {
+    pub unit_lits: Vec<u32>,
+    pub bin_edges: Vec<(u32, u32)>,
+    pub long_starts: Vec<u32>,
+    pub long_lits: Vec<u32>,
+}
+
 impl FrontierProgram {
-    pub fn compile(
+    pub fn compile_with_prefix(
         n_lits: usize,
-        unit_lits: &[u32],
-        bin_edges: &[(u32, u32)],
-        long_starts: &[u32],
-        long_lits: &[u32],
+        prefix: &FrontierPrefix,
+        extra_units: &[u32],
+        extra_bin_edges: &[(u32, u32)],
+        extra_long_starts: &[u32],
+        extra_long_lits: &[u32],
     ) -> Self {
-        let n_long = long_starts.len().saturating_sub(1);
+        let p_n_long = prefix.long_starts.len().saturating_sub(1);
+        let e_n_long = extra_long_starts.len().saturating_sub(1);
+        let n_long = p_n_long + e_n_long;
         let lw = n_lits.div_ceil(64);
         let cw = n_long.div_ceil(64);
 
         let mut bin_adj = vec![0u64; n_lits * lw];
         let mut has_adj = vec![false; n_lits];
-        for &(u, v) in bin_edges {
+        for &(u, v) in prefix.bin_edges.iter().chain(extra_bin_edges.iter()) {
             let u = u as usize;
             let v = v as usize;
             if u < n_lits && v < n_lits {
@@ -1152,13 +1165,32 @@ impl FrontierProgram {
 
         let mut lit_clauses = vec![0u64; n_lits * cw];
         let mut long_clauses = vec![0u64; n_long * lw];
-        for j in 0..n_long {
-            let s = long_starts[j] as usize;
-            let e = long_starts[j + 1] as usize;
+        for j in 0..p_n_long {
+            let s = prefix.long_starts[j] as usize;
+            let e = prefix.long_starts[j + 1] as usize;
             let w_idx = j >> 6;
             let bit = 1u64 << (j & 63);
             let lc_base = j * lw;
-            for &l in &long_lits[s..e] {
+            for &l in &prefix.long_lits[s..e] {
+                let l = l as usize;
+                if l < n_lits {
+                    if cw > 0 {
+                        lit_clauses[l * cw + w_idx] |= bit;
+                    }
+                    if lw > 0 {
+                        long_clauses[lc_base + (l >> 6)] |= 1u64 << (l & 63);
+                    }
+                }
+            }
+        }
+        for ej in 0..e_n_long {
+            let j = p_n_long + ej;
+            let s = extra_long_starts[ej] as usize;
+            let e = extra_long_starts[ej + 1] as usize;
+            let w_idx = j >> 6;
+            let bit = 1u64 << (j & 63);
+            let lc_base = j * lw;
+            for &l in &extra_long_lits[s..e] {
                 let l = l as usize;
                 if l < n_lits {
                     if cw > 0 {
@@ -1171,6 +1203,31 @@ impl FrontierProgram {
             }
         }
 
+        Self::finish_compile(
+            n_lits,
+            n_long,
+            lw,
+            cw,
+            &bin_adj,
+            &has_adj,
+            &lit_clauses,
+            long_clauses,
+            prefix.unit_lits.iter().chain(extra_units.iter()).copied(),
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn finish_compile(
+        n_lits: usize,
+        n_long: usize,
+        lw: usize,
+        cw: usize,
+        bin_adj: &[u64],
+        has_adj: &[bool],
+        lit_clauses: &[u64],
+        long_clauses: Vec<u64>,
+        unit_lits: impl IntoIterator<Item = u32>,
+    ) -> Self {
         let mut bin_closure = vec![0u64; n_lits * lw];
         let mut sat_closure = vec![0u64; n_lits * cw];
         let mut wake_closure = vec![0u64; n_lits * cw];
@@ -1261,7 +1318,7 @@ impl FrontierProgram {
         let mut unit_closed = vec![0u64; lw];
         let mut unit_sat = vec![0u64; cw];
         let mut unit_wake = vec![0u64; cw];
-        for &u in unit_lits {
+        for u in unit_lits {
             let idx = u as usize;
             if idx < n_lits {
                 for k in 0..lw {
@@ -1287,6 +1344,62 @@ impl FrontierProgram {
             wake_closure,
             long_clauses,
         }
+    }
+
+    pub fn compile(
+        n_lits: usize,
+        unit_lits: &[u32],
+        bin_edges: &[(u32, u32)],
+        long_starts: &[u32],
+        long_lits: &[u32],
+    ) -> Self {
+        let n_long = long_starts.len().saturating_sub(1);
+        let lw = n_lits.div_ceil(64);
+        let cw = n_long.div_ceil(64);
+
+        let mut bin_adj = vec![0u64; n_lits * lw];
+        let mut has_adj = vec![false; n_lits];
+        for &(u, v) in bin_edges {
+            let u = u as usize;
+            let v = v as usize;
+            if u < n_lits && v < n_lits {
+                bin_adj[u * lw + (v >> 6)] |= 1u64 << (v & 63);
+                has_adj[u] = true;
+            }
+        }
+
+        let mut lit_clauses = vec![0u64; n_lits * cw];
+        let mut long_clauses = vec![0u64; n_long * lw];
+        for j in 0..n_long {
+            let s = long_starts[j] as usize;
+            let e = long_starts[j + 1] as usize;
+            let w_idx = j >> 6;
+            let bit = 1u64 << (j & 63);
+            let lc_base = j * lw;
+            for &l in &long_lits[s..e] {
+                let l = l as usize;
+                if l < n_lits {
+                    if cw > 0 {
+                        lit_clauses[l * cw + w_idx] |= bit;
+                    }
+                    if lw > 0 {
+                        long_clauses[lc_base + (l >> 6)] |= 1u64 << (l & 63);
+                    }
+                }
+            }
+        }
+
+        Self::finish_compile(
+            n_lits,
+            n_long,
+            lw,
+            cw,
+            &bin_adj,
+            &has_adj,
+            &lit_clauses,
+            long_clauses,
+            unit_lits.iter().copied(),
+        )
     }
 
     pub fn to_closure(&self) -> FrontierClosure {

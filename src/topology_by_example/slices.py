@@ -572,7 +572,56 @@ def _rows_over(c: Content, s: Slice, spaces: Iterable[str], axioms: Iterable[str
     props = s.properties
     all_props = (*ambient, *props)
     n_amb = len(ambient)
-    out = {}
+    out: dict[str, int | None] = {}
+    if len(props) <= 64 and len(spaces) >= 16:
+        try:
+            from . import _query as _q
+            row_bits_batch = getattr(_q, "row_bits_batch", None)
+        except Exception:
+            row_bits_batch = None
+        if row_bits_batch is not None:
+            native_spaces: list[str] = []
+            native_results: list[Any] = []
+            prop_index_id: int | None = None
+            prop_idxs: list[int | None] | None = None
+            amb_idxs: list[int | None] | None = None
+            fallback: list[tuple[str, Any]] = []
+            for b in spaces:
+                r = space_row(c, b, axioms)
+                state = r.__dict__
+                if "derivations" not in state and "_native" in state:
+                    _, result, pidx, _ = state["_native"]
+                    pid_id = id(pidx)
+                    if prop_index_id is None:
+                        p_is = [pidx.get(p) for p in props]
+                        a_is = [pidx.get(p) for p in ambient]
+                        if all(x is not None for x in p_is) and all(x is not None for x in a_is):
+                            prop_index_id = pid_id
+                            prop_idxs = p_is
+                            amb_idxs = a_is
+                            native_spaces.append(b)
+                            native_results.append(result)
+                            continue
+                    elif pid_id == prop_index_id:
+                        native_spaces.append(b)
+                        native_results.append(result)
+                        continue
+                fallback.append((b, r))
+            if native_results and prop_idxs is not None and amb_idxs is not None:
+                bits_list = row_bits_batch(native_results, prop_idxs, amb_idxs)
+                for b, val in zip(native_spaces, bits_list):
+                    out[b] = val
+                for b, r in fallback:
+                    known = r.known_each(all_props)
+                    if n_amb and any(k is None or k[0] is not True for k in known[:n_amb]):
+                        out[b] = None
+                        continue
+                    pknown = known[n_amb:]
+                    if any(k is None for k in pknown):
+                        out[b] = None
+                    else:
+                        out[b] = sum(1 << i for i, k in enumerate(pknown) if k[0])
+                return out
     for b in spaces:
         r = space_row(c, b, axioms)
         known = r.known_each(all_props)

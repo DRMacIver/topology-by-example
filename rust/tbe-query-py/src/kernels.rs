@@ -4024,6 +4024,56 @@ pub fn compile_frontier_closure<'py>(
 }
 
 /// Compiled native bitset propagation program for `frontier._CandidateEvaluator`.
+/// Pre-stored shared implication prefix for `FrontierProgram`, avoiding repeated Python-to-Rust
+/// extraction of 20k+ shared edges across operator programs.
+#[pyclass(name = "FrontierPrefix", module = "topology_by_example._query", frozen)]
+pub struct PyFrontierPrefix {
+    inner: tbe_kernels::unitprop::FrontierPrefix,
+}
+
+#[pymethods]
+impl PyFrontierPrefix {
+    #[new]
+    fn new(
+        unit_lits: Vec<u32>,
+        bin_edges: Vec<(u32, u32)>,
+        long_starts: Vec<u32>,
+        long_lits: Vec<u32>,
+    ) -> Self {
+        Self {
+            inner: tbe_kernels::unitprop::FrontierPrefix {
+                unit_lits,
+                bin_edges,
+                long_starts,
+                long_lits,
+            },
+        }
+    }
+
+    fn compile(
+        &self,
+        py: Python<'_>,
+        n_lits: usize,
+        extra_units: Vec<u32>,
+        extra_bin_edges: Vec<(u32, u32)>,
+        extra_long_starts: Vec<u32>,
+        extra_long_lits: Vec<u32>,
+    ) -> PyFrontierProgram {
+        let prefix = &self.inner;
+        let inner = py.detach(|| {
+            tbe_kernels::unitprop::FrontierProgram::compile_with_prefix(
+                n_lits,
+                prefix,
+                &extra_units,
+                &extra_bin_edges,
+                &extra_long_starts,
+                &extra_long_lits,
+            )
+        });
+        PyFrontierProgram { inner }
+    }
+}
+
 #[pyclass(name = "FrontierProgram", module = "topology_by_example._query", frozen)]
 pub struct PyFrontierProgram {
     inner: tbe_kernels::unitprop::FrontierProgram,

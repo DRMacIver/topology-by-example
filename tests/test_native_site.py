@@ -565,8 +565,8 @@ def test_view_pages_match_jinja(tmp_path, drafts, monkeypatch):
     # two scans differ)
     monkeypatch.setattr(native, "CHECK_SCANS", True)
 
-    def _check_one(name, content):
-        res = build_site(tmp_path / name, content, SiteConfig(drafts=drafts), with_sources=False, jobs=1)
+    def _check_native(name, content, loaded=None):
+        res = build_site(tmp_path / name, content, SiteConfig(drafts=drafts), with_sources=False, jobs=1, content=loaded)
         site = res.site
         kinds = set()
         local_live = set()
@@ -580,33 +580,51 @@ def test_view_pages_match_jinja(tmp_path, drafts, monkeypatch):
         assert "family.html" in kinds or name != "big"
         assert "axiom.html" in kinds or name != "conditional" or not drafts
         assert "space.html" in kinds or not drafts  # (the fixtures' spaces are not formalised)
-        # the same site, every page Jinja's
+        return local_live
+
+    def _build_jinja(name, content, loaded=None):
         old_v, old_l = site_build.NATIVE_VIEW_PAGES, site_build.NATIVE_LIVE_PAGES
         site_build.NATIVE_VIEW_PAGES = False
         site_build.NATIVE_LIVE_PAGES = False
         try:
-            out = tmp_path / name
-            res2 = build_site(tmp_path / f"{name}-jinja", content, SiteConfig(drafts=drafts), with_sources=False, jobs=1)
+            build_site(tmp_path / f"{name}-jinja", content, SiteConfig(drafts=drafts), with_sources=False, jobs=1, content=loaded)
         finally:
             site_build.NATIVE_VIEW_PAGES = old_v
             site_build.NATIVE_LIVE_PAGES = old_l
-        pages = sorted(p.relative_to(res2.out) for p in res2.out.rglob("*.html"))
+
+    def _compare_dirs(name):
+        out = tmp_path / name
+        out_j = tmp_path / f"{name}-jinja"
+        pages = sorted(p.relative_to(out_j) for p in out_j.rglob("*.html"))
         assert pages == sorted(p.relative_to(out) for p in out.rglob("*.html"))
         for page in pages:
-            assert (out / page).read_bytes() == (res2.out / page).read_bytes(), page
+            assert (out / page).read_bytes() == (out_j / page).read_bytes(), page
+
+    def _check_one(name, content):
+        local_live = _check_native(name, content)
+        _build_jinja(name, content)
+        _compare_dirs(name)
         return local_live
 
     import os
-    if hasattr(os, "fork") and not os.environ.get("PYTEST_XDIST_WORKER") and (os.process_cpu_count() or 1) >= 3:
+    if hasattr(os, "fork") and not os.environ.get("PYTEST_XDIST_WORKER") and (os.process_cpu_count() or 1) >= 2:
         import json as _json
+        from topology_by_example.content import load_content
+        big_loaded = load_content(big)
+        work = [
+            lambda: _check_native("big", big, big_loaded),
+            lambda: (_build_jinja("big", big, big_loaded), set())[1],
+            lambda: _check_one("fixture", fixture),
+            lambda: _check_one("conditional", conditional),
+        ]
         children = []
-        for name, content in contents:
+        for fn in work:
             r_fd, w_fd = os.pipe()
             pid = os.fork()
             if pid == 0:
                 os.close(r_fd)
                 try:
-                    local_live = _check_one(name, content)
+                    local_live = fn()
                     os.write(w_fd, ("OK:" + _json.dumps(sorted(local_live))).encode("utf-8"))
                     os.close(w_fd)
                     os._exit(0)
@@ -630,6 +648,7 @@ def test_view_pages_match_jinja(tmp_path, drafts, monkeypatch):
                 live.update(_json.loads(msg[3:]))
         if errors:
             raise AssertionError("; ".join(errors))
+        _compare_dirs("big")
     else:
         for name, content in contents:
             live.update(_check_one(name, content))

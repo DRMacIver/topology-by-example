@@ -486,9 +486,9 @@ type RowJob<'py> = (
 /// for each, in order, or None for a row whose derivation uses a status outside the
 /// ``n_statuses`` known ones.
 ///
-/// The rows are propagated on ``threads`` threads (at most one per row), which live for the
-/// call only, without the interpreter's lock: a build derives thousands of rows that do not
-/// depend on one another, the examples of a study.
+/// The rows are gathered, propagated, and indexed on ``threads`` threads (at most one per row),
+/// which live for the call only, without the interpreter's lock: a build derives thousands of rows
+/// that do not depend on one another, the examples of a study.
 #[pyfunction]
 pub fn derive_rows<'py>(
     py: Python<'py>,
@@ -496,74 +496,308 @@ pub fn derive_rows<'py>(
     n_statuses: usize,
     threads: usize,
 ) -> PyResult<Vec<Option<(Vec<Violation>, PyRowResult)>>> {
-    let none = Facts { roles: Vec::new(), props: Vec::new(), vals: Vec::new(), status: Vec::new() };
-    let mut gathered = Vec::with_capacity(jobs.len());
-    let mut subjects = Vec::with_capacity(jobs.len());
-    let mut arg_rows = Vec::with_capacity(jobs.len());
-    let mut given = Vec::with_capacity(jobs.len());
-    for (_, names, rows, _, facts) in &mut jobs {
-        if rows.iter().any(|(_, row)| !row.is_instance_of::<PyRowResult>()) {
-            return Err(PyValueError::new_err("the rows of the arguments are to be results"));
-        }
-        subjects.push(names.clone());
-        arg_rows.push(ArgRows { rows: Some(rows.clone()), prop_index: None, status_rank: None, statuses: &[], slots: None });
-        given.push(facts.take().map(|(roles, props, vals, status)| Facts { roles, props, vals, status }));
-    }
-    for (i, (grounding, _, _, present, _)) in jobs.iter().enumerate() {
-        let present = present.as_ref().map(|p| p.get());
-        let facts = given[i].as_ref().unwrap_or(&none);
-        gathered.push(grounding.get().gather(py, &subjects[i], facts, &arg_rows[i], present)?);
-    }
-    let sets: Vec<&tbe_kernels::propagate::ClauseSet> =
-        jobs.iter().map(|(grounding, ..)| &grounding.get().inner.clause_set).collect();
     let n = jobs.len();
+    if n == 0 {
+        return Ok(Vec::new());
+    }
+    struct PreparedJob<'a> {
+        grounding: &'a PyGrounding,
+        arg_rows: Vec<(usize, &'a PyRowResult)>,
+        present: Option<&'a tbe_kernels::propagate::Present>,
+        facts: Option<Facts>,
+        role_rank: Vec<u32>,
+    }
+
+    let mut prepared: Vec<PreparedJob<'_>> = Vec::with_capacity(n);
+    for (grounding_b, names, rows, present_b, facts_opt) in &mut jobs {
+        let grounding = grounding_b.get();
+        let g = &grounding.inner;
+        let present = match present_b.as_ref() {
+            Some(p_b) => {
+                let p = p_b.get();
+                if p.grounding != grounding.id {
+                    return Err(PyValueError::new_err("present is not of this grounding"));
+                }
+                Some(&p.present)
+            }
+            None => None,
+        };
+        if names.len() != grounding.n_roles {
+            return Err(PyValueError::new_err("one subject is needed per role"));
+        }
+        let facts = match facts_opt.take() {
+            Some((roles, props, vals, status)) => {
+                let fn_len = roles.len();
+                if props.len() != fn_len || vals.len() != fn_len || status.len() != fn_len {
+                    return Err(PyValueError::new_err("fact lists have different lengths"));
+                }
+                for i in 0..fn_len {
+                    if roles[i] as usize >= grounding.n_roles || props[i] as usize >= g.n_props {
+                        return Err(PyValueError::new_err("a fact names a role or property out of range"));
+                    }
+                }
+                Some(Facts { roles, props, vals, status })
+            }
+            None => None,
+        };
+        let mut arg_rows: Vec<(usize, &PyRowResult)> = Vec::with_capacity(rows.len());
+        for (role, row) in rows.iter() {
+            let Ok(r_b) = row.cast::<PyRowResult>() else {
+                return Err(PyValueError::new_err("the rows of the arguments are to be results"));
+            };
+            if *role >= grounding.n_roles {
+                return Err(PyValueError::new_err("a row names a role out of range"));
+            }
+            let r = r_b.get();
+            if !Arc::ptr_eq(&r.grounding.get().names, &grounding.names) {
+                return Err(PyValueError::new_err("a row is of another table"));
+            }
+            arg_rows.push((*role, r));
+        }
+        let role_rank = match names.len() {
+            0 => Vec::new(),
+            1 => vec![0],
+            2 => {
+                let ord = if let (Ok(sa), Ok(sb)) = (names[0].cast::<PyString>(), names[1].cast::<PyString>()) {
+                    sa.to_str()?.cmp(sb.to_str()?)
+                } else {
+                    let a: String = names[0].extract()?;
+                    let b: String = names[1].extract()?;
+                    a.cmp(&b)
+                };
+                match ord {
+                    std::cmp::Ordering::Less => vec![0, 1],
+                    std::cmp::Ordering::Equal => vec![0, 0],
+                    std::cmp::Ordering::Greater => vec![1, 0],
+                }
+            }
+            _ => {
+                let s_names: Vec<String> = names.iter().map(|s| s.extract()).collect::<PyResult<_>>()?;
+                Theory::rank(&s_names)
+            }
+        };
+        prepared.push(PreparedJob {
+            grounding,
+            arg_rows,
+            present,
+            facts,
+            role_rank,
+        });
+    }
+
+    struct DoneRow {
+        own: Vec<(u32, bool, i8)>,
+        derived: Vec<(u32, bool, i8, u32)>,
+        at: Vec<i8>,
+        violations: Vec<u32>,
+    }
+
+    let run_one = |job: &PreparedJob<'_>,
+                   scratch: &mut tbe_kernels::propagate::PropagateScratch,
+                   facts_buf: &mut Vec<(u32, bool, i8)>,
+                   seen_buf: &mut Vec<bool>|
+     -> Option<DoneRow> {
+        let grounding = job.grounding;
+        let g = &grounding.inner;
+        facts_buf.clear();
+        let mut own = Vec::new();
+        if let Some(ref given) = job.facts {
+            facts_buf.reserve(given.roles.len());
+            for i in 0..given.roles.len() {
+                let (role, prop) = (given.roles[i] as usize, given.props[i] as usize);
+                if role == 0 {
+                    own.push((prop as u32, given.vals[i], given.status[i]));
+                }
+                let k = g.key_of[role * g.n_props + prop];
+                if k != u32::MAX {
+                    facts_buf.push((k, given.vals[i], given.status[i]));
+                }
+            }
+        }
+        let disjoint_native = facts_buf.is_empty()
+            && (job.arg_rows.len() <= 1
+                || (job.arg_rows.len() == 2 && job.arg_rows[0].0 != job.arg_rows[1].0));
+        if disjoint_native {
+            for &(role, result) in &job.arg_rows {
+                let base = role * g.n_props;
+                facts_buf.reserve(result.given.len() + result.derived.len());
+                for &(prop, value, rank) in &result.given {
+                    let k = g.key_of[base + prop as usize];
+                    if k != u32::MAX {
+                        facts_buf.push((k, value, rank));
+                    }
+                }
+                for &(prop, value, rank, _) in &result.derived {
+                    let k = g.key_of[base + prop as usize];
+                    if k != u32::MAX {
+                        facts_buf.push((k, value, rank));
+                    }
+                }
+            }
+        } else if !job.arg_rows.is_empty() {
+            seen_buf.clear();
+            seen_buf.resize(g.keys.len(), false);
+            for &(k, _, _) in facts_buf.iter() {
+                seen_buf[k as usize] = true;
+            }
+            for &(role, result) in &job.arg_rows {
+                let base = role * g.n_props;
+                for &(prop, value, rank) in &result.given {
+                    let k = g.key_of[base + prop as usize];
+                    if k != u32::MAX && !seen_buf[k as usize] {
+                        seen_buf[k as usize] = true;
+                        facts_buf.push((k, value, rank));
+                    }
+                }
+                for &(prop, value, rank, _) in &result.derived {
+                    let k = g.key_of[base + prop as usize];
+                    if k != u32::MAX && !seen_buf[k as usize] {
+                        seen_buf[k as usize] = true;
+                        facts_buf.push((k, value, rank));
+                    }
+                }
+            }
+        }
+        let res = match job.present {
+            Some(present) => g.clause_set.propagate_present_with_scratch(facts_buf, &job.role_rank, present, scratch),
+            None => g.clause_set.propagate_with_scratch(facts_buf, &job.role_rank, scratch),
+        }
+        .ok()?;
+        let mut derived = Vec::with_capacity(res.derived.len());
+        let mut at = vec![NO_VALUE; g.n_props];
+        for &(k, value, status, j) in &res.derived {
+            let (role, prop) = g.keys[k as usize];
+            if role != 0 {
+                continue;
+            }
+            if status < 0 || status as usize >= n_statuses || status > i8::MAX >> 1 {
+                return None;
+            }
+            derived.push((prop, value, status, j));
+            at[prop as usize] = (status << 1) | value as i8;
+        }
+        Some(DoneRow {
+            own,
+            derived,
+            at,
+            violations: res.violations,
+        })
+    };
+
     let threads = threads.clamp(1, n.max(1));
-    let work: Vec<(&tbe_kernels::propagate::ClauseSet, &Gathered<'_>)> = sets.iter().copied().zip(&gathered).collect();
-    let propagated: Vec<Option<tbe_kernels::propagate::Propagation>> = py.detach(|| {
+    let done_rows: Vec<Option<DoneRow>> = py.detach(|| {
         if threads == 1 {
             let mut scratch = tbe_kernels::propagate::PropagateScratch::default();
-            return (0..n)
-                .map(|i| work[i].1.propagate_with_scratch(work[i].0, &mut scratch).ok())
+            let mut facts_buf = Vec::new();
+            let mut seen_buf = Vec::new();
+            return prepared
+                .iter()
+                .map(|job| run_one(job, &mut scratch, &mut facts_buf, &mut seen_buf))
                 .collect();
         }
-        // each thread takes the next row not yet taken, reusing its own scratch buffers
         let next = std::sync::atomic::AtomicUsize::new(0);
-        let mut parts: Vec<Vec<(usize, Option<tbe_kernels::propagate::Propagation>)>> = std::thread::scope(|scope| {
+        let mut parts: Vec<Vec<(usize, Option<DoneRow>)>> = std::thread::scope(|scope| {
             let handles: Vec<_> = (0..threads)
                 .map(|_| {
                     scope.spawn(|| {
                         let mut scratch = tbe_kernels::propagate::PropagateScratch::default();
+                        let mut facts_buf = Vec::new();
+                        let mut seen_buf = Vec::new();
                         let mut out = Vec::new();
                         loop {
                             let i = next.fetch_add(1, Ordering::Relaxed);
                             if i >= n {
                                 return out;
                             }
-                            out.push((i, work[i].1.propagate_with_scratch(work[i].0, &mut scratch).ok()));
+                            out.push((i, run_one(&prepared[i], &mut scratch, &mut facts_buf, &mut seen_buf)));
                         }
                     })
                 })
                 .collect();
             handles.into_iter().map(|h| h.join().expect("a row's propagation panicked")).collect()
         });
-        let mut all: Vec<Option<tbe_kernels::propagate::Propagation>> = (0..n).map(|_| None).collect();
+        let mut all: Vec<Option<DoneRow>> = (0..n).map(|_| None).collect();
         for (i, res) in parts.drain(..).flatten() {
             all[i] = res;
         }
         all
     });
+
     let mut out = Vec::with_capacity(n);
-    for ((((grounding, ..), names), res), g) in jobs.iter().zip(subjects).zip(propagated).zip(gathered) {
-        out.push(match res {
-            Some(res) => match PyGrounding::result_of(grounding, names, &res, g.own, n_statuses) {
-                Ok(done) => Some(done),
-                Err(e) if e.is_instance_of::<PyKeyError>(py) => None,
-                Err(e) => return Err(e),
-            },
-            None => None,
-        });
+    for ((grounding_b, names, _, _, _), done_opt) in jobs.into_iter().zip(done_rows) {
+        out.push(done_opt.map(|done| {
+            let violations = if done.violations.is_empty() {
+                Vec::new()
+            } else {
+                grounding_b.get().violations(py, &names, &done.violations)
+            };
+            let result = PyRowResult {
+                grounding: grounding_b.unbind(),
+                subjects: names.into_iter().map(Bound::unbind).collect(),
+                given: done.own,
+                derived: done.derived,
+                at: done.at,
+            };
+            (violations, result)
+        }));
     }
     Ok(out)
+}
+
+/// Extract bitmasks `(int | None)` for a batch of `PyRowResult`s over `(prop_indices, amb_indices)`
+/// (<= 64 properties, checking every ambient property is `true`, and every study property is known
+/// at any status). Used by `slices._rows_over`.
+#[pyfunction]
+pub fn row_bits_batch(
+    results: Vec<PyRef<'_, PyRowResult>>,
+    prop_indices: Vec<Option<usize>>,
+    amb_indices: Vec<Option<usize>>,
+) -> Vec<Option<u64>> {
+    if prop_indices.len() > 64 {
+        return vec![None; results.len()];
+    }
+    let mut out = Vec::with_capacity(results.len());
+    'rows: for r in &results {
+        let lookup = |idx: usize| -> Option<bool> {
+            let code = *r.at.get(idx)?;
+            if code != NO_VALUE {
+                return Some((code & 1) != 0);
+            }
+            for &(p, val, _) in &r.given {
+                if p as usize == idx {
+                    return Some(val);
+                }
+            }
+            None
+        };
+        for &ap in &amb_indices {
+            let Some(idx) = ap else {
+                out.push(None);
+                continue 'rows;
+            };
+            if lookup(idx) != Some(true) {
+                out.push(None);
+                continue 'rows;
+            }
+        }
+        let mut bits = 0u64;
+        for (i, &pp) in prop_indices.iter().enumerate() {
+            let Some(idx) = pp else {
+                out.push(None);
+                continue 'rows;
+            };
+            match lookup(idx) {
+                Some(true) => bits |= 1u64 << i,
+                Some(false) => {}
+                None => {
+                    out.push(None);
+                    continue 'rows;
+                }
+            }
+        }
+        out.push(Some(bits));
+    }
+    out
 }
 
 /// The names of the fields of the class of the derivations, and the values of those after the
