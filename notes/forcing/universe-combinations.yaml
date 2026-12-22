@@ -44,6 +44,8 @@ realised:
 - {cell: '2B', row: plain, souslin: true, by: [Mathias], lean: realised_mathias}
 - {cell: '3', row: power, souslin: true, by: [Fischer-Steprans], lean: realised_canjar_power}
 - {cell: '3', row: plain, souslin: true, by: [Fischer-Steprans and a Souslin tree], lean: realised_canjar}
+- {cell: '3', row: qset, souslin: true, by: [Q-set posets and Canjar ultrafilters], lean: realised_qset_largeSplitting_tree}
+- {cell: '3', row: qset, souslin: false, by: ['Q-set posets, Canjar ultrafilters and trees'], lean: realised_qset_largeSplitting_noTree}
 - {cell: '5', row: power, souslin: true, by: [Hechler], lean: realised_hechler_power}
 - {cell: '5', row: plain, souslin: true, by: [Hechler], lean: realised_hechler}
 - {cell: '5', row: plain, souslin: false, by: [Hechler and coherent tree], lean: realised_hechler_noTree}
@@ -85,9 +87,7 @@ undetermined:
   one_of: [{cell: '4', row: power, souslin: true}, {cell: '4', row: power, souslin: false}]
 - by: small ultrafilter number and large splitting number, over GCH
   one_of:
-  - {cell: '3', row: qset, souslin: true, by: [Q-set posets and Canjar ultrafilters], lean: realised_qset_largeSplitting_tree}
-- {cell: '3', row: qset, souslin: false, by: ['Q-set posets, Canjar ultrafilters and trees'], lean: realised_qset_largeSplitting_noTree}
-- {cell: '4', row: plain, souslin: true}
+  - {cell: '4', row: plain, souslin: true}
   - {cell: '4', row: plain, souslin: false}
   - {cell: '4', row: qset, souslin: true}
   - {cell: '4', row: qset, souslin: false}
