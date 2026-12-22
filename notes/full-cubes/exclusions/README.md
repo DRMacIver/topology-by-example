@@ -8,14 +8,14 @@ way. Each negative statement assumes that the theory named is consistent.
 | In a model of | These properties | Imply | Status |
 |---|---|---|---|
 | ZFC with a singular continuum and suitable powers | $T_0$, semiregular, radial, density at most $\mathfrak c$ | cardinality at most $2^{\mathfrak c}$ | bound in Lean, consistency on paper |
-| [PFA](pfa-pseudoradial.md) | $k_2$, countably tight, countable-dimensional | pseudoradial | Lean proof in #1536, not merged yet |
-| [V = L](meta-lindelof-pi-character.md) | countably paracompact, submetacompact, density at most $\mathfrak c$, countable π-character | meta-Lindelöf | Lean proof in #1536, not merged yet |
+| [PFA](pfa-pseudoradial.md) | $k_2$, countably tight, countable-dimensional | pseudoradial | [in Lean](../../../content/theorems/pfa-continuum-aleph-two-k2-countably-tight-countable-dimensional-implies-pseudoradial.md) |
+| [V = L](meta-lindelof-pi-character.md) | countably paracompact, submetacompact, density at most $\mathfrak c$, countable π-character | meta-Lindelöf | [in Lean](../../../content/theorems/gch-diamond-stat-countably-paracompact-submetacompact-implies-meta-lindelof.md) |
 | [V = L](meta-lindelof-tightness.md) | the same with countable tightness for countable π-character | meta-Lindelöf | paper |
 | [V = L](lindelof.md) | countably paracompact, meta-Lindelöf, weakly locally compact, density at most $\mathfrak c$, and finitely generated homology or pseudocompactness | Lindelöf | paper |
 
 Every paper proof was rederived by a separate checker, who found no
-remaining gap. Two of the implications also have Lean proofs, in pull request
-#1536. The first assumes PFA and $\mathfrak c=\aleph_2$, which PFA implies. The
+remaining gap. Two of the implications are also proved
+in Lean. The first assumes PFA and $\mathfrak c=\aleph_2$, which PFA implies. The
 second assumes GCH and diamond for stationary systems, which hold under V = L.
 The two implications marked paper have no Lean proof. That a model
 of each theory lacks the pattern is argued on paper in every case.
