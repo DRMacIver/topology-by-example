@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Realised
 import TopologyByExample.Forcing.PartitionPromise.SouslinFree
+import TopologyByExample.Forcing.PartitionPromise.Uniformity
 import TopologyByExample.Forcing.ProperModels.LaverPropertyModels
 import TopologyByExample.Forcing.ProperModels.MathiasCohenModel
 import TopologyByExample.Forcing.ProperModels.SplittingModels
@@ -101,5 +102,17 @@ are no Souslin trees, with `2^ℵ₁ = 𝔠`. -/
 theorem realised_noPartition_noTree :
     (withoutTree false true false false false false false false).Realised.{u} :=
   realised_noSouslin_noPartition false
+
+/-- `non(ℳ) > ℵ₁ = 𝔡`, there is no partition of `[0, 1]` into `ℵ₁` closed sets, and there are no
+Souslin trees, with `2^ℵ₁ > 𝔠`. -/
+theorem realised_noPartition_uniformity_noTree_power :
+    (withoutTree true true false false false true false false).Realised.{u} :=
+  realised_noSouslin_noPartition_uniformity true
+
+/-- `non(ℳ) > ℵ₁ = 𝔡`, there is no partition of `[0, 1]` into `ℵ₁` closed sets, and there are no
+Souslin trees, with `2^ℵ₁ = 𝔠`. -/
+theorem realised_noPartition_uniformity_noTree :
+    (withoutTree false true false false false true false false).Realised.{u} :=
+  realised_noSouslin_noPartition_uniformity false
 
 end TopologyByExample.Forcing.UniverseProfile

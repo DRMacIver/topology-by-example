@@ -6,7 +6,7 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 68 of the 101 occur, and Lean proves this for 67 of them.** The other one is CH with
+**At least 71 of the 101 occur, and Lean proves this for 70 of them.** The other one is CH with
 Souslin's hypothesis, due to Jensen.
 What is left mostly involves Souslin's hypothesis
 without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
@@ -60,7 +60,7 @@ An entry names a model. A dash marks an assignment not settled here.
 | 8 | 1 | 1 | > | > | 1 | | 5b | Cohen/$R$ | 2, 3 | Cohen, trees | Cohen/$Q$ | Cohen/$Q$, trees |
 | 9 | 1 | 1 | > | 1 | > | | 9c | r/rMA | 9b | r/rMA | – | – |
 | 10 | 1 | 1 | > | 1 | 1 | | 13a | Miller/$R$ | 13 | Miller/$R$ | – | – |
-| 11 | 1 | 1 | 1 | 1 | > | no partition | – | – | wide trees | – | coding, wide trees | – |
+| 11 | 1 | 1 | 1 | 1 | > | no partition | all partitions, wide trees | the same/$R$ | wide trees | all partitions, wide trees/$R$ | coding, wide trees | – |
 | 11P | 1 | 1 | 1 | 1 | > | partition | 9a | – | 9 | – | – | – |
 | 12 | 1 | 1 | 1 | 1 | 1 | no partition | all partitions | all partitions/$R$ | partition posets | all partitions/$R$ | coding | – |
 | 12P | 1 | 1 | 1 | 1 | 1 | partition | B1, short | – | B, short | – | – | – |
@@ -568,25 +568,35 @@ properties except $2^{\aleph_1}>\mathfrak c$ depend only on sets of size $\aleph
 there is still no uncountable $Q$-set. So **every power row with $\mathfrak c=\aleph_2$ gives the plain row** of the same cell, with or without a
 Souslin tree. This is [proved in Lean](../../lean/TopologyByExample/Forcing/PowerCollapse/Realised.lean).
 
+### No partition into $\aleph_1$ closed sets when $2^{\aleph_1}>\mathfrak c$
+
+An iteration of length $\omega_2$ cannot list $2^{\aleph_1}>\aleph_2$ partitions. Instead, one poset deals with all of them. A condition is a pair
+$(T,F)$ of a perfect tree and a set $F$ of closed sets, none of which contains the branches of $T$ through any node, and the generic branch
+avoids every member of $F$. Suppose the last model had a partition into $\aleph_1$ closed sets. By the $\aleph_2$-chain condition the whole
+partition lies in an intermediate model. Remove from the space the open sets covered by countably many pieces. A perfect set $T$ remains, and no
+piece contains a nonempty open part of it. So $T$ with the whole partition is a condition at each later stage, and by density the generic
+filter uses such a condition at some stage. The point added there lies in no piece, a contradiction.
+
+The poset has the Sacks property and it preserves Souslin trees. So a countable support iteration gives **cell 12, power T**
+([proved in Lean](../../lean/TopologyByExample/Forcing/PartitionPromise/Model.lean)). Alternating with $R$ gives **cell 12, power S and plain S**
+([proved in Lean](../../lean/TopologyByExample/Forcing/PartitionPromise/SouslinFree.lean)). If wide trees are used at some of the stages, the
+old reals become meagre and $\mathfrak d$ is still $\aleph_1$. This gives **cell 11, power T, power S and plain S**
+([proved in Lean](../../lean/TopologyByExample/Forcing/PartitionPromise/Uniformity.lean)).
+
 ## What remains
 
-Of the 33 assignments not identified, 21 have Souslin's hypothesis and 12 a Souslin tree. By row, 7 are power,
-6 plain and 20 $Q$. Cell 2 is the only one with no model at all.
+Of the 30 assignments not identified, 19 have Souslin's hypothesis and 11 a Souslin tree. By row, 5 are power,
+5 plain and 20 $Q$. Cell 2 is the only one with no model at all.
 
 I found no new implication, so 101 may still be too large. The open places fall into groups.
 
-1. **Souslin's hypothesis by countable supports** (cells 3 and 11 to 12P). The poset $R$ below should be alternated with a poset for
-   each cell. What is needed each time is a preservation theorem for the small cardinals. In cells 11P and 12P the partition must survive as well.
+1. **Souslin's hypothesis by countable supports** (cells 3, 11P and 12P). The poset $R$ below should be alternated with a poset for
+   each cell. What is needed each time is a preservation theorem for the small cardinals. In cells 11P and 12P the partition must survive.
 2. **CH with Souslin's hypothesis.** This needs a theorem that an iteration of $R$ adds no reals at limit stages.
 3. **$Q$-sets with $\mathfrak d=\aleph_1$** (cells 11 to 12P), by the posets of Judah and Shelah.
 4. **$Q$-sets with $\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak d$** (cells 2, 2B, 4, 6, 6B, 9 and 10).
 5. **Can Borel's conjecture fail with $\operatorname{cov}(\mathcal M)=\aleph_1$ and large $\mathfrak b$ and $\mathfrak s$?** This is cell 2. Random reals over a
    model of Martin's axiom make $\mathfrak s=\aleph_1$, iterations with finite supports add Cohen reals, and the Mathias model satisfies Borel's conjecture.
-6. **Can $[0,1]$ fail to split into $\aleph_1$ closed sets when $\mathfrak d=\aleph_1$ and $2^{\aleph_1}>\mathfrak c$?** These are the power places of cells 11 and 12.
-   There are $2^{\aleph_1}$ partitions to destroy in an iteration of length $\omega_2$. For cell 12 the answer is yes: one poset
-   deals with all partitions at once. Its conditions are pairs $(T,F)$ of a tree and a set of closed sets which the new point must avoid, so
-   no list of the partitions is needed. This is [proved in Lean](../../lean/TopologyByExample/Forcing/PartitionPromise/Model.lean)
-   with a Souslin tree and, alternating with $R$, [without one](../../lean/TopologyByExample/Forcing/PartitionPromise/SouslinFree.lean). Cell 11 remains.
 
 ## How far each source was checked
 
