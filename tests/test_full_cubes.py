@@ -1901,3 +1901,11 @@ def test_core_patterns_for_stabilizers_and_abelian_groups(real_content):
         rows = {name: row for name, row, _ in additional_suppliers(engine, expected)}
     for name, values in expected.items():
         assert {p: rows[name].get(p) for p in values} == values, name
+
+
+@pytest.mark.integration
+def test_forced_triples(real_content, monkeypatch):
+    monkeypatch.syspath_prepend(Path(__file__).resolve().parents[1] / "tools")
+    from check_triples import CERTIFICATE, check
+    with OperatorEngine(real_content, extract_theory_cnf(real_content)) as engine:
+        assert not check(engine, json.loads(CERTIFICATE.read_text()))

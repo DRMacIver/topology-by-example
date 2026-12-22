@@ -12,6 +12,7 @@ pattern on these 21 would lower the bound to 41.
 
 With the constructions from pull requests 1518, 1520 and 1521 included, all pairs have
 examples and 389 sign patterns on triples do not. Before the first two it was 507.
+[Later constructions](forced-triples.md) realise 366 of these.
 
 These patterns look like gaps in the list of examples. The largest groups combine a small homeomorphism
 group, or a point with trivial stabiliser, with a sign of one of the seven properties

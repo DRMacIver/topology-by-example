@@ -27,6 +27,9 @@ The following are different searches.
   [outcomes](projection-bound.md#the-six-untried-prefixes) are now recorded.
   An [informal search for new obstructions](obstruction-search.md) found
   none, and rules out the local contractibility lead.
+* The [triples on 21 properties](forced-triples.md) which every 42-set must
+  contain give no obstruction so far. Recipes realise 366 of the 389 assignments
+  that had no known example.
 * The bound 42 is [exact for the recorded theorems](projection-bound.md).
   Lowering it needs a new theorem. Excluding any one sign pattern on
   the 21 properties listed there would give 41.
