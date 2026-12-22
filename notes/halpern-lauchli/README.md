@@ -2,7 +2,10 @@
 
 **Status.** The finite-product theorem and the simultaneous limit lemma are
 formalised in Lean. The [fixed-block counterexample](fixed-blocks.md) is
-a separate informal result.
+a separate informal result. The [guide to applications](applications.md)
+covers the choice of levels, compact escape, pointwise function spaces
+and examples of joins of ideals. It distinguishes the checked
+consequences from extensions with access to future indices.
 
 **Theorem (ZFC).** Fix a positive integer $r$ and a nonempty finite colour set $D$.
 For every family of maps
