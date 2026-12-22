@@ -236,6 +236,14 @@ public import TopologyByExample.Forcing.CoherentTree.Twist
 public import TopologyByExample.Forcing.Constructible.Axioms
 public import TopologyByExample.Forcing.Constructible.Condensation
 public import TopologyByExample.Forcing.Constructible.DiamondStat
+public import TopologyByExample.Forcing.CreatureQSet.Avoiding
+public import TopologyByExample.Forcing.CreatureQSet.AvoidingFamily
+public import TopologyByExample.Forcing.CreatureQSet.BoundName
+public import TopologyByExample.Forcing.CreatureQSet.Class
+public import TopologyByExample.Forcing.CreatureQSet.ClassIterate
+public import TopologyByExample.Forcing.CreatureQSet.ClassLimit
+public import TopologyByExample.Forcing.CreatureQSet.Creature
+public import TopologyByExample.Forcing.CreatureQSet.Family
 public import TopologyByExample.Forcing.Examples.BucketDGCH
 public import TopologyByExample.Forcing.Examples.CichonCohen
 public import TopologyByExample.Forcing.Examples.CichonInternal
