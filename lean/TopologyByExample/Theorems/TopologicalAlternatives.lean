@@ -104,6 +104,32 @@ theorem smallWeightSequences_of_smallNormalCompactness (h : SmallNormalCompactne
   smallWeightSequences_iff.mpr ((smallNormalCompactness_iff.mp h).trans_le
     towerNumber_le_splittingNumber)
 
+/-- Category uniformity is exactly the threshold for the assertion about crowded spaces. -/
+theorem smallCrowdedMeagre_iff : SmallCrowdedMeagre ↔ meagreUniformityNumber ≠ aleph 1 := by
+  constructor
+  · intro h hnon
+    obtain ⟨A, ha, hno, hm⟩ :=
+      meagreUniformityNumber_eq_aleph_one_exists_crowded_secondCategory_aleph_one hnon
+    exact hm (h A hno ha.le)
+  intro h X _ _ _ hno hx
+  exact not_secondCategory_of_separable_metrizable_noIsolated_mk_lt_nonMeagre hno (by
+    rw [lift_id]
+    exact hx.trans_lt (aleph_one_le_meagreUniformityNumber.lt_of_ne h.symm))
+
+/-- A large covering number makes all small Lindelöf spaces Rothberger. -/
+theorem smallLindelofRothberger_of_covering (h : meagreCoveringNumber ≠ aleph 1) :
+    SmallLindelofRothberger := by
+  intro X _ _ hx
+  exact lindelof_rothberger_of_mk_lt_meagreCoveringNumber (by
+    rw [lift_id]
+    exact hx.trans_lt (aleph_one_le_meagreCoveringNumber.lt_of_ne h.symm))
+
+/-- A small dominating family gives a small Lindelöf space which is not even Menger. -/
+theorem not_smallLindelofRothberger_of_dominating (h : dominatingNumber = aleph 1) :
+    ¬SmallLindelofRothberger := by
+  obtain ⟨A, ha, hnm⟩ := dominatingNumber_eq_aleph_one_exists_not_menger_baire_aleph_one h
+  exact fun hr ↦ hnm (hr A ha.le).finite
+
 /-- Martin's axiom at ℵ₁ gives six assertions together. -/
 theorem of_maAlephOne (h : MartinsAxiomKappa (aleph 1)) :
     SmallWeightSequences ∧ SmallNormalCompactness ∧ SmallLindelofRothberger ∧
@@ -111,21 +137,15 @@ theorem of_maAlephOne (h : MartinsAxiomKappa (aleph 1)) :
   have ht := (aleph_one_lt_pseudoIntersectionNumber_of_maAlephOne h).trans_le
     pseudoIntersectionNumber_le_towerNumber
   have hc := smallNormalCompactness_iff.mpr ht
-  refine ⟨smallWeightSequences_of_smallNormalCompactness hc, hc, ?_, ?_, ?_, ?_⟩
-  · intro X _ _ hx
-    exact lindelof_rothberger_of_mk_lt_meagreCoveringNumber (by
-      rw [lift_id]
-      exact hx.trans_lt (aleph_one_le_meagreCoveringNumber.lt_of_ne
-        (maAlephOne_implies_not_meagreCoveringNumber_eq_aleph_one h).symm))
+  refine ⟨smallWeightSequences_of_smallNormalCompactness hc, hc,
+    smallLindelofRothberger_of_covering
+      (maAlephOne_implies_not_meagreCoveringNumber_eq_aleph_one h),
+    ?_, ?_,
+    smallCrowdedMeagre_iff.mpr (maAlephOne_implies_not_meagreUniformityNumber_eq_aleph_one h)⟩
   · intro X _ _ _ _
     exact CompactHausdorff.maAlephOne_compact_t2_hereditarilySeparable_perfectlyNormal h
   · intro X _ ho hccc
     exact CompactHausdorff.maAlephOne_compact_t2_linearlyOrderable_ccc_separable h ho hccc
-  · intro X _ _ _ hno hx
-    exact not_secondCategory_of_separable_metrizable_noIsolated_mk_lt_nonMeagre hno (by
-      rw [lift_id]
-      exact hx.trans_lt (aleph_one_le_meagreUniformityNumber.lt_of_ne
-        (maAlephOne_implies_not_meagreUniformityNumber_eq_aleph_one h).symm))
 
 /-- With continuum ℵ₂ the seven compatible conclusions hold together. -/
 theorem of_maAlephOne_continuum (h : MartinsAxiomKappa (aleph 1))
@@ -179,10 +199,10 @@ theorem of_dominatingNumber_eq_luzin (hd : dominatingNumber = aleph 1)
   obtain ⟨d, w, c, k, o, t⟩ := of_small_characteristics
     (dominatingNumber_eq_aleph_one_implies_boundingNumber_eq_aleph_one hd)
     (dominatingNumber_eq_aleph_one_implies_splittingNumber_eq_aleph_one hd) hc ht
-  obtain ⟨A, ha, hnm⟩ := dominatingNumber_eq_aleph_one_exists_not_menger_baire_aleph_one hd
   obtain ⟨B, hb, hno, hr, hm, -⟩ :=
     existsLuzinSet_exists_crowded_rothberger_secondCategory_not_hurewicz hl
-  refine ⟨d, w, c, fun h ↦ hnm (h A ha.le).finite, k, o, fun h ↦ hm (h B hno hb.le), t, ?_⟩
+  refine ⟨d, w, c, not_smallLindelofRothberger_of_dominating hd, k, o,
+    fun h ↦ hm (h B hno hb.le), t, ?_⟩
   intro h
   have := h B hr
   exact aleph0_lt_aleph_one.not_ge (hb.ge.trans mk_le_aleph0)

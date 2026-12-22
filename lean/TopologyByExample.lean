@@ -10,6 +10,7 @@ public import TopologyByExample.Axioms.Independence.LaverPrinciples
 public import TopologyByExample.Axioms.Independence.MillerPrinciples
 public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
+public import TopologyByExample.Axioms.Independence.Cichon
 public import TopologyByExample.Axioms.Independence.Club
 public import TopologyByExample.Axioms.Independence.CohenTwoColumns
 public import TopologyByExample.Axioms.Independence.Diamond
@@ -25,6 +26,7 @@ public import TopologyByExample.Axioms.Independence.SmallPowerAboveContinuum
 public import TopologyByExample.Axioms.Independence.SmallPrecaliber
 public import TopologyByExample.Axioms.Independence.SparseAgreement
 public import TopologyByExample.Axioms.Independence.SquareOmegaOne
+public import TopologyByExample.Axioms.Independence.TopologicalAlternatives
 public import TopologyByExample.Axioms.LeafBundle001
 public import TopologyByExample.Axioms.OCAReduction
 public import TopologyByExample.Axioms.PFAConsequences
@@ -133,6 +135,9 @@ public import TopologyByExample.Forcing.Bridge.AgreementInBridge
 public import TopologyByExample.Forcing.Bridge.Basic
 public import TopologyByExample.Forcing.Bridge.BorelIn
 public import TopologyByExample.Forcing.Bridge.BorelInBridge
+public import TopologyByExample.Forcing.Bridge.CantorTreeCoding
+public import TopologyByExample.Forcing.Bridge.CichonBridge
+public import TopologyByExample.Forcing.Bridge.CichonSyntax
 public import TopologyByExample.Forcing.Bridge.LaverPrinciplesSentence
 public import TopologyByExample.Forcing.Bridge.SmallHitting
 public import TopologyByExample.Forcing.Bridge.SmallHittingBridge
