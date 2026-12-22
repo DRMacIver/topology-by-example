@@ -408,7 +408,7 @@ def test_real_content_rows_agree(real_content, shadow, plain_clause_sets, _prop_
         chunks: list[list[tuple[int, str]]] = [[] for _ in range(n_workers)]
         loads = [0] * n_workers
         plain_none = plain_by_op.pop(None, [])
-        large_ops = [op for op, items in plain_by_op.items() if len(items) > 100]
+        large_ops = [op for op, items in plain_by_op.items() if len(items) >= 20]
         # Pre-warm shared Python reference structures for split large operators before forking so
         # all 4 workers share them copy-on-write instead of rebuilding each operator 4 times.
         for op in large_ops:
@@ -675,10 +675,12 @@ def test_real_content_lazy_rows_agree(real_content, monkeypatch):
                 # while keeping c._rows completely empty so every row is derived fresh.
                 c._combine_cache = real_content._combine_cache
                 c._induced = real_content._induced
+            content_mod.prefetch_space_rows(c, s_zfc)
             rows = [space_row(c, sid) for sid in s_zfc]
             for sid in s_ch:
                 rows += [space_row(c, sid, ("ch",)), space_row(c, sid, ("~ch",))]
-            rows += [evaluate(c, parse_expr(r)) for r in s_rec]
+            parsed_recs = [parse_expr(r) for r in s_rec]
+            rows += [evaluate(c, expr) for expr in parsed_recs]
             out.append(rows)
         lazy_rows, eager_rows = out
         if properties is None:

@@ -2191,6 +2191,7 @@ def rebalance_plan(
     *,
     after_wave: int = 0,
     timings_path: Path | None = DEFAULT_TIMINGS_PATH,
+    _graph: tuple | None = None,
 ) -> dict:
     """Deterministically re-pack Waves ``after_wave + 1 .. W-1`` using live VM speeds."""
     old_plan = json.loads(plan_path.read_text(encoding="utf-8"))
@@ -2203,7 +2204,9 @@ def rebalance_plan(
     speeds, measured_count = _load_worker_speeds(build_dir, worker_ids, after_wave)
 
     timings = _load_timings(timings_path)
-    mod_to_path, root_globs, all_mods, deps, rdeps, lines_map = _load_graph(lean_dir, timings)
+    mod_to_path, root_globs, all_mods, deps, rdeps, lines_map = (
+        _graph if _graph is not None else _load_graph(lean_dir, timings)
+    )
     cpu = {m: _estimate_cpu(m, lines_map[m], timings) for m in all_mods}
     main_pool, base_merge_set = _compute_merge_set(all_mods, rdeps)
     old_params = old_plan.get("chosen_params") or {}
