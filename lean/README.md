@@ -189,6 +189,17 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   lengthen the initial chains of these examples while retaining the action.
   `ArtinianMinProducts` separates product factors by an obstruction
   to retractions.
+  `ArtinianMinSums`, `ArtinianMinLevels` and `ArtinianMinRotations`
+  add infinite groups with a fixed-point-free element. `ArtinianMinMarks`,
+  `ArtinianMinDimension`, `ArtinianMinTerminals`, `ArtinianMinBranches` and
+  `ArtinianMinChoices` attach chains to several minima of a vertical line.
+  `ArtinianForkArms`, `ArtinianForkCuts`, `ArtinianForkTests` and
+  `ArtinianForkProducts` introduce pairs of inseparable closed points
+  without losing the dimension bound.
+  `ArtinianSumActions` distinguishes summands by their closed points.
+  `ArtinianSumCore` and `ArtinianSumDimension` vary a contractible summand
+  and the dimension of a rigid space. `ArtinianDoubles` computes properties
+  of the sum of two copies.
   `ArtinianFiniteSymmetry` treats transpositions in finite forests and stars.
   `ArtinianMovingClosed` produces a closed discrete kernel from two
   closed points in a common orbit.
@@ -196,6 +207,10 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   restrict cut points and the symmetries of door and almost discrete spaces.
   `ArtinianFiniteUnitMovingCut` shows when commutativity forces a fixed
   point in the absence of isolated or closed points.
+  `ArtinianFiniteUnitBounded`, `ArtinianFiniteUnitExceptional`,
+  `ArtinianFiniteUnitForest`, `ArtinianFiniteUnitForestKernel` and
+  `ArtinianFiniteUnitPartition` use stabilizers and closed points to restrict
+  D-spaces, H-spaces and completely normal semiregular spaces.
   `ArtinianFiniteUnitMovingMinima` treats moving closed points when
   no isolated points are present.
   `ArtinianCountableFixed` uses least upper bounds of sequences to
@@ -237,6 +252,12 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   over selected points of finite rigid quotients.
   `ArtinianFiniteUnitMotion` treats an action without fixed points on the
   marked subset of a finite quotient.
+  `ArtinianMarkedMotion`, `ArtinianMarkedMotionProduct`,
+  `ArtinianMarkedMotionControl`, `ArtinianMarkedMotionExtension`,
+  `ArtinianMarkedMotionCap` and `ArtinianMarkedMotionModels` transport
+  such actions to infinite quotients. `ArtinianMarkedMotionComponents`,
+  `ArtinianMarkedSupport` and `ArtinianMarkedSupportDouble` control the
+  fixed points in products and ordinal sums.
   `ArtinianOrdinalFibres`, `ArtinianOrdinalFibresPoints` and `ArtinianOrdinalFibresSize`
   describe the hereditarily connected case by ordinals with indiscrete fibres.
   `ArtinianOrdinalFibresActions` and `ArtinianOrdinalFibresGroups` compute the
@@ -281,10 +302,14 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianFiniteUnitMotionBase`, `ArtinianFiniteUnitMotionTests`,
   `ArtinianFiniteUnitMotionProduct` and `ArtinianFiniteUnitMotionLeaves`
   prepare finite quotients with moving marks. `ArtinianFiniteUnitMotionFork`,
-  `ArtinianFiniteUnitMotionForkModels`, `ArtinianFiniteUnitMotionCanopy`
-  `ArtinianFiniteUnitMotionCanopyModels`, `ArtinianFiniteUnitMotionArms`
-  and `ArtinianFiniteUnitMotionArmModels` realise combinations of the
+  `ArtinianFiniteUnitMotionForkModels`, `ArtinianFiniteUnitMotionCanopy`,
+  `ArtinianFiniteUnitMotionCanopyModels`, `ArtinianFiniteUnitMotionArms`,
+  `ArtinianFiniteUnitMotionArmModels` and `ArtinianFiniteUnitMotionLinks`
+  realise combinations of the
   cut point, stabilizer and separation conditions.
+  `ArtinianFiniteUnitMaskActions`, `ArtinianFiniteUnitMaskTests` and
+  `ArtinianFiniteUnitMasks` check explicit orders with marked subsets
+  and actions for finite spaces that need not be T₀.
   `ArtinianContractions` and `ArtinianLongChains` give criteria for pointed contractions.
   `ArtinianFiniteUnit` proves the existence of homotopy units for contractible
   spaces with finitely many opens. `ArtinianFiniteUnitBeat` characterises pointed

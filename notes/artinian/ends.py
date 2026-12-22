@@ -107,7 +107,7 @@ def conclusions(x, y, large):
         result[HFPP] = True
     if y[TORSION]:
         result[TORSION] = True
-    if x[ABELIAN] and y[ABELIAN] and (x["connected"] or x["rigid"] or y["rigid"]):
+    if x[ABELIAN] and y[ABELIAN] and (x["rigid"] or x["connected"] or y["rigid"]):
         result[ABELIAN] = True
     return result
 

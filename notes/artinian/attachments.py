@@ -119,3 +119,33 @@ def branches(c, th, seeds):
             or t.lean != "TopologyByExample.Branches.product_choice"):
         raise ValueError("unexpected theorem linkage", t.lean)
     return close(th, branch_applications(th, seeds))
+
+
+def forks(c, th, seeds, *, paired=False):
+    """Place two closed tips at each mark, with an optional intervening cut point."""
+    t = c.theorems["artinian-product-two-stage-chains"]
+    if (t.kind != "general" or t.status != "lean" or t.axioms
+            or t.lean != "TopologyByExample.ForkArms.properties"):
+        raise ValueError("unexpected theorem linkage", t.lean)
+    bits = {p: 1 << (th.var[p] - 1) for p in (*PRESERVED, DIM)}
+    mask = sum(bits.values())
+
+    def inputs():
+        seen = set()
+        for (key, *tail), (hyp, witness) in seeds.items():
+            if paired:
+                assert len(tail) == 1
+            else:
+                _, closed, ultra, _ = tail
+                if closed or not ultra:
+                    continue
+            if not key & bits["connected"] or (key & mask, hyp) in seen:
+                continue
+            seen.add((key & mask, hyp))
+            w = {p: bool(key & v) for p, v in bits.items()}
+            for m in (0, 1):
+                f = {**w, CLOSED: True, CWH: False, PSEUDO: False, ED: False, "normal": False,
+                     CUT: m == 0}
+                yield f, hyp, f"forkarms({witness},{m})"
+
+    return close(th, inputs())
