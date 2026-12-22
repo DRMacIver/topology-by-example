@@ -170,6 +170,16 @@ class _LazyDeclMap(collections.abc.Mapping):
         mod_idx, anchor = loc
         return self._modules[mod_idx].page, anchor
 
+    def lookup_page_anchors_batch(self, keys: Iterable[str]) -> dict[str, tuple[str, str]]:
+        if hasattr(self._lib, "lookup_anchors_dict"):
+            return self._lib.lookup_anchors_dict(list(keys), [m.page for m in self._modules])
+        out: dict[str, tuple[str, str]] = {}
+        for k in keys:
+            hit = self.lookup_page_anchor(k)
+            if hit is not None:
+                out[k] = hit
+        return out
+
     def decl_hrefs(self) -> dict[str, str]:
         return self._lib.decl_hrefs([m.page for m in self._modules])
 
@@ -1142,7 +1152,8 @@ class Site:
                   "_expr_text_cache", "_lean_lookup_cache", "_lean_lookup_pa_cache", "_lean_prefix_cache", "_lean_resolvers", "_witnessed_li_cache",
                   "_native_lean_proofs", "_native_highlighter", "_cleanup", "_view_renderer", "_live", "_memos", "_lean_decl_hrefs",
                   "_view_strings", "_view_strings_sent", "_view_macros", "_view_legends", "_view_held", "_cell_table",
-                  "_proofs_aside", "_conditional_proofs", "_links_aside", "_links_thread"):
+                  "_proofs_aside", "_conditional_proofs", "_links_aside", "_links_thread",
+                  "_cell_reason_dict", "_own_conditions", "_reasons_1", "_no_conditions", "_col_space_ids"):
             state.pop(k, None)
         return state
 
@@ -3531,10 +3542,9 @@ class Site:
             return None
         # (a value's reason is asked for wherever the value is a premise: remembered by the cell,
         # which the memo holds so that its identity stays its own)
-        memos = self.__dict__.get("_memos")
-        cells = memos.get("cell_reason") if memos is not None else None
+        cells = self.__dict__.get("_cell_reason_dict")
         if cells is None:
-            cells = self._cell_reasons
+            cells = self.__dict__["_cell_reason_dict"] = self._cell_reasons
         cid = id(cell)
         hit = cells.get(cid)
         if hit is not None and hit[0] is cell:
@@ -4683,19 +4693,26 @@ class Site:
             compact_module(m, shown[m.page], None if m.source_file is not None
                            else (self.repo_root / m.path).read_bytes())
 
-    def _lean_target(self, name: str | None, subject: tuple[str, str] | None, where: str) -> tuple[str, str] | None:
+    def _lean_target(self, name: str | None, subject: tuple[str, str] | None, where: str,
+                     anchor_map: dict[str, tuple[str, str]] | None = None) -> tuple[str, str] | None:
         """Prefer the defining declaration, then the exact expression in the record."""
         if self.lean_dir is None:
             return None
         if name and name != "instance":
-            if isinstance(self.lean_decl, _LazyDeclMap):
+            if anchor_map is not None:
+                hit = anchor_map.get(name)
+                if hit is not None:
+                    return hit
+            elif isinstance(self.lean_decl, _LazyDeclMap):
                 hit = self.lean_decl.lookup_page_anchor(name)
                 if hit is not None:
                     return hit
             elif name in self.lean_decl:
                 m, d = self.lean_decl[name]
                 return m.page, d.anchor
-        if name and name.startswith(LIBRARY + ".") and name not in self.lean_decl and name not in self.lean_module:
+        if name and name.startswith(LIBRARY + ".") and (
+            (anchor_map is not None and name not in anchor_map) or (anchor_map is None and name not in self.lean_decl)
+        ) and name not in self.lean_module:
             raise SiteError(f"{where}: Lean declaration {name!r} is not in the Lean library under {self.lean_dir}")
         if subject is not None and subject in self.check_anchor:
             return self.check_anchor[subject]
@@ -4703,25 +4720,33 @@ class Site:
             return None
         raise SiteError(f"{where}: missing Lean declaration or original proof field {name!r}")
 
-    def _index_terms(self):
+    def _index_terms(self, anchor_map: dict[str, tuple[str, str]] | None = None):
         """Display original terms that do not have a local declaration page."""
-        lazy = self.lean_decl if isinstance(self.lean_decl, _LazyDeclMap) else None
+        lazy = self.lean_decl if (anchor_map is None and isinstance(self.lean_decl, _LazyDeclMap)) else None
+        check_anchor = self.check_anchor
+        terms_map = self.terms
+
         def add(kind, key, term):
-            if not term or (kind, key) in self.check_anchor:
+            if not term or (kind, key) in check_anchor:
                 return
-            if lazy is not None:
+            if anchor_map is not None:
+                hit = anchor_map.get(term)
+                if hit is not None:
+                    check_anchor[kind, key] = hit
+                    return
+            elif lazy is not None:
                 hit = lazy.lookup_page_anchor(term)
                 if hit is not None:
-                    self.check_anchor[kind, key] = hit
+                    check_anchor[kind, key] = hit
                     return
             elif term in self.lean_decl:
                 module, decl = self.lean_decl[term]
-                self.check_anchor[kind, key] = module.page, decl.anchor
+                check_anchor[kind, key] = module.page, decl.anchor
                 return
             page = f"lean/terms/{kind}.html"
             anchor = f"{kind}-{key.replace('/', '--')}"
-            self.terms.setdefault(page, {})[anchor] = (key, term)
-            self.check_anchor[kind, key] = page, anchor
+            terms_map.setdefault(page, {})[anchor] = (key, term)
+            check_anchor[kind, key] = page, anchor
 
         def proof(kind, key, record):
             if record.status == "lean":
@@ -4762,11 +4787,61 @@ class Site:
             return
         c = self.c
 
-        self._index_terms()
+        lazy_decl = self.lean_decl if isinstance(self.lean_decl, _LazyDeclMap) else None
+        anchor_map: dict[str, tuple[str, str]] | None = None
+        if lazy_decl is not None:
+            # Batch-resolve every declaration name referenced by `_index_terms` and
+            # `_resolve_lean_links` in a single Rust FFI call instead of ~30,000 individual lookups.
+            needed: set[str] = set()
+            for group in (c.properties, c.operators, c.axioms):
+                for rec in group.values():
+                    if rec.lean:
+                        needed.add(rec.lean)
+            for t in c.theorems.values():
+                if t.status == "lean":
+                    if t.lean:
+                        needed.add(t.lean)
+                    if t.lean_proof:
+                        needed.add(t.lean_proof)
+            for sp in c.spaces.values():
+                if sp.lean and sp.lean.get("type"):
+                    needed.add(sp.lean["type"])
+                for v in sp.values.values():
+                    if v.value == "independent":
+                        for cs in v.cases:
+                            if cs.status == "lean":
+                                if cs.lean:
+                                    needed.add(cs.lean)
+                                if cs.lean_proof:
+                                    needed.add(cs.lean_proof)
+                    elif v.status == "lean":
+                        if v.lean:
+                            needed.add(v.lean)
+                        if v.lean_proof:
+                            needed.add(v.lean_proof)
+                for r in sp.results.values():
+                    if r.lean:
+                        needed.add(r.lean)
+            for f in c.families.values():
+                if f.lean and f.lean.get("space"):
+                    needed.add(f.lean["space"])
+                for v in f.values.values():
+                    if v.status == "lean":
+                        if v.lean:
+                            needed.add(v.lean)
+                        if v.lean_proof:
+                            needed.add(v.lean_proof)
+                for r in f.results.values():
+                    if r.lean:
+                        needed.add(r.lean)
+            needed.discard("instance")
+            needed.add("inferInstance")
+            anchor_map = lazy_decl.lookup_page_anchors_batch(needed)
+
+        self._index_terms(anchor_map)
 
         seen_uses: dict[tuple[str, str], set[tuple[Markup, str]]] = {}
 
-        lazy_decl = self.lean_decl if isinstance(self.lean_decl, _LazyDeclMap) else None
         pred_phrase = self._predicate_phrase
         pred_cache: dict[tuple[str, bool], str] = {}
         lean_target = self._lean_target
@@ -4805,19 +4880,21 @@ class Site:
 
         for tid, t in c.theorems.items():
             if t.status == "lean":
-                add(("theorem", tid), lean_target(t.lean, ("theorem", tid), f"theorem {tid}"),
+                add(("theorem", tid), lean_target(t.lean, ("theorem", tid), f"theorem {tid}", anchor_map),
                     Markup(f"Theorem: {self.name('theorem', tid)}"), f"theorems/{tid}.html")
         for sid, sp in c.spaces.items():
             if sp.lean:
                 typ, mod = sp.lean.get("type"), sp.lean.get("module")
-                if lazy_decl is not None and typ and (hit := lazy_decl.lookup_page_anchor(typ)) is not None:
+                if anchor_map is not None and typ and (hit := anchor_map.get(typ)) is not None:
+                    target = hit
+                elif lazy_decl is not None and anchor_map is None and typ and (hit := lazy_decl.lookup_page_anchor(typ)) is not None:
                     target = hit
                 elif lazy_decl is None and typ in self.lean_decl:
                     target = (self.lean_decl[typ][0].page, self.lean_decl[typ][1].anchor)
                 elif mod in self.lean_module:
                     target = (self.lean_module[mod].page, "")
                 else:
-                    target = lean_target(None, ("space", sid), f"space {sid}")
+                    target = lean_target(None, ("space", sid), f"space {sid}", anchor_map)
                 add(("space", sid), target, Markup(f"Space: {self.name('space', sid)}"), self.href("space", sid))
             sp_subj_esc = None
             sp_prop_prefix = None
@@ -4832,7 +4909,7 @@ class Site:
                             key = f"{sid}/{pid}/{k}"
                             pred = f"{sp_subj_esc} {cached_pred(pid, bool(cs.value))}"
                             axs = ", ".join(str(self.axiom_literal_markup(a)) for a in cs.axioms)
-                            add(("case", key), lean_target(cs.lean, ("case", key), f"spaces/{sid}/{pid} case {k}"),
+                            add(("case", key), lean_target(cs.lean, ("case", key), f"spaces/{sid}/{pid} case {k}", anchor_map),
                                 Markup(f"{pred} (assuming {axs})"),
                                 f"{sp_prop_prefix}{pid}")
                 elif v.status == "lean":
@@ -4842,12 +4919,12 @@ class Site:
                                           else f"{self.href('space', sid)}#p-")
                     phrase = cached_pred(pid, v.bool_value is not False)
                     add(("value", f"{sid}/{pid}"),
-                        lean_target(v.lean, ("value", f"{sid}/{pid}"), f"spaces/{sid}/{pid}"),
+                        lean_target(v.lean, ("value", f"{sid}/{pid}"), f"spaces/{sid}/{pid}", anchor_map),
                         Markup(f"{sp_subj_esc} {phrase}"),
                         f"{sp_prop_prefix}{pid}")
             for r in sp.results.values():
                 if r.status == "lean":
-                    add(("result", r.key), self._lean_target(r.lean, ("result", r.key), f"spaces/{r.key}"),
+                    add(("result", r.key), lean_target(r.lean, ("result", r.key), f"spaces/{r.key}", anchor_map),
                         Markup(f"{self.name('space', sid)}: {self.result_name(r)}"),
                         self.href("space", sid, self.result_anchor(r.id)))
         for fid, f in c.families.items():
@@ -4855,16 +4932,16 @@ class Site:
                 continue
             mod = f.lean.get("module")
             target = ((self.lean_module[mod].page, "") if mod in self.lean_module
-                      else self._lean_target(None, ("family", fid), f"family {fid}"))
+                      else lean_target(None, ("family", fid), f"family {fid}", anchor_map))
             add(("family", fid), target, Markup(f"Family: {self.name('family', fid)}"), self.href("family", fid))
             for v in f.values.values():
                 if v.status == "lean":
-                    add(("family-value", v.key), self._lean_target(v.lean, ("family-value", v.key), f"families/{v.key}"),
+                    add(("family-value", v.key), lean_target(v.lean, ("family-value", v.key), f"families/{v.key}", anchor_map),
                         Markup(f"{self.name('family', fid)}: {self.family_value_phrase(v)}"),
                         self.href("family", fid, self.family_value_anchor(v.id)))
             for r in f.results.values():
                 if r.status == "lean":
-                    add(("result", r.key), self._lean_target(r.lean, ("result", r.key), f"families/{r.key}"),
+                    add(("result", r.key), lean_target(r.lean, ("result", r.key), f"families/{r.key}", anchor_map),
                         Markup(f"{self.name('family', fid)}: {self.result_name(r)}"),
                         self.href("family", fid, self.result_anchor(r.id)))
         for sid, sp in c.spaces.items():
