@@ -22,5 +22,5 @@ of upper sets are upper sets.
 
 ## Description
 
-The space is [acyclic](acyclic.md) and has a
+The space is [rigid](rigid.md) and [acyclic](acyclic.md). It has a
 [nonabelian fundamental group](abelian-fundamental-group.md).
