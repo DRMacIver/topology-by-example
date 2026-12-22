@@ -58,12 +58,22 @@ private theorem generators [WellQuasiOrderedLE P] (U : Set P) :
     (Topology.IsLowerSet.isOpen_iff_isLowerSet.mpr (IsLowerSet.Iic x)) le_rfl
   exact ⟨e, hem, hel⟩
 
+private theorem test_generators {U E : Set P} (hs : E ⊆ U)
+    (hg : ∀ x ∈ U, ∃ e ∈ E, e ≤ x) (hu : IsUpperSet U) {x y : P}
+    (h : ∀ e ∈ E, e ≤ x ↔ e ≤ y) : x ∈ U ↔ y ∈ U := by
+  have gen (z : P) : z ∈ U ↔ ∃ e ∈ E, e ≤ z :=
+    ⟨hg z, fun ⟨e, he, hle⟩ ↦ hu hle (hs he)⟩
+  rw [gen x, gen y]
+  exact exists_congr fun e ↦ and_congr_right (h e)
+
 /-- If one part of a partition is well-partially-ordered and the other is
 dually well-partially-ordered, every finite subset lies in a finite retract.
-The partition imposes no conditions on the order between the two parts. -/
+The retraction maps each part into itself and reflects comparisons between parts. -/
 theorem finite_retract_of_partition (A : Set P) [WellQuasiOrderedLE ↥A]
     [WellQuasiOrderedLE (↥(Aᶜ))ᵒᵈ] {D : Set P} (hD : D.Finite) :
-    ∃ S : Set P, S.Finite ∧ D ⊆ S ∧ ∃ r : P → S, Monotone r ∧ ∀ s : S, r s.val = s := by
+    ∃ S : Set P, S.Finite ∧ D ⊆ S ∧ ∃ r : P → S, Monotone r ∧ (∀ s : S, r s.val = s) ∧
+      (∀ x, (r x).val ∈ A ↔ x ∈ A) ∧ ∀ a ∈ A, ∀ b ∉ A,
+        (r a ≤ r b ↔ a ≤ b) ∧ (r b ≤ r a ↔ b ≤ a) := by
   classical
   let B := (↥(Aᶜ))ᵒᵈ
   let j (b : B) := (ofDual b).val
@@ -87,24 +97,29 @@ theorem finite_retract_of_partition (A : Set P) [WellQuasiOrderedLE ↥A]
     by_cases hx : x ∈ A
     · exact Or.inl ⟨⟨x, hx⟩, rfl⟩
     exact Or.inr ⟨toDual ⟨x, hx⟩, rfl⟩
+  have cross (a : A) (b : B) :
+      (t a.val ≤ t (j b) ↔ a.val ≤ j b) ∧ (t (j b) ≤ t a.val ↔ j b ≤ a.val) := by
+    rw [ha, hb]
+    have above (p : A × B) (hp : p ∈ M) : p ≤ (f a, g b) ↔ p ≤ (a, b) := by
+      have hp₁ : p.1 ∈ Prod.fst '' M := mem_image_of_mem _ hp
+      have hp₂ : p.2 ∈ Prod.snd '' M := mem_image_of_mem _ hp
+      exact ⟨fun h ↦ ⟨rf _ (Or.inr hp₁) _ h.1, rg _ (Or.inr hp₂) _ h.2⟩,
+        fun h ↦ ⟨(ff _ (Or.inr hp₁)).ge.trans (mf h.1),
+          (fg _ (Or.inr hp₂)).ge.trans (mg h.2)⟩⟩
+    refine ⟨not_iff_not.mp (test_generators hsn hgn ?_ (fun e he ↦ above e (Or.inr he))),
+      test_generators hsl hgl ?_ (fun e he ↦ above e (Or.inl he))⟩
+    · intro p q h hp hc
+      exact hp ((show p.1.val ≤ q.1.val from h.1).trans
+        (hc.trans (show j q.2 ≤ j p.2 from h.2)))
+    intro p q h hp
+    exact (show j q.2 ≤ j p.2 from h.2).trans ((show j p.2 ≤ p.1.val from hp).trans h.1)
   have ht : Monotone t := by
     intro x y h
     rcases cases x with ⟨a, rfl⟩ | ⟨b, rfl⟩ <;> rcases cases y with ⟨c, rfl⟩ | ⟨d, rfl⟩
     · rw [ha, ha]
       exact mf (show a ≤ c from h)
-    · rw [ha, hb]
-      by_contra hn'
-      obtain ⟨p, hp, hle⟩ := hgn (f a, g d) hn'
-      have hp' : p ∈ M := Or.inr hp
-      have h₁ : p.1 ≤ a := rf _ (Or.inr (mem_image_of_mem _ hp')) _ hle.1
-      have h₂ : j d ≤ j p.2 := rg _ (Or.inr (mem_image_of_mem _ hp')) _ hle.2
-      exact hsn hp ((show p.1.val ≤ a.val from h₁).trans (h.trans h₂))
-    · rw [hb, ha]
-      obtain ⟨p, hp, hle⟩ := hgl (c, b) h
-      have hp' : p ∈ M := Or.inl hp
-      have h₁ : p.1 ≤ f c := (ff _ (Or.inr (mem_image_of_mem _ hp'))).ge.trans (mf hle.1)
-      have h₂ : p.2 ≤ g b := (fg _ (Or.inr (mem_image_of_mem _ hp'))).ge.trans (mg hle.2)
-      exact (show j (g b) ≤ j p.2 from h₂).trans ((show j p.2 ≤ p.1.val from hsl hp).trans h₁)
+    · exact (cross a d).1.mpr h
+    · exact (cross c b).2.mpr h
     · rw [hb, hb]
       exact mg (show d ≤ b from h)
   have hfin : (range t).Finite := by
@@ -113,17 +128,25 @@ theorem finite_retract_of_partition (A : Set P) [WellQuasiOrderedLE ↥A]
     rcases cases x with ⟨a, rfl⟩ | ⟨b, rfl⟩
     · exact Or.inl ⟨_, mem_range_self a, (ha a).symm⟩
     · exact Or.inr ⟨_, mem_range_self b, (hb b).symm⟩
-  refine ⟨range t, hfin, ?_, fun x ↦ ⟨t x, mem_range_self x⟩, fun _ _ h ↦ ht h, ?_⟩
+  refine ⟨range t, hfin, ?_, fun x ↦ ⟨t x, mem_range_self x⟩, fun _ _ h ↦ ht h,
+    ?_, ?_, fun a ha' b hb' ↦ cross ⟨a, ha'⟩ (toDual ⟨b, hb'⟩)⟩
   · intro x hx
     refine ⟨x, ?_⟩
     rcases cases x with ⟨a, rfl⟩ | ⟨b, rfl⟩
     · rw [ha, ff a (Or.inl hx)]
     · rw [hb, fg b (Or.inl hx)]
-  rintro ⟨_, x, rfl⟩
-  apply Subtype.ext
-  change t (t x) = t x
+  · rintro ⟨_, x, rfl⟩
+    apply Subtype.ext
+    change t (t x) = t x
+    rcases cases x with ⟨a, rfl⟩ | ⟨b, rfl⟩
+    · rw [ha, ha, ef]
+    · rw [hb, hb, eg]
+  intro x
+  change t x ∈ A ↔ x ∈ A
   rcases cases x with ⟨a, rfl⟩ | ⟨b, rfl⟩
-  · rw [ha, ha, ef]
-  · rw [hb, hb, eg]
+  · rw [ha]
+    exact iff_of_true (f a).property a.property
+  · rw [hb]
+    exact iff_of_false (ofDual (g b)).property (ofDual b).property
 
 end TopologyByExample.ArtinianSpace
