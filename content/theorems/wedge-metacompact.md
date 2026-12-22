@@ -18,9 +18,7 @@ Let $X$ and $Y$ each [have a closed point](../properties/has-closed-point.md). T
 
 ## Proof
 
-Each summand is a closed subspace of $X\vee Y$, and metacompactness passes to closed subspaces.
-
-Conversely, suppose that $X$ and $Y$ are metacompact, and let $\mathcal U$ be an open cover of $X\vee Y$.
+*If both summands are metacompact, so is the wedge.* Suppose that $X$ and $Y$ are metacompact, and let $\mathcal U$ be an open cover of $X\vee Y$.
 Write $g$ for the glued point and choose $U_0\in\mathcal U$ containing it. The traces of the members of
 $\mathcal U$ on $X$ form an open cover of $X$, which has a point-finite open refinement
 $\mathcal V$. Let $\mathcal W$ be such a refinement in $Y$. Put
@@ -29,4 +27,5 @@ The point $g$ is closed, and an open subset of a summand missing $g$ is open in 
 members of $\mathcal R$ are open. They cover $X\vee Y$, and each lies in a member of $\mathcal U$.
 A point of $X\setminus\{g\}$ lies in no set $W\setminus\{g\}$ and in finitely many members of $\mathcal V$, and
 symmetrically for $Y\setminus\{g\}$. The point $g$ lies only in $U_0$. So $\mathcal R$ is point-finite.
-$\blacksquare$
+
+*If the wedge is metacompact, so are both summands.* Each summand is a closed subspace of $X\vee Y$, and metacompactness passes to closed subspaces. $\blacksquare$

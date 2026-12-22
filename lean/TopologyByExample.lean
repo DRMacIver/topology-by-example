@@ -759,6 +759,7 @@ public import TopologyByExample.Theorems.AttachLimits
 public import TopologyByExample.Theorems.ClosedExtensionStabilizers
 public import TopologyByExample.Theorems.CrownStrata
 public import TopologyByExample.Theorems.DenseStrataCovers
+public import TopologyByExample.Theorems.DuplicateLocallyConnected
 public import TopologyByExample.Theorems.PairedPlaneCompact
 public import TopologyByExample.Spaces.OrdinalChainStar
 public import TopologyByExample.Spaces.CountableMetrizableWitnesses
@@ -1542,6 +1543,8 @@ public import TopologyByExample.Theorems.CoreCompactFan
 public import TopologyByExample.Theorems.AlephOneCoherence
 public import TopologyByExample.Theorems.CoherentArcSplice
 public import TopologyByExample.Theorems.CompactRemainders
+public import TopologyByExample.Theorems.ProductCovering
+public import TopologyByExample.Theorems.ProductFactors
 public import TopologyByExample.Theorems.PseudonormalClosedPoints
 public import TopologyByExample.Theorems.PaintedLeaves
 public import TopologyByExample.Theorems.DoorSymmetry
@@ -1553,6 +1556,7 @@ public import TopologyByExample.Theorems.CountableBoxes
 public import TopologyByExample.Theorems.OrbitCcc
 public import TopologyByExample.Theorems.CozeroProducts
 public import TopologyByExample.Theorems.PytkeevSubsequences
+public import TopologyByExample.Theorems.SharpBouquetCovering
 public import TopologyByExample.Theorems.SheetStrata
 public import TopologyByExample.Theorems.SigmaCompactTotallySeparated
 public import TopologyByExample.Theorems.SpaceStrata
@@ -3237,6 +3241,7 @@ public import TopologyByExample.Theorems.RothbergerArcs
 public import TopologyByExample.Theorems.DiagonalStrategies
 public import TopologyByExample.Theorems.SubparacompactPaths
 public import TopologyByExample.Theorems.TwoShrinkings
+public import TopologyByExample.Theorems.UniformConeReflections
 public import TopologyByExample.Theorems.UnitCommutativity
 public import TopologyByExample.Theorems.WCompactCovers
 public import TopologyByExample.Theorems.WFiltered

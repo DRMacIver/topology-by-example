@@ -18,9 +18,7 @@ Let $X$ and $Y$ each [have a closed point](../properties/has-closed-point.md). T
 
 ## Proof
 
-Each summand is a closed subspace of $X\vee Y$, and countable paracompactness passes to closed subspaces.
-
-Conversely, suppose that $X$ and $Y$ are countably paracompact, and let $\mathcal U$ be a countable open cover of $X\vee Y$.
+*If both summands are countably paracompact, so is the wedge.* Suppose that $X$ and $Y$ are countably paracompact, and let $\mathcal U$ be a countable open cover of $X\vee Y$.
 Write $g$ for the glued point and choose $U_0\in\mathcal U$ containing it. The traces of the members of
 $\mathcal U$ on $X$ form a countable open cover of $X$, which has a locally finite open refinement
 $\mathcal V$. Let $\mathcal W$ be such a refinement in $Y$. Put
@@ -33,4 +31,6 @@ neighbourhood $N$ in $X$ meeting finitely many members of $\mathcal V$. Then $N\
 $X\vee Y$, misses $Y$, and meets finitely many members of $\mathcal R$. The same holds in
 $Y\setminus\{g\}$. Finally, take open neighbourhoods $N$ of $g$ in $X$ and $N'$ of $g$ in $Y$ meeting
 finitely many members of $\mathcal V$ and of $\mathcal W$ respectively. Then $N\cup N'$ is an open
-neighbourhood of $g$ in $X\vee Y$ meeting finitely many members of $\mathcal R$. $\blacksquare$
+neighbourhood of $g$ in $X\vee Y$ meeting finitely many members of $\mathcal R$.
+
+*If the wedge is countably paracompact, so are both summands.* Each summand is a closed subspace of $X\vee Y$, and countable paracompactness passes to closed subspaces. $\blacksquare$

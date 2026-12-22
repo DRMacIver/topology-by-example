@@ -18,10 +18,10 @@ Let $X$ and $Y$ each [have a closed point](../properties/has-closed-point.md). T
 
 ## Proof
 
-The map $X\vee Y\to X$ that is the identity on $X$ and sends $Y$ to the basepoint is a continuous
-surjection, and similarly for $Y$. A continuous image of a pseudocompact space is pseudocompact, so
-both summands are pseudocompact when $X\vee Y$ is.
-
-Conversely, suppose that $X$ and $Y$ are pseudocompact and let $f:X\vee Y\to\mathbb R$ be continuous. Its
+*If both summands are pseudocompact, so is the wedge.* Suppose that $X$ and $Y$ are pseudocompact and let $f:X\vee Y\to\mathbb R$ be continuous. Its
 restrictions to $X$ and to $Y$ are continuous, hence bounded. The two summands cover $X\vee Y$,
-so $f$ is bounded. $\blacksquare$
+so $f$ is bounded.
+
+*If the wedge is pseudocompact, so are both summands.* The map $X\vee Y\to X$ that is the identity on $X$ and sends $Y$ to the basepoint is a continuous
+surjection, and similarly for $Y$. A continuous image of a pseudocompact space is pseudocompact, so
+both summands are pseudocompact when $X\vee Y$ is. $\blacksquare$
