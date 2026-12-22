@@ -1082,6 +1082,28 @@ class OperatorEngine:
             self._solvers[op_id] = s
         return s
 
+    def coded_results(self, op_id: str, seconds: Sequence[tuple[Mapping[str, bool], bool]],
+                      firsts: Sequence[tuple[Mapping[str, bool], bool]], code: Any,
+                      ) -> set[tuple[str, bool]] | None:
+        """:meth:`forced_result_literals` for every pair of arguments of a binary operator, as
+        rows coded by ``code`` (``finite_sums.RowCode``). Each argument comes with a flag, and a
+        result is flagged if either of its arguments is. ``None`` without the Rust kernel."""
+        if op_id in self._solvers or not hasattr(_NATIVE_UNIT, "sign_rows"):
+            return None
+        op = self.operators[op_id]
+        propagator, op_given = self._propagator(op.arity)
+        units = {self.theory.all_props[abs(cl[0]) - 1]: cl[0] > 0
+                 for cl in self.theory.zfc_clauses if len(cl) == 1}
+        rows = propagator.sign_rows(
+            op_given[op_id],
+            [(self.arg_literals(row, op.arg2_offset), flag) for row, flag in seconds],
+            [(self.arg_literals(row, op.arg1_offset), flag) for row, flag in firsts],
+            code.columns(self.theory.var, op.result_offset, units),
+        )
+        if rows is None:
+            raise ValueError(f"inconsistent {op_id} of unconditional sum inputs")
+        return set(rows)
+
     def arg_literals(self, vals: Mapping[str, bool], offset: int = 0) -> list[int]:
         """The assumption literals stating ``vals`` of the argument whose variables start after
         ``offset`` (0 for the first argument, ``theory.nvars`` for the second of a binary

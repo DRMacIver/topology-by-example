@@ -31,6 +31,17 @@ enum AssumeSResult {
     TouchedS,
 }
 
+/// A variable to describe in [`UnitPropagator::sign_rows`].
+#[derive(Debug, Clone, Copy)]
+pub struct SignColumn {
+    /// 0 for a column without a variable
+    pub var: u32,
+    /// the value written as `0`
+    pub zero: bool,
+    /// the character for a variable without a value
+    pub absent: u8,
+}
+
 /// A clause set ready for propagations.
 #[derive(Debug, Clone)]
 pub struct UnitPropagator {
@@ -897,6 +908,63 @@ impl UnitPropagator {
         }
         self.undo();
         Ok(out)
+    }
+
+    /// The distinct results of an operator on every pair of a member of `outer` and one of
+    /// `inner`, written as strings of signs, for the finite sums of `finite_sums.py`.
+    ///
+    /// Each argument is a list of literals with a flag, and a result carries whether either of
+    /// its arguments is flagged. Character `i` of the string describes `columns[i]`: `b'0'` or
+    /// `b'1'` if [`Self::propagate`] sets its variable to its `zero` value or to the other one,
+    /// and `absent` if it does neither. `Ok(None)` if a pair of arguments is inconsistent.
+    #[allow(clippy::type_complexity)]
+    pub fn sign_rows(
+        &mut self,
+        given: &[i32],
+        outer: &[(Vec<i32>, bool)],
+        inner: &[(Vec<i32>, bool)],
+        columns: &[SignColumn],
+    ) -> Result<Option<Vec<(Vec<u8>, bool)>>, ()> {
+        if !self.grow(given) || outer.iter().chain(inner).any(|(lits, _)| !self.grow(lits)) {
+            return Err(());
+        }
+        let mut found = rustc_hash::FxHashSet::default();
+        let mut consistent = self.assume_batch(given);
+        if consistent {
+            let mark = self.trail.len();
+            // Values set by the clauses or by `given` are not among those propagated.
+            let vars: Vec<Option<usize>> = columns
+                .iter()
+                .map(|c| (c.var as usize).checked_sub(1).filter(|&v| self.assign.get(v) == Some(&0)))
+                .collect();
+            let mut signs = vec![0u8; columns.len()];
+            'pairs: for (shared, flag) in outer {
+                consistent = self.assume_batch(shared);
+                if !consistent {
+                    break;
+                }
+                let mut local = self.compact_at_mark();
+                let kept = local.trail.len();
+                for (assumptions, other) in inner {
+                    consistent = local.assume_batch(assumptions);
+                    if !consistent {
+                        break 'pairs;
+                    }
+                    for ((sign, var), column) in signs.iter_mut().zip(&vars).zip(columns) {
+                        *sign = match var.map_or(0, |v| local.assign[v]) {
+                            0 => column.absent,
+                            value => b'0' + u8::from((value == 1) != column.zero),
+                        };
+                    }
+                    local.undo_to(kept);
+                    let key = (signs.clone(), *flag || *other);
+                    found.insert(key);
+                }
+                self.undo_to(mark);
+            }
+        }
+        self.undo();
+        Ok(consistent.then(|| found.into_iter().collect()))
     }
 
     /// Prepare direct `assign` checks for `read_edge_fast` when all `ambient` and `targets`
@@ -2819,5 +2887,27 @@ mod tests {
             assert_eq!(got, Ok(sweep), "sweep {round}");
         }
         assert!(forced_back > 100 && found > 10_000, "{forced_back} {found}");
+    }
+
+    #[test]
+    fn sign_rows_describe_the_propagations_of_all_pairs() {
+        // Variables 1, 2 | 3, 4 | results 5, 6, 7: 5 = 1 and 3, 6 = 2 or 4, 7 is set by 8 alone.
+        let clauses = [
+            vec![-5, 1], vec![-5, 3], vec![5, -1, -3],
+            vec![6, -2], vec![6, -4], vec![-6, 2, 4],
+            vec![-8, 7],
+        ];
+        let mut p = UnitPropagator::new(&clauses.map(|c| c.to_vec())).unwrap();
+        let col = |var, zero, absent| SignColumn { var, zero, absent };
+        let columns = [col(5, true, b'?'), col(6, false, b'?'), col(7, false, b'1'), col(0, false, b'?')];
+        let outer = [(vec![1, -2], false), (vec![-1], true)];
+        let inner = [(vec![3, -4], false), (vec![-4], false), (vec![-4], true)];
+        let mut got = p.sign_rows(&[8], &outer, &inner, &columns).unwrap().unwrap();
+        got.sort();
+        let row = |signs: &str, flag| (signs.as_bytes().to_vec(), flag);
+        assert_eq!(got, vec![row("001?", false), row("1?1?", true), row("?01?", false), row("?01?", true)]);
+        // The propagator is as before, also after a contradiction.
+        assert_eq!(p.sign_rows(&[8], &[(vec![5], false)], &[(vec![-1], false)], &columns), Ok(None));
+        assert_eq!(p.propagate(&[], &[1, 3]), Ok(Some(vec![1, 3, 5])));
     }
 }
