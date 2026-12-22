@@ -6,10 +6,10 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 59 of the 101 occur, and Lean proves this for 58 of them.** The other one is CH with
+**At least 60 of the 101 occur, and Lean proves this for 59 of them.** The other one is CH with
 Souslin's hypothesis, due to Jensen.
-The published [Judah–Shelah model](https://shelah.logic.at/files/95365/336.pdf) gives one more, so **at least 60 occur, and
-59 of them are identified**. What is left mostly involves Souslin's hypothesis without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
+What is left mostly involves Souslin's hypothesis
+without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
 
 Nine of the library models were added for this note. Models 9a to 9e add
 [random reals](#adding-many-random-reals), and 11a, 13a, A1 and B1
@@ -62,18 +62,12 @@ An entry names a model. A dash marks an assignment not settled here.
 | 10 | 1 | 1 | > | 1 | 1 | | 13a | Miller/$R$ | 13 | Miller/$R$ | – | – |
 | 11 | 1 | 1 | 1 | 1 | > | no partition | – | – | wide trees | – | – | – |
 | 11P | 1 | 1 | 1 | 1 | > | partition | 9a | – | 9 | – | – | – |
-| 12 | 1 | 1 | 1 | 1 | 1 | no partition | – | – | partition posets | – | b | – |
-| 12P | 1 | 1 | 1 | 1 | 1 | partition | B1, short | – | B, short | – | b | – |
+| 12 | 1 | 1 | 1 | 1 | 1 | no partition | – | – | partition posets | – | coding | – |
+| 12P | 1 | 1 | 1 | 1 | 1 | partition | B1, short | – | B, short | – | – | – |
 
 Here r/MA means many random reals over a model of Martin's axiom, r/rMA the same over a model of the
 restricted axiom described below, FS is the Fischer–Steprāns model, and
-*big* is the poset with big families, and *tree* and *short* refer to the constructions below. The letter b marks a
-model which realises **at least one** of the places with that letter. It is not
-counted among the 59.
-
-* **b** is the [Judah–Shelah model](https://shelah.logic.at/files/95365/336.pdf), with a
-  $Q$-set, the Sacks property and, by the [earlier note](topological-extremes.md), a Souslin
-  tree. What is missing is whether $[0,1]$ has the partition.
+*big* is the poset with big families, and *tree* and *short* refer to the constructions below.
 
 ## Changing one thing at a time
 
@@ -497,6 +491,16 @@ the avoiding posets, with this property in place of the ideal of small sets, sho
 The other posets keep it as well. This gives **cell 1, $Q$ T**, and with stages forcing with Souslin trees it gives **cell 1, $Q$ S**. Both are
 [proved in Lean](../../lean/TopologyByExample/Forcing/TowerQSet/Realised.lean).
 
+### Coding a $Q$-set with small $\mathfrak d$
+
+This follows [Judah and Shelah](https://shelah.logic.at/files/95365/336.pdf). Under CH there is a sequence $B_i$, $i<\omega_1$, of infinite subsets of $\omega$,
+decreasing modulo finite sets, whose gaps eventually outgrow any given function. Put $A_i=B_i\setminus B_{i+1}$. For $Y\subseteq\omega_1$ a condition is a partial function
+$\omega\to2$, undefined on almost all of some $B_i$, which on each $A_j$, $j<i$, is almost constant with value $1$ if $j\in Y$ and $0$ if not. The
+generic function makes $\{A_i:i\in Y\}$ a relative $F_\sigma$ in $\{A_i:i<\omega_1\}$. The poset is proper, has the Sacks property and keeps Souslin trees. We iterate these
+posets and the partition posets with countable supports, and treat every $Y$ and every point-countable family. In the result $\{A_i:i<\omega_1\}$ is a $Q$-set,
+$\mathfrak d=\operatorname{non}(\mathcal M)=\aleph_1$, a Souslin tree of the ground model survives, and there is no partition. This gives **cell 12, $Q$ T**, and it is
+[proved in Lean](../../lean/TopologyByExample/Forcing/BoundedQSet/Realised.lean).
+
 ### Big families of finite sets
 
 For cell 4 we want $\mathfrak s>\aleph_1$ and $\mathfrak b=\operatorname{cov}(\mathcal M)=\aleph_1$. Call a family $Z$ of nonempty finite subsets of $\omega$ *big* if for
@@ -556,8 +560,8 @@ Souslin tree. This is [proved in Lean](../../lean/TopologyByExample/Forcing/Powe
 
 ## What remains
 
-Of the 42 assignments not identified, 27 have Souslin's hypothesis and 15 a Souslin tree. By row, 12 are power,
-8 plain and 22 $Q$. Cell 2 is the only one with no model at all.
+Of the 41 assignments not identified, 27 have Souslin's hypothesis and 14 a Souslin tree. By row, 12 are power,
+8 plain and 21 $Q$. Cell 2 is the only one with no model at all.
 
 I found no new implication, so 101 may still be too large. The open places fall into groups.
 

@@ -14,8 +14,8 @@ import TopologyByExample.Forcing.ProperModels.MathiasCohenModel
 # Profiles without Souslin trees from countable support iterations
 
 Countable support iterations which alternate a poset destroying all Souslin trees with Mathias,
-Cohen or Miller forcing, or with the forcing with big families of finite sets, give profiles with no Souslin trees and no uncountable `Q`-sets. Each occurs
-with `2^ℵ₁ > 𝔠` and with `2^ℵ₁ = 𝔠`.
+Cohen or Miller forcing, or with the forcing with big families of finite sets, give profiles with
+no Souslin trees and no uncountable `Q`-sets. Each occurs with `2^ℵ₁ > 𝔠` and with `2^ℵ₁ = 𝔠`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
