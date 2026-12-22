@@ -994,3 +994,58 @@ fn connected_fibres_compose_only_over_open_or_closed_maps() {
         assert!(yes, "{detail}");
     }
 }
+
+/// Two indiscrete points mapped to one point have a finite fibre that is not totally disconnected.
+#[test]
+fn finite_fibres_are_not_assumed_totally_disconnected() {
+    let engine = load_engine();
+    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
+    for query in [
+        "forall(x, forall(y, finite_to_one_surjects(x, y) -> light_surjects(x, y)))",
+        "exists(x, exists(y, finite_to_one_surjects(x, y) & ~light_surjects(x, y)))",
+        "forall(x, forall(y, forall(z, (surjects(finite-to-one, x, y) & surjects(light, y, z)) -> surjects(light, x, z))))",
+        // True, since a finite T₁ fibre is discrete, but the engine has no rule for it.
+        "forall(x, forall(y, (t1(x) & finite_to_one_surjects(x, y)) -> light_surjects(x, y)))",
+    ] {
+        let result = engine.run(query, budget, false).unwrap();
+        assert!(matches!(result, QueryResult::Unknown { .. }), "{query}\n{result:?}");
+    }
+}
+
+/// Following a map by a homeomorphism does not change its fibres.
+#[test]
+fn fibre_qualifiers_survive_a_homeomorphism() {
+    let engine = load_engine();
+    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
+    for quals in ["monotone", "cell-like", "light", "finite-to-one"] {
+        for guard in [
+            format!("surjects({quals}, x, y) & homeo(y, z)"),
+            format!("homeo(x, y) & surjects({quals}, y, z)"),
+        ] {
+            let query = format!("forall(x, forall(y, forall(z, ({guard}) -> surjects({quals}, x, z))))");
+            let result = engine.run(&query, budget, false).unwrap();
+            assert!(matches!(result, QueryResult::Yes { .. }), "{query}\n{result:?}");
+        }
+    }
+}
+
+/// The compact-to-Hausdorff upgrade strengthens each map separately and keeps its other qualifiers.
+#[test]
+fn upgraded_maps_keep_their_own_qualifiers() {
+    let engine = load_engine();
+    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
+    let yes = |guard: &str, goal: &str| {
+        let query = format!("forall(x, forall(y, ({guard} & compact(x) & t2(y)) -> {goal}))");
+        let result = engine.run(&query, budget, false).unwrap();
+        (matches!(result, QueryResult::Yes { .. }), format!("{query}\n{result:?}"))
+    };
+    let (ok, detail) = yes("open_surjects(x, y) & surjects(light, x, y)", "surjects(open closed, x, y)");
+    assert!(ok, "{detail}");
+    let (ok, detail) = yes("open_surjects(x, y) & surjects(light, x, y)", "surjects(open light, x, y)");
+    assert!(!ok, "{detail}");
+    let (ok, detail) = yes("open_embeds(x, y) & embeds(x, y)", "embeds(clopen, x, y)");
+    assert!(ok, "{detail}");
+    let query = "exists(x, exists(y, compact(x) & t2(y) & open_embeds(x, y) & embeds(dense, x, y) & sequential(y) & ~sequential(x)))";
+    let result = engine.run(query, budget, false).unwrap();
+    assert!(matches!(result, QueryResult::No { .. }), "{query}\n{result:?}");
+}
