@@ -74,6 +74,7 @@ pub const ARG_LINK: u8 = 11;
 pub const STEP_HEAD: u8 = 12;
 pub const ASKED: u8 = 13;
 pub const CONDITIONS: u8 = 14;
+pub const CONDITIONS_THM: u8 = 15;
 
 /// A slot: its kind, the root of the page (0 for a kind that does not depend on it) and what it
 /// is about (a property, space or theorem; then a truth value or a second record).
@@ -339,9 +340,10 @@ pub struct Table {
     pub listed: Vec<Vec<u32>>,
     pub shown: Vec<Vec<u32>>,
     /// for each theorem: whether the reason of a step by it that is all about the space itself
-    /// reads the same for every space, and whether it has side conditions
+    /// reads the same for every space, and its side-condition mode (0: none, 1: by space+theorem,
+    /// 2: by space+property for transfer theorems with `forward_lean`)
     pub theorem_own: Vec<bool>,
-    pub theorem_conditions: Vec<bool>,
+    pub theorem_conditions: Vec<u8>,
     /// the cells each theorem gives, in the order of the lists
     pub derived: Vec<Vec<u32>>,
     /// for each value (false = 0, true = 1) and each property, the spaces whose Facts section
@@ -958,9 +960,13 @@ impl Table {
     /// `_SpaceCells._step`: the last step of a derived value.
     fn step<S: Sink>(&self, space: u32, index: u32, cell: &Cell, root: u8, sink: &mut S) {
         sink.slot(Slot::new(STEP_HEAD, root, cell.theorem, 0));
-        if self.theorem_conditions[cell.theorem as usize] {
-            let (s, p) = self.cell_of(index);
-            sink.slot(Slot::new(CONDITIONS, root, s, p));
+        match self.theorem_conditions[cell.theorem as usize] {
+            1 => sink.slot(Slot::new(CONDITIONS_THM, root, space, cell.theorem)),
+            2 => {
+                let (s, p) = self.cell_of(index);
+                sink.slot(Slot::new(CONDITIONS, root, s, p));
+            }
+            _ => {}
         }
         let premises = self.premises_of(cell);
         for (k, x) in premises.iter().enumerate() {
@@ -1287,6 +1293,7 @@ impl<'a> Noter<'a> {
                     links: std::mem::take(&mut self.item_links),
                     ids: std::mem::take(&mut self.item_ids),
                     landmarks: Vec::new(),
+                    resources: Vec::new(),
                     whole: true,
                 });
                 self.open = true;
@@ -1677,9 +1684,13 @@ impl<'a> Noter<'a> {
 
     fn step(&mut self, space: u32, index: u32, cell: &Cell, root: u8) {
         self.slot(Slot::new(STEP_HEAD, root, cell.theorem, 0));
-        if self.table.theorem_conditions[cell.theorem as usize] {
-            let (s, p) = self.table.cell_of(index);
-            self.slot(Slot::new(CONDITIONS, root, s, p));
+        match self.table.theorem_conditions[cell.theorem as usize] {
+            1 => self.slot(Slot::new(CONDITIONS_THM, root, space, cell.theorem)),
+            2 => {
+                let (s, p) = self.table.cell_of(index);
+                self.slot(Slot::new(CONDITIONS, root, s, p));
+            }
+            _ => {}
         }
         let premises = self.table.premises_of(cell);
         for (k, x) in premises.iter().enumerate() {
@@ -1997,6 +2008,7 @@ impl<'a> Noter<'a> {
                                 links: std::mem::take(&mut reg_links),
                                 ids: Vec::new(),
                                 landmarks: Vec::new(),
+                                resources: Vec::new(),
                                 whole: true,
                             });
                             reg_open = false;
@@ -2010,6 +2022,7 @@ impl<'a> Noter<'a> {
                         links: reg_links,
                         ids: Vec::new(),
                         landmarks: Vec::new(),
+                        resources: Vec::new(),
                         whole: true,
                     });
                     self.open = true;
@@ -2359,6 +2372,7 @@ impl<'a> Noter<'a> {
                                 links: std::mem::take(&mut reg_links),
                                 ids: Vec::new(),
                                 landmarks: Vec::new(),
+                                resources: Vec::new(),
                                 whole: true,
                             });
                             reg_open = false;
@@ -2372,6 +2386,7 @@ impl<'a> Noter<'a> {
                         links: reg_links,
                         ids: Vec::new(),
                         landmarks: Vec::new(),
+                        resources: Vec::new(),
                         whole: true,
                     });
                     self.open = true;
@@ -2484,7 +2499,7 @@ mod tests {
             listed: vec![vec![1]],
             shown: vec![vec![1]],
             theorem_own: vec![true],
-            theorem_conditions: vec![false],
+            theorem_conditions: vec![0],
             derived: Vec::new(),
             fact_spaces: [Vec::new(), Vec::new()],
             fixed: Fixed {

@@ -934,6 +934,10 @@
       "recipe": "product(long-rational-ray, solution(tbe-op-6358))"
     },
     {
+      "pattern": "00000011001110101001000",
+      "recipe": "product(free-ultrafilter-topology, long-line)"
+    },
+    {
       "pattern": "00000011001110101100000",
       "recipe": "product(long-rational-ray, long-line)"
     },

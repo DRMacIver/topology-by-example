@@ -298,25 +298,40 @@ impl PyCardinalClosure {
         let pairs_ptr = pairs.as_ptr();
         let py_true = PyBool::new(py, true).as_ptr();
         let py_false = PyBool::new(py, false).as_ptr();
+        // Lazily cache `(False, trail[t])` and `(True, trail[t])` tuples once per trail instead
+        // of allocating ~900 duplicate 2-tuples per order closure.
+        let mut pair_false: Vec<Option<Bound<'py, PyAny>>> = vec![None; n_trails];
+        let mut pair_true: Vec<Option<Bound<'py, PyAny>>> = vec![None; n_trails];
         for &(a, b) in &c.order {
             if let Some((strict, t)) = c.get(a, b) {
+                let ti = t as usize;
+                let slot = if strict { &mut pair_true[ti] } else { &mut pair_false[ti] };
+                let val_ptr = if let Some(ref existing) = *slot {
+                    existing.as_ptr()
+                } else {
+                    unsafe {
+                        let vp = pyo3::ffi::PyTuple_New(2);
+                        if vp.is_null() {
+                            return Err(PyErr::fetch(py));
+                        }
+                        let bptr = if strict { py_true } else { py_false };
+                        pyo3::ffi::Py_INCREF(bptr);
+                        pyo3::ffi::PyTuple_SET_ITEM(vp, 0, bptr);
+                        let tptr = trails[ti].as_ptr();
+                        pyo3::ffi::Py_INCREF(tptr);
+                        pyo3::ffi::PyTuple_SET_ITEM(vp, 1, tptr);
+                        let obj = Bound::from_owned_ptr(py, vp);
+                        let p = obj.as_ptr();
+                        *slot = Some(obj);
+                        p
+                    }
+                };
                 unsafe {
                     let key_ptr = pyo3::ffi::PyTuple_GET_ITEM(
                         pairs_ptr,
                         (a as usize * n + b as usize) as pyo3::ffi::Py_ssize_t,
                     );
-                    let val_ptr = pyo3::ffi::PyTuple_New(2);
-                    if val_ptr.is_null() {
-                        return Err(PyErr::fetch(py));
-                    }
-                    let bptr = if strict { py_true } else { py_false };
-                    pyo3::ffi::Py_INCREF(bptr);
-                    pyo3::ffi::PyTuple_SET_ITEM(val_ptr, 0, bptr);
-                    let tptr = trails[t as usize].as_ptr();
-                    pyo3::ffi::Py_INCREF(tptr);
-                    pyo3::ffi::PyTuple_SET_ITEM(val_ptr, 1, tptr);
                     let rc = pyo3::ffi::PyDict_SetItem(paths_ptr, key_ptr, val_ptr);
-                    pyo3::ffi::Py_DECREF(val_ptr);
                     if rc < 0 {
                         return Err(PyErr::fetch(py));
                     }

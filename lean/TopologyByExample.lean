@@ -3659,6 +3659,7 @@ public import TopologyByExample.Theorems.DiamondMetaLindelof
 public import TopologyByExample.Theorems.DiamondScatteredConstruction
 public import TopologyByExample.Theorems.DiamondScatteredProperties
 public import TopologyByExample.Theorems.DiamondScatteredQuotient
+public import TopologyByExample.Theorems.DiamondStatUnivBridge
 public import TopologyByExample.Theorems.DimensionPairs
 public import TopologyByExample.Theorems.DimensionSmallClasses
 public import TopologyByExample.Theorems.DimensionPathSplicing
@@ -4684,6 +4685,7 @@ public import TopologyByExample.Theorems.TargetSpaceClosures
 public import TopologyByExample.Theorems.TargetSumsCylinder
 public import TopologyByExample.Theorems.TelgarskyMenger
 public import TopologyByExample.Theorems.ThinProduct
+public import TopologyByExample.Theorems.ThinProductHomogeneity
 public import TopologyByExample.Theorems.ThinProductSigma
 public import TopologyByExample.Theorems.TightCdhOrbits
 public import TopologyByExample.Theorems.TightP
@@ -4866,3 +4868,5 @@ public import TopologyByExample.Theorems.AlphaFiniteFactor
 public import TopologyByExample.Theorems.CountablyCompactJones
 public import TopologyByExample.Theorems.DenseGraphNormal
 public import TopologyByExample.Theorems.PowerLocallyEuclideanSLH
+public import TopologyByExample.Theorems.ProductIsotopySLH
+public import TopologyByExample.Theorems.ProductZeroDimDimension

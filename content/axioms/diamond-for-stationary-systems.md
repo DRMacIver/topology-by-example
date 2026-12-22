@@ -3,7 +3,7 @@ name: Diamond for stationary systems
 abbreviation: '$\diamondsuit_{\mathrm{stat}}$'
 negation: '$\diamondsuit_{\mathrm{stat}}$ fails'
 consistency: 'Holds at every regular uncountable cardinal in Gödel’s constructible universe $L$; its negation follows from $\neg\mathrm{CH}$ (since $\diamondsuit_{\mathrm{stat}}$ at $\aleph_1$ implies $\diamondsuit$ and hence $\mathrm{CH}$). Both are consistent relative to ZFC.'
-lean: TopologyByExample.OrdinalCombinatorics.DiamondForStationarySystems
+lean: TopologyByExample.OrdinalCombinatorics.DiamondForStationarySystemsUniv.{u}
 references:
 - source: handbook-set-theoretic-topology
   locator: Chapter 15 (Tall), Section 2, pp. 694–700

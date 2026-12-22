@@ -409,11 +409,50 @@ def test_unknown_with_conditional_and_open_problem_impact(synth_engine: QueryEng
     assert if_yes_ids.get("TBE-OP-0001") == "proved"
     assert if_yes_ids.get("TBE-OP-9999") == "proved"
     assert if_no_ids.get("TBE-OP-0001") == "disproved"
+    assert res["impact"]["incomplete"] is False
 
     # Under `assuming ~ch`, the CH conditional witness MUST NOT be returned!
     under_not_ch = synth_engine.run("assuming ~ch: exists(x, compact(x) & t2(x) & efimov(x))", sweep_axioms=True)
     assert under_not_ch["status"] == "unknown"
     assert not any("ch" in c["axioms"] for c in under_not_ch["conditional"])
+
+
+def test_cli_output_says_when_the_impact_is_incomplete(synth_engine: QueryEngine) -> None:
+    from topology_by_example.query import _format_human
+
+    res = synth_engine.run("exists(x, compact(x) & t2(x) & efimov(x))", timeout_ms=0)
+    assert res["impact"]["incomplete"] is False
+    assert "time limit" not in _format_human(res)
+
+    cut = {**res, "impact": {"if_yes": res["impact"]["if_yes"], "if_no": [], "incomplete": True}}
+    assert "The time limit was reached before every open problem was checked" in _format_human(cut)
+    # The warning matters most when nothing at all was listed.
+    empty = {**res, "impact": {"if_yes": [], "if_no": [], "incomplete": True}}
+    assert "The time limit was reached before every open problem was checked" in _format_human(empty)
+
+
+@pytest.mark.integration
+def test_short_time_limits_never_cut_the_impact_silently(real_kb_engine: QueryEngine) -> None:
+    query = (
+        "exists(x, ~finite(x) & compact(x) & t2(x) & not has-nontrivial-convergent-sequence(x)"
+        " & not contains-beta-nat(x))"
+    )
+    full = real_kb_engine.run(query, timeout_ms=0)
+    assert full["status"] == "unknown"
+    assert full["impact"]["incomplete"] is False
+    assert full["impact"]["if_yes"] and full["impact"]["if_no"]
+    # Which limits time out, cut the lists or suffice depends on the machine, so check what holds
+    # for all of them. The Rust unit test covers an expired deadline deterministically.
+    for timeout_ms in range(5, 65, 3):
+        try:
+            res = real_kb_engine.run(query, timeout_ms=timeout_ms)
+        except TimeoutError:
+            continue
+        assert res["status"] == "unknown"
+        if not res["impact"]["incomplete"]:
+            assert res["impact"] == full["impact"]
+        for side in ("if_yes", "if_no"):
+            assert {p["id"] for p in res["impact"][side]} <= {p["id"] for p in full["impact"][side]}
 
 
 def test_describe_and_search(synth_engine: QueryEngine) -> None:
@@ -449,26 +488,28 @@ def _bg_kb_reference_check(request, real_content):
     ):
         yield None
         return
-    # Warm shared solution YAML cache, ZFC space rows, and LeanIndex once before forking so
-    # parent (`real_kb_engine`) and children share them copy-on-write instead of rebuilding them.
+    # Warm shared solution YAML cache and ZFC space rows once before forking so parent and children
+    # share them copy-on-write. Fork `ref_proc` BEFORE warming `native_index()` (which `ref_proc`
+    # ignores under `TBX_KB_REFERENCE=1`) so the slowest child starts ~80ms earlier.
+    import gc
+    from concurrent.futures import ThreadPoolExecutor
     from topology_by_example.content import prefetch_space_rows
     from topology_by_example.open_problems import DEFAULT_CATALOGUE_PATH, DEFAULT_SOLUTIONS_PATH, load_solutions
 
-    prefetch_space_rows(real_content, real_content.spaces)
-    content_lean.native_index()
+    # Overlap GIL-releasing Rust `load_solutions_dir` with `prefetch_space_rows` and shut down
+    # the 1-thread executor cleanly BEFORE `os.fork()`.
     if DEFAULT_SOLUTIONS_PATH.is_dir():
-        load_solutions(DEFAULT_SOLUTIONS_PATH)
-    if DEFAULT_CATALOGUE_PATH.is_file():
-        meta = query_kb._catalogue_meta(DEFAULT_CATALOGUE_PATH)
-        if meta:
-            query_kb._catalogue_shapes(meta)
-    query_kb._load_checked_links_from_lean()
+        with ThreadPoolExecutor(max_workers=1) as _warm_pool:
+            _sol_fut = _warm_pool.submit(load_solutions, DEFAULT_SOLUTIONS_PATH)
+            prefetch_space_rows(real_content, real_content.spaces)
+            _sol_fut.result()
+    else:
+        prefetch_space_rows(real_content, real_content.spaces)
 
     def _spawn(is_ref: bool) -> tuple[int, int]:
         r_fd, w_fd = os.pipe()
         pid = os.fork()
         if pid == 0:
-            import gc
             gc.disable()
             os.close(r_fd)
             try:
@@ -509,6 +550,12 @@ def _bg_kb_reference_check(request, real_content):
 
     try:
         running.append(_spawn(True))
+        content_lean.native_index()
+        if DEFAULT_CATALOGUE_PATH.is_file():
+            meta = query_kb._catalogue_meta(DEFAULT_CATALOGUE_PATH)
+            if meta:
+                query_kb._catalogue_shapes(meta)
+        query_kb._load_checked_links_from_lean()
         running.append(_spawn(False))
         yield _collect
     finally:
@@ -565,8 +612,8 @@ def _real_kb_prefetched(request, real_kb_engine: QueryEngine) -> dict[tuple[str,
             ("forall(y, compact(y) & metrizable(y) & surjects(cell-like, cantor-set, y) -> dim(y) <= 1)", {"sweep_axioms": True}),
             ("exists(x, compact(x) & t2(x) & ~metrizable(x) & compact(vietoris(x)))", {"sweep_axioms": True}),
             ("exists(x, aleph_1 < |x|)", {"max_witnesses": 20, "include_partial": True}),
-            ("exists(x, size(x) >= aleph_0 & compact(x) & t2(x) & not has-nontrivial-convergent-sequence(x) & not contains-beta-nat(x))", {"sweep_axioms": True, "max_witnesses": 200, "include_partial": True}),
-            ("exists(x, ~finite(x) & compact(x) & t2(x) & not has-nontrivial-convergent-sequence(x) & not contains-beta-nat(x))", {"sweep_axioms": True, "max_witnesses": 200, "include_partial": True}),
+            ("exists(x, size(x) >= aleph_0 & compact(x) & t2(x) & not has-nontrivial-convergent-sequence(x) & not contains-beta-nat(x))", {"sweep_axioms": True, "max_witnesses": 200, "include_partial": True, "timeout_ms": 30_000}),
+            ("exists(x, ~finite(x) & compact(x) & t2(x) & not has-nontrivial-convergent-sequence(x) & not contains-beta-nat(x))", {"sweep_axioms": True, "max_witnesses": 200, "include_partial": True, "timeout_ms": 30_000}),
             ("exists(x, compact(x) & t2(x) & ~finite(x) & ~has-nontrivial-convergent-sequence(x) & ~contains-beta-nat(x))", {"sweep_axioms": True}),
             ("forall(x, forall(y, compact(x) & metrizable(x) & compact(y) & metrizable(y) & finite-dimensional(x) & surjects(cell-like, x, y) -> finite-dimensional(y)))", {"sweep_axioms": True}),
             ("normal(countable-box-product-reals)", {"sweep_axioms": True}),
@@ -768,18 +815,22 @@ def test_real_content_kb_queries(real_kb_engine: QueryEngine, _real_kb_prefetche
         sweep_axioms=True,
         max_witnesses=200,
         include_partial=True,
+        timeout_ms=30_000,
     )
     r_ef_prop = engine.run(
         "exists(x, ~finite(x) & compact(x) & t2(x) & not has-nontrivial-convergent-sequence(x) & not contains-beta-nat(x))",
         sweep_axioms=True,
         max_witnesses=200,
         include_partial=True,
+        timeout_ms=30_000,
     )
     assert r_ef_card["status"] == "unknown"
     assert r_ef_card["conditional_matches"] == r_ef_prop["conditional_matches"]
     assert len(r_ef_card["conditional_matches"]) >= 20
     assert r_ef_card["partial_matches"] == r_ef_prop["partial_matches"]
     assert len(r_ef_card["partial_matches"]) >= 5
+    assert r_ef_card["impact"]["incomplete"] is False
+    assert r_ef_prop["impact"]["incomplete"] is False
     assert r_ef_card["impact"] == r_ef_prop["impact"]
     assert any(p["id"] == "TBE-OP-0001" for p in r_ef_card["impact"]["if_yes"])
 
@@ -1699,6 +1750,91 @@ def test_catalogue_statement_shapes() -> None:
     del lits["Foo X"]
     lits["T2Space X"] = [("t2", True), ("t1", True)]
     assert query_kb._extract_profiles(shapes, set(), lits, {}, {}) == []
+
+
+def _shapes_agree(monkeypatch, meta) -> list:
+    """The kernels and the references find the same bodies and shapes (returned) of the statements."""
+    from topology_by_example import query_kb
+
+    shapes = {}
+    for reference in ("", "1"):
+        monkeypatch.setenv("TBX_KB_REFERENCE", reference)
+        monkeypatch.setenv("TBX_SITE_CACHE", "0")
+        monkeypatch.setattr(query_kb, "_READ", {})
+        shapes[reference] = query_kb._catalogue_bodies(meta), query_kb._catalogue_shapes(meta)
+    assert shapes[""] == shapes["1"]
+    return shapes[""][1]
+
+
+def test_native_catalogue_shapes_are_the_references(tmp_path, monkeypatch) -> None:
+    """Statements put together at random from the parts of the three shapes."""
+    import random
+    from collections import Counter
+
+    from topology_by_example import query_kb
+
+    pytest.importorskip("topology_by_example._query")
+    monkeypatch.setattr(query_kb, "REPO_ROOT", tmp_path)
+    rng = random.Random(20261222)
+
+    def pick(*choices):
+        return rng.choice(choices)
+
+    def sloppy(text):  # now and then a character is lost, doubled or changed
+        if text and rng.random() < 0.15:
+            i = rng.randrange(len(text))
+            text = text[:i] + pick("", text[i] * 2, *" ()[]:,X0¬∧→∨_{}.") + text[i + 1:]
+        return text.replace(" ", pick(" ", " ", "  ", "\n  ", "\t"))
+
+    def atom(v):
+        return pick("", "", "¬ ", "¬", "(¬ ") + pick("(", "", "") + pick("T2Space", "Foo", f"My{v}Prop", "α₁.Bar") + pick(
+            f" {v}", f" ({v} × {v})", f" {v}'", f" {v}{v} {v}", f" {v}_1", "") + pick(")", "", "")
+
+    def statement():
+        v = pick("X", "X", "Y", "α", "X₁", "Z_0", "X'")
+        w = pick(v, v, v, v, v, "X", "Y")
+        kind = pick("", " 0", "0", ".{0}", ".{1}", " ", "")
+        if (r := rng.random()) < 0.35:
+            return f"∃{pick(' ', '')}({v} : Type{kind}) (_ : TopologicalSpace {w}), " + pick(" ∧ ", "∧", " ∨ ", " ∧ ").join(
+                atom(v) for _ in range(rng.randint(1, 3)))
+        if r < 0.7:
+            left, right = pick("[]", "[]", "()", "[)")
+            return (f"∀ ({v} : Type{kind}) {left}{pick('', '', '_ : ', '_')}TopologicalSpace {w}{right}"
+                    + "".join(pick(" ", "") + pick(f"[T2Space {v}]", f"[Foo {v}]", "[]", "[Foo (X]")
+                              for _ in range(pick(0, 0, 1, 2)))
+                    + ", " + pick(" → ", "→").join(atom(v) + pick("", "", f" ∧ {atom(v)}") for _ in range(rng.randint(1, 3)))
+                    + pick("", f" ∨ {atom(v)}", " ∀ x, P x"))
+        return pick("", "¬ ", "¬¬ ", "¬ (", "(", "let n := 3; ") + pick("CompactSpace", "") + pick(" SomeSpace", " (Prod A B)", "")
+
+    (tmp_path / "A.lean").write_text("", encoding="utf-8")
+    meta, lines = {}, []
+    for i in range(6000):
+        meta[f"Q-{rng.randrange(10**6)}"] = {"lean_file": "B.lean", "lean_line": len(lines) + pick(1, 1, 1, 1, 1, 0, 2, 3)}
+        lines += (f"def P{i} : Prop :=" + pick(" ", "\n") + sloppy(statement())).split("\n") + pick([], [""], ["/-- doc -/"])
+    meta |= {"no-file": {}, "missing": {"lean_file": "C.lean", "lean_line": 1}, "empty": {"lean_file": "A.lean"},
+             "end": {"lean_file": "B.lean", "lean_line": len(lines) + 1},
+             "past": {"lean_file": "B.lean", "lean_line": len(lines) + 100}, "first": {"lean_file": "B.lean"}}
+    (tmp_path / "B.lean").write_text("\n".join(lines), encoding="utf-8")
+    kinds = Counter(s[2] for s in _shapes_agree(monkeypatch, meta))
+    assert min(kinds[k] for k in ("exists", "forall", "cell")) > 100
+    # a file that is no text is an error, not a file without statements
+    (tmp_path / "C.lean").write_bytes(b"def P : Prop := Foo \xff")
+    for reference in ("", "1"):
+        monkeypatch.setenv("TBX_KB_REFERENCE", reference)
+        monkeypatch.setattr(query_kb, "_READ", {})
+        with pytest.raises(ValueError):
+            query_kb._catalogue_bodies(meta)
+        with pytest.raises(ValueError):
+            query_kb._catalogue_shapes(meta)
+
+
+@pytest.mark.integration
+def test_native_real_catalogue_shapes_are_the_references(monkeypatch) -> None:
+    from topology_by_example import query_kb
+    from topology_by_example.open_problems import DEFAULT_CATALOGUE_PATH
+
+    pytest.importorskip("topology_by_example._query")
+    assert len(_shapes_agree(monkeypatch, query_kb._catalogue_meta(DEFAULT_CATALOGUE_PATH))) > 5_000
 
 
 def test_json_kernel_writes_what_json_writes() -> None:
