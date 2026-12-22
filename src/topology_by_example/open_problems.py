@@ -1448,6 +1448,16 @@ def read_catalogue_target_stubs_fast(catalogue_path: Path = DEFAULT_CATALOGUE_PA
     ]
 
 
+def read_catalogue_dedup_fast(catalogue_path: Path = DEFAULT_CATALOGUE_PATH) -> list[tuple[str, str, str]] | None:
+    """Fast path for ``expand_open_problems.ExistingOpenProblemsIndex`` returning
+    ``(lean_name, lean_module, status_notes)`` per problem without Python ``json.loads``."""
+    got = _get_parsed_catalogue_fast(catalogue_path)
+    if got is None:
+        return None
+    raw_tuples = got[0][5]
+    return [(t[18], t[19], t[17]) for t in raw_tuples]
+
+
 def _build_catalogue_fast(
     fast: tuple[Any, ...],
     solutions_list: list[SolutionRecord],

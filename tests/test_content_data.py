@@ -570,11 +570,22 @@ def _parallel_slice_checks(request, content, refs, digest, real_candidate_theory
             for st in sparse_selected:
                 enum_results.setdefault(st.id, (False, tb))
 
+    base_cat_box: list = [None]
+    cat_err_box: list = [None]
+
+    def _run_base_cat() -> None:
+        try:
+            base_cat_box[0] = catalogue_rows(content)
+        except BaseException as exc:
+            cat_err_box[0] = exc
+
     enum_t = threading.Thread(target=_run_batch_enums, name="slice-enums") if sparse_selected else None
+    cat_t = threading.Thread(target=_run_base_cat, name="slice-cat") if sparse_selected else None
     if enum_t is not None:
         enum_t.start()
+    if cat_t is not None:
+        cat_t.start()
     try:
-        base_cat = catalogue_rows(content) if sparse_selected else None
         all_recipes: list[tuple[str, tuple[str, ...]]] = []
         for st in sparse_selected:
             for w in st.sparse.witnesses.values():
@@ -586,6 +597,11 @@ def _parallel_slice_checks(request, content, refs, digest, real_candidate_theory
     finally:
         if enum_t is not None:
             enum_t.join()
+        if cat_t is not None:
+            cat_t.join()
+    if cat_err_box[0] is not None:
+        raise cat_err_box[0]
+    base_cat = base_cat_box[0]
 
     # Build weighted work items for slice checks and differences_pinned.
     items: list[tuple[int, str, str]] = []

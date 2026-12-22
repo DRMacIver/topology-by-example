@@ -3690,6 +3690,37 @@ pub fn extract_math(
     }
 }
 
+/// Extract all unique valid TeX math formulas across `bodies` in parallel (skipping bodies with
+/// unterminated/empty math spans), returning `(sorted_unique_formulas, plain_tex_accepted)`.
+#[pyfunction]
+pub fn extract_real_formulas(py: Python<'_>, bodies: Vec<String>) -> (Vec<String>, Vec<String>) {
+    py.detach(|| {
+        let per_body: Vec<Vec<String>> = tbe_kernels::par::map_indexed(&bodies, 0, 64, |body| {
+            if !body.contains('$') {
+                return Vec::new();
+            }
+            match tbe_site::mathtext::extract_math(body, "test") {
+                Ok((_, spans)) => spans.into_iter().map(|(latex, _)| latex).collect(),
+                Err(_) => Vec::new(),
+            }
+        });
+        let mut set: rustc_hash::FxHashSet<String> = rustc_hash::FxHashSet::default();
+        for v in per_body {
+            for s in v {
+                set.insert(s);
+            }
+        }
+        let mut all: Vec<String> = set.into_iter().collect();
+        all.sort();
+        let plain: Vec<String> = all
+            .iter()
+            .filter(|f| tbe_kernels::texlint::plain_tex(f))
+            .cloned()
+            .collect();
+        (all, plain)
+    })
+}
+
 /// `Renderer.body` for a text in the subset of `tbe_kernels::md`: the mathematics cut out, the
 /// Markdown converted, each link resolved and the mathematics put back. `None` for a text outside
 /// the subset (the caller converts it with Python-Markdown); else the HTML and `None`, or, where a

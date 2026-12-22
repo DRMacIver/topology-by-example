@@ -20,7 +20,7 @@
 //! Statuses are ranks as in [`crate::propagate`]; a negative rank is a status outside the known
 //! ones.
 
-use crate::propagate::{ClauseSet, ABSENT};
+use crate::propagate::{ClauseSet, Present, ABSENT};
 use rustc_hash::FxHashMap;
 
 /// An implication: a clause about one space, with its side conditions.
@@ -135,6 +135,16 @@ pub struct Grounding {
     /// the conditional clauses, in clause order, with their sources (`u32::MAX` for one that is
     /// never there: its theorem's status is still checked where it would apply)
     pub conditional: Vec<(u32, Source)>,
+    /// precomputed `Present` with all unconditional ZFC induced clauses active (fast path for
+    /// [`Theory::present_fast`], leaving `clause_set.base` untouched for direct `propagate`).
+    pub default_induced_base: Option<Present>,
+    /// for each space listed in any unconditional ZFC induced clause: the clause indices to turn off
+    pub default_induced_excluded: FxHashMap<String, Vec<u32>>,
+    /// count of unconditional ZFC induced clauses enabled in `default_induced_base`
+    pub default_induced_count: usize,
+    /// subset of `conditional` NOT covered by `default_induced_base` (only axiom/condition-gated
+    /// or negative-status clauses, typically ~100 instead of ~22,000)
+    pub dynamic_conditional: Vec<(u32, Source)>,
     /// per argument: the index of its role
     pub arg_roles: Vec<u32>,
     /// [`Theory::generation`] when the grounding was made
@@ -333,6 +343,28 @@ impl Theory {
             self.has_deferred,
         )
         .expect("the clauses are numbered consistently");
+        let mut default_induced_entries: Vec<(u32, i8)> = Vec::new();
+        let mut default_induced_excluded: FxHashMap<String, Vec<u32>> = FxHashMap::default();
+        let mut dynamic_conditional: Vec<(u32, Source)> = Vec::new();
+        for &(j, source) in &conditional {
+            if let Source::Induced(i) = source {
+                let t = &self.induced[i as usize];
+                if t.axioms.is_empty() && t.conditions.is_empty() && t.status >= 0 {
+                    default_induced_entries.push((j, t.status));
+                    for sp in &t.spaces {
+                        let list = default_induced_excluded.entry(sp.clone()).or_default();
+                        if list.last() != Some(&j) {
+                            list.push(j);
+                        }
+                    }
+                    continue;
+                }
+            }
+            dynamic_conditional.push((j, source));
+        }
+        let default_induced_count = default_induced_entries.len();
+        let default_induced_base = (!default_induced_entries.is_empty())
+            .then(|| clause_set.present(&default_induced_entries));
         Grounding {
             clause_set,
             clause_tid,
@@ -340,6 +372,10 @@ impl Theory {
             key_of,
             n_props,
             conditional,
+            default_induced_base,
+            default_induced_excluded,
+            default_induced_count,
+            dynamic_conditional,
             arg_roles: req.arg_roles.to_vec(),
             generation: self.generation,
         }
@@ -370,6 +406,7 @@ impl Theory {
 
         let mut clause_tid = base.clause_tid.clone();
         let mut conditional = base.conditional.clone();
+        let mut dynamic_conditional = base.dynamic_conditional.clone();
         let mut extra_clause_lens: Vec<u32> = Vec::new();
         let mut extra_lit: Vec<u32> = Vec::new();
         let mut extra_status: Vec<i8> = Vec::new();
@@ -410,14 +447,18 @@ impl Theory {
                     }
                     extra_clause_lens.push(lits_buf.len() as u32);
                     if let Some(source) = source {
-                        conditional.push((clause_tid.len() as u32, source));
+                        let entry = (clause_tid.len() as u32, source);
+                        conditional.push(entry);
+                        dynamic_conditional.push(entry);
                     }
                     extra_status.push(if source.is_some() { ABSENT } else { t.status });
                     extra_tid_rank.push(self.tid_rank[t.tid as usize]);
                     extra_deferred.push(self.tid_deferred[t.tid as usize]);
                     clause_tid.push(t.tid);
                 } else if cl.needs_conditions {
-                    conditional.push((u32::MAX, source.expect("only a conditional clause is left out")));
+                    let entry = (u32::MAX, source.expect("only a conditional clause is left out"));
+                    conditional.push(entry);
+                    dynamic_conditional.push(entry);
                 }
             }
         };
@@ -449,6 +490,10 @@ impl Theory {
                 &extra_deferred,
             )
             .expect("extended clauses are numbered consistently");
+        let default_induced_base = base
+            .default_induced_base
+            .as_ref()
+            .map(|p| clause_set.extend_present(p));
         Grounding {
             clause_set,
             clause_tid,
@@ -456,6 +501,10 @@ impl Theory {
             key_of,
             n_props,
             conditional,
+            default_induced_base,
+            default_induced_excluded: base.default_induced_excluded.clone(),
+            default_induced_count: base.default_induced_count,
+            dynamic_conditional,
             arg_roles: req.arg_roles.to_vec(),
             generation: self.generation,
         }
@@ -523,6 +572,81 @@ impl Theory {
             }
         }
         Ok(out)
+    }
+
+    /// Fast equivalent of `(self.present(g, req)?.len(), g.clause_set.present(&self.present(g, req)?))`
+    /// that starts from `g.default_induced_base` and only inspects `g.dynamic_conditional` plus the
+    /// space-excluded induced clauses for `req.base`.
+    pub fn present_fast(
+        &self,
+        g: &Grounding,
+        req: &PresentRequest<'_>,
+    ) -> Result<(usize, Present), UnknownTheoremStatus> {
+        assert_eq!(g.generation, self.generation, "the grounding is of another theory");
+        let empty = FxHashMap::default();
+        let est_r = req.established.first().and_then(|e| e.as_ref()).unwrap_or(&empty);
+        let mut dyn_present = Vec::new();
+        let mut transfer: Option<(u32, Option<i8>)> = None;
+        let no_axioms = req.axioms.is_empty();
+        for &(j, source) in &g.dynamic_conditional {
+            match source {
+                Source::Implication(i) | Source::Induced(i) => {
+                    let is_induced = matches!(source, Source::Induced(_));
+                    let t = if is_induced { &self.induced[i as usize] } else { &self.implications[i as usize] };
+                    if (no_axioms && !t.axioms.is_empty()) || (!no_axioms && !subset(&t.axioms, req.axioms)) {
+                        continue;
+                    }
+                    if is_induced {
+                        if let Some(base) = req.base {
+                            if t.spaces.iter().any(|s| s == base) {
+                                continue;
+                            }
+                        }
+                    }
+                    if let Some(status) = self.implication_status(t, est_r)? {
+                        dyn_present.push((j, status));
+                    }
+                }
+                Source::Transfer(i, needs_conditions) => {
+                    let t = &self.transfers[i as usize];
+                    if (no_axioms && !t.axioms.is_empty()) || (!no_axioms && !subset(&t.axioms, req.axioms)) {
+                        continue;
+                    }
+                    if !needs_conditions {
+                        dyn_present.push((j, t.status));
+                        continue;
+                    }
+                    let cs = match transfer {
+                        Some((at, cs)) if at == i => cs,
+                        _ => {
+                            let cs = self.transfer_conditions(t, &g.arg_roles, req.established);
+                            transfer = Some((i, cs));
+                            cs
+                        }
+                    };
+                    if let Some(w) = cs {
+                        if t.status < 0 {
+                            return Err(UnknownTheoremStatus(self.tids[t.tid as usize].clone()));
+                        }
+                        if j != u32::MAX {
+                            dyn_present.push((j, w.min(t.status)));
+                        }
+                    }
+                }
+            }
+        }
+        let excl: &[u32] = req
+            .base
+            .and_then(|b| g.default_induced_excluded.get(b))
+            .map(Vec::as_slice)
+            .unwrap_or(&[]);
+        let base_present = g
+            .default_induced_base
+            .as_ref()
+            .unwrap_or_else(|| g.clause_set.base_present());
+        let present = g.clause_set.present_from(base_present, &dyn_present, excl);
+        let n_present = g.default_induced_count - excl.len() + dyn_present.len();
+        Ok((n_present, present))
     }
 
     /// The weakest status of a transfer theorem's side conditions, if all are established.
@@ -694,5 +818,40 @@ mod tests {
         let g = th.ground(&GroundRequest { operator: Some("product"), arg_roles: &[1], n_roles: 2, induced: false });
         let req = PresentRequest { axioms: &[], established: &bare[..2], base: None };
         assert_eq!(applied(&th, &g, &req).len(), 1);
+    }
+
+    #[test]
+    fn present_fast_matches_present_and_ground_from_base() {
+        let th = theory();
+        let g_base = th.ground(&GroundRequest { operator: None, arg_roles: &[], n_roles: 1, induced: true });
+        let g_prod = th.ground_from_base(
+            &g_base,
+            &GroundRequest { operator: Some("product"), arg_roles: &[1, 2], n_roles: 3, induced: true },
+        );
+        let mut est = FxHashMap::default();
+        est.insert("c".to_string(), 1i8);
+        for base_sp in [None, Some("s"), Some("other")] {
+            for ax in [vec![], vec!["ch".to_string()]] {
+                let est1 = vec![Some(est.clone())];
+                let req1 = PresentRequest { axioms: &ax, established: &est1, base: base_sp };
+                let slow = th.present(&g_base, &req1).unwrap();
+                let slow_p = g_base.clause_set.present(&slow);
+                let (fast_n, fast_p) = th.present_fast(&g_base, &req1).unwrap();
+                assert_eq!(fast_n, slow.len());
+                let p_slow = g_base.clause_set.propagate_present(&[(g_base.key_of[0], true, 2), (g_base.key_of[2], true, 2)], &[0], &slow_p).unwrap();
+                let p_fast = g_base.clause_set.propagate_present(&[(g_base.key_of[0], true, 2), (g_base.key_of[2], true, 2)], &[0], &fast_p).unwrap();
+                assert_eq!(p_fast, p_slow);
+
+                let est3 = vec![Some(est.clone()), Some(FxHashMap::default()), Some(est.clone())];
+                let req3 = PresentRequest { axioms: &ax, established: &est3, base: base_sp };
+                let slow3 = th.present(&g_prod, &req3).unwrap();
+                let slow3_p = g_prod.clause_set.present(&slow3);
+                let (fast3_n, fast3_p) = th.present_fast(&g_prod, &req3).unwrap();
+                assert_eq!(fast3_n, slow3.len());
+                let r_slow = g_prod.clause_set.propagate_present(&[(g_prod.key_of[0], true, 2)], &[0, 1, 2], &slow3_p).unwrap();
+                let r_fast = g_prod.clause_set.propagate_present(&[(g_prod.key_of[0], true, 2)], &[0, 1, 2], &fast3_p).unwrap();
+                assert_eq!(r_fast, r_slow);
+            }
+        }
     }
 }
