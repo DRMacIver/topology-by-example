@@ -21,6 +21,15 @@ impl RelProvenance {
     }
 }
 
+/// One of the given maps whose composite an edge describes, with the qualifiers it was given with.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct GivenMap {
+    pub source: usize,
+    pub target: usize,
+    pub embed_quals: EmbedQuals,
+    pub map_quals: MapQuals,
+}
+
 /// One embedding `source ↪ target`: `quals` all hold of a single map.
 #[derive(Debug, Clone)]
 pub struct EmbedEdge {
@@ -29,9 +38,11 @@ pub struct EmbedEdge {
     /// Everything known about the edge, including qualifiers inferred by `close`.
     pub quals: EmbedQuals,
     pub prov: RelProvenance,
-    /// Qualifiers with which this map was given, before any inference; `None` if the map itself
-    /// was inferred.
+    /// Qualifiers that a proof can state: those the map was given with, or those that a composite
+    /// takes from the given maps in `parts`. `None` if the map was inferred in another way.
     pub asserted: Option<EmbedQuals>,
+    /// The given maps of which this one is the composite, first applied first.
+    pub parts: Vec<GivenMap>,
     /// The source is known compact and the target Hausdorff, and `quals` uses that the map is closed.
     pub compact_to_t2: bool,
 }
@@ -60,9 +71,11 @@ pub struct SurjEdge {
     /// Everything known about the edge, including qualifiers inferred by `close`.
     pub quals: MapQuals,
     pub prov: RelProvenance,
-    /// Qualifiers with which this map was given, before any inference; `None` if the map itself
-    /// was inferred.
+    /// Qualifiers that a proof can state: those the map was given with, or those that a composite
+    /// takes from the given maps in `parts`. `None` if the map was inferred in another way.
     pub asserted: Option<MapQuals>,
+    /// The given maps of which this one is the composite, first applied first.
+    pub parts: Vec<GivenMap>,
     /// The source is known compact and the target Hausdorff, and `quals` uses that the map is closed.
     pub compact_to_t2: bool,
 }
@@ -110,8 +123,8 @@ pub fn step_guards(
 /// different maps. Each pair therefore holds a list of edges, one per known qualifier set, and
 /// qualifiers of different edges are never combined: a rule needing several qualifiers must find
 /// them on one edge (`find_embed` / `find_surject`). An upgrade that applies to every map adds a
-/// strengthened edge that remembers how its map was given. Lookups prefer a map that was given to
-/// one that was inferred, since a proof step can cite the former directly.
+/// strengthened edge that remembers how its map was given. Lookups prefer edges that a proof can
+/// state directly, and visit edges in a fixed order so that proofs do not vary between runs.
 #[derive(Clone, Default)]
 pub struct RelationGraph {
     pub embeds: HashMap<(usize, usize), Vec<EmbedEdge>>,
@@ -120,19 +133,33 @@ pub struct RelationGraph {
 }
 
 fn first_embed(edges: &[EmbedEdge], quals: EmbedQuals) -> Option<&EmbedEdge> {
-    edges.iter().filter(|e| e.quals.entails(quals)).min_by_key(|e| match e.asserted {
-        Some(q) if q.entails(quals) => 0,
-        Some(_) => 1,
-        None => 2,
+    edges.iter().filter(|e| e.quals.entails(quals)).min_by_key(|e| {
+        let rank = match e.asserted {
+            Some(q) if q.entails(quals) => 0,
+            Some(_) => 1,
+            None => 2,
+        };
+        (rank, e.parts.len())
     })
 }
 
 fn first_surject(edges: &[SurjEdge], quals: MapQuals) -> Option<&SurjEdge> {
-    edges.iter().filter(|e| e.quals.entails(quals)).min_by_key(|e| match e.asserted {
-        Some(q) if q.entails(quals) => 0,
-        Some(_) => 1,
-        None => 2,
+    edges.iter().filter(|e| e.quals.entails(quals)).min_by_key(|e| {
+        let rank = match e.asserted {
+            Some(q) if q.entails(quals) => 0,
+            Some(_) => 1,
+            None => 2,
+        };
+        (rank, e.parts.len())
     })
+}
+
+fn composite_parts(stated: bool, first: &[GivenMap], second: &[GivenMap]) -> Vec<GivenMap> {
+    if stated {
+        first.iter().chain(second).copied().collect()
+    } else {
+        Vec::new()
+    }
 }
 
 impl RelationGraph {
@@ -143,23 +170,29 @@ impl RelationGraph {
     /// Record that some single embedding `source ↪ target` has all of `quals`.
     /// Returns `false` if one known map already entails them.
     pub fn add_embed(&mut self, source: usize, target: usize, quals: EmbedQuals, prov: RelProvenance) -> bool {
+        let given = prov.is_asserted();
         self.push_embed(EmbedEdge {
             source,
             target,
             quals,
-            asserted: prov.is_asserted().then_some(quals),
+            asserted: given.then_some(quals),
+            parts: if given {
+                vec![GivenMap { source, target, embed_quals: quals, map_quals: MapQuals::CONTINUOUS }]
+            } else {
+                Vec::new()
+            },
             compact_to_t2: false,
             prov,
         })
     }
 
-    /// Add an edge unless a known one entails it. An inferred map does not replace a given one.
+    /// Add an edge unless a known one entails it and can be stated as strongly in a proof.
     fn push_embed(&mut self, edge: EmbedEdge) -> bool {
         let edges = self.embeds.entry((edge.source, edge.target)).or_default();
-        if edges
-            .iter()
-            .any(|e| e.quals.entails(edge.quals) && (e.asserted.is_some() || edge.asserted.is_none()))
-        {
+        if edges.iter().any(|e| {
+            e.quals.entails(edge.quals)
+                && edge.asserted.is_none_or(|new| e.asserted.is_some_and(|old| old.entails(new)))
+        }) {
             return false;
         }
         edges.push(edge);
@@ -170,23 +203,29 @@ impl RelationGraph {
     /// Returns `false` if one known map already entails them.
     pub fn add_surject(&mut self, source: usize, target: usize, quals: MapQuals, prov: RelProvenance) -> bool {
         let quals = quals.close();
+        let given = prov.is_asserted();
         self.push_surject(SurjEdge {
             source,
             target,
             quals,
-            asserted: prov.is_asserted().then_some(quals),
+            asserted: given.then_some(quals),
+            parts: if given {
+                vec![GivenMap { source, target, embed_quals: EmbedQuals::BARE, map_quals: quals }]
+            } else {
+                Vec::new()
+            },
             compact_to_t2: false,
             prov,
         })
     }
 
-    /// Add an edge unless a known one entails it. An inferred map does not replace a given one.
+    /// Add an edge unless a known one entails it and can be stated as strongly in a proof.
     fn push_surject(&mut self, edge: SurjEdge) -> bool {
         let edges = self.surjects.entry((edge.source, edge.target)).or_default();
-        if edges
-            .iter()
-            .any(|e| e.quals.entails(edge.quals) && (e.asserted.is_some() || edge.asserted.is_none()))
-        {
+        if edges.iter().any(|e| {
+            e.quals.entails(edge.quals)
+                && edge.asserted.is_none_or(|new| e.asserted.is_some_and(|old| old.entails(new)))
+        }) {
             return false;
         }
         edges.push(edge);
@@ -230,14 +269,65 @@ impl RelationGraph {
         first_surject(self.surjects.get(&(source, target))?, quals)
     }
 
-    /// For each pair with a single embedding entailing `quals`, the first such edge.
-    pub fn embeds_with(&self, quals: EmbedQuals) -> impl Iterator<Item = &EmbedEdge> {
-        self.embeds.values().filter_map(move |edges| first_embed(edges, quals))
+    /// For each pair with a single embedding entailing `quals`, the best such edge: given maps
+    /// first, then composites of increasing length, then maps inferred in other ways.
+    pub fn embeds_with(&self, quals: EmbedQuals) -> Vec<&EmbedEdge> {
+        let mut out: Vec<_> = self.embeds.values().filter_map(|edges| first_embed(edges, quals)).collect();
+        out.sort_by_key(|e| (e.parts.is_empty(), e.parts.len(), e.source, e.target));
+        out
     }
 
-    /// For each pair with a single surjection entailing `quals`, the first such edge.
-    pub fn surjects_with(&self, quals: MapQuals) -> impl Iterator<Item = &SurjEdge> {
-        self.surjects.values().filter_map(move |edges| first_surject(edges, quals))
+    /// For each pair with a single surjection entailing `quals`, the best such edge, ordered as in
+    /// `embeds_with`.
+    pub fn surjects_with(&self, quals: MapQuals) -> Vec<&SurjEdge> {
+        let mut out: Vec<_> = self.surjects.values().filter_map(|edges| first_surject(edges, quals)).collect();
+        out.sort_by_key(|e| (e.parts.is_empty(), e.parts.len(), e.source, e.target));
+        out
+    }
+
+    /// Every embedding edge, ordered by pair.
+    fn embed_list(&self) -> Vec<EmbedEdge> {
+        let mut out: Vec<_> = self.embeds.values().flatten().cloned().collect();
+        out.sort_by_key(|e| (e.source, e.target));
+        out
+    }
+
+    /// Every surjection edge, ordered by pair.
+    fn surject_list(&self) -> Vec<SurjEdge> {
+        let mut out: Vec<_> = self.surjects.values().flatten().cloned().collect();
+        out.sort_by_key(|e| (e.source, e.target));
+        out
+    }
+
+    /// Add the composite of `e1` followed by `e2`.
+    fn compose_embeds(&mut self, e1: &EmbedEdge, e2: &EmbedEdge) -> bool {
+        let asserted = e1.asserted.zip(e2.asserted).map(|(f, g)| f.intersect(g));
+        self.push_embed(EmbedEdge {
+            source: e1.source,
+            target: e2.target,
+            quals: e1.quals.intersect(e2.quals),
+            prov: RelProvenance::Composed { via: e1.target },
+            asserted,
+            parts: composite_parts(asserted.is_some(), &e1.parts, &e2.parts),
+            compact_to_t2: false,
+        })
+    }
+
+    /// Add the composite of `e1` followed by `e2`.
+    fn compose_surjects(&mut self, e1: &SurjEdge, e2: &SurjEdge) -> bool {
+        let asserted = e1
+            .asserted
+            .zip(e2.asserted)
+            .map(|(f, g)| f.stated_topological().then(g.stated_topological()));
+        self.push_surject(SurjEdge {
+            source: e1.source,
+            target: e2.target,
+            quals: e1.quals.then(e2.quals),
+            prov: RelProvenance::Composed { via: e1.target },
+            asserted,
+            parts: composite_parts(asserted.is_some(), &e1.parts, &e2.parts),
+            compact_to_t2: false,
+        })
     }
 
     pub fn add_homeo(&mut self, a: usize, b: usize, prov: RelProvenance) -> bool {
@@ -298,7 +388,7 @@ impl RelationGraph {
             let mut changed = false;
 
             if !self.embeds.is_empty() {
-                let embed_list: Vec<EmbedEdge> = self.embeds.values().flatten().cloned().collect();
+                let embed_list: Vec<EmbedEdge> = self.embed_list();
                 for e in &embed_list {
                     if !e.quals.closed
                         && has_opt(known_props, e.source, compact_pi)
@@ -320,7 +410,7 @@ impl RelationGraph {
             }
 
             if !self.surjects.is_empty() {
-                let surj_list: Vec<SurjEdge> = self.surjects.values().flatten().cloned().collect();
+                let surj_list: Vec<SurjEdge> = self.surject_list();
                 for e in &surj_list {
                     if has_opt(known_props, e.source, compact_pi)
                         && has_opt(known_props, e.target, t2_pi)
@@ -332,34 +422,22 @@ impl RelationGraph {
             }
 
             if self.embeds.len() >= 2 {
-                let embeds_now: Vec<EmbedEdge> = self.embeds.values().flatten().cloned().collect();
+                let embeds_now: Vec<EmbedEdge> = self.embed_list();
                 for e1 in &embeds_now {
                     for e2 in &embeds_now {
                         if e1.target == e2.source && e1.source != e2.target {
-                            let q = e1.quals.intersect(e2.quals);
-                            changed |= self.add_embed(
-                                e1.source,
-                                e2.target,
-                                q,
-                                RelProvenance::Composed { via: e1.target },
-                            );
+                            changed |= self.compose_embeds(e1, e2);
                         }
                     }
                 }
             }
 
             if self.surjects.len() >= 2 {
-                let surjs_now: Vec<SurjEdge> = self.surjects.values().flatten().cloned().collect();
+                let surjs_now: Vec<SurjEdge> = self.surject_list();
                 for e1 in &surjs_now {
                     for e2 in &surjs_now {
                         if e1.target == e2.source && e1.source != e2.target {
-                            let q = e1.quals.then(e2.quals);
-                            changed |= self.add_surject(
-                                e1.source,
-                                e2.target,
-                                q,
-                                RelProvenance::Composed { via: e1.target },
-                            );
+                            changed |= self.compose_surjects(e1, e2);
                         }
                     }
                 }
@@ -422,6 +500,7 @@ impl RelationGraph {
                             req_embed_quals: law.embed_quals,
                             func: law.func.clone(),
                             direction: law.direction.clone(),
+                            parts: e.parts.clone(),
                             guards: step_guards(&law.guards, derive_closed),
                             derive_closed,
                             desc: law.desc.clone(),
@@ -467,6 +546,7 @@ impl RelationGraph {
                             req_embed_quals: EmbedQuals::BARE,
                             func: law.func.clone(),
                             direction: law.direction.clone(),
+                            parts: e.parts.clone(),
                             guards: step_guards(&law.guards, derive_closed),
                             derive_closed,
                             desc: law.desc.clone(),
@@ -508,7 +588,7 @@ impl RelationGraph {
             let mut changed = false;
 
             // Property-driven upgrades on embeddings
-            let embed_list: Vec<EmbedEdge> = self.embeds.values().flatten().cloned().collect();
+            let embed_list: Vec<EmbedEdge> = self.embed_list();
             for e in &embed_list {
                 let s_props = known_props.get(e.source);
                 let t_props = known_props.get(e.target);
@@ -531,7 +611,7 @@ impl RelationGraph {
             }
 
             // Property-driven upgrades on surjections
-            let surj_list: Vec<SurjEdge> = self.surjects.values().flatten().cloned().collect();
+            let surj_list: Vec<SurjEdge> = self.surject_list();
             for e in &surj_list {
                 let s_props = known_props.get(e.source);
                 let t_props = known_props.get(e.target);
@@ -544,33 +624,21 @@ impl RelationGraph {
             }
 
             // Transitive composition of embeddings
-            let embeds_now: Vec<EmbedEdge> = self.embeds.values().flatten().cloned().collect();
+            let embeds_now: Vec<EmbedEdge> = self.embed_list();
             for e1 in &embeds_now {
                 for e2 in &embeds_now {
                     if e1.target == e2.source && e1.source != e2.target {
-                        let q = e1.quals.intersect(e2.quals);
-                        changed |= self.add_embed(
-                            e1.source,
-                            e2.target,
-                            q,
-                            RelProvenance::Composed { via: e1.target },
-                        );
+                        changed |= self.compose_embeds(e1, e2);
                     }
                 }
             }
 
             // Transitive composition of surjections
-            let surjs_now: Vec<SurjEdge> = self.surjects.values().flatten().cloned().collect();
+            let surjs_now: Vec<SurjEdge> = self.surject_list();
             for e1 in &surjs_now {
                 for e2 in &surjs_now {
                     if e1.target == e2.source && e1.source != e2.target {
-                        let q = e1.quals.then(e2.quals);
-                        changed |= self.add_surject(
-                            e1.source,
-                            e2.target,
-                            q,
-                            RelProvenance::Composed { via: e1.target },
-                        );
+                        changed |= self.compose_surjects(e1, e2);
                     }
                 }
             }
@@ -622,6 +690,7 @@ impl RelationGraph {
                             req_embed_quals: law.embed_quals,
                             func: law.func.clone(),
                             direction: law.direction.clone(),
+                            parts: e.parts.clone(),
                             guards: step_guards(&law.guards, derive_closed),
                             derive_closed,
                             desc: law.desc.clone(),
@@ -659,6 +728,7 @@ impl RelationGraph {
                             req_embed_quals: EmbedQuals::BARE,
                             func: law.func.clone(),
                             direction: law.direction.clone(),
+                            parts: e.parts.clone(),
                             guards: step_guards(&law.guards, derive_closed),
                             derive_closed,
                             desc: law.desc.clone(),
@@ -716,6 +786,7 @@ impl RelationGraph {
                         req_embed_quals: EmbedQuals::BARE,
                         func: func.to_string(),
                         direction: "source_le_target".to_string(),
+                        parts: e.parts.clone(),
                         guards: Vec::new(),
                         derive_closed: false,
                         desc: format!("{func} is monotone under embedding"),
@@ -746,6 +817,7 @@ impl RelationGraph {
                         req_embed_quals: EmbedQuals::BARE,
                         func: func.to_string(),
                         direction: "target_le_source".to_string(),
+                        parts: e.parts.clone(),
                         guards: Vec::new(),
                         derive_closed: false,
                         desc: format!("{func} does not increase under continuous surjection"),

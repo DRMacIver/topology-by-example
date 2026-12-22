@@ -10,7 +10,7 @@
 use crate::ast::{Atom, CardExpr, CmpOp, EmbedQuals, Formula, MapQuals, NatExpr, SpaceExpr};
 use crate::cardinal::{ArithLaw, CardConflict, CardKey, CardReason, CardinalGraph};
 use crate::kb::{CardTermSpec, KbIndex};
-use crate::relation::{step_guards, RelProvenance, RelationGraph};
+use crate::relation::{step_guards, GivenMap, RelProvenance, RelationGraph};
 use crate::sat::{Lit, SatSolver, SolveResult};
 use std::collections::{HashMap, HashSet};
 
@@ -84,6 +84,8 @@ pub enum ClauseLabel {
         transfer_id: String,
         premise_prop: String,
         conclusion_prop: String,
+        /// The given maps of which the map is the composite (just itself if it was given).
+        parts: Vec<GivenMap>,
         guards: Vec<(String, String, bool)>,
         /// The step derives closedness of the map from its compact-source and T₂-target guards.
         derive_closed: bool,
@@ -2281,6 +2283,11 @@ impl DpllEnv {
         self.sat.minimize_core(core, &[])
     }
 
+    /// The Lean type of an interned space.
+    pub fn space_lean(&self, id: usize, kb: &KbIndex) -> Option<String> {
+        self.spaces.get(id).map(|s| crate::proof::render_space_lean(&s.expr, kb))
+    }
+
     fn is_cond_forced(&mut self, sid: usize, cond_idx: usize) -> bool {
         let mut trial = self.selectors.clone();
         trial.push(Lit::neg(self.cond_var(sid, cond_idx)));
@@ -2294,7 +2301,7 @@ impl DpllEnv {
         for tr in &kb.kb.relational_transfers {
             if tr.relation == "embeds" {
                 // A single map must carry every qualifier the transfer requires.
-                let embeds: Vec<_> = self.rels.embeds_with(tr.embed_quals).cloned().collect();
+                let embeds: Vec<_> = self.rels.embeds_with(tr.embed_quals).into_iter().cloned().collect();
                 for e in &embeds {
                     if self.rels.homeos.contains(&(e.source, e.target)) {
                         continue;
@@ -2343,6 +2350,7 @@ impl DpllEnv {
                                     transfer_id: tr.id.clone(),
                                     premise_prop: tr.premise_prop.clone(),
                                     conclusion_prop: tr.conclusion_prop.clone(),
+                                    parts: e.parts.clone(),
                                     guards,
                                     derive_closed,
                                     lean_term: tr.lean_term.clone(),
@@ -2354,7 +2362,7 @@ impl DpllEnv {
                     }
                 }
             } else if tr.relation == "surjects" {
-                let surjs: Vec<_> = self.rels.surjects_with(tr.map_quals).cloned().collect();
+                let surjs: Vec<_> = self.rels.surjects_with(tr.map_quals).into_iter().cloned().collect();
                 for e in &surjs {
                     if self.rels.homeos.contains(&(e.source, e.target)) {
                         continue;
@@ -2403,6 +2411,7 @@ impl DpllEnv {
                                     transfer_id: tr.id.clone(),
                                     premise_prop: tr.premise_prop.clone(),
                                     conclusion_prop: tr.conclusion_prop.clone(),
+                                    parts: e.parts.clone(),
                                     guards,
                                     derive_closed,
                                     lean_term: tr.lean_term.clone(),
@@ -2417,7 +2426,8 @@ impl DpllEnv {
         }
 
         // 2. Homeomorphism invariance (`P(A) <-> P(B)` for all properties with `lean_invariant`).
-        let homeos: Vec<(usize, usize)> = self.rels.homeos.iter().copied().collect();
+        let mut homeos: Vec<(usize, usize)> = self.rels.homeos.iter().copied().collect();
+        homeos.sort_unstable();
         for (a, b) in homeos {
             if a >= b || !self.wired_homeo.insert((a, b)) {
                 continue;

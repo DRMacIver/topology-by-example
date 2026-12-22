@@ -2455,10 +2455,18 @@ impl<'a> ProverState<'a> {
                             "⟨id, Topology.IsEmbedding.id⟩".to_string(),
                         ),
                     };
+                    let from_given = match &edge.prov {
+                        RelProvenance::QueryAssumption
+                        | RelProvenance::Upgrade { .. }
+                        | RelProvenance::Composed { .. } => {
+                            crate::proof::embedding_goal_term(edge, quals, |id| probe.space_lean(id, self.kb))
+                        }
+                        _ => None,
+                    };
                     return Some(ProofNode::DirectAtom {
                         atom: format!("{source} embeds in {target}"),
                         english: eng,
-                        lean_term: lean,
+                        lean_term: from_given.unwrap_or(lean),
                         imports: Vec::new(),
                         cited_theorems: Vec::new(),
                         cited_spaces: Vec::new(),
@@ -2510,7 +2518,10 @@ impl<'a> ProverState<'a> {
                         edge.quals.label(),
                         quals.label()
                     ),
-                    lean_term: "(by rcases h_guard with ⟨f, hf⟩; exact ⟨f, by tauto⟩)".to_string(),
+                    lean_term: crate::proof::surjection_goal_term(edge, quals, |id| env.space_lean(id, self.kb))
+                        .unwrap_or_else(|| {
+                            "(by rcases h_guard with ⟨f, hf⟩; exact ⟨f, by tauto⟩)".to_string()
+                        }),
                     imports: Vec::new(),
                     cited_theorems: Vec::new(),
                     cited_spaces: Vec::new(),
@@ -2636,7 +2647,7 @@ impl<'a> ProverState<'a> {
             let s_id = probe.intern_space(source, self.kb);
             let t_id = probe.intern_space(target, self.kb);
             let _ = probe.rels.close(&[]);
-            if probe.rels.find_surject(s_id, t_id, quals).is_some() {
+            if let Some(edge) = probe.rels.find_surject(s_id, t_id, quals) {
                 return Some(ProofNode::DirectAtom {
                     atom: format!("{target} is image of {source}"),
                     english: format!(
@@ -2645,7 +2656,8 @@ impl<'a> ProverState<'a> {
                         quals.label(),
                         render_space_english(source, self.kb)
                     ),
-                    lean_term: "by assumption".to_string(),
+                    lean_term: crate::proof::surjection_goal_term(edge, quals, |id| probe.space_lean(id, self.kb))
+                        .unwrap_or_else(|| "by assumption".to_string()),
                     imports: Vec::new(),
                     cited_theorems: Vec::new(),
                     cited_spaces: Vec::new(),

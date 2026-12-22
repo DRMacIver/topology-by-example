@@ -1049,3 +1049,60 @@ fn upgraded_maps_keep_their_own_qualifiers() {
     let result = engine.run(query, budget, false).unwrap();
     assert!(matches!(result, QueryResult::No { .. }), "{query}\n{result:?}");
 }
+
+/// The compact-to-Hausdorff upgrade can apply to a composite but to neither map. The rule is then
+/// preceded by a step that builds the composite from the maps that the query gives.
+#[test]
+fn composites_are_built_from_the_given_maps() {
+    let engine = load_engine();
+    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
+    for body in [
+        "compact(x) & t2(z) & surjects(x, y) & surjects(y, z) & tightness(z) > tightness(x)",
+        "compact(x) & t2(z) & embeds(x, y) & embeds(y, z) & sequential(z) & ~sequential(x)",
+    ] {
+        let query = format!("exists(x, exists(y, exists(z, {body})))");
+        let result = engine.run(&query, budget, false).unwrap();
+        let QueryResult::No { proof, .. } = &result else {
+            panic!("Expected a refutation of {query}\n{result:?}");
+        };
+        assert!(proof.lean.contains("have _comp"), "{}", proof.lean);
+        verify_lean(&proof.lean, &query);
+    }
+    // Given maps are used before composites, whatever the hash order.
+    let query = "exists(x, exists(y, exists(z, surjects(x, y) & surjects(y, z) & density(z) > density(x))))";
+    let proofs: std::collections::HashSet<String> = (0..20)
+        .map(|_| match engine.run(query, budget, false).unwrap() {
+            QueryResult::No { proof, .. } => proof.lean,
+            other => panic!("Expected a refutation of {query}\n{other:?}"),
+        })
+        .collect();
+    assert_eq!(proofs.len(), 1, "{proofs:?}");
+    let proof = proofs.iter().next().unwrap();
+    assert!(!proof.contains("have _comp"), "{proof}");
+    verify_lean(proof, query);
+}
+
+/// Relations that follow from several given maps, or from an upgrade of one, are proved from the
+/// matching hypotheses.
+#[test]
+fn relations_derived_from_given_maps_compile() {
+    let engine = load_engine();
+    let budget = SearchBudget { timeout_ms: 5000, ..Default::default() };
+    for (guard, goal) in [
+        ("open_surjects(x, y) & open_surjects(y, z)", "open_surjects(x, z)"),
+        ("closed_surjects(x, y) & perfect_surjects(y, z)", "closed_surjects(x, z)"),
+        ("quotient(x, y) & open_surjects(y, z)", "quotient(x, z)"),
+        ("embeds(dense, x, y) & embeds(dense, y, z)", "embeds(dense, x, z)"),
+        ("closed_embeds(x, y) & embeds(clopen, y, z)", "closed_embeds(x, z)"),
+        ("surjects(x, y) & surjects(y, z) & compact(x) & t2(z)", "closed_surjects(x, z)"),
+        ("embeds(x, y) & embeds(y, z) & compact(x) & t2(z)", "closed_embeds(x, z)"),
+        ("open_surjects(x, y) & compact(x) & t2(y)", "surjects(open closed, x, y)"),
+        ("open_embeds(x, y) & compact(x) & t2(y)", "embeds(clopen, x, y)"),
+        ("open_surjects(x, y) & light_surjects(x, y)", "light_surjects(x, y)"),
+    ] {
+        let query = format!("forall(x, forall(y, forall(z, ({guard}) -> {goal})))");
+        let result = engine.run(&query, budget, false).unwrap();
+        assert!(matches!(result, QueryResult::Yes { .. }), "{query}\n{result:?}");
+        verify_result_lean(&result, &query);
+    }
+}
