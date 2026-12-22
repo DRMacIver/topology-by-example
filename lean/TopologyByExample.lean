@@ -1361,6 +1361,7 @@ public import TopologyByExample.Theorems.ArtinianDimensionEuler
 public import TopologyByExample.Theorems.ArtinianExtensions
 public import TopologyByExample.Theorems.ArtinianFibres
 public import TopologyByExample.Theorems.ArtinianFiniteUnit
+public import TopologyByExample.Theorems.ArtinianFiniteUnitBeat
 public import TopologyByExample.Theorems.ArtinianFiniteness
 public import TopologyByExample.Theorems.ArtinianHSpace
 public import TopologyByExample.Theorems.ArtinianHomotopy
@@ -1369,13 +1370,17 @@ public import TopologyByExample.Theorems.ArtinianInjective
 public import TopologyByExample.Theorems.ArtinianLongChains
 public import TopologyByExample.Theorems.ArtinianOrdinal
 public import TopologyByExample.Theorems.ArtinianOrdinalFibres
+public import TopologyByExample.Theorems.ArtinianOrdinalFibresActions
+public import TopologyByExample.Theorems.ArtinianOrdinalFibresGroups
 public import TopologyByExample.Theorems.ArtinianOrdinalFibresPoints
 public import TopologyByExample.Theorems.ArtinianOrdinalFibresSize
 public import TopologyByExample.Theorems.ArtinianOrdinalModels
 public import TopologyByExample.Theorems.ArtinianPaths
+public import TopologyByExample.Theorems.ArtinianQuotient
 public import TopologyByExample.Theorems.ArtinianSize
 public import TopologyByExample.Theorems.ArtinianSplits
 public import TopologyByExample.Theorems.ArtinianTorsion
+public import TopologyByExample.Theorems.ArtinianUnit
 public import TopologyByExample.Theorems.ContactWeight
 public import TopologyByExample.Theorems.CoreCompactWeight
 public import TopologyByExample.Theorems.CutStabilizers

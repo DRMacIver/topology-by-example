@@ -137,9 +137,14 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianOrdinalModels` constructs lower set topologies of prescribed size.
   `ArtinianOrdinalFibres`, `ArtinianOrdinalFibresPoints` and `ArtinianOrdinalFibresSize`
   describe the hereditarily connected case by ordinals with indiscrete fibres.
+  `ArtinianOrdinalFibresActions` and `ArtinianOrdinalFibresGroups` compute the
+  automorphisms of these spaces.
   `ArtinianContractions` and `ArtinianLongChains` give criteria for pointed contractions.
   `ArtinianFiniteUnit` proves the existence of homotopy units for contractible
-  spaces with finitely many opens.
+  spaces with finitely many opens. `ArtinianFiniteUnitBeat` characterises pointed
+  contractions by beat point deletions in finite T₀ spaces. `ArtinianUnit`
+  shows that connected Artinian H-spaces are weakly contractible.
+  `ArtinianQuotient` proves invariance results under the Kolmogorov quotient.
   `PseudonormalClosedPoints` and `ArtinianHSpace` use clopen neighbourhoods to obtain focal points and homotopy units.
   `Theorems/AlphaSelection` treats products, open extensions and two examples.
   `Theorems/CozeroProducts` and `Theorems/FiniteSumMarker` supply product laws for the
