@@ -101,7 +101,7 @@ even when the list of properties is unchanged.
 
 | Run | Revision | Input fingerprint |
 | --- | --- | --- |
-| Torsion faces (finite-set orders and trees) | commit adding this row | `013cae587bffd4bf39bd1528e1ec22091f36fa2739ac0f98e76cea2c2d82b143` |
+| Torsion faces (finite-set orders and trees) | `602da0f7` | `013cae587bffd4bf39bd1528e1ec22091f36fa2739ac0f98e76cea2c2d82b143` |
 | Torsion faces (all constructions) | `16d67ddf` | `f2c897dc26faf07bb70e07fca5748eeb3cacf3a11e92c5d674679fa5eb98d8dd` |
 | Torsion faces (chain extension) | `f6e21ded` | `d4afbfe612d0e91bc6467f399fc0ffdba145fccc90ab05e711d23702f872ad59` |
 | Torsion faces (rigid Higman products) | `5e9b8aeae` | `195f1f2ec2c5ce83ff6543050529b80e30b65edffbe2fc31e55c3c9a93372906` |
