@@ -1,10 +1,15 @@
 """Compare the projection bound with direct enumeration on small theories."""
 
 from itertools import combinations, product
+import json
+from pathlib import Path
 from random import Random
+import sys
 
 import pytest
+import yaml
 
+from topology_by_example.content import load_content
 from topology_by_example.cube_bound import Projections, denied_regime, pair_supports
 from topology_by_example.profile_dag import TheoryCNF
 
@@ -100,3 +105,38 @@ def test_denied_patterns_form_one_extra_model():
     assert denied.upper == free.upper - 1
     with pytest.raises(ValueError):
         denied_regime(t, ["+missing"])
+
+
+def test_tools_choose_axes_among_the_counted_properties(tmp_path, monkeypatch, capsys):
+    """An uncounted property restricts the others but is never an axis or part of "all"."""
+    sys.path.insert(0, str(Path(__file__).parents[1] / "tools"))
+    import cube_bound as cube_tool
+    import profile_dag as dag_tool
+
+    for folder in ("properties", "theorems"):
+        (tmp_path / folder).mkdir()
+    for pid in "abc":
+        forms = dict.fromkeys(("adjective", "predicate", "negation", "plural", "plural_negation"), pid)
+        meta = dict(name=pid, lean=f"{pid.upper()} X", forms=forms)
+        if pid == "c":
+            meta |= dict(role="secondary", counted=False)
+        (tmp_path / "properties" / f"{pid}.md").write_text("---\n" + yaml.safe_dump(meta) + "---\n")
+    for a, b in ("ac", "cb"):
+        meta = dict(name=a + b, kind="implication", hypotheses=[a], conclusion=b, status="lean", lean="test")
+        (tmp_path / "theorems" / f"{a}{b}.md").write_text("---\n" + yaml.safe_dump(meta) + "---\n")
+    c = load_content(tmp_path)
+    assert not c.problems
+
+    monkeypatch.setattr(cube_tool, "load_content", lambda **_: c)
+    monkeypatch.setattr(sys, "argv", ["cube_bound.py"])
+    cube_tool.main()
+    report = json.loads(capsys.readouterr().out)
+    assert report["properties"] == 2
+    # a -> c -> b leaves no full square on a and b.
+    (branch,) = report["branches"]
+    assert branch["allowed"] == 2 and branch["upper"] == 1
+
+    monkeypatch.setattr(dag_tool, "load_content", lambda **_: c)
+    for props in ("all", "main"):
+        assert dag_tool.main(["--json", "region", "--props", props]) == 0
+        assert json.loads(capsys.readouterr().out)["u_zfc"] == 3

@@ -95,7 +95,7 @@ games and the strong Choquet property hold for an Alexandroff duplicate exactly 
 
 ## Is every k-Menger $k_1$-space σ-compact?
 
-ZFC does not prove it. Under ◇ the catalogue has six Lean-verified counterexamples among T₀ spaces: `ladder-fan`,
+If ZFC is consistent, it does not prove it, since ◇ is consistent relative to ZFC. Under ◇ the catalogue has six Lean-verified counterexamples among T₀ spaces: `ladder-fan`,
 `tower-fan`, `coloured-ladder-fan`, `single-selection-fan`, `labelled-ladders` and `escaping-strip`. The first two
 are zero-dimensional and Hausdorff. So the 1,194 candidates of the longest obligation cannot all be excluded by
 one theorem. These spaces and sums with them realise 146 under ◇. The other 1,048 have no recorded example, even

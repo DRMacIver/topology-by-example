@@ -3075,8 +3075,9 @@ Luzin sets give most of the examples under the continuum hypothesis. The
 [without groupable ω-subcovers](../spaces/condensed-generic-luzin-set/omega-choose-groupable.md). Allowing
 [countable deletions](../spaces/condensed-refined-luzin/index.md) makes it k-Rothberger as well. The
 [condensed special Luzin set](../spaces/condensed-special-luzin-set/index.md) is a Rothberger Baire space which is
-[not ω-Menger](../spaces/condensed-special-luzin-set/omega-menger.md). No such examples can be constructed in ZFC.
-Three [principles which hold in the Miller model](../axioms/miller-principles.md) imply that
+[not ω-Menger](../spaces/condensed-special-luzin-set/omega-menger.md). If ZFC is consistent, it does not
+prove that such examples exist. Indeed, three
+[principles which hold in the Miller model](../axioms/miller-principles.md) imply that
 [ω-Rothberger spaces](../theorems/miller-omega-rothberger-implies-omega-choose-groupable.md) and
 [k-Rothberger spaces](../theorems/miller-k-rothberger-implies-omega-choose-groupable.md) have groupable ω-subcovers and that
 [ω-Lindelöf Menger spaces are ω-Menger](../theorems/miller-menger-omega-lindelof-implies-omega-menger.md).
@@ -3089,8 +3090,9 @@ The [Luzin set with prescribed sums](../spaces/sum-luzin-set/index.md) is Rothbe
 Most of the combinations without an example in ZFC contain one of these short combinations.
 
 - k-Menger and a $k_1$-space, and not σ-compact. Under diamond the
-  [ladder fan](../spaces/ladder-fan/index.md) is a Hausdorff example, so ZFC does not prove that
-  every k-Menger $k_1$-space is σ-compact. However,
+  [ladder fan](../spaces/ladder-fan/index.md) is a Hausdorff example. Diamond is consistent relative to ZFC,
+  so if ZFC is consistent, it does not prove that every k-Menger $k_1$-space is σ-compact. No example
+  without additional axioms is given here. On the other hand,
   [strategically k-Menger $k_1$-spaces are σ-compact](../theorems/k1-strategic-k-menger-sigma-compact.md),
   and [first-countable k-Menger spaces are hemicompact](../theorems/first-countable-k-menger-implies-hemicompact.md).
 - Rothberger and ω-Menger, without groupable ω-subcovers.

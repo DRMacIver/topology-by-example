@@ -66,9 +66,10 @@ RULES = ("iff-all", "all-implies")
 #: applies to them); ``secondary`` properties carry intermediate facts and appear only in theorems
 #: and in the facts of spaces.
 ROLES = ("main", "secondary")
-#: A secondary property may also be **uncounted** (``counted: false``). It takes part in values,
-#: theorems, transfers and derivations like any other, but the global bounds and the full-cube
-#: results range over :attr:`Content.counted_properties` only, and no slice lists it.
+# A secondary property may also be **uncounted** (``counted: false``). It takes part in values,
+# theorems, transfers and derivations like any other, but the global bounds and the full-cube
+# results range over :attr:`Content.counted_properties` only, and no slice lists it.
+
 #: The book layers the ``steen-seebach`` cross-ids resolve against (the cross-id key names the book;
 #: its ids are those of the second edition, the only edition used).
 BOOKS = ("steen-seebach-2e",)
