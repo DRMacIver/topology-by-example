@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Theorems.ArtinianMarkedCapLength
 public import TopologyByExample.Theorems.ArtinianMarkedCutControl
 public import TopologyByExample.Theorems.ArtinianAttachmentAgreement
+public import TopologyByExample.Theorems.ArtinianClosedTriple
 import TopologyByExample.Theorems.ArtinianMarkedLayers
 import TopologyByExample.Theorems.ArtinianMinNormal
 import TopologyByExample.Theorems.LeafBundle025
@@ -87,6 +88,7 @@ theorem all_closed_cuts [T0Space X] [ArtinianSpace X] [Infinite X]
       (CollectionwiseHausdorffSpace E ↔ CollectionwiseHausdorffSpace X) ∧
       (DimAtMostOneSpace E ↔ DimAtMostOneSpace X) ∧
       (Controlled (Set.univ : Set X) → Controlled (Set.univ : Set E)) ∧
+      (ClosedTriple X → ClosedTriple E) ∧
       (∀ x : E, IsClosed ({x} : Set E) → ¬IsPreconnected ({x}ᶜ : Set E)) ∧
       (∀ (Y : Type u) (_ : TopologicalSpace Y), Nonempty (SeparationQuotient Y ≃ₜ E) →
         HasClosedPoint Y → HasCutPoint Y) := by
@@ -111,7 +113,8 @@ theorem all_closed_cuts [T0Space X] [ArtinianSpace X] [Infinite X]
   refine ⟨E, inferInstance, agreement hi h₁ h₂, ⟨old x, hcl⟩, ⟨old x, hp _ hcl⟩, ?_,
     normal_iff rfl, pseudonormal_iff rfl, completelyNormal_iff rfl, collectionwise_iff rfl,
     ⟨fun h ↦ ⟨(dimension_iff rfl).mp h.out⟩, fun h ↦ ⟨(dimension_iff rfl).mpr h.out⟩⟩,
-    controlled_attachment hi h₁ h₂, hp, fun Y _ h ↦ cut_of_closed h.some hp⟩
+    controlled_attachment hi h₁ h₂, (fun h ↦ h.attachment), hp,
+    fun Y _ h ↦ cut_of_closed h.some hp⟩
   intro h
   have ho := isolated_mark (a := a) (m := (⊤ : Fin (n + 1))) ⟨x, hx⟩
   exact MarkedFibres.InfiniteBase.no_clopen x ⟨hx, ho⟩

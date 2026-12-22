@@ -15,12 +15,14 @@ OPEN_FIN = "finitely-many-open-sets"
 CARDINAL = (*chains.SIZE, "countably-infinite")
 
 
-def masks(c, th, countably_infinite=False, *, larger=False, by_group=False):
+def masks(c, th, countably_infinite=False, *, larger=False, by_group=False, both=False):
     """Compile all 312 coordinate laws by SAT except the invariant group and Euler tests."""
     result = defaultdict(int)
     with OperatorEngine(c, th, only={"sum"}) as e:
         op = e.operators["sum"]
-        if by_group:
+        if both:
+            left = right = {"artinian": True, OPEN_FIN: False}
+        elif by_group:
             left = right = {"artinian": True, "finite": False, "t0": True}
         elif larger:
             left = {"artinian": True, OPEN_FIN: False}
@@ -53,7 +55,7 @@ def masks(c, th, countably_infinite=False, *, larger=False, by_group=False):
                     "and": [[x, y, -z], [-x, z], [-y, z]],
                     "or": [[-x, -y, z], [x, -z], [y, -z]],
                 }
-                if larger and p in CARDINAL:
+                if (both or larger) and p in CARDINAL:
                     rule = "size"
                 elif p in GROUP:
                     rule = {HFPP: "or", STAB: "stab"}.get(p, "and")
@@ -155,8 +157,13 @@ def join(c, th, decisions, *, countably_infinite=False, by_group=False):
     rm = var | m["y"] | d | same
     t0, fg = bit("t0"), bit(FINITE)
     artinian = bit("artinian")
-    for k in decisions:
+    for k, (hyp, _) in decisions.items():
         if k & empty or not k & artinian:
+            continue
+        # A nontrivial sum is disconnected. Its cardinal signs cannot
+        # require the stronger cofinality assumption of a Toronto chain.
+        # Do not let such a chain displace another representative.
+        if hyp in ("continuum-at-least-aleph-omega", "singular_gap_c_power"):
             continue
         if countably_infinite and k & f:
             continue
@@ -294,23 +301,36 @@ def check_doubling(c, th, m, countably_infinite=False, *, larger=False):
                         assert not s.solve(assumptions=a + [-th.var[p] - op.result_offset]), p
 
 
-def doubles(th, decisions, added):
-    """Apply double_tests to disconnected infinite-quotient inputs."""
+def doubles(c, th, decisions, added):
+    """Two copies of an infinite-quotient space, connected or disconnected.
+
+    The double has the same cardinality and Euler zero test as the input.
+    Its group is finite or torsion precisely when the input group is.
+    Only a connected rigid input gives a point with trivial stabilizer.
+    """
 
     def bit(p):
         return 1 << (th.var[p] - 1)
 
-    forbid = sum(map(bit, ("finitely-many-open-sets", "connected")))
+    forbid = bit(OPEN_FIN)
     need = bit("artinian") | bit("finitely-generated-homology")
-    remove = bit(HFPP) | bit(ABELIAN) | bit("rigid")
-    stab = bit(STAB)
-    rigid = bit("rigid")
+    m = masks(c, th, both=True)
+    # The sum has infinitely many opens, ruling out homogeneity.
+    assert forbid & (m["and"] | m["0"])
+    keep = (m["x"] | m["y"] | m["and"] | m["or"] | m["size"] | m["euler"])
+    keep &= ~sum(map(bit, ("rigid", HFPP, ABELIAN, STAB)))
+    connected, stab, rigid, abelian = map(bit, ("connected", STAB, "rigid", ABELIAN))
+    assert m["0"] & connected
     out = {}
     for inputs in (decisions, added):
         for k, (g, w) in inputs.items():
             if k & forbid or k & need != need:
                 continue
-            z = (k & ~remove) | stab | (bit(ABELIAN) if k & rigid else 0)
+            z = (k & keep) | m["1"]
+            if k & rigid:
+                z |= abelian
+            if not (k & rigid and k & connected):
+                z |= stab
             if z not in decisions and z not in added:
                 out.setdefault(z, (g, f"copies({w})"))
     return out
@@ -322,6 +342,7 @@ def check_links(c):
         "sum-avoid-euler-cancellation": "avoid_cancellation",
         "sum-invariant-action-tests": "sum_action_tests",
         "sum-double-action-tests": "double_tests",
+        "sum-connected-double-action-tests": "connected_double_tests",
         "sum-invariant-connected-lines": "sum_invariant_of_lines",
         "sum-invariant-infinite-quotient-lines": "sum_invariant_of_infinite_quotient_lines",
     }
@@ -350,7 +371,7 @@ def marked_sums(c, th, decisions):
     out.update(join(c, th, decisions, countably_infinite=True))
     for key, value in infinite_right(c, th, decisions).items():
         out.setdefault(key, value)
-    out.update(doubles(th, decisions, out))
+    out.update(doubles(c, th, decisions, out))
     return out
 
 
@@ -361,7 +382,7 @@ def t0_sums(c, th, decisions):
     base = {k: v for k, v in decisions.items() if k & t0}
     out = join(c, th, base)
     out.update(join(c, th, base, countably_infinite=True))
-    out.update(doubles(th, base, out))
+    out.update(doubles(c, th, base, out))
     base.update(out)
     out.update(join(c, th, base, by_group=True))
     assert all(k & t0 for k in out)

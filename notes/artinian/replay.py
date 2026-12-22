@@ -21,13 +21,16 @@ from topology_by_example.profile_dag import (
 
 import anchor
 import attachments
+import branch_sites
 import chains
 import crowns
 import ends
 import finite
 import generic
+import hidden
 import large_masks
 import marked
+import marked_balanced
 import marked_bounded
 import marked_branches
 import marked_caps
@@ -45,9 +48,11 @@ import marked_motion
 import marked_open_cuts
 import marked_replace
 import marked_single
+import marked_solo
 import marked_sparse
 import marked_sums
 import marked_support
+import marked_twins
 import marked_vertical
 import masks
 import mixed
@@ -57,6 +62,7 @@ import paired
 import poles
 import products
 import sums
+import triple
 import varied
 
 HERE = Path(__file__).resolve().parent
@@ -433,6 +439,10 @@ def main():
         ("moving marks on unbounded branches", marked_branches.marked_branches),
         ("moving marks on terminal arms", lambda c, th, d: marked_branches.marked_branches(
             c, th, d, arms=True)),
+        ("omitting isolated points", hidden.hidden),
+        ("chains at moving closed points", branch_sites.branch_sites),
+        ("interchangeable branches", marked_twins.marked_twins),
+        ("one moving branch", marked_solo.marked_solo),
         ("infinite quotient markings", marked_infinite.marked_infinite),
         ("retaining closed points", marked_layers.marked_layers),
         ("bounded finite fibres", marked_bounded.marked_bounded),
@@ -444,11 +454,13 @@ def main():
         ("doubling all closed endpoints", marked_doubled.marked_doubled),
         ("doubling a single closed point", marked_single.marked_single),
         ("a distinguished closed point", marked_distinguished.marked_distinguished),
+        ("a retained pair in a closed triple", triple.triple),
         ("vertical actions and doubletons", marked_vertical.marked_vertical),
         ("contractible summands with finite quotient", marked_replace.marked_replace),
         ("mixed markings on two products", marked_mixed.marked_mixed),
         ("sums distinguished by the quotient", marked_lift.marked_lift),
         ("invariant summands", marked_sums.marked_sums),
+        ("sums of two infinite quotients", marked_balanced.marked_balanced),
     ]:
         record(label, fn(c, th, decisions))
     verify_decisions(th, decisions)
