@@ -635,6 +635,30 @@ pub fn discover_study_witnesses<'py>(
                 if bin_pool.len() < 10 {
                     bin_pool = (0..seeds.len()).collect();
                 }
+                let known_study_count = |si: usize| -> u32 {
+                    let s = &seeds[si];
+                    prop_kb_ids
+                        .iter()
+                        .filter(|&&pid| has_bit(&s.pos, pid) || has_bit(&s.neg, pid))
+                        .count() as u32
+                };
+                let study_sig = |si: usize| -> (u64, u64, u64) {
+                    let s = &seeds[si];
+                    let mut pm = 0u64;
+                    let mut nm = 0u64;
+                    for (pi, &pid) in prop_kb_ids.iter().enumerate() {
+                        if pi >= 64 {
+                            break;
+                        }
+                        if has_bit(&s.pos, pid) {
+                            pm |= 1u64 << pi;
+                        }
+                        if has_bit(&s.neg, pid) {
+                            nm |= 1u64 << pi;
+                        }
+                    }
+                    (pm, nm, s.conds)
+                };
                 bin_pool.sort_by(|&a, &b| {
                     // On round > 0, put freshly discovered seeds first so they pair immediately!
                     let a_new = a >= binary_tested_up_to;
@@ -642,10 +666,29 @@ pub fn discover_study_witnesses<'py>(
                     b_new
                         .cmp(&a_new)
                         .then_with(|| seeds[b].from_study.cmp(&seeds[a].from_study))
+                        .then_with(|| known_study_count(b).cmp(&known_study_count(a)))
                         .then_with(|| seeds[a].depth.cmp(&seeds[b].depth))
                         .then_with(|| seeds[a].recipe.len().cmp(&seeds[b].recipe.len()))
                         .then_with(|| seeds[a].recipe.cmp(&seeds[b].recipe))
                 });
+                // Diversity-first ordering: place one representative per distinct
+                // (study_pos, study_neg, conds) ahead of duplicates so binary pairs
+                // cover distinct topological profiles before timing out.
+                {
+                    let mut seen_sig: HashSet<(u64, u64, u64)> =
+                        HashSet::with_capacity(bin_pool.len());
+                    let mut primary = Vec::with_capacity(bin_pool.len());
+                    let mut secondary = Vec::new();
+                    for si in bin_pool {
+                        if seen_sig.insert(study_sig(si)) {
+                            primary.push(si);
+                        } else {
+                            secondary.push(si);
+                        }
+                    }
+                    primary.extend(secondary);
+                    bin_pool = primary;
+                }
                 let old_bin_cutoff = binary_tested_up_to;
                 binary_tested_up_to = seeds.len();
 
@@ -912,7 +955,7 @@ pub fn discover_study_witnesses<'py>(
 /// facts by how many unresolved rows proving them would close. Strictly bounded by `timeout_ms`.
 /// `max_rows = 0` scans all selected rows up to `timeout_ms`.
 #[pyfunction]
-#[pyo3(signature = (qe, rowset, *, max_unknown=2, max_rows=0, per_row_limit=5, include_constructions=false, timeout_ms=5000))]
+#[pyo3(signature = (qe, rowset, *, max_unknown=2, max_rows=0, per_row_limit=5, include_constructions=false, include_binary=false, binary_seed_limit=200, binary_operators=None, timeout_ms=5000))]
 pub fn near_misses_study<'py>(
     py: Python<'py>,
     qe: &PyEngine,
@@ -921,6 +964,9 @@ pub fn near_misses_study<'py>(
     max_rows: usize,
     per_row_limit: usize,
     include_constructions: bool,
+    include_binary: bool,
+    binary_seed_limit: usize,
+    binary_operators: Option<Vec<String>>,
     timeout_ms: u64,
 ) -> PyResult<Bound<'py, PyDict>> {
     let table = &rowset.table;
@@ -963,7 +1009,7 @@ pub fn near_misses_study<'py>(
                 per_row_limit
             };
             let mut row_matches: Vec<RowNear> = Vec::new();
-            let (scanned, timed_out) = if n_props <= 64 {
+            let (scanned, timed_out, binary_seeds_used, binary_evaluated) = if n_props <= 64 {
                 // Fast pre-bitpacked path: evaluate each eligible named space (and, when
                 // `include_constructions` is set, each Lean unary image of deduplicated spaces)
                 // ONCE, discarding anything that fails ambient or has > max_unknown unknowns
@@ -1050,7 +1096,7 @@ pub fn near_misses_study<'py>(
                     })
                 };
 
-                let base_evals: Vec<(String, Vec<u64>, Vec<u64>, u64)> = (0..kb.kb.spaces.len())
+                let mut base_evals: Vec<(String, Vec<u64>, Vec<u64>, u64)> = (0..kb.kb.spaces.len())
                     .into_par_iter()
                     .filter_map(|si| {
                         let sp = &kb.kb.spaces[si];
@@ -1061,6 +1107,7 @@ pub fn near_misses_study<'py>(
                         Some((sp.id.clone(), pos, neg, conds))
                     })
                     .collect();
+                base_evals.sort_by(|a, b| a.0.len().cmp(&b.0.len()).then_with(|| a.0.cmp(&b.0)));
 
                 let mut packed_spaces: Vec<PackedSpace> = base_evals
                     .par_iter()
@@ -1069,17 +1116,19 @@ pub fn near_misses_study<'py>(
                     })
                     .collect();
 
-                let timed_out_atomic =
-                    AtomicBool::new(include_constructions && deadline.is_expired());
-                if include_constructions && !deadline.is_expired() {
-                    // Deduplicate base profiles before applying Lean unary operators once each.
+                let timed_out_atomic = AtomicBool::new(
+                    (include_constructions || include_binary) && deadline.is_expired(),
+                );
+                let mut uniq_base: Vec<(&str, &Vec<u64>, &Vec<u64>, u64)> = Vec::new();
+                if (include_constructions || include_binary) && !deadline.is_expired() {
                     let mut seen_base: HashSet<(Vec<u64>, Vec<u64>, u64)> = HashSet::new();
-                    let mut uniq_base: Vec<(&str, &Vec<u64>, &Vec<u64>, u64)> = Vec::new();
                     for (id, pos, neg, conds) in &base_evals {
                         if seen_base.insert((pos.clone(), neg.clone(), *conds)) {
                             uniq_base.push((id.as_str(), pos, neg, *conds));
                         }
                     }
+                }
+                if include_constructions && !deadline.is_expired() {
                     let unary_ops: Vec<&str> = kb
                         .kb
                         .operators
@@ -1121,6 +1170,237 @@ pub fn near_misses_study<'py>(
                         .collect();
                     packed_spaces.extend(unary_packed);
                 }
+
+                let mut binary_seeds_used = 0usize;
+                let binary_eval_counter = AtomicUsize::new(0);
+                if include_binary && !deadline.is_expired() {
+                    let available_bin_ops: HashSet<&str> = kb
+                        .kb
+                        .operators
+                        .iter()
+                        .filter(|op| !op.stub && op.arity == 2 && op.lean.is_some())
+                        .map(|op| op.id.as_str())
+                        .collect();
+                    let bin_ops: Vec<String> = match binary_operators.as_ref() {
+                        Some(req) if !req.is_empty() => {
+                            let mut out = Vec::with_capacity(req.len());
+                            for op_id in req {
+                                if !available_bin_ops.contains(op_id.as_str()) {
+                                    return Err(format!(
+                                        "unknown or non-Lean binary operator `{op_id}`"
+                                    ));
+                                }
+                                out.push(op_id.clone());
+                            }
+                            out
+                        }
+                        _ => ["product", "sum"]
+                            .into_iter()
+                            .filter(|op_id| available_bin_ops.contains(*op_id))
+                            .map(str::to_string)
+                            .collect(),
+                    };
+
+                    // Rank deduplicated base spaces by study relevance and pick a diverse shortlist.
+                    struct BinSeedMeta {
+                        idx: usize,
+                        amb_ok: bool,
+                        amb_compat: bool,
+                        known_study: u32,
+                        sig: (u64, u64, u64, u64, u64),
+                        id_len: usize,
+                    }
+                    let mut metas: Vec<BinSeedMeta> = uniq_base
+                        .iter()
+                        .enumerate()
+                        .map(|(idx, &(sid, pos, neg, conds))| {
+                            let mut amb_ok = true;
+                            let mut amb_compat = true;
+                            let mut amb_pm = 0u64;
+                            let mut amb_nm = 0u64;
+                            for (ai, &aid) in amb_kb_ids.iter().enumerate() {
+                                let t = has_bit(pos, aid);
+                                let f = has_bit(neg, aid);
+                                if !t {
+                                    amb_ok = false;
+                                }
+                                if f {
+                                    amb_compat = false;
+                                }
+                                if ai < 64 {
+                                    if t {
+                                        amb_pm |= 1u64 << ai;
+                                    }
+                                    if f {
+                                        amb_nm |= 1u64 << ai;
+                                    }
+                                }
+                            }
+                            let mut sp_pm = 0u64;
+                            let mut sp_nm = 0u64;
+                            let mut known_study = 0u32;
+                            for (pi, &pid) in prop_kb_ids.iter().enumerate() {
+                                let t = has_bit(pos, pid);
+                                let f = has_bit(neg, pid);
+                                if t || f {
+                                    known_study += 1;
+                                }
+                                if t {
+                                    sp_pm |= 1u64 << pi;
+                                }
+                                if f {
+                                    sp_nm |= 1u64 << pi;
+                                }
+                            }
+                            BinSeedMeta {
+                                idx,
+                                amb_ok,
+                                amb_compat,
+                                known_study,
+                                sig: (sp_pm, sp_nm, amb_pm, amb_nm, conds),
+                                id_len: sid.len(),
+                            }
+                        })
+                        .collect();
+                    metas.sort_by(|a, b| {
+                        b.amb_ok
+                            .cmp(&a.amb_ok)
+                            .then_with(|| b.amb_compat.cmp(&a.amb_compat))
+                            .then_with(|| b.known_study.cmp(&a.known_study))
+                            .then_with(|| a.id_len.cmp(&b.id_len))
+                            .then_with(|| uniq_base[a.idx].0.cmp(uniq_base[b.idx].0))
+                    });
+
+                    let cap = if binary_seed_limit == 0 {
+                        metas.len()
+                    } else {
+                        binary_seed_limit.min(metas.len())
+                    };
+                    let mut seen_sig: HashSet<(u64, u64, u64, u64, u64)> =
+                        HashSet::with_capacity(cap);
+                    let mut shortlist: Vec<usize> = Vec::with_capacity(cap);
+                    let mut overflow: Vec<usize> = Vec::new();
+                    for m in &metas {
+                        if shortlist.len() >= cap {
+                            break;
+                        }
+                        if seen_sig.insert(m.sig) {
+                            shortlist.push(m.idx);
+                        } else {
+                            overflow.push(m.idx);
+                        }
+                    }
+                    for idx in overflow {
+                        if shortlist.len() >= cap {
+                            break;
+                        }
+                        shortlist.push(idx);
+                    }
+                    binary_seeds_used = shortlist.len();
+
+                    // Evaluate binary pairs in shell batches of 16 so deadline checks remain tight.
+                    let n_short = shortlist.len();
+                    for op_id in &bin_ops {
+                        if deadline.is_expired() {
+                            timed_out_atomic.store(true, Ordering::Relaxed);
+                            break;
+                        }
+                        let commutative = op_id == "product" || op_id == "sum";
+                        let mut shell_start = 0usize;
+                        let shell_batch = 16usize;
+                        while shell_start < n_short {
+                            if deadline.is_expired() {
+                                timed_out_atomic.store(true, Ordering::Relaxed);
+                                break;
+                            }
+                            let shell_end = (shell_start + shell_batch).min(n_short);
+                            let mut pairs: Vec<(usize, usize)> = Vec::new();
+                            for i_pos in shell_start..shell_end {
+                                let ia = shortlist[i_pos];
+                                if commutative {
+                                    for &ib in &shortlist[..=i_pos] {
+                                        pairs.push((ia, ib));
+                                    }
+                                } else {
+                                    for (j_pos, &ib) in shortlist.iter().enumerate() {
+                                        if j_pos <= i_pos {
+                                            pairs.push((ia, ib));
+                                            if j_pos < i_pos {
+                                                pairs.push((ib, ia));
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            let batch_packed: Vec<PackedSpace> = pairs
+                                .par_chunks(64)
+                                .flat_map_iter(|chunk| {
+                                    let mut out = Vec::new();
+                                    if deadline.is_expired() {
+                                        timed_out_atomic.store(true, Ordering::Relaxed);
+                                        return out;
+                                    }
+                                    let mut local_evals = 0usize;
+                                    for &(ia, ib) in chunk {
+                                        if deadline.is_expired() {
+                                            timed_out_atomic.store(true, Ordering::Relaxed);
+                                            break;
+                                        }
+                                        let (aid, apos, aneg, aconds) = uniq_base[ia];
+                                        let (bid, bpos, bneg, bconds) = uniq_base[ib];
+                                        let ev = eval_operator_bits(
+                                            kb,
+                                            op_id.as_str(),
+                                            &[
+                                                (apos.as_slice(), aneg.as_slice(), aconds),
+                                                (bpos.as_slice(), bneg.as_slice(), bconds),
+                                            ],
+                                            &empty_axioms,
+                                        );
+                                        local_evals += 1;
+                                        if !ev.consistent {
+                                            continue;
+                                        }
+                                        let (left, right) = if commutative && aid > bid {
+                                            (bid, aid)
+                                        } else {
+                                            (aid, bid)
+                                        };
+                                        let rec = format!("{op_id}({left}, {right})");
+                                        if let Some(ps) = pack_profile(
+                                            rec,
+                                            true,
+                                            ev.verified_pos,
+                                            ev.verified_neg,
+                                            ev.conds,
+                                        ) {
+                                            out.push(ps);
+                                        }
+                                    }
+                                    binary_eval_counter.fetch_add(local_evals, Ordering::Relaxed);
+                                    out
+                                })
+                                .collect();
+                            packed_spaces.extend(batch_packed);
+                            shell_start = shell_end;
+                        }
+                    }
+                }
+
+                // Deduplicate packed candidates by exact KB state, preferring named spaces & shortest recipes.
+                if include_constructions || include_binary {
+                    packed_spaces.sort_by(|a, b| {
+                        a.is_construction
+                            .cmp(&b.is_construction)
+                            .then_with(|| a.id.len().cmp(&b.id.len()))
+                            .then_with(|| a.id.cmp(&b.id))
+                    });
+                    let mut seen_packed: HashSet<(Vec<u64>, Vec<u64>, u64)> =
+                        HashSet::with_capacity(packed_spaces.len());
+                    packed_spaces
+                        .retain(|ps| seen_packed.insert((ps.pos.clone(), ps.neg.clone(), ps.conds)));
+                }
+                let binary_evaluated = binary_eval_counter.load(Ordering::Relaxed);
 
                 let target_packed: Vec<(usize, u64)> = target_rows
                     .iter()
@@ -1251,7 +1531,7 @@ pub fn near_misses_study<'py>(
                     kept += 1;
                     kept <= row_limit
                 });
-                (sc, to)
+                (sc, to, binary_seeds_used, binary_evaluated)
             } else {
                 let scanned_atomic = AtomicUsize::new(0);
                 let timed_out_atomic = AtomicBool::new(false);
@@ -1332,6 +1612,8 @@ pub fn near_misses_study<'py>(
                 (
                     scanned_atomic.load(Ordering::Relaxed),
                     timed_out_atomic.load(Ordering::Relaxed),
+                    0usize,
+                    0usize,
                 )
             };
 
@@ -1406,17 +1688,28 @@ pub fn near_misses_study<'py>(
             });
 
             let elapsed_ms = t0.elapsed().as_millis() as u64;
-            Ok((scanned, timed_out, elapsed_ms, aggregated, row_matches))
+            Ok((
+                scanned,
+                timed_out,
+                elapsed_ms,
+                binary_seeds_used,
+                binary_evaluated,
+                aggregated,
+                row_matches,
+            ))
         })
         .map_err(PyValueError::new_err)?;
 
-    let (scanned, timed_out, elapsed_ms, aggregated, row_matches) = result;
+    let (scanned, timed_out, elapsed_ms, binary_seeds_used, binary_evaluated, aggregated, row_matches) =
+        result;
     let d = PyDict::new(py);
     d.set_item("study", &table.id)?;
     d.set_item("total_targets", target_mask.count())?;
     d.set_item("scanned", scanned)?;
     d.set_item("timed_out", timed_out)?;
     d.set_item("elapsed_ms", elapsed_ms)?;
+    d.set_item("binary_seeds", binary_seeds_used)?;
+    d.set_item("binary_evaluated", binary_evaluated)?;
 
     let agg_list = PyList::empty(py);
     for (rec, miss, reqs, pats, flip_st, raw_unk_cnt) in aggregated {

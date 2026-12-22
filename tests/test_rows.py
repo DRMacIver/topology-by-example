@@ -562,6 +562,14 @@ def test_discover_near_misses_and_eval_synthetic(tmp_path, monkeypatch, capsys):
     assert obligs[("s002", ("~gamma",))]["flip_status"] == "cond_witness_only"
     assert obligs[("s002", ("~gamma",))]["raw_unknown_count"] == 1
 
+    # 2b. near_misses with include_binary=True finds sum(s001, s003) as a 1-fact binary near-miss for 010 (missing beta).
+    nm_bin = u.near_misses(qe, max_unknown=1, include_binary=True, binary_seed_limit=10, timeout_ms=2000)
+    assert nm_bin["timed_out"] is False
+    assert nm_bin["binary_seeds"] >= 1 and nm_bin["binary_evaluated"] >= 1
+    bin_obligs = {(o["recipe"], tuple(o["missing_facts"])): o for o in nm_bin["obligations"]}
+    assert ("sum(s001, s003)", ("beta",)) in bin_obligs
+    assert bin_obligs[("sum(s001, s003)", ("beta",))]["raw_unknown_count"] == 1
+
     # 3. eval_recipe reports exact status, nearest target diff, and 2^k completions for incomplete recipes.
     ev_hit = st.eval_recipe(qe, "s003")
     assert ev_hit["complete"] is True
@@ -591,6 +599,10 @@ def test_discover_near_misses_and_eval_synthetic(tmp_path, monkeypatch, capsys):
     assert rows_cli([*base, "near-misses", "--all", "--max-unknown", "1", "--per-study", "5", "--timeout-ms", "2000"]) == 0
     out_nm = capsys.readouterr().out
     assert "s002" in out_nm and "~gamma" in out_nm and "cond_witness_only" in out_nm
+
+    assert rows_cli([*base, "near-misses", "toy", "--max-unknown", "1", "--include-binary", "--binary-seed-limit", "10", "--binary-operators", "sum", "--timeout-ms", "2000"]) == 0
+    out_nm_bin = capsys.readouterr().out
+    assert "sum(s001, s003)" in out_nm_bin and "binary pairs" in out_nm_bin
 
     assert rows_cli([*base, "eval", "toy", "s002"]) == 0
     out_ev = capsys.readouterr().out

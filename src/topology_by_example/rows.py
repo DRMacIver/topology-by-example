@@ -863,6 +863,9 @@ class RowSet:
         max_rows: int = 0,
         per_row_limit: int = 5,
         include_constructions: bool = False,
+        include_binary: bool = False,
+        binary_seed_limit: int = 200,
+        binary_operators: Sequence[str] | None = None,
         timeout_ms: int = 5000,
     ) -> dict[str, Any]:
         """Find 0-contradiction partial matches aggregated by missing Lean facts, bounded by `timeout_ms`."""
@@ -874,6 +877,9 @@ class RowSet:
             max_rows=max_rows,
             per_row_limit=per_row_limit,
             include_constructions=include_constructions,
+            include_binary=include_binary,
+            binary_seed_limit=binary_seed_limit,
+            binary_operators=list(binary_operators) if binary_operators is not None else None,
             timeout_ms=timeout_ms,
         )
 
@@ -1509,6 +1515,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("--max-unknown", type=int, default=2, help="Max unknown properties allowed (default: 2).")
     p.add_argument("--max-rows", type=int, default=0, help="Max selected rows to scan per study (0 = all up to timeout).")
     p.add_argument("--include-constructions", action="store_true", help="Also try unary constructions.")
+    p.add_argument("--include-binary", action="store_true", help="Also try binary constructions (product/sum by default) over a curated study-diverse shortlist.")
+    p.add_argument("--binary-seed-limit", type=int, default=200, help="Max curated shortlist seeds for --include-binary (default: 200; 0 = all).")
+    p.add_argument("--binary-operators", default="", help="Comma-separated Lean binary operators for --include-binary (default: product,sum).")
     p.add_argument("--exclude-open-problems", action="store_true", help="Exclude rows tagged with an open problem.")
     p.add_argument("--timeout-ms", type=int, default=5000, help="Hard wall-clock timeout per study in ms (default: 5000).")
     p.add_argument("--top", type=int, default=25, help="Max aggregated obligations to display (default: 25).")
@@ -2062,6 +2071,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             if scan_all
             else [eng.study(args.study)]
         )
+        bin_ops = _parse_csv_list(args.binary_operators) if args.binary_operators else None
         reports = []
         merged_obligs: list[dict[str, Any]] = []
         for st in target_studies:
@@ -2075,6 +2085,9 @@ def main(argv: Sequence[str] | None = None) -> int:
                 max_unknown=args.max_unknown,
                 max_rows=args.max_rows,
                 include_constructions=args.include_constructions,
+                include_binary=args.include_binary,
+                binary_seed_limit=args.binary_seed_limit,
+                binary_operators=bin_ops,
                 timeout_ms=args.timeout_ms,
             )
             reports.append(rep)
@@ -2108,9 +2121,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.format == "table":
             for rep in reports:
                 to_s = " [TIMED OUT]" if rep["timed_out"] else ""
+                bin_s = (
+                    f" ({rep['binary_evaluated']} binary pairs from {rep['binary_seeds']} seeds)"
+                    if rep.get("binary_evaluated", 0) > 0
+                    else ""
+                )
                 print(
                     f"[{rep['study']}] scanned {rep['scanned']}/{rep['total_targets']} rows in "
-                    f"{rep['elapsed_ms']} ms{to_s}; found {len(rep['obligations'])} unique obligations"
+                    f"{rep['elapsed_ms']} ms{to_s}{bin_s}; found {len(rep['obligations'])} unique obligations"
                 )
             if not shown:
                 print("No 0-contradiction near-misses found within limits.")

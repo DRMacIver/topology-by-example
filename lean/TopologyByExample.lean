@@ -4771,3 +4771,5 @@ public import TopologyByExample.Spaces.TaggedSpace.Homeomorphisms
 public import TopologyByExample.Spaces.TaggedSpace.Properties
 public import TopologyByExample.Theorems.AlphaFiniteFactor
 public import TopologyByExample.Theorems.PowerLocallyEuclideanSLH
+public import TopologyByExample.Theorems.ProductIsotopySLH
+public import TopologyByExample.Theorems.ProductZeroDimDimension
