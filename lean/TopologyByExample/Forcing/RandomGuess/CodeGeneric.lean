@@ -46,7 +46,7 @@ theorem primrec_stateOf : Primrec stateOf := Primrec.option_getD.comp .decode (.
 
 /-- The light set carries the condition above the node, it is contained in `S` from this level on,
 and it does not contain long initial segments of the first `k` points of the sequence `z`. -/
-structure Carries (V : Set ZFSet.{u}) (P : ZFSet.{u}) (S : Set Str) (z : ℕ → ℕ → Bool)
+structure CodeCarries (V : Set ZFSet.{u}) (P : ZFSet.{u}) (S : Set Str) (z : ℕ → ℕ → Bool)
     (f : ℕ → Prop) (b : Set ℕ) (k : ℕ) (s : CodeState) : Prop where
   mem : natSet (row b s.1) ∈ P
   light : row b s.2.1 ∈ reals V
@@ -86,7 +86,7 @@ omit [TransitiveModel V] in
 theorem ar_carries (hb : b ∈ reals W) (hbP : Ar (reals W) fun c ↦ natSet (row b c) ∈ P)
     (hbV : Ar (reals W) fun c ↦ row b c ∈ reals V) (hS : Ar (reals W) fun s ↦ s ∈ S)
     (hz : Ar (reals W) fun p : ℕ × ℕ ↦ z p.1 p.2 = true) (hf : Ar (reals W) f) :
-    Ar (reals W) fun p : ℕ × CodeState ↦ Carries V P S z f b p.1 p.2 := by
+    Ar (reals W) fun p : ℕ × CodeState ↦ CodeCarries V P S z f b p.1 p.2 := by
   have hA := arithClosed_reals (V := W)
   have h1 := ar_treeOf hA hb
   have h2 := ar_strings hA hb
@@ -166,13 +166,13 @@ include hm hP hPN hVN h
 /-- **The step of the fusion.** Above the node of a state there are a big node of a stronger
 condition which meets a given requirement, and a light set such that all successors of the node give
 states at the next time. -/
-theorem Carries.exists_step {k : ℕ} {s : CodeState} (hs : Carries V P S z f b k s)
+theorem CodeCarries.exists_step {k : ℕ} {s : CodeState} (hs : CodeCarries V P S z f b k s)
     {K : ZFSet.{u} → ZFSet.{u} → Prop} (hK : BDef N fun ρ ↦ K (ρ 0) (ρ 1))
     (hKd : ∀ i : ℕ, ∀ t ∈ treeOf (row b s.1), ∃ F, natSet F ∈ P ∧
       treeOf F ⊆ restrict (treeOf (row b s.1)) t ∧ K (zfNat i) (natSet F)) (m : ℕ) :
     ∃ i ≥ m, ∃ (c a : ℕ) (u : Seq), K (zfNat i) (natSet (row b c)) ∧ row b c ⊆ row b s.1 ∧
       s.2.2 <+: u ∧ s.2.2.length + i ≤ u.length ∧ Big (treeOf (row b c)) u ∧
-      (∀ w, u ++ [w] ∈ treeOf (row b c) → Carries V P S z f b (k + 1) (c, a, u ++ [w])) ∧
+      (∀ w, u ++ [w] ∈ treeOf (row b c) → CodeCarries V P S z f b (k + 1) (c, a, u ++ [w])) ∧
       (∀ (n : ℕ) (v : Str), s.2.2.length ≤ n → u[n]? = some v →
         v ∈ S ∧ ∀ j < k, f j → v ≠ lab (z j) n) ∧
       (∀ v : Str, v.length = len u.length → u ++ [v] ∉ treeOf (row b c) →
@@ -242,7 +242,7 @@ theorem Carries.exists_step {k : ℕ} {s : CodeState} (hs : Carries V P S z f b 
 
 /-- Below each condition in `N` there is a state. -/
 theorem Lists.exists_state {G : Set ℕ} (hG : G ∈ reals N) (hGP : natSet G ∈ P) :
-    ∃ s : CodeState, Carries V P S z f b 0 s ∧ row b s.1 ⊆ G := by
+    ∃ s : CodeState, CodeCarries V P S z f b 0 s ∧ row b s.1 ⊆ G := by
   have hA := hm.arithClosed
   have hcG := ((hP.mem _).mp hGP).2.2
   have h0 : Ar (reals N) fun n : ℕ ↦ n ∈ G := by simpa [Ar] using hG
@@ -277,7 +277,7 @@ theorem Lists.exists_generic {R : ℕ → Set ℕ → Prop}
   have hA := arithClosed_reals (V := W)
   let nd (n : ℕ) : Seq := (stateOf n).2.2
   let cn (n : ℕ) : Set Seq := treeOf (row b (stateOf n).1)
-  let O (k : ℕ) (s : CodeState) : Prop := Carries V P S z f b k s ∧
+  let O (k : ℕ) (s : CodeState) : Prop := CodeCarries V P S z f b k s ∧
     (∀ j < k, e' j → ∃ m, treeOf (row b s.1) ⊆ avoid (treeOf (row b s.1)) (z' j) m) ∧
     ∀ j, k = j + 1 → R j (row b s.1)
   have hSW : Ar (reals W) fun s ↦ s ∈ S := ar_mono hP.sub h.small.1
@@ -290,7 +290,7 @@ theorem Lists.exists_generic {R : ℕ → Set ℕ → Prop}
     obtain ⟨B, hB, hBl⟩ : ∃ Q : (ℕ × ℕ) × Str → Prop, Ar (reals W) Q ∧ ∀ j m v,
       v = lab (z' j) m ↔ Q ((j, m), v) := ⟨_, h3, fun _ _ _ ↦ Iff.rfl⟩
     obtain ⟨C, hC, hCs⟩ : ∃ Q : ℕ × CodeState → Prop, Ar (reals W) Q ∧ ∀ k s,
-      Carries V P S z f b k s ↔ Q (k, s) := ⟨_, h1, fun _ _ ↦ Iff.rfl⟩
+      CodeCarries V P S z f b k s ↔ Q (k, s) := ⟨_, h1, fun _ _ ↦ Iff.rfl⟩
     obtain ⟨D, hD, hDK⟩ : ∃ Q : ℕ × ℕ → Prop, Ar (reals W) Q ∧ ∀ k c,
       R k (row b c) ↔ Q (k, c) := ⟨_, hRb, fun _ _ ↦ Iff.rfl⟩
     have h4 := h.ar_e'
