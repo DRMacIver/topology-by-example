@@ -5,7 +5,7 @@ from random import Random
 
 import pytest
 
-from topology_by_example.cube_bound import Projections, pair_supports
+from topology_by_example.cube_bound import Projections, denied_regime, pair_supports
 from topology_by_example.profile_dag import TheoryCNF
 
 PROPS = tuple("abcdefg")
@@ -88,3 +88,15 @@ def test_supports_need_every_context():
     regimes = [((), ((-1, 3),)), (("h",), ((-1, 3), (2,)))]
     supports = pair_supports(theory(regimes[0][1]), regimes)
     assert supports == {frozenset([2]), frozenset([1, 3])}
+
+
+def test_denied_patterns_form_one_extra_model():
+    t = theory([(1, 2)])
+    names = {v: p for p, v in t.var.items()}
+    regime = denied_regime(t, [f"+{names[1]} -{names[3]}"])
+    assert regime == (("denied",), ((1, 2), (-1, 3)))
+    free = Projections(t, [((), t.zfc_clauses)]).maximum()
+    denied = Projections(t, [((), t.zfc_clauses), regime]).maximum()
+    assert denied.upper == free.upper - 1
+    with pytest.raises(ValueError):
+        denied_regime(t, ["+missing"])

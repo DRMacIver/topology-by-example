@@ -424,7 +424,7 @@ the exact same Cohen+Random core produces two cleaner forcing universes:
   $$\mathfrak{d} = \mathfrak{b} = \mathfrak{s} = \mathfrak{t} = \mathrm{cov}(\mathcal{M}) = \mathrm{non}(\mathcal{M}) = \aleph_1,\quad \text{Luzin set},\quad \text{Sierpiński set}$$
   while preserving the full Cohen+Random core ($\neg\mathrm{CH}$, $\mathfrak{c} = 2^{\aleph_1} = \aleph_2$,
   $2^{\mathfrak{c}} < \aleph_\omega$, and a binary Souslin tree).
-  Topologically, Model B retains every $\aleph_1$-combinatorial and singular-set counterexample from $V = L$
+  Topologically, Model B retains the following $\aleph_1$-combinatorial and singular-set counterexamples from $V = L$
   (Luzin sets, Sierpiński sets, non-Menger and crowded second-category subspaces of $\mathbb{N}^{\mathbb{N}}$
   of size $\aleph_1$, failure of $\aleph_1$-Baire, Suslin lines, strong $S$-spaces, non-sequentially-compact
   $2^{\omega_1}$ of size $\mathfrak{c}$, Fedorchuk's 1977 compacta), while still satisfying $\neg\mathrm{CH}$

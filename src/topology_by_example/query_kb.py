@@ -1966,14 +1966,38 @@ def compile_kb(
     allowed_statuses = {"lean"} if lean_only else {"lean", "proved", "claimed"}
     if hasattr(_mods_for, "prewarm") and not kb_reference():
         prewarm_pairs: list[tuple[str, tuple[str, ...]]] = []
+        for p in content.properties.values():
+            prewarm_pairs.append(((p.lean or "") + " " + (p.lean_invariant or ""), ()))
+        for c in content.conditions.values():
+            prewarm_pairs.append(((c.lean or "") + " " + (c.implied_by_proof or ""), ()))
+        for a in content.axioms.values():
+            if a.lean:
+                prewarm_pairs.append((a.lean, ()))
+        for op in content.operators.values():
+            if op.lean:
+                prewarm_pairs.append((op.lean, ()))
         for sp in content.spaces.values():
             if lean_only and not sp.lean:
                 continue
-            sp_mod = sp.lean.get("module", "") if sp.lean else ""
+            sp_lean = sp.lean
+            sp_mod = sp_lean.get("module", "") if sp_lean else ""
+            if sp_lean:
+                lty = sp_lean.get("type")
+                if lty:
+                    prewarm_pairs.append((lty, ()))
             ex_t = (sp_mod,) if sp_mod else ()
+            if sp_mod:
+                if sp.family and sp.family in content.families and content.families[sp.family].lean:
+                    fm = content.families[sp.family].lean.get("module")
+                    prewarm_pairs.append(("", (sp_mod, fm) if fm else ex_t))
+                else:
+                    prewarm_pairs.append(("", ex_t))
             for val_rec in sp.values.values():
-                if val_rec.bool_value is not None and val_rec.status in allowed_statuses:
+                if val_rec.value in ("true", "false") and val_rec.status in allowed_statuses:
                     prewarm_pairs.append((_proof(val_rec.lean or "instance", val_rec.lean_proof), ex_t))
+            for sc in sp.conditions.values():
+                if sc.status in allowed_statuses:
+                    prewarm_pairs.append((_proof(sc.lean or "instance", sc.lean_proof), ()))
         for th in content.theorems.values():
             if th.status in allowed_statuses and th.lean:
                 prewarm_pairs.append((_proof(th.lean, th.lean_proof), ()))
@@ -2209,16 +2233,18 @@ def compile_kb(
                             (pos_props if deriv.value else neg_props).append(pi)
 
         # 1. Direct space value files (always have exact verified Lean proof terms!)
-        sp_mod_t = (sp_mod,)
+        sp_mod_t = (sp_mod,) if sp_mod else ()
         for pid, val_rec in sp.values.items():
-            if val_rec.bool_value is not None and val_rec.status in allowed_statuses:
+            raw_v = val_rec.value
+            if (raw_v == "true" or raw_v == "false") and val_rec.status in allowed_statuses:
+                bv = raw_v == "true"
                 expr = _proof(val_rec.lean or "instance", val_rec.lean_proof)
                 direct_prop_set.add(pid)
                 fmods = _mods_for(expr, sp_mod_t)
                 sp_mod_set.update(fmods)
                 facts.append({
                     "property": pid,
-                    "value": val_rec.bool_value,
+                    "value": bv,
                     "lean": val_rec.lean,
                     "lean_proof": val_rec.lean_proof,
                     "lean_expr": expr,

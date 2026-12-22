@@ -695,6 +695,11 @@ class Renderer:
             html = self._md_plain.convert(stripped)
         return Markup(restore_math(html, spans, where))
 
+    _PLAIN_INLINE = re.compile(
+        r"^(?![0-9]+[.)])[A-Za-z0-9\u00a1-\u1fff\u2010-\u2027\u2030-\u2fff\u3001-\ufffd]"
+        r"[A-Za-z0-9\u00a1-\u1fff\u2010-\u2027\u2030-\u2fff\u3001-\ufffd ,.;:()/+'-]*$"
+    )
+
     def inline(self, text: str, where: str) -> Markup:
         """Render a one-line string (a name) with math; no block elements, no links. Memoised by
         the text (``where`` only names the string in an error, which the first rendering raises):
@@ -703,12 +708,20 @@ class Renderer:
         hit = cache.get(text)
         if hit is not None:
             return hit
+        if not text:
+            out = cache[text] = Markup("")
+            return out
+        if not text.endswith(" ") and self._PLAIN_INLINE.match(text) is not None:
+            out = cache[text] = Markup(text)
+            return out
         stripped, spans = extract_math(text, where)
         html = _query.markdown(stripped) if NATIVE_MARKDOWN else None
         if html is None:
             self._md_inline.reset()
             html = self._md_inline.convert(stripped)
-        html = re.sub(r"^<p>(.*)</p>$", r"\1", html.strip(), flags=re.S)
+        html = html.strip()
+        if html.startswith("<p>") and html.endswith("</p>"):
+            html = html[3:-4]
         out = cache[text] = Markup(restore_math(html, spans, where))
         return out
 

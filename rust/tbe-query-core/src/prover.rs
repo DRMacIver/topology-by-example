@@ -100,6 +100,18 @@ struct BaseForcedModel {
     verified_model: Option<Vec<(Vec<u64>, Vec<u64>)>>,
 }
 
+#[derive(Default)]
+struct BaseForcedCache {
+    atoms: std::collections::HashMap<(Atom, bool), BaseForcedModel>,
+    qf: std::collections::HashMap<Formula, BaseForcedModel>,
+}
+
+impl BaseForcedCache {
+    fn is_empty(&self) -> bool {
+        self.atoms.is_empty() && self.qf.is_empty()
+    }
+}
+
 fn bits_satisfy_delta_imps(
     space_bits: &[(Vec<u64>, Vec<u64>)],
     delta_imps: &[CompiledDeltaImp],
@@ -160,16 +172,19 @@ struct ProverState<'a> {
     space_env_cache: std::collections::HashMap<SpaceExpr, DpllEnv>,
     /// Axiom count at the root `prove` call (disables cache when `OrGuarded` adds inline axioms).
     base_axiom_count: Option<usize>,
+    /// True inside an `OrGuarded` branch where extra guard assumptions have been added to `env`.
+    in_guarded_branch: bool,
     /// Optional whitelist of named spaces (used in axiom-sweep regimes without new theorems
     /// so we never re-test ZFC spaces that already failed under the base axioms).
     allowed_named_spaces: Option<HashSet<String>>,
     /// When set during base prove, records forced `(known_true, known_false)` bitsets for failed
-    /// context-free atomic checks so `only_imps_changed` sweep regimes can skip unaffected atoms.
-    record_forced: Option<&'a mut std::collections::HashMap<(Atom, bool), BaseForcedModel>>,
-    /// When set during an `only_imps_changed` sweep regime, skips context-free atoms whose base
-    /// forced bitsets already satisfy every delta implication.
+    /// context-free atomic and universal QF checks so `only_imps_changed` sweep regimes can skip
+    /// unaffected subproblems.
+    record_forced: Option<&'a mut BaseForcedCache>,
+    /// When set during an `only_imps_changed` sweep regime, skips checks whose base
+    /// forced bitsets / total SAT model already satisfy every delta implication.
     delta_prune: Option<(
-        &'a std::collections::HashMap<(Atom, bool), BaseForcedModel>,
+        &'a BaseForcedCache,
         &'a [CompiledDeltaImp],
         &'a HashSet<usize>,
     )>,
@@ -185,6 +200,7 @@ impl<'a> ProverState<'a> {
             atom_cache: std::collections::HashMap::new(),
             space_env_cache: std::collections::HashMap::new(),
             base_axiom_count: None,
+            in_guarded_branch: false,
             allowed_named_spaces: None,
             record_forced: None,
             delta_prune: None,
@@ -196,17 +212,14 @@ impl<'a> ProverState<'a> {
         self
     }
 
-    fn with_record_forced(
-        mut self,
-        sink: &'a mut std::collections::HashMap<(Atom, bool), BaseForcedModel>,
-    ) -> Self {
+    fn with_record_forced(mut self, sink: &'a mut BaseForcedCache) -> Self {
         self.record_forced = Some(sink);
         self
     }
 
     fn with_delta_prune(
         mut self,
-        base_models: &'a std::collections::HashMap<(Atom, bool), BaseForcedModel>,
+        base_models: &'a BaseForcedCache,
         delta_imps: &'a [CompiledDeltaImp],
         changed_spaces: &'a HashSet<usize>,
     ) -> Self {
@@ -264,7 +277,7 @@ impl<'a> ProverState<'a> {
                 let mut tried_qf_dpll = false;
                 if !goal.has_quantifiers() && !formula_has_axiom(goal) {
                     tried_qf_dpll = true;
-                    if let Some(p) = self.prove_qf_by_dpll(env, goal) {
+                    if let Some(p) = self.prove_qf_by_dpll_cached(env, goal) {
                         return Ok(Some(p));
                     }
                     self.deadline.check()?;
@@ -325,9 +338,11 @@ impl<'a> ProverState<'a> {
                                     self.kb,
                                 )));
                             }
-                            if let Some(p) =
-                                self.prove(&extended, &items[target_idx], bound_spaces, bound_cards)?
-                            {
+                            let prev_guarded = self.in_guarded_branch;
+                            self.in_guarded_branch = true;
+                            let sub = self.prove(&extended, &items[target_idx], bound_spaces, bound_cards);
+                            self.in_guarded_branch = prev_guarded;
+                            if let Some(p) = sub? {
                                 return Ok(Some(ProofNode::OrGuarded {
                                     branch: target_idx,
                                     total: 2,
@@ -1124,6 +1139,31 @@ impl<'a> ProverState<'a> {
         self.prove_qf_by_dpll_recording(env, goal, false).0
     }
 
+    fn prove_qf_by_dpll_cached(&mut self, env: &DpllEnv, goal: &Formula) -> Option<ProofNode> {
+        let pure_skolem = !self.in_guarded_branch
+            && !env.has_query_assumptions
+            && env.nat_assumptions.is_empty()
+            && Some(env.axioms.len()) == self.base_axiom_count;
+        if pure_skolem {
+            if let Some((base_models, delta_imps, changed_spaces)) = self.delta_prune {
+                if let Some(bm) = base_models.qf.get(goal) {
+                    if delta_imps_satisfied_by_forced(bm, delta_imps, changed_spaces) {
+                        return None;
+                    }
+                }
+            }
+            let do_record = self.record_forced.is_some();
+            let (res, recorded_bm) = self.prove_qf_by_dpll_recording(env, goal, do_record);
+            if let (None, Some(bm)) = (&res, recorded_bm) {
+                if let Some(ref mut sink) = self.record_forced {
+                    sink.qf.insert(goal.clone(), bm);
+                }
+            }
+            return res;
+        }
+        self.prove_qf_by_dpll_recording(env, goal, false).0
+    }
+
     fn prove_signed_atom_cached(
         &mut self,
         env: &DpllEnv,
@@ -1139,7 +1179,7 @@ impl<'a> ProverState<'a> {
                 return cached.clone();
             }
             if let Some((base_models, delta_imps, changed_spaces)) = self.delta_prune {
-                if let Some(bm) = base_models.get(&key) {
+                if let Some(bm) = base_models.atoms.get(&key) {
                     if delta_imps_satisfied_by_forced(bm, delta_imps, changed_spaces) {
                         self.atom_cache.insert(key, None);
                         return None;
@@ -1229,7 +1269,7 @@ impl<'a> ProverState<'a> {
             };
             if let (None, Some(bm)) = (&res, recorded_bm) {
                 if let Some(ref mut sink) = self.record_forced {
-                    sink.insert(key.clone(), bm);
+                    sink.atoms.insert(key.clone(), bm);
                 }
             }
             self.atom_cache.insert(key, res.clone());
@@ -2695,7 +2735,7 @@ fn solve_in_context(
     kb: &KbIndex,
     budget: SearchBudget,
     deadline: Deadline,
-    mut record_forced: Option<&mut std::collections::HashMap<(Atom, bool), BaseForcedModel>>,
+    mut record_forced: Option<&mut BaseForcedCache>,
 ) -> Result<Option<(bool, ProofNode)>, String> {
     deadline.check()?;
     let pos_nnf = formula.to_nnf();
@@ -3459,8 +3499,7 @@ pub fn evaluate_query(
         base_display.push(format!("{l} {} {r}", op.symbol()));
     }
 
-    let mut base_forced_models: std::collections::HashMap<(Atom, bool), BaseForcedModel> =
-        std::collections::HashMap::new();
+    let mut base_forced_models = BaseForcedCache::default();
     if let Some((is_yes, proof_node)) = solve_in_context(
         &query.formula,
         &base_closed,
@@ -4124,12 +4163,19 @@ pub fn evaluate_query(
         #[cfg(not(target_arch = "wasm32"))]
         let job_results: Vec<Option<(bool, ProofNode)>> = {
             use std::sync::atomic::{AtomicUsize, Ordering};
+            static ACTIVE_SWEEPS: AtomicUsize = AtomicUsize::new(0);
+            struct SweepCallerGuard;
+            impl Drop for SweepCallerGuard {
+                fn drop(&mut self) {
+                    ACTIVE_SWEEPS.fetch_sub(1, Ordering::AcqRel);
+                }
+            }
+            let active = ACTIVE_SWEEPS.fetch_add(1, Ordering::AcqRel) + 1;
+            let _caller_guard = SweepCallerGuard;
             let n = jobs.len();
             let threads = if n >= 2 {
-                std::thread::available_parallelism()
-                    .map_or(1, |c| c.get())
-                    .min(n)
-                    .min(8)
+                let avail = std::thread::available_parallelism().map_or(1, |c| c.get());
+                (avail / active).max(1).min(n).min(8)
             } else {
                 1
             };

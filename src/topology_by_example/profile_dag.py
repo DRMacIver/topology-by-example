@@ -223,6 +223,16 @@ class TheoryCNF:
     _native_zfc_counter: Any = field(default=None, init=False, repr=False, compare=False)
     _native_zfc_sat: Any = field(default=None, init=False, repr=False, compare=False)
 
+    def __getstate__(self):
+        return {
+            "all_props": self.all_props,
+            "var": self.var,
+            "zfc_clauses": self.zfc_clauses,
+            "conditional_clauses": self.conditional_clauses,
+            "_native_zfc_counter": None,
+            "_native_zfc_sat": None,
+        }
+
     def _get_native_zfc_counter(self):
         if _NATIVE_MODEL_COUNTER is None:
             return None
@@ -237,7 +247,7 @@ class TheoryCNF:
             return None
         sat = self._native_zfc_sat
         if sat is None:
-            sat = _NATIVE_SAT([list(c) for c in self.zfc_clauses])
+            sat = _NATIVE_SAT(self.zfc_clauses)
             object.__setattr__(self, "_native_zfc_sat", sat)
         return sat
 
@@ -925,7 +935,10 @@ class OperatorEngine:
         solvers = self.theory.__dict__.setdefault("_theory_solvers", {})
         s = solvers.get(arity)
         if s is None:
-            s = solvers[arity] = _NATIVE_SAT([list(cl) for cl in self._theory_copies[arity]])
+            s = _NATIVE_SAT()
+            n = self.theory.nvars
+            s.add_shifted_copies(self.theory.zfc_clauses, [k * n for k in range(arity + 1)])
+            solvers[arity] = s
         return s
 
     def _solver(self, op_id: str) -> Any:
@@ -935,7 +948,7 @@ class OperatorEngine:
             if _NATIVE_SAT is not None:
                 s = self._theory_solver(op.arity).clone_solver()
                 if op.own_clauses:
-                    s.add_clauses([list(cl) for cl in op.own_clauses])
+                    s.add_clauses(op.own_clauses)
             else:
                 s = Solver(name="g4", bootstrap_with=op.clauses)
             self._solvers[op_id] = s
@@ -1776,23 +1789,33 @@ def verify_symbolic_reduction(
         # The three shifted copies of `th.zfc_clauses` use pairwise-disjoint variable blocks,
         # and `canonical_op.own_clauses` contains only clauses not already in copies 0/1.
         canon_own = _unary_transfer_clauses(engine, canonical_op, 0, n, own_only=True)
-        zfc_01 = engine._theory_copies.get(1)
-        if zfc_01 is None:
-            zfc_01 = [*th.zfc_clauses, *_shift_clauses_cached(engine, th.zfc_clauses, n)]
-        common: list[Clause] = [
-            *zfc_01,
-            *_shift_clauses_cached(engine, th.zfc_clauses, 2 * n),
-            *amb_units,
-            *canon_own,
-        ]
         t_vars = tuple(th.var[p] for p in target_props)
-        state = engine._reduction_solvers[key] = {
-            "common": common,
-            "t_vars": t_vars,
-            "selectors": {},
-            "extra": {},
-            "solvers": {},
-        }
+        if _NATIVE_SAT is not None:
+            state = engine._reduction_solvers[key] = {
+                "canon_own": canon_own,
+                "amb_units": amb_units,
+                "t_vars": t_vars,
+                "selectors": {},
+                "extra": {},
+                "solvers": {},
+            }
+        else:
+            zfc_01 = engine._theory_copies.get(1)
+            if zfc_01 is None:
+                zfc_01 = [*th.zfc_clauses, *_shift_clauses_cached(engine, th.zfc_clauses, n)]
+            common: list[Clause] = [
+                *zfc_01,
+                *_shift_clauses_cached(engine, th.zfc_clauses, 2 * n),
+                *amb_units,
+                *canon_own,
+            ]
+            state = engine._reduction_solvers[key] = {
+                "common": common,
+                "t_vars": t_vars,
+                "selectors": {},
+                "extra": {},
+                "solvers": {},
+            }
     solvers: dict[str, Solver] = state["solvers"]
     selectors: dict[str, int] = state["selectors"]
     t_vars: tuple[int, ...] = state["t_vars"]
@@ -1814,8 +1837,16 @@ def verify_symbolic_reduction(
             engine, inverse_op, n, 2 * n, own_only=True
         )
         selectors[inverse_op] = sel_base + len(selectors)
+        guard_lit = -selectors[inverse_op]
         for name, held in solvers.items():
-            held.append_formula(guarded(inverse_op, name == "s6"))
+            if _NATIVE_SAT is not None:
+                held.add_shifted_copies(
+                    state["extra"][inverse_op],
+                    [0, 3 * n] if name == "s6" else [0],
+                    guard_lit,
+                )
+            else:
+                held.append_formula(guarded(inverse_op, name == "s6"))
     select = [selectors[inverse_op], *(-v for op, v in selectors.items() if op != inverse_op)]
 
     def solver(name: str) -> Solver:
@@ -1824,6 +1855,57 @@ def verify_symbolic_reduction(
         selector ``tie_q``, and those at offset 0 (and ``3n``) under ``tie_f``."""
         s = solvers.get(name)
         if s is None:
+            if _NATIVE_SAT is not None:
+                s = _NATIVE_SAT()
+                is_s6 = name == "s6"
+                s.add_shifted_copies(
+                    th.zfc_clauses,
+                    [0, n, 2 * n, 3 * n, 4 * n, 5 * n] if is_s6 else [0, n, 2 * n],
+                )
+                base_shifts = [0, 3 * n] if is_s6 else [0]
+                if state["amb_units"]:
+                    s.add_shifted_copies(state["amb_units"], base_shifts)
+                if state["canon_own"]:
+                    s.add_shifted_copies(state["canon_own"], base_shifts)
+                extra_clauses: list[Clause] = []
+                if not is_s6:
+                    if k:
+                        disj = [-any_rt]
+                        for i, vx in enumerate(t_vars):
+                            vy = vx + 2 * n
+                            d = d_rt_base + i
+                            extra_clauses.append((-vx, -vy, -d))
+                            extra_clauses.append((vx, vy, -d))
+                            disj.append(d)
+                        extra_clauses.append(tuple(disj))
+                else:
+                    for tie, tied in ((tie_q, n), (tie_f, 0)):
+                        for v in t_vars:
+                            a, b = v + tied, v + tied + 3 * n
+                            extra_clauses.append((-a, b, -tie))
+                            extra_clauses.append((-b, a, -tie))
+                    if k:
+                        disj_inv = [-any_inv]
+                        disj_fwd = [-any_fwd]
+                        for i, v in enumerate(t_vars):
+                            y1, y2 = v + 2 * n, v + 5 * n
+                            di = d_inv_base + i
+                            extra_clauses.append((-y1, -y2, -di))
+                            extra_clauses.append((y1, y2, -di))
+                            disj_inv.append(di)
+                            q1, q2 = v + n, v + 4 * n
+                            df = d_fwd_base + i
+                            extra_clauses.append((-q1, -q2, -df))
+                            extra_clauses.append((q1, q2, -df))
+                            disj_fwd.append(df)
+                        extra_clauses.append(tuple(disj_inv))
+                        extra_clauses.append(tuple(disj_fwd))
+                if extra_clauses:
+                    s.add_clauses(extra_clauses)
+                for op in selectors:
+                    s.add_shifted_copies(state["extra"][op], base_shifts, -selectors[op])
+                solvers[name] = s
+                return s
             clauses: list[Clause] = list(state["common"])
             if name == "s3":
                 if k:
@@ -1860,10 +1942,7 @@ def verify_symbolic_reduction(
                     clauses.append(tuple(disj_fwd))
             for op in selectors:
                 clauses.extend(guarded(op, name == "s6"))
-            if _NATIVE_SAT is not None:
-                s = solvers[name] = _NATIVE_SAT([list(cl) for cl in clauses])
-            else:
-                s = solvers[name] = Solver(name="g4", bootstrap_with=clauses)
+            s = solvers[name] = Solver(name="g4", bootstrap_with=clauses)
         return s
 
     guard_3 = [*select, *guard_3]

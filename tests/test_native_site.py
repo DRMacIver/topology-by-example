@@ -669,31 +669,22 @@ def _view_pages_contents(tmp_path_factory):
     conditional = base / "conditional-content"  # (with an axiom, a secondary property and an open problem)
     shutil.copytree(fixture, conditional)
     study_fixtures.conditional_study(conditional)
-    return fixture, big, conditional, load_content(big)
+    return (
+        fixture,
+        big,
+        conditional,
+        load_content(fixture),
+        load_content(big),
+        load_content(conditional),
+    )
 
 
-@pytest.mark.parametrize("drafts", [False, True])
-def test_view_pages_match_jinja(tmp_path, drafts, monkeypatch, _view_pages_contents):
-    """Every page the Rust renderer renders, from a view (the pages of the spaces, families,
-    properties, constructions and axioms among them, and the bibliography) or reading the builder
-    itself (the monographs, the lists, the journal: every other page but a Lean module's), is,
-    byte for byte, the page Jinja renders; and so is the whole site built without the native
-    renderer of either (where the fragments of the views that macros make are Jinja's too)."""
+def _run_view_pages_check(out_root, drafts, fixture, big, conditional, fix_loaded, big_loaded, cond_loaded):
     from topology_by_example.site import SiteConfig, build_site, native
     from topology_by_example.site import build as site_build
 
-    if not hasattr(_query, "PageRenderer") or not site_build.NATIVE_LIVE_PAGES:
-        pytest.skip("the extension has no view renderer")
-    fixture, big, conditional, big_loaded = _view_pages_contents
-    contents = (("fixture", fixture), ("big", big), ("conditional", conditional))
-    live = set()
-    # (each native page is also scanned twice, from what its renderer noted as it wrote it, the
-    # links of highlighted code and of lists of examples, and whole: the build fails where the
-    # two scans differ)
-    monkeypatch.setattr(native, "CHECK_SCANS", True)
-
     def _check_native(name, content, loaded=None):
-        res = build_site(tmp_path / name, content, SiteConfig(drafts=drafts), with_sources=False, jobs=1, content=loaded)
+        res = build_site(out_root / name, content, SiteConfig(drafts=drafts), with_sources=False, jobs=1, content=loaded)
         site = res.site
         kinds = set()
         local_live = set()
@@ -714,69 +705,162 @@ def test_view_pages_match_jinja(tmp_path, drafts, monkeypatch, _view_pages_conte
         site_build.NATIVE_VIEW_PAGES = False
         site_build.NATIVE_LIVE_PAGES = False
         try:
-            build_site(tmp_path / f"{name}-jinja", content, SiteConfig(drafts=drafts), with_sources=False, jobs=1, content=loaded)
+            build_site(out_root / f"{name}-jinja", content, SiteConfig(drafts=drafts), with_sources=False, jobs=1, content=loaded)
         finally:
             site_build.NATIVE_VIEW_PAGES = old_v
             site_build.NATIVE_LIVE_PAGES = old_l
 
     def _compare_dirs(name):
-        out = tmp_path / name
-        out_j = tmp_path / f"{name}-jinja"
+        out = out_root / name
+        out_j = out_root / f"{name}-jinja"
         pages = sorted(p.relative_to(out_j) for p in out_j.rglob("*.html"))
         assert pages == sorted(p.relative_to(out) for p in out.rglob("*.html"))
         for page in pages:
             assert (out / page).read_bytes() == (out_j / page).read_bytes(), page
 
-    def _check_one(name, content):
-        local_live = _check_native(name, content)
-        _build_jinja(name, content)
+    def _check_one(name, content, loaded):
+        local_live = _check_native(name, content, loaded)
+        _build_jinja(name, content, loaded)
         _compare_dirs(name)
         return local_live
 
+    return _check_native, _build_jinja, _compare_dirs, _check_one
+
+
+def _fork_view_tasks(work):
+    import json as _json
+    import os
+
+    children = []
+    for key, fn in work:
+        r_fd, w_fd = os.pipe()
+        pid = os.fork()
+        if pid == 0:
+            os.close(r_fd)
+            try:
+                local_live = fn()
+                os.write(w_fd, ("OK:" + _json.dumps(sorted(local_live))).encode("utf-8"))
+                os.close(w_fd)
+                os._exit(0)
+            except BaseException as exc:
+                os.write(w_fd, f"ERR:{type(exc).__name__}: {exc}".encode("utf-8", errors="replace"))
+                os.close(w_fd)
+                os._exit(1)
+        os.close(w_fd)
+        children.append((key, pid, r_fd))
+    out: dict = {}
+    errors = []
+    for key, pid, r_fd in children:
+        parts = []
+        while data := os.read(r_fd, 65536):
+            parts.append(data)
+        os.close(r_fd)
+        _, status = os.waitpid(pid, 0)
+        msg = b"".join(parts).decode("utf-8", errors="replace")
+        if status != 0 or not msg.startswith("OK:"):
+            errors.append(msg or f"worker exited with status {status}")
+        else:
+            out.setdefault(key, set()).update(_json.loads(msg[3:]))
+    if errors:
+        raise AssertionError("; ".join(errors))
+    return out
+
+
+@pytest.fixture(scope="module")
+def _view_pages_both_drafts(request, tmp_path_factory, _view_pages_contents):
+    """When both drafts=False and drafts=True are selected in a serial run, run all 4 heavy
+    workers (big native False/True, big jinja + small fixtures False/True) in one parallel wave."""
+    import os
+    from topology_by_example.site import native
+    from topology_by_example.site import build as site_build
+
+    if (
+        not hasattr(_query, "PageRenderer")
+        or not site_build.NATIVE_LIVE_PAGES
+        or not hasattr(os, "fork")
+        or os.environ.get("PYTEST_XDIST_WORKER")
+        or (os.process_cpu_count() or 1) < 4
+    ):
+        return None
+    selected = {
+        item.callspec.params["drafts"]
+        for item in request.session.items
+        if item.originalname == "test_view_pages_match_jinja"
+        and hasattr(item, "callspec")
+        and "drafts" in item.callspec.params
+    }
+    if selected != {False, True}:
+        return None
+    fixture, big, conditional, fix_loaded, big_loaded, cond_loaded = _view_pages_contents
+    base = tmp_path_factory.mktemp("view_pages_both")
+    old_check = native.CHECK_SCANS
+    native.CHECK_SCANS = True
+    try:
+        work = []
+        comparers = {}
+        for dr in (False, True):
+            out_root = base / f"drafts_{int(dr)}"
+            out_root.mkdir()
+            cn, bj, cmp_dirs, co = _run_view_pages_check(
+                out_root, dr, fixture, big, conditional, fix_loaded, big_loaded, cond_loaded
+            )
+            comparers[dr] = cmp_dirs
+            work.append((dr, lambda cn=cn: cn("big", big, big_loaded)))
+            work.append((
+                dr,
+                lambda bj=bj, co=co: (
+                    bj("big", big, big_loaded),
+                    co("fixture", fixture, fix_loaded) | co("conditional", conditional, cond_loaded),
+                )[1],
+            ))
+        live_by_draft = _fork_view_tasks(work)
+        for dr, cmp_dirs in comparers.items():
+            cmp_dirs("big")
+        return live_by_draft
+    finally:
+        native.CHECK_SCANS = old_check
+
+
+@pytest.mark.parametrize("drafts", [False, True])
+def test_view_pages_match_jinja(tmp_path, drafts, monkeypatch, _view_pages_contents, _view_pages_both_drafts):
+    """Every page the Rust renderer renders, from a view (the pages of the spaces, families,
+    properties, constructions and axioms among them, and the bibliography) or reading the builder
+    itself (the monographs, the lists, the journal: every other page but a Lean module's), is,
+    byte for byte, the page Jinja renders; and so is the whole site built without the native
+    renderer of either (where the fragments of the views that macros make are Jinja's too)."""
+    from topology_by_example.site import native
+    from topology_by_example.site import build as site_build
+
+    if not hasattr(_query, "PageRenderer") or not site_build.NATIVE_LIVE_PAGES:
+        pytest.skip("the extension has no view renderer")
+    if _view_pages_both_drafts is not None:
+        live = _view_pages_both_drafts[drafts]
+        assert {"index.html", "about.html", "grid.html", "implications.html", "slice.html", "problem.html",
+                "list_spaces.html", "list_theorems.html", "list_slices.html", "find.html", "errata.html"} <= live
+        return
+    fixture, big, conditional, fix_loaded, big_loaded, cond_loaded = _view_pages_contents
+    live = set()
+    # (each native page is also scanned twice, from what its renderer noted as it wrote it, the
+    # links of highlighted code and of lists of examples, and whole: the build fails where the
+    # two scans differ)
+    monkeypatch.setattr(native, "CHECK_SCANS", True)
+    _check_native, _build_jinja, _compare_dirs, _check_one = _run_view_pages_check(
+        tmp_path, drafts, fixture, big, conditional, fix_loaded, big_loaded, cond_loaded
+    )
+
     import os
     if hasattr(os, "fork") and not os.environ.get("PYTEST_XDIST_WORKER") and (os.process_cpu_count() or 1) >= 2:
-        import json as _json
         work = [
-            lambda: _check_native("big", big, big_loaded),
-            lambda: (_build_jinja("big", big, big_loaded), set())[1],
-            lambda: _check_one("fixture", fixture),
-            lambda: _check_one("conditional", conditional),
+            (drafts, lambda: _check_native("big", big, big_loaded)),
+            (drafts, lambda: (_build_jinja("big", big, big_loaded), set())[1]),
+            (drafts, lambda: _check_one("fixture", fixture, fix_loaded)),
+            (drafts, lambda: _check_one("conditional", conditional, cond_loaded)),
         ]
-        children = []
-        for fn in work:
-            r_fd, w_fd = os.pipe()
-            pid = os.fork()
-            if pid == 0:
-                os.close(r_fd)
-                try:
-                    local_live = fn()
-                    os.write(w_fd, ("OK:" + _json.dumps(sorted(local_live))).encode("utf-8"))
-                    os.close(w_fd)
-                    os._exit(0)
-                except BaseException as exc:
-                    os.write(w_fd, f"ERR:{type(exc).__name__}: {exc}".encode("utf-8", errors="replace"))
-                    os.close(w_fd)
-                    os._exit(1)
-            os.close(w_fd)
-            children.append((pid, r_fd))
-        errors = []
-        for pid, r_fd in children:
-            parts = []
-            while data := os.read(r_fd, 65536):
-                parts.append(data)
-            os.close(r_fd)
-            _, status = os.waitpid(pid, 0)
-            msg = b"".join(parts).decode("utf-8", errors="replace")
-            if status != 0 or not msg.startswith("OK:"):
-                errors.append(msg or f"worker exited with status {status}")
-            else:
-                live.update(_json.loads(msg[3:]))
-        if errors:
-            raise AssertionError("; ".join(errors))
+        live.update(_fork_view_tasks(work).get(drafts, ()))
         _compare_dirs("big")
     else:
-        for name, content in contents:
-            live.update(_check_one(name, content))
+        for name, content, loaded in (("fixture", fixture, fix_loaded), ("big", big, big_loaded), ("conditional", conditional, cond_loaded)):
+            live.update(_check_one(name, content, loaded))
     assert {"index.html", "about.html", "grid.html", "implications.html", "slice.html", "problem.html",
             "list_spaces.html", "list_theorems.html", "list_slices.html", "find.html", "errata.html"} <= live
 
@@ -934,6 +1018,8 @@ def _assert_reasons_match(site, table, *, only_spaces=None, listed=None, threads
         cell_map = site.cell
         cap_cache = host._reason_cap_cache
         cap_html = host._cap_html
+        if hasattr(site, "_check_reasons_batch"):
+            return site._check_reasons_batch(entries, unique, cell_map, cap_cache, cap_html)
         # Memoize validated (r_id, ridx) pairs keeping a strong reference to `r` so ids stay unique;
         # still resolves every single derived cell via `site._reasons_batch` / `site._reason_of`.
         cap_by_id: dict[int, tuple[object, tuple[str, str]]] = {}

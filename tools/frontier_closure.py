@@ -230,7 +230,8 @@ def export_closure_data(content: Content, out_dir: Path, *,
     base_nodes = cl0.nodes
     initial = {ev._input(n)[1] for n in base_nodes}
     # Consistency-specific runs may start from additional named spaces.
-    initial.update(frozenset(cid for cid, status in established_conditions(content, sid).items()
+    cond_memo = ev._cond_memo
+    initial.update(frozenset(cid for cid, status in established_conditions(content, sid, _memo=cond_memo).items()
                              if status == "lean") for sid in content.spaces)
     masks = _condition_table(conds, initial, [(o.arity, ev._cond_rules(o.id)) for o in ops])
     n_cond_masks = len(masks)
@@ -422,28 +423,28 @@ def export_closure_data(content: Content, out_dir: Path, *,
     for i, node in enumerate(base_nodes):
         sample_indices.setdefault(ev._input(node)[1], i)
     samples = []
+    sample_tasks = []
+    sample_specs = []
     for op_i, om in enumerate(op_meta):
         op_id = om["id"]
         if om["arity"] == 1:
             for a_i in sorted(set(range(min(5, len(base_nodes)))) | set(sample_indices.values())):
-                res = ev.apply(op_id, (base_nodes[a_i],))
-                if res is not None:
-                    state = res & ((1 << w) - 1)
-                    cm = result_code(res)
-                    samples.append({"op": op_i, "args": [a_i], "words": int_to_u64s(state, nw), "cm": cm})
-                else:
-                    samples.append({"op": op_i, "args": [a_i], "none": True})
+                sample_tasks.append((op_id, (base_nodes[a_i],)))
+                sample_specs.append((op_i, [a_i]))
         else:
             indices = sorted(set(range(min(3, len(base_nodes)))) | set(sample_indices.values()))
             for a_i in indices:
                 for b_i in indices:
-                    res = ev.apply(op_id, (base_nodes[a_i], base_nodes[b_i]))
-                    if res is not None:
-                        state = res & ((1 << w) - 1)
-                        cm = result_code(res)
-                        samples.append({"op": op_i, "args": [a_i, b_i], "words": int_to_u64s(state, nw), "cm": cm})
-                    else:
-                        samples.append({"op": op_i, "args": [a_i, b_i], "none": True})
+                    sample_tasks.append((op_id, (base_nodes[a_i], base_nodes[b_i])))
+                    sample_specs.append((op_i, [a_i, b_i]))
+    state_low_mask = (1 << w) - 1
+    for (op_i, arg_idxs), res in zip(sample_specs, ev.apply_batch(sample_tasks), strict=True):
+        if res is not None:
+            state = res & state_low_mask
+            cm = result_code(res)
+            samples.append({"op": op_i, "args": arg_idxs, "words": int_to_u64s(state, nw), "cm": cm})
+        else:
+            samples.append({"op": op_i, "args": arg_idxs, "none": True})
 
     meta = {
         "n_props": n_props,
