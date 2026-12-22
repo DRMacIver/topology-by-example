@@ -547,11 +547,21 @@ def _in_orbit(v: int, targets: list[int], generators: list[list[int]]) -> bool:
     return False
 
 
+try:
+    from topology_by_example._query import poset_canonical as _NATIVE_CANONICAL
+except Exception:
+    _NATIVE_CANONICAL = None
+
+
 def canonical(down: Order, budget: int = 4000) -> Canon:
     """Canonical relabelling (exact within `budget` search nodes)."""
     n = len(down)
     if n == 0:
         return Canon((), (), True, _digest(0, ()))
+    if _NATIVE_CANONICAL is not None:
+        labels, enc_list, exact = _NATIVE_CANONICAL(n, list(down), budget)
+        encoding = tuple(enc_list)
+        return Canon(relabel(down, labels), encoding, exact, _digest(n, encoding))
     lc, uc = cover_lists(down)
     depth, height_ = _depths(n, lc, uc, down)
     up = upper_sets(down)

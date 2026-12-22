@@ -1844,6 +1844,403 @@ pub fn poset_refinement(downs: &[u64], ups: &[u64]) -> Vec<Vec<usize>> {
     groups
 }
 
+/// Multi-word upper-set bitmasks for arbitrary `n`.
+pub fn poset_upper_sets_words(n: usize, downs: &[u64]) -> Vec<u64> {
+    let w = words_for(n);
+    if n == 0 || w == 0 {
+        return Vec::new();
+    }
+    let mut ups = vec![0u64; n * w];
+    for point in 0..n {
+        let p_word = point >> 6;
+        let p_bit = 1u64 << (point & 63);
+        let row = &downs[point * w..(point + 1) * w];
+        for (wi, &word_in) in row.iter().enumerate() {
+            let mut m = word_in;
+            while m != 0 {
+                let below = (wi << 6) + m.trailing_zeros() as usize;
+                ups[below * w + p_word] |= p_bit;
+                m &= m - 1;
+            }
+        }
+    }
+    ups
+}
+
+/// Deterministic isomorphism-invariant color refinement for arbitrary `n`
+/// (exact port of `tools/finite_poset_search.refinement`).
+pub fn poset_refinement_words(n: usize, downs: &[u64], ups: &[u64]) -> Vec<Vec<usize>> {
+    if n == 0 {
+        return Vec::new();
+    }
+    let w = words_for(n);
+    if w == 1 {
+        return poset_refinement(downs, ups);
+    }
+    // Pre-extract lower/upper neighbor lists once so refinement iterations only index `colors`.
+    let mut lo_adj: Vec<Vec<usize>> = Vec::with_capacity(n);
+    let mut hi_adj: Vec<Vec<usize>> = Vec::with_capacity(n);
+    for p in 0..n {
+        let mut lo = Vec::new();
+        for (wi, &word_in) in downs[p * w..(p + 1) * w].iter().enumerate() {
+            let mut m = word_in;
+            while m != 0 {
+                lo.push((wi << 6) + m.trailing_zeros() as usize);
+                m &= m - 1;
+            }
+        }
+        lo_adj.push(lo);
+        let mut hi = Vec::new();
+        for (wi, &word_in) in ups[p * w..(p + 1) * w].iter().enumerate() {
+            let mut m = word_in;
+            while m != 0 {
+                hi.push((wi << 6) + m.trailing_zeros() as usize);
+                m &= m - 1;
+            }
+        }
+        hi_adj.push(hi);
+    }
+    let mut colors = vec![0u32; n];
+    let mut sigs: Vec<(u32, Vec<u32>, Vec<u32>)> = Vec::with_capacity(n);
+    let mut order_idx: Vec<usize> = (0..n).collect();
+    let mut refined = vec![0u32; n];
+    let mut num_groups;
+    loop {
+        sigs.clear();
+        for p in 0..n {
+            let mut lo: Vec<u32> = lo_adj[p].iter().map(|&i| colors[i]).collect();
+            lo.sort_unstable();
+            let mut hi: Vec<u32> = hi_adj[p].iter().map(|&i| colors[i]).collect();
+            hi.sort_unstable();
+            sigs.push((colors[p], lo, hi));
+        }
+        order_idx.clear();
+        order_idx.extend(0..n);
+        order_idx.sort_by(|&a, &b| sigs[a].cmp(&sigs[b]));
+        num_groups = 0u32;
+        for (pos, &p) in order_idx.iter().enumerate() {
+            if pos > 0 && sigs[p] != sigs[order_idx[pos - 1]] {
+                num_groups += 1;
+            }
+            refined[p] = num_groups;
+        }
+        if refined == colors {
+            break;
+        }
+        std::mem::swap(&mut colors, &mut refined);
+    }
+    let mut groups: Vec<Vec<usize>> = vec![Vec::new(); (num_groups + 1) as usize];
+    for (i, &c) in colors.iter().enumerate() {
+        groups[c as usize].push(i);
+    }
+    groups
+}
+
+/// Equitable refinement on the cover graph (`tools/finite_t0_reduce.py::_refine`).
+fn refine_cover(mut colours: Vec<u32>, lc: &[Vec<usize>], uc: &[Vec<usize>]) -> Vec<u32> {
+    let n = colours.len();
+    let mut count = {
+        let mut tmp = colours.clone();
+        tmp.sort_unstable();
+        tmp.dedup();
+        tmp.len()
+    };
+    let mut sigs: Vec<(u32, Vec<u32>, Vec<u32>)> = Vec::with_capacity(n);
+    let mut order_idx: Vec<usize> = (0..n).collect();
+    let mut next = vec![0u32; n];
+    loop {
+        sigs.clear();
+        for x in 0..n {
+            let mut lo: Vec<u32> = lc[x].iter().map(|&y| colours[y]).collect();
+            lo.sort_unstable();
+            let mut hi: Vec<u32> = uc[x].iter().map(|&y| colours[y]).collect();
+            hi.sort_unstable();
+            sigs.push((colours[x], lo, hi));
+        }
+        order_idx.clear();
+        order_idx.extend(0..n);
+        order_idx.sort_by(|&a, &b| sigs[a].cmp(&sigs[b]));
+        let mut new_count = 0u32;
+        for (pos, &x) in order_idx.iter().enumerate() {
+            if pos > 0 && sigs[x] != sigs[order_idx[pos - 1]] {
+                new_count += 1;
+            }
+            next[x] = new_count;
+        }
+        let palette_len = (new_count + 1) as usize;
+        if palette_len == count {
+            return next;
+        }
+        std::mem::swap(&mut colours, &mut next);
+        count = palette_len;
+    }
+}
+
+fn normalise_colours(colours: &[u32]) -> Vec<u32> {
+    let n = colours.len();
+    let mut order_idx: Vec<usize> = (0..n).collect();
+    order_idx.sort_unstable_by_key(|&x| colours[x]);
+    let mut out = vec![0u32; n];
+    let mut cur = 0u32;
+    for (pos, &x) in order_idx.iter().enumerate() {
+        if pos > 0 && colours[x] != colours[order_idx[pos - 1]] {
+            cur += 1;
+        }
+        out[x] = cur;
+    }
+    out
+}
+
+fn target_cell(colours: &[u32]) -> Vec<usize> {
+    let n = colours.len();
+    let mut cells: Vec<Vec<usize>> = vec![Vec::new(); n];
+    for (x, &c) in colours.iter().enumerate() {
+        cells[c as usize].push(x);
+    }
+    let mut best_c = usize::MAX;
+    let mut best_len = usize::MAX;
+    for (c, members) in cells.iter().enumerate() {
+        if members.len() > 1 && (members.len() < best_len || (members.len() == best_len && c < best_c)) {
+            best_len = members.len();
+            best_c = c;
+        }
+    }
+    std::mem::take(&mut cells[best_c])
+}
+
+fn individualise(colours: &[u32], v: usize, lc: &[Vec<usize>], uc: &[Vec<usize>]) -> Vec<u32> {
+    let mut next: Vec<u32> = colours.iter().map(|&c| 2 * c + 1).collect();
+    next[v] = 2 * colours[v];
+    let norm = normalise_colours(&next);
+    let refd = refine_cover(norm, lc, uc);
+    normalise_colours(&refd)
+}
+
+fn in_orbit(v: usize, targets: &[usize], generators: &[&Vec<usize>], n: usize) -> bool {
+    if generators.is_empty() {
+        return false;
+    }
+    let mut seen = vec![false; n];
+    seen[v] = true;
+    let mut stack = vec![v];
+    while let Some(x) = stack.pop() {
+        if targets.contains(&x) {
+            return true;
+        }
+        for g in generators {
+            let y = g[x];
+            if !seen[y] {
+                seen[y] = true;
+                stack.push(y);
+            }
+        }
+    }
+    false
+}
+
+/// Canonical relabelling of a finite poset (`tools/finite_t0_reduce.py::canonical`).
+/// Returns `(labels, encoding, exact)` where `labels[x]` is the canonical label of `x`,
+/// `encoding` is the sorted list of covering pairs `(upper, lower)`, and `exact` is `true`
+/// iff the search finished within `budget` nodes.
+pub fn poset_canonical(n: usize, downs: &[u64], budget: usize) -> (Vec<usize>, Vec<(usize, usize)>, bool) {
+    if n == 0 {
+        return (Vec::new(), Vec::new(), true);
+    }
+    let w = words_for(n);
+    // Cover lists (exact port of `cover_lists`)
+    let mut lc: Vec<Vec<usize>> = vec![Vec::new(); n];
+    let mut uc: Vec<Vec<usize>> = vec![Vec::new(); n];
+    let mut strict = vec![0u64; w];
+    let mut rest = vec![0u64; w];
+    for x in 0..n {
+        strict.copy_from_slice(&downs[x * w..(x + 1) * w]);
+        clear_bit(&mut strict, x);
+        rest.copy_from_slice(&strict);
+        for wi in 0..w {
+            let mut m = strict[wi];
+            while m != 0 {
+                let y = (wi << 6) + m.trailing_zeros() as usize;
+                m &= m - 1;
+                if (rest[y >> 6] >> (y & 63)) & 1 != 0 {
+                    let y_row = &downs[y * w..(y + 1) * w];
+                    for k in 0..w {
+                        let mut y_strict = y_row[k];
+                        if k == (y >> 6) {
+                            y_strict &= !(1u64 << (y & 63));
+                        }
+                        rest[k] &= !y_strict;
+                    }
+                }
+            }
+        }
+        for wi in 0..w {
+            let mut m = rest[wi];
+            while m != 0 {
+                let y = (wi << 6) + m.trailing_zeros() as usize;
+                m &= m - 1;
+                lc[x].push(y);
+                uc[y].push(x);
+            }
+        }
+    }
+
+    let down_counts: Vec<usize> = (0..n).map(|x| popcount(&downs[x * w..(x + 1) * w])).collect();
+    let ups = poset_upper_sets_words(n, downs);
+    let up_counts: Vec<usize> = (0..n).map(|x| popcount(&ups[x * w..(x + 1) * w])).collect();
+
+    let mut topo: Vec<usize> = (0..n).collect();
+    topo.sort_by_key(|&x| down_counts[x]);
+    let mut depth = vec![0usize; n];
+    for &x in &topo {
+        if let Some(m) = lc[x].iter().map(|&y| depth[y]).max() {
+            depth[x] = 1 + m;
+        }
+    }
+    let mut height = vec![0usize; n];
+    for &x in topo.iter().rev() {
+        if let Some(m) = uc[x].iter().map(|&y| height[y]).max() {
+            height[x] = 1 + m;
+        }
+    }
+
+    let init_sigs: Vec<(usize, usize, usize, usize, usize, usize)> = (0..n)
+        .map(|x| (depth[x], height[x], lc[x].len(), uc[x].len(), down_counts[x], up_counts[x]))
+        .collect();
+    let mut init_order: Vec<usize> = (0..n).collect();
+    init_order.sort_by(|&a, &b| init_sigs[a].cmp(&init_sigs[b]));
+    let mut init_colours = vec![0u32; n];
+    let mut cur = 0u32;
+    for (pos, &x) in init_order.iter().enumerate() {
+        if pos > 0 && init_sigs[x] != init_sigs[init_order[pos - 1]] {
+            cur += 1;
+        }
+        init_colours[x] = cur;
+    }
+    let root = refine_cover(init_colours, &lc, &uc);
+
+    // Twin generators
+    let mut twins: FxHashMap<(Vec<usize>, Vec<usize>), Vec<usize>> = FxHashMap::default();
+    for x in 0..n {
+        let mut l = lc[x].clone();
+        l.sort_unstable();
+        let mut u = uc[x].clone();
+        u.sort_unstable();
+        twins.entry((l, u)).or_default().push(x);
+    }
+    let mut automs: Vec<Vec<usize>> = Vec::new();
+    for group in twins.values() {
+        for pair in group.windows(2) {
+            let mut g: Vec<usize> = (0..n).collect();
+            g.swap(pair[0], pair[1]);
+            automs.push(g);
+        }
+    }
+
+    struct State<'a> {
+        n: usize,
+        budget: usize,
+        lc: &'a [Vec<usize>],
+        uc: &'a [Vec<usize>],
+        automs: Vec<Vec<usize>>,
+        best_enc: Option<Vec<(usize, usize)>>,
+        best_labels: Vec<u32>,
+        first: FxHashMap<Vec<(usize, usize)>, Vec<u32>>,
+        nodes: usize,
+        exhausted: bool,
+    }
+
+    impl<'a> State<'a> {
+        fn is_discrete(&self, colours: &[u32]) -> bool {
+            // `colours` is normalized to 0..k-1, so discrete iff max == n - 1
+            colours.iter().copied().max().is_some_and(|m| m as usize + 1 == self.n)
+        }
+
+        fn leaf(&mut self, colours: Vec<u32>) {
+            let mut enc: Vec<(usize, usize)> = Vec::new();
+            for x in 0..self.n {
+                let cx = colours[x] as usize;
+                for &y in &self.lc[x] {
+                    enc.push((cx, colours[y] as usize));
+                }
+            }
+            enc.sort_unstable();
+            if let Some(other) = self.first.get(&enc) {
+                let mut inverse = vec![0usize; self.n];
+                for (x, &lab) in other.iter().enumerate() {
+                    inverse[lab as usize] = x;
+                }
+                let g: Vec<usize> = (0..self.n).map(|x| inverse[colours[x] as usize]).collect();
+                self.automs.push(g);
+            } else {
+                self.first.insert(enc.clone(), colours.clone());
+            }
+            if self.best_enc.as_ref().is_none_or(|b| enc < *b) {
+                self.best_enc = Some(enc);
+                self.best_labels = colours;
+            }
+        }
+
+        fn search(&mut self, mut colours: Vec<u32>, prefix: &mut Vec<usize>) {
+            self.nodes += 1;
+            if self.is_discrete(&colours) {
+                self.leaf(colours);
+                return;
+            }
+            if self.nodes > self.budget {
+                self.exhausted = true;
+                if self.best_enc.is_none() {
+                    while !self.is_discrete(&colours) {
+                        let v = target_cell(&colours)[0];
+                        colours = individualise(&colours, v, self.lc, self.uc);
+                    }
+                    self.leaf(colours);
+                }
+                return;
+            }
+            let cell = target_cell(&colours);
+            let mut tried: Vec<usize> = Vec::new();
+            for v in cell {
+                if !tried.is_empty() {
+                    let stab: Vec<&Vec<usize>> = self
+                        .automs
+                        .iter()
+                        .filter(|g| prefix.iter().all(|&p| g[p] == p))
+                        .collect();
+                    if in_orbit(v, &tried, &stab, self.n) {
+                        continue;
+                    }
+                }
+                tried.push(v);
+                let next = individualise(&colours, v, self.lc, self.uc);
+                prefix.push(v);
+                self.search(next, prefix);
+                prefix.pop();
+                if self.exhausted {
+                    return;
+                }
+            }
+        }
+    }
+
+    let mut st = State {
+        n,
+        budget,
+        lc: &lc,
+        uc: &uc,
+        automs,
+        best_enc: None,
+        best_labels: Vec::new(),
+        first: FxHashMap::default(),
+        nodes: 0,
+        exhausted: false,
+    };
+    let mut prefix = Vec::new();
+    st.search(root, &mut prefix);
+    let labels: Vec<usize> = st.best_labels.into_iter().map(|c| c as usize).collect();
+    let enc = st.best_enc.unwrap_or_default();
+    (labels, enc, !st.exhausted)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1889,5 +2286,32 @@ mod tests {
             reduced_homology_poset(&circle128, 0b1111),
             Some(vec![(0, vec![]), (0, vec![]), (1, vec![])])
         );
+    }
+
+    #[test]
+    fn canonical_and_wide_refinement() {
+        // Two isomorphic relabellings of the 4-point circle must produce identical canonical encodings.
+        let c1 = [0b0001u64, 0b0010, 0b0111, 0b1011];
+        // Swap (0,1) and (2,3) and interleave: 0,2 minimal; 1,3 maximal above {0,2}.
+        let c2 = [0b0001u64, 0b0111, 0b0100, 0b1101];
+        let (l1, e1, ex1) = poset_canonical(4, &c1, 4000);
+        let (l2, e2, ex2) = poset_canonical(4, &c2, 4000);
+        assert!(ex1 && ex2);
+        assert_eq!(e1, e2);
+        assert_eq!(l1.len(), 4);
+        assert_eq!(l2.len(), 4);
+
+        // 70-point chain (2 words per row) tests multi-word upper_sets and refinement.
+        let n = 70usize;
+        let w = 2usize;
+        let mut downs = vec![0u64; n * w];
+        for i in 0..n {
+            for j in 0..=i {
+                downs[i * w + (j >> 6)] |= 1u64 << (j & 63);
+            }
+        }
+        let ups = poset_upper_sets_words(n, &downs);
+        let groups = poset_refinement_words(n, &downs, &ups);
+        assert_eq!(groups.len(), n);
     }
 }
