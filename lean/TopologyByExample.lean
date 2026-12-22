@@ -547,6 +547,10 @@ public import TopologyByExample.Forcing.Proper.LaverStates
 public import TopologyByExample.Forcing.RandomExtension.Borel
 public import TopologyByExample.Forcing.RandomExtension.Bounding
 public import TopologyByExample.Forcing.RandomExtension.Model
+public import TopologyByExample.Forcing.RandomExtension.Partition
+public import TopologyByExample.Forcing.RandomExtension.PartitionGeneric
+public import TopologyByExample.Forcing.RandomExtension.PartitionReading
+public import TopologyByExample.Forcing.RandomExtension.PartitionStage
 public import TopologyByExample.Forcing.RandomExtension.Splitting
 public import TopologyByExample.Forcing.Sacks.Cardinals
 public import TopologyByExample.Forcing.Sacks.Fusion
@@ -615,6 +619,7 @@ public import TopologyByExample.Forcing.Universe.Partition
 public import TopologyByExample.Forcing.Universe.Properties
 public import TopologyByExample.Forcing.Universe.QSet
 public import TopologyByExample.Forcing.Universe.Realised
+public import TopologyByExample.Forcing.Universe.RealisedRandom
 public import TopologyByExample.Forcing.Universe.Rows
 public import TopologyByExample.Forcing.Universe.Splitting
 public import TopologyByExample.Operators.ChainExtension

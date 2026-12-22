@@ -34,7 +34,7 @@ namespace TopologyByExample.Forcing
 open TransitiveModel
 
 /-- A constructible model, with a Souslin tree which codes a pair of trees with ccc product. -/
-private theorem exists_ground :
+theorem exists_ctm_gch_souslinPair :
     ∃ M : CTM.{u}, GCHIn M.carrier ∧ ∃ W ∈ M.carrier, IsBinarySouslinTreeIn M.carrier W ∧
       ∀ (N : Set ZFSet.{u}) [TransitiveModel N], M.carrier ⊆ N →
         aleph1In N = aleph1In M.carrier → IsBinarySouslinTreeIn N W → SouslinPairIn N := by
@@ -46,7 +46,7 @@ theorem exists_ctm_laver_souslinPair :
     ∃ N : CTM.{u}, SouslinPairIn N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
       PowerAleph1EqContinuumIn N.carrier ∧ ¬ BoundingNumberEqAleph1In N.carrier ∧
       SmallHittingIn N.carrier ∧ SparseAgreementIn N.carrier := by
-  obtain ⟨M, hGCH, W, hW, hWT, hN⟩ := exists_ground.{u}
+  obtain ⟨M, hGCH, W, hW, hWT, hN⟩ := exists_ctm_gch_souslinPair.{u}
   have hCH := gchIn_implies_chIn hGCH
   obtain ⟨G, hG, -⟩ := exists_generic M (laverIterPoset M) (laverIterPoset M).one_mem_P
   obtain ⟨h1, h0, -⟩ := laverIter_cardinal_upper_bounds M hGCH hG
@@ -65,7 +65,7 @@ theorem exists_ctm_miller_souslinPair :
       CHIn M.carrier ∧ SouslinPairIn (M.extend _ hG).carrier ∧
       ContinuumEqAleph2In (M.extend _ hG).carrier ∧
       PowerAleph1EqContinuumIn (M.extend _ hG).carrier := by
-  obtain ⟨M, hGCH, W, hW, hWT, hN⟩ := exists_ground.{u}
+  obtain ⟨M, hGCH, W, hW, hWT, hN⟩ := exists_ctm_gch_souslinPair.{u}
   have hCH := gchIn_implies_chIn hGCH
   obtain ⟨G, hG, -⟩ := exists_generic M (millerIterPoset M) (millerIterPoset M).one_mem_P
   obtain ⟨h1, h0, -⟩ := csIter_cardinal_upper_bounds _ (millerIterPoset_hasAleph2CC M hCH)
@@ -85,7 +85,7 @@ theorem exists_ctm_sacks_souslinPair :
       CHIn M.carrier ∧ SouslinPairIn (M.extend _ hG).carrier ∧
       ContinuumEqAleph2In (M.extend _ hG).carrier ∧
       PowerAleph1EqContinuumIn (M.extend _ hG).carrier := by
-  obtain ⟨M, hGCH, W, hW, hWT, hN⟩ := exists_ground.{u}
+  obtain ⟨M, hGCH, W, hW, hWT, hN⟩ := exists_ctm_gch_souslinPair.{u}
   have hCH := gchIn_implies_chIn hGCH
   obtain ⟨G, hG, -⟩ := exists_generic M (sacksIterPoset M) (sacksIterPoset M).one_mem_P
   obtain ⟨h1, h0, -⟩ := sacksIter_cardinal_upper_bounds M hGCH hG
@@ -102,7 +102,7 @@ theorem exists_ctm_fsRandom_souslinPair :
       PowerAleph1EqContinuumIn N.carrier ∧ ¬ MeagreCoveringEqAleph1In N.carrier ∧
       ¬ MeagreUniformityEqAleph1In N.carrier ∧ ¬ DominatingNumberEqAleph1In N.carrier ∧
       BoundingNumberEqAleph1In N.carrier ∧ SplittingNumberEqAleph1In N.carrier := by
-  obtain ⟨M, hGCH, W, hW, hWT, hN⟩ := exists_ground.{u}
+  obtain ⟨M, hGCH, W, hW, hWT, hN⟩ := exists_ctm_gch_souslinPair.{u}
   have hCH := gchIn_implies_chIn hGCH
   obtain ⟨b, hb, hbf, hst, hgd⟩ := exists_fsRandomBook_of_ch M hCH
   obtain ⟨e, he, hef, hw⟩ := exists_fsRandomEnumBook hb hbf hst
@@ -130,7 +130,7 @@ theorem exists_ctm_cohen_souslinPair :
       SplittingNumberEqAleph1In N.carrier ∧ BoundingNumberEqAleph1In N.carrier ∧
       ¬ DominatingNumberEqAleph1In N.carrier ∧ ¬ MeagreCoveringEqAleph1In N.carrier ∧
       MeagreUniformityEqAleph1In N.carrier := by
-  obtain ⟨M, hGCH, W, hW, hWT, hN⟩ := exists_ground.{u}
+  obtain ⟨M, hGCH, W, hW, hWT, hN⟩ := exists_ctm_gch_souslinPair.{u}
   have hCH := gchIn_implies_chIn hGCH
   let P := cohenPoset M.carrier (aleph2In M.carrier) aleph2In_mem
   obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
@@ -155,7 +155,7 @@ theorem exists_ctm_sigmaCentred_souslinPair :
       ContinuumEqAleph2In N.carrier ∧ PowerAleph1EqContinuumIn N.carrier ∧
       MartinAxiomSigmaCentredIn N.carrier ∧ ¬ CHIn N.carrier ∧
       ¬ TowerNumberEqAleph1In N.carrier ∧ ¬ BoundingNumberEqAleph1In N.carrier := by
-  obtain ⟨M, hGCH, W, hW, hWT, hN⟩ := exists_ground.{u}
+  obtain ⟨M, hGCH, W, hW, hWT, hN⟩ := exists_ctm_gch_souslinPair.{u}
   obtain ⟨b, hb, hbf, hSC, hHit⟩ := b3_exists_sigmaCentred_book (M := M.carrier) hGCH
   let hκ : aleph2In M.carrier ∈ insert (aleph2In M.carrier) (aleph2In M.carrier) :=
     ZFSet.mem_insert _ _

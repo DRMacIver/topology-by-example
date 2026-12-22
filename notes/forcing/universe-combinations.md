@@ -237,7 +237,8 @@ with a Souslin tree and a Sierpiński set. It also proves that $\mathfrak b=\ale
 $\mathfrak d=\aleph_1$ hold exactly when they did before, and that $2^{\aleph_1}=\mathfrak c$ holds
 exactly when the ground has $2^{\aleph_1}\le\aleph_2$. Models 9a to 9e follow. Borel's conjecture is
 shown to fail in all of them. In 9b and 9d Lean removes any uncountable $Q$-sets by a further forcing with a Souslin
-tree. That 9a has the partition of $[0,1]$ is not proved in Lean.
+tree. It also proves that
+adding random reals to a model of CH gives the partition of $[0,1]$.
 
 For Souslin's hypothesis use **Laver's theorem** that a measure algebra adds no Souslin tree over
 $\mathrm{MA}(\aleph_1)$. Take the ground with $\mathfrak c=2^{\aleph_1}=\aleph_2$ and GCH from
