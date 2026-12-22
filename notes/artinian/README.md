@@ -108,6 +108,20 @@ constructions for pointed contractions have no such hypotheses.
 We again intersect all completions, this time with the extra signs
 prescribed.
 
+The remaining finite T₀ examples are [explicit orders](orders.tsv).
+The expression `order(n,p)` gives the size and the integer formed
+by packing the masks of principal ideals into consecutive blocks
+of $n$ bits starting with the least significant block. The
+[test](../../lean/TopologyByExample/Slices/FiniteT0/ArtinianFiniteUnitCodes.lean)
+verifies that the relation is a partial order and checks 36 signs
+for its upper topology. These are the 32 coordinates, the existence of a cut
+point, nontriviality of all point stabilizers, the door property and
+the four-point lower bound. Each of the 96 orders determines a unique
+complete profile. The replay checks the finite T₀ count against the
+number of distinct unconditional witnesses after combining all methods.
+Of 5,623 initial finite T₀ assignments, 245 are excluded and all
+5,378 others have unconditional witnesses.
+
 ## Hereditarily connected spaces
 
 [The chain calculation](chains.py) gives an existence criterion for

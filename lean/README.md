@@ -164,6 +164,9 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianInflation`, `ArtinianInflationSize`, `ArtinianInflationPoints`,
   `ArtinianInflationSeparation`, `ArtinianInflationActions` and
   `ArtinianInflationChange` allow arbitrary indiscrete fibres over a T₀ space.
+  `ArtinianFiniteUnitFibreActions`, `ArtinianFiniteUnitFibreTorsion` and
+  `ArtinianFiniteUnitFibreGroups` characterise commutativity, trivial stabilizers,
+  torsion and small groups in terms of the size-preserving action on the quotient.
   `ArtinianMarked` and `ArtinianMarkedModels` prescribe the singleton fibres.
   `ArtinianMarkedMore`, `ArtinianMarkedMoreModels`, `ArtinianMarkedMoreClosed`
   and `ArtinianMarkedMoreEnds` treat disconnected quotients and choices
@@ -203,6 +206,9 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   of sums of aspherical examples.
   `ArtinianFiniteUnitPointed`, `ArtinianFiniteUnitSeeds`, `ArtinianFiniteUnitRigidSeed`
   and `ArtinianFiniteUnitModels` vary pointed contractions independently of the action.
+  `ArtinianFiniteUnitMaps`, `ArtinianFiniteUnitPunctures` and `ArtinianFiniteUnitCodes`
+  verify explicit orders with prescribed group actions, cut points, the door
+  property and the four-point bound alongside the 32 finite coordinates.
   `ArtinianContractions` and `ArtinianLongChains` give criteria for pointed contractions.
   `ArtinianFiniteUnit` proves the existence of homotopy units for contractible
   spaces with finitely many opens. `ArtinianFiniteUnitBeat` characterises pointed

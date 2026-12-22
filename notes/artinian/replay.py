@@ -84,6 +84,7 @@ def frozen(th):
     assert out.nvars == 312
     assert out.count_zfc()[0] == count(312, clauses) == 146_618_411
     assert out.count_zfc(ambient=["finite"])[0] == 30_857
+    assert out.count_zfc(ambient=["finite", "t0"])[0] == 5_623
     return out
 
 
@@ -142,6 +143,7 @@ def finite_facts(th, table=None, *, refine=False, proofs=False):
             assert matches, (v, cut, stab, pointed)
             label = f"unitWord({v},{int(cut)},{int(stab)},{int(pointed)})"
             facts[label] = frozenset.intersection(*matches)
+        facts.update(finite.order_facts(th, words))
     return facts
 
 
@@ -334,6 +336,10 @@ def main():
         (entry,) = v.items()
         decisions[packed(row)] = entry
     assert len(decisions) == len(rows) + len(conditional)
+    mask = sum(1 << (th.var[p] - 1) for p in ("finite", "t0"))
+    finite_t0 = sum(k & mask == mask for k, (g, _) in decisions.items() if g == "zfc")
+    assert finite_t0 == th.count_zfc(ambient=["artinian", "finite", "t0"])[0]
+    print(f"{finite_t0:,} finite T₀ profiles, all realised")
     chain, evidence = chain_results(th, args.chains)
     print(f"{len(chain):,} hereditarily connected cases", dict(Counter(g for g, _ in chain.values())))
     for k, (guard, witness) in chain.items():

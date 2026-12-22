@@ -672,6 +672,7 @@ public import TopologyByExample.Slices.Basic
 public import TopologyByExample.Slices.Dispersion
 public import TopologyByExample.Slices.FiniteT0.Acyclic84Homology
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitAsphericalSum
+public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitCodes
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitColours
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitColumns
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitControl
@@ -680,11 +681,13 @@ public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitDiagonal
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitDoubles
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitExtensions
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitLeaves
+public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitMaps
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitMarkers
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitModels
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitPairs
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitPointed
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitProducts
+public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitPunctures
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitRigidSeed
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitSeeds
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitSum
@@ -1426,6 +1429,9 @@ public import TopologyByExample.Theorems.ArtinianFiniteUnitBeat
 public import TopologyByExample.Theorems.ArtinianFiniteUnitComponents
 public import TopologyByExample.Theorems.ArtinianFiniteUnitCuts
 public import TopologyByExample.Theorems.ArtinianFiniteUnitDoor
+public import TopologyByExample.Theorems.ArtinianFiniteUnitFibreActions
+public import TopologyByExample.Theorems.ArtinianFiniteUnitFibreGroups
+public import TopologyByExample.Theorems.ArtinianFiniteUnitFibreTorsion
 public import TopologyByExample.Theorems.ArtinianFiniteness
 public import TopologyByExample.Theorems.ArtinianHSpace
 public import TopologyByExample.Theorems.ArtinianHomotopy
