@@ -16,15 +16,17 @@ lean_proof: "⟨fun _ ↦ TopologyByExample.DenseBernsteinGraph.not_sigmaCompact
 ---
 ## Statement
 
-For a nontrivial T₁ space $X$, the [graph with Bernstein edges](../operators/bernstein-graph.md) is meagre,
-is not σ-compact, has no countable dispersion set and is not
-sequentially discrete. It is neither path connected nor locally path connected.
+For a nontrivial T₁ space $X$, the [graph with Bernstein edges](../operators/bernstein-graph.md) is [meagre](../properties/second-category.md),
+is not [σ-compact](../properties/sigma-compact.md), has no [countable dispersion set](../properties/has-countable-dispersion-set.md) and is not
+[sequentially discrete](../properties/sequentially-discrete.md). It is neither path connected nor [locally path connected](../properties/locally-path-connected.md).
 
 ## Proof
 
 There are at least two chosen vertices. The vertex set is closed
-and has empty interior, since every tube over a nonempty open set
-contains a tail of some edge. The set $B$ is meagre, so $B=\bigcup_nK_n$ with
+and has empty interior. Indeed, the chosen vertices are dense, so every nonempty open set $U$ contains one, and every tube over $U$
+contains a tail of an edge at this vertex. The tails are not empty, as [$B$ meets every vertical line](../spaces/bernstein-connected-set/results/meets-continua.md).
+
+The set $B$ is [meagre](../spaces/bernstein-connected-set/second-category.md), so $B=\bigcup_nK_n$ with
 nowhere dense sets $K_n$. Let $L_n$ be the union of the copies of $K_n$ in all the edges.
 The edges are open, so the closure of $L_n$ meets each edge in the closure of the copy
 of $K_n$ in this edge. Hence an open set contained in the closure of $L_n$ meets no edge. So it is contained in the
@@ -33,7 +35,7 @@ and the nowhere dense sets $L_n$.
 
 On any edge the bands $|t|\le n$ are [closed in the graph](bernstein-graph-separation.md).
 If the graph were σ-compact so would be every band, and hence the
-entire edge. This contradicts the failure of σ-compactness of $B$.
+entire edge. This contradicts the fact that [$B$ is not σ-compact](../spaces/bernstein-connected-set/sigma-compact.md).
 A countable dispersion set would restrict to one on the edge, but
 [$B$ admits none](../spaces/bernstein-connected-set/has-countable-dispersion-set.md).
 A nontrivial connected metric space such as $B$ contains

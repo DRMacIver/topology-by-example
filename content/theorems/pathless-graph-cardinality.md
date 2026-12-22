@@ -19,6 +19,6 @@ For a nontrivial $T_1$ space $X$ the [graph with pathless edges](../operators/pa
 
 ## Proof
 
-The points of $X$ are the vertices of the graph, so it has at least $|X|$ points. Each edge is a copy of the model edge without its ends. This set has cardinality $\mathfrak c$. Indeed, it is separable and metrizable, so it has at most $\mathfrak c$ points, and the [height](pathless-graph-height.md) takes all real values on it. If $X$ is a nontrivial $T_1$ space, then a dense subset has at least two points, and so there is at least one edge. The ends of the edges are points of $X$, and there are countably many edges for each pair of ends. So there are at most $\max\{|X|,\aleph_0\}$ edges, and the graph has at most
+The points of $X$ are the vertices of the graph, so it has at least $|X|$ points. Each edge is a copy of $E\setminus\{p,q\}$, where $E$ is the [sine continuum network](../spaces/sine-continuum-network/index.md). This set has cardinality $\mathfrak c$. Indeed, it is separable and metrizable, so it has at most $\mathfrak c$ points, and the [height](pathless-graph-height.md) takes all real values on it. If $X$ is a nontrivial $T_1$ space, then a dense subset has at least two points, and so there is at least one edge. The ends of the edges are points of $X$, and there are countably many edges for each pair of ends. So there are at most $\max\{|X|,\aleph_0\}$ edges, and the graph has at most
 $$|X|+\max\{|X|,\aleph_0\}\cdot\mathfrak c=\max\{|X|,\mathfrak c\}$$
 points. $\blacksquare$

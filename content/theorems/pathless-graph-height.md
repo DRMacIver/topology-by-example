@@ -18,7 +18,7 @@ For $U\subseteq X$ and $r\in\mathbb R$ let the tube $T(U,r)$ consist of the vert
 
 The function $h$ is continuous on $E\setminus\{p,q\}$. For $c\in\mathbb R$ let
 $$g_c(z)=d(z,p)-d(z,q)-c\,d(z,p)\,d(z,q)\qquad(z\in E).$$
-This function is continuous with $g_c(p)<0<g_c(q)$. If $z\ne p,q$, then $g_c(z)=(h(z)-c)\,d(z,p)\,d(z,q)$, so $g_c(z)$ has the same sign as $h(z)-c$. Since $E$ is connected, $g_c$ has a zero $z$. It is different from $p$ and $q$, and $h(z)=c$.
+This function is continuous with $g_c(p)<0<g_c(q)$. If $z\ne p,q$, then $g_c(z)=(h(z)-c)\,d(z,p)\,d(z,q)$, so $g_c(z)$ has the same sign as $h(z)-c$. Since [$E$ is connected](../spaces/sine-continuum-network/connected.md), $g_c$ has a zero $z$. It is different from $p$ and $q$, and $h(z)=c$.
 
 *Tubes are neighbourhoods.* Let $U$ be open and $r>0$. The open sets $P=\{g_{-r}<0\}$ and $Q=\{g_r>0\}$ contain $p$ and $q$. For $z\ne p,q$ we have $z\in P$ if and only if $h(z)<-r$, and $z\in Q$ if and only if $h(z)>r$. So $T(U,r)$ is the tube given by $U$, $P$ and $Q$ in the definition of the topology. It is open, and it is a neighbourhood of each vertex in $U$.
 
