@@ -393,6 +393,10 @@ why it is useful to keep track of each theorem's hypotheses.
 
 ## 7. Regrouping the Split: Main Diagonal vs. Anti-Diagonal (Models A and B)
 
+[Where would a topologist want to live?](topological-extremes.md) compares the
+four models below with forcing axioms and two other constructions, using ten
+topological statements that cannot all hold or all fail together.
+
 Comparing the Cohen and Random models raises a structural question: is the Cohen–Random split the most
 natural division of the topological phenomena on which they disagree, or is there a cleaner regrouping
 that preserves the common cardinal and tree hypotheses while sorting their disagreements into two
