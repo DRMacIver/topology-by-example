@@ -6,10 +6,10 @@ This continues [Topological properties of a universe](universe-properties.md). T
 the properties chosen there have exact set-theoretic translations, and the known implications
 leave 101 assignments. The task is to find universes realising them.
 
-**At least 36 of the 101 occur, and Lean proves this for 35 of them.** The other one is CH with
+**At least 39 of the 101 occur, and Lean proves this for 38 of them.** The other one is CH with
 Souslin's hypothesis, due to Jensen.
 Five more published models are placed only up to a short list of possibilities, and they add at least four
-further combinations. So **at least 40 occur, and 36 of them are identified**. What is left mostly
+further combinations. So **at least 43 occur, and 39 of them are identified**. What is left mostly
 involves Souslin's hypothesis without $\mathrm{MA}(\aleph_1)$, or uncountable $Q$-sets.
 
 Nine of the library models were added for this note. Models 9a to 9e add
@@ -57,7 +57,7 @@ An entry names a model. A dash marks an assignment not settled here.
 | 5 | 1 | > | > | > | > | | Hechler | – | Hechler | Hechler, coherent tree | – | – |
 | 6 | 1 | > | > | 1 | > | not Borel | 9e | r/MA | 9d | r/MA | – | – |
 | 6B | 1 | > | > | 1 | > | Borel | 11a | – | 11 | – | – | – |
-| 7 | 1 | 1 | > | > | > | | A1 | – | A | – | – | – |
+| 7 | 1 | 1 | > | > | > | | A1 | – | A | narrow, trees | narrow/$Q$ | narrow/$Q$, trees |
 | 8 | 1 | 1 | > | > | 1 | | 5b | – | 2, 3 | Cohen, trees | Cohen/$Q$ | Cohen/$Q$, trees |
 | 9 | 1 | 1 | > | 1 | > | | 9c | – | 9b | – | – | – |
 | 10 | 1 | 1 | > | 1 | 1 | | 13a | – | 13 | – | – | – |
@@ -69,7 +69,7 @@ An entry names a model. A dash marks an assignment not settled here.
 Here r/MA means many random reals over a model of Martin's axiom, FS is the Fischer–Steprāns model, and
 *tree* and *short* refer to the constructions below. The letters b to f each mark a
 model which realises **at least one** of the places with that letter. They are not
-counted among the 36.
+counted among the 39.
 
 * **b** is the [Judah–Shelah model](https://shelah.logic.at/files/95365/336.pdf), with a
   $Q$-set, the Sacks property and, by the [earlier note](topological-extremes.md), a Souslin
@@ -350,6 +350,22 @@ In the end $\{x_\xi:\xi\in A\}$ is not a relative $F_\sigma$ subset of $X$: one 
 and hence some other point of $X$. This is **cell 8, plain S**, and it is
 [proved in Lean](../../lean/TopologyByExample/Forcing/SouslinFree/Model.lean).
 
+### Narrow sets
+
+Call a set $Y$ of finite binary sequences *narrow* if for some $k$ it has at most $k$ members of each length. A condition is
+a pair $(s,Y)$, where $s$ is a finite sequence of finite binary sequences and $Y$ is narrow. To strengthen it, extend $s$ by
+sequences not in $Y$ and enlarge $Y$. The generic sequence $g$ has only finitely many terms which are initial segments of a given
+old real, so the old reals become meagre. The first bits of its terms form a Cohen real. So adding such sequences
+$\omega_2$ times with finite supports makes $\operatorname{cov}(\mathcal M)$ and $\operatorname{non}(\mathcal M)$ larger than $\aleph_1$.
+
+Fix $s$ and $k$. The sets of width $k$ form a compact space, so a sequence of conditions with these parameters has a cluster point $q$, and
+every condition below $q$ is compatible with infinitely many of them. By this argument the iteration keeps two kinds of families
+from the earlier stages: the first $\aleph_1$ Cohen reals still witness that $\mathfrak b=\mathfrak s=\aleph_1$, and the sets $A$ of the
+last section still show that there is no uncountable $Q$-set. Stages which force with Souslin trees may be included. This gives **cell 7, plain S**.
+If the $Q$-set posets are included, the first $\aleph_1$ Cohen reals still witness that $\mathfrak b=\mathfrak s=\aleph_1$. This gives
+**cell 7, $Q$ T and $Q$ S**. All three are
+[proved in Lean](../../lean/TopologyByExample/Forcing/RandomTreeIteration/QSet.lean).
+
 ### The mixed iteration
 
 This gives $\mathfrak t>\aleph_1$ and Souslin's hypothesis without $\mathrm{MA}(\aleph_1)$, and the whole argument is
@@ -420,10 +436,18 @@ $x\ge x_0$ settles all of them: either $x$ is in the subset, or no extension of 
   $q\le r$ and $y\ge x$, and let $u$ be the stem of $q$. Then $y\in W_u$, contradicting the choice of $x$. So $x$ lies in every
   $W_t$, and finitely many trees with the stems needed at level $n$ can be joined.
 
+### Lowering the power of $\aleph_1$
+
+Suppose that $\mathfrak c=\aleph_2<2^{\aleph_1}$. Force with the partial functions of size at most $\aleph_1$ from $\omega_2$ to the power
+set of $\omega_1$. No new sequences of length $\omega_1$ are added, and $2^{\aleph_1}=\aleph_2=\mathfrak c$ afterwards. All thirteen
+properties except $2^{\aleph_1}>\mathfrak c$ depend only on sets of size $\aleph_1$ of reals and countable ordinals, so they do not change. In particular
+there is still no uncountable $Q$-set. So **every power row with $\mathfrak c=\aleph_2$ gives the plain row** of the same cell, with or without a
+Souslin tree. This is [proved in Lean](../../lean/TopologyByExample/Forcing/PowerCollapse/Realised.lean).
+
 ## What remains
 
-Of the 65 assignments not identified, 42 have Souslin's hypothesis and 23 a Souslin tree. By row, 19 are power,
-16 plain and 30 $Q$. Cell 2 is the only one with no model at all.
+Of the 62 assignments not identified, 40 have Souslin's hypothesis and 22 a Souslin tree. By row, 19 are power,
+15 plain and 28 $Q$. Cell 2 is the only one with no model at all.
 
 I found no new implication, so 101 may still be too large. These steps seem most useful.
 

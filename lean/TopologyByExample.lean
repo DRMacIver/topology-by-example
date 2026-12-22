@@ -594,6 +594,9 @@ public import TopologyByExample.Forcing.PPoint.LimitStep
 public import TopologyByExample.Forcing.PPoint.LimitTransition
 public import TopologyByExample.Forcing.PPoint.Proper
 public import TopologyByExample.Forcing.PPoint.Recursion
+public import TopologyByExample.Forcing.PowerCollapse.Collapse
+public import TopologyByExample.Forcing.PowerCollapse.Realised
+public import TopologyByExample.Forcing.PowerCollapse.Sequences
 public import TopologyByExample.Forcing.Proper.Basic
 public import TopologyByExample.Forcing.Proper.CountableCover
 public import TopologyByExample.Forcing.Proper.CountableGeneric
@@ -643,6 +646,15 @@ public import TopologyByExample.Forcing.RandomSouslin.StrongLimit
 public import TopologyByExample.Forcing.RandomSouslin.Tree
 public import TopologyByExample.Forcing.RandomSouslin.Unbounded
 public import TopologyByExample.Forcing.RandomSouslin.Unrelated
+public import TopologyByExample.Forcing.RandomTreeIteration.Book
+public import TopologyByExample.Forcing.RandomTreeIteration.Copy
+public import TopologyByExample.Forcing.RandomTreeIteration.Labels
+public import TopologyByExample.Forcing.RandomTreeIteration.Model
+public import TopologyByExample.Forcing.RandomTreeIteration.Narrow
+public import TopologyByExample.Forcing.RandomTreeIteration.QSet
+public import TopologyByExample.Forcing.RandomTreeIteration.Reals
+public import TopologyByExample.Forcing.RandomTreeIteration.Runs
+public import TopologyByExample.Forcing.RandomTreeIteration.Step
 public import TopologyByExample.Forcing.Sacks.Cardinals
 public import TopologyByExample.Forcing.Sacks.Fusion
 public import TopologyByExample.Forcing.Sacks.Localize
@@ -722,6 +734,7 @@ public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.Universe.RealisedCoherent
 public import TopologyByExample.Forcing.Universe.RealisedHechler
 public import TopologyByExample.Forcing.Universe.RealisedMixed
+public import TopologyByExample.Forcing.Universe.RealisedNarrow
 public import TopologyByExample.Forcing.Universe.RealisedQSet
 public import TopologyByExample.Forcing.Universe.RealisedRandom
 public import TopologyByExample.Forcing.Universe.RealisedRandomMartin
