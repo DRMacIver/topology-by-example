@@ -12,9 +12,10 @@ import TopologyByExample.Theorems.ProjectionGroupMatches
 import TopologyByExample.Theorems.ProjectionGroupSizes
 import TopologyByExample.Theorems.ArtinianFiniteUnitComponents
 import TopologyByExample.Theorems.StabilizerEvaluation
+import TopologyByExample.Theorems.StabilizerTransfers
 
 /-!
-# Exchanging two copies of a disconnected space
+# Exchanging two copies of a space
 
 The two copies admit a free exchange. A nontrivial clopen partition
 also gives an exchange supported away from any prescribed point.
@@ -40,6 +41,24 @@ theorem double_abelian :
     fun _ ↦ abelianHomeomorphismGroup_sum_of_rigid⟩
   exact ((abelianHomeomorphismGroup_sum_iff X X).mp h).2.2 x x
     ((clopenMatch_iff _ _).mpr ⟨Homeomorph.sumComm X X, rfl⟩) |>.1 f
+
+/-- Doubling a connected space gives nontrivial point stabilizers exactly when
+the original space admits a nonidentity homeomorphism. -/
+theorem connected_double_tests [ConnectedSpace X] [FinitelyGeneratedHomologySpace X] :
+    ¬ HomeomorphismFixedPointProperty (X ⊕ X) ∧
+    (Stabilizers (X ⊕ X) ↔ ¬ RigidSpace X) ∧
+    (FiniteHomeomorphismGroup (X ⊕ X) ↔ FiniteHomeomorphismGroup X) ∧
+    (TorsionHomeomorphismGroup (X ⊕ X) ↔ TorsionHomeomorphismGroup X) ∧
+    (AbelianHomeomorphismGroup (X ⊕ X) ↔ RigidSpace X) ∧
+    (EulerCharacteristicZeroSpace (X ⊕ X) ↔ EulerCharacteristicZeroSpace X) := by
+  have := finiteClopens_of_fg X
+  refine ⟨fun h ↦ ?_, ⟨fun h hr ↦ ?_, fun h ↦ sum_stabilizer_of_not_rigid h h⟩,
+    (finiteHomeomorphismGroup_sum_iff X X).trans and_self_iff,
+    (torsionHomeomorphismGroup_sum_iff X X).trans and_self_iff, double_abelian, euler_double_iff _⟩
+  · obtain ⟨p, hp⟩ := h.out (Homeomorph.sumComm X X)
+    cases p <;> simp at hp
+  exact PointStabilizers.trivial_of_rigid (not_isEmpty_iff.mpr inferInstance)
+    (stabilizer_of_sum h)
 
 /-- Doubling a disconnected space with finitely generated homology
 controls stabilizers, group size, torsion and Euler characteristic. -/

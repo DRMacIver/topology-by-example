@@ -24,9 +24,9 @@ Let $R$ be an infinite [Artinian](../properties/artinian.md)
 space beginning with a chain of $|F|+2$ points below all its other
 points, in the order $x\le y$ given by $y\in\overline{\{x\}}$.
 For a homeomorphism $g$ of $R$ mark
-\[
+$$
  M=\{(x,y)\in F\times R:x\in P\ \text{or}\ g(y)\ne y\}.
-\]
+$$
 
 This marking satisfies the hypotheses of the
 [infinite construction](infinite-moving-marked-indiscrete-fibres.md)

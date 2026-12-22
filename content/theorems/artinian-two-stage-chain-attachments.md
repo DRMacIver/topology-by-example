@@ -17,11 +17,11 @@ points $a_i$ forming an invariant set under all homeomorphisms.
 For $m=0$ or $1$, make two successive
 [chain attachments](artinian-chain-attachments.md) at each mark,
 with the following comparisons and their consequences:
-\[
+$$
  q_{i,0}<q_{i,1}<q_{i,2}<q_{i,3},\qquad q_{i,1}<a_i,
  \qquad
  r_{i,0}<r_{i,1}<r_{i,2},\qquad r_{i,m}<q_{i,2}.
-\]
+$$
 The closed points are precisely $q_{i,3}$ and $r_{i,2}$. For
 each $i$ these two points have the common generalisation $r_{i,0}$.
 

@@ -53,7 +53,7 @@ With any such choices one can arrange that $Y$ has the
 If $X$ fails that property, one can instead make it fail in $Y$ whenever
 all closed points or none are retained.
 
-If $X$ has cut points and they are all isolated and nonclosed,
+If $X$ has a nonclosed isolated cut point,
 [retaining the non-closed isolated points](indiscrete-fibres-retain-isolated-cuts.md)
 ensures that $Y$ also has a cut point.
 

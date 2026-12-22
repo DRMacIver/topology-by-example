@@ -24,7 +24,7 @@ iterated random) models to prove the four-model diagonal regrouping theorem.
   `¬ CH`, `𝔠 = 2^{ℵ₁} = ℵ₂`, `¬ (ℵ_ω ≤ 2^𝔠)`, `𝔡 = 𝔟 = 𝔰 = 𝔱 = cov(ℳ) = non(ℳ) = ℵ₁`,
   `ExistsLuzinSet`, `ExistsSierpinskiSet`, and `ExistsBinarySouslinTree`.
 - `four_models_diagonal_regrouping`: four countable transitive models of `ZFC` sharing the
-  common Cohen+Random core (`¬ CH`, `𝔠 = ℵ₂`, `𝔟 = 𝔱 = ℵ₁`, `ExistsBinarySouslinTree`) and
+  common arithmetic `𝔠 = 2^{ℵ₁} = ℵ₂`, `2^𝔠 < ℵ_ω`, `𝔟 = 𝔰 = 𝔱 = ℵ₁` and a Souslin tree,
   realising all four corners of `(cov(ℳ) = ℵ₁, non(ℳ) = ℵ₁)` together with the corresponding
   Luzin and Sierpiński existence patterns:
   - **Cohen** (`¬ cov(ℳ) = ℵ₁`, `non(ℳ) = ℵ₁`, Luzin, ¬ Sierpiński),
@@ -33,6 +33,7 @@ iterated random) models to prove the four-model diagonal regrouping theorem.
   - **Model B** (`cov(ℳ) = ℵ₁`, `non(ℳ) = ℵ₁`, Luzin, Sierpiński).
 
 This file was written by Gemini (Google's AI model) working under the direction of David R. MacIver.
+Codex (OpenAI's AI model) strengthened the common conclusions under the same direction.
 -/
 
 @[expose] public section
@@ -88,7 +89,7 @@ theorem exists_ctm_modelB_sacks :
     ⟨T, hSubMG hTM, sacksIter_preserves_binarySouslinTree M₀ hTM hST hG⟩⟩
 
 /-- **Four-Model Diagonal Regrouping Theorem**: over the shared Cohen+Random core
-(`¬ CH`, `𝔠 = ℵ₂`, `𝔟 = ℵ₁`, `𝔱 = ℵ₁`, `ExistsBinarySouslinTree`), all four truth-value
+(`𝔠 = 2^{ℵ₁} = ℵ₂`, `2^𝔠 < ℵ_ω`, `𝔟 = 𝔰 = 𝔱 = ℵ₁`, `ExistsBinarySouslinTree`), all four truth-value
 combinations of `(cov(ℳ) = ℵ₁, non(ℳ) = ℵ₁)` — paired with the matching Luzin and Sierpiński
 existence patterns — are realised by countable transitive models of `ZFC`:
 
@@ -99,41 +100,50 @@ existence patterns — are realised by countable transitive models of `ZFC`:
 theorem four_models_diagonal_regrouping :
     (∃ M : CTM.{u},
       ¬ CHIn M.carrier ∧ ContinuumEqAleph2In M.carrier ∧
+      PowerAleph1EqContinuumIn M.carrier ∧ ¬ PowerContinuumGeAlephOmegaIn M.carrier ∧
+      SplittingNumberEqAleph1In M.carrier ∧
       BoundingNumberEqAleph1In M.carrier ∧ TowerNumberEqAleph1In M.carrier ∧
-      ExistsBinarySouslinTreeIn M.carrier ∧
+      ExistsBinarySouslinTreeIn M.carrier ∧ ¬ DominatingNumberEqAleph1In M.carrier ∧
       ¬ MeagreCoveringEqAleph1In M.carrier ∧ MeagreUniformityEqAleph1In M.carrier ∧
       ExistsLuzinSetIn M.carrier ∧ ¬ ExistsSierpinskiSetIn M.carrier) ∧
     (∃ M : CTM.{u},
       ¬ CHIn M.carrier ∧ ContinuumEqAleph2In M.carrier ∧
+      PowerAleph1EqContinuumIn M.carrier ∧ ¬ PowerContinuumGeAlephOmegaIn M.carrier ∧
+      SplittingNumberEqAleph1In M.carrier ∧
       BoundingNumberEqAleph1In M.carrier ∧ TowerNumberEqAleph1In M.carrier ∧
-      ExistsBinarySouslinTreeIn M.carrier ∧
+      ExistsBinarySouslinTreeIn M.carrier ∧ DominatingNumberEqAleph1In M.carrier ∧
       MeagreCoveringEqAleph1In M.carrier ∧ ¬ MeagreUniformityEqAleph1In M.carrier ∧
       ¬ ExistsLuzinSetIn M.carrier ∧ ExistsSierpinskiSetIn M.carrier) ∧
     (∃ M : CTM.{u},
       ¬ CHIn M.carrier ∧ ContinuumEqAleph2In M.carrier ∧
+      PowerAleph1EqContinuumIn M.carrier ∧ ¬ PowerContinuumGeAlephOmegaIn M.carrier ∧
+      SplittingNumberEqAleph1In M.carrier ∧
       BoundingNumberEqAleph1In M.carrier ∧ TowerNumberEqAleph1In M.carrier ∧
-      ExistsBinarySouslinTreeIn M.carrier ∧
+      ExistsBinarySouslinTreeIn M.carrier ∧ ¬ DominatingNumberEqAleph1In M.carrier ∧
       ¬ MeagreCoveringEqAleph1In M.carrier ∧ ¬ MeagreUniformityEqAleph1In M.carrier ∧
       ¬ ExistsLuzinSetIn M.carrier ∧ ¬ ExistsSierpinskiSetIn M.carrier) ∧
     (∃ M : CTM.{u},
       ¬ CHIn M.carrier ∧ ContinuumEqAleph2In M.carrier ∧
+      PowerAleph1EqContinuumIn M.carrier ∧ ¬ PowerContinuumGeAlephOmegaIn M.carrier ∧
+      SplittingNumberEqAleph1In M.carrier ∧
       BoundingNumberEqAleph1In M.carrier ∧ TowerNumberEqAleph1In M.carrier ∧
-      ExistsBinarySouslinTreeIn M.carrier ∧
+      ExistsBinarySouslinTreeIn M.carrier ∧ DominatingNumberEqAleph1In M.carrier ∧
       MeagreCoveringEqAleph1In M.carrier ∧ MeagreUniformityEqAleph1In M.carrier ∧
       ExistsLuzinSetIn M.carrier ∧ ExistsSierpinskiSetIn M.carrier) := by
-  obtain ⟨Mc, hcNotCH, hcC2, hcST, hcB1, _, hcNotCov, hcNon, hcLuz, hcNotSier⟩ :=
-    exists_ctm_model2_cohen_cichon_profile.{u}
-  obtain ⟨Mr, hrNotCH, hrC2, hrST, hrB1, _, hrCov, hrNotNon, hrNotLuz, hrSier⟩ :=
-    exists_ctm_model9_random_cichon_profile.{u}
-  obtain ⟨Ma, haNotCH, haC2, _, _, haNotCov, _, haNotSier, haNotNon, haNotLuz, haB1, haT1, haST⟩ :=
-    exists_ctm_modelA_fsRandom.{u}
-  obtain ⟨Mb, hbNotCH, hbC2, _, _, _, hbB1, _, hbT1, hbCov, hbNon, hbLuz, hbSier, hbST⟩ :=
-    exists_ctm_modelB_sacks.{u}
-  exact ⟨⟨Mc, hcNotCH, hcC2, hcB1, boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hcB1,
-      hcST, hcNotCov, hcNon, hcLuz, hcNotSier⟩,
-    ⟨Mr, hrNotCH, hrC2, hrB1, boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hrB1,
-      hrST, hrCov, hrNotNon, hrNotLuz, hrSier⟩,
-    ⟨Ma, haNotCH, haC2, haB1, haT1, haST, haNotCov, haNotNon, haNotLuz, haNotSier⟩,
-    ⟨Mb, hbNotCH, hbC2, hbB1, hbT1, hbST, hbCov, hbNon, hbLuz, hbSier⟩⟩
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · obtain ⟨M, hn, hc, hp, hu, hs, hST, hb, hd, hcov, hnon, hLuz, hSier⟩ :=
+      exists_ctm_model2_cohen_cichon_profile.{u}
+    exact ⟨M, hn, hc, hp, hu, hs, hb, boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hb,
+      hST, hd, hcov, hnon, hLuz, hSier⟩
+  · obtain ⟨M, hn, hc, hp, hu, hs, hST, hb, hd, hcov, hnon, hLuz, hSier⟩ :=
+      exists_ctm_model9_random_cichon_profile.{u}
+    exact ⟨M, hn, hc, hp, hu, hs, hb, boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hb,
+      hST, hd, hcov, hnon, hLuz, hSier⟩
+  · obtain ⟨M, hn, hc, hp, hu, hcov, hd, hSier, hnon, hLuz, hb, hs, ht, hST⟩ :=
+      exists_ctm_modelA_fsRandom.{u}
+    exact ⟨M, hn, hc, hp, hu, hs, hb, ht, hST, hd, hcov, hnon, hLuz, hSier⟩
+  · obtain ⟨M, hn, hc, hp, hu, hd, hb, hs, ht, hcov, hnon, hLuz, hSier, hST⟩ :=
+      exists_ctm_modelB_sacks.{u}
+    exact ⟨M, hn, hc, hp, hu, hs, hb, ht, hST, hd, hcov, hnon, hLuz, hSier⟩
 
 end TopologyByExample.Forcing

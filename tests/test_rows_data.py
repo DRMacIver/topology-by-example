@@ -175,3 +175,13 @@ def test_real_data_discover_near_misses_and_eval(engine):
     assert cc_disc["evaluated"] > 0
     assert cc_disc["elapsed_ms"] < 4000
 
+    # The limit also holds within a row whose constructions take longer than it to try.
+    built = engine.study("homeomorphism-groups").unresolved().near_misses(
+        qe, max_unknown=1, max_rows=3, include_constructions=True, timeout_ms=300
+    )
+    assert built["timed_out"] is True
+    assert built["elapsed_ms"] < 1500
+
+    # A search that its limit cut short says so.
+    cut = engine.study("homeomorphism-groups").unresolved().discover(qe, backward_limit=0, timeout_ms=500)
+    assert cut["timed_out"] is True

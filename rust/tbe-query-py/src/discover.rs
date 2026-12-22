@@ -502,6 +502,7 @@ pub fn discover_study_witnesses<'py>(
                 let mut collected: Vec<ParallelHit> = Vec::new();
                 for op_id in &unary_ops {
                     if unary_deadline.is_expired() || overall_deadline.is_expired() {
+                        timed_out = true;
                         break;
                     }
                     let op_hits: Vec<ParallelHit> = new_indices
@@ -556,6 +557,7 @@ pub fn discover_study_witnesses<'py>(
                         .collect();
                     collected.extend(op_hits);
                     if stop_flag.load(Ordering::Relaxed) {
+                        timed_out = true;
                         break;
                     }
                 }
@@ -649,6 +651,7 @@ pub fn discover_study_witnesses<'py>(
 
                 let rem_keys: HashSet<u64> = remaining.keys().copied().collect();
                 let n_pool = bin_pool.len();
+                let cut_short = AtomicBool::new(false);
                 let eval_counter = AtomicUsize::new(0);
                 let mut collected: Vec<ParallelHit> = Vec::new();
 
@@ -682,6 +685,7 @@ pub fn discover_study_witnesses<'py>(
                         .flat_map_iter(|chunk| {
                             let mut local = Vec::new();
                             if binary_deadline.is_expired() || overall_deadline.is_expired() {
+                                cut_short.store(true, Ordering::Relaxed);
                                 return local;
                             }
                             let mut local_evals = 0usize;
@@ -740,6 +744,9 @@ pub fn discover_study_witnesses<'py>(
                         })
                         .collect();
                     collected.extend(batch_hits);
+                }
+                if shell_start < n_pool || cut_short.load(Ordering::Relaxed) {
+                    timed_out = true;
                 }
                 evaluated += eval_counter.load(Ordering::Relaxed);
                 collected.sort_by(|a, b| {
@@ -963,14 +970,18 @@ pub fn near_misses_study<'py>(
                         targets.push(format!("~{}", table.properties[p]));
                     }
                 }
-                let rep = qe.inner.partial_matches(
+                let rep = qe.inner.partial_matches_within(
                     &targets,
                     &[],
                     0,
                     Some(max_unknown),
                     per_row_limit,
                     include_constructions,
+                    deadline,
                 )?;
+                if include_constructions && deadline.is_expired() {
+                    timed_out = true; // (some constructions may not have been tried)
+                }
                 for m in rep.matches {
                     if m.contradicted_count > 0 || m.unknown_count > max_unknown {
                         continue;

@@ -29,7 +29,7 @@ namespace TopologyByExample.ClosedPointWedge
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 private theorem meagre_of_open_off_point {x : X} (hx : IsClosed ({x} : Set X))
-    (hi : ¬ HasIsolatedPoint X) {f : X → Y} (hf : IsEmbedding f)
+    (hi : ¬ IsOpen ({x} : Set X)) {f : X → Y} (hf : IsEmbedding f)
     (ho : IsOpen (f '' {x}ᶜ)) (h : IsMeagre (univ : Set Y)) : IsMeagre (univ : Set X) := by
   let A : Set X := {x}ᶜ
   have he : IsOpenEmbedding (f ∘ (Subtype.val : A → X)) := by
@@ -40,7 +40,7 @@ private theorem meagre_of_open_off_point {x : X} (hx : IsClosed ({x} : Set X))
   have hm : IsMeagre A := by
     simpa using IsInducing.subtypeVal.isMeagre_image ha
   have hn : NeBot (𝓝[≠] x) :=
-    ⟨fun e ↦ hi ⟨x, (isOpen_singleton_iff_punctured_nhds x).2 e⟩⟩
+    ⟨fun e ↦ hi ((isOpen_singleton_iff_punctured_nhds x).2 e)⟩
   have hs : IsNowhereDense ({x} : Set X) := by
     change interior (closure {x}) = ∅
     rw [hx.closure_eq, interior_singleton]
@@ -66,7 +66,7 @@ theorem meagre (hx : IsMeagre (univ : Set X)) (hy : IsMeagre (univ : Set Y)) :
 theorem meagre_left (hi : ¬ HasIsolatedPoint X)
     (h : IsMeagre (univ : Set (ClosedPointWedge X Y))) : IsMeagre (univ : Set X) := by
   have hx := isClosed_canonicalBasepoint hX
-  apply meagre_of_open_off_point hx hi
+  apply meagre_of_open_off_point hx (fun ho ↦ hi ⟨_, ho⟩)
     (isClosedEmbedding_inl (x₀ := canonicalBasepoint hX)
       (isClosed_canonicalBasepoint hY)).isEmbedding
     (isOpen_image_inl_of_notMem hx.isOpen_compl (by simp))
@@ -76,7 +76,36 @@ theorem meagre_left (hi : ¬ HasIsolatedPoint X)
 theorem meagre_right (hi : ¬ HasIsolatedPoint Y)
     (h : IsMeagre (univ : Set (ClosedPointWedge X Y))) : IsMeagre (univ : Set Y) := by
   have hy := isClosed_canonicalBasepoint hY
-  apply meagre_of_open_off_point hy hi
+  apply meagre_of_open_off_point hy (fun ho ↦ hi ⟨_, ho⟩)
+    (isClosedEmbedding_inr (y₀ := canonicalBasepoint hY)
+      (isClosed_canonicalBasepoint hX)).isEmbedding
+    (isOpen_image_inr_of_notMem hy.isOpen_compl (by simp))
+  exact of_not_not fun hn ↦ (Homeomorph.secondCategory_iff equivWedgeAt).mpr hn h
+
+omit [TopologicalSpace Y] hX hY in
+private theorem not_isOpen_basepoint {Z : Type*} [TopologicalSpace Z] [hZ : HasClosedPoint Z]
+    [PreconnectedSpace Z] (hd : ¬ DiscreteTopology Z) :
+    ¬ IsOpen ({canonicalBasepoint hZ} : Set Z) := fun ho ↦ hd <| by
+  have h := (isClopen_iff.mp ⟨isClosed_canonicalBasepoint hZ, ho⟩).resolve_left
+    (singleton_nonempty _).ne_empty
+  have : Subsingleton Z := subsingleton_univ_iff.mp (h ▸ subsingleton_singleton)
+  infer_instance
+
+/-- A meagre wedge has meagre left summand if that summand is connected and not discrete. -/
+theorem meagre_left_of_connected [PreconnectedSpace X] (hd : ¬ DiscreteTopology X)
+    (h : IsMeagre (univ : Set (ClosedPointWedge X Y))) : IsMeagre (univ : Set X) := by
+  have hx := isClosed_canonicalBasepoint hX
+  apply meagre_of_open_off_point hx (not_isOpen_basepoint hd)
+    (isClosedEmbedding_inl (x₀ := canonicalBasepoint hX)
+      (isClosed_canonicalBasepoint hY)).isEmbedding
+    (isOpen_image_inl_of_notMem hx.isOpen_compl (by simp))
+  exact of_not_not fun hn ↦ (Homeomorph.secondCategory_iff equivWedgeAt).mpr hn h
+
+/-- A meagre wedge has meagre right summand if that summand is connected and not discrete. -/
+theorem meagre_right_of_connected [PreconnectedSpace Y] (hd : ¬ DiscreteTopology Y)
+    (h : IsMeagre (univ : Set (ClosedPointWedge X Y))) : IsMeagre (univ : Set Y) := by
+  have hy := isClosed_canonicalBasepoint hY
+  apply meagre_of_open_off_point hy (not_isOpen_basepoint hd)
     (isClosedEmbedding_inr (y₀ := canonicalBasepoint hY)
       (isClosed_canonicalBasepoint hX)).isEmbedding
     (isOpen_image_inr_of_notMem hy.isOpen_compl (by simp))
