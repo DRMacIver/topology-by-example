@@ -120,7 +120,8 @@ Sacks (B1), Laver (11a) and Miller forcing (13a). In each it proves
 $\mathfrak c=\aleph_2<2^{\aleph_1}$ and that a Souslin tree survives. For A1 and B1 it also gives all five
 cardinals of the table. For 11a it gives Borel's conjecture and $\mathfrak b>\aleph_1$, and for 13a
 $\mathfrak b=\operatorname{cov}(\mathcal M)=\aleph_1<\mathfrak d$. Further theorems give $\mathfrak s=\aleph_1$ in 11a and
-$\operatorname{non}(\mathcal M)=\aleph_1$ in 13a. The partition of $[0,1]$ in B1 is not proved in Lean.
+$\operatorname{non}(\mathcal M)=\aleph_1$ in 13a. They also give the partition of $[0,1]$ for iterated
+Sacks forcing over a model of diamond, with either value of $2^{\aleph_1}$.
 
 ### Removing $Q$-sets
 

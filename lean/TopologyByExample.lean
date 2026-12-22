@@ -561,6 +561,11 @@ public import TopologyByExample.Forcing.Sacks.Sierpinski
 public import TopologyByExample.Forcing.Sacks.Souslin
 public import TopologyByExample.Forcing.Sacks.Spec
 public import TopologyByExample.Forcing.Sacks.Tree
+public import TopologyByExample.Forcing.ShortIteration.Fusion
+public import TopologyByExample.Forcing.ShortIteration.Guess
+public import TopologyByExample.Forcing.ShortIteration.Model
+public import TopologyByExample.Forcing.ShortIteration.Strategy
+public import TopologyByExample.Forcing.ShortIteration.Trees
 public import TopologyByExample.Forcing.TreeIteration.Basic
 public import TopologyByExample.Forcing.TreeIteration.Extract
 public import TopologyByExample.Forcing.TreeIteration.Fusion
@@ -620,6 +625,7 @@ public import TopologyByExample.Forcing.Universe.Properties
 public import TopologyByExample.Forcing.Universe.QSet
 public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.Universe.RealisedRandom
+public import TopologyByExample.Forcing.Universe.RealisedSacks
 public import TopologyByExample.Forcing.Universe.Rows
 public import TopologyByExample.Forcing.Universe.Splitting
 public import TopologyByExample.Operators.ChainExtension
