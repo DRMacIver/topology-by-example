@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.CompactSelectionGaps
+public import TopologyByExample.Spaces.LadderDichotomy
+public import TopologyByExample.Spaces.LadderTraces
 public import TopologyByExample.Spaces.PoolCovers
 public import TopologyByExample.Spaces.PoolPrediction
 public import TopologyByExample.Spaces.PoolRows
@@ -15,9 +17,10 @@ public import TopologyByExample.Theorems.SmallCompactRothberger
 /-!
 # A compactly coherent k-Menger space below the dominating number
 
-Prediction supplies the filter gaps. The upper bound on the cofinality of
-compacta then gives the selection property when the dominating number exceeds
-the first uncountable cardinal. Stationary escape is an explicit hypothesis.
+Every sequence has countably generated traces. Prediction supplies the filter gaps.
+The upper bound on the cofinality of compacta gives the selection property
+when the dominating number exceeds the first uncountable cardinal.
+Stationary escape is an explicit hypothesis.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -34,6 +37,14 @@ theorem StationaryEscape.bounding (h : StationaryEscape) :
     boundingNumber = Cardinal.aleph 1 :=
   h.predictor.choose_spec.bounding
 
+/-- Stationary escape is incompatible with the P-ideal dichotomy already
+on the first uncountable ordinal, independently of the dominating number. -/
+theorem StationaryEscape.not_dichotomy (h : StationaryEscape) : ¬PIdealDichotomy I := by
+  obtain ⟨o, hp⟩ := h.predictor
+  obtain ⟨_, _, hl⟩ := o.exists_labels
+  obtain ⟨d, _, _⟩ := Pools.exists_system hp hl
+  exact d.not_dichotomy
+
 /-- The finite pools yield a compactly coherent k-Menger counterexample to
 groupable subcovers and to the existence of an ordinary Menger strategy. -/
 theorem Pools.Predicts.counterexample {o : Pools} (hp : o.Predicts)
@@ -41,11 +52,12 @@ theorem Pools.Predicts.counterexample {o : Pools} (hp : o.Predicts)
     ∃ (X : Type) (_ : TopologicalSpace X), CompactlyCoherentSpace X ∧
       Wins .compact .fin .sequence X ∧ ¬OmegaChooseGroupable X ∧
       ¬Wins .point .fin .history X ∧
+      (∀ f : ℕ → X, Ideals.CountablyGenerated (compactTraces f)) ∧
       (Cardinal.aleph 1 < meagreCoveringNumber → Wins .compact .one .sequence X) := by
   obtain ⟨B, F, hl⟩ := o.exists_labels
   obtain ⟨d, hf, hg⟩ := Pools.exists_system hp hl
   refine ⟨Point d, inferInstance, inferInstance, kMenger d hd,
-    not_groupable hf hg, not_strategic hf hg, fun hm ↦ ?_⟩
+    not_groupable hf hg, not_strategic hf hg, countablyGenerated_traces, fun hm ↦ ?_⟩
   obtain ⟨_, C, hι, hc, hco⟩ := compact_cofinality d
   exact kRothberger_of_small_cofinality (kLindelof d) C hc hco (hι.trans_lt hm)
 
@@ -58,6 +70,7 @@ theorem StationaryEscape.counterexample (h : StationaryEscape)
     ∃ (X : Type) (_ : TopologicalSpace X), CompactlyCoherentSpace X ∧
       Wins .compact .fin .sequence X ∧ ¬OmegaChooseGroupable X ∧
       ¬Wins .point .fin .history X ∧
+      (∀ f : ℕ → X, Ideals.CountablyGenerated (compactTraces f)) ∧
       (Cardinal.aleph 1 < meagreCoveringNumber → Wins .compact .one .sequence X) :=
   h.predictor.choose_spec.counterexample (h.bounding ▸ hd)
 
