@@ -287,6 +287,22 @@ fn draw_qf_formula(tc: &TestCase, vars: &[&str], props: &[String], depth: u8) ->
     }
 }
 
+/// Every arithmetic law of the cardinal calculus is emitted as a proof that compiles.
+#[test]
+fn arithmetic_laws_lean_compiles() {
+    let source = tbe_query_core::proof::arithmetic_law_examples(&load_engine().index);
+    verify_lean(&source, "arithmetic laws");
+}
+
+/// Refuting this needs `2^ℵ₁ ≤ 2^𝔠`, an arithmetic edge derived from `ℵ₁ ≤ 𝔠` (issue 1570).
+#[test]
+fn derived_power_monotonicity_lean_compiles() {
+    let query = "forall(x, density(x) <= aleph_1)";
+    let res = load_engine().run(query, SearchBudget::default(), false).unwrap();
+    assert!(matches!(res, QueryResult::No { .. }), "{query}: {res:?}");
+    verify_result_lean(&res, query);
+}
+
 /// Test 1: Generate arbitrary well-typed queries in the language.
 /// Assert parsing succeeds, evaluation completes cleanly, and any emitted Lean 4 compiles!
 #[hegel::test(test_cases = 15, suppress_health_check = [hegel::HealthCheck::TooSlow])]
